@@ -1,69 +1,64 @@
 // default package
 
+import java.math.BigDecimal;
+import java.math.BigInteger;
+import java.math.RoundingMode;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class m3a {
-    public long a;
-    public boolean b;
-    public int c;
-    public dc7 d;
-    public int e;
-    public long f;
-    public long g;
-    public long h;
-    public boolean i;
-    public int j;
-    public int k;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class m3a extends k3a {
+    public final c27 j;
+    public final c27 k;
+    public final long l;
 
-    public static m3a a(int i, TLRPC.Message message) {
-        m3a m3aVar = new m3a();
-        m3aVar.a = dc7.Y1(t9f.h(i).e(), message);
-        m3aVar.b = false;
-        m3aVar.c = message.id;
-        m3aVar.d = new dc7(i, message, null, null, null, null, null, false, false, 0L, false, false, true, 0);
-        return m3aVar;
+    public m3a(n79 n79Var, long j, long j2, long j3, long j4, long j5, ArrayList arrayList, long j6, c27 c27Var, c27 c27Var2, long j7, long j8) {
+        super(n79Var, j, j2, j3, j5, arrayList, j6, j7, j8);
+        this.j = c27Var;
+        this.k = c27Var2;
+        this.l = j4;
     }
 
-    public static m3a b(int i, roc rocVar, ArrayList arrayList) {
-        TLRPC.Message message;
-        m3a m3aVar = new m3a();
-        m3aVar.a = gj3.n(rocVar.peer);
-        m3aVar.b = rocVar.pinned;
-        m3aVar.c = rocVar.top_message;
-        m3aVar.f = rocVar.unread_count;
-        m3aVar.g = rocVar.read_inbox_max_id;
-        m3aVar.h = rocVar.read_outbox_max_id;
-        int i2 = 0;
-        while (true) {
-            if (i2 >= arrayList.size()) {
-                message = null;
-                break;
-            }
-            message = (TLRPC.Message) arrayList.get(i2);
-            if (m3aVar.c == message.id) {
-                break;
-            }
-            i2++;
+    @Override // p3a
+    public final p3a a() {
+        return new m3a(this.a, this.b, 0L, this.d, this.l, this.e, this.f, this.i, this.j, this.k, this.g, this.h);
+    }
+
+    @Override // p3a
+    public final n79 b(ig9 ig9Var) {
+        c27 c27Var = this.j;
+        if (c27Var == null) {
+            return this.a;
         }
-        TLRPC.Message message2 = message;
-        if (message2 != null) {
-            m3aVar.d = new dc7(i, message2, null, null, null, null, null, false, false, 0L, false, false, true, 0);
+        qq4 qq4Var = ig9Var.a;
+        return new n79(0L, -1L, c27Var.x(qq4Var.k, 0L, 0L, qq4Var.a));
+    }
+
+    @Override // k3a
+    public final long e(long j) {
+        if (this.f != null) {
+            return r0.size();
         }
-        return m3aVar;
+        long j2 = this.l;
+        if (j2 != -1) {
+            return (j2 - this.d) + 1;
+        }
+        if (j == -9223372036854775807L) {
+            return -1L;
+        }
+        BigInteger multiply = BigInteger.valueOf(j).multiply(BigInteger.valueOf(this.b));
+        BigInteger multiply2 = BigInteger.valueOf(this.e).multiply(BigInteger.valueOf(1000000L));
+        RoundingMode roundingMode = RoundingMode.CEILING;
+        int i = nj0.a;
+        return new BigDecimal(multiply).divide(new BigDecimal(multiply2), 0, roundingMode).toBigIntegerExact().longValue();
     }
 
-    public final int c() {
-        TLRPC.Message message;
-        dc7 dc7Var = this.d;
-        return (dc7Var == null || (message = dc7Var.k) == null) ? this.j : (message.flags & 32768) != 0 ? message.edit_date : message.date;
-    }
-
-    public final boolean d() {
-        TLRPC.Message message;
-        dc7 dc7Var = this.d;
-        return (dc7Var == null || (message = dc7Var.k) == null || !(message.action instanceof qfc)) ? false : true;
+    @Override // k3a
+    public final n79 i(gg9 gg9Var, long j) {
+        ArrayList arrayList = this.f;
+        long j2 = j - this.d;
+        long j3 = arrayList != null ? ((n3a) arrayList.get((int) j2)).a : j2 * this.e;
+        qq4 qq4Var = gg9Var.a;
+        return new n79(0L, -1L, this.k.x(qq4Var.k, j, j3, qq4Var.a));
     }
 }

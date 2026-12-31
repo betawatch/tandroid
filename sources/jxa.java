@@ -1,46 +1,39 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Locale;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class jxa {
-    public final long a;
-    public final long b;
-    public final int c;
+public final class jxa extends gxa {
+    public final boolean c;
+    public final ImageReceiver d;
 
-    public jxa(long j, int i, long j2) {
-        wyh.f(j < j2);
-        this.a = j;
-        this.b = j2;
-        this.c = i;
+    public jxa(View view, vwc vwcVar) {
+        this.a = vwcVar.name;
+        this.b = xbi.a(vwcVar);
+        this.c = true;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.d = imageReceiver;
+        n2b.n1(imageReceiver, vwcVar.document, ws7.p2);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // gxa
+    public final void a() {
+        if (this.c) {
+            this.d.J();
         }
-        if (obj != null && jxa.class == obj.getClass()) {
-            jxa jxaVar = (jxa) obj;
-            if (this.a == jxaVar.a && this.b == jxaVar.b && this.c == jxaVar.c) {
-                return true;
-            }
-        }
-        return false;
     }
 
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Integer.valueOf(this.c));
+    @Override // gxa
+    public final boolean b() {
+        return this.d.x() != null;
     }
 
-    public final String toString() {
-        String str = lbf.a;
-        Locale locale = Locale.US;
-        StringBuilder o = nu8.o(this.a, "Segment: startTimeMs=", ", endTimeMs=");
-        o.append(this.b);
-        o.append(", speedDivisor=");
-        o.append(this.c);
-        return o.toString();
+    public jxa(wf0 wf0Var, vwc vwcVar) {
+        this.a = vwcVar.name;
+        this.b = xbi.a(vwcVar);
+        this.c = false;
+        this.d = wf0Var.getImageReceiver();
     }
 }

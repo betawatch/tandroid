@@ -1,27 +1,17 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class sbd extends TLObject {
-    public String message;
-
+public final class sbd extends pbd {
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "help.inviteText";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.message = inputSerializedData.readString(z);
+        return "walletOnchainGiftActionDelist";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(415997816);
-        outputSerializedData.writeString(this.message);
+        outputSerializedData.writeInt32(-1710739570);
     }
 }

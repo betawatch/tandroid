@@ -1,370 +1,152 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PointF;
-import android.graphics.Typeface;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.io.File;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class be1 extends pje {
-    public final ArrayList G0;
-    public qhb H0;
-    public boolean I0;
-    public boolean J0;
-    public boolean K0;
-    public int L0;
-    public zd1 M0;
-    public yd1 N0;
-    public ubf O0;
-    public ubf P0;
-    public final o1 Q0;
-    public ae1 R0;
-    public float S0;
+public final class be1 {
+    public static final String[] o = {"34", "37"};
+    public static final String[] p = {"60", "62", "64", "65"};
+    public static final String[] q = {"35"};
+    public static final String[] r = {"300", "301", "302", "303", "304", "305", "309", "36", "38", "39"};
+    public static final String[] s = {"4"};
+    public static final String[] t = {"2221", "2222", "2223", "2224", "2225", "2226", "2227", "2228", "2229", "223", "224", "225", "226", "227", "228", "229", "23", "24", "25", "26", "270", "271", "2720", "50", "51", "52", "53", "54", "55"};
+    public final Object a;
+    public final Object b;
+    public final Object c;
+    public Object d;
+    public Object e;
+    public Object f;
+    public final Object g;
+    public final Object h;
+    public final Object i;
+    public Object j;
+    public Object k;
+    public final Object l;
+    public final Object m;
+    public final Object n;
 
-    public be1(Context context, PointF pointF, int i, vqb vqbVar) {
-        super(context, pointF, i, "", vqbVar, 3);
-        this.G0 = new ArrayList();
-        this.Q0 = new o1(this, (byte) 16);
-        this.S0 = -1.0f;
-        getEditText().setMaxLines(3);
-        getEditText().setTallFrame(true);
-        getEditText().addTextChangedListener(new u(this, (byte) 7));
+    public be1(String str, Integer num, Integer num2, String str2, String str3, String str4, String str5, String str6, String str7, String str8, String str9, String str10, String str11, String str12, String str13, String str14, String str15) {
+        this.a = yai.e(str == null ? null : str.trim().replaceAll("\\s+|-", ""));
+        this.m = num;
+        this.n = num2;
+        this.b = yai.e(str2);
+        this.c = yai.e(str3);
+        this.d = yai.e(str4);
+        this.e = yai.e(str5);
+        this.f = yai.e(str6);
+        this.g = yai.e(str7);
+        this.h = yai.e(str8);
+        this.i = yai.e(str9);
+        this.k = yai.a(str10) == null ? c() : str10;
+        this.j = yai.e(str11) == null ? d() : str11;
+        yai.e(str12);
+        yai.b(str13);
+        yai.e(str14);
+        this.l = yai.e(str15);
     }
 
-    public static void v(by3 by3Var, int i) {
-        if (i != 3) {
-            by3Var.setShadowLayer(0.0f, 0.0f, 0.0f, 0);
-        } else {
-            float textSize = by3Var.getTextSize();
-            by3Var.setShadowLayer(Math.max(1.0f, 0.09f * textSize), 0.0f, textSize * 0.025f, TLObject.FLAG_31);
+    public final void a(n39 n39Var) {
+        f17.r();
+        f17.r();
+        ((e17) this.d).d();
+        if (Log.isLoggable("FirebaseCrashlytics", 2)) {
+            Log.v("FirebaseCrashlytics", "Initialization marker file was created.", null);
         }
-    }
-
-    public float getLineWidth() {
-        return (this.L0 - getEditText().getPaddingLeft()) - getEditText().getPaddingRight();
-    }
-
-    public ArrayList<qhb> getSegments() {
-        return this.G0;
-    }
-
-    @Override // pje
-    public float getSelectionWidth() {
-        float f = this.S0;
-        return f >= 0.0f ? f : super.getSelectionWidth();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        o1 o1Var = this.Q0;
-        removeCallbacks(o1Var);
-        postOnAnimation(o1Var);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        removeCallbacks(this.Q0);
-        super.onDetachedFromWindow();
-    }
-
-    @Override // pje
-    public final void q() {
-        if (!this.J0) {
-            this.J0 = true;
-            getEditText().setSpokenWords(null);
-            ubf ubfVar = this.O0;
-            if (ubfVar != null) {
-                ubfVar.a(Boolean.TRUE);
+        try {
+            try {
+                ((al) this.i).a(new wn2((byte) 6));
+                ((fz2) this.f).i();
+            } catch (Exception e) {
+                Log.e("FirebaseCrashlytics", "Crashlytics encountered a problem during asynchronous initialization.", e);
             }
-        }
-        super.q();
-    }
-
-    @Override // pje
-    public final void r() {
-        super.r();
-        if (this.J0) {
-            this.J0 = false;
-            ubf ubfVar = this.O0;
-            if (ubfVar != null) {
-                ubfVar.a(Boolean.FALSE);
-            }
-            z();
-        }
-    }
-
-    @Override // pje
-    public final void s() {
-        super.s();
-        if (getEditText() != null) {
-            v(getEditText(), getType());
-        }
-    }
-
-    @Override // pje
-    public void setBaseFontSize(int i) {
-        super.setBaseFontSize(i);
-        v(getEditText(), getType());
-    }
-
-    public void setLoading(boolean z) {
-        if (this.I0 == z) {
-            return;
-        }
-        this.I0 = z;
-        t();
-    }
-
-    @Override // pje
-    public void setMaxWidth(int i) {
-        this.L0 = i;
-        super.setMaxWidth(i);
-    }
-
-    public void setOnEditing(ubf ubfVar) {
-        this.O0 = ubfVar;
-    }
-
-    public void setOnSeek(ubf ubfVar) {
-        this.P0 = ubfVar;
-    }
-
-    public void setPendingProvider(yd1 yd1Var) {
-        this.N0 = yd1Var;
-    }
-
-    public void setPositionProvider(zd1 zd1Var) {
-        this.M0 = zd1Var;
-    }
-
-    public void setRangeProvider(ae1 ae1Var) {
-        this.R0 = ae1Var;
-    }
-
-    public void setSegments(ArrayList<qhb> arrayList) {
-        ArrayList<qhb> arrayList2 = this.G0;
-        if (arrayList != arrayList2) {
-            arrayList2.clear();
-            arrayList2.addAll(arrayList);
-        }
-        qhb qhbVar = this.H0;
-        if (qhbVar != null && !arrayList2.contains(qhbVar) && !this.J0) {
-            this.H0 = null;
-        }
-        z();
-    }
-
-    public void setSelectionWidth(float f) {
-        if (this.S0 == f) {
-            return;
-        }
-        this.S0 = f;
-        m();
-    }
-
-    @Override // pje
-    public final void t() {
-        by3 editText = getEditText();
-        if (editText == null) {
-            return;
-        }
-        if (!this.I0 || editText.getText().length() > 0) {
-            editText.setHint((CharSequence) null);
-        } else {
-            editText.setHint("…");
-            editText.setHintTextColor(-1711276033);
-        }
-    }
-
-    public final void u(long j, long j2, String str, int[] iArr) {
-        qhb qhbVar = new qhb();
-        qhbVar.a = j;
-        qhbVar.b = j2;
-        qhbVar.c = str;
-        qhbVar.d = iArr;
-        qhbVar.e = true;
-        this.G0.add(qhbVar);
-    }
-
-    public final qhb w(int i) {
-        int i2;
-        qhb qhbVar = this.H0;
-        ArrayList arrayList = this.G0;
-        int indexOf = qhbVar == null ? -1 : arrayList.indexOf(qhbVar);
-        if (indexOf < 0 || (i2 = indexOf + i) < 0 || i2 >= arrayList.size()) {
-            return null;
-        }
-        qhb qhbVar2 = (qhb) arrayList.get(i2);
-        ae1 ae1Var = this.R0;
-        if (ae1Var != null) {
-            long F0 = ((wd1) ((j75) ae1Var).b).a.F0();
-            long o0 = ((wd1) ((j75) this.R0).b).a.o0();
-            if (qhbVar2.b <= F0) {
-                return null;
-            }
-            if (o0 > F0 && qhbVar2.a >= o0) {
-                return null;
-            }
-        }
-        return qhbVar2;
-    }
-
-    public final CharSequence x(int i) {
-        qhb w = this.J0 ? w(i) : null;
-        if (w == null) {
-            return null;
-        }
-        CharSequence charSequence = w.c;
-        return charSequence == null ? "" : charSequence;
-    }
-
-    public final void y(int i, int i2, ArrayList arrayList) {
-        float f;
-        float f2;
-        float f3;
-        be1 be1Var = this;
-        int i3 = i;
-        ArrayList arrayList2 = be1Var.G0;
-        if (arrayList2.isEmpty() || i3 <= 0 || i2 <= 0) {
-            return;
-        }
-        by3 by3Var = new by3(be1Var.getContext());
-        by3Var.setLayoutParams(new ViewGroup.LayoutParams(-2, -2));
-        int i4 = 0;
-        by3Var.setBackgroundColor(0);
-        by3Var.setPadding(nm.M(7.0f), nm.M(7.0f), nm.M(7.0f), nm.M(7.0f));
-        Typeface b = be1Var.getTypeface() != null ? be1Var.getTypeface().b() : null;
-        if (b != null) {
-            by3Var.setTypeface(b);
-        }
-        by3Var.setTextSize(0, be1Var.getTextSize());
-        by3Var.setBreakStrategy(0);
-        if (be1Var.getType() != 3) {
-            by3Var.setFrameColor(-16777216);
-        }
-        by3Var.setHorizontallyScrolling(false);
-        by3Var.setMaxLines(3);
-        int i5 = be1Var.L0;
-        if (i5 > 0) {
-            by3Var.setMaxWidth(i5);
-        }
-        float f4 = 2.0f;
-        float width = (be1Var.getWidth() / 2.0f) + be1Var.getX();
-        float height = (be1Var.getHeight() / 2.0f) + be1Var.getY();
-        float scaleX = be1Var.getScaleX();
-        int i6 = 0;
-        while (i6 < arrayList2.size()) {
-            qhb qhbVar = (qhb) arrayList2.get(i6);
-            CharSequence charSequence = qhbVar.c;
-            String charSequence2 = charSequence == null ? "" : charSequence.toString();
-            if (charSequence2.trim().isEmpty()) {
-                f = width;
-            } else {
-                f = width;
-                if (qhbVar.b > qhbVar.a) {
-                    by3Var.setText(charSequence2);
-                    int i7 = be1Var.L0;
-                    by3Var.measure(i7 > 0 ? View.MeasureSpec.makeMeasureSpec(i7, TLObject.FLAG_31) : i4, i4);
-                    int measuredWidth = by3Var.getMeasuredWidth() + 1;
-                    int measuredHeight = by3Var.getMeasuredHeight();
-                    if (measuredWidth > 0 && measuredHeight > 0) {
-                        wdf wdfVar = new wdf();
-                        wdfVar.a = (byte) 11;
-                        f2 = f4;
-                        f3 = height;
-                        wdfVar.V = qhbVar.a;
-                        wdfVar.W = qhbVar.b;
-                        int[] iArr = qhbVar.d;
-                        wdfVar.X = iArr == null ? null : (int[]) iArr.clone();
-                        wdfVar.j = charSequence2;
-                        wdfVar.b = (byte) be1Var.getType();
-                        wdfVar.l = be1Var.getSwatch().a;
-                        wdfVar.m = be1Var.getTextSize();
-                        wdfVar.n = be1Var.getTypeface();
-                        wdfVar.p = be1Var.getAlign();
-                        wdfVar.q = measuredWidth;
-                        wdfVar.r = measuredHeight;
-                        float f5 = measuredWidth;
-                        float f6 = f5 * scaleX;
-                        float f7 = i3;
-                        wdfVar.f = f6 / f7;
-                        float f8 = measuredHeight;
-                        float f9 = f8 * scaleX;
-                        float f10 = i2;
-                        wdfVar.g = f9 / f10;
-                        wdfVar.c = (f - (f6 / f2)) / f7;
-                        wdfVar.d = (f3 - (f9 / f2)) / f10;
-                        wdfVar.e = (float) ((-be1Var.getRotation()) * 0.017453292519943295d);
-                        wdfVar.y = f / f7;
-                        wdfVar.z = f3 / f10;
-                        wdfVar.w = f5 / f7;
-                        wdfVar.x = f8 / f10;
-                        wdfVar.v = scaleX;
-                        arrayList.add(wdfVar);
-                        i6++;
-                        be1Var = this;
-                        i3 = i;
-                        f4 = f2;
-                        width = f;
-                        height = f3;
-                        i4 = 0;
-                    }
+            if (!n39Var.c().b.a) {
+                if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                    Log.d("FirebaseCrashlytics", "Collection of crash reports disabled in Crashlytics settings.", null);
                 }
+                throw new RuntimeException("Collection of crash reports disabled in Crashlytics settings.");
             }
-            f2 = f4;
-            f3 = height;
-            i6++;
-            be1Var = this;
-            i3 = i;
-            f4 = f2;
-            width = f;
-            height = f3;
-            i4 = 0;
+            if (!((fz2) this.f).d(n39Var)) {
+                Log.w("FirebaseCrashlytics", "Previous sessions could not be finalized.", null);
+            }
+            ((fz2) this.f).j(((TaskCompletionSource) ((AtomicReference) n39Var.h).get()).getTask());
+        } finally {
+            e();
         }
     }
 
-    public final void z() {
-        zd1 zd1Var;
-        qhb qhbVar;
-        CharSequence charSequence;
-        if (this.J0 || (zd1Var = this.M0) == null || this.s) {
-            return;
+    public final void b(n39 n39Var) {
+        Future<?> submit = ((p03) ((f17) this.n).b).a.submit(new gz2(this, n39Var, (byte) 1));
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", "Crashlytics detected incomplete initialization on previous app launch. Will initialize synchronously.", null);
         }
-        long j = zd1Var.get();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.G0;
-            if (i >= arrayList.size()) {
-                qhbVar = null;
-                break;
+        try {
+            submit.get(3L, TimeUnit.SECONDS);
+        } catch (InterruptedException e) {
+            Log.e("FirebaseCrashlytics", "Crashlytics was interrupted during initialization.", e);
+            Thread.currentThread().interrupt();
+        } catch (ExecutionException e2) {
+            Log.e("FirebaseCrashlytics", "Crashlytics encountered a problem during initialization.", e2);
+        } catch (TimeoutException e3) {
+            Log.e("FirebaseCrashlytics", "Crashlytics timed out during initialization.", e3);
+        }
+    }
+
+    public final String c() {
+        String str = (String) this.a;
+        if (yai.d((String) this.k) && !yai.d(str)) {
+            this.k = yai.c(str, o) ? "American Express" : yai.c(str, p) ? "Discover" : yai.c(str, q) ? "JCB" : yai.c(str, r) ? "Diners Club" : yai.c(str, s) ? "Visa" : yai.c(str, t) ? "MasterCard" : "Unknown";
+        }
+        return (String) this.k;
+    }
+
+    public final String d() {
+        String str = (String) this.a;
+        if (!yai.d((String) this.j)) {
+            return (String) this.j;
+        }
+        if (str == null || str.length() <= 4) {
+            return null;
+        }
+        String substring = str.substring(str.length() - 4, str.length());
+        this.j = substring;
+        return substring;
+    }
+
+    public final void e() {
+        f17.r();
+        try {
+            e17 e17Var = (e17) this.d;
+            xf4 xf4Var = (xf4) e17Var.c;
+            if (new File((File) xf4Var.c, (String) e17Var.b).delete()) {
+                return;
             }
-            qhbVar = (qhb) arrayList.get(i);
-            if (j >= qhbVar.a && j < qhbVar.b) {
-                break;
-            } else {
-                i++;
-            }
+            Log.w("FirebaseCrashlytics", "Initialization marker file was not properly removed.", null);
+        } catch (Exception e) {
+            Log.e("FirebaseCrashlytics", "Problem encountered deleting Crashlytics initialization marker.", e);
         }
-        yd1 yd1Var = this.N0;
-        if (yd1Var != null) {
-            setLoading(qhbVar == null && ((uhb) ((md1) yd1Var).b).o(j));
-        }
-        if (qhbVar == null || (charSequence = qhbVar.c) == null) {
-            charSequence = "";
-        }
-        if (qhbVar != this.H0 || !TextUtils.equals(charSequence, getText())) {
-            this.H0 = qhbVar;
-            this.K0 = true;
-            setText(charSequence);
-            this.K0 = false;
-        }
-        getEditText().setSpokenWords(qhbVar != null ? qhbVar.d : null);
-        getEditText().B(j);
+    }
+
+    public be1(rk4 rk4Var, hp5 hp5Var, hz2 hz2Var, b73 b73Var, al alVar, al alVar2, xf4 xf4Var, bz2 bz2Var, je8 je8Var, f17 f17Var) {
+        this.b = b73Var;
+        rk4Var.a();
+        this.a = rk4Var.a;
+        this.g = hp5Var;
+        this.l = hz2Var;
+        this.i = alVar;
+        this.j = alVar2;
+        this.h = xf4Var;
+        this.k = bz2Var;
+        this.m = je8Var;
+        this.n = f17Var;
+        System.currentTimeMillis();
+        this.c = new oj3((byte) 23);
     }
 }

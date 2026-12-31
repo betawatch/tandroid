@@ -8,7 +8,7 @@ import android.media.projection.MediaProjectionManager;
 import android.os.Build;
 import android.view.Surface;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes3.dex */
 public class ScreenCapturerAndroid implements VideoCapturer, VideoSink {
     private static final int DISPLAY_FLAGS = 3;
@@ -32,7 +32,7 @@ public class ScreenCapturerAndroid implements VideoCapturer, VideoSink {
 
     private void checkNotDisposed() {
         if (this.isDisposed) {
-            gn4.h("capturer is disposed.");
+            tk4.h("capturer is disposed.");
         }
     }
 
@@ -64,7 +64,7 @@ public class ScreenCapturerAndroid implements VideoCapturer, VideoSink {
         if (this.virtualDisplay == null) {
             return;
         }
-        ThreadUtils.invokeAtFrontUninterruptibly(this.surfaceTextureHelper.getHandler(), new um9(this, (byte) 22));
+        ThreadUtils.invokeAtFrontUninterruptibly(this.surfaceTextureHelper.getHandler(), new jj9(this, (byte) 19));
     }
 
     @Override // org.webrtc.VideoCapturer

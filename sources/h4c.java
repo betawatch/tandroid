@@ -1,58 +1,61 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class h4c extends TLObject {
-    public boolean emojify;
-    private int flags;
-    public boolean proofread;
-    public String to_lang;
-    public i4c tone;
+public abstract class h4c extends TLObject {
+    public long access_hash;
+    public long channel_id;
+    public long chat_id;
+    public int msg_id;
+    public h4c peer;
+    public long user_id;
 
     public static h4c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (h4c) TLObject.TLdeserialize("inputAiComposeStyle", -1474231824 != i ? null : new h4c(), inputSerializedData, i, z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "inputAiComposeStyle";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.emojify = TLObject.hasFlag(readInt32, 4);
-        this.proofread = TLObject.hasFlag(this.flags, 8);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.tone = i4c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        TLObject l4cVar;
+        switch (i) {
+            case -1667893317:
+                l4cVar = new l4c();
+                break;
+            case -1468331492:
+                l4cVar = new s4c();
+                break;
+            case -1121318848:
+                l4cVar = new k4c();
+                break;
+            case -571955892:
+                l4cVar = new r4c();
+                break;
+            case 396093539:
+                l4cVar = new o4c();
+                break;
+            case 398123750:
+                l4cVar = new t4c();
+                break;
+            case 548253432:
+                l4cVar = new m4c();
+                break;
+            case 666680316:
+                l4cVar = new j4c();
+                break;
+            case 900291769:
+                l4cVar = new n4c();
+                break;
+            case 2072935910:
+                l4cVar = new u4c();
+                break;
+            case 2107670217:
+                l4cVar = new q4c();
+                break;
+            case 2134579434:
+                l4cVar = new p4c();
+                break;
+            default:
+                l4cVar = null;
+                break;
         }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.to_lang = inputSerializedData.readString(z);
-        }
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1474231824);
-        int flag = TLObject.setFlag(this.flags, 4, this.emojify);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 8, this.proofread);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 1, this.tone != null);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 2, this.to_lang != null);
-        this.flags = flag4;
-        outputSerializedData.writeInt32(flag4);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.tone.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeString(this.to_lang);
-        }
+        return (h4c) TLObject.TLdeserialize("InputPeer", l4cVar, inputSerializedData, i, z);
     }
 }

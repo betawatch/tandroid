@@ -1,218 +1,65 @@
 // default package
 
-import android.app.Notification;
-import android.app.NotificationManager;
-import android.content.Context;
-import android.content.res.Configuration;
-import android.icu.text.DecimalFormatSymbols;
-import android.icu.text.RelativeDateTimeFormatter;
-import android.os.Handler;
-import android.os.LocaleList;
-import android.os.Looper;
-import android.os.UserManager;
-import android.os.storage.StorageManager;
-import android.os.storage.StorageVolume;
-import android.view.FrameMetrics;
-import android.view.PointerIcon;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.Window;
-import j$.util.stream.IntStream;
-import java.io.File;
-import java.util.Locale;
-import org.telegram.messenger.a;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class kj0 {
-    public static boolean a(NotificationManager notificationManager) {
-        return notificationManager.areNotificationsEnabled();
+public final class kj0 extends View {
+    public Bitmap a;
+    public Bitmap b;
+    public Paint c;
+    public byte d;
+    public int e;
+    public jj0 f;
+
+    public int getRating() {
+        return this.e;
     }
 
-    public static IntStream b(CharSequence charSequence) {
-        IntStream convert;
-        convert = IntStream.VivifiedWrapper.convert(charSequence.chars());
-        return convert;
-    }
-
-    public static IntStream c(CharSequence charSequence) {
-        IntStream convert;
-        convert = IntStream.VivifiedWrapper.convert(charSequence.codePoints());
-        return convert;
-    }
-
-    public static Context d(Context context) {
-        return context.createDeviceProtectedStorageContext();
-    }
-
-    public static LocaleList e(Locale... localeArr) {
-        return new LocaleList(localeArr);
-    }
-
-    public static String f(File file) {
-        try {
-            StorageManager storageManager = (StorageManager) a.b.getSystemService("storage");
-            StorageVolume storageVolume = storageManager != null ? storageManager.getStorageVolume(file) : null;
-            if (storageVolume != null) {
-                return storageVolume.getDescription(a.b);
-            }
-            return null;
-        } catch (Exception e) {
-            ug4.g(e, true);
-            return null;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Paint paint = this.c;
+        int i = 0;
+        while (i < this.d) {
+            paint.setColor(ave.v0(null, i < this.e ? ave.g5 : ave.n5, false));
+            canvas.drawBitmap(i < this.e ? this.a : this.b, pm.M(48.0f) * i, 0.0f, paint);
+            i++;
         }
     }
 
-    public static String g(long j, Locale locale) {
-        RelativeDateTimeFormatter.RelativeUnit relativeUnit;
-        RelativeDateTimeFormatter relativeDateTimeFormatter = RelativeDateTimeFormatter.getInstance(locale);
-        boolean z = j > 0;
-        long max = Math.max(1L, Math.round(Math.abs(j) / 1000.0d));
-        if (max < 60) {
-            relativeUnit = RelativeDateTimeFormatter.RelativeUnit.SECONDS;
-        } else if (max < 3600) {
-            relativeUnit = RelativeDateTimeFormatter.RelativeUnit.MINUTES;
-            max = Math.round(max / 60.0d);
-        } else if (max < 86400) {
-            relativeUnit = RelativeDateTimeFormatter.RelativeUnit.HOURS;
-            max = Math.round(max / 3600.0d);
-        } else if (max < 2592000) {
-            relativeUnit = RelativeDateTimeFormatter.RelativeUnit.DAYS;
-            max = Math.round(max / 86400.0d);
-        } else if (max < 31536000) {
-            relativeUnit = RelativeDateTimeFormatter.RelativeUnit.MONTHS;
-            max = Math.round(max / 2592000.0d);
-        } else {
-            relativeUnit = RelativeDateTimeFormatter.RelativeUnit.YEARS;
-            max = Math.round(max / 3.1536E7d);
-        }
-        return relativeDateTimeFormatter.format(max, z ? RelativeDateTimeFormatter.Direction.NEXT : RelativeDateTimeFormatter.Direction.LAST, relativeUnit);
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        byte b = this.d;
+        setMeasuredDimension(dd8.x(16.0f, b - 1, pm.M(32.0f) * b), pm.M(32.0f));
     }
 
-    public static File h(Context context) {
-        return context.createDeviceProtectedStorageContext().getCodeCacheDir();
-    }
-
-    public static DecimalFormatSymbols i(Locale locale) {
-        return DecimalFormatSymbols.getInstance(locale);
-    }
-
-    public static LocaleList j(Configuration configuration) {
-        return configuration.getLocales();
-    }
-
-    public static boolean k(Context context) {
-        return ((UserManager) context.getSystemService(UserManager.class)).isUserUnlocked();
-    }
-
-    public static void m(View view, String str) {
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
         int i;
-        str.getClass();
-        i = 0;
-        switch (str) {
-            case "col-resize":
-            case "ew-resize":
-            case "e-resize":
-            case "w-resize":
-                i = 1014;
-                break;
-            case "se-resize":
-            case "nw-resize":
-            case "nwse-resize":
-                i = 1017;
-                break;
-            case "n-resize":
-            case "s-resize":
-            case "row-resize":
-            case "ns-resize":
-                i = 1015;
-                break;
-            case "vertical-text":
-                i = 1009;
-                break;
-            case "progress":
-            case "wait":
-                i = 1004;
-                break;
-            case "ne-resize":
-            case "sw-resize":
-            case "nesw-resize":
-                i = 1016;
-                break;
-            case "pointer":
-                i = 1002;
-                break;
-            case "zoom-in":
-                i = 1018;
-                break;
-            case "cell":
-                i = 1006;
-                break;
-            case "copy":
-                i = 1011;
-                break;
-            case "grab":
-                i = 1020;
-                break;
-            case "help":
-                i = 1003;
-                break;
-            case "move":
-            case "all-scroll":
-                i = 1013;
-                break;
-            case "none":
-                break;
-            case "text":
-                i = 1008;
-                break;
-            case "grabbing":
-                i = 1021;
-                break;
-            case "alias":
-                i = 1010;
-                break;
-            case "not-allowed":
-            case "no-drop":
-                i = 1012;
-                break;
-            case "zoom-out":
-                i = 1019;
-                break;
-            case "context-menu":
-                i = 1001;
-                break;
-            case "crosshair":
-                i = 1007;
-                break;
-            default:
-                view.setPointerIcon(null);
-                return;
-        }
-        view.setPointerIcon(PointerIcon.getSystemIcon(view.getContext(), i));
-    }
-
-    public static void n(Notification.Action.Builder builder, boolean z) {
-        builder.setAllowGeneratedReplies(z);
-    }
-
-    public static void o(Notification.Builder builder) {
-        builder.setRemoteInputHistory(null);
-    }
-
-    public static void p(Window window, xx5 xx5Var) {
-        window.removeOnFrameMetricsAvailableListener(xx5Var);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r0v0, types: [android.view.Window$OnFrameMetricsAvailableListener, xx5] */
-    public static xx5 q(Window window, final fn3 fn3Var) {
-        ?? r0 = new Window.OnFrameMetricsAvailableListener() { // from class: xx5
-            @Override // android.view.Window.OnFrameMetricsAvailableListener
-            public final void onFrameMetricsAvailable(Window window2, FrameMetrics frameMetrics, int i) {
-                fn3.this.a(Long.valueOf(frameMetrics.getMetric(8)));
+        float M = pm.M(-8.0f);
+        for (int i2 = 0; i2 < this.d; i2++) {
+            if (motionEvent.getX() > M && motionEvent.getX() < pm.M(48.0f) + M && this.e != (i = i2 + 1)) {
+                this.e = i;
+                jj0 jj0Var = this.f;
+                if (jj0Var != null) {
+                    View view = ((yn0) jj0Var).a;
+                    view.setEnabled(i > 0);
+                    ((TextView) view).setText(rf6.M0(i < 4 ? 2131747786 : 2131745163, null).toUpperCase());
+                }
+                invalidate();
+                return true;
             }
-        };
-        window.addOnFrameMetricsAvailableListener(r0, new Handler(Looper.getMainLooper()));
-        return r0;
+            M += pm.M(48.0f);
+        }
+        return true;
+    }
+
+    public void setOnRatingChangeListener(jj0 jj0Var) {
+        this.f = jj0Var;
     }
 }

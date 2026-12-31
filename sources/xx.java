@@ -1,43 +1,8 @@
 // default package
 
-import android.animation.ValueAnimator;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xx implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ay b;
-
-    public /* synthetic */ xx(ay ayVar, byte b) {
-        this.a = b;
-        this.b = ayVar;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        ay ayVar = this.b;
-        switch (b) {
-            case 0:
-                ayVar.M = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ayVar.c.invalidate();
-                ayVar.u();
-                ayVar.r();
-                break;
-            case 1:
-                ayVar.x = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ayVar.A();
-                ayVar.u();
-                ayVar.r();
-                break;
-            default:
-                ayVar.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (!ayVar.n) {
-                    ayVar.A();
-                }
-                ayVar.u();
-                ayVar.r();
-                break;
-        }
-    }
+public final class xx extends wjc {
+    public wjc a;
+    public wjc b;
 }

@@ -2,17 +2,17 @@ package com.google.android.recaptcha.internal;
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-final class zzhi extends xy2 {
+final class zzhi extends ix2 {
     /* synthetic */ Object zza;
     int zzb;
 
-    public zzhi(wy2 wy2Var) {
-        super(wy2Var);
+    public zzhi(hx2 hx2Var) {
+        super(hx2Var);
     }
 
-    @Override // oh0
+    @Override // ih0
     public final Object invokeSuspend(Object obj) {
         this.zza = obj;
         this.zzb |= TLObject.FLAG_31;

@@ -1,49 +1,47 @@
 // default package
 
-import j$.util.function.Predicate$-CC;
-import java.util.HashSet;
-import java.util.function.Predicate;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class cv0 implements Predicate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ HashSet b;
-
-    public /* synthetic */ cv0(HashSet hashSet, byte b) {
-        this.a = b;
-        this.b = hashSet;
-    }
-
-    public final /* synthetic */ Predicate and(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$-CC.$default$and(this, predicate);
-    }
-
-    public final /* synthetic */ Predicate negate() {
-        byte b = this.a;
-        return Predicate$-CC.$default$negate(this);
-    }
-
-    public final /* synthetic */ Predicate or(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$-CC.$default$or(this, predicate);
-    }
-
-    @Override // java.util.function.Predicate
-    public final boolean test(Object obj) {
-        boolean contains;
-        byte b = this.a;
-        HashSet hashSet = this.b;
-        ev0 ev0Var = (ev0) obj;
-        switch (b) {
-            case 0:
-                contains = hashSet.contains(Long.valueOf(ev0Var.b));
-                break;
-            default:
-                contains = hashSet.contains(Long.valueOf(ev0Var.b));
-                break;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public abstract class cv0 implements ss7, th0, jz0 {
+    public static void l(int i, long j) {
+        qlb qlbVar;
+        t8d c2 = gg7.w1(i).c2(j);
+        if (c2 == null || (qlbVar = c2.bot_info) == null) {
+            return;
         }
-        return !contains;
+        String str = qlbVar.privacy_policy_url;
+        if (str == null && str == null) {
+            ArrayList<nlb> arrayList = qlbVar.commands;
+            int size = arrayList.size();
+            int i2 = 0;
+            while (true) {
+                if (i2 >= size) {
+                    str = rf6.M0(2131753053, null);
+                    break;
+                }
+                nlb nlbVar = arrayList.get(i2);
+                i2++;
+                if ("privacy".equals(nlbVar.command)) {
+                    break;
+                }
+            }
+        }
+        if (str != null) {
+            j4h.u(a.b, str);
+            return;
+        }
+        e T = LaunchActivity.T();
+        if (T == null) {
+            return;
+        }
+        if (!(T instanceof wu1) || ((wu1) T).a() != j) {
+            T.presentFragment(wu1.ra(j));
+        }
+        pm.i3(new vn0(i, j, (byte) 1), 150L);
     }
 }

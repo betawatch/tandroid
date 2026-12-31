@@ -1,35 +1,38 @@
 // default package
 
-import java.io.File;
-import java.util.List;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
+import android.R;
+import android.content.Context;
+import android.view.ActionMode;
+import android.view.Menu;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public interface cn8 {
-    boolean a(int i);
+public final class cn8 extends in8 {
+    public final /* synthetic */ st J;
 
-    File b(int i);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cn8(st stVar, Context context, int i) {
+        super(context, i, null, null);
+        this.J = stVar;
+    }
 
-    String c(int i);
+    @Override // in8
+    public final void h(l00 l00Var, ActionMode actionMode) {
+        if (l00Var.isFocused() && l00Var.hasSelection()) {
+            Menu menu = actionMode.getMenu();
+            if (menu.findItem(R.id.copy) != null) {
+                wu1.M6(menu, ((fn8) this.J.e).f.h, false, true, true, true);
+            }
+        }
+    }
 
-    TLObject d(int i);
+    @Override // in8
+    public final void j(boolean z) {
+        ((fn8) this.J.e).v0(this, z);
+    }
 
-    boolean e(int i);
-
-    TLRPC.PhotoSize f(TLObject tLObject, int[] iArr);
-
-    Object g();
-
-    TL_iv.PageBlock get(int i);
-
-    List getAll();
-
-    void h(TL_iv.PageBlock pageBlock);
-
-    CharSequence i(int i);
-
-    int j();
+    @Override // in8
+    public final void k(in8 in8Var) {
+        ((fn8) this.J.e).w0(in8Var);
+    }
 }

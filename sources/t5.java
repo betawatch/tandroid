@@ -1,53 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
+import android.view.View;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class t5 extends r6 {
-    public final /* synthetic */ a h;
+public final /* synthetic */ class t5 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ a b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t5(a aVar, Context context, a aVar2) {
-        super(context, aVar2);
-        this.h = aVar;
+    public /* synthetic */ t5(a aVar, byte b) {
+        this.a = b;
+        this.b = aVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        a aVar = this.h;
-        Paint paint = aVar.Q0;
-        Rect rect = aVar.R0;
-        if (aVar.P0 && this.a && aVar.x != 0) {
-            rect.set(0, 0, getMeasuredWidth(), getMeasuredHeight());
-            paint.setColor(aVar.x);
-            aVar.O0.l(canvas, 0.0f, rect, paint);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        Runnable runnable;
+        byte b = this.a;
+        a aVar = this.b;
+        switch (b) {
+            case 0:
+                if (!aVar.r0 && (runnable = aVar.n0) != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
+            default:
+                if (!aVar.N && aVar.r0) {
+                    aVar.t(true);
+                    break;
+                } else {
+                    e6 e6Var = aVar.y0;
+                    if (e6Var != null) {
+                        e6Var.b(-1);
+                        break;
+                    }
+                }
+                break;
         }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        super.setAlpha(f);
-        a aVar = this.h;
-        aVar.invalidate();
-        Runnable runnable = aVar.h1;
-        if (runnable != null) {
-            runnable.run();
-        }
-    }
-
-    @Override // android.view.View
-    public final void setBackgroundColor(int i) {
-        a aVar = this.h;
-        aVar.x = i;
-        if (aVar.P0) {
-            return;
-        }
-        super.setBackgroundColor(i);
     }
 }

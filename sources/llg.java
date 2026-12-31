@@ -1,19 +1,101 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class llg implements s08 {
-    public static final llg a = new llg();
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)), 4)));
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class llg extends ycg implements wlg {
+    public final Bundle Z(String str, String str2, Bundle bundle) {
+        Parcel X = X();
+        X.writeInt(9);
+        X.writeString(str);
+        X.writeString(str2);
+        int i = tmg.a;
+        X.writeInt(1);
+        bundle.writeToParcel(X, 0);
+        Parcel Y = Y(X, 12);
+        Parcelable.Creator creator = Bundle.CREATOR;
+        Bundle bundle2 = (Bundle) tmg.a(Y);
+        Y.recycle();
+        return bundle2;
     }
 
-    @Override // s64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public final Bundle a0(String str, String str2, String str3) {
+        Parcel X = X();
+        X.writeInt(3);
+        X.writeString(str);
+        X.writeString(str2);
+        X.writeString(str3);
+        X.writeString(null);
+        Parcel Y = Y(X, 3);
+        Parcelable.Creator creator = Bundle.CREATOR;
+        Bundle bundle = (Bundle) tmg.a(Y);
+        Y.recycle();
+        return bundle;
+    }
+
+    public final Bundle b0(int i, String str, String str2, String str3, Bundle bundle) {
+        Parcel X = X();
+        X.writeInt(i);
+        X.writeString(str);
+        X.writeString(str2);
+        X.writeString(str3);
+        X.writeString(null);
+        int i2 = tmg.a;
+        X.writeInt(1);
+        bundle.writeToParcel(X, 0);
+        Parcel Y = Y(X, 8);
+        Parcelable.Creator creator = Bundle.CREATOR;
+        Bundle bundle2 = (Bundle) tmg.a(Y);
+        Y.recycle();
+        return bundle2;
+    }
+
+    public final Bundle c0(String str, String str2, String str3) {
+        Parcel X = X();
+        X.writeInt(3);
+        X.writeString(str);
+        X.writeString(str2);
+        X.writeString(str3);
+        Parcel Y = Y(X, 4);
+        Parcelable.Creator creator = Bundle.CREATOR;
+        Bundle bundle = (Bundle) tmg.a(Y);
+        Y.recycle();
+        return bundle;
+    }
+
+    public final Bundle d0(int i, String str, String str2, String str3, Bundle bundle) {
+        Parcel X = X();
+        X.writeInt(i);
+        X.writeString(str);
+        X.writeString(str2);
+        X.writeString(str3);
+        int i2 = tmg.a;
+        X.writeInt(1);
+        bundle.writeToParcel(X, 0);
+        Parcel Y = Y(X, 11);
+        Parcelable.Creator creator = Bundle.CREATOR;
+        Bundle bundle2 = (Bundle) tmg.a(Y);
+        Y.recycle();
+        return bundle2;
+    }
+
+    public final Bundle e0(int i, String str, String str2, Bundle bundle, Bundle bundle2) {
+        Parcel X = X();
+        X.writeInt(i);
+        X.writeString(str);
+        X.writeString(str2);
+        int i2 = tmg.a;
+        X.writeInt(1);
+        bundle.writeToParcel(X, 0);
+        X.writeInt(1);
+        bundle2.writeToParcel(X, 0);
+        Parcel Y = Y(X, 901);
+        Parcelable.Creator creator = Bundle.CREATOR;
+        Bundle bundle3 = (Bundle) tmg.a(Y);
+        Y.recycle();
+        return bundle3;
     }
 }

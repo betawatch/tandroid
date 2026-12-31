@@ -1,36 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class t0f implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dc7 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ String d;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class t0f extends zx5 {
+    public final StringBuilder e;
+    public final StringBuilder f;
+    public final StringBuilder g;
 
-    public /* synthetic */ t0f(dc7 dc7Var, long j, String str, byte b) {
-        this.a = b;
-        this.b = dc7Var;
-        this.c = j;
-        this.d = str;
+    public t0f() {
+        super(1, (byte) 2);
+        this.e = new StringBuilder();
+        this.f = new StringBuilder();
+        this.g = new StringBuilder();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        long j = this.c;
-        dc7 dc7Var = this.b;
-        switch (b) {
-            case 0:
-                ex7 f = ex7.f(dc7Var.K1);
-                Long valueOf = Long.valueOf(j);
-                Boolean bool = Boolean.TRUE;
-                f.k(ex7.C1, dc7Var, valueOf, str, bool, bool);
-                break;
-            default:
-                a1f.h(dc7Var, j, str);
-                break;
-        }
+    @Override // zx5
+    public final zx5 s() {
+        zx5.t(this.e);
+        zx5.t(this.f);
+        zx5.t(this.g);
+        return this;
     }
 }

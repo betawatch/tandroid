@@ -1,73 +1,52 @@
 // default package
 
-import android.os.Handler;
-import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class krb {
-    public static final ArrayList b = new ArrayList(50);
-    public final Handler a;
-
-    public krb(Handler handler) {
-        this.a = handler;
-    }
-
-    public static jrb e() {
-        jrb jrbVar;
-        ArrayList arrayList = b;
-        synchronized (arrayList) {
-            jrbVar = arrayList.isEmpty() ? new jrb() : (jrb) arrayList.remove(arrayList.size() - 1);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class krb extends mqb {
+    @Override // mqb, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = (inputSerializedData.readInt32(z) & (-2139092993)) | TLObject.FLAG_23;
+        this.flags = readInt32;
+        this.can_view_participants = TLObject.hasFlag(readInt32, 8);
+        this.can_set_username = TLObject.hasFlag(this.flags, 64);
+        this.can_set_stickers = TLObject.hasFlag(this.flags, 128);
+        this.hidden_prehistory = TLObject.hasFlag(this.flags, 1024);
+        this.id = inputSerializedData.readInt32(z);
+        this.about = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.participants_count = inputSerializedData.readInt32(z);
         }
-        return jrbVar;
-    }
-
-    public final jrb a(int i) {
-        jrb e = e();
-        e.a = this.a.obtainMessage(i);
-        return e;
-    }
-
-    public final jrb b(int i, int i2, int i3) {
-        jrb e = e();
-        e.a = this.a.obtainMessage(i, i2, i3);
-        return e;
-    }
-
-    public final jrb c(int i, Object obj) {
-        jrb e = e();
-        e.a = this.a.obtainMessage(i, obj);
-        return e;
-    }
-
-    public final jrb d(Object obj, int i, int i2, int i3) {
-        jrb e = e();
-        e.a = this.a.obtainMessage(i, i2, i3, obj);
-        return e;
-    }
-
-    public final void f(Runnable runnable) {
-        this.a.post(runnable);
-    }
-
-    public final void g(Runnable runnable, long j) {
-        this.a.postDelayed(runnable, j);
-    }
-
-    public final void h() {
-        this.a.removeCallbacksAndMessages(null);
-    }
-
-    public final void i(int i) {
-        wyh.f(i != 0);
-        this.a.removeMessages(i);
-    }
-
-    public final void j(int i) {
-        this.a.sendEmptyMessage(i);
-    }
-
-    public final void k(int i, int i2) {
-        this.a.sendEmptyMessageDelayed(i, i2);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.admins_count = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.kicked_count = inputSerializedData.readInt32(z);
+            this.banned_count = inputSerializedData.readInt32(z);
+        }
+        this.read_inbox_max_id = inputSerializedData.readInt32(z);
+        this.read_outbox_max_id = inputSerializedData.readInt32(z);
+        this.unread_count = inputSerializedData.readInt32(z);
+        this.chat_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.notify_settings = knc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.exported_invite = kxb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.bot_info = Vector.deserialize(inputSerializedData, new une((byte) 3), z);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.migrated_from_chat_id = inputSerializedData.readInt32(z);
+            this.migrated_from_max_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.pinned_msg_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 256)) {
+            this.stickerset = rzc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 512)) {
+            this.available_min_id = inputSerializedData.readInt32(z);
+        }
     }
 }

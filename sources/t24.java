@@ -1,37 +1,34 @@
 // default package
 
-import android.text.InputFilter;
-import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class t24 extends rmh {
-    public final s24 a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class t24 {
+    public final szc a;
+    public final dpd b;
+    public final rzc c;
+    public final ArrayList d;
+    public final TLRPC.Document e;
 
-    public t24(TextView textView) {
-        this.a = new s24(textView);
-    }
-
-    @Override // rmh
-    public final InputFilter[] a(InputFilter[] inputFilterArr) {
-        return !(d14.j != null) ? inputFilterArr : this.a.a(inputFilterArr);
-    }
-
-    @Override // rmh
-    public final void b(boolean z) {
-        if (d14.j != null) {
-            this.a.b(z);
+    public t24(dpd dpdVar, ArrayList arrayList) {
+        TLRPC.Document document = null;
+        this.a = null;
+        this.b = dpdVar;
+        this.c = dpdVar.set;
+        this.d = arrayList;
+        if (arrayList != null && !arrayList.isEmpty()) {
+            document = (TLRPC.Document) arrayList.get(0);
         }
+        this.e = document;
     }
 
-    @Override // rmh
-    public final void c(boolean z) {
-        boolean z2 = d14.j != null;
-        s24 s24Var = this.a;
-        if (z2) {
-            s24Var.c(z);
-        } else {
-            s24Var.c = z;
-        }
+    public t24(szc szcVar, ArrayList arrayList) {
+        this.a = szcVar;
+        this.b = null;
+        this.c = szcVar.set;
+        this.d = arrayList;
+        this.e = arrayList.isEmpty() ? null : (TLRPC.Document) arrayList.get(0);
     }
 }

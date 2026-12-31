@@ -1,119 +1,136 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Point;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public abstract class b72 extends zm8 {
-    public final /* synthetic */ ChatAttachAlertPhotoLayout a;
+public final class b72 extends View {
+    public final /* synthetic */ byte a;
 
-    public b72(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout) {
-        this.a = chatAttachAlertPhotoLayout;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ b72(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 
-    @Override // zm8, fn8
-    public final int D(int i, ydf ydfVar) {
-        boolean z;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.a;
-        r62 r62Var = chatAttachAlertPhotoLayout.N;
-        r62 r62Var2 = chatAttachAlertPhotoLayout.T;
-        w22 w22Var = chatAttachAlertPhotoLayout.d;
-        if (w22Var.Z2 < 0 || ChatAttachAlertPhotoLayout.V1.size() < w22Var.Z2 || w(i)) {
-            boolean z2 = ChatAttachAlertPhotoLayout.T1;
-            bw6 x0 = chatAttachAlertPhotoLayout.x0(i);
-            if (x0 != null && !chatAttachAlertPhotoLayout.o0(x0)) {
-                if (ChatAttachAlertPhotoLayout.V1.size() + 1 <= chatAttachAlertPhotoLayout.E0()) {
-                    int f0 = chatAttachAlertPhotoLayout.f0(x0, -1);
-                    if (f0 == -1) {
-                        f0 = ChatAttachAlertPhotoLayout.W1.indexOf(Integer.valueOf(x0.C));
-                        z = true;
-                    } else {
-                        x0.s = null;
-                        z = false;
-                    }
-                    x0.s = ydfVar;
-                    int childCount = r62Var2.getChildCount();
-                    int i2 = 0;
-                    while (true) {
-                        if (i2 >= childCount) {
-                            break;
-                        }
-                        View childAt = r62Var2.getChildAt(i2);
-                        if (!(childAt instanceof ei8) || ((Integer) childAt.getTag()).intValue() != i) {
-                            i2++;
-                        } else if ((w22Var.n1 instanceof yv1) && w22Var.a3) {
-                            ((ei8) childAt).e(f0, z, false);
-                        } else {
-                            ((ei8) childAt).e(-1, z, false);
-                        }
-                    }
-                    int childCount2 = r62Var.getChildCount();
-                    int i3 = 0;
-                    while (true) {
-                        if (i3 >= childCount2) {
-                            break;
-                        }
-                        View childAt2 = r62Var.getChildAt(i3);
-                        if (!(childAt2 instanceof ei8) || ((Integer) childAt2.getTag()).intValue() != i) {
-                            i3++;
-                        } else if ((w22Var.n1 instanceof yv1) && w22Var.a3) {
-                            ((ei8) childAt2).e(f0, z, false);
-                        } else {
-                            ((ei8) childAt2).e(-1, z, false);
-                        }
-                    }
-                    w22Var.m1(z ? 1 : 2);
-                    return f0;
-                }
-            }
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 15:
+                canvas.drawLine(rf6.a0 ? 0.0f : pm.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (rf6.a0 ? pm.M(20.0f) : 0), getMeasuredHeight() - 1, ave.h0);
+                break;
+            case 16:
+                canvas.drawLine(rf6.a0 ? 0.0f : pm.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (rf6.a0 ? pm.M(20.0f) : 0), getMeasuredHeight() - 1, ave.h0);
+                break;
+            case 17:
+                canvas.drawLine(rf6.a0 ? 0.0f : pm.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (rf6.a0 ? pm.M(20.0f) : 0), getMeasuredHeight() - 1, ave.h0);
+                break;
+            case 18:
+                canvas.drawLine(rf6.a0 ? 0.0f : pm.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (rf6.a0 ? pm.M(20.0f) : 0), getMeasuredHeight() - 1, ave.h0);
+                break;
+            case 28:
+                super.onDraw(canvas);
+                canvas.drawLine(0.0f, pm.M(14.0f), 2.0f, getMeasuredHeight() - pm.M(14.0f), ave.h0);
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
         }
-        return -1;
     }
 
-    @Override // zm8, fn8
-    public final int G() {
-        return ChatAttachAlertPhotoLayout.V1.size();
-    }
-
-    @Override // zm8, fn8
-    public final boolean O() {
-        w22 w22Var = this.a.d;
-        return w22Var != null && w22Var.r1;
-    }
-
-    @Override // zm8, fn8
-    public final int S(int i) {
-        boolean z = ChatAttachAlertPhotoLayout.T1;
-        bw6 x0 = this.a.x0(i);
-        if (x0 == null) {
-            return -1;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 1:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(6.0f), TLObject.FLAG_30));
+                break;
+            case 2:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) (pm.q.y * 0.4f), TLObject.FLAG_30));
+                break;
+            case 3:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(300.0f), TLObject.FLAG_30));
+                break;
+            case 4:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(60.0f), TLObject.FLAG_30));
+                break;
+            case 5:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(52.0f), TLObject.FLAG_30));
+                break;
+            case 6:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(4.0f), TLObject.FLAG_30));
+                break;
+            case 7:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(81.0f), TLObject.FLAG_30));
+                break;
+            case 8:
+                Point point = pm.q;
+                int i3 = point.x;
+                int i4 = point.y;
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) (i4 * (i3 < i4 ? 0.56f : 0.3f)), TLObject.FLAG_30));
+                break;
+            case 9:
+                setMeasuredDimension(View.MeasureSpec.getSize(i), a.getCurrentActionBarHeight());
+                break;
+            case 10:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(rd5.t5 ? 0.0f : 8.0f), TLObject.FLAG_30));
+                break;
+            case 11:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(5.0f), TLObject.FLAG_30));
+                break;
+            case 12:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(16.0f), TLObject.FLAG_30));
+                break;
+            case 13:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(52.0f), TLObject.FLAG_30));
+                break;
+            case 14:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(8.0f), TLObject.FLAG_30));
+                break;
+            case 15:
+            case 16:
+            case 17:
+            case 18:
+            case 28:
+            default:
+                super.onMeasure(i, i2);
+                break;
+            case 19:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(12.0f), TLObject.FLAG_30));
+                break;
+            case 20:
+                setMeasuredDimension(View.MeasureSpec.getSize(i), pm.M(36.0f));
+                break;
+            case 21:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(68.0f), TLObject.FLAG_30));
+                break;
+            case 22:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(7.33f), TLObject.FLAG_30));
+                break;
+            case 23:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(16.0f), TLObject.FLAG_30));
+                break;
+            case 24:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(52.0f), TLObject.FLAG_30));
+                break;
+            case 25:
+                super.onMeasure(i, i2);
+                setPivotX(getMeasuredWidth() / 2);
+                setPivotY(getMeasuredHeight());
+                break;
+            case 26:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(52.0f), TLObject.FLAG_30));
+                break;
+            case 27:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(32.0f), TLObject.FLAG_30));
+                break;
+            case 29:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(4.0f), TLObject.FLAG_30));
+                break;
         }
-        return ChatAttachAlertPhotoLayout.W1.indexOf(Integer.valueOf(x0.C));
-    }
-
-    @Override // zm8, fn8
-    public final ArrayList d() {
-        return ChatAttachAlertPhotoLayout.W1;
-    }
-
-    @Override // zm8, fn8
-    public final void m() {
-        boolean z = ChatAttachAlertPhotoLayout.T1;
-        this.a.X0();
-    }
-
-    @Override // zm8, fn8
-    public final HashMap u() {
-        return ChatAttachAlertPhotoLayout.V1;
-    }
-
-    @Override // zm8, fn8
-    public final boolean w(int i) {
-        boolean z = ChatAttachAlertPhotoLayout.T1;
-        bw6 x0 = this.a.x0(i);
-        return x0 != null && ChatAttachAlertPhotoLayout.V1.containsKey(Integer.valueOf(x0.C));
     }
 }

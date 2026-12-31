@@ -1,17 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class u26 extends xx4 implements nx4 {
-    public static final u26 a = new u26(3, w26.class, "onAwaitInternalProcessResFunc", "onAwaitInternalProcessResFunc(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", 0);
+import java.util.Arrays;
 
-    @Override // nx4
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        int i = w26.c;
-        ((w26) obj).getClass();
-        if (obj3 instanceof vr2) {
-            throw ((vr2) obj3).a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class u26 {
+    public static final u26 a = new u26();
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            return (obj instanceof u26) && t5i.a(null, null) && t5i.a(null, null);
         }
-        return obj3;
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{null, null});
     }
 }

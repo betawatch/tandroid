@@ -1,156 +1,64 @@
 // default package
 
-import android.content.res.Resources;
-import android.graphics.Bitmap;
-import android.os.Bundle;
-import android.support.v4.media.MediaMetadataCompat;
-import android.text.TextUtils;
-import android.util.Log;
-import java.util.Arrays;
-import java.util.MissingFormatArgumentException;
-import org.json.JSONArray;
-import org.json.JSONException;
+import android.media.session.MediaSession;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class d17 {
-    public final Bundle a;
+public final class d17 implements Parcelable {
+    public static final Parcelable.Creator<d17> CREATOR = new a17(2);
+    public final MediaSession.Token b;
+    public wn5 c;
+    public final Object a = new Object();
+    public llf d = null;
 
-    public d17(MediaMetadataCompat mediaMetadataCompat) {
-        Bundle bundle = new Bundle(mediaMetadataCompat.a);
-        this.a = bundle;
-        d57.D(bundle);
+    public d17(MediaSession.Token token, t07 t07Var) {
+        this.b = token;
+        this.c = t07Var;
     }
 
-    public static boolean f(Bundle bundle) {
-        return "1".equals(bundle.getString("gcm.n.e")) || "1".equals(bundle.getString("gcm.n.e".replace("gcm.n.", "gcm.notification.")));
-    }
-
-    public static String k(String str) {
-        return str.startsWith("gcm.n.") ? str.substring(6) : str;
-    }
-
-    public final boolean a(String str) {
-        String e = e(str);
-        return "1".equals(e) || Boolean.parseBoolean(e);
-    }
-
-    public final Integer b(String str) {
-        String e = e(str);
-        if (TextUtils.isEmpty(e)) {
-            return null;
+    public final wn5 a() {
+        wn5 wn5Var;
+        synchronized (this.a) {
+            wn5Var = this.c;
         }
-        try {
-            return Integer.valueOf(Integer.parseInt(e));
-        } catch (NumberFormatException unused) {
-            Log.w("NotificationParams", "Couldn't parse value of " + k(str) + "(" + e + ") into an int");
-            return null;
+        return wn5Var;
+    }
+
+    public final void b(wn5 wn5Var) {
+        synchronized (this.a) {
+            this.c = wn5Var;
         }
     }
 
-    public final JSONArray c(String str) {
-        String e = e(str);
-        if (TextUtils.isEmpty(e)) {
-            return null;
-        }
-        try {
-            return new JSONArray(e);
-        } catch (JSONException unused) {
-            Log.w("NotificationParams", "Malformed JSON for key " + k(str) + ": " + e + ", falling back to default");
-            return null;
+    public final void c(llf llfVar) {
+        synchronized (this.a) {
+            this.d = llfVar;
         }
     }
 
-    public final String d(Resources resources, String str, String str2) {
-        String[] strArr;
-        String e = e(str2);
-        if (!TextUtils.isEmpty(e)) {
-            return e;
-        }
-        String e2 = e(str2.concat("_loc_key"));
-        if (TextUtils.isEmpty(e2)) {
-            return null;
-        }
-        int identifier = resources.getIdentifier(e2, "string", str);
-        if (identifier == 0) {
-            Log.w("NotificationParams", k(str2.concat("_loc_key")) + " resource not found: " + str2 + " Default value will be used.");
-            return null;
-        }
-        JSONArray c = c(str2.concat("_loc_args"));
-        if (c == null) {
-            strArr = null;
-        } else {
-            int length = c.length();
-            strArr = new String[length];
-            for (int i = 0; i < length; i++) {
-                strArr[i] = c.optString(i);
-            }
-        }
-        if (strArr == null) {
-            return resources.getString(identifier);
-        }
-        try {
-            return resources.getString(identifier, strArr);
-        } catch (MissingFormatArgumentException e3) {
-            Log.w("NotificationParams", "Missing format argument for " + k(str2) + ": " + Arrays.toString(strArr) + " Default value will be used.", e3);
-            return null;
-        }
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    public final String e(String str) {
-        Bundle bundle = this.a;
-        if (!bundle.containsKey(str) && str.startsWith("gcm.n.")) {
-            String replace = !str.startsWith("gcm.n.") ? str : str.replace("gcm.n.", "gcm.notification.");
-            if (bundle.containsKey(replace)) {
-                str = replace;
-            }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return bundle.getString(str);
-    }
-
-    public final Bundle g() {
-        Bundle bundle = this.a;
-        Bundle bundle2 = new Bundle(bundle);
-        for (String str : bundle.keySet()) {
-            if (!str.startsWith("google.c.a.") && !str.equals("from")) {
-                bundle2.remove(str);
-            }
+        if (obj instanceof d17) {
+            return this.b.equals(((d17) obj).b);
         }
-        return bundle2;
+        return false;
     }
 
-    public final void h(String str, Bitmap bitmap) {
-        bu buVar = MediaMetadataCompat.d;
-        if (!buVar.containsKey(str) || ((Integer) buVar.get(str)).intValue() == 2) {
-            this.a.putParcelable(str, bitmap);
-        } else {
-            ej6.j(zt6.o("The ", str, " key cannot be used to put a Bitmap"));
-        }
+    public final int hashCode() {
+        return this.b.hashCode();
     }
 
-    public final void i(long j) {
-        bu buVar = MediaMetadataCompat.d;
-        if (!buVar.containsKey("android.media.metadata.DURATION") || ((Integer) buVar.get("android.media.metadata.DURATION")).intValue() == 0) {
-            this.a.putLong("android.media.metadata.DURATION", j);
-        } else {
-            ej6.j("The android.media.metadata.DURATION key cannot be used to put a long");
-        }
-    }
-
-    public final void j(String str, String str2) {
-        bu buVar = MediaMetadataCompat.d;
-        if (!buVar.containsKey(str) || ((Integer) buVar.get(str)).intValue() == 1) {
-            this.a.putCharSequence(str, str2);
-        } else {
-            ej6.j(zt6.o("The ", str, " key cannot be used to put a String"));
-        }
-    }
-
-    public d17() {
-        this.a = new Bundle();
-    }
-
-    public d17(Bundle bundle) {
-        this.a = new Bundle(bundle);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeParcelable(this.b, i);
     }
 }

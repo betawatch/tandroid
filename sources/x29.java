@@ -1,153 +1,52 @@
 // default package
 
-import j$.util.Comparator$-CC;
-import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class x29 {
-    public final int a;
-    public boolean b;
-    public boolean c;
-    public int e;
-    public long f;
-    public int g;
-    public final ArrayList d = new ArrayList();
-    public final ArrayList h = new ArrayList();
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class x29 extends e4 {
+    public static final Parcelable.Creator<x29> CREATOR = new pig((byte) 29);
+    public final String a;
+    public final String b;
+    public final String c;
 
-    public x29(int i) {
-        this.a = i;
+    public x29(String str, String str2, String str3) {
+        z6i.h(str);
+        this.a = str;
+        z6i.h(str2);
+        this.b = str2;
+        this.c = str3;
     }
 
-    public final void a() {
-        int i = 0;
-        this.b = false;
-        this.c = true;
-        ArrayList arrayList = this.h;
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((Runnable) obj).run();
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof x29)) {
+            return false;
         }
-        arrayList.clear();
+        x29 x29Var = (x29) obj;
+        return t5i.a(this.a, x29Var.a) && t5i.a(this.b, x29Var.b) && t5i.a(this.c, x29Var.c);
     }
 
-    public final void b(l2d l2dVar) {
-        ArrayList arrayList = this.d;
-        if (l2dVar == null || (l2dVar.flags2 & 64) == 0) {
-            this.e++;
-            this.c = true;
-            arrayList.clear();
-            a();
-            return;
-        }
-        long j = l2dVar.personal_channel_id;
-        int i = l2dVar.personal_channel_message;
-        if (this.c || this.b) {
-            if (this.f == j && this.g == i) {
-                return;
-            }
-            this.c = false;
-            arrayList.clear();
-        }
-        int i2 = this.e + 1;
-        this.e = i2;
-        this.b = true;
-        this.f = j;
-        this.g = i;
-        int i3 = this.a;
-        long e = t9f.h(i3).e();
-        cn7 c0 = cn7.c0(i3);
-        c0.a.b(new hh7(this, i, c0, j, e, i2));
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c});
     }
 
-    public final /* synthetic */ void c(TLObject tLObject, cn7 cn7Var, long j, int i, ArrayList arrayList) {
-        if (!(tLObject instanceof ifd)) {
-            if (i != this.e) {
-                return;
-            }
-            a();
-            return;
-        }
-        ifd ifdVar = (ifd) tLObject;
-        int i2 = this.a;
-        mk7.w1(i2).o4(ifdVar.users, false);
-        mk7.w1(i2).h4(ifdVar.chats, false);
-        cn7Var.s1(ifdVar.users, ifdVar.chats, true, true);
-        cn7Var.n1(3, 0, 0, -j, 0L, ifdVar, false);
-        if (i != this.e || ifdVar.messages.isEmpty()) {
-            return;
-        }
-        ArrayList arrayList2 = this.d;
-        arrayList2.clear();
-        Collections.sort(arrayList, Comparator$-CC.comparingInt(new tn((byte) 10)));
-        TLRPC.Message message = (TLRPC.Message) h50.g(1, ifdVar.messages);
-        long j2 = message.grouped_id;
-        if (j2 != 0) {
-            ArrayList<TLRPC.Message> arrayList3 = ifdVar.messages;
-            int size = arrayList3.size();
-            int i3 = 0;
-            while (i3 < size) {
-                TLRPC.Message message2 = arrayList3.get(i3);
-                i3++;
-                TLRPC.Message message3 = message2;
-                if (message3.grouped_id == j2) {
-                    arrayList2.add(new dc7(i2, message3, false, true));
-                }
-            }
-        } else {
-            arrayList2.add(new dc7(i2, message, false, true));
-        }
-        if (arrayList2.isEmpty()) {
-            return;
-        }
-        a();
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("PublicKeyCredentialRpEntity{\n id='");
+        sb.append(this.a);
+        sb.append("', \n name='");
+        sb.append(this.b);
+        sb.append("', \n icon='");
+        return c50.k(sb, this.c, "'}");
     }
 
-    public final /* synthetic */ void d(int i, int i2, long j, cn7 cn7Var, ArrayList arrayList) {
-        if (i != this.e) {
-            return;
-        }
-        boolean isEmpty = arrayList.isEmpty();
-        int i3 = this.a;
-        if (!isEmpty) {
-            ArrayList arrayList2 = this.d;
-            arrayList2.clear();
-            Collections.sort(arrayList, Comparator$-CC.comparingInt(new tn((byte) 9)));
-            TLRPC.Message message = (TLRPC.Message) arrayList.get(arrayList.size() - 1);
-            long j2 = message.grouped_id;
-            if (j2 != 0) {
-                int size = arrayList.size();
-                int i4 = 0;
-                while (i4 < size) {
-                    Object obj = arrayList.get(i4);
-                    i4++;
-                    TLRPC.Message message2 = (TLRPC.Message) obj;
-                    if (message2.grouped_id == j2) {
-                        arrayList2.add(new dc7(i3, message2, false, true));
-                    }
-                }
-            } else {
-                arrayList2.add(new dc7(i3, message, false, true));
-            }
-            if (!arrayList2.isEmpty()) {
-                a();
-                return;
-            }
-        }
-        std stdVar = new std();
-        stdVar.channel = mk7.w1(i3).j1(j);
-        for (int i5 = 10; i5 >= 0; i5--) {
-            int i6 = i2 - i5;
-            if (i6 >= 0) {
-                stdVar.id.add(mk7.l1(i6));
-            }
-        }
-        ConnectionsManager.getInstance(i3).sendRequest(stdVar, new zg7(this, cn7Var, j, i, arrayList));
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.l(parcel, 2, this.a);
+        o8i.l(parcel, 3, this.b);
+        o8i.l(parcel, 4, this.c);
+        o8i.s(parcel, r);
     }
 }

@@ -1,39 +1,194 @@
 // default package
 
-import android.util.Pair;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import org.scilab.forge.jlatexmath.TeXFormulaSettingsParser;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final /* synthetic */ class o77 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ r77 b;
-    public final /* synthetic */ Pair c;
-    public final /* synthetic */ y07 d;
+public abstract class o77 {
+    public static final char[] a;
 
-    public /* synthetic */ o77(r77 r77Var, Pair pair, y07 y07Var, byte b) {
-        this.a = b;
-        this.b = r77Var;
-        this.c = pair;
-        this.d = y07Var;
+    static {
+        char[] cArr = new char[80];
+        a = cArr;
+        Arrays.fill(cArr, ' ');
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        y07 y07Var = this.d;
-        Pair pair = this.c;
-        r77 r77Var = this.b;
-        switch (b) {
-            case 0:
-                jc3 jc3Var = r77Var.b.i;
-                int intValue = ((Integer) pair.first).intValue();
-                h77 h77Var = (h77) pair.second;
-                h77Var.getClass();
-                jc3Var.d(intValue, h77Var, y07Var);
+    public static void a(int i, StringBuilder sb) {
+        while (i > 0) {
+            int i2 = 80;
+            if (i <= 80) {
+                i2 = i;
+            }
+            sb.append(a, 0, i2);
+            i -= i2;
+        }
+    }
+
+    public static void b(StringBuilder sb, int i, String str, Object obj) {
+        if (obj instanceof List) {
+            Iterator it = ((List) obj).iterator();
+            while (it.hasNext()) {
+                b(sb, i, str, it.next());
+            }
+            return;
+        }
+        if (obj instanceof Map) {
+            Iterator it2 = ((Map) obj).entrySet().iterator();
+            while (it2.hasNext()) {
+                b(sb, i, str, (Map.Entry) it2.next());
+            }
+            return;
+        }
+        sb.append('\n');
+        a(i, sb);
+        if (!str.isEmpty()) {
+            StringBuilder sb2 = new StringBuilder();
+            sb2.append(Character.toLowerCase(str.charAt(0)));
+            for (int i2 = 1; i2 < str.length(); i2++) {
+                char charAt = str.charAt(i2);
+                if (Character.isUpperCase(charAt)) {
+                    sb2.append("_");
+                }
+                sb2.append(Character.toLowerCase(charAt));
+            }
+            str = sb2.toString();
+        }
+        sb.append(str);
+        if (obj instanceof String) {
+            sb.append(": \"");
+            v61 v61Var = v61.c;
+            sb.append(mci.a(new v61(((String) obj).getBytes(gv5.a))));
+            sb.append('\"');
+            return;
+        }
+        if (obj instanceof v61) {
+            sb.append(": \"");
+            sb.append(mci.a((v61) obj));
+            sb.append('\"');
+            return;
+        }
+        if (obj instanceof mx4) {
+            sb.append(" {");
+            c((mx4) obj, sb, i + 2);
+            sb.append("\n");
+            a(i, sb);
+            sb.append("}");
+            return;
+        }
+        if (!(obj instanceof Map.Entry)) {
+            sb.append(": ");
+            sb.append(obj);
+            return;
+        }
+        sb.append(" {");
+        Map.Entry entry = (Map.Entry) obj;
+        int i3 = i + 2;
+        b(sb, i3, "key", entry.getKey());
+        b(sb, i3, "value", entry.getValue());
+        sb.append("\n");
+        a(i, sb);
+        sb.append("}");
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:84:0x017d, code lost:
+    
+        if (((java.lang.Integer) r7).intValue() == 0) goto L94;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:86:0x01de, code lost:
+    
+        r13 = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:90:0x018f, code lost:
+    
+        if (java.lang.Float.floatToRawIntBits(((java.lang.Float) r7).floatValue()) == 0) goto L94;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:94:0x01a5, code lost:
+    
+        if (java.lang.Double.doubleToRawLongBits(((java.lang.Double) r7).doubleValue()) == 0) goto L94;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static void c(mx4 mx4Var, StringBuilder sb, int i) {
+        int i2;
+        boolean booleanValue;
+        boolean equals;
+        Method method;
+        Method method2;
+        HashSet hashSet = new HashSet();
+        HashMap hashMap = new HashMap();
+        TreeMap treeMap = new TreeMap();
+        Method[] declaredMethods = mx4Var.getClass().getDeclaredMethods();
+        int length = declaredMethods.length;
+        int i3 = 0;
+        while (true) {
+            i2 = 3;
+            if (i3 >= length) {
                 break;
-            default:
-                r77Var.b.i.b(((Integer) pair.first).intValue(), (h77) pair.second, y07Var);
-                break;
+            }
+            Method method3 = declaredMethods[i3];
+            if (!Modifier.isStatic(method3.getModifiers()) && method3.getName().length() >= 3) {
+                if (method3.getName().startsWith("set")) {
+                    hashSet.add(method3.getName());
+                } else if (Modifier.isPublic(method3.getModifiers()) && method3.getParameterTypes().length == 0) {
+                    if (method3.getName().startsWith("has")) {
+                        hashMap.put(method3.getName(), method3);
+                    } else if (method3.getName().startsWith("get")) {
+                        treeMap.put(method3.getName(), method3);
+                    }
+                }
+            }
+            i3++;
+        }
+        for (Map.Entry entry : treeMap.entrySet()) {
+            String substring = ((String) entry.getKey()).substring(i2);
+            if (substring.endsWith("List") && !substring.endsWith("OrBuilderList") && !substring.equals("List") && (method2 = (Method) entry.getValue()) != null && method2.getReturnType().equals(List.class)) {
+                b(sb, i, os2.n(4, 0, substring), mx4.e(method2, mx4Var, new Object[0]));
+            } else if (substring.endsWith(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && !substring.equals(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && (method = (Method) entry.getValue()) != null && method.getReturnType().equals(Map.class) && !method.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method.getModifiers())) {
+                b(sb, i, os2.n(3, 0, substring), mx4.e(method, mx4Var, new Object[0]));
+            } else if (hashSet.contains("set".concat(substring)) && (!substring.endsWith("Bytes") || !treeMap.containsKey("get".concat(substring.substring(0, substring.length() - 5))))) {
+                Method method4 = (Method) entry.getValue();
+                Method method5 = (Method) hashMap.get("has".concat(substring));
+                if (method4 != null) {
+                    Object e = mx4.e(method4, mx4Var, new Object[0]);
+                    if (method5 == null) {
+                        booleanValue = true;
+                        if (e instanceof Boolean) {
+                            equals = !((Boolean) e).booleanValue();
+                        } else if (!(e instanceof Integer)) {
+                            if (!(e instanceof Float)) {
+                                if (!(e instanceof Double)) {
+                                    equals = e instanceof String ? e.equals("") : e instanceof v61 ? e.equals(v61.c) : !(e instanceof q3) ? false : false;
+                                }
+                            }
+                        }
+                        if (equals) {
+                            booleanValue = false;
+                        }
+                    } else {
+                        booleanValue = ((Boolean) mx4.e(method5, mx4Var, new Object[0])).booleanValue();
+                    }
+                    if (booleanValue) {
+                        b(sb, i, substring, e);
+                    }
+                }
+            }
+            i2 = 3;
+        }
+        rgf rgfVar = mx4Var.unknownFields;
+        if (rgfVar != null) {
+            for (int i4 = 0; i4 < rgfVar.a; i4++) {
+                b(sb, i, String.valueOf(rgfVar.b[i4] >>> 3), rgfVar.c[i4]);
+            }
         }
     }
 }

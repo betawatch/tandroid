@@ -1,16 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class w73 extends ze {
-    @Override // ze
-    public final int f(int i) {
-        if (i == yle.b5) {
-            return -14277082;
-        }
-        if (i == yle.d5 || i == yle.B5 || i == yle.u5) {
-            return -1;
-        }
-        return yle.u0(i, this.S0);
+import java.io.IOException;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public class w73 extends IOException {
+    public final int a;
+
+    public w73(int i) {
+        this.a = i;
+    }
+
+    public w73(Exception exc, int i) {
+        super(exc);
+        this.a = i;
+    }
+
+    public w73(String str, int i) {
+        super(str);
+        this.a = i;
+    }
+
+    public w73(String str, Exception exc, int i) {
+        super(str, exc);
+        this.a = i;
     }
 }

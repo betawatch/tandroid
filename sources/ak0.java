@@ -1,47 +1,37 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ak0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ AtomicInteger b;
-    public final /* synthetic */ AtomicInteger c;
-    public final /* synthetic */ qz6 d;
+public final class ak0 extends TLObject {
+    public int a;
+    public long b;
+    public h7c c;
 
-    public /* synthetic */ ak0(AtomicInteger atomicInteger, AtomicInteger atomicInteger2, qz6 qz6Var, byte b) {
-        this.a = b;
-        this.b = atomicInteger;
-        this.c = atomicInteger2;
-        this.d = qz6Var;
+    public static ak0 a(int i, SerializedData serializedData) {
+        return (ak0) TLObject.TLdeserialize((Class<ak0>) ak0.class, i != 495638674 ? null : new ak0(), (InputSerializedData) serializedData, i, true);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        qz6 qz6Var = this.d;
-        AtomicInteger atomicInteger = this.c;
-        AtomicInteger atomicInteger2 = this.b;
-        switch (b) {
-            case 0:
-                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && qz6Var != null) {
-                    qz6Var.run();
-                    break;
-                }
-                break;
-            case 1:
-                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && qz6Var != null) {
-                    qz6Var.run();
-                    break;
-                }
-                break;
-            default:
-                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && qz6Var != null) {
-                    qz6Var.run();
-                    break;
-                }
-                break;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.a = inputSerializedData.readInt32(z);
+        this.b = inputSerializedData.readInt64(z);
+        if ((this.a & 1) != 0) {
+            this.c = h7c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(495638674);
+        outputSerializedData.writeInt32(this.a);
+        outputSerializedData.writeInt64(this.b);
+        if ((this.a & 1) != 0) {
+            this.c.serializeToStream(outputSerializedData);
         }
     }
 }

@@ -1,32 +1,19 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class avg {
-    public final syh a;
-    public final Boolean b;
-    public final f3i c;
+public final class avg implements lw7 {
+    public static final avg a = new avg();
 
-    public /* synthetic */ avg(sbg sbgVar) {
-        this.a = (syh) sbgVar.b;
-        this.b = (Boolean) sbgVar.c;
-        this.c = (f3i) sbgVar.d;
+    static {
+        emg.o(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, new tkg(1)), 2)), 3)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (!(obj instanceof avg)) {
-            return false;
-        }
-        avg avgVar = (avg) obj;
-        return kxh.a(this.a, avgVar.a) && kxh.a(this.b, avgVar.b) && kxh.a(null, null) && kxh.a(this.c, avgVar.c);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
+        throw null;
     }
 }

@@ -1,40 +1,23 @@
 // default package
 
-import org.telegram.ui.Wallet.WalletEngine2;
+import android.content.Context;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class itf implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ WalletEngine2 b;
-    public final /* synthetic */ ubf c;
-    public final /* synthetic */ String d;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class itf extends it8 {
+    public final /* synthetic */ mtf c0;
 
-    public /* synthetic */ itf(WalletEngine2 walletEngine2, ubf ubfVar, String str) {
-        this.b = walletEngine2;
-        this.c = ubfVar;
-        this.d = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public itf(mtf mtfVar, Context context, float f, float f2) {
+        super(context, f, f2);
+        this.c0 = mtfVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        ubf ubfVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$getTransactionByHash$42(str, ubfVar);
-                break;
-            default:
-                walletEngine2.lambda$previewSignMessage$10(ubfVar, str);
-                break;
-        }
-    }
-
-    public /* synthetic */ itf(WalletEngine2 walletEngine2, String str, ubf ubfVar) {
-        this.b = walletEngine2;
-        this.d = str;
-        this.c = ubfVar;
+    @Override // it8
+    public final int[] getFloatingViewLocation() {
+        int[] iArr = new int[2];
+        mtf mtfVar = this.c0;
+        mtfVar.c0.getLocationOnScreen(iArr);
+        return new int[]{iArr[0], iArr[1], mtfVar.c0.getMeasuredWidth()};
     }
 }

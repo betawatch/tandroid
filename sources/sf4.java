@@ -1,40 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import java.util.LinkedHashSet;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final /* synthetic */ class sf4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ag4 b;
-    public final /* synthetic */ int c;
+public final class sf4 {
+    public static final LinkedHashSet d = new LinkedHashSet();
+    public static final Object e = new Object();
+    public final lca a;
+    public final hu4 b;
+    public final fu4 c;
 
-    public /* synthetic */ sf4(ag4 ag4Var, int i, byte b) {
-        this.a = b;
-        this.b = ag4Var;
-        this.c = i;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        ag4 ag4Var = this.b;
-        switch (b) {
-            case 0:
-                ng4 ng4Var = ag4Var.f0;
-                if (ng4Var != null) {
-                    ng4Var.b(ag4Var, i);
-                }
-                ag4Var.i();
-                break;
-            case 1:
-                ag4Var.C0.add(Integer.valueOf(i));
-                break;
-            case 2:
-                ag4Var.C0.remove(Integer.valueOf(i));
-                break;
-            default:
-                ag4Var.C0.remove(Integer.valueOf(i));
-                break;
-        }
+    public sf4(lca lcaVar, hu4 hu4Var, fu4 fu4Var) {
+        this.a = lcaVar;
+        this.b = hu4Var;
+        this.c = fu4Var;
     }
 }

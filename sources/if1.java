@@ -1,73 +1,27 @@
 // default package
 
-import android.animation.ValueAnimator;
-import java.net.URL;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class if1 {
-    public int a;
-    public long b;
-    public Object c;
+public final /* synthetic */ class if1 implements omf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s25 b;
 
-    public if1(int i, URL url, long j) {
-        this.a = i;
-        this.c = url;
-        this.b = j;
+    public /* synthetic */ if1(s25 s25Var, byte b) {
+        this.a = b;
+        this.b = s25Var;
     }
 
-    public final void a(nm0 nm0Var, o79 o79Var) {
-        int i;
-        int b = zzh.b(nm0Var);
-        long j = nm0Var != null ? nm0Var.a : Long.MIN_VALUE;
-        boolean z = j == this.b && this.a >= 0;
-        this.b = j;
-        ValueAnimator valueAnimator = (ValueAnimator) this.c;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.c = null;
+    @Override // omf
+    public final void run() {
+        byte b = this.a;
+        s25 s25Var = this.b;
+        switch (b) {
+            case 0:
+                s25Var.flush();
+                break;
+            default:
+                s25Var.b();
+                break;
         }
-        if (!z || (i = this.a) == b) {
-            this.a = b;
-            o79Var.a(b);
-            return;
-        }
-        ValueAnimator ofInt = ValueAnimator.ofInt(i, b);
-        ofInt.addUpdateListener(new rl(this, o79Var, (byte) 28));
-        ofInt.setInterpolator(i63.f);
-        ofInt.setDuration(200L);
-        this.c = ofInt;
-        ofInt.start();
-    }
-
-    public final synchronized long b(int i) {
-        if (i != 429 && (i < 500 || i >= 600)) {
-            return 86400000L;
-        }
-        return (long) Math.min(Math.pow(2.0d, this.a) + ((long) (Math.random() * 1000.0d)), 1800000.0d);
-    }
-
-    public final synchronized boolean c() {
-        boolean z;
-        if (this.a != 0) {
-            ((ybf) this.c).a.getClass();
-            z = System.currentTimeMillis() > this.b;
-        }
-        return z;
-    }
-
-    public final synchronized void d() {
-        this.a = 0;
-    }
-
-    public final synchronized void e(int i) {
-        if ((i >= 200 && i < 300) || i == 401 || i == 404) {
-            d();
-            return;
-        }
-        this.a++;
-        long b = b(i);
-        ((ybf) this.c).a.getClass();
-        this.b = System.currentTimeMillis() + b;
     }
 }

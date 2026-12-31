@@ -1,57 +1,28 @@
 // default package
 
-import android.content.ClipData;
-import android.content.Context;
-import android.text.Editable;
-import android.text.Selection;
-import android.text.Spanned;
-import android.util.Log;
-import android.view.View;
-import android.widget.TextView;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class uke {
-    public static zx2 a(View view, zx2 zx2Var) {
-        CharSequence coerceToStyledText;
-        if (Log.isLoggable("ReceiveContent", 3)) {
-            Log.d("ReceiveContent", "onReceive: " + zx2Var);
-        }
-        yx2 yx2Var = zx2Var.a;
-        if (yx2Var.f() == 2) {
-            return zx2Var;
-        }
-        ClipData b = yx2Var.b();
-        int a = yx2Var.a();
-        TextView textView = (TextView) view;
-        Editable editable = (Editable) textView.getText();
-        Context context = textView.getContext();
-        boolean z = false;
-        for (int i = 0; i < b.getItemCount(); i++) {
-            ClipData.Item itemAt = b.getItemAt(i);
-            if ((a & 1) != 0) {
-                coerceToStyledText = itemAt.coerceToText(context);
-                if (coerceToStyledText instanceof Spanned) {
-                    coerceToStyledText = coerceToStyledText.toString();
-                }
-            } else {
-                coerceToStyledText = itemAt.coerceToStyledText(context);
-            }
-            if (coerceToStyledText != null) {
-                if (z) {
-                    editable.insert(Selection.getSelectionEnd(editable), "\n");
-                    editable.insert(Selection.getSelectionEnd(editable), coerceToStyledText);
-                } else {
-                    int selectionStart = Selection.getSelectionStart(editable);
-                    int selectionEnd = Selection.getSelectionEnd(editable);
-                    int max = Math.max(0, Math.min(selectionStart, selectionEnd));
-                    int max2 = Math.max(0, Math.max(selectionStart, selectionEnd));
-                    Selection.setSelection(editable, max2);
-                    editable.replace(max, max2, coerceToStyledText);
-                    z = true;
-                }
-            }
-        }
-        return null;
+public final class uke extends TLMethod {
+    public c2c call;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return g8d.a(inputSerializedData, i, z);
+    }
+
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "phone.startScheduledGroupCall";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1451287362);
+        this.call.serializeToStream(outputSerializedData);
     }
 }

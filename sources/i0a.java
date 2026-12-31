@@ -1,65 +1,41 @@
 // default package
 
-import j$.util.Objects;
-import org.telegram.messenger.a;
+import android.view.View;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class i0a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ m0a b;
-
-    public /* synthetic */ i0a(m0a m0aVar, byte b) {
-        this.a = b;
-        this.b = m0aVar;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class i0a extends ad3 {
+    @Override // ad3, ipa
+    public final boolean r(rc9 rc9Var, n59 n59Var, int i, int i2, int i3, int i4) {
+        m0a m0aVar;
+        l0a l0aVar;
+        View view = rc9Var.a;
+        if ((view instanceof m0a) && (l0aVar = (m0aVar = (m0a) view).a) != null) {
+            l0aVar.h = l0aVar.M;
+            l0aVar.f = l0aVar.N;
+            l0aVar.g = l0aVar.O;
+            m0aVar.b.f(true, 0.0f);
+            m0aVar.invalidate();
+        }
+        int translationX = i + ((int) view.getTranslationX());
+        int translationY = i2 + ((int) view.getTranslationY());
+        R(rc9Var);
+        int i5 = i4 - translationY;
+        if (i3 - translationX != 0) {
+            view.setTranslationX(-r11);
+        } else if (i5 == 0) {
+            v(rc9Var);
+            return false;
+        }
+        if (i5 != 0) {
+            view.setTranslationY(-i5);
+        }
+        this.r.add(new zc3(rc9Var, translationX, translationY, i3, i4));
+        return true;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        m0a m0aVar = this.b;
-        switch (b) {
-            case 0:
-                m0aVar.T = null;
-                m0aVar.J();
-                break;
-            default:
-                boolean z = m0aVar.w;
-                if (!z) {
-                    p1a p1aVar = m0aVar.R;
-                    if (p1aVar == null) {
-                        m0aVar.S = false;
-                        if (!z && p1aVar == null) {
-                            byte b2 = 3;
-                            if (!m0aVar.J) {
-                                m0aVar.J = true;
-                                nm.h3(new ug6(m0aVar, (byte) 3));
-                            }
-                            p1a p1aVar2 = new p1a(m0aVar.e, m0aVar.f, m0aVar.k(), new h39(m0aVar, (byte) 10));
-                            m0aVar.R = p1aVar2;
-                            o1a o1aVar = m0aVar.X;
-                            l0a l0aVar = o1aVar != null ? new l0a(m0aVar, o1aVar) : null;
-                            m0aVar.Y = l0aVar;
-                            p1aVar2.l(l0aVar, null);
-                            p1a p1aVar3 = m0aVar.R;
-                            float f = m0aVar.K;
-                            p1aVar3.getClass();
-                            p1aVar3.b.post(new su(p1aVar3, f, (byte) 6));
-                            m0aVar.R.k(a.o());
-                            p1a p1aVar4 = m0aVar.R;
-                            p1aVar4.getClass();
-                            p1aVar4.b.post(new k0a(p1aVar4, b2));
-                            break;
-                        }
-                    } else if (m0aVar.S) {
-                        m0aVar.S = false;
-                        p11 p11Var = p1aVar.e;
-                        Objects.requireNonNull(p11Var);
-                        p1aVar.b.post(new y01(p11Var, (byte) 7));
-                        break;
-                    }
-                }
-                break;
-        }
+    @Override // ipa
+    public final boolean t(rc9 rc9Var) {
+        return true;
     }
 }

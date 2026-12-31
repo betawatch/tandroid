@@ -1,43 +1,97 @@
 // default package
 
-import java.util.HashMap;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.graphics.Color;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class y38 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ a48 b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class y38 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public boolean f;
+    public int g;
+    public int h;
+    public float[] i;
 
-    public /* synthetic */ y38(a48 a48Var, byte b) {
-        this.a = b;
-        this.b = a48Var;
+    public y38(int i, int i2) {
+        this.a = Color.red(i);
+        this.b = Color.green(i);
+        this.c = Color.blue(i);
+        this.d = i;
+        this.e = i2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        a48 a48Var = this.b;
-        switch (b) {
-            case 0:
-                EditTextBoldCursor editTextBoldCursor = a48Var.q1;
-                editTextBoldCursor.requestFocus();
-                nm.J3(editTextBoldCursor);
-                break;
-            case 1:
-                f1b f1bVar = a48Var.m1;
-                if (f1bVar != null) {
-                    f1bVar.run();
-                }
-                a48Var.dismiss();
-                break;
-            default:
-                int i = a48Var.a;
-                String str = a48Var.k1.slug;
-                HashMap hashMap = d38.a;
-                cn7 c0 = cn7.c0(i);
-                c0.a.b(new fk7(c0, str, (byte) 14));
-                break;
+    public final void a() {
+        if (this.f) {
+            return;
         }
+        int i = this.d;
+        int i2 = en2.i(4.5f, -1, i);
+        int i3 = en2.i(3.0f, -1, i);
+        if (i2 != -1 && i3 != -1) {
+            this.h = en2.p(-1, i2);
+            this.g = en2.p(-1, i3);
+            this.f = true;
+            return;
+        }
+        int i4 = en2.i(4.5f, -16777216, i);
+        int i5 = en2.i(3.0f, -16777216, i);
+        if (i4 == -1 || i5 == -1) {
+            this.h = i2 != -1 ? en2.p(-1, i2) : en2.p(-16777216, i4);
+            this.g = i3 != -1 ? en2.p(-1, i3) : en2.p(-16777216, i5);
+            this.f = true;
+        } else {
+            this.h = en2.p(-16777216, i4);
+            this.g = en2.p(-16777216, i5);
+            this.f = true;
+        }
+    }
+
+    public final float[] b() {
+        float[] fArr = this.i;
+        if (fArr == null) {
+            fArr = new float[3];
+            this.i = fArr;
+        }
+        en2.c(this.a, this.b, this.c, fArr);
+        return this.i;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && y38.class == obj.getClass()) {
+            y38 y38Var = (y38) obj;
+            if (this.e == y38Var.e && this.d == y38Var.d) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (this.d * 31) + this.e;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(y38.class.getSimpleName());
+        sb.append(" [RGB: #");
+        sb.append(Integer.toHexString(this.d));
+        sb.append("] [HSL: ");
+        sb.append(Arrays.toString(b()));
+        sb.append("] [Population: ");
+        sb.append(this.e);
+        sb.append("] [Title Text: #");
+        a();
+        sb.append(Integer.toHexString(this.g));
+        sb.append("] [Body Text: #");
+        a();
+        sb.append(Integer.toHexString(this.h));
+        sb.append(']');
+        return sb.toString();
     }
 }

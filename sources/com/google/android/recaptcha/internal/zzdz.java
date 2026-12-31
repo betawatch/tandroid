@@ -3,7 +3,7 @@ package com.google.android.recaptcha.internal;
 import android.app.Application;
 import com.google.android.gms.tasks.Task;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public final class zzdz {
     private static zzeh zza;
@@ -19,19 +19,19 @@ public final class zzdz {
         return zzehVar;
     }
 
-    public static final Object zzb(Application application, String str, long j, wy2 wy2Var) {
-        return zzeh.zzd(zza(application), str, j, null, null, wy2Var, 12, null);
+    public static final Object zzb(Application application, String str, long j, hx2 hx2Var) {
+        return zzeh.zzd(zza(application), str, j, null, null, hx2Var, 12, null);
     }
 
     public static final Task zzc(Application application, String str, long j) {
-        return zzbv.zza(uwg.a(zza(application).zza().zza(), new zzdx(application, str, j, null)));
+        return zzbv.zza(w4h.a(zza(application).zza().zza(), new zzdx(application, str, j, null)));
     }
 
-    public static final Object zzd(Application application, String str, wy2 wy2Var) {
-        return zzeh.zzd(zza(application), str, 0L, null, zzdq.zzb, wy2Var, 2, null);
+    public static final Object zzd(Application application, String str, hx2 hx2Var) {
+        return zzeh.zzd(zza(application), str, 0L, null, zzdq.zzb, hx2Var, 2, null);
     }
 
     public static final Task zze(Application application, String str) {
-        return zzbv.zza(uwg.a(zza(application).zza().zza(), new zzdy(application, str, null)));
+        return zzbv.zza(w4h.a(zza(application).zza().zza(), new zzdy(application, str, null)));
     }
 }

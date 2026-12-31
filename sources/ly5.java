@@ -1,20 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class ly5 {
-    public volatile boolean a;
-    public volatile int b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public abstract class ly5 {
+    public static final Integer a;
 
-    public final int a() {
-        if (!this.a) {
-            synchronized (this) {
-                if (!this.a) {
-                    this.b = ama.a.getInt("round_video_video_bitrate", 1200000);
-                    this.a = true;
-                }
-            }
+    static {
+        Integer num;
+        Object obj;
+        Integer num2 = null;
+        try {
+            obj = Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
+        } catch (Throwable unused) {
         }
-        return this.b;
+        if (obj instanceof Integer) {
+            num = (Integer) obj;
+            if (num != null && num.intValue() > 0) {
+                num2 = num;
+            }
+            a = num2;
+        }
+        num = null;
+        if (num != null) {
+            num2 = num;
+        }
+        a = num2;
     }
 }

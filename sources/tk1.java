@@ -1,46 +1,54 @@
 // default package
 
-import android.app.Activity;
-import android.widget.FrameLayout;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class tk1 extends FrameLayout {
-    public final l8f a;
-    public final ule b;
-    public final int c;
-    public final int d;
-    public final xe e;
-    public final /* synthetic */ vk1 f;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class tk1 {
+    public final /* synthetic */ byte a;
+    public char[] b;
+    public int c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tk1(vk1 vk1Var, Activity activity, int i, int i2, int i3, xe xeVar, ule uleVar) {
-        super(activity);
-        this.f = vk1Var;
-        this.d = i;
-        this.c = i2;
-        this.b = uleVar;
-        this.e = xeVar;
-        l8f l8fVar = new l8f(activity, i2, i3, true, new d(this, (byte) 25), new md1((Object) this, (byte) 5), null, uleVar);
-        this.a = l8fVar;
-        setClipChildren(false);
-        setClipToPadding(false);
-        l8fVar.setClipToPadding(false);
-        l8fVar.A1(nm.M(12.0f), nm.M(16.0f), false);
-        l8fVar.j3.r = false;
-        l8fVar.setCaptureSectionsDecoratorAllowed(true);
-        l8fVar.setOverScrollMode(0);
-        addView(l8fVar, euh.c(-1.0f, -1));
-        l8fVar.setOnScrollListener(new sk1(this, xeVar, (byte) 0));
-        d65 d65Var = vk1Var.y.g1;
-        if (d65Var != null) {
-            d65Var.b(l8fVar);
+    public final void a(int i, int i2) {
+        int i3 = i2 + i;
+        char[] cArr = this.b;
+        if (cArr.length <= i3) {
+            int i4 = i << 1;
+            if (i3 < i4) {
+                i3 = i4;
+            }
+            this.b = Arrays.copyOf(cArr, i3);
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.j3.O(false);
+    public final void b() {
+        sk1 sk1Var = sk1.c;
+        char[] cArr = this.b;
+        sk1Var.getClass();
+        cArr.getClass();
+        synchronized (sk1Var) {
+            int i = sk1Var.b;
+            if (cArr.length + i < du.a) {
+                sk1Var.b = i + cArr.length;
+                sk1Var.a.addLast(cArr);
+            }
+        }
+    }
+
+    public final void c(String str) {
+        str.getClass();
+        int length = str.length();
+        if (length == 0) {
+            return;
+        }
+        a(this.c, length);
+        str.getChars(0, str.length(), this.b, this.c);
+        this.c += length;
+    }
+
+    public final String toString() {
+        switch (this.a) {
+        }
+        return new String(this.b, 0, this.c);
     }
 }

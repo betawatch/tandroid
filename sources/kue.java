@@ -1,39 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public enum kue extends wue {
-    public kue() {
-        super("BetweenDoctypePublicAndSystemIdentifiers", 59);
-    }
-
-    @Override // wue
-    public final void c(gse gseVar, yl1 yl1Var) {
-        char d = yl1Var.d();
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            return;
-        }
-        if (d == '\"') {
-            gseVar.m(this);
-            gseVar.c = wue.D0;
-            return;
-        }
-        if (d == '\'') {
-            gseVar.m(this);
-            gseVar.c = wue.E0;
-            return;
-        }
-        rse rseVar = wue.a;
-        if (d == '>') {
-            gseVar.j();
-            gseVar.c = rseVar;
-        } else if (d != 65535) {
-            gseVar.m(this);
-            gseVar.c = wue.G0;
-        } else {
-            gseVar.l(this);
-            gseVar.j();
-            gseVar.c = rseVar;
-        }
+public final class kue extends cm0 {
+    @Override // an6
+    public final void a(mzg mzgVar) {
+        mzgVar.p(this);
     }
 }

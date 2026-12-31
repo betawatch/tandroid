@@ -1,29 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class r72 implements ubf {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class r72 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ p82 b;
-    public final /* synthetic */ int c;
+    public final /* synthetic */ zv3 b;
 
-    public /* synthetic */ r72(p82 p82Var, int i, byte b) {
+    public /* synthetic */ r72(zv3 zv3Var, byte b) {
         this.a = b;
-        this.b = p82Var;
-        this.c = i;
+        this.b = zv3Var;
     }
 
-    @Override // ubf
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        int i = this.c;
-        p82 p82Var = this.b;
+        zv3 zv3Var = this.b;
         switch (b) {
             case 0:
-                p82Var.w0(i, (dr8) obj);
+                yv3 yv3Var = zv3Var.d;
+                yv3Var.requestFocus();
+                pm.J3(yv3Var);
                 break;
             default:
-                p82Var.w0(i, new ir8((String) obj));
+                pm.x1(zv3Var.d);
                 break;
         }
     }

@@ -1,22 +1,47 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.nio.BufferUnderflowException;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class u5i extends c4 {
-    public static final Parcelable.Creator<u5i> CREATOR = new w5i((byte) 4);
-    public final byte[] a;
-
-    public u5i(byte[] bArr) {
-        this.a = bArr;
+public abstract class u5i {
+    public static int a(ByteBuffer byteBuffer) {
+        int i = 0;
+        for (int i2 = 0; i2 < 8; i2++) {
+            byte b = byteBuffer.get();
+            i |= (b & Byte.MAX_VALUE) << (i2 * 7);
+            if ((b & 128) == 0) {
+                return i;
+            }
+        }
+        return i;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.c(parcel, 1, this.a);
-        n0i.s(parcel, r);
+    public static ArrayList b(ByteBuffer byteBuffer) {
+        ByteBuffer asReadOnlyBuffer = byteBuffer.asReadOnlyBuffer();
+        ArrayList arrayList = new ArrayList();
+        while (asReadOnlyBuffer.hasRemaining()) {
+            ByteBuffer duplicate = asReadOnlyBuffer.duplicate();
+            try {
+                byte b = asReadOnlyBuffer.get();
+                int i = (b >> 3) & 15;
+                if (((b >> 2) & 1) != 0) {
+                    asReadOnlyBuffer.get();
+                }
+                int a = ((b >> 1) & 1) != 0 ? a(asReadOnlyBuffer) : asReadOnlyBuffer.remaining();
+                if (asReadOnlyBuffer.position() + a > asReadOnlyBuffer.limit()) {
+                    break;
+                }
+                duplicate.limit(asReadOnlyBuffer.position());
+                ByteBuffer duplicate2 = asReadOnlyBuffer.duplicate();
+                duplicate2.limit(asReadOnlyBuffer.position() + a);
+                arrayList.add(new qw7(i, duplicate2));
+                asReadOnlyBuffer.position(asReadOnlyBuffer.position() + a);
+            } catch (BufferUnderflowException unused) {
+            }
+        }
+        return arrayList;
     }
 }

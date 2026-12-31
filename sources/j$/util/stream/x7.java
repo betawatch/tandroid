@@ -1,50 +1,107 @@
 package j$.util.stream;
 
-import j$.util.Spliterator;
-import java.util.function.Consumer;
+import j$.util.Objects;
+import java.util.Comparator;
 import java.util.function.DoubleConsumer;
+import java.util.function.IntConsumer;
+import java.util.function.LongConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class x7 extends a8 implements j$.util.u0, DoubleConsumer {
-    public double e;
-
-    @Override // java.util.function.DoubleConsumer
-    public final void accept(double d) {
-        this.e = d;
+public abstract class x7 extends z7 implements j$.util.c1 {
+    public x7(j$.util.c1 c1Var, long j, long j2) {
+        super(c1Var, j, j2, 0L, Math.min(c1Var.estimateSize(), j2));
     }
 
-    public final /* synthetic */ DoubleConsumer andThen(DoubleConsumer doubleConsumer) {
-        return j$.time.a.b(this, doubleConsumer);
+    public Object b() {
+        return new a2((byte) 1);
     }
 
-    @Override // j$.util.stream.d8
-    public final Spliterator b(Spliterator spliterator) {
-        return new x7((j$.util.u0) spliterator, this);
-    }
-
-    @Override // j$.util.stream.a8
-    public final void d(Object obj) {
-        ((DoubleConsumer) obj).accept(this.e);
-    }
-
-    @Override // j$.util.stream.a8
-    public final h7 e() {
-        return new e7();
+    @Override // j$.util.c1
+    public final void forEachRemaining(Object obj) {
+        Objects.requireNonNull(obj);
+        long j = this.e;
+        long j2 = this.a;
+        if (j2 < j) {
+            long j3 = this.d;
+            if (j3 < j) {
+                if (j3 >= j2 && ((j$.util.c1) this.c).estimateSize() + j3 <= this.b) {
+                    ((j$.util.c1) this.c).forEachRemaining(obj);
+                    this.d = this.e;
+                    return;
+                }
+                while (j2 > this.d) {
+                    ((j$.util.c1) this.c).tryAdvance(b());
+                    this.d++;
+                }
+                while (this.d < this.e) {
+                    ((j$.util.c1) this.c).tryAdvance(obj);
+                    this.d++;
+                }
+            }
+        }
     }
 
     @Override // j$.util.Spliterator
-    public final /* synthetic */ void forEachRemaining(Consumer consumer) {
-        j$.time.a.h(this, consumer);
+    public final Comparator getComparator() {
+        throw new IllegalStateException();
     }
 
     @Override // j$.util.Spliterator
-    public final /* synthetic */ boolean tryAdvance(Consumer consumer) {
-        return j$.time.a.y(this, consumer);
+    public final /* synthetic */ long getExactSizeIfKnown() {
+        return j$.time.a.m(this);
     }
 
-    @Override // j$.util.stream.a8, j$.util.stream.d8, j$.util.d1, j$.util.Spliterator
-    public final /* bridge */ /* synthetic */ j$.util.u0 trySplit() {
-        return (j$.util.u0) trySplit();
+    @Override // j$.util.Spliterator
+    public final /* synthetic */ boolean hasCharacteristics(int i) {
+        return j$.time.a.o(this, i);
+    }
+
+    @Override // j$.util.c1
+    public final boolean tryAdvance(Object obj) {
+        long j;
+        Objects.requireNonNull(obj);
+        long j2 = this.e;
+        long j3 = this.a;
+        if (j3 >= j2) {
+            return false;
+        }
+        while (true) {
+            j = this.d;
+            if (j3 <= j) {
+                break;
+            }
+            ((j$.util.c1) this.c).tryAdvance(b());
+            this.d++;
+        }
+        if (j >= this.e) {
+            return false;
+        }
+        this.d = j + 1;
+        return ((j$.util.c1) this.c).tryAdvance(obj);
+    }
+
+    public final /* bridge */ /* synthetic */ boolean tryAdvance(IntConsumer intConsumer) {
+        return tryAdvance((Object) intConsumer);
+    }
+
+    public final /* bridge */ /* synthetic */ boolean tryAdvance(LongConsumer longConsumer) {
+        return tryAdvance((Object) longConsumer);
+    }
+
+    public final /* bridge */ /* synthetic */ boolean tryAdvance(DoubleConsumer doubleConsumer) {
+        return tryAdvance((Object) doubleConsumer);
+    }
+
+    public final /* bridge */ /* synthetic */ void forEachRemaining(IntConsumer intConsumer) {
+        forEachRemaining((Object) intConsumer);
+    }
+
+    public final /* bridge */ /* synthetic */ void forEachRemaining(LongConsumer longConsumer) {
+        forEachRemaining((Object) longConsumer);
+    }
+
+    public final /* bridge */ /* synthetic */ void forEachRemaining(DoubleConsumer doubleConsumer) {
+        forEachRemaining((Object) doubleConsumer);
     }
 }

@@ -1,23 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class um2 {
-    public final vm2 a;
-    public final int b;
-    public final int c;
-
-    public um2(vm2 vm2Var, int i, int i2) {
-        this.a = vm2Var;
-        this.b = i;
-        this.c = i2;
-    }
-
-    public final float a(float f) {
-        return (f / this.a.d[this.c]) * this.b;
-    }
-
-    public final float b(float f) {
-        return (f / this.a.d[this.c]) * (this.b + 1);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class um2 extends urf {
+    @Override // urf
+    public final int F() {
+        return 0;
     }
 }

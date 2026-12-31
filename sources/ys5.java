@@ -1,96 +1,23 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.util.Log;
-import com.google.android.gms.tasks.Task;
-import java.io.Closeable;
-import java.io.InputStream;
-import java.net.URL;
-import java.net.URLConnection;
-import java.util.ArrayDeque;
-import java.util.concurrent.Future;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class ys5 implements Closeable {
-    public final URL a;
-    public volatile Future b;
-    public Task c;
+public final class ys5 extends e4 {
+    public static final Parcelable.Creator<ys5> CREATOR = new cch((byte) 7);
 
-    public ys5(URL url) {
-        this.a = url;
+    public final boolean equals(Object obj) {
+        return this == obj || (obj instanceof ys5);
     }
 
-    public final Bitmap a() {
-        byte[] a;
-        boolean isLoggable = Log.isLoggable("FirebaseMessaging", 4);
-        URL url = this.a;
-        if (isLoggable) {
-            Log.i("FirebaseMessaging", "Starting download of: " + url);
-        }
-        URLConnection openConnection = url.openConnection();
-        if (openConnection.getContentLength() > 1048576) {
-            ej6.n("Content-Length exceeds max size of 1048576");
-            return null;
-        }
-        InputStream inputStream = openConnection.getInputStream();
-        try {
-            c71 c71Var = new c71(inputStream);
-            ArrayDeque arrayDeque = new ArrayDeque(20);
-            int i = 128;
-            int i2 = 0;
-            loop0: while (true) {
-                if (i2 < 2147483639) {
-                    int min = Math.min(i, 2147483639 - i2);
-                    byte[] bArr = new byte[min];
-                    arrayDeque.add(bArr);
-                    int i3 = 0;
-                    while (i3 < min) {
-                        int read = c71Var.read(bArr, i3, min - i3);
-                        if (read == -1) {
-                            a = cxg.a(arrayDeque, i2);
-                            break loop0;
-                        }
-                        i3 += read;
-                        i2 += read;
-                    }
-                    long j = i * (i < 4096 ? 4 : 2);
-                    i = j > 2147483647L ? ConnectionsManager.DEFAULT_DATACENTER_ID : j < -2147483648L ? TLObject.FLAG_31 : (int) j;
-                } else {
-                    if (c71Var.read() != -1) {
-                        throw new OutOfMemoryError("input is too large to fit in a byte array");
-                    }
-                    a = cxg.a(arrayDeque, 2147483639);
-                }
-            }
-            if (inputStream != null) {
-                inputStream.close();
-            }
-            if (Log.isLoggable("FirebaseMessaging", 2)) {
-                Log.v("FirebaseMessaging", "Downloaded " + a.length + " bytes from " + url);
-            }
-            if (a.length > 1048576) {
-                ej6.n("Image exceeds max size of 1048576");
-                return null;
-            }
-            Bitmap decodeByteArray = BitmapFactory.decodeByteArray(a, 0, a.length);
-            if (decodeByteArray == null) {
-                jz.f(url, "Failed to decode image: ");
-                return null;
-            }
-            if (Log.isLoggable("FirebaseMessaging", 3)) {
-                Log.d("FirebaseMessaging", "Successfully downloaded image: " + url);
-            }
-            return decodeByteArray;
-        } finally {
-        }
+    public final int hashCode() {
+        return 0;
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        this.b.cancel(true);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        o8i.s(parcel, o8i.r(parcel, 20293));
     }
 }

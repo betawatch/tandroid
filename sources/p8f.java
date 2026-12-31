@@ -1,23 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class p8f extends mz2 {
-    public static final p8f c = new p8f();
+public final class p8f {
+    public static final p8f d = new p8f(new vz1());
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final int a;
+    public final boolean b;
+    public final boolean c;
 
-    @Override // mz2
-    public final void d(jz2 jz2Var, Runnable runnable) {
-        kf3.d.c.b(runnable, true);
+    static {
+        String str = pjf.a;
+        e = "1";
+        f = "2";
+        g = "3";
     }
 
-    @Override // mz2
-    public final mz2 f(int i) {
-        nuh.a(i);
-        return i >= xhe.d ? this : super.f(i);
+    public p8f(vz1 vz1Var) {
+        this.a = vz1Var.a;
+        this.b = vz1Var.b;
+        this.c = vz1Var.c;
     }
 
-    @Override // mz2
-    public final String toString() {
-        return "Dispatchers.IO";
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && p8f.class == obj.getClass()) {
+            p8f p8fVar = (p8f) obj;
+            if (this.a == p8fVar.a && this.b == p8fVar.b && this.c == p8fVar.c) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((((this.a + 31) * 31) + (this.b ? 1 : 0)) * 31) + (this.c ? 1 : 0);
     }
 }

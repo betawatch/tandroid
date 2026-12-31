@@ -3,56 +3,40 @@
 import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class xm implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ym b;
+    public final /* synthetic */ an b;
     public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ TLObject d;
+    public final /* synthetic */ HashSet d;
 
-    public /* synthetic */ xm(ym ymVar, ArrayList arrayList, TLObject tLObject, byte b) {
+    public /* synthetic */ xm(an anVar, ArrayList arrayList, HashSet hashSet, byte b) {
         this.a = b;
-        this.b = ymVar;
+        this.b = anVar;
         this.c = arrayList;
-        this.d = tLObject;
+        this.d = hashSet;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        TLObject tLObject = this.d;
+        HashSet hashSet = this.d;
         ArrayList arrayList = this.c;
-        ym ymVar = this.b;
-        byte b2 = 1;
+        an anVar = this.b;
         switch (b) {
             case 0:
-                nm.h3(new xm(ymVar, arrayList, tLObject, b2));
+                pm.h3(new xm(anVar, arrayList, hashSet, (byte) 1));
                 break;
             default:
-                int i = ymVar.e;
-                HashSet hashSet = new HashSet(arrayList);
-                if (tLObject instanceof Vector) {
-                    ArrayList arrayList2 = ((Vector) tLObject).objects;
-                    cn7.c0(i).a.b(new um(ymVar, arrayList2, b2));
-                    ymVar.d(arrayList2);
-                    byte b3 = 0;
-                    for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                        if (arrayList2.get(i2) instanceof TLRPC.Document) {
-                            hashSet.remove(Long.valueOf(((TLRPC.Document) arrayList2.get(i2)).id));
-                        }
-                    }
-                    if (!hashSet.isEmpty()) {
-                        ArrayList<Long> arrayList3 = new ArrayList<>(hashSet);
-                        q0e q0eVar = new q0e();
-                        q0eVar.document_id = arrayList3;
-                        ConnectionsManager.getInstance(i).sendRequest(q0eVar, new wm(ymVar, arrayList3, b3));
-                        break;
-                    }
+                anVar.d(arrayList);
+                if (!hashSet.isEmpty()) {
+                    ArrayList<Long> arrayList2 = new ArrayList<>(hashSet);
+                    s9e s9eVar = new s9e();
+                    s9eVar.document_id = arrayList2;
+                    ConnectionsManager.getInstance(anVar.e).sendRequest(s9eVar, new ym(anVar, arrayList2, (byte) 0));
+                    break;
                 }
                 break;
         }

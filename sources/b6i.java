@@ -1,54 +1,25 @@
 // default package
 
-import java.nio.charset.StandardCharsets;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class b6i {
-    public static int a(int i) {
-        int i2 = 0;
-        while (i > 0) {
-            i2++;
-            i >>>= 1;
-        }
-        return i2;
+public enum b6i implements mxg {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    b(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF23(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF31(3);
+
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    b6i(int i) {
+        this.a = i;
     }
 
-    public static kpf b(r88 r88Var, boolean z, boolean z2) {
-        if (z) {
-            c(3, r88Var, false);
-        }
-        r88Var.y((int) r88Var.r(), StandardCharsets.UTF_8);
-        long r = r88Var.r();
-        String[] strArr = new String[(int) r];
-        for (int i = 0; i < r; i++) {
-            strArr[i] = r88Var.y((int) r88Var.r(), StandardCharsets.UTF_8);
-        }
-        if (z2 && (r88Var.A() & 1) == 0) {
-            throw u88.a("framing bit expected to be set", null);
-        }
-        return new kpf(strArr);
-    }
-
-    public static boolean c(int i, r88 r88Var, boolean z) {
-        if (r88Var.a() < 7) {
-            if (z) {
-                return false;
-            }
-            throw u88.a("too short header: " + r88Var.a(), null);
-        }
-        if (r88Var.A() != i) {
-            if (z) {
-                return false;
-            }
-            throw u88.a("expected header type " + Integer.toHexString(i), null);
-        }
-        if (r88Var.A() == 118 && r88Var.A() == 111 && r88Var.A() == 114 && r88Var.A() == 98 && r88Var.A() == 105 && r88Var.A() == 115) {
-            return true;
-        }
-        if (z) {
-            return false;
-        }
-        throw u88.a("expected characters 'vorbis'", null);
+    @Override // mxg
+    public final int zza() {
+        return this.a;
     }
 }

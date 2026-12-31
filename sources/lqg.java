@@ -1,10 +1,21 @@
 // default package
 
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class lqg {
-    public static final clh a = new clh("id");
-    public static final clh b = new clh(TeXSymbolParser.TYPE_ATTR);
+public final class lqg implements qi9 {
+    public final /* synthetic */ byte a;
+    public final Status b;
+
+    public /* synthetic */ lqg(Status status, byte b) {
+        this.a = b;
+        this.b = status;
+    }
+
+    @Override // qi9
+    public final Status a() {
+        byte b = this.a;
+        return this.b;
+    }
 }

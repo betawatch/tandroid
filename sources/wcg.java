@@ -1,48 +1,7 @@
 // default package
 
-import android.content.Context;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class wcg {
-    public static final zl6 a = new zl6("CastDynamiteModule", null);
-
-    public static pdg a(Context context, cf1 cf1Var, oig oigVar, HashMap hashMap) {
-        pdg fdgVar;
-        rdg b = b(context);
-        u08 u08Var = new u08(context.getApplicationContext());
-        Parcel R = b.R();
-        jmg.d(R, u08Var);
-        jmg.c(R, cf1Var);
-        jmg.d(R, oigVar);
-        R.writeMap(hashMap);
-        Parcel T = b.T(R, 1);
-        IBinder readStrongBinder = T.readStrongBinder();
-        int i = ldg.b;
-        if (readStrongBinder == null) {
-            fdgVar = null;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.ICastContext");
-            fdgVar = queryLocalInterface instanceof pdg ? (pdg) queryLocalInterface : new fdg(readStrongBinder, "com.google.android.gms.cast.framework.ICastContext", (byte) 3);
-        }
-        T.recycle();
-        return fdgVar;
-    }
-
-    public static rdg b(Context context) {
-        try {
-            IBinder b = lw3.c(context, lw3.b, "com.google.android.gms.cast.framework.dynamite").b("com.google.android.gms.cast.framework.internal.CastDynamiteModuleImpl");
-            if (b == null) {
-                return null;
-            }
-            IInterface queryLocalInterface = b.queryLocalInterface("com.google.android.gms.cast.framework.internal.ICastDynamiteModule");
-            return queryLocalInterface instanceof rdg ? (rdg) queryLocalInterface : new rdg(b, "com.google.android.gms.cast.framework.internal.ICastDynamiteModule", (byte) 3);
-        } catch (iw3 e) {
-            throw new so7(e);
-        }
-    }
+public final class wcg extends z45 {
+    public static final fj0 l = new fj0("fpnvsdk", "InternalFpnvClient");
 }

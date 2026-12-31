@@ -1,42 +1,38 @@
 // default package
 
-import org.telegram.messenger.support.LongSparseIntArray;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ff7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mk7 b;
-    public final /* synthetic */ gzc c;
+public final class ff7 extends j81 {
+    public final /* synthetic */ gg7 e;
 
-    public /* synthetic */ ff7(mk7 mk7Var, gzc gzcVar, byte b) {
-        this.a = b;
-        this.b = mk7Var;
-        this.c = gzcVar;
+    public ff7(gg7 gg7Var) {
+        this.e = gg7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 1;
-        gzc gzcVar = this.c;
-        mk7 mk7Var = this.b;
-        switch (b) {
-            case 0:
-                nm.h3(new ff7(mk7Var, gzcVar, b2));
-                break;
-            default:
-                long G1 = dc7.G1(gzcVar.peer_id);
-                boolean z = gzcVar.blocked;
-                LongSparseIntArray longSparseIntArray = mk7Var.C0;
-                if (!z) {
-                    longSparseIntArray.delete(G1);
-                } else if (longSparseIntArray.indexOfKey(G1) < 0) {
-                    longSparseIntArray.put(G1, 1);
-                }
-                mk7Var.getNotificationCenter().k(46, new Object[0]);
-                mk7Var.S1().m0(G1, gzcVar.blocked_my_stories_from, false);
-                break;
-        }
+    @Override // j81
+    public final boolean b(Object obj) {
+        return true;
+    }
+
+    @Override // j81
+    public final void e(int i, Object obj, rjf rjfVar) {
+        this.e.getMessagesStorage().a.b(new bf7(i, (e) rjfVar, (byte) 1));
+    }
+
+    @Override // j81
+    public final void f(int i, Object obj, long j, i81 i81Var) {
+        k9e k9eVar = new k9e();
+        k9eVar.hash = (int) j;
+        this.e.getConnectionsManager().sendRequest(k9eVar, new cf7(i81Var, (byte) 1));
+    }
+
+    @Override // j81
+    public final void g(int i, Object obj, Object obj2) {
+        wi7.c0(i).a.b(new w03(i, obj2, (byte) 27));
+    }
+
+    @Override // j81
+    public final void h(int i, long j) {
+        this.e.d4.edit().putLong("effects_last_" + i, j).apply();
     }
 }

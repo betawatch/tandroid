@@ -1,51 +1,43 @@
 // default package
 
-import java.util.Map;
-import java.util.Set;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class kdg implements qkg {
-    public transient ibg a;
-    public transient e3 b;
+public final class kdg implements odg {
+    public static final Object c = new Object();
+    public volatile ldg a;
+    public volatile Object b;
 
-    public final Map a() {
-        e3 e3Var = this.b;
-        if (e3Var != null) {
-            return e3Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public static kdg b(ldg ldgVar) {
+        if (ldgVar instanceof kdg) {
+            return (kdg) ldgVar;
         }
-        mdg mdgVar = (mdg) this;
-        e3 e3Var2 = new e3(mdgVar, mdgVar.c, (byte) 2);
-        this.b = e3Var2;
-        return e3Var2;
+        kdg kdgVar = new kdg();
+        kdgVar.b = c;
+        kdgVar.a = ldgVar;
+        return kdgVar;
     }
 
-    public final Set b() {
-        ibg ibgVar = this.a;
-        if (ibgVar != null) {
-            return ibgVar;
+    @Override // pdg
+    public final Object a() {
+        Object obj;
+        Object obj2 = this.b;
+        Object obj3 = c;
+        if (obj2 != obj3) {
+            return obj2;
         }
-        mdg mdgVar = (mdg) this;
-        ibg ibgVar2 = new ibg(mdgVar, mdgVar.c);
-        this.a = ibgVar2;
-        return ibgVar2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+        synchronized (this) {
+            obj = this.b;
+            if (obj == obj3) {
+                obj = this.a.a();
+                Object obj4 = this.b;
+                if (obj4 != obj3 && obj4 != obj) {
+                    throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
+                }
+                this.b = obj;
+                this.a = null;
+            }
         }
-        if (obj instanceof qkg) {
-            return a().equals(((kdg) ((qkg) obj)).a());
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((ir2) ((e3) a()).d).hashCode();
-    }
-
-    public final String toString() {
-        return ((ir2) ((e3) a()).d).toString();
+        return obj;
     }
 }

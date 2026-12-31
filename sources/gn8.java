@@ -1,28 +1,132 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.TextUtils;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class gn8 {
-    public ImageReceiver a;
-    public int b;
-    public int c;
-    public View d;
-    public cu5 e;
-    public long f;
-    public long g;
-    public int[] h;
-    public int i;
-    public int j;
-    public boolean l;
-    public rqa m;
-    public int n;
-    public boolean p;
-    public int q;
-    public boolean r;
-    public boolean s;
-    public float k = 1.0f;
-    public boolean o = true;
+public final class gn8 extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final ImageView c;
+    public final Switch d;
+    public boolean e;
+    public boolean f;
+    public final wue h;
+
+    public gn8(Context context, wue wueVar) {
+        super(context);
+        this.h = wueVar;
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setFocusable(false);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView, g2i.d(28, 28.0f, (rf6.a0 ? 5 : 3) | 48, 18.0f, 16.0f, 18.0f, 9.0f));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        bwe.X(textView, ave.A6, wueVar);
+        qp8.x(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        textView.setGravity((rf6.a0 ? 5 : 3) | 16);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        boolean z = rf6.a0;
+        addView(textView, g2i.d(-1, -2.0f, (z ? 5 : 3) | 48, z ? 66.0f : 64.0f, 8.0f, z ? 64.0f : 66.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        bwe.X(textView2, ave.t6, wueVar);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setGravity(rf6.a0 ? 5 : 3);
+        textView2.setLines(0);
+        textView2.setMaxLines(0);
+        textView2.setSingleLine(false);
+        textView2.setEllipsize(null);
+        textView2.setLineSpacing(pm.M(1.66f), 1.0f);
+        boolean z2 = rf6.a0;
+        addView(textView2, g2i.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 66.0f : 64.0f, 31.0f, z2 ? 64.0f : 66.0f, 10.0f));
+        Switch r3 = new Switch(context, wueVar);
+        this.d = r3;
+        int i = ave.G6;
+        int i2 = ave.H6;
+        int i3 = ave.X5;
+        r3.d(i, i2, i3, i3);
+        addView(r3, g2i.d(37, 40.0f, (rf6.a0 ? 3 : 5) | 48, 21.0f, 10.0f, 19.0f, 0.0f));
+        r3.setFocusable(false);
+    }
+
+    public final void a(String str, String str2, xo5 xo5Var, int i, boolean z) {
+        this.a.setText(str);
+        wue wueVar = this.h;
+        boolean a = wueVar != null ? wueVar.a() : ave.I.o();
+        t87 t87Var = new t87((byte) 1);
+        t87Var.b(xo5Var.a, xo5Var.b);
+        t87Var.b = a;
+        ImageView imageView = this.c;
+        imageView.setBackground(t87Var);
+        imageView.setImageResource(i);
+        boolean z2 = this.e;
+        Switch r0 = this.d;
+        r0.b(0, z, z2);
+        this.b.setText(str2);
+        r0.setContentDescription(str);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.f) {
+            wue wueVar = this.h;
+            Paint c = wueVar != null ? wueVar.c("paintDivider") : ave.h0;
+            if (c == null) {
+                c = ave.h0;
+            }
+            Paint paint = c;
+            if (paint != null) {
+                canvas.drawLine(rf6.a0 ? 0.0f : pm.M(19.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (rf6.a0 ? pm.M(19.0f) : 0), getMeasuredHeight() - 1, paint);
+            }
+        }
+    }
+
+    public Switch getCheckBox() {
+        return this.d;
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.Switch");
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.a.getText());
+        TextView textView = this.b;
+        if (textView != null && !TextUtils.isEmpty(textView.getText())) {
+            sb.append("\n");
+            sb.append(textView.getText());
+        }
+        accessibilityNodeInfo.setContentDescription(sb);
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.d.h);
+    }
+
+    public void setAnimationsEnabled(boolean z) {
+        this.e = z;
+    }
+
+    public void setChecked(boolean z) {
+        this.d.b(0, z, true);
+    }
+
+    public void setDivider(boolean z) {
+        this.f = z;
+        invalidate();
+    }
+
+    public void setValue(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
 }

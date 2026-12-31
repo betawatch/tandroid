@@ -1,33 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import android.content.Context;
+import com.google.android.datatransport.cct.CctBackendFactory;
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class jj7 extends v81 {
-    public final /* synthetic */ mk7 e;
+public final class jj7 {
+    public final nw3 a;
+    public final oh2 b;
+    public final HashMap c;
 
-    public jj7(mk7 mk7Var) {
-        this.e = mk7Var;
+    public jj7(Context context, oh2 oh2Var) {
+        nw3 nw3Var = new nw3((Object) context, (byte) 19);
+        this.c = new HashMap();
+        this.a = nw3Var;
+        this.b = oh2Var;
     }
 
-    @Override // v81
-    public final void e(int i, Object obj, nbf nbfVar) {
-        this.e.getMessagesStorage().a.b(new hj7(i, (e) nbfVar, (byte) 0));
-    }
-
-    @Override // v81
-    public final void f(int i, Object obj, long j, u81 u81Var) {
-        pxd pxdVar = new pxd();
-        pxdVar.hash = (int) j;
-        this.e.getConnectionsManager().sendRequest(pxdVar, new ij7(u81Var, (byte) 0));
-    }
-
-    @Override // v81
-    public final void g(int i, Object obj, Object obj2) {
-        cn7.c0(i).a.b(new l23(i, (fbd) obj2, (byte) 26));
-    }
-
-    @Override // v81
-    public final boolean j(Object obj) {
-        return false;
+    public final synchronized kcf a(String str) {
+        if (this.c.containsKey(str)) {
+            return (kcf) this.c.get(str);
+        }
+        CctBackendFactory L = this.a.L(str);
+        if (L == null) {
+            return null;
+        }
+        oh2 oh2Var = this.b;
+        kcf create = L.create(new lb0((Context) oh2Var.b, (wj2) oh2Var.c, (wj2) oh2Var.d, str));
+        this.c.put(str, create);
+        return create;
     }
 }

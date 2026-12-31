@@ -1,83 +1,36 @@
 // default package
 
-import android.content.Context;
+import android.app.Activity;
+import android.graphics.Rect;
 import android.view.View;
-import android.widget.LinearLayout;
-import org.telegram.messenger.beta.R;
+import androidx.core.widget.NestedScrollView;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class sc8 extends LinearLayout {
-    public boolean a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int[] c;
-    public final /* synthetic */ int[] d;
+public final class sc8 extends NestedScrollView {
+    public View c0;
+    public final /* synthetic */ vc8 d0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sc8(Context context, int i, int[] iArr, int[] iArr2) {
-        super(context);
-        this.b = i;
-        this.c = iArr;
-        this.d = iArr2;
+    public sc8(vc8 vc8Var, Activity activity) {
+        super(activity);
+        this.d0 = vc8Var;
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        this.a = true;
-        int M = nm.M(9.0f);
-        int i3 = this.b;
-        int i4 = i3 - 1;
-        int i5 = M * i4;
-        int[] iArr = this.c;
-        int i6 = (iArr[0] * i3) + i5;
-        float f = 1.0f;
-        if (i6 <= size) {
-            setWeightSum(1.0f);
-            int childCount = getChildCount();
-            for (int i7 = 0; i7 < childCount; i7++) {
-                getChildAt(i7).getLayoutParams().width = 0;
-                ((LinearLayout.LayoutParams) getChildAt(i7).getLayoutParams()).weight = 1.0f / childCount;
-            }
-        } else if (this.d[0] + i5 <= size) {
-            setWeightSum(1.0f);
-            int i8 = size - i5;
-            int childCount2 = getChildCount();
-            for (int i9 = 0; i9 < childCount2; i9++) {
-                LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) getChildAt(i9).getLayoutParams();
-                layoutParams.width = 0;
-                float intValue = ((Integer) r9.getTag(R.id.width_tag)).intValue() / i8;
-                layoutParams.weight = intValue;
-                f -= intValue;
-            }
-            float f2 = f / i4;
-            if (f2 > 0.0f) {
-                int childCount3 = getChildCount();
-                for (int i10 = 0; i10 < childCount3; i10++) {
-                    View childAt = getChildAt(i10);
-                    LinearLayout.LayoutParams layoutParams2 = (LinearLayout.LayoutParams) childAt.getLayoutParams();
-                    if (((Integer) childAt.getTag(R.id.width_tag)).intValue() != iArr[0]) {
-                        layoutParams2.weight += f2;
-                    }
-                }
-            }
-        } else {
-            setWeightSum(0.0f);
-            int childCount4 = getChildCount();
-            for (int i11 = 0; i11 < childCount4; i11++) {
-                getChildAt(i11).getLayoutParams().width = -2;
-                ((LinearLayout.LayoutParams) getChildAt(i11).getLayoutParams()).weight = 0.0f;
-            }
+    @Override // androidx.core.widget.NestedScrollView
+    public final int e(Rect rect) {
+        if (this.c0 == null || this.d0.m1.getTop() != getPaddingTop()) {
+            return 0;
         }
-        this.a = false;
-        super.onMeasure(i, i2);
+        int e = super.e(rect);
+        int currentActionBarHeight = a.getCurrentActionBarHeight() - (((this.c0.getTop() - getScrollY()) + rect.top) + e);
+        return currentActionBarHeight > 0 ? qp8.C(10.0f, currentActionBarHeight, e) : e;
     }
 
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.a) {
-            return;
-        }
-        super.requestLayout();
+    @Override // androidx.core.widget.NestedScrollView, android.view.ViewGroup, android.view.ViewParent
+    public final void requestChildFocus(View view, View view2) {
+        this.c0 = view2;
+        super.requestChildFocus(view, view2);
     }
 }

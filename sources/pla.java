@@ -1,192 +1,286 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.ShapeDrawable;
 import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class pla extends LinearLayout implements rle {
-    public final ule a;
-    public final sd0 b;
-    public final cg0 c;
-    public final bwa d;
-    public final TextView e;
-    public final ImageView f;
-    public final an h;
-    public final an n;
-    public int r;
+public class pla extends za9 {
+    public final Context c;
+    public boolean d;
+    public er2 e;
+    public final /* synthetic */ tla f;
 
-    public pla(Context context, ule uleVar) {
-        super(context);
-        this.a = uleVar;
-        setOrientation(0);
-        this.b = new sd0((ule) null);
-        cg0 cg0Var = new cg0(context);
-        this.c = cg0Var;
-        cg0Var.setRoundRadius(nm.M(14.0f));
-        bwa bwaVar = new bwa(context);
-        this.d = bwaVar;
-        bwaVar.setTextSize(15);
-        bwaVar.setTypeface(nm.o());
-        ane.W(bwaVar, yle.A6, uleVar);
-        this.h = new an(nm.M(24.0f), 7, bwaVar, false);
-        this.n = new an(nm.M(24.0f), 7, bwaVar, false);
-        bwaVar.addOnAttachStateChangeListener(new ge(this, (byte) 18));
-        TextView textView = new TextView(context);
-        this.e = textView;
-        textView.setPadding(nm.M(6.66f), 0, nm.M(6.66f), 0);
-        textView.setTextSize(1, 11.0f);
-        textView.setTypeface(nm.o());
-        textView.setGravity(17);
-        ane.X(textView, yle.Bi, uleVar);
-        int M = nm.M(10.0f);
-        int i = yle.xi;
-        ShapeDrawable Z = yle.Z(M, yle.u0(i, uleVar));
-        wme M2 = ane.M(i);
-        textView.setBackground(Z);
-        ane.j(textView, Z, M2, null, uleVar);
-        ImageView imageView = new ImageView(context);
-        this.f = imageView;
-        imageView.setImageResource(R.drawable.msg_arrowright);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        ane.s(imageView, yle.g6, uleVar, PorterDuff.Mode.SRC_IN);
-        if (!fj6.a0) {
-            bwaVar.setGravity(19);
-            addView(cg0Var, euh.t(28, 28, 19, 18, 0, 18, 0));
-            addView(bwaVar, euh.q(0, -1, 1.0f, ex7.D1, 0, 0, 18, 0));
-            addView(textView, euh.q(-2, 20, 0.0f, 16, 0, 0, 0, 0));
-            addView(imageView, euh.q(24, 24, 0.0f, 21, 0, 0, 12, 0));
-            return;
+    public pla(tla tlaVar, Context context) {
+        this.f = tlaVar;
+        this.c = context;
+    }
+
+    @Override // qb9
+    public boolean D(rc9 rc9Var) {
+        return false;
+    }
+
+    @Override // za9
+    public final boolean E(rb9 rb9Var) {
+        tla tlaVar = this.f;
+        if (!tlaVar.x0()) {
+            int D1 = tlaVar.D1(this);
+            int[] iArr = tlaVar.f1;
+            int ceil = (int) Math.ceil(e() / (D1 != -1 ? iArr[1] : iArr[0]));
+            if (rb9Var.getChildCount() != 0 && tla.l1(rb9Var) * ceil > rb9Var.getMeasuredHeight()) {
+                return true;
+            }
         }
-        bwaVar.setGravity(21);
-        imageView.setScaleX(-1.0f);
-        addView(imageView, euh.q(24, 24, 0.0f, 19, 12, 0, 0, 0));
-        addView(textView, euh.q(-2, 20, 0.0f, 16, 0, 0, 0, 0));
-        addView(bwaVar, euh.q(0, -1, 1.0f, ex7.D1, 18, 0, 0, 0));
-        addView(cg0Var, euh.t(28, 28, 21, 18, 0, 18, 0));
+        return false;
     }
 
-    @Override // rle
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(yle.ii));
+    @Override // za9
+    public String F(int i) {
+        ArrayList arrayList = this.f.i1[0].e;
+        if (arrayList.isEmpty()) {
+            return "";
+        }
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            if (i <= ((ala) arrayList.get(i2)).b) {
+                return ((ala) arrayList.get(i2)).a;
+            }
+        }
+        return ((ala) c50.g(1, arrayList)).a;
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(48.0f), TLObject.FLAG_30));
+    @Override // za9
+    public final void G(rb9 rb9Var, float f, int[] iArr) {
+        int l1 = tla.l1(rb9Var);
+        tla tlaVar = this.f;
+        int D1 = tlaVar.D1(this);
+        int[] iArr2 = tlaVar.f1;
+        int i = D1 != -1 ? iArr2[1] : iArr2[0];
+        int ceil = (int) (Math.ceil(e() / i) * l1);
+        int measuredHeight = rb9Var.getMeasuredHeight() - rb9Var.getPaddingTop();
+        if (l1 == 0) {
+            iArr[1] = 0;
+            iArr[0] = 0;
+        } else {
+            float f2 = f * (ceil - measuredHeight);
+            iArr[0] = ((int) (f2 / l1)) * i;
+            iArr[1] = ((int) f2) % l1;
+        }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:11:0x0092  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x009c  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x00a8  */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x006c  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0064  */
+    @Override // za9
+    public final float H(rb9 rb9Var) {
+        tla tlaVar = this.f;
+        int D1 = tlaVar.D1(this);
+        int[] iArr = tlaVar.f1;
+        int i = D1 != -1 ? iArr[1] : iArr[0];
+        int ceil = (int) Math.ceil(e() / i);
+        if (rb9Var.getChildCount() == 0) {
+            return 0.0f;
+        }
+        int l1 = tla.l1(rb9Var);
+        if (RecyclerView.U(rb9Var.getChildAt(0)) < 0) {
+            return 0.0f;
+        }
+        return (((r3 / i) * l1) - (r2.getTop() - rb9Var.getPaddingTop())) / ((ceil * l1) - (rb9Var.getMeasuredHeight() - rb9Var.getPaddingTop()));
+    }
+
+    @Override // za9
+    public void I() {
+        this.f.u1(0, true);
+    }
+
+    @Override // za9
+    public final void J(rb9 rb9Var) {
+        if (this.d) {
+            this.d = false;
+            int i = 0;
+            for (int i2 = 0; i2 < rb9Var.getChildCount(); i2++) {
+                View childAt = rb9Var.getChildAt(i2);
+                if (childAt instanceof wla) {
+                    i = ((wla) childAt).getMessageId();
+                }
+                if (i != 0) {
+                    break;
+                }
+            }
+            if (i == 0) {
+                this.f.N(0, rb9Var, true);
+            }
+        }
+    }
+
+    @Override // za9
+    public final void K() {
+        this.d = true;
+        wka R = this.f.R(0);
+        if (R != null) {
+            tla.t1(R, null, false);
+        }
+    }
+
+    public int L(int i) {
+        return this.f.i1[0].m + i;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:14:0x0032, code lost:
+    
+        if (r0[1] != false) goto L14;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:21:0x004b, code lost:
+    
+        if (r5[1] != false) goto L20;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:38:0x007c, code lost:
+    
+        if (r3[1] != false) goto L39;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:40:0x0080, code lost:
+    
+        if (r0.l == false) goto L39;
+     */
+    @Override // vb9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public void set(int i) {
-        Long h;
-        k2d f = t9f.h(i).f();
-        sd0 sd0Var = this.b;
-        sd0Var.p(f);
-        cg0 cg0Var = this.c;
-        cg0Var.getImageReceiver().d = i;
-        cg0Var.g(f, sd0Var);
-        String r = faf.r(f);
-        bwa bwaVar = this.d;
-        bwaVar.l(r, false);
-        Integer valueOf = Integer.valueOf(i);
-        an anVar = this.h;
-        anVar.y = valueOf;
-        Integer valueOf2 = Integer.valueOf(i);
-        an anVar2 = this.n;
-        anVar2.y = valueOf2;
-        int i2 = yle.ii;
-        ule uleVar = this.a;
-        anVar.k(Integer.valueOf(yle.u0(i2, uleVar)));
-        if (f != null) {
-            long j = f.bot_verification_icon;
-            if (j != 0) {
-                anVar.j(j, false);
-                h = faf.h(f);
-                anVar2.k(Integer.valueOf(yle.u0(i2, uleVar)));
-                if (h == null) {
-                    anVar2.j(h.longValue(), false);
-                } else if (f == null || !f.premium) {
-                    anVar2.g(null, false);
-                } else {
-                    anVar2.g(getContext().getResources().getDrawable(R.drawable.msg_premium_liststar).mutate(), false);
+    public int b() {
+        int size;
+        tla tlaVar = this.f;
+        boolean B = nth.B(tlaVar.c1);
+        kla[] klaVarArr = tlaVar.i1;
+        if (B) {
+            if (klaVarArr[0].a.size() != 0 || klaVarArr[0].g) {
+                if (klaVarArr[0].a.size() == 0) {
+                    boolean[] zArr = klaVarArr[0].i;
+                    if (zArr[0]) {
+                    }
+                    return 0;
                 }
-                if (anVar.d()) {
-                    anVar = null;
+                kla klaVar = klaVarArr[0];
+                size = klaVar.a.size() + klaVar.m;
+                if (size != 0) {
+                    boolean[] zArr2 = klaVarArr[0].i;
+                    if (zArr2[0]) {
+                    }
+                    return size + 1;
                 }
-                bwaVar.setLeftDrawable(anVar);
-                if (anVar2.d()) {
-                    anVar2 = null;
-                }
-                bwaVar.i(anVar2);
-                int i3 = cn7.c0(i).O;
-                int i4 = i3 <= 0 ? 8 : 0;
-                TextView textView = this.e;
-                textView.setVisibility(i4);
-                textView.setText(fj6.E(i3, ','));
+                return size;
             }
+            return 1;
         }
-        anVar.g(null, false);
-        h = faf.h(f);
-        anVar2.k(Integer.valueOf(yle.u0(i2, uleVar)));
-        if (h == null) {
+        kla klaVar2 = klaVarArr[0];
+        if (klaVar2.o) {
+            return klaVar2.c();
         }
-        if (anVar.d()) {
+        if (klaVar2.a.size() != 0 || klaVarArr[0].g) {
+            if (klaVarArr[0].a.size() == 0) {
+                kla klaVar3 = klaVarArr[0];
+                boolean[] zArr3 = klaVar3.i;
+                if (zArr3[0]) {
+                }
+            }
+            if (klaVarArr[0].c() != 0) {
+                int c = klaVarArr[0].c();
+                kla klaVar4 = klaVarArr[0];
+                return Math.max(c, klaVar4.a.size() + klaVar4.m);
+            }
+            kla klaVar5 = klaVarArr[0];
+            size = klaVar5.a.size() + klaVar5.m;
+            if (size == 0) {
+                return size;
+            }
+            kla klaVar6 = klaVarArr[0];
+            boolean[] zArr4 = klaVar6.i;
+            if (zArr4[0] && zArr4[1]) {
+                return size;
+            }
+            int i = klaVar6.n;
+            if (i != 0) {
+                return size + i;
+            }
+            return size + 1;
         }
-        bwaVar.setLeftDrawable(anVar);
-        if (anVar2.d()) {
-        }
-        bwaVar.i(anVar2);
-        int i32 = cn7.c0(i).O;
-        if (i32 <= 0) {
-        }
-        TextView textView2 = this.e;
-        textView2.setVisibility(i4);
-        textView2.setText(fj6.E(i32, ','));
+        return 1;
     }
 
-    @Override // rle
-    public final void updateColors() {
-        int i = yle.A6;
-        ule uleVar = this.a;
-        int u0 = yle.u0(i, uleVar);
-        bwa bwaVar = this.d;
-        bwaVar.setTextColor(u0);
-        TextView textView = this.e;
-        yle.B1(yle.u0(yle.xi, uleVar), textView.getBackground());
-        textView.invalidate();
-        int u02 = yle.u0(yle.g6, uleVar);
-        int i2 = this.r;
-        ImageView imageView = this.f;
-        if (u02 != i2 || imageView.getColorFilter() == null) {
-            this.r = u02;
-            imageView.setColorFilter(new PorterDuffColorFilter(u02, PorterDuff.Mode.SRC_IN));
-        }
-        int i3 = yle.ii;
-        this.n.k(Integer.valueOf(yle.u0(i3, uleVar)));
-        try {
-            an anVar = this.h;
-            if (anVar != null) {
-                anVar.k(Integer.valueOf(yle.u0(i3, uleVar)));
-                bwaVar.invalidate();
+    @Override // vb9
+    public int d(int i) {
+        kla[] klaVarArr = this.f.i1;
+        if (!this.d && klaVarArr[0].a.size() == 0) {
+            kla klaVar = klaVarArr[0];
+            if (!klaVar.g && klaVar.l) {
+                return 2;
             }
-        } catch (Exception e) {
-            ug4.g(e, true);
         }
+        kla klaVar2 = klaVarArr[0];
+        int i2 = klaVar2.m;
+        klaVar2.a.size();
+        int i3 = klaVarArr[0].m;
+        return 0;
+    }
+
+    @Override // vb9
+    public int e() {
+        return this.f.i1[0].c();
+    }
+
+    @Override // vb9
+    public void t(rc9 rc9Var, int i) {
+        if (rc9Var.f == 0) {
+            tla tlaVar = this.f;
+            kla klaVar = tlaVar.i1[0];
+            ArrayList arrayList = klaVar.a;
+            int i2 = i - klaVar.m;
+            View view = rc9Var.a;
+            if (view instanceof wla) {
+                wla wlaVar = (wla) view;
+                int messageId = wlaVar.getMessageId();
+                int D1 = tlaVar.D1(this);
+                int[] iArr = tlaVar.f1;
+                int i3 = D1 != -1 ? iArr[1] : iArr[0];
+                if (i2 < 0 || i2 >= arrayList.size()) {
+                    wlaVar.k(i3, null, false);
+                    wlaVar.j(false, false);
+                    return;
+                }
+                z77 z77Var = (z77) arrayList.get(i2);
+                boolean z = z77Var.j1() == messageId;
+                if (tlaVar.r1) {
+                    wlaVar.j(tlaVar.S0[(z77.E0(z77Var.k) > tlaVar.c1 ? 1 : (z77.E0(z77Var.k) == tlaVar.c1 ? 0 : -1)) == 0 ? (char) 0 : (char) 1].indexOfKey(z77Var.j1()) >= 0, z);
+                } else {
+                    wlaVar.j(false, z);
+                }
+                wlaVar.k(i3, z77Var, false);
+            }
+        }
+    }
+
+    @Override // vb9
+    public rc9 x(ViewGroup viewGroup, int i) {
+        tla tlaVar = this.f;
+        wue wueVar = tlaVar.u1;
+        Context context = this.c;
+        if (i != 0 && i != 19) {
+            pj G = tla.G(0, tlaVar.c1, wueVar, context);
+            G.setLayoutParams(new dc9(-1, -1));
+            return new bb9(G);
+        }
+        if (this.e == null) {
+            this.e = new er2(viewGroup.getContext(), wueVar);
+        }
+        wla wlaVar = new wla(context, this.e, tlaVar.k1.getCurrentAccount());
+        wlaVar.setSpaced(true);
+        if (i == 19) {
+            wlaVar.A0 = true;
+        }
+        wlaVar.setGradientView(tlaVar.b);
+        if (tlaVar.D1(this) != -1) {
+            wlaVar.h0 = true;
+        }
+        wlaVar.setLayoutParams(new dc9(-1, -2));
+        return new bb9(wlaVar);
     }
 }

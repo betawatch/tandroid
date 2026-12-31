@@ -1,39 +1,107 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class yt0 implements ax7 {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ ax7[] b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ ut0 d;
+import android.app.Activity;
+import java.util.HashSet;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-    public yt0(long j, ax7[] ax7VarArr, int i, ut0 ut0Var) {
-        this.a = j;
-        this.b = ax7VarArr;
-        this.c = i;
-        this.d = ut0Var;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class yt0 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+
+    public /* synthetic */ yt0(gu0 gu0Var, TwoStepVerificationActivity twoStepVerificationActivity, Activity activity, boolean z, long j) {
+        this.a = (byte) 0;
+        this.d = gu0Var;
+        this.e = twoStepVerificationActivity;
+        this.f = activity;
+        this.c = z;
+        this.b = j;
     }
 
-    @Override // ax7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        sp6 sp6Var;
-        int i3 = ex7.y0;
-        if (i != i3 || (sp6Var = (sp6) objArr[0]) == null) {
-            return;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, jxb jxbVar) {
+        byte b = this.a;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        switch (b) {
+            case 0:
+                pm.h3(new zt0((gu0) obj3, jxbVar, (TwoStepVerificationActivity) obj2, (Activity) obj, this.c, this.b, tLObject));
+                break;
+            case 1:
+                pm.h3(new ef2((gf2) obj3, tLObject, this.b, this.c, (String) obj2, (ud) obj));
+                break;
+            case 2:
+                j47 j47Var = (j47) obj3;
+                j47Var.getClass();
+                pm.h3(new zt0(j47Var, jxbVar, tLObject, (csb) obj2, this.c, this.b, (l47) obj));
+                break;
+            case 3:
+                gg7 gg7Var = (gg7) obj3;
+                bm6 bm6Var = (bm6) obj2;
+                cg7 cg7Var = (cg7) obj;
+                khd khdVar = null;
+                if (tLObject != null) {
+                    khd khdVar2 = (khd) tLObject;
+                    if (!khdVar2.peers.isEmpty()) {
+                        pm.h3(new a27(gg7Var, khdVar2, (byte) 22));
+                        khdVar = khdVar2;
+                    }
+                }
+                pm.h3(new bu0((Object) gg7Var, (Object) khdVar, (Object) bm6Var, this.b, (Object) cg7Var, this.c, (byte) 4));
+                break;
+            case 4:
+                pm.h3(new bu0((t8b) obj3, jxbVar, this.c, this.b, (yjf) obj2, (wue) obj));
+                break;
+            case 5:
+                pm.h3(new bu0((r5f) obj3, tLObject, this.c, this.b, (HashSet) obj2, (k50) obj));
+                break;
+            default:
+                pm.h3(new zt0((ecf) obj3, (bcf) obj2, tLObject, this.c, jxbVar, this.b, (HashSet) obj));
+                break;
         }
-        long j = this.a;
-        if (sp6Var.d(j)) {
-            d5d d5dVar = (d5d) sp6Var.f(j);
-            ax7[] ax7VarArr = this.b;
-            if (ax7VarArr[0] != null) {
-                ex7.f(this.c).n(ax7VarArr[0], i3);
-                ax7VarArr[0] = null;
-            }
-            if (!(d5dVar instanceof e5d)) {
-                d5dVar = null;
-            }
-            this.d.a(d5dVar);
-        }
+    }
+
+    public /* synthetic */ yt0(jh0 jh0Var, Object obj, boolean z, long j, Object obj2, byte b) {
+        this.a = b;
+        this.d = jh0Var;
+        this.e = obj;
+        this.c = z;
+        this.b = j;
+        this.f = obj2;
+    }
+
+    public /* synthetic */ yt0(gf2 gf2Var, long j, boolean z, String str, ud udVar) {
+        this.a = (byte) 1;
+        this.d = gf2Var;
+        this.b = j;
+        this.c = z;
+        this.e = str;
+        this.f = udVar;
+    }
+
+    public /* synthetic */ yt0(gg7 gg7Var, bm6 bm6Var, long j, cg7 cg7Var, boolean z) {
+        this.a = (byte) 3;
+        this.d = gg7Var;
+        this.e = bm6Var;
+        this.b = j;
+        this.f = cg7Var;
+        this.c = z;
+    }
+
+    public /* synthetic */ yt0(Object obj, boolean z, long j, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.c = z;
+        this.b = j;
+        this.e = obj2;
+        this.f = obj3;
     }
 }

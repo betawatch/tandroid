@@ -1,32 +1,18 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.view.View;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class l56 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ u56 b;
+public final class l56 implements View.OnLayoutChangeListener {
+    public boolean a;
 
-    public /* synthetic */ l56(u56 u56Var, byte b) {
-        this.a = b;
-        this.b = u56Var;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        u56 u56Var = this.b;
-        switch (b) {
-            case 0:
-                u56Var.O1.setTranslationY(0.0f);
-                break;
-            default:
-                u56Var.R1 = false;
-                u56Var.O1.setTranslationY(0.0f);
-                u56Var.d0();
-                break;
+    @Override // android.view.View.OnLayoutChangeListener
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        boolean z = i4 - i2 > i3 - i;
+        if (z != this.a) {
+            pm.h3(new hp3(this));
+            this.a = z;
         }
     }
 }

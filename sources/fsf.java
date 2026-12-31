@@ -1,55 +1,71 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import j$.util.Objects;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class fsf {
+    public static final fsf k;
+    public final float a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final float f;
+    public final float[] g;
+    public final float h;
+    public final float i;
+    public final float j;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class fsf extends vo {
-    public final /* synthetic */ byte s;
-    public final /* synthetic */ isf w;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ fsf(isf isfVar, Context context, byte b) {
-        super(context, false, true, true, true, true);
-        this.s = b;
-        this.w = isfVar;
-    }
-
-    public final /* synthetic */ void e(Canvas canvas) {
-        super.onDraw(canvas);
-    }
-
-    public final /* synthetic */ void f(Canvas canvas) {
-        super.onDraw(canvas);
-    }
-
-    @Override // vo, android.view.View
-    public final void onDraw(Canvas canvas) {
-        byte b = this.s;
-        byte b2 = 4;
-        isf isfVar = this.w;
-        switch (b) {
-            case 0:
-                float c = getDrawable().c();
-                float a = isfVar.a();
-                float min = (((c > 0.0f ? Math.min(1.0f, isfVar.c0 / c) : 1.0f) - a) * isfVar.b0) + a;
-                isfVar.b = min;
-                int save = canvas.save();
-                canvas.scale(min, min, 0.0f, getHeight() / 2.0f);
-                float f = (1.0f - isfVar.b0) * isfVar.k0.f(false, isfVar.i0);
-                uo drawable = getDrawable();
-                Objects.requireNonNull(drawable);
-                isfVar.c(f, new nhf(drawable, b2), new lkf(this, canvas, (byte) 19));
-                canvas.restoreToCount(save);
-                break;
-            default:
-                float f2 = (1.0f - isfVar.b0) * isfVar.k0.f(false, isfVar.i0);
-                uo drawable2 = getDrawable();
-                Objects.requireNonNull(drawable2);
-                isfVar.c(f2, new nhf(drawable2, b2), new lkf(this, canvas, (byte) 20));
-                break;
+    static {
+        float c = (float) ((v53.c() * 63.66197723675813d) / 100.0d);
+        float[] fArr = v53.c;
+        float f = fArr[0];
+        float[][] fArr2 = v53.a;
+        float[] fArr3 = fArr2[0];
+        float f2 = fArr3[0] * f;
+        float f3 = fArr[1];
+        float f4 = (fArr3[1] * f3) + f2;
+        float f5 = fArr[2];
+        float f6 = (fArr3[2] * f5) + f4;
+        float[] fArr4 = fArr2[1];
+        float f7 = (fArr4[2] * f5) + (fArr4[1] * f3) + (fArr4[0] * f);
+        float[] fArr5 = fArr2[2];
+        float f8 = (f5 * fArr5[2]) + (f3 * fArr5[1]) + (f * fArr5[0]);
+        float B = loa.B((float) Math.exp(((-c) - 42.0f) / 92.0f), 0.2777778f, 1.0f, 1.0f);
+        double d = B;
+        if (d > 1.0d) {
+            B = 1.0f;
+        } else if (d < 0.0d) {
+            B = 0.0f;
         }
+        float[] fArr6 = {(((100.0f / f6) * B) + 1.0f) - B, (((100.0f / f7) * B) + 1.0f) - B, (((100.0f / f8) * B) + 1.0f) - B};
+        float f9 = 1.0f / ((5.0f * c) + 1.0f);
+        float C = loa.C(f9, f9, f9, f9);
+        float f10 = 1.0f - C;
+        float cbrt = (0.1f * f10 * f10 * ((float) Math.cbrt(c * 5.0d))) + (C * c);
+        float c2 = v53.c() / fArr[1];
+        double d2 = c2;
+        float sqrt = ((float) Math.sqrt(d2)) + 1.48f;
+        float pow = 0.725f / ((float) Math.pow(d2, 0.2d));
+        float[] fArr7 = {(float) Math.pow(((fArr6[0] * cbrt) * f6) / 100.0d, 0.42d), (float) Math.pow(((fArr6[1] * cbrt) * f7) / 100.0d, 0.42d), (float) Math.pow(((fArr6[2] * cbrt) * f8) / 100.0d, 0.42d)};
+        float f11 = fArr7[0];
+        float f12 = (f11 * 400.0f) / (f11 + 27.13f);
+        float f13 = fArr7[1];
+        float f14 = (f13 * 400.0f) / (f13 + 27.13f);
+        float f15 = fArr7[2];
+        float[] fArr8 = {f12, f14, (400.0f * f15) / (f15 + 27.13f)};
+        k = new fsf(c2, loa.A(fArr8[2], 0.05f, (fArr8[0] * 2.0f) + fArr8[1], pow), pow, pow, 0.69f, 1.0f, fArr6, cbrt, (float) Math.pow(cbrt, 0.25d), sqrt);
+    }
+
+    public fsf(float f, float f2, float f3, float f4, float f5, float f6, float[] fArr, float f7, float f8, float f9) {
+        this.f = f;
+        this.a = f2;
+        this.b = f3;
+        this.c = f4;
+        this.d = f5;
+        this.e = f6;
+        this.g = fArr;
+        this.h = f7;
+        this.i = f8;
+        this.j = f9;
     }
 }

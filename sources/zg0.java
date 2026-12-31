@@ -1,90 +1,146 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
-import android.util.SparseArray;
-import java.nio.ByteBuffer;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.util.Property;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class zg0 extends a43 {
-    public final mhg b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class zg0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public int b;
+    public final /* synthetic */ Object c;
 
-    public zg0(mhg mhgVar) {
-        super((byte) 2);
-        this.b = mhgVar;
+    public zg0(ChatActivityEnterView chatActivityEnterView) {
+        this.a = (byte) 1;
+        this.c = chatActivityEnterView;
+        this.b = -1;
     }
 
-    @Override // a43
-    public final void d() {
-        super.d();
-        this.b.l();
+    @Override // java.lang.Runnable
+    public final void run() {
+        int currentPage;
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                bh0 bh0Var = (bh0) obj;
+                if (bh0Var.a && bh0Var.getParent() != null && this.b == bh0Var.c) {
+                    bh0Var.a = false;
+                    if (bh0Var.o()) {
+                        try {
+                            bh0Var.performHapticFeedback(0);
+                        } catch (Exception unused) {
+                        }
+                        MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
+                        bh0Var.onTouchEvent(obtain);
+                        obtain.recycle();
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
+                ny1 ny1Var = chatActivityEnterView.Y0;
+                if (ny1Var != null && (currentPage = ny1Var.getCurrentPage()) != this.b) {
+                    this.b = currentPage;
+                    boolean z = chatActivityEnterView.p4;
+                    boolean z2 = currentPage == 1 || currentPage == 2;
+                    chatActivityEnterView.p4 = z2;
+                    boolean z3 = chatActivityEnterView.q4;
+                    chatActivityEnterView.q4 = currentPage == 0;
+                    if (chatActivityEnterView.r4) {
+                        if (chatActivityEnterView.J2 != 0) {
+                            chatActivityEnterView.g2(currentPage != 0 ? 1 : 2, true);
+                            chatActivityEnterView.S();
+                        } else if (!z2) {
+                            chatActivityEnterView.h2(false, true, false, true);
+                        }
+                    }
+                    if (z != chatActivityEnterView.p4 || z3 != chatActivityEnterView.q4) {
+                        chatActivityEnterView.R(true);
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                int i = this.b;
+                we2 we2Var = (we2) obj;
+                cc9 layoutManager = we2Var.u1.getLayoutManager();
+                if (layoutManager != null) {
+                    int min = i > we2Var.I1 ? Math.min(i + 1, we2Var.p1.d.size() - 1) : Math.max(i - 1, 0);
+                    te2 te2Var = we2Var.z1;
+                    te2Var.a = min;
+                    layoutManager.v0(te2Var);
+                }
+                we2Var.I1 = i;
+                break;
+            case 3:
+                int i2 = this.b;
+                b58 b58Var = (b58) obj;
+                if (((zg0) b58Var.f) == this) {
+                    ArrayList arrayList = new ArrayList();
+                    TextView textView = (TextView) ((ArrayList) b58Var.b).get(i2);
+                    Property property = View.SCALE_X;
+                    arrayList.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, 0.0f));
+                    Property property2 = View.SCALE_Y;
+                    arrayList.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property2, 0.0f));
+                    Property property3 = View.ALPHA;
+                    arrayList.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property3, 0.0f));
+                    TextView textView2 = (TextView) ((ArrayList) b58Var.c).get(i2);
+                    arrayList.add(ObjectAnimator.ofFloat(textView2, (Property<TextView, Float>) property, 1.0f));
+                    arrayList.add(ObjectAnimator.ofFloat(textView2, (Property<TextView, Float>) property2, 1.0f));
+                    arrayList.add(ObjectAnimator.ofFloat(textView2, (Property<TextView, Float>) property3, 1.0f));
+                    AnimatorSet animatorSet = new AnimatorSet();
+                    b58Var.e = animatorSet;
+                    animatorSet.setDuration(150L);
+                    ((AnimatorSet) b58Var.e).playTogether(arrayList);
+                    ((AnimatorSet) b58Var.e).addListener(new eu7(this, (byte) 7));
+                    ((AnimatorSet) b58Var.e).start();
+                    break;
+                }
+                break;
+            case 4:
+                tia tiaVar = (tia) obj;
+                if (tiaVar.a && tiaVar.getParent() != null && this.b == tiaVar.c) {
+                    tiaVar.a = false;
+                    try {
+                        tiaVar.performHapticFeedback(0);
+                    } catch (Exception unused2) {
+                    }
+                    int i3 = tiaVar.h;
+                    if (i3 >= 0) {
+                        tiaVar.y.C(((CharSequence) tiaVar.I.get(i3)).toString(), true);
+                    }
+                    MotionEvent obtain2 = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
+                    tiaVar.onTouchEvent(obtain2);
+                    obtain2.recycle();
+                    break;
+                }
+                break;
+            case 5:
+                ((ofg) obj).b(this.b);
+                break;
+            default:
+                ((dui) obj).H.b(this.b);
+                break;
+        }
     }
 
-    public final SparseArray h(cl2 cl2Var) {
-        yg0[] yg0VarArr;
-        if (cl2Var == null) {
-            ej6.j("No frame supplied.");
-            return null;
-        }
-        pii b = pii.b(cl2Var);
-        Bitmap bitmap = (Bitmap) cl2Var.d;
-        mhg mhgVar = this.b;
-        if (bitmap != null) {
-            if (mhgVar.k()) {
-                try {
-                    u08 u08Var = new u08(bitmap);
-                    uai uaiVar = (uai) mhgVar.m();
-                    ryh.h(uaiVar);
-                    Parcel a = uaiVar.a();
-                    int i = ctg.a;
-                    a.writeStrongBinder(u08Var);
-                    ctg.a(a, b);
-                    Parcel S = uaiVar.S(a, 2);
-                    yg0[] yg0VarArr2 = (yg0[]) S.createTypedArray(yg0.CREATOR);
-                    S.recycle();
-                    yg0VarArr = yg0VarArr2;
-                } catch (RemoteException e) {
-                    Log.e("BarcodeNativeHandle", "Error calling native barcode detector", e);
-                    yg0VarArr = new yg0[0];
-                }
-            } else {
-                yg0VarArr = new yg0[0];
-            }
-            if (yg0VarArr == null) {
-                ej6.j("Internal barcode detector error; check logcat output.");
-                return null;
-            }
-        } else {
-            ByteBuffer v = cl2Var.v();
-            ryh.h(v);
-            if (mhgVar.k()) {
-                try {
-                    u08 u08Var2 = new u08(v);
-                    uai uaiVar2 = (uai) mhgVar.m();
-                    ryh.h(uaiVar2);
-                    Parcel a2 = uaiVar2.a();
-                    int i2 = ctg.a;
-                    a2.writeStrongBinder(u08Var2);
-                    ctg.a(a2, b);
-                    Parcel S2 = uaiVar2.S(a2, 1);
-                    yg0[] yg0VarArr3 = (yg0[]) S2.createTypedArray(yg0.CREATOR);
-                    S2.recycle();
-                    yg0VarArr = yg0VarArr3;
-                } catch (RemoteException e2) {
-                    Log.e("BarcodeNativeHandle", "Error calling native barcode detector", e2);
-                    yg0VarArr = new yg0[0];
-                }
-            } else {
-                yg0VarArr = new yg0[0];
-            }
-        }
-        SparseArray sparseArray = new SparseArray(yg0VarArr.length);
-        for (yg0 yg0Var : yg0VarArr) {
-            sparseArray.append(yg0Var.b.hashCode(), yg0Var);
-        }
-        return sparseArray;
+    public /* synthetic */ zg0(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+    }
+
+    public /* synthetic */ zg0(ViewGroup viewGroup, byte b) {
+        this.a = b;
+        this.c = viewGroup;
     }
 }

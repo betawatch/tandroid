@@ -1,38 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class sbi extends pki {
-    private static final sbi zzb;
-    private int zzd;
-    private int zze = 0;
-    private Object zzf;
-    private long zzg;
+public final /* synthetic */ class sbi implements x19 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mcf b;
 
-    static {
-        sbi sbiVar = new sbi();
-        zzb = sbiVar;
-        pki.e(sbi.class, sbiVar);
+    public /* synthetic */ sbi(mcf mcfVar, byte b) {
+        this.a = b;
+        this.b = mcfVar;
     }
 
-    @Override // pki
-    public final Object h(int i, pki pkiVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    @Override // x19
+    public final Object get() {
+        byte b = this.a;
+        mcf mcfVar = this.b;
+        switch (b) {
+            case 0:
+                return mcfVar.a("FIREBASE_ML_SDK", new y44("json"), wii.y);
+            case 1:
+                return mcfVar.a("FIREBASE_ML_SDK", new y44("proto"), qci.y);
+            case 2:
+                return mcfVar.a("FIREBASE_ML_SDK", new y44("json"), yj2.H);
+            case 3:
+                return mcfVar.a("FIREBASE_ML_SDK", new y44("proto"), jri.H);
+            case 4:
+                return mcfVar.a("FIREBASE_ML_SDK", new y44("json"), ojh.H);
+            case 5:
+                return mcfVar.a("FIREBASE_ML_SDK", new y44("proto"), fk7.H);
+            case 6:
+                return mcfVar.a("FIREBASE_ML_SDK", new y44("json"), rfi.H);
+            default:
+                return mcfVar.a("FIREBASE_ML_SDK", new y44("proto"), qci.I);
         }
-        if (i2 == 2) {
-            return new mmi(zzb, "\u0001\u0004\u0001\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001စ\u0000\u0002:\u0000\u00035\u0000\u00048\u0000", new Object[]{"zzf", "zze", "zzd", "zzg"});
-        }
-        if (i2 == 3) {
-            return new sbi();
-        }
-        if (i2 == 4) {
-            return new reh(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
     }
 }

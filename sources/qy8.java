@@ -1,106 +1,139 @@
 // default package
 
-import android.app.ActivityManager;
-import android.app.Application;
-import android.content.Context;
-import android.os.Build;
-import android.os.Process;
+import android.text.SpannableStringBuilder;
+import android.text.TextPaint;
+import android.view.View;
+import android.widget.LinearLayout;
 import java.util.ArrayList;
-import java.util.List;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class qy8 {
-    public static final qy8 a = new qy8();
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class qy8 extends mrf {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ wue b;
+    public final /* synthetic */ sja c;
 
-    public static ArrayList a(Context context) {
-        List<ActivityManager.RunningAppProcessInfo> list;
-        context.getClass();
-        int i = context.getApplicationInfo().uid;
-        String str = context.getApplicationInfo().processName;
-        Object systemService = context.getSystemService("activity");
-        ActivityManager activityManager = systemService instanceof ActivityManager ? (ActivityManager) systemService : null;
-        if (activityManager == null || (list = activityManager.getRunningAppProcesses()) == null) {
-            list = d64.a;
-        }
-        ArrayList arrayList = new ArrayList();
-        for (Object obj : list) {
-            if (obj != null) {
-                arrayList.add(obj);
-            }
-        }
-        ArrayList arrayList2 = new ArrayList();
-        int size = arrayList.size();
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj2 = arrayList.get(i3);
-            i3++;
-            if (((ActivityManager.RunningAppProcessInfo) obj2).uid == i) {
-                arrayList2.add(obj2);
-            }
-        }
-        ArrayList arrayList3 = new ArrayList(pn2.c(arrayList2, 10));
-        int size2 = arrayList2.size();
-        while (i2 < size2) {
-            Object obj3 = arrayList2.get(i2);
-            i2++;
-            ActivityManager.RunningAppProcessInfo runningAppProcessInfo = (ActivityManager.RunningAppProcessInfo) obj3;
-            qk5 qk5Var = new qk5();
-            String str2 = runningAppProcessInfo.processName;
-            if (str2 == null) {
-                i3g.j("Null processName");
-                return null;
-            }
-            qk5Var.e = str2;
-            qk5Var.a = runningAppProcessInfo.pid;
-            byte b = (byte) (qk5Var.d | 1);
-            qk5Var.b = runningAppProcessInfo.importance;
-            qk5Var.d = (byte) (b | 2);
-            qk5Var.c = vy5.a(str2, str);
-            qk5Var.d = (byte) (qk5Var.d | 4);
-            arrayList3.add(qk5Var.a());
-        }
-        return arrayList3;
+    public qy8(sja sjaVar, int i, wue wueVar) {
+        this.c = sjaVar;
+        this.a = i;
+        this.b = wueVar;
     }
 
-    public final n13 b(Context context) {
-        Object obj;
-        String str;
-        context.getClass();
-        int myPid = Process.myPid();
-        ArrayList a2 = a(context);
-        int size = a2.size();
+    @Override // mrf
+    public final void a(ArrayList arrayList) {
+        sja sjaVar = this.c;
+        b0b b0bVar = sjaVar.e;
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
         int i = 0;
-        while (true) {
-            if (i >= size) {
-                obj = null;
-                break;
-            }
-            obj = a2.get(i);
+        while (i < size) {
+            Object obj = arrayList.get(i);
             i++;
-            if (((fb0) ((n13) obj)).b == myPid) {
-                break;
+            Integer num = (Integer) obj;
+            int intValue = num.intValue();
+            if (intValue != -1 && intValue != -2) {
+                arrayList2.add(num);
             }
         }
-        n13 n13Var = (n13) obj;
-        if (n13Var != null) {
-            return n13Var;
+        b0bVar.l(arrayList2);
+        cz8 currentPage = sjaVar.getCurrentPage();
+        if (currentPage != null) {
+            int f = currentPage.d ? b0bVar.f(currentPage.e.d) + 1 : 0;
+            sjaVar.n.g(0.0f, f, f);
         }
-        int i2 = Build.VERSION.SDK_INT;
-        if (i2 > 33) {
-            str = Process.myProcessName();
-            str.getClass();
-        } else if (i2 < 28 || (str = Application.getProcessName()) == null) {
-            str = "";
+    }
+
+    @Override // mrf
+    public final void b(View view, int i, int i2) {
+        c0b c0bVar;
+        boolean z;
+        cz8 cz8Var = (cz8) view;
+        sja sjaVar = this.c;
+        b0b b0bVar = sjaVar.e;
+        if (i2 == 0) {
+            c0bVar = sjaVar.d;
+            z = false;
+        } else {
+            int i3 = i - 1;
+            if (i3 < 0) {
+                b0bVar.getClass();
+            } else if (i3 < b0bVar.d().size()) {
+                c0bVar = b0bVar.e(((kxc) b0bVar.d().get(i3)).collection_id);
+                z = true;
+            }
+            c0bVar = null;
+            z = true;
         }
-        qk5 qk5Var = new qk5();
-        qk5Var.e = str;
-        qk5Var.a = myPid;
-        byte b = (byte) (qk5Var.d | 1);
-        qk5Var.b = 0;
-        qk5Var.c = false;
-        qk5Var.d = (byte) (((byte) (b | 2)) | 4);
-        return qk5Var.a();
+        cz8Var.d = z;
+        cz8Var.e = c0bVar;
+        if (c0bVar != null) {
+            c0bVar.a();
+        }
+        cz8Var.g(false);
+        LinearLayout linearLayout = cz8Var.H;
+        if (linearLayout != null) {
+            linearLayout.setVisibility(cz8Var.a.e.h() ? 0 : 8);
+        }
+        cz8Var.setVisibleHeight(sjaVar.c0);
+        cz8Var.setHasTabs(!b0bVar.d().isEmpty());
+    }
+
+    @Override // mrf
+    public final boolean c(int i) {
+        return i != 0;
+    }
+
+    @Override // mrf
+    public final View d(int i) {
+        if (i == -1) {
+            return null;
+        }
+        int i2 = this.a;
+        wue wueVar = this.b;
+        sja sjaVar = this.c;
+        cz8 cz8Var = new cz8(sjaVar, i2, wueVar);
+        j35 j35Var = sjaVar.S;
+        if (j35Var != null) {
+            j35Var.b(cz8Var.f);
+        }
+        return cz8Var;
+    }
+
+    @Override // mrf
+    public final int e() {
+        return this.c.e.d().size() + 1;
+    }
+
+    @Override // mrf
+    public final int f(int i) {
+        if (i == 0) {
+            return -2;
+        }
+        return ((kxc) this.c.e.d().get(i - 1)).collection_id;
+    }
+
+    @Override // mrf
+    public final CharSequence g(int i) {
+        if (i == 0) {
+            return rf6.M0(2131750126, null);
+        }
+        kxc kxcVar = (kxc) this.c.e.d().get(i - 1);
+        if (kxcVar == null) {
+            return null;
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(kxcVar.title);
+        if (kxcVar.icon != null) {
+            TextPaint textPaint = new TextPaint(1);
+            textPaint.setTextSize(pm.M(16.0f));
+            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("e ");
+            spannableStringBuilder2.setSpan(new pn(kxcVar.icon, textPaint.getFontMetricsInt()), 0, 1, 33);
+            spannableStringBuilder.insert(0, (CharSequence) spannableStringBuilder2);
+        }
+        return spannableStringBuilder;
+    }
+
+    @Override // mrf
+    public final int h(int i) {
+        return i == 0 ? 0 : 1;
     }
 }

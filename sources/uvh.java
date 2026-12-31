@@ -1,50 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class uvh extends a8h {
-    private static final uvh zzb;
-    private int zzd;
-    private aph zze;
-    private long zzf;
+public final class uvh implements lw7 {
+    public static final uvh a = new uvh();
 
     static {
-        uvh uvhVar = new uvh();
-        zzb = uvhVar;
-        a8h.k(uvh.class, uvhVar);
+        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)));
     }
 
-    public static /* synthetic */ void n(uvh uvhVar, aph aphVar) {
-        uvhVar.zze = aphVar;
-        uvhVar.zzd |= 1;
-    }
-
-    public static /* synthetic */ void o(uvh uvhVar, long j) {
-        uvhVar.zzd |= 2;
-        uvhVar.zzf = j;
-    }
-
-    public static jvh p() {
-        return (jvh) zzb.f();
-    }
-
-    @Override // a8h
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new qgh(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဂ\u0001", new Object[]{"zzd", "zze", "zzf"});
-        }
-        if (i2 == 3) {
-            return new uvh();
-        }
-        if (i2 == 4) {
-            return new jvh(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
         throw null;
     }

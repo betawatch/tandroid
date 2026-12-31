@@ -1,87 +1,108 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.util.Calendar;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class aa3 implements gr4 {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class aa3 implements r26, rv7, te {
+    public static final aa3 b = new aa3(0);
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
 
-    public /* synthetic */ aa3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public /* synthetic */ aa3(byte b2) {
+        this.a = b2;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:27:0x0062  */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x006f  */
-    @Override // gr4
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object c(Object obj, wy2 wy2Var) {
-        z93 z93Var;
-        int i;
-        Object g;
-        byte b = this.a;
-        a8f a8fVar = a8f.a;
-        sz2 sz2Var = sz2.a;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                if (wy2Var instanceof z93) {
-                    z93Var = (z93) wy2Var;
-                    int i2 = z93Var.b;
-                    if ((i2 & TLObject.FLAG_31) != 0) {
-                        z93Var.b = i2 - TLObject.FLAG_31;
-                        Object obj3 = z93Var.a;
-                        i = z93Var.b;
-                        if (i != 0) {
-                            wzh.b(obj3);
-                            gr4 gr4Var = (gr4) obj2;
-                            gab gabVar = (gab) obj;
-                            if (gabVar instanceof ef9) {
-                                throw ((ef9) gabVar).b;
-                            }
-                            if (gabVar instanceof l83) {
-                                Object obj4 = ((l83) gabVar).b;
-                                z93Var.b = 1;
-                                return gr4Var.c(obj4, z93Var) == sz2Var ? sz2Var : a8fVar;
-                            }
-                            if (!(gabVar instanceof om4 ? true : gabVar instanceof h7f)) {
-                                throw new wr2();
-                            }
-                            rfe.b("This is a bug in DataStore. Please file a bug at: https://issuetracker.google.com/issues/new?component=907884&template=1466542");
-                        } else {
-                            if (i == 1) {
-                                wzh.b(obj3);
-                                return a8fVar;
-                            }
-                            rfe.b("call to 'resume' before 'invoke' with coroutine");
-                        }
-                        return null;
-                    }
+    @Override // rv7
+    public final String b(int i) {
+        switch (this.a) {
+            case 17:
+                return String.valueOf(i);
+            case 18:
+                switch (i) {
+                    case 0:
+                        return rf6.M0(2131748728, null);
+                    case 1:
+                        return rf6.M0(2131750752, null);
+                    case 2:
+                        return rf6.M0(2131748289, null);
+                    case 3:
+                        return rf6.M0(2131754126, null);
+                    case 4:
+                        return rf6.M0(2131748268, null);
+                    case 5:
+                        return rf6.M0(2131748706, null);
+                    case 6:
+                        return rf6.M0(2131748708, null);
+                    case 7:
+                        return rf6.M0(2131753849, null);
+                    case 8:
+                        return rf6.M0(2131745088, null);
+                    case 9:
+                        return rf6.M0(2131747362, null);
+                    case 10:
+                        return rf6.M0(2131747367, null);
+                    default:
+                        return rf6.M0(2131751528, null);
                 }
-                z93Var = new z93(this, wy2Var);
-                Object obj32 = z93Var.a;
-                i = z93Var.b;
-                if (i != 0) {
+            case 19:
+                if (i == 0) {
+                    return rf6.M0(2131748137, null);
                 }
-                return null;
-            case 1:
-                pa3 pa3Var = (pa3) obj2;
-                return ((pa3Var.h.j() instanceof om4) || (g = pa3Var.g(true, wy2Var)) != sz2Var) ? a8fVar : g;
+                Calendar calendar = Calendar.getInstance();
+                int i2 = calendar.get(1);
+                calendar.add(6, i);
+                long timeInMillis = calendar.getTimeInMillis();
+                if (calendar.get(1) != i2) {
+                    return rf6.D0().x0().format(timeInMillis);
+                }
+                return rf6.D0().z0().format(timeInMillis) + ", " + rf6.D0().v0().format(timeInMillis);
+            case 20:
             default:
-                oja ojaVar = (oja) obj;
-                fta ftaVar = (fta) obj2;
-                ojaVar.getClass();
-                ftaVar.h = ojaVar;
-                if (ftaVar.j) {
-                    ftaVar.j = false;
-                    ftaVar.b();
+                return rf6.G(i + 1, "Times", new Object[0]);
+            case 21:
+                return String.format("%02d", Integer.valueOf(i));
+            case 22:
+                return String.format("%02d", Integer.valueOf(i));
+            case 23:
+                Calendar calendar2 = Calendar.getInstance();
+                calendar2.set(5, 1);
+                calendar2.set(2, i);
+                return calendar2.getDisplayName(2, 1, Locale.getDefault());
+            case 24:
+                return String.format("%02d", Integer.valueOf(i));
+            case 25:
+                return String.format("%02d", Integer.valueOf(i));
+            case 26:
+                if (i == 0) {
+                    return rf6.M0(2131748137, null);
                 }
-                Object e = ftaVar.e(ojaVar.a.a, cta.a, wy2Var);
-                return e == sz2Var ? e : a8fVar;
+                Calendar calendar3 = Calendar.getInstance();
+                int i3 = calendar3.get(1);
+                calendar3.add(6, i);
+                long timeInMillis2 = calendar3.getTimeInMillis();
+                return calendar3.get(1) == i3 ? rf6.D0().v0().format(timeInMillis2) : rf6.D0().x0().format(timeInMillis2);
+            case 27:
+                return String.format("%02d", Integer.valueOf(i));
+            case 28:
+                return String.format("%02d", Integer.valueOf(i));
         }
+    }
+
+    @Override // r26
+    public final void m(Exception exc) {
+        switch (this.a) {
+            case 1:
+                qe4.g(exc, true);
+                break;
+            default:
+                qe4.g(exc, true);
+                break;
+        }
+    }
+
+    @Override // te
+    public final void q(bf bfVar, int i) {
+        bfVar.dismiss();
     }
 }

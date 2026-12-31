@@ -1,47 +1,75 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class dt0 extends LinearLayout {
-    public final TextView a;
-    public final TextView b;
-    public boolean c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class dt0 implements SensorEventListener {
+    public long a;
+    public float[] b;
+    public float[] c;
+    public final /* synthetic */ ft0 d;
 
-    public dt0(Context context) {
-        super(context);
-        setPadding(nm.M(22.0f), 0, nm.M(22.0f), 0);
-        setOrientation(1);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setTextSize(1, 16.0f);
-        ane.X(textView, yle.d5, null);
-        textView.setGravity(fj6.a0 ? 5 : 3);
-        addView(textView, euh.t(-1, -2, 51, 0, 7, 0, 0));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        textView2.setTextSize(1, 13.0f);
-        ane.X(textView2, yle.k5, null);
-        textView2.setGravity(fj6.a0 ? 5 : 3);
-        addView(textView2, euh.t(-1, -2, 51, 0, 4, 0, 0));
+    public dt0(ft0 ft0Var) {
+        this.d = ft0Var;
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.c) {
-            canvas.drawRect(getPaddingLeft(), getHeight() - 1, getWidth(), getHeight(), yle.h0);
+    public final void a() {
+        if (this.b == null || this.c == null) {
+            return;
+        }
+        ft0 ft0Var = this.d;
+        if (ft0Var.k != null) {
+            this.a = System.currentTimeMillis();
+            float[] fArr = new float[9];
+            if (SensorManager.getRotationMatrix(fArr, new float[9], this.b, this.c)) {
+                SensorManager.getOrientation(fArr, new float[3]);
+                try {
+                    JSONObject jSONObject = new JSONObject();
+                    jSONObject.put("absolute", true);
+                    jSONObject.put("alpha", -r7[0]);
+                    jSONObject.put("beta", -r7[1]);
+                    jSONObject.put("gamma", r7[2]);
+                    ft0Var.k.c("window.Telegram.WebView.receiveEvent('device_orientation_changed', " + jSONObject + ");");
+                } catch (Exception unused) {
+                }
+            }
         }
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(56.0f), TLObject.FLAG_30));
+    @Override // android.hardware.SensorEventListener
+    public final void onSensorChanged(SensorEvent sensorEvent) {
+        ft0 ft0Var = this.d;
+        ct0 ct0Var = ft0Var.q;
+        if (ct0Var != null) {
+            pm.r(ct0Var);
+            ft0Var.q = null;
+        }
+        if (ft0Var.l || ft0Var.k == null) {
+            return;
+        }
+        long currentTimeMillis = System.currentTimeMillis() - this.a;
+        if (sensorEvent.sensor.getType() == 1) {
+            this.b = sensorEvent.values;
+        }
+        if (sensorEvent.sensor.getType() == 2) {
+            this.c = sensorEvent.values;
+        }
+        long j = ft0Var.h;
+        if (currentTimeMillis >= j) {
+            a();
+            return;
+        }
+        ct0 ct0Var2 = new ct0(this, (byte) 1);
+        ft0Var.q = ct0Var2;
+        pm.i3(ct0Var2, j - currentTimeMillis);
+    }
+
+    @Override // android.hardware.SensorEventListener
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

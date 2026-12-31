@@ -1,27 +1,31 @@
 // default package
 
-import j$.util.Objects;
+import android.view.View;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class op7 {
-    public final wze a;
-    public final f0f b;
-    public final e0f c;
-    public final b5f d;
-    public final boolean e;
-    public final boolean f;
-    public int g;
-    public et4 h;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class op7 implements va9, lx7 {
+    public final /* synthetic */ rq7 a;
 
-    public op7(wze wzeVar, f0f f0fVar, e0f e0fVar) {
-        this.a = wzeVar;
-        this.b = f0fVar;
-        this.c = e0fVar;
-        int i = wzeVar.b;
-        et4 et4Var = wzeVar.g;
-        this.e = i == 2;
-        this.f = Objects.equals(et4Var.t, "application/x-itut-t35");
-        this.d = "audio/true-hd".equals(et4Var.t) ? new b5f() : null;
+    public /* synthetic */ op7(rq7 rq7Var) {
+        this.a = rq7Var;
+    }
+
+    @Override // lx7
+    public final qbg V0(View view, qbg qbgVar) {
+        ut5 J0 = pm.J0(qbgVar, false);
+        int i = J0.d;
+        rq7 rq7Var = this.a;
+        rq7Var.K = i;
+        rq7Var.T = qbgVar.a.f(8).d;
+        view.setPadding(J0.a, view.getPaddingTop(), J0.c, 0);
+        rq7Var.h2(false);
+        view.post(new rp7(rq7Var, (byte) 2));
+        return qbg.b;
+    }
+
+    @Override // va9
+    public final void b() {
+        this.a.m2();
     }
 }

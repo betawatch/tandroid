@@ -1,118 +1,118 @@
 // default package
 
-import java.io.Serializable;
-import java.lang.annotation.Annotation;
-import java.util.List;
-import java.util.Map;
+import android.app.Activity;
+import android.content.Context;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class jb1 implements a46, Serializable {
-    public static final Object NO_RECEIVER = ib1.a;
-    private final boolean isTopLevel;
-    private final String name;
-    private final Class owner;
-    protected final Object receiver;
-    private transient a46 reflected;
-    private final String signature;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class jb1 extends sy0 {
+    public final /* synthetic */ byte k1 = 0;
+    public Object l1;
+    public Object m1;
+    public Object n1;
 
-    public jb1(Object obj, Class cls, String str, String str2, boolean z) {
-        this.receiver = obj;
-        this.owner = cls;
-        this.name = str;
-        this.signature = str2;
-        this.isTopLevel = z;
-    }
-
-    @Override // a46
-    public Object call(Object... objArr) {
-        return getReflected().call(objArr);
-    }
-
-    @Override // a46
-    public Object callBy(Map map) {
-        return getReflected().callBy(map);
-    }
-
-    public a46 compute() {
-        a46 a46Var = this.reflected;
-        if (a46Var != null) {
-            return a46Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jb1(Activity activity, fo5[] fo5VarArr, int i, mb1 mb1Var) {
+        super(activity, false);
+        this.m1 = fo5VarArr;
+        this.n1 = mb1Var;
+        fo5VarArr[0].setFragmentStack(new ArrayList());
+        ib1 ib1Var = new ib1(this, i);
+        this.l1 = ib1Var;
+        ib1Var.H = true;
+        ((ActionBarLayout) fo5VarArr[0]).b(-1, ib1Var);
+        ((ActionBarLayout) fo5VarArr[0]).e0();
+        ViewGroup view = fo5VarArr[0].getView();
+        int i2 = this.v0;
+        view.setPadding(i2, 0, i2, 0);
+        ib1Var.R = mb1Var;
+        if (mb1Var.O0() != null) {
+            ib1Var.c.setText(mb1Var.O0());
         }
-        a46 computeReflected = computeReflected();
-        this.reflected = computeReflected;
-        return computeReflected;
+        this.b = fo5VarArr[0].getView();
+        this.x0 = false;
+        setOnDismissListener(new n1(this, (byte) 10));
     }
 
-    public a46 computeReflected() {
-        pi9.a.getClass();
-        return this;
-    }
-
-    @Override // z36
-    public List<Annotation> getAnnotations() {
-        return getReflected().getAnnotations();
-    }
-
-    public Object getBoundReceiver() {
-        return this.receiver;
-    }
-
-    public String getName() {
-        return this.name;
-    }
-
-    public b46 getOwner() {
-        Class cls = this.owner;
-        if (cls == null) {
-            return null;
+    @Override // sy0, android.app.Dialog, android.content.DialogInterface, th0
+    public final void dismiss() {
+        switch (this.k1) {
+            case 0:
+                super.dismiss();
+                ((fo5[]) this.m1)[0] = null;
+                ((mb1) this.n1).onDismiss();
+                break;
+            default:
+                super.dismiss();
+                break;
         }
-        if (!this.isTopLevel) {
-            return pi9.a(cls);
+    }
+
+    @Override // sy0, android.app.Dialog
+    public final void onBackPressed() {
+        switch (this.k1) {
+            case 0:
+                fo5[] fo5VarArr = (fo5[]) this.m1;
+                fo5 fo5Var = fo5VarArr[0];
+                if (fo5Var != null && fo5Var.getFragmentStack().size() > 1) {
+                    ((ActionBarLayout) fo5VarArr[0]).F();
+                    break;
+                } else {
+                    super.onBackPressed();
+                    break;
+                }
+                break;
+            default:
+                super.onBackPressed();
+                break;
         }
-        pi9.a.getClass();
-        return new d58(cls);
     }
 
-    @Override // a46
-    public List<Object> getParameters() {
-        return getReflected().getParameters();
+    @Override // sy0, android.app.Dialog
+    public final void show() {
+        switch (this.k1) {
+            case 1:
+                super.show();
+                ((d79) this.n1).d();
+                break;
+            default:
+                super.show();
+                break;
+        }
     }
 
-    public abstract a46 getReflected();
-
-    @Override // a46
-    public f46 getReturnType() {
-        getReflected().getReturnType();
-        return null;
+    public final void y0(String str) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
+        alertDialog$Builder.e(new CharSequence[]{rf6.M0(2131751690, null)}, new cj((Object) this, (Object) str, (byte) 11));
+        alertDialog$Builder.o();
     }
 
-    public String getSignature() {
-        return this.signature;
+    @Override // sy0
+    public final boolean z() {
+        switch (this.k1) {
+            case 0:
+                return false;
+            default:
+                return super.z();
+        }
     }
 
-    @Override // a46
-    public List<Object> getTypeParameters() {
-        return getReflected().getTypeParameters();
+    public final void z0() {
+        ovd ovdVar = new ovd();
+        ykb ykbVar = (ykb) this.l1;
+        ovdVar.encrypted_requests_disabled = ykbVar.encrypted_requests_disabled;
+        ovdVar.call_requests_disabled = ykbVar.call_requests_disabled;
+        ovdVar.flags = 3;
+        ovdVar.hash = ykbVar.hash;
+        ConnectionsManager.getInstance(this.a).sendRequest(ovdVar, new mf1((byte) 2));
     }
 
-    @Override // a46
-    public g46 getVisibility() {
-        return getReflected().getVisibility();
-    }
-
-    @Override // a46
-    public boolean isAbstract() {
-        return getReflected().isAbstract();
-    }
-
-    @Override // a46
-    public boolean isFinal() {
-        return getReflected().isFinal();
-    }
-
-    @Override // a46
-    public boolean isOpen() {
-        return getReflected().isOpen();
+    public /* synthetic */ jb1(Context context, boolean z) {
+        super(context, z);
     }
 }

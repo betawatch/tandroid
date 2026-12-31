@@ -1,19 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import android.os.Build;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class a1i implements s08 {
-    public static final a1i a = new a1i();
-
-    static {
-        zkg.l(zkg.h(gog.class, new bmg(1)));
-    }
-
-    @Override // s64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class a1i {
+    public static InputConnection a(InputConnection inputConnection, EditorInfo editorInfo, ot5 ot5Var) {
+        if (editorInfo != null) {
+            return Build.VERSION.SDK_INT >= 25 ? new mt5(inputConnection, ot5Var) : yw3.a(editorInfo).length == 0 ? inputConnection : new nt5(inputConnection, ot5Var);
         }
-        throw null;
+        scg.i("editorInfo must be non-null");
+        return null;
     }
 }

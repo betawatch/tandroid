@@ -1,27 +1,38 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class hva {
-    public static final hva a;
-    public static final hva b;
-    public static final /* synthetic */ hva[] c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class hva implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zxa b;
+    public final /* synthetic */ q05 c;
 
-    static {
-        hva hvaVar = new hva("ICON", 0);
-        a = hvaVar;
-        hva hvaVar2 = new hva("TEXT", 1);
-        b = hvaVar2;
-        c = new hva[]{hvaVar, hvaVar2};
+    public /* synthetic */ hva(zxa zxaVar, q05 q05Var, byte b) {
+        this.a = b;
+        this.b = zxaVar;
+        this.c = q05Var;
     }
 
-    public static hva valueOf(String str) {
-        return (hva) Enum.valueOf(hva.class, str);
-    }
-
-    public static hva[] values() {
-        return (hva[]) c.clone();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        q05 q05Var = this.c;
+        zxa zxaVar = this.b;
+        switch (b) {
+            case 0:
+                if (q05Var != null) {
+                    q05Var.dismiss();
+                    zxaVar.P0 = true;
+                }
+                zxaVar.dismiss();
+                break;
+            default:
+                if (q05Var != null) {
+                    q05Var.dismiss();
+                    zxaVar.P0 = true;
+                }
+                zxaVar.dismiss();
+                break;
+        }
     }
 }

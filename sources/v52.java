@@ -1,29 +1,48 @@
 // default package
 
-import android.location.Location;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class v52 implements pv2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b62 b;
+public final class v52 extends TextView {
+    public float a;
+    public boolean b;
+    public final /* synthetic */ Paint c;
 
-    public /* synthetic */ v52(b62 b62Var, byte b) {
-        this.a = b;
-        this.b = b62Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public v52(Context context, Paint paint) {
+        super(context);
+        this.c = paint;
+        this.a = 0.0f;
     }
 
-    @Override // pv2
-    public final void accept(Object obj) {
-        byte b = this.a;
-        b62 b62Var = this.b;
-        switch (b) {
-            case 0:
-                b62Var.i0((k85) obj);
-                break;
-            default:
-                b62Var.p0((Location) obj);
-                break;
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        int i = (int) ((this.a * 130.0f) + 125.0f);
+        Paint paint = this.c;
+        paint.setAlpha(i);
+        boolean z = this.b;
+        float f = this.a;
+        if (z) {
+            float f2 = f + 0.026666667f;
+            this.a = f2;
+            if (f2 >= 1.0f) {
+                this.a = 1.0f;
+                this.b = false;
+            }
+        } else {
+            float f3 = f - 0.026666667f;
+            this.a = f3;
+            if (f3 <= 0.0f) {
+                this.a = 0.0f;
+                this.b = true;
+            }
         }
+        super.onDraw(canvas);
+        canvas.drawCircle(pm.M(14.0f), getMeasuredHeight() / 2, pm.M(4.0f), paint);
+        invalidate();
     }
 }

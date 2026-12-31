@@ -1,42 +1,19 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class voh {
-    public static on7 a(td3 td3Var, boolean z, boolean z2) {
-        on7 u = new cf3((byte) 13).u(td3Var, !z ? ls5.b : z2 ? ls5.c : null, 0);
-        if (u == null || u.a.length == 0) {
-            return null;
-        }
-        return u;
+public final class voh implements lw7 {
+    public static final voh a = new voh();
+
+    static {
+        emg.o(loa.q(ykg.class, emg.k(loa.q(ykg.class, new xjg(1)), 2)));
     }
 
-    public static kf4 b(r88 r88Var) {
-        r88Var.O(1);
-        int D = r88Var.D();
-        long j = r88Var.b + D;
-        int i = D / 18;
-        long[] jArr = new long[i];
-        long[] jArr2 = new long[i];
-        int i2 = 0;
-        while (true) {
-            if (i2 >= i) {
-                break;
-            }
-            long u = r88Var.u();
-            if (u == -1) {
-                jArr = Arrays.copyOf(jArr, i2);
-                jArr2 = Arrays.copyOf(jArr2, i2);
-                break;
-            }
-            jArr[i2] = u;
-            jArr2[i2] = r88Var.u();
-            r88Var.O(2);
-            i2++;
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        r88Var.O((int) (j - r88Var.b));
-        return new kf4(jArr, jArr2, (byte) 2);
+        throw null;
     }
 }

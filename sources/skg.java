@@ -1,96 +1,161 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import j$.util.List;
+import j$.util.Objects;
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
+import java.util.function.UnaryOperator;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class skg extends ocg {
-    public final /* synthetic */ alg c;
+public abstract class skg extends edg implements List, RandomAccess, j$.util.List {
+    public static final zjg n = new zjg(ilg.w, 0);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public skg(alg algVar) {
-        super((byte) 1);
-        this.c = algVar;
+    @Override // java.util.List
+    /* renamed from: A, reason: merged with bridge method [inline-methods] */
+    public final zjg listIterator(int i) {
+        int size = size();
+        if (i >= 0 && i <= size) {
+            return isEmpty() ? n : new zjg(this, i);
+        }
+        lq3.d(ami.c(i, size, "index"));
+        return null;
     }
 
-    @Override // ocg
-    public final void T(ht htVar, String str, String str2, boolean z) {
-        alg algVar = this.c;
-        algVar.u = htVar;
-        algVar.v = str;
-        cfi cfiVar = new cfi(new Status(0, null, null, null), htVar, str, str2, z);
-        synchronized (algVar.s) {
-            TaskCompletionSource taskCompletionSource = algVar.p;
-            if (taskCompletionSource != null) {
-                taskCompletionSource.setResult(cfiVar);
+    @Override // java.util.List
+    public final void add(int i, Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.List
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public boolean contains(Object obj) {
+        return indexOf(obj) >= 0;
+    }
+
+    @Override // java.util.Collection, java.util.List
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof List) {
+            List list = (List) obj;
+            int size = size();
+            if (size == list.size()) {
+                if (list instanceof RandomAccess) {
+                    for (int i = 0; i < size; i++) {
+                        if (Objects.equals(get(i), list.get(i))) {
+                        }
+                    }
+                    return true;
+                }
+                zjg listIterator = listIterator(0);
+                Iterator it = list.iterator();
+                while (true) {
+                    if (listIterator.hasNext()) {
+                        if (!it.hasNext() || !Objects.equals(listIterator.next(), it.next())) {
+                            break;
+                        }
+                    } else if (!it.hasNext()) {
+                        return true;
+                    }
+                }
             }
-            algVar.p = null;
         }
+        return false;
     }
 
-    @Override // ocg
-    public final void V(int i) {
-        this.c.i(i);
-    }
-
-    @Override // ocg
-    public final void W(int i) {
-        alg algVar = this.c;
-        alg.g(algVar, i);
-        if (algVar.E != null) {
-            alg.k(algVar).post(new ckg(this, i, (byte) 2));
+    @Override // java.util.Collection, java.util.List
+    public final int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
         }
+        return i;
     }
 
-    @Override // ocg
-    public final void X(int i) {
-        alg.g(this.c, i);
+    public int indexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            if (obj.equals(get(i))) {
+                return i;
+            }
+        }
+        return -1;
     }
 
-    @Override // ocg
-    public final void Y(fbg fbgVar) {
-        alg.k(this.c).post(new trg(this, fbgVar, (byte) 18));
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+    public final /* synthetic */ Iterator iterator() {
+        return listIterator(0);
     }
 
-    @Override // ocg
-    public final void Z(int i) {
-        alg.g(this.c, i);
+    public int lastIndexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        for (int size = size() - 1; size >= 0; size--) {
+            if (obj.equals(get(size))) {
+                return size;
+            }
+        }
+        return -1;
     }
 
-    @Override // ocg
-    public final void b0(int i) {
-        alg.k(this.c).post(new ckg(this, i, (byte) 1));
+    @Override // java.util.List
+    public final /* synthetic */ ListIterator listIterator() {
+        return listIterator(0);
     }
 
-    @Override // ocg
-    public final void c0(rbg rbgVar) {
-        alg.k(this.c).post(new ay4((Object) this, (Object) rbgVar, (byte) 20));
+    @Override // java.util.List
+    public final Object remove(int i) {
+        throw new UnsupportedOperationException();
     }
 
-    @Override // ocg
-    public final void d0(int i) {
-        alg.k(this.c).post(new ckg(this, i, (byte) 0));
+    @Override // java.util.List, j$.util.List
+    public final /* synthetic */ void replaceAll(UnaryOperator unaryOperator) {
+        List.-CC.$default$replaceAll(this, unaryOperator);
     }
 
-    @Override // ocg
-    public final void e0(long j) {
-        alg.f(this.c, j, 0);
+    @Override // java.util.List
+    public final Object set(int i, Object obj) {
+        throw new UnsupportedOperationException();
     }
 
-    @Override // ocg
-    public final void f0(int i, long j) {
-        alg.f(this.c, j, i);
+    @Override // java.util.List, j$.util.List
+    public final /* synthetic */ void sort(Comparator comparator) {
+        List.-CC.$default$sort(this, comparator);
     }
 
-    @Override // ocg
-    public final void h0(int i) {
-        alg.k(this.c).post(new ckg(this, i, (byte) 3));
+    @Override // edg
+    public int w(Object[] objArr) {
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            objArr[i] = get(i);
+        }
+        return size;
     }
 
-    @Override // ocg
-    public final void i0(String str, String str2) {
-        alg.H.b("Receive (type=text, ns=%s) %s", str, str2);
-        alg.k(this.c).post(new wz1(this, str, str2, false, (byte) 5));
+    public skg y() {
+        return size() <= 1 ? this : new ikg(this);
+    }
+
+    @Override // java.util.List
+    /* renamed from: z, reason: merged with bridge method [inline-methods] */
+    public skg subList(int i, int i2) {
+        ami.b(i, i2, size());
+        int i3 = i2 - i;
+        return i3 == size() ? this : i3 == 0 ? ilg.w : new mkg(this, i, i3);
     }
 }

@@ -1,2088 +1,1596 @@
 // default package
 
-import android.R;
-import android.util.Pair;
-import androidx.car.app.model.Action;
-import j$.util.Objects;
-import java.nio.ByteBuffer;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
+import android.os.Build;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import android.util.Log;
+import android.view.KeyEvent;
+import android.view.View;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.android.gms.tasks.Tasks;
+import com.google.firebase.crashlytics.CrashlyticsRegistrar;
+import java.io.File;
+import java.io.IOException;
+import java.io.Serializable;
+import java.lang.Thread;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.Locale;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import org.telegram.tgnet.TLObject;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicReference;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.q;
+import org.telegram.ui.ContactsWidgetConfigActivity;
+import org.telegram.ui.DataAutoDownloadActivity;
+import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.ui.Dictation.DictationLid;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class mm2 {
-    public static final byte[] a = {0, 0, 0, 1};
-    public static final String[] b = {"", "A", "B", "C"};
-    public static final Pattern c = Pattern.compile("^\\D?(\\d+)$");
-    public static final byte[] d = {-75, 0, -112, 0, 1};
+public final /* synthetic */ class mm2 implements o7, wjf, ow3, lf3, ar2, Continuation, gb9, OnSuccessListener, m8, eqa, mb6, zt2, nmf, dm4, hb9, te, sf7, f6, lo8, mp3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public static String a(int i, int i2, int i3, int i4, boolean z, int[] iArr) {
-        Object[] objArr = {b[i], Integer.valueOf(i2), Integer.valueOf(i3), Character.valueOf(z ? 'H' : 'L'), Integer.valueOf(i4)};
-        String str = lbf.a;
-        StringBuilder sb = new StringBuilder(String.format(Locale.US, "hvc1.%s%d.%X.%c%d", objArr));
-        int length = iArr.length;
-        while (length > 0 && iArr[length - 1] == 0) {
-            length--;
-        }
-        for (int i5 = 0; i5 < length; i5++) {
-            sb.append(String.format(".%02X", Integer.valueOf(iArr[i5])));
-        }
-        return sb.toString();
+    public /* synthetic */ mm2(cl clVar, ud6 ud6Var, ax6 ax6Var, IOException iOException, boolean z) {
+        this.a = (byte) 19;
+        this.b = ax6Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:54:0x00b9, code lost:
-    
-        if (r3 == 0) goto L57;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x008b  */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x00cd  */
-    /* JADX WARN: Removed duplicated region for block: B:58:0x00de  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static byte[] b(ByteBuffer byteBuffer) {
-        int f;
-        boolean z;
-        int i;
-        int i2;
-        int i3;
-        Pair pair;
-        int min = Math.min(byteBuffer.remaining(), 128);
-        byte[] bArr = new byte[min];
-        byteBuffer.get(bArr, 0, min);
-        pf1 pf1Var = new pf1(min, bArr);
-        wyh.q(byteBuffer.remaining() >= 5);
-        if (pf1Var.f(2) == 2 && (((f = (pf1Var.f(1) << 1) | pf1Var.f(1)) != 3 || (pf1Var.b() >= 1 && !pf1Var.e())) && !pf1Var.e())) {
-            int f2 = pf1Var.f(1);
-            boolean e = pf1Var.e();
-            boolean e2 = pf1Var.e();
-            boolean z2 = f2 == 0;
-            if (!z2) {
-                int f3 = !e ? pf1Var.f(1) : 0;
-                if (!e2) {
-                    pf1Var.n(2);
-                }
-                if (f3 != 0) {
-                    z = f > 0;
-                    z2 = true;
-                    if (z2 && pf1Var.f(24) == 4817730) {
-                        if (z) {
-                            i = 0;
-                            i2 = 8;
-                        } else {
-                            int i4 = f >= 2 ? pf1Var.e() ? 12 : 10 : 8;
-                            if (pf1Var.f(3) != 7) {
-                                pf1Var.n(1);
-                                if (f == 1 || f == 3) {
-                                    int f4 = pf1Var.f(1);
-                                    int f5 = pf1Var.f(1);
-                                    if (f4 == 1) {
-                                        if (f5 != 1) {
-                                            if (f5 == 0) {
-                                                i3 = 2;
-                                            }
-                                        }
-                                        pair = null;
-                                        if (pair != null) {
-                                            i2 = ((Integer) pair.first).intValue();
-                                            i = ((Integer) pair.second).intValue();
-                                        }
-                                    }
-                                    if (f4 == 0) {
-                                    }
-                                    pair = null;
-                                    if (pair != null) {
-                                    }
-                                } else {
-                                    i3 = 0;
-                                }
-                                pair = Pair.create(Integer.valueOf(i4), Integer.valueOf(i3));
-                                if (pair != null) {
-                                }
-                            }
-                            i3 = 3;
-                            pair = Pair.create(Integer.valueOf(i4), Integer.valueOf(i3));
-                            if (pair != null) {
-                            }
-                        }
-                        return (byte[]) fv5.u(new byte[]{1, 1, (byte) f, 2, 1, 0, 3, 1, (byte) i2, 4, 1, (byte) i}).get(0);
+    @Override // mp3
+    public final void a(long j, long j2) {
+        long[] jArr = (long[]) this.b;
+        ExecutorService executorService = DictationLid.a;
+        long[] jArr2 = (long[]) DictationAsr.i.get("tinylid.bin");
+        if (jArr2 != null) {
+            jArr2[0] = j;
+            if (j2 > 0) {
+                jArr2[1] = j2;
+            }
+        }
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (elapsedRealtime - jArr[0] > 100) {
+            jArr[0] = elapsedRealtime;
+            DictationAsr.v();
+        }
+    }
+
+    @Override // zt2
+    public final void accept(Object obj) {
+        ((mt3) obj).a((ojh) this.b);
+    }
+
+    @Override // f6
+    public final void b(Canvas canvas, float f, Rect rect, Paint paint) {
+        ((cl3) this.b).S(canvas, f, rect, paint);
+    }
+
+    @Override // nmf
+    public final void d(kmf kmfVar) {
+        xm7 xm7Var = (xm7) ((bn3) this.b).b;
+        xm7Var.e.execute(new zf7(xm7Var, kmfVar, (byte) 17));
+    }
+
+    @Override // gb9
+    public final void e(float f, float f2, int i, View view) {
+        aff G;
+        Object obj;
+        long j;
+        byte b = this.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 7:
+                r13 r13Var = (r13) obj2;
+                HashSet hashSet = r13Var.V1;
+                if (!r13Var.W1 && (G = r13Var.X1.G(i - 1)) != null && (obj = G.H) != null) {
+                    if (obj instanceof s8d) {
+                        j = ((s8d) obj).id;
+                    } else if (obj instanceof iqb) {
+                        j = ((iqb) obj).id;
+                    }
+                    if (hashSet.contains(Long.valueOf(j))) {
+                        hashSet.remove(Long.valueOf(j));
+                    } else {
+                        hashSet.add(Long.valueOf(j));
+                    }
+                    if (view instanceof b7a) {
+                        ((b7a) view).c(hashSet.contains(Long.valueOf(j)), true);
+                        break;
                     }
                 }
-            }
-            z = z2;
-            if (z2) {
-                if (z) {
-                }
-                return (byte[]) fv5.u(new byte[]{1, 1, (byte) f, 2, 1, 0, 3, 1, (byte) i2, 4, 1, (byte) i}).get(0);
-            }
-        }
-        return null;
-    }
-
-    public static Pair c(et4 et4Var) {
-        boolean z;
-        lm2 e = e(et4Var);
-        if (e == null || !(z = e.c)) {
-            return null;
-        }
-        wyh.q(z);
-        Integer valueOf = Integer.valueOf(e.a);
-        wyh.q(z);
-        return new Pair(valueOf, Integer.valueOf(e.b));
-    }
-
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Code restructure failed: missing block: B:105:0x013e, code lost:
-    
-        if (r13.equals("L60") == false) goto L100;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static lm2 d(String str, String[] strArr, xn2 xn2Var) {
-        int i;
-        Integer num = null;
-        if (strArr.length < 4) {
-            oq1.s("Ignoring malformed HEVC codec string: ", str, "CodecSpecificDataUtil");
-            return null;
-        }
-        Matcher matcher = c.matcher(strArr[1]);
-        if (!matcher.matches()) {
-            oq1.s("Ignoring malformed HEVC codec string: ", str, "CodecSpecificDataUtil");
-            return null;
-        }
-        String group = matcher.group(1);
-        boolean equals = "1".equals(group);
-        char c2 = 6;
-        lm2 lm2Var = lm2.d;
-        if (equals) {
-            i = 1;
-        } else {
-            if (!"2".equals(group)) {
-                oq1.s("Unknown HEVC profile string: ", group, "CodecSpecificDataUtil");
-                return lm2Var;
-            }
-            i = (xn2Var == null || xn2Var.c != 6) ? 2 : 4096;
-        }
-        String str2 = strArr[3];
-        str2.getClass();
-        switch (str2.hashCode()) {
-            case 70821:
-                if (str2.equals("H30")) {
-                    c2 = 0;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case 70914:
-                if (str2.equals("H60")) {
-                    c2 = 1;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case 70917:
-                if (str2.equals("H63")) {
-                    c2 = 2;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case 71007:
-                if (str2.equals("H90")) {
-                    c2 = 3;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case 71010:
-                if (str2.equals("H93")) {
-                    c2 = 4;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case 74665:
-                if (str2.equals("L30")) {
-                    c2 = 5;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case 74758:
-                break;
-            case 74761:
-                if (str2.equals("L63")) {
-                    c2 = 7;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case 74851:
-                if (str2.equals("L90")) {
-                    c2 = '\b';
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case 74854:
-                if (str2.equals("L93")) {
-                    c2 = '\t';
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case 2193639:
-                if (str2.equals("H120")) {
-                    c2 = '\n';
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case 2193642:
-                if (str2.equals("H123")) {
-                    c2 = 11;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case 2193732:
-                if (str2.equals("H150")) {
-                    c2 = '\f';
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case 2193735:
-                if (str2.equals("H153")) {
-                    c2 = '\r';
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case 2193738:
-                if (str2.equals("H156")) {
-                    c2 = 14;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case 2193825:
-                if (str2.equals("H180")) {
-                    c2 = 15;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case 2193828:
-                if (str2.equals("H183")) {
-                    c2 = 16;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case 2193831:
-                if (str2.equals("H186")) {
-                    c2 = 17;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case 2312803:
-                if (str2.equals("L120")) {
-                    c2 = 18;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case 2312806:
-                if (str2.equals("L123")) {
-                    c2 = 19;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case 2312896:
-                if (str2.equals("L150")) {
-                    c2 = 20;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case 2312899:
-                if (str2.equals("L153")) {
-                    c2 = 21;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case 2312902:
-                if (str2.equals("L156")) {
-                    c2 = 22;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case 2312989:
-                if (str2.equals("L180")) {
-                    c2 = 23;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case 2312992:
-                if (str2.equals("L183")) {
-                    c2 = 24;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case 2312995:
-                if (str2.equals("L186")) {
-                    c2 = 25;
-                    break;
-                }
-                c2 = 65535;
                 break;
             default:
-                c2 = 65535;
+                ((DataAutoDownloadActivity) obj2).x0(f, i, view);
                 break;
         }
-        switch (c2) {
-            case 0:
-                num = 2;
-                break;
-            case 1:
-                num = 8;
-                break;
-            case 2:
-                num = 32;
-                break;
-            case 3:
-                num = 128;
-                break;
-            case 4:
-                num = 512;
-                break;
-            case 5:
-                num = 1;
-                break;
-            case 6:
-                num = 4;
-                break;
-            case 7:
-                num = 16;
-                break;
-            case '\b':
-                num = 64;
-                break;
-            case '\t':
-                num = 256;
-                break;
-            case '\n':
-                num = 2048;
-                break;
-            case 11:
-                num = Integer.valueOf(TLObject.FLAG_13);
-                break;
-            case '\f':
-                num = 32768;
-                break;
-            case '\r':
-                num = 131072;
-                break;
-            case 14:
-                num = Integer.valueOf(TLObject.FLAG_19);
-                break;
-            case 15:
-                num = Integer.valueOf(TLObject.FLAG_21);
-                break;
-            case 16:
-                num = Integer.valueOf(TLObject.FLAG_23);
-                break;
-            case 17:
-                num = 33554432;
-                break;
-            case 18:
-                num = 1024;
-                break;
-            case 19:
-                num = Integer.valueOf(TLObject.FLAG_12);
-                break;
-            case 20:
-                num = Integer.valueOf(TLObject.FLAG_14);
-                break;
-            case 21:
-                num = 65536;
-                break;
-            case 22:
-                num = 262144;
-                break;
-            case 23:
-                num = Integer.valueOf(TLObject.FLAG_20);
-                break;
-            case 24:
-                num = Integer.valueOf(TLObject.FLAG_22);
-                break;
-            case 25:
-                num = 16777216;
-                break;
-        }
-        if (num != null) {
-            return new lm2(i, num.intValue(), true);
-        }
-        tgg.g("CodecSpecificDataUtil", "Unknown HEVC level string: ".concat(str2));
-        return lm2Var;
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Code restructure failed: missing block: B:237:0x03e7, code lost:
-    
-        if (r1.equals("H83") != false) goto L255;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:420:0x0664, code lost:
-    
-        if (r1.equals("mp4a") == false) goto L464;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:298:0x0532  */
-    /* JADX WARN: Removed duplicated region for block: B:300:0x0538  */
-    /* JADX WARN: Removed duplicated region for block: B:397:0x0625 A[Catch: NumberFormatException -> 0x063d, TryCatch #3 {NumberFormatException -> 0x063d, blocks: (B:381:0x05d8, B:383:0x05ec, B:394:0x060a, B:397:0x0625, B:399:0x0635), top: B:380:0x05d8 }] */
-    /* JADX WARN: Removed duplicated region for block: B:399:0x0635 A[Catch: NumberFormatException -> 0x063d, TRY_LEAVE, TryCatch #3 {NumberFormatException -> 0x063d, blocks: (B:381:0x05d8, B:383:0x05ec, B:394:0x060a, B:397:0x0625, B:399:0x0635), top: B:380:0x05d8 }] */
+    /* JADX WARN: Removed duplicated region for block: B:100:0x021b  */
+    /* JADX WARN: Removed duplicated region for block: B:101:0x0202  */
+    /* JADX WARN: Removed duplicated region for block: B:102:0x01e7  */
+    /* JADX WARN: Removed duplicated region for block: B:45:0x01e5  */
+    /* JADX WARN: Removed duplicated region for block: B:48:0x0200  */
+    /* JADX WARN: Removed duplicated region for block: B:51:0x0219  */
+    /* JADX WARN: Removed duplicated region for block: B:54:0x0222  */
+    /* JADX WARN: Removed duplicated region for block: B:81:0x02c1  */
+    /* JADX WARN: Removed duplicated region for block: B:94:0x02c3  */
+    /* JADX WARN: Removed duplicated region for block: B:99:0x0227  */
+    @Override // hb9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static lm2 e(et4 et4Var) {
-        char c2;
-        int i;
+    public final boolean f(int i, final View view) {
         int i2;
         int i3;
         int i4;
         int i5;
         int i6;
-        int parseInt;
-        int parseInt2;
         int i7;
         int i8;
+        iqb iqbVar;
+        String str;
+        in2 in2Var;
+        boolean z;
+        boolean z2;
+        wx5 wx5Var;
+        final byte b;
         int i9;
-        int i10;
-        int i11;
-        int i12;
-        int i13;
-        int i14;
-        int i15;
-        char c3;
-        char c4;
-        Integer num;
-        char c5;
-        Integer num2 = 1024;
-        Integer valueOf = Integer.valueOf(TLObject.FLAG_12);
-        String str = et4Var.l;
-        String str2 = et4Var.l;
-        if (str == null) {
-            return null;
-        }
-        String[] split = str.split("\\.");
-        boolean equals = "video/dolby-vision".equals(et4Var.t);
-        lm2 lm2Var = lm2.d;
-        char c6 = 3;
-        if (equals) {
-            if (split.length < 3) {
-                oq1.s("Ignoring malformed Dolby Vision codec string: ", str2, "CodecSpecificDataUtil");
-                return null;
-            }
-            Matcher matcher = c.matcher(split[1]);
-            if (!matcher.matches()) {
-                oq1.s("Ignoring malformed Dolby Vision codec string: ", str2, "CodecSpecificDataUtil");
-                return null;
-            }
-            String group = matcher.group(1);
-            group.getClass();
-            switch (group.hashCode()) {
-                case 1536:
-                    if (group.equals("00")) {
-                        c4 = 0;
-                        break;
-                    }
-                    c4 = 65535;
-                    break;
-                case 1537:
-                    if (group.equals("01")) {
-                        c4 = 1;
-                        break;
-                    }
-                    c4 = 65535;
-                    break;
-                case 1538:
-                    if (group.equals("02")) {
-                        c4 = 2;
-                        break;
-                    }
-                    c4 = 65535;
-                    break;
-                case 1539:
-                    if (group.equals("03")) {
-                        c4 = 3;
-                        break;
-                    }
-                    c4 = 65535;
-                    break;
-                case 1540:
-                    if (group.equals("04")) {
-                        c4 = 4;
-                        break;
-                    }
-                    c4 = 65535;
-                    break;
-                case 1541:
-                    if (group.equals("05")) {
-                        c4 = 5;
-                        break;
-                    }
-                    c4 = 65535;
-                    break;
-                case 1542:
-                    if (group.equals("06")) {
-                        c4 = 6;
-                        break;
-                    }
-                    c4 = 65535;
-                    break;
-                case 1543:
-                    if (group.equals("07")) {
-                        c4 = 7;
-                        break;
-                    }
-                    c4 = 65535;
-                    break;
-                case 1544:
-                    if (group.equals("08")) {
-                        c4 = '\b';
-                        break;
-                    }
-                    c4 = 65535;
-                    break;
-                case 1545:
-                    if (group.equals("09")) {
-                        c4 = '\t';
-                        break;
-                    }
-                    c4 = 65535;
-                    break;
-                case 1567:
-                    if (group.equals("10")) {
-                        c4 = '\n';
-                        break;
-                    }
-                    c4 = 65535;
-                    break;
-                default:
-                    c4 = 65535;
-                    break;
-            }
-            switch (c4) {
-                case 0:
-                    num = 1;
-                    break;
-                case 1:
-                    num = 2;
-                    break;
-                case 2:
-                    num = 4;
-                    break;
-                case 3:
-                    num = 8;
-                    break;
-                case 4:
-                    num = 16;
-                    break;
-                case 5:
-                    num = 32;
-                    break;
-                case 6:
-                    num = 64;
-                    break;
-                case 7:
-                    num = 128;
-                    break;
-                case '\b':
-                    num = 256;
-                    break;
-                case '\t':
-                    num = 512;
-                    break;
-                case '\n':
-                    num = num2;
-                    break;
-                default:
-                    num = null;
-                    break;
-            }
-            if (num == null) {
-                tgg.g("CodecSpecificDataUtil", "Unknown Dolby Vision profile string: ".concat(group));
-                return lm2Var;
-            }
-            String str3 = split[2];
-            str3.getClass();
-            switch (str3.hashCode()) {
-                case 1537:
-                    if (str3.equals("01")) {
-                        c5 = 0;
-                        break;
-                    }
-                    c5 = 65535;
-                    break;
-                case 1538:
-                    if (str3.equals("02")) {
-                        c5 = 1;
-                        break;
-                    }
-                    c5 = 65535;
-                    break;
-                case 1539:
-                    if (str3.equals("03")) {
-                        c5 = 2;
-                        break;
-                    }
-                    c5 = 65535;
-                    break;
-                case 1540:
-                    if (str3.equals("04")) {
-                        c5 = 3;
-                        break;
-                    }
-                    c5 = 65535;
-                    break;
-                case 1541:
-                    if (str3.equals("05")) {
-                        c5 = 4;
-                        break;
-                    }
-                    c5 = 65535;
-                    break;
-                case 1542:
-                    if (str3.equals("06")) {
-                        c5 = 5;
-                        break;
-                    }
-                    c5 = 65535;
-                    break;
-                case 1543:
-                    if (str3.equals("07")) {
-                        c5 = 6;
-                        break;
-                    }
-                    c5 = 65535;
-                    break;
-                case 1544:
-                    if (str3.equals("08")) {
-                        c5 = 7;
-                        break;
-                    }
-                    c5 = 65535;
-                    break;
-                case 1545:
-                    if (str3.equals("09")) {
-                        c5 = '\b';
-                        break;
-                    }
-                    c5 = 65535;
-                    break;
-                case 1567:
-                    if (str3.equals("10")) {
-                        c5 = '\t';
-                        break;
-                    }
-                    c5 = 65535;
-                    break;
-                case 1568:
-                    if (str3.equals("11")) {
-                        c5 = '\n';
-                        break;
-                    }
-                    c5 = 65535;
-                    break;
-                case 1569:
-                    if (str3.equals("12")) {
-                        c5 = 11;
-                        break;
-                    }
-                    c5 = 65535;
-                    break;
-                case 1570:
-                    if (str3.equals("13")) {
-                        c5 = '\f';
-                        break;
-                    }
-                    c5 = 65535;
-                    break;
-                default:
-                    c5 = 65535;
-                    break;
-            }
-            switch (c5) {
-                case 0:
-                    num2 = 1;
-                    break;
-                case 1:
-                    num2 = 2;
-                    break;
-                case 2:
-                    num2 = 4;
-                    break;
-                case 3:
-                    num2 = 8;
-                    break;
-                case 4:
-                    num2 = 16;
-                    break;
-                case 5:
-                    num2 = 32;
-                    break;
-                case 6:
-                    num2 = 64;
-                    break;
-                case 7:
-                    num2 = 128;
-                    break;
-                case '\b':
-                    num2 = 256;
-                    break;
-                case '\t':
-                    num2 = 512;
-                    break;
-                case '\n':
-                    break;
-                case 11:
-                    num2 = 2048;
-                    break;
-                case '\f':
-                    num2 = valueOf;
-                    break;
-                default:
-                    num2 = null;
-                    break;
-            }
-            if (num2 != null) {
-                return new lm2(num.intValue(), num2.intValue(), true);
-            }
-            tgg.g("CodecSpecificDataUtil", "Unknown Dolby Vision level string: ".concat(str3));
-            return null;
-        }
-        String str4 = split[0];
-        str4.getClass();
-        switch (str4.hashCode()) {
-            case 2986313:
-                if (str4.equals("ac-4")) {
-                    c2 = 0;
-                    break;
+        Drawable drawable;
+        final bk3 bk3Var = (bk3) this.b;
+        if (bk3Var.R == 0.0f && bk3Var.r0 == 0.0f) {
+            final long j = ((ii3) view).I;
+            jl3 jl3Var = bk3Var.S0;
+            i2 = ((e) jl3Var).currentAccount;
+            byte b2 = 1;
+            cw6.e0(i2).Q0(true);
+            wx5 K = wx5.K(jl3Var, view);
+            K.G.set(0, pm.M(8.0f), 0, 0);
+            K.Z(ave.a0(pm.M(12.0f), pm.M(12.0f), jl3Var.getThemedColor(ave.X5)));
+            K.d0(0.0f, pm.M(8.0f));
+            jl3Var.P0 = K;
+            if (!iif.C(j)) {
+                try {
+                    view.performHapticFeedback(0);
+                } catch (Exception unused) {
                 }
-                c2 = 65535;
-                break;
-            case 3001066:
-                if (str4.equals("apv1")) {
-                    c2 = 1;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case 3004662:
-                if (str4.equals("av01")) {
-                    c2 = 2;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case 3006243:
-                if (str4.equals("avc1")) {
-                    c2 = 3;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case 3006244:
-                if (str4.equals("avc2")) {
-                    c2 = 4;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case 3199032:
-                if (str4.equals("hev1")) {
-                    c2 = 5;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case 3214780:
-                if (str4.equals("hvc1")) {
-                    c2 = 6;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case 3224753:
-                if (str4.equals("iamf")) {
-                    c2 = 7;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case 3356560:
-                if (str4.equals("mp4a")) {
-                    c2 = '\b';
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case 3475740:
-                if (str4.equals("s263")) {
-                    c2 = '\t';
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case 3624515:
-                if (str4.equals("vp09")) {
-                    c2 = '\n';
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case 3631854:
-                if (str4.equals("vvc1")) {
-                    c2 = 11;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case 3632040:
-                if (str4.equals("vvi1")) {
-                    c2 = '\f';
-                    break;
-                }
-                c2 = 65535;
-                break;
-            default:
-                c2 = 65535;
-                break;
-        }
-        switch (c2) {
-            case 0:
-                int i16 = 8;
-                if (split.length != 4) {
-                    oq1.s("Ignoring malformed AC-4 codec string: ", str2, "CodecSpecificDataUtil");
-                    break;
-                } else {
-                    try {
-                        int parseInt3 = Integer.parseInt(split[1]);
-                        int parseInt4 = Integer.parseInt(split[2]);
-                        int parseInt5 = Integer.parseInt(split[3]);
-                        if (parseInt3 == 0) {
-                            if (parseInt4 == 0) {
-                                i = ex7.f4;
-                            }
-                            i = -1;
-                        } else if (parseInt3 != 1) {
-                            if (parseInt3 == 2) {
-                                if (parseInt4 == 1) {
-                                    i = 1026;
-                                } else if (parseInt4 == 2) {
-                                    i = 1028;
-                                }
-                            }
-                            i = -1;
-                        } else if (parseInt4 == 0) {
-                            i = 513;
+                i3 = ((e) jl3Var).currentAccount;
+                byte b3 = 2;
+                byte b4 = 3;
+                if (j != zhf.h(i3).e()) {
+                    final s8d b22 = jl3Var.getMessagesController().b2(Long.valueOf(j));
+                    iqb O0 = jl3Var.getMessagesController().O0(Long.valueOf(-j));
+                    String r = vu7.r(j, 0L, false);
+                    i4 = ((e) jl3Var).currentAccount;
+                    boolean k0 = NotificationsCustomSettingsActivity.k0(i4, j);
+                    i5 = ((e) jl3Var).currentAccount;
+                    boolean R3 = gg7.w1(i5).R3();
+                    i6 = ((e) jl3Var).currentAccount;
+                    boolean p = zhf.h(i6).p();
+                    i7 = ((e) jl3Var).currentAccount;
+                    boolean K2 = gg7.w1(i7).S1().K(j);
+                    i8 = ((e) jl3Var).currentAccount;
+                    boolean G = gg7.w1(i8).S1().G(j);
+                    if (R3 || j <= 0 || p || (drawable = bk3Var.getContext().getDrawable(R.drawable.msg_gallery_locked2)) == null) {
+                        iqbVar = O0;
+                        str = r;
+                        in2Var = null;
+                    } else {
+                        Drawable drawable2 = bk3Var.getContext().getDrawable(R.drawable.msg_stealth_locked);
+                        if (drawable2 != null) {
+                            iqbVar = O0;
+                            bwe.x(bk3Var, drawable2, ave.z8, jl3Var.getResourceProvider(), PorterDuff.Mode.MULTIPLY);
                         } else {
-                            if (parseInt4 == 1) {
-                                i = 514;
-                            }
-                            i = -1;
+                            iqbVar = O0;
                         }
-                        if (i != -1) {
-                            if (parseInt5 == 0) {
-                                i16 = 1;
-                            } else if (parseInt5 == 1) {
-                                i16 = 2;
-                            } else if (parseInt5 == 2) {
-                                i16 = 4;
-                            } else if (parseInt5 != 3) {
-                                i16 = parseInt5 != 4 ? -1 : 16;
-                            }
-                            if (i16 != -1) {
-                                break;
-                            } else {
-                                nu8.q(parseInt5, "Unknown AC-4 level: ", "CodecSpecificDataUtil");
-                                break;
-                            }
-                        } else {
-                            tgg.g("CodecSpecificDataUtil", "Unknown AC-4 profile: " + parseInt3 + "." + parseInt4);
-                            break;
-                        }
-                    } catch (NumberFormatException unused) {
-                        oq1.s("Ignoring malformed AC-4 codec string: ", str2, "CodecSpecificDataUtil");
-                        return null;
+                        str = r;
+                        drawable.setColorFilter(new PorterDuffColorFilter(en2.f(0.5f, -1, -16777216), PorterDuff.Mode.MULTIPLY));
+                        in2Var = new in2(drawable2, drawable);
                     }
-                }
-            case 1:
-                if (split.length < 4) {
-                    oq1.s("Ignoring malformed APV codec string: ", str2, "CodecSpecificDataUtil");
-                    break;
-                } else {
-                    try {
-                        int parseInt6 = Integer.parseInt(split[1].substring(4));
-                        int parseInt7 = Integer.parseInt(split[2].substring(4));
-                        int parseInt8 = Integer.parseInt(split[3].substring(4));
-                        if (parseInt6 != 33) {
-                            if (parseInt6 != 44) {
-                                nu8.q(parseInt6, "Unrecognized APV profile: ", "CodecSpecificDataUtil");
-                                break;
-                            } else {
-                                i2 = 8192;
+                    if (j < 0 && jl3Var.C3().i(j)) {
+                        final byte b5 = 4;
+                        jl3Var.P0.a(R.drawable.msg_stories_add, null, rf6.M0(2131754377, null), null, ave.z8, ave.y8, new Runnable() { // from class: xj3
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                int i10;
+                                byte b6 = b5;
+                                long j2 = j;
+                                bk3 bk3Var2 = bk3Var;
+                                switch (b6) {
+                                    case 0:
+                                        bk3Var2.S0.presentFragment(wu1.ra(j2));
+                                        break;
+                                    case 1:
+                                        pm.i3(new bj3(bk3Var2.S0, j, !r8.N3(), (byte) 0), 200L);
+                                        break;
+                                    case 2:
+                                        pm.i3(new bj3(bk3Var2.S0, j, !r7.N3(), (byte) 0), 200L);
+                                        break;
+                                    case 3:
+                                        jl3 jl3Var2 = bk3Var2.S0;
+                                        i10 = ((e) jl3Var2).currentAccount;
+                                        cw6.e0(i10).S1(j2);
+                                        jl3Var2.getMessagesController().S1().l0(j2, true, false);
+                                        break;
+                                    case 4:
+                                        bk3Var2.S0.I0.j(j2);
+                                        break;
+                                    case 5:
+                                        bk3Var2.S0.presentFragment(wu1.ra(j2));
+                                        break;
+                                    default:
+                                        bk3Var2.S0.presentFragment(ProfileActivity.m3(j2));
+                                        break;
+                                }
                             }
-                        } else {
-                            i2 = 1;
-                        }
-                        switch (parseInt7) {
-                            case ex7.S /* 30 */:
-                                if (parseInt8 == 0) {
-                                    i3 = ex7.f4;
-                                    break;
-                                } else if (parseInt8 == 1) {
-                                    i3 = ex7.g4;
-                                    break;
-                                } else if (parseInt8 == 2) {
-                                    i3 = ex7.i4;
-                                    break;
-                                } else if (parseInt8 == 3) {
-                                    i3 = ex7.m4;
-                                    break;
-                                } else {
-                                    nu8.q(parseInt8, "Unrecognized APV band: ", "CodecSpecificDataUtil");
-                                    i3 = -1;
-                                    break;
-                                }
-                            case 33:
-                                if (parseInt8 == 0) {
-                                    i3 = 513;
-                                    break;
-                                } else if (parseInt8 == 1) {
-                                    i3 = 514;
-                                    break;
-                                } else if (parseInt8 == 2) {
-                                    i3 = 516;
-                                    break;
-                                } else if (parseInt8 == 3) {
-                                    i3 = 520;
-                                    break;
-                                } else {
-                                    nu8.q(parseInt8, "Unrecognized APV band: ", "CodecSpecificDataUtil");
-                                    i3 = -1;
-                                    break;
-                                }
-                            case ex7.w0 /* 60 */:
-                                if (parseInt8 == 0) {
-                                    i3 = 1025;
-                                    break;
-                                } else if (parseInt8 == 1) {
-                                    i3 = 1026;
-                                    break;
-                                } else if (parseInt8 == 2) {
-                                    i3 = 1028;
-                                    break;
-                                } else if (parseInt8 == 3) {
-                                    i3 = 1032;
-                                    break;
-                                } else {
-                                    nu8.q(parseInt8, "Unrecognized APV band: ", "CodecSpecificDataUtil");
-                                    i3 = -1;
-                                    break;
-                                }
-                            case ex7.z0 /* 63 */:
-                                if (parseInt8 == 0) {
-                                    i3 = 2049;
-                                    break;
-                                } else if (parseInt8 == 1) {
-                                    i3 = 2050;
-                                    break;
-                                } else if (parseInt8 == 2) {
-                                    i3 = 2052;
-                                    break;
-                                } else if (parseInt8 == 3) {
-                                    i3 = 2056;
-                                    break;
-                                } else {
-                                    nu8.q(parseInt8, "Unrecognized APV band: ", "CodecSpecificDataUtil");
-                                    i3 = -1;
-                                    break;
-                                }
-                            case ex7.a1 /* 90 */:
-                                if (parseInt8 == 0) {
-                                    i3 = 4097;
-                                    break;
-                                } else if (parseInt8 == 1) {
-                                    i3 = 4098;
-                                    break;
-                                } else if (parseInt8 == 2) {
-                                    i3 = 4100;
-                                    break;
-                                } else if (parseInt8 == 3) {
-                                    i3 = 4104;
-                                    break;
-                                } else {
-                                    nu8.q(parseInt8, "Unrecognized APV band: ", "CodecSpecificDataUtil");
-                                    i3 = -1;
-                                    break;
-                                }
-                            case ex7.d1 /* 93 */:
-                                if (parseInt8 == 0) {
-                                    i3 = 8193;
-                                    break;
-                                } else if (parseInt8 == 1) {
-                                    i3 = 8194;
-                                    break;
-                                } else if (parseInt8 == 2) {
-                                    i3 = 8196;
-                                    break;
-                                } else if (parseInt8 == 3) {
-                                    i3 = 8200;
-                                    break;
-                                } else {
-                                    nu8.q(parseInt8, "Unrecognized APV band: ", "CodecSpecificDataUtil");
-                                    i3 = -1;
-                                    break;
-                                }
-                            case ex7.E1 /* 120 */:
-                                if (parseInt8 == 0) {
-                                    i3 = 16385;
-                                    break;
-                                } else if (parseInt8 == 1) {
-                                    i3 = 16386;
-                                    break;
-                                } else if (parseInt8 == 2) {
-                                    i3 = 16388;
-                                    break;
-                                } else if (parseInt8 == 3) {
-                                    i3 = 16392;
-                                    break;
-                                } else {
-                                    nu8.q(parseInt8, "Unrecognized APV band: ", "CodecSpecificDataUtil");
-                                    i3 = -1;
-                                    break;
-                                }
-                            case 123:
-                                if (parseInt8 == 0) {
-                                    i3 = 32769;
-                                    break;
-                                } else if (parseInt8 == 1) {
-                                    i3 = 32770;
-                                    break;
-                                } else if (parseInt8 == 2) {
-                                    i3 = 32772;
-                                    break;
-                                } else if (parseInt8 == 3) {
-                                    i3 = 32776;
-                                    break;
-                                } else {
-                                    nu8.q(parseInt8, "Unrecognized APV band: ", "CodecSpecificDataUtil");
-                                    i3 = -1;
-                                    break;
-                                }
-                            case ex7.f2 /* 150 */:
-                                if (parseInt8 == 0) {
-                                    i3 = 65537;
-                                    break;
-                                } else if (parseInt8 == 1) {
-                                    i3 = 65538;
-                                    break;
-                                } else if (parseInt8 == 2) {
-                                    i3 = Action.TYPE_PAN;
-                                    break;
-                                } else if (parseInt8 == 3) {
-                                    i3 = 65544;
-                                    break;
-                                } else {
-                                    nu8.q(parseInt8, "Unrecognized APV band: ", "CodecSpecificDataUtil");
-                                    i3 = -1;
-                                    break;
-                                }
-                            case ex7.i2 /* 153 */:
-                                if (parseInt8 == 0) {
-                                    i3 = 131073;
-                                    break;
-                                } else if (parseInt8 == 1) {
-                                    i3 = 131074;
-                                    break;
-                                } else if (parseInt8 == 2) {
-                                    i3 = 131076;
-                                    break;
-                                } else if (parseInt8 == 3) {
-                                    i3 = 131080;
-                                    break;
-                                } else {
-                                    nu8.q(parseInt8, "Unrecognized APV band: ", "CodecSpecificDataUtil");
-                                    i3 = -1;
-                                    break;
-                                }
-                            case ex7.J2 /* 180 */:
-                                if (parseInt8 == 0) {
-                                    i3 = 262145;
-                                    break;
-                                } else if (parseInt8 == 1) {
-                                    i3 = 262146;
-                                    break;
-                                } else if (parseInt8 == 2) {
-                                    i3 = 262148;
-                                    break;
-                                } else if (parseInt8 == 3) {
-                                    i3 = 262152;
-                                    break;
-                                } else {
-                                    nu8.q(parseInt8, "Unrecognized APV band: ", "CodecSpecificDataUtil");
-                                    i3 = -1;
-                                    break;
-                                }
-                            case ex7.M2 /* 183 */:
-                                if (parseInt8 == 0) {
-                                    i3 = 524289;
-                                    break;
-                                } else if (parseInt8 == 1) {
-                                    i3 = 524290;
-                                    break;
-                                } else if (parseInt8 == 2) {
-                                    i3 = 524292;
-                                    break;
-                                } else if (parseInt8 == 3) {
-                                    i3 = 524296;
-                                    break;
-                                } else {
-                                    nu8.q(parseInt8, "Unrecognized APV band: ", "CodecSpecificDataUtil");
-                                    i3 = -1;
-                                    break;
-                                }
-                            case ex7.n3 /* 210 */:
-                                if (parseInt8 == 0) {
-                                    i3 = 1048577;
-                                    break;
-                                } else if (parseInt8 == 1) {
-                                    i3 = 1048578;
-                                    break;
-                                } else if (parseInt8 == 2) {
-                                    i3 = 1048580;
-                                    break;
-                                } else if (parseInt8 == 3) {
-                                    i3 = 1048584;
-                                    break;
-                                } else {
-                                    nu8.q(parseInt8, "Unrecognized APV band: ", "CodecSpecificDataUtil");
-                                    i3 = -1;
-                                    break;
-                                }
-                            case ex7.q3 /* 213 */:
-                                if (parseInt8 == 0) {
-                                    i3 = 2097153;
-                                    break;
-                                } else if (parseInt8 == 1) {
-                                    i3 = 2097154;
-                                    break;
-                                } else if (parseInt8 == 2) {
-                                    i3 = 2097156;
-                                    break;
-                                } else if (parseInt8 == 3) {
-                                    i3 = 2097160;
-                                    break;
-                                } else {
-                                    nu8.q(parseInt8, "Unrecognized APV band: ", "CodecSpecificDataUtil");
-                                    i3 = -1;
-                                    break;
-                                }
-                            default:
-                                nu8.q(parseInt7, "Unrecognized APV level index: ", "CodecSpecificDataUtil");
-                                i3 = -1;
-                                break;
-                        }
-                        if (i3 != -1) {
-                            break;
-                        }
-                    } catch (NumberFormatException e) {
-                        tgg.h("CodecSpecificDataUtil", "Ignoring malformed APV codec string: " + str2, e);
-                        return null;
+                        });
                     }
-                }
-                break;
-            case 2:
-                xn2 xn2Var = et4Var.L;
-                if (split.length < 4) {
-                    oq1.s("Ignoring malformed AV1 codec string: ", str2, "CodecSpecificDataUtil");
-                    break;
-                } else {
-                    try {
-                        int parseInt9 = Integer.parseInt(split[1]);
-                        int parseInt10 = Integer.parseInt(split[2].substring(0, 2));
-                        int parseInt11 = Integer.parseInt(split[3]);
-                        if (parseInt9 == 0) {
-                            int i17 = 8;
-                            if (parseInt11 == 8) {
-                                i4 = 1;
-                            } else if (parseInt11 != 10) {
-                                nu8.q(parseInt11, "Unknown AV1 bit depth: ", "CodecSpecificDataUtil");
-                                break;
-                            } else {
-                                i4 = (xn2Var == null || !(xn2Var.d != null || (i5 = xn2Var.c) == 7 || i5 == 6)) ? 2 : TLObject.FLAG_12;
-                            }
-                            switch (parseInt10) {
-                                case 0:
-                                    i17 = 1;
-                                    break;
-                                case 1:
-                                    i17 = 2;
-                                    break;
-                                case 2:
-                                    i17 = 4;
-                                    break;
-                                case 3:
-                                    break;
-                                case 4:
-                                    i17 = 16;
-                                    break;
-                                case 5:
-                                    i17 = 32;
-                                    break;
-                                case 6:
-                                    i17 = 64;
-                                    break;
-                                case 7:
-                                    i17 = 128;
-                                    break;
-                                case 8:
-                                    i17 = 256;
-                                    break;
-                                case 9:
-                                    i17 = 512;
-                                    break;
-                                case 10:
-                                    i17 = 1024;
-                                    break;
-                                case 11:
-                                    i17 = 2048;
-                                    break;
-                                case 12:
-                                    i17 = TLObject.FLAG_12;
-                                    break;
-                                case 13:
-                                    i17 = 8192;
-                                    break;
-                                case 14:
-                                    i17 = 16384;
-                                    break;
-                                case 15:
-                                    i17 = 32768;
-                                    break;
-                                case 16:
-                                    i17 = 65536;
-                                    break;
-                                case 17:
-                                    i17 = 131072;
-                                    break;
-                                case 18:
-                                    i17 = 262144;
-                                    break;
-                                case 19:
-                                    i17 = TLObject.FLAG_19;
-                                    break;
-                                case 20:
-                                    i17 = TLObject.FLAG_20;
-                                    break;
-                                case 21:
-                                    i17 = TLObject.FLAG_21;
-                                    break;
-                                case 22:
-                                    i17 = TLObject.FLAG_22;
-                                    break;
-                                case 23:
-                                    i17 = TLObject.FLAG_23;
-                                    break;
-                                default:
-                                    i17 = -1;
-                                    break;
-                            }
-                            if (i17 != -1) {
-                                break;
-                            } else {
-                                nu8.q(parseInt10, "Unknown AV1 level: ", "CodecSpecificDataUtil");
-                                break;
-                            }
-                        } else {
-                            nu8.q(parseInt9, "Unknown AV1 profile: ", "CodecSpecificDataUtil");
-                            break;
-                        }
-                    } catch (NumberFormatException unused2) {
-                        oq1.s("Ignoring malformed AV1 codec string: ", str2, "CodecSpecificDataUtil");
-                        return null;
-                    }
-                }
-            case 3:
-            case 4:
-                if (split.length < 2) {
-                    oq1.s("Ignoring malformed AVC codec string: ", str2, "CodecSpecificDataUtil");
-                    break;
-                } else {
-                    try {
-                        if (split[1].length() != 6) {
-                            i6 = 16;
-                            if (split.length < 3) {
-                                tgg.g("CodecSpecificDataUtil", "Ignoring malformed AVC codec string: " + str2);
-                                break;
-                            } else {
-                                parseInt = Integer.parseInt(split[1]);
-                                parseInt2 = Integer.parseInt(split[2]);
-                            }
-                        } else {
-                            i6 = 16;
-                            parseInt = Integer.parseInt(split[1].substring(0, 2), 16);
-                            parseInt2 = Integer.parseInt(split[1].substring(4), 16);
-                        }
-                        int i18 = parseInt != 66 ? parseInt != 77 ? parseInt != 88 ? parseInt != 100 ? parseInt != 110 ? parseInt != 122 ? parseInt != 244 ? -1 : 64 : 32 : i6 : 8 : 4 : 2 : 1;
-                        if (i18 != -1) {
-                            switch (parseInt2) {
-                                case 10:
-                                    i6 = 1;
-                                    i7 = -1;
-                                    break;
-                                case 11:
-                                    i7 = -1;
-                                    i6 = 4;
-                                    break;
-                                case 12:
-                                    i7 = -1;
-                                    i6 = 8;
-                                    break;
-                                case 13:
-                                    i7 = -1;
-                                    break;
-                                default:
-                                    switch (parseInt2) {
-                                        case 20:
-                                            i7 = -1;
-                                            i6 = 32;
+                    if (b22 != null && !b22.contact) {
+                        i9 = ((e) jl3Var).currentAccount;
+                        if (cw6.e0(i9).J(j)) {
+                            z = true;
+                            wx5 wx5Var2 = jl3Var.P0;
+                            final byte b6 = 5;
+                            wx5Var2.l(R.drawable.msg_discussion, rf6.M0(2131745124, null), new Runnable() { // from class: xj3
+                                @Override // java.lang.Runnable
+                                public final void run() {
+                                    int i10;
+                                    byte b62 = b6;
+                                    long j2 = j;
+                                    bk3 bk3Var2 = bk3Var;
+                                    switch (b62) {
+                                        case 0:
+                                            bk3Var2.S0.presentFragment(wu1.ra(j2));
                                             break;
-                                        case 21:
-                                            i7 = -1;
-                                            i6 = 64;
+                                        case 1:
+                                            pm.i3(new bj3(bk3Var2.S0, j, !r8.N3(), (byte) 0), 200L);
                                             break;
-                                        case 22:
-                                            i7 = -1;
-                                            i6 = 128;
+                                        case 2:
+                                            pm.i3(new bj3(bk3Var2.S0, j, !r7.N3(), (byte) 0), 200L);
+                                            break;
+                                        case 3:
+                                            jl3 jl3Var2 = bk3Var2.S0;
+                                            i10 = ((e) jl3Var2).currentAccount;
+                                            cw6.e0(i10).S1(j2);
+                                            jl3Var2.getMessagesController().S1().l0(j2, true, false);
+                                            break;
+                                        case 4:
+                                            bk3Var2.S0.I0.j(j2);
+                                            break;
+                                        case 5:
+                                            bk3Var2.S0.presentFragment(wu1.ra(j2));
                                             break;
                                         default:
-                                            switch (parseInt2) {
-                                                case ex7.S /* 30 */:
-                                                    i7 = -1;
-                                                    i6 = 256;
-                                                    break;
-                                                case 31:
-                                                    i7 = -1;
-                                                    i6 = 512;
-                                                    break;
-                                                case 32:
-                                                    i7 = -1;
-                                                    i6 = 1024;
-                                                    break;
-                                                default:
-                                                    switch (parseInt2) {
-                                                        case 40:
-                                                            i7 = -1;
-                                                            i6 = 2048;
-                                                            break;
-                                                        case 41:
-                                                            i7 = -1;
-                                                            i6 = TLObject.FLAG_12;
-                                                            break;
-                                                        case 42:
-                                                            i6 = 8192;
-                                                            i7 = -1;
-                                                            break;
-                                                        default:
-                                                            switch (parseInt2) {
-                                                                case 50:
-                                                                    i6 = 16384;
-                                                                    i7 = -1;
-                                                                    break;
-                                                                case ex7.n0 /* 51 */:
-                                                                    i6 = 32768;
-                                                                    i7 = -1;
-                                                                    break;
-                                                                case ex7.o0 /* 52 */:
-                                                                    i6 = 65536;
-                                                                    i7 = -1;
-                                                                    break;
-                                                                default:
-                                                                    i7 = -1;
-                                                                    i6 = -1;
-                                                                    break;
-                                                            }
-                                                    }
-                                            }
+                                            bk3Var2.S0.presentFragment(ProfileActivity.m3(j2));
+                                            break;
                                     }
-                            }
-                            if (i6 != i7) {
-                                break;
-                            } else {
-                                nu8.q(parseInt2, "Unknown AVC level: ", "CodecSpecificDataUtil");
-                                break;
-                            }
-                        } else {
-                            nu8.q(parseInt, "Unknown AVC profile: ", "CodecSpecificDataUtil");
-                            break;
-                        }
-                    } catch (NumberFormatException unused3) {
-                        oq1.s("Ignoring malformed AVC codec string: ", str2, "CodecSpecificDataUtil");
-                        return null;
-                    }
-                }
-            case 7:
-                if (split.length < 4) {
-                    oq1.s("Ignoring malformed IAMF codec string: ", str2, "CodecSpecificDataUtil");
-                    break;
-                } else {
-                    try {
-                        int parseInt12 = Integer.parseInt(split[1]);
-                        String str5 = split[3];
-                        str5.getClass();
-                        switch (str5.hashCode()) {
-                            case 2464863:
-                                if (str5.equals("Opus")) {
-                                    c6 = 0;
-                                    break;
                                 }
-                                c6 = 65535;
-                                break;
-                            case 3114792:
-                                if (str5.equals("fLaC")) {
-                                    c6 = 1;
-                                    break;
+                            }, j <= 0);
+                            final byte b7 = 6;
+                            wx5Var2.l(R.drawable.msg_openprofile, rf6.M0(2131747318, null), new Runnable() { // from class: xj3
+                                @Override // java.lang.Runnable
+                                public final void run() {
+                                    int i10;
+                                    byte b62 = b7;
+                                    long j2 = j;
+                                    bk3 bk3Var2 = bk3Var;
+                                    switch (b62) {
+                                        case 0:
+                                            bk3Var2.S0.presentFragment(wu1.ra(j2));
+                                            break;
+                                        case 1:
+                                            pm.i3(new bj3(bk3Var2.S0, j, !r8.N3(), (byte) 0), 200L);
+                                            break;
+                                        case 2:
+                                            pm.i3(new bj3(bk3Var2.S0, j, !r7.N3(), (byte) 0), 200L);
+                                            break;
+                                        case 3:
+                                            jl3 jl3Var2 = bk3Var2.S0;
+                                            i10 = ((e) jl3Var2).currentAccount;
+                                            cw6.e0(i10).S1(j2);
+                                            jl3Var2.getMessagesController().S1().l0(j2, true, false);
+                                            break;
+                                        case 4:
+                                            bk3Var2.S0.I0.j(j2);
+                                            break;
+                                        case 5:
+                                            bk3Var2.S0.presentFragment(wu1.ra(j2));
+                                            break;
+                                        default:
+                                            bk3Var2.S0.presentFragment(ProfileActivity.m3(j2));
+                                            break;
+                                    }
                                 }
-                                c6 = 65535;
-                                break;
-                            case 3238865:
-                                if (str5.equals("ipcm")) {
-                                    c6 = 2;
-                                    break;
+                            }, j <= 0);
+                            final byte b8 = 0;
+                            wx5Var2.l(R.drawable.msg_channel, rf6.M0(!gd2.V(iqbVar) ? 2131747343 : 2131747331, null), new Runnable() { // from class: xj3
+                                @Override // java.lang.Runnable
+                                public final void run() {
+                                    int i10;
+                                    byte b62 = b8;
+                                    long j2 = j;
+                                    bk3 bk3Var2 = bk3Var;
+                                    switch (b62) {
+                                        case 0:
+                                            bk3Var2.S0.presentFragment(wu1.ra(j2));
+                                            break;
+                                        case 1:
+                                            pm.i3(new bj3(bk3Var2.S0, j, !r8.N3(), (byte) 0), 200L);
+                                            break;
+                                        case 2:
+                                            pm.i3(new bj3(bk3Var2.S0, j, !r7.N3(), (byte) 0), 200L);
+                                            break;
+                                        case 3:
+                                            jl3 jl3Var2 = bk3Var2.S0;
+                                            i10 = ((e) jl3Var2).currentAccount;
+                                            cw6.e0(i10).S1(j2);
+                                            jl3Var2.getMessagesController().S1().l0(j2, true, false);
+                                            break;
+                                        case 4:
+                                            bk3Var2.S0.I0.j(j2);
+                                            break;
+                                        case 5:
+                                            bk3Var2.S0.presentFragment(wu1.ra(j2));
+                                            break;
+                                        default:
+                                            bk3Var2.S0.presentFragment(ProfileActivity.m3(j2));
+                                            break;
+                                    }
                                 }
-                                c6 = 65535;
-                                break;
-                            case 3356560:
-                                break;
-                            default:
-                                c6 = 65535;
-                                break;
-                        }
-                        switch (c6) {
-                            case 0:
-                                if (parseInt12 == 0) {
-                                    i8 = R.attr.label;
-                                    break;
-                                } else if (parseInt12 == 1) {
-                                    i8 = R.id.checkbox;
-                                    break;
-                                } else if (parseInt12 == 2) {
-                                    i8 = R.string.copy;
-                                    break;
-                                } else {
-                                    nu8.q(parseInt12, "Unrecognized IAMF Opus profile: ", "CodecSpecificDataUtil");
-                                    i8 = -1;
-                                    break;
+                            }, j >= 0);
+                            final byte b9 = 0;
+                            final String str2 = str;
+                            wx5Var2.l(R.drawable.msg_mute, rf6.M0(2131747395, null), new Runnable() { // from class: yj3
+                                @Override // java.lang.Runnable
+                                public final void run() {
+                                    int i10;
+                                    String trim;
+                                    int i11;
+                                    byte b10 = b9;
+                                    s8d s8dVar = b22;
+                                    String str3 = str2;
+                                    bk3 bk3Var2 = bk3Var;
+                                    switch (b10) {
+                                        case 0:
+                                            jl3 jl3Var2 = bk3Var2.S0;
+                                            i10 = ((e) jl3Var2).currentAccount;
+                                            gg7.w1(i10).c4.edit().putBoolean("stories_" + str3, false).apply();
+                                            jl3Var2.getNotificationsController().g0(j, 0L, true);
+                                            trim = s8dVar != null ? s8dVar.first_name.trim() : "";
+                                            int indexOf = trim.indexOf(" ");
+                                            if (indexOf > 0) {
+                                                trim = trim.substring(0, indexOf);
+                                            }
+                                            j41.b0(jl3Var2).V(Arrays.asList(s8dVar), pm.X2(rf6.a0("NotificationsStoryMutedHint", null, 2131747394, trim)), null, null).j();
+                                            break;
+                                        default:
+                                            jl3 jl3Var3 = bk3Var2.S0;
+                                            i11 = ((e) jl3Var3).currentAccount;
+                                            gg7.w1(i11).c4.edit().putBoolean("stories_" + str3, true).apply();
+                                            jl3Var3.getNotificationsController().g0(j, 0L, true);
+                                            trim = s8dVar != null ? s8dVar.first_name.trim() : "";
+                                            int indexOf2 = trim.indexOf(" ");
+                                            if (indexOf2 > 0) {
+                                                trim = trim.substring(0, indexOf2);
+                                            }
+                                            j41.b0(jl3Var3).V(Arrays.asList(s8dVar), pm.X2(rf6.a0("NotificationsStoryUnmutedHint", null, 2131747391, trim)), null, null).j();
+                                            break;
+                                    }
                                 }
-                            case 1:
-                                if (parseInt12 == 0) {
-                                    i8 = R.attr.manageSpaceActivity;
-                                    break;
-                                } else if (parseInt12 == 1) {
-                                    i8 = R.id.empty;
-                                    break;
-                                } else if (parseInt12 == 2) {
-                                    i8 = R.string.defaultVoiceMailAlphaTag;
-                                    break;
-                                } else {
-                                    nu8.q(parseInt12, "Unrecognized IAMF FLAC profile: ", "CodecSpecificDataUtil");
-                                    i8 = -1;
-                                    break;
+                            }, !k0 && j > 0);
+                            wx5Var2.H();
+                            final byte b10 = 1;
+                            wx5Var2.l(R.drawable.msg_unmute, rf6.M0(2131747392, null), new Runnable() { // from class: yj3
+                                @Override // java.lang.Runnable
+                                public final void run() {
+                                    int i10;
+                                    String trim;
+                                    int i11;
+                                    byte b102 = b10;
+                                    s8d s8dVar = b22;
+                                    String str3 = str2;
+                                    bk3 bk3Var2 = bk3Var;
+                                    switch (b102) {
+                                        case 0:
+                                            jl3 jl3Var2 = bk3Var2.S0;
+                                            i10 = ((e) jl3Var2).currentAccount;
+                                            gg7.w1(i10).c4.edit().putBoolean("stories_" + str3, false).apply();
+                                            jl3Var2.getNotificationsController().g0(j, 0L, true);
+                                            trim = s8dVar != null ? s8dVar.first_name.trim() : "";
+                                            int indexOf = trim.indexOf(" ");
+                                            if (indexOf > 0) {
+                                                trim = trim.substring(0, indexOf);
+                                            }
+                                            j41.b0(jl3Var2).V(Arrays.asList(s8dVar), pm.X2(rf6.a0("NotificationsStoryMutedHint", null, 2131747394, trim)), null, null).j();
+                                            break;
+                                        default:
+                                            jl3 jl3Var3 = bk3Var2.S0;
+                                            i11 = ((e) jl3Var3).currentAccount;
+                                            gg7.w1(i11).c4.edit().putBoolean("stories_" + str3, true).apply();
+                                            jl3Var3.getNotificationsController().g0(j, 0L, true);
+                                            trim = s8dVar != null ? s8dVar.first_name.trim() : "";
+                                            int indexOf2 = trim.indexOf(" ");
+                                            if (indexOf2 > 0) {
+                                                trim = trim.substring(0, indexOf2);
+                                            }
+                                            j41.b0(jl3Var3).V(Arrays.asList(s8dVar), pm.X2(rf6.a0("NotificationsStoryUnmutedHint", null, 2131747391, trim)), null, null).j();
+                                            break;
+                                    }
                                 }
-                            case 2:
-                                if (parseInt12 == 0) {
-                                    i8 = R.attr.writePermission;
-                                    break;
-                                } else if (parseInt12 == 1) {
-                                    i8 = R.id.icon2;
-                                    break;
-                                } else if (parseInt12 == 2) {
-                                    i8 = R.string.httpErrorUnsupportedScheme;
-                                    break;
-                                } else {
-                                    nu8.q(parseInt12, "Unrecognized IAMF PCM profile: ", "CodecSpecificDataUtil");
-                                    i8 = -1;
-                                    break;
-                                }
-                            case 3:
-                                if (parseInt12 == 0) {
-                                    i8 = R.attr.icon;
-                                    break;
-                                } else if (parseInt12 == 1) {
-                                    i8 = R.id.content;
-                                    break;
-                                } else if (parseInt12 == 2) {
-                                    i8 = R.string.copyUrl;
-                                    break;
-                                } else {
-                                    nu8.q(parseInt12, "Unrecognized IAMF AAC profile: ", "CodecSpecificDataUtil");
-                                    i8 = -1;
-                                    break;
-                                }
-                            default:
-                                tgg.g("CodecSpecificDataUtil", "Unrecognized codec identifier for IAMF auxiliary profile: ".concat(str5));
-                                i8 = -1;
-                                break;
-                        }
-                        if (i8 != -1) {
-                            break;
-                        }
-                    } catch (NumberFormatException e2) {
-                        tgg.h("CodecSpecificDataUtil", "Ignoring malformed primary profile in IAMF codec string: " + split[1], e2);
-                        return null;
-                    }
-                }
-                break;
-            case '\b':
-                if (split.length == 3) {
-                    try {
-                        if ("audio/mp4a-latm".equals(xn7.e(Integer.parseInt(split[1], 16)))) {
-                            int parseInt13 = Integer.parseInt(split[2]);
-                            int i19 = 17;
-                            if (parseInt13 != 17) {
-                                if (parseInt13 != 20) {
-                                    i19 = 23;
-                                    if (parseInt13 != 23) {
-                                        i19 = 29;
-                                        if (parseInt13 != 29) {
-                                            i19 = 39;
-                                            if (parseInt13 != 39) {
-                                                i19 = 42;
-                                                if (parseInt13 != 42) {
-                                                    switch (parseInt13) {
-                                                        case 1:
-                                                            i19 = 1;
-                                                            break;
-                                                        case 2:
-                                                            i9 = -1;
-                                                            i19 = 2;
-                                                            break;
-                                                        case 3:
-                                                            i19 = 3;
-                                                            break;
-                                                        case 4:
-                                                            i9 = -1;
-                                                            i19 = 4;
-                                                            break;
-                                                        case 5:
-                                                            i19 = 5;
-                                                            break;
-                                                        case 6:
-                                                            i9 = -1;
-                                                            i19 = 6;
-                                                            break;
-                                                        default:
-                                                            i9 = -1;
-                                                            i19 = -1;
-                                                            break;
-                                                    }
-                                                    if (i19 == i9) {
-                                                        break;
-                                                    } else {
-                                                        tgg.g("CodecSpecificDataUtil", "Unrecognized MP4A profile: " + i19);
+                            }, k0 && j > 0);
+                            wx5Var2.H();
+                            final byte b11 = 0;
+                            wx5Var2.l(R.drawable.msg_stories_stealth2, rf6.M0(2131742971, null), new Runnable() { // from class: zj3
+                                @Override // java.lang.Runnable
+                                public final void run() {
+                                    wue wueVar;
+                                    int i10;
+                                    wue wueVar2;
+                                    byte b12 = b11;
+                                    byte b13 = 0;
+                                    View view2 = view;
+                                    bk3 bk3Var2 = bk3Var;
+                                    byte b14 = 1;
+                                    switch (b12) {
+                                        case 0:
+                                            jl3 jl3Var2 = bk3Var2.S0;
+                                            b0d b0dVar = gg7.w1(zhf.w0).S1().B;
+                                            if (b0dVar != null) {
+                                                i10 = ((e) jl3Var2).currentAccount;
+                                                if (ConnectionsManager.getInstance(i10).getCurrentTime() < b0dVar.active_until_date) {
+                                                    if (view2 instanceof ii3) {
+                                                        jl3Var2.I0.i((ii3) view2, false);
                                                         break;
                                                     }
                                                 }
                                             }
-                                        }
-                                    }
-                                } else {
-                                    i19 = 20;
-                                }
-                            }
-                            i9 = -1;
-                            if (i19 == i9) {
-                            }
-                        }
-                    } catch (NumberFormatException unused4) {
-                        oq1.s("Ignoring malformed MP4A codec string: ", str2, "CodecSpecificDataUtil");
-                        break;
-                    }
-                } else {
-                    oq1.s("Ignoring malformed MP4A codec string: ", str2, "CodecSpecificDataUtil");
-                    break;
-                }
-                break;
-            case '\t':
-                if (split.length < 3) {
-                    oq1.s("Ignoring malformed H263 codec string: ", str2, "CodecSpecificDataUtil");
-                    break;
-                } else {
-                    try {
-                        int parseInt14 = Integer.parseInt(split[1]);
-                        int parseInt15 = Integer.parseInt(split[2]);
-                        switch (parseInt14) {
-                            case 0:
-                                i10 = 1;
-                                break;
-                            case 1:
-                                i10 = 2;
-                                break;
-                            case 2:
-                                i10 = 4;
-                                break;
-                            case 3:
-                                i10 = 8;
-                                break;
-                            case 4:
-                                i10 = 16;
-                                break;
-                            case 5:
-                                i10 = 32;
-                                break;
-                            case 6:
-                                i10 = 64;
-                                break;
-                            case 7:
-                                i10 = 128;
-                                break;
-                            case 8:
-                                i10 = 256;
-                                break;
-                            default:
-                                i10 = -1;
-                                break;
-                        }
-                        if (i10 != -1) {
-                            if (parseInt15 == 10) {
-                                i11 = 1;
-                                i12 = -1;
-                            } else if (parseInt15 == 20) {
-                                i12 = -1;
-                                i11 = 2;
-                            } else if (parseInt15 == 30) {
-                                i12 = -1;
-                                i11 = 4;
-                            } else if (parseInt15 == 40) {
-                                i12 = -1;
-                                i11 = 8;
-                            } else if (parseInt15 == 45) {
-                                i12 = -1;
-                                i11 = 16;
-                            } else if (parseInt15 == 50) {
-                                i12 = -1;
-                                i11 = 32;
-                            } else if (parseInt15 != 60) {
-                                i12 = -1;
-                                i11 = parseInt15 != 70 ? -1 : 128;
-                            } else {
-                                i12 = -1;
-                                i11 = 64;
-                            }
-                            if (i11 != i12) {
-                                break;
-                            } else {
-                                nu8.q(parseInt15, "Unknown H263 level: ", "CodecSpecificDataUtil");
-                                break;
-                            }
-                        } else {
-                            nu8.q(parseInt14, "Unknown H263 profile: ", "CodecSpecificDataUtil");
-                            break;
-                        }
-                    } catch (NumberFormatException unused5) {
-                        oq1.s("Ignoring malformed H263 codec string: ", str2, "CodecSpecificDataUtil");
-                        return null;
-                    }
-                }
-            case '\n':
-                if (split.length < 3) {
-                    oq1.s("Ignoring malformed VP9 codec string: ", str2, "CodecSpecificDataUtil");
-                    break;
-                } else {
-                    try {
-                        int parseInt16 = Integer.parseInt(split[1]);
-                        int parseInt17 = Integer.parseInt(split[2]);
-                        int i20 = parseInt16 != 0 ? parseInt16 != 1 ? parseInt16 != 2 ? parseInt16 != 3 ? -1 : 8 : 4 : 2 : 1;
-                        if (i20 == -1) {
-                            nu8.q(parseInt16, "Unknown VP9 profile: ", "CodecSpecificDataUtil");
-                            break;
-                        } else {
-                            if (parseInt17 != 10) {
-                                if (parseInt17 == 11) {
-                                    i14 = -1;
-                                    i13 = 2;
-                                } else if (parseInt17 == 20) {
-                                    i14 = -1;
-                                    i13 = 4;
-                                } else if (parseInt17 == 21) {
-                                    i14 = -1;
-                                    i13 = 8;
-                                } else if (parseInt17 == 30) {
-                                    i14 = -1;
-                                    i13 = 16;
-                                } else if (parseInt17 == 31) {
-                                    i14 = -1;
-                                    i13 = 32;
-                                } else if (parseInt17 == 40) {
-                                    i14 = -1;
-                                    i13 = 64;
-                                } else if (parseInt17 == 41) {
-                                    i14 = -1;
-                                    i13 = 128;
-                                } else if (parseInt17 == 50) {
-                                    i14 = -1;
-                                    i13 = 256;
-                                } else if (parseInt17 != 51) {
-                                    switch (parseInt17) {
-                                        case ex7.w0 /* 60 */:
-                                            i14 = -1;
-                                            i13 = 2048;
-                                            break;
-                                        case ex7.x0 /* 61 */:
-                                            i14 = -1;
-                                            i13 = TLObject.FLAG_12;
-                                            break;
-                                        case ex7.y0 /* 62 */:
-                                            i13 = 8192;
+                                            Context context = bk3Var2.getContext();
+                                            wueVar = ((e) jl3Var2).resourceProvider;
+                                            z4b z4bVar = new z4b(context, 0.0f, 1, wueVar);
+                                            z4bVar.n1 = new ak3(bk3Var2, view2, b14);
+                                            jl3Var2.showDialog(z4bVar);
                                             break;
                                         default:
-                                            i14 = -1;
-                                            i13 = -1;
+                                            Context context2 = bk3Var2.getContext();
+                                            jl3 jl3Var3 = bk3Var2.S0;
+                                            wueVar2 = ((e) jl3Var3).resourceProvider;
+                                            z4b z4bVar2 = new z4b(context2, 0.0f, 1, wueVar2);
+                                            z4bVar2.n1 = new ak3(bk3Var2, view2, b13);
+                                            jl3Var3.showDialog(z4bVar2);
                                             break;
                                     }
-                                } else {
-                                    i14 = -1;
-                                    i13 = 512;
                                 }
-                                if (i13 == i14) {
-                                    break;
-                                } else {
-                                    nu8.q(parseInt17, "Unknown VP9 level: ", "CodecSpecificDataUtil");
-                                    break;
+                            }, R3 && j > 0 && p && K2 && !G);
+                            wx5Var2.H();
+                            z2 = R3 && j > 0 && !p && K2 && !G;
+                            String M0 = rf6.M0(2131742971, null);
+                            final byte b12 = 1;
+                            Runnable runnable = new Runnable() { // from class: zj3
+                                @Override // java.lang.Runnable
+                                public final void run() {
+                                    wue wueVar;
+                                    int i10;
+                                    wue wueVar2;
+                                    byte b122 = b12;
+                                    byte b13 = 0;
+                                    View view2 = view;
+                                    bk3 bk3Var2 = bk3Var;
+                                    byte b14 = 1;
+                                    switch (b122) {
+                                        case 0:
+                                            jl3 jl3Var2 = bk3Var2.S0;
+                                            b0d b0dVar = gg7.w1(zhf.w0).S1().B;
+                                            if (b0dVar != null) {
+                                                i10 = ((e) jl3Var2).currentAccount;
+                                                if (ConnectionsManager.getInstance(i10).getCurrentTime() < b0dVar.active_until_date) {
+                                                    if (view2 instanceof ii3) {
+                                                        jl3Var2.I0.i((ii3) view2, false);
+                                                        break;
+                                                    }
+                                                }
+                                            }
+                                            Context context = bk3Var2.getContext();
+                                            wueVar = ((e) jl3Var2).resourceProvider;
+                                            z4b z4bVar = new z4b(context, 0.0f, 1, wueVar);
+                                            z4bVar.n1 = new ak3(bk3Var2, view2, b14);
+                                            jl3Var2.showDialog(z4bVar);
+                                            break;
+                                        default:
+                                            Context context2 = bk3Var2.getContext();
+                                            jl3 jl3Var3 = bk3Var2.S0;
+                                            wueVar2 = ((e) jl3Var3).resourceProvider;
+                                            z4b z4bVar2 = new z4b(context2, 0.0f, 1, wueVar2);
+                                            z4bVar2.n1 = new ak3(bk3Var2, view2, b13);
+                                            jl3Var3.showDialog(z4bVar2);
+                                            break;
+                                    }
                                 }
+                            };
+                            if (z2) {
+                                wx5Var = wx5Var2;
                             } else {
-                                i13 = 1;
+                                wx5Var2.a(R.drawable.msg_stories_stealth2, in2Var, M0, null, ave.z8, ave.y8, runnable);
+                                wx5Var = wx5Var2;
                             }
-                            i14 = -1;
-                            if (i13 == i14) {
+                            wx5Var.H();
+                            boolean z3 = z && !jl3Var.N3();
+                            String M02 = rf6.M0(2131754106, null);
+                            final char c = 1 == true ? 1 : 0;
+                            wx5Var.l(R.drawable.msg_archive, M02, new Runnable() { // from class: xj3
+                                @Override // java.lang.Runnable
+                                public final void run() {
+                                    int i10;
+                                    byte b62 = c;
+                                    long j2 = j;
+                                    bk3 bk3Var2 = bk3Var;
+                                    switch (b62) {
+                                        case 0:
+                                            bk3Var2.S0.presentFragment(wu1.ra(j2));
+                                            break;
+                                        case 1:
+                                            pm.i3(new bj3(bk3Var2.S0, j, !r8.N3(), (byte) 0), 200L);
+                                            break;
+                                        case 2:
+                                            pm.i3(new bj3(bk3Var2.S0, j, !r7.N3(), (byte) 0), 200L);
+                                            break;
+                                        case 3:
+                                            jl3 jl3Var2 = bk3Var2.S0;
+                                            i10 = ((e) jl3Var2).currentAccount;
+                                            cw6.e0(i10).S1(j2);
+                                            jl3Var2.getMessagesController().S1().l0(j2, true, false);
+                                            break;
+                                        case 4:
+                                            bk3Var2.S0.I0.j(j2);
+                                            break;
+                                        case 5:
+                                            bk3Var2.S0.presentFragment(wu1.ra(j2));
+                                            break;
+                                        default:
+                                            bk3Var2.S0.presentFragment(ProfileActivity.m3(j2));
+                                            break;
+                                    }
+                                }
+                            }, z3);
+                            wx5Var.H();
+                            final byte b13 = 2;
+                            wx5Var.l(R.drawable.msg_unarchive, rf6.M0(2131743327, null), new Runnable() { // from class: xj3
+                                @Override // java.lang.Runnable
+                                public final void run() {
+                                    int i10;
+                                    byte b62 = b13;
+                                    long j2 = j;
+                                    bk3 bk3Var2 = bk3Var;
+                                    switch (b62) {
+                                        case 0:
+                                            bk3Var2.S0.presentFragment(wu1.ra(j2));
+                                            break;
+                                        case 1:
+                                            pm.i3(new bj3(bk3Var2.S0, j, !r8.N3(), (byte) 0), 200L);
+                                            break;
+                                        case 2:
+                                            pm.i3(new bj3(bk3Var2.S0, j, !r7.N3(), (byte) 0), 200L);
+                                            break;
+                                        case 3:
+                                            jl3 jl3Var2 = bk3Var2.S0;
+                                            i10 = ((e) jl3Var2).currentAccount;
+                                            cw6.e0(i10).S1(j2);
+                                            jl3Var2.getMessagesController().S1().l0(j2, true, false);
+                                            break;
+                                        case 4:
+                                            bk3Var2.S0.I0.j(j2);
+                                            break;
+                                        case 5:
+                                            bk3Var2.S0.presentFragment(wu1.ra(j2));
+                                            break;
+                                        default:
+                                            bk3Var2.S0.presentFragment(ProfileActivity.m3(j2));
+                                            break;
+                                    }
+                                }
+                            }, z && jl3Var.N3());
+                            wx5Var.H();
+                            b = 3;
+                            wx5Var.l(R.drawable.msg_delete, rf6.M0(2131744166, null), new Runnable() { // from class: xj3
+                                @Override // java.lang.Runnable
+                                public final void run() {
+                                    int i10;
+                                    byte b62 = b;
+                                    long j2 = j;
+                                    bk3 bk3Var2 = bk3Var;
+                                    switch (b62) {
+                                        case 0:
+                                            bk3Var2.S0.presentFragment(wu1.ra(j2));
+                                            break;
+                                        case 1:
+                                            pm.i3(new bj3(bk3Var2.S0, j, !r8.N3(), (byte) 0), 200L);
+                                            break;
+                                        case 2:
+                                            pm.i3(new bj3(bk3Var2.S0, j, !r7.N3(), (byte) 0), 200L);
+                                            break;
+                                        case 3:
+                                            jl3 jl3Var2 = bk3Var2.S0;
+                                            i10 = ((e) jl3Var2).currentAccount;
+                                            cw6.e0(i10).S1(j2);
+                                            jl3Var2.getMessagesController().S1().l0(j2, true, false);
+                                            break;
+                                        case 4:
+                                            bk3Var2.S0.I0.j(j2);
+                                            break;
+                                        case 5:
+                                            bk3Var2.S0.presentFragment(wu1.ra(j2));
+                                            break;
+                                        default:
+                                            bk3Var2.S0.presentFragment(ProfileActivity.m3(j2));
+                                            break;
+                                    }
+                                }
+                            }, z);
+                        }
+                    }
+                    z = false;
+                    wx5 wx5Var22 = jl3Var.P0;
+                    final byte b62 = 5;
+                    wx5Var22.l(R.drawable.msg_discussion, rf6.M0(2131745124, null), new Runnable() { // from class: xj3
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            int i10;
+                            byte b622 = b62;
+                            long j2 = j;
+                            bk3 bk3Var2 = bk3Var;
+                            switch (b622) {
+                                case 0:
+                                    bk3Var2.S0.presentFragment(wu1.ra(j2));
+                                    break;
+                                case 1:
+                                    pm.i3(new bj3(bk3Var2.S0, j, !r8.N3(), (byte) 0), 200L);
+                                    break;
+                                case 2:
+                                    pm.i3(new bj3(bk3Var2.S0, j, !r7.N3(), (byte) 0), 200L);
+                                    break;
+                                case 3:
+                                    jl3 jl3Var2 = bk3Var2.S0;
+                                    i10 = ((e) jl3Var2).currentAccount;
+                                    cw6.e0(i10).S1(j2);
+                                    jl3Var2.getMessagesController().S1().l0(j2, true, false);
+                                    break;
+                                case 4:
+                                    bk3Var2.S0.I0.j(j2);
+                                    break;
+                                case 5:
+                                    bk3Var2.S0.presentFragment(wu1.ra(j2));
+                                    break;
+                                default:
+                                    bk3Var2.S0.presentFragment(ProfileActivity.m3(j2));
+                                    break;
                             }
                         }
-                    } catch (NumberFormatException unused6) {
-                        oq1.s("Ignoring malformed VP9 codec string: ", str2, "CodecSpecificDataUtil");
-                        return null;
+                    }, j <= 0);
+                    final byte b72 = 6;
+                    wx5Var22.l(R.drawable.msg_openprofile, rf6.M0(2131747318, null), new Runnable() { // from class: xj3
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            int i10;
+                            byte b622 = b72;
+                            long j2 = j;
+                            bk3 bk3Var2 = bk3Var;
+                            switch (b622) {
+                                case 0:
+                                    bk3Var2.S0.presentFragment(wu1.ra(j2));
+                                    break;
+                                case 1:
+                                    pm.i3(new bj3(bk3Var2.S0, j, !r8.N3(), (byte) 0), 200L);
+                                    break;
+                                case 2:
+                                    pm.i3(new bj3(bk3Var2.S0, j, !r7.N3(), (byte) 0), 200L);
+                                    break;
+                                case 3:
+                                    jl3 jl3Var2 = bk3Var2.S0;
+                                    i10 = ((e) jl3Var2).currentAccount;
+                                    cw6.e0(i10).S1(j2);
+                                    jl3Var2.getMessagesController().S1().l0(j2, true, false);
+                                    break;
+                                case 4:
+                                    bk3Var2.S0.I0.j(j2);
+                                    break;
+                                case 5:
+                                    bk3Var2.S0.presentFragment(wu1.ra(j2));
+                                    break;
+                                default:
+                                    bk3Var2.S0.presentFragment(ProfileActivity.m3(j2));
+                                    break;
+                            }
+                        }
+                    }, j <= 0);
+                    final byte b82 = 0;
+                    wx5Var22.l(R.drawable.msg_channel, rf6.M0(!gd2.V(iqbVar) ? 2131747343 : 2131747331, null), new Runnable() { // from class: xj3
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            int i10;
+                            byte b622 = b82;
+                            long j2 = j;
+                            bk3 bk3Var2 = bk3Var;
+                            switch (b622) {
+                                case 0:
+                                    bk3Var2.S0.presentFragment(wu1.ra(j2));
+                                    break;
+                                case 1:
+                                    pm.i3(new bj3(bk3Var2.S0, j, !r8.N3(), (byte) 0), 200L);
+                                    break;
+                                case 2:
+                                    pm.i3(new bj3(bk3Var2.S0, j, !r7.N3(), (byte) 0), 200L);
+                                    break;
+                                case 3:
+                                    jl3 jl3Var2 = bk3Var2.S0;
+                                    i10 = ((e) jl3Var2).currentAccount;
+                                    cw6.e0(i10).S1(j2);
+                                    jl3Var2.getMessagesController().S1().l0(j2, true, false);
+                                    break;
+                                case 4:
+                                    bk3Var2.S0.I0.j(j2);
+                                    break;
+                                case 5:
+                                    bk3Var2.S0.presentFragment(wu1.ra(j2));
+                                    break;
+                                default:
+                                    bk3Var2.S0.presentFragment(ProfileActivity.m3(j2));
+                                    break;
+                            }
+                        }
+                    }, j >= 0);
+                    final byte b92 = 0;
+                    final String str22 = str;
+                    wx5Var22.l(R.drawable.msg_mute, rf6.M0(2131747395, null), new Runnable() { // from class: yj3
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            int i10;
+                            String trim;
+                            int i11;
+                            byte b102 = b92;
+                            s8d s8dVar = b22;
+                            String str3 = str22;
+                            bk3 bk3Var2 = bk3Var;
+                            switch (b102) {
+                                case 0:
+                                    jl3 jl3Var2 = bk3Var2.S0;
+                                    i10 = ((e) jl3Var2).currentAccount;
+                                    gg7.w1(i10).c4.edit().putBoolean("stories_" + str3, false).apply();
+                                    jl3Var2.getNotificationsController().g0(j, 0L, true);
+                                    trim = s8dVar != null ? s8dVar.first_name.trim() : "";
+                                    int indexOf = trim.indexOf(" ");
+                                    if (indexOf > 0) {
+                                        trim = trim.substring(0, indexOf);
+                                    }
+                                    j41.b0(jl3Var2).V(Arrays.asList(s8dVar), pm.X2(rf6.a0("NotificationsStoryMutedHint", null, 2131747394, trim)), null, null).j();
+                                    break;
+                                default:
+                                    jl3 jl3Var3 = bk3Var2.S0;
+                                    i11 = ((e) jl3Var3).currentAccount;
+                                    gg7.w1(i11).c4.edit().putBoolean("stories_" + str3, true).apply();
+                                    jl3Var3.getNotificationsController().g0(j, 0L, true);
+                                    trim = s8dVar != null ? s8dVar.first_name.trim() : "";
+                                    int indexOf2 = trim.indexOf(" ");
+                                    if (indexOf2 > 0) {
+                                        trim = trim.substring(0, indexOf2);
+                                    }
+                                    j41.b0(jl3Var3).V(Arrays.asList(s8dVar), pm.X2(rf6.a0("NotificationsStoryUnmutedHint", null, 2131747391, trim)), null, null).j();
+                                    break;
+                            }
+                        }
+                    }, !k0 && j > 0);
+                    wx5Var22.H();
+                    final byte b102 = 1;
+                    wx5Var22.l(R.drawable.msg_unmute, rf6.M0(2131747392, null), new Runnable() { // from class: yj3
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            int i10;
+                            String trim;
+                            int i11;
+                            byte b1022 = b102;
+                            s8d s8dVar = b22;
+                            String str3 = str22;
+                            bk3 bk3Var2 = bk3Var;
+                            switch (b1022) {
+                                case 0:
+                                    jl3 jl3Var2 = bk3Var2.S0;
+                                    i10 = ((e) jl3Var2).currentAccount;
+                                    gg7.w1(i10).c4.edit().putBoolean("stories_" + str3, false).apply();
+                                    jl3Var2.getNotificationsController().g0(j, 0L, true);
+                                    trim = s8dVar != null ? s8dVar.first_name.trim() : "";
+                                    int indexOf = trim.indexOf(" ");
+                                    if (indexOf > 0) {
+                                        trim = trim.substring(0, indexOf);
+                                    }
+                                    j41.b0(jl3Var2).V(Arrays.asList(s8dVar), pm.X2(rf6.a0("NotificationsStoryMutedHint", null, 2131747394, trim)), null, null).j();
+                                    break;
+                                default:
+                                    jl3 jl3Var3 = bk3Var2.S0;
+                                    i11 = ((e) jl3Var3).currentAccount;
+                                    gg7.w1(i11).c4.edit().putBoolean("stories_" + str3, true).apply();
+                                    jl3Var3.getNotificationsController().g0(j, 0L, true);
+                                    trim = s8dVar != null ? s8dVar.first_name.trim() : "";
+                                    int indexOf2 = trim.indexOf(" ");
+                                    if (indexOf2 > 0) {
+                                        trim = trim.substring(0, indexOf2);
+                                    }
+                                    j41.b0(jl3Var3).V(Arrays.asList(s8dVar), pm.X2(rf6.a0("NotificationsStoryUnmutedHint", null, 2131747391, trim)), null, null).j();
+                                    break;
+                            }
+                        }
+                    }, k0 && j > 0);
+                    wx5Var22.H();
+                    final byte b112 = 0;
+                    wx5Var22.l(R.drawable.msg_stories_stealth2, rf6.M0(2131742971, null), new Runnable() { // from class: zj3
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            wue wueVar;
+                            int i10;
+                            wue wueVar2;
+                            byte b122 = b112;
+                            byte b132 = 0;
+                            View view2 = view;
+                            bk3 bk3Var2 = bk3Var;
+                            byte b14 = 1;
+                            switch (b122) {
+                                case 0:
+                                    jl3 jl3Var2 = bk3Var2.S0;
+                                    b0d b0dVar = gg7.w1(zhf.w0).S1().B;
+                                    if (b0dVar != null) {
+                                        i10 = ((e) jl3Var2).currentAccount;
+                                        if (ConnectionsManager.getInstance(i10).getCurrentTime() < b0dVar.active_until_date) {
+                                            if (view2 instanceof ii3) {
+                                                jl3Var2.I0.i((ii3) view2, false);
+                                                break;
+                                            }
+                                        }
+                                    }
+                                    Context context = bk3Var2.getContext();
+                                    wueVar = ((e) jl3Var2).resourceProvider;
+                                    z4b z4bVar = new z4b(context, 0.0f, 1, wueVar);
+                                    z4bVar.n1 = new ak3(bk3Var2, view2, b14);
+                                    jl3Var2.showDialog(z4bVar);
+                                    break;
+                                default:
+                                    Context context2 = bk3Var2.getContext();
+                                    jl3 jl3Var3 = bk3Var2.S0;
+                                    wueVar2 = ((e) jl3Var3).resourceProvider;
+                                    z4b z4bVar2 = new z4b(context2, 0.0f, 1, wueVar2);
+                                    z4bVar2.n1 = new ak3(bk3Var2, view2, b132);
+                                    jl3Var3.showDialog(z4bVar2);
+                                    break;
+                            }
+                        }
+                    }, R3 && j > 0 && p && K2 && !G);
+                    wx5Var22.H();
+                    if (R3) {
                     }
-                }
-            case 11:
-            case '\f':
-                xn2 xn2Var2 = et4Var.L;
-                if (split.length < 3) {
-                    oq1.s("Ignoring malformed VVC codec string: ", str2, "CodecSpecificDataUtil");
-                    break;
+                    String M03 = rf6.M0(2131742971, null);
+                    final byte b122 = 1;
+                    Runnable runnable2 = new Runnable() { // from class: zj3
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            wue wueVar;
+                            int i10;
+                            wue wueVar2;
+                            byte b1222 = b122;
+                            byte b132 = 0;
+                            View view2 = view;
+                            bk3 bk3Var2 = bk3Var;
+                            byte b14 = 1;
+                            switch (b1222) {
+                                case 0:
+                                    jl3 jl3Var2 = bk3Var2.S0;
+                                    b0d b0dVar = gg7.w1(zhf.w0).S1().B;
+                                    if (b0dVar != null) {
+                                        i10 = ((e) jl3Var2).currentAccount;
+                                        if (ConnectionsManager.getInstance(i10).getCurrentTime() < b0dVar.active_until_date) {
+                                            if (view2 instanceof ii3) {
+                                                jl3Var2.I0.i((ii3) view2, false);
+                                                break;
+                                            }
+                                        }
+                                    }
+                                    Context context = bk3Var2.getContext();
+                                    wueVar = ((e) jl3Var2).resourceProvider;
+                                    z4b z4bVar = new z4b(context, 0.0f, 1, wueVar);
+                                    z4bVar.n1 = new ak3(bk3Var2, view2, b14);
+                                    jl3Var2.showDialog(z4bVar);
+                                    break;
+                                default:
+                                    Context context2 = bk3Var2.getContext();
+                                    jl3 jl3Var3 = bk3Var2.S0;
+                                    wueVar2 = ((e) jl3Var3).resourceProvider;
+                                    z4b z4bVar2 = new z4b(context2, 0.0f, 1, wueVar2);
+                                    z4bVar2.n1 = new ak3(bk3Var2, view2, b132);
+                                    jl3Var3.showDialog(z4bVar2);
+                                    break;
+                            }
+                        }
+                    };
+                    if (z2) {
+                    }
+                    wx5Var.H();
+                    if (z) {
+                    }
+                    String M022 = rf6.M0(2131754106, null);
+                    final byte c2 = 1 == true ? 1 : 0;
+                    wx5Var.l(R.drawable.msg_archive, M022, new Runnable() { // from class: xj3
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            int i10;
+                            byte b622 = c2;
+                            long j2 = j;
+                            bk3 bk3Var2 = bk3Var;
+                            switch (b622) {
+                                case 0:
+                                    bk3Var2.S0.presentFragment(wu1.ra(j2));
+                                    break;
+                                case 1:
+                                    pm.i3(new bj3(bk3Var2.S0, j, !r8.N3(), (byte) 0), 200L);
+                                    break;
+                                case 2:
+                                    pm.i3(new bj3(bk3Var2.S0, j, !r7.N3(), (byte) 0), 200L);
+                                    break;
+                                case 3:
+                                    jl3 jl3Var2 = bk3Var2.S0;
+                                    i10 = ((e) jl3Var2).currentAccount;
+                                    cw6.e0(i10).S1(j2);
+                                    jl3Var2.getMessagesController().S1().l0(j2, true, false);
+                                    break;
+                                case 4:
+                                    bk3Var2.S0.I0.j(j2);
+                                    break;
+                                case 5:
+                                    bk3Var2.S0.presentFragment(wu1.ra(j2));
+                                    break;
+                                default:
+                                    bk3Var2.S0.presentFragment(ProfileActivity.m3(j2));
+                                    break;
+                            }
+                        }
+                    }, z3);
+                    wx5Var.H();
+                    final byte b132 = 2;
+                    wx5Var.l(R.drawable.msg_unarchive, rf6.M0(2131743327, null), new Runnable() { // from class: xj3
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            int i10;
+                            byte b622 = b132;
+                            long j2 = j;
+                            bk3 bk3Var2 = bk3Var;
+                            switch (b622) {
+                                case 0:
+                                    bk3Var2.S0.presentFragment(wu1.ra(j2));
+                                    break;
+                                case 1:
+                                    pm.i3(new bj3(bk3Var2.S0, j, !r8.N3(), (byte) 0), 200L);
+                                    break;
+                                case 2:
+                                    pm.i3(new bj3(bk3Var2.S0, j, !r7.N3(), (byte) 0), 200L);
+                                    break;
+                                case 3:
+                                    jl3 jl3Var2 = bk3Var2.S0;
+                                    i10 = ((e) jl3Var2).currentAccount;
+                                    cw6.e0(i10).S1(j2);
+                                    jl3Var2.getMessagesController().S1().l0(j2, true, false);
+                                    break;
+                                case 4:
+                                    bk3Var2.S0.I0.j(j2);
+                                    break;
+                                case 5:
+                                    bk3Var2.S0.presentFragment(wu1.ra(j2));
+                                    break;
+                                default:
+                                    bk3Var2.S0.presentFragment(ProfileActivity.m3(j2));
+                                    break;
+                            }
+                        }
+                    }, z && jl3Var.N3());
+                    wx5Var.H();
+                    b = 3;
+                    wx5Var.l(R.drawable.msg_delete, rf6.M0(2131744166, null), new Runnable() { // from class: xj3
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            int i10;
+                            byte b622 = b;
+                            long j2 = j;
+                            bk3 bk3Var2 = bk3Var;
+                            switch (b622) {
+                                case 0:
+                                    bk3Var2.S0.presentFragment(wu1.ra(j2));
+                                    break;
+                                case 1:
+                                    pm.i3(new bj3(bk3Var2.S0, j, !r8.N3(), (byte) 0), 200L);
+                                    break;
+                                case 2:
+                                    pm.i3(new bj3(bk3Var2.S0, j, !r7.N3(), (byte) 0), 200L);
+                                    break;
+                                case 3:
+                                    jl3 jl3Var2 = bk3Var2.S0;
+                                    i10 = ((e) jl3Var2).currentAccount;
+                                    cw6.e0(i10).S1(j2);
+                                    jl3Var2.getMessagesController().S1().l0(j2, true, false);
+                                    break;
+                                case 4:
+                                    bk3Var2.S0.I0.j(j2);
+                                    break;
+                                case 5:
+                                    bk3Var2.S0.presentFragment(wu1.ra(j2));
+                                    break;
+                                default:
+                                    bk3Var2.S0.presentFragment(ProfileActivity.m3(j2));
+                                    break;
+                            }
+                        }
+                    }, z);
+                } else if (jl3Var.U3) {
+                    wx5 wx5Var3 = jl3Var.P0;
+                    String M04 = rf6.M0(2131754377, null);
+                    int i10 = ave.z8;
+                    int i11 = ave.y8;
+                    wx5Var3.a(R.drawable.msg_stories_add, null, M04, null, i10, i11, new zh3(bk3Var, b2));
+                    jl3Var.P0.a(R.drawable.msg_stories_archive, null, rf6.M0(2131754076, null), null, i10, i11, new zh3(bk3Var, b3));
+                    jl3Var.P0.a(R.drawable.msg_stories_saved, null, rf6.M0(2131745414, null), null, i10, i11, new zh3(bk3Var, b4));
+                    b = 3;
                 } else {
-                    try {
-                        int parseInt18 = Integer.parseInt(split[1]);
-                        if (parseInt18 != 1) {
-                            if (parseInt18 != 65) {
-                                tgg.g("CodecSpecificDataUtil", "Unknown VVC profile IDC: " + split[1]);
-                                break;
-                            } else {
-                                i15 = 4;
-                            }
-                        } else {
-                            if (xn2Var2 != null) {
-                                if (xn2Var2.c == 6) {
-                                    i15 = TLObject.FLAG_12;
-                                } else if (xn2Var2.e == 8) {
-                                    i15 = 1;
-                                }
-                            }
-                            i15 = 2;
-                        }
-                        String str6 = split[2];
-                        str6.getClass();
-                        switch (str6.hashCode()) {
-                            case 70918:
-                                if (str6.equals("H64")) {
-                                    c3 = 0;
-                                    break;
-                                }
-                                c3 = 65535;
-                                break;
-                            case 70921:
-                                if (str6.equals("H67")) {
-                                    c3 = 1;
-                                    break;
-                                }
-                                c3 = 65535;
-                                break;
-                            case 70976:
-                                if (str6.equals("H80")) {
-                                    c3 = 2;
-                                    break;
-                                }
-                                c3 = 65535;
-                                break;
-                            case 70979:
-                                break;
-                            case 70982:
-                                if (str6.equals("H86")) {
-                                    c3 = 4;
-                                    break;
-                                }
-                                c3 = 65535;
-                                break;
-                            case 71013:
-                                if (str6.equals("H96")) {
-                                    c3 = 5;
-                                    break;
-                                }
-                                c3 = 65535;
-                                break;
-                            case 74609:
-                                if (str6.equals("L16")) {
-                                    c3 = 6;
-                                    break;
-                                }
-                                c3 = 65535;
-                                break;
-                            case 74667:
-                                if (str6.equals("L32")) {
-                                    c3 = 7;
-                                    break;
-                                }
-                                c3 = 65535;
-                                break;
-                            case 74670:
-                                if (str6.equals("L35")) {
-                                    c3 = '\b';
-                                    break;
-                                }
-                                c3 = 65535;
-                                break;
-                            case 74704:
-                                if (str6.equals("L48")) {
-                                    c3 = '\t';
-                                    break;
-                                }
-                                c3 = 65535;
-                                break;
-                            case 74728:
-                                if (str6.equals("L51")) {
-                                    c3 = '\n';
-                                    break;
-                                }
-                                c3 = 65535;
-                                break;
-                            case 74762:
-                                if (str6.equals("L64")) {
-                                    c3 = 11;
-                                    break;
-                                }
-                                c3 = 65535;
-                                break;
-                            case 74765:
-                                if (str6.equals("L67")) {
-                                    c3 = '\f';
-                                    break;
-                                }
-                                c3 = 65535;
-                                break;
-                            case 74820:
-                                if (str6.equals("L80")) {
-                                    c6 = '\r';
-                                    c3 = c6;
-                                    break;
-                                }
-                                c3 = 65535;
-                                break;
-                            case 74823:
-                                if (str6.equals("L83")) {
-                                    c6 = 14;
-                                    c3 = c6;
-                                    break;
-                                }
-                                c3 = 65535;
-                                break;
-                            case 74826:
-                                if (str6.equals("L86")) {
-                                    c6 = 15;
-                                    c3 = c6;
-                                    break;
-                                }
-                                c3 = 65535;
-                                break;
-                            case 74857:
-                                if (str6.equals("L96")) {
-                                    c3 = 16;
-                                    break;
-                                }
-                                c3 = 65535;
-                                break;
-                            case 2193610:
-                                if (str6.equals("H112")) {
-                                    c6 = 17;
-                                    c3 = c6;
-                                    break;
-                                }
-                                c3 = 65535;
-                                break;
-                            case 2193647:
-                                if (str6.equals("H128")) {
-                                    c6 = 18;
-                                    c3 = c6;
-                                    break;
-                                }
-                                c3 = 65535;
-                                break;
-                            case 2193705:
-                                if (str6.equals("H144")) {
-                                    c6 = 19;
-                                    c3 = c6;
-                                    break;
-                                }
-                                c3 = 65535;
-                                break;
-                            case 2312774:
-                                if (str6.equals("L112")) {
-                                    c3 = 20;
-                                    break;
-                                }
-                                c3 = 65535;
-                                break;
-                            case 2312811:
-                                if (str6.equals("L128")) {
-                                    c6 = 21;
-                                    c3 = c6;
-                                    break;
-                                }
-                                c3 = 65535;
-                                break;
-                            case 2312869:
-                                if (str6.equals("L144")) {
-                                    c6 = 22;
-                                    c3 = c6;
-                                    break;
-                                }
-                                c3 = 65535;
-                                break;
-                            default:
-                                c3 = 65535;
-                                break;
-                        }
-                        switch (c3) {
-                            case 0:
-                                num2 = 64;
-                                break;
-                            case 1:
-                                num2 = 256;
-                                break;
-                            case 2:
-                                break;
-                            case 3:
-                                num2 = valueOf;
-                                break;
-                            case 4:
-                                num2 = Integer.valueOf(TLObject.FLAG_14);
-                                break;
-                            case 5:
-                                num2 = 65536;
-                                break;
-                            case 6:
-                                num2 = 1;
-                                break;
-                            case 7:
-                                num2 = 2;
-                                break;
-                            case '\b':
-                                num2 = 4;
-                                break;
-                            case '\t':
-                                num2 = 8;
-                                break;
-                            case '\n':
-                                num2 = 16;
-                                break;
-                            case 11:
-                                num2 = 32;
-                                break;
-                            case '\f':
-                                num2 = 128;
-                                break;
-                            case '\r':
-                                num2 = 512;
-                                break;
-                            case 14:
-                                num2 = 2048;
-                                break;
-                            case 15:
-                                num2 = Integer.valueOf(TLObject.FLAG_13);
-                                break;
-                            case 16:
-                                num2 = 32768;
-                                break;
-                            case 17:
-                                num2 = 262144;
-                                break;
-                            case 18:
-                                num2 = Integer.valueOf(TLObject.FLAG_20);
-                                break;
-                            case 19:
-                                num2 = Integer.valueOf(TLObject.FLAG_22);
-                                break;
-                            case 20:
-                                num2 = 131072;
-                                break;
-                            case 21:
-                                num2 = Integer.valueOf(TLObject.FLAG_19);
-                                break;
-                            case 22:
-                                num2 = Integer.valueOf(TLObject.FLAG_21);
-                                break;
-                            default:
-                                num2 = null;
-                                break;
-                        }
-                        if (num2 != null) {
-                            break;
-                        } else {
-                            tgg.g("CodecSpecificDataUtil", "Unknown VVC level string: ".concat(str6));
-                            break;
-                        }
-                    } catch (NumberFormatException unused7) {
-                        oq1.s("Ignoring malformed VVC codec string: ", str2, "CodecSpecificDataUtil");
-                        return null;
+                    bk3 bk3Var2 = jl3Var.I0;
+                    if (bk3Var2 != null) {
+                        bk3Var2.n();
                     }
                 }
-        }
-        return null;
-        return null;
-    }
-
-    public static boolean f(et4 et4Var) {
-        int i;
-        if (Objects.equals(et4Var.t, "application/x-itut-t35")) {
-            for (byte[] bArr : et4Var.w) {
-                int length = bArr.length;
-                byte[] bArr2 = d;
-                if (length >= bArr2.length) {
-                    for (0; i < bArr2.length; i + 1) {
-                        i = bArr[i] == bArr2[i] ? i + 1 : 0;
-                    }
-                    return true;
-                }
+                wx5 wx5Var4 = jl3Var.P0;
+                wx5Var4.i = b;
+                wx5Var4.d0(pm.M(-8.0f), pm.M(-10.0f));
+                wx5Var4.c0();
+                return false;
             }
+            dy0.H.a();
         }
         return false;
+    }
+
+    @Override // lf3
+    public final void g(x19 x19Var) {
+        hz2 hz2Var = (hz2) this.b;
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", "Crashlytics native component now available.", null);
+        }
+        hz2Var.b.set((hz2) x19Var.get());
+    }
+
+    @Override // dm4
+    public final void h(float f) {
+        zmf zmfVar = ((umf) this.b).b;
+        if (zmfVar.f == f) {
+            return;
+        }
+        zmfVar.f = f;
+        zmfVar.c(false);
+    }
+
+    @Override // sf7
+    public final boolean i(jxb jxbVar) {
+        ((k50) this.b).run();
+        return true;
+    }
+
+    @Override // mb6
+    public final void invoke(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 16:
+                ((dl) obj).s((n74) obj2);
+                break;
+            case 17:
+                ((dl) obj).onSeekStarted((cl) obj2);
+                break;
+            case 18:
+                ((dl) obj).b((fa3) obj2);
+                break;
+            default:
+                ((dl) obj).a((ax6) obj2);
+                break;
+        }
+    }
+
+    @Override // wjf
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        nu2 nu2Var = (nu2) this.b;
+        View view = (View) obj2;
+        int i = ((aff) obj).d;
+        if (i != 1) {
+            if (i == 2) {
+                boolean z = !nu2Var.b0;
+                nu2Var.b0 = z;
+                ((vre) view).setChecked(z);
+                return;
+            }
+            return;
+        }
+        s8d b2 = nu2Var.getMessagesController().b2(Long.valueOf(nu2Var.L));
+        if (b2 == null || nu2Var.getParentActivity() == null) {
+            return;
+        }
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, nu2Var.r, nu2Var.getParentActivity());
+        String M0 = rf6.M0(2131751475, null);
+        bf bfVar = alertDialog$Builder.a;
+        bfVar.V = M0;
+        bfVar.X = rf6.M0(2131754056, null);
+        alertDialog$Builder.j(rf6.M0(2131751521, null), new y72((Object) nu2Var, (Object) b2, (byte) 10));
+        alertDialog$Builder.g(rf6.M0(2131752532, null), null);
+        alertDialog$Builder.c(-1);
+        alertDialog$Builder.o();
+    }
+
+    @Override // ow3
+    public final void k() {
+        ContactsWidgetConfigActivity contactsWidgetConfigActivity = (ContactsWidgetConfigActivity) this.b;
+        int i = ContactsWidgetConfigActivity.J;
+        Intent intent = new Intent();
+        intent.putExtra("appWidgetId", contactsWidgetConfigActivity.I);
+        contactsWidgetConfigActivity.setResult(-1, intent);
+        contactsWidgetConfigActivity.finish();
+    }
+
+    @Override // o7
+    public final void l(int i) {
+        qm2 qm2Var = ((q) this.b).a;
+        if (i == 1 || i == 2) {
+            qm2Var.f(i == 2);
+        } else if (i == 3) {
+            qm2Var.g();
+        }
+    }
+
+    @Override // eqa
+    public final void m(int i) {
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        DataAutoDownloadActivity dataAutoDownloadActivity = (DataAutoDownloadActivity) ((st) this.b).e;
+        ks3 ks3Var = (ks3) dataAutoDownloadActivity.c.get(i);
+        if (ks3Var == dataAutoDownloadActivity.H) {
+            dataAutoDownloadActivity.e = 0;
+        } else if (ks3Var == dataAutoDownloadActivity.I) {
+            dataAutoDownloadActivity.e = 1;
+        } else if (ks3Var == dataAutoDownloadActivity.J) {
+            dataAutoDownloadActivity.e = 2;
+        } else {
+            dataAutoDownloadActivity.e = 3;
+        }
+        int i9 = dataAutoDownloadActivity.f;
+        if (i9 == 0) {
+            i8 = ((e) dataAutoDownloadActivity).currentAccount;
+            ls3.q(i8).T = dataAutoDownloadActivity.e;
+        } else if (i9 == 1) {
+            i3 = ((e) dataAutoDownloadActivity).currentAccount;
+            ls3.q(i3).U = dataAutoDownloadActivity.e;
+        } else {
+            i2 = ((e) dataAutoDownloadActivity).currentAccount;
+            ls3.q(i2).V = dataAutoDownloadActivity.e;
+        }
+        i4 = ((e) dataAutoDownloadActivity).currentAccount;
+        SharedPreferences.Editor edit = gg7.w1(i4).d4.edit();
+        edit.putInt(dataAutoDownloadActivity.O, dataAutoDownloadActivity.e);
+        edit.commit();
+        i5 = ((e) dataAutoDownloadActivity).currentAccount;
+        ls3.q(i5).g();
+        for (int i10 = 0; i10 < 4; i10++) {
+            rb9 rb9Var = dataAutoDownloadActivity.b;
+            i6 = dataAutoDownloadActivity.photosRow;
+            rc9 N = rb9Var.N(i6 + i10);
+            if (N != null) {
+                st stVar = dataAutoDownloadActivity.a;
+                i7 = dataAutoDownloadActivity.photosRow;
+                stVar.t(N, i7 + i10);
+            }
+        }
+        dataAutoDownloadActivity.M = true;
+    }
+
+    @Override // m8
+    public final void n(KeyEvent keyEvent) {
+        o8 o8Var = (o8) ((i9) this.b).b;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && o8Var != null && o8Var.isShowing()) {
+            o8Var.d(true);
+        }
+    }
+
+    @Override // gb9
+    public final void o(View view, float f, float f2) {
+        byte b = this.a;
+    }
+
+    @Override // com.google.android.gms.tasks.OnSuccessListener
+    public final void onSuccess(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 8:
+                ((u13) obj2).invoke(obj);
+                break;
+            case 9:
+                ((u23) obj2).invoke(obj);
+                break;
+            case 10:
+                ((u23) obj2).invoke(obj);
+                break;
+            case 11:
+                ((u23) obj2).invoke(obj);
+                break;
+            default:
+                ((l33) obj2).invoke(obj);
+                break;
+        }
+    }
+
+    @Override // ar2
+    public final Object p0(hm2 hm2Var) {
+        String str;
+        String str2;
+        f17 f17Var;
+        String str3;
+        int i;
+        int i2;
+        int i3;
+        Throwable th;
+        uk4 uk4Var;
+        Task task;
+        Task onSuccessTask;
+        NetworkInfo activeNetworkInfo;
+        xea b;
+        CrashlyticsRegistrar crashlyticsRegistrar = (CrashlyticsRegistrar) this.b;
+        int i4 = CrashlyticsRegistrar.d;
+        long currentTimeMillis = System.currentTimeMillis();
+        rk4 rk4Var = (rk4) hm2Var.b(rk4.class);
+        al4 al4Var = (al4) hm2Var.b(al4.class);
+        c08 s = hm2Var.s(hz2.class);
+        c08 s2 = hm2Var.s(zk.class);
+        c08 s3 = hm2Var.s(ml4.class);
+        ExecutorService executorService = (ExecutorService) hm2Var.l(crashlyticsRegistrar.a);
+        ExecutorService executorService2 = (ExecutorService) hm2Var.l(crashlyticsRegistrar.b);
+        ExecutorService executorService3 = (ExecutorService) hm2Var.l(crashlyticsRegistrar.c);
+        rk4Var.a();
+        Context context = rk4Var.a;
+        String packageName = context.getPackageName();
+        Log.i("FirebaseCrashlytics", "Initializing Firebase Crashlytics 20.1.1 for " + packageName, null);
+        f17 f17Var2 = new f17(executorService, executorService2);
+        xf4 xf4Var = new xf4();
+        String str4 = ((ab0) qt8.a.b(context)).a;
+        xf4Var.a = str4;
+        File filesDir = context.getFilesDir();
+        xf4Var.b = filesDir;
+        if (str4.isEmpty()) {
+            str = "FirebaseCrashlytics";
+            str2 = ".com.google.firebase.crashlytics.files.v1";
+        } else {
+            StringBuilder sb = new StringBuilder(".crashlytics.v3");
+            sb.append(File.separator);
+            str = "FirebaseCrashlytics";
+            sb.append(str4.length() > 40 ? rn2.k(str4) : str4.replaceAll("[^a-zA-Z0-9.]", "_"));
+            str2 = sb.toString();
+        }
+        File file = new File(filesDir, str2);
+        xf4.c(file);
+        xf4Var.c = file;
+        File file2 = new File(file, "open-sessions");
+        xf4.c(file2);
+        xf4Var.d = file2;
+        File file3 = new File(file, "reports");
+        xf4.c(file3);
+        xf4Var.e = file3;
+        File file4 = new File(file, "priority-reports");
+        xf4.c(file4);
+        xf4Var.f = file4;
+        File file5 = new File(file, "native-reports");
+        xf4.c(file5);
+        xf4Var.h = file5;
+        b73 b73Var = new b73(rk4Var);
+        hp5 hp5Var = new hp5(context, packageName, al4Var, b73Var);
+        hz2 hz2Var = new hz2(s);
+        bl blVar = new bl(s2);
+        bz2 bz2Var = new bz2(b73Var, xf4Var);
+        ul4 ul4Var = ul4.a;
+        aea aeaVar = aea.a;
+        ul4 ul4Var2 = ul4.a;
+        sl4 a = ul4.a(aeaVar);
+        if (a.b != null) {
+            Log.d("FirebaseSessions", "Subscriber " + aeaVar + " already registered.");
+        } else {
+            a.b = bz2Var;
+            Log.d("FirebaseSessions", "Subscriber " + aeaVar + " registered.");
+            a.a.countDown();
+        }
+        String str5 = str;
+        be1 be1Var = new be1(rk4Var, hp5Var, hz2Var, b73Var, new al(blVar), new al(blVar), xf4Var, bz2Var, new je8(s3, (byte) 9), f17Var2);
+        f17 f17Var3 = (f17) be1Var.n;
+        rk4Var.a();
+        String str6 = rk4Var.c.b;
+        int e = rn2.e(context, "com.google.firebase.crashlytics.mapping_file_id", "string");
+        if (e == 0) {
+            e = rn2.e(context, "com.crashlytics.android.build_id", "string");
+        }
+        String string = e != 0 ? context.getResources().getString(e) : null;
+        ArrayList arrayList = new ArrayList();
+        int e2 = rn2.e(context, "com.google.firebase.crashlytics.build_ids_lib", "array");
+        int e3 = rn2.e(context, "com.google.firebase.crashlytics.build_ids_arch", "array");
+        int e4 = rn2.e(context, "com.google.firebase.crashlytics.build_ids_build_id", "array");
+        if (e2 == 0 || e3 == 0 || e4 == 0) {
+            f17Var = f17Var3;
+            str3 = str6;
+            i = 0;
+            i2 = 1;
+            i3 = 3;
+            String format = String.format("Could not find resources: %d %d %d", Integer.valueOf(e2), Integer.valueOf(e3), Integer.valueOf(e4));
+            th = null;
+            if (Log.isLoggable(str5, 3)) {
+                Log.d(str5, format, null);
+            }
+        } else {
+            i = 0;
+            String[] stringArray = context.getResources().getStringArray(e2);
+            String[] stringArray2 = context.getResources().getStringArray(e3);
+            String[] stringArray3 = context.getResources().getStringArray(e4);
+            i2 = 1;
+            if (stringArray.length == stringArray3.length && stringArray2.length == stringArray3.length) {
+                int i5 = 0;
+                while (i5 < stringArray3.length) {
+                    int i6 = i5;
+                    arrayList.add(new l21(stringArray[i6], stringArray2[i6], stringArray3[i6]));
+                    i5 = i6 + 1;
+                    str6 = str6;
+                    f17Var3 = f17Var3;
+                }
+                f17Var = f17Var3;
+                str3 = str6;
+            } else {
+                f17Var = f17Var3;
+                str3 = str6;
+                String format2 = String.format("Lengths did not match: %d %d %d", Integer.valueOf(stringArray.length), Integer.valueOf(stringArray2.length), Integer.valueOf(stringArray3.length));
+                if (Log.isLoggable(str5, 3)) {
+                    Log.d(str5, format2, null);
+                }
+            }
+            i3 = 3;
+            th = null;
+        }
+        String i7 = c50.i("Mapping file ID is: ", string);
+        if (Log.isLoggable(str5, i3)) {
+            Log.d(str5, i7, th);
+        }
+        int size = arrayList.size();
+        int i8 = i;
+        while (i8 < size) {
+            Object obj = arrayList.get(i8);
+            i8++;
+            l21 l21Var = (l21) obj;
+            String str7 = l21Var.a;
+            String str8 = l21Var.b;
+            String str9 = l21Var.c;
+            int i9 = size;
+            StringBuilder o = loa.o("Build id for ", str7, " on ", str8, ": ");
+            o.append(str9);
+            String sb2 = o.toString();
+            if (Log.isLoggable(str5, 3)) {
+                Log.d(str5, sb2, null);
+            }
+            size = i9;
+        }
+        String str10 = str3;
+        try {
+            rs a2 = rs.a(context, hp5Var, str10, string, arrayList, new e17(context, (byte) 29));
+            String str11 = "Installer package name is: " + a2.d;
+            if (Log.isLoggable(str5, 2)) {
+                Log.v(str5, str11, null);
+            }
+            bj5 bj5Var = new bj5((byte) 22);
+            String str12 = a2.f;
+            String str13 = a2.g;
+            String d = hp5Var.d();
+            byte b2 = 28;
+            hsi hsiVar = new hsi(b2);
+            fx6 fx6Var = new fx6(hsiVar, b2);
+            tq9 tq9Var = new tq9(xf4Var);
+            Locale locale = Locale.US;
+            ud3 ud3Var = new ud3(zo6.o("https://firebase-settings.crashlytics.com/spi/v2/platforms/android/gmp/", str10, "/settings"), bj5Var);
+            String str14 = Build.MANUFACTURER;
+            String str15 = hp5.h;
+            String s4 = of4.s(str14.replaceAll(str15, ""), "/", Build.MODEL.replaceAll(str15, ""));
+            String replaceAll = Build.VERSION.INCREMENTAL.replaceAll(str15, "");
+            String replaceAll2 = Build.VERSION.RELEASE.replaceAll(str15, "");
+            int e5 = rn2.e(context, "com.google.firebase.crashlytics.mapping_file_id", "string");
+            if (e5 == 0) {
+                e5 = rn2.e(context, "com.crashlytics.android.build_id", "string");
+            }
+            String[] strArr = {e5 != 0 ? context.getResources().getString(e5) : null, str10, str13, str12};
+            ArrayList arrayList2 = new ArrayList();
+            int i10 = 0;
+            while (i10 < 4) {
+                String str16 = strArr[i10];
+                String[] strArr2 = strArr;
+                if (str16 != null) {
+                    arrayList2.add(str16.replace("-", "").toLowerCase(Locale.US));
+                }
+                i10++;
+                strArr = strArr2;
+            }
+            Collections.sort(arrayList2);
+            StringBuilder sb3 = new StringBuilder();
+            int size2 = arrayList2.size();
+            int i11 = 0;
+            while (i11 < size2) {
+                Object obj2 = arrayList2.get(i11);
+                i11++;
+                sb3.append((String) obj2);
+                arrayList2 = arrayList2;
+            }
+            String sb4 = sb3.toString();
+            n39 n39Var = new n39(context, new rfa(str10, s4, replaceAll, replaceAll2, hp5Var, sb4.length() > 0 ? rn2.k(sb4) : null, str13, str12, os2.h(d != null ? 4 : i2)), hsiVar, fx6Var, tq9Var, ud3Var, b73Var);
+            AtomicReference atomicReference = (AtomicReference) n39Var.h;
+            AtomicReference atomicReference2 = n39Var.a;
+            if (!((Context) n39Var.b).getSharedPreferences("com.google.firebase.crashlytics", 0).getString("existing_instance_identifier", "").equals(((rfa) n39Var.c).f) || (b = n39Var.b(i2)) == null) {
+                xea b3 = n39Var.b(3);
+                if (b3 != null) {
+                    atomicReference2.set(b3);
+                    ((TaskCompletionSource) atomicReference.get()).trySetResult(b3);
+                }
+                b73 b73Var2 = (b73) n39Var.g;
+                Task task2 = b73Var2.h.getTask();
+                synchronized (b73Var2.c) {
+                    task = b73Var2.d.getTask();
+                }
+                onSuccessTask = do6.c(task2, task).onSuccessTask((p03) f17Var2.b, new xc9(n39Var, f17Var2, false, (byte) 8));
+            } else {
+                atomicReference2.set(b);
+                ((TaskCompletionSource) atomicReference.get()).trySetResult(b);
+                onSuccessTask = Tasks.forResult(null);
+            }
+            onSuccessTask.addOnFailureListener(executorService3, new tk4((byte) 4));
+            xf4 xf4Var2 = (xf4) be1Var.h;
+            Context context2 = (Context) be1Var.a;
+            boolean c = rn2.c(context2, "com.google.firebase.crashlytics.RequireBuildId", rn2.c(context2, "com.crashlytics.RequireBuildId", true));
+            String str17 = a2.b;
+            if (c) {
+                if (TextUtils.isEmpty(str17)) {
+                    Log.e(str5, ".");
+                    Log.e(str5, ".     |  | ");
+                    Log.e(str5, ".     |  |");
+                    Log.e(str5, ".     |  |");
+                    Log.e(str5, ".   \\ |  | /");
+                    Log.e(str5, ".    \\    /");
+                    Log.e(str5, ".     \\  /");
+                    Log.e(str5, ".      \\/");
+                    Log.e(str5, ".");
+                    Log.e(str5, "The Crashlytics build ID is missing. This occurs when the Crashlytics Gradle plugin is missing from your app's build configuration. Please review the Firebase Crashlytics onboarding instructions at https://firebase.google.com/docs/crashlytics/get-started?platform=android#add-plugin");
+                    Log.e(str5, ".");
+                    Log.e(str5, ".      /\\");
+                    Log.e(str5, ".     /  \\");
+                    Log.e(str5, ".    /    \\");
+                    Log.e(str5, ".   / |  | \\");
+                    Log.e(str5, ".     |  |");
+                    Log.e(str5, ".     |  |");
+                    Log.e(str5, ".     |  |");
+                    Log.e(str5, ".");
+                    une.b("The Crashlytics build ID is missing. This occurs when the Crashlytics Gradle plugin is missing from your app's build configuration. Please review the Firebase Crashlytics onboarding instructions at https://firebase.google.com/docs/crashlytics/get-started?platform=android#add-plugin");
+                    return null;
+                }
+            } else if (Log.isLoggable(str5, 2)) {
+                Log.v(str5, "Configured not to require a build ID.", null);
+            }
+            String str18 = new z61().a;
+            try {
+                byte b4 = 22;
+                be1Var.e = new e17("crash_marker", xf4Var2, b4);
+                be1Var.d = new e17("initialization_marker", xf4Var2, b4);
+                f17 f17Var4 = f17Var;
+                xf4 xf4Var3 = new xf4(str18, xf4Var2, f17Var4);
+                uh2 uh2Var = new uh2(xf4Var2);
+                nw3 nw3Var = new nw3(new rta[]{new bj5((byte) 26)});
+                ((c08) ((je8) be1Var.m).b).a(new h58((byte) 25));
+                be1Var.f = new fz2((Context) be1Var.a, (hp5) be1Var.g, (b73) be1Var.b, (xf4) be1Var.h, (e17) be1Var.e, a2, xf4Var3, uh2Var, xda.d((Context) be1Var.a, (hp5) be1Var.g, (xf4) be1Var.h, a2, uh2Var, xf4Var3, nw3Var, n39Var, (oj3) be1Var.c, (bz2) be1Var.k, (f17) be1Var.n), (hz2) be1Var.l, (al) be1Var.j, (bz2) be1Var.k, (f17) be1Var.n);
+                e17 e17Var = (e17) be1Var.d;
+                boolean exists = new File((File) ((xf4) e17Var.c).c, (String) e17Var.b).exists();
+                try {
+                    Boolean.TRUE.equals((Boolean) ((p03) f17Var4.b).a.submit(new ul(be1Var, (byte) 1)).get(3L, TimeUnit.SECONDS));
+                } catch (Exception unused) {
+                }
+                fz2 fz2Var = (fz2) be1Var.f;
+                Thread.UncaughtExceptionHandler defaultUncaughtExceptionHandler = Thread.getDefaultUncaughtExceptionHandler();
+                ((p03) fz2Var.e.b).a(new kv2((Object) fz2Var, (Object) str18, (byte) 5));
+                o03 o03Var = new o03(new dig(fz2Var), n39Var, defaultUncaughtExceptionHandler, fz2Var.j);
+                fz2Var.n = o03Var;
+                Thread.setDefaultUncaughtExceptionHandler(o03Var);
+                if (Build.VERSION.SDK_INT >= 37) {
+                    ((fz2) be1Var.f).c(str18);
+                }
+                if (!exists || (context2.checkCallingOrSelfPermission("android.permission.ACCESS_NETWORK_STATE") == 0 && ((activeNetworkInfo = ((ConnectivityManager) context2.getSystemService("connectivity")).getActiveNetworkInfo()) == null || !activeNetworkInfo.isConnectedOrConnecting()))) {
+                    if (Log.isLoggable(str5, 3)) {
+                        Log.d(str5, "Successfully configured exception handler.", null);
+                    }
+                    ((p03) f17Var4.b).a(new gz2(be1Var, n39Var, (byte) 0));
+                } else {
+                    if (Log.isLoggable(str5, 3)) {
+                        Log.d(str5, "Crashlytics did not finish previous background initialization. Initializing synchronously.", null);
+                    }
+                    be1Var.b(n39Var);
+                }
+            } catch (Exception e6) {
+                Log.e(str5, "Crashlytics was not started due to an exception during initialization", e6);
+                be1Var.f = null;
+            }
+            uk4Var = new uk4(be1Var);
+        } catch (PackageManager.NameNotFoundException e7) {
+            Log.e(str5, "Error retrieving app package info.", e7);
+            uk4Var = null;
+        }
+        long currentTimeMillis2 = System.currentTimeMillis() - currentTimeMillis;
+        if (currentTimeMillis2 > 16) {
+            String n = qp8.n(currentTimeMillis2, "Initializing Crashlytics blocked main for ", " ms");
+            if (Log.isLoggable(str5, 3)) {
+                Log.d(str5, n, null);
+            }
+        }
+        return uk4Var;
+    }
+
+    @Override // te
+    public final void q(bf bfVar, int i) {
+        ((bf2) this.b).run();
+    }
+
+    @Override // com.google.android.gms.tasks.Continuation
+    public final Object then(Task task) {
+        return (Task) ((dz2) this.b).call();
+    }
+
+    @Override // gb9
+    public final boolean u(View view) {
+        byte b = this.a;
+        return false;
+    }
+
+    public /* synthetic */ mm2(cl clVar, Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    public /* synthetic */ mm2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override // eqa
+    public final void p() {
+    }
+
+    private final void c(View view, float f, float f2) {
+    }
+
+    private final void r(View view, float f, float f2) {
     }
 }

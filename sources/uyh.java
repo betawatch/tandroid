@@ -1,120 +1,100 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Set;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class uyh extends LinkedHashMap {
-    public static final uyh b;
-    public boolean a = true;
+public final class uyh extends ofh {
+    private static final uyh zzb;
+    private int zzd;
+    private String zze = "";
+    private String zzf = "";
+    private String zzg = "";
+    private int zzh;
+    private long zzi;
+    private long zzj;
+    private boolean zzk;
+    private int zzl;
+    private int zzm;
+    private long zzn;
 
     static {
         uyh uyhVar = new uyh();
-        b = uyhVar;
-        uyhVar.a = false;
+        zzb = uyhVar;
+        ofh.k(uyh.class, uyhVar);
     }
 
-    public static int b(Object obj) {
-        if (!(obj instanceof byte[])) {
-            if (!(obj instanceof wth)) {
-                return obj.hashCode();
-            }
-            i3g.b();
-            return 0;
-        }
-        byte[] bArr = (byte[]) obj;
-        int length = bArr.length;
-        Charset charset = buh.a;
-        int i = length;
-        for (byte b2 : bArr) {
-            i = (i * 31) + b2;
-        }
-        if (i == 0) {
-            return 1;
-        }
-        return i;
+    public static /* synthetic */ void n(uyh uyhVar, int i) {
+        uyhVar.zzd |= 128;
+        uyhVar.zzl = i;
     }
 
-    public final void c() {
-        if (this.a) {
-            return;
-        }
-        i3g.b();
+    public static /* synthetic */ void o(uyh uyhVar, int i) {
+        uyhVar.zzd |= 256;
+        uyhVar.zzm = i;
     }
 
-    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final void clear() {
-        c();
-        super.clear();
+    public static /* synthetic */ void p(uyh uyhVar, int i) {
+        uyhVar.zzd |= 8;
+        uyhVar.zzh = i;
     }
 
-    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final Set entrySet() {
-        return isEmpty() ? Collections.EMPTY_SET : super.entrySet();
+    public static /* synthetic */ void q(uyh uyhVar, long j) {
+        uyhVar.zzd |= 16;
+        uyhVar.zzi = j;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof Map)) {
-            return false;
-        }
-        Map map = (Map) obj;
-        if (this == map) {
-            return true;
-        }
-        if (size() != map.size()) {
-            return false;
-        }
-        for (Map.Entry entry : entrySet()) {
-            if (!map.containsKey(entry.getKey())) {
-                return false;
-            }
-            Object value = entry.getValue();
-            Object obj2 = map.get(entry.getKey());
-            if (!(((value instanceof byte[]) && (obj2 instanceof byte[])) ? Arrays.equals((byte[]) value, (byte[]) obj2) : value.equals(obj2))) {
-                return false;
-            }
-        }
-        return true;
+    public static /* synthetic */ void r(uyh uyhVar, long j) {
+        uyhVar.zzd |= 32;
+        uyhVar.zzj = j;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
-    public final int hashCode() {
-        int i = 0;
-        for (Map.Entry entry : entrySet()) {
-            i += b(entry.getKey()) ^ b(entry.getValue());
+    public static /* synthetic */ void s(uyh uyhVar) {
+        uyhVar.zzd |= 512;
+        uyhVar.zzn = 772604006L;
+    }
+
+    public static /* synthetic */ void t(uyh uyhVar, String str) {
+        str.getClass();
+        uyhVar.zzd |= 4;
+        uyhVar.zzg = str;
+    }
+
+    public static /* synthetic */ void u(uyh uyhVar) {
+        uyhVar.zzd |= 64;
+        uyhVar.zzk = false;
+    }
+
+    public static /* synthetic */ void v(uyh uyhVar) {
+        uyhVar.zzd |= 1;
+        uyhVar.zze = "8.0.0";
+    }
+
+    public static /* synthetic */ void w(uyh uyhVar, String str) {
+        uyhVar.zzd |= 2;
+        uyhVar.zzf = str;
+    }
+
+    public static jyh x() {
+        return (jyh) zzb.f();
+    }
+
+    @Override // ofh
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        return i;
-    }
-
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final Object put(Object obj, Object obj2) {
-        c();
-        Charset charset = buh.a;
-        obj.getClass();
-        obj2.getClass();
-        return super.put(obj, obj2);
-    }
-
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final void putAll(Map map) {
-        c();
-        for (Object obj : map.keySet()) {
-            Charset charset = buh.a;
-            obj.getClass();
-            map.get(obj).getClass();
+        if (i2 == 2) {
+            return new eoh(zzb, "\u0004\n\u0000\u0001\u0001\n\n\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0002\u0003င\u0003\u0004ဂ\u0004\u0005ဈ\u0001\u0006ဂ\u0005\u0007ဇ\u0006\bင\u0007\tင\b\nဂ\t", new Object[]{"zzd", "zze", "zzg", "zzh", "zzi", "zzf", "zzj", "zzk", "zzl", "zzm", "zzn"});
         }
-        super.putAll(map);
-    }
-
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final Object remove(Object obj) {
-        c();
-        return super.remove(obj);
+        if (i2 == 3) {
+            return new uyh();
+        }
+        if (i2 == 4) {
+            return new jyh(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

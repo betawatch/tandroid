@@ -1,25 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class dje {
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public final int a;
-    public final int b;
-    public final int c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-    static {
-        String str = lbf.a;
-        d = "0";
-        e = "1";
-        f = "2";
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class dje extends TLMethod {
+    public xxc resell_amount;
+    public y5c stargift;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return g8d.a(inputSerializedData, i, z);
     }
 
-    public dje(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.updateStarGiftPrice";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-306287413);
+        this.stargift.serializeToStream(outputSerializedData);
+        this.resell_amount.serializeToStream(outputSerializedData);
     }
 }

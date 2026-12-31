@@ -1,36 +1,37 @@
 // default package
 
-import android.content.Context;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class v28 implements ubf {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class v28 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ ule d;
-    public final /* synthetic */ u28 e;
+    public final /* synthetic */ g38 b;
 
-    public /* synthetic */ v28(Context context, int i, ule uleVar, u28 u28Var, byte b) {
+    public /* synthetic */ v28(g38 g38Var, byte b) {
         this.a = b;
-        this.b = context;
-        this.c = i;
-        this.d = uleVar;
-        this.e = u28Var;
+        this.b = g38Var;
     }
 
-    @Override // ubf
-    public final void a(Object obj) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        u28 u28Var = this.e;
+        g38 g38Var = this.b;
         switch (b) {
             case 0:
-                v41 i = u28Var.i();
-                v38.v(this.b, this.c, this.d, i, (String) obj, null);
+                g38Var.H1 = 0.0f;
+                g38Var.F1.setAlpha(1.0f);
+                g38Var.F1.setVisibility(8);
+                g38Var.F1.k();
+                break;
+            case 1:
+                g38Var.Z1.setTranslationY(0.0f);
                 break;
             default:
-                v41 i2 = u28Var.i();
-                v38.v(this.b, this.c, this.d, i2, (String) obj, null);
+                g38Var.c2 = false;
+                g38Var.Z1.setTranslationY(0.0f);
+                g38Var.n0();
                 break;
         }
     }

@@ -3,53 +3,71 @@
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class zhc extends TLObject {
-    public int channel_post;
-    public int date;
-    public int flags;
-    public ukc from_id;
-    public String from_name;
-    public boolean imported;
-    public String post_author;
-    public String psa_type;
-    public int saved_date;
-    public ukc saved_from_id;
-    public int saved_from_msg_id;
-    public String saved_from_name;
-    public ukc saved_from_peer;
-    public boolean saved_out;
-
-    public static zhc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tL_messageFwdHeader_layer68;
-        switch (i) {
-            case TLRPC.TL_messageFwdHeader_layer68.constructor /* -947462709 */:
-                tL_messageFwdHeader_layer68 = new TLRPC.TL_messageFwdHeader_layer68();
-                break;
-            case TLRPC.TL_messageFwdHeader_layer112.constructor /* -332168592 */:
-                tL_messageFwdHeader_layer68 = new TLRPC.TL_messageFwdHeader_layer112();
-                break;
-            case TLRPC.TL_messageFwdHeader_layer72.constructor /* -85986132 */:
-                tL_messageFwdHeader_layer68 = new TLRPC.TL_messageFwdHeader_layer72();
-                break;
-            case TLRPC.TL_messageFwdHeader_layer118.constructor /* 893020267 */:
-                tL_messageFwdHeader_layer68 = new TLRPC.TL_messageFwdHeader_layer118();
-                break;
-            case aic.constructor /* 1313731771 */:
-                tL_messageFwdHeader_layer68 = new aic();
-                break;
-            case TLRPC.TL_messageFwdHeader_layer96.constructor /* 1436466797 */:
-                tL_messageFwdHeader_layer68 = new TLRPC.TL_messageFwdHeader_layer96();
-                break;
-            case 1601666510:
-                tL_messageFwdHeader_layer68 = new bic();
-                break;
-            default:
-                tL_messageFwdHeader_layer68 = null;
-                break;
+public final class zhc extends thc {
+    @Override // thc, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z) & (-2081423361);
+        this.flags = readInt32;
+        this.out = TLObject.hasFlag(readInt32, 2);
+        this.mentioned = TLObject.hasFlag(this.flags, 16);
+        this.media_unread = TLObject.hasFlag(this.flags, 32);
+        this.silent = TLObject.hasFlag(this.flags, TLObject.FLAG_13);
+        this.post = TLObject.hasFlag(this.flags, TLObject.FLAG_14);
+        this.from_scheduled = TLObject.hasFlag(this.flags, 262144);
+        this.legacy = TLObject.hasFlag(this.flags, TLObject.FLAG_19);
+        this.edit_hide = TLObject.hasFlag(this.flags, TLObject.FLAG_21);
+        this.pinned = TLObject.hasFlag(this.flags, 16777216);
+        this.id = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 256)) {
+            this.from_id = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        return (zhc) TLObject.TLdeserialize("MessageFwdHeader", tL_messageFwdHeader_layer68, inputSerializedData, i, z);
+        this.peer_id = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.fwd_from = jfc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 2048)) {
+            this.via_bot_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.reply_to = ihc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.date = inputSerializedData.readInt32(z);
+        this.message = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 512)) {
+            this.media = mfc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.reply_markup = TLRPC.ReplyMarkup.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 128)) {
+            this.entities = Vector.deserialize(inputSerializedData, new u27((byte) 28), z);
+        }
+        if (TLObject.hasFlag(this.flags, 1024)) {
+            this.views = inputSerializedData.readInt32(z);
+            this.forwards = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_23)) {
+            this.replies = fhc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 32768)) {
+            this.edit_date = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 65536)) {
+            this.post_author = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 131072)) {
+            this.grouped_id = inputSerializedData.readInt64(z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_22)) {
+            this.restriction_reason = Vector.deserialize(inputSerializedData, new une((byte) 4), z);
+        }
+        if (TLObject.hasFlag(this.flags, 33554432)) {
+            this.ttl_period = inputSerializedData.readInt32(z);
+        }
+        kvd.a(this);
     }
 }

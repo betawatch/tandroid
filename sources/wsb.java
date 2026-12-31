@@ -1,60 +1,47 @@
 // default package
 
-import java.util.ArrayList;
+import android.graphics.drawable.BitmapDrawable;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public abstract class wsb extends TLObject {
-    public TL_bots.botAppSettings app_settings;
-    public ArrayList<tsb> commands = new ArrayList<>();
-    public String description;
-    public TLRPC.Document description_document;
-    public TLRPC.Photo description_photo;
+    public int dc_id;
     public int flags;
-    public boolean has_preview_medias;
-    public rtb menu_button;
-    public String privacy_policy_url;
-    public long user_id;
-    public TL_bots.BotVerifierSettings verifier_settings;
+    public boolean has_video;
+    public TLRPC.FileLocation photo_big;
+    public long photo_id;
+    public TLRPC.FileLocation photo_small;
+    public BitmapDrawable strippedBitmap;
+    public byte[] stripped_thumb;
 
     public static wsb TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject zsbVar;
+        TLObject tL_chatPhoto_layer126;
         switch (i) {
-            case -2109505932:
-                zsbVar = new zsb();
+            case TLRPC.TL_chatPhoto_layer126.constructor /* -770990276 */:
+                tL_chatPhoto_layer126 = new TLRPC.TL_chatPhoto_layer126();
                 break;
-            case -1892676777:
-                zsbVar = new ysb();
+            case xsb.constructor /* 476978193 */:
+                tL_chatPhoto_layer126 = new xsb();
                 break;
-            case TL_bots.TL_botInfo_layer131.constructor /* -1729618630 */:
-                zsbVar = new TL_bots.TL_botInfo_layer131();
+            case 935395612:
+                tL_chatPhoto_layer126 = new ysb();
                 break;
-            case TL_bots.TL_botInfoEmpty_layer48.constructor /* -1154598962 */:
-                zsbVar = new TL_bots.TL_botInfoEmpty_layer48();
+            case TLRPC.TL_chatPhoto_layer115.constructor /* 1197267925 */:
+                tL_chatPhoto_layer126 = new TLRPC.TL_chatPhoto_layer115();
                 break;
-            case TL_bots.TL_botInfo_layer140.constructor /* -468280483 */:
-                zsbVar = new TL_bots.TL_botInfo_layer140();
+            case TLRPC.TL_chatPhoto_layer127.constructor /* 1200680453 */:
+                tL_chatPhoto_layer126 = new TLRPC.TL_chatPhoto_layer127();
                 break;
-            case TL_bots.TL_botInfo_layer48.constructor /* 164583517 */:
-                zsbVar = new TL_bots.TL_botInfo_layer48();
-                break;
-            case TL_bots.TL_botInfo_layer139.constructor /* 460632885 */:
-                zsbVar = new TL_bots.TL_botInfo_layer139();
-                break;
-            case 912290611:
-                zsbVar = new atb();
-                break;
-            case xsb.constructor /* 1300890265 */:
-                zsbVar = new xsb();
+            case TLRPC.TL_chatPhoto_layer97.constructor /* 1632839530 */:
+                tL_chatPhoto_layer126 = new TLRPC.TL_chatPhoto_layer97();
                 break;
             default:
-                zsbVar = null;
+                tL_chatPhoto_layer126 = null;
                 break;
         }
-        return (wsb) TLObject.TLdeserialize("BotInfo", zsbVar, inputSerializedData, i, z);
+        return (wsb) TLObject.TLdeserialize("ChatPhoto", tL_chatPhoto_layer126, inputSerializedData, i, z);
     }
 }

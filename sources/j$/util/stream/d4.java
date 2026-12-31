@@ -1,96 +1,88 @@
 package j$.util.stream;
 
-import j$.util.Spliterator;
+import j$.util.function.Consumer$-CC;
+import java.util.function.Consumer;
+import java.util.function.DoubleBinaryOperator;
+import java.util.function.DoubleConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class d4 extends w3 {
-    public final /* synthetic */ byte h;
+public final class d4 implements s4, m5 {
+    public boolean a;
+    public double b;
+    public final /* synthetic */ DoubleBinaryOperator c;
 
-    public /* synthetic */ d4(byte b) {
-        this.h = b;
+    public d4(DoubleBinaryOperator doubleBinaryOperator) {
+        this.c = doubleBinaryOperator;
     }
 
-    @Override // j$.util.stream.w3
-    public final r4 Y() {
-        switch (this.h) {
-            case 0:
-                return new v4();
-            case 1:
-                return new t4();
-            case 2:
-                return new w4();
-            default:
-                return new u4();
+    @Override // j$.util.stream.m5
+    public final /* synthetic */ void C(Double d) {
+        x3.e(this, d);
+    }
+
+    @Override // j$.util.stream.p5
+    public final void accept(double d) {
+        if (!this.a) {
+            this.b = this.c.applyAsDouble(this.b, d);
+        } else {
+            this.a = false;
+            this.b = d;
         }
     }
 
-    @Override // j$.util.stream.w3, j$.util.stream.h8
-    public final Object a(a aVar, Spliterator spliterator) {
-        switch (this.h) {
-            case 0:
-                if (!b7.SIZED.n(aVar.f)) {
-                    break;
-                } else {
-                    break;
-                }
-            case 1:
-                if (!b7.SIZED.n(aVar.f)) {
-                    break;
-                } else {
-                    break;
-                }
-            case 2:
-                if (!b7.SIZED.n(aVar.f)) {
-                    break;
-                } else {
-                    break;
-                }
-            default:
-                if (!b7.SIZED.n(aVar.f)) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return (Long) super.a(aVar, spliterator);
+    public final /* synthetic */ Consumer andThen(Consumer consumer) {
+        return Consumer$-CC.$default$andThen(this, consumer);
     }
 
-    @Override // j$.util.stream.w3, j$.util.stream.h8
-    public final Object b(a aVar, Spliterator spliterator) {
-        switch (this.h) {
-            case 0:
-                if (!b7.SIZED.n(aVar.f)) {
-                    break;
-                } else {
-                    break;
-                }
-            case 1:
-                if (!b7.SIZED.n(aVar.f)) {
-                    break;
-                } else {
-                    break;
-                }
-            case 2:
-                if (!b7.SIZED.n(aVar.f)) {
-                    break;
-                } else {
-                    break;
-                }
-            default:
-                if (!b7.SIZED.n(aVar.f)) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return (Long) super.b(aVar, spliterator);
+    @Override // java.util.function.Supplier
+    public final Object get() {
+        return this.a ? j$.util.b0.c : new j$.util.b0(this.b);
     }
 
-    @Override // j$.util.stream.w3, j$.util.stream.h8
-    public final int c() {
-        switch (this.h) {
+    @Override // j$.util.stream.p5
+    public final void n(long j) {
+        this.a = true;
+        this.b = 0.0d;
+    }
+
+    @Override // j$.util.stream.p5
+    public final boolean q() {
+        return false;
+    }
+
+    @Override // j$.util.stream.s4
+    public final void w(s4 s4Var) {
+        d4 d4Var = (d4) s4Var;
+        if (d4Var.a) {
+            return;
         }
-        return b7.r;
+        accept(d4Var.b);
+    }
+
+    public final /* synthetic */ DoubleConsumer andThen(DoubleConsumer doubleConsumer) {
+        return j$.time.a.b(this, doubleConsumer);
+    }
+
+    @Override // j$.util.stream.p5
+    public final /* synthetic */ void accept(long j) {
+        x3.l();
+        throw null;
+    }
+
+    @Override // java.util.function.Consumer
+    /* renamed from: accept */
+    public final /* bridge */ /* synthetic */ void x(Object obj) {
+        C((Double) obj);
+    }
+
+    @Override // j$.util.stream.p5
+    public final /* synthetic */ void accept(int i) {
+        x3.k();
+        throw null;
+    }
+
+    @Override // j$.util.stream.p5
+    public final void end() {
     }
 }

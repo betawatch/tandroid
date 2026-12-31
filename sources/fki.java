@@ -1,51 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class fki extends dli {
-    public final transient int h;
-    public final transient int n;
-    public final /* synthetic */ dli r;
+public final class fki extends asi {
+    private static final fki zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private dsi zzg;
+    private dsi zzh;
+    private isi zzi;
+    private isi zzj;
+    private int zzk;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fki(dli dliVar, int i, int i2) {
-        super((byte) 3);
-        this.r = dliVar;
-        this.h = i;
-        this.n = i2;
+    static {
+        fki fkiVar = new fki();
+        zzb = fkiVar;
+        asi.e(fki.class, fkiVar);
     }
 
-    @Override // afg
-    public final int g() {
-        return this.r.h() + this.h + this.n;
+    public fki() {
+        bsi bsiVar = bsi.d;
+        this.zzg = bsiVar;
+        this.zzh = bsiVar;
+        wti wtiVar = wti.d;
+        this.zzi = wtiVar;
+        this.zzj = wtiVar;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        ici.a(i, this.n);
-        return this.r.get(i + this.h);
-    }
-
-    @Override // afg
-    public final int h() {
-        return this.r.h() + this.h;
-    }
-
-    @Override // afg
-    public final Object[] k() {
-        return this.r.k();
-    }
-
-    @Override // dli, java.util.List
-    /* renamed from: l, reason: merged with bridge method [inline-methods] */
-    public final dli subList(int i, int i2) {
-        ici.b(i, i2, this.n);
-        int i3 = this.h;
-        return this.r.subList(i + i3, i2 + i3);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    @Override // asi
+    public final Object h(int i, asi asiVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new xti(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0004\u0000\u0001င\u0000\u0002᠌\u0001\u0003\u0016\u0004\u0016\u0005\u001a\u0006\u001a\u0007᠌\u0002", new Object[]{"zzd", "zze", "zzf", jri.s, "zzg", "zzh", "zzi", "zzj", "zzk", fk7.r});
+        }
+        if (i2 == 3) {
+            return new fki();
+        }
+        if (i2 == 4) {
+            return new fmh(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

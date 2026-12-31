@@ -1,93 +1,31 @@
 // default package
 
-import java.util.List;
+import android.util.Log;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class dt4 {
-    public int A;
-    public int B;
-    public int C;
-    public int D;
-    public float E;
-    public int F;
-    public boolean G;
-    public float H;
-    public byte[] I;
-    public int J;
-    public xn2 K;
-    public int L;
-    public int M;
-    public int N;
-    public int O;
-    public int P;
-    public int Q;
-    public int R;
-    public int S;
-    public int T;
-    public int U;
-    public int V;
-    public int W;
-    public String a;
-    public String b;
-    public fv5 c;
-    public String d;
-    public int e;
-    public int f;
-    public float g;
-    public int h;
-    public int i;
-    public int j;
-    public String k;
-    public on7 l;
-    public String m;
-    public boolean n;
-    public long o;
-    public String p;
-    public int q;
-    public String r;
-    public String s;
-    public int t;
-    public int u;
-    public List v;
-    public xu3 w;
-    public long x;
-    public boolean y;
-    public int z;
+public abstract class dt4 {
+    public static final ct4 a = ct4.a;
 
-    public dt4() {
-        yr4 yr4Var = fv5.b;
-        this.c = gj9.e;
-        this.g = -1.0f;
-        this.i = -1;
-        this.j = -1;
-        this.t = -1;
-        this.u = -1;
-        this.x = Long.MAX_VALUE;
-        this.z = -1;
-        this.A = -1;
-        this.B = -1;
-        this.C = -1;
-        this.D = -1;
-        this.E = -1.0f;
-        this.H = 1.0f;
-        this.J = -1;
-        this.L = -1;
-        this.M = -1;
-        this.N = -1;
-        this.O = -1;
-        this.P = -1;
-        this.S = -1;
-        this.T = 1;
-        this.U = -1;
-        this.V = -1;
-        this.W = 0;
-        this.h = 0;
-        this.n = false;
+    public static ct4 a(mr4 mr4Var) {
+        while (mr4Var != null) {
+            if (mr4Var.t()) {
+                mr4Var.p();
+            }
+            mr4Var = mr4Var.Q;
+        }
+        return a;
     }
 
-    public final void a(float f) {
-        wyh.f(f == -1.0f || f > 0.0f);
-        this.E = f;
+    public static void b(ts4 ts4Var) {
+        if (os4.K(3)) {
+            Log.d("FragmentManager", "StrictMode violation in ".concat(ts4Var.a.getClass().getName()), ts4Var);
+        }
+    }
+
+    public static final void c(mr4 mr4Var, String str) {
+        str.getClass();
+        b(new ts4(mr4Var, "Attempting to reuse fragment " + mr4Var + " with previous ID " + str));
+        a(mr4Var).getClass();
     }
 }

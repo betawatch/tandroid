@@ -1,13 +1,13 @@
 package j$.util.stream;
 
-import java.security.AccessController;
+import j$.util.Objects;
+import j$.util.Spliterator;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
 public abstract class j8 {
-    public static final boolean a = ((Boolean) AccessController.doPrivileged(new j$.util.t1((byte) 2))).booleanValue();
-
-    public static void a(Class cls, String str) {
-        throw new UnsupportedOperationException(cls + " tripwire tripped but logging not supported: " + str);
+    public static e5 a(Spliterator spliterator, boolean z) {
+        Objects.requireNonNull(spliterator);
+        return new e5(spliterator, e7.l(spliterator), z);
     }
 }

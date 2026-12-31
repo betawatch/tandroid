@@ -1,25 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public interface k83 {
-    long C(long j, long j2);
+public final class k83 extends ix2 {
+    public /* synthetic */ Object a;
+    public int b;
+    public final /* synthetic */ l83 c;
 
-    vc9 D(long j);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public k83(l83 l83Var, hx2 hx2Var) {
+        super(hx2Var);
+        this.c = l83Var;
+    }
 
-    boolean K0();
-
-    long M0();
-
-    long N0(long j);
-
-    long b(long j);
-
-    long i1(long j, long j2);
-
-    long p0(long j, long j2);
-
-    long q(long j, long j2);
-
-    long x(long j, long j2);
+    @Override // ih0
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.b |= TLObject.FLAG_31;
+        return this.c.c(null, this);
+    }
 }

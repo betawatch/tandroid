@@ -1,35 +1,34 @@
 // default package
 
-import android.content.Context;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class yie extends od6 {
-    public final /* synthetic */ byte P;
-    public final /* synthetic */ zie Q;
+public final class yie extends TLMethod {
+    public boolean enabled;
+    private int flags;
+    public h4c peer;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ yie(zie zieVar, Context context, ule uleVar, byte b) {
-        super(context, uleVar);
-        this.P = b;
-        this.Q = zieVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
-    @Override // od6
-    public final int c() {
-        byte b = this.P;
-        zie zieVar = this.Q;
-        switch (b) {
-        }
-        return zieVar.a(super.c());
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.toggleChatStarGiftNotifications";
     }
 
-    @Override // od6
-    public final int d(int i) {
-        byte b = this.P;
-        zie zieVar = this.Q;
-        switch (b) {
-        }
-        return zieVar.a(i);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1626009505);
+        int flag = TLObject.setFlag(this.flags, 1, this.enabled);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

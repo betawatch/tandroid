@@ -1,153 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.os.SystemClock;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicBoolean;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.VideoSink;
+import org.webrtc.VideoTrack;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class qpf implements phg {
-    public boolean a;
-    public boolean b;
-    public final Object c;
-    public final Object d;
-    public Object e;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class qpf implements NativeLifecycleLock.NativePointerRunnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VideoTrack b;
+    public final /* synthetic */ VideoSink c;
 
-    public qpf(Context context, Looper looper, irb irbVar) {
-        this.c = new ul9(context.getApplicationContext(), (byte) 13);
-        this.d = irbVar.a(looper, null);
-        this.e = irbVar.a(Looper.getMainLooper(), null);
+    public /* synthetic */ qpf(VideoTrack videoTrack, VideoSink videoSink, byte b) {
+        this.a = b;
+        this.b = videoTrack;
+        this.c = videoSink;
     }
 
-    public final void a(boolean z, boolean z2) {
-        krb krbVar = (krb) this.d;
-        if (z && z2) {
-            krbVar.f(new g34(this, z, z2, (byte) 5));
-            return;
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
+    public final void run(long j) {
+        byte b = this.a;
+        VideoSink videoSink = this.c;
+        VideoTrack videoTrack = this.b;
+        switch (b) {
+            case 0:
+                videoTrack.lambda$removeSink$1(videoSink, j);
+                break;
+            default:
+                videoTrack.lambda$addSink$0(videoSink, j);
+                break;
         }
-        AtomicBoolean atomicBoolean = new AtomicBoolean(true);
-        ((krb) this.e).g(new lkf(this, atomicBoolean, (byte) 11), 1000L);
-        krbVar.f(new sb1((Object) this, (Object) atomicBoolean, z, z2, (byte) 6));
-    }
-
-    public final void b(boolean z) {
-        if (this.b != z) {
-            this.b = z;
-            if (this.a) {
-                a(true, z);
-            }
-        }
-    }
-
-    @Override // phg
-    public final ArrayList e(bx5 bx5Var) {
-        if (((obi) this.e) == null) {
-            zzb();
-        }
-        obi obiVar = (obi) this.e;
-        ryh.h(obiVar);
-        if (!this.a) {
-            try {
-                obiVar.V(obiVar.R(), 1);
-                this.a = true;
-            } catch (RemoteException e) {
-                throw new eo7("Failed to init thin image labeler.", e);
-            }
-        }
-        int i = bx5Var.b;
-        int i2 = bx5Var.c;
-        int a = ifh.a(bx5Var.d);
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        Bitmap bitmap = bx5Var.a;
-        ryh.h(bitmap);
-        u08 u08Var = new u08(bitmap);
-        try {
-            Parcel R = obiVar.R();
-            int i3 = vmg.a;
-            R.writeStrongBinder(u08Var);
-            R.writeInt(1);
-            int r = n0i.r(R, 20293);
-            n0i.q(R, 1, 4);
-            R.writeInt(-1);
-            n0i.q(R, 2, 4);
-            R.writeInt(i);
-            n0i.q(R, 3, 4);
-            R.writeInt(i2);
-            n0i.q(R, 4, 4);
-            R.writeInt(a);
-            n0i.q(R, 5, 8);
-            R.writeLong(elapsedRealtime);
-            n0i.s(R, r);
-            Parcel T = obiVar.T(R, 3);
-            ArrayList createTypedArrayList = T.createTypedArrayList(ybi.CREATOR);
-            T.recycle();
-            ArrayList arrayList = new ArrayList();
-            int size = createTypedArrayList.size();
-            int i4 = 0;
-            while (i4 < size) {
-                Object obj = createTypedArrayList.get(i4);
-                i4++;
-                ybi ybiVar = (ybi) obj;
-                arrayList.add(new at5(ybiVar.b, ybiVar.d, ybiVar.a, ybiVar.c));
-            }
-            return arrayList;
-        } catch (RemoteException e2) {
-            throw new eo7("Failed to run thin image labeler.", e2);
-        }
-    }
-
-    @Override // phg
-    public final void zzb() {
-        vbi qbiVar;
-        Context context = (Context) this.c;
-        if (((obi) this.e) != null) {
-            return;
-        }
-        try {
-            IBinder b = lw3.c(context, lw3.b, "com.google.android.gms.vision.ica").b("com.google.android.gms.vision.label.mlkit.ImageLabelerCreator");
-            int i = tbi.b;
-            if (b == null) {
-                qbiVar = null;
-            } else {
-                IInterface queryLocalInterface = b.queryLocalInterface("com.google.mlkit.vision.label.aidls.IImageLabelerCreator");
-                qbiVar = queryLocalInterface instanceof vbi ? (vbi) queryLocalInterface : new qbi(b, "com.google.mlkit.vision.label.aidls.IImageLabelerCreator", (byte) 7);
-            }
-            this.e = ((qbi) qbiVar).Z(new u08(context), new dci(((dt5) this.d).a, -1));
-        } catch (RemoteException e) {
-            throw new eo7("Failed to create thin image labeler.", e);
-        } catch (iw3 unused) {
-            if (!this.b) {
-                l48.a(context);
-                this.b = true;
-            }
-            throw new eo7("Waiting for the label optional module to be downloaded. Please wait.", 14);
-        }
-    }
-
-    @Override // phg
-    public final void zzc() {
-        obi obiVar = (obi) this.e;
-        if (obiVar != null) {
-            try {
-                obiVar.V(obiVar.R(), 2);
-            } catch (RemoteException unused) {
-                Log.e("DecoupledImageLabeler", "Failed to release thin image labeler.");
-            }
-            this.e = null;
-            this.a = false;
-        }
-    }
-
-    public qpf(Context context, dt5 dt5Var) {
-        this.c = context;
-        this.d = dt5Var;
     }
 }

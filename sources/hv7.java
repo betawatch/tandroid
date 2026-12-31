@@ -1,60 +1,58 @@
 // default package
 
-import android.net.Uri;
-import android.text.TextUtils;
+import android.content.SharedPreferences;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.NotificationsSettingsActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class hv7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ov7 b;
-    public final /* synthetic */ String c;
+    public final /* synthetic */ NotificationsSettingsActivity a;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ iu7 d;
+    public final /* synthetic */ int e;
 
-    public /* synthetic */ hv7(ov7 ov7Var, String str, byte b) {
-        this.a = b;
-        this.b = ov7Var;
-        this.c = str;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ hv7(NotificationsSettingsActivity notificationsSettingsActivity, int i, boolean z, iu7 iu7Var, int i2) {
+        this.a = notificationsSettingsActivity;
+        this.b = i;
+        this.c = z;
+        this.d = iu7Var;
+        this.e = i2;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        switch (this.a) {
-            case 0:
-                this.b.k(new gvf(this.c));
-                break;
-            case 1:
-                ov7 ov7Var = this.b;
-                String str = this.c;
-                String str2 = (String) ov7Var.d().r4.Y1.g;
-                if (TextUtils.isEmpty(str2)) {
-                    str2 = "https://tonviewer.com/";
-                } else if (!str2.endsWith("/")) {
-                    str2 = str2.concat("/");
-                }
-                f21.w(ov7Var.a.getContext(), str2 + Uri.encode(str), false);
-                break;
-            case 2:
-                ov7 ov7Var2 = this.b;
-                String str3 = this.c;
-                ov7Var2.a();
-                f21.u(ov7Var2.a.getContext(), "https://fragment.com/username/".concat(str3));
-                break;
-            case 3:
-                f21.u(this.b.a.getContext(), "tel:".concat(this.c));
-                break;
-            case 4:
-                ov7 ov7Var3 = this.b;
-                nm.g(this.c);
-                ov7Var3.c().i(fj6.M0(2131746827, null)).j();
-                break;
-            case 5:
-                f21.u(this.b.a.getContext(), "tel:".concat(this.c));
-                break;
-            default:
-                ov7 ov7Var4 = this.b;
-                nm.g(this.c);
-                ov7Var4.c().i(fj6.M0(2131746827, null)).j();
-                break;
+        NotificationsSettingsActivity notificationsSettingsActivity = this.a;
+        notificationsSettingsActivity.getClass();
+        byte b = this.b;
+        boolean z = this.c;
+        if (b == 3) {
+            SharedPreferences.Editor edit = notificationsSettingsActivity.getNotificationsSettings().edit();
+            if (z) {
+                edit.remove("EnableAllStories");
+            } else {
+                edit.putBoolean("EnableAllStories", true);
+            }
+            edit.apply();
+            notificationsSettingsActivity.getNotificationsController().f0(b);
+        } else if (b == 4 || b == 5) {
+            SharedPreferences.Editor edit2 = notificationsSettingsActivity.getNotificationsSettings().edit();
+            if (z) {
+                edit2.putBoolean("EnableReactionsMessages", false);
+                edit2.putBoolean("EnableReactionsStories", false);
+            } else {
+                edit2.putBoolean("EnableReactionsMessages", true);
+                edit2.putBoolean("EnableReactionsStories", true);
+            }
+            edit2.apply();
+            notificationsSettingsActivity.getNotificationsController().f0(b);
+            notificationsSettingsActivity.getNotificationsController().g(b);
+        } else {
+            notificationsSettingsActivity.getNotificationsController().X(b, !z ? 0 : ConnectionsManager.DEFAULT_DATACENTER_ID);
         }
+        this.d.e.b(0, !z, true);
+        notificationsSettingsActivity.c.g(this.e);
     }
 }

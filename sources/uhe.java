@@ -1,31 +1,81 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class uhe {
-    public final tc4[] a;
-    public final boolean b;
-    public final char c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class uhe extends TLMethod {
+    public ArrayList<jwc> attributes;
+    public int collection_id;
+    public boolean exclude_hosted;
+    public boolean exclude_saved;
+    public boolean exclude_unique;
+    public boolean exclude_unlimited;
+    public boolean exclude_unsaved;
+    public boolean exclude_unupgradable;
+    public boolean exclude_upgradable;
+    public int flags;
+    public ArrayList<Long> gift_ids;
+    public int limit;
+    public String offset;
+    public h4c peer;
+    public boolean peer_color_available;
+    public boolean sort_by_value;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public uhe(tc4[] tc4VarArr, boolean z, int i) {
-        this.a = tc4VarArr;
-        boolean z2 = false;
-        if (tc4VarArr != null && z) {
-            z2 = true;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return uqd.a(inputSerializedData, i, z);
+    }
+
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.getSavedStarGifts";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-738682616);
+        int flag = TLObject.setFlag(this.flags, 1, this.exclude_unsaved);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.exclude_saved);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.exclude_unlimited);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 16, this.exclude_unique);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 32, this.sort_by_value);
+        this.flags = flag5;
+        int flag6 = TLObject.setFlag(flag5, 128, this.exclude_upgradable);
+        this.flags = flag6;
+        int flag7 = TLObject.setFlag(flag6, 256, this.exclude_unupgradable);
+        this.flags = flag7;
+        int flag8 = TLObject.setFlag(flag7, 512, this.peer_color_available);
+        this.flags = flag8;
+        int flag9 = TLObject.setFlag(flag8, 1024, this.exclude_hosted);
+        this.flags = flag9;
+        ArrayList<Long> arrayList = this.gift_ids;
+        int flag10 = TLObject.setFlag(flag9, 2048, (arrayList == null || arrayList.isEmpty()) ? false : true);
+        this.flags = flag10;
+        ArrayList<jwc> arrayList2 = this.attributes;
+        int flag11 = TLObject.setFlag(flag10, TLObject.FLAG_12, (arrayList2 == null || arrayList2.isEmpty()) ? false : true);
+        this.flags = flag11;
+        outputSerializedData.writeInt32(flag11);
+        if (TLObject.hasFlag(this.flags, 2048)) {
+            Vector.serializeLong(outputSerializedData, this.gift_ids);
         }
-        this.b = z2;
-        this.c = i;
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_12)) {
+            Vector.serialize(outputSerializedData, this.attributes);
+        }
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 64)) {
+            outputSerializedData.writeInt32(this.collection_id);
+        }
+        outputSerializedData.writeString(this.offset);
+        outputSerializedData.writeInt32(this.limit);
     }
-
-    public static the b() {
-        the theVar = new the();
-        theVar.b = true;
-        theVar.d = (char) 0;
-        return theVar;
-    }
-
-    public abstract void c(q75 q75Var, TaskCompletionSource taskCompletionSource);
 }

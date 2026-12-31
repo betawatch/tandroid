@@ -1,128 +1,37 @@
 // default package
 
-import android.graphics.Canvas;
 import android.graphics.RectF;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.util.SparseArray;
-import android.view.View;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public abstract class esa extends kra {
-    public TextPaint n3;
-    public StaticLayout o3;
-    public float p3;
-    public float q3;
-    public fs6 r3;
-    public vd5 s3;
-    public zd5 t3;
+public final class esa {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public long e;
+    public float f;
+    public final /* synthetic */ fsa g;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void J1(View view) {
-        if (view instanceof sd5) {
-            vd5 vd5Var = this.s3;
-            if (vd5Var == null || !vd5Var.g()) {
-                ((sd5) view).a(1.0f, 1.0f);
-            } else if (view.getWidth() > 0) {
-                ((sd5) view).a(this.s3.c.B / view.getWidth(), 1.0f);
-            }
-        }
+    public esa(fsa fsaVar) {
+        this.g = fsaVar;
     }
 
-    public final void K1() {
-        int childCount = getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            J1(getChildAt(i));
-        }
-    }
-
-    @Override // ch9
-    public final void Q0(Canvas canvas, RectF rectF, long j) {
-        vd5 vd5Var = this.s3;
-        if (vd5Var == null || !vd5Var.g()) {
-            super.Q0(canvas, rectF, j);
-            return;
-        }
-        int itemDecorationCount = getItemDecorationCount();
-        for (int i = 0; i < itemDecorationCount; i++) {
-            Object b0 = b0(i);
-            if (b0 instanceof np5) {
-                ((np5) b0).e(canvas, rectF);
-            }
-        }
-        this.t3.a(canvas, rectF, j);
-    }
-
-    @Override // ch9, np5
-    public final void a(epb epbVar, RectF rectF) {
-        vd5 vd5Var = this.s3;
-        if (vd5Var == null || !vd5Var.g()) {
-            super.a(epbVar, rectF);
-        } else {
-            epbVar.b = true;
-        }
-    }
-
-    @Override // ch9, android.view.ViewGroup, android.view.View
-    public void dispatchDraw(Canvas canvas) {
-        SparseArray<Float> messageAlphaEnter = getMessageAlphaEnter();
-        for (int i = 0; i < getChildCount(); i++) {
-            View childAt = getChildAt(i);
-            int S = nsa.S(childAt);
-            float f = 1.0f;
-            if (S != 0 && messageAlphaEnter != null && messageAlphaEnter.get(S, null) != null) {
-                f = messageAlphaEnter.get(S, Float.valueOf(1.0f)).floatValue();
-            }
-            if (childAt instanceof qsa) {
-                qsa qsaVar = (qsa) childAt;
-                I1(qsaVar);
-                if (qsaVar.w != f) {
-                    qsaVar.w = f;
-                    qsaVar.invalidate();
-                }
-            } else if (childAt instanceof cpa) {
-                ((cpa) childAt).setEnterAnimationAlpha(f);
-            } else if (childAt instanceof yoa) {
-                ((yoa) childAt).setEnterAnimationAlpha(f);
-            }
-        }
-        super.dispatchDraw(canvas);
-        zd5 zd5Var = this.t3;
-        if (zd5Var != null) {
-            zd5Var.a(canvas, null, getDrawingTime());
-        }
-    }
-
-    @Override // ch9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        zd5 zd5Var = this.t3;
-        if (zd5Var == null || zd5Var.d || !zd5Var.b.g() || !(view.getLayoutParams() instanceof oh9)) {
-            return super.drawChild(canvas, view, j);
-        }
-        return false;
-    }
-
-    public SparseArray<Float> getMessageAlphaEnter() {
-        return null;
-    }
-
-    @Override // ch9, androidx.recyclerview.widget.RecyclerView
-    public final void k0(View view) {
-        super.k0(view);
-        J1(view);
-    }
-
-    @Override // ch9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        vd5 vd5Var = this.s3;
-        if (vd5Var != null) {
-            vd5Var.i();
-        }
-        K1();
-    }
-
-    public void I1(qsa qsaVar) {
+    public final void a(long j, boolean z) {
+        fsa fsaVar = this.g;
+        RectF rectF = fsaVar.a;
+        rcg rcgVar = Utilities.c;
+        this.e = j + 2000 + rcgVar.nextInt(1000);
+        RectF rectF2 = z ? fsaVar.b : rectF;
+        float abs = Math.abs(((int) rcgVar.nextLong()) % rectF2.width()) + rectF2.left;
+        float abs2 = Math.abs(((int) rcgVar.nextLong()) % rectF2.height()) + rectF2.top;
+        this.a = abs;
+        this.b = abs2;
+        double atan2 = Math.atan2(abs - rectF.centerX(), this.b - rectF.centerY());
+        this.c = (float) Math.sin(atan2);
+        this.d = (float) Math.cos(atan2);
+        rcgVar.nextInt(50);
+        this.f = 0.0f;
     }
 }

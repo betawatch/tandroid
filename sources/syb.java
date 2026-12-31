@@ -1,27 +1,22 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class syb extends TLObject {
-    public int onlines;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "chatOnlines";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class syb extends ryb {
+    @Override // ryb, org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.onlines = inputSerializedData.readInt32(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-264117680);
-        outputSerializedData.writeInt32(this.onlines);
+        int readInt32 = inputSerializedData.readInt32(z) & (-193);
+        this.flags = readInt32;
+        this.archive_and_mute_new_noncontact_peers = TLObject.hasFlag(readInt32, 1);
+        this.keep_archived_unmuted = TLObject.hasFlag(this.flags, 2);
+        this.keep_archived_folders = TLObject.hasFlag(this.flags, 4);
+        this.hide_read_marks = TLObject.hasFlag(this.flags, 8);
+        this.new_noncontact_peers_require_premium = TLObject.hasFlag(this.flags, 16);
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.noncontact_peers_paid_stars = inputSerializedData.readInt64(z);
+        }
     }
 }

@@ -1,31 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class w55 implements yif {
-    public int a;
-    public final /* synthetic */ q34 b;
-    public final /* synthetic */ d65 c;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public w55(d65 d65Var, q34 q34Var) {
-        this.c = d65Var;
-        this.b = q34Var;
-        this.a = q34Var.getScrollX();
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class w55 extends e4 {
+    public static final Parcelable.Creator<w55> CREATOR = new a17((byte) 27);
+    public final int a;
+    public final int b;
+    public final Bundle c;
+
+    public w55(int i, int i2, Bundle bundle) {
+        this.a = i;
+        this.b = i2;
+        this.c = bundle;
     }
 
-    @Override // yif
-    public final void b(float f, int i, int i2) {
-        int scrollX = this.b.getScrollX();
-        this.c.h(scrollX - this.a, 0);
-        this.a = scrollX;
-    }
-
-    @Override // yif
-    public final void c(int i) {
-        this.c.g++;
-    }
-
-    @Override // yif
-    public final void a(int i) {
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        o8i.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        o8i.b(parcel, 3, this.c);
+        o8i.s(parcel, r);
     }
 }

@@ -2,26 +2,37 @@
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import com.google.android.gms.wearable.ConnectionConfiguration;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class s0h extends c4 {
-    public static final Parcelable.Creator<s0h> CREATOR = new pvg((byte) 22);
-    public final int a;
-    public final ConnectionConfiguration[] b;
+public final class s0h extends e4 {
+    public static final Parcelable.Creator<s0h> CREATOR = new d3h((byte) 15);
+    public final long a;
+    public final ci5[] b;
+    public final int c;
+    public final boolean d;
 
-    public s0h(int i, ConnectionConfiguration[] connectionConfigurationArr) {
-        this.a = i;
-        this.b = connectionConfigurationArr;
+    public s0h(long j, ci5[] ci5VarArr, int i, boolean z) {
+        this.a = j;
+        this.b = ci5VarArr;
+        this.d = z;
+        if (z) {
+            this.c = i;
+        } else {
+            this.c = -1;
+        }
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        n0i.o(parcel, 3, this.b, i);
-        n0i.s(parcel, r);
+        int r = o8i.r(parcel, 20293);
+        o8i.q(parcel, 2, 8);
+        parcel.writeLong(this.a);
+        o8i.o(parcel, 3, this.b, i);
+        o8i.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        o8i.q(parcel, 5, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        o8i.s(parcel, r);
     }
 }

@@ -1,27 +1,35 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.List;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class die extends c4 {
-    public static final Parcelable.Creator<die> CREATOR = new f7g((byte) 0);
-    public final int a;
-    public List b;
+public final class die extends TLMethod {
+    private int flags;
+    public w7c user_id;
 
-    public die(int i, List list) {
-        this.a = i;
-        this.b = list;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return Vector.TLDeserialize(inputSerializedData, i, z, new ctd((byte) 25));
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        n0i.p(parcel, 2, this.b);
-        n0i.s(parcel, r);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.getStarsGiftOptions";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-741774392);
+        int flag = TLObject.setFlag(this.flags, 1, this.user_id != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.user_id.serializeToStream(outputSerializedData);
+        }
     }
 }

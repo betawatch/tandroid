@@ -1,177 +1,37 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Shader;
-import android.view.View;
-import java.util.HashSet;
+import android.net.Uri;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public class c5b extends View implements rle {
-    public b5b a;
-    public final oca b;
-    public int c;
-    public fq9 d;
-    public boolean e;
-    public Paint f;
-    public LinearGradient h;
-    public Matrix n;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class c5b {
+    public final int a;
+    public final long b;
+    public final Uri c;
+    public final vr5 d;
+    public final vr5 e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c5b(Context context) {
-        super(context);
-        int i = apa.o() == 2 ? ex7.d3 : apa.o() == 1 ? 100 : 50;
-        this.b = new oca((Object) this, (byte) 5);
-        this.e = true;
-        this.a = new b5b(i);
-        a();
+    public c5b(int i, long j, Uri uri, wd9 wd9Var, wd9 wd9Var2) {
+        this.a = i;
+        this.b = j;
+        this.c = uri;
+        this.d = vr5.q(wd9Var);
+        this.e = vr5.q(wd9Var2);
     }
 
-    public void a() {
-        b5b b5bVar = this.a;
-        b5bVar.N = 100;
-        b5bVar.L = true;
-        b5bVar.G = true;
-        b5bVar.J = true;
-        b5bVar.H = true;
-        b5bVar.r = (byte) 4;
-        b5bVar.w = 0.98f;
-        b5bVar.v = 0.98f;
-        b5bVar.u = 0.98f;
-        b5bVar.c();
-    }
-
-    public final void b(float f) {
-        float f2 = f < 60.0f ? 5.0f : f < 180.0f ? 9.0f : 15.0f;
-        AnimatorSet animatorSet = new AnimatorSet();
-        f8a f8aVar = new f8a(this, (byte) 19);
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, f2);
-        ofFloat.addUpdateListener(f8aVar);
-        ofFloat.setDuration(600L);
-        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(f2, 1.0f);
-        ofFloat2.addUpdateListener(f8aVar);
-        ofFloat2.setDuration(2000L);
-        animatorSet.playTogether(ofFloat, ofFloat2);
-        animatorSet.start();
-    }
-
-    public final void c() {
-        Paint paint = new Paint(1);
-        this.f = paint;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, nm.M(12.0f), new int[]{16777215, -1}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        this.h = linearGradient;
-        this.f.setShader(linearGradient);
-        this.n = new Matrix();
-    }
-
-    public int getStarsRectWidth() {
-        return nm.M(140.0f);
-    }
-
-    @Override // android.view.View
-    public void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        fq9 fq9Var = new fq9(this, (byte) 13);
-        this.d = fq9Var;
-        tuh.a(fq9Var);
-        boolean e = tuh.e(131072);
-        if (this.e != e) {
-            this.e = e;
-            invalidate();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof c5b)) {
+            return false;
+        }
+        c5b c5bVar = (c5b) obj;
+        return this.a == c5bVar.a && this.b == c5bVar.b && Objects.equals(this.c, c5bVar.c) && Objects.equals(this.d, c5bVar.d) && Objects.equals(this.e, c5bVar.e);
     }
 
-    @Override // android.view.View
-    public void onDetachedFromWindow() {
-        HashSet hashSet;
-        super.onDetachedFromWindow();
-        fq9 fq9Var = this.d;
-        if (fq9Var == null || (hashSet = tuh.n) == null) {
-            return;
-        }
-        hashSet.remove(fq9Var);
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        super.onDraw(canvas);
-        if (this.e) {
-            if (this.f != null) {
-                canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), ex7.d4, 31);
-                canvas2 = canvas;
-            } else {
-                canvas2 = canvas;
-            }
-            this.a.d(canvas2);
-            if (this.f != null) {
-                canvas2.save();
-                this.n.reset();
-                this.n.postTranslate(0.0f, (getHeight() + 1) - nm.M(12.0f));
-                this.h.setLocalMatrix(this.n);
-                canvas2.drawRect(0.0f, getHeight() - nm.M(12.0f), getWidth(), getHeight(), this.f);
-                this.n.reset();
-                this.n.postRotate(180.0f);
-                this.n.postTranslate(0.0f, nm.M(12.0f));
-                this.h.setLocalMatrix(this.n);
-                canvas2.drawRect(0.0f, 0.0f, getWidth(), nm.M(12.0f), this.f);
-                canvas2.restore();
-                canvas2.restore();
-            }
-            if (this.a.g) {
-                return;
-            }
-            invalidate();
-        }
-    }
-
-    @Override // android.view.View
-    public void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        int measuredHeight = getMeasuredHeight() + (getMeasuredWidth() << 16);
-        this.a.a.set(0.0f, 0.0f, getStarsRectWidth(), nm.M(140.0f));
-        this.a.a.offset((getMeasuredWidth() - this.a.a.width()) / 2.0f, (getMeasuredHeight() - this.a.a.height()) / 2.0f);
-        this.a.b.set(-nm.M(15.0f), -nm.M(15.0f), nm.M(15.0f) + getMeasuredWidth(), nm.M(15.0f) + getMeasuredHeight());
-        if (this.c != measuredHeight) {
-            this.c = measuredHeight;
-            this.a.f();
-        }
-    }
-
-    public void setPaused(boolean z) {
-        b5b b5bVar = this.a;
-        if (z == b5bVar.g) {
-            return;
-        }
-        b5bVar.g = z;
-        if (z) {
-            b5bVar.Q = System.currentTimeMillis();
-            return;
-        }
-        for (int i = 0; i < this.a.n.size(); i++) {
-            a5b a5bVar = (a5b) this.a.n.get(i);
-            a5bVar.a = (System.currentTimeMillis() - this.a.Q) + a5bVar.a;
-        }
-        invalidate();
-    }
-
-    @Override // rle
-    public final void updateColors() {
-        oca ocaVar = this.b;
-        removeCallbacks(ocaVar);
-        postDelayed(ocaVar, 150L);
-    }
-
-    @Override // rle
-    public final void addColorKeys(HashSet hashSet) {
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.a), Long.valueOf(this.b), this.c, this.d, this.e);
     }
 }

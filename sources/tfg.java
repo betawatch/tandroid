@@ -1,7 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class tfg {
-    public static final fm5 a = new fm5(21);
+public interface tfg {
+    boolean a(qhg qhgVar);
+
+    void b();
+
+    void c(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr);
+
+    void d();
+
+    di0 e(di0 di0Var);
+
+    void f();
+
+    boolean g();
 }

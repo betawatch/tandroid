@@ -1,47 +1,38 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class nli extends c4 {
-    public static final Parcelable.Creator<nli> CREATOR = new w5i(29);
-    public final ArrayList a;
-    public final float[] b;
-    public final Bitmap c;
-    public final ArrayList d;
-
-    public nli(ArrayList arrayList, float[] fArr, Bitmap bitmap, ArrayList arrayList2) {
-        this.a = arrayList;
-        this.b = fArr;
-        this.c = bitmap;
-        this.d = arrayList2;
+public abstract class nli {
+    public static void a(int i, int i2) {
+        String a;
+        if (i < 0 || i >= i2) {
+            if (i < 0) {
+                a = qli.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            } else {
+                if (i2 < 0) {
+                    qf6.j(loa.k(i2, "negative size: "));
+                    return;
+                }
+                a = qli.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+            }
+            throw new IndexOutOfBoundsException(a);
+        }
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.p(parcel, 1, this.a);
-        float[] fArr = this.b;
-        if (fArr != null) {
-            int r2 = n0i.r(parcel, 2);
-            parcel.writeFloatArray(fArr);
-            n0i.s(parcel, r2);
+    public static void b(int i, int i2, int i3) {
+        if (i < 0 || i2 < i || i2 > i3) {
+            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : qli.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
         }
-        n0i.k(parcel, 3, this.c, i);
-        ArrayList arrayList = this.d;
-        if (arrayList != null) {
-            int r3 = n0i.r(parcel, 4);
-            int size = arrayList.size();
-            parcel.writeInt(size);
-            for (int i2 = 0; i2 < size; i2++) {
-                parcel.writeFloat(((Float) arrayList.get(i2)).floatValue());
-            }
-            n0i.s(parcel, r3);
+    }
+
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return qli.a("%s (%s) must not be negative", str, Integer.valueOf(i));
         }
-        n0i.s(parcel, r);
+        if (i2 >= 0) {
+            return qli.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        qf6.j(loa.k(i2, "negative size: "));
+        return null;
     }
 }

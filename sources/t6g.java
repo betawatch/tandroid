@@ -1,23 +1,8 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.webkit.WebChromeClient;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class t6g extends x5g {
-    @Override // x5g
-    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i != 2) {
-            return false;
-        }
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle = (Bundle) c6g.a(parcel);
-        c6g.b(parcel);
-        b(bundle);
-        return true;
-    }
-
-    public abstract void b(Bundle bundle);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class t6g extends WebChromeClient {
 }

@@ -1,18 +1,21 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.List;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.ActionBarLayout;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class zn5 implements dl4 {
-    public final String a;
-    public final List b;
-    public final boolean c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class zn5 extends ActionBarLayout {
+    public final /* synthetic */ uf0 C1;
 
-    public zn5(String str, List list, boolean z) {
-        this.a = str;
-        this.b = DesugarCollections.unmodifiableList(list);
-        this.c = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zn5(Activity activity, uf0 uf0Var) {
+        super(activity, false);
+        this.C1 = uf0Var;
+    }
+
+    @Override // org.telegram.ui.ActionBar.ActionBarLayout, fo5
+    public final sy0 getBottomSheet() {
+        return ((sy0[]) this.C1.b)[0];
     }
 }

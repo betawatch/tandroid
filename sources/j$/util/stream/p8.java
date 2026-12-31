@@ -1,23 +1,51 @@
 package j$.util.stream;
 
-import java.util.function.DoublePredicate;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class p8 extends g5 implements r8 {
-    public p8(f6 f6Var, n5 n5Var, boolean z) {
-        super(n5Var);
+public final class p8 extends l5 implements x8 {
+    public long b;
+    public boolean c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ o8 e;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public p8(o8 o8Var, p5 p5Var, boolean z) {
+        super(p5Var);
+        this.e = o8Var;
+        this.d = z;
     }
 
-    @Override // j$.util.stream.k5, java.util.function.DoubleConsumer
-    public final void accept(double d) {
-        DoublePredicate doublePredicate = null;
-        doublePredicate.test(d);
-        throw null;
+    @Override // java.util.function.Consumer
+    public final void accept(Object obj) {
+        boolean z;
+        boolean z2;
+        if (!this.c) {
+            boolean test = this.e.m.test(obj);
+            this.c = !test;
+            if (test) {
+                z = false;
+                z2 = this.d;
+                if (z2 && !z) {
+                    this.b++;
+                }
+                if (!z2 || z) {
+                    this.a.accept((p5) obj);
+                }
+                return;
+            }
+        }
+        z = true;
+        z2 = this.d;
+        if (z2) {
+            this.b++;
+        }
+        if (z2) {
+        }
+        this.a.accept((p5) obj);
     }
 
-    @Override // j$.util.stream.r8
+    @Override // j$.util.stream.x8
     public final long v() {
-        return 0L;
+        return this.b;
     }
 }

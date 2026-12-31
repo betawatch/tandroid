@@ -1,62 +1,271 @@
 package j$.util.stream;
 
 import j$.util.Objects;
-import j$.util.function.Consumer$-CC;
-import j$.util.function.IntConsumer$-CC;
+import j$.util.Optional;
+import j$.util.Spliterator;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.Iterator;
+import java.util.List;
+import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
+import java.util.function.BinaryOperator;
 import java.util.function.Consumer;
-import java.util.function.IntConsumer;
+import java.util.function.Function;
+import java.util.function.IntFunction;
+import java.util.function.Predicate;
+import java.util.function.Supplier;
+import java.util.function.ToDoubleFunction;
+import java.util.function.ToIntFunction;
+import java.util.function.ToLongFunction;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public abstract class h5 implements l5 {
-    public final n5 a;
-
-    public h5(n5 n5Var) {
-        this.a = (n5) Objects.requireNonNull(n5Var);
+public abstract class h5 extends a implements Stream {
+    @Override // j$.util.stream.a
+    public final h2 E(a aVar, Spliterator spliterator, boolean z, IntFunction intFunction) {
+        return x3.y(aVar, spliterator, z, intFunction);
     }
 
-    @Override // j$.util.stream.n5, j$.util.stream.k5, java.util.function.DoubleConsumer
-    public final /* synthetic */ void accept(double d) {
-        w3.d();
-        throw null;
+    @Override // j$.util.stream.a
+    public final f7 H() {
+        return f7.REFERENCE;
     }
 
-    public final /* synthetic */ Consumer andThen(Consumer consumer) {
-        return Consumer$-CC.$default$andThen(this, consumer);
+    @Override // j$.util.stream.a
+    public final z1 I(long j, IntFunction intFunction) {
+        return x3.x(j, intFunction);
     }
 
-    @Override // j$.util.stream.n5
-    public void end() {
-        this.a.end();
+    @Override // j$.util.stream.a
+    public final Spliterator P(a aVar, Supplier supplier, boolean z) {
+        return new i8(aVar, supplier, z);
     }
 
-    @Override // j$.util.stream.n5
-    public void n(long j) {
-        this.a.n(j);
+    @Override // j$.util.stream.Stream
+    public final boolean allMatch(Predicate predicate) {
+        return ((Boolean) C(x3.Q(u1.ALL, predicate))).booleanValue();
     }
 
-    @Override // j$.util.stream.l5
-    public final /* synthetic */ void o(Integer num) {
-        w3.g(this, num);
+    @Override // j$.util.stream.Stream
+    public final boolean anyMatch(Predicate predicate) {
+        return ((Boolean) C(x3.Q(u1.ANY, predicate))).booleanValue();
     }
 
-    @Override // j$.util.stream.n5
-    public boolean q() {
-        return this.a.q();
+    @Override // j$.util.stream.Stream
+    public final Object collect(Collector collector) {
+        Collector collector2;
+        Object C;
+        if (this.a.k && collector.characteristics().contains(g.CONCURRENT) && (!e7.ORDERED.n(this.f) || collector.characteristics().contains(g.UNORDERED))) {
+            C = collector.supplier().get();
+            forEach(new j$.util.function.a((Object) collector.accumulator(), C, (byte) 5));
+            collector2 = collector;
+        } else {
+            Supplier supplier = ((Collector) Objects.requireNonNull(collector)).supplier();
+            collector2 = collector;
+            C = C(new j4(f7.REFERENCE, collector.combiner(), collector.accumulator(), supplier, collector2));
+        }
+        return collector2.characteristics().contains(g.IDENTITY_FINISH) ? C : collector2.finisher().apply(C);
     }
 
-    @Override // j$.util.stream.n5
-    public final /* synthetic */ void accept(long j) {
-        w3.l();
-        throw null;
+    @Override // j$.util.stream.Stream
+    public final long count() {
+        return ((Long) C(new e4((byte) 2))).longValue();
     }
 
-    public final /* synthetic */ IntConsumer andThen(IntConsumer intConsumer) {
-        return IntConsumer$-CC.$default$andThen(this, intConsumer);
+    @Override // j$.util.stream.Stream
+    public final Stream d(j$.time.v vVar) {
+        Objects.requireNonNull(vVar);
+        return new s(this, e7.p | e7.n | e7.t, vVar, (byte) 6);
     }
 
-    @Override // java.util.function.Consumer
-    public final /* bridge */ /* synthetic */ void accept(Object obj) {
-        o((Integer) obj);
+    @Override // j$.util.stream.Stream
+    public final Stream distinct() {
+        return new o(this, e7.m | e7.t);
+    }
+
+    @Override // j$.util.stream.Stream
+    public final Stream dropWhile(Predicate predicate) {
+        int i = h9.a;
+        Objects.requireNonNull(predicate);
+        return new o8(this, h9.b, predicate, (byte) 1);
+    }
+
+    @Override // j$.util.stream.Stream
+    public final Stream filter(Predicate predicate) {
+        Objects.requireNonNull(predicate);
+        return new s(this, e7.t, predicate, (byte) 4);
+    }
+
+    @Override // j$.util.stream.Stream
+    public final Optional findAny() {
+        return (Optional) C(k0.d);
+    }
+
+    @Override // j$.util.stream.Stream
+    public final Optional findFirst() {
+        return (Optional) C(k0.c);
+    }
+
+    public void forEach(Consumer consumer) {
+        Objects.requireNonNull(consumer);
+        C(new r0(consumer, false));
+    }
+
+    public void forEachOrdered(Consumer consumer) {
+        Objects.requireNonNull(consumer);
+        C(new r0(consumer, true));
+    }
+
+    @Override // j$.util.stream.BaseStream
+    public final Iterator iterator() {
+        Spliterator spliterator = spliterator();
+        Objects.requireNonNull(spliterator);
+        return new j$.util.e1(spliterator);
+    }
+
+    @Override // j$.util.stream.Stream
+    public final Stream limit(long j) {
+        if (j >= 0) {
+            return a6.g(this, 0L, j);
+        }
+        j$.time.g.c(Long.toString(j));
+        return null;
+    }
+
+    @Override // j$.util.stream.Stream
+    public final Stream map(Function function) {
+        Objects.requireNonNull(function);
+        return new s(this, e7.p | e7.n, function, (byte) 5);
+    }
+
+    @Override // j$.util.stream.Stream
+    public final f0 mapToDouble(ToDoubleFunction toDoubleFunction) {
+        Objects.requireNonNull(toDoubleFunction);
+        return new y(this, e7.p | e7.n, toDoubleFunction, (byte) 2);
+    }
+
+    @Override // j$.util.stream.Stream
+    public final IntStream mapToInt(ToIntFunction toIntFunction) {
+        Objects.requireNonNull(toIntFunction);
+        return new w0(this, e7.p | e7.n, toIntFunction, (byte) 3);
+    }
+
+    @Override // j$.util.stream.Stream
+    public final LongStream mapToLong(ToLongFunction toLongFunction) {
+        Objects.requireNonNull(toLongFunction);
+        return new h1(this, e7.p | e7.n, toLongFunction, (byte) 3);
+    }
+
+    @Override // j$.util.stream.Stream
+    public final Optional max(Comparator comparator) {
+        Objects.requireNonNull(comparator);
+        return reduce(new j$.util.function.b(comparator, (byte) 0));
+    }
+
+    @Override // j$.util.stream.Stream
+    public final Optional min(Comparator comparator) {
+        Objects.requireNonNull(comparator);
+        return reduce(new j$.util.function.b(comparator, (byte) 1));
+    }
+
+    @Override // j$.util.stream.Stream
+    public final LongStream n(j$.time.v vVar) {
+        Objects.requireNonNull(vVar);
+        return new h1(this, e7.p | e7.n | e7.t, vVar, (byte) 2);
+    }
+
+    @Override // j$.util.stream.Stream
+    public final boolean noneMatch(Predicate predicate) {
+        return ((Boolean) C(x3.Q(u1.NONE, predicate))).booleanValue();
+    }
+
+    @Override // j$.util.stream.Stream
+    public final Stream peek(Consumer consumer) {
+        Objects.requireNonNull(consumer);
+        return new s(this, consumer);
+    }
+
+    @Override // j$.util.stream.Stream
+    public final Object reduce(Object obj, BiFunction biFunction, BinaryOperator binaryOperator) {
+        Objects.requireNonNull(biFunction);
+        Objects.requireNonNull(binaryOperator);
+        return C(new c4(f7.REFERENCE, binaryOperator, biFunction, obj, (byte) 2));
+    }
+
+    @Override // j$.util.stream.Stream
+    public final IntStream s(j$.time.v vVar) {
+        Objects.requireNonNull(vVar);
+        return new w0(this, e7.p | e7.n | e7.t, vVar, (byte) 4);
+    }
+
+    @Override // j$.util.stream.Stream
+    public final Stream skip(long j) {
+        if (j >= 0) {
+            return j == 0 ? this : a6.g(this, j, -1L);
+        }
+        j$.time.g.c(Long.toString(j));
+        return null;
+    }
+
+    @Override // j$.util.stream.Stream
+    public final Stream sorted() {
+        return new l6(this);
+    }
+
+    @Override // j$.util.stream.Stream
+    public final Stream takeWhile(Predicate predicate) {
+        int i = h9.a;
+        Objects.requireNonNull(predicate);
+        return new o8(this, h9.a, predicate, (byte) 0);
+    }
+
+    @Override // j$.util.stream.Stream
+    public final Object[] toArray(IntFunction intFunction) {
+        return x3.F(D(intFunction), intFunction).g(intFunction);
+    }
+
+    @Override // j$.util.stream.Stream
+    public final List toList() {
+        return Collections.unmodifiableList(new ArrayList(Arrays.asList(toArray())));
+    }
+
+    @Override // j$.util.stream.Stream
+    public final f0 u(j$.time.v vVar) {
+        Objects.requireNonNull(vVar);
+        return new y(this, e7.p | e7.n | e7.t, vVar, (byte) 3);
+    }
+
+    @Override // j$.util.stream.Stream
+    public final Stream sorted(Comparator comparator) {
+        return new l6(this, comparator);
+    }
+
+    @Override // j$.util.stream.Stream
+    public final Object[] toArray() {
+        return toArray(new d1((byte) 20));
+    }
+
+    @Override // j$.util.stream.Stream
+    public final Object reduce(Object obj, BinaryOperator binaryOperator) {
+        Objects.requireNonNull(binaryOperator);
+        Objects.requireNonNull(binaryOperator);
+        return C(new c4(f7.REFERENCE, binaryOperator, binaryOperator, obj, (byte) 2));
+    }
+
+    @Override // j$.util.stream.Stream
+    public final Optional reduce(BinaryOperator binaryOperator) {
+        Objects.requireNonNull(binaryOperator);
+        return (Optional) C(new a4(f7.REFERENCE, binaryOperator, (byte) 2));
+    }
+
+    @Override // j$.util.stream.Stream
+    public final Object collect(Supplier supplier, BiConsumer biConsumer, BiConsumer biConsumer2) {
+        Objects.requireNonNull(supplier);
+        Objects.requireNonNull(biConsumer);
+        Objects.requireNonNull(biConsumer2);
+        return C(new c4(f7.REFERENCE, biConsumer2, biConsumer, supplier, (byte) 3));
     }
 }

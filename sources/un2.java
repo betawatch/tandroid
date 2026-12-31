@@ -1,74 +1,67 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class un2 {
-    public final int a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public final /* synthetic */ vn2 j;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class un2 implements rjf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zn2 b;
 
-    public un2(vn2 vn2Var, int i, int i2) {
-        this.j = vn2Var;
-        this.a = i;
-        this.b = i2;
-        a();
+    public /* synthetic */ un2(zn2 zn2Var, byte b) {
+        this.a = b;
+        this.b = zn2Var;
     }
 
-    public final void a() {
-        vn2 vn2Var = this.j;
-        int[] iArr = (int[]) vn2Var.b;
-        int[] iArr2 = (int[]) vn2Var.c;
-        int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        int i2 = Integer.MIN_VALUE;
-        int i3 = Integer.MIN_VALUE;
-        int i4 = 0;
-        int i5 = Integer.MAX_VALUE;
-        int i6 = Integer.MAX_VALUE;
-        int i7 = Integer.MIN_VALUE;
-        for (int i8 = this.a; i8 <= this.b; i8++) {
-            int i9 = iArr[i8];
-            i4 += iArr2[i9];
-            int i10 = (i9 >> 10) & 31;
-            int i11 = (i9 >> 5) & 31;
-            int i12 = i9 & 31;
-            if (i10 > i7) {
-                i7 = i10;
-            }
-            if (i10 < i) {
-                i = i10;
-            }
-            if (i11 > i2) {
-                i2 = i11;
-            }
-            if (i11 < i5) {
-                i5 = i11;
-            }
-            if (i12 > i3) {
-                i3 = i12;
-            }
-            if (i12 < i6) {
-                i6 = i12;
-            }
+    @Override // rjf
+    public final void a(Object obj, Object obj2) {
+        String M0;
+        byte b = this.a;
+        zn2 zn2Var = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = (ArrayList) obj;
+                arrayList.add(aff.l(0, zn2Var.h));
+                aff c = aff.c(1, R.drawable.msg_groups_create, rf6.M0(2131751862, null));
+                c.r = true;
+                arrayList.add(c);
+                arrayList.add(aff.G(2, pm.M(14.0f)));
+                ArrayList arrayList2 = zn2Var.n;
+                if (arrayList2 != null && !arrayList2.isEmpty()) {
+                    arrayList.add(aff.u(3, rf6.M0(2131751892, null)));
+                    ArrayList arrayList3 = zn2Var.n;
+                    int size = arrayList3.size();
+                    int i = 0;
+                    while (i < size) {
+                        Object obj3 = arrayList3.get(i);
+                        i++;
+                        iqb iqbVar = (iqb) obj3;
+                        lqb P0 = zn2Var.getMessagesController().P0(iqbVar.id);
+                        aff x = aff.x(iqbVar);
+                        long j = iqbVar.id;
+                        x.d = (int) (j ^ (j >>> 32));
+                        if (P0 != null) {
+                            ArrayList<eub> arrayList4 = P0.linked_peers;
+                            M0 = rf6.G(arrayList4 != null ? arrayList4.size() : 0, "Chats", new Object[0]);
+                        } else {
+                            M0 = rf6.M0(2131748415, null);
+                        }
+                        x.n = M0;
+                        arrayList.add(x);
+                    }
+                    break;
+                }
+                break;
+            default:
+                jxb jxbVar = (jxb) obj2;
+                if (jxbVar == null) {
+                    qoh.d(0, zn2Var.b, zn2Var);
+                    break;
+                } else {
+                    j41.b0(zn2Var).f0(jxbVar, false);
+                    break;
+                }
         }
-        this.d = i;
-        this.e = i7;
-        this.f = i5;
-        this.g = i2;
-        this.h = i6;
-        this.i = i3;
-        this.c = i4;
-    }
-
-    public final int b() {
-        return ((this.i - this.h) + 1) * ((this.g - this.f) + 1) * ((this.e - this.d) + 1);
     }
 }

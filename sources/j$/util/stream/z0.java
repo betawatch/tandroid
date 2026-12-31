@@ -4,7 +4,7 @@ import j$.util.Spliterator;
 import java.util.Iterator;
 import java.util.function.IntConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
 public final class z0 extends c1 {
     @Override // j$.util.stream.a
@@ -13,7 +13,7 @@ public final class z0 extends c1 {
     }
 
     @Override // j$.util.stream.a
-    public final n5 M(int i, n5 n5Var) {
+    public final p5 M(int i, p5 p5Var) {
         throw new UnsupportedOperationException();
     }
 
@@ -59,6 +59,6 @@ public final class z0 extends c1 {
 
     @Override // j$.util.stream.BaseStream
     public final BaseStream unordered() {
-        return !b7.ORDERED.n(this.f) ? this : new v(this, b7.r, (byte) 1);
+        return !e7.ORDERED.n(this.f) ? this : new v(this, e7.r, (byte) 1);
     }
 }

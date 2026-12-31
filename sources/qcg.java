@@ -1,46 +1,109 @@
 // default package
 
-import android.content.Context;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class qcg extends q75 {
-    public final Context F;
+public final class qcg implements f3a {
+    public final long a;
+    public final int b;
+    public final long c;
+    public final int d;
+    public final long e;
+    public final long f;
+    public final long[] g;
 
-    public qcg(bi4 bi4Var, x75 x75Var, y75 y75Var, Context context, Looper looper) {
-        super(45, bi4Var, x75Var, y75Var, context, looper);
-        this.F = context;
+    public qcg(long j, int i, long j2, long j3, long[] jArr) {
+        this.a = j;
+        this.b = i;
+        this.c = j2;
+        this.d = o4i.a(j3 - i, j2);
+        this.e = j3;
+        this.g = jArr;
+        this.f = j3 != -1 ? j + j3 : -1L;
     }
 
-    @Override // hi0
-    public final /* bridge */ /* synthetic */ IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    @Override // f3a
+    public final long a(long j) {
+        long j2 = j - this.a;
+        if (!d() || j2 <= this.b) {
+            return 0L;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.safetynet.internal.ISafetyNetService");
-        return queryLocalInterface instanceof cih ? (cih) queryLocalInterface : new cih(iBinder);
+        long[] jArr = this.g;
+        jArr.getClass();
+        double d = (j2 * 256.0d) / this.e;
+        int f = pjf.f(jArr, (long) d, true);
+        long j3 = this.c;
+        long j4 = (f * j3) / 100;
+        long j5 = jArr[f];
+        int i = f + 1;
+        long j6 = (j3 * i) / 100;
+        return Math.round((j5 == (f == 99 ? 256L : jArr[i]) ? 0.0d : (d - j5) / (r0 - j5)) * (j6 - j4)) + j4;
     }
 
-    @Override // hi0
-    public final int i() {
-        return 12200000;
+    @Override // f3a
+    public final long b() {
+        return this.f;
     }
 
-    @Override // hi0
-    public final String l() {
-        return "com.google.android.gms.safetynet.internal.ISafetyNetService";
+    @Override // f3a
+    public final long c() {
+        return this.a + this.b;
     }
 
-    @Override // hi0
-    public final String n() {
-        return "com.google.android.gms.safetynet.service.START";
+    @Override // a3a
+    public final boolean d() {
+        return this.g != null;
     }
 
-    @Override // hi0
-    public final boolean x() {
-        return true;
+    @Override // a3a
+    public final boolean e() {
+        return false;
+    }
+
+    @Override // a3a
+    public final z2a f(long j) {
+        double d;
+        double d2;
+        boolean d3 = d();
+        int i = this.b;
+        long j2 = this.a;
+        if (!d3) {
+            c3a c3aVar = new c3a(0L, j2 + i);
+            return new z2a(c3aVar, c3aVar);
+        }
+        long k = pjf.k(j, 0L, this.c);
+        double d4 = (k * 100.0d) / this.c;
+        double d5 = 0.0d;
+        if (d4 <= 0.0d) {
+            d = 256.0d;
+        } else if (d4 >= 100.0d) {
+            d = 256.0d;
+            d5 = 256.0d;
+        } else {
+            int i2 = (int) d4;
+            long[] jArr = this.g;
+            jArr.getClass();
+            double d6 = jArr[i2];
+            if (i2 == 99) {
+                d = 256.0d;
+                d2 = 256.0d;
+            } else {
+                d = 256.0d;
+                d2 = jArr[i2 + 1];
+            }
+            d5 = ((d2 - d6) * (d4 - i2)) + d6;
+        }
+        long j3 = this.e;
+        c3a c3aVar2 = new c3a(k, j2 + pjf.k(Math.round((d5 / d) * j3), i, j3 - 1));
+        return new z2a(c3aVar2, c3aVar2);
+    }
+
+    @Override // f3a
+    public final int g() {
+        return this.d;
+    }
+
+    @Override // a3a
+    public final long h() {
+        return this.c;
     }
 }

@@ -1,32 +1,41 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class ph5 {
+    public final m8f a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public int e;
+    public int f;
+    public long g;
+    public long h;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class ph5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ th5 b;
-
-    public /* synthetic */ ph5(th5 th5Var, byte b) {
-        this.a = b;
-        this.b = th5Var;
+    public ph5(m8f m8fVar) {
+        this.a = m8fVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        th5 th5Var = this.b;
-        switch (b) {
-            case 0:
-                th5Var.b.setVisibility(8);
-                th5Var.I = false;
-                th5Var.J = 0.0f;
-                break;
-            default:
-                th5Var.e.setVisibility(8);
-                break;
+    public final void a(int i, int i2, byte[] bArr) {
+        if (this.c) {
+            int i3 = this.f;
+            int i4 = (i + 1) - i3;
+            if (i4 >= i2) {
+                this.f = (i2 - i) + i3;
+            } else {
+                this.d = ((bArr[i4] & 192) >> 6) == 0;
+                this.c = false;
+            }
+        }
+    }
+
+    public final void b(int i, long j, boolean z) {
+        a7i.q(this.h != -9223372036854775807L);
+        if (this.e == 182 && z && this.b) {
+            this.a.a(this.h, this.d ? 1 : 0, (int) (j - this.g), i, null);
+        }
+        if (this.e != 179) {
+            this.g = j;
         }
     }
 }

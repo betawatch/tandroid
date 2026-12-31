@@ -1,49 +1,41 @@
 // default package
 
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuItem;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class d98 implements ActionMode.Callback {
-    public final /* synthetic */ byte a;
+public final class d98 extends zef {
+    public static final /* synthetic */ int b = 0;
 
-    @Override // android.view.ActionMode.Callback
-    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
-        byte b = this.a;
-        return false;
+    static {
+        zef.h(new d98());
     }
 
-    @Override // android.view.ActionMode.Callback
-    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
-        byte b = this.a;
-        return false;
+    @Override // zef
+    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
+        e98 e98Var = (e98) view;
+        etc etcVar = (etc) affVar.H;
+        y15 y15Var = e98Var.h;
+        u15 u15Var = e98Var.e;
+        e98Var.a = etcVar.gift.id;
+        e98Var.setPadding(0, 0, 0, 0);
+        e98Var.c(roe.b(etcVar.gift), etcVar.gift);
+        e98Var.b = (twc) l0b.i(etcVar.gift.attributes, twc.class);
+        e98Var.c = (zwc) l0b.i(etcVar.gift.attributes, zwc.class);
+        u15Var.d(e98Var.b);
+        u15Var.e(e98Var.c);
+        if (y15Var != null) {
+            y15Var.setBackdrop(e98Var.b);
+            String concat = "#".concat(rf6.E(etcVar.gift.num, ','));
+            y15Var.b = concat;
+            y15Var.a.h(9, concat, false);
+        }
+        e98Var.b(affVar.e, false);
     }
 
-    @Override // android.view.ActionMode.Callback
-    public final void onDestroyActionMode(ActionMode actionMode) {
-        byte b = this.a;
-    }
-
-    @Override // android.view.ActionMode.Callback
-    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
-        byte b = this.a;
-        return false;
-    }
-
-    private final void a(ActionMode actionMode) {
-    }
-
-    private final void b(ActionMode actionMode) {
-    }
-
-    private final void c(ActionMode actionMode) {
-    }
-
-    private final void d(ActionMode actionMode) {
-    }
-
-    private final void e(ActionMode actionMode) {
+    @Override // zef
+    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
+        return new e98(wueVar, context, true);
     }
 }

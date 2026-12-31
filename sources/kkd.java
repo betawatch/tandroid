@@ -3,30 +3,24 @@
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
 public final class kkd extends ikd {
-    private int flags;
-    public String state;
-    public ouc stealth_mode;
+    public int expires;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "stories.allStoriesNotModified";
+        return "help.promoDataEmpty";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.state = inputSerializedData.readString(z);
-        this.stealth_mode = ouc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.expires = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(291044926);
-        outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeString(this.state);
-        this.stealth_mode.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1728664459);
+        outputSerializedData.writeInt32(this.expires);
     }
 }

@@ -1,40 +1,35 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class gg1 extends jg1 {
-    public final /* synthetic */ byte O = 0;
-    public final /* synthetic */ bh9 P;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gg1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vg1 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gg1(vc vcVar, Activity activity, ule uleVar) {
-        super(activity, uleVar);
-        this.P = vcVar;
-        this.a = true;
+    public /* synthetic */ gg1(vg1 vg1Var, byte b) {
+        this.a = b;
+        this.b = vg1Var;
     }
 
-    @Override // jg1
-    public final String getUsernameEditable() {
-        byte b = this.O;
-        bh9 bh9Var = this.P;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        vg1 vg1Var = this.b;
         switch (b) {
             case 0:
-                return ((ng1) ((vc) bh9Var).d).r;
+                vg1Var.i1(false);
+                vg1Var.I.f();
+                break;
+            case 1:
+                vg1Var.L0 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                vg1Var.q1();
+                vg1Var.M0 = null;
+                break;
             default:
-                l7 l7Var = ((nb2) ((vc) bh9Var).d).l3.b;
-                if (l7Var == null) {
-                    return null;
-                }
-                return l7Var.getText().toString();
+                vg1Var.h1();
+                break;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gg1(vc vcVar, Context context, ule uleVar) {
-        super(context, uleVar);
-        this.P = vcVar;
     }
 }

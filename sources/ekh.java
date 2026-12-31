@@ -1,28 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class ekh {
-    public static final Class a;
-    public static final boolean b;
+public final class ekh extends ghh {
+    public final transient Object[] r;
+    public final transient boolean s;
+    public final transient int w;
 
-    static {
-        Class<?> cls;
-        Class<?> cls2 = null;
-        try {
-            cls = Class.forName("libcore.io.Memory");
-        } catch (Throwable unused) {
-            cls = null;
-        }
-        a = cls;
-        try {
-            cls2 = Class.forName("org.robolectric.Robolectric");
-        } catch (Throwable unused2) {
-        }
-        b = cls2 != null;
+    /* JADX WARN: Multi-variable type inference failed */
+    public ekh(int i, int i2, Object[] objArr) {
+        super((byte) 5);
+        this.r = objArr;
+        this.s = i;
+        this.w = i2;
     }
 
-    public static boolean a() {
-        return (a == null || b) ? false : true;
+    @Override // java.util.List
+    public final Object get(int i) {
+        vji.a(i, this.w);
+        Object obj = this.r[(i << 1) + (this.s ? 1 : 0)];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.w;
     }
 }

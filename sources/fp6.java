@@ -1,88 +1,193 @@
 // default package
 
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
-import java.util.concurrent.CancellationException;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ActionBar.e;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class fp6 extends mzg {
+    public int a;
+    public final wjc b;
+    public dsc c = new dsc();
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fp6 implements g03, OnSuccessListener, OnFailureListener {
-    public final /* synthetic */ jp6 a;
-
-    public /* synthetic */ fp6(jp6 jp6Var) {
-        this.a = jp6Var;
+    public fp6(wjc wjcVar) {
+        this.b = wjcVar;
     }
 
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        int i;
-        jp6 jp6Var = this.a;
-        kp6 kp6Var = jp6Var.m0;
-        if (jp6Var.f0) {
+    public static urc x(dsc dscVar) {
+        return dscVar.texts.isEmpty() ? new isc() : dscVar.texts.size() == 1 ? dscVar.texts.get(0) : dscVar;
+    }
+
+    @Override // mzg
+    public final void a(em0 em0Var) {
+        int i = this.a;
+        if (i >= 64) {
             return;
         }
-        if (exc instanceof ConnectionsManager.RequestException) {
-            String message = exc.getMessage();
-            if (message != null) {
-                if (message.contains("SESSION_PASSWORD_NEEDED")) {
-                    rnd rndVar = new rnd();
-                    i = ((e) kp6Var).currentAccount;
-                    ConnectionsManager.getInstance(i).sendRequest(rndVar, new ep6(jp6Var, (byte) 1), 10);
-                    return;
-                }
-                boolean z = z21.a;
-                new v41(kp6Var.d0, null).f0(message, false);
-            }
-        } else if (!(exc instanceof CancellationException)) {
-            ug4.g(exc, true);
-        }
-        if (jp6Var.o()) {
-            jp6Var.u(false);
+        this.a = i + 1;
+        try {
+            v(em0Var);
+        } finally {
+            this.a--;
         }
     }
 
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        c8d c8dVar = (c8d) obj;
-        jp6 jp6Var = this.a;
-        kp6 kp6Var = jp6Var.m0;
-        if (jp6Var.f0) {
+    @Override // mzg
+    public final void b(o21 o21Var) {
+        int i = this.a;
+        if (i >= 64) {
             return;
         }
-        if (!(c8dVar instanceof e8d)) {
-            if (c8dVar instanceof d8d) {
-                kp6Var.S1((d8d) c8dVar, false);
-                return;
-            } else {
-                jp6Var.u(false);
-                return;
-            }
+        this.a = i + 1;
+        try {
+            v(o21Var);
+        } finally {
+            this.a--;
         }
-        e8d e8dVar = (e8d) c8dVar;
-        kp6Var.v0 = e8dVar.sim_check_required;
-        icd icdVar = e8dVar.terms_of_service;
-        if (icdVar != null) {
-            kp6Var.y0 = icdVar;
-        }
-        kp6Var.a2(5, true, eu2.m("fromFirebasePhoneNumberVerification", true), false);
     }
 
-    @Override // g03
-    public final void z0(d03 d03Var) {
-        jp6 jp6Var = this.a;
-        jp6Var.O = true;
-        String str = d03Var.c;
-        jp6Var.a.setText(str);
-        jp6Var.v(str, d03Var);
-        jp6Var.J = d03Var;
-        jp6Var.I = (byte) 0;
-        jp6Var.O = false;
-        mk7.g1().edit().putString("phone_code_last_matched_" + d03Var.c, d03Var.d).apply();
-        nm.i3(new ap6(jp6Var, (byte) 3), 300L);
-        hp6 hp6Var = jp6Var.b;
-        hp6Var.requestFocus();
-        hp6Var.setSelection(hp6Var.length());
+    @Override // mzg
+    public final void c(fk2 fk2Var) {
+        jsc jscVar = new jsc();
+        jscVar.text = ip6.l(fk2Var.h);
+        w(jscVar);
+    }
+
+    @Override // mzg
+    public final void d(o53 o53Var) {
+        if (o53Var instanceof rfb) {
+            usc uscVar = new usc();
+            uscVar.text = y(o53Var);
+            w(uscVar);
+        } else if (o53Var instanceof py5) {
+            w(ip6.h(((py5) o53Var).g));
+        } else {
+            v(o53Var);
+        }
+    }
+
+    @Override // mzg
+    public final void e(x34 x34Var) {
+        msc mscVar = new msc();
+        mscVar.text = y(x34Var);
+        w(mscVar);
+    }
+
+    @Override // mzg
+    public final void i(mp5 mp5Var) {
+        w(y(mp5Var));
+    }
+
+    @Override // mzg
+    public final void k(na6 na6Var) {
+        if (!(na6Var instanceof my5)) {
+            v(na6Var);
+            return;
+        }
+        if (!this.c.texts.isEmpty()) {
+            w(ip6.l("\n"));
+        }
+        w(ip6.h(((my5) na6Var).g));
+        w(ip6.l("\n"));
+    }
+
+    @Override // mzg
+    public final void l(ua6 ua6Var) {
+        int i = this.a;
+        if (i >= 64) {
+            return;
+        }
+        this.a = i + 1;
+        try {
+            v(ua6Var);
+        } finally {
+            this.a--;
+        }
+    }
+
+    @Override // mzg
+    public final void m(f08 f08Var) {
+        int i = this.a;
+        if (i >= 64) {
+            return;
+        }
+        this.a = i + 1;
+        try {
+            v(f08Var);
+        } finally {
+            this.a--;
+        }
+    }
+
+    @Override // mzg
+    public final void n(d48 d48Var) {
+        if (!this.c.texts.isEmpty()) {
+            w(ip6.l("\n\n"));
+        }
+        v(d48Var);
+    }
+
+    @Override // mzg
+    public final void o(pre preVar) {
+        w(ip6.l(preVar.g));
+    }
+
+    @Override // mzg
+    public final void q(fk2 fk2Var) {
+        w(ip6.l(fk2Var.h));
+    }
+
+    @Override // mzg
+    public final void r(x34 x34Var) {
+        w(ip6.l("\n"));
+    }
+
+    @Override // mzg
+    public final void s(mp5 mp5Var) {
+        String str = mp5Var.h;
+        if (str == null) {
+            str = "";
+        }
+        String trim = str.trim();
+        if (trim.startsWith("mailto:")) {
+            urc hscVar = new hsc();
+            hscVar.text = y(mp5Var);
+            hscVar.email = trim.substring(7);
+            w(hscVar);
+            return;
+        }
+        if (trim.startsWith("tel:")) {
+            rsc rscVar = new rsc();
+            rscVar.text = y(mp5Var);
+            rscVar.phone = trim.substring(4);
+            w(rscVar);
+            return;
+        }
+        urc zscVar = new zsc();
+        zscVar.text = y(mp5Var);
+        zscVar.url = trim;
+        w(zscVar);
+    }
+
+    @Override // mzg
+    public final void t(x34 x34Var) {
+        w(ip6.l(this.b instanceof dkc ? "\n" : " "));
+    }
+
+    @Override // mzg
+    public final void u(x34 x34Var) {
+        asc ascVar = new asc();
+        ascVar.text = y(x34Var);
+        w(ascVar);
+    }
+
+    public final void w(urc urcVar) {
+        this.c.texts.add(urcVar);
+    }
+
+    public final urc y(an6 an6Var) {
+        dsc dscVar = this.c;
+        this.c = new dsc();
+        v(an6Var);
+        urc x = x(this.c);
+        this.c = dscVar;
+        return x;
     }
 }

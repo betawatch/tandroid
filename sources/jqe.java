@@ -1,96 +1,78 @@
 // default package
 
-import android.media.MediaExtractor;
-import android.media.MediaFormat;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Stories.recorder.FfmpegAudioWaveformLoader;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class jqe {
-    public final sn a;
-    public final int b;
-    public final short[] d;
-    public short e;
-    public final MediaExtractor f;
-    public final MediaFormat g;
-    public final long h;
-    public final FfmpegAudioWaveformLoader k;
-    public final /* synthetic */ rqe l;
-    public int c = 0;
-    public final Object i = new Object();
-    public boolean j = false;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class jqe extends FrameLayout {
+    public final mqe a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
 
-    public jqe(rqe rqeVar, String str, int i) {
-        this.l = rqeVar;
-        this.a = new sn(rqeVar, 0L, 600L, i63.h);
-        int i2 = 0;
-        MediaExtractor mediaExtractor = new MediaExtractor();
-        this.f = mediaExtractor;
-        String str2 = null;
-        try {
-            mediaExtractor.setDataSource(str);
-            int trackCount = mediaExtractor.getTrackCount();
-            while (true) {
-                if (i2 < trackCount) {
-                    MediaFormat trackFormat = this.f.getTrackFormat(i2);
-                    str2 = trackFormat.getString("mime");
-                    if (str2 != null && str2.startsWith("audio/")) {
-                        this.f.selectTrack(i2);
-                        this.g = trackFormat;
-                        break;
-                    }
-                    i2++;
-                } else {
-                    break;
-                }
-            }
-            MediaFormat mediaFormat = this.g;
-            if (mediaFormat != null) {
-                this.h = mediaFormat.getLong("durationUs") / 1000000;
-            }
-        } catch (Exception e) {
-            ug4.g(e, true);
+    public jqe(mqe mqeVar, View view, boolean z) {
+        super(mqeVar.getContext());
+        this.d = false;
+        this.e = true;
+        this.a = mqeVar;
+        setWillNotDraw(false);
+        if (!z) {
+            setPadding(pm.M(12.66f), pm.M(9.33f), pm.M(12.66f), pm.M(9.33f));
         }
-        int min = Math.min(Math.round((((this.h * 1000) / Math.min(rqeVar.h != null ? r8.e : !rqeVar.s.isEmpty() ? rqeVar.getBaseDuration() : rqeVar.I ? rqeVar.L : this.h * 1000, rqeVar.getMaxScrollDuration())) * i) / Math.round(nm.O(3.3333f))), 4000);
-        this.b = min;
-        this.d = new short[min];
-        if (this.h <= 0 || this.g == null) {
-            return;
-        }
-        if ("audio/mpeg".equals(str2) || "audio/mp3".equals(str2) || "audio/mp4a".equals(str2) || "audio/mp4a-latm".equals(str2)) {
-            this.k = new FfmpegAudioWaveformLoader(str, min, new h9b(this, (byte) 7));
+        addView(view, g2i.c(-1.0f, -1));
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        Path path;
+        Path path2;
+        Path path3;
+        boolean z = this.b;
+        mqe mqeVar = this.a;
+        if (z || this.c) {
+            canvas2 = canvas;
+            float M = pm.M(10.0f);
+            float[] fArr = mqeVar.c;
+            float f = mqeVar.h;
+            boolean z2 = this.b;
+            float f2 = (z2 && this.d) ? M : 0.0f;
+            fArr[1] = f2;
+            fArr[0] = f2;
+            float f3 = (z2 && this.e) ? M : 0.0f;
+            fArr[3] = f3;
+            fArr[2] = f3;
+            boolean z3 = this.c;
+            float f4 = (z3 && this.e) ? M : 0.0f;
+            fArr[5] = f4;
+            fArr[4] = f4;
+            if (!z3 || !this.d) {
+                M = 0.0f;
+            }
+            fArr[7] = M;
+            fArr[6] = M;
+            path = mqeVar.b;
+            path.rewind();
+            RectF rectF = pm.P;
+            rectF.set(f, f, getWidth() - f, ((this.c ? -1.0f : 1.0f) * f) + getHeight());
+            if (!this.e) {
+                rectF.right += mqeVar.f;
+            }
+            path2 = mqeVar.b;
+            path2.addRoundRect(rectF, mqeVar.c, Path.Direction.CW);
+            path3 = mqeVar.b;
+            canvas2.drawPath(path3, mqeVar.e);
         } else {
-            Utilities.h.b(new vib(this, (byte) 26));
+            float f5 = mqeVar.h;
+            float f6 = mqeVar.h;
+            canvas2 = canvas;
+            canvas2.drawRect(f5, f5, getWidth() - f6, getHeight() + f6, mqeVar.e);
         }
-    }
-
-    public final void a() {
-        FfmpegAudioWaveformLoader ffmpegAudioWaveformLoader = this.k;
-        if (ffmpegAudioWaveformLoader != null) {
-            ffmpegAudioWaveformLoader.destroy();
-        }
-        Utilities.h.a(new vib(this, (byte) 26));
-        synchronized (this.i) {
-            this.j = true;
-        }
-    }
-
-    public final void b(short[] sArr, int i) {
-        for (int i2 = 0; i2 < i; i2++) {
-            int i3 = this.c + i2;
-            short[] sArr2 = this.d;
-            if (i3 >= sArr2.length) {
-                break;
-            }
-            sArr2[i3] = sArr[i2];
-            short s = this.e;
-            short s2 = sArr[i2];
-            if (s < s2) {
-                this.e = s2;
-            }
-        }
-        this.c += i;
-        this.l.invalidate();
+        super.onDraw(canvas2);
     }
 }

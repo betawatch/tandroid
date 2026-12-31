@@ -1,89 +1,43 @@
 // default package
 
-import android.os.Binder;
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.os.Parcel;
-import com.google.android.gms.common.api.Status;
+import org.telegram.ui.DataSettingsActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class n73 extends Binder implements IInterface {
-    public final /* synthetic */ byte a = 1;
-    public final Object b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class n73 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ DataSettingsActivity b;
 
-    public n73(fm5 fm5Var) {
-        attachInterface(this, "android.support.customtabs.ICustomTabsCallback");
-        this.b = new Handler(Looper.getMainLooper());
+    public /* synthetic */ n73(DataSettingsActivity dataSettingsActivity, byte b) {
+        this.a = b;
+        this.b = dataSettingsActivity;
     }
 
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
+    /* JADX WARN: Type inference failed for: r9v3, types: [boolean] */
+    @Override // java.lang.Runnable
+    public final void run() {
+        ?? r9;
         byte b = this.a;
-        return this;
-    }
-
-    @Override // android.os.Binder
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        byte b = 4;
-        switch (this.a) {
+        DataSettingsActivity dataSettingsActivity = this.b;
+        byte b2 = 1;
+        switch (b) {
             case 0:
-                Handler handler = (Handler) this.b;
-                if (i == 2) {
-                    parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
-                    handler.post(new bx(this, parcel.readInt(), parcel.readInt() != 0 ? (Bundle) Bundle.CREATOR.createFromParcel(parcel) : null));
-                    parcel2.writeNoException();
-                    break;
-                } else {
-                    byte b2 = 3;
-                    if (i == 3) {
-                        parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
-                        handler.post(new bx(this, parcel.readString(), parcel.readInt() != 0 ? (Bundle) Bundle.CREATOR.createFromParcel(parcel) : null, b2));
-                        parcel2.writeNoException();
-                        break;
-                    } else if (i == 4) {
-                        parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
-                        handler.post(new bx(this, parcel.readInt() != 0 ? (Bundle) Bundle.CREATOR.createFromParcel(parcel) : null, b));
-                        parcel2.writeNoException();
-                        break;
-                    } else {
-                        byte b3 = 5;
-                        if (i == 5) {
-                            parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
-                            handler.post(new bx(this, parcel.readString(), parcel.readInt() != 0 ? (Bundle) Bundle.CREATOR.createFromParcel(parcel) : null, b3));
-                            parcel2.writeNoException();
-                            break;
-                        } else if (i == 1598968902) {
-                            parcel2.writeString("android.support.customtabs.ICustomTabsCallback");
-                            break;
-                        } else {
-                            break;
-                        }
-                    }
-                }
-            default:
-                if (i <= 16777215) {
-                    parcel.enforceInterface(getInterfaceDescriptor());
-                } else if (super.onTransact(i, parcel, parcel2, i2)) {
-                }
-                if (i == 1) {
-                    ((bfi) this.b).a((Status) pmg.a(parcel, Status.CREATOR));
-                    break;
-                } else if (i == 2) {
-                    break;
-                } else if (i == 4) {
+                dataSettingsActivity.getMediaDataController().H(true);
+                break;
+            case 1:
+                dataSettingsActivity.a0 = true;
+                if (dataSettingsActivity.a != null && (r9 = dataSettingsActivity.s) >= 0) {
+                    dataSettingsActivity.z0(r9 == true ? 1 : 0);
                     break;
                 }
                 break;
+            default:
+                h81.n0 = null;
+                DataSettingsActivity dataSettingsActivity2 = this.b;
+                n73 n73Var = new n73(dataSettingsActivity2, b2);
+                pm.i3(n73Var, 100L);
+                h81.k0(new qbf((Object) dataSettingsActivity2, (Object) n73Var, System.currentTimeMillis(), (byte) 1));
+                break;
         }
-        return true;
-    }
-
-    public n73(bfi bfiVar) {
-        attachInterface(this, "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearchCallbacks");
-        this.b = bfiVar;
     }
 }

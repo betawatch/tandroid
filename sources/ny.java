@@ -1,59 +1,146 @@
 // default package
 
-import java.lang.reflect.Field;
-import java.lang.reflect.Modifier;
-import sun.misc.Unsafe;
+import android.content.Context;
+import android.graphics.Matrix;
+import android.view.TextureView;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract /* synthetic */ class ny {
-    public static final /* synthetic */ Unsafe a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public class ny extends FrameLayout {
+    public final my a;
+    public float b;
+    public int c;
+    public boolean d;
+    public int e;
+    public final Matrix f;
 
-    static {
-        Field field;
-        try {
-            field = Unsafe.class.getDeclaredField("theUnsafe");
-        } catch (NoSuchFieldException e) {
-            Field[] declaredFields = Unsafe.class.getDeclaredFields();
-            int length = declaredFields.length;
-            int i = 0;
-            while (true) {
-                if (i >= length) {
-                    field = null;
-                    break;
-                }
-                Field field2 = declaredFields[i];
-                if (Modifier.isStatic(field2.getModifiers()) && Unsafe.class.isAssignableFrom(field2.getType())) {
-                    field = field2;
-                    break;
-                }
-                i++;
-            }
-            if (field != null) {
-                throw new UnsupportedOperationException("Couldn't find the Unsafe", e);
-            }
-        }
-        field.setAccessible(true);
-        try {
-            a = (Unsafe) field.get(null);
-        } catch (IllegalAccessException e2) {
-            cze.i(e2);
+    public ny(Context context) {
+        super(context);
+        this.f = new Matrix();
+        this.c = 0;
+        this.a = new my(this, (byte) 0);
+    }
+
+    public final void a(float f, int i) {
+        if (this.b != f) {
+            this.b = f;
+            this.e = i;
+            requestLayout();
         }
     }
 
-    public static /* synthetic */ Object a(long j, Object obj, Object obj2) {
-        while (true) {
-            Unsafe unsafe = a;
-            Object objectVolatile = unsafe.getObjectVolatile(obj, j);
-            long j2 = j;
-            Object obj3 = obj;
-            Object obj4 = obj2;
-            if (unsafe.compareAndSwapObject(obj3, j2, objectVolatile, obj4)) {
-                return objectVolatile;
+    public float getAspectRatio() {
+        return this.b;
+    }
+
+    public int getResizeMode() {
+        return this.c;
+    }
+
+    public int getVideoRotation() {
+        return this.e;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:20:0x004b, code lost:
+    
+        if (r4 > 0.0f) goto L31;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:21:0x0065, code lost:
+    
+        r1 = r1 / r4;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:23:0x0067, code lost:
+    
+        r2 = r2 * r4;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:44:0x0052, code lost:
+    
+        if (r4 <= 0.0f) goto L30;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:48:0x0063, code lost:
+    
+        if (r4 > 0.0f) goto L30;
+     */
+    @Override // android.widget.FrameLayout, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public void onMeasure(int i, int i2) {
+        float f;
+        super.onMeasure(i, i2);
+        if (this.b > 0.0f) {
+            int measuredWidth = getMeasuredWidth();
+            int measuredHeight = getMeasuredHeight();
+            float f2 = measuredWidth;
+            float f3 = measuredHeight;
+            float f4 = (this.b / (f2 / f3)) - 1.0f;
+            float abs = Math.abs(f4);
+            my myVar = this.a;
+            if (abs <= 0.01f) {
+                if (myVar.b) {
+                    return;
+                }
+                myVar.b = true;
+                ((ny) myVar.c).post(myVar);
+                return;
             }
-            obj = obj3;
-            j = j2;
-            obj2 = obj4;
+            int i3 = this.c;
+            if (i3 == 0) {
+                f = this.b;
+            } else if (i3 == 1) {
+                float f5 = f2 / this.b;
+                measuredHeight = (int) f5;
+            } else if (i3 == 2) {
+                float f6 = f3 * this.b;
+                measuredWidth = (int) f6;
+            } else if (i3 == 3) {
+                f = this.b;
+            } else if (i3 == 4) {
+                f = this.b;
+            }
+            if (!myVar.b) {
+                myVar.b = true;
+                ((ny) myVar.c).post(myVar);
+            }
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(measuredHeight, TLObject.FLAG_30));
+            int childCount = getChildCount();
+            for (int i4 = 0; i4 < childCount; i4++) {
+                View childAt = getChildAt(i4);
+                if (childAt instanceof TextureView) {
+                    Matrix matrix = this.f;
+                    matrix.reset();
+                    float width = getWidth() / 2;
+                    float height = getHeight() / 2;
+                    matrix.postRotate(this.e, width, height);
+                    int i5 = this.e;
+                    if (i5 == 90 || i5 == 270) {
+                        float height2 = getHeight() / getWidth();
+                        matrix.postScale(1.0f / height2, height2, width, height);
+                    }
+                    ((TextureView) childAt).setTransform(matrix);
+                    return;
+                }
+            }
         }
+    }
+
+    public void setDrawingReady(boolean z) {
+        if (this.d == z) {
+            return;
+        }
+        this.d = z;
+    }
+
+    public void setResizeMode(int i) {
+        if (this.c != i) {
+            this.c = i;
+            requestLayout();
+        }
+    }
+
+    public void setAspectRatioListener(ly lyVar) {
     }
 }

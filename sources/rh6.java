@@ -1,64 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import org.telegram.messenger.LocationSharingService;
+import org.telegram.messenger.Utilities;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class rh6 extends mr7 {
-    public final bag l;
-    public ha6 m;
-    public f51 n;
+public final /* synthetic */ class rh6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ LocationSharingService b;
 
-    public rh6(bag bagVar) {
-        this.l = bagVar;
-        if (bagVar.a == null) {
-            bagVar.a = this;
-        } else {
-            rfe.b("There is already a listener registered");
-            throw null;
+    public /* synthetic */ rh6(LocationSharingService locationSharingService, byte b) {
+        this.a = b;
+        this.b = locationSharingService;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        LocationSharingService locationSharingService = this.b;
+        switch (b) {
+            case 0:
+                int i = LocationSharingService.d;
+                locationSharingService.b.postDelayed(locationSharingService.c, 1000L);
+                Utilities.d.b(new hp3((byte) 29));
+                break;
+            default:
+                if (!LocationSharingService.a().isEmpty()) {
+                    locationSharingService.c(true);
+                    break;
+                } else {
+                    locationSharingService.stopSelf();
+                    break;
+                }
         }
-    }
-
-    @Override // mr7
-    public final void e() {
-        bag bagVar = this.l;
-        bagVar.b = true;
-        bagVar.d = false;
-        bagVar.c = false;
-        bagVar.i.drainPermits();
-        bagVar.c();
-    }
-
-    @Override // mr7
-    public final void f() {
-        this.l.b = false;
-    }
-
-    @Override // mr7
-    public final void h(v08 v08Var) {
-        super.h(v08Var);
-        this.m = null;
-        this.n = null;
-    }
-
-    public final void j() {
-        ha6 ha6Var = this.m;
-        f51 f51Var = this.n;
-        if (ha6Var == null || f51Var == null) {
-            return;
-        }
-        super.h(f51Var);
-        d(ha6Var, f51Var);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder(64);
-        sb.append("LoaderInfo{");
-        sb.append(Integer.toHexString(System.identityHashCode(this)));
-        sb.append(" #0 : ");
-        Class<?> cls = this.l.getClass();
-        sb.append(cls.getSimpleName());
-        sb.append("{");
-        sb.append(Integer.toHexString(System.identityHashCode(cls)));
-        sb.append("}}");
-        return sb.toString();
     }
 }

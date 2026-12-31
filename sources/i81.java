@@ -1,41 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class i81 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ p8a c;
-    public final /* synthetic */ long[] d;
-    public final /* synthetic */ j81 e;
+import android.util.Pair;
+import java.util.HashMap;
 
-    public /* synthetic */ i81(boolean[] zArr, p8a p8aVar, long[] jArr, j81 j81Var, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = p8aVar;
-        this.d = jArr;
-        this.e = j81Var;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class i81 implements vjf {
+    public final /* synthetic */ j81 a;
+    public final /* synthetic */ Pair b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ Object e;
+
+    public /* synthetic */ i81(j81 j81Var, Pair pair, Object obj, int i, Object obj2) {
+        this.a = j81Var;
+        this.b = pair;
+        this.c = obj;
+        this.d = i;
+        this.e = obj2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                nm.h3(new i81(this.b, this.c, this.d, this.e, (byte) 1));
-                break;
-            default:
-                this.b[0] = true;
-                this.c.f(1.0f);
-                long[] jArr = this.d;
-                long j = jArr[0];
-                j81 j81Var = this.e;
-                if (j <= 0) {
-                    j81Var.dismiss();
-                    break;
-                } else {
-                    nm.i3(new nt0(j81Var, (byte) 17), Math.max(0L, 1000 - (System.currentTimeMillis() - jArr[0])));
-                    break;
-                }
+    @Override // vjf
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+        Boolean bool = (Boolean) obj;
+        Long l = (Long) obj3;
+        j81 j81Var = this.a;
+        j81Var.getClass();
+        boolean booleanValue = ((Boolean) obj4).booleanValue();
+        Pair pair = this.b;
+        if (booleanValue) {
+            if (j81Var.d == null) {
+                j81Var.d = new HashMap();
+            }
+            long currentTimeMillis = System.currentTimeMillis();
+            j81Var.d.put(pair, Long.valueOf(currentTimeMillis));
+            if (j81Var instanceof ff7) {
+                j81Var.h(pair.hashCode(), currentTimeMillis);
+            }
+        }
+        boolean z = true;
+        if (bool.booleanValue()) {
+            Object obj5 = this.c;
+            j81Var.a(pair, obj5);
+            pm.h3(new gi((Object) j81Var, (Object) pair, obj5, z, (byte) 2));
+        } else {
+            if (obj2 != null) {
+                l.getClass();
+                j81Var.g(this.d, this.e, obj2);
+                j81Var.a(pair, obj2);
+            }
+            pm.h3(new gi((Object) j81Var, (Object) pair, obj2, z, (byte) 2));
         }
     }
 }

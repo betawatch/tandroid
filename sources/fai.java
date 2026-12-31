@@ -1,19 +1,19 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class fai {
-    public static int a(int i, int i2) {
-        if (i2 < 0) {
-            dn7.j("cannot store more than MAX_VALUE elements");
-            return 0;
+public final class fai implements lw7 {
+    public static final fai a = new fai();
+
+    static {
+        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        int i3 = i + (i >> 1) + 1;
-        if (i3 < i2) {
-            i3 = Integer.highestOneBit(i2 - 1) << 1;
-        }
-        return i3 < 0 ? ConnectionsManager.DEFAULT_DATACENTER_ID : i3;
+        throw null;
     }
 }

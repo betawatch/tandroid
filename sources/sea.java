@@ -1,71 +1,224 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.Editable;
-import org.telegram.tgnet.TLRPC;
+import java.util.AbstractSet;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class sea extends ex3 {
-    public final /* synthetic */ in0 I;
-    public final /* synthetic */ int J;
-    public final /* synthetic */ xea K;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class sea extends AbstractSet {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hs5 b;
+    public final /* synthetic */ hs5 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sea(xea xeaVar, Context context, uwa uwaVar, String str, int i, ule uleVar, in0 in0Var, int i2) {
-        super(context, uwaVar, str, true, i, uleVar);
-        this.K = xeaVar;
-        this.I = in0Var;
-        this.J = i2;
+    public /* synthetic */ sea(hs5 hs5Var, hs5 hs5Var2, byte b) {
+        this.a = b;
+        this.b = hs5Var;
+        this.c = hs5Var2;
     }
 
-    @Override // ex3
-    public final void b(Editable editable) {
-        TLRPC.TL_textWithEntities tL_textWithEntities;
-        xea xeaVar = this.K;
-        dc7 dc7Var = xeaVar.g2;
-        aec aecVar = xeaVar.f2;
-        if (aecVar instanceof ugc) {
-            tL_textWithEntities = new TLRPC.TL_textWithEntities();
-            ((ugc) aecVar).message = tL_textWithEntities;
-        } else if (aecVar instanceof efc) {
-            efc efcVar = (efc) aecVar;
-            efcVar.flags |= 16;
-            tL_textWithEntities = new TLRPC.TL_textWithEntities();
-            efcVar.message = tL_textWithEntities;
-        } else {
-            if (!(aecVar instanceof ffc)) {
-                return;
-            }
-            ffc ffcVar = (ffc) aecVar;
-            ffcVar.flags |= 16;
-            tL_textWithEntities = new TLRPC.TL_textWithEntities();
-            ffcVar.message = tL_textWithEntities;
+    public static int k(Set set) {
+        return set instanceof sea ? ((sea) set).h() : set.size();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean addAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    public final hs5 c() {
+        int k = k(this.b);
+        if (k == 0) {
+            return de9.s;
         }
-        CharSequence[] charSequenceArr = {xeaVar.n2.getText()};
-        tL_textWithEntities.entities = zz6.e0(this.J).Z(charSequenceArr, true, true);
-        tL_textWithEntities.text = charSequenceArr[0].toString();
-        dc7Var.b6();
-        xeaVar.e2.e0(dc7Var, true);
-        xeaVar.o2.O(true);
-        xeaVar.X0(true);
+        knh.b(k, "expectedSize");
+        gs5 gs5Var = new gs5(k);
+        gs5Var.d = new Object[hs5.o(k)];
+        vgf g = g();
+        while (true) {
+            ey5 ey5Var = (ey5) g;
+            if (!ey5Var.hasNext()) {
+                return gs5Var.h();
+            }
+            Object next = ey5Var.next();
+            next.getClass();
+            gs5Var.f(next);
+        }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int M = nm.M(10.0f);
-        int measuredWidth = getMeasuredWidth() - nm.M(10.0f);
-        int measuredHeight = getMeasuredHeight();
-        in0 in0Var = this.I;
-        in0Var.setBounds(M, 0, measuredWidth, measuredHeight);
-        in0Var.draw(canvas);
-        super.dispatchDraw(canvas);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final void clear() {
+        throw new UnsupportedOperationException();
     }
 
-    @Override // ex3, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setPadding(nm.M(16.0f), 0, nm.M(12.0f), 0);
-        super.onMeasure(i, i2);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        byte b = this.a;
+        hs5 hs5Var = this.c;
+        hs5 hs5Var2 = this.b;
+        switch (b) {
+            case 0:
+                if (hs5Var2.contains(obj) && hs5Var.contains(obj)) {
+                    break;
+                }
+                break;
+            default:
+                if (hs5Var2.contains(obj) && !((vpa) hs5Var).d.equals(obj)) {
+                    break;
+                }
+                break;
+        }
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean containsAll(Collection collection) {
+        switch (this.a) {
+            case 0:
+                return this.b.containsAll(collection) && this.c.containsAll(collection);
+            default:
+                return super.containsAll(collection);
+        }
+    }
+
+    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        Set set;
+        int k;
+        if (obj != this) {
+            if ((obj instanceof Set) && l() <= (k = k((set = (Set) obj)))) {
+                int l = set instanceof sea ? ((sea) set).l() : set.size();
+                if (h() >= l) {
+                    vgf g = g();
+                    int i = 0;
+                    while (true) {
+                        ey5 ey5Var = (ey5) g;
+                        if (ey5Var.hasNext()) {
+                            try {
+                                if (!set.contains(ey5Var.next())) {
+                                    break;
+                                }
+                                i++;
+                            } catch (ClassCastException | NullPointerException unused) {
+                            }
+                        } else if (i != k) {
+                            if (i >= l) {
+                                Iterator it = set.iterator();
+                                int i2 = 0;
+                                while (it.hasNext()) {
+                                    it.next();
+                                    i2++;
+                                    if (i2 > i) {
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final vgf g() {
+        byte b = this.a;
+        hs5 hs5Var = this.c;
+        hs5 hs5Var2 = this.b;
+        switch (b) {
+            case 0:
+                return new ey5(hs5Var2, hs5Var);
+            default:
+                return new ey5(hs5Var2, (vpa) hs5Var);
+        }
+    }
+
+    public final int h() {
+        byte b = this.a;
+        hs5 hs5Var = this.b;
+        switch (b) {
+            case 0:
+                return Math.min(k(hs5Var), k(this.c));
+            default:
+                return k(hs5Var);
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean isEmpty() {
+        byte b = this.a;
+        hs5 hs5Var = this.b;
+        hs5 hs5Var2 = this.c;
+        switch (b) {
+            case 0:
+                return Collections.disjoint(hs5Var2, hs5Var);
+            default:
+                return ((vpa) hs5Var2).containsAll(hs5Var);
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* bridge */ /* synthetic */ Iterator iterator() {
+        switch (this.a) {
+        }
+        return g();
+    }
+
+    public final int l() {
+        switch (this.a) {
+            case 0:
+                return 0;
+            default:
+                return Math.max(this.b.size() - k((vpa) this.c), 0);
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean remove(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean removeAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean retainAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        byte b = this.a;
+        hs5 hs5Var = this.c;
+        hs5 hs5Var2 = this.b;
+        int i = 0;
+        switch (b) {
+            case 0:
+                Iterator it = hs5Var2.iterator();
+                while (it.hasNext()) {
+                    if (hs5Var.contains(it.next())) {
+                        i++;
+                    }
+                }
+                break;
+            default:
+                Iterator it2 = hs5Var2.iterator();
+                while (it2.hasNext()) {
+                    if (!((vpa) hs5Var).d.equals(it2.next())) {
+                        i++;
+                    }
+                }
+                break;
+        }
+        return i;
     }
 }

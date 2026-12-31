@@ -1,49 +1,102 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.net.Uri;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.util.Property;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mi implements re {
+public final /* synthetic */ class mi implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Context b;
+    public final /* synthetic */ sy0 b;
 
-    public /* synthetic */ mi(Context context, byte b) {
+    public /* synthetic */ mi(sy0 sy0Var, byte b) {
         this.a = b;
-        this.b = context;
+        this.b = sy0Var;
     }
 
-    @Override // re
-    public final void u(ze zeVar, int i) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        Integer num;
         byte b = this.a;
-        Context context = this.b;
+        byte b2 = 0;
+        sy0 sy0Var = this.b;
         switch (b) {
             case 0:
-                f21.u(context, z21.g);
+                sy0Var.dismiss();
                 break;
             case 1:
-                try {
-                    context.startActivity(new Intent("android.settings.MANAGE_UNKNOWN_APP_SOURCES", Uri.parse("package:" + context.getPackageName())));
-                    break;
-                } catch (Exception e) {
-                    ug4.g(e, true);
+                int intValue = ((Integer) view.getTag()).intValue();
+                ArrayList arrayList = sy0Var.y0;
+                if (!sy0Var.L) {
+                    sy0Var.L = true;
+                    AnimatorSet animatorSet = sy0Var.B0;
+                    if (animatorSet != null) {
+                        animatorSet.cancel();
+                        sy0Var.B0 = null;
+                    }
+                    byte b3 = 2;
+                    sy0Var.C0 = (byte) 2;
+                    sy0Var.B0 = new AnimatorSet();
+                    ObjectAnimator ofFloat = ObjectAnimator.ofFloat(sy0Var.b, (Property<ViewGroup, Float>) View.TRANSLATION_Y, Math.max(0, Math.min(pm.n, sy0Var.I())) + pm.M(10.0f) + sy0Var.K() + sy0Var.e);
+                    ofFloat.addUpdateListener(new gy0(sy0Var, (byte) 5));
+                    sy0Var.B0.playTogether(ofFloat, ObjectAnimator.ofInt(sy0Var.b0, hp.d, 0));
+                    sy0Var.B0.setDuration(sy0Var.Z == 4 ? 330L : 180L);
+                    sy0Var.B0.setInterpolator(t43.g);
+                    sy0Var.B0.addListener(new so(sy0Var, intValue, b3));
+                    ws7.e().k(101, 512);
+                    sy0Var.B0.start();
+                    if (sy0Var.Z == 4 && (num = sy0Var.a0) != null) {
+                        int currentTextColor = ((my0) arrayList.get(num.intValue())).getTextView().getCurrentTextColor();
+                        int currentTextColor2 = ((my0) arrayList.get(intValue)).getTextView().getCurrentTextColor();
+                        ValueAnimator ofArgb = ValueAnimator.ofArgb(currentTextColor, currentTextColor2);
+                        ofArgb.addUpdateListener(new gy0(sy0Var, (byte) 6));
+                        ofArgb.setDuration(130L);
+                        t43 t43Var = t43.f;
+                        ofArgb.setInterpolator(t43Var);
+                        ofArgb.start();
+                        ValueAnimator ofArgb2 = ValueAnimator.ofArgb(currentTextColor2, currentTextColor);
+                        ofArgb2.addUpdateListener(new iy0(sy0Var, intValue, b2));
+                        ofArgb2.setDuration(130L);
+                        ofArgb2.setInterpolator(t43Var);
+                        ofArgb2.start();
+                        break;
+                    }
                 }
+                break;
             case 2:
-                try {
-                    context.startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
+                sy0Var.dismiss();
+                break;
+            case 3:
+                e R = LaunchActivity.R();
+                if (R != null) {
+                    R.presentFragment(new PremiumPreviewFragment(0, "contact"));
+                    sy0Var.dismiss();
                     break;
-                } catch (Exception unused) {
-                    return;
                 }
+                break;
+            case 4:
+                sy0Var.dismiss();
+                break;
+            case 5:
+                sy0Var.dismiss();
+                break;
+            case 6:
+                sy0Var.dismiss();
+                break;
+            case 7:
+                sy0Var.dismiss();
+                break;
             default:
-                try {
-                    context.startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
-                    break;
-                } catch (Exception unused2) {
-                    return;
-                }
+                sy0Var.dismiss();
+                break;
         }
     }
 }

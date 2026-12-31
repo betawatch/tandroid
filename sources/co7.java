@@ -1,32 +1,47 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class co7 extends ria {
-    public final ArrayList a;
+public final class co7 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final float g;
+    public final int h;
+    public final int i;
+    public final boolean j;
+    public final boolean k;
+    public final int l;
+    public final int m;
+    public final int n;
+    public final boolean o;
+    public final int p;
+    public final int q;
+    public final int r;
+    public final int s;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public co7(String str, ArrayList arrayList) {
-        super(r3, null);
-        String str2;
-        str.getClass();
-        if (arrayList.size() == 1) {
-            str2 = "Field '" + ((String) arrayList.get(0)) + "' is required for type with serial name '" + str + "', but it was missing";
-        } else {
-            str2 = "Fields " + arrayList + " are required for type with serial name '" + str + "', but they were missing";
-        }
-        this.a = arrayList;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public co7(ArrayList arrayList, String str, co7 co7Var) {
-        super(str, co7Var);
-        arrayList.getClass();
-        this.a = arrayList;
+    public co7(int i, int i2, int i3, int i4, int i5, int i6, float f, int i7, int i8, boolean z, boolean z2, int i9, int i10, int i11, boolean z3, int i12, int i13, int i14, int i15) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
+        this.g = f;
+        this.h = i7;
+        this.i = i8;
+        this.j = z;
+        this.k = z2;
+        this.l = i9;
+        this.m = i10;
+        this.n = i11;
+        this.o = z3;
+        this.p = i12;
+        this.q = i13;
+        this.r = i14;
+        this.s = i15;
     }
 }

@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-final class zzet extends lqb implements lx4 {
+final class zzet extends ajb implements vu4 {
     int zza;
     final /* synthetic */ zzfp zzb;
     final /* synthetic */ String zzc;
@@ -10,23 +10,23 @@ final class zzet extends lqb implements lx4 {
     private /* synthetic */ Object zze;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzet(zzfp zzfpVar, String str, long j, wy2 wy2Var) {
-        super(2, wy2Var);
+    public zzet(zzfp zzfpVar, String str, long j, hx2 hx2Var) {
+        super(2, hx2Var);
         this.zzb = zzfpVar;
         this.zzc = str;
         this.zzd = j;
     }
 
-    @Override // oh0
-    public final wy2 create(Object obj, wy2 wy2Var) {
-        zzet zzetVar = new zzet(this.zzb, this.zzc, this.zzd, wy2Var);
+    @Override // ih0
+    public final hx2 create(Object obj, hx2 hx2Var) {
+        zzet zzetVar = new zzet(this.zzb, this.zzc, this.zzd, hx2Var);
         zzetVar.zze = obj;
         return zzetVar;
     }
 
-    @Override // lx4
+    @Override // vu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzet) create((zzgr) obj, (wy2) obj2)).invokeSuspend(a8f.a);
+        return ((zzet) create((zzgr) obj, (hx2) obj2)).invokeSuspend(fgf.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:13:0x0041, code lost:
@@ -41,17 +41,17 @@ final class zzet extends lqb implements lx4 {
     
         if (r8 != r2) goto L13;
      */
-    @Override // oh0
+    @Override // ih0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object invokeSuspend(Object obj) {
         zzgr zzgrVar;
         int i = this.zza;
-        sz2 sz2Var = sz2.a;
+        dy2 dy2Var = dy2.a;
         try {
             if (i == 0) {
-                wzh.b(obj);
+                x7i.b(obj);
                 zzgrVar = (zzgr) this.zze;
                 zzq zzb = zzfp.zzb(this.zzb);
                 String str = this.zzc;
@@ -61,18 +61,18 @@ final class zzet extends lqb implements lx4 {
                 obj = zzb.zzb(str, j, this);
             } else {
                 if (i != 1) {
-                    wzh.b(obj);
+                    x7i.b(obj);
                     return (zzxx) obj;
                 }
                 zzgrVar = (zzgr) this.zze;
-                wzh.b(obj);
+                x7i.b(obj);
             }
             this.zze = null;
             this.zza = 2;
             obj = ((zzhf) obj).zza(zzgrVar.zza(), this);
         } catch (zzcg e) {
             throw e;
-        } catch (tqe e2) {
+        } catch (qze e2) {
             throw new zzcg(zzce.zzb, zzcd.zzb, e2.getMessage(), null, 8, null);
         } catch (Exception e3) {
             throw new zzcg(zzce.zzb, zzcd.zzaa, e3.getMessage(), null, 8, null);

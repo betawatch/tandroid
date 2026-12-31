@@ -1,35 +1,7 @@
 // default package
 
-import java.util.Comparator;
-import org.telegram.ui.Dictation.DictationAsr;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mp3 implements Comparator {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ float[] b;
-
-    public /* synthetic */ mp3(float[] fArr, byte b) {
-        this.a = b;
-        this.b = fArr;
-    }
-
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        byte b = this.a;
-        float[] fArr = this.b;
-        Integer num = (Integer) obj;
-        Integer num2 = (Integer) obj2;
-        switch (b) {
-            case 0:
-                yp3[] yp3VarArr = DictationAsr.a;
-                break;
-            case 3:
-                float f = fArr[num.intValue()];
-                float log = f > 0.0f ? (float) Math.log(f) : 0.0f;
-                float f2 = fArr[num2.intValue()];
-                break;
-        }
-        return Float.compare(fArr[(num.intValue() * 3) + 2], fArr[(num2.intValue() * 3) + 2]);
-    }
+public interface mp3 {
+    void a(long j, long j2);
 }

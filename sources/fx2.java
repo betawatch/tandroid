@@ -1,26 +1,20 @@
 // default package
 
-import java.text.CollationKey;
-import java.text.Collator;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class fx2 implements cy2 {
+    public final ux2 a;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class fx2 extends Collator {
-    @Override // java.text.Collator
-    public final int compare(String str, String str2) {
-        if (str == null || str2 == null) {
-            return 0;
-        }
-        return str.compareTo(str2);
+    public fx2(ux2 ux2Var) {
+        this.a = ux2Var;
     }
 
-    @Override // java.text.Collator
-    public final CollationKey getCollationKey(String str) {
-        return null;
+    @Override // cy2
+    public final ux2 c() {
+        return this.a;
     }
 
-    @Override // java.text.Collator
-    public final int hashCode() {
-        return 0;
+    public final String toString() {
+        return "CoroutineScope(coroutineContext=" + this.a + ')';
     }
 }

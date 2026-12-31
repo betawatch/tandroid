@@ -1,17 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class coh {
-    public final vyh a;
-    public final enh b;
-    public final qmh c;
-    public final cuh d;
+public final class coh implements lw7 {
+    public static final coh a = new coh();
 
-    public /* synthetic */ coh(zzf zzfVar) {
-        this.a = (vyh) zzfVar.b;
-        this.b = (enh) zzfVar.c;
-        this.c = (qmh) zzfVar.d;
-        this.d = (cuh) zzfVar.e;
+    static {
+        emg.o(emg.j(yxg.class, new rwg(1)));
+    }
+
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

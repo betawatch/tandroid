@@ -1,51 +1,38 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class o39 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ eqa b;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class o39 {
+    public static final o39 a;
+    public static final /* synthetic */ o39[] b;
 
-    public /* synthetic */ o39(eqa eqaVar, byte b) {
-        this.a = b;
-        this.b = eqaVar;
+    static {
+        o39 o39Var = new o39("DEFAULT", 0);
+        a = o39Var;
+        o39 o39Var2 = new o39("UNMETERED_ONLY", 1);
+        o39 o39Var3 = new o39("UNMETERED_OR_DAILY", 2);
+        o39 o39Var4 = new o39("FAST_IF_RADIO_AWAKE", 3);
+        o39 o39Var5 = new o39("NEVER", 4);
+        o39 o39Var6 = new o39("UNRECOGNIZED", 5);
+        b = new o39[]{o39Var, o39Var2, o39Var3, o39Var4, o39Var5, o39Var6};
+        SparseArray sparseArray = new SparseArray();
+        sparseArray.put(0, o39Var);
+        sparseArray.put(1, o39Var2);
+        sparseArray.put(2, o39Var3);
+        sparseArray.put(3, o39Var4);
+        sparseArray.put(4, o39Var5);
+        sparseArray.put(-1, o39Var6);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        eqa eqaVar = this.b;
-        switch (b) {
-            case 0:
-                x6b x6bVar = eqaVar.e;
-                x6bVar.getClass();
-                q9e q9eVar = new q9e();
-                q9eVar.order = new ArrayList<>();
-                int i = x6bVar.a;
-                q9eVar.peer = mk7.w1(i).n1(x6bVar.b);
-                ArrayList arrayList = x6bVar.e;
-                int size = arrayList.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj = arrayList.get(i2);
-                    i2++;
-                    q9eVar.order.add(Integer.valueOf(((atc) obj).collection_id));
-                }
-                ConnectionsManager.getInstance(i).sendRequest(q9eVar, null);
-                x6bVar.j();
-                break;
-            case 1:
-                eqaVar.setReorderingCollections(true);
-                break;
-            case 2:
-                eqaVar.a();
-                break;
-            default:
-                eqaVar.s();
-                break;
-        }
+    public static o39 valueOf(String str) {
+        return (o39) Enum.valueOf(o39.class, str);
+    }
+
+    public static o39[] values() {
+        return (o39[]) b.clone();
     }
 }

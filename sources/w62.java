@@ -1,48 +1,139 @@
 // default package
 
-import android.content.Context;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class w62 extends r7 {
-    public final /* synthetic */ byte F0;
-    public final /* synthetic */ ax7 G0;
+public final class w62 implements a34 {
+    public final /* synthetic */ yjf a;
+    public final /* synthetic */ l51 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ w62(FrameLayout frameLayout, Context context, r6 r6Var, ule uleVar, byte b) {
-        super(context, r6Var, 0, 0, false, uleVar);
-        this.F0 = b;
-        this.G0 = (ax7) frameLayout;
+    public w62(yjf yjfVar, l51 l51Var) {
+        this.a = yjfVar;
+        this.b = l51Var;
     }
 
-    @Override // r7, android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        byte b = this.F0;
-        ax7 ax7Var = this.G0;
-        switch (b) {
-            case 0:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(((ChatAttachAlertPhotoLayout) ax7Var).R.getText());
-                break;
-            case 1:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(((dz4) ax7Var).H.getText());
-                break;
-            default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(((ooe) ax7Var).h.getText());
-                break;
-        }
+    @Override // a34
+    public final boolean A() {
+        return false;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w62(ooe ooeVar, Context context, r6 r6Var) {
-        super(context, r6Var, 0);
-        this.F0 = (byte) 2;
-        this.G0 = ooeVar;
+    @Override // a34
+    public final long a() {
+        return 0L;
+    }
+
+    @Override // a34
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // a34
+    public final int d() {
+        return 0;
+    }
+
+    @Override // a34
+    public final boolean e() {
+        return false;
+    }
+
+    @Override // a34
+    public final boolean g() {
+        return false;
+    }
+
+    @Override // a34
+    public final boolean i() {
+        return false;
+    }
+
+    @Override // a34
+    public final boolean j() {
+        return false;
+    }
+
+    @Override // a34
+    public final float n() {
+        return 0.0f;
+    }
+
+    @Override // a34
+    public final void u(long j, TLRPC.Document document, String str, boolean z) {
+        this.a.a(new tm8(null, document));
+        this.b.V(true);
+    }
+
+    @Override // a34
+    public final void v(View view, TLRPC.Document document, String str, Object obj, v77 v77Var, boolean z, int i) {
+        this.a.a(new tm8(obj, document));
+        this.b.V(true);
+    }
+
+    @Override // a34
+    public final boolean y() {
+        return false;
+    }
+
+    @Override // a34
+    public final void m() {
+    }
+
+    @Override // a34
+    public final void o() {
+    }
+
+    @Override // a34
+    public final void r() {
+    }
+
+    @Override // a34
+    public final void t() {
+    }
+
+    @Override // a34
+    public final void f(edf edfVar) {
+    }
+
+    @Override // a34
+    public final void h(int i) {
+    }
+
+    @Override // a34
+    public final void k(String str) {
+    }
+
+    @Override // a34
+    public final void l(szc szcVar) {
+    }
+
+    @Override // a34
+    public final void p(int i) {
+    }
+
+    @Override // a34
+    public final void q(ArrayList arrayList) {
+    }
+
+    @Override // a34
+    public final void x(long j) {
+    }
+
+    @Override // a34
+    public final void z(szc szcVar) {
+    }
+
+    @Override // a34
+    public final void c(Object obj, Object obj2) {
+    }
+
+    @Override // a34
+    public final void w(rzc rzcVar, q6c q6cVar, boolean z) {
+    }
+
+    @Override // a34
+    public final void s(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
     }
 }

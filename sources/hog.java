@@ -1,40 +1,18 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class hog extends xlg {
-    public final transient qog c;
-    public final transient kog d;
+public abstract class hog {
+    public static final xt2 a = new xt2("COMPLETING_ALREADY", (byte) 4);
+    public static final xt2 b = new xt2("COMPLETING_WAITING_CHILDREN", (byte) 4);
+    public static final xt2 c = new xt2("COMPLETING_RETRY", (byte) 4);
+    public static final xt2 d = new xt2("TOO_LATE_TO_CANCEL", (byte) 4);
+    public static final xt2 e = new xt2("SEALED", (byte) 4);
+    public static final y34 f = new y34(false);
+    public static final y34 g = new y34(true);
 
-    public hog(qog qogVar, kog kogVar) {
-        this.c = qogVar;
-        this.d = kogVar;
-    }
-
-    @Override // mkg
-    public final int c(Object[] objArr) {
-        return this.d.c(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.c.get(obj) != null;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return this.d.listIterator(0);
-    }
-
-    @Override // xlg, mkg
-    public final elg k() {
-        return this.d;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.c.h;
+    public static final Object a(Object obj) {
+        qs5 qs5Var = obj instanceof qs5 ? (qs5) obj : null;
+        return qs5Var != null ? qs5Var.a : obj;
     }
 }

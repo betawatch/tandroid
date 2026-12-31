@@ -1,41 +1,46 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import org.telegram.messenger.camera.CameraView;
-import org.webrtc.SurfaceTextureHelper;
+import com.google.android.gms.tasks.OnFailureListener;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class gc1 implements SurfaceTexture.OnFrameAvailableListener {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class gc1 implements OnFailureListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ ic1 b;
 
-    public /* synthetic */ gc1(Object obj, byte b) {
+    public /* synthetic */ gc1(ic1 ic1Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = ic1Var;
     }
 
-    @Override // android.graphics.SurfaceTexture.OnFrameAvailableListener
-    public final void onFrameAvailable(SurfaceTexture surfaceTexture) {
+    @Override // com.google.android.gms.tasks.OnFailureListener
+    public final void onFailure(Exception exc) {
         byte b = this.a;
-        Object obj = this.b;
+        String str = "MSG_NULL";
+        ic1 ic1Var = this.b;
         switch (b) {
             case 0:
-                ((CameraView.CameraGLThread) obj).updTex(surfaceTexture);
-                return;
-            case 1:
-                ((mk4) obj).b(false, true, true);
-                return;
-            case 2:
-                rz9 rz9Var = (rz9) obj;
-                synchronized (rz9Var.c) {
-                    rz9Var.n = true;
-                    rz9Var.c.notifyAll();
+                qe4.e("CaptchaController: getTasksClient failure", exc);
+                StringBuilder sb = new StringBuilder("RECAPTCHA_FAILED_GETCLIENT_EXCEPTION_");
+                if (exc == null) {
+                    str = "NULL";
+                } else if (exc.getMessage() != null) {
+                    str = exc.getMessage().replaceAll(" ", "_").toUpperCase();
                 }
-                return;
+                sb.append(str);
+                ic1Var.a(sb.toString());
+                break;
             default:
-                ((SurfaceTextureHelper) obj).lambda$new$0(surfaceTexture);
-                return;
+                qe4.e("CaptchaController: executeTask failure", exc);
+                StringBuilder sb2 = new StringBuilder("RECAPTCHA_FAILED_TASK_EXCEPTION_");
+                if (exc == null) {
+                    str = "NULL";
+                } else if (exc.getMessage() != null) {
+                    str = exc.getMessage().replaceAll(" ", "_").toUpperCase();
+                }
+                sb2.append(str);
+                ic1Var.a(sb2.toString());
+                break;
         }
     }
 }

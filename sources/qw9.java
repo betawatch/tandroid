@@ -1,22 +1,7 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.drawable.RippleDrawable;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class qw9 extends RippleDrawable {
-    @Override // android.graphics.drawable.RippleDrawable, android.graphics.drawable.LayerDrawable, android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int save = canvas.save();
-        try {
-            try {
-                super.draw(canvas);
-            } catch (Exception e) {
-                ug4.e("probably forgot to put setCallback", e);
-            }
-        } finally {
-            canvas.restoreToCount(save);
-        }
-    }
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public abstract class qw9 {
+    public static final op a = new op("SafetyNet.API", new iv5((byte) 21), new mp());
 }

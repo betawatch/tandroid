@@ -1,16 +1,30 @@
 // default package
 
-import android.os.Handler;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class ig0 {
-    public final Handler a;
-    public final jc3 b;
-    public boolean c;
+public final class ig0 extends e4 {
+    public static final Parcelable.Creator<ig0> CREATOR = new cch((byte) 1);
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public hg0 f;
+    public hg0 h;
 
-    public ig0(Handler handler, jc3 jc3Var) {
-        this.a = handler;
-        this.b = jc3Var;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.l(parcel, 2, this.a);
+        o8i.l(parcel, 3, this.b);
+        o8i.l(parcel, 4, this.c);
+        o8i.l(parcel, 5, this.d);
+        o8i.l(parcel, 6, this.e);
+        o8i.k(parcel, 7, this.f, i);
+        o8i.k(parcel, 8, this.h, i);
+        o8i.s(parcel, r);
     }
 }

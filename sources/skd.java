@@ -1,48 +1,16 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public class skd extends rkd {
-    public static final int constructor = 1507299269;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public abstract class skd extends TLObject {
+    public int hash;
+    public ArrayList<l1d> timezones = new ArrayList<>();
 
-    @Override // org.telegram.tgnet.TLObject
-    public String getName() {
-        return "stories.storyViewsList";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.count = inputSerializedData.readInt32(z);
-        this.views_count = inputSerializedData.readInt32(z);
-        this.forwards_count = inputSerializedData.readInt32(z);
-        this.reactions_count = inputSerializedData.readInt32(z);
-        this.views = Vector.deserialize(inputSerializedData, new rfe((byte) 21), z);
-        this.chats = Vector.deserialize(inputSerializedData, new nfe((byte) 12), z);
-        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.next_offset = inputSerializedData.readString(z);
-        }
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(constructor);
-        outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeInt32(this.count);
-        outputSerializedData.writeInt32(this.views_count);
-        outputSerializedData.writeInt32(this.forwards_count);
-        outputSerializedData.writeInt32(this.reactions_count);
-        Vector.serialize(outputSerializedData, this.views);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.next_offset);
-        }
+    public static skd a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (skd) TLObject.TLdeserialize("help.TimezonesList", i != -1761146676 ? i != 2071260529 ? null : new tkd() : new ukd(), inputSerializedData, i, z);
     }
 }

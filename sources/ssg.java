@@ -1,25 +1,19 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.List;
-
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class ssg {
-    public static final vtg a = new vtg();
-    public static final wtg b = new wtg();
+public final class ssg implements lw7 {
+    public static final ssg a = new ssg();
 
-    public void a(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) s5h.l(j, obj);
-        if (list instanceof osg) {
-            unmodifiableList = ((osg) list).j();
-        } else if (vtg.c.isAssignableFrom(list.getClass())) {
-            return;
-        } else {
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
-        }
-        s5h.d(j, obj, unmodifiableList);
+    static {
+        emg.o(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, new xjg(1)), 2)), 3)), 4)), 5)), 6)), 7)));
     }
 
-    public abstract void b(vog vogVar, vog vogVar2, long j);
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
+    }
 }

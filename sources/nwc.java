@@ -1,26 +1,33 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class nwc extends rvc {
-    public long chat_id;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "updateChat";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.chat_id = inputSerializedData.readInt64(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-124097970);
-        outputSerializedData.writeInt64(this.chat_id);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public abstract class nwc extends TLObject {
+    public static nwc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject qwcVar;
+        switch (i) {
+            case -822614104:
+                qwcVar = new qwc();
+                break;
+            case -607231095:
+                qwcVar = new swc();
+                break;
+            case -259174037:
+                qwcVar = new rwc();
+                break;
+            case 910391095:
+                qwcVar = new owc();
+                break;
+            case 2029777832:
+                qwcVar = new pwc();
+                break;
+            default:
+                qwcVar = null;
+                break;
+        }
+        return (nwc) TLObject.TLdeserialize("StarGiftAttributeRarity", qwcVar, inputSerializedData, i, z);
     }
 }

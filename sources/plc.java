@@ -1,35 +1,14 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public abstract class plc extends TLObject {
-    public String slug;
-
-    public static plc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tlcVar;
-        switch (i) {
-            case -2048646399:
-                tlcVar = new tlc();
-                break;
-            case -1615072777:
-                tlcVar = new slc();
-                break;
-            case -527056480:
-                tlcVar = new rlc((byte) 0);
-                break;
-            case -84416311:
-                tlcVar = new qlc();
-                break;
-            case 1471006352:
-                tlcVar = new rlc((byte) 1);
-                break;
-            default:
-                tlcVar = null;
-                break;
-        }
-        return (plc) TLObject.TLdeserialize("PhoneCallDiscardReason", tlcVar, inputSerializedData, i, z);
+public final class plc extends olc {
+    @Override // olc, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.items = Vector.deserialize(inputSerializedData, new une((byte) 14), z);
+        this.caption = qbi.a(urc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z));
     }
 }

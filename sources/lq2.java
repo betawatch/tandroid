@@ -1,45 +1,69 @@
 // default package
 
-import android.os.Bundle;
+import java.util.Collections;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class lq2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uq2 b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class lq2 {
+    public String a = null;
+    public final HashSet b;
+    public final HashSet c;
+    public byte d;
+    public boolean e;
+    public ar2 f;
+    public final HashSet g;
 
-    public /* synthetic */ lq2(uq2 uq2Var, byte b) {
-        this.a = b;
-        this.b = uq2Var;
+    public lq2(Class cls, Class... clsArr) {
+        HashSet hashSet = new HashSet();
+        this.b = hashSet;
+        this.c = new HashSet();
+        this.d = (byte) 0;
+        this.e = false;
+        this.g = new HashSet();
+        hashSet.add(k59.a(cls));
+        for (Class cls2 : clsArr) {
+            d7i.a(cls2, "Null interface");
+            this.b.add(k59.a(cls2));
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        uq2 uq2Var = this.b;
-        switch (b) {
-            case 0:
-                uq2Var.t1.d.i3.g1(1, uq2Var.N1.b);
-                uq2Var.k1.a(false, true);
-                uq2Var.s0 = true;
-                jv4 jv4Var = uq2Var.w1;
-                nm.x1(jv4Var.r);
-                jv4Var.r.clearFocus();
-                break;
-            case 1:
-                uq2Var.v1.d.i3.g1(1, uq2Var.N1.b);
-                uq2Var.l1.a(false, true);
-                uq2Var.s0 = true;
-                jv4 jv4Var2 = uq2Var.x1;
-                nm.x1(jv4Var2.r);
-                jv4Var2.r.clearFocus();
-                break;
-            default:
-                Bundle bundle = new Bundle();
-                bundle.putLong("community_id", uq2Var.n1);
-                uq2Var.s1.presentFragment(new up2(bundle));
-                uq2Var.dismiss();
-                break;
+    public final void a(kg3 kg3Var) {
+        if (this.b.contains(kg3Var.a)) {
+            qf6.j("Components are not allowed to depend on interfaces they themselves provide.");
+        } else {
+            this.c.add(kg3Var);
         }
+    }
+
+    public final mq2 b() {
+        if (!(this.f != null)) {
+            une.b("Missing required property: factory.");
+            return null;
+        }
+        return new mq2(this.a, new HashSet(this.b), new HashSet(this.c), this.d, this.e ? 1 : 0, this.f, this.g);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void c(int i) {
+        if (this.d == 0) {
+            this.d = i;
+        } else {
+            une.b("Instantiation type has already been set.");
+        }
+    }
+
+    public lq2(k59 k59Var, k59... k59VarArr) {
+        HashSet hashSet = new HashSet();
+        this.b = hashSet;
+        this.c = new HashSet();
+        this.d = (byte) 0;
+        this.e = false;
+        this.g = new HashSet();
+        hashSet.add(k59Var);
+        for (k59 k59Var2 : k59VarArr) {
+            d7i.a(k59Var2, "Null interface");
+        }
+        Collections.addAll(this.b, k59VarArr);
     }
 }

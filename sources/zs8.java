@@ -1,32 +1,54 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class zs8 {
-    public int a;
-    public ArrayList b;
-    public String c;
-    public final byte[] d;
-    public boolean e;
-    public int f = 10;
+public final class zs8 implements crf {
+    public int a = 0;
+    public byte b;
+    public final /* synthetic */ ct8 c;
 
-    public zs8(dhd dhdVar, byte[] bArr) {
-        this.a = dhdVar.count;
-        this.b = dhdVar.votes;
-        this.c = dhdVar.next_offset;
-        this.d = bArr;
+    public zs8(ct8 ct8Var) {
+        this.c = ct8Var;
     }
 
-    public final int a() {
-        if (this.b.size() <= 15) {
-            return 0;
+    /* JADX WARN: Type inference failed for: r2v0, types: [boolean] */
+    @Override // crf
+    public final void a(int i) {
+        int i2 = this.a;
+        ct8 ct8Var = this.c;
+        ?? r2 = ct8Var.H;
+        if (i2 == 0) {
+            if (i <= r2) {
+                ct8Var.n = (byte) 1;
+            } else {
+                ct8Var.n = (byte) 2;
+            }
+            ct8Var.b();
+            return;
         }
-        return this.e ? 1 : 2;
+        if (i <= r2) {
+            this.b = (byte) 1;
+        } else {
+            this.b = (byte) 2;
+        }
     }
 
-    public final int b() {
-        return this.e ? Math.min(this.f, this.b.size()) : this.b.size();
+    @Override // crf
+    public final void b(float f, int i, int i2) {
+        ct8 ct8Var = this.c;
+        ct8Var.y = i;
+        ct8Var.x = f;
+        ct8Var.d();
+    }
+
+    @Override // crf
+    public final void c(int i) {
+        this.a = i;
+        if (i == 0) {
+            byte b = this.b;
+            ct8 ct8Var = this.c;
+            ct8Var.n = b;
+            ct8Var.b();
+        }
     }
 }

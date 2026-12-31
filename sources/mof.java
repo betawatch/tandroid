@@ -1,89 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class mof implements Runnable {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class mof implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ sof b;
+    public final /* synthetic */ xc9 b;
+    public final /* synthetic */ fa3 c;
 
-    public /* synthetic */ mof(sof sofVar, byte b) {
+    public /* synthetic */ mof(xc9 xc9Var, fa3 fa3Var, byte b) {
         this.a = b;
-        this.b = sofVar;
+        this.b = xc9Var;
+        this.c = fa3Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        sof sofVar = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                if (sofVar.c == 3) {
-                    if (sofVar.b.c()) {
-                        nm.i3(this, 300L);
-                        break;
-                    } else {
-                        sofVar.f("draft gone", true);
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                float[] fArr = sofVar.c0;
-                if (sofVar.c == 4) {
-                    if (sofVar.b.b(fArr)) {
-                        float f = fArr[0];
-                        float f2 = fArr[1];
-                        boolean z = fArr[2] > 0.5f;
-                        if (Math.abs(f - sofVar.W) > 5.0E-4f || Math.abs(f2 - sofVar.X) > 5.0E-4f || z != sofVar.a0) {
-                            if (z && !sofVar.a0) {
-                                sofVar.Y = sofVar.W;
-                                sofVar.Z = sofVar.X;
-                            }
-                            if (z != sofVar.a0) {
-                                StringBuilder sb = new StringBuilder("VoiceLive: field: trim ");
-                                sb.append(z ? "drag" : "release");
-                                sb.append(" l=");
-                                sb.append(f);
-                                sb.append(" r=");
-                                sb.append(f2);
-                                sb.append(" total=");
-                                sb.append(sofVar.V);
-                                sb.append(" frozen=");
-                                sb.append(sofVar.m0 != null);
-                                ug4.b(sb.toString());
-                            }
-                            sofVar.W = f;
-                            sofVar.X = f2;
-                            sofVar.a0 = z;
-                            sofVar.p();
-                            if (!z) {
-                                int i = 0;
-                                for (boolean z2 : sofVar.d(sofVar.a(), sofVar.W, sofVar.X)) {
-                                    if (z2) {
-                                        i++;
-                                    }
-                                }
-                                StringBuilder m = mob.m(i, "VoiceLive: field: trim applied, ", " of ");
-                                m.append(sofVar.a().size());
-                                m.append(" words cut, text ");
-                                m.append(sofVar.n.length());
-                                m.append(" chars");
-                                ug4.b(m.toString());
-                            }
-                        }
-                    }
-                    nm.i3(this, 50L);
-                    break;
-                }
+                xc9 xc9Var = this.b;
+                fa3 fa3Var = this.c;
+                nof nofVar = (nof) xc9Var.c;
+                String str = pjf.a;
+                ua3 ua3Var = ((y74) nofVar).a.s;
+                cl U = ua3Var.U();
+                ua3Var.V(U, 1015, new qa3(U, fa3Var, (byte) 28));
                 break;
             default:
-                if (sofVar.c != 0) {
-                    sofVar.t();
-                    if (sofVar.c != 0) {
-                        nm.i3(this, 250L);
-                        break;
-                    }
+                xc9 xc9Var2 = this.b;
+                fa3 fa3Var2 = this.c;
+                synchronized (fa3Var2) {
                 }
+                nof nofVar2 = (nof) xc9Var2.c;
+                String str2 = pjf.a;
+                e84 e84Var = ((y74) nofVar2).a;
+                ua3 ua3Var2 = e84Var.s;
+                cl R = ua3Var2.R((k37) ua3Var2.d.e);
+                ua3Var2.V(R, 1020, new mm2(R, fa3Var2, (byte) 18));
+                e84Var.S = null;
                 break;
         }
     }

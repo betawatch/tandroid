@@ -1,69 +1,36 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public class gv5 extends ii0 implements Serializable {
-    public final transient lj9 e;
-    public final transient int f;
+public abstract class gv5 {
+    public static final Charset a;
+    public static final byte[] b;
 
-    public gv5(lj9 lj9Var, int i) {
-        this.e = lj9Var;
-        this.f = i;
-    }
-
-    @Override // r3
-    public final boolean c(Object obj) {
-        return obj != null && super.c(obj);
-    }
-
-    @Override // r3
-    public final Collection e() {
-        return new lv5(this);
-    }
-
-    @Override // r3
-    public final Collection g() {
-        return (av5) super.g();
-    }
-
-    @Override // r3
-    public final Iterator h() {
-        return new kv5(this);
-    }
-
-    @Override // r3
-    public final Collection i(Object obj) {
-        fv5 fv5Var = (fv5) this.e.get(obj);
-        if (fv5Var != null) {
-            return fv5Var;
+    static {
+        Charset.forName("US-ASCII");
+        a = Charset.forName("UTF-8");
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        try {
+            new bl2(bArr, 0, 0, false).e(0);
+        } catch (sv5 e) {
+            throw new IllegalArgumentException(e);
         }
-        yr4 yr4Var = fv5.b;
-        return gj9.e;
     }
 
-    @Override // r3
-    public final Set j() {
-        return this.e.keySet();
+    public static void a(Object obj, String str) {
+        if (obj != null) {
+            return;
+        }
+        scg.i(str);
     }
 
-    @Override // r3
-    public final boolean k(Object obj, Object obj2) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // r3
-    public final int l() {
-        return this.f;
-    }
-
-    @Override // r3
-    /* renamed from: m, reason: merged with bridge method [inline-methods] */
-    public jv5 a() {
-        return this.e;
+    public static int b(long j) {
+        return (int) (j ^ (j >>> 32));
     }
 }

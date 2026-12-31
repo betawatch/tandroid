@@ -1,37 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ay2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ oy2 b;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class ay2 {
+    public static final ay2 a;
+    public static final ay2 b;
+    public static final ay2 c;
+    public static final ay2 d;
+    public static final ay2 e;
+    public static final /* synthetic */ ay2[] f;
 
-    public /* synthetic */ ay2(oy2 oy2Var, byte b) {
-        this.a = b;
-        this.b = oy2Var;
+    static {
+        ay2 ay2Var = new ay2("CPU_ACQUIRED", 0);
+        a = ay2Var;
+        ay2 ay2Var2 = new ay2("BLOCKING", 1);
+        b = ay2Var2;
+        ay2 ay2Var3 = new ay2("PARKING", 2);
+        c = ay2Var3;
+        ay2 ay2Var4 = new ay2("DORMANT", 3);
+        d = ay2Var4;
+        ay2 ay2Var5 = new ay2("TERMINATED", 4);
+        e = ay2Var5;
+        f = new ay2[]{ay2Var, ay2Var2, ay2Var3, ay2Var4, ay2Var5};
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        oy2 oy2Var = this.b;
-        switch (b) {
-            case 0:
-                oy2Var.c0 = null;
-                break;
-            case 1:
-                oy2Var.A.e0(null);
-                d88 d88Var = oy2Var.C;
-                if (d88Var != null) {
-                    d88Var.a();
-                    oy2Var.z.removeView(oy2Var.C);
-                    oy2Var.C = null;
-                    break;
-                }
-                break;
-            default:
-                oy2Var.Q.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(420L).setInterpolator(i63.h).start();
-                break;
-        }
+    public static ay2 valueOf(String str) {
+        return (ay2) Enum.valueOf(ay2.class, str);
+    }
+
+    public static ay2[] values() {
+        return (ay2[]) f.clone();
     }
 }

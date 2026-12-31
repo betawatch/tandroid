@@ -1,61 +1,31 @@
 // default package
 
-import android.text.TextUtils;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class fne {
-    public final String a;
-    public final String b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class fne extends TLMethod {
+    public byte[] file_token;
+    public long offset;
 
-    public fne(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return Vector.TLDeserialize(inputSerializedData, i, z, new ctd((byte) 6));
     }
 
-    public static boolean a(fne fneVar, fne fneVar2) {
-        if (fneVar == fneVar2) {
-            return true;
-        }
-        if (fneVar == null || fneVar2 == null) {
-            return false;
-        }
-        return fneVar.equals(fneVar2);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "upload.getCdnFileHashes";
     }
 
-    public static fne c(czb czbVar) {
-        if (czbVar instanceof dzb) {
-            return new fne(((dzb) czbVar).emoticon, null);
-        }
-        if (czbVar instanceof ezb) {
-            return new fne(null, ((ezb) czbVar).gift.slug);
-        }
-        return null;
-    }
-
-    public static fne d(String str) {
-        return new fne(str, null);
-    }
-
-    public final boolean b() {
-        return TextUtils.isEmpty(this.a) && TextUtils.isEmpty(this.b);
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof fne)) {
-            return false;
-        }
-        fne fneVar = (fne) obj;
-        String str = this.a;
-        String replace = str == null ? null : str.replace("️", "");
-        String str2 = fneVar.a;
-        return TextUtils.equals(replace, str2 != null ? str2.replace("️", "") : null) && TextUtils.equals(this.b, fneVar.b);
-    }
-
-    public final int hashCode() {
-        String str = this.a;
-        int hashCode = str != null ? str.replace("️", "").hashCode() : 0;
-        String str2 = this.b;
-        return hashCode ^ (str2 != null ? str2.hashCode() : 0);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1847836879);
+        outputSerializedData.writeByteArray(this.file_token);
+        outputSerializedData.writeInt64(this.offset);
     }
 }

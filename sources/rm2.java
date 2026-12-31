@@ -1,43 +1,16 @@
 // default package
 
-import java.io.IOException;
-import java.util.Locale;
+import android.content.Context;
+import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class rm2 extends IOException {
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public rm2(int i, int i2) {
-        super(r0.toString());
-        StringBuilder sb = new StringBuilder(ex7.s1);
-        sb.append("CodedOutputStream was writing to a flat byte array and ran out of space (pos ");
-        sb.append(i);
-        sb.append(" limit ");
-        sb.append(i2);
-        sb.append(").");
-    }
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class rm2 extends xj8 {
+    public final /* synthetic */ cn2 H;
 
-    public /* synthetic */ rm2(IndexOutOfBoundsException indexOutOfBoundsException) {
-        super("CodedOutputStream was writing to a flat byte array and ran out of space.", indexOutOfBoundsException);
-    }
-
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public rm2(long j, long j2, int i, IndexOutOfBoundsException indexOutOfBoundsException) {
-        super("CodedOutputStream was writing to a flat byte array and ran out of space.: ".concat(r3.toString()), indexOutOfBoundsException);
-        Locale locale = Locale.US;
-        StringBuilder o = nu8.o(j, "Pos: ", ", limit: ");
-        o.append(j2);
-        o.append(", len: ");
-        o.append(i);
-    }
-
-    public rm2(String str, IndexOutOfBoundsException indexOutOfBoundsException) {
-        super("CodedOutputStream was writing to a flat byte array and ran out of space.: ".concat(str), indexOutOfBoundsException);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rm2(cn2 cn2Var, Context context, Bitmap bitmap) {
+        super(context, bitmap);
+        this.H = cn2Var;
     }
 }

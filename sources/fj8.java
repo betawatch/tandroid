@@ -1,205 +1,244 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Point;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.RenderEffect;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class fj8 extends uwa {
-    public int a0;
-    public boolean b0;
-    public int c0;
-    public final /* synthetic */ kj8 d0;
+public final class fj8 extends h31 {
+    public final LinearLayout a;
+    public final TextView b;
+    public final d79 c;
+    public final RectF d;
+    private final Path e;
+    public final tm0 f;
+    public ValueAnimator h;
+    public float n;
+    public float r;
+    public float s;
+    public float w;
+    public boolean x;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fj8(kj8 kj8Var, Context context) {
-        super(context, null);
-        this.d0 = kj8Var;
+    public fj8(Context context, wue wueVar, Drawable drawable, SpannableStringBuilder spannableStringBuilder) {
+        super(context, wueVar);
+        this.d = new RectF();
+        this.e = new Path();
+        this.n = 1.0f;
+        this.r = 1.0f;
+        this.s = 1.0f;
+        this.w = 1.0f;
+        setPadding(pm.M(4.0f), pm.M(4.0f), pm.M(4.0f), pm.M(4.0f));
+        setBackground(TLObject.FLAG_31, 24);
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.a = linearLayout;
+        linearLayout.setGravity(16);
+        linearLayout.setPadding(pm.M(16.0f), 0, pm.M(16.0f), 0);
+        d79 d79Var = new d79(context);
+        this.c = d79Var;
+        d79Var.setImageDrawable(drawable);
+        d79Var.setColorFilter(-1);
+        linearLayout.addView(d79Var, g2i.o(24, 24));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTextColor(-1);
+        textView.setTextSize(1, 15.0f);
+        textView.setGravity(16);
+        textView.setMaxLines(2);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setText(spannableStringBuilder);
+        linearLayout.addView(textView, g2i.m(1.0f, 0, -1, 12, 0, 0));
+        addView(linearLayout, g2i.e(-1, 48, 17));
+        this.f = new tm0(new kv7(this, (byte) 17));
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:36:0x009c  */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x00c8  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x00d4  */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x00de  */
-    /* JADX WARN: Removed duplicated region for block: B:56:0x00b8  */
-    @Override // uwa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        ay3 ay3Var;
-        int measuredHeight;
-        int measuredHeight2;
-        int i11 = this.a0;
-        int i12 = i3 - i;
-        kj8 kj8Var = this.d0;
-        if (i11 != i12) {
-            this.a0 = i12;
-            n82 n82Var = kj8Var.P;
-            if (n82Var != null) {
-                n82Var.f();
+    public static float h(float f) {
+        return Math.max(0.0f, Math.min(1.0f, f));
+    }
+
+    @Override // h31
+    public final g31 createTransition() {
+        return new g88(this, (byte) 6);
+    }
+
+    @Override // h31, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float width = (getWidth() - pm.M(8.0f)) * this.n;
+        float M = pm.M(48.0f) * this.r;
+        RectF rectF = this.d;
+        rectF.set((getWidth() - width) / 2.0f, (getHeight() - M) / 2.0f, (getWidth() + width) / 2.0f, (getHeight() + M) / 2.0f);
+        this.background.setBounds(Math.round(rectF.left), Math.round(rectF.top), Math.round(rectF.right), Math.round(rectF.bottom));
+        this.background.setAlpha(Math.round(this.w * 255.0f));
+        this.background.draw(canvas);
+        this.background.setAlpha(ws7.d4);
+        if (this.s > 0.0f) {
+            canvas.save();
+            this.e.rewind();
+            float f = M / 2.0f;
+            this.e.addRoundRect(rectF, f, f, Path.Direction.CW);
+            canvas.clipPath(this.e);
+            float f2 = this.s;
+            tm0 tm0Var = this.f;
+            if (f2 < 1.0f && tm0Var.c == null) {
+                tm0Var.b(getWidth(), getHeight(), 2.0f, pm.M(3.0f));
             }
-            m8 m8Var = kj8Var.q0;
-            if (m8Var != null && m8Var.isShowing()) {
-                kj8Var.q0.d(true);
-            }
+            tm0Var.setBounds(0, 0, getWidth(), getHeight());
+            tm0Var.i = Math.round(this.s * 255.0f);
+            tm0Var.draw(canvas);
+            canvas.restore();
         }
-        int childCount = getChildCount();
-        int emojiPadding = (kj8Var.h0 == null || kj8Var.d0.getParent() != this || nm.M(20.0f) < 0 || nm.E || nm.S1()) ? 0 : kj8Var.h0.getEmojiPadding();
-        setBottomClip(emojiPadding);
-        for (int i13 = 0; i13 < childCount; i13++) {
-            View childAt = getChildAt(i13);
-            if (childAt.getVisibility() != 8) {
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
-                int measuredWidth = childAt.getMeasuredWidth();
-                int measuredHeight3 = childAt.getMeasuredHeight();
-                int i14 = layoutParams.gravity;
-                if (i14 == -1) {
-                    i14 = 51;
-                }
-                int i15 = i14 & ex7.w1;
-                int i16 = i14 & 7;
-                if (i16 == 1) {
-                    i5 = ((i12 - measuredWidth) / 2) + layoutParams.leftMargin;
-                    i6 = layoutParams.rightMargin;
-                } else if (i16 != 5) {
-                    i7 = getPaddingLeft() + layoutParams.leftMargin;
-                    if (i15 == 16) {
-                        if (i15 == 48) {
-                            i10 = layoutParams.topMargin + getPaddingTop();
-                        } else if (i15 != 80) {
-                            i10 = layoutParams.topMargin;
-                        } else {
-                            i8 = ((i4 - emojiPadding) - i2) - measuredHeight3;
-                            i9 = layoutParams.bottomMargin;
-                        }
-                        ay3Var = kj8Var.h0;
-                        if (ay3Var != null && ay3Var.n(childAt)) {
-                            if (nm.S1()) {
-                                measuredHeight = getMeasuredHeight();
-                                measuredHeight2 = childAt.getMeasuredHeight();
-                            } else {
-                                measuredHeight = getMeasuredHeight();
-                                measuredHeight2 = childAt.getMeasuredHeight();
-                            }
-                            i10 = measuredHeight - measuredHeight2;
-                        }
-                        childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
-                    } else {
-                        i8 = ((((i4 - emojiPadding) - i2) - measuredHeight3) / 2) + layoutParams.topMargin;
-                        i9 = layoutParams.bottomMargin;
-                    }
-                    i10 = i8 - i9;
-                    ay3Var = kj8Var.h0;
-                    if (ay3Var != null) {
-                        if (nm.S1()) {
-                        }
-                        i10 = measuredHeight - measuredHeight2;
-                    }
-                    childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
-                } else {
-                    i5 = (i12 - measuredWidth) - layoutParams.rightMargin;
-                    i6 = getPaddingRight();
-                }
-                i7 = i5 - i6;
-                if (i15 == 16) {
-                }
-                i10 = i8 - i9;
-                ay3Var = kj8Var.h0;
-                if (ay3Var != null) {
-                }
-                childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
-            }
+    }
+
+    public final void g(final boolean z, Runnable runnable, Runnable runnable2, final au2 au2Var) {
+        ValueAnimator valueAnimator = this.h;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            this.h.cancel();
+            this.transitionRunningEnter = false;
         }
-        K();
+        this.f.a();
+        h31.IN_OUT_OFFSET_Y.b(this, 0.0f);
+        runnable.run();
+        final boolean z2 = z && this.x;
+        byte b = 2;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, z2 ? 220.0f : z ? 320.0f : 180.0f);
+        this.h = ofFloat;
+        ofFloat.setDuration(z2 ? 220L : z ? 320L : 180L);
+        this.h.setInterpolator(null);
+        this.h.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: ej8
+            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
+                fj8.this.i(z2, au2Var, z, valueAnimator2);
+            }
+        });
+        this.h.addListener(new j68(this, runnable2, b));
+        if (z2) {
+            this.w = 1.0f;
+            this.s = 1.0f;
+            this.r = 1.0f;
+            this.n = 1.0f;
+            setAlpha(0.0f);
+            setScaleX(0.92f);
+            setScaleY(0.92f);
+            if (Build.VERSION.SDK_INT >= 31) {
+                setRenderEffect(null);
+            }
+        } else if (z) {
+            this.w = 0.0f;
+            this.s = 0.0f;
+            this.r = 0.0f;
+            this.n = 0.0f;
+        } else {
+            setAlpha(1.0f);
+            setScaleX(1.0f);
+            setScaleY(1.0f);
+        }
+        this.h.start();
+    }
+
+    @Override // h31
+    public CharSequence getAccessibilityText() {
+        return this.b.getText();
+    }
+
+    public final /* synthetic */ void i(boolean z, au2 au2Var, boolean z2, ValueAnimator valueAnimator) {
+        RenderEffect renderEffect;
+        Shader.TileMode tileMode;
+        Float valueOf = Float.valueOf(0.0f);
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        if (z) {
+            float pow = 1.0f - ((float) Math.pow(1.0f - h(floatValue / 220.0f), 3.0d));
+            this.s = 1.0f;
+            this.r = 1.0f;
+            this.n = 1.0f;
+            this.w = 1.0f;
+            setAlpha(pow);
+            float f = (pow * 0.08f) + 0.92f;
+            setScaleX(f);
+            setScaleY(f);
+            au2Var.accept(valueOf);
+            invalidate();
+            return;
+        }
+        if (z2) {
+            if (floatValue <= 200.0f) {
+                float h = 1.0f - h(floatValue / 200.0f);
+                this.n = (1.0f - (h * h)) * 1.027027f;
+            } else {
+                float h2 = 1.0f - h((floatValue - 200.0f) / 120.0f);
+                this.n = c50.y(h2, 0.027027028f, h2, 1.0f);
+            }
+            this.r = floatValue < 160.0f ? 1.0f - ((float) Math.pow(1.0f - (floatValue / 160.0f), 3.0d)) : (((float) Math.sin(h((floatValue - 160.0f) / 160.0f) * 3.141592653589793d)) / 48.0f) + 1.0f;
+            this.s = h((floatValue - 130.0f) / 70.0f);
+            this.w = h(floatValue / 160.0f);
+        } else {
+            this.s = 1.0f - h(floatValue / 60.0f);
+            float h3 = h(floatValue / 150.0f);
+            this.n = 1.0f - (((float) Math.pow(h3, 0.7d)) * 0.8783784f);
+            this.r = vp1.f(h3, 0.625f, h3, 1.0f);
+            this.w = (1.0f - h((floatValue - 150.0f) / 30.0f)) * (1.0f - (h3 * 0.15f));
+        }
+        if (Build.VERSION.SDK_INT >= 31) {
+            float h4 = z2 ? (1.0f - h(floatValue / 160.0f)) * pm.M(6.0f) : (h(floatValue / 180.0f) + 1.0f) * pm.M(3.0f);
+            if (h4 > 0.01f) {
+                tileMode = Shader.TileMode.DECAL;
+                renderEffect = RenderEffect.createBlurEffect(h4, h4, tileMode);
+            } else {
+                renderEffect = null;
+            }
+            setRenderEffect(renderEffect);
+        }
+        au2Var.accept(valueOf);
+        invalidate();
+    }
+
+    public final /* synthetic */ void j(Canvas canvas, int i) {
+        int saveLayerAlpha = canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i);
+        drawChild(canvas, this.a, getDrawingTime());
+        canvas.restoreToCount(saveLayerAlpha);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ValueAnimator valueAnimator = this.h;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            this.h.cancel();
+            this.h = null;
+        }
+        this.f.a();
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        ay3 ay3Var;
-        int size = View.MeasureSpec.getSize(i2);
-        int size2 = View.MeasureSpec.getSize(i);
-        boolean S1 = nm.S1();
-        kj8 kj8Var = this.d0;
-        if (S1) {
-            kj8Var.k0 = (byte) 4;
-        } else {
-            Point point = nm.q;
-            if (point.x > point.y) {
-                kj8Var.k0 = (byte) 4;
-            } else {
-                kj8Var.k0 = (byte) 3;
-            }
+        int min = Math.min(pm.M(304.0f), Math.max(0, View.MeasureSpec.getSize(i) - pm.M(24.0f)));
+        if (this.x) {
+            TextView textView = this.b;
+            int ceil = (int) Math.ceil(Layout.getDesiredWidth(textView.getText(), textView.getPaint()));
+            int paddingRight = getPaddingRight() + getPaddingLeft();
+            LinearLayout linearLayout = this.a;
+            min = Math.min(min, pm.M(24.0f) + linearLayout.getPaddingRight() + linearLayout.getPaddingLeft() + paddingRight + ((LinearLayout.LayoutParams) textView.getLayoutParams()).leftMargin + ceil);
         }
-        this.b0 = true;
-        int M = ((size2 - nm.M(4.0f)) - nm.M(4.0f)) / kj8Var.k0;
-        kj8Var.V = M;
-        if (this.c0 != M) {
-            this.c0 = M;
-            nm.h3(new zh8(this, (byte) 4));
-        }
-        boolean z = kj8Var.c0;
-        gj8 gj8Var = kj8Var.Q;
-        if (z) {
-            gj8Var.x1(1);
-        } else {
-            gj8Var.x1(Math.max(1, ((kj8Var.k0 - 1) * nm.M(2.0f)) + (kj8Var.V * kj8Var.k0)));
-        }
-        this.b0 = false;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
-        int size3 = View.MeasureSpec.getSize(i);
-        int size4 = View.MeasureSpec.getSize(makeMeasureSpec);
-        setMeasuredDimension(size3, size4);
-        int J = J();
-        if (nm.M(20.0f) >= 0 && !nm.E && kj8Var.h0 != null && kj8Var.d0.getParent() == this) {
-            size4 -= kj8Var.h0.getEmojiPadding();
-            makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size4, TLObject.FLAG_30);
-        }
-        int i3 = size4;
-        int i4 = makeMeasureSpec;
-        if (J > nm.M(20.0f) && (ay3Var = kj8Var.h0) != null) {
-            this.b0 = true;
-            ay3Var.k();
-            this.b0 = false;
-        }
-        ay3 ay3Var2 = kj8Var.h0;
-        if (ay3Var2 != null && ay3Var2.e) {
-            kj8Var.fragmentView.setTranslationY(0.0f);
-            kj8Var.O.setTranslationY(0.0f);
-            kj8Var.R.setTranslationY(0.0f);
-        }
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            if (childAt != null && childAt.getVisibility() != 8) {
-                ay3 ay3Var3 = kj8Var.h0;
-                if (ay3Var3 == null || !ay3Var3.n(childAt)) {
-                    measureChildWithMargins(childAt, i, 0, i4, 0);
-                } else if (!nm.E && !nm.S1()) {
-                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, TLObject.FLAG_30));
-                } else if (nm.S1()) {
-                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(Math.min(nm.M(nm.S1() ? 200.0f : 320.0f), getPaddingTop() + (i3 - nm.m)), TLObject.FLAG_30));
-                } else {
-                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getPaddingTop() + (i3 - nm.m), TLObject.FLAG_30));
-                }
-            }
-        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(56.0f), TLObject.FLAG_30));
     }
 
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.b0) {
-            return;
-        }
-        super.requestLayout();
+    @Override // h31
+    public final void onShow() {
+        super.onShow();
+        this.c.d();
     }
 }

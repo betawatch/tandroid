@@ -1,35 +1,47 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class ek6 extends nsa {
-    public final /* synthetic */ lk6 n2;
+public final /* synthetic */ class ek6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fk6 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ek6(lk6 lk6Var, Context context, gsa gsaVar, lk6 lk6Var2, dk6 dk6Var, ule uleVar) {
-        super(context, 0L, gsaVar, 0, null, null, null, 8, 0, lk6Var2, dk6Var, 0, uleVar, null);
-        this.n2 = lk6Var;
+    public /* synthetic */ ek6(fk6 fk6Var, byte b) {
+        this.a = b;
+        this.b = fk6Var;
     }
 
-    @Override // nsa
-    public final boolean I() {
-        return true;
-    }
-
-    @Override // nsa
-    public final int P0() {
-        return 32;
-    }
-
-    @Override // nsa
-    public final int g1() {
-        return 3;
-    }
-
-    @Override // nsa
-    public final mdc getStoriesArea() {
-        return this.n2.W0;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        fk6 fk6Var = this.b;
+        switch (b) {
+            case 0:
+                gk6 gk6Var = fk6Var.d;
+                if (fk6Var.b) {
+                    boolean z = gk6Var.Q;
+                    a79 a79Var = gk6Var.P;
+                    aj1 aj1Var = gk6Var.n;
+                    if (z && System.currentTimeMillis() - fk6Var.a >= 10000) {
+                        aj1Var.setAnimation(a79Var);
+                        a79Var.J(0, false, false);
+                        a79Var.v0 = new ek6(fk6Var, (byte) 1);
+                        aj1Var.d();
+                        fk6Var.a = System.currentTimeMillis();
+                    }
+                    aj1Var.postDelayed(fk6Var.c, 1000L);
+                    break;
+                }
+                break;
+            case 1:
+                pm.h3(new ek6(fk6Var, (byte) 2));
+                break;
+            default:
+                gk6 gk6Var2 = fk6Var.d;
+                a79 a79Var2 = gk6Var2.O;
+                a79Var2.J(0, false, false);
+                gk6Var2.n.setAnimation(a79Var2);
+                break;
+        }
     }
 }

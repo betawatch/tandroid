@@ -1,40 +1,121 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class chb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uhb b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.view.MenuItem;
+import android.view.SubMenu;
+import android.view.View;
 
-    public /* synthetic */ chb(uhb uhbVar, int i, int i2, byte b) {
-        this.a = b;
-        this.b = uhbVar;
-        this.c = i;
-        this.d = i2;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class chb extends p57 implements SubMenu {
+    public final t57 A;
+    public final p57 z;
+
+    public chb(Context context, p57 p57Var, t57 t57Var) {
+        super(context);
+        this.z = p57Var;
+        this.A = t57Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.d;
-        int i2 = this.c;
-        uhb uhbVar = this.b;
-        switch (b) {
-            case 0:
-                uhbVar.g(i2 + 1, i + 1);
-                break;
-            default:
-                if (!uhbVar.i && i2 == uhbVar.h) {
-                    if (uhbVar.m == i) {
-                        uhbVar.m = -1;
-                    }
-                    uhbVar.A = false;
-                    uhbVar.q();
-                    break;
-                }
-                break;
+    @Override // p57
+    public final boolean d(t57 t57Var) {
+        return this.z.d(t57Var);
+    }
+
+    @Override // p57
+    public final boolean e(p57 p57Var, MenuItem menuItem) {
+        return super.e(p57Var, menuItem) || this.z.e(p57Var, menuItem);
+    }
+
+    @Override // p57
+    public final boolean f(t57 t57Var) {
+        return this.z.f(t57Var);
+    }
+
+    @Override // android.view.SubMenu
+    public final MenuItem getItem() {
+        return this.A;
+    }
+
+    @Override // p57
+    public final String j() {
+        int i = this.A.a;
+        if (i == 0) {
+            return null;
         }
+        return loa.k(i, "android:menu:actionviewstates:");
+    }
+
+    @Override // p57
+    public final p57 k() {
+        return this.z.k();
+    }
+
+    @Override // p57
+    public final boolean m() {
+        return this.z.m();
+    }
+
+    @Override // p57
+    public final boolean n() {
+        return this.z.n();
+    }
+
+    @Override // p57
+    public final boolean o() {
+        return this.z.o();
+    }
+
+    @Override // p57, android.view.Menu
+    public final void setGroupDividerEnabled(boolean z) {
+        this.z.setGroupDividerEnabled(z);
+    }
+
+    @Override // android.view.SubMenu
+    public final SubMenu setHeaderIcon(Drawable drawable) {
+        u(0, null, 0, drawable, null);
+        return this;
+    }
+
+    @Override // android.view.SubMenu
+    public final SubMenu setHeaderTitle(CharSequence charSequence) {
+        u(0, charSequence, 0, null, null);
+        return this;
+    }
+
+    @Override // android.view.SubMenu
+    public final SubMenu setHeaderView(View view) {
+        u(0, null, 0, null, view);
+        return this;
+    }
+
+    @Override // android.view.SubMenu
+    public final SubMenu setIcon(Drawable drawable) {
+        this.A.setIcon(drawable);
+        return this;
+    }
+
+    @Override // p57, android.view.Menu
+    public final void setQwertyMode(boolean z) {
+        this.z.setQwertyMode(z);
+    }
+
+    @Override // android.view.SubMenu
+    public final SubMenu setIcon(int i) {
+        this.A.setIcon(i);
+        return this;
+    }
+
+    @Override // android.view.SubMenu
+    public final SubMenu setHeaderIcon(int i) {
+        u(0, null, i, null, null);
+        return this;
+    }
+
+    @Override // android.view.SubMenu
+    public final SubMenu setHeaderTitle(int i) {
+        u(i, null, 0, null, null);
+        return this;
     }
 }

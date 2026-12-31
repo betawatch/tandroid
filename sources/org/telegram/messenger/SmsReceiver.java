@@ -10,7 +10,7 @@ import com.google.android.gms.common.api.Status;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public class SmsReceiver extends BroadcastReceiver {
     public static volatile int a = -1;
@@ -22,8 +22,8 @@ public class SmsReceiver extends BroadcastReceiver {
     public static void a(Throwable th) {
         d = true;
         b = "error";
-        if (th instanceof np) {
-            String a2 = nfh.a(((np) th).getStatusCode());
+        if (th instanceof pp) {
+            String a2 = loh.a(((pp) th).getStatusCode());
             c = a2.matches("[A-Z_]{1,32}") ? a2 : "OTHER";
         } else if (th instanceof SecurityException) {
             c = "SECURITY_ERROR";
@@ -41,9 +41,9 @@ public class SmsReceiver extends BroadcastReceiver {
                 SharedPreferences sharedPreferences = a.b.getSharedPreferences("mainconfig", 0);
                 String string = sharedPreferences.getString("sms_hash", null);
                 if ("com.google.android.gms.auth.api.phone.SMS_RETRIEVED".equals(intent.getAction())) {
-                    synchronized (nm.k) {
+                    synchronized (pm.k) {
                         try {
-                            z = nm.j;
+                            z = pm.j;
                         } finally {
                         }
                     }
@@ -61,7 +61,7 @@ public class SmsReceiver extends BroadcastReceiver {
                             c = "TIMEOUT";
                         } else {
                             b = "error";
-                            String a2 = nfh.a(i);
+                            String a2 = loh.a(i);
                             if (!a2.matches("[A-Z_]{1,32}")) {
                                 a2 = "OTHER";
                             }
@@ -83,11 +83,11 @@ public class SmsReceiver extends BroadcastReceiver {
                         if (string != null) {
                             sharedPreferences.edit().putString("sms_hash_code", string + "|" + replace).commit();
                         }
-                        nm.h3(new ow2(replace, (byte) 8));
+                        pm.h3(new av2(replace, (byte) 8));
                     }
                 }
             } catch (Throwable th) {
-                ug4.g(th, true);
+                qe4.g(th, true);
             }
         }
     }

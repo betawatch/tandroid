@@ -3,7 +3,7 @@ package org.telegram.ui.Components;
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final class h extends AnimatorListenerAdapter {
     public final /* synthetic */ boolean a;
@@ -20,29 +20,29 @@ public final class h extends AnimatorListenerAdapter {
         if (animator.equals(chatActivityEnterView.l3)) {
             chatActivityEnterView.l3 = null;
         }
-        chatActivityEnterView.d1();
+        chatActivityEnterView.e1();
         chatActivityEnterView.c2.setAlpha(1.0f);
         chatActivityEnterView.c2.setTranslationX(0.0f);
         l lVar = chatActivityEnterView.G2;
-        if (lVar != null && apa.M < 3) {
+        if (lVar != null && oia.M < 3) {
             ChatActivityEnterView chatActivityEnterView2 = lVar.n1;
             chatActivityEnterView2.V4 = true;
             chatActivityEnterView2.W4 = System.currentTimeMillis();
         }
-        vy1 vy1Var = chatActivityEnterView.I0;
-        if (vy1Var != null) {
-            vy1Var.setAlpha(chatActivityEnterView.m0() ? 1.0f : 0.0f);
+        ux1 ux1Var = chatActivityEnterView.I0;
+        if (ux1Var != null) {
+            ux1Var.setAlpha(chatActivityEnterView.l0() ? 1.0f : 0.0f);
         }
         if (this.a) {
-            xf9 xf9Var = chatActivityEnterView.l1;
-            if (xf9Var != null) {
-                xf9Var.setVisibility(8);
+            ma9 ma9Var = chatActivityEnterView.l1;
+            if (ma9Var != null) {
+                ma9Var.setVisibility(8);
             }
-            tx1 tx1Var = chatActivityEnterView.i1;
-            if (tx1Var != null) {
-                tx1Var.setVisibility(8);
+            rw1 rw1Var = chatActivityEnterView.i1;
+            if (rw1Var != null) {
+                rw1Var.setVisibility(8);
             }
-            chatActivityEnterView.d1();
+            chatActivityEnterView.e1();
         }
     }
 }

@@ -1,54 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class mj9 extends pv5 {
-    public static final mj9 n;
-    public final transient p08 e;
-    public final transient int f;
-    public transient ov5 h;
+import android.content.Context;
+import android.view.View;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class mj9 extends zef {
+    public static final /* synthetic */ int b = 0;
 
     static {
-        p08 p08Var = new p08();
-        p08Var.d(3);
-        n = new mj9(p08Var);
+        zef.h(new mj9());
     }
 
-    public mj9(p08 p08Var) {
-        this.e = p08Var;
-        long j = 0;
-        int i = 0;
-        while (true) {
-            int i2 = p08Var.c;
-            if (i >= i2) {
-                this.f = xsh.e(j);
-                return;
-            } else {
-                wyh.j(i, i2);
-                j += p08Var.b[i];
-                i++;
-            }
-        }
+    @Override // zef
+    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
+        nj9 nj9Var = (nj9) view;
+        hm0 hm0Var = (hm0) affVar.H;
+        lj9 lj9Var = (lj9) affVar.I;
+        nj9Var.a = hm0Var;
+        nj9Var.I = lj9Var;
+        nj9Var.c(hm0Var);
+        nj9Var.j();
     }
 
-    @Override // av5
-    public final boolean m() {
-        throw null;
+    @Override // zef
+    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
+        nj9 nj9Var = new nj9(i, wueVar, context);
+        nj9Var.setBackground(new wk9(ave.u0(ave.X5, wueVar)));
+        return nj9Var;
     }
 
-    @Override // pv5
-    public final rv5 o() {
-        ov5 ov5Var = this.h;
-        if (ov5Var != null) {
-            return ov5Var;
-        }
-        ov5 ov5Var2 = new ov5(this, (byte) 1);
-        this.h = ov5Var2;
-        return ov5Var2;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final int size() {
-        return this.f;
+    @Override // zef
+    public final boolean f() {
+        return false;
     }
 }

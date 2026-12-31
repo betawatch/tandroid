@@ -1,13 +1,13 @@
 package j$.util.concurrent;
 
+import j$.util.s1;
 import j$.util.stream.IntStream;
-import j$.util.stream.b7;
 import j$.util.stream.e0;
+import j$.util.stream.e7;
 import j$.util.stream.i1;
 import j$.util.stream.n1;
 import j$.util.stream.z;
 import j$.util.stream.z0;
-import j$.util.t1;
 import java.io.ObjectOutputStream;
 import java.io.ObjectStreamField;
 import java.security.AccessController;
@@ -20,7 +20,7 @@ import java.util.stream.IntStream;
 import java.util.stream.LongStream;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
 public class ThreadLocalRandom extends Random {
     private static final long serialVersionUID = -5851777807851030925L;
@@ -34,7 +34,7 @@ public class ThreadLocalRandom extends Random {
     public static final AtomicLong g = new AtomicLong(f(System.currentTimeMillis()) ^ f(System.nanoTime()));
 
     static {
-        if (((Boolean) AccessController.doPrivileged(new t1((byte) 1))).booleanValue()) {
+        if (((Boolean) AccessController.doPrivileged(new s1((byte) 1))).booleanValue()) {
             byte[] seed = SecureRandom.getSeed(8);
             long j = seed[0] & 255;
             for (int i = 1; i < 8; i++) {
@@ -166,7 +166,7 @@ public class ThreadLocalRandom extends Random {
         }
         if (d2 < d3) {
             v vVar = new v(0L, j, d2, d3);
-            return e0.g(new z(vVar, b7.l(vVar), false));
+            return e0.g(new z(vVar, e7.l(vVar), false));
         }
         j$.time.g.c("bound must be greater than origin");
         return null;
@@ -186,7 +186,7 @@ public class ThreadLocalRandom extends Random {
         }
         if (i < i2) {
             w wVar = new w(0L, j, i, i2);
-            return IntStream.Wrapper.convert(new z0(wVar, b7.l(wVar), false));
+            return IntStream.Wrapper.convert(new z0(wVar, e7.l(wVar), false));
         }
         j$.time.g.c("bound must be greater than origin");
         return null;
@@ -200,7 +200,7 @@ public class ThreadLocalRandom extends Random {
         }
         if (j2 < j3) {
             x xVar = new x(0L, j, j2, j3);
-            return n1.g(new i1(xVar, b7.l(xVar), false));
+            return n1.g(new i1(xVar, e7.l(xVar), false));
         }
         j$.time.g.c("bound must be greater than origin");
         return null;
@@ -320,7 +320,7 @@ public class ThreadLocalRandom extends Random {
     @Override // java.util.Random
     public final java.util.stream.IntStream ints() {
         w wVar = new w(0L, Long.MAX_VALUE, ConnectionsManager.DEFAULT_DATACENTER_ID, 0);
-        return IntStream.Wrapper.convert(new z0(wVar, b7.l(wVar), false));
+        return IntStream.Wrapper.convert(new z0(wVar, e7.l(wVar), false));
     }
 
     @Override // java.util.Random
@@ -339,20 +339,20 @@ public class ThreadLocalRandom extends Random {
     @Override // java.util.Random
     public final DoubleStream doubles() {
         v vVar = new v(0L, Long.MAX_VALUE, Double.MAX_VALUE, 0.0d);
-        return e0.g(new z(vVar, b7.l(vVar), false));
+        return e0.g(new z(vVar, e7.l(vVar), false));
     }
 
     @Override // java.util.Random
     public final LongStream longs() {
         x xVar = new x(0L, Long.MAX_VALUE, Long.MAX_VALUE, 0L);
-        return n1.g(new i1(xVar, b7.l(xVar), false));
+        return n1.g(new i1(xVar, e7.l(xVar), false));
     }
 
     @Override // java.util.Random
     public final java.util.stream.IntStream ints(long j) {
         if (j >= 0) {
             w wVar = new w(0L, j, ConnectionsManager.DEFAULT_DATACENTER_ID, 0);
-            return IntStream.Wrapper.convert(new z0(wVar, b7.l(wVar), false));
+            return IntStream.Wrapper.convert(new z0(wVar, e7.l(wVar), false));
         }
         j$.time.g.c("size must be non-negative");
         return null;
@@ -362,7 +362,7 @@ public class ThreadLocalRandom extends Random {
     public final DoubleStream doubles(long j) {
         if (j >= 0) {
             v vVar = new v(0L, j, Double.MAX_VALUE, 0.0d);
-            return e0.g(new z(vVar, b7.l(vVar), false));
+            return e0.g(new z(vVar, e7.l(vVar), false));
         }
         j$.time.g.c("size must be non-negative");
         return null;
@@ -372,7 +372,7 @@ public class ThreadLocalRandom extends Random {
     public final LongStream longs(long j) {
         if (j >= 0) {
             x xVar = new x(0L, j, Long.MAX_VALUE, 0L);
-            return n1.g(new i1(xVar, b7.l(xVar), false));
+            return n1.g(new i1(xVar, e7.l(xVar), false));
         }
         j$.time.g.c("size must be non-negative");
         return null;
@@ -395,7 +395,7 @@ public class ThreadLocalRandom extends Random {
     public final java.util.stream.IntStream ints(int i, int i2) {
         if (i < i2) {
             w wVar = new w(0L, Long.MAX_VALUE, i, i2);
-            return IntStream.Wrapper.convert(new z0(wVar, b7.l(wVar), false));
+            return IntStream.Wrapper.convert(new z0(wVar, e7.l(wVar), false));
         }
         j$.time.g.c("bound must be greater than origin");
         return null;
@@ -405,7 +405,7 @@ public class ThreadLocalRandom extends Random {
     public final DoubleStream doubles(double d2, double d3) {
         if (d2 < d3) {
             v vVar = new v(0L, Long.MAX_VALUE, d2, d3);
-            return e0.g(new z(vVar, b7.l(vVar), false));
+            return e0.g(new z(vVar, e7.l(vVar), false));
         }
         j$.time.g.c("bound must be greater than origin");
         return null;
@@ -415,7 +415,7 @@ public class ThreadLocalRandom extends Random {
     public final LongStream longs(long j, long j2) {
         if (j < j2) {
             x xVar = new x(0L, Long.MAX_VALUE, j, j2);
-            return n1.g(new i1(xVar, b7.l(xVar), false));
+            return n1.g(new i1(xVar, e7.l(xVar), false));
         }
         j$.time.g.c("bound must be greater than origin");
         return null;

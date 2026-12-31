@@ -1,16 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class bai {
-    public final /* synthetic */ byte a = 1;
+public final class bai {
+    public final zqh a;
+    public final String b;
+    public final Object[] c;
+    public final int d;
 
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return ((jii) this).b.toString();
-            default:
-                return super.toString();
+    public bai(zqh zqhVar, String str, Object[] objArr) {
+        this.a = zqhVar;
+        this.b = str;
+        this.c = objArr;
+        char charAt = str.charAt(0);
+        if (charAt < 55296) {
+            this.d = charAt;
+            return;
+        }
+        int i = charAt & 8191;
+        int i2 = 13;
+        int i3 = 1;
+        while (true) {
+            int i4 = i3 + 1;
+            char charAt2 = str.charAt(i3);
+            if (charAt2 < 55296) {
+                this.d = i | (charAt2 << i2);
+                return;
+            } else {
+                i |= (charAt2 & 8191) << i2;
+                i2 += 13;
+                i3 = i4;
+            }
         }
     }
 }

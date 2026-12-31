@@ -1,69 +1,38 @@
 // default package
 
 import android.content.Context;
+import android.graphics.BitmapFactory;
+import android.graphics.ColorSpace;
+import android.media.metrics.LogSessionId;
+import android.os.Build;
+import java.util.concurrent.Executors;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class va3 extends t71 {
-    public final /* synthetic */ wa3 i0;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class va3 {
+    public final Context a;
+    public final wk0 b;
+    public final v73 c;
+    public final LogSessionId d;
+    public nw3 e;
+    public q74 f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public va3(wa3 wa3Var, Context context, int i, int[] iArr, int[] iArr2) {
-        super(context, i, iArr, 1, iArr2);
-        this.i0 = wa3Var;
-    }
-
-    @Override // t71
-    public final int b() {
-        return ex7.s3;
-    }
-
-    @Override // t71
-    public final void c(int i, boolean z) {
-        int i2;
-        ya3 ya3Var = (ya3) this.i0.e;
-        if (!z) {
-            ya3Var.u1();
-            return;
-        }
-        if (i < 0 || i >= ya3Var.r3.length) {
-            return;
-        }
-        int i3 = 0;
-        while (true) {
-            xa3[] xa3VarArr = ya3Var.r3;
-            i2 = -1;
-            if (i3 >= xa3VarArr.length) {
-                i3 = -1;
-                break;
-            } else if (xa3VarArr[i3].d == i) {
-                break;
-            } else {
-                i3++;
-            }
-        }
-        int i4 = 0;
-        while (true) {
-            if (i4 < ya3Var.n3.size()) {
-                ta3 ta3Var = (ta3) ya3Var.n3.get(i4);
-                if (ta3Var != null && ta3Var.a == 2 && ta3Var.h == i3) {
-                    i2 = i4;
-                    break;
-                }
-                i4++;
-            } else {
-                break;
-            }
-        }
-        if (i2 >= 0) {
-            ya3Var.l1(new xf(i2, (byte) 3), 0, true);
+    public va3(Context context, wk0 wk0Var, LogSessionId logSessionId) {
+        BitmapFactory.Options options;
+        this.a = context.getApplicationContext();
+        this.b = wk0Var;
+        this.d = logSessionId;
+        if (Build.VERSION.SDK_INT >= 26) {
+            options = new BitmapFactory.Options();
+            options.inPreferredColorSpace = ColorSpace.get(ColorSpace.Named.SRGB);
         } else {
-            ya3Var.u1();
+            options = null;
         }
-    }
-
-    @Override // t71
-    public final int d() {
-        return 10;
+        nti ntiVar = new nti(context);
+        ntiVar.c = j4i.a(Executors.newSingleThreadExecutor());
+        ntiVar.d = options;
+        ntiVar.a = TLObject.FLAG_12;
+        this.c = new v73(ntiVar);
     }
 }

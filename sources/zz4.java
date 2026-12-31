@@ -1,41 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class zz4 implements pb7 {
-    public static final zz4 b = new zz4(0);
+import android.view.View;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class zz4 implements View.OnClickListener {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ d05 b;
+    public final /* synthetic */ Runnable c;
 
-    public /* synthetic */ zz4(byte b2) {
-        this.a = b2;
+    public /* synthetic */ zz4(d05 d05Var, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = d05Var;
+        this.c = runnable;
     }
 
-    @Override // pb7
-    public final dd9 a(Class cls) {
-        switch (this.a) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        d05 d05Var = this.b;
+        switch (b) {
             case 0:
-                if (!c05.class.isAssignableFrom(cls)) {
-                    ej6.j("Unsupported message type: ".concat(cls.getName()));
-                    return null;
-                }
-                try {
-                    return (dd9) c05.d(cls.asSubclass(c05.class)).c(3);
-                } catch (Exception e) {
-                    cze.g("Unable to get message info for ".concat(cls.getName()), e);
-                    return null;
-                }
+                d05Var.c(runnable);
+                break;
             default:
-                throw new IllegalStateException("This should never be called.");
-        }
-    }
-
-    @Override // pb7
-    public final boolean b(Class cls) {
-        switch (this.a) {
-            case 0:
-                return c05.class.isAssignableFrom(cls);
-            default:
-                return false;
+                d05Var.c(runnable);
+                break;
         }
     }
 }

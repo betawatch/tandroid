@@ -1,17 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class m70 implements s08 {
+public final class m70 implements lw7 {
     public static final m70 a = new m70();
-    public static final lf4 b = lf4.c("clearBlob");
-    public static final lf4 c = lf4.c("encryptedBlob");
+    public static final hd4 b = hd4.c("networkType");
+    public static final hd4 c = hd4.c("mobileSubtype");
 
-    @Override // s64
+    @Override // u44
     public final void a(Object obj, Object obj2) {
-        ta4 ta4Var = (ta4) obj;
-        t08 t08Var = (t08) obj2;
-        t08Var.a(b, ((vb0) ta4Var).a);
-        t08Var.a(c, ((vb0) ta4Var).b);
+        bp7 bp7Var = (bp7) obj;
+        mw7 mw7Var = (mw7) obj2;
+        mw7Var.a(b, ((cc0) bp7Var).a);
+        mw7Var.a(c, ((cc0) bp7Var).b);
     }
 }

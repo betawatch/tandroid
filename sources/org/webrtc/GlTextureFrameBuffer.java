@@ -2,7 +2,7 @@ package org.webrtc;
 
 import android.opengl.GLES20;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes3.dex */
 public class GlTextureFrameBuffer {
     private int frameBufferId;
@@ -21,7 +21,7 @@ public class GlTextureFrameBuffer {
                 this.height = 0;
                 return;
             default:
-                ej6.j(mob.j(i, "Invalid pixel format: "));
+                qf6.j(loa.k(i, "Invalid pixel format: "));
                 throw null;
         }
     }
@@ -53,7 +53,7 @@ public class GlTextureFrameBuffer {
 
     public void setSize(int i, int i2) {
         if (i <= 0 || i2 <= 0) {
-            ej6.j(h50.h(i, i2, "Invalid size: ", "x"));
+            qf6.j(c50.h(i, i2, "Invalid size: ", "x"));
             return;
         }
         if (i == this.width && i2 == this.height) {
@@ -81,7 +81,7 @@ public class GlTextureFrameBuffer {
         if (glCheckFramebufferStatus == 36053) {
             GLES20.glBindFramebuffer(36160, 0);
         } else {
-            rfe.b(mob.j(glCheckFramebufferStatus, "Framebuffer not complete, status: "));
+            une.b(loa.k(glCheckFramebufferStatus, "Framebuffer not complete, status: "));
         }
     }
 }

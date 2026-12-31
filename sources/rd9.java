@@ -1,56 +1,123 @@
 // default package
 
-import android.view.View;
-import android.widget.LinearLayout;
-import org.telegram.tgnet.TLObject;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class rd9 extends LinearLayout {
-    public boolean a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class rd9 extends pz6 implements nd9 {
+    public final String a;
+    public final String b;
+    public boolean c;
+    public int d = -1;
+    public int e;
+    public md9 f;
+    public int g;
+    public final /* synthetic */ sd9 h;
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        nd9 nd9Var = null;
-        if (this.a) {
-            i3 = 0;
+    public rd9(sd9 sd9Var, String str, String str2) {
+        this.h = sd9Var;
+        this.a = str;
+        this.b = str2;
+    }
+
+    @Override // nd9
+    public final int a() {
+        return this.g;
+    }
+
+    @Override // nd9
+    public final void b(md9 md9Var) {
+        this.f = md9Var;
+        int i = md9Var.e;
+        md9Var.e = i + 1;
+        Bundle bundle = new Bundle();
+        bundle.putString("routeId", this.a);
+        bundle.putString("routeGroupId", this.b);
+        int i2 = md9Var.d;
+        md9Var.d = i2 + 1;
+        md9Var.b(3, i2, i, null, bundle);
+        this.g = i;
+        if (this.c) {
+            md9Var.a(i);
+            int i3 = this.d;
+            if (i3 >= 0) {
+                md9Var.c(this.g, i3);
+                this.d = -1;
+            }
+            int i4 = this.e;
+            if (i4 != 0) {
+                md9Var.d(this.g, i4);
+                this.e = 0;
+            }
+        }
+    }
+
+    @Override // nd9
+    public final void c() {
+        md9 md9Var = this.f;
+        if (md9Var != null) {
+            int i = this.g;
+            int i2 = md9Var.d;
+            md9Var.d = i2 + 1;
+            md9Var.b(4, i2, i, null, null);
+            this.f = null;
+            this.g = 0;
+        }
+    }
+
+    @Override // pz6
+    public final void d() {
+        sd9 sd9Var = this.h;
+        sd9Var.w.remove(this);
+        c();
+        sd9Var.r();
+    }
+
+    @Override // pz6
+    public final void e() {
+        this.c = true;
+        md9 md9Var = this.f;
+        if (md9Var != null) {
+            md9Var.a(this.g);
+        }
+    }
+
+    @Override // pz6
+    public final void f(int i) {
+        md9 md9Var = this.f;
+        if (md9Var != null) {
+            md9Var.c(this.g, i);
         } else {
-            i3 = 0;
-            for (int i4 = 0; i4 < getChildCount(); i4++) {
-                if (getChildAt(i4) instanceof vd9) {
-                    nd9Var = ((vd9) getChildAt(i4)).e;
-                    if (nd9Var.getAdapter().b() == nd9Var.getChildCount()) {
-                        int childCount = nd9Var.getChildCount();
-                        for (int i5 = 0; i5 < childCount; i5++) {
-                            nd9Var.getChildAt(i5).measure(View.MeasureSpec.makeMeasureSpec(nm.M(1000.0f), 0), i2);
-                            if (nd9Var.getChildAt(i5).getMeasuredWidth() > i3) {
-                                i3 = nd9Var.getChildAt(i5).getMeasuredWidth();
-                            }
-                        }
-                        i3 += nm.M(16.0f);
-                    }
-                }
-            }
+            this.d = i;
+            this.e = 0;
         }
-        int size = View.MeasureSpec.getSize(i);
-        if (size < nm.M(240.0f)) {
-            size = nm.M(240.0f);
+    }
+
+    @Override // pz6
+    public final void g() {
+        h(0);
+    }
+
+    @Override // pz6
+    public final void h(int i) {
+        this.c = false;
+        md9 md9Var = this.f;
+        if (md9Var != null) {
+            int i2 = this.g;
+            Bundle h = dd8.h(i, "unselectReason");
+            int i3 = md9Var.d;
+            md9Var.d = i3 + 1;
+            md9Var.b(6, i3, i2, null, h);
         }
-        if (size > nm.M(280.0f)) {
-            size = nm.M(280.0f);
+    }
+
+    @Override // pz6
+    public final void i(int i) {
+        md9 md9Var = this.f;
+        if (md9Var != null) {
+            md9Var.d(this.g, i);
+        } else {
+            this.e += i;
         }
-        if (size < 0) {
-            size = 0;
-        }
-        if (i3 == 0 || i3 >= size) {
-            i3 = size;
-        }
-        if (nd9Var != null) {
-            for (int i6 = 0; i6 < nd9Var.getChildCount(); i6++) {
-                nd9Var.getChildAt(i6).measure(View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30), i2);
-            }
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30), i2);
     }
 }

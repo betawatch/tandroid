@@ -1,29 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class s23 extends t23 {
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public s23(CharSequence charSequence, byte b) {
-        super(charSequence, "androidx.credentials.TYPE_CREATE_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION");
-        switch (b) {
-            case 2:
-                super(charSequence, "android.credentials.CreateCredentialException.TYPE_UNKNOWN");
-                break;
-            case 3:
-                super(charSequence, "androidx.credentials.TYPE_CREATE_CREDENTIAL_UNSUPPORTED_EXCEPTION");
-                break;
-            default:
-                break;
-        }
-    }
+import android.content.Context;
+import android.os.CancellationSignal;
+import java.util.concurrent.Executor;
 
-    public s23(CharSequence charSequence, String str) {
-        super(charSequence, str);
-        if (str.length() > 0) {
-            return;
-        }
-        ej6.j("type must not be empty");
-        throw null;
-    }
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public interface s23 {
+    boolean isAvailableOnDevice();
+
+    void onCreateCredential(Context context, k13 k13Var, CancellationSignal cancellationSignal, Executor executor, p23 p23Var);
+
+    void onGetCredential(Context context, dy4 dy4Var, CancellationSignal cancellationSignal, Executor executor, p23 p23Var);
+
+    void onGetCredential(Context context, mr8 mr8Var, CancellationSignal cancellationSignal, Executor executor, p23 p23Var);
+
+    void onPrepareCredential(dy4 dy4Var, CancellationSignal cancellationSignal, Executor executor, p23 p23Var);
 }

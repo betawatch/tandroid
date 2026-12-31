@@ -1,6 +1,86 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import org.telegram.messenger.support.LongSparseIntArray;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class ob7 {
+public final /* synthetic */ class ob7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gg7 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ boolean f;
+
+    public /* synthetic */ ob7(gg7 gg7Var, long j, int i, int i2, boolean z, byte b) {
+        this.a = b;
+        this.b = gg7Var;
+        this.c = j;
+        this.d = i;
+        this.e = i2;
+        this.f = z;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        long j;
+        int i;
+        switch (this.a) {
+            case 0:
+                pm.h3(new ob7(this.b, this.c, this.d, this.e, this.f, (byte) 1));
+                break;
+            default:
+                gg7 gg7Var = this.b;
+                bm6 bm6Var = gg7Var.W;
+                long j2 = this.c;
+                qub qubVar = (qub) bm6Var.f(j2);
+                int i2 = this.e;
+                if (qubVar != null) {
+                    int i3 = qubVar.unread_count;
+                    int i4 = this.d;
+                    if (i4 == 0 || i2 >= qubVar.top_message) {
+                        qubVar.unread_count = 0;
+                    } else {
+                        int max = Math.max(i3 - i4, 0);
+                        qubVar.unread_count = max;
+                        if (i2 != Integer.MIN_VALUE && max > (i = qubVar.top_message - i2)) {
+                            qubVar.unread_count = i;
+                        }
+                    }
+                    boolean z = qubVar.unread_mark;
+                    if (z) {
+                        qubVar.unread_mark = false;
+                        gg7Var.getMessagesStorage().M1(qubVar.id, false);
+                    }
+                    if ((i3 != 0 || z) && qubVar.unread_count == 0) {
+                        j = j2;
+                        gg7Var.t2(j, 0L, null);
+                        if (gg7Var.m0()) {
+                            gg7Var.m5(null);
+                            gg7Var.getNotificationCenter().k(3, new Object[0]);
+                        }
+                    } else {
+                        j = j2;
+                    }
+                    gg7Var.getNotificationCenter().k(2, 256);
+                } else {
+                    j = j2;
+                }
+                long j3 = j;
+                if (!this.f) {
+                    gg7Var.getNotificationsController().O(null, j3, 0, i2, false);
+                    LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
+                    longSparseIntArray.put(j3, 0);
+                    gg7Var.getNotificationsController().M(longSparseIntArray);
+                    break;
+                } else {
+                    gg7Var.getNotificationsController().O(null, j3, 0, i2, true);
+                    LongSparseIntArray longSparseIntArray2 = new LongSparseIntArray(1);
+                    longSparseIntArray2.put(j3, -1);
+                    gg7Var.getNotificationsController().M(longSparseIntArray2);
+                    break;
+                }
+                break;
+        }
+    }
 }

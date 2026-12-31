@@ -1,33 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
 public abstract class a8i {
-    public mpg a(rug rugVar) {
-        return (mpg) rpg.d.getAndSet(rugVar, mpg.d);
+    public static void a(pf9 pf9Var, wue wueVar) {
+        pf9Var.p(ave.u0(ave.xi, wueVar), wueVar != null ? wueVar.a() : ave.I.o());
     }
 
-    public upg b(rug rugVar) {
-        return (upg) rpg.c.getAndSet(rugVar, upg.c);
+    public static int b(hm0 hm0Var) {
+        if (hm0Var == null) {
+            return 0;
+        }
+        return c(hm0Var) + (Math.max(0, hm0Var.c) > 0 ? pm.M(vp1.i(r4, 1, 24, 28)) : 0);
     }
 
-    public void c(upg upgVar, upg upgVar2) {
-        rpg.b.lazySet(upgVar, upgVar2);
+    public static int c(hm0 hm0Var) {
+        if ((hm0Var == null ? 0 : hm0Var.k.size()) <= 0) {
+            return 0;
+        }
+        return pm.M(((r1 - 1) << 4) + 12);
     }
 
-    public void d(upg upgVar, Thread thread) {
-        rpg.a.lazySet(upgVar, thread);
-    }
-
-    public boolean e(rug rugVar, mpg mpgVar, mpg mpgVar2) {
-        return b8i.a(rpg.d, rugVar, mpgVar, mpgVar2);
-    }
-
-    public boolean f(aqg aqgVar, Object obj, Object obj2) {
-        return b8i.a(rpg.e, aqgVar, obj, obj2);
-    }
-
-    public boolean g(aqg aqgVar, upg upgVar, upg upgVar2) {
-        return b8i.a(rpg.c, aqgVar, upgVar, upgVar2);
+    public static int d(hm0 hm0Var) {
+        if ((hm0Var == null ? 0 : hm0Var.k.size()) <= 0) {
+            return 0;
+        }
+        return pm.M(((r1 - 1) << 4) + 8);
     }
 }

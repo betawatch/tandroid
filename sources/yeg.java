@@ -1,51 +1,42 @@
 // default package
 
-import java.util.HashMap;
+import android.os.Looper;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.locks.ReentrantLock;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class yeg implements t64 {
-    public final /* synthetic */ byte a;
-    public final HashMap b;
-    public final HashMap c;
+public final class yeg implements zh0 {
+    public final WeakReference a;
+    public final op b;
+    public final boolean c;
 
-    public yeg(byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = new HashMap();
-                this.c = new HashMap();
-                break;
-            case 2:
-                this.b = new HashMap();
-                this.c = new HashMap();
-                break;
-            default:
-                this.b = new HashMap();
-                this.c = new HashMap();
-                break;
-        }
+    public yeg(dfg dfgVar, op opVar, boolean z) {
+        this.a = new WeakReference(dfgVar);
+        this.b = opVar;
+        this.c = z;
     }
 
-    @Override // t64
-    public final /* bridge */ /* synthetic */ t64 a(Class cls, s08 s08Var) {
-        byte b = this.a;
-        HashMap hashMap = this.c;
-        HashMap hashMap2 = this.b;
-        switch (b) {
-            case 0:
-                hashMap2.put(cls, s08Var);
-                hashMap.remove(cls);
-                break;
-            case 1:
-                hashMap2.put(cls, s08Var);
-                hashMap.remove(cls);
-                break;
-            default:
-                hashMap2.put(cls, s08Var);
-                hashMap.remove(cls);
-                break;
+    @Override // zh0
+    public final void a(gt2 gt2Var) {
+        dfg dfgVar = (dfg) this.a.get();
+        if (dfgVar == null) {
+            return;
         }
-        return this;
+        ReentrantLock reentrantLock = dfgVar.b;
+        z6i.j("onReportServiceBinding must be called on the GoogleApiClient handler thread", Looper.myLooper() == dfgVar.a.o.h);
+        reentrantLock.lock();
+        try {
+            if (dfgVar.i(0)) {
+                if (!gt2Var.d()) {
+                    dfgVar.c(gt2Var, this.b, this.c);
+                }
+                if (dfgVar.j()) {
+                    dfgVar.a();
+                }
+            }
+        } finally {
+            reentrantLock.unlock();
+        }
     }
 }

@@ -1,83 +1,71 @@
 // default package
 
-import android.graphics.Matrix;
-import android.graphics.Shader;
-import java.security.SecureRandom;
-import org.telegram.messenger.Utilities;
+import android.graphics.RectF;
+import android.location.Location;
+import android.view.View;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class ng5 {
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public Shader g;
-    public final byte i;
-    public float a = -1.0f;
-    public float b = -1.0f;
-    public final Matrix h = new Matrix();
+public final /* synthetic */ class ng5 implements gb9, rg6 {
+    public final /* synthetic */ qg5 a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ng5(int i) {
-        this.i = i;
+    public /* synthetic */ ng5(qg5 qg5Var) {
+        this.a = qg5Var;
     }
 
-    public final void a() {
-        byte b = this.i;
-        if (og5.d1(b)) {
-            this.a = zt6.d(Utilities.b.nextInt(100), 0.2f, 100.0f, 0.85f);
-            this.b = 1.0f;
-        } else if (b == 1) {
-            SecureRandom secureRandom = Utilities.b;
-            this.a = zt6.d(secureRandom.nextInt(100), 0.3f, 100.0f, 0.2f);
-            this.b = zt6.d(secureRandom.nextInt(100), 0.3f, 100.0f, 0.7f);
-        } else {
-            SecureRandom secureRandom2 = Utilities.b;
-            this.a = h50.B(secureRandom2.nextInt(100), 100.0f, 0.2f, 0.8f);
-            this.b = secureRandom2.nextInt(100) / 100.0f;
+    @Override // rg6
+    public final void c(mfc mfcVar, int i, boolean z, int i2, long j) {
+        qg5 qg5Var = this.a;
+        Location location = qg5Var.W;
+        location.setLatitude(mfcVar.geo.lat);
+        location.setLongitude(mfcVar.geo._long);
+        qg5Var.V = mfcVar.address;
+    }
+
+    @Override // gb9
+    public final void e(float f, float f2, int i, View view) {
+        RectF rectF;
+        boolean z = view instanceof pte;
+        qg5 qg5Var = this.a;
+        if (z) {
+            if (!pm.L1(qg5Var)) {
+                return;
+            }
+            vg6 vg6Var = new vg6(4);
+            vg6Var.p0 = 0L;
+            vg6Var.P0 = new ng5(qg5Var);
+            qg5Var.presentFragment(vg6Var);
         }
-    }
-
-    public final void b(int i, int i2, int i3, long j, float f) {
-        if (this.g == null) {
+        if (!(view instanceof rre) || qg5Var.R == 5) {
             return;
         }
-        float f2 = this.e;
-        if (f2 == 0.0f || this.f >= f2) {
-            this.e = Utilities.b.nextInt(ex7.d3) + 1500;
-            this.f = 0.0f;
-            if (this.a == -1.0f) {
-                a();
-            }
-            this.c = this.a;
-            this.d = this.b;
-            a();
+        rre rreVar = (rre) view;
+        x80 x80Var = new x80(qg5Var.getParentActivity(), null, new ej4(qg5Var, (byte) 7), false, 1, qg5Var.getResourceProvider());
+        x80Var.L(qg5Var.Y);
+        xo xoVar = rreVar.c;
+        float d = xoVar.d();
+        float height = rreVar.getHeight();
+        float M = pm.M(12.0f);
+        float max = Math.max(height, (M * 2.0f) + d);
+        float height2 = xoVar.getHeight() / 2.0f;
+        if (rf6.a0) {
+            float f3 = -M;
+            float f4 = height / 2.0f;
+            rectF = new RectF(f3, height2 - f4, max + f3, height2 + f4);
+        } else {
+            float f5 = height / 2.0f;
+            rectF = new RectF((xoVar.getWidth() + M) - max, height2 - f5, xoVar.getWidth() + M, height2 + f5);
         }
-        float f3 = j;
-        float f4 = 1.0f;
-        float f5 = (f3 * 0.02f * f) + (f3 * 1.0f) + this.f;
-        this.f = f5;
-        float f6 = this.e;
-        if (f5 > f6) {
-            this.f = f6;
-            f5 = f6;
-        }
-        float interpolation = i63.g.getInterpolation(f5 / f6);
-        float f7 = i3;
-        float f8 = this.c;
-        float f9 = (((((this.a - f8) * interpolation) + f8) * f7) + i2) - 200.0f;
-        float f10 = this.d;
-        float f11 = (((((this.b - f10) * interpolation) + f10) * f7) + i) - 200.0f;
-        byte b = this.i;
-        if (!og5.d1(b)) {
-            f4 = b == 1 ? 4.0f : 2.5f;
-        }
-        float M = (nm.M(122.0f) / 400.0f) * f4;
-        Matrix matrix = this.h;
-        matrix.reset();
-        matrix.postTranslate(f9, f11);
-        matrix.postScale(M, M, f9 + 200.0f, f11 + 200.0f);
-        this.g.setLocalMatrix(matrix);
+        qg5Var.showSimpleMenu(xoVar, rectF, -pm.M(8.0f), pm.M(8.0f), (ActionBarPopupWindow$ActionBarPopupWindowLayout) x80Var.b, true, null);
+    }
+
+    @Override // gb9
+    public final boolean u(View view) {
+        return false;
+    }
+
+    @Override // gb9
+    public final void o(View view, float f, float f2) {
     }
 }

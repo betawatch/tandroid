@@ -1,33 +1,40 @@
 // default package
 
-import android.hardware.camera2.CameraCharacteristics;
-import android.util.Range;
-import android.util.Size;
+import android.app.Activity;
+import android.graphics.Canvas;
+import org.telegram.ui.SaveToGallerySettingsActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class gx9 {
-    public final String a;
-    public final cz9 b;
-    public final CameraCharacteristics c;
-    public final Size d;
-    public final int e;
-    public final dz9 f;
-    public final ez9 g;
-    public final Range h;
-    public final wq i;
-    public final float j;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class gx9 extends xo {
+    public boolean s;
+    public final un w;
+    public final /* synthetic */ SaveToGallerySettingsActivity x;
 
-    public gx9(String str, cz9 cz9Var, CameraCharacteristics cameraCharacteristics, Size size, int i, dz9 dz9Var, ez9 ez9Var, Range range, wq wqVar, float f) {
-        this.a = str;
-        this.b = cz9Var;
-        this.c = cameraCharacteristics;
-        this.d = size;
-        this.e = i;
-        this.f = dz9Var;
-        this.g = ez9Var;
-        this.h = range;
-        this.i = wqVar;
-        this.j = f;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gx9(SaveToGallerySettingsActivity saveToGallerySettingsActivity, Activity activity) {
+        super(activity, true, true, false);
+        this.x = saveToGallerySettingsActivity;
+        this.w = new un(this);
+        getDrawable().K = true;
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float f = this.s ? 1.0f : 0.0f;
+        un unVar = this.w;
+        unVar.f(false, f);
+        int i = ave.s6;
+        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.x;
+        setTextColor(en2.f(unVar.c, saveToGallerySettingsActivity.getThemedColor(i), saveToGallerySettingsActivity.getThemedColor(ave.h6)));
+        super.dispatchDraw(canvas);
+    }
+
+    public final void e(boolean z, boolean z2) {
+        if (this.s != z) {
+            this.s = z;
+            this.w.f(z2, z ? 1.0f : 0.0f);
+            invalidate();
+        }
     }
 }

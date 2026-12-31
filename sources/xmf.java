@@ -1,32 +1,53 @@
 // default package
 
-import org.telegram.messenger.voip.Instance;
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.messenger.voip.VoIPService;
+import android.view.Choreographer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final /* synthetic */ class xmf implements NativeInstance.AudioLevelsCallback, NativeInstance.VideoSourcesCallback, Instance.OnStateUpdatedListener {
-    public final /* synthetic */ VoIPService a;
-    public final /* synthetic */ int b;
-
-    public /* synthetic */ xmf(VoIPService voIPService, int i) {
-        this.a = voIPService;
-        this.b = i;
+public final class xmf extends wmf implements Choreographer.FrameCallback {
+    @Override // wmf
+    public final void a() {
+        long j;
+        this.b.registerDisplayListener(this, pjf.r(null));
+        this.a.removeFrameCallback(this);
+        this.a.postFrameCallback(this);
+        if (this.b.getDisplay(0) != null) {
+            j = (long) (1.0E9d / r0.getRefreshRate());
+        } else {
+            log.g("VideoFrameReleaseHelper", "Unable to query display refresh rate");
+            j = -9223372036854775807L;
+        }
+        this.d = j;
     }
 
-    @Override // org.telegram.messenger.voip.Instance.OnStateUpdatedListener
-    public final void onStateUpdated(int i, boolean z) {
-        this.a.lambda$createGroupInstance$75(this.b, i, z);
+    @Override // wmf
+    public final void b() {
+        this.b.unregisterDisplayListener(this);
+        this.a.removeFrameCallback(this);
+        this.c = -9223372036854775807L;
+        this.d = -9223372036854775807L;
     }
 
-    @Override // org.telegram.messenger.voip.NativeInstance.VideoSourcesCallback
-    public final void run(long j, int[] iArr) {
-        this.a.lambda$createGroupInstance$74(this.b, j, iArr);
+    @Override // android.view.Choreographer.FrameCallback
+    public final void doFrame(long j) {
+        this.c = j;
+        this.a.removeFrameCallback(this);
+        this.a.postFrameCallbackDelayed(this, 500L);
     }
 
-    @Override // org.telegram.messenger.voip.NativeInstance.AudioLevelsCallback
-    public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
-        this.a.lambda$createGroupInstance$72(this.b, iArr, fArr, zArr);
+    @Override // android.hardware.display.DisplayManager.DisplayListener
+    public final void onDisplayChanged(int i) {
+        long j;
+        if (i == 0) {
+            this.a.removeFrameCallback(this);
+            this.a.postFrameCallback(this);
+            if (this.b.getDisplay(0) != null) {
+                j = (long) (1.0E9d / r5.getRefreshRate());
+            } else {
+                log.g("VideoFrameReleaseHelper", "Unable to query display refresh rate");
+                j = -9223372036854775807L;
+            }
+            this.d = j;
+        }
     }
 }

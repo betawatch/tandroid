@@ -1,18 +1,26 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public abstract class d2c extends TLObject {
-    public long access_hash;
-    public int dc_id;
-    public long id;
-    public int key_fingerprint;
-    public long size;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class d2c extends c2c {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "inputGroupCall";
+    }
 
-    public static d2c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (d2c) TLObject.TLdeserialize("EncryptedFile", i != -1476358952 ? i != -1038136962 ? i != 1248893260 ? null : new g2c() : new f2c() : new e2c(), inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.id = inputSerializedData.readInt64(z);
+        this.access_hash = inputSerializedData.readInt64(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-659913713);
+        outputSerializedData.writeInt64(this.id);
+        outputSerializedData.writeInt64(this.access_hash);
     }
 }

@@ -1,40 +1,23 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class m6b implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h7b b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class m6b extends CharacterStyle implements UpdateAppearance {
+    public final int a;
+    public final wue b;
 
-    public /* synthetic */ m6b(h7b h7bVar, byte b) {
-        this.a = b;
-        this.b = h7bVar;
+    public m6b(int i, wue wueVar) {
+        this.a = i;
+        this.b = wueVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        h7b h7bVar = this.b;
-        switch (b) {
-            case 0:
-                nm.h3(new m5b(h7bVar, tLObject, (byte) 1));
-                break;
-            case 1:
-                nm.h3(new m5b(h7bVar, tLObject, (byte) 2));
-                break;
-            case 2:
-                nm.h3(new m5b(h7bVar, tLObject, (byte) 3));
-                break;
-            case 3:
-                nm.h3(new m5b(h7bVar, tLObject, (byte) 4));
-                break;
-            default:
-                nm.h3(new m5b(h7bVar, tLObject, (byte) 0));
-                break;
-        }
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(ave.u0(this.a, this.b));
+        textPaint.setUnderlineText(true);
     }
 }

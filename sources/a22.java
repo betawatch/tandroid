@@ -1,31 +1,38 @@
 // default package
 
 import android.content.Context;
-import org.telegram.messenger.beta.R;
+import android.view.View;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class a22 extends f02 {
-    public final /* synthetic */ w22 C0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a22(w22 w22Var, ule uleVar, Context context) {
-        super(R.drawable.send_plane_24, uleVar, context, false);
-        this.C0 = w22Var;
+public final class a22 extends zef {
+    static {
+        zef.h(new a22());
     }
 
-    @Override // f02
-    public final boolean b() {
+    public static aff i(CharSequence charSequence, String str) {
+        aff M = aff.M(a22.class);
+        M.m = str;
+        M.n = charSequence;
+        return M;
+    }
+
+    @Override // zef
+    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
+        b22 b22Var = (b22) view;
+        CharSequence charSequence = affVar.m;
+        CharSequence charSequence2 = affVar.n;
+        b22Var.b.setText(charSequence);
+        b22Var.c.setText(charSequence2);
+    }
+
+    @Override // zef
+    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
+        return new b22(context, wueVar);
+    }
+
+    @Override // zef
+    public final boolean f() {
         return false;
-    }
-
-    @Override // f02
-    public final boolean c() {
-        return !this.C0.g2;
-    }
-
-    @Override // f02
-    public final int getFillColor() {
-        return yle.u0(yle.M5, this.C0.a);
     }
 }

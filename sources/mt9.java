@@ -1,28 +1,45 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Region;
 import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
+import android.os.Build;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class mt9 implements fu5 {
-    public final /* synthetic */ nt9 a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class mt9 extends Drawable {
+    public Paint a;
 
-    public mt9(nt9 nt9Var) {
-        this.a = nt9Var;
+    public final void a(Canvas canvas, Path path) {
+        canvas.save();
+        if (Build.VERSION.SDK_INT >= 26) {
+            canvas.clipOutPath(path);
+        } else {
+            canvas.clipPath(path, Region.Op.DIFFERENCE);
+        }
+        canvas.drawPath(path, this.a);
+        canvas.restore();
     }
 
-    @Override // fu5
-    public final void p(ImageReceiver imageReceiver) {
-        nt9 nt9Var = this.a;
-        nt9Var.m(nt9Var.W, true);
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        canvas.drawCircle(getBounds().centerX(), getBounds().centerY() - pm.M(1.0f), (getBounds().width() - pm.M(8.0f)) / 2.0f, this.a);
     }
 
-    @Override // fu5
-    public final void J(int i, Drawable drawable) {
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
     }
 
-    @Override // fu5
-    public final void A(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

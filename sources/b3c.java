@@ -1,29 +1,28 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class b3c extends y2c {
-    public ArrayList<TLRPC.Message> messages;
+public final class b3c extends v2c {
+    public x1c id;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "feedItemMessageGroup";
+        return "inputMediaGame";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.messages = Vector.deserialize(inputSerializedData, new nfe((byte) 22), z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.id = (x1c) TLObject.TLdeserialize("InputGame", readInt32 != -1020139510 ? readInt32 != 53231223 ? null : new y1c() : new z1c(), inputSerializedData, readInt32, z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1697598577);
-        Vector.serialize(outputSerializedData, this.messages);
+        outputSerializedData.writeInt32(-750828557);
+        this.id.serializeToStream(outputSerializedData);
     }
 }

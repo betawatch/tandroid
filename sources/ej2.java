@@ -1,324 +1,193 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
-import android.os.Looper;
-import android.util.SparseArray;
-import android.view.Choreographer;
+import android.view.MotionEvent;
 import android.view.View;
-import java.lang.reflect.Field;
-import java.util.Iterator;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.widget.LinearLayout;
+import androidx.core.widget.NestedScrollView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class ej2 implements Choreographer.FrameCallback {
-    public static final long[] r;
-    public static ej2 s;
-    public final Choreographer a;
-    public final SparseArray b;
-    public final oi9 c;
-    public final oi9 d;
-    public final oi9 e;
-    public long f;
-    public long h;
-    public int n;
+public final class ej2 extends NestedScrollView {
+    public final /* synthetic */ byte c0;
+    public boolean d0;
+    public final /* synthetic */ sy0 e0;
 
-    static {
-        int i;
-        boolean z;
-        int i2 = 60;
-        long[] jArr = new long[60];
-        int i3 = 0;
-        while (i3 < i2) {
-            int i4 = i3 + 1;
-            int i5 = 2;
-            int i6 = 1;
-            for (int i7 = 2; i7 <= i2; i7++) {
-                if (i2 % i7 == 0 && Math.abs(i7 - i4) < Math.abs(i6 - i4)) {
-                    i6 = i7;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ej2(sy0 sy0Var, Context context, byte b) {
+        super(context);
+        this.c0 = b;
+        this.e0 = sy0Var;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.c0) {
+            case 0:
+                gj2 gj2Var = (gj2) this.e0;
+                int scrollY = (int) ((getScrollY() + (gj2Var.p1 - gj2Var.u0)) - getTranslationY());
+                Drawable drawable = gj2Var.k1;
+                drawable.setBounds(0, scrollY, getMeasuredWidth(), pm.M(19.0f) + gj2Var.m1.getMeasuredHeight() + scrollY + gj2Var.u0);
+                drawable.draw(canvas);
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // androidx.core.widget.NestedScrollView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.c0) {
+            case 0:
+                gj2 gj2Var = (gj2) this.e0;
+                if (motionEvent.getAction() == 0 && gj2Var.p1 != 0 && motionEvent.getY() < gj2Var.p1) {
+                    gj2Var.dismiss();
+                    break;
+                } else {
+                    break;
                 }
-            }
-            int i8 = i2 / i6;
-            long j = 0;
-            for (int i9 = 0; i9 < i2; i9 += i8) {
-                j |= 1 << i9;
-            }
-            int i10 = i4 - i6;
-            int abs = Math.abs(i10);
-            int i11 = 0;
-            while (i11 < abs) {
-                int i12 = (((i11 << 1) + 1) * 60) / (abs << 1);
-                int i13 = 0;
-                while (true) {
-                    i = i2;
-                    if (i13 < i2) {
-                        int i14 = 0;
-                        while (i14 < i5) {
-                            int i15 = ((i12 + (i14 == 0 ? i13 : -i13)) + 60) % 60;
-                            long j2 = 1 << i15;
-                            long j3 = j & j2;
-                            if (i10 > 0) {
-                                if (j3 == 0 && (i8 % 2 != 0 || i15 % 2 != 0)) {
-                                    j |= j2;
-                                    z = true;
-                                    break;
-                                }
-                                i14++;
-                                i5 = 2;
-                            } else if (j3 != 0) {
-                                j &= ~j2;
-                                z = true;
-                                break;
-                            } else {
-                                i14++;
-                                i5 = 2;
-                            }
+                break;
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // androidx.core.widget.NestedScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        byte b = this.c0;
+        sy0 sy0Var = this.e0;
+        switch (b) {
+            case 0:
+                super.onLayout(z, i, i2, i3, i4);
+                ((gj2) sy0Var).y0();
+                break;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                ((khf) sy0Var).z0();
+                break;
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:6:0x0036, code lost:
+    
+        if (r2 < (pm.M(90.0f) + (r10 / 2))) goto L8;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x009a  */
+    @Override // androidx.core.widget.NestedScrollView, android.widget.FrameLayout, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onMeasure(int i, int i2) {
+        byte b = this.c0;
+        sy0 sy0Var = this.e0;
+        switch (b) {
+            case 0:
+                int size = View.MeasureSpec.getSize(i2);
+                gj2 gj2Var = (gj2) sy0Var;
+                measureChildWithMargins(gj2Var.m1, i, 0, i2, 0);
+                int measuredHeight = gj2Var.m1.getMeasuredHeight();
+                int i3 = (size / 5) * 3;
+                int i4 = size - i3;
+                if (!gj2Var.o1 && measuredHeight - i4 >= pm.M(90.0f)) {
+                    if (measuredHeight >= pm.M(90.0f) + (size / 2)) {
+                        int M = pm.M(108.0f) + (measuredHeight / 2);
+                        if (i4 < M) {
+                            i3 = size - M;
                         }
-                        z = false;
-                        if (!z) {
-                            i13++;
-                            i2 = i;
-                            i5 = 2;
+                        if (getPaddingTop() != i3) {
+                            this.d0 = true;
+                            setPadding(0, i3, 0, 0);
+                            this.d0 = false;
                         }
+                        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
+                        break;
                     }
                 }
-                i11++;
-                i2 = i;
-                i5 = 2;
-            }
-            jArr[i3] = j;
-            i3 = i4;
-        }
-        r = jArr;
-    }
-
-    public ej2() {
-        Choreographer choreographer = Choreographer.getInstance();
-        this.a = choreographer;
-        this.b = new SparseArray();
-        this.c = new oi9(0, false);
-        this.d = new oi9(0, false);
-        this.e = new oi9(0, false);
-        choreographer.postFrameCallback(this);
-    }
-
-    public static void d() {
-        if (Looper.myLooper() == Looper.getMainLooper()) {
-            return;
-        }
-        rfe.b("Choreographer60FpsContent must be used on the main thread");
-    }
-
-    public static ej2 e() {
-        d();
-        ej2 ej2Var = s;
-        if (ej2Var != null) {
-            return ej2Var;
-        }
-        ej2 ej2Var2 = new ej2();
-        s = ej2Var2;
-        return ej2Var2;
-    }
-
-    public final void a(int i, Runnable runnable) {
-        d();
-        if (runnable == null) {
-            return;
-        }
-        int max = Math.max(1, Math.min(i, 60));
-        h(runnable);
-        f(max).c.add(runnable);
-    }
-
-    public final void b(qn qnVar, int i) {
-        d();
-        int max = Math.max(1, Math.min(i, 60));
-        g(qnVar);
-        f(max).b.add(qnVar);
-    }
-
-    public final void c(int i, Runnable runnable) {
-        d();
-        if (runnable == null) {
-            return;
-        }
-        int max = Math.max(1, Math.min(i, 60));
-        i(runnable);
-        dj2 f = f(max);
-        oi9 oi9Var = f.d;
-        if (oi9Var == null) {
-            oi9Var = new oi9(0, false);
-            f.d = oi9Var;
-        }
-        oi9Var.add(runnable);
-    }
-
-    @Override // android.view.Choreographer.FrameCallback
-    public final void doFrame(long j) {
-        long j2 = this.h;
-        long j3 = 0;
-        if (j2 == 0) {
-            this.h = j;
-        } else {
-            long j4 = (j - j2) + this.f;
-            this.f = j4;
-            this.h = j;
-            if (j4 >= 16666666) {
-                this.f = j4 % 16666666;
-                oi9 oi9Var = this.d;
-                oi9 oi9Var2 = this.c;
-                oi9 oi9Var3 = this.e;
-                SparseArray sparseArray = this.b;
-                long j5 = 1 << this.n;
-                int i = 0;
-                while (i < sparseArray.size()) {
-                    dj2 dj2Var = (dj2) sparseArray.valueAt(i);
-                    if ((dj2Var.a & j5) != j3) {
-                        oi9 oi9Var4 = dj2Var.d;
-                        if (oi9Var4 != null) {
-                            dj2Var.d = null;
-                            Iterator it = oi9Var4.iterator();
-                            while (it.hasNext()) {
-                                ((Runnable) it.next()).run();
-                            }
-                        }
-                        Iterator it2 = dj2Var.b.iterator();
-                        while (it2.hasNext()) {
-                            qn qnVar = (qn) it2.next();
-                            switch (qnVar.a) {
-                                case 0:
-                                    rn rnVar = (rn) qnVar.b;
-                                    int i2 = rnVar.T0 + 1;
-                                    rnVar.T0 = i2;
-                                    if (i2 > 10) {
-                                        rnVar.U0 = true;
-                                    }
-                                    rnVar.i();
-                                    if (!rnVar.X0) {
-                                        break;
-                                    } else {
-                                        rnVar.W0 = true;
-                                        rnVar.t();
-                                        break;
-                                    }
-                                case 1:
-                                    EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) qnVar.b;
-                                    Field field = EditTextBoldCursor.I1;
-                                    editTextBoldCursor.invalidate();
-                                    break;
-                                default:
-                                    ic9 ic9Var = (ic9) qnVar.b;
-                                    int i3 = ic9Var.M0 + 1;
-                                    ic9Var.M0 = i3;
-                                    if (i3 > 10) {
-                                        ic9Var.N0 = true;
-                                    }
-                                    ic9Var.h();
-                                    if (!ic9Var.Q0) {
-                                        break;
-                                    } else {
-                                        ic9Var.P0 = true;
-                                        ic9Var.t();
-                                        break;
-                                    }
-                            }
-                        }
-                        Iterator it3 = dj2Var.c.iterator();
-                        while (it3.hasNext()) {
-                            ((Runnable) it3.next()).run();
-                        }
-                    }
-                    i++;
-                    j3 = 0;
+                i3 = size - measuredHeight;
+                if (getPaddingTop() != i3) {
                 }
-                Iterator it4 = oi9Var3.iterator();
-                while (it4.hasNext()) {
-                    ((View) it4.next()).invalidate();
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
+                break;
+            default:
+                int size2 = View.MeasureSpec.getSize(i2);
+                LinearLayout linearLayout = ((khf) sy0Var).o1;
+                measureChildWithMargins(linearLayout, i, 0, i2, 0);
+                int measuredHeight2 = linearLayout.getMeasuredHeight();
+                int i5 = (size2 / 5) << 1;
+                if (measuredHeight2 - (size2 - i5) >= pm.M(90.0f)) {
+                    break;
                 }
-                Iterator it5 = oi9Var2.iterator();
-                while (it5.hasNext()) {
-                    ((Drawable) it5.next()).invalidateSelf();
+                i5 = size2 - measuredHeight2;
+                if (i5 < 0) {
+                    i5 = 0;
                 }
-                oi9Var3.clear();
-                oi9Var2.clear();
-                if (this.n % 2 == 0) {
-                    Iterator it6 = oi9Var.iterator();
-                    while (it6.hasNext()) {
-                        ((Drawable) it6.next()).invalidateSelf();
-                    }
-                    oi9Var.clear();
+                if (getPaddingTop() != i5) {
+                    this.d0 = true;
+                    setPadding(0, i5, 0, 0);
+                    this.d0 = false;
                 }
-                int i4 = this.n + 1;
-                this.n = i4;
-                if (i4 == 60) {
-                    this.n = 0;
-                }
-            }
-        }
-        this.a.postFrameCallback(this);
-    }
-
-    public final dj2 f(int i) {
-        int max = Math.max(1, Math.min(i, 60));
-        SparseArray sparseArray = this.b;
-        dj2 dj2Var = (dj2) sparseArray.get(max);
-        if (dj2Var != null) {
-            return dj2Var;
-        }
-        dj2 dj2Var2 = new dj2(r[max - 1]);
-        sparseArray.put(max, dj2Var2);
-        return dj2Var2;
-    }
-
-    public final void g(qn qnVar) {
-        d();
-        if (qnVar == null) {
-            return;
-        }
-        int i = 0;
-        while (true) {
-            SparseArray sparseArray = this.b;
-            if (i >= sparseArray.size() || ((dj2) sparseArray.valueAt(i)).b.remove(qnVar)) {
-                return;
-            } else {
-                i++;
-            }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
+                break;
         }
     }
 
-    public final void h(Runnable runnable) {
-        d();
-        if (runnable == null) {
-            return;
-        }
-        int i = 0;
-        while (true) {
-            SparseArray sparseArray = this.b;
-            if (i >= sparseArray.size() || ((dj2) sparseArray.valueAt(i)).c.remove(runnable)) {
-                return;
-            } else {
-                i++;
-            }
+    @Override // androidx.core.widget.NestedScrollView, android.view.View
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        byte b = this.c0;
+        sy0 sy0Var = this.e0;
+        switch (b) {
+            case 0:
+                super.onScrollChanged(i, i2, i3, i4);
+                ((gj2) sy0Var).y0();
+                break;
+            default:
+                super.onScrollChanged(i, i2, i3, i4);
+                ((khf) sy0Var).z0();
+                break;
         }
     }
 
-    public final void i(Runnable runnable) {
-        d();
-        if (runnable == null) {
-            return;
+    @Override // androidx.core.widget.NestedScrollView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.c0) {
+            case 0:
+                return !((gj2) this.e0).L && super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
         }
-        int i = 0;
-        while (true) {
-            SparseArray sparseArray = this.b;
-            if (i >= sparseArray.size()) {
-                return;
-            }
-            oi9 oi9Var = ((dj2) sparseArray.valueAt(i)).d;
-            if (oi9Var != null && oi9Var.remove(runnable)) {
-                return;
-            } else {
-                i++;
-            }
+    }
+
+    @Override // androidx.core.widget.NestedScrollView, android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        switch (this.c0) {
+            case 0:
+                if (!this.d0) {
+                    super.requestLayout();
+                    break;
+                }
+                break;
+            default:
+                if (!this.d0) {
+                    super.requestLayout();
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        switch (this.c0) {
+            case 0:
+                super.setTranslationY(f);
+                ((gj2) this.e0).y0();
+                break;
+            default:
+                super.setTranslationY(f);
+                break;
         }
     }
 }

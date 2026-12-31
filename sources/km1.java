@@ -1,246 +1,29 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Rect;
-import android.view.MotionEvent;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class km1 {
-    public nh0 a;
-    public float b;
-    public boolean c;
-    public float d;
-    public float e;
-    public long f;
-    public ValueAnimator g;
-    public Rect h;
-    public Rect i;
-    public Rect j;
-    public float k;
-    public float l;
-    public float m;
-    public im1[] n;
+public final /* synthetic */ class km1 implements DialogInterface.OnShowListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wu1 b;
 
-    public final boolean a(int i, int i2, int i3) {
-        im1 im1Var;
-        Rect rect = this.i;
-        Rect rect2 = this.h;
-        im1[] im1VarArr = this.n;
-        if (i3 != 0) {
-            if (i3 == 1 && (im1Var = im1VarArr[0]) != null && im1Var.a != 4) {
-                if (rect2.contains(i, i2) && im1VarArr[0].a != 1) {
-                    im1 im1Var2 = new im1(this, 1);
-                    im1VarArr[1] = im1Var2;
-                    im1Var2.c = this.k;
-                    im1Var2.b = i;
-                    im1Var2.a();
-                    ValueAnimator valueAnimator = this.g;
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                        return true;
-                    }
-                } else if (rect.contains(i, i2) && im1VarArr[0].a != 2) {
-                    im1 im1Var3 = new im1(this, 2);
-                    im1VarArr[1] = im1Var3;
-                    im1Var3.d = this.l;
-                    im1Var3.b = i;
-                    im1Var3.a();
-                    ValueAnimator valueAnimator2 = this.g;
-                    if (valueAnimator2 != null) {
-                        valueAnimator2.cancel();
-                    }
-                }
-                return true;
-            }
-            return false;
-        }
-        if (rect2.contains(i, i2)) {
-            im1 im1Var4 = im1VarArr[0];
-            if (im1Var4 != null) {
-                im1VarArr[1] = im1Var4;
-            }
-            im1 im1Var5 = new im1(this, 1);
-            im1VarArr[0] = im1Var5;
-            im1Var5.c = this.k;
-            im1Var5.b = i;
-            im1Var5.a();
-            ValueAnimator valueAnimator3 = this.g;
-            if (valueAnimator3 != null) {
-                valueAnimator3.cancel();
-                return true;
-            }
-        } else if (rect.contains(i, i2)) {
-            im1 im1Var6 = im1VarArr[0];
-            if (im1Var6 != null) {
-                im1VarArr[1] = im1Var6;
-            }
-            im1 im1Var7 = new im1(this, 2);
-            im1VarArr[0] = im1Var7;
-            im1Var7.d = this.l;
-            im1Var7.b = i;
-            im1Var7.a();
-            ValueAnimator valueAnimator4 = this.g;
-            if (valueAnimator4 != null) {
-                valueAnimator4.cancel();
-                return true;
-            }
-        } else {
-            if (!this.j.contains(i, i2)) {
-                if (i2 < rect2.bottom && i2 > rect2.top) {
-                    this.c = true;
-                    this.d = i;
-                    this.e = i2;
-                    this.f = System.currentTimeMillis();
-                    ValueAnimator valueAnimator5 = this.g;
-                    if (valueAnimator5 != null) {
-                        if (valueAnimator5.isRunning()) {
-                            this.a.a(this.k, this.l, true);
-                        }
-                        this.g.cancel();
-                        return true;
-                    }
-                }
-                return false;
-            }
-            im1 im1Var8 = new im1(this, 4);
-            im1VarArr[0] = im1Var8;
-            im1Var8.d = this.l;
-            im1Var8.c = this.k;
-            im1Var8.b = i;
-            im1Var8.a();
-            ValueAnimator valueAnimator6 = this.g;
-            if (valueAnimator6 != null) {
-                valueAnimator6.cancel();
-                return true;
-            }
-        }
-        return true;
+    public /* synthetic */ km1(wu1 wu1Var, byte b) {
+        this.a = b;
+        this.b = wu1Var;
     }
 
-    public final boolean b(int i, int i2) {
-        im1 im1Var;
-        boolean z;
-        if (this.c || (im1Var = this.n[i2]) == null) {
-            return false;
+    @Override // android.content.DialogInterface.OnShowListener
+    public final void onShow(DialogInterface dialogInterface) {
+        byte b = this.a;
+        wu1 wu1Var = this.b;
+        switch (b) {
+            case 0:
+                wu1Var.Gc(false);
+                break;
+            default:
+                wu1Var.Gc(false);
+                break;
         }
-        byte b = im1Var.a;
-        float f = im1Var.c;
-        float f2 = im1Var.d;
-        int i3 = im1Var.b;
-        if (b == 1) {
-            float f3 = f - ((i3 - i) / this.b);
-            this.k = f3;
-            if (f3 < 0.0f) {
-                this.k = 0.0f;
-                f3 = 0.0f;
-            }
-            float f4 = this.l;
-            float f5 = f4 - f3;
-            float f6 = this.m;
-            if (f5 < f6) {
-                this.k = f4 - f6;
-            }
-            z = true;
-        } else {
-            z = false;
-        }
-        if (b == 2) {
-            float f7 = f2 - ((i3 - i) / this.b);
-            this.l = f7;
-            if (f7 > 1.0f) {
-                this.l = 1.0f;
-                f7 = 1.0f;
-            }
-            float f8 = this.k;
-            float f9 = f7 - f8;
-            float f10 = this.m;
-            if (f9 < f10) {
-                this.l = f8 + f10;
-            }
-            z = true;
-        }
-        if (b == 4) {
-            float f11 = (i3 - i) / this.b;
-            float f12 = f - f11;
-            this.k = f12;
-            float f13 = f2 - f11;
-            this.l = f13;
-            if (f12 < 0.0f) {
-                this.k = 0.0f;
-                f13 = f2 - f;
-                this.l = f13;
-            }
-            if (f13 > 1.0f) {
-                this.l = 1.0f;
-                this.k = 1.0f - (f2 - f);
-            }
-            z = true;
-        }
-        if (z) {
-            this.a.A(true, false, false);
-        }
-        return true;
-    }
-
-    public final boolean c(int i, MotionEvent motionEvent) {
-        ValueAnimator valueAnimator;
-        ValueAnimator valueAnimator2;
-        float f;
-        float f2;
-        im1[] im1VarArr = this.n;
-        if (i != 0) {
-            im1 im1Var = im1VarArr[1];
-            if (im1Var != null && (valueAnimator = im1Var.e) != null) {
-                valueAnimator.cancel();
-            }
-            im1VarArr[1] = null;
-            return false;
-        }
-        if (!this.c) {
-            im1 im1Var2 = im1VarArr[0];
-            if (im1Var2 != null && (valueAnimator2 = im1Var2.e) != null) {
-                valueAnimator2.cancel();
-            }
-            im1VarArr[0] = null;
-            im1 im1Var3 = im1VarArr[1];
-            if (im1Var3 != null) {
-                im1VarArr[0] = im1Var3;
-                im1VarArr[1] = null;
-            }
-            return false;
-        }
-        this.c = false;
-        float x = this.d - motionEvent.getX();
-        float y = this.e - motionEvent.getY();
-        if (motionEvent.getAction() == 1 && System.currentTimeMillis() - this.f < 300) {
-            if (Math.sqrt((y * y) + (x * x)) < nm.M(10.0f)) {
-                float f3 = (this.d - nh0.o1) / this.b;
-                float f4 = this.l;
-                float f5 = this.k;
-                float f6 = f4 - f5;
-                float f7 = f6 / 2.0f;
-                float f8 = f3 - f7;
-                float f9 = f3 + f7;
-                if (f8 < 0.0f) {
-                    f = f6;
-                    f2 = 0.0f;
-                } else {
-                    if (f9 > 1.0f) {
-                        f8 = 1.0f - f6;
-                        f = 1.0f;
-                    } else {
-                        f = f9;
-                    }
-                    f2 = f8;
-                }
-                this.g = ValueAnimator.ofFloat(0.0f, 1.0f);
-                this.a.a(f2, f, true);
-                this.g.addUpdateListener(new gn(this, f5, f2, f4, f, (byte) 1));
-                this.g.setInterpolator(nh0.G1);
-                this.g.start();
-            }
-        }
-        return true;
     }
 }

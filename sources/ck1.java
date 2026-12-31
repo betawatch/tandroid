@@ -1,72 +1,71 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class ck1 {
-    public final int a;
-    public final int b;
-    public final float[] c;
-    public final boolean d;
-    public final boolean e;
+import android.app.Activity;
+import android.view.View;
+import java.util.ArrayList;
 
-    public ck1(int i, int i2, float[] fArr) {
-        boolean z = false;
-        wyh.e("Input channel count must be positive.", i > 0);
-        wyh.e("Output channel count must be positive.", i2 > 0);
-        wyh.e("Coefficient array length is invalid.", fArr.length == i * i2);
-        this.a = i;
-        this.b = i2;
-        for (int i3 = 0; i3 < fArr.length; i3++) {
-            if (fArr[i3] < 0.0f) {
-                ej6.j(sh4.p(i3, "Coefficient at index ", " is negative."));
-                throw null;
-            }
-        }
-        this.c = fArr;
-        int i4 = 0;
-        boolean z2 = true;
-        boolean z3 = true;
-        boolean z4 = true;
-        while (i4 < i) {
-            int i5 = 0;
-            while (i5 < i2) {
-                float f = this.c[(this.b * i4) + i5];
-                boolean z5 = i4 == i5;
-                if (f != 1.0f && z5) {
-                    z4 = false;
-                }
-                if (f != 0.0f) {
-                    z2 = false;
-                    if (!z5) {
-                        z3 = false;
-                    }
-                }
-                i5++;
-            }
-            i4++;
-        }
-        this.d = z2;
-        if (this.a == this.b && z3 && z4) {
-            z = true;
-        }
-        this.e = z;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class ck1 extends mrf {
+    public final Activity a;
+    public final int b;
+    public final int c;
+    public final wue d;
+    public final ArrayList e = new ArrayList();
+    public final /* synthetic */ dk1 f;
+
+    public ck1(dk1 dk1Var, Activity activity, int i, long j, int i2, wue wueVar) {
+        this.f = dk1Var;
+        this.a = activity;
+        this.b = i;
+        this.c = i2;
+        this.d = wueVar;
+        i();
     }
 
-    public static ck1 a(int i, int i2) {
-        float[] fArr;
-        if (i == i2) {
-            fArr = new float[i2 * i2];
-            for (int i3 = 0; i3 < i2; i3++) {
-                fArr[(i2 * i3) + i3] = 1.0f;
-            }
-        } else if (i == 1 && i2 == 2) {
-            fArr = new float[]{1.0f, 1.0f};
-        } else {
-            if (i != 2 || i2 != 1) {
-                throw new UnsupportedOperationException("Default channel mixing coefficients for " + i + "->" + i2 + " are not yet implemented.");
-            }
-            fArr = new float[]{0.5f, 0.5f};
+    @Override // mrf
+    public final void b(View view, int i, int i2) {
+        this.f.b.K(view);
+    }
+
+    @Override // mrf
+    public final View d(int i) {
+        return new bk1(this.f, this.a, i, this.b, this.c, new ze((Object) this, i, (byte) 14), this.d);
+    }
+
+    @Override // mrf
+    public final int e() {
+        return this.e.size();
+    }
+
+    @Override // mrf
+    public final CharSequence g(int i) {
+        int h = h(i);
+        return h != 0 ? h != 1 ? "" : rf6.M0(2131747953, null) : rf6.M0(2131747954, null);
+    }
+
+    @Override // mrf
+    public final int h(int i) {
+        if (i < 0) {
+            return 1;
         }
-        return new ck1(i, i2, fArr);
+        ArrayList arrayList = this.e;
+        if (i < arrayList.size()) {
+            return ((aff) arrayList.get(i)).A;
+        }
+        return 1;
+    }
+
+    public final void i() {
+        ArrayList arrayList = this.e;
+        arrayList.clear();
+        dk1 dk1Var = this.f;
+        if (!dk1Var.r.isEmpty()) {
+            arrayList.add(aff.F(1));
+        }
+        if (dk1Var.s.isEmpty()) {
+            return;
+        }
+        arrayList.add(aff.F(0));
     }
 }

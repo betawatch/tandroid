@@ -1,138 +1,149 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Path;
-import android.view.TextureView;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
+import android.os.SystemClock;
+import android.util.SparseArray;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class gb7 extends FrameLayout {
-    public final Matrix a;
-    public final float[] b;
-    private final Path c;
-    public final /* synthetic */ i78 d;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class gb7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gg7 b;
+    public final /* synthetic */ int c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gb7(i78 i78Var, Context context) {
-        super(context);
-        this.d = i78Var;
-        this.a = new Matrix();
-        this.b = new float[8];
-        this.c = new Path();
+    public /* synthetic */ gb7(gg7 gg7Var, int i, byte b) {
+        this.a = b;
+        this.b = gg7Var;
+        this.c = i;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        pd2 cell;
-        ImageReceiver photoImage;
-        i78 i78Var = this.d;
-        hb7 hb7Var = i78Var.w0;
-        if (view != i78Var.B0) {
-            return super.drawChild(canvas, view, j);
+    /* JADX WARN: Removed duplicated region for block: B:32:0x0082  */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x0094  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        int i;
+        boolean z;
+        long j;
+        boolean z2;
+        long j2;
+        long j3;
+        int i2 = 0;
+        boolean z3 = true;
+        switch (this.a) {
+            case 0:
+                this.b.getConnectionsManager().cancelRequestsForGuid(this.c);
+                break;
+            case 1:
+                gg7 gg7Var = this.b;
+                int i3 = this.c;
+                if ((gg7Var.T1 == null && gg7Var.U1 == null && !gg7Var.R1) || ((i = gg7Var.S1) != 0 && i3 < i)) {
+                    bm6 bm6Var = null;
+                    Utilities.d.b(new la7(gg7Var, bm6Var, bm6Var, (byte) 2));
+                    break;
+                }
+                break;
+            case 2:
+                gg7 gg7Var2 = this.b;
+                int i4 = this.c;
+                long elapsedRealtime = SystemClock.elapsedRealtime();
+                bm6 bm6Var2 = gg7Var2.G0;
+                int m = bm6Var2.m();
+                int i5 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                int i6 = 0;
+                while (i6 < m) {
+                    SparseArray sparseArray = (SparseArray) bm6Var2.n(i6);
+                    if (sparseArray == null) {
+                        z = z3;
+                        j = elapsedRealtime;
+                    } else {
+                        int size = sparseArray.size();
+                        int i7 = i2;
+                        while (true) {
+                            int i8 = 1000;
+                            if (i7 < size) {
+                                z77 z77Var = (z77) sparseArray.valueAt(i7);
+                                soc socVar = ((hgc) z77Var.k.media).poll;
+                                int i9 = socVar.close_date;
+                                boolean z4 = (i9 == 0 || socVar.closed) ? false : z3;
+                                if (z4) {
+                                    if (i9 <= i4) {
+                                        z2 = z3;
+                                        j2 = elapsedRealtime;
+                                        boolean z5 = z2;
+                                        if (Math.abs(j2 - z77Var.w0) < i8) {
+                                            z77Var.w0 = j2;
+                                            jbe jbeVar = new jbe();
+                                            jbeVar.peer = gg7Var2.n1(z77.E0(z77Var.k));
+                                            jbeVar.msg_id = z77Var.j1();
+                                            fac facVar = z77Var.k;
+                                            if (facVar != null && z77Var.D == 17) {
+                                                mfc s1 = z77.s1(facVar);
+                                                if (s1 instanceof hgc) {
+                                                    j3 = ((hgc) s1).poll.hash;
+                                                    jbeVar.poll_hash = j3;
+                                                    gg7Var2.getConnectionsManager().sendRequest(jbeVar, new x91(gg7Var2, z4, (byte) 6));
+                                                }
+                                            }
+                                            j3 = 0;
+                                            jbeVar.poll_hash = j3;
+                                            gg7Var2.getConnectionsManager().sendRequest(jbeVar, new x91(gg7Var2, z4, (byte) 6));
+                                        } else if (!z77Var.v0 && !z4) {
+                                            sparseArray.remove(z77Var.j1());
+                                            size--;
+                                            i7--;
+                                        }
+                                        i7++;
+                                        z3 = z5;
+                                        elapsedRealtime = j2;
+                                    } else {
+                                        i5 = Math.min(i5, i9 - i4);
+                                    }
+                                }
+                                z2 = z3;
+                                i8 = 30000;
+                                j2 = elapsedRealtime;
+                                boolean z52 = z2;
+                                if (Math.abs(j2 - z77Var.w0) < i8) {
+                                }
+                                i7++;
+                                z3 = z52;
+                                elapsedRealtime = j2;
+                            } else {
+                                z = z3;
+                                j = elapsedRealtime;
+                                if (i5 < 5) {
+                                    gg7Var2.I0 = Math.min(gg7Var2.I0, System.currentTimeMillis() - ((5 - i5) * 1000));
+                                }
+                                if (sparseArray.size() == 0) {
+                                    bm6Var2.l(bm6Var2.j(i6));
+                                    m--;
+                                    i6--;
+                                }
+                            }
+                        }
+                    }
+                    i6++;
+                    i2 = 0;
+                    z3 = z;
+                    elapsedRealtime = j;
+                }
+                gg7Var2.H0 = bm6Var2.m();
+                break;
+            default:
+                gg7 gg7Var3 = this.b;
+                int i10 = this.c;
+                if (i10 != 1) {
+                    gg7Var3.y4(i10);
+                    break;
+                } else {
+                    gg7Var3.m0 = false;
+                    gg7Var3.B();
+                    break;
+                }
         }
-        cell = i78Var.getCell();
-        int i = 0;
-        if (cell == null || (photoImage = cell.getPhotoImage()) == null) {
-            return false;
-        }
-        Matrix matrix = this.a;
-        matrix.reset();
-        float max = Math.max(photoImage.Q0 / i78Var.D0, photoImage.R0 / i78Var.E0);
-        matrix.postScale((i78Var.D0 / i78Var.B0.getWidth()) * max, (i78Var.E0 / i78Var.B0.getHeight()) * max);
-        matrix.postTranslate((photoImage.q() + (cell.getX() + hb7Var.getX())) - ((i78Var.D0 * max) / 2.0f), (photoImage.r() + (cell.getY() + hb7Var.getY())) - ((i78Var.E0 * max) / 2.0f));
-        i78Var.B0.setTransform(matrix);
-        canvas.save();
-        this.c.rewind();
-        nm.P.set(cell.getX() + hb7Var.getX() + photoImage.O0, cell.getY() + hb7Var.getY() + photoImage.P0, photoImage.v() + cell.getX() + hb7Var.getX(), photoImage.w() + cell.getY() + hb7Var.getY());
-        while (true) {
-            int[] iArr = photoImage.a1;
-            int length = iArr.length;
-            float[] fArr = this.b;
-            if (i >= length) {
-                this.c.addRoundRect(nm.P, fArr, Path.Direction.CW);
-                canvas.clipPath(this.c);
-                boolean drawChild = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild;
-            }
-            int i2 = i << 1;
-            float f = iArr[i];
-            fArr[i2] = f;
-            fArr[i2 + 1] = f;
-            i++;
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        i78 i78Var = this.d;
-        hb7 hb7Var = i78Var.w0;
-        int measuredWidth = hb7Var.getMeasuredWidth();
-        for (int i5 = 0; i5 < hb7Var.getChildCount(); i5++) {
-            View childAt = hb7Var.getChildAt(i5);
-            int left = childAt.getLeft();
-            childAt.getRight();
-            if (childAt instanceof pd2) {
-                pd2 pd2Var = (pd2) childAt;
-                left = childAt.getLeft() + pd2Var.getBoundsLeft();
-                childAt.getLeft();
-                pd2Var.getBoundsRight();
-            } else if (childAt instanceof pm1) {
-                pm1 pm1Var = (pm1) childAt;
-                left = childAt.getLeft() + pm1Var.getBoundsLeft();
-                childAt.getLeft();
-                pm1Var.getBoundsRight();
-            }
-            measuredWidth = Math.min(left, measuredWidth);
-        }
-        hb7Var.layout(-measuredWidth, 0, hb7Var.getMeasuredWidth() - measuredWidth, hb7Var.getMeasuredHeight());
-        TextureView textureView = i78Var.B0;
-        if (textureView != null) {
-            textureView.layout(0, 0, getMeasuredWidth(), hb7Var.getMeasuredHeight());
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int left;
-        int boundsRight;
-        i78 i78Var = this.d;
-        hb7 hb7Var = i78Var.w0;
-        hb7Var.measure(i, 0);
-        TextureView textureView = i78Var.B0;
-        if (textureView != null) {
-            textureView.measure(View.MeasureSpec.makeMeasureSpec(hb7Var.getMeasuredWidth(), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hb7Var.getMeasuredHeight(), TLObject.FLAG_30));
-        }
-        int measuredWidth = hb7Var.getMeasuredWidth();
-        int i3 = 0;
-        for (int i4 = 0; i4 < hb7Var.getChildCount(); i4++) {
-            View childAt = hb7Var.getChildAt(i4);
-            int left2 = childAt.getLeft();
-            int right = childAt.getRight();
-            if (childAt instanceof pd2) {
-                pd2 pd2Var = (pd2) childAt;
-                left2 = childAt.getLeft() + pd2Var.getBoundsLeft();
-                left = childAt.getLeft();
-                boundsRight = pd2Var.getBoundsRight();
-            } else if (childAt instanceof pm1) {
-                pm1 pm1Var = (pm1) childAt;
-                left2 = childAt.getLeft() + pm1Var.getBoundsLeft();
-                left = childAt.getLeft();
-                boundsRight = pm1Var.getBoundsRight();
-            } else {
-                measuredWidth = Math.min(left2, measuredWidth);
-                i3 = Math.max(right, i3);
-            }
-            right = boundsRight + left;
-            measuredWidth = Math.min(left2, measuredWidth);
-            i3 = Math.max(right, i3);
-        }
-        setMeasuredDimension(i3 - measuredWidth, hb7Var.getMeasuredHeight());
     }
 }

@@ -1,21 +1,260 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.os.Build;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class qfb {
-    public int a;
-    public String b;
-    public TLRPC.Photo c;
-    public TLRPC.Document d;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class qfb extends View {
+    public final TextPaint a;
+    public final pfb b;
+    public CharSequence c;
+    public Runnable d;
+    public boolean e;
+    public boolean f;
+    public CharSequence h;
+    public StaticLayout n;
 
-    public static qfb a(puc pucVar) {
-        qfb qfbVar = new qfb();
-        qfbVar.a = pucVar.album_id;
-        qfbVar.b = pucVar.title;
-        qfbVar.c = pucVar.icon_photo;
-        qfbVar.d = pucVar.icon_video;
-        return qfbVar;
+    public qfb(Context context) {
+        super(context);
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        this.b = new pfb(this, textPaint);
+    }
+
+    public final int a() {
+        if (this.e) {
+            return getPaddingBottom() + getPaddingTop() + (getWidth() > 0 ? b().getHeight() : 0);
+        }
+        return getPaddingBottom() + getPaddingTop() + ((int) Math.ceil(this.b.B.a()));
+    }
+
+    public final StaticLayout b() {
+        int max = Math.max(1, (getWidth() - getPaddingLeft()) - getPaddingRight());
+        CharSequence charSequence = this.h;
+        if (charSequence == null) {
+            charSequence = "";
+        }
+        StaticLayout staticLayout = this.n;
+        if (staticLayout == null || staticLayout.getText() != charSequence || this.n.getWidth() != max) {
+            this.n = StaticLayout.Builder.obtain(charSequence, 0, charSequence.length(), this.a, max).build();
+        }
+        return this.n;
+    }
+
+    public final void c(CharSequence charSequence, int i, int i2, int i3, int i4, boolean z) {
+        int i5;
+        this.h = charSequence;
+        CharSequence charSequence2 = this.c;
+        boolean z2 = charSequence2 != null && i2 >= 0 && i4 > i2 && i4 <= charSequence2.length();
+        this.f = !z2;
+        if (!this.e) {
+            try {
+                if (z2) {
+                    this.b.j(charSequence, i, this.c.subSequence(i2, i4), Math.max(i2, Math.min(i3, i4)) - i2, z);
+                } else {
+                    pfb pfbVar = this.b;
+                    pfbVar.getClass();
+                    pfbVar.j(charSequence, charSequence.length(), null, 0, z);
+                }
+            } catch (Exception e) {
+                qe4.g(e, true);
+                this.e = true;
+                this.n = null;
+            }
+        }
+        try {
+            i5 = a();
+        } catch (Exception unused) {
+            i5 = -1;
+        }
+        if (getMeasuredHeight() == 0 || i5 != getMeasuredHeight()) {
+            requestLayout();
+        }
+        invalidate();
+    }
+
+    public final void d(aa6 aa6Var) {
+        float lineSpacingExtra = aa6Var.getLineSpacingExtra();
+        float lineSpacingMultiplier = aa6Var.getLineSpacingMultiplier();
+        pfb pfbVar = this.b;
+        pfbVar.m = lineSpacingExtra;
+        pfbVar.n = lineSpacingMultiplier;
+        if (Build.VERSION.SDK_INT >= 28) {
+            pfbVar.o = aa6Var.isFallbackLineSpacing();
+        }
+        this.a.setLetterSpacing(aa6Var.getLetterSpacing());
+    }
+
+    public TextPaint getPaint() {
+        return this.a;
+    }
+
+    public CharSequence getText() {
+        return this.b.q;
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        try {
+            pfb pfbVar = this.b;
+            View view = pfbVar.a;
+            StaticLayout staticLayout = pfbVar.r;
+            if (staticLayout != null) {
+                pfbVar.C = pn.update(0, view, pfbVar.C, staticLayout);
+            }
+            StaticLayout staticLayout2 = pfbVar.u;
+            if (staticLayout2 != null) {
+                pfbVar.D = pn.update(0, view, pfbVar.D, staticLayout2);
+            }
+        } catch (Exception e) {
+            qe4.g(e, true);
+            this.e = true;
+            this.n = null;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        try {
+            pfb pfbVar = this.b;
+            pfbVar.e.b = -1L;
+            View view = pfbVar.a;
+            pn.release(view, pfbVar.C);
+            pn.release(view, pfbVar.D);
+            pfbVar.D = null;
+            pfbVar.C = null;
+        } catch (Exception e) {
+            qe4.g(e, true);
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:12:0x0042 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:21:0x0071  */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x0078 A[Catch: Exception -> 0x0082, TryCatch #4 {Exception -> 0x0082, blocks: (B:23:0x0074, B:25:0x0078, B:34:0x007b), top: B:22:0x0074 }] */
+    /* JADX WARN: Removed duplicated region for block: B:34:0x007b A[Catch: Exception -> 0x0082, TRY_LEAVE, TryCatch #4 {Exception -> 0x0082, blocks: (B:23:0x0074, B:25:0x0078, B:34:0x007b), top: B:22:0x0074 }] */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        int measuredHeight;
+        boolean z;
+        Runnable runnable;
+        if (this.e) {
+            canvas2 = canvas;
+        } else {
+            int save = canvas.save();
+            try {
+                canvas2 = canvas;
+            } catch (Exception e) {
+                e = e;
+                canvas2 = canvas;
+            }
+            try {
+                this.b.b(getPaddingLeft(), getPaddingTop(), -1.0f, (getWidth() - getPaddingLeft()) - getPaddingRight(), canvas2);
+            } catch (Exception e2) {
+                e = e2;
+                qe4.g(e, true);
+                this.e = true;
+                this.n = null;
+                canvas2.restoreToCount(save);
+                if (this.e) {
+                }
+                measuredHeight = a();
+                if (getMeasuredHeight() != measuredHeight) {
+                }
+                if (!this.e) {
+                }
+                runnable = this.d;
+                if (runnable == null) {
+                } else {
+                    return;
+                }
+            }
+            canvas2.restoreToCount(save);
+        }
+        if (this.e) {
+            try {
+                canvas2.save();
+                canvas2.translate(getPaddingLeft(), getPaddingTop());
+                b().draw(canvas2);
+                canvas2.restore();
+            } catch (Exception e3) {
+                qe4.g(e3, true);
+            }
+        }
+        try {
+            measuredHeight = a();
+        } catch (Exception unused) {
+            measuredHeight = getMeasuredHeight();
+        }
+        if (getMeasuredHeight() != measuredHeight) {
+            requestLayout();
+        }
+        try {
+            z = !this.e ? this.f : this.b.f();
+        } catch (Exception e4) {
+            qe4.g(e4, true);
+            z = this.f;
+        }
+        runnable = this.d;
+        if (runnable == null && z) {
+            this.d = null;
+            post(runnable);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int paddingTop;
+        int size = View.MeasureSpec.getSize(i);
+        if (!this.e) {
+            try {
+                this.b.k((size - getPaddingLeft()) - getPaddingRight());
+            } catch (Exception e) {
+                qe4.g(e, true);
+                this.e = true;
+                this.n = null;
+            }
+        }
+        try {
+            paddingTop = a();
+        } catch (Exception e2) {
+            qe4.g(e2, true);
+            paddingTop = getPaddingTop() + getPaddingBottom();
+        }
+        setMeasuredDimension(size, paddingTop);
+    }
+
+    public void setLinkColor(int i) {
+        this.a.linkColor = i;
+    }
+
+    public void setOnSettled(Runnable runnable) {
+        this.d = runnable;
+    }
+
+    public void setOriginal(CharSequence charSequence) {
+        this.c = charSequence;
+    }
+
+    public void setTextColor(int i) {
+        TextPaint textPaint = this.a;
+        textPaint.setColor(i);
+        textPaint.linkColor = i;
+        this.b.e.g(ave.q1(0.03f, i), ave.q1(0.175f, i), ave.q1(0.2f, i), ave.q1(0.45f, i));
+        invalidate();
+    }
+
+    public void setUntranslatedAlpha(float f) {
+        this.b.k = f;
     }
 }

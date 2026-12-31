@@ -1,30 +1,36 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.animation.OvershootInterpolator;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r4a implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ w4a b;
+public final class r4a {
+    public int a;
+    public ArrayList b;
+    public float c = 1.0f;
+    public final OvershootInterpolator d = new OvershootInterpolator(3.0f);
+    public final /* synthetic */ s4a e;
 
-    public /* synthetic */ r4a(w4a w4aVar, byte b) {
-        this.a = b;
-        this.b = w4aVar;
+    public r4a(s4a s4aVar) {
+        this.e = s4aVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        w4a w4aVar = this.b;
-        switch (b) {
-            case 0:
-                w4aVar.f.a(((Integer) view.getTag(R.id.index_tag)).intValue());
-                break;
-            default:
-                w4aVar.f.a(((Integer) view.getTag(R.id.index_tag)).intValue());
-                break;
+    public final void a(Canvas canvas, Drawable drawable, z4a z4aVar, float f) {
+        if (drawable != null) {
+            drawable.setAlpha((int) (f * 255.0f));
+            drawable.draw(canvas);
+            drawable.setColorFilter(this.e.n3.o1);
+        } else if ((z4aVar.r || z4aVar.S) && z4aVar.f != null) {
+            canvas.save();
+            ImageReceiver imageReceiver = z4aVar.f;
+            canvas.clipRect(imageReceiver.O0, imageReceiver.P0, imageReceiver.v(), z4aVar.f.w());
+            z4aVar.f.setAlpha(f);
+            z4aVar.f.g(canvas);
+            canvas.restore();
         }
     }
 }

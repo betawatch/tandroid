@@ -3,14 +3,14 @@ package androidx.versionedparcelable;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public class ParcelImpl implements Parcelable {
-    public static final Parcelable.Creator<ParcelImpl> CREATOR = new y47((byte) 5);
-    public final idf a;
+    public static final Parcelable.Creator<ParcelImpl> CREATOR = new a17((byte) 5);
+    public final llf a;
 
     public ParcelImpl(Parcel parcel) {
-        this.a = new hdf(parcel).h();
+        this.a = new klf(parcel).h();
     }
 
     @Override // android.os.Parcelable
@@ -20,10 +20,10 @@ public class ParcelImpl implements Parcelable {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        new hdf(parcel).l(this.a);
+        new klf(parcel).l(this.a);
     }
 
-    public ParcelImpl(idf idfVar) {
-        this.a = idfVar;
+    public ParcelImpl(llf llfVar) {
+        this.a = llfVar;
     }
 }

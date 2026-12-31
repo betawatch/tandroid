@@ -1,140 +1,84 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Set;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class xr6 extends LinkedHashMap {
-    public static final xr6 b;
-    public boolean a = true;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public abstract class xr6 {
+    public wr6 A;
+    public CharSequence a;
+    public boolean b;
+    public String c;
+    public long d;
+    public TLRPC.Photo e;
+    public z77 f;
+    public String g;
+    public String h;
+    public String i;
+    public String j;
+    public String k;
+    public String l;
+    public long m;
+    public ArrayList n;
+    public fs6 o;
+    public ArrayList p;
+    public ArrayList q;
+    public ArrayList r;
+    public bmf s;
+    public long t;
+    public boolean u;
+    public boolean v;
+    public boolean w;
+    public int x;
+    public long y;
+    public Boolean z;
 
-    static {
-        xr6 xr6Var = new xr6();
-        b = xr6Var;
-        xr6Var.a = false;
-    }
+    public abstract String a();
 
-    public final void b() {
-        if (this.a) {
-            return;
-        }
-        i3g.b();
-    }
-
-    public final xr6 c() {
-        if (isEmpty()) {
-            return new xr6();
-        }
-        xr6 xr6Var = new xr6(this);
-        xr6Var.a = true;
-        return xr6Var;
-    }
-
-    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final void clear() {
-        b();
-        super.clear();
-    }
-
-    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final Set entrySet() {
-        return isEmpty() ? Collections.EMPTY_SET : super.entrySet();
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof Map)) {
+    public final boolean b() {
+        ArrayList arrayList;
+        if (!this.b) {
             return false;
         }
-        Map map = (Map) obj;
-        if (this == map) {
+        bmf bmfVar = this.s;
+        if (bmfVar != null && (bmfVar.u || bmfVar.a > 0 || bmfVar.b > 0)) {
             return true;
         }
-        if (size() != map.size()) {
-            return false;
-        }
-        for (Map.Entry entry : entrySet()) {
-            if (!map.containsKey(entry.getKey())) {
-                return false;
-            }
-            Object value = entry.getValue();
-            Object obj2 = map.get(entry.getKey());
-            if (!(((value instanceof byte[]) && (obj2 instanceof byte[])) ? Arrays.equals((byte[]) value, (byte[]) obj2) : value.equals(obj2))) {
-                return false;
-            }
-        }
-        return true;
+        wr6 wr6Var = this.A;
+        return ((wr6Var == null || wr6Var.b()) && this.o == null && this.j == null && ((arrayList = this.p) == null || arrayList.isEmpty()) && this.g == null) ? false : true;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        for (Map.Entry entry : entrySet()) {
-            Object key = entry.getKey();
-            int i2 = 1;
-            if (key instanceof byte[]) {
-                byte[] bArr = (byte[]) key;
-                int length = bArr.length;
-                Charset charset = qy5.a;
-                hashCode = length;
-                for (byte b2 : bArr) {
-                    hashCode = (hashCode * 31) + b2;
-                }
-                if (hashCode == 0) {
-                    hashCode = 1;
-                }
-            } else {
-                hashCode = key.hashCode();
-            }
-            Object value = entry.getValue();
-            if (value instanceof byte[]) {
-                byte[] bArr2 = (byte[]) value;
-                int length2 = bArr2.length;
-                Charset charset2 = qy5.a;
-                int i3 = length2;
-                for (byte b3 : bArr2) {
-                    i3 = (i3 * 31) + b3;
-                }
-                if (i3 != 0) {
-                    i2 = i3;
-                }
-            } else {
-                i2 = value.hashCode();
-            }
-            i += hashCode ^ i2;
-        }
-        return i;
+    public final boolean c() {
+        Boolean bool = this.z;
+        return bool == null ? oia.d1 : bool.booleanValue();
     }
 
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final Object put(Object obj, Object obj2) {
-        b();
-        Charset charset = qy5.a;
-        obj.getClass();
-        obj2.getClass();
-        return super.put(obj, obj2);
+    public boolean d() {
+        return (this instanceof ds6) && ((ds6) this).d();
     }
 
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final void putAll(Map map) {
-        b();
-        for (Object obj : map.keySet()) {
-            Charset charset = qy5.a;
-            obj.getClass();
-            map.get(obj).getClass();
-        }
-        super.putAll(map);
-    }
-
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final Object remove(Object obj) {
-        b();
-        return super.remove(obj);
+    public void e() {
+        this.a = null;
+        this.g = null;
+        this.e = null;
+        this.f = null;
+        this.c = null;
+        this.i = null;
+        this.h = null;
+        this.j = null;
+        this.l = null;
+        this.k = null;
+        this.u = false;
+        this.v = false;
+        this.w = false;
+        this.x = 0;
+        this.p = null;
+        this.s = null;
+        this.n = null;
+        this.o = null;
+        this.r = null;
+        this.A = null;
+        this.z = null;
     }
 }

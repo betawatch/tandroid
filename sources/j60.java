@@ -1,60 +1,51 @@
 // default package
 
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.RtpSender;
-import org.webrtc.TimestampAligner;
+import android.content.res.Resources;
+import android.os.Build;
+import android.util.Base64;
+import androidx.media3.effect.DefaultVideoFrameProcessor$Factory$Builder;
+import j$.util.Objects;
+import java.util.concurrent.Executors;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final /* synthetic */ class j60 implements af6, ov2, NativeLifecycleLock.NativePointerCallable {
+public final /* synthetic */ class j60 implements nib {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
 
-    public /* synthetic */ j60(byte b, long j) {
+    public /* synthetic */ j60(byte b) {
         this.a = b;
-        this.b = j;
     }
 
-    @Override // ov2
-    public final void accept(Object obj) {
-        ((sq8) obj).d(this.b);
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$removeMediaStreamTrack$12;
-        Boolean lambda$removeTrack$8;
-        Boolean lambda$removeTrack$6;
-        Boolean lambda$setTrack$0;
-        Long lambda$translateTimestamp$0;
+    /* JADX WARN: Unreachable blocks removed: 2, instructions: 4 */
+    @Override // nib
+    public final Object get() {
         switch (this.a) {
+            case 0:
+                return Boolean.valueOf(Build.VERSION.SDK_INT > 37 && Objects.equals(pjf.L("persist.audio.compressed_offload_implicit_aac"), "false"));
+            case 1:
+                return j4i.a(Executors.newSingleThreadExecutor());
             case 2:
-                lambda$removeMediaStreamTrack$12 = MediaStream.lambda$removeMediaStreamTrack$12(this.b, j);
-                return lambda$removeMediaStreamTrack$12;
+                byte[] bArr = new byte[12];
+                pd3.i.nextBytes(bArr);
+                return Base64.encodeToString(bArr, 10);
             case 3:
-                lambda$removeTrack$8 = MediaStream.lambda$removeTrack$8(this.b, j);
-                return lambda$removeTrack$8;
+                return new fd3(new vg0(), 50000, 1000, 50000, 50000, 1000, 1000, 2000, 1000, true, be9.h);
             case 4:
-                lambda$removeTrack$6 = MediaStream.lambda$removeTrack$6(this.b, j);
-                return lambda$removeTrack$6;
+                String L = pjf.L("ro.vendor.api_level");
+                if (L == null) {
+                    L = "";
+                }
+                return h1i.g(L);
             case 5:
-                lambda$setTrack$0 = RtpSender.lambda$setTrack$0(this.b, j);
-                return lambda$setTrack$0;
+                Resources system = Resources.getSystem();
+                int i = system.getDisplayMetrics().widthPixels;
+                try {
+                    i = system.getDimensionPixelSize(system.getIdentifier("config_mediaMetadataBitmapMaxSize", "dimen", "android"));
+                } catch (Resources.NotFoundException unused) {
+                }
+                return Integer.valueOf(i);
             default:
-                lambda$translateTimestamp$0 = TimestampAligner.lambda$translateTimestamp$0(this.b, j);
-                return lambda$translateTimestamp$0;
+                return DefaultVideoFrameProcessor$Factory$Builder.class;
         }
-    }
-
-    @Override // af6
-    public final void invoke(Object obj) {
-        x50 x50Var;
-        qc3 qc3Var = (qc3) obj;
-        sc3 sc3Var = qc3Var.a;
-        if (qc3Var != sc3Var.j || (x50Var = sc3Var.n) == null) {
-            return;
-        }
-        x50Var.n(this.b);
     }
 }

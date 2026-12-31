@@ -1,33 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import android.hardware.biometrics.BiometricPrompt;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class qk0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zk0 b;
-
-    public /* synthetic */ qk0(zk0 zk0Var, byte b) {
-        this.a = b;
-        this.b = zk0Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        zk0 zk0Var = this.b;
-        switch (b) {
-            case 0:
-                kl0 kl0Var = zk0Var.p0;
-                nvg nvgVar = kl0Var.c;
-                if (nvgVar == null) {
-                    nvgVar = new hl0();
-                    kl0Var.c = nvgVar;
-                }
-                nvgVar.b();
-                break;
-            default:
-                zk0Var.p0.u = false;
-                break;
-        }
+public abstract class qk0 {
+    public static void a(BiometricPrompt.Builder builder, int i) {
+        builder.setAllowedAuthenticators(i);
     }
 }

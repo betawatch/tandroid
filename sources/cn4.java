@@ -1,36 +1,71 @@
 // default package
 
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.concurrent.atomic.AtomicReference;
+import android.os.Bundle;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class cn4 implements nf0 {
-    public static final AtomicReference a = new AtomicReference();
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public abstract class cn4 extends t2a {
+    public final boolean d;
 
-    @Override // nf0
-    public final void a(boolean z) {
-        synchronized (en4.k) {
-            ArrayList arrayList = new ArrayList(en4.l.values());
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                en4 en4Var = (en4) obj;
-                if (en4Var.e.get()) {
-                    Log.d("FirebaseApp", "Notifying background state change listeners.");
-                    Iterator it = en4Var.i.iterator();
-                    while (it.hasNext()) {
-                        en4 en4Var2 = ((bn4) it.next()).a;
-                        if (!z) {
-                            ((yd3) en4Var2.h.get()).c();
-                        }
-                    }
-                }
-            }
+    public cn4(boolean z) {
+        this.d = z;
+    }
+
+    @Override // t2a
+    public final boolean a() {
+        return k() > j();
+    }
+
+    @Override // t2a
+    public final boolean b() {
+        return k() < i();
+    }
+
+    @Override // t2a
+    public final void c(boolean z) {
+        float h = h();
+        if (z) {
+            h *= -1.0f;
+        }
+        l(Math.min(i(), Math.max(j(), k() + h)));
+    }
+
+    @Override // t2a
+    public final void e(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.e(view, accessibilityNodeInfo);
+        if (this.d) {
+            accessibilityNodeInfo.addAction((AccessibilityNodeInfo.AccessibilityAction) u4.j.a);
+            accessibilityNodeInfo.setRangeInfo(AccessibilityNodeInfo.RangeInfo.obtain(1, j(), i(), k()));
         }
     }
+
+    @Override // t2a
+    public final boolean g(View view, int i, Bundle bundle) {
+        if (super.g(view, i, bundle)) {
+            return true;
+        }
+        if (i != u4.j.a()) {
+            return false;
+        }
+        l(bundle.getFloat("android.view.accessibility.action.ARGUMENT_PROGRESS_VALUE"));
+        return true;
+    }
+
+    public float h() {
+        return 0.05f;
+    }
+
+    public float i() {
+        return 1.0f;
+    }
+
+    public float j() {
+        return 0.0f;
+    }
+
+    public abstract float k();
+
+    public abstract void l(float f);
 }

@@ -1,136 +1,150 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.MotionEvent;
+import android.widget.LinearLayout;
 import android.widget.TextView;
-import org.telegram.messenger.MediaController;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class bg0 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class bg0 extends LinearLayout implements ss7 {
+    public final int a;
+    public final wue b;
+    public final TextView c;
+    public final aa6 d;
+    public xk e;
+    public final fn2[] f;
+    public boolean h;
+    public boolean n;
 
-    public /* synthetic */ bg0(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public bg0(Context context, int i, xk xkVar, wue wueVar) {
+        super(context);
+        this.f = new fn2[1];
+        this.a = i;
+        this.b = wueVar;
+        this.e = xkVar;
+        setOrientation(1);
+        setPadding(pm.M(18.0f), pm.M(9.0f), pm.M(18.0f), pm.M(9.0f));
+        int M = pm.M(24.0f);
+        int i2 = ave.oj;
+        Drawable Z = ave.Z(M, ave.u0(i2, wueVar));
+        xve M2 = bwe.M(i2);
+        setBackground(Z);
+        bwe.j(this, Z, M2, null, wueVar);
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextSize(1, 13.0f);
+        bwe.X(textView, ave.qj, wueVar);
+        textView.setGravity(17);
+        addView(textView, g2i.q(-2, -2, 0.0f, 17, 0, 0, 0, 0));
+        aa6 aa6Var = new aa6(context, wueVar);
+        this.d = aa6Var;
+        aa6Var.setTextSize(1, 12.0f);
+        aa6Var.setText(pm.J2(pm.S2(rf6.M0(2131749993, null), -1, 0, new ag0(context, wueVar, (byte) 0), null), true, pm.M(2.6666667f), pm.M(1.0f)));
+        aa6Var.setGravity(17);
+        addView(aa6Var, g2i.q(-2, -2, 0.0f, 17, 0, 1, 0, 0));
+        b();
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((od0) obj).setRoundRadius(((Integer) valueAnimator.getAnimatedValue()).intValue());
-                break;
-            case 1:
-                yv1 yv1Var = (yv1) obj;
-                yv1Var.Ua = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                yv1Var.q1.invalidate();
-                break;
-            case 2:
-                en2 en2Var = (en2) obj;
-                en2Var.l = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                en2Var.p.invalidate();
-                break;
-            case 3:
-                an3 an3Var = (an3) obj;
-                an3Var.L0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                View view = an3Var.fragmentView;
-                if (view != null) {
-                    view.invalidate();
-                    break;
-                }
-                break;
-            case 4:
-                jt3 jt3Var = (jt3) obj;
-                jt3Var.n0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                jt3Var.L = true;
-                jt3Var.invalidate();
-                break;
-            case 5:
-                ((k06) obj).e.m1.G1();
-                break;
-            case 6:
-                ((j16) obj).y = valueAnimator.getAnimatedFraction();
-                break;
-            case 7:
-                MediaController mediaController = (MediaController) obj;
-                mediaController.G1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mediaController.l0();
-                break;
-            case 8:
-                pk7 pk7Var = (pk7) obj;
-                pk7Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                pk7Var.invalidate();
-                int i = 0;
-                while (i < 2) {
-                    pk7Var.c[i].setTranslationX(nm.Y1(pk7Var.e, 0, -nm.M(62.0f)));
-                    pk7Var.c[i].setVisibility(0);
-                    float f = 0.0f;
-                    pk7Var.c[i].setAlpha(nm.V1(i == 0 ? 1.0f : 0.0f, i == 1 ? 1.0f : 0.0f, pk7Var.e));
-                    pk7Var.d[i].setTranslationX(nm.Y1(pk7Var.e, 0, -nm.M(62.0f)));
-                    pk7Var.d[i].setVisibility(0);
-                    TextView textView = pk7Var.d[i];
-                    float f2 = i == 0 ? 1.0f : 0.0f;
-                    if (i == 1) {
-                        f = 1.0f;
-                    }
-                    textView.setAlpha(nm.V1(f2, f, pk7Var.e));
-                    i++;
-                }
-                break;
-            case 9:
-                uu8 uu8Var = (uu8) obj;
-                uu8Var.x = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                uu8Var.e();
-                break;
-            case 10:
-                ((qu8) obj).setOffset(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 11:
-                eda edaVar = (eda) obj;
-                edaVar.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                edaVar.invalidate();
-                break;
-            case 12:
-                qsa qsaVar = (qsa) obj;
-                qsaVar.F0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qsaVar.invalidate();
-                break;
-            case 13:
-                c0b c0bVar = (c0b) obj;
-                c0bVar.n0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                c0bVar.L = true;
-                c0bVar.invalidate();
-                break;
-            case 14:
-                ((ooe) obj).C0.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 15:
-                qjf qjfVar = (qjf) obj;
-                View[] viewArr = qjfVar.e;
-                if (qjfVar.y) {
-                    float abs = 1.0f - (Math.abs(viewArr[0].getTranslationX()) / viewArr[0].getMeasuredWidth());
-                    qjfVar.c = abs;
-                    gjf gjfVar = qjfVar.Q;
-                    if (gjfVar != null) {
-                        gjfVar.g(abs, qjfVar.d, qjfVar.b);
-                    }
-                }
-                qjfVar.x(false);
-                break;
-            default:
-                skf skfVar = (skf) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                skfVar.N = floatValue;
-                rkf rkfVar = skfVar.m0;
-                if (rkfVar != null) {
-                    ((ukf) rkfVar).b.h0.d(skfVar.T, floatValue);
-                }
-                skfVar.invalidate();
-                break;
+    public final void a() {
+        this.h = true;
+        this.e = xk.b;
+        setPadding(pm.M(14.0f), pm.M(7.0f), pm.M(12.0f), pm.M(7.0f));
+        int M = pm.M(18.0f);
+        int i = ave.b5;
+        wue wueVar = this.b;
+        ShapeDrawable Z = ave.Z(M, ave.u0(i, wueVar));
+        xve M2 = bwe.M(i);
+        setBackground(Z);
+        bwe.j(this, Z, M2, null, wueVar);
+        setElevation(pm.M(2.0f));
+        int i2 = ave.A6;
+        TextView textView = this.c;
+        bwe.X(textView, i2, wueVar);
+        textView.setTextSize(1, 14.0f);
+        this.d.setVisibility(8);
+        int i3 = this.a;
+        if (c.F(i3).C() == 0) {
+            c.F(i3).O();
         }
+        b();
+    }
+
+    public final void b() {
+        xk xkVar = xk.b;
+        wk j = (this.h || (this.n && this.e == xkVar)) ? wk.j(c.F(this.a).C(), xkVar) : l0b.u(this.a, this.e).p();
+        if (this.h) {
+            this.c.setText(pm.J2(n2b.j1(true, rf6.a0(null, null, 2131749471, "⭐️ ".concat(j.o(2).d())), 0.85f, this.f), true, pm.M(2.0f), pm.M(0.5f)));
+            return;
+        }
+        xk xkVar2 = this.e;
+        if (xkVar2 == xk.a) {
+            this.c.setText(n2b.j1(false, rf6.a0(null, null, 2131749994, rf6.E(j.a(), ',')), 0.6f, null));
+            aa6 aa6Var = this.d;
+            int i = ave.pj;
+            bwe.X(aa6Var, i, this.b);
+            bwe.G(this.d, i, this.b);
+            this.d.setText(pm.J2(pm.S2(rf6.M0(2131749993, null), -1, 0, new mz(this, (byte) 12), null), true, pm.M(2.6666667f), pm.M(1.0f)));
+            return;
+        }
+        if (xkVar2 == xkVar) {
+            this.c.setText(n2b.j1(true, pm.X2(rf6.a0(null, null, 2131749992, this.n ? j.o(2).d() : j.b())), 0.6f, this.f));
+            this.f[0].a(ave.pj);
+            StringBuilder sb = new StringBuilder(10);
+            sb.append('~');
+            wj0.h();
+            sb.append(wj0.f("USD", 2, (long) (j.c() * gg7.w1(this.a).r4.k.i * 100.0d), false));
+            aa6 aa6Var2 = this.d;
+            int i2 = ave.qj;
+            int i3 = ave.oj;
+            awe aweVar = bwe.a;
+            bwe.m(aa6Var2, i2, i3, 3, 0.33f, this.b);
+            bwe.n(this.d, 2, i2, i3, 3, 0.33f, this.b);
+            this.d.setText(sb);
+        }
+    }
+
+    @Override // ss7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i != ws7.E3) {
+            if (i != ws7.i4) {
+                return;
+            }
+            if (!this.h && !this.n) {
+                return;
+            }
+        }
+        b();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return isEnabled() && super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        b();
+        int i = this.a;
+        ws7.f(i).b(this, ws7.E3);
+        ws7.f(i).b(this, ws7.I3);
+        ws7.f(i).b(this, ws7.i4);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        int i = this.a;
+        ws7.f(i).n(this, ws7.E3);
+        ws7.f(i).n(this, ws7.I3);
+        ws7.f(i).n(this, ws7.i4);
+    }
+
+    public bg0(int i, wue wueVar, Context context) {
+        this(context, i, xk.a, wueVar);
     }
 }

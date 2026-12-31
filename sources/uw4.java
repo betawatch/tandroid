@@ -1,66 +1,98 @@
 // default package
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import android.content.Context;
+import android.view.MotionEvent;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class uw4 extends LinkedHashMap {
-    public static final /* synthetic */ int b = 0;
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class uw4 extends nw4 {
+    public final /* synthetic */ byte q0 = 0;
+    public final /* synthetic */ Object r0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ uw4(int i, float f, boolean z, byte b2) {
-        super(i, f, z);
-        this.a = b2;
+    public uw4(int i, Context context, j63 j63Var, float f, String str) {
+        super(i, context, j63Var, null, true, f, false, false);
+        this.r0 = str;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final Matcher b(Pattern pattern, String str) {
-        Matcher matcher = (Matcher) get(pattern);
-        if (matcher != null) {
-            matcher.reset(str);
-            return matcher;
-        }
-        Matcher matcher2 = pattern.matcher(str);
-        put(pattern, matcher2);
-        return matcher2;
-    }
-
-    @Override // java.util.LinkedHashMap
-    public final boolean removeEldestEntry(Map.Entry entry) {
-        switch (this.a) {
-            case 0:
-                if (size() > 4) {
-                }
-                break;
+    @Override // nw4
+    public final void a() {
+        switch (this.q0) {
             case 1:
-                if (size() > 32) {
+                neb nebVar = (neb) this.r0;
+                nebVar.Q0.setTranslationY(nebVar.n.getMeasuredHeight() - nebVar.Q0.h());
+                zcb zcbVar = nebVar.u2;
+                if (zcbVar != null) {
+                    zcbVar.run();
+                    nebVar.u2 = null;
+                    break;
                 }
                 break;
-            case 2:
-                if (size() > 600) {
+        }
+    }
+
+    @Override // nw4
+    public final void c(boolean z) {
+        switch (this.q0) {
+            case 1:
+                if (((neb) this.r0).j0 == 0 && z) {
+                    pm.h3(new ocb(this, (byte) 2));
+                    break;
                 }
                 break;
-            case 3:
-                if (size() > 512) {
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.q0) {
+            case 1:
+                if (motionEvent.getAction() != 0 || motionEvent.getY() >= h()) {
+                    return super.dispatchTouchEvent(motionEvent);
                 }
-                break;
-            case 4:
-                if (size() > 100) {
-                }
-                break;
-            case 5:
-                if (size() > 20) {
+                neb nebVar = (neb) this.r0;
+                nebVar.P0 = true;
+                nebVar.d(false);
+                return true;
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+        }
+    }
+
+    @Override // nw4
+    public final String getTitle() {
+        switch (this.q0) {
+            case 0:
+                return (String) this.r0;
+            default:
+                return super.getTitle();
+        }
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        switch (this.q0) {
+            case 1:
+                super.setTranslationY(f);
+                neb nebVar = (neb) this.r0;
+                if (nebVar.o2) {
+                    float i = Utilities.i(1.0f - (f / (nebVar.n.getMeasuredHeight() - nebVar.Q0.h())), 1.0f, 0.0f);
+                    nebVar.r.b(pm.M(-32.0f) * i);
+                    nebVar.r.setAlpha(1.0f - (0.6f * i));
+                    nebVar.m0.setAlpha(1.0f - i);
+                    break;
                 }
                 break;
             default:
-                if (size() > 8192) {
-                }
+                super.setTranslationY(f);
                 break;
         }
-        return false;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uw4(neb nebVar, int i, Context context, j63 j63Var, ur6 ur6Var, boolean z, boolean z2, boolean z3) {
+        super(i, context, j63Var, ur6Var, z, 1.39f, z2, z3);
+        this.r0 = nebVar;
     }
 }

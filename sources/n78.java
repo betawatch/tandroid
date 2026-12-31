@@ -1,51 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class n78 extends FrameLayout {
-    Path a;
-    public final /* synthetic */ o78 b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public class n78 extends e4 {
+    public static final Parcelable.Creator<n78> CREATOR = new avh(7);
+    public final int a;
+    public final Float b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n78(o78 o78Var, Context context) {
-        super(context);
-        this.b = o78Var;
-        this.a = new Path();
+    public n78(int i, Float f) {
+        boolean z = true;
+        if (i != 1 && (f == null || f.floatValue() < 0.0f)) {
+            z = false;
+        }
+        z6i.a("Invalid PatternItem: type=" + i + " length=" + f, z);
+        this.a = i;
+        this.b = f;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        float f;
-        o78 o78Var = this.b;
-        if (o78Var.h != null) {
-            if (o78Var.f) {
-                if (view == o78Var.d) {
-                    f = o78Var.e;
-                    canvas.save();
-                    this.a.rewind();
-                    this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
-                    canvas.clipPath(this.a);
-                    boolean drawChild = super.drawChild(canvas, view, j);
-                    canvas.restore();
-                    return drawChild;
-                }
-            } else if (view == o78Var.c) {
-                f = 1.0f - o78Var.e;
-                canvas.save();
-                this.a.rewind();
-                this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
-                canvas.clipPath(this.a);
-                boolean drawChild2 = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild2;
-            }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return super.drawChild(canvas, view, j);
+        if (!(obj instanceof n78)) {
+            return false;
+        }
+        n78 n78Var = (n78) obj;
+        return this.a == n78Var.a && t5i.a(this.b, n78Var.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), this.b});
+    }
+
+    public String toString() {
+        return "[PatternItem: type=" + this.a + " length=" + this.b + "]";
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        o8i.e(parcel, 3, this.b);
+        o8i.s(parcel, r);
     }
 }

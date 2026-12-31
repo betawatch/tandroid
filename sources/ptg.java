@@ -1,16 +1,30 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class ptg extends ghg implements azg {
-    public static azg asInterface(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.flags.IFlagProvider");
-        return queryLocalInterface instanceof azg ? (azg) queryLocalInterface : new ing(iBinder);
+public final class ptg extends dqg {
+    public final transient Object[] h;
+    public final transient boolean n;
+    public final transient boolean r;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public ptg(int i, Object[] objArr) {
+        super((byte) 1);
+        this.h = objArr;
+        this.n = i;
+        this.r = true;
+    }
+
+    @Override // java.util.List
+    public final Object get(int i) {
+        hmi.a(i, this.r ? 1 : 0);
+        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

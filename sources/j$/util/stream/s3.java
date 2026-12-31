@@ -5,9 +5,9 @@ import j$.util.function.Consumer$-CC;
 import java.util.concurrent.CountedCompleter;
 import java.util.function.Consumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public abstract class s3 extends CountedCompleter implements n5 {
+public abstract class s3 extends CountedCompleter implements p5 {
     public final Spliterator a;
     public final a b;
     public final long c;
@@ -31,7 +31,7 @@ public abstract class s3 extends CountedCompleter implements n5 {
     public abstract s3 a(Spliterator spliterator, long j, long j2);
 
     public /* synthetic */ void accept(double d) {
-        w3.d();
+        x3.d();
         throw null;
     }
 
@@ -54,7 +54,7 @@ public abstract class s3 extends CountedCompleter implements n5 {
         s3Var.propagateCompletion();
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final void n(long j) {
         long j2 = this.e;
         if (j > j2) {
@@ -65,18 +65,18 @@ public abstract class s3 extends CountedCompleter implements n5 {
         this.g = i + ((int) j2);
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final boolean q() {
         return false;
     }
 
     public /* synthetic */ void accept(int i) {
-        w3.k();
+        x3.k();
         throw null;
     }
 
     public /* synthetic */ void accept(long j) {
-        w3.l();
+        x3.l();
         throw null;
     }
 
@@ -88,7 +88,7 @@ public abstract class s3 extends CountedCompleter implements n5 {
         this.e = i;
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final void end() {
     }
 }

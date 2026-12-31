@@ -1,38 +1,29 @@
 // default package
 
-import org.telegram.messenger.voip.ConferenceCall;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final /* synthetic */ class vt2 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ConferenceCall b;
-    public final /* synthetic */ long c;
+public final class vt2 {
+    public final float a;
+    public final double b;
+    public final int c;
+    public final long d;
+    public int e;
 
-    public /* synthetic */ vt2(ConferenceCall conferenceCall, long j, byte b) {
-        this.a = b;
-        this.b = conferenceCall;
-        this.c = j;
+    public vt2(float f, int i, long j) {
+        a7i.f(j > 0);
+        a7i.f(f > 0.0f);
+        a7i.f(0 < j);
+        this.d = j;
+        this.a = f;
+        this.c = Math.max(Math.round((j / 1000000.0f) * f), 1);
+        this.b = 1000000.0f / f;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        long j = this.c;
-        ConferenceCall conferenceCall = this.b;
-        switch (b) {
-            case 0:
-                conferenceCall.lambda$updateParticipants$11(j, tLObject, tL_error);
-                break;
-            case 1:
-                conferenceCall.lambda$pull_outbound$6(j, tLObject, tL_error);
-                break;
-            default:
-                conferenceCall.lambda$kick$13(j, tLObject, tL_error);
-                break;
-        }
+    public final vt2 a() {
+        return new vt2(this.a, 0, this.d);
+    }
+
+    public final boolean b() {
+        return this.e < this.c;
     }
 }

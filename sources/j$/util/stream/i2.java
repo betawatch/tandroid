@@ -1,27 +1,27 @@
 package j$.util.stream;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
 public abstract /* synthetic */ class i2 {
     public static final /* synthetic */ int[] a;
 
     static {
-        int[] iArr = new int[c7.values().length];
+        int[] iArr = new int[f7.values().length];
         a = iArr;
         try {
-            iArr[c7.REFERENCE.ordinal()] = 1;
+            iArr[f7.REFERENCE.ordinal()] = 1;
         } catch (NoSuchFieldError unused) {
         }
         try {
-            a[c7.INT_VALUE.ordinal()] = 2;
+            a[f7.INT_VALUE.ordinal()] = 2;
         } catch (NoSuchFieldError unused2) {
         }
         try {
-            a[c7.LONG_VALUE.ordinal()] = 3;
+            a[f7.LONG_VALUE.ordinal()] = 3;
         } catch (NoSuchFieldError unused3) {
         }
         try {
-            a[c7.DOUBLE_VALUE.ordinal()] = 4;
+            a[f7.DOUBLE_VALUE.ordinal()] = 4;
         } catch (NoSuchFieldError unused4) {
         }
     }

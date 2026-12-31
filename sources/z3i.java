@@ -1,40 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public abstract class z3i {
-    public static final Object a(long j, lx4 lx4Var, wy2 wy2Var) {
-        Object vr2Var;
-        Object C;
-        if (j <= 0) {
-            throw new tqe("Timed out immediately", null);
-        }
-        uqe uqeVar = new uqe(j, wy2Var);
-        mth.c(uqeVar, true, new vs3(qkh.b(uqeVar.e.getContext()).a(uqeVar.f, uqeVar, uqeVar.d)));
-        try {
-            k6f.a(2, lx4Var);
-            vr2Var = lx4Var.invoke(uqeVar, uqeVar);
-        } catch (Throwable th) {
-            vr2Var = new vr2(th, false);
-        }
-        Object obj = sz2.a;
-        if (vr2Var == obj || (C = uqeVar.C(vr2Var)) == ogg.b) {
-            return obj;
-        }
-        if (C instanceof vr2) {
-            Throwable th2 = ((vr2) C).a;
-            if (!(th2 instanceof tqe)) {
-                throw th2;
+    public static jl8 a(jl8 jl8Var, jl8 jl8Var2) {
+        if (jl8Var != null) {
+            rm4 rm4Var = jl8Var.a;
+            if (jl8Var2 != null) {
+                il8 il8Var = new il8();
+                for (int i = 0; i < rm4Var.a.size(); i++) {
+                    if (jl8Var2.a(rm4Var.a(i))) {
+                        il8Var.a.c(rm4Var.a(i));
+                    }
+                }
+                return il8Var.b();
             }
-            if (((tqe) th2).a != uqeVar) {
-                throw th2;
+        }
+        return jl8.b;
+    }
+
+    public static void b(nl8 nl8Var, m07 m07Var) {
+        int i = m07Var.b;
+        long j = m07Var.c;
+        vr5 vr5Var = m07Var.a;
+        if (i == -1) {
+            if (nl8Var.m0(20)) {
+                nl8Var.N0(vr5Var);
+                return;
+            } else {
+                if (vr5Var.isEmpty()) {
+                    return;
+                }
+                nl8Var.D0((ww6) vr5Var.get(0));
+                return;
             }
-            if (vr2Var instanceof vr2) {
-                throw ((vr2) vr2Var).a;
-            }
+        }
+        if (nl8Var.m0(20)) {
+            nl8Var.T(vr5Var, m07Var.b, j);
         } else {
-            vr2Var = ogg.a(C);
+            if (vr5Var.isEmpty()) {
+                return;
+            }
+            nl8Var.r((ww6) vr5Var.get(0), j);
         }
-        return vr2Var;
     }
 }

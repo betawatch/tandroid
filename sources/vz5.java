@@ -1,31 +1,49 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.os.Bundle;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vz5 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wz5 b;
+public final class vz5 extends wu1 {
+    public boolean je;
+    public final /* synthetic */ boolean ke;
+    public final /* synthetic */ long le;
+    public final /* synthetic */ wz5 me;
 
-    public /* synthetic */ vz5(wz5 wz5Var, byte b) {
-        this.a = b;
-        this.b = wz5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vz5(wz5 wz5Var, Bundle bundle, boolean z, long j) {
+        super(bundle);
+        this.me = wz5Var;
+        this.ke = z;
+        this.le = j;
+        this.je = false;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        wz5 wz5Var = this.b;
-        switch (b) {
-            case 0:
-                nm.h3(new hz5(wz5Var, tL_error, tLObject, (byte) 2));
-                break;
-            default:
-                nm.h3(new va5(wz5Var, tL_error, (byte) 24));
-                break;
+    public final void ce(long j, iqb iqbVar) {
+        if (pm.G1(getParentActivity())) {
+            sqe.c(getParentActivity(), this.currentAccount, -j, getUserConfig().f(), null, iqbVar.admin_rights != null, iqbVar.creator, this.me.K0);
+        }
+    }
+
+    @Override // wu1, org.telegram.ui.ActionBar.e
+    public final void onBecomeFullyVisible() {
+        super.onBecomeFullyVisible();
+        if (this.je || !this.ke) {
+            return;
+        }
+        this.je = true;
+        gg7 messagesController = getMessagesController();
+        long j = this.le;
+        iqb O0 = messagesController.O0(Long.valueOf(j));
+        if (gd2.h(O0)) {
+            c41 K = j41.b0(this).K(R.raw.contact_check, rf6.M0(2131748713, null), rf6.M0(2131748712, null), new bf2(this, j, O0, (byte) 27));
+            K.s = false;
+            K.k(true);
+        } else {
+            c41 Q = j41.b0(this).Q(R.raw.contact_check, 36, rf6.M0(2131748713, null));
+            Q.s = false;
+            Q.k(true);
         }
     }
 }

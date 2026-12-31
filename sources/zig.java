@@ -1,100 +1,134 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ActivityInfo;
-import android.content.pm.ResolveInfo;
-import android.content.res.XmlResourceParser;
-import android.os.Bundle;
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
 import android.util.Log;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
+import com.google.android.gms.common.data.DataHolder;
+import org.telegram.messenger.WearAuthListenerService;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class zig {
-    public static volatile ArrayList a;
-    public static final Object b = new Object();
+public final class zig extends xcg {
+    public volatile int b;
+    public final /* synthetic */ WearAuthListenerService c;
 
-    public static String a(XmlResourceParser xmlResourceParser, String str) {
-        String attributeValue = xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", str);
-        return attributeValue == null ? xmlResourceParser.getAttributeValue(null, str) : attributeValue;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zig(WearAuthListenerService wearAuthListenerService) {
+        super("com.google.android.gms.wearable.internal.IWearableListener", (byte) 12);
+        this.c = wearAuthListenerService;
+        this.b = -1;
     }
 
-    public static toa b(XmlResourceParser xmlResourceParser) {
-        String a2 = a(xmlResourceParser, "targetClass");
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        while (true) {
-            int next = xmlResourceParser.next();
-            if (next != 1) {
-                if (next != 2) {
-                    if (next == 3 && xmlResourceParser.getName().equals("share-target")) {
-                        break;
-                    }
-                } else {
-                    String name = xmlResourceParser.getName();
-                    name.getClass();
-                    if (name.equals("data")) {
-                        a(xmlResourceParser, "scheme");
-                        a(xmlResourceParser, "host");
-                        a(xmlResourceParser, "port");
-                        a(xmlResourceParser, "path");
-                        a(xmlResourceParser, "pathPattern");
-                        a(xmlResourceParser, "pathPrefix");
-                        arrayList.add(new soa(a(xmlResourceParser, "mimeType")));
-                    } else if (name.equals("category")) {
-                        arrayList2.add(a(xmlResourceParser, "name"));
-                    }
-                }
+    public final boolean T(Runnable runnable, String str, Object obj) {
+        if (Log.isLoggable("WearableLS", 3)) {
+            Log.d("WearableLS", String.format("%s: %s %s", str, this.c.a.toString(), obj));
+        }
+        int callingUid = Binder.getCallingUid();
+        if (callingUid != this.b) {
+            if (czh.a(this.c).b() && aei.b(callingUid, this.c, "com.google.android.wearable.app.cn")) {
+                this.b = callingUid;
             } else {
-                break;
+                if (!aei.a(this.c, callingUid)) {
+                    Log.e("WearableLS", "Caller is not GooglePlayServices; caller UID: " + callingUid);
+                    return false;
+                }
+                this.b = callingUid;
             }
         }
-        if (arrayList.isEmpty() || a2 == null || arrayList2.isEmpty()) {
-            return null;
+        synchronized (this.c.f) {
+            WearAuthListenerService wearAuthListenerService = this.c;
+            if (wearAuthListenerService.h) {
+                return false;
+            }
+            wearAuthListenerService.b.post(runnable);
+            return true;
         }
-        return new toa((soa[]) arrayList.toArray(new soa[arrayList.size()]), a2, (String[]) arrayList2.toArray(new String[arrayList2.size()]));
     }
 
-    public static ArrayList c(Context context) {
-        toa b2;
-        ArrayList arrayList = new ArrayList();
-        Intent intent = new Intent("android.intent.action.MAIN");
-        intent.addCategory("android.intent.category.LAUNCHER");
-        intent.setPackage(context.getPackageName());
-        List<ResolveInfo> queryIntentActivities = context.getPackageManager().queryIntentActivities(intent, 128);
-        if (queryIntentActivities != null) {
-            Iterator<ResolveInfo> it = queryIntentActivities.iterator();
-            while (it.hasNext()) {
-                ActivityInfo activityInfo = it.next().activityInfo;
-                Bundle bundle = activityInfo.metaData;
-                if (bundle != null && bundle.containsKey("android.app.shortcuts")) {
-                    ArrayList arrayList2 = new ArrayList();
-                    XmlResourceParser loadXmlMetaData = activityInfo.loadXmlMetaData(context.getPackageManager(), "android.app.shortcuts");
-                    if (loadXmlMetaData == null) {
-                        ay1.b(activityInfo.name, "Failed to open android.app.shortcuts meta-data resource of ");
-                        return null;
-                    }
-                    while (true) {
-                        try {
-                            int next = loadXmlMetaData.next();
-                            if (next == 1) {
-                                break;
-                            }
-                            if (next == 2 && loadXmlMetaData.getName().equals("share-target") && (b2 = b(loadXmlMetaData)) != null) {
-                                arrayList2.add(b2);
-                            }
-                        } catch (Exception e) {
-                            Log.e("ShareTargetXmlParser", "Failed to parse the Xml resource: ", e);
-                        }
-                    }
-                    loadXmlMetaData.close();
-                    arrayList.addAll(arrayList2);
-                }
+    @Override // xcg
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        ebh ebhVar;
+        byte b = 23;
+        byte b2 = 13;
+        if (i == 13) {
+            tih tihVar = (tih) qug.a(parcel, tih.CREATOR);
+            IBinder readStrongBinder = parcel.readStrongBinder();
+            if (readStrongBinder == null) {
+                ebhVar = null;
+            } else {
+                IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.wearable.internal.IRpcResponseCallback");
+                ebhVar = queryLocalInterface instanceof ebh ? (ebh) queryLocalInterface : new ebh(readStrongBinder, "com.google.android.gms.wearable.internal.IRpcResponseCallback", (byte) 9);
             }
+            qug.b(parcel);
+            T(new kv4(this, tihVar, ebhVar, b), "onRequestReceived", tihVar);
+            return true;
         }
-        return arrayList;
+        if (i == 14) {
+            qug.b(parcel);
+            return true;
+        }
+        byte b3 = 21;
+        boolean z = false;
+        switch (i) {
+            case 1:
+                DataHolder dataHolder = (DataHolder) qug.a(parcel, DataHolder.CREATOR);
+                qug.b(parcel);
+                Runnable cggVar = new cgg(this, dataHolder, b2);
+                try {
+                    String valueOf = String.valueOf(dataHolder);
+                    int i2 = dataHolder.n;
+                    StringBuilder sb = new StringBuilder();
+                    sb.append(valueOf);
+                    sb.append(", rows=");
+                    sb.append(i2);
+                    return !T(cggVar, "onDataItemChanged", sb.toString()) ? true : true;
+                } finally {
+                    dataHolder.close();
+                }
+            case 2:
+                Object obj = (tih) qug.a(parcel, tih.CREATOR);
+                qug.b(parcel);
+                T(new hzg(this, obj, z, b3), "onMessageReceived", obj);
+                return true;
+            case 3:
+                Object obj2 = (kmh) qug.a(parcel, kmh.CREATOR);
+                qug.b(parcel);
+                T(new yw((Binder) this, obj2, (byte) 17), "onPeerConnected", obj2);
+                return true;
+            case 4:
+                Object obj3 = (kmh) qug.a(parcel, kmh.CREATOR);
+                qug.b(parcel);
+                T(new yw((Binder) this, obj3, (byte) 18), "onPeerDisconnected", obj3);
+                return true;
+            case 5:
+                Object createTypedArrayList = parcel.createTypedArrayList(kmh.CREATOR);
+                qug.b(parcel);
+                T(new yw((Binder) this, createTypedArrayList, (byte) 19), "onConnectedNodes", createTypedArrayList);
+                return true;
+            case 6:
+                Object obj4 = (v9i) qug.a(parcel, v9i.CREATOR);
+                qug.b(parcel);
+                T(new yw(this, obj4, b3), "onNotificationReceived", obj4);
+                return true;
+            case 7:
+                Object obj5 = (jqg) qug.a(parcel, jqg.CREATOR);
+                qug.b(parcel);
+                T(new hzg(this, obj5, z, b), "onChannelEvent", obj5);
+                return true;
+            case 8:
+                Object obj6 = (img) qug.a(parcel, img.CREATOR);
+                qug.b(parcel);
+                T(new yw((Binder) this, obj6, (byte) 20), "onConnectedCapabilityChanged", obj6);
+                return true;
+            case 9:
+                Object obj7 = (cvh) qug.a(parcel, cvh.CREATOR);
+                qug.b(parcel);
+                T(new yw((Binder) this, obj7, (byte) 22), "onEntityUpdate", obj7);
+                return true;
+            default:
+                return false;
+        }
     }
 }

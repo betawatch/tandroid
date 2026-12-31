@@ -1,16 +1,26 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.text.InputFilter;
+import android.text.Spanned;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class mg6 {
-    public int a;
-    public boolean b;
-    public long c;
-    public int d;
-    public boolean e;
-    public TLRPC.TL_textWithEntities f;
-    public long g;
-    public int h;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class mg6 implements InputFilter {
+    public final /* synthetic */ byte a;
+
+    @Override // android.text.InputFilter
+    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                if (charSequence != null) {
+                    String charSequence2 = charSequence.toString();
+                    if (charSequence2.contains("\n")) {
+                        return charSequence2.replaceAll("\n", "");
+                    }
+                }
+                return null;
+            default:
+                return String.valueOf(charSequence).replaceAll("[^\\d_\\p{L}\\x{200c}\\x{00b7}\\x{0d80}-\\x{0dff}]", "");
+        }
+    }
 }

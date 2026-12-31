@@ -1,15 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public final class w9i {
-    public final Long a;
-    public final hbi b;
-    public final Boolean c;
+    public static final ii6 k = new ii6("ApplicationAnalyticsSession", null);
+    public static long l = System.currentTimeMillis();
+    public final hkg a;
+    public String b;
+    public String c;
+    public long d = l;
+    public int e = 1;
+    public String f;
+    public int g;
+    public String h;
+    public boolean i;
+    public int j;
 
-    public /* synthetic */ w9i(sbg sbgVar) {
-        this.a = (Long) sbgVar.b;
-        this.b = (hbi) sbgVar.c;
-        this.c = (Boolean) sbgVar.d;
+    public w9i(hkg hkgVar) {
+        this.a = hkgVar;
     }
 }

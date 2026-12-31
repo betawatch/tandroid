@@ -1,24 +1,38 @@
 // default package
 
-import j$.util.function.IntUnaryOperator$-CC;
-import java.util.function.IntUnaryOperator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class b0g implements IntUnaryOperator {
-    public final /* synthetic */ IntUnaryOperator andThen(IntUnaryOperator intUnaryOperator) {
-        return IntUnaryOperator$-CC.$default$andThen(this, intUnaryOperator);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class b0g extends FrameLayout {
+    private final Path a;
+
+    public b0g(Context context) {
+        super(context);
+        this.a = new Path();
+        setClipChildren(false);
+        setClipToPadding(false);
     }
 
-    @Override // java.util.function.IntUnaryOperator
-    public final int applyAsInt(int i) {
-        if (i >= 16777215) {
-            return 1;
-        }
-        return i + 1;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        int save = canvas.save();
+        canvas.clipPath(this.a);
+        super.dispatchDraw(canvas);
+        canvas.restoreToCount(save);
     }
 
-    public final /* synthetic */ IntUnaryOperator compose(IntUnaryOperator intUnaryOperator) {
-        return IntUnaryOperator$-CC.$default$compose(this, intUnaryOperator);
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        Path path = this.a;
+        float paddingLeft = (i - getPaddingLeft()) - getPaddingRight();
+        float paddingTop = (i2 - getPaddingTop()) - getPaddingBottom();
+        path.rewind();
+        path.addRoundRect(0.0f, 0.0f, paddingLeft, paddingTop, (paddingLeft * 0.15f) / 2.0f, (0.15f * paddingTop) / 1.212122f, Path.Direction.CW);
+        this.a.offset(getPaddingLeft(), getPaddingTop());
     }
 }

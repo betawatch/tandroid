@@ -1,11 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import android.media.AudioTimestamp;
+import android.media.AudioTrack;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public class y50 extends Exception {
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y50(String str) {
-        super(str);
-        ryh.g(str, "Detail message must not be empty");
+public final class y50 {
+    public final AudioTrack a;
+    public final AudioTimestamp b = new AudioTimestamp();
+    public long c;
+    public long d;
+    public long e;
+    public boolean f;
+    public long g;
+
+    public y50(AudioTrack audioTrack) {
+        this.a = audioTrack;
     }
 }

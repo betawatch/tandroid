@@ -1,83 +1,62 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
+import android.content.Context;
+import java.io.File;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class qr9 implements ht9 {
-    public final /* synthetic */ c87 a;
-    public final /* synthetic */ nm0 b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ fs9 d;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class qr9 implements l25 {
+    public volatile st9 a;
+    public volatile long b;
+    public final boolean c;
 
-    public qr9(fs9 fs9Var, c87 c87Var, nm0 nm0Var, String str) {
-        this.d = fs9Var;
-        this.a = c87Var;
-        this.b = nm0Var;
-        this.c = str;
+    public qr9(st9 st9Var, long j, boolean z) {
+        this.a = st9Var;
+        this.b = j;
+        this.c = z;
     }
 
-    @Override // ht9
-    public final void a() {
-        c87 c87Var = this.a;
-        c87Var.a = (byte) 3;
-        fs9 fs9Var = this.d;
-        fs9Var.k4.remove(c87Var);
-        fs9Var.w3.remove(this.b);
-        fs9Var.j3.O(true);
-        fs9Var.s3.onContentChanged();
-    }
-
-    @Override // ht9
-    public final void e(TLRPC.Document document) {
-        String str = this.c;
-        document.localPath = str;
-        fs9 fs9Var = this.d;
-        pg4.I(fs9Var.q3).h0(str, document);
-        c87 c87Var = this.a;
-        c87Var.h = document;
-        c87Var.a = (byte) 2;
-        TL_iv.PageBlock pageBlock = this.b.b;
-        if (pageBlock instanceof TL_iv.pageBlockDocument) {
-            ((TL_iv.pageBlockDocument) pageBlock).document_id = document.id;
+    public static qr9 h(z77 z77Var, File file) {
+        long j;
+        long j2;
+        if (z77Var == null || !z77Var.u4() || z77Var.I0() == null) {
+            return null;
         }
-        fs9Var.k4.remove(c87Var);
-        fs9Var.j3.O(false);
-        fs9Var.s3.onContentChanged();
-    }
-
-    @Override // ht9
-    public final void g(float f) {
-        this.a.f = f;
-        nm0 nm0Var = this.b;
-        fs9 fs9Var = this.d;
-        View L1 = fs9Var.L1(nm0Var);
-        if (L1 instanceof qp9) {
-            qp9 qp9Var = (qp9) L1;
-            qp9Var.g(qp9Var.i());
-            qp9Var.l();
-            qp9Var.m(false);
-            qp9Var.requestLayout();
-            qp9Var.invalidate();
+        long j3 = z77Var.I0().id;
+        st9 W1 = z77Var.W1(rt9.a(j3));
+        if (W1 == null) {
+            return null;
         }
-        fs9Var.s3.onContentChanged();
+        long[] jArr = (long[]) rt9.a.get(Long.valueOf(j3));
+        if (jArr != null) {
+            j = jArr[1];
+            j2 = 0;
+        } else {
+            j = 0;
+            j2 = 0;
+        }
+        if (j <= j2) {
+            j = (long) (z77Var.P0() * 1000.0d);
+        }
+        qr9 qr9Var = new qr9(W1, j, false);
+        if (rt9.a(j3) <= 0) {
+            rt9.b(j3, file, new ag6((Object) qr9Var, (Object) z77Var, j3, (byte) 27));
+        }
+        return qr9Var;
     }
 
-    @Override // ht9
-    public final void c(TLRPC.Photo photo) {
+    @Override // l25
+    public final boolean d(int i, int i2) {
+        return false;
     }
 
-    @Override // ht9
-    public final void d(TLRPC.Document document) {
+    @Override // l25
+    public final s25 f(Context context, boolean z) {
+        return new pr9(this);
     }
 
-    @Override // ht9
-    public final void f(TLRPC.Document document) {
-    }
-
-    @Override // ht9
-    public final void b(int i, int i2) {
+    @Override // zw3
+    public final long g(long j) {
+        return j;
     }
 }

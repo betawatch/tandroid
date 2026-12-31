@@ -1,64 +1,109 @@
 // default package
 
-import android.media.session.MediaSession;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class b57 implements Parcelable {
-    public static final Parcelable.Creator<b57> CREATOR = new y47(2);
-    public final MediaSession.Token b;
-    public cr5 c;
-    public final Object a = new Object();
-    public idf d = null;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class b57 extends LinearLayout implements tue {
+    public ShapeDrawable a;
+    public final wue b;
+    public final wf0 c;
+    public final nd0 d;
+    public final TextView e;
+    public final TextView f;
 
-    public b57(MediaSession.Token token, r47 r47Var) {
-        this.b = token;
-        this.c = r47Var;
+    public b57(wue wueVar, Context context, boolean z) {
+        super(context);
+        this.d = new nd0((wue) null);
+        this.b = wueVar;
+        setOrientation(0);
+        wf0 wf0Var = new wf0(context);
+        this.c = wf0Var;
+        wf0Var.setRoundRadius(pm.M(28.0f));
+        addView(wf0Var, g2i.t(28, 28, 19, 12, 0, 12, 0));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, g2i.t(-1, -2, 55, 0, 4, 12, 4));
+        TextView textView = new TextView(context);
+        this.e = textView;
+        textView.setTextSize(1, 15.0f);
+        int i = ave.A6;
+        bwe.X(textView, i, wueVar);
+        linearLayout.addView(textView, g2i.o(-1, -2));
+        TextView textView2 = new TextView(context);
+        this.f = textView2;
+        textView2.setTextSize(1, 13.0f);
+        bwe.Y(textView2, z ? bwe.K(0.5f, i) : bwe.M(ave.t6), wueVar);
+        linearLayout.addView(textView2, g2i.o(-1, -2));
     }
 
-    public final cr5 a() {
-        cr5 cr5Var;
-        synchronized (this.a) {
-            cr5Var = this.c;
+    public final void a(int i, String str, iqb iqbVar) {
+        if (str == null) {
+            return;
         }
-        return cr5Var;
+        TextView textView = this.f;
+        TextView textView2 = this.e;
+        wf0 wf0Var = this.c;
+        if (i == 0) {
+            ShapeDrawable Z = ave.Z(pm.M(28.0f), ave.u0(ave.xi, this.b));
+            this.a = Z;
+            in2 in2Var = new in2(Z, getContext().getResources().getDrawable(R.drawable.menu_hashtag).mutate());
+            in2Var.s = pm.M(-0.66f);
+            in2Var.w = 0;
+            int M = pm.M(20.0f);
+            int M2 = pm.M(20.0f);
+            in2Var.e = M;
+            in2Var.f = M2;
+            wf0Var.setImageDrawable(in2Var);
+            textView2.setText(rf6.a0(null, null, 2131748986, str));
+            textView.setText(rf6.M0(2131748987, null));
+            return;
+        }
+        nd0 nd0Var = this.d;
+        nd0Var.o(iqbVar);
+        wf0Var.g(iqbVar, nd0Var);
+        StringBuilder l = c50.l(str, "@");
+        l.append(gd2.K(false, iqbVar));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(rf6.a0(null, null, 2131748984, l.toString()));
+        spannableStringBuilder.append((CharSequence) "  d");
+        wh4 wh4Var = new wh4(8);
+        wh4Var.f = ave.v0(null, ave.uk, false);
+        wh4Var.n = false;
+        spannableStringBuilder.setSpan(wh4Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
+        textView2.setText(spannableStringBuilder);
+        textView.setText(rf6.M0(2131748985, null));
     }
 
-    public final void b(cr5 cr5Var) {
-        synchronized (this.a) {
-            this.c = cr5Var;
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    }
+
+    @Override // tue
+    public final void updateColors() {
+        try {
+            ShapeDrawable shapeDrawable = this.a;
+            if (shapeDrawable != null) {
+                ave.B1(ave.u0(ave.xi, this.b), shapeDrawable);
+                wf0 wf0Var = this.c;
+                if (wf0Var != null) {
+                    wf0Var.invalidate();
+                }
+            }
+        } catch (Exception e) {
+            qe4.g(e, true);
         }
     }
 
-    public final void c(idf idfVar) {
-        synchronized (this.a) {
-            this.d = idfVar;
-        }
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof b57) {
-            return this.b.equals(((b57) obj).b);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeParcelable(this.b, i);
+    @Override // tue
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

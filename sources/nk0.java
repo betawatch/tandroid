@@ -1,46 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import android.app.KeyguardManager;
+import android.content.Intent;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class nk0 extends cse {
-    public final int c;
-    public final int d;
-
-    public nk0(cse cseVar, int i, int i2) {
-        super(cseVar);
-        this.c = i;
-        this.d = i2;
-    }
-
-    @Override // cse
-    public final void a(nl0 nl0Var, byte[] bArr) {
-        int i = 0;
-        while (true) {
-            int i2 = this.d;
-            if (i >= i2) {
-                return;
-            }
-            if (i == 0 || (i == 31 && i2 <= 62)) {
-                nl0Var.b(31, 5);
-                if (i2 > 62) {
-                    nl0Var.b(i2 - 31, 16);
-                } else if (i == 0) {
-                    nl0Var.b(Math.min(i2, 31), 5);
-                } else {
-                    nl0Var.b(i2 - 31, 5);
-                }
-            }
-            nl0Var.b(bArr[this.c + i], 8);
-            i++;
-        }
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("<");
-        sb.append(this.c);
-        sb.append("::");
-        sb.append((r1 + this.d) - 1);
-        sb.append('>');
-        return sb.toString();
+public abstract class nk0 {
+    public static Intent a(KeyguardManager keyguardManager, CharSequence charSequence, CharSequence charSequence2) {
+        return keyguardManager.createConfirmDeviceCredentialIntent(charSequence, charSequence2);
     }
 }

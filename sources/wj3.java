@@ -1,51 +1,123 @@
 // default package
 
-import android.view.ViewGroup;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class wj3 extends ma {
-    public final boolean d;
-    public final /* synthetic */ rl3 e;
+public final class wj3 extends bz1 {
+    public final /* synthetic */ byte C0 = 4;
+    public final /* synthetic */ Object D0;
 
-    public wj3(rl3 rl3Var, boolean z) {
-        this.e = rl3Var;
-        this.d = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wj3(tm9 tm9Var, Context context, wue wueVar) {
+        super(R.drawable.send_plane_24, wueVar, context, true);
+        this.D0 = tm9Var;
     }
 
-    @Override // bh9
-    public final boolean D(ci9 ci9Var) {
-        return false;
-    }
-
-    @Override // gh9
-    public final int b() {
-        boolean z = this.d;
-        rl3 rl3Var = this.e;
-        return (z ? rl3Var.H : rl3Var.y).size();
-    }
-
-    @Override // gh9
-    public final void t(ci9 ci9Var, int i) {
-        zj3 zj3Var = (zj3) ci9Var.a;
-        zj3Var.b = i;
-        boolean z = this.d;
-        rl3 rl3Var = this.e;
-        if (z) {
-            zj3Var.setDialogId(((xj3) rl3Var.H.get(i)).c);
-        } else {
-            zj3Var.setDialogId(((xj3) rl3Var.y.get(i)).c);
+    @Override // bz1
+    public final boolean b() {
+        switch (this.C0) {
+            case 0:
+            case 1:
+                return false;
+            case 2:
+                return ((zk9) this.D0).p0();
+            default:
+                return super.b();
         }
     }
 
-    @Override // gh9
-    public final ci9 x(ViewGroup viewGroup, int i) {
-        zj3 zj3Var = new zj3(this.e, viewGroup.getContext());
-        boolean z = this.d;
-        zj3Var.R = z;
-        if (z) {
-            zj3Var.d(1.0f, 1.0f, 0.0f, false);
+    @Override // bz1
+    public final boolean f() {
+        byte b = this.C0;
+        Object obj = this.D0;
+        switch (b) {
+            case 2:
+                if (((zk9) obj).P0 || this.w > 0) {
+                    break;
+                }
+                break;
+            case 3:
+                if (((tm9) obj).d0 || this.w > 0) {
+                    break;
+                }
+                break;
         }
-        return new mg9(zj3Var);
+        return true;
+    }
+
+    @Override // bz1
+    public final int getFillColor() {
+        byte b = this.C0;
+        Object obj = this.D0;
+        switch (b) {
+            case 1:
+                int i = ave.ig;
+                Drawable[] drawableArr = PhotoViewer.m9;
+                return ((PhotoViewer) obj).x0(i);
+            case 4:
+                return ave.u0(ave.M5, ((bia) obj).K0);
+            default:
+                return super.getFillColor();
+        }
+    }
+
+    @Override // bz1
+    public final boolean j() {
+        switch (this.C0) {
+            case 0:
+            case 1:
+            case 4:
+                return true;
+            case 2:
+            case 3:
+            default:
+                return super.j();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.C0) {
+            case 0:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(rf6.G(((jl3) this.D0).N2.size(), "AccDescrShareInChats", new Object[0]));
+                accessibilityNodeInfo.setClassName(Button.class.getName());
+                accessibilityNodeInfo.setLongClickable(true);
+                accessibilityNodeInfo.setClickable(true);
+                break;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wj3(zk9 zk9Var, Context context, int i, wue wueVar) {
+        super(i, wueVar, context, true);
+        this.D0 = zk9Var;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wj3(bia biaVar, Context context, wue wueVar) {
+        super(R.drawable.send_plane_24, wueVar, context, false);
+        this.D0 = biaVar;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wj3(jl3 jl3Var, Context context, wue wueVar) {
+        super(R.drawable.send_plane_24, wueVar, context, false);
+        this.D0 = jl3Var;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wj3(PhotoViewer photoViewer, Context context, wue wueVar) {
+        super(R.drawable.send_plane_24, wueVar, context, false);
+        this.D0 = photoViewer;
     }
 }

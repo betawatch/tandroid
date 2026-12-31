@@ -1,33 +1,126 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class yb2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ec2 b;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import org.telegram.messenger.video.OldVideoPlayerRewinder;
+import org.telegram.ui.PhotoViewer;
 
-    public /* synthetic */ yb2(ec2 ec2Var, byte b) {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class yb2 extends OldVideoPlayerRewinder {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ yb2(Object obj, byte b) {
         this.a = b;
-        this.b = ec2Var;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.messenger.video.OldVideoPlayerRewinder
+    public final void onRewindCanceled() {
+        do4 do4Var;
         byte b = this.a;
-        ec2 ec2Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                ec2Var.getMessagesController().h3(0, ec2Var.I, true);
-                break;
-            case 1:
-                ec2Var.getMessagesController().h3(0, ec2Var.I, true);
+                hc2 hc2Var = (hc2) obj;
+                hc2Var.onTouchEvent(MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0));
+                hc2Var.Bc.d(false);
                 break;
             default:
-                ze zeVar = ec2Var.r;
-                if (zeVar != null) {
-                    zeVar.setOnCancelListener(new vt0(ec2Var, (byte) 7));
-                    ec2Var.showDialog(ec2Var.r);
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
+                Drawable[] drawableArr = PhotoViewer.m9;
+                photoViewer.i1(obtain);
+                photoViewer.D1.d(false);
+                vj8 vj8Var = photoViewer.d9;
+                if (vj8Var != null && (do4Var = vj8Var.e) != null) {
+                    do4Var.J.d(false);
                     break;
+                }
+                break;
+        }
+    }
+
+    @Override // org.telegram.messenger.video.OldVideoPlayerRewinder
+    public final void onRewindStart(boolean z) {
+        do4 do4Var;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                hc2 hc2Var = (hc2) obj;
+                imf imfVar = hc2Var.Bc;
+                imfVar.n = new tm6(this, (byte) 20);
+                imfVar.c(false);
+                hc2Var.Bc.b(!z);
+                hc2Var.Bc.d(true);
+                hc2Var.invalidate();
+                break;
+            default:
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                photoViewer.D1.c(false);
+                boolean z2 = !z;
+                photoViewer.D1.b(z2);
+                photoViewer.D1.d(true);
+                photoViewer.i0.invalidate();
+                vj8 vj8Var = photoViewer.d9;
+                if (vj8Var != null && (do4Var = vj8Var.e) != null) {
+                    imf imfVar2 = do4Var.J;
+                    imfVar2.c(false);
+                    imfVar2.b(z2);
+                    imfVar2.d(true);
+                    bd bdVar = do4Var.r;
+                    if (bdVar != null) {
+                        bdVar.invalidate();
+                    }
+                    vn4 vn4Var = do4Var.p;
+                    if (vn4Var != null) {
+                        vn4Var.invalidate();
+                        break;
+                    }
+                }
+                break;
+        }
+    }
+
+    @Override // org.telegram.messenger.video.OldVideoPlayerRewinder
+    public final void updateRewindProgressUi(long j, float f, boolean z) {
+        do4 do4Var;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                hc2 hc2Var = (hc2) obj;
+                hc2Var.Bc.e(Math.abs(j));
+                if (z) {
+                    hc2Var.W5.b0 = f;
+                    hc2Var.s4();
+                    break;
+                }
+                break;
+            default:
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                photoViewer.D1.e(Math.abs(j));
+                if (z) {
+                    photoViewer.t3.h(false, f);
+                    photoViewer.u3.invalidate();
+                }
+                vj8 vj8Var = photoViewer.d9;
+                if (vj8Var != null && (do4Var = vj8Var.e) != null) {
+                    do4Var.J.e(0L);
+                    if (z) {
+                        do4Var.M = f;
+                        bd bdVar = do4Var.r;
+                        if (bdVar != null) {
+                            bdVar.invalidate();
+                        }
+                        vn4 vn4Var = do4Var.p;
+                        if (vn4Var != null) {
+                            vn4Var.invalidate();
+                            break;
+                        }
+                    }
                 }
                 break;
         }

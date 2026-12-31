@@ -1,164 +1,106 @@
 // default package
 
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class ij1 extends FrameLayout implements rle {
-    public final int a;
-    public final ule b;
-    public final ArrayList c;
-    public final ome d;
-    public final lp4 e;
-    public boolean f;
-    public final gj1 h;
-    public boolean n;
-    public ubf r;
-    public String s;
-    public m4d w;
-    public final HashMap x;
-    public final HashMap y;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class ij1 extends xg0 {
+    public sr5 i;
+    public sr5 j;
 
-    public ij1(int i, ule uleVar, Activity activity) {
-        super(activity);
-        this.c = new ArrayList();
-        this.x = new HashMap();
-        this.y = new HashMap();
-        this.a = i;
-        this.b = uleVar;
-        lp4 lp4Var = new lp4(getContext(), uleVar);
-        this.e = lp4Var;
-        lp4Var.setViewType(14);
-        lp4Var.setVisibility(0);
-        addView(lp4Var, euh.d(-1, 104.0f, 8388611, 16.0f, 13.0f, 16.0f, 6.0f));
-        ome omeVar = new ome(activity, uleVar, (byte) 2);
-        this.d = omeVar;
-        omeVar.setClipToPadding(false);
-        omeVar.setPadding(nm.M(16.0f), nm.M(13.0f), nm.M(16.0f), nm.M(6.0f));
-        getContext();
-        xb6 xb6Var = new xb6();
-        xb6Var.i1(0);
-        omeVar.setLayoutManager(xb6Var);
-        omeVar.setAlpha(0.0f);
-        gj1 gj1Var = new gj1(this, i, uleVar);
-        this.h = gj1Var;
-        omeVar.setAdapter(gj1Var);
-        addView(omeVar, euh.c(130.0f, -1));
-        omeVar.setOnItemClickListener(new t(this, (byte) 9));
-        tg2 e = tg2.e(i);
-        e.k(true);
-        e.k(false);
-        e.j(true);
-        e.j(false);
-        e.o(new hj1(this, i), true);
-        if (this.n) {
-            nm.Y3(lp4Var, false, 1.0f, true, false);
-        } else {
-            nm.Y3(lp4Var, true, 1.0f, true, false);
+    @Override // xg0
+    public final h40 a(h40 h40Var) {
+        sr5 sr5Var = this.i;
+        if (sr5Var == null) {
+            return h40.e;
         }
+        int i = h40Var.c;
+        int i2 = h40Var.b;
+        if (!pjf.P(i)) {
+            throw new k40(h40Var);
+        }
+        int i3 = sr5Var.b;
+        boolean z = i2 != i3;
+        int i4 = 0;
+        while (i4 < i3) {
+            int b = sr5Var.b(i4);
+            if (b >= i2) {
+                throw new k40("Channel map (" + sr5Var + ") trying to access non-existent input channel.", h40Var);
+            }
+            z |= b != i4;
+            i4++;
+        }
+        return z ? new h40(h40Var.a, i3, h40Var.c) : h40.e;
     }
 
-    public final void a(String str, boolean z) {
-        ArrayList arrayList;
-        int U;
-        this.s = str;
-        int i = -1;
-        int i2 = 0;
-        while (true) {
-            arrayList = this.c;
-            boolean z2 = true;
-            if (i2 >= arrayList.size()) {
-                break;
-            }
-            hg2 hg2Var = (hg2) arrayList.get(i2);
-            if (!TextUtils.equals(this.s, hg2Var.a()) && (!TextUtils.isEmpty(str) || !hg2Var.a.a)) {
-                z2 = false;
-            }
-            hg2Var.d = z2;
-            if (z2) {
-                i = i2;
-            }
-            i2++;
-        }
-        ome omeVar = this.d;
-        if (i >= 0 && !z && (omeVar.getLayoutManager() instanceof xb6)) {
-            ((xb6) omeVar.getLayoutManager()).g1(i, (nm.q.x - nm.M(83.0f)) / 2);
-        }
-        for (int i3 = 0; i3 < omeVar.getChildCount(); i3++) {
-            View childAt = omeVar.getChildAt(i3);
-            if ((childAt instanceof zoe) && (U = RecyclerView.U(childAt)) >= 0 && U < arrayList.size()) {
-                ((zoe) childAt).h(((hg2) arrayList.get(U)).d, true);
-            }
-        }
+    @Override // xg0
+    public final void b() {
+        this.j = this.i;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-    }
-
-    public void setGalleryWallpaper(m4d m4dVar) {
-        this.w = m4dVar;
-        nm.e0(this.d, new ej1(this, (byte) 1));
-        if (this.w != null) {
-            ArrayList arrayList = this.c;
-            if ((arrayList.isEmpty() || ((hg2) arrayList.get(0)).a.a) && this.f) {
-                arrayList.add(0, new hg2(y24.a(this.a)));
-                this.h.f();
+    @Override // l40
+    public final void g(ByteBuffer byteBuffer) {
+        sr5 sr5Var = this.j;
+        sr5Var.getClass();
+        int position = byteBuffer.position();
+        int limit = byteBuffer.limit();
+        ByteBuffer l = l(((limit - position) / this.b.d) * this.c.d);
+        while (position < limit) {
+            for (int i = 0; i < sr5Var.b; i++) {
+                int w = (pjf.w(this.b.c) * sr5Var.b(i)) + position;
+                int i2 = this.b.c;
+                if (i2 != 2) {
+                    if (i2 != 3) {
+                        if (i2 != 4) {
+                            if (i2 != 21) {
+                                if (i2 != 22) {
+                                    if (i2 != 268435456) {
+                                        if (i2 != 1342177280) {
+                                            if (i2 != 1610612736) {
+                                                if (i2 != 1879048192) {
+                                                    if (i2 != 1895825408) {
+                                                        if (i2 != 1912602624) {
+                                                            scg.f(this.b.c, "Unexpected encoding: ");
+                                                            return;
+                                                        }
+                                                    }
+                                                }
+                                                l.putDouble(byteBuffer.getDouble(w));
+                                            }
+                                        }
+                                    }
+                                }
+                                l.putInt(byteBuffer.getInt(w));
+                            }
+                            ByteOrder order = byteBuffer.order();
+                            ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
+                            byte b = byteBuffer.get(order == byteOrder ? w : w + 2);
+                            byte b2 = byteBuffer.get(w + 1);
+                            if (byteBuffer.order() == byteOrder) {
+                                w += 2;
+                            }
+                            int i3 = ((((b << 24) & (-16777216)) | ((b2 << 16) & 16711680)) | ((byteBuffer.get(w) << 8) & 65280)) >> 8;
+                            a7i.h(((-16777216) & i3) == 0 || (i3 & (-8388608)) == -8388608, "Value out of range of 24-bit integer: %s", Integer.toHexString(i3));
+                            a7i.f(l.remaining() >= 3);
+                            l.put((byte) (l.order() == byteOrder ? (i3 & 16711680) >> 16 : i3 & ws7.d4)).put((byte) ((65280 & i3) >> 8)).put((byte) (l.order() == byteOrder ? i3 & ws7.d4 : (i3 & 16711680) >> 16));
+                        }
+                        l.putFloat(byteBuffer.getFloat(w));
+                    } else {
+                        l.put(byteBuffer.get(w));
+                    }
+                }
+                l.putShort(byteBuffer.getShort(w));
             }
+            position += this.b.d;
         }
+        byteBuffer.position(limit);
+        l.flip();
     }
 
-    public void setOnEmoticonSelected(ubf ubfVar) {
-        this.r = ubfVar;
-    }
-
-    public void setWithRemovedStub(boolean z) {
-        this.f = z;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r0v3, types: [int] */
-    /* JADX WARN: Type inference failed for: r0v6 */
-    /* JADX WARN: Type inference failed for: r0v7 */
-    @Override // rle
-    public final void updateColors() {
-        gj1 gj1Var;
-        ule uleVar = this.b;
-        ?? a = uleVar != null ? uleVar.a() : yle.I.o();
-        int i = 0;
-        boolean z = false;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            hg2 hg2Var = (hg2) arrayList.get(i);
-            if (hg2Var.c != a) {
-                hg2Var.c = a;
-                z = true;
-            }
-            i++;
-        }
-        ome omeVar = this.d;
-        if (omeVar != null) {
-            nm.e0(omeVar, new ej1(this, (byte) 0));
-            if (!z || (gj1Var = this.h) == null) {
-                return;
-            }
-            gj1Var.f();
-        }
-    }
-
-    @Override // rle
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // xg0
+    public final void k() {
+        this.j = null;
+        this.i = null;
     }
 }

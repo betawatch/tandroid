@@ -1,33 +1,29 @@
 // default package
 
-import android.os.Bundle;
+import android.media.session.MediaSessionManager;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class w07 {
-    public static final String a;
-    public static final String b;
-    public static final String c;
-    public static final String d;
-
-    static {
-        String str = lbf.a;
-        a = "0";
-        b = "1";
-        c = "2";
-        d = "3";
+public class w07 extends s07 {
+    @Override // s07
+    public final i27 c() {
+        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
+        i27 i27Var = new i27();
+        String packageName = currentControllerInfo.getPackageName();
+        if (packageName == null) {
+            scg.i("package shouldn't be null");
+            return null;
+        }
+        if (TextUtils.isEmpty(packageName)) {
+            qf6.j("packageName should be nonempty");
+            return null;
+        }
+        i27Var.a = new l27(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
+        return i27Var;
     }
 
-    public static w07 a(Bundle bundle) {
-        Bundle p = lbf.p(bundle.getBundle(a));
-        bundle.getBoolean(b, false);
-        bundle.getBoolean(c, false);
-        bundle.getBoolean(d, false);
-        if (p == null) {
-            p = Bundle.EMPTY;
-        }
-        w07 w07Var = new w07();
-        new Bundle(p);
-        return w07Var;
+    @Override // s07
+    public final void e(i27 i27Var) {
     }
 }

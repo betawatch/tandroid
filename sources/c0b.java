@@ -1,451 +1,466 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.text.TextUtils;
 import java.util.ArrayList;
+import java.util.Collections;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class c0b extends nh0 {
-    public long[] H1;
+public final class c0b implements d0b {
+    public final int a;
+    public final long b;
+    public int d;
+    public Boolean h;
+    public boolean i;
+    public boolean j;
+    public String k;
+    public int n;
+    public boolean o;
+    public ArrayList q;
+    public boolean c = false;
+    public boolean e = true;
+    public boolean f = false;
+    public int g = 783;
+    public final ArrayList l = new ArrayList();
+    public int m = -1;
+    public long p = 0;
 
-    public c0b(Context context, ule uleVar) {
-        super(context, uleVar);
-        this.A0 = true;
-        this.B0 = true;
-    }
-
-    @Override // nh0
-    public final void C(int i, int i2) {
-        int b;
-        em1 em1Var = this.l0;
-        if (em1Var != null) {
-            int i3 = this.w0;
-            float f = this.K0;
-            float f2 = (this.k0.k * f) - nh0.o1;
-            b0b b0bVar = (b0b) em1Var;
-            float[] fArr = b0bVar.b;
-            float f3 = (i + f2) / (f - (fArr.length < 2 ? 1.0f : fArr[1] * f));
-            if (f3 < 0.0f) {
-                this.w0 = 0;
-                b = 0;
-            } else if (f3 > 1.0f) {
-                b = b0bVar.a.length - 1;
-                this.w0 = b;
-            } else {
-                b = b0bVar.b(f3, this.J, this.K);
-                this.w0 = b;
-                int i4 = this.K;
-                if (b > i4) {
-                    this.w0 = i4;
-                    b = i4;
-                }
-                int i5 = this.J;
-                if (b < i5) {
-                    this.w0 = i5;
-                    b = i5;
-                }
-            }
-            if (i3 != b) {
-                this.y0 = true;
-                c(true);
-                x(f2);
-                lh0 lh0Var = this.U0;
-                if (lh0Var != null) {
-                    getSelectedDate();
-                    dbb dbbVar = (dbb) ((w6a) lh0Var).b;
-                    dbbVar.f();
-                    dbbVar.b.x0.d(false, false);
-                }
-                invalidate();
-                B();
-            }
+    public c0b(int i, long j, boolean z) {
+        this.a = i;
+        this.b = j;
+        if (z) {
+            a();
         }
     }
 
-    @Override // nh0
-    public final void K() {
-        if (nh0.F1) {
-            int length = ((b0b) this.l0).a.length;
-            ArrayList arrayList = this.d;
-            int size = arrayList.size();
-            long j = 0;
-            for (int i = 0; i < length; i++) {
-                long j2 = 0;
-                for (int i2 = 0; i2 < size; i2++) {
-                    d0b d0bVar = (d0b) arrayList.get(i2);
-                    if (d0bVar.n) {
-                        j2 += d0bVar.a.a[i];
-                    }
-                }
-                if (j2 > j) {
-                    j = j2;
-                }
-            }
-            if (j > 0) {
-                float f = j;
-                if (f != this.p0) {
-                    this.p0 = f;
-                    Animator animator = this.h0;
-                    if (animator != null) {
-                        animator.cancel();
-                    }
-                    ValueAnimator e = nh0.e(this.n0, this.p0, new bg0(this, (byte) 13));
-                    this.h0 = e;
-                    e.start();
-                }
-            }
-        }
-    }
-
-    @Override // nh0
-    public float getMinDistance() {
-        return 0.1f;
-    }
-
-    @Override // nh0
-    public final nb6 h(dm1 dm1Var) {
-        return new d0b(dm1Var, this.a1);
-    }
-
-    @Override // nh0
-    public final void k(Canvas canvas) {
-        float f;
-        float f2;
-        ArrayList arrayList;
-        float f3;
-        float f4;
-        int i;
-        float f5;
-        float f6;
-        int i2;
-        int i3;
-        Canvas canvas2 = canvas;
-        em1 em1Var = this.l0;
-        if (em1Var == null) {
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // d0b
+    public final void a() {
+        uhe uheVar;
+        if (this.i || this.j) {
             return;
         }
-        float f7 = this.J0;
-        km1 km1Var = this.k0;
-        float f8 = km1Var.l;
-        float f9 = km1Var.k;
-        float f10 = f7 / (f8 - f9);
-        float f11 = nh0.o1;
-        float f12 = (f9 * f10) - f11;
-        float[] fArr = ((b0b) em1Var).b;
-        if (fArr.length < 2) {
-            f2 = 1.0f;
-            f = 1.0f;
+        boolean z = this.k == null;
+        this.i = true;
+        long j = this.p;
+        int i = this.a;
+        if (j != 0) {
+            lhe lheVar = new lhe();
+            lheVar.gift_id = this.p;
+            lheVar.offset = z ? "" : this.k;
+            lheVar.limit = z ? 15 : 30;
+            uheVar = lheVar;
         } else {
-            float f13 = fArr[1];
-            float f14 = f13 * f10;
-            f = (f10 - f14) * f13;
-            f2 = f14;
-        }
-        int i4 = ((int) (f11 / f2)) + 1;
-        int i5 = 0;
-        int max = Math.max(0, (this.J - i4) - 2);
-        int min = Math.min(((b0b) this.l0).b.length - 1, this.K + i4 + 2);
-        int i6 = 0;
-        while (true) {
-            arrayList = this.d;
-            if (i6 >= arrayList.size()) {
-                break;
-            }
-            ((nb6) arrayList.get(i6)).j = 0;
-            i6++;
-        }
-        canvas2.save();
-        byte b = this.C0;
-        float f15 = 0.0f;
-        if (b == 2) {
-            this.j0 = true;
-            this.z0 = 0.0f;
-            m1f m1fVar = this.D0;
-            float f16 = m1fVar.f;
-            f4 = 1.0f - f16;
-            f3 = 2.0f;
-            canvas2.scale((f16 * 2.0f) + 1.0f, 1.0f, m1fVar.d, m1fVar.e);
-        } else {
-            f3 = 2.0f;
-            if (b == 1) {
-                m1f m1fVar2 = this.D0;
-                float f17 = m1fVar2.f;
-                canvas2.scale(f17, 1.0f, m1fVar2.d, m1fVar2.e);
-                f4 = f17;
+            uhe uheVar2 = new uhe();
+            uheVar2.gift_ids = new ArrayList<>();
+            uheVar2.attributes = new ArrayList<>();
+            uheVar2.sort_by_value = !this.e;
+            uheVar2.exclude_unupgradable = !TLObject.hasFlag(this.g, 2);
+            uheVar2.exclude_upgradable = !TLObject.hasFlag(this.g, 4);
+            uheVar2.exclude_unlimited = !TLObject.hasFlag(this.g, 1);
+            uheVar2.exclude_unique = !TLObject.hasFlag(this.g, 8);
+            uheVar2.exclude_saved = !TLObject.hasFlag(this.g, 256);
+            uheVar2.exclude_unsaved = !TLObject.hasFlag(this.g, 512);
+            uheVar2.peer_color_available = this.f;
+            long j2 = this.b;
+            if (j2 == 0) {
+                uheVar2.peer = new q4c();
             } else {
-                f4 = b == 3 ? this.D0.f : 1.0f;
+                uheVar2.peer = gg7.w1(i).n1(j2);
+            }
+            uheVar2.offset = z ? "" : this.k;
+            uheVar2.limit = z ? Math.max(gg7.w1(i).r4.b2.f(), 15) : 30;
+            uheVar = uheVar2;
+            if (this.c) {
+                uheVar2.flags |= 64;
+                uheVar2.collection_id = this.d;
+                uheVar = uheVar2;
             }
         }
-        boolean z = this.w0 >= 0 && this.y0;
+        int[] iArr = new int[1];
+        gg7 w1 = gg7.w1(i);
+        int sendRequest = ConnectionsManager.getInstance(i).sendRequest(uheVar, new vl3(this, iArr, w1.D4 > 0 ? -1 : w1.E4, z));
+        this.m = sendRequest;
+        iArr[0] = sendRequest;
+    }
+
+    @Override // d0b
+    public final int b(int i) {
+        if (!zxa.H1(this.a, this.b)) {
+            return -1;
+        }
+        int i2 = i + 1;
         while (true) {
-            i = nh0.r1;
-            if (max > min) {
-                break;
-            }
-            if (this.w0 == max && z) {
-                f6 = f15;
-            } else {
-                int i7 = i5;
-                float f18 = f15;
-                f6 = f18;
-                while (i7 < arrayList.size()) {
-                    nb6 nb6Var = (nb6) arrayList.get(i7);
-                    if (nb6Var.n || nb6Var.o != f6) {
-                        long[] jArr = nb6Var.a.a;
-                        float f19 = (((f10 - f2) * ((b0b) this.l0).b[max]) + (f2 / f3)) - f12;
-                        i2 = min;
-                        i3 = max;
-                        float measuredHeight = (jArr[i3] / this.w) * ((getMeasuredHeight() - this.s) - i) * nb6Var.o;
-                        float measuredHeight2 = (getMeasuredHeight() - this.s) - measuredHeight;
-                        float[] fArr2 = nb6Var.k;
-                        int i8 = nb6Var.j;
-                        int i9 = i8 + 1;
-                        nb6Var.j = i9;
-                        fArr2[i8] = f19;
-                        int i10 = i8 + 2;
-                        nb6Var.j = i10;
-                        fArr2[i9] = measuredHeight2 - f18;
-                        int i11 = i8 + 3;
-                        nb6Var.j = i11;
-                        fArr2[i10] = f19;
-                        nb6Var.j = i8 + 4;
-                        fArr2[i11] = (getMeasuredHeight() - this.s) - f18;
-                        f18 += measuredHeight;
-                    } else {
-                        i2 = min;
-                        i3 = max;
+            ArrayList arrayList = this.l;
+            if (i2 >= arrayList.size()) {
+                for (int i3 = i - 1; i3 >= 0; i3--) {
+                    if (((etc) arrayList.get(i3)).can_upgrade) {
+                        return i3;
                     }
-                    i7++;
-                    min = i2;
-                    max = i3;
                 }
+                return -1;
             }
-            max++;
-            min = min;
-            f15 = f6;
-            i5 = 0;
+            if (((etc) arrayList.get(i2)).can_upgrade) {
+                return i2;
+            }
+            i2++;
         }
-        float f20 = f15;
-        for (int i12 = 0; i12 < arrayList.size(); i12++) {
-            d0b d0bVar = (d0b) arrayList.get(i12);
-            Paint paint = (z || this.j0) ? d0bVar.q : d0bVar.c;
+    }
+
+    @Override // d0b
+    public final int c() {
+        return this.n;
+    }
+
+    @Override // d0b
+    public final void d() {
+        ws7.f(this.a).k(ws7.M3, Long.valueOf(this.b), this);
+    }
+
+    @Override // d0b
+    public final int e() {
+        return this.l.size();
+    }
+
+    public final void f() {
+        if (this.m != -1) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.m, true);
+            this.m = -1;
+        }
+        this.i = false;
+    }
+
+    public final void g(int i, boolean z) {
+        int i2 = (i & 15) != 0 ? 15 : (i & 768) != 0 ? 768 : 0;
+        int i3 = this.g;
+        int i4 = ((~i2) & i3) | i;
+        if (i3 != i4) {
+            this.g = i4;
             if (z) {
-                f5 = 255.0f;
-                d0bVar.q.setColor(so2.f(this.z0, d0bVar.m, d0bVar.r));
-            } else {
-                f5 = 255.0f;
-            }
-            if (this.j0) {
-                d0bVar.q.setColor(so2.f(1.0f, d0bVar.m, d0bVar.r));
-            }
-            paint.setAlpha((int) (f4 * f5));
-            paint.setStrokeWidth(f);
-            canvas2.drawLines(d0bVar.k, 0, d0bVar.j, paint);
-        }
-        if (z) {
-            int i13 = 0;
-            float f21 = f20;
-            while (i13 < arrayList.size()) {
-                nb6 nb6Var2 = (nb6) arrayList.get(i13);
-                boolean z2 = nb6Var2.n;
-                Paint paint2 = nb6Var2.c;
-                if (z2 || nb6Var2.o != f20) {
-                    long[] jArr2 = nb6Var2.a.a;
-                    float f22 = (((f10 - f2) * ((b0b) this.l0).b[this.w0]) + (f2 / f3)) - f12;
-                    float measuredHeight3 = (jArr2[r15] / this.w) * ((getMeasuredHeight() - this.s) - i) * nb6Var2.o;
-                    paint2.setStrokeWidth(f);
-                    paint2.setAlpha((int) (f4 * 255.0f));
-                    canvas2.drawLine(f22, ((getMeasuredHeight() - this.s) - measuredHeight3) - f21, f22, (getMeasuredHeight() - this.s) - f21, paint2);
-                    f21 += measuredHeight3;
-                }
-                i13++;
-                canvas2 = canvas;
-            }
-        }
-        canvas.restore();
-    }
-
-    @Override // nh0
-    public final void n(Canvas canvas) {
-        em1 em1Var;
-        float f;
-        float f2;
-        boolean z;
-        em1 em1Var2 = this.l0;
-        if (em1Var2 != null) {
-            int length = ((b0b) em1Var2).b.length;
-            ArrayList arrayList = this.d;
-            int size = arrayList.size();
-            int i = 0;
-            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                ((nb6) arrayList.get(i2)).j = 0;
-            }
-            boolean z2 = true;
-            int e = y69.e(length, 200.0f, 1);
-            long[] jArr = this.H1;
-            if (jArr == null || jArr.length < size) {
-                this.H1 = new long[size];
-            }
-            int i3 = 0;
-            while (true) {
-                em1Var = this.l0;
-                if (i3 >= length) {
-                    break;
-                }
-                float f3 = ((b0b) em1Var).b[i3] * this.G0;
-                int i4 = i;
-                while (true) {
-                    f = 0.0f;
-                    if (i4 >= size) {
-                        break;
-                    }
-                    nb6 nb6Var = (nb6) arrayList.get(i4);
-                    if (nb6Var.n || nb6Var.o != 0.0f) {
-                        long j = nb6Var.a.a[i3];
-                        long[] jArr2 = this.H1;
-                        if (j > jArr2[i4]) {
-                            jArr2[i4] = j;
-                        }
-                    }
-                    i4++;
-                }
-                if (i3 % e == 0) {
-                    int i5 = i;
-                    float f4 = 0.0f;
-                    while (i5 < size) {
-                        nb6 nb6Var2 = (nb6) arrayList.get(i5);
-                        if (nb6Var2.n || nb6Var2.o != f) {
-                            float f5 = nh0.F1 ? this.n0 : ((b0b) this.l0).e;
-                            long[] jArr3 = this.H1;
-                            boolean z3 = z2;
-                            f2 = f3;
-                            float f6 = (jArr3[i5] / f5) * nb6Var2.o;
-                            float f7 = this.F0;
-                            float f8 = f6 * f7;
-                            float[] fArr = nb6Var2.k;
-                            int i6 = nb6Var2.j;
-                            z = z3;
-                            int i7 = i6 + 1;
-                            nb6Var2.j = i7;
-                            fArr[i6] = f2;
-                            int i8 = i6 + 2;
-                            nb6Var2.j = i8;
-                            fArr[i7] = (f7 - f8) - f4;
-                            int i9 = i6 + 3;
-                            nb6Var2.j = i9;
-                            fArr[i8] = f2;
-                            nb6Var2.j = i6 + 4;
-                            fArr[i9] = f7 - f4;
-                            f4 += f8;
-                            jArr3[i5] = 0;
-                        } else {
-                            z = z2;
-                            f2 = f3;
-                        }
-                        i5++;
-                        f3 = f2;
-                        z2 = z;
-                        f = 0.0f;
-                    }
-                }
-                i3++;
-                z2 = z2;
-                i = 0;
-            }
-            boolean z4 = z2;
-            float[] fArr2 = ((b0b) em1Var).b;
-            float f9 = fArr2.length < 2 ? 1.0f : this.G0 * fArr2[z4 ? 1 : 0];
-            for (int i10 = 0; i10 < size; i10++) {
-                nb6 nb6Var3 = (nb6) arrayList.get(i10);
-                Paint paint = nb6Var3.c;
-                paint.setStrokeWidth(e * f9);
-                paint.setAlpha(ex7.d4);
-                canvas.drawLines(nb6Var3.k, 0, nb6Var3.j, paint);
+                k(true);
             }
         }
     }
 
-    @Override // nh0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        F();
-        k(canvas);
-        i(canvas);
-        ArrayList arrayList = this.b;
-        this.q0 = arrayList.size();
+    @Override // d0b
+    public final Object get(int i) {
+        if (i < 0) {
+            return null;
+        }
+        ArrayList arrayList = this.l;
+        if (i < arrayList.size()) {
+            return arrayList.get(i);
+        }
+        return null;
+    }
+
+    public final y5c h(etc etcVar) {
+        if (etcVar == null) {
+            return null;
+        }
+        if ((etcVar.flags & 8) != 0) {
+            b6c b6cVar = new b6c();
+            b6cVar.msg_id = etcVar.msg_id;
+            return b6cVar;
+        }
+        z5c z5cVar = new z5c();
+        z5cVar.peer = gg7.w1(this.a).n1(this.b);
+        z5cVar.saved_id = etcVar.saved_id;
+        return z5cVar;
+    }
+
+    public final ArrayList i() {
+        ArrayList arrayList = new ArrayList();
         int i = 0;
         while (true) {
-            this.r0 = i;
-            int i2 = this.r0;
-            if (i2 >= this.q0) {
-                j(canvas);
-                m(canvas);
-                super.onDraw(canvas);
-                return;
-            } else {
-                l(canvas, (hm1) arrayList.get(i2));
-                p(canvas, (hm1) arrayList.get(this.r0));
-                i = this.r0 + 1;
+            ArrayList arrayList2 = this.l;
+            if (i >= arrayList2.size()) {
+                return arrayList;
             }
+            etc etcVar = (etc) arrayList2.get(i);
+            if (etcVar.pinned_to_top && !etcVar.unsaved) {
+                arrayList.add(etcVar);
+            }
+            i++;
         }
     }
 
-    @Override // nh0
-    public final long r(int i, int i2) {
-        return ((b0b) this.l0).m.n(i, i2);
+    @Override // d0b
+    public final int indexOf(Object obj) {
+        return this.l.indexOf(obj);
     }
 
-    @Override // nh0
-    public final void u() {
-        super.u();
-        this.n0 = 0.0f;
-        int length = ((b0b) this.l0).a.length;
-        ArrayList arrayList = this.d;
-        int size = arrayList.size();
-        for (int i = 0; i < length; i++) {
-            long j = 0;
-            for (int i2 = 0; i2 < size; i2++) {
-                d0b d0bVar = (d0b) arrayList.get(i2);
-                if (d0bVar.n) {
-                    j += d0bVar.a.a[i];
-                }
-            }
-            float f = j;
-            if (f > this.n0) {
-                this.n0 = f;
-            }
-        }
-    }
-
-    @Override // nh0
-    public final void z() {
-        int length = ((dm1) ((b0b) this.l0).d.get(0)).a.length;
-        int size = ((b0b) this.l0).d.size();
-        ((b0b) this.l0).l = new long[length];
+    public final boolean j(String str) {
         int i = 0;
         while (true) {
-            em1 em1Var = this.l0;
-            if (i >= length) {
-                ((b0b) em1Var).m = new ul9(((b0b) em1Var).l);
-                super.z();
-                return;
+            ArrayList arrayList = this.l;
+            if (i >= arrayList.size()) {
+                return false;
             }
-            ((b0b) em1Var).l[i] = 0;
-            for (int i2 = 0; i2 < size; i2++) {
-                if (((d0b) this.d.get(i2)).n) {
-                    em1 em1Var2 = this.l0;
-                    long[] jArr = ((b0b) em1Var2).l;
-                    jArr[i] = jArr[i] + ((dm1) ((b0b) em1Var2).d.get(i2)).a[i];
+            etc etcVar = (etc) arrayList.get(i);
+            if (etcVar != null) {
+                fwc fwcVar = etcVar.gift;
+                if ((fwcVar instanceof nxc) && TextUtils.equals(fwcVar.slug, str)) {
+                    return true;
                 }
             }
             i++;
         }
     }
 
-    @Override // nh0
-    public final void o(Canvas canvas) {
+    public final void k(boolean z) {
+        if (this.m != -1) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.m, true);
+            this.m = -1;
+        }
+        this.i = false;
+        this.l.clear();
+        this.k = null;
+        this.j = false;
+        if (z || this.o) {
+            a();
+        }
+    }
+
+    public final boolean l(ArrayList arrayList) {
+        if (arrayList == null) {
+            return false;
+        }
+        int size = arrayList.size();
+        ArrayList arrayList2 = this.l;
+        int min = Math.min(size, arrayList2.size());
+        for (int i = 0; i < min; i++) {
+            if (!l0b.h((etc) arrayList.get(i), (etc) arrayList2.get(i))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final void m(ArrayList arrayList, fwc fwcVar) {
+        int i;
+        int i2;
+        int i3 = this.a;
+        if (arrayList == null || arrayList.isEmpty()) {
+            i = i3;
+        } else {
+            int size = arrayList.size();
+            boolean z = false;
+            int i4 = 0;
+            while (i4 < size) {
+                Object obj = arrayList.get(i4);
+                i4++;
+                fwc fwcVar2 = (fwc) obj;
+                int i5 = 0;
+                while (true) {
+                    ArrayList arrayList2 = this.l;
+                    if (i5 >= arrayList2.size()) {
+                        i2 = i3;
+                        break;
+                    }
+                    fwc fwcVar3 = ((etc) arrayList2.get(i5)).gift;
+                    if (fwcVar3 != null) {
+                        i2 = i3;
+                        if (fwcVar3.id == fwcVar2.id) {
+                            arrayList2.remove(i5);
+                            this.n = Math.max(0, this.n - 1);
+                            z = true;
+                            break;
+                        }
+                    } else {
+                        i2 = i3;
+                    }
+                    i5++;
+                    i3 = i2;
+                }
+                i3 = i2;
+            }
+            i = i3;
+            if (z) {
+                ws7.f(i).k(ws7.M3, Long.valueOf(this.b), this);
+            }
+        }
+        if (fwcVar != null) {
+            the theVar = new the();
+            a6c a6cVar = new a6c();
+            a6cVar.slug = fwcVar.slug;
+            theVar.stargift.add(a6cVar);
+            ConnectionsManager.getInstance(i).sendRequest(theVar, new oka(this, (byte) 2));
+        }
+    }
+
+    public final boolean n(etc etcVar) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.l;
+            if (i >= arrayList.size()) {
+                return false;
+            }
+            if (l0b.h((etc) arrayList.get(i), etcVar)) {
+                arrayList.remove(i);
+                this.n = Math.max(0, this.n - 1);
+                ws7.f(this.a).k(ws7.M3, Long.valueOf(this.b), this);
+                return true;
+            }
+            i++;
+        }
+    }
+
+    public final void o(int i, int i2) {
+        ArrayList arrayList = this.l;
+        int j = Utilities.j(i, arrayList.size() - 1, 0);
+        if (j < 0 || j >= arrayList.size()) {
+            return;
+        }
+        etc etcVar = (etc) arrayList.remove(j);
+        int j2 = Utilities.j(i2, arrayList.size() - 1, 0);
+        if (j2 < 0 || j2 >= arrayList.size()) {
+            return;
+        }
+        arrayList.add(j2, etcVar);
+    }
+
+    public final void p(nxc nxcVar) {
+        ArrayList arrayList = this.l;
+        int size = arrayList.size();
+        boolean z = false;
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            etc etcVar = (etc) obj;
+            fwc fwcVar = etcVar.gift;
+            if ((fwcVar instanceof nxc) && fwcVar != nxcVar && TextUtils.equals(((nxc) fwcVar).slug, nxcVar.slug)) {
+                etcVar.gift = nxcVar;
+                z = true;
+            }
+        }
+        if (z) {
+            d();
+        }
+    }
+
+    public final void q() {
+        boolean z = this.c;
+        int i = 0;
+        long j = this.b;
+        int i2 = this.a;
+        if (!z) {
+            zie zieVar = new zie();
+            zieVar.stargift = new ArrayList<>();
+            zieVar.peer = gg7.w1(i2).n1(j);
+            ArrayList i3 = i();
+            int size = i3.size();
+            while (i < size) {
+                Object obj = i3.get(i);
+                i++;
+                zieVar.stargift.add(h((etc) obj));
+            }
+            ConnectionsManager.getInstance(i2).sendRequest(zieVar, new mf1((byte) 2), 64);
+            return;
+        }
+        bje bjeVar = new bje();
+        bjeVar.peer = gg7.w1(i2).n1(j);
+        bjeVar.collection_id = this.d;
+        bjeVar.flags |= 8;
+        ArrayList arrayList = this.l;
+        int size2 = arrayList.size();
+        while (i < size2) {
+            Object obj2 = arrayList.get(i);
+            i++;
+            bjeVar.order.add(h((etc) obj2));
+        }
+        ConnectionsManager.getInstance(i2).sendRequest(bjeVar, null, 64);
+    }
+
+    public final boolean r(etc etcVar, boolean z, boolean z2) {
+        boolean z3;
+        ArrayList arrayList;
+        if (etcVar != null) {
+            ArrayList i = i();
+            boolean contains = i.contains(etcVar);
+            int i2 = this.a;
+            if (contains) {
+                if (!z) {
+                    i.remove(etcVar);
+                    z3 = false;
+                    etcVar.pinned_to_top = z;
+                    arrayList = this.l;
+                    arrayList.removeAll(i);
+                    if (this.e && !this.c) {
+                        Collections.sort(arrayList, new mx9((byte) 15));
+                    }
+                    arrayList.addAll(0, i);
+                    ws7.f(i2).k(ws7.M3, Long.valueOf(this.b), this);
+                    q();
+                    return z3;
+                }
+            } else if (z) {
+                if (i.size() + 1 <= gg7.w1(i2).r4.b2.f()) {
+                    z3 = false;
+                } else {
+                    if (!z2) {
+                        return true;
+                    }
+                    while (i.size() > 0 && i.size() + 1 > gg7.w1(i2).r4.b2.f()) {
+                        ((etc) of4.o(1, i)).pinned_to_top = false;
+                    }
+                    z3 = true;
+                }
+                i.add(etcVar);
+                etcVar.pinned_to_top = z;
+                arrayList = this.l;
+                arrayList.removeAll(i);
+                if (this.e) {
+                    Collections.sort(arrayList, new mx9((byte) 15));
+                }
+                arrayList.addAll(0, i);
+                ws7.f(i2).k(ws7.M3, Long.valueOf(this.b), this);
+                q();
+                return z3;
+            }
+        }
+        return false;
+    }
+
+    public final void s(etc etcVar, int i, boolean z) {
+        ArrayList arrayList = this.l;
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            etc etcVar2 = (etc) obj;
+            if (l0b.h(etcVar2, etcVar)) {
+                ArrayList<Integer> arrayList2 = etcVar2.collection_id;
+                if (!z) {
+                    arrayList2.remove(Integer.valueOf(i));
+                } else if (!arrayList2.contains(Integer.valueOf(i))) {
+                    etcVar2.collection_id.add(Integer.valueOf(i));
+                }
+            }
+        }
+    }
+
+    public final void t(etc etcVar, boolean z) {
+        ArrayList arrayList = this.l;
+        int size = arrayList.size();
+        boolean z2 = false;
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            etc etcVar2 = (etc) obj;
+            if (l0b.h(etcVar2, etcVar) && etcVar2.unsaved != z) {
+                etcVar2.unsaved = z;
+                z2 = true;
+            }
+        }
+        if (z2) {
+            ws7.f(this.a).k(ws7.M3, Long.valueOf(this.b), this);
+        }
     }
 }

@@ -5,7 +5,7 @@ import j$.util.Spliterator;
 import java.util.function.Consumer;
 import java.util.function.IntFunction;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
 public final class s2 extends j2 {
     @Override // j$.util.stream.h2
@@ -20,7 +20,7 @@ public final class s2 extends j2 {
         if (j2 <= count) {
             return this.a.e(j, j2, intFunction);
         }
-        return w3.E(c7.REFERENCE, this.a.e(j, count, intFunction), this.b.e(0L, j2 - count, intFunction));
+        return x3.C(f7.REFERENCE, this.a.e(j, count, intFunction), this.b.e(0L, j2 - count, intFunction));
     }
 
     @Override // j$.util.stream.h2

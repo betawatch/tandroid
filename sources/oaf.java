@@ -1,32 +1,64 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewParent;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class oaf extends c4 {
-    public static final Parcelable.Creator<oaf> CREATOR = new mfg((byte) 20);
-    public final boolean a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class oaf extends vb9 {
+    public Context c;
+    public View d;
+    public int e;
+    public u98 f;
+    public View h;
+    public boolean n;
 
-    public oaf(boolean z) {
-        this.a = z;
+    public final void D(View view) {
+        this.h = null;
+        if (this.d != view) {
+            if (this.f != null && view != null) {
+                ViewParent parent = view.getParent();
+                u98 u98Var = this.f;
+                if (parent == u98Var) {
+                    if (u98Var.getItemAnimator() != null) {
+                        this.f.getItemAnimator().g();
+                    }
+                    ViewParent parent2 = view.getParent();
+                    u98 u98Var2 = this.f;
+                    if (parent2 == u98Var2) {
+                        this.h = view;
+                        if (this.n) {
+                            return;
+                        }
+                        this.n = true;
+                        u98Var2.postOnAnimation(new u8f(this, (byte) 3));
+                        return;
+                    }
+                }
+            }
+            this.e++;
+            this.d = view;
+            g(1);
+        }
     }
 
-    public final boolean equals(Object obj) {
-        return (obj instanceof oaf) && this.a == ((oaf) obj).a;
+    @Override // vb9
+    public final int b() {
+        return 2;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    @Override // vb9
+    public final int d(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        return this.e;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        n0i.s(parcel, r);
+    @Override // vb9
+    public final rc9 x(ViewGroup viewGroup, int i) {
+        return i == 0 ? new bb9(new txe(this.c, (byte) 1)) : new bb9(this.d);
     }
 }

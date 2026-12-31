@@ -1,7 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public interface li2 {
-    void g();
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class li2 {
+    public final RectF a = new RectF();
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public int[] i;
+    public int j;
+    public float k;
+    public float l;
+    public float m;
+    public boolean n;
+    Path o;
+    public float p;
+    public float q;
+    public int r;
+    public int s;
+    public int t;
+    public int u;
+
+    public li2() {
+        Paint paint = new Paint();
+        this.b = paint;
+        Paint paint2 = new Paint();
+        this.c = paint2;
+        Paint paint3 = new Paint();
+        this.d = paint3;
+        this.e = 0.0f;
+        this.f = 0.0f;
+        this.g = 0.0f;
+        this.h = 5.0f;
+        this.p = 1.0f;
+        this.t = ws7.d4;
+        paint.setStrokeCap(Paint.Cap.SQUARE);
+        paint.setAntiAlias(true);
+        paint.setStyle(Paint.Style.STROKE);
+        paint2.setStyle(Paint.Style.FILL);
+        paint2.setAntiAlias(true);
+        paint3.setColor(0);
+    }
+
+    public final void a(int i) {
+        this.j = i;
+        this.u = this.i[i];
+    }
 }

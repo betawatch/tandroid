@@ -1,58 +1,94 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class yz0 extends et7 {
-    public final /* synthetic */ boolean g0;
-    public final /* synthetic */ d01 h0;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class yz0 implements jx7 {
+    public long a;
+    public long b;
+    public Object c;
+    public Object d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yz0(d01 d01Var, Context context, boolean z, boolean z2) {
-        super(context);
-        this.h0 = d01Var;
-        this.g0 = z;
+    public yz0(long j, int i) {
+        a7i.q(((vk) this.c) == null);
+        this.a = j;
+        this.b = j + i;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        d01 d01Var = this.h0;
-        d01Var.N0(canvas, this);
-        super.dispatchDraw(canvas);
-        d01Var.M0(canvas, this);
+    public final tc4 a(int i, long j) {
+        boolean z = j != 0 && j == this.a;
+        for (int i2 : (int[]) this.d) {
+            z |= i2 == i;
+        }
+        tc4 tc4Var = (tc4) this.c;
+        return new tc4(tc4Var.a, tc4Var.b, z ? "opened" : "neighbour");
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            float y = motionEvent.getY();
-            d01 d01Var = this.h0;
-            if (y < d01Var.t0.getBounds().top) {
-                d01Var.dismiss();
+    public final void b(Exception exc) {
+        boolean z;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (((Exception) this.c) == null) {
+            this.c = exc;
+        }
+        if (this.a == -9223372036854775807L) {
+            ((k60) ((db3) this.d).r).getClass();
+            synchronized (i60.s) {
+                z = i60.u > 0;
+            }
+            if (!z) {
+                this.a = 200 + elapsedRealtime;
             }
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override // et7, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i2);
-        d01 d01Var = this.h0;
-        d01Var.p1 = size;
-        d01Var.J0(i, i2);
-        if (this.g0) {
-            i2 = View.MeasureSpec.makeMeasureSpec(d01Var.p1, TLObject.FLAG_30);
+        long j = this.a;
+        if (j == -9223372036854775807L || elapsedRealtime < j) {
+            this.b = elapsedRealtime + 50;
+            return;
         }
-        super.onMeasure(i, i2);
+        Exception exc2 = (Exception) this.c;
+        if (exc2 != exc) {
+            exc2.addSuppressed(exc);
+        }
+        Exception exc3 = (Exception) this.c;
+        this.c = null;
+        this.a = -9223372036854775807L;
+        this.b = -9223372036854775807L;
+        throw exc3;
+    }
+
+    @Override // jx7
+    public final long f(ec3 ec3Var) {
+        long j = this.b;
+        if (j < 0) {
+            return -1L;
+        }
+        long j2 = -(j + 2);
+        this.b = -1L;
+        return j2;
+    }
+
+    @Override // jx7
+    public final a3a h() {
+        a7i.q(this.a != -1);
+        return new ke0((mm4) this.c, this.a, (byte) 1);
+    }
+
+    @Override // jx7
+    public final void v(long j) {
+        long[] jArr = (long[]) ((nw3) this.d).b;
+        this.b = jArr[pjf.f(jArr, j, true)];
+    }
+
+    public /* synthetic */ yz0(Object obj, Object obj2, long j, long j2) {
+        this.c = obj;
+        this.d = obj2;
+        this.a = j;
+        this.b = j2;
+    }
+
+    public yz0(db3 db3Var) {
+        this.d = db3Var;
+        this.a = -9223372036854775807L;
+        this.b = -9223372036854775807L;
     }
 }

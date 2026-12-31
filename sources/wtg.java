@@ -1,27 +1,6 @@
 // default package
 
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class wtg extends ssg {
-    @Override // ssg
-    public final void a(long j, Object obj) {
-        ((ggg) ((mqg) s5h.l(j, obj))).a = false;
-    }
-
-    @Override // ssg
-    public final void b(vog vogVar, vog vogVar2, long j) {
-        mqg mqgVar = (mqg) s5h.l(j, vogVar);
-        mqg mqgVar2 = (mqg) s5h.l(j, vogVar2);
-        int size = mqgVar.size();
-        int size2 = mqgVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!((ggg) mqgVar).a) {
-                mqgVar = mqgVar.i(size2 + size);
-            }
-            mqgVar.addAll(mqgVar2);
-        }
-        if (size > 0) {
-            mqgVar2 = mqgVar;
-        }
-        s5h.d(j, vogVar, mqgVar2);
-    }
+public final class wtg extends ycg {
 }

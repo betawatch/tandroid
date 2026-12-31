@@ -1,30 +1,107 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class qzf extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rzf b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class qzf extends FrameLayout implements tue {
+    public final wue a;
+    public final w0 b;
+    public final TextView[] c;
+    public int d;
+    public boolean e;
+    public final un f;
+    public final Paint h;
 
-    public /* synthetic */ qzf(rzf rzfVar, byte b) {
-        this.a = b;
-        this.b = rzfVar;
+    public qzf(Context context, CharSequence[] charSequenceArr, qwf qwfVar, wue wueVar) {
+        super(context);
+        this.d = 0;
+        this.e = false;
+        this.h = new Paint(1);
+        this.a = wueVar;
+        w0 w0Var = new w0(this, context, wueVar);
+        this.b = w0Var;
+        this.f = new un(new pzf(this, (byte) 0), 420L, t43.h);
+        w0Var.setOrientation(0);
+        w0Var.setPadding(pm.M(3.0f), pm.M(3.0f), pm.M(3.0f), pm.M(3.0f));
+        this.c = new TextView[charSequenceArr.length];
+        int i = 0;
+        while (i < charSequenceArr.length) {
+            TextView textView = new TextView(context);
+            textView.setPadding(pm.M(12.0f), pm.M(6.0f), pm.M(12.0f), pm.M(6.0f));
+            textView.setTypeface(pm.o());
+            textView.setTextSize(1, 14.0f);
+            textView.setText(charSequenceArr[i]);
+            textView.setOnClickListener(new ag((Object) this, (Object) qwfVar, i, (byte) 21));
+            u8i.a(textView);
+            this.b.addView(textView, g2i.q(-2, -2, 0.0f, 19, i == 0 ? 0 : 3, 0, 0, 0));
+            this.c[i] = textView;
+            i++;
+        }
+        addView(this.b, g2i.e(-2, -2, 17));
+        updateColors();
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        rzf rzfVar = this.b;
-        switch (b) {
-            case 0:
-                rzfVar.H = null;
-                break;
-            default:
-                rzfVar.H = null;
-                break;
+    public final void a() {
+        int i = 0;
+        float f = this.f.f(false, this.d);
+        while (true) {
+            TextView[] textViewArr = this.c;
+            if (i >= textViewArr.length) {
+                this.b.invalidate();
+                return;
+            }
+            float l = Utilities.l(1.0f - Math.abs(f - i));
+            TextView textView = textViewArr[i];
+            int i2 = ave.t6;
+            wue wueVar = this.a;
+            textView.setTextColor(en2.f(l, ave.u0(i2, wueVar), ave.u0(ave.xi, wueVar)));
+            i++;
         }
+    }
+
+    @Override // tue
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(ave.t6));
+        hashSet.add(Integer.valueOf(ave.xi));
+        hashSet.add(Integer.valueOf(ave.X5));
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        w0 w0Var;
+        if (this.e && view == (w0Var = this.b)) {
+            float O = pm.O(1.67f);
+            float O2 = pm.O(0.67f);
+            Paint paint = this.h;
+            paint.setShadowLayer(O, 0.0f, O2, 520093696);
+            paint.setColor(ave.u0(ave.X5, this.a));
+            RectF rectF = pm.P;
+            rectF.set(w0Var.getX(), w0Var.getY(), w0Var.getX() + w0Var.getWidth(), w0Var.getY() + w0Var.getHeight());
+            canvas.drawRoundRect(rectF, pm.M(18.0f), pm.M(18.0f), paint);
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    public void setSelected(int i) {
+        if (this.d == i) {
+            return;
+        }
+        this.d = i;
+        a();
+    }
+
+    @Override // tue
+    public final void updateColors() {
+        a();
+        this.b.setBackground(this.e ? null : ave.Z(pm.M(18.0f), ave.u0(ave.X5, this.a)));
     }
 }

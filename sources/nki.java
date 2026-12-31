@@ -1,41 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Map;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class nki implements xli {
-    public static final nki b = new nki(0);
-    public final /* synthetic */ byte a;
+public final class nki implements Iterator {
+    public Map.Entry a;
+    public final /* synthetic */ Iterator b;
 
-    public /* synthetic */ nki(byte b2) {
-        this.a = b2;
+    public nki(fdi fdiVar, Iterator it) {
+        this.b = it;
     }
 
-    @Override // xli
-    public final mmi zzb(Class cls) {
-        switch (this.a) {
-            case 0:
-                if (!pki.class.isAssignableFrom(cls)) {
-                    ej6.j("Unsupported message type: ".concat(cls.getName()));
-                    return null;
-                }
-                try {
-                    return (mmi) pki.k(cls.asSubclass(pki.class)).h(3, null);
-                } catch (Exception e) {
-                    cze.g("Unable to get message info for ".concat(cls.getName()), e);
-                    return null;
-                }
-            default:
-                throw new IllegalStateException("This should never be called.");
-        }
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.b.hasNext();
     }
 
-    @Override // xli
-    public final boolean zzc(Class cls) {
-        switch (this.a) {
-            case 0:
-                return pki.class.isAssignableFrom(cls);
-            default:
-                return false;
+    @Override // java.util.Iterator
+    public final Object next() {
+        Map.Entry entry = (Map.Entry) this.b.next();
+        this.a = entry;
+        return entry.getKey();
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        Map.Entry entry = this.a;
+        if (!(entry != null)) {
+            une.b("no calls to next() since the last call to remove()");
+            return;
         }
+        Collection collection = (Collection) entry.getValue();
+        this.b.remove();
+        collection.size();
+        collection.clear();
+        this.a = null;
     }
 }

@@ -1,70 +1,42 @@
 // default package
 
-import android.os.SystemClock;
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes3.dex */
-public final class sp9 implements TextWatcher {
-    public final /* synthetic */ wp9 a;
+public final class sp9 extends ViewGroup {
+    public final int a;
+    public final /* synthetic */ tp9 b;
 
-    public sp9(wp9 wp9Var) {
-        this.a = wp9Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sp9(tp9 tp9Var, Context context) {
+        super(context);
+        this.b = tp9Var;
+        this.a = pm.M(16.0f);
+        setClipChildren(false);
+        setClipToPadding(false);
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        Editable editable2;
-        wp9 wp9Var = this.a;
-        if (wp9Var.m2 || wp9Var.i2 == null) {
-            return;
-        }
-        if (!wp9Var.u2 || editable.length() <= 0) {
-            editable2 = editable;
-        } else {
-            editable2 = editable;
-            dw9.o(editable2, 0, editable.length(), 1, true, wp9Var.B2);
-        }
-        if (wp9Var.r2 || wp9Var.n2 || wp9Var.o2) {
-            wp9Var.i2.i1(editable2);
-            return;
-        }
-        wp9Var.m2 = true;
-        boolean z = false;
-        for (int length = editable2.length() - 1; length >= 0; length--) {
-            if (editable2.charAt(length) == '\n') {
-                editable2.delete(length, length + 1);
-                z = true;
-            }
-        }
-        wp9Var.m2 = false;
-        vp9 vp9Var = wp9Var.i2;
-        if (z) {
-            vp9Var.C1(wp9Var);
-        } else {
-            vp9Var.i1(editable2);
-        }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        vp9 vp9Var = this.b.w;
+        int measuredWidth = vp9Var.getMeasuredWidth();
+        int measuredHeight = vp9Var.getMeasuredHeight();
+        int i5 = this.a;
+        vp9Var.layout(-i5, 0, measuredWidth - i5, measuredHeight);
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        vp9 vp9Var;
-        wp9 wp9Var = this.a;
-        if (wp9Var.m2 || (vp9Var = wp9Var.i2) == null) {
-            return;
-        }
-        vp9Var.x(i2, i3);
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        wp9 wp9Var = this.a;
-        if (i2 > 0 && i3 == 0) {
-            wp9Var.C2 = SystemClock.uptimeMillis();
-        }
-        wp9Var.z2 = true;
-        wp9Var.O();
-        wp9Var.setLongClickable(wp9Var.length() == 0);
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int i3 = this.a;
+        int max = Math.max(0, size + i3);
+        vp9 vp9Var = this.b.w;
+        vp9Var.measure(View.MeasureSpec.makeMeasureSpec(max, TLObject.FLAG_31), i2);
+        int measuredWidth = vp9Var.getMeasuredWidth();
+        setMeasuredDimension(Math.max(0, measuredWidth - i3), vp9Var.getMeasuredHeight());
     }
 }

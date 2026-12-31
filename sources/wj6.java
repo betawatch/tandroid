@@ -1,51 +1,63 @@
 // default package
 
-import org.telegram.messenger.a;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class wj6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ lk6 b;
-    public final /* synthetic */ mq5 c;
+    public final /* synthetic */ yj6 b;
 
-    public /* synthetic */ wj6(lk6 lk6Var, mq5 mq5Var, byte b) {
+    public /* synthetic */ wj6(yj6 yj6Var, byte b) {
         this.a = b;
-        this.b = lk6Var;
-        this.c = mq5Var;
+        this.b = yj6Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        int i = 0;
+        yj6 yj6Var = this.b;
+        switch (b) {
             case 0:
-                lk6 lk6Var = this.b;
-                mq5 mq5Var = this.c;
-                if (lk6Var.K != null && lk6Var.getParentActivity() != null) {
-                    try {
-                        ((vn2) mq5Var).z();
-                        ((jbi) a.j()).initializeMaps(a.b);
-                        ((vn2) lk6Var.K).q(new px(lk6Var, (byte) 9));
-                        lk6Var.A0 = true;
-                        if (lk6Var.B0) {
-                            ((vn2) lk6Var.K).D();
-                            break;
-                        }
-                    } catch (Exception e) {
-                        ug4.g(e, true);
-                        return;
+                d79 d79Var = yj6Var.e;
+                d79Var.getAnimatedDrawable().J(0, false, false);
+                d79Var.d();
+                cj6 cj6Var = yj6Var.a;
+                if (cj6Var != null) {
+                    cj6Var.f[0].requestFocus();
+                    break;
+                }
+                break;
+            case 1:
+                yj6Var.x = false;
+                while (true) {
+                    vk2[] vk2VarArr = yj6Var.a.f;
+                    if (i >= vk2VarArr.length) {
+                        break;
+                    } else {
+                        vk2VarArr[i].B(0.0f);
+                        i++;
                     }
                 }
+            case 2:
+                yj6Var.postDelayed(new wj6(yj6Var, (byte) 3), 150L);
+                wj6 wj6Var = yj6Var.y;
+                yj6Var.removeCallbacks(wj6Var);
+                yj6Var.postDelayed(wj6Var, 3000L);
+                yj6Var.x = true;
                 break;
             default:
-                lk6 lk6Var2 = this.b;
-                mq5 mq5Var2 = this.c;
-                try {
-                    ((vn2) mq5Var2).z();
-                } catch (Exception unused) {
+                cj6 cj6Var2 = yj6Var.a;
+                cj6Var2.e = false;
+                cj6Var2.f[0].requestFocus();
+                while (true) {
+                    vk2[] vk2VarArr2 = cj6Var2.f;
+                    if (i >= vk2VarArr2.length) {
+                        break;
+                    } else {
+                        vk2VarArr2[i].B(0.0f);
+                        i++;
+                    }
                 }
-                nm.h3(new wj6(lk6Var2, mq5Var2, (byte) 0));
-                break;
         }
     }
 }

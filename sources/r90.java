@@ -1,26 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class r90 {
-    public short a;
-    public short b;
-    public float c;
-    public long d;
-    public long e;
-    public long f;
-    public float g;
-    public int h;
+public final class r90 implements lw7 {
+    public static final r90 a = new r90();
+    public static final hd4 b = hd4.c("eventType");
+    public static final hd4 c = hd4.c("sessionData");
+    public static final hd4 d = hd4.c("applicationInfo");
 
-    public final float a(long j) {
-        if (j < this.d) {
-            return 0.0f;
-        }
-        long j2 = this.f;
-        if (j2 < 0 || j < j2) {
-            return ve6.b((j - r0) / this.a, 0.0f, 1.0f) * 0.5f;
-        }
-        float f = this.g;
-        return (ve6.b((j - j2) / this.h, 0.0f, 1.0f) * f) + (1.0f - f);
+    @Override // u44
+    public final void a(Object obj, Object obj2) {
+        mda mdaVar = (mda) obj;
+        mw7 mw7Var = (mw7) obj2;
+        mdaVar.getClass();
+        mw7Var.a(b, p64.b);
+        mw7Var.a(c, mdaVar.a);
+        mw7Var.a(d, mdaVar.b);
     }
 }

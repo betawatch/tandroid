@@ -1,44 +1,43 @@
 package j$.util.stream;
 
-import j$.util.Spliterator;
-import java.util.concurrent.CountedCompleter;
+import j$.util.function.Consumer$-CC;
+import java.util.function.Consumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class y4 extends d {
-    public final w3 h;
+public abstract class y4 extends t4 implements s4 {
+    public long b;
 
-    public y4(y4 y4Var, Spliterator spliterator) {
-        super(y4Var, spliterator);
-        this.h = y4Var.h;
+    public /* synthetic */ void accept(double d) {
+        x3.d();
+        throw null;
     }
 
-    @Override // j$.util.stream.d
-    public final Object a() {
-        a aVar = this.a;
-        r4 Y = this.h.Y();
-        aVar.Q(this.b, Y);
-        return Y;
+    public final /* synthetic */ Consumer andThen(Consumer consumer) {
+        return Consumer$-CC.$default$andThen(this, consumer);
     }
 
-    @Override // j$.util.stream.d
-    public final d c(Spliterator spliterator) {
-        return new y4(this, spliterator);
+    @Override // j$.util.stream.p5
+    public final void n(long j) {
+        this.b = 0L;
     }
 
-    @Override // j$.util.stream.d, java.util.concurrent.CountedCompleter
-    public final void onCompletion(CountedCompleter countedCompleter) {
-        d dVar = this.d;
-        if (dVar != null) {
-            r4 r4Var = (r4) ((y4) dVar).f;
-            r4Var.w((r4) ((y4) this.e).f);
-            this.f = r4Var;
-        }
-        super.onCompletion(countedCompleter);
+    @Override // j$.util.stream.p5
+    public final boolean q() {
+        return false;
     }
 
-    public y4(w3 w3Var, a aVar, Spliterator spliterator) {
-        super(aVar, spliterator);
-        this.h = w3Var;
+    public /* synthetic */ void accept(int i) {
+        x3.k();
+        throw null;
+    }
+
+    public /* synthetic */ void accept(long j) {
+        x3.l();
+        throw null;
+    }
+
+    @Override // j$.util.stream.p5
+    public final void end() {
     }
 }

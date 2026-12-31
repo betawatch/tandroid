@@ -1,32 +1,45 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.view.View;
+import android.widget.RelativeLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.PopupNotificationActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class io8 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ko8 b;
+public final class io8 extends RelativeLayout {
+    public final /* synthetic */ PopupNotificationActivity a;
 
-    public /* synthetic */ io8(ko8 ko8Var, byte b) {
-        this.a = b;
-        this.b = ko8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public io8(PopupNotificationActivity popupNotificationActivity, PopupNotificationActivity popupNotificationActivity2) {
+        super(popupNotificationActivity2);
+        this.a = popupNotificationActivity;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        ko8 ko8Var = this.b;
-        switch (b) {
-            case 0:
-                ko8Var.getClass();
-                ko8Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ko8Var.invalidate();
-                break;
-            default:
-                ko8Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ko8Var.invalidate();
-                break;
+    @Override // android.widget.RelativeLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        for (int i5 = 0; i5 < getChildCount(); i5++) {
+            View childAt = getChildAt(i5);
+            if (childAt.getTag() instanceof String) {
+                int left = childAt.getLeft();
+                PopupNotificationActivity popupNotificationActivity = this.a;
+                childAt.layout(left, pm.M(3.0f) + popupNotificationActivity.b.getTop(), childAt.getRight(), popupNotificationActivity.b.getBottom());
+            }
+        }
+    }
+
+    @Override // android.widget.RelativeLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        PopupNotificationActivity popupNotificationActivity = this.a;
+        int measuredWidth = popupNotificationActivity.b.getMeasuredWidth();
+        int measuredHeight = popupNotificationActivity.b.getMeasuredHeight();
+        for (int i3 = 0; i3 < getChildCount(); i3++) {
+            View childAt = getChildAt(i3);
+            if (childAt.getTag() instanceof String) {
+                childAt.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(measuredHeight - pm.M(3.0f), TLObject.FLAG_30));
+            }
         }
     }
 }

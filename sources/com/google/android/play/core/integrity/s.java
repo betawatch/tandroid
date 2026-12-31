@@ -2,35 +2,35 @@ package com.google.android.play.core.integrity;
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 final class s {
-    private final y5g a;
-    private final y5g b;
-    private final y5g c;
-    private final y5g d;
-    private final y5g e;
+    private final odg a;
+    private final odg b;
+    private final odg c;
+    private final odg d;
+    private final odg e;
 
     public s(Context context, r rVar) {
         ad adVar;
         m mVar;
         m mVar2;
         if (context == null) {
-            i3g.j("instance cannot be null");
+            scg.i("instance cannot be null");
             throw null;
         }
-        sl0 sl0Var = new sl0(context, false);
-        this.a = sl0Var;
+        ml0 ml0Var = new ml0(context, false);
+        this.a = ml0Var;
         adVar = ac.a;
-        u5g b = u5g.b(adVar);
+        kdg b = kdg.b(adVar);
         this.b = b;
         mVar = l.a;
-        au auVar = new au(sl0Var, mVar);
+        au auVar = new au(ml0Var, mVar);
         this.c = auVar;
         mVar2 = l.a;
-        u5g b2 = u5g.b(new al(sl0Var, b, auVar, mVar2));
+        kdg b2 = kdg.b(new al(ml0Var, b, auVar, mVar2));
         this.d = b2;
-        this.e = u5g.b(new ab(b2));
+        this.e = kdg.b(new ab(b2));
     }
 
     public final IntegrityManager a() {

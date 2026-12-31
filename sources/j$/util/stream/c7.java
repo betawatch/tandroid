@@ -1,33 +1,18 @@
 package j$.util.stream;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import java.util.EnumMap;
+import java.util.Map;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
 public final class c7 {
-    public static final c7 DOUBLE_VALUE;
-    public static final c7 INT_VALUE;
-    public static final c7 LONG_VALUE;
-    public static final c7 REFERENCE;
-    public static final /* synthetic */ c7[] a;
+    public final Map a;
 
-    static {
-        c7 c7Var = new c7("REFERENCE", 0);
-        REFERENCE = c7Var;
-        c7 c7Var2 = new c7("INT_VALUE", 1);
-        INT_VALUE = c7Var2;
-        c7 c7Var3 = new c7("LONG_VALUE", 2);
-        LONG_VALUE = c7Var3;
-        c7 c7Var4 = new c7("DOUBLE_VALUE", 3);
-        DOUBLE_VALUE = c7Var4;
-        a = new c7[]{c7Var, c7Var2, c7Var3, c7Var4};
+    public c7(Map map) {
+        this.a = map;
     }
 
-    public static c7 valueOf(String str) {
-        return (c7) Enum.valueOf(c7.class, str);
-    }
-
-    public static c7[] values() {
-        return (c7[]) a.clone();
+    public final void a(d7 d7Var) {
+        ((EnumMap) this.a).put((EnumMap) d7Var, (d7) 1);
     }
 }

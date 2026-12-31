@@ -5,28 +5,48 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
 public final class dee extends TLMethod {
-    public byte[] file_token;
-    public int limit;
-    public long offset;
+    public w7c bot;
+    public boolean compact;
+    private int flags;
+    public boolean fullscreen;
+    public h4c peer;
+    public String platform;
+    public String start_param;
+    public nub theme_params;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (fld) TLObject.TLdeserialize("upload.CdnFile", i != -1449145777 ? i != -290921362 ? null : new hld() : new gld(), inputSerializedData, i, z);
+        return odd.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "upload.getCdnFile";
+        return "messages.requestMainWebView";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(962554330);
-        outputSerializedData.writeByteArray(this.file_token);
-        outputSerializedData.writeInt64(this.offset);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(-908059013);
+        int flag = TLObject.setFlag(this.flags, 128, this.compact);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 256, this.fullscreen);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 2, this.start_param != null);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 1, this.theme_params != null);
+        this.flags = flag4;
+        outputSerializedData.writeInt32(flag4);
+        this.peer.serializeToStream(outputSerializedData);
+        this.bot.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.start_param);
+        }
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.theme_params.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeString(this.platform);
     }
 }

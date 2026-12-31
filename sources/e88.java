@@ -1,37 +1,78 @@
 // default package
 
-import java.io.Serializable;
+import org.telegram.ui.m;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class e88 implements Serializable {
-    public final Object a;
-    public final Object b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class e88 implements q88 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ m b;
 
-    public e88(Object obj, Object obj2) {
-        this.a = obj;
-        this.b = obj2;
+    public /* synthetic */ e88(m mVar, byte b) {
+        this.a = b;
+        this.b = mVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // q88
+    public final void G0(fje fjeVar) {
+        switch (this.a) {
+            case 0:
+                m mVar = this.b;
+                mVar.M0 = fjeVar;
+                mVar.P0(fjeVar.info);
+                break;
         }
-        if (!(obj instanceof e88)) {
-            return false;
+    }
+
+    @Override // q88
+    public final void Q() {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                this.b.j0 = null;
+                break;
         }
-        e88 e88Var = (e88) obj;
-        return vy5.a(this.a, e88Var.a) && vy5.a(this.b, e88Var.b);
     }
 
-    public final int hashCode() {
-        Object obj = this.a;
-        int hashCode = (obj == null ? 0 : obj.hashCode()) * 31;
-        Object obj2 = this.b;
-        return hashCode + (obj2 != null ? obj2.hashCode() : 0);
+    @Override // q88
+    public final boolean R(String str, String str2, boolean z, f4c f4cVar, anc ancVar) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                m mVar = this.b;
+                q88 q88Var = mVar.X;
+                if (q88Var != null) {
+                    q88Var.R(str, str2, z, f4cVar, ancVar);
+                }
+                if (mVar.W0) {
+                    mVar.removeSelfFromStack();
+                }
+                if (mVar.X != null) {
+                }
+                break;
+        }
+        return false;
     }
 
-    public final String toString() {
-        return "(" + this.a + ", " + this.b + ')';
+    @Override // q88
+    public final void Y(led ledVar) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                this.b.e0 = ledVar;
+                break;
+        }
+    }
+
+    private final void c() {
+    }
+
+    private final void a(led ledVar) {
+    }
+
+    private final void b(fje fjeVar) {
     }
 }

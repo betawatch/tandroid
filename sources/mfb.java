@@ -1,36 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class mfb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pfb b;
+import android.os.SystemClock;
 
-    public /* synthetic */ mfb(pfb pfbVar, byte b) {
-        this.a = b;
-        this.b = pfbVar;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class mfb {
+    public final short a;
+    public float b;
+    public float c;
+    public long d;
+
+    /* JADX WARN: Type inference failed for: r1v1, types: [int, short] */
+    public mfb(long j) {
+        this.a = (int) j;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        pfb pfbVar = this.b;
-        switch (b) {
-            case 0:
-                pfbVar.u = false;
-                pfbVar.w = true;
-                ex7.f(pfbVar.c).k(ex7.G5, pfbVar, Boolean.FALSE);
-                break;
-            case 1:
-                pfbVar.z = false;
-                break;
-            case 2:
-                pfbVar.k.clear();
-                pfbVar.d(true);
-                break;
-            default:
-                ex7.f(pfbVar.c).k(ex7.G5, pfbVar);
-                break;
+    public final float a() {
+        if (this.d == 0) {
+            return this.c;
         }
+        float uptimeMillis = (SystemClock.uptimeMillis() - this.d) / this.a;
+        if (uptimeMillis >= 1.0f) {
+            this.d = 0L;
+            return this.c;
+        }
+        float f = this.b;
+        return (t43.h.getInterpolation(uptimeMillis) * (this.c - f)) + f;
+    }
+
+    public final boolean b() {
+        return this.d != 0 && SystemClock.uptimeMillis() < this.d + ((long) this.a);
+    }
+
+    public final void c(boolean z, float f) {
+        if (f == this.c && (z || this.d == 0)) {
+            return;
+        }
+        if (!z || Math.abs(f - a()) <= 0.001f) {
+            this.d = 0L;
+        } else {
+            this.b = a();
+            this.d = SystemClock.uptimeMillis();
+        }
+        this.c = f;
+    }
+
+    public mfb() {
+        this(320L);
     }
 }

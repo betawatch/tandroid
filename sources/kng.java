@@ -1,60 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class kng extends xng {
-    public final transient xng r;
+public final class kng extends e4 {
+    public static final Parcelable.Creator<kng> CREATOR = new bng((byte) 4);
+    public String a;
+    public Bundle b;
 
-    public kng(xng xngVar) {
-        super((byte) 4);
-        this.r = xngVar;
-    }
-
-    @Override // xng, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return this.r.contains(obj);
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        xng xngVar = this.r;
-        q7i.a(i, xngVar.size());
-        return xngVar.get((xngVar.size() - 1) - i);
-    }
-
-    @Override // xng, java.util.List
-    public final int indexOf(Object obj) {
-        int lastIndexOf = this.r.lastIndexOf(obj);
-        if (lastIndexOf >= 0) {
-            return (r1.size() - 1) - lastIndexOf;
-        }
-        return -1;
-    }
-
-    @Override // xng, java.util.List
-    public final int lastIndexOf(Object obj) {
-        int indexOf = this.r.indexOf(obj);
-        if (indexOf >= 0) {
-            return (r1.size() - 1) - indexOf;
-        }
-        return -1;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.r.size();
-    }
-
-    @Override // xng
-    public final xng y() {
-        return this.r;
-    }
-
-    @Override // xng, java.util.List
-    /* renamed from: z */
-    public final xng subList(int i, int i2) {
-        xng xngVar = this.r;
-        q7i.b(i, i2, xngVar.size());
-        return xngVar.subList(xngVar.size() - i2, xngVar.size() - i).y();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.l(parcel, 2, this.a);
+        o8i.b(parcel, 3, this.b);
+        o8i.s(parcel, r);
     }
 }

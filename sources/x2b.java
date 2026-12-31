@@ -1,55 +1,20 @@
 // default package
 
-import android.content.Context;
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class x2b extends ClickableSpan {
-    public final /* synthetic */ boolean[] a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ ule d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ String f;
-    public final /* synthetic */ String h;
+public final class x2b {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public long f;
+    public long g;
+    public float h;
+    public float i;
+    public final /* synthetic */ y2b j;
 
-    public x2b(boolean[] zArr, int i, Context context, ule uleVar, long j, String str, String str2) {
-        this.a = zArr;
-        this.b = i;
-        this.c = context;
-        this.d = uleVar;
-        this.e = j;
-        this.f = str;
-        this.h = str2;
-    }
-
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
-        }
-        zArr[0] = true;
-        int i = this.b;
-        e eVar = new e(zArr, i, this.c, this.d, (byte) 9);
-        long j = this.e;
-        String str = this.f;
-        if (j != 0) {
-            eVar.a(Long.valueOf(j), str);
-            return;
-        }
-        m9e m9eVar = new m9e();
-        m9eVar.slug = this.h.concat("-1");
-        ConnectionsManager.getInstance(i).sendRequest(m9eVar, new sua(eVar, str, (byte) 5));
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(textPaint.linkColor);
-        textPaint.setUnderlineText(false);
+    public x2b(y2b y2bVar) {
+        this.j = y2bVar;
     }
 }

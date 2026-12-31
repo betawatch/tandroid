@@ -1,101 +1,46 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class pj8 extends FrameLayout {
-    public cg0 a;
-    public FrameLayout b;
-    public ki2 c;
-    public TextView d;
-    public oj8 e;
-    public int f;
-    public int h;
+public final class pj8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qj8 b;
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.c.b(yle.Q9, yle.R9, yle.P9);
+    public /* synthetic */ pj8(qj8 qj8Var, byte b) {
+        this.a = b;
+        this.b = qj8Var;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.f + this.h, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.f, TLObject.FLAG_30));
-    }
-
-    public void setImage(bw6 bw6Var) {
-        oj8 oj8Var = this.e;
-        cg0 cg0Var = this.a;
-        Drawable drawable = getResources().getDrawable(R.drawable.nophotos);
-        String str = bw6Var.c;
-        int i = bw6Var.C;
-        if (str != null) {
-            cg0Var.p(str, null, drawable);
-            return;
-        }
-        if (bw6Var.I == null) {
-            cg0Var.setImageDrawable(drawable);
-            return;
-        }
-        cg0Var.s(bw6Var.J, bw6Var.K, true);
-        if (bw6Var.d()) {
-            oj8Var.setVisibility(4);
-            setContentDescription(fj6.M0(2131753915, null));
-            StringBuilder m = mob.m(i, "thumb://", ":");
-            m.append(bw6Var.I);
-            cg0Var.p(m.toString(), null, drawable);
-            return;
-        }
-        if (!bw6Var.b) {
-            oj8Var.setVisibility(4);
-            setContentDescription(fj6.M0(2131753901, null));
-            StringBuilder m2 = mob.m(i, "thumb://", ":");
-            m2.append(bw6Var.I);
-            cg0Var.p(m2.toString(), null, drawable);
-            return;
-        }
-        oj8Var.setVisibility(0);
-        this.d.setText(nm.h0(bw6Var.E, false, false));
-        setContentDescription(fj6.M0(2131753886, null) + ", " + fj6.z(bw6Var.E));
-        cg0Var.p("vthumb://" + i + ":" + bw6Var.I, null, drawable);
-    }
-
-    public void setNum(int i) {
-        this.c.setNum(i);
-    }
-
-    public void setImage(fw6 fw6Var) {
-        cg0 cg0Var = this.a;
-        Drawable drawable = getResources().getDrawable(R.drawable.nophotos);
-        TLRPC.PhotoSize photoSize = fw6Var.M;
-        if (photoSize != null) {
-            cg0Var.m(au5.i(photoSize, fw6Var.K), null, drawable, fw6Var);
-            return;
-        }
-        TLRPC.PhotoSize photoSize2 = fw6Var.L;
-        if (photoSize2 != null) {
-            cg0Var.m(au5.i(photoSize2, fw6Var.K), "80_80", drawable, fw6Var);
-            return;
-        }
-        String str = fw6Var.c;
-        if (str != null) {
-            cg0Var.p(str, null, drawable);
-            return;
-        }
-        String str2 = fw6Var.D;
-        if (str2 != null && str2.length() > 0) {
-            cg0Var.p(fw6Var.D, null, drawable);
-        } else if (dc7.k3(fw6Var.J)) {
-            cg0Var.m(au5.c(pg4.y(fw6Var.J.thumbs, ex7.q5, false, null, false), fw6Var.J), null, drawable, fw6Var);
-        } else {
-            cg0Var.setImageDrawable(drawable);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        qj8 qj8Var = this.b;
+        switch (b) {
+            case 0:
+                qj8Var.h = false;
+                qj8Var.a = qj8Var.c;
+                qj8Var.invalidate();
+                int i = qj8Var.N;
+                if (i >= 0) {
+                    qj8Var.b(i);
+                    qj8Var.N = -1;
+                    break;
+                }
+                break;
+            default:
+                qj8Var.n = false;
+                qj8Var.h = false;
+                qj8Var.invalidate();
+                int i2 = qj8Var.N;
+                if (i2 >= 0) {
+                    qj8Var.b(i2);
+                    qj8Var.N = -1;
+                }
+                qj8Var.a();
+                break;
         }
     }
 }

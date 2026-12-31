@@ -1,6 +1,6 @@
 package org.telegram.messenger.camera;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public final class Size {
     public final int mHeight;
@@ -12,13 +12,13 @@ public final class Size {
     }
 
     private static NumberFormatException invalidSize(String str) {
-        throw new NumberFormatException(zt6.o("Invalid Size: \"", str, "\""));
+        throw new NumberFormatException(zo6.o("Invalid Size: \"", str, "\""));
     }
 
     public static Size parseSize(String str) {
         int indexOf = str.indexOf(42);
         if (indexOf < 0) {
-            indexOf = str.indexOf(ex7.E1);
+            indexOf = str.indexOf(ws7.E1);
         }
         if (indexOf < 0) {
             throw invalidSize(str);

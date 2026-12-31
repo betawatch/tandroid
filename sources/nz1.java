@@ -1,68 +1,63 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.tl.TL_keyboard;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.LaunchActivity;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class nz1 implements Runnable {
-    public final /* synthetic */ dc7 a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ TL_keyboard.KeyboardButtonProto c;
-    public final /* synthetic */ dc7 d;
-    public final /* synthetic */ k2d e;
-    public final /* synthetic */ ChatActivityEnterView f;
+public final class nz1 extends de0 {
+    public final /* synthetic */ byte e;
 
-    public nz1(ChatActivityEnterView chatActivityEnterView, dc7 dc7Var, long j, TL_keyboard.KeyboardButtonProto keyboardButtonProto, dc7 dc7Var2, k2d k2dVar) {
-        this.f = chatActivityEnterView;
-        this.a = dc7Var;
-        this.b = j;
-        this.c = keyboardButtonProto;
-        this.d = dc7Var2;
-        this.e = k2dVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ nz1(byte b, Context context, boolean z) {
+        super(context, z);
+        this.e = b;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        ChatActivityEnterView chatActivityEnterView = this.f;
-        yv1 yv1Var = chatActivityEnterView.H3;
-        if (chatActivityEnterView.e2.J() > nm.M(20.0f) || chatActivityEnterView.Z0()) {
-            chatActivityEnterView.Q0(false);
-            nm.x1(chatActivityEnterView);
-            nm.i3(this, 150L);
-            return;
-        }
-        if (yv1Var != null) {
-            int i = chatActivityEnterView.U;
-            long j = this.a.k.dialog_id;
-            TL_keyboard.KeyboardButtonProto keyboardButtonProto = this.c;
-            String text = keyboardButtonProto.getText();
-            String url = keyboardButtonProto.getUrl();
-            boolean c = hmd.c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class);
-            dc7 dc7Var = this.d;
-            t0g b = t0g.b(i, j, this.b, text, url, c ? 1 : 0, dc7Var != null ? dc7Var.k.id : 0, yv1Var == null ? 0L : yv1Var.t7(), null, false, null, null, 0, false, false);
-            LaunchActivity launchActivity = LaunchActivity.N1;
-            if (launchActivity != null && launchActivity.P() != null && LaunchActivity.N1.P().m(b) != null) {
-                ar0 ar0Var = chatActivityEnterView.p0;
-                if (ar0Var != null) {
-                    ar0Var.setOpened(false);
-                    return;
+    @Override // android.view.View
+    public final void invalidate() {
+        switch (this.e) {
+            case 1:
+                if (!dm5.c) {
+                    super.invalidate();
+                    break;
+                } else {
+                    dm5.b.add(this);
+                    break;
                 }
-                return;
-            }
-            k2d k2dVar = this.e;
-            String I1 = k2dVar == null ? null : mk7.w1(chatActivityEnterView.U).I1(k2dVar.restriction_reason);
-            if (!TextUtils.isEmpty(I1)) {
-                mk7.w1(chatActivityEnterView.U);
-                mk7.k5(I1, yv1Var);
-            } else {
-                ny0 ny0Var = new ny0(chatActivityEnterView.getContext(), chatActivityEnterView.N4);
-                ny0Var.p0 = chatActivityEnterView.G3;
-                ny0Var.x(yv1Var, b);
-                ny0Var.show();
-            }
+            default:
+                super.invalidate();
+                break;
+        }
+    }
+
+    @Override // de0, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.e) {
+            case 0:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(pm.M(this.a.n == 0 ? 0 : vp1.i(r4, 1, 20, 24)), TLObject.FLAG_30), i2);
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        switch (this.e) {
+            case 1:
+                if (dm5.c) {
+                    dm5.b.add(this);
+                    break;
+                } else {
+                    super.invalidate(i, i2, i3, i4);
+                    break;
+                }
+            default:
+                super.invalidate(i, i2, i3, i4);
+                break;
         }
     }
 }

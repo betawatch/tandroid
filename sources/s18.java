@@ -1,323 +1,228 @@
 // default package
 
-import java.security.cert.CertificateParsingException;
-import java.security.cert.X509Certificate;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.LinearLayout;
 import java.util.List;
-import java.util.Locale;
-import java.util.regex.Pattern;
-import javax.net.ssl.HostnameVerifier;
-import javax.net.ssl.SSLException;
-import javax.net.ssl.SSLSession;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class s18 implements HostnameVerifier {
-    public static final s18 a = new s18();
-    public static final Pattern b = Pattern.compile("([0-9a-fA-F]*:[0-9a-fA-F:.]*)|([\\d.]+)");
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class s18 extends LinearLayout {
+    public final d79[] a;
+    public r18 b;
+    public final Paint c;
+    public final int d;
+    public boolean e;
+    public int f;
+    public int h;
+    public float n;
+    public ValueAnimator r;
 
-    public static List a(X509Certificate x509Certificate, int i) {
-        Integer num;
-        String str;
-        ArrayList arrayList = new ArrayList();
-        try {
-            Collection<List<?>> subjectAlternativeNames = x509Certificate.getSubjectAlternativeNames();
-            if (subjectAlternativeNames == null) {
-                return Collections.EMPTY_LIST;
-            }
-            for (List<?> list : subjectAlternativeNames) {
-                if (list != null && list.size() >= 2 && (num = (Integer) list.get(0)) != null && num.intValue() == i && (str = (String) list.get(1)) != null) {
-                    arrayList.add(str);
-                }
-            }
-            return arrayList;
-        } catch (CertificateParsingException unused) {
-            return Collections.EMPTY_LIST;
-        }
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:134:0x01af, code lost:
-    
-        rfe.b("Unexpected end of DN: ".concat(r1));
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:135:0x01b6, code lost:
-    
-        return r16;
-     */
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:66:0x0202  */
-    /* JADX WARN: Removed duplicated region for block: B:68:? A[RETURN, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static boolean b(String str, X509Certificate x509Certificate) {
-        boolean z;
-        boolean z2;
-        String str2;
-        char[] cArr;
-        char c;
-        char[] cArr2;
-        int i;
-        char c2;
-        boolean z3 = false;
-        boolean z4 = true;
-        if (b.matcher(str).matches()) {
-            List a2 = a(x509Certificate, 7);
-            int size = a2.size();
-            for (int i2 = 0; i2 < size; i2++) {
-                if (str.equalsIgnoreCase((String) a2.get(i2))) {
-                    return true;
-                }
+    public s18(Context context, boolean z) {
+        super(context);
+        List list = c21.a;
+        this.a = new d79[list.size() + 2];
+        final byte b = 1;
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.f = 1;
+        this.h = -1;
+        this.n = 0.0f;
+        final byte b2 = 0;
+        setOrientation(0);
+        setGravity(16);
+        setWillNotDraw(false);
+        setClipToPadding(false);
+        paint.setColor(822083583);
+        this.d = list.size() - (!z ? 1 : 0);
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            List list2 = c21.a;
+            if (i >= list2.size() + 2) {
+                return;
             }
-            return false;
-        }
-        String lowerCase = str.toLowerCase(Locale.US);
-        char c3 = 2;
-        List a3 = a(x509Certificate, 2);
-        int size2 = a3.size();
-        int i3 = 0;
-        Object[] objArr = false;
-        while (i3 < size2) {
-            if (c(lowerCase, (String) a3.get(i3))) {
-                return true;
-            }
-            i3++;
-            objArr = true;
-        }
-        if (objArr == false) {
-            ws3 ws3Var = new ws3(x509Certificate.getSubjectX500Principal());
-            ws3Var.c = 0;
-            ws3Var.d = 0;
-            ws3Var.e = 0;
-            ws3Var.f = 0;
-            String str3 = ws3Var.a;
-            ws3Var.g = str3.toCharArray();
-            String c4 = ws3Var.c();
-            String str4 = null;
-            if (c4 != null) {
-                while (true) {
-                    int i4 = ws3Var.c;
-                    int i5 = ws3Var.b;
-                    if (i4 == i5) {
-                        break;
+            d79[] d79VarArr = this.a;
+            Object[] objArr = i == 0;
+            Object[] objArr2 = i == list2.size() + 1;
+            d79 d79Var = new d79(getContext());
+            d79Var.setPadding(pm.M(objArr != false ? 0.0f : 8.0f), pm.M(8.0f), pm.M(objArr2 != false ? 0.0f : 8.0f), pm.M(8.0f));
+            d79Var.setLayoutParams(g2i.l(1.0f, 0, 40));
+            d79Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+            d79VarArr[i2] = d79Var;
+            if (i == 0) {
+                this.a[i2].setOnClickListener(new View.OnClickListener(this) { // from class: q18
+                    public final /* synthetic */ s18 b;
+
+                    {
+                        this.b = this;
                     }
-                    char c5 = ws3Var.g[i4];
-                    char c6 = c3;
-                    z = z3;
-                    if (c5 == '\"') {
-                        z2 = z4;
-                        int i6 = i4 + 1;
-                        ws3Var.c = i6;
-                        ws3Var.d = i6;
-                        ws3Var.e = i6;
-                        while (true) {
-                            int i7 = ws3Var.c;
-                            if (i7 == i5) {
-                                rfe.b("Unexpected end of DN: ".concat(str3));
-                                return z;
-                            }
-                            char[] cArr3 = ws3Var.g;
-                            char c7 = cArr3[i7];
-                            if (c7 == '\"') {
-                                ws3Var.c = i7 + 1;
-                                while (true) {
-                                    int i8 = ws3Var.c;
-                                    if (i8 >= i5 || ws3Var.g[i8] != ' ') {
-                                        break;
-                                    }
-                                    ws3Var.c = i8 + 1;
-                                }
-                                char[] cArr4 = ws3Var.g;
-                                int i9 = ws3Var.d;
-                                str2 = new String(cArr4, i9, ws3Var.e - i9);
-                            } else {
-                                int i10 = ws3Var.e;
-                                if (c7 == '\\') {
-                                    cArr3[i10] = ws3Var.b();
-                                } else {
-                                    cArr3[i10] = c7;
-                                }
-                                ws3Var.c++;
-                                ws3Var.e++;
-                            }
-                        }
-                    } else if (c5 == '#') {
-                        z2 = z4;
-                        if (i4 + 4 >= i5) {
-                            rfe.b("Unexpected end of DN: ".concat(str3));
-                            return z;
-                        }
-                        ws3Var.d = i4;
-                        ws3Var.c = i4 + 1;
-                        while (true) {
-                            int i11 = ws3Var.c;
-                            if (i11 == i5 || (c = (cArr = ws3Var.g)[i11]) == '+' || c == ',' || c == ';') {
+
+                    @Override // android.view.View.OnClickListener
+                    public final void onClick(View view) {
+                        byte b3 = b2;
+                        s18 s18Var = this.b;
+                        switch (b3) {
+                            case 0:
+                                s18Var.b.a();
                                 break;
-                            }
-                            if (c == ' ') {
-                                ws3Var.e = i11;
-                                ws3Var.c = i11 + 1;
-                                while (true) {
-                                    int i12 = ws3Var.c;
-                                    if (i12 >= i5 || ws3Var.g[i12] != ' ') {
-                                        break;
-                                    }
-                                    ws3Var.c = i12 + 1;
-                                }
-                            } else {
-                                if (c >= 'A' && c <= 'F') {
-                                    cArr[i11] = (char) (c + ' ');
-                                }
-                                ws3Var.c = i11 + 1;
-                            }
-                        }
-                        int i13 = ws3Var.e;
-                        int i14 = ws3Var.d;
-                        int i15 = i13 - i14;
-                        if (i15 < 5 || (i15 & 1) == 0) {
-                            break;
-                        }
-                        int i16 = i15 / 2;
-                        byte[] bArr = new byte[i16];
-                        int i17 = i14 + 1;
-                        for (int i18 = z ? 1 : 0; i18 < i16; i18++) {
-                            bArr[i18] = (byte) ws3Var.a(i17);
-                            i17 += 2;
-                        }
-                        str2 = new String(ws3Var.g, ws3Var.d, i15);
-                    } else if (c5 == '+' || c5 == ',' || c5 == ';') {
-                        z2 = z4;
-                        str2 = "";
-                    } else {
-                        ws3Var.d = i4;
-                        ws3Var.e = i4;
-                        while (true) {
-                            int i19 = ws3Var.c;
-                            cArr2 = ws3Var.g;
-                            if (i19 >= i5) {
-                                int i20 = ws3Var.d;
-                                str2 = new String(cArr2, i20, ws3Var.e - i20);
-                                z2 = z4;
+                            default:
+                                s18Var.b.z();
                                 break;
-                            }
-                            char c8 = cArr2[i19];
-                            if (c8 == ' ') {
-                                z2 = z4;
-                                int i21 = ws3Var.e;
-                                ws3Var.f = i21;
-                                ws3Var.c = i19 + 1;
-                                ws3Var.e = i21 + 1;
-                                cArr2[i21] = ' ';
-                                while (true) {
-                                    i = ws3Var.c;
-                                    if (i >= i5) {
-                                        break;
-                                    }
-                                    char[] cArr5 = ws3Var.g;
-                                    if (cArr5[i] != ' ') {
-                                        break;
-                                    }
-                                    int i22 = ws3Var.e;
-                                    ws3Var.e = i22 + 1;
-                                    cArr5[i22] = ' ';
-                                    ws3Var.c = i + 1;
-                                }
-                                if (i == i5 || (c2 = ws3Var.g[i]) == ',' || c2 == '+' || c2 == ';') {
-                                    break;
-                                }
-                                z4 = z2;
-                            } else {
-                                if (c8 == ';') {
-                                    break;
-                                }
-                                if (c8 == '\\') {
-                                    z2 = z4;
-                                    int i23 = ws3Var.e;
-                                    ws3Var.e = i23 + 1;
-                                    cArr2[i23] = ws3Var.b();
-                                    ws3Var.c++;
-                                } else {
-                                    if (c8 == '+' || c8 == ',') {
-                                        break;
-                                    }
-                                    int i24 = ws3Var.e;
-                                    z2 = z4;
-                                    ws3Var.e = i24 + 1;
-                                    cArr2[i24] = c8;
-                                    ws3Var.c = i19 + 1;
-                                }
-                                z4 = z2;
-                            }
                         }
-                        z2 = z4;
-                        int i25 = ws3Var.d;
-                        str2 = new String(cArr2, i25, ws3Var.e - i25);
                     }
-                    if ("cn".equalsIgnoreCase(c4)) {
-                        str4 = str2;
-                        break;
-                    }
-                    int i26 = ws3Var.c;
-                    if (i26 >= i5) {
-                        break;
-                    }
-                    char c9 = ws3Var.g[i26];
-                    if (c9 != ',' && c9 != ';' && c9 != '+') {
-                        rfe.b("Malformed DN: ".concat(str3));
-                        return z;
-                    }
-                    ws3Var.c = i26 + 1;
-                    c4 = ws3Var.c();
-                    if (c4 == null) {
-                        rfe.b("Malformed DN: ".concat(str3));
-                        return z;
-                    }
-                    c3 = c6;
-                    z3 = z ? 1 : 0;
-                    z4 = z2;
+                });
+            } else if (i > 0 && i <= list2.size()) {
+                c21 c21Var = (c21) list2.get(i - 1);
+                if (z || !(c21Var instanceof w11)) {
+                    this.a[i2].f(c21Var.d(), 28, 28, null);
+                    this.a[i2].setOnClickListener(new ag((Object) this, i2, (Object) c21Var, (byte) 11));
+                } else {
+                    i++;
                 }
-                return str4 == null ? c(lowerCase, str4) : z;
+            } else if (i == list2.size() + 1) {
+                this.a[i2].setImageResource(R.drawable.msg_add);
+                this.a[i2].setOnClickListener(new View.OnClickListener(this) { // from class: q18
+                    public final /* synthetic */ s18 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // android.view.View.OnClickListener
+                    public final void onClick(View view) {
+                        byte b3 = b;
+                        s18 s18Var = this.b;
+                        switch (b3) {
+                            case 0:
+                                s18Var.b.a();
+                                break;
+                            default:
+                                s18Var.b.z();
+                                break;
+                        }
+                    }
+                });
             }
-            z = z3;
-            if (str4 == null) {
-            }
+            addView(this.a[i2]);
+            i2++;
+            i++;
         }
-        return false;
     }
 
-    public static boolean c(String str, String str2) {
-        if (str == null || str.length() == 0 || str.startsWith(".") || str.endsWith("..") || str2 == null || str2.length() == 0 || str2.startsWith(".") || str2.endsWith("..")) {
-            return false;
+    public final void a(int i) {
+        if (i >= 0) {
+            d79[] d79VarArr = this.a;
+            if (i < d79VarArr.length) {
+                if (this.r == null || this.h != i) {
+                    d79 d79Var = d79VarArr[i];
+                    if (d79Var != null) {
+                        Drawable drawable = d79Var.getDrawable();
+                        if (drawable instanceof a79) {
+                            a79 a79Var = (a79) drawable;
+                            a79Var.I(0);
+                            a79Var.start();
+                        }
+                    }
+                    ValueAnimator valueAnimator = this.r;
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
+                    }
+                    if (this.f != i) {
+                        if (this.e) {
+                            this.e = false;
+                            pm.Q3(d79VarArr[this.d + 1], R.drawable.msg_add);
+                        }
+                        this.h = i;
+                        this.n = 0.0f;
+                        ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(250L);
+                        this.r = duration;
+                        duration.setInterpolator(t43.f);
+                        this.r.addUpdateListener(new c76(this, (byte) 12));
+                        this.r.addListener(new eu7(this, (byte) 3));
+                        this.r.start();
+                    }
+                }
+            }
         }
-        if (!str.endsWith(".")) {
-            str = str.concat(".");
-        }
-        if (!str2.endsWith(".")) {
-            str2 = str2.concat(".");
-        }
-        String lowerCase = str2.toLowerCase(Locale.US);
-        if (!lowerCase.contains("*")) {
-            return str.equals(lowerCase);
-        }
-        if (!lowerCase.startsWith("*.") || lowerCase.indexOf(42, 1) != -1 || str.length() < lowerCase.length() || "*.".equals(lowerCase)) {
-            return false;
-        }
-        String substring = lowerCase.substring(1);
-        if (!str.endsWith(substring)) {
-            return false;
-        }
-        int length = str.length() - substring.length();
-        return length <= 0 || str.lastIndexOf(46, length - 1) == -1;
     }
 
-    @Override // javax.net.ssl.HostnameVerifier
-    public final boolean verify(String str, SSLSession sSLSession) {
-        try {
-            return b(str, (X509Certificate) sSLSession.getPeerCertificates()[0]);
-        } catch (SSLException unused) {
-            return false;
+    public final void b(int i) {
+        a(i);
+        this.b.w().i(i - 1, true);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2 || motionEvent.getAction() == 1) {
+            float x = motionEvent.getX();
+            motionEvent.getY();
+            for (int i = 1; i < getChildCount() - 1; i++) {
+                View childAt = getChildAt(i);
+                if (x >= childAt.getLeft() && x <= childAt.getRight()) {
+                    if (this.r != null) {
+                        if (this.h != i) {
+                            a(i);
+                            post(new fe(childAt, (byte) 3));
+                            return true;
+                        }
+                    } else if (this.f != i) {
+                        a(i);
+                        post(new fe(childAt, (byte) 3));
+                        return true;
+                    }
+                }
+            }
         }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        int i = this.f;
+        d79[] d79VarArr = this.a;
+        d79 d79Var = d79VarArr[i];
+        int i2 = this.h;
+        d79 d79Var2 = i2 != -1 ? d79VarArr[i2] : null;
+        float f = 0.0f;
+        float f2 = d79Var2 != null ? this.n : 0.0f;
+        float f3 = 1.0f;
+        if (f2 > 0.25f && f2 < 0.75f) {
+            f3 = (f2 <= 0.25f || f2 >= 0.5f) ? of4.z(0.75f, f2, 0.25f, 1.0f) : (0.5f - f2) / 0.25f;
+        }
+        float M = (pm.M(3.0f) * f3) + (Math.min((d79Var.getWidth() - d79Var.getPaddingLeft()) - d79Var.getPaddingRight(), (d79Var.getHeight() - d79Var.getPaddingTop()) - d79Var.getPaddingBottom()) / 2.0f) + pm.M(3.0f);
+        float width = (d79Var.getWidth() / 2.0f) + d79Var.getX();
+        int i3 = this.f;
+        int i4 = this.d;
+        float M2 = (i3 == i4 + 1 ? pm.M(4.0f) : 0.0f) + width;
+        float width2 = d79Var2 != null ? (d79Var2.getWidth() / 2.0f) + d79Var2.getX() : 0.0f;
+        int i5 = this.h;
+        if (i5 != -1 && i5 == i4 + 1) {
+            f = pm.M(4.0f);
+        }
+        canvas.drawCircle(pm.V1(M2, width2 + f, f2), (d79Var.getHeight() / 2.0f) + d79Var.getY(), M, this.c);
+    }
+
+    public void setDelegate(r18 r18Var) {
+        this.b = r18Var;
+    }
+
+    public void setSelectedIndex(int i) {
+        this.f = i;
+        if (this.e) {
+            this.e = false;
+            pm.Q3(this.a[this.d + 1], R.drawable.msg_add);
+        }
+        invalidate();
     }
 }

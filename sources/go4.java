@@ -1,31 +1,32 @@
 // default package
 
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import org.telegram.tgnet.TLObject;
+import android.view.View;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class go4 extends xy2 {
-    public LinkedHashMap a;
-    public Iterator b;
-    public ika c;
-    public LinkedHashMap d;
-    public Object e;
-    public /* synthetic */ Object f;
-    public final /* synthetic */ ho4 h;
-    public int n;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class go4 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qo4 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public go4(ho4 ho4Var, wy2 wy2Var) {
-        super(wy2Var);
-        this.h = ho4Var;
+    public /* synthetic */ go4(qo4 qo4Var, byte b) {
+        this.a = b;
+        this.b = qo4Var;
     }
 
-    @Override // oh0
-    public final Object invokeSuspend(Object obj) {
-        this.f = obj;
-        this.n |= TLObject.FLAG_31;
-        return this.h.b(this);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        qo4 qo4Var = this.b;
+        switch (b) {
+            case 0:
+                qo4Var.f();
+                break;
+            case 1:
+                qo4Var.f();
+                break;
+            default:
+                qo4Var.f();
+                break;
+        }
     }
 }

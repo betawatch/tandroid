@@ -1,71 +1,72 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.HorizontalScrollView;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class lq9 extends HorizontalScrollView {
-    public final cl2 a;
-    public final sn b;
-    public final sn c;
-    public final /* synthetic */ qq9 d;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class lq9 implements Iterator {
+    public byte a;
+    public Object b;
+    public int c;
+    public int d;
+    public final /* synthetic */ mq9 e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lq9(qq9 qq9Var, Context context) {
-        super(context);
-        this.d = qq9Var;
-        this.a = new cl2((byte) 17);
-        i63 i63Var = i63.h;
-        this.b = new sn(300L, this, i63Var);
-        this.c = new sn(300L, this, i63Var);
+    public lq9(mq9 mq9Var) {
+        this.e = mq9Var;
+        this.c = mq9Var.d;
+        this.d = mq9Var.c;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        float e = this.b.e(canScrollHorizontally(-1));
-        float e2 = this.c.e(canScrollHorizontally(1));
-        if (e > 0.0f || e2 > 0.0f) {
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(getScrollX(), 0.0f, getWidth() + getScrollX(), getHeight(), ex7.d4, 31);
-        } else {
-            canvas2 = canvas;
+    public final boolean a() {
+        this.a = (byte) 3;
+        int i = this.c;
+        if (i == 0) {
+            this.a = (byte) 2;
+            return false;
         }
-        super.dispatchDraw(canvas2);
-        if (e > 0.0f || e2 > 0.0f) {
-            canvas2.save();
-            cl2 cl2Var = this.a;
-            if (e > 0.0f) {
-                RectF rectF = nm.P;
-                rectF.set(getScrollX(), 0.0f, nm.M(48.0f) + getScrollX(), getHeight());
-                cl2Var.l(canvas2, rectF, 0, e);
-            }
-            if (e2 > 0.0f) {
-                RectF rectF2 = nm.P;
-                rectF2.set((getWidth() + getScrollX()) - nm.M(48.0f), 0.0f, getWidth() + getScrollX(), getHeight());
-                cl2Var.l(canvas2, rectF2, 2, e2);
-            }
-            canvas2.restore();
-        }
+        mq9 mq9Var = this.e;
+        Object[] objArr = mq9Var.a;
+        int i2 = this.d;
+        this.b = objArr[i2];
+        this.a = (byte) 1;
+        this.d = (i2 + 1) % mq9Var.b;
+        this.c = i - 1;
+        return true;
     }
 
-    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int mode = View.MeasureSpec.getMode(i);
-        if (mode == 1073741824) {
-            super.onMeasure(i, i2);
-            return;
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        byte b = this.a;
+        if (b == 0) {
+            return a();
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 0), i2);
-        int measuredWidth = getMeasuredWidth();
-        int i3 = this.d.o0;
-        if (mode == Integer.MIN_VALUE) {
-            i3 = Math.min(i3, View.MeasureSpec.getSize(i));
+        if (b == 1) {
+            return true;
         }
-        setMeasuredDimension(Math.min(measuredWidth, i3), getMeasuredHeight());
+        if (b == 2) {
+            return false;
+        }
+        qf6.j("hasNext called when the iterator is in the FAILED state.");
+        return false;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        byte b = this.a;
+        if (b == 1) {
+            this.a = (byte) 0;
+            return this.b;
+        }
+        if (b == 2 || !a()) {
+            c85.o();
+            return null;
+        }
+        this.a = (byte) 0;
+        return this.b;
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

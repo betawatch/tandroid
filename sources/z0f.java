@@ -1,58 +1,46 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.text.TextPaint;
-import org.telegram.messenger.beta.R;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class z0f extends Drawable {
-    public final ic9 a;
-    public int b;
-    public final TextPaint c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public enum z0f implements Parcelable {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7("present"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF17("supported"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF27("not-supported");
 
-    public z0f(TextPaint textPaint) {
-        wo woVar = new wo(this, (byte) 13);
-        this.c = textPaint;
-        float textSize = textPaint.getTextSize() * 0.89f;
-        ic9 ic9Var = new ic9(R.raw.dots_loading, (int) textSize, (int) (textSize * 1.25f));
-        this.a = ic9Var;
-        ic9Var.setCallback(woVar);
-        ic9Var.G(1);
-        ic9Var.I((int) ((SystemClock.elapsedRealtime() / 16.0f) % 60.0f));
-        ic9Var.F(true);
-        ic9Var.start();
+    public static final Parcelable.Creator<z0f> CREATOR = new bng((byte) 8);
+    public final String a;
+
+    z0f(String str) {
+        this.a = str;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int color = this.c.getColor();
-        int i = this.b;
-        ic9 ic9Var = this.a;
-        if (color != i) {
-            ic9Var.d0 = true;
-            ic9Var.M(color, "Comp 1");
-            ic9Var.j();
-            ic9Var.F(true);
-            ic9Var.R(0L);
-            this.b = color;
+    public static z0f a(String str) {
+        for (z0f z0fVar : values()) {
+            if (str.equals(z0fVar.a)) {
+                return z0fVar;
+            }
         }
-        ic9Var.draw(canvas);
+        throw new a1f(zo6.o("TokenBindingStatus ", str, " not supported"));
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
+    @Override // java.lang.Enum
+    public final String toString() {
+        return this.a;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

@@ -1,33 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class yhh extends c4 {
-    public static final Parcelable.Creator<yhh> CREATOR = new o4h((byte) 29);
-    public final String a;
-    public final String b;
-    public final float c;
-    public final int d;
+public final class yhh implements lw7 {
+    public static final yhh a = new yhh();
 
-    public yhh(float f, int i, String str, String str2) {
-        this.b = str2;
-        this.c = f;
-        this.a = str;
-        this.d = i;
+    static {
+        emg.o(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, new tkg(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)));
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.l(parcel, 2, this.b);
-        n0i.q(parcel, 3, 4);
-        parcel.writeFloat(this.c);
-        n0i.l(parcel, 4, this.a);
-        n0i.q(parcel, 5, 4);
-        parcel.writeInt(this.d);
-        n0i.s(parcel, r);
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

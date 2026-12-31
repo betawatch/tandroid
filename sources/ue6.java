@@ -1,13 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public interface ue6 {
-    void O0(int i, int i2);
+import org.telegram.tgnet.TLRPC;
 
-    void Z(int i, int i2);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class ue6 {
+    public final TLRPC.TL_textWithEntities a;
+    public final int b;
+    public TLRPC.TL_textWithEntities c;
+    public int d;
+    public int e = -1;
+    public int f = -1;
+    public int g = -1;
+    public TLRPC.TL_textWithEntities h;
 
-    void f(int i, int i2);
-
-    void z0(int i, int i2);
+    public ue6(TLRPC.TL_textWithEntities tL_textWithEntities, int i) {
+        this.a = tL_textWithEntities;
+        this.b = i;
+    }
 }

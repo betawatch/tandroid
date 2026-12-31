@@ -1,37 +1,50 @@
 // default package
 
-import android.util.Pair;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final /* synthetic */ class p77 implements Runnable {
+public final class p77 extends jgc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ r77 b;
-    public final /* synthetic */ Pair c;
-    public final /* synthetic */ ih6 d;
-    public final /* synthetic */ y07 e;
 
-    public /* synthetic */ p77(r77 r77Var, Pair pair, ih6 ih6Var, y07 y07Var, byte b) {
+    public /* synthetic */ p77(byte b) {
         this.a = b;
-        this.b = r77Var;
-        this.c = pair;
-        this.d = ih6Var;
-        this.e = y07Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        y07 y07Var = this.e;
-        ih6 ih6Var = this.d;
-        Pair pair = this.c;
-        r77 r77Var = this.b;
-        switch (b) {
+    @Override // jgc, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        switch (this.a) {
             case 0:
-                r77Var.b.i.s(((Integer) pair.first).intValue(), (h77) pair.second, ih6Var, y07Var);
+                this.user_id = inputSerializedData.readInt64(z);
+                this.id = inputSerializedData.readInt32(z);
+                this.storyItem = e0d.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.via_mention = inputSerializedData.readBool(z);
+                this.peer = gg7.w1(zhf.w0).C1(this.user_id);
                 break;
             default:
-                r77Var.b.i.u(((Integer) pair.first).intValue(), (h77) pair.second, ih6Var, y07Var);
+                this.user_id = inputSerializedData.readInt64(z);
+                this.id = inputSerializedData.readInt32(z);
+                this.storyItem = e0d.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                break;
+        }
+    }
+
+    @Override // jgc, org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        switch (this.a) {
+            case 0:
+                outputSerializedData.writeInt32(-946147811);
+                outputSerializedData.writeInt64(this.user_id);
+                outputSerializedData.writeInt32(this.id);
+                this.storyItem.serializeToStream(outputSerializedData);
+                outputSerializedData.writeBool(this.via_mention);
+                break;
+            default:
+                outputSerializedData.writeInt32(-946147809);
+                outputSerializedData.writeInt64(this.user_id);
+                outputSerializedData.writeInt32(this.id);
+                this.storyItem.serializeToStream(outputSerializedData);
                 break;
         }
     }

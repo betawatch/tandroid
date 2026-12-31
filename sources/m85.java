@@ -1,13 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class m85 {
-    public final /* synthetic */ vn2 a;
-    public final /* synthetic */ pv2 b;
+import android.app.Person;
+import android.media.session.MediaSessionManager;
 
-    public /* synthetic */ m85(vn2 vn2Var, pv2 pv2Var) {
-        this.a = vn2Var;
-        this.b = pv2Var;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public abstract /* synthetic */ class m85 {
+    public static /* synthetic */ Person.Builder a() {
+        return new Person.Builder();
+    }
+
+    public static /* synthetic */ void b(int i, int i2, String str) {
+        new MediaSessionManager.RemoteUserInfo(str, i, i2);
     }
 }

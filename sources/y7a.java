@@ -1,64 +1,48 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
-import java.lang.reflect.Method;
-import org.telegram.ui.SecretMediaViewer;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class y7a extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nm8 b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class y7a extends y08 {
+    public final /* synthetic */ efb c;
+    public final /* synthetic */ Context d;
+    public final /* synthetic */ b8a e;
 
-    public /* synthetic */ y7a(nm8 nm8Var, byte b) {
-        this.a = b;
-        this.b = nm8Var;
+    public y7a(b8a b8aVar, efb efbVar, Context context) {
+        this.e = b8aVar;
+        this.c = efbVar;
+        this.d = context;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        nm8 nm8Var = this.b;
-        switch (b) {
-            case 0:
-                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) nm8Var.b;
-                secretMediaViewer.b0.getNextView().setText((CharSequence) null);
-                km8 km8Var = secretMediaViewer.c0;
-                km8Var.o0 = false;
-                if (km8Var.p0 >= 0) {
-                    ((ViewGroup.MarginLayoutParams) km8Var.r0.getLayoutParams()).topMargin = km8Var.p0;
-                    km8Var.p0 = -1;
-                    km8Var.requestLayout();
-                    break;
-                }
-                break;
-            default:
-                ((SecretMediaViewer) nm8Var.b).b0.setTranslationY(0.0f);
-                break;
-        }
+    @Override // y08
+    public final void a(erf erfVar, Object obj) {
+        erfVar.removeView((View) obj);
+        this.e.K.remove(obj);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                km8 km8Var = ((SecretMediaViewer) this.b.b).c0;
-                Method method = km8Var.i0;
-                if (method != null) {
-                    try {
-                        method.invoke(km8Var, null);
-                        break;
-                    } catch (Exception e) {
-                        ug4.g(e, true);
-                        return;
-                    }
-                }
-                break;
-            default:
-                super.onAnimationStart(animator);
-                break;
-        }
+    @Override // y08
+    public final int b() {
+        return this.e.J.size();
+    }
+
+    @Override // y08
+    public final Object e(erf erfVar, int i) {
+        b8a b8aVar = this.e;
+        x7a x7aVar = new x7a(this, this.c, this.d, b8aVar.L, new pk9(this, (byte) 6));
+        x7aVar.setTag(Integer.valueOf(i));
+        x7aVar.setShadowDrawable(b8aVar.s);
+        x7aVar.setPadding(0, pm.M(16.0f), 0, 0);
+        x7aVar.f(b8aVar.H, (a8a) b8aVar.J.get(i));
+        x7aVar.setListBottomPadding(b8aVar.d);
+        erfVar.addView(x7aVar);
+        b8aVar.K.add(x7aVar);
+        return x7aVar;
+    }
+
+    @Override // y08
+    public final boolean f(View view, Object obj) {
+        return view == obj;
     }
 }

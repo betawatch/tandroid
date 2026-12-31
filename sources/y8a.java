@@ -1,23 +1,38 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.RectF;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class y8a {
-    public final l8a a;
-    public final ArrayList b = new ArrayList(50);
-    public final ArrayList c = new ArrayList(50);
-    public final Paint d;
-    public RectF e;
-    public long f;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class y8a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hba b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ ArrayList d;
 
-    public y8a(l8a l8aVar) {
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.a = l8aVar;
-        paint.setStrokeWidth(nm.M(1.33f));
+    public /* synthetic */ y8a(hba hbaVar, long j, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = hbaVar;
+        this.c = j;
+        this.d = arrayList;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.d;
+        long j = this.c;
+        hba hbaVar = this.b;
+        switch (b) {
+            case 0:
+                hbaVar.getMessagesController().w3(arrayList, j);
+                break;
+            case 1:
+                hbaVar.getMessagesController().w3(arrayList, j);
+                break;
+            default:
+                hbaVar.getMessagesController().w3(arrayList, j);
+                break;
+        }
     }
 }

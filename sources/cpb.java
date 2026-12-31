@@ -1,44 +1,30 @@
 // default package
 
-import java.util.List;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class cpb extends zb3 implements vob {
-    public vob a;
-    public long b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class cpb extends tnb {
+    public TLRPC.ChannelParticipant new_participant;
+    public TLRPC.ChannelParticipant prev_participant;
 
-    @Override // vob
-    public final long G(int i) {
-        vob vobVar = this.a;
-        vobVar.getClass();
-        return vobVar.G(i) + this.b;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channelAdminLogEventActionParticipantSubExtend";
     }
 
-    @Override // vob
-    public final List V(long j) {
-        vob vobVar = this.a;
-        vobVar.getClass();
-        return vobVar.V(j - this.b);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.prev_participant = TLRPC.ChannelParticipant.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.new_participant = TLRPC.ChannelParticipant.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
-    @Override // zb3, p21
-    public final void clear() {
-        super.clear();
-        this.a = null;
-    }
-
-    @Override // vob
-    public final int g(long j) {
-        vob vobVar = this.a;
-        vobVar.getClass();
-        return vobVar.g(j - this.b);
-    }
-
-    @Override // vob
-    public final int o0() {
-        vob vobVar = this.a;
-        vobVar.getClass();
-        return vobVar.o0();
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1684286899);
+        this.prev_participant.serializeToStream(outputSerializedData);
+        this.new_participant.serializeToStream(outputSerializedData);
     }
 }

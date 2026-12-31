@@ -4,9 +4,9 @@ import j$.util.Spliterator;
 import j$.util.function.IntConsumer$-CC;
 import java.util.function.IntConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class p3 extends s3 implements l5 {
+public final class p3 extends s3 implements n5 {
     public final int[] h;
 
     public p3(p3 p3Var, Spliterator spliterator, long j, long j2) {
@@ -19,7 +19,7 @@ public final class p3 extends s3 implements l5 {
         return new p3(this, spliterator, j, j2);
     }
 
-    @Override // j$.util.stream.s3, j$.util.stream.n5
+    @Override // j$.util.stream.s3, j$.util.stream.p5
     public final void accept(int i) {
         int i2 = this.f;
         if (i2 >= this.g) {
@@ -34,9 +34,9 @@ public final class p3 extends s3 implements l5 {
         return IntConsumer$-CC.$default$andThen(this, intConsumer);
     }
 
-    @Override // j$.util.stream.l5
+    @Override // j$.util.stream.n5
     public final /* synthetic */ void o(Integer num) {
-        w3.g(this, num);
+        x3.g(this, num);
     }
 
     public p3(Spliterator spliterator, a aVar, int[] iArr) {

@@ -4,40 +4,67 @@ import android.text.TextPaint;
 import android.text.style.ClickableSpan;
 import android.view.View;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final class em extends ClickableSpan {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ ule c;
-    public final /* synthetic */ Runnable d;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Runnable b;
 
-    public em(int i, int i2, ule uleVar, Runnable runnable) {
-        this.a = i;
-        this.b = i2;
-        this.c = uleVar;
-        this.d = runnable;
+    public /* synthetic */ em(Runnable runnable, byte b) {
+        this.a = b;
+        this.b = runnable;
     }
 
     @Override // android.text.style.ClickableSpan
     public final void onClick(View view) {
-        Runnable runnable = this.d;
-        if (runnable != null) {
-            runnable.run();
+        byte b = this.a;
+        Runnable runnable = this.b;
+        switch (b) {
+            case 0:
+                runnable.run();
+                break;
+            case 1:
+                runnable.run();
+                break;
+            case 2:
+                runnable.run();
+                break;
+            case 3:
+                runnable.run();
+                break;
+            case 4:
+                runnable.run();
+                break;
+            default:
+                runnable.run();
+                break;
         }
     }
 
     @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
     public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        int i = this.a;
-        textPaint.setUnderlineText(i == 4);
-        int i2 = this.b;
-        if (i2 >= 0) {
-            textPaint.setColor(yle.u0(i2, this.c));
-        }
-        if (i == 2) {
-            textPaint.setTypeface(nm.o());
+        switch (this.a) {
+            case 0:
+                textPaint.setUnderlineText(false);
+                textPaint.setColor(textPaint.linkColor);
+                break;
+            case 1:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                break;
+            case 2:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                break;
+            case 3:
+                textPaint.setUnderlineText(false);
+                break;
+            case 4:
+                textPaint.setUnderlineText(false);
+                break;
+            default:
+                textPaint.setUnderlineText(false);
+                break;
         }
     }
 }

@@ -1,66 +1,46 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.graphics.Typeface;
+import android.text.method.LinkMovementMethod;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class y31 implements me9 {
-    public final /* synthetic */ z31 a;
+public class y31 extends y21 {
+    public final wf0 a;
+    public final TextView b;
+    public final TextView c;
 
-    public y31(z31 z31Var) {
-        this.a = z31Var;
+    public y31(Context context, wue wueVar) {
+        super(context, wueVar);
+        int i = ave.qj;
+        getThemedColor(i);
+        wf0 wf0Var = new wf0(context);
+        this.a = wf0Var;
+        addView(wf0Var, g2i.i(29.0f, 29.0f, 8388627, 12.0f, 12.0f, 12.0f, 12.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, g2i.i(-2.0f, -2.0f, 8388627, 54.0f, 8.0f, 12.0f, 8.0f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setSingleLine();
+        of4.x(textView, i, wueVar, 1, 14.0f);
+        linearLayout.addView(textView);
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        textView2.setMaxLines(2);
+        bwe.X(textView2, i, wueVar);
+        bwe.G(textView2, ave.pj, wueVar);
+        textView2.setMovementMethod(new LinkMovementMethod());
+        textView2.setTypeface(Typeface.SANS_SERIF);
+        textView2.setTextSize(1, 13.0f);
+        linearLayout.addView(textView2);
     }
 
-    @Override // me9
-    public final void B(View view, af9 af9Var, boolean z, boolean z2) {
-        z31 z31Var = this.a;
-        e eVar = z31Var.f;
-        if (z31Var.e == null) {
-            return;
-        }
-        boolean z3 = (eVar instanceof yv1) && ((yv1) eVar).a() == t9f.h(eVar.getCurrentAccount()).e();
-        int i = 0;
-        for (int i2 = 0; i2 < z31Var.e.size(); i2++) {
-            int keyAt = z31Var.e.keyAt(i2);
-            TLRPC.Message message = new TLRPC.Message();
-            message.dialog_id = eVar.getUserConfig().e();
-            message.id = keyAt;
-            dc7 dc7Var = new dc7(eVar.getCurrentAccount(), message, false, false);
-            ArrayList arrayList = new ArrayList();
-            arrayList.add(af9Var);
-            eVar.getSendMessagesHelper().r0(dc7Var, arrayList, af9Var, false, false, z31Var.f, null);
-            i = message.id;
-        }
-        z31Var.j();
-        o41.e();
-        nm.i3(new x31(this, af9Var, !z3, eVar.getCurrentAccount(), i), 300L);
-    }
-
-    @Override // me9
-    public final boolean J() {
-        return true;
-    }
-
-    @Override // me9
-    public final boolean L() {
-        return false;
-    }
-
-    @Override // me9
-    public final boolean n0() {
-        return false;
-    }
-
-    @Override // me9
-    public final void b0() {
-    }
-
-    @Override // me9
-    public final void a0(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+    @Override // h31
+    public CharSequence getAccessibilityText() {
+        return ((Object) this.b.getText()) + ".\n" + ((Object) this.c.getText());
     }
 }

@@ -1,141 +1,109 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
+import android.app.Dialog;
+import android.graphics.Paint;
+import android.os.Build;
+import android.os.Bundle;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowInsets;
+import android.view.WindowManager;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class xy0 extends FrameLayout {
-    public final mn a;
-    public final ImageView b;
-    public final ImageView c;
-    public final byte d;
+public final class xy0 extends Dialog {
+    public final jz0 a;
+    public final wy0 b;
+    public final vy0 c;
+    public final Paint d;
     public boolean e;
-    public boolean f;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public xy0(int i, ule uleVar, Context context) {
-        super(context);
-        this.f = false;
-        this.d = i;
-        if (i != 4) {
-            setBackgroundDrawable(yle.K0(uleVar, false));
-        }
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        ane.s(imageView, yle.D5, uleVar, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, euh.e(56, 48, (fj6.a0 ? 5 : 3) | 16));
-        ImageView imageView2 = new ImageView(context);
-        this.c = imageView2;
-        imageView2.setScaleType(scaleType);
-        ane.s(imageView2, yle.b7, uleVar, PorterDuff.Mode.SRC_IN);
-        addView(imageView2, euh.e(56, 48, (fj6.a0 ? 3 : 5) | 16));
-        mn mnVar = new mn(context);
-        this.a = mnVar;
-        mnVar.setLines(1);
-        mnVar.setSingleLine(true);
-        mnVar.setGravity(1);
-        mnVar.setEllipsize(TextUtils.TruncateAt.END);
-        if (i == 0 || i == 4) {
-            ane.X(mnVar, yle.d5, uleVar);
-            mnVar.setTextSize(1, 16.0f);
-            addView(mnVar, euh.e(-2, -2, (fj6.a0 ? 5 : 3) | 16));
-            return;
-        }
-        if (i == 1) {
-            mnVar.setGravity(17);
-            ane.X(mnVar, yle.d5, uleVar);
-            mnVar.setTextSize(1, 14.0f);
-            mnVar.setTypeface(nm.o());
-            addView(mnVar, euh.c(-1.0f, -1));
-            return;
-        }
-        if (i == 2) {
-            mnVar.setGravity(17);
-            ane.X(mnVar, yle.Bi, uleVar);
-            mnVar.setTextSize(1, 14.0f);
-            mnVar.setTypeface(nm.o());
-            mnVar.setBackground(qle.e(yle.u0(yle.xi, uleVar), 6.0f));
-            addView(mnVar, euh.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
+    public xy0(jz0 jz0Var) {
+        super(jz0Var.d().getContext(), R.style.TransparentDialog);
+        Paint paint = new Paint(1);
+        this.d = paint;
+        this.a = jz0Var;
+        kz0 d = jz0Var.d();
+        vy0 vy0Var = new vy0(this, getContext());
+        this.c = vy0Var;
+        paint.setColor(ave.v0(null, ave.U6, false));
+        wy0 wy0Var = new wy0(d);
+        this.b = wy0Var;
+        setContentView(wy0Var, new ViewGroup.LayoutParams(-1, -1));
+        wy0Var.addView(vy0Var, g2i.e(-1, -2, 80));
+        wy0Var.setClipToPadding(false);
+    }
+
+    public static void a(jz0 jz0Var) {
+        e T = LaunchActivity.T();
+        if (T != null) {
+            if (pm.S1() || jz0Var.i() || pm.w1(T)) {
+                xy0 xy0Var = new xy0(jz0Var);
+                if (jz0Var.k(xy0Var)) {
+                    wy0 wy0Var = xy0Var.b;
+                    View view = (View) wy0Var.a;
+                    pm.F2(view);
+                    wy0Var.addView(view, g2i.e(-1, -1, ws7.D1));
+                }
+            }
         }
     }
 
-    public final void a(CharSequence charSequence, int i, Drawable drawable, boolean z) {
-        mn mnVar = this.a;
-        mnVar.setText(charSequence);
-        ImageView imageView = this.b;
-        if (i == 0 && drawable == null) {
-            imageView.setVisibility(4);
-            mnVar.setPadding(nm.M(z ? 21.0f : 16.0f), 0, nm.M(z ? 21.0f : 16.0f), 0);
-            return;
+    public static /* synthetic */ WindowInsets c(View view, WindowInsets windowInsets) {
+        WindowInsets windowInsets2;
+        view.setPadding(0, 0, 0, windowInsets.getSystemWindowInsetBottom());
+        if (Build.VERSION.SDK_INT < 30) {
+            return windowInsets.consumeSystemWindowInsets();
         }
-        if (drawable != null) {
-            imageView.setImageDrawable(drawable);
+        windowInsets2 = WindowInsets.CONSUMED;
+        return windowInsets2;
+    }
+
+    public final void b() {
+        this.a.k(null);
+        if (this.e) {
+            this.e = false;
+            try {
+                super.dismiss();
+            } catch (Exception e) {
+                qe4.g(e, true);
+            }
+        }
+    }
+
+    @Override // android.app.Dialog, android.content.DialogInterface
+    public final void dismiss() {
+        this.a.a(false);
+    }
+
+    @Override // android.app.Dialog
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Window window = getWindow();
+        if (Build.VERSION.SDK_INT >= 30) {
+            window.addFlags(-2147483392);
         } else {
-            imageView.setImageResource(i);
+            window.addFlags(-2147417856);
         }
-        imageView.setVisibility(0);
-        boolean z2 = fj6.a0;
-        if (z) {
-            mnVar.setPadding(nm.M(z2 ? 21.0f : 72.0f), 0, nm.M(fj6.a0 ? 72.0f : 21.0f), 0);
-            imageView.setPadding(fj6.a0 ? 0 : nm.M(5.0f), 0, fj6.a0 ? nm.M(5.0f) : 5, 0);
-        } else {
-            mnVar.setPadding(nm.M(z2 ? 16.0f : 72.0f), 0, nm.M(fj6.a0 ? 72.0f : 16.0f), 0);
-            imageView.setPadding(0, 0, 0, 0);
-        }
-    }
-
-    public ImageView getImageView() {
-        return this.b;
-    }
-
-    public mn getTextView() {
-        return this.a;
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        if (this.f) {
-            accessibilityNodeInfo.setSelected(true);
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        byte b = this.d;
-        int i3 = b == 2 ? 80 : 48;
-        if (b == 0) {
-            i = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30);
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(i3), TLObject.FLAG_30));
-    }
-
-    public void setChecked(boolean z) {
-        this.e = z;
-        this.c.setImageResource(z ? R.drawable.checkbig : 0);
-    }
-
-    public void setGravity(int i) {
-        this.a.setGravity(i);
-    }
-
-    public void setIconColor(int i) {
-        this.b.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
-    }
-
-    public void setTextColor(int i) {
-        this.a.setTextColor(i);
+        window.setWindowAnimations(R.style.DialogNoAnimation);
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.width = -1;
+        attributes.gravity = 51;
+        attributes.dimAmount = 0.0f;
+        attributes.flags &= -3;
+        attributes.softInputMode = 16;
+        attributes.height = -1;
+        pm.m(attributes);
+        window.setAttributes(attributes);
+        window.setStatusBarColor(0);
+        wy0 wy0Var = this.b;
+        wy0Var.setFitsSystemWindows(true);
+        wy0Var.setSystemUiVisibility(1792);
+        wy0Var.setPadding(0, 0, 0, 0);
+        wy0Var.setOnApplyWindowInsetsListener(new gu((byte) 1));
     }
 }

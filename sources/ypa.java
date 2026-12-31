@@ -1,61 +1,45 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class ypa {
+    public static final ypa c = new ypa(-1, -1);
+    public final int a;
+    public final int b;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ypa implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ nsa b;
-    public final /* synthetic */ ule c;
-    public final /* synthetic */ dc7 d;
-    public final /* synthetic */ int e;
-
-    public /* synthetic */ ypa(nsa nsaVar, ule uleVar, int i, dc7 dc7Var) {
-        this.b = nsaVar;
-        this.c = uleVar;
-        this.e = i;
-        this.d = dc7Var;
+    static {
+        new ypa(0, 0);
+        String str = pjf.a;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                ze[] zeVarArr = {new ze(3, this.c, this.b.getContext())};
-                int i = this.e;
-                int v0 = oha.B(i).v0(this.d, null, new wj0(zeVarArr, (byte) 10));
-                if (v0 != 0) {
-                    nm.i3(new cqa(zeVarArr, i, v0, (byte) 0), 500L);
-                    break;
-                }
-                break;
-            default:
-                nsa nsaVar = this.b;
-                Context context = nsaVar.getContext();
-                ule uleVar = this.c;
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, uleVar, context);
-                ze zeVar = alertDialog$Builder.a;
-                zeVar.Q0 = false;
-                dc7 dc7Var = this.d;
-                if (dc7Var.p4()) {
-                    zeVar.V = fj6.M0(2131744244, null);
-                    zeVar.X = fj6.M0(2131744245, null);
-                } else {
-                    zeVar.V = fj6.M0(2131744249, null);
-                    zeVar.X = fj6.M0(2131744250, null);
-                }
-                alertDialog$Builder.j(fj6.M0(2131744261, null), new no(nsaVar, uleVar, dc7Var, this.e, (byte) 10));
-                nu8.z(null, 2131752532, alertDialog$Builder, null);
-                break;
+    public ypa(int i, int i2) {
+        a7i.f((i == -1 || i >= 0) && (i2 == -1 || i2 >= 0));
+        this.a = i;
+        this.b = i2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == null) {
+            return false;
         }
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof ypa) {
+            ypa ypaVar = (ypa) obj;
+            if (this.a == ypaVar.a && this.b == ypaVar.b) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    public /* synthetic */ ypa(nsa nsaVar, ule uleVar, dc7 dc7Var, int i) {
-        this.b = nsaVar;
-        this.c = uleVar;
-        this.d = dc7Var;
-        this.e = i;
+    public final int hashCode() {
+        int i = this.a;
+        return this.b ^ ((i << 16) | (i >>> 16));
+    }
+
+    public final String toString() {
+        return this.a + "x" + this.b;
     }
 }

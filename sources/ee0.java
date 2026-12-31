@@ -1,24 +1,55 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public enum ee0 {
-    d(R.drawable.msg_openprofile, "OPEN_PROFILE", "OpenProfile"),
-    e(R.drawable.msg_channel, "OPEN_CHANNEL", "OpenChannel2"),
-    f(R.drawable.msg_discussion, "OPEN_GROUP", "OpenGroup2"),
-    h(R.drawable.msg_discussion, "SEND_MESSAGE", "SendMessage"),
-    n(R.drawable.msg_mention, "MENTION", "Mention"),
-    r(R.drawable.msg_search, "SEARCH_MESSAGES", "AvatarPreviewSearchMessages");
+public final class ee0 implements ka6, pg3 {
+    public final ImageReceiver a;
+    public final nd0 b;
+    public long c;
+    public boolean d;
+    public final /* synthetic */ fe0 e;
 
-    public final String a;
-    public final int b;
-    public final int c;
+    public ee0(fe0 fe0Var, View view) {
+        this.e = fe0Var;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.a = imageReceiver;
+        imageReceiver.o0(fe0Var.e / 2);
+        nd0 nd0Var = new nd0((wue) null);
+        this.b = nd0Var;
+        nd0Var.s(pm.M(22.0f));
+    }
 
-    ee0(int i, String str, String str2) {
-        this.a = str2;
-        this.b = r2;
-        this.c = i;
+    @Override // pg3
+    public final void a() {
+        if (this.d) {
+            this.d = false;
+            this.a.J();
+        }
+        this.c = 0L;
+    }
+
+    @Override // ka6
+    public final int b(boolean z) {
+        if (z) {
+            return 0;
+        }
+        return -this.e.f;
+    }
+
+    public final boolean equals(Object obj) {
+        return (obj instanceof ee0) && this.c == ((ee0) obj).c;
+    }
+
+    @Override // ka6
+    public final int getHeight() {
+        return this.e.e;
+    }
+
+    @Override // ka6
+    public final int getWidth() {
+        return this.e.e;
     }
 }

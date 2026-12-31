@@ -1,166 +1,95 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
 import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class nt extends e implements ax7 {
-    public ch9 a;
-    public wa3 b;
-    public boolean c;
-    public o3c d;
-    public int e;
-    public final ArrayList f;
-    public final ArrayList h;
+public final class nt extends l86 {
+    public final /* synthetic */ byte I;
 
-    public nt() {
-        super(null);
-        this.c = false;
-        this.e = -3;
-        this.f = new ArrayList();
-        this.h = new ArrayList();
+    public nt(vg1 vg1Var) {
+        this.I = (byte) 2;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        byte b = 1;
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(fj6.M0(2131754096, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new s8(this, b));
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        ch9 ch9Var = new ch9(context, null);
-        this.a = ch9Var;
-        ch9Var.z1();
-        this.a.setLayoutManager(new lt((byte) 0, b, 0 == true ? 1 : 0));
-        this.a.setVerticalScrollBarEnabled(false);
-        this.a.setSectionsDrawBackground(true);
-        this.a.setLayoutAnimation(null);
-        ch9 ch9Var2 = this.a;
-        wa3 wa3Var = new wa3(this, b);
-        this.b = wa3Var;
-        ch9Var2.setAdapter(wa3Var);
-        re3 re3Var = new re3();
-        re3Var.n(350L);
-        re3Var.o(i63.h);
-        re3Var.C = false;
-        re3Var.m = false;
-        this.a.setItemAnimator(re3Var);
-        frameLayout.addView(this.a, euh.c(-1.0f, -1));
-        this.a.setOnItemClickListener(new t(this, (byte) 4));
-        getContactsController().B();
-        o3c o3cVar = getContactsController().b0;
-        this.d = o3cVar;
-        if (o3cVar == null) {
-            this.d = new p3c();
-        }
-        h0(false);
-        return this.fragmentView;
-    }
-
-    @Override // ax7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i != ex7.m0) {
-            if (i == ex7.P2) {
-                h0(true);
-                return;
-            }
-            return;
-        }
-        o3c o3cVar = getContactsController().b0;
-        this.d = o3cVar;
-        if (o3cVar == null) {
-            this.d = new p3c();
-        }
-        if (this.a != null) {
-            for (int i3 = 0; i3 < this.a.getChildCount(); i3++) {
-                View childAt = this.a.getChildAt(i3);
-                this.a.getClass();
-                int U = RecyclerView.U(childAt);
-                if (U >= 0) {
-                    ArrayList arrayList = this.h;
-                    if (U < arrayList.size()) {
-                        byte b = ((mt) arrayList.get(U)).d;
-                        if (b == 1) {
-                            ((tie) childAt).setChecked(this.d.keep_archived_unmuted);
-                        } else if (b == 4) {
-                            ((tie) childAt).setChecked(this.d.keep_archived_folders);
-                        } else if (b == 7) {
-                            ((tie) childAt).setChecked(this.d.archive_and_mute_new_noncontact_peers);
-                        }
-                    }
-                }
-            }
-        }
-        this.c = false;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final ch9 getListViewForSimpleGlass() {
-        return this.a;
-    }
-
-    public final void h0(boolean z) {
-        ArrayList arrayList = this.f;
-        arrayList.clear();
-        ArrayList arrayList2 = this.h;
-        arrayList.addAll(arrayList2);
-        arrayList2.clear();
-        arrayList2.add(new mt(0, 0, fj6.N0("ArchiveSettingUnmutedFolders")));
-        arrayList2.add(new mt(1, 1, fj6.N0("ArchiveSettingUnmutedFoldersCheck")));
-        arrayList2.add(new mt(2, 2, fj6.N0("ArchiveSettingUnmutedFoldersInfo")));
-        if (getMessagesController().V0().size() > 1) {
-            arrayList2.add(new mt(0, 3, fj6.N0("ArchiveSettingUnmutedChats")));
-            arrayList2.add(new mt(1, 4, fj6.N0("ArchiveSettingUnmutedChatsCheck")));
-            arrayList2.add(new mt(2, 5, fj6.N0("ArchiveSettingUnmutedChatsInfo")));
-        }
-        arrayList2.add(new mt(0, 6, fj6.N0("NewChatsFromNonContacts")));
-        arrayList2.add(new mt(1, 7, fj6.N0("NewChatsFromNonContactsCheck")));
-        arrayList2.add(new mt(2, 8, fj6.N0("ArchiveAndMuteInfo")));
-        wa3 wa3Var = this.b;
-        if (wa3Var == null) {
-            return;
-        }
-        if (z) {
-            wa3Var.E(arrayList, arrayList2);
-        } else {
-            wa3Var.f();
+    @Override // l86
+    public final int V0(oc9 oc9Var) {
+        switch (this.I) {
+            case 4:
+                return 5000;
+            case 12:
+                return pm.M(4000.0f);
+            default:
+                return super.V0(oc9Var);
         }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, ex7.m0);
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, ex7.m0);
-        super.onFragmentDestroy();
-        if (this.c) {
-            jpd jpdVar = new jpd();
-            jpdVar.settings = this.d;
-            getConnectionsManager().sendRequest(jpdVar, new bg1((byte) 2));
-            this.c = false;
+    @Override // l86, cc9
+    public final boolean e() {
+        switch (this.I) {
+            case 7:
+                return false;
+            default:
+                return super.e();
         }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+    @Override // cc9
+    public final void u0(RecyclerView recyclerView, oc9 oc9Var, int i) {
+        switch (this.I) {
+            case 2:
+                n86 n86Var = new n86(recyclerView.getContext(), 0);
+                n86Var.a = i;
+                v0(n86Var);
+                break;
+            case 11:
+                yg8 yg8Var = new yg8(recyclerView.getContext());
+                yg8Var.a = i;
+                v0(yg8Var);
+                break;
+            default:
+                super.u0(recyclerView, oc9Var, i);
+                break;
+        }
+    }
+
+    @Override // l86, cc9
+    public final boolean x0() {
+        switch (this.I) {
+            case 0:
+            case 3:
+            case 5:
+            case 6:
+            case 8:
+            case 9:
+            case 10:
+            case 13:
+            case 14:
+            case 17:
+            case 18:
+            case 19:
+            case 20:
+                return false;
+            case 1:
+            case 4:
+            case 7:
+            case 11:
+            case 12:
+            default:
+                return super.x0();
+            case 2:
+            case 15:
+            case 16:
+                return true;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ nt(byte b, int i, boolean z) {
+        super(i, z);
+        this.I = b;
+    }
+
+    public /* synthetic */ nt(byte b) {
+        this.I = b;
     }
 }

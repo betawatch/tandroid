@@ -1,108 +1,22 @@
 // default package
 
-import android.app.Activity;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.Map;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public abstract class ul5 extends f8f {
-    public final int T;
-    public final ArrayList U;
-    public boolean V;
-    public kfb W;
-    public boolean X;
-    public boolean Y;
-    public int Z;
-    public int a0;
-    public boolean b0;
-    public int c0;
-    public String d0;
-    public String e0;
-    public int f0;
-    public nb5 g0;
-    public final boolean[] h0;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public abstract class ul5 {
+    public final String a;
+    public final int b;
+    public final Map c;
+    public int d = -1;
 
-    public ul5(ch9 ch9Var, Activity activity, int i) {
-        super(ch9Var, activity, i, 0, false, null, null);
-        this.U = new ArrayList();
-        this.Z = 0;
-        this.a0 = -1;
-        this.h0 = new boolean[1];
-        this.w = new jz4((Object) this, (byte) 12);
-        this.T = i;
+    public ul5(int i, String str, Map map) {
+        this.a = str;
+        this.b = i;
+        this.c = map;
     }
 
-    public static String Y(String str, boolean[] zArr) {
-        if (zArr != null) {
-            zArr[0] = false;
-        }
-        if (str == null || str.isEmpty()) {
-            return null;
-        }
-        String trim = str.trim();
-        if (trim.length() <= 1) {
-            return null;
-        }
-        if ((trim.charAt(0) != '#' && trim.charAt(0) != '$') || trim.indexOf(64) >= 0) {
-            return null;
-        }
-        if (zArr != null) {
-            zArr[0] = trim.charAt(0) == '$';
-        }
-        return trim.substring(1);
-    }
-
-    public final void W() {
-        kfb kfbVar = this.W;
-        if (kfbVar != null && kfbVar.I != 0) {
-            ConnectionsManager.getInstance(kfbVar.c).cancelRequest(kfbVar.I, true);
-            kfbVar.I = 0;
-        }
-        this.V = false;
-        if (this.a0 >= 0) {
-            ConnectionsManager.getInstance(this.T).cancelRequest(this.a0, true);
-            this.a0 = -1;
-        }
-        nm.r(this.g0);
-        this.Z++;
-        this.Y = false;
-    }
-
-    public final void X() {
-        ch9 ch9Var;
-        if (TextUtils.isEmpty(this.d0) || this.b0 || this.Y || (ch9Var = this.d) == null) {
-            return;
-        }
-        for (int i = 0; i < ch9Var.getChildCount(); i++) {
-            if (ch9Var.getChildAt(i) instanceof lp4) {
-                Z(this.d0);
-                return;
-            }
-        }
-    }
-
-    public final void Z(String str) {
-        this.d0 = str;
-        String Y = Y(str, this.h0);
-        if (!TextUtils.equals(this.e0, Y)) {
-            this.U.clear();
-            this.b0 = false;
-            this.c0 = 0;
-            W();
-        } else if (this.Y) {
-            return;
-        }
-        int i = this.Z + 1;
-        this.Z = i;
-        if (Y == null) {
-            return;
-        }
-        this.Y = true;
-        O(true);
-        nb5 nb5Var = new nb5((Object) this, i, (Object) Y, (byte) 3);
-        this.g0 = nb5Var;
-        nm.i3(nb5Var, 300L);
+    public Map a() {
+        return this.c;
     }
 }

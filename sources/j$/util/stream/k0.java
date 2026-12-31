@@ -2,16 +2,16 @@ package j$.util.stream;
 
 import j$.util.Optional;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
 public final class k0 extends l0 {
     public static final g0 c;
     public static final g0 d;
 
     static {
-        c7 c7Var = c7.REFERENCE;
-        c = new g0(true, c7Var, Optional.empty(), new q((byte) 16), new q((byte) 17));
-        d = new g0(false, c7Var, Optional.empty(), new q((byte) 16), new q((byte) 17));
+        f7 f7Var = f7.REFERENCE;
+        c = new g0(true, f7Var, Optional.empty(), new q((byte) 16), new q((byte) 17));
+        d = new g0(false, f7Var, Optional.empty(), new q((byte) 16), new q((byte) 17));
     }
 
     @Override // java.util.function.Supplier

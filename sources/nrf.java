@@ -1,34 +1,46 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class nrf extends u6f {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class nrf implements gb9, hb9 {
+    public final /* synthetic */ trf a;
 
-    static {
-        u6f.h(new nrf());
+    public /* synthetic */ nrf(trf trfVar) {
+        this.a = trfVar;
     }
 
-    @Override // u6f
-    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
-        ((orf) view).a(v6fVar.k, v6fVar.m, v6fVar.n);
+    @Override // gb9
+    public final void e(float f, float f2, int i, View view) {
+        trf trfVar = this.a;
+        srf srfVar = trfVar.H;
+        if (srfVar == null || srfVar.c()) {
+            rrf rrfVar = (rrf) view;
+            if (i != trfVar.J || trfVar.H == null) {
+                sjf sjfVar = trfVar.p0;
+                if (sjfVar == null || !((Boolean) sjfVar.h(Integer.valueOf(rrfVar.a.a), Integer.valueOf(i))).booleanValue()) {
+                    trfVar.f(rrfVar.a.a, i);
+                }
+            }
+        }
     }
 
-    @Override // u6f
-    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
-        return new orf(context, uleVar);
+    @Override // hb9
+    public final boolean f(int i, View view) {
+        sjf sjfVar = this.a.b;
+        if (sjfVar == null) {
+            return false;
+        }
+        return ((Boolean) sjfVar.h(Integer.valueOf(((rrf) view).a.a), view)).booleanValue();
     }
 
-    @Override // u6f
-    public final boolean f() {
+    @Override // gb9
+    public final boolean u(View view) {
         return false;
     }
 
-    @Override // u6f
-    public final boolean g() {
-        return true;
+    @Override // gb9
+    public final void o(View view, float f, float f2) {
     }
 }

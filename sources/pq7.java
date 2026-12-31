@@ -1,63 +1,31 @@
 // default package
 
-import android.os.ParcelFileDescriptor;
-import androidx.datastore.core.NativeSharedCounter;
-import java.io.File;
-import java.io.IOException;
+import android.content.Context;
+import android.graphics.Matrix;
+import android.graphics.Path;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class pq7 extends y56 implements vw4 {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ sq7 c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class pq7 extends yi8 implements tx5 {
+    private final Path b;
+    public final Matrix c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ pq7(sq7 sq7Var, byte b) {
-        super(0);
-        this.b = b;
-        this.c = sq7Var;
+    public pq7(Context context) {
+        super(context);
+        this.b = new Path();
+        this.c = new Matrix();
     }
 
-    @Override // vw4
-    public final Object invoke() {
-        ParcelFileDescriptor parcelFileDescriptor;
-        byte b = this.b;
-        sq7 sq7Var = this.c;
-        switch (b) {
-            case 0:
-                System.loadLibrary("datastore_shared_counter");
-                File file = new File(sq7Var.b.getAbsolutePath() + sq7Var.e);
-                sq7.f(file);
-                try {
-                    parcelFileDescriptor = ParcelFileDescriptor.open(file, 939524096);
-                    try {
-                        int fd = parcelFileDescriptor.getFd();
-                        NativeSharedCounter nativeSharedCounter = bpa.b;
-                        if (nativeSharedCounter.nativeTruncateFile(fd) != 0) {
-                            throw new IOException("Failed to truncate counter file");
-                        }
-                        long nativeCreateSharedCounter = nativeSharedCounter.nativeCreateSharedCounter(fd);
-                        if (nativeCreateSharedCounter < 0) {
-                            throw new IOException("Failed to mmap counter file");
-                        }
-                        bpa bpaVar = new bpa(nativeCreateSharedCounter);
-                        parcelFileDescriptor.close();
-                        return bpaVar;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (parcelFileDescriptor != null) {
-                            parcelFileDescriptor.close();
-                        }
-                        throw th;
-                    }
-                } catch (Throwable th2) {
-                    th = th2;
-                    parcelFileDescriptor = null;
-                }
-            default:
-                File file2 = new File(sq7Var.b.getAbsolutePath() + sq7Var.d);
-                sq7.f(file2);
-                return file2;
+    @Override // tx5
+    public final void e(rx5 rx5Var) {
+        if (getAlpha() <= 0.0f || !(getBackground() instanceof cn0)) {
+            return;
         }
+        float scaleX = getScaleX();
+        float scaleY = getScaleY();
+        Matrix matrix = this.c;
+        matrix.setScale(scaleX, scaleY);
+        ((cn0) getBackground()).m().transform(matrix, this.b);
+        rx5Var.a(this.b);
     }
 }

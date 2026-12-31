@@ -1,43 +1,118 @@
 // default package
 
-import android.os.Bundle;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ActionBar.e;
+import java.io.Serializable;
+import java.lang.annotation.Annotation;
+import java.util.List;
+import java.util.Map;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class ua1 extends lj5 {
-    public final /* synthetic */ e A0;
-    public final /* synthetic */ int z0;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public abstract class ua1 implements p06, Serializable {
+    public static final Object NO_RECEIVER = ta1.a;
+    private final boolean isTopLevel;
+    private final String name;
+    private final Class owner;
+    protected final Object receiver;
+    private transient p06 reflected;
+    private final String signature;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ua1(Bundle bundle, int i, e eVar) {
-        super(bundle);
-        this.z0 = i;
-        this.A0 = eVar;
+    public ua1(Object obj, Class cls, String str, String str2, boolean z) {
+        this.receiver = obj;
+        this.owner = cls;
+        this.name = str;
+        this.signature = str2;
+        this.isTopLevel = z;
     }
 
-    @Override // lj5
-    public final void z0(HashSet hashSet) {
-        int size = hashSet.size();
-        int i = this.z0;
-        if (size == 1) {
-            k2d b2 = mk7.w1(i).b2((Long) hashSet.iterator().next());
-            l2d c2 = mk7.w1(i).c2(b2.id);
-            if (c2 == null) {
-                kee keeVar = new kee();
-                keeVar.id = mk7.w1(i).s1(b2.id);
-                ConnectionsManager.getInstance(i).sendRequest(keeVar, new zi7((Object) this, i, (Object) b2, (byte) 2));
-                return;
-            }
-            ulf.m(b2, false, c2.video_calls_available, getParentActivity(), c2, j5.a(i));
-        } else {
-            kae kaeVar = new kae();
-            kaeVar.random_id = Utilities.b.nextInt();
-            ConnectionsManager.getInstance(i).sendRequest(kaeVar, new zi7(i, (Object) hashSet, (Object) this.A0, (byte) 3));
+    @Override // p06
+    public Object call(Object... objArr) {
+        return getReflected().call(objArr);
+    }
+
+    @Override // p06
+    public Object callBy(Map map) {
+        return getReflected().callBy(map);
+    }
+
+    public p06 compute() {
+        p06 p06Var = this.reflected;
+        if (p06Var != null) {
+            return p06Var;
         }
-        finishFragment();
+        p06 computeReflected = computeReflected();
+        this.reflected = computeReflected;
+        return computeReflected;
+    }
+
+    public p06 computeReflected() {
+        fd9.a.getClass();
+        return this;
+    }
+
+    @Override // o06
+    public List<Annotation> getAnnotations() {
+        return getReflected().getAnnotations();
+    }
+
+    public Object getBoundReceiver() {
+        return this.receiver;
+    }
+
+    public String getName() {
+        return this.name;
+    }
+
+    public q06 getOwner() {
+        Class cls = this.owner;
+        if (cls == null) {
+            return null;
+        }
+        if (!this.isTopLevel) {
+            return fd9.a(cls);
+        }
+        fd9.a.getClass();
+        return new t08(cls);
+    }
+
+    @Override // p06
+    public List<Object> getParameters() {
+        return getReflected().getParameters();
+    }
+
+    public abstract p06 getReflected();
+
+    @Override // p06
+    public u06 getReturnType() {
+        getReflected().getReturnType();
+        return null;
+    }
+
+    public String getSignature() {
+        return this.signature;
+    }
+
+    @Override // p06
+    public List<Object> getTypeParameters() {
+        return getReflected().getTypeParameters();
+    }
+
+    @Override // p06
+    public v06 getVisibility() {
+        return getReflected().getVisibility();
+    }
+
+    @Override // p06
+    public boolean isAbstract() {
+        return getReflected().isAbstract();
+    }
+
+    @Override // p06
+    public boolean isFinal() {
+        return getReflected().isFinal();
+    }
+
+    @Override // p06
+    public boolean isOpen() {
+        return getReflected().isOpen();
     }
 }

@@ -1,31 +1,19 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class rkc extends TLObject {
-    public static final /* synthetic */ int a = 0;
-    public String title;
-    public String url;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "paymentFormMethod";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
+public final class rkc extends qkc {
+    @Override // qkc, org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
         this.url = inputSerializedData.readString(z);
-        this.title = inputSerializedData.readString(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1996951013);
-        outputSerializedData.writeString(this.url);
-        outputSerializedData.writeString(this.title);
+        this.webpage_id = inputSerializedData.readInt64(z);
+        this.author_photo_id = inputSerializedData.readInt64(z);
+        this.author = inputSerializedData.readString(z);
+        this.date = inputSerializedData.readInt32(z);
+        this.blocks = Vector.deserialize(inputSerializedData, new une((byte) 14), z);
+        this.caption = qbi.a(urc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z));
     }
 }

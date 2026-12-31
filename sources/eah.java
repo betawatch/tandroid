@@ -1,58 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class eah {
-    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
+public final class eah implements lw7 {
+    public static final eah a = new eah();
 
-    public final boolean equals(Object obj) {
-        boolean z;
-        if (obj instanceof eah) {
-            byte[] bArr = ((z9h) this).b;
-            int length = bArr.length << 3;
-            byte[] bArr2 = ((z9h) ((eah) obj)).b;
-            if (length == (bArr2.length << 3)) {
-                if (bArr.length == bArr2.length) {
-                    z = true;
-                    for (int i = 0; i < bArr.length; i++) {
-                        z &= bArr[i] == bArr2[i];
-                    }
-                } else {
-                    z = false;
-                }
-                if (z) {
-                    return true;
-                }
-            }
-        }
-        return false;
+    static {
+        emg.o(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, new xjg(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)));
     }
 
-    public final int hashCode() {
-        byte[] bArr = ((z9h) this).b;
-        if ((bArr.length << 3) >= 32) {
-            int length = bArr.length;
-            if (length >= 4) {
-                return (bArr[0] & 255) | ((bArr[1] & 255) << 8) | ((bArr[2] & 255) << 16) | ((bArr[3] & 255) << 24);
-            }
-            rfe.b(r7i.a("HashCode#asInt() requires >= 4 bytes (it only has %s bytes).", Integer.valueOf(length)));
-            return 0;
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        int i = bArr[0] & 255;
-        for (int i2 = 1; i2 < bArr.length; i2++) {
-            i |= (bArr[i2] & 255) << (i2 << 3);
-        }
-        return i;
-    }
-
-    public final String toString() {
-        byte[] bArr = ((z9h) this).b;
-        StringBuilder sb = new StringBuilder(bArr.length << 1);
-        for (byte b : bArr) {
-            char[] cArr = a;
-            sb.append(cArr[(b >> 4) & 15]);
-            sb.append(cArr[b & 15]);
-        }
-        return sb.toString();
+        throw null;
     }
 }

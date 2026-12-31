@@ -1,50 +1,162 @@
 // default package
 
-import java.io.EOFException;
-import org.telegram.tgnet.TLObject;
+import android.app.Activity;
+import android.net.Uri;
+import android.os.Build;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.io.File;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class fs3 implements e0f {
-    public final byte[] a = new byte[TLObject.FLAG_12];
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class fs3 extends ImageView {
+    public int a;
+    public FrameLayout b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public mi2 f;
+    public ycb h;
+    public es3 n;
+    public bbb r;
+    public cs3 s;
+    public Uri w;
+    public boolean x;
+    public boolean y;
 
-    @Override // e0f
-    public final void b(r88 r88Var, int i, int i2) {
-        r88Var.O(i);
-    }
-
-    @Override // e0f
-    public final int c(a93 a93Var, int i, boolean z) {
-        byte[] bArr = this.a;
-        int read = a93Var.read(bArr, 0, Math.min(bArr.length, i));
-        if (read != -1) {
-            return read;
+    public final void a() {
+        ycb ycbVar = this.h;
+        int i = Build.VERSION.SDK_INT;
+        if ((i <= 28 || n21.b) && getContext().checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") != 0) {
+            Activity X = pm.X(getContext());
+            if (X != null) {
+                X.requestPermissions(new String[]{"android.permission.WRITE_EXTERNAL_STORAGE"}, ws7.x1);
+                return;
+            }
+            return;
         }
-        if (z) {
-            return -1;
+        if (this.c || this.r == null) {
+            return;
         }
-        throw new EOFException();
+        if (this.w != null) {
+            if (i >= 30) {
+                getContext().getContentResolver().delete(this.w, null);
+                this.w = null;
+            } else if (i < 29) {
+                try {
+                    new File(this.w.toString()).delete();
+                } catch (Exception e) {
+                    qe4.g(e, true);
+                }
+                this.w = null;
+            }
+        }
+        this.c = true;
+        es3 es3Var = this.n;
+        if (es3Var != null) {
+            es3Var.a();
+            this.n = null;
+        }
+        cs3 cs3Var = this.s;
+        if (cs3Var != null) {
+            cs3Var.a(true);
+            this.s = null;
+        }
+        if (ycbVar != null) {
+            this.e = true;
+            ycbVar.a(new zr3(this, (byte) 0));
+        }
+        d();
+        if (ycbVar == null) {
+            b();
+        }
     }
 
-    @Override // e0f
-    public final /* synthetic */ void e(int i, r88 r88Var) {
-        mob.f(this, r88Var, i);
+    public final void b() {
+        bbb bbbVar;
+        if (!this.e || (bbbVar = this.r) == null) {
+            return;
+        }
+        byte b = 0;
+        this.e = false;
+        byte b2 = 1;
+        if (bbbVar.D()) {
+            this.d = true;
+            es3 es3Var = new es3(getContext());
+            this.n = es3Var;
+            es3Var.setOnCancelListener(new zr3(this, (byte) 1));
+            this.b.addView(this.n);
+            File t0 = pm.t0(false);
+            this.s = new cs3(this.a, this.r, t0, new as3(this, t0, b), new bs3(this, (byte) 0), new zr3(this, (byte) 2));
+        } else {
+            this.d = false;
+            File r0 = pm.r0("png", false);
+            if (r0 == null) {
+                this.n.b(R.raw.error, 3500, rf6.N0("UnknownError"));
+                this.c = false;
+                d();
+                return;
+            }
+            Utilities.i.b(new as3(this, r0, b2));
+        }
+        d();
     }
 
-    @Override // e0f
-    public final int f(a93 a93Var, int i, boolean z) {
-        return c(a93Var, i, z);
+    public final void c(String str) {
+        es3 es3Var = this.n;
+        if (es3Var != null) {
+            es3Var.a();
+            this.n = null;
+        }
+        es3 es3Var2 = new es3(getContext());
+        this.n = es3Var2;
+        es3Var2.b(R.raw.error, 3500, str);
+        this.b.addView(this.n);
     }
 
-    @Override // e0f
-    public final void d(long j) {
+    public final void d() {
+        boolean z = this.x;
+        boolean z2 = this.c;
+        boolean z3 = false;
+        if (z != (z2 && !this.d)) {
+            boolean z4 = z2 && !this.d;
+            this.x = z4;
+            if (z4) {
+                pm.R3(this, this.f);
+            } else {
+                pm.Q3(this, R.drawable.media_download);
+            }
+        }
+        if (this.y != (this.c && this.d)) {
+            clearAnimation();
+            ViewPropertyAnimator animate = animate();
+            if (this.c && this.d) {
+                z3 = true;
+            }
+            this.y = z3;
+            animate.alpha(z3 ? 0.4f : 1.0f).start();
+        }
     }
 
-    @Override // e0f
-    public final void g(et4 et4Var) {
-    }
-
-    @Override // e0f
-    public final void a(long j, int i, int i2, int i3, d0f d0fVar) {
+    public void setEntry(bbb bbbVar) {
+        this.w = null;
+        this.r = bbbVar;
+        cs3 cs3Var = this.s;
+        if (cs3Var != null) {
+            cs3Var.a(true);
+            this.s = null;
+        }
+        es3 es3Var = this.n;
+        if (es3Var != null) {
+            es3Var.a();
+            this.n = null;
+        }
+        if (bbbVar == null) {
+            this.c = false;
+            d();
+        }
     }
 }

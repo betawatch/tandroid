@@ -1,116 +1,73 @@
 // default package
 
-import java.util.ArrayList;
-import sun.misc.Unsafe;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class p26 implements zv5 {
-    public static final /* synthetic */ long b;
-    public static final /* synthetic */ long c;
-    public static final /* synthetic */ long d;
-    private volatile /* synthetic */ Object _exceptionsHolder$volatile;
-    private volatile /* synthetic */ int _isCompleting$volatile = 0;
-    private volatile /* synthetic */ Object _rootCause$volatile;
-    public final kw7 a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class p26 extends FrameLayout {
+    public final RadioButton a;
+    public final TextView b;
+    public final TextView c;
+    public boolean d;
+    public of6 e;
+    public final byte f;
 
-    static {
-        Unsafe unsafe = ny.a;
-        c = unsafe.objectFieldOffset(p26.class.getDeclaredField("_isCompleting$volatile"));
-        d = unsafe.objectFieldOffset(p26.class.getDeclaredField("_rootCause$volatile"));
-        b = unsafe.objectFieldOffset(p26.class.getDeclaredField("_exceptionsHolder$volatile"));
-    }
-
-    public p26(kw7 kw7Var, Throwable th) {
-        this.a = kw7Var;
-        this._rootCause$volatile = th;
-    }
-
-    public final void a(Throwable th) {
-        Throwable c2 = c();
-        if (c2 == null) {
-            ny.a.putObjectVolatile(this, d, th);
-            return;
+    public p26(Context context) {
+        super(context);
+        this.f = (byte) 62;
+        if (ave.h0 == null) {
+            ave.O(context);
         }
-        if (th != c2) {
-            Unsafe unsafe = ny.a;
-            long j = b;
-            Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            if (objectVolatile == null) {
-                unsafe.putObjectVolatile(this, j, th);
-                return;
-            }
-            if (!(objectVolatile instanceof Throwable)) {
-                if (objectVolatile instanceof ArrayList) {
-                    ((ArrayList) objectVolatile).add(th);
-                    return;
-                } else {
-                    wa5.j(objectVolatile, "State is ");
-                    return;
-                }
-            }
-            if (th == objectVolatile) {
-                return;
-            }
-            ArrayList arrayList = new ArrayList(4);
-            arrayList.add(objectVolatile);
-            arrayList.add(th);
-            unsafe.putObjectVolatile(this, j, arrayList);
+        setWillNotDraw(false);
+        RadioButton radioButton = new RadioButton(context);
+        this.a = radioButton;
+        radioButton.setSize(pm.M(20.0f));
+        bwe.O(radioButton, ave.x5, ave.y5, null);
+        boolean z = rf6.a0;
+        addView(radioButton, g2i.d(22, 22.0f, (z ? 5 : 3) | 16, z ? 0 : 20, 0.0f, z ? 20 : 0, 0.0f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        bwe.X(textView, ave.d5, null);
+        textView.setTextSize(1, 16.0f);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        textView.setGravity((rf6.a0 ? 5 : 3) | 16);
+        boolean z2 = rf6.a0;
+        addView(textView, g2i.d(-1, -1.0f, (z2 ? 5 : 3) | 48, z2 ? 23.0f : 62.0f, 0.0f, z2 ? 62.0f : 23.0f, 17.0f));
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        bwe.X(textView2, ave.l5, null);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setSingleLine(true);
+        textView2.setEllipsize(truncateAt);
+        textView2.setGravity((rf6.a0 ? 5 : 3) | 16);
+        boolean z3 = rf6.a0;
+        addView(textView2, g2i.d(-1, -1.0f, (z3 ? 5 : 3) | 48, z3 ? 23.0f : 62.0f, 20.0f, z3 ? 62.0f : 23.0f, 0.0f));
+    }
+
+    public of6 getCurrentLocale() {
+        return this.e;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.d) {
+            boolean z = rf6.a0;
+            byte b = this.f;
+            canvas.drawLine(z ? 0.0f : pm.M(b - 3), getMeasuredHeight() - 1, getMeasuredWidth() - (rf6.a0 ? pm.M(b - 3) : 0), getMeasuredHeight() - 1, ave.h0);
         }
     }
 
-    @Override // zv5
-    public final kw7 b() {
-        return this.a;
-    }
-
-    public final Throwable c() {
-        return (Throwable) ny.a.getObjectVolatile(this, d);
-    }
-
-    public final boolean d() {
-        return c() != null;
-    }
-
-    public final boolean e() {
-        return ny.a.getIntVolatile(this, c) != 0;
-    }
-
-    public final ArrayList f(Throwable th) {
-        ArrayList arrayList;
-        Unsafe unsafe = ny.a;
-        long j = b;
-        Object objectVolatile = unsafe.getObjectVolatile(this, j);
-        if (objectVolatile == null) {
-            arrayList = new ArrayList(4);
-        } else if (objectVolatile instanceof Throwable) {
-            ArrayList arrayList2 = new ArrayList(4);
-            arrayList2.add(objectVolatile);
-            arrayList = arrayList2;
-        } else {
-            if (!(objectVolatile instanceof ArrayList)) {
-                wa5.j(objectVolatile, "State is ");
-                return null;
-            }
-            arrayList = (ArrayList) objectVolatile;
-        }
-        Throwable c2 = c();
-        if (c2 != null) {
-            arrayList.add(0, c2);
-        }
-        if (th != null && !th.equals(c2)) {
-            arrayList.add(th);
-        }
-        unsafe.putObjectVolatile(this, j, ogg.e);
-        return arrayList;
-    }
-
-    @Override // zv5
-    public final boolean isActive() {
-        return c() == null;
-    }
-
-    public final String toString() {
-        return "Finishing[cancelling=" + d() + ", completing=" + e() + ", rootCause=" + c() + ", exceptions=" + ny.a.getObjectVolatile(this, b) + ", list=" + this.a + ']';
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(60.0f) + (this.d ? 1 : 0), TLObject.FLAG_30));
     }
 }

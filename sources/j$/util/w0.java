@@ -6,20 +6,20 @@ import java.util.Spliterator;
 import java.util.function.Consumer;
 import java.util.function.IntConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
 public final /* synthetic */ class w0 implements Spliterator.OfInt {
-    public final /* synthetic */ x0 a;
+    public final /* synthetic */ Spliterator.OfInt a;
 
-    public /* synthetic */ w0(x0 x0Var) {
-        this.a = x0Var;
+    public /* synthetic */ w0(Spliterator.OfInt ofInt) {
+        this.a = ofInt;
     }
 
-    public static /* synthetic */ Spliterator.OfInt a(x0 x0Var) {
-        if (x0Var == null) {
+    public static /* synthetic */ Spliterator.OfInt a(Spliterator.OfInt ofInt) {
+        if (ofInt == null) {
             return null;
         }
-        return x0Var instanceof v0 ? ((v0) x0Var).a : new w0(x0Var);
+        return ofInt instanceof v0 ? ((v0) ofInt).a : new w0(ofInt);
     }
 
     @Override // java.util.Spliterator
@@ -28,11 +28,11 @@ public final /* synthetic */ class w0 implements Spliterator.OfInt {
     }
 
     public final /* synthetic */ boolean equals(Object obj) {
-        x0 x0Var = this.a;
+        Spliterator.OfInt ofInt = this.a;
         if (obj instanceof w0) {
             obj = ((w0) obj).a;
         }
-        return x0Var.equals(obj);
+        return ofInt.equals(obj);
     }
 
     @Override // java.util.Spliterator
@@ -96,7 +96,7 @@ public final /* synthetic */ class w0 implements Spliterator.OfInt {
 
     @Override // java.util.Spliterator.OfInt, java.util.Spliterator.OfPrimitive, java.util.Spliterator
     public final /* synthetic */ Spliterator.OfPrimitive trySplit() {
-        return c1.a(this.a.trySplit());
+        return b1.a(this.a.trySplit());
     }
 
     @Override // java.util.Spliterator.OfInt, java.util.Spliterator.OfPrimitive, java.util.Spliterator

@@ -1,77 +1,120 @@
 package j$.util.stream;
 
-import j$.util.Objects;
-import j$.util.Spliterator;
+import j$.util.function.Consumer$-CC;
 import java.util.function.Consumer;
-import java.util.function.IntConsumer;
+import java.util.function.DoubleConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class o7 extends d7 implements j$.util.x0 {
-    @Override // j$.util.stream.d7
-    public final void d() {
-        t6 t6Var = new t6();
-        this.h = t6Var;
-        Objects.requireNonNull(t6Var);
-        this.e = this.b.R(new n7(t6Var, (byte) 1));
-        this.f = new j$.time.v((byte) 10, this);
+public final /* synthetic */ class o7 implements m5 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ DoubleConsumer b;
+
+    public /* synthetic */ o7(DoubleConsumer doubleConsumer, byte b) {
+        this.a = b;
+        this.b = doubleConsumer;
     }
 
-    @Override // j$.util.stream.d7
-    public final d7 e(Spliterator spliterator) {
-        return new o7(this.b, spliterator, this.a);
-    }
-
-    @Override // j$.util.d1
-    public final void forEachRemaining(IntConsumer intConsumer) {
-        if (this.h != null || this.i) {
-            while (tryAdvance(intConsumer)) {
-            }
-            return;
+    @Override // j$.util.stream.m5
+    public final /* synthetic */ void C(Double d) {
+        switch (this.a) {
+            case 0:
+                x3.e(this, d);
+                break;
+            default:
+                x3.e(this, d);
+                break;
         }
-        Objects.requireNonNull(intConsumer);
-        c();
-        Objects.requireNonNull(intConsumer);
-        n7 n7Var = new n7(intConsumer, (byte) 0);
-        this.b.Q(this.d, n7Var);
-        this.i = true;
     }
 
-    @Override // j$.util.d1
-    public final boolean tryAdvance(IntConsumer intConsumer) {
-        Objects.requireNonNull(intConsumer);
-        boolean a = a();
-        if (a) {
-            t6 t6Var = (t6) this.h;
-            long j = this.g;
-            int k = t6Var.k(j);
-            intConsumer.accept((t6Var.c == 0 && k == 0) ? ((int[]) t6Var.e)[(int) j] : ((int[][]) t6Var.f)[k][(int) (j - t6Var.d[k])]);
+    @Override // j$.util.stream.m5, j$.util.stream.p5
+    public final void accept(double d) {
+        byte b = this.a;
+        DoubleConsumer doubleConsumer = this.b;
+        switch (b) {
+            case 0:
+                doubleConsumer.accept(d);
+                break;
+            default:
+                ((u6) doubleConsumer).accept(d);
+                break;
         }
-        return a;
     }
 
-    @Override // j$.util.stream.d7, j$.util.Spliterator
-    public final j$.util.x0 trySplit() {
-        return (j$.util.x0) super.trySplit();
+    public final /* synthetic */ Consumer andThen(Consumer consumer) {
+        switch (this.a) {
+        }
+        return Consumer$-CC.$default$andThen(this, consumer);
     }
 
-    @Override // j$.util.stream.d7, j$.util.Spliterator
-    public final j$.util.d1 trySplit() {
-        return (j$.util.x0) super.trySplit();
+    @Override // j$.util.stream.p5
+    public final void end() {
+        byte b = this.a;
     }
 
-    @Override // j$.util.stream.d7, j$.util.Spliterator
-    public final Spliterator trySplit() {
-        return (j$.util.x0) super.trySplit();
+    @Override // j$.util.stream.p5
+    public final void n(long j) {
+        byte b = this.a;
     }
 
-    @Override // j$.util.Spliterator
-    public final /* synthetic */ void forEachRemaining(Consumer consumer) {
-        j$.time.a.i(this, consumer);
+    @Override // j$.util.stream.p5
+    public final boolean q() {
+        byte b = this.a;
+        return false;
     }
 
-    @Override // j$.util.Spliterator
-    public final /* synthetic */ boolean tryAdvance(Consumer consumer) {
-        return j$.time.a.z(this, consumer);
+    public final /* synthetic */ DoubleConsumer andThen(DoubleConsumer doubleConsumer) {
+        switch (this.a) {
+        }
+        return j$.time.a.b(this, doubleConsumer);
+    }
+
+    @Override // j$.util.stream.p5
+    public final /* synthetic */ void accept(int i) {
+        switch (this.a) {
+            case 0:
+                x3.k();
+                throw null;
+            default:
+                x3.k();
+                throw null;
+        }
+    }
+
+    @Override // j$.util.stream.p5
+    public final /* synthetic */ void accept(long j) {
+        switch (this.a) {
+            case 0:
+                x3.l();
+                throw null;
+            default:
+                x3.l();
+                throw null;
+        }
+    }
+
+    @Override // java.util.function.Consumer
+    /* renamed from: accept */
+    public final /* bridge */ /* synthetic */ void x(Object obj) {
+        switch (this.a) {
+            case 0:
+                C((Double) obj);
+                break;
+            default:
+                C((Double) obj);
+                break;
+        }
+    }
+
+    private final void a(long j) {
+    }
+
+    private final void b(long j) {
+    }
+
+    private final void c() {
+    }
+
+    private final void d() {
     }
 }

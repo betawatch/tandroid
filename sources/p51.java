@@ -1,128 +1,41 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import org.telegram.messenger.beta.R;
+import android.content.DialogInterface;
+import android.view.KeyEvent;
+import android.view.View;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class p51 extends FrameLayout {
-    public float H;
-    public final int a;
-    public final sd0 b;
-    public final cg0 c;
-    public final LinearLayout d;
-    public final vo e;
-    public final vo f;
-    public final xk2 h;
-    public final ImageView n;
-    public boolean r;
-    public long s;
-    public long w;
-    public int x;
-    public String y;
+public final /* synthetic */ class p51 implements DialogInterface.OnShowListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ KeyEvent.Callback b;
+    public final /* synthetic */ Object c;
 
-    public p51(yv1 yv1Var, ule uleVar, Activity activity) {
-        super(activity);
-        this.a = yv1Var.getCurrentAccount();
-        this.r = false;
-        cg0 cg0Var = new cg0(activity);
-        this.c = cg0Var;
-        k2d b2 = yv1Var.getMessagesController().b2(Long.valueOf(this.w));
-        sd0 sd0Var = new sd0((ule) null);
-        this.b = sd0Var;
-        sd0Var.p(b2);
-        cg0Var.setRoundRadius(nm.M(16.0f));
-        cg0Var.g(b2, sd0Var);
-        addView(cg0Var, euh.d(32, 32.0f, 19, 10.0f, 0.0f, 10.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(activity);
-        this.d = linearLayout;
-        linearLayout.setOrientation(1);
-        vo voVar = new vo(activity, false, false, false);
-        this.e = voVar;
-        voVar.n = false;
-        voVar.getDrawable().r(true, false);
-        voVar.setTypeface(nm.o());
-        voVar.setTextSize(nm.M(14.0f));
-        voVar.setText(faf.r(b2));
-        ane.U(voVar, yle.A6, uleVar);
-        voVar.setEllipsizeByGradient(true);
-        linearLayout.addView(voVar, euh.k(0.0f, 0.0f, 0.0f, 1.0f, -1, 17));
-        vo voVar2 = new vo(activity, false, false, false);
-        this.f = voVar2;
-        voVar2.n = false;
-        voVar2.getDrawable().r(true, false);
-        voVar2.setTextSize(nm.M(13.0f));
-        voVar2.setText(fj6.M0(2131753654, null));
-        ane.U(voVar2, yle.Re, uleVar);
-        voVar2.setEllipsizeByGradient(true);
-        linearLayout.addView(voVar2, euh.o(-1, 17));
-        addView(linearLayout, euh.d(-2, -2.0f, 16, 52.0f, 0.0f, 49.0f, 0.0f));
-        xk2 xk2Var = new xk2(activity);
-        this.h = xk2Var;
-        xk2Var.getDrawable().r(true, true);
-        xk2Var.b(0.75f, 350L, i63.h);
-        xk2Var.setScaleProperty(0.6f);
-        xk2Var.setTypeface(nm.o());
-        int M = nm.M(14.0f);
-        int i = yle.xi;
-        int u0 = yle.u0(i, uleVar);
-        int s = yle.s(yle.u0(i, uleVar), yle.q1(0.12f, -1));
-        qw9 h0 = yle.h0(M, M, M, M, u0, s, s);
-        wme M2 = ane.M(i);
-        xk2Var.setBackground(h0);
-        ane.j(xk2Var, h0, M2, null, uleVar);
-        xk2Var.setTextSize(nm.M(14.0f));
-        xk2Var.setGravity(5);
-        ane.U(xk2Var, yle.Bi, uleVar);
-        xk2Var.setPadding(nm.M(13.0f), 0, nm.M(13.0f), 0);
-        xk2Var.setOnClickListener(new j1(this, (byte) 27));
-        xk2Var.setOnWidthUpdatedListener(new o51(this, (byte) 0));
-        xk2Var.setText(fj6.M0(this.r ? 2131753655 : 2131753652, null));
-        addView(xk2Var, euh.d(64, 28.0f, 21, 0.0f, 0.0f, 46.0f, 0.0f));
-        ImageView imageView = new ImageView(activity);
-        this.n = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(R.drawable.msg_mini_customize);
-        int i2 = yle.c6;
-        qw9 L = yle.L(yle.u0(i2, uleVar), 0, 0);
-        wme M3 = ane.M(i2);
-        imageView.setBackground(L);
-        ane.j(imageView, L, null, M3, uleVar);
-        ane.s(imageView, yle.Oe, uleVar, PorterDuff.Mode.MULTIPLY);
-        imageView.setOnClickListener(new b0(this, yv1Var, uleVar, (byte) 11));
-        addView(imageView, euh.d(32, 32.0f, 21, 8.0f, 0.0f, 6.0f, 0.0f));
+    public /* synthetic */ p51(KeyEvent.Callback callback, Object obj, byte b) {
+        this.a = b;
+        this.b = callback;
+        this.c = obj;
     }
 
-    public final void a(int i, long j, long j2, String str) {
-        this.s = j;
-        this.w = j2;
-        this.y = str;
-        this.x = i;
-        this.r = (i & 1) != 0;
-        k2d b2 = mk7.w1(this.a).b2(Long.valueOf(j2));
-        sd0 sd0Var = this.b;
-        sd0Var.p(b2);
-        this.c.g(b2, sd0Var);
-        this.e.setText(faf.r(b2));
-        this.f.setText(fj6.M0(this.r ? 2131753653 : 2131753654, null));
-        this.h.setText(fj6.M0(this.r ? 2131753655 : 2131753652, null));
-    }
-
-    public final void b() {
-        float f = this.H;
-        float c = this.h.getDrawable().c() + f + r1.getPaddingLeft() + r1.getPaddingRight() + nm.M(12.0f);
-        this.e.setRightPadding(c);
-        this.f.setRightPadding(c);
-    }
-
-    public void setLeftMargin(float f) {
-        this.H = f;
-        this.c.setTranslationX(f);
-        this.d.setTranslationX(f);
-        b();
+    @Override // android.content.DialogInterface.OnShowListener
+    public final void onShow(DialogInterface dialogInterface) {
+        byte b = this.a;
+        Object obj = this.c;
+        KeyEvent.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                View view = (View) callback;
+                q51 q51Var = (q51) obj;
+                if (view != null) {
+                    view.clearFocus();
+                }
+                q51Var.requestFocus();
+                pm.J3(q51Var);
+                break;
+            default:
+                VoIPService.lambda$toggleSpeakerphoneOrShowRouteSheet$91((sy0) callback, (Integer) obj, dialogInterface);
+                break;
+        }
     }
 }

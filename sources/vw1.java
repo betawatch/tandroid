@@ -1,61 +1,143 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.os.SystemClock;
+import android.view.MotionEvent;
+import android.widget.ImageView;
 import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.a;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vw1 implements Runnable {
+public final class vw1 extends ImageView {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ChatActivityEnterView b;
-    public final /* synthetic */ boolean c;
 
-    public /* synthetic */ vw1(ChatActivityEnterView chatActivityEnterView, boolean z, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ vw1(ChatActivityEnterView chatActivityEnterView, Context context, byte b) {
+        super(context);
         this.a = b;
         this.b = chatActivityEnterView;
-        this.c = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        be7 be7Var;
+    @Override // android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                if (getAlpha() < 0.5f || this.b.B1 > 0.0f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+        }
+    }
+
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                ChatActivityEnterView chatActivityEnterView = this.b;
+                if (chatActivityEnterView.B1 < 1.0f) {
+                    long uptimeMillis = SystemClock.uptimeMillis();
+                    long j = chatActivityEnterView.W8;
+                    if (uptimeMillis >= j) {
+                        if (chatActivityEnterView.B1 <= 0.0f) {
+                            super.draw(canvas);
+                            break;
+                        } else {
+                            int saveLayerAlpha = canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - chatActivityEnterView.B1) * 255.0f));
+                            super.draw(canvas);
+                            canvas.restoreToCount(saveLayerAlpha);
+                            break;
+                        }
+                    } else {
+                        postInvalidateDelayed(Math.max(1L, j - SystemClock.uptimeMillis()));
+                        break;
+                    }
+                }
+                break;
+            default:
+                super.draw(canvas);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 1:
+                super.onLayout(z, i, i2, i3, i4);
+                post(new fw1(this.b, (byte) 27));
+                break;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 3:
+                if (getAlpha() <= 0.0f) {
+                    return false;
+                }
+                return super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    @Override // android.view.View
+    public final void setAlpha(float f) {
         byte b = this.a;
         ChatActivityEnterView chatActivityEnterView = this.b;
-        boolean z = this.c;
         switch (b) {
-            case 0:
-                float f = ChatActivityEnterView.s9;
-                chatActivityEnterView.k2(z);
-                break;
             case 1:
-                float f2 = ChatActivityEnterView.s9;
-                if (!z) {
-                    chatActivityEnterView.l2.setVisibility(8);
+                super.setAlpha(f);
+                dx1 dx1Var = chatActivityEnterView.B2;
+                if (dx1Var != null) {
+                    dx1Var.setTranslationX(dx1Var.a);
                     break;
                 }
                 break;
             case 2:
-                float f3 = ChatActivityEnterView.s9;
-                if (!z) {
-                    chatActivityEnterView.m2.setVisibility(8);
+                super.setAlpha(f);
+                dx1 dx1Var2 = chatActivityEnterView.B2;
+                if (dx1Var2 != null) {
+                    dx1Var2.setTranslationX(dx1Var2.a);
+                    break;
+                }
+                break;
+            case 3:
+                super.setAlpha(f);
+                a aVar = chatActivityEnterView.d1;
+                if (aVar != null) {
+                    aVar.invalidate();
                     break;
                 }
                 break;
             default:
-                float f4 = ChatActivityEnterView.s9;
-                ChatActivityEnterView chatActivityEnterView2 = this.b;
-                lw1 lw1Var = chatActivityEnterView2.r6;
-                chatActivityEnterView2.Q0 = System.currentTimeMillis();
-                boolean L1 = chatActivityEnterView2.L1(false, 0, 0, 0L, true);
-                if (!z && (be7Var = chatActivityEnterView2.P0) != null) {
-                    be7Var.f(!L1);
-                    chatActivityEnterView2.P0 = null;
-                    break;
-                } else {
-                    chatActivityEnterView2.q6 = !L1;
-                    nm.r(lw1Var);
-                    nm.i3(lw1Var, 500L);
+                super.setAlpha(f);
+                break;
+        }
+    }
+
+    @Override // android.widget.ImageView, android.view.View
+    public final void setVisibility(int i) {
+        switch (this.a) {
+            case 3:
+                super.setVisibility(i);
+                a aVar = this.b.d1;
+                if (aVar != null) {
+                    aVar.invalidate();
                     break;
                 }
+                break;
+            default:
+                super.setVisibility(i);
                 break;
         }
     }

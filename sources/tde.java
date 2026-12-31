@@ -1,38 +1,38 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
 public final class tde extends TLMethod {
-    public boolean add_to_recent;
     private int flags;
-    public g8c peer;
-    public TLRPC.Reaction reaction;
-    public int story_id;
+    public ArrayList<Integer> id;
+    public h4c peer;
+    public boolean push;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "stories.sendReaction";
+        return "messages.reportMessagesDelivery";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2144810674);
-        int flag = TLObject.setFlag(this.flags, 1, this.add_to_recent);
+        outputSerializedData.writeInt32(1517122453);
+        int flag = TLObject.setFlag(this.flags, 1, this.push);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
         this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.story_id);
-        this.reaction.serializeToStream(outputSerializedData);
+        Vector.serializeInt(outputSerializedData, this.id);
     }
 }

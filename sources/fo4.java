@@ -1,35 +1,33 @@
 // default package
 
-import java.util.concurrent.CountDownLatch;
+import android.graphics.Rect;
+import android.view.View;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class fo4 {
-    public final CountDownLatch a;
-    public q03 b = null;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class fo4 implements View.OnLayoutChangeListener {
+    public final Rect a = new Rect();
+    public final Rect b = new Rect();
+    public final /* synthetic */ so4 c;
 
-    public fo4(CountDownLatch countDownLatch) {
-        this.a = countDownLatch;
+    public fo4(so4 so4Var) {
+        this.c = so4Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.view.View.OnLayoutChangeListener
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        Rect rect = this.a;
+        rect.set(i, i2, i3, i4);
+        Rect rect2 = this.b;
+        rect2.set(i5, i6, i7, i8);
+        so4 so4Var = this.c;
+        qo4 qo4Var = so4Var.b;
+        if (!qo4Var.e() || rect.equals(rect2)) {
+            return;
         }
-        if (!(obj instanceof fo4)) {
-            return false;
+        so4Var.h = true;
+        if (qo4Var.e()) {
+            so4Var.c();
         }
-        fo4 fo4Var = (fo4) obj;
-        return this.a.equals(fo4Var.a) && vy5.a(this.b, fo4Var.b);
-    }
-
-    public final int hashCode() {
-        int hashCode = this.a.hashCode() * 31;
-        q03 q03Var = this.b;
-        return hashCode + (q03Var == null ? 0 : q03Var.hashCode());
-    }
-
-    public final String toString() {
-        return "Dependency(latch=" + this.a + ", subscriber=" + this.b + ')';
     }
 }

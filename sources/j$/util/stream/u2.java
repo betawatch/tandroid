@@ -5,15 +5,15 @@ import java.util.Arrays;
 import java.util.function.Consumer;
 import java.util.function.DoubleConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
 public final class u2 extends t2 implements w1 {
-    @Override // j$.util.stream.k5
+    @Override // j$.util.stream.m5
     public final /* synthetic */ void C(Double d) {
-        w3.e(this, d);
+        x3.e(this, d);
     }
 
-    @Override // j$.util.stream.n5, j$.util.stream.k5, java.util.function.DoubleConsumer
+    @Override // j$.util.stream.p5
     public final void accept(double d) {
         int i = this.b;
         double[] dArr = this.a;
@@ -40,7 +40,7 @@ public final class u2 extends t2 implements w1 {
         return null;
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final void end() {
         int i = this.b;
         double[] dArr = this.a;
@@ -50,7 +50,7 @@ public final class u2 extends t2 implements w1 {
         j$.time.g.h("End size %d is less than fixed size %d", new Object[]{Integer.valueOf(i), Integer.valueOf(dArr.length)});
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final void n(long j) {
         double[] dArr = this.a;
         if (j == dArr.length) {
@@ -60,7 +60,7 @@ public final class u2 extends t2 implements w1 {
         }
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final boolean q() {
         return false;
     }
@@ -75,9 +75,9 @@ public final class u2 extends t2 implements w1 {
         return j$.time.a.b(this, doubleConsumer);
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final /* synthetic */ void accept(long j) {
-        w3.l();
+        x3.l();
         throw null;
     }
 
@@ -87,9 +87,9 @@ public final class u2 extends t2 implements w1 {
         C((Double) obj);
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final /* synthetic */ void accept(int i) {
-        w3.k();
+        x3.k();
         throw null;
     }
 

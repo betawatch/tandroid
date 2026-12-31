@@ -1,28 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.location.Location;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class r42 extends yb6 {
-    public final /* synthetic */ y32 r;
+public final /* synthetic */ class r42 implements au2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ x42 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r42(y32 y32Var, Context context) {
-        super(context);
-        this.r = y32Var;
+    public /* synthetic */ r42(x42 x42Var, byte b) {
+        this.a = b;
+        this.b = x42Var;
     }
 
-    @Override // yb6
-    public final int k(int i, View view) {
-        int k = super.k(i, view);
-        c52 c52Var = (c52) this.r.V;
-        return y69.f(56.0f, c52Var.N.getPaddingTop() - c52Var.d.W.c, k);
-    }
-
-    @Override // yb6
-    public final int m(int i) {
-        return super.m(i) << 1;
+    @Override // au2
+    public final void accept(Object obj) {
+        byte b = this.a;
+        x42 x42Var = this.b;
+        switch (b) {
+            case 0:
+                x42Var.h0((p55) obj);
+                break;
+            default:
+                x42Var.o0((Location) obj);
+                break;
+        }
     }
 }

@@ -1,19 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class m90 implements s08 {
-    public static final m90 a = new m90();
+public final class m90 {
+    public short a;
+    public short b;
+    public float c;
+    public long d;
+    public long e;
+    public long f;
+    public float g;
+    public int h;
 
-    static {
-        lf4.c("clientMetrics");
-    }
-
-    @Override // s64
-    public final void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final float a(long j) {
+        if (j < this.d) {
+            return 0.0f;
         }
-        throw null;
+        long j2 = this.f;
+        if (j2 < 0 || j < j2) {
+            return hb6.b((j - r0) / this.a, 0.0f, 1.0f) * 0.5f;
+        }
+        float f = this.g;
+        return (hb6.b((j - j2) / this.h, 0.0f, 1.0f) * f) + (1.0f - f);
     }
 }

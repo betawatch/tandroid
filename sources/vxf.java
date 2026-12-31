@@ -1,60 +1,25 @@
 // default package
 
-import java.math.RoundingMode;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class vxf implements b9a {
-    public final wn2 a;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final long e;
+public final class vxf implements lp {
+    public final byte a;
 
-    public vxf(wn2 wn2Var, int i, long j, long j2) {
-        this.a = wn2Var;
-        this.b = i;
-        this.c = j;
-        long j3 = (j2 - j) / wn2Var.c;
-        this.d = j3;
-        this.e = i(j3);
+    public vxf(u10 u10Var) {
+        this.a = u10Var.a;
     }
 
-    @Override // b9a
-    public final boolean d() {
-        return true;
-    }
-
-    @Override // b9a
-    public final boolean e() {
-        return false;
-    }
-
-    @Override // b9a
-    public final a9a f(long j) {
-        wn2 wn2Var = this.a;
-        long j2 = this.d - 1;
-        long k = lbf.k((wn2Var.b * j) / (this.b * 1000000), 0L, j2);
-        int i = wn2Var.c;
-        long j3 = this.c;
-        long i2 = i(k);
-        d9a d9aVar = new d9a(i2, (i * k) + j3);
-        if (i2 >= j || k == j2) {
-            return new a9a(d9aVar, d9aVar);
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof vxf) || !t5i.a(Integer.valueOf(this.a), Integer.valueOf(((vxf) obj).a)) || !t5i.a(1, 1) || !t5i.a(null, null)) {
+            return false;
         }
-        long j4 = k + 1;
-        return new a9a(d9aVar, new d9a(i(j4), (i * j4) + j3));
+        Boolean bool = Boolean.TRUE;
+        return t5i.a(bool, bool);
     }
 
-    @Override // b9a
-    public final long h() {
-        return this.e;
-    }
-
-    public final long i(long j) {
-        long j2 = j * this.b;
-        long j3 = this.a.b;
-        String str = lbf.a;
-        return lbf.g0(j2, 1000000L, j3, RoundingMode.DOWN);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), 1, null, Boolean.TRUE});
     }
 }

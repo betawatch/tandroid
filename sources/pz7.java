@@ -1,58 +1,43 @@
 // default package
 
-import android.content.SharedPreferences;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.NotificationsSettingsActivity;
+import java.util.HashMap;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class pz7 implements Runnable {
-    public final /* synthetic */ NotificationsSettingsActivity a;
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ qy7 d;
-    public final /* synthetic */ int e;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qz7 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ pz7(NotificationsSettingsActivity notificationsSettingsActivity, int i, boolean z, qy7 qy7Var, int i2) {
-        this.a = notificationsSettingsActivity;
-        this.b = i;
-        this.c = z;
-        this.d = qy7Var;
-        this.e = i2;
+    public /* synthetic */ pz7(qz7 qz7Var, byte b) {
+        this.a = b;
+        this.b = qz7Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        NotificationsSettingsActivity notificationsSettingsActivity = this.a;
-        notificationsSettingsActivity.getClass();
-        byte b = this.b;
-        boolean z = this.c;
-        if (b == 3) {
-            SharedPreferences.Editor edit = notificationsSettingsActivity.getNotificationsSettings().edit();
-            if (z) {
-                edit.remove("EnableAllStories");
-            } else {
-                edit.putBoolean("EnableAllStories", true);
-            }
-            edit.apply();
-            notificationsSettingsActivity.getNotificationsController().b0(b);
-        } else if (b == 4 || b == 5) {
-            SharedPreferences.Editor edit2 = notificationsSettingsActivity.getNotificationsSettings().edit();
-            if (z) {
-                edit2.putBoolean("EnableReactionsMessages", false);
-                edit2.putBoolean("EnableReactionsStories", false);
-            } else {
-                edit2.putBoolean("EnableReactionsMessages", true);
-                edit2.putBoolean("EnableReactionsStories", true);
-            }
-            edit2.apply();
-            notificationsSettingsActivity.getNotificationsController().b0(b);
-            notificationsSettingsActivity.getNotificationsController().g(b);
-        } else {
-            notificationsSettingsActivity.getNotificationsController().U(b, !z ? 0 : ConnectionsManager.DEFAULT_DATACENTER_ID);
+        byte b = this.a;
+        qz7 qz7Var = this.b;
+        switch (b) {
+            case 0:
+                EditTextBoldCursor editTextBoldCursor = qz7Var.q1;
+                editTextBoldCursor.requestFocus();
+                pm.J3(editTextBoldCursor);
+                break;
+            case 1:
+                rua ruaVar = qz7Var.m1;
+                if (ruaVar != null) {
+                    ruaVar.run();
+                }
+                qz7Var.dismiss();
+                break;
+            default:
+                int i = qz7Var.a;
+                String str = qz7Var.k1.slug;
+                HashMap hashMap = uy7.a;
+                wi7 c0 = wi7.c0(i);
+                c0.a.b(new zf7(c0, str, (byte) 14));
+                break;
         }
-        this.d.e.b(0, !z, true);
-        notificationsSettingsActivity.c.g(this.e);
     }
 }

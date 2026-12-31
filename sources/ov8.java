@@ -1,78 +1,31 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.ImageView;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.y;
+import android.view.accessibility.AccessibilityNodeInfo;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class ov8 extends ev8 {
-    public final /* synthetic */ byte r = 1;
-    public final /* synthetic */ bh9 s;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ov8(y yVar, Context context) {
-        super(context, null);
-        this.s = yVar;
-    }
-
-    @Override // ev8, android.view.ViewGroup, android.view.View
+public final class ov8 extends iw8 {
+    @Override // android.view.View
     public final void dispatchDraw(Canvas canvas) {
-        ule uleVar;
-        boolean o;
-        ule uleVar2;
-        byte b = this.r;
-        bh9 bh9Var = this.s;
-        ImageView imageView = this.c;
-        switch (b) {
-            case 0:
-                RectF rectF = nm.P;
-                rectF.set(imageView.getLeft(), imageView.getTop(), imageView.getRight(), imageView.getBottom());
-                pv8 pv8Var = (pv8) ((vc) bh9Var).d;
-                pv8Var.j2.d(0, 0.0f, 0, getMeasuredWidth(), -this.f.e, pv8Var.Y1);
-                canvas.drawRoundRect(rectF, nm.M(8.0f), nm.M(8.0f), pv8Var.j2.f);
-                super.dispatchDraw(canvas);
-                break;
-            default:
-                float M = nm.M(10.0f);
-                RectF rectF2 = nm.P;
-                rectF2.set(imageView.getLeft(), imageView.getTop(), imageView.getRight(), imageView.getBottom());
-                PremiumPreviewFragment premiumPreviewFragment = ((y) bh9Var).c;
-                premiumPreviewFragment.W.reset();
-                premiumPreviewFragment.W.postScale(1.0f, premiumPreviewFragment.R / 100.0f, 0.0f, 0.0f);
-                premiumPreviewFragment.W.postTranslate(0.0f, -this.f.e);
-                premiumPreviewFragment.V.setLocalMatrix(premiumPreviewFragment.W);
-                canvas.drawRoundRect(rectF2, M, M, premiumPreviewFragment.X);
-                uleVar = ((e) premiumPreviewFragment).resourceProvider;
-                if (uleVar != null) {
-                    uleVar2 = ((e) premiumPreviewFragment).resourceProvider;
-                    o = uleVar2.a();
-                } else {
-                    o = yle.I.o();
-                }
-                if (o) {
-                    float M2 = nm.M(1.0f);
-                    premiumPreviewFragment.U.setStrokeWidth(M2);
-                    canvas.save();
-                    canvas.translate(rectF2.left, rectF2.top);
-                    rectF2.offset(-rectF2.left, -rectF2.top);
-                    float f = M2 / 2.0f;
-                    rectF2.inset(f, f);
-                    canvas.drawRoundRect(rectF2, M, M, premiumPreviewFragment.U);
-                    canvas.restore();
-                }
-                super.dispatchDraw(canvas);
-                break;
+        vm vmVar;
+        super.dispatchDraw(canvas);
+        en enVar = this.e;
+        if (enVar == null || (vmVar = enVar.k) == null) {
+            return;
         }
+        vmVar.u0(false);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ov8(vc vcVar, Context context, ule uleVar) {
-        super(context, uleVar);
-        this.s = vcVar;
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (!getImageReceiver().D()) {
+            accessibilityNodeInfo.setVisibleToUser(false);
+            return;
+        }
+        accessibilityNodeInfo.setText(rf6.M0(2131754793, null));
+        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, rf6.M0(2131747349, null)));
+        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, rf6.M0(2131754813, null)));
     }
 }

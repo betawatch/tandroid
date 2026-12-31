@@ -1,26 +1,41 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Bitmap;
+import android.view.Surface;
+import java.util.List;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class dnf extends ble {
-    public final /* synthetic */ enf P;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public interface dnf {
+    void e();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dnf(enf enfVar, Context context) {
-        super(context);
-        this.P = enfVar;
-    }
+    void f();
 
-    @Override // ble, org.webrtc.RendererCommon.RendererEvents
-    public final void onFirstFrameRendered() {
-        super.onFirstFrameRendered();
-        this.P.b();
-    }
+    void flush();
 
-    @Override // android.view.TextureView, android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-    }
+    boolean g(int i);
+
+    int h(int i);
+
+    void i(List list);
+
+    void j(int i);
+
+    Surface k(int i);
+
+    void l(long j);
+
+    void m(int i, int i2, qq4 qq4Var, List list, long j);
+
+    void n(rfi rfiVar);
+
+    boolean o(int i, Bitmap bitmap, vt2 vt2Var);
+
+    boolean p();
+
+    void q(xib xibVar);
+
+    void r(int i);
+
+    void release();
 }

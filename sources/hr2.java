@@ -1,72 +1,33 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Map;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ComposeShader;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class hr2 extends n3 {
-    public final Object b;
-    public int c;
-    public final /* synthetic */ ir2 d;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class hr2 extends gr2 {
+    public final gga d;
 
-    public hr2(ir2 ir2Var, int i) {
-        super((byte) 0, false);
-        this.d = ir2Var;
-        Object obj = ir2.x;
-        this.b = ir2Var.g(i);
-        this.c = i;
+    public hr2() {
+        super((byte) 0);
+        this.d = new gga(Shader.TileMode.CLAMP);
     }
 
-    public final void a() {
-        int i = this.c;
-        Object obj = this.b;
-        ir2 ir2Var = this.d;
-        if (i == -1 || i >= ir2Var.size() || !jxh.a(obj, ir2Var.g(this.c))) {
-            Object obj2 = ir2.x;
-            this.c = ir2Var.f(obj);
+    @Override // x4g
+    public final void o0(Canvas canvas, l4g l4gVar) {
+        Paint paint = (Paint) this.a;
+        boolean r = r(l4gVar.c(), l4gVar);
+        Bitmap a = l4gVar.a();
+        gga ggaVar = this.d;
+        boolean c = r | ggaVar.c(a);
+        ggaVar.d.setLocalMatrix(l4gVar.c);
+        if (c || paint.getShader() == null) {
+            paint.setShader(new ComposeShader(ggaVar.d, ((gga) this.b).d, PorterDuff.Mode.SRC_OVER));
         }
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.b;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        ir2 ir2Var = this.d;
-        Map d = ir2Var.d();
-        if (d != null) {
-            return d.get(this.b);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            return null;
-        }
-        return ir2Var.l(i);
-    }
-
-    @Override // n3, java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        ir2 ir2Var = this.d;
-        Map d = ir2Var.d();
-        Object obj2 = this.b;
-        if (d != null) {
-            return d.put(obj2, obj);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            ir2Var.put(obj2, obj);
-            return null;
-        }
-        Object l = ir2Var.l(i);
-        int i2 = this.c;
-        Object[] objArr = ir2Var.e;
-        Objects.requireNonNull(objArr);
-        objArr[i2] = obj;
-        return l;
+        c(canvas, l4gVar);
     }
 }

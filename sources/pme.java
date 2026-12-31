@@ -1,71 +1,33 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.text.Layout;
-import android.text.TextPaint;
-import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class pme extends fje {
-    public int H;
-    public float I;
-    public ValueAnimator J;
-    public Layout x;
-    public float y;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class pme extends TLMethod {
+    public ArrayList<Integer> id;
+    public h4c peer;
 
-    public final void d(String str, boolean z) {
-        ValueAnimator valueAnimator = this.J;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.J = null;
-        }
-        if (!z || getHeight() <= 0 || getTextView().getLayout() == null || TextUtils.equals(str, getText())) {
-            this.x = null;
-            this.H = -1;
-            this.I = 1.0f;
-            getTextView().setAlpha(1.0f);
-            setText(str);
-            return;
-        }
-        this.x = getTextView().getLayout();
-        this.y = getTextView().getTotalPaddingTop() + getTextView().getTop();
-        this.H = getHeight();
-        this.I = 0.0f;
-        setText(str);
-        getTextView().setAlpha(0.0f);
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.J = ofFloat;
-        ofFloat.setDuration(420L);
-        this.J.setInterpolator(le7.O);
-        this.J.addUpdateListener(new jib(this, (byte) 6));
-        this.J.addListener(new eza(this, (byte) 14));
-        this.J.start();
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        Layout layout = this.x;
-        if (layout == null || this.I >= 1.0f) {
-            return;
-        }
-        TextPaint paint = layout.getPaint();
-        int alpha = paint.getAlpha();
-        paint.setAlpha((int) ((1.0f - this.I) * alpha));
-        canvas.save();
-        canvas.translate(getTextView().getTotalPaddingLeft() + getTextView().getLeft(), this.y);
-        this.x.draw(canvas);
-        canvas.restore();
-        paint.setAlpha(alpha);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "stories.incrementStoryViews";
     }
 
-    @Override // fje, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        if (this.H >= 0) {
-            setMeasuredDimension(getMeasuredWidth(), Math.round(nm.Y1(this.I, this.H, getMeasuredHeight())));
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1308456197);
+        this.peer.serializeToStream(outputSerializedData);
+        Vector.serializeInt(outputSerializedData, this.id);
     }
 }

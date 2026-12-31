@@ -1,10 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import android.content.Context;
+import android.os.Vibrator;
+import android.text.Spanned;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class lk extends c08 {
-    @Override // c08
-    public final CharSequence d(int i) {
-        return fj6.G(i, "Minutes", new Object[0]);
+public final class lk extends gl2 {
+    public final /* synthetic */ Context b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lk(Context context) {
+        super(ws7.d4);
+        this.b = context;
+    }
+
+    @Override // gl2, android.text.InputFilter
+    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
+        Vibrator vibrator;
+        CharSequence filter = super.filter(charSequence, i, i2, spanned, i3, i4);
+        if (filter != null && charSequence != null && filter.length() != charSequence.length() && (vibrator = (Vibrator) this.b.getSystemService("vibrator")) != null) {
+            vibrator.vibrate(200L);
+        }
+        return filter;
     }
 }

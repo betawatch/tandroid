@@ -1,21 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public final class ub0 {
-    public static final ub0 f = new ub0(10485760, ex7.d3, 10000, 81920, 604800000);
-    public final long a;
-    public final int b;
-    public final int c;
-    public final long d;
-    public final int e;
+    public final String a;
+    public final String b;
+    public final String c;
 
-    public ub0(long j, int i, int i2, int i3, long j2) {
-        this.a = j;
-        this.b = i;
-        this.c = i2;
-        this.d = j2;
-        this.e = i3;
+    public ub0(String str, String str2, String str3) {
+        if (str == null) {
+            scg.i("Null crashlyticsInstallId");
+            throw null;
+        }
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
     }
 
     public final boolean equals(Object obj) {
@@ -24,30 +23,35 @@ public final class ub0 {
         }
         if (obj instanceof ub0) {
             ub0 ub0Var = (ub0) obj;
-            if (this.a == ub0Var.a && this.b == ub0Var.b && this.c == ub0Var.c && this.d == ub0Var.d && this.e == ub0Var.e) {
-                return true;
+            if (this.a.equals(ub0Var.a)) {
+                String str = ub0Var.b;
+                String str2 = this.b;
+                if (str2 != null ? str2.equals(str) : str == null) {
+                    String str3 = ub0Var.c;
+                    String str4 = this.c;
+                    if (str4 != null ? str4.equals(str3) : str3 == null) {
+                        return true;
+                    }
+                }
             }
         }
         return false;
     }
 
     public final int hashCode() {
-        long j = this.a;
-        int i = (((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c) * 1000003;
-        long j2 = this.d;
-        return ((i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.e;
+        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
+        String str = this.b;
+        int hashCode2 = (hashCode ^ (str == null ? 0 : str.hashCode())) * 1000003;
+        String str2 = this.c;
+        return hashCode2 ^ (str2 != null ? str2.hashCode() : 0);
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("EventStoreConfig{maxStorageSizeInBytes=");
+        StringBuilder sb = new StringBuilder("InstallIds{crashlyticsInstallId=");
         sb.append(this.a);
-        sb.append(", loadBatchSize=");
+        sb.append(", firebaseInstallationId=");
         sb.append(this.b);
-        sb.append(", criticalSectionEnterTimeoutMs=");
-        sb.append(this.c);
-        sb.append(", eventCleanUpAge=");
-        sb.append(this.d);
-        sb.append(", maxBlobByteSizePerRow=");
-        return mob.k(sb, this.e, "}");
+        sb.append(", firebaseAuthenticationToken=");
+        return c50.k(sb, this.c, "}");
     }
 }

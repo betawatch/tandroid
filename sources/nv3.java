@@ -1,491 +1,159 @@
 // default package
 
-import j$.util.Objects;
-import java.math.RoundingMode;
-import java.util.concurrent.atomic.AtomicInteger;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class nv3 implements zy3 {
-    public final r88 a;
-    public final String c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public abstract class nv3 extends FrameLayout implements tue {
+    public boolean H;
+    public boolean a;
+    public final lv3 b;
+    public final wue c;
     public final int d;
-    public String e;
-    public e0f f;
-    public int h;
-    public int i;
-    public int j;
-    public long k;
-    public et4 l;
-    public int m;
-    public int n;
-    public int o;
+    public boolean e;
+    public int f;
+    public boolean h;
+    public boolean n;
     public boolean r;
-    public boolean u;
-    public boolean v;
-    public byte g = 0;
-    public long s = -9223372036854775807L;
-    public long t = -9223372036854775807L;
-    public final AtomicInteger b = new AtomicInteger();
-    public int p = -1;
-    public int q = -1;
+    public boolean s;
+    public final tm w;
+    public int x;
+    public final wo y;
 
-    public nv3(String str, int i, int i2) {
-        this.a = new r88(new byte[i2]);
-        this.c = str;
+    public nv3(Context context, cqa cqaVar, String str, boolean z, int i, wue wueVar) {
+        super(context);
+        this.f = -1;
+        this.r = true;
+        byte b = 0;
+        wo woVar = new wo(false, true, true);
+        this.y = woVar;
+        woVar.n(0.2f, 160L, t43.h);
+        woVar.w(pm.M(15.33f));
+        woVar.b = 5;
         this.d = i;
-    }
-
-    public final boolean a(r88 r88Var, byte[] bArr, int i) {
-        int min = Math.min(r88Var.a(), i - this.h);
-        r88Var.k(this.h, min, bArr);
-        int i2 = this.h + min;
-        this.h = i2;
-        return i2 == i;
-    }
-
-    public final void b(int i) {
-        byte[] bArr = this.a.a;
-        bArr[0] = (byte) ((i >> 24) & ex7.d4);
-        bArr[1] = (byte) ((i >> 16) & ex7.d4);
-        bArr[2] = (byte) ((i >> 8) & ex7.d4);
-        bArr[3] = (byte) (i & ex7.d4);
-        this.h = 4;
-    }
-
-    public final void c(ov3 ov3Var) {
-        int i = ov3Var.b;
-        int i2 = ov3Var.c;
-        if (i == -2147483647 || i2 == -1) {
-            return;
+        lv3 lv3Var = new lv3(this, context, cqaVar, wueVar, z);
+        this.b = lv3Var;
+        xv3 editText = lv3Var.getEditText();
+        editText.setDelegate(new oj3(this, editText, (byte) 1));
+        lv3Var.setWillNotDraw(false);
+        this.w = new tm(lv3Var);
+        woVar.setCallback(lv3Var);
+        editText.setTextSize(1, 17.0f);
+        bwe.D(editText, ave.B6, wueVar);
+        int i2 = ave.A6;
+        bwe.X(editText, i2, wueVar);
+        editText.setBackground(null);
+        if (z) {
+            editText.setMaxLines(5);
+            editText.setSingleLine(false);
+        } else {
+            editText.setMaxLines(1);
+            editText.setSingleLine(true);
         }
-        String str = ov3Var.a;
-        if (str == null) {
-            et4 et4Var = this.l;
-            str = et4Var != null ? et4Var.t : null;
-        }
-        et4 et4Var2 = this.l;
-        if (et4Var2 != null && !this.r && i2 == et4Var2.N && i == et4Var2.P && Objects.equals(str, et4Var2.t)) {
-            return;
-        }
-        et4 et4Var3 = this.l;
-        dt4 dt4Var = et4Var3 == null ? new dt4() : et4Var3.a();
-        dt4Var.a = this.e;
-        dt4Var.r = xn7.n("video/mp2t");
-        dt4Var.s = xn7.n(str);
-        dt4Var.M = i2;
-        dt4Var.O = i;
-        dt4Var.d = this.c;
-        dt4Var.f = this.d;
-        et4 et4Var4 = new et4(dt4Var);
-        this.l = et4Var4;
-        this.f.g(et4Var4);
-        this.r = false;
+        editText.setPadding(editText.getPaddingLeft(), editText.getPaddingTop(), pm.M(0.0f), editText.getPaddingBottom());
+        editText.setGravity((rf6.a0 ? 5 : 3) | 48);
+        editText.setInputType((z ? 131072 : 0) | 573441);
+        editText.setRawInputType(573441);
+        editText.setHint(str);
+        bwe.l(editText, 30, i2, wueVar);
+        this.c = wueVar;
+        editText.setCursorSize(pm.M(19.0f));
+        editText.setCursorWidth(1.5f);
+        editText.addTextChangedListener(new av0(this, i, editText, z));
+        editText.setOnFocusChangeListener(new mv3(this, b));
+        addView(lv3Var, g2i.e(-1, -1, 48));
+        c();
     }
 
-    @Override // zy3
-    public final void e(r88 r88Var) {
-        char c;
-        char c2;
+    public int a() {
+        return en.f();
+    }
+
+    public final void c() {
         int i;
-        byte b;
-        int i2;
-        byte b2;
-        long j;
-        int i3;
-        int i4;
-        int i5;
-        this.f.getClass();
-        while (r88Var.a() > 0) {
-            byte b3 = this.g;
-            long j2 = -9223372036854775807L;
-            r88 r88Var2 = this.a;
-            switch (b3) {
-                case 0:
-                    while (true) {
-                        if (r88Var.a() > 0) {
-                            int i6 = this.j << 8;
-                            this.j = i6;
-                            int A = i6 | r88Var.A();
-                            this.j = A;
-                            int b4 = f5g.b(A);
-                            this.o = b4;
-                            if (b4 != 0) {
-                                b(this.j);
-                                this.j = 0;
-                                if (!this.v || this.o != 2) {
-                                    int i7 = this.o;
-                                    if (i7 == 1) {
-                                        this.v = false;
-                                    }
-                                    if (i7 != 3 && i7 != 4) {
-                                        if (i7 == 1) {
-                                            this.g = (byte) 1;
-                                            break;
-                                        } else {
-                                            this.g = (byte) 2;
-                                            break;
-                                        }
-                                    } else {
-                                        this.g = (byte) 4;
-                                        break;
-                                    }
-                                } else {
-                                    this.h = 0;
-                                    break;
-                                }
-                            }
-                        }
-                    }
-                    break;
-                case 1:
-                    if (!a(r88Var, r88Var2.a, 18)) {
-                        break;
-                    } else {
-                        this.u = true;
-                        byte[] bArr = r88Var2.a;
-                        if (this.l == null) {
-                            String str = this.e;
-                            pf1 c3 = f5g.c(bArr);
-                            c3.n(60);
-                            int i8 = f5g.a[c3.f(6)];
-                            int i9 = f5g.b[c3.f(4)];
-                            c2 = 7;
-                            int f = c3.f(5);
-                            c = 5;
-                            int i10 = f >= 29 ? -1 : (f5g.c[f] * 1000) / 2;
-                            c3.n(10);
-                            int i11 = i8 + (c3.f(2) > 0 ? 1 : 0);
-                            dt4 dt4Var = new dt4();
-                            dt4Var.a = str;
-                            dt4Var.r = xn7.n("video/mp2t");
-                            dt4Var.s = xn7.n("audio/vnd.dts");
-                            dt4Var.i = i10;
-                            dt4Var.M = i11;
-                            dt4Var.O = i9;
-                            dt4Var.w = null;
-                            dt4Var.d = this.c;
-                            dt4Var.f = this.d;
-                            this.l = new et4(dt4Var);
-                            this.r = true;
-                        } else {
-                            c = 5;
-                            c2 = 7;
-                        }
-                        this.m = f5g.a(bArr);
-                        byte b5 = bArr[0];
-                        if (b5 != -2) {
-                            if (b5 == -1) {
-                                i = (bArr[4] & 7) << 4;
-                                b2 = bArr[c2];
-                            } else if (b5 != 31) {
-                                i = (bArr[4] & 1) << 6;
-                                b = bArr[c];
-                            } else {
-                                i = (bArr[c] & 7) << 4;
-                                b2 = bArr[6];
-                            }
-                            i2 = b2 & 60;
-                            this.k = xsh.b(lbf.e0(this.l.P, ((i | (i2 >> 2)) + 1) << 5));
-                            r88Var2.N(0);
-                            this.f.e(18, r88Var2);
-                            this.g = (byte) 6;
-                            break;
-                        } else {
-                            i = (bArr[c] & 1) << 6;
-                            b = bArr[4];
-                        }
-                        i2 = b & 252;
-                        this.k = xsh.b(lbf.e0(this.l.P, ((i | (i2 >> 2)) + 1) << 5));
-                        r88Var2.N(0);
-                        this.f.e(18, r88Var2);
-                        this.g = (byte) 6;
-                    }
-                case 2:
-                    if (a(r88Var, r88Var2.a, 7)) {
-                        pf1 c4 = f5g.c(r88Var2.a);
-                        c4.n(42);
-                        this.p = c4.f(c4.e() ? 12 : 8) + 1;
-                        this.g = (byte) 3;
-                        break;
-                    } else {
-                        break;
-                    }
-                case 3:
-                    if (a(r88Var, r88Var2.a, this.p)) {
-                        ov3 f2 = f5g.f(r88Var2.a);
-                        c(f2);
-                        this.m = f2.d;
-                        long j3 = f2.e;
-                        if (j3 != -9223372036854775807L) {
-                            this.k = j3;
-                        }
-                        r88Var2.N(0);
-                        this.f.e(this.p, r88Var2);
-                        this.g = (byte) 6;
-                        break;
-                    } else {
-                        break;
-                    }
-                case 4:
-                    if (a(r88Var, r88Var2.a, 6)) {
-                        pf1 c5 = f5g.c(r88Var2.a);
-                        c5.n(32);
-                        int g = f5g.g(c5, f5g.i) + 1;
-                        this.q = g;
-                        int i12 = this.h;
-                        if (i12 > g) {
-                            int i13 = i12 - g;
-                            this.h = i12 - i13;
-                            r88Var.N(r88Var.b - i13);
-                        }
-                        this.g = (byte) 5;
-                        break;
-                    } else {
-                        break;
-                    }
-                case 5:
-                    if (a(r88Var, r88Var2.a, this.q)) {
-                        byte[] bArr2 = r88Var2.a;
-                        pf1 c6 = f5g.c(bArr2);
-                        int i14 = c6.f(32) == 1078008818 ? 1 : 0;
-                        int g2 = f5g.g(c6, f5g.e);
-                        int i15 = g2 + 1;
-                        if (i14 == 0) {
-                            j = -9223372036854775807L;
-                            i3 = -2147483647;
-                        } else {
-                            if (!c6.e()) {
-                                throw u88.d("Only supports full channel mask-based audio presentation");
-                            }
-                            j = -9223372036854775807L;
-                            int i16 = g2 - 1;
-                            int i17 = ((bArr2[i16] << 8) & 65535) | (bArr2[g2] & 255);
-                            String str2 = lbf.a;
-                            int i18 = 65535;
-                            for (int i19 = 0; i19 < i16; i19++) {
-                                byte b6 = bArr2[i19];
-                                int i20 = (((i18 >> 12) & ex7.d4) ^ ((b6 & 255) >> 4)) & ex7.d4;
-                                int[] iArr = lbf.k;
-                                int i21 = (((i18 << 4) & 65535) ^ iArr[i20]) & 65535;
-                                i18 = (((i21 << 4) & 65535) ^ iArr[(((i21 >> 12) & ex7.d4) ^ (b6 & 15)) & ex7.d4]) & 65535;
-                            }
-                            if (i17 != i18) {
-                                throw u88.a("CRC check failed", null);
-                            }
-                            int f3 = c6.f(2);
-                            if (f3 == 0) {
-                                i4 = 512;
-                            } else if (f3 == 1) {
-                                i4 = 480;
-                            } else {
-                                if (f3 != 2) {
-                                    throw u88.a("Unsupported base duration index in DTS UHD header: " + f3, null);
-                                }
-                                i4 = 384;
-                            }
-                            int f4 = (c6.f(3) + 1) * i4;
-                            int f5 = c6.f(2);
-                            if (f5 == 0) {
-                                i5 = 32000;
-                            } else if (f5 == 1) {
-                                i5 = 44100;
-                            } else {
-                                if (f5 != 2) {
-                                    throw u88.a("Unsupported clock rate index in DTS UHD header: " + f5, null);
-                                }
-                                i5 = 48000;
-                            }
-                            if (c6.e()) {
-                                c6.n(36);
-                            }
-                            i3 = (1 << c6.f(2)) * i5;
-                            j2 = lbf.g0(f4, 1000000L, i5, RoundingMode.DOWN);
-                        }
-                        int i22 = i3;
-                        int i23 = 0;
-                        for (int i24 = 0; i24 < i14; i24++) {
-                            i23 += f5g.g(c6, f5g.f);
-                        }
-                        AtomicInteger atomicInteger = this.b;
-                        if (i14 != 0) {
-                            atomicInteger.set(f5g.g(c6, f5g.g));
-                        }
-                        int g3 = i23 + (atomicInteger.get() != 0 ? f5g.g(c6, f5g.h) : 0) + i15;
-                        ov3 ov3Var = new ov3("audio/vnd.dts.uhd;profile=p2", 2, i22, g3, j2);
-                        if (this.o == 3) {
-                            c(ov3Var);
-                        }
-                        this.m = g3;
-                        if (j2 == j) {
-                            j2 = 0;
-                        }
-                        this.k = j2;
-                        r88Var2.N(0);
-                        this.f.e(this.q, r88Var2);
-                        this.g = (byte) 6;
-                        break;
-                    } else {
-                        continue;
-                    }
-                case 6:
-                    int min = Math.min(r88Var.a(), this.m - this.h);
-                    this.f.e(min, r88Var);
-                    int i25 = this.h + min;
-                    this.h = i25;
-                    int i26 = this.m;
-                    if (i25 != i26) {
-                        break;
-                    } else if (this.o == 1) {
-                        this.n = i26;
-                        this.h = 0;
-                        this.i = 0;
-                        this.g = (byte) 7;
-                        break;
-                    } else {
-                        wyh.q(this.s != -9223372036854775807L);
-                        int i27 = this.m;
-                        int i28 = this.o;
-                        int i29 = i27 + (i28 == 2 ? this.n : 0);
-                        long j4 = this.s;
-                        this.f.a(j4, i28 == 4 ? 0 : 1, i29, 0, null);
-                        this.s += this.k;
-                        long j5 = this.t;
-                        if (j5 != -9223372036854775807L) {
-                            if (j5 != j4) {
-                                this.s = j5;
-                            }
-                            this.t = -9223372036854775807L;
-                        }
-                        this.n = 0;
-                        this.g = (byte) 0;
-                        break;
-                    }
-                case 7:
-                    while (r88Var.a() > 0 && this.h < 4) {
-                        int i30 = this.i << 8;
-                        this.i = i30;
-                        this.i = i30 | r88Var.A();
-                        this.h++;
-                    }
-                    if (this.h != 4) {
-                        break;
-                    } else if (f5g.b(this.i) == 2) {
-                        b(this.i);
-                        this.o = 2;
-                        this.i = 0;
-                        this.g = (byte) 2;
-                        break;
-                    } else {
-                        if (this.r) {
-                            e0f e0fVar = this.f;
-                            et4 et4Var = this.l;
-                            et4Var.getClass();
-                            e0fVar.g(et4Var);
-                            this.r = false;
-                        }
-                        wyh.q(this.s != -9223372036854775807L);
-                        long j6 = this.s;
-                        this.f.a(j6, 1, this.n, 0, null);
-                        this.s += this.k;
-                        long j7 = this.t;
-                        if (j7 != -9223372036854775807L) {
-                            if (j7 != j6) {
-                                this.s = j7;
-                            }
-                            this.t = -9223372036854775807L;
-                        }
-                        this.n = 0;
-                        int i31 = this.i;
-                        this.j = i31;
-                        this.i = 0;
-                        int b7 = f5g.b(i31);
-                        this.o = b7;
-                        if (b7 != 3 && b7 != 4) {
-                            if (b7 == 1) {
-                                b(this.j);
-                                this.j = 0;
-                                this.g = (byte) 1;
-                                break;
-                            } else {
-                                this.h = 0;
-                                this.g = (byte) 0;
-                                break;
-                            }
-                        } else {
-                            b(this.j);
-                            this.j = 0;
-                            this.g = (byte) 4;
-                            break;
-                        }
-                    }
-                default:
-                    rfe.a();
-                    return;
+        lv3 lv3Var = this.b;
+        if (lv3Var == null || lv3Var.getEditText() == null) {
+            return;
+        }
+        this.x = this.d - getText().length();
+        this.y.t(((!TextUtils.isEmpty(getText()) || this.e) && (!this.h || this.n) && ((i = this.f) == -1 || this.x <= i)) ? String.valueOf(this.x) : "", true, true);
+    }
+
+    public CharSequence getText() {
+        return this.b.getText();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.H) {
+            canvas.drawLine(rf6.a0 ? 0.0f : pm.M(22.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (rf6.a0 ? pm.M(22.0f) : 0), getMeasuredHeight() - 1, ave.h0);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    }
+
+    public void setDivider(boolean z) {
+        this.H = z;
+        setWillNotDraw(!z);
+    }
+
+    public void setEmojiViewCacheType(int i) {
+        this.b.setEmojiViewCacheType(i);
+    }
+
+    public void setShowLimitOnFocus(boolean z) {
+        this.h = z;
+    }
+
+    public void setShowLimitWhenEmpty(boolean z) {
+        this.e = z;
+        if (z) {
+            c();
+        }
+    }
+
+    public void setShowLimitWhenNear(int i) {
+        this.f = i;
+        c();
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.a = true;
+        lv3 lv3Var = this.b;
+        lv3Var.setText(charSequence);
+        lv3Var.setSelection(lv3Var.getText().length());
+        this.a = false;
+    }
+
+    @Override // tue
+    public final void updateColors() {
+        lv3 lv3Var = this.b;
+        if (lv3Var != null) {
+            try {
+                if (lv3Var.getEditText() != null) {
+                    lv3Var.getEditText().setCursorColor(ave.u0(ave.A6, this.c));
+                }
+            } catch (Exception e) {
+                qe4.g(e, true);
             }
         }
     }
 
-    @Override // zy3
-    public final void g() {
-        this.g = (byte) 0;
-        this.h = 0;
-        this.j = 0;
-        this.i = 0;
-        this.n = 0;
-        this.s = -9223372036854775807L;
-        this.t = -9223372036854775807L;
-        this.b.set(0);
-        this.r = false;
-        this.v = this.u;
+    @Override // tue
+    public final void addColorKeys(HashSet hashSet) {
     }
 
-    @Override // zy3
-    public final void i() {
-        if (this.g == 7) {
-            this.f.getClass();
-            if (this.r) {
-                e0f e0fVar = this.f;
-                et4 et4Var = this.l;
-                et4Var.getClass();
-                e0fVar.g(et4Var);
-                this.r = false;
-            }
-            long j = this.s;
-            if (j != -9223372036854775807L) {
-                this.f.a(j, 1, this.n, 0, null);
-                this.s += this.k;
-            }
-            this.n = 0;
-            this.h = 0;
-            this.j = 0;
-            this.i = 0;
-            this.g = (byte) 0;
-        }
-    }
-
-    @Override // zy3
-    public final void j(int i, long j) {
-        if (j != -9223372036854775807L) {
-            if (this.g != 0) {
-                this.t = j;
-            } else {
-                this.s = j;
-                this.t = -9223372036854775807L;
-            }
-        }
-    }
-
-    @Override // zy3
-    public final void k(zb4 zb4Var, g5f g5fVar) {
-        g5fVar.a();
-        g5fVar.b();
-        this.e = g5fVar.e;
-        g5fVar.b();
-        this.f = zb4Var.Z0(g5fVar.d, 1);
-    }
-
-    @Override // zy3
-    public final void h() {
+    public void b(Editable editable) {
     }
 }

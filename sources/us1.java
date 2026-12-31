@@ -1,55 +1,55 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class us1 extends kw1 {
-    public final /* synthetic */ yv1 d;
+public final class us1 extends wf0 {
+    public final ssa K;
+    private Path L;
+    public final float[] M;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public us1(yv1 yv1Var, Context context) {
-        super(context);
-        this.d = yv1Var;
+    public us1(Activity activity) {
+        super(activity);
+        this.K = new ssa();
+        this.L = new Path();
+        this.M = new float[8];
     }
 
-    @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        yv1 yv1Var = this.d;
-        ts1 ts1Var = yv1Var.e0;
-        if (ts1Var != null) {
-            ts1Var.invalidate();
+    @Override // wf0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.r) {
+            canvas.save();
+            RectF rectF = pm.P;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            int[] iArr = this.a.a1;
+            float f = iArr[0];
+            float[] fArr = this.M;
+            fArr[1] = f;
+            fArr[0] = f;
+            float f2 = iArr[1];
+            fArr[3] = f2;
+            fArr[2] = f2;
+            float f3 = iArr[2];
+            fArr[5] = f3;
+            fArr[4] = f3;
+            float f4 = iArr[3];
+            fArr[7] = f4;
+            fArr[6] = f4;
+            this.L.rewind();
+            this.L.addRoundRect(rectF, fArr, Path.Direction.CW);
+            canvas.clipPath(this.L);
+            int p = en2.p(-1, 82);
+            ssa ssaVar = this.K;
+            ssaVar.h(p);
+            ssaVar.setBounds(0, 0, getWidth(), getHeight());
+            ssaVar.draw(canvas);
+            canvas.restore();
+            invalidate();
         }
-        if (getVisibility() != 8) {
-            yv1Var.P7(true);
-            FrameLayout frameLayout = yv1Var.V;
-            if (frameLayout != null) {
-                frameLayout.setTranslationY(f);
-            }
-            yv1Var.W7();
-            yv1Var.Y7();
-            View view = yv1Var.fragmentView;
-            if (view != null) {
-                view.invalidate();
-            }
-        }
-    }
-
-    @Override // android.view.View
-    public final void setVisibility(int i) {
-        FrameLayout frameLayout;
-        super.setVisibility(i);
-        if (i != 8 || (frameLayout = this.d.V) == null) {
-            return;
-        }
-        frameLayout.setTranslationY(0.0f);
     }
 }

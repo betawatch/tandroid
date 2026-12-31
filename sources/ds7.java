@@ -1,19 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class ds7 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
+public final class ds7 implements er3, fh2 {
+    public static final ds7 a = new ds7();
 
-    public ds7(int i, int i2, int i3, int i4, int i5) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
+    @Override // fh2
+    public final boolean a(Throwable th) {
+        return false;
+    }
+
+    @Override // fh2
+    public final xy5 getParent() {
+        return null;
+    }
+
+    public final String toString() {
+        return "NonDisposableHandle";
+    }
+
+    @Override // er3
+    public final void dispose() {
     }
 }

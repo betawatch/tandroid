@@ -2,33 +2,31 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public class h5d extends d5d {
-    public int cached_page_views;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class h5d extends a2d {
+    public fac message;
+    public int pts;
+    public int pts_count;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "webPageNotModified";
+        return "updateNewMessage";
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        if (TLObject.hasFlag(readInt32, 1)) {
-            this.cached_page_views = inputSerializedData.readInt32(z);
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.message = fac.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.pts = inputSerializedData.readInt32(z);
+        this.pts_count = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1930545681);
-        outputSerializedData.writeInt32(this.flags);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.cached_page_views);
-        }
+        outputSerializedData.writeInt32(522914557);
+        this.message.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.pts);
+        outputSerializedData.writeInt32(this.pts_count);
     }
 }

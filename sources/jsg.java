@@ -1,19 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class jsg implements s08 {
-    public static final jsg a = new jsg();
+public abstract class jsg {
+    public static final Class a;
 
     static {
-        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)));
-    }
-
-    @Override // s64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+        Class<?> cls;
+        try {
+            cls = Class.forName("com.google.protobuf.ExtensionRegistry");
+        } catch (ClassNotFoundException unused) {
+            cls = null;
         }
-        throw null;
+        a = cls;
     }
 }

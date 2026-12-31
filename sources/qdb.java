@@ -1,156 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PointF;
-import android.graphics.RectF;
-import android.view.View;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import android.view.ViewGroup;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public class qdb extends o74 {
-    public final owa A0;
-    public final c3b B0;
-    public final ImageReceiver C0;
-    public final TLRPC.Document v0;
-    public final Object w0;
-    public final int x0;
-    public boolean y0;
-    public final sn z0;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class qdb extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ neb b;
 
-    public qdb(Context context, PointF pointF, float f, float f2, owa owaVar, TLRPC.Document document, Object obj) {
-        super(context, pointF);
-        this.x0 = -1;
-        this.y0 = false;
-        this.C0 = new ImageReceiver(null);
-        setRotation(f);
-        setScale(f2);
-        this.v0 = document;
-        this.A0 = owaVar;
-        this.w0 = obj;
-        int i = 0;
-        while (true) {
-            if (i >= document.attributes.size()) {
+    public /* synthetic */ qdb(neb nebVar, byte b) {
+        this.a = b;
+        this.b = nebVar;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        neb nebVar = this.b;
+        switch (b) {
+            case 0:
+                nebVar.n2 = null;
+                nebVar.r.setTranslationY(0.0f);
+                nebVar.r.b(0.0f);
                 break;
-            }
-            u0c u0cVar = document.attributes.get(i);
-            if (u0cVar instanceof a1c) {
-                ldc ldcVar = u0cVar.mask_coords;
-                if (ldcVar != null) {
-                    this.x0 = ldcVar.n;
+            case 1:
+                nebVar.n.removeView(nebVar.Q0);
+                nebVar.Q0 = null;
+                nebVar.r2 = null;
+                nebVar.t2 = null;
+                nebVar.g1.P.b(nebVar.j0 != 1);
+                break;
+            default:
+                ydb ydbVar = nebVar.H2;
+                if (ydbVar != null) {
+                    if (ydbVar.getParent() != null) {
+                        ((ViewGroup) nebVar.H2.getParent()).removeView(nebVar.H2);
+                    }
+                    nebVar.H2 = null;
                 }
-            } else {
-                i++;
-            }
-        }
-        c3b c3bVar = new c3b(this, context);
-        this.B0 = c3bVar;
-        addView(c3bVar, euh.c(-1.0f, -1));
-        this.z0 = new sn(c3bVar, 0L, 500L, i63.h);
-        ImageReceiver imageReceiver = this.C0;
-        imageReceiver.V0 = true;
-        imageReceiver.N0 = true;
-        imageReceiver.n0(c3bVar);
-        this.C0.Z(au5.b(document), null, au5.c(pg4.y(document.thumbs, 90, false, null, false), document), null, "webp", obj, 1);
-        this.C0.k1 = new w6a(this, (byte) 23);
-        k();
-    }
-
-    @Override // o74
-    public final n74 a() {
-        yd9 yd9Var = new yd9(this, getContext(), (byte) 2);
-        yd9Var.r = new RectF();
-        return yd9Var;
-    }
-
-    public int getAnchor() {
-        return this.x0;
-    }
-
-    public owa getBaseSize() {
-        return this.A0;
-    }
-
-    public long getDuration() {
-        ImageReceiver imageReceiver = this.C0;
-        ic9 x = imageReceiver.x();
-        if (x != null) {
-            return x.n();
-        }
-        if (imageReceiver.l() != null) {
-            return r2.d[4];
-        }
-        return 0L;
-    }
-
-    public Object getParentObject() {
-        return this.w0;
-    }
-
-    @Override // o74
-    public ag9 getSelectionBounds() {
-        ViewGroup viewGroup = (ViewGroup) getParent();
-        if (viewGroup == null) {
-            return new ag9();
-        }
-        float scaleX = viewGroup.getScaleX();
-        float scale = (getScale() + 0.5f) * getMeasuredWidth();
-        float f = scale / 2.0f;
-        float f2 = scale * scaleX;
-        return new ag9((getPositionX() - f) * scaleX, (getPositionY() - f) * scaleX, f2, f2);
-    }
-
-    public TLRPC.Document getSticker() {
-        return this.v0;
-    }
-
-    @Override // o74
-    public final void k() {
-        owa owaVar = this.A0;
-        float f = owaVar.a / 2.0f;
-        float f2 = owaVar.b / 2.0f;
-        setX(getPositionX() - f);
-        setY(getPositionY() - f2);
-        m();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.C0.H();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.C0.J();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        owa owaVar = this.A0;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) owaVar.a, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) owaVar.b, TLObject.FLAG_30));
-    }
-
-    public final void r(boolean z) {
-        boolean z2 = !this.y0;
-        this.y0 = z2;
-        if (!z) {
-            this.z0.g(z2, true);
-        }
-        this.B0.invalidate();
-    }
-
-    public void q(ic9 ic9Var) {
-    }
-
-    public qdb(Context context, qdb qdbVar, PointF pointF) {
-        this(context, pointF, qdbVar.getRotation(), qdbVar.getScale(), qdbVar.A0, qdbVar.v0, qdbVar.w0);
-        if (qdbVar.y0) {
-            r(false);
+                nebVar.J2 = null;
+                super.onAnimationEnd(animator);
+                break;
         }
     }
 }

@@ -5,28 +5,72 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
 public final class gee extends TLMethod {
-    public int limit;
-    public icc location;
-    public int offset;
+    public w7c bot;
+    public boolean compact;
+    private int flags;
+    public boolean from_bot_menu;
+    public boolean fullscreen;
+    public h4c peer;
+    public String platform;
+    public l5c reply_to;
+    public h4c send_as;
+    public boolean silent;
+    public String start_param;
+    public nub theme_params;
+    public String url;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (lld) TLObject.TLdeserialize("upload.webFile", 568808380 != i ? null : new lld(), inputSerializedData, i, z);
+        return odd.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "upload.getWebFile";
+        return "messages.requestWebView";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(619086221);
-        this.location.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.offset);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(647873217);
+        int flag = TLObject.setFlag(this.flags, 16, this.from_bot_menu);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 32, this.silent);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 128, this.compact);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 256, this.fullscreen);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 2, this.url != null);
+        this.flags = flag5;
+        int flag6 = TLObject.setFlag(flag5, 8, this.start_param != null);
+        this.flags = flag6;
+        int flag7 = TLObject.setFlag(flag6, 4, this.theme_params != null);
+        this.flags = flag7;
+        int flag8 = TLObject.setFlag(flag7, 1, this.reply_to != null);
+        this.flags = flag8;
+        int flag9 = TLObject.setFlag(flag8, TLObject.FLAG_13, this.send_as != null);
+        this.flags = flag9;
+        outputSerializedData.writeInt32(flag9);
+        this.peer.serializeToStream(outputSerializedData);
+        this.bot.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.url);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeString(this.start_param);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.theme_params.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeString(this.platform);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.reply_to.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_13)) {
+            this.send_as.serializeToStream(outputSerializedData);
+        }
     }
 }

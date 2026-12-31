@@ -1,112 +1,175 @@
 // default package
 
 import android.app.Activity;
-import android.content.Context;
-import android.content.res.Configuration;
-import java.util.HashSet;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.UserInfoActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class bp0 extends dz0 {
-    public static bp0 n1;
-    public final zo0 k1;
-    public final qca l1;
-    public boolean m1;
+public final /* synthetic */ class bp0 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object g;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public bp0(Activity activity, yp0 yp0Var, qca qcaVar, ule uleVar, boolean z) {
-        super(1, uleVar, (Context) activity, true);
-        byte b = 1;
-        this.l1 = qcaVar;
-        byte b2 = 0;
-        Object[] objArr = 0;
-        this.x0 = false;
-        this.w0 = false;
-        this.U0 = false;
-        p0(0);
-        D();
-        nm.q3(this, so2.h(yle.u0(yle.b5, this.K0)) > 0.699999988079071d);
-        this.m1 = getContext().getResources().getConfiguration().orientation == 2;
-        zo0 zo0Var = new zo0(this, getContext(), qcaVar, uleVar, yp0Var);
-        this.k1 = zo0Var;
-        zo0Var.setOverScrollMode(2);
-        zo0Var.setClipToPadding(false);
-        zo0Var.setAdapter(new ap0(yp0Var, qcaVar));
-        zo0Var.setPosition(0);
-        this.Q = zo0Var;
-        yp0Var.n2 = new yo0(this, b2);
-        byte b3 = 10;
-        yp0Var.l2 = new gj2(this, qcaVar, objArr == true ? 1 : 0, b3);
-        qcaVar.o2 = new d57(this, yp0Var, uleVar, b3);
-        qcaVar.m2 = new yo0(this, b);
-        if (!z) {
-            mk7.w1(this.a).S1().T();
+    public /* synthetic */ bp0(zt8 zt8Var, zj0 zj0Var, rjf rjfVar, Activity activity, h7c h7cVar, List list, byte b) {
+        this.a = b;
+        this.e = zt8Var;
+        this.c = zj0Var;
+        this.f = rjfVar;
+        this.d = activity;
+        this.g = h7cVar;
+        this.b = list;
+    }
+
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, jxb jxbVar) {
+        byte b = this.a;
+        Object obj = this.g;
+        Object obj2 = this.d;
+        Object obj3 = this.f;
+        Object obj4 = this.c;
+        Object obj5 = this.b;
+        Object obj6 = this.e;
+        switch (b) {
+            case 0:
+                pm.h3(new ep0(jxbVar, (yjf) obj6, tLObject, (List) obj5, (zj0) obj4, (yjf) obj3, (e) obj2, (h7c) obj, (byte) 1));
+                break;
+            case 1:
+                pm.h3(new ep0(jxbVar, (yjf) obj6, tLObject, (List) obj5, (zj0) obj4, (yjf) obj3, (e) obj2, (h7c) obj, (byte) 0));
+                break;
+            case 2:
+                pm.h3(new ep0(obj6, jxbVar, tLObject, obj5, obj4, obj3, obj2, obj, (byte) 7));
+                break;
+            case 3:
+                gg7 gg7Var = (gg7) obj6;
+                Activity activity = (Activity) obj5;
+                bf bfVar = (bf) obj4;
+                ni7 ni7Var = (ni7) obj3;
+                e eVar = (e) obj2;
+                z1e z1eVar = (z1e) obj;
+                gg7Var.getClass();
+                if (jxbVar != null) {
+                    pm.h3(new yd7((Object) gg7Var, (Object) ni7Var, (Object) activity, (Object) bfVar, (Object) jxbVar, (Object) eVar, (Object) z1eVar, (byte) 1));
+                    break;
+                } else {
+                    if (activity != null) {
+                        pm.h3(new te7(activity, bfVar, (byte) 0));
+                    }
+                    gg7Var.d4((g8d) tLObject, false);
+                    pm.h3(new sg(ni7Var, (byte) 2));
+                    break;
+                }
+            case 4:
+                sca scaVar = (sca) obj6;
+                scaVar.getClass();
+                pm.h3(new ep0((Object) scaVar, jxbVar, (TLObject) obj5, (Object) tLObject, obj4, obj3, obj2, obj, (byte) 9));
+                break;
+            case 5:
+                pm.h3(new ep0(tLObject, (zt8) obj6, (zj0) obj4, (rjf) obj3, (Activity) obj2, (h7c) obj, (List) obj5, jxbVar, (byte) 11));
+                break;
+            case 6:
+                pm.h3(new ep0(tLObject, (zt8) obj6, (zj0) obj4, (rjf) obj3, (Activity) obj2, (h7c) obj, (List) obj5, jxbVar, (byte) 10));
+                break;
+            case 7:
+                final ecf ecfVar = (ecf) obj6;
+                final e0d e0dVar = (e0d) obj5;
+                final String str = (String) obj4;
+                final qci qciVar = (qci) obj3;
+                final uu uuVar = (uu) obj2;
+                TLRPC.TL_textWithEntities tL_textWithEntities = (TLRPC.TL_textWithEntities) obj;
+                ecfVar.getClass();
+                if (!(tLObject instanceof qpd)) {
+                    final byte b2 = 1;
+                    pm.h3(new Runnable() { // from class: hbf
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            byte b3 = b2;
+                            uu uuVar2 = uuVar;
+                            qci qciVar2 = qciVar;
+                            String str2 = str;
+                            e0d e0dVar2 = e0dVar;
+                            ecf ecfVar2 = ecfVar;
+                            ecfVar2.getClass();
+                            switch (b3) {
+                                case 0:
+                                    e0dVar2.translatedLng = str2;
+                                    e0dVar2.translatedText = null;
+                                    ecfVar2.getMessagesController().S1().k.h(e0dVar2.dialogId, e0dVar2);
+                                    ecfVar2.T.remove(qciVar2);
+                                    uuVar2.run();
+                                    break;
+                                default:
+                                    e0dVar2.translatedLng = str2;
+                                    e0dVar2.translatedText = null;
+                                    ecfVar2.getMessagesController().S1().k.h(e0dVar2.dialogId, e0dVar2);
+                                    ecfVar2.T.remove(qciVar2);
+                                    uuVar2.run();
+                                    break;
+                            }
+                        }
+                    });
+                    break;
+                } else {
+                    ArrayList<TLRPC.TL_textWithEntities> arrayList = ((qpd) tLObject).result;
+                    if (arrayList.size() > 0) {
+                        pm.h3(new yd7((Object) ecfVar, (Object) e0dVar, (Object) str, (Object) tL_textWithEntities, (Object) arrayList.get(0), (Object) qciVar, (Object) uuVar, (byte) 21));
+                        break;
+                    } else {
+                        final byte b3 = 0;
+                        pm.h3(new Runnable() { // from class: hbf
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                byte b32 = b3;
+                                uu uuVar2 = uuVar;
+                                qci qciVar2 = qciVar;
+                                String str2 = str;
+                                e0d e0dVar2 = e0dVar;
+                                ecf ecfVar2 = ecfVar;
+                                ecfVar2.getClass();
+                                switch (b32) {
+                                    case 0:
+                                        e0dVar2.translatedLng = str2;
+                                        e0dVar2.translatedText = null;
+                                        ecfVar2.getMessagesController().S1().k.h(e0dVar2.dialogId, e0dVar2);
+                                        ecfVar2.T.remove(qciVar2);
+                                        uuVar2.run();
+                                        break;
+                                    default:
+                                        e0dVar2.translatedLng = str2;
+                                        e0dVar2.translatedText = null;
+                                        ecfVar2.getMessagesController().S1().k.h(e0dVar2.dialogId, e0dVar2);
+                                        ecfVar2.T.remove(qciVar2);
+                                        uuVar2.run();
+                                        break;
+                                }
+                            }
+                        });
+                        break;
+                    }
+                }
+            default:
+                pm.h3(new ep0((UserInfoActivity) obj6, jxbVar, (TLMethod) obj5, (elb) obj4, (t8d) obj3, tLObject, (int[]) obj2, (ArrayList) obj));
+                break;
         }
-        o41.a(this.c, new o00(b));
     }
 
-    public static void z0(e eVar, ule uleVar, long j, ymc ymcVar) {
-        if (n1 != null) {
-            return;
-        }
-        boolean z = uleVar instanceof y73;
-        e hw0Var = z ? new hw0(eVar) : eVar;
-        bp0 bp0Var = new bp0(eVar.getParentActivity(), new yp0(hw0Var, j, ymcVar), new qca(hw0Var, j), hw0Var.getResourceProvider(), z);
-        bp0Var.show();
-        n1 = bp0Var;
-    }
-
-    @Override // dz0
-    public final void C() {
-        super.C();
-        n1 = null;
-    }
-
-    @Override // dz0
-    public final void X(Configuration configuration) {
-        this.l1.X(configuration);
-        this.m1 = getContext().getResources().getConfiguration().orientation == 2;
-    }
-
-    @Override // dz0, android.app.Dialog
-    public final void onBackPressed() {
-        zo0 zo0Var = this.k1;
-        if (zo0Var.getCurrentPosition() <= 0) {
-            super.onBackPressed();
-            return;
-        }
-        qca qcaVar = this.l1;
-        HashSet hashSet = qcaVar.Y1;
-        int size = hashSet.size();
-        HashSet hashSet2 = qcaVar.Z1;
-        if (size == hashSet2.size() && hashSet2.containsAll(hashSet) && hashSet.containsAll(hashSet2)) {
-            if (this.d) {
-                nm.x1(qcaVar.b);
-            }
-            zo0Var.E(0);
-            return;
-        }
-        byte b = qcaVar.l2;
-        Context context = qcaVar.getContext();
-        ule uleVar = qcaVar.K0;
-        kca kcaVar = new kca(qcaVar, (byte) 0);
-        byte b2 = 6;
-        kca kcaVar2 = new kca(qcaVar, (byte) 6);
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, uleVar, context);
-        String M0 = fj6.M0(2131743250, "UnsavedChanges");
-        ze zeVar = alertDialog$Builder.a;
-        zeVar.V = M0;
-        zeVar.X = b != 1 ? b != 2 ? b != 3 ? "" : fj6.M0(2131753551, "BoostingApplyChangesCountries") : fj6.M0(2131753552, "BoostingApplyChangesChannels") : fj6.M0(2131753550, "BoostingApplyChangesUsers");
-        alertDialog$Builder.j(fj6.M0(2131754169, "ApplyTheme"), new ag0(kcaVar, b2));
-        alertDialog$Builder.g(fj6.M0(2131751329, "Discard"), new ag0(kcaVar2, (byte) 7));
-        alertDialog$Builder.o();
-    }
-
-    @Override // dz0
-    public final boolean z() {
-        return false;
+    public /* synthetic */ bp0(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.b = obj2;
+        this.c = obj3;
+        this.f = obj4;
+        this.d = obj5;
+        this.g = obj6;
     }
 }

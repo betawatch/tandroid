@@ -1,61 +1,38 @@
 // default package
 
-import android.view.View;
-import android.view.ViewTreeObserver;
-import android.widget.EditText;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class e92 implements ViewTreeObserver.OnGlobalFocusChangeListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class e92 extends pn {
+    public final Bitmap a;
 
-    public /* synthetic */ e92(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public e92(f92 f92Var) {
+        super(-1L, (Paint.FontMetricsInt) null);
+        Bitmap createBitmap = Bitmap.createBitmap(pm.M(24.0f), pm.M(24.0f), Bitmap.Config.ARGB_8888);
+        this.a = createBitmap;
+        Drawable mutate = f92Var.getParentActivity().getResources().getDrawable(R.drawable.star_small_inner).mutate();
+        mutate.setBounds(0, 0, pm.M(24.0f), pm.M(24.0f));
+        mutate.draw(new Canvas(createBitmap));
     }
 
-    @Override // android.view.ViewTreeObserver.OnGlobalFocusChangeListener
-    public final void onGlobalFocusChanged(View view, View view2) {
-        byte b = this.a;
-        boolean z = false;
-        z = false;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((i92) obj).x0();
-                break;
-            case 1:
-                be7 be7Var = (be7) obj;
-                if (!be7Var.w0 && (view2 instanceof EditText)) {
-                    nm.x1(be7Var.V);
-                    nm.i3(new md7(be7Var, (EditText) view2, z ? (byte) 1 : (byte) 0), 200L);
-                    break;
-                }
-                break;
-            case 2:
-                ((qq9) obj).J0();
-                break;
-            case 3:
-                fs9 fs9Var = (fs9) obj;
-                if (view2 != null && fs9Var.I(view2) != null) {
-                    z = true;
-                }
-                fs9Var.l3 = z;
-                if (view2 instanceof wp9) {
-                    fs9Var.W3 = (wp9) view2;
-                    break;
-                }
-                break;
-            default:
-                ov9 ov9Var = (ov9) obj;
-                ov9Var.z();
-                qv9 qv9Var = ov9Var.w;
-                if (qv9Var != null) {
-                    qv9Var.invalidate();
-                    break;
-                }
-                break;
-        }
+    @Override // pn, android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
+        canvas.save();
+        canvas.translate(f, ((i3 + i5) / 2.0f) - pm.M(12.0f));
+        float f2 = this.extraScale;
+        canvas.scale(f2, f2, f + pm.M(12.0f), pm.M(12.0f));
+        canvas.drawBitmap(this.a, 0.0f, 0.0f, (Paint) null);
+        canvas.restore();
+    }
+
+    @Override // pn, android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return pm.M(5.0f) + super.getSize(paint, charSequence, i, i2, fontMetricsInt);
     }
 }

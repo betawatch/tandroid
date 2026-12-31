@@ -1,33 +1,19 @@
 // default package
 
-import java.io.IOException;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class qxg {
-    protected int zza;
+public final class qxg implements lw7 {
+    public static final qxg a = new qxg();
 
-    public final byte[] a() {
-        try {
-            a8h a8hVar = (a8h) this;
-            int e = a8hVar.e();
-            byte[] bArr = new byte[e];
-            a2h a2hVar = new a2h(e, bArr);
-            wgh a = egh.c.a(a8hVar.getClass());
-            ovf ovfVar = a2hVar.a;
-            if (ovfVar == null) {
-                ovfVar = new ovf(a2hVar);
-            }
-            a.a(a8hVar, ovfVar);
-            if (e - a2hVar.d == 0) {
-                return bArr;
-            }
-            throw new IllegalStateException("Did not write as much data as expected.");
-        } catch (IOException e2) {
-            cze.g(zt6.o("Serializing ", getClass().getName(), " to a byte array threw an IOException (should never happen)."), e2);
-            return null;
-        }
+    static {
+        emg.o(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, new tkg(1)), 2)), 3)), 4)));
     }
 
-    public abstract int b(wgh wghVar);
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
+    }
 }

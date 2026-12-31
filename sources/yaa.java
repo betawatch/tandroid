@@ -1,38 +1,37 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class yaa extends AnimatorListenerAdapter {
+public final class yaa implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ aba b;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ yaa(aba abaVar, byte b) {
+    public /* synthetic */ yaa(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = abaVar;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, jxb jxbVar) {
         byte b = this.a;
-        aba abaVar = this.b;
+        Object obj = this.c;
         switch (b) {
             case 0:
-                super.onAnimationEnd(animator);
-                abaVar.K = null;
+                pm.h3(new pu8((Object) this, tLObject, obj, jxbVar, (byte) 18));
                 break;
             case 1:
-                super.onAnimationEnd(animator);
-                abaVar.K = null;
+                pm.h3(new s2a((Object) this, obj, (byte) 7));
+                break;
+            case 2:
+                pm.h3(new yy8(this, jxbVar, (nfe) obj, (byte) 27));
                 break;
             default:
-                super.onAnimationEnd(animator);
-                abaVar.P = 0.0f;
-                abaVar.K = null;
-                abaVar.O = false;
-                abaVar.d(true, false);
+                pm.h3(new pu8(this, jxbVar, (rle) obj, tLObject));
                 break;
         }
     }

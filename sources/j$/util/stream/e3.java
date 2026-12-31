@@ -6,17 +6,17 @@ import java.util.function.Consumer;
 import java.util.function.IntConsumer;
 import java.util.function.IntFunction;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class e3 extends t6 implements d2, x1 {
+public final class e3 extends w6 implements d2, x1 {
     @Override // j$.util.stream.g2, j$.util.stream.h2
     public final g2 a(int i) {
         throw new IndexOutOfBoundsException();
     }
 
-    @Override // j$.util.stream.n5, j$.util.stream.k5, java.util.function.DoubleConsumer
+    @Override // j$.util.stream.p5
     public final /* synthetic */ void accept(double d) {
-        w3.d();
+        x3.d();
         throw null;
     }
 
@@ -24,34 +24,34 @@ public final class e3 extends t6 implements d2, x1 {
         return Consumer$-CC.$default$andThen(this, consumer);
     }
 
-    @Override // j$.util.stream.x6, j$.util.stream.g2
+    @Override // j$.util.stream.a7, j$.util.stream.g2
     public final Object b() {
         return (int[]) super.b();
     }
 
-    @Override // j$.util.stream.x6, j$.util.stream.g2
+    @Override // j$.util.stream.a7, j$.util.stream.g2
     public final void c(int i, Object obj) {
         super.c(i, (int[]) obj);
     }
 
-    @Override // j$.util.stream.x6, j$.util.stream.g2
+    @Override // j$.util.stream.a7, j$.util.stream.g2
     public final void d(Object obj) {
         super.d((IntConsumer) obj);
     }
 
     @Override // j$.util.stream.h2
     public final /* synthetic */ h2 e(long j, long j2, IntFunction intFunction) {
-        return w3.u(this, j, j2);
+        return x3.u(this, j, j2);
     }
 
     @Override // j$.util.stream.h2
     public final /* synthetic */ void f(Object[] objArr, int i) {
-        w3.o(this, (Integer[]) objArr, i);
+        x3.o(this, (Integer[]) objArr, i);
     }
 
     @Override // j$.util.stream.h2
     public final /* synthetic */ Object[] g(IntFunction intFunction) {
-        return w3.m(this, intFunction);
+        return x3.m(this, intFunction);
     }
 
     @Override // j$.util.stream.h2
@@ -59,30 +59,30 @@ public final class e3 extends t6 implements d2, x1 {
         return 0;
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final void n(long j) {
         clear();
         l(j);
     }
 
-    @Override // j$.util.stream.l5
+    @Override // j$.util.stream.n5
     public final /* synthetic */ void o(Integer num) {
-        w3.g(this, num);
+        x3.g(this, num);
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final boolean q() {
         return false;
     }
 
-    @Override // j$.util.stream.t6
+    @Override // j$.util.stream.w6
     /* renamed from: r */
-    public final j$.util.x0 spliterator() {
+    public final Spliterator.OfInt spliterator() {
         return super.spliterator();
     }
 
-    @Override // j$.util.stream.t6, j$.util.stream.x6, java.lang.Iterable, j$.util.stream.h2
-    public final j$.util.d1 spliterator() {
+    @Override // j$.util.stream.w6, j$.util.stream.a7, java.lang.Iterable
+    public final j$.util.c1 spliterator() {
         return super.spliterator();
     }
 
@@ -91,13 +91,13 @@ public final class e3 extends t6 implements d2, x1 {
         return this;
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final /* synthetic */ void accept(long j) {
-        w3.l();
+        x3.l();
         throw null;
     }
 
-    @Override // j$.util.stream.t6, j$.util.stream.x6, java.lang.Iterable, j$.util.stream.h2
+    @Override // j$.util.stream.w6, j$.util.stream.a7, java.lang.Iterable
     public final Spliterator spliterator() {
         return super.spliterator();
     }
@@ -118,7 +118,7 @@ public final class e3 extends t6 implements d2, x1 {
         return this;
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final void end() {
     }
 }

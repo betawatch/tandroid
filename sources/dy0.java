@@ -1,36 +1,63 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.os.Build;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class dy0 extends AnimatorListenerAdapter {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ ix0 c;
-    public final /* synthetic */ ny0 d;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public enum dy0 {
+    e(new long[]{7}, new int[]{65}, new long[]{60}),
+    f(new long[]{7}, new int[]{ws7.a2}, new long[]{70}),
+    h(new long[]{7}, new int[]{ws7.d4}, new long[]{80}),
+    n(new long[]{3}, new int[]{ws7.B3}, new long[]{50}),
+    r(new long[]{10}, new int[]{ws7.E2}, new long[]{55}),
+    s(new long[]{14, 48, 14, 48, 14, 48, 20}, new int[]{ws7.d3, 0, ws7.d3, 0, ws7.d4, 0, ws7.a2}, new long[]{40, 60, 40, 60, 65, 60, 40}),
+    w(new long[]{14, 65, 14}, new int[]{ws7.E2, 0, ws7.d4}, new long[]{50, 60, 65}),
+    x(new long[]{14, 64, 14}, new int[]{ws7.B3, 0, ws7.E2}, new long[]{65, 60, 40}),
+    y(new long[]{1}, new int[]{65}, new long[]{30}),
+    H(new long[]{30, 10, 150, 10}, new int[]{0, 100, 0, 100}, new long[]{40, 60, 40, 60, 65, 60, 40});
 
-    public dy0(ny0 ny0Var, int i, int i2, ix0 ix0Var) {
-        this.d = ny0Var;
-        this.a = i;
-        this.b = i2;
-        this.c = ix0Var;
+    public final long[] a;
+    public final int[] b;
+    public final long[] c;
+    public Object d;
+
+    dy0(long[] jArr, int[] iArr, long[] jArr2) {
+        this.a = jArr;
+        this.b = iArr;
+        this.c = jArr2;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        int f = so2.f(1.0f, this.a, this.b);
-        ny0 ny0Var = this.d;
-        ny0Var.V = f;
-        ny0Var.h();
-        my0 my0Var = ny0Var.f;
-        my0Var.invalidate();
-        ky0 ky0Var = ny0Var.b0;
-        ky0Var.setBackgroundColor(ny0Var.V);
-        ix0 ix0Var = this.c;
-        ix0Var.j(ky0Var, 1.0f);
-        ny0Var.a = ix0Var.c(yle.rj);
-        my0Var.invalidate();
+    public final void a() {
+        long[] jArr = this.c;
+        if (Build.VERSION.SDK_INT < 26) {
+            Vibrator vibrator = pm.J;
+            if (vibrator == null) {
+                vibrator = (Vibrator) a.b.getSystemService("vibrator");
+                pm.J = vibrator;
+            }
+            vibrator.vibrate(jArr, -1);
+            return;
+        }
+        Vibrator vibrator2 = pm.J;
+        if (vibrator2 == null) {
+            vibrator2 = (Vibrator) a.b.getSystemService("vibrator");
+            pm.J = vibrator2;
+        }
+        Vibrator vibrator3 = vibrator2;
+        if (this.d == null) {
+            if (vibrator3 == null) {
+                vibrator3 = (Vibrator) a.b.getSystemService("vibrator");
+                pm.J = vibrator3;
+            }
+            if (vibrator3.hasAmplitudeControl()) {
+                this.d = VibrationEffect.createWaveform(this.a, this.b, -1);
+            } else {
+                this.d = VibrationEffect.createWaveform(jArr, -1);
+            }
+        }
+        vibrator2.vibrate((VibrationEffect) this.d);
     }
 }

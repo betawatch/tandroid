@@ -1,21 +1,18 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import java.io.File;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public interface ht9 {
-    void a();
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class ht9 {
+    public final long a;
+    public final File b;
+    public volatile long c;
+    public volatile boolean d;
+    public volatile boolean e;
 
-    void b(int i, int i2);
-
-    void c(TLRPC.Photo photo);
-
-    void d(TLRPC.Document document);
-
-    void e(TLRPC.Document document);
-
-    void f(TLRPC.Document document);
-
-    void g(float f);
+    public ht9(long j, File file) {
+        this.a = j;
+        this.b = file;
+    }
 }

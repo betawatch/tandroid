@@ -1,50 +1,28 @@
 // default package
 
-import android.content.Intent;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class d82 implements s42 {
-    public final /* synthetic */ ubf a;
-    public final /* synthetic */ x51 b;
-    public final /* synthetic */ e c;
+public final /* synthetic */ class d82 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ z77 c;
+    public final /* synthetic */ long d;
 
-    public d82(x51 x51Var, ubf ubfVar, e eVar) {
-        this.a = ubfVar;
-        this.b = x51Var;
-        this.c = eVar;
+    public /* synthetic */ d82(int i, z77 z77Var, long j, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = z77Var;
+        this.d = j;
     }
 
-    @Override // s42
-    public final void E() {
-        try {
-            Intent intent = new Intent("android.intent.action.GET_CONTENT");
-            intent.setType("*/*");
-            this.c.getParentActivity().startActivityForResult(intent, 28);
-        } catch (Exception e) {
-            ug4.g(e, true);
+    public final void a(String str) {
+        switch (this.a) {
+            case 0:
+                dof.h(this.b, this.c, this.d, str);
+                break;
+            default:
+                dof.h(this.b, this.c, this.d, str);
+                break;
         }
-    }
-
-    @Override // s42
-    public final void m(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
-        if (!arrayList.isEmpty()) {
-            this.a.a(new gr8((String) arrayList.get(0)));
-        }
-        this.b.W(true);
-    }
-
-    @Override // s42
-    public final void o(ArrayList arrayList, boolean z, int i, long j) {
-        if (!arrayList.isEmpty()) {
-            this.a.a(new hr8((nha) arrayList.get(0)));
-        }
-        this.b.W(true);
-    }
-
-    @Override // s42
-    public final void a0() {
     }
 }

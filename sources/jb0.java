@@ -1,35 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class jb0 {
-    public lb0 a;
-    public String b;
-    public String c;
-    public long d;
-    public byte e;
+public final class jb0 extends g03 {
+    public final int a;
+    public final String b;
+    public final String c;
+    public final boolean d;
 
-    public final kb0 a() {
-        lb0 lb0Var;
-        String str;
-        String str2;
-        if (this.e == 1 && (lb0Var = this.a) != null && (str = this.b) != null && (str2 = this.c) != null) {
-            return new kb0(lb0Var, str, str2, this.d);
+    public jb0(int i, String str, String str2, boolean z) {
+        this.a = i;
+        this.b = str;
+        this.c = str2;
+        this.d = z;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        StringBuilder sb = new StringBuilder();
-        if (this.a == null) {
-            sb.append(" rolloutVariant");
+        if (obj instanceof g03) {
+            jb0 jb0Var = (jb0) ((g03) obj);
+            if (this.a == jb0Var.a && this.b.equals(jb0Var.b) && this.c.equals(jb0Var.c) && this.d == jb0Var.d) {
+                return true;
+            }
         }
-        if (this.b == null) {
-            sb.append(" parameterKey");
-        }
-        if (this.c == null) {
-            sb.append(" parameterValue");
-        }
-        if ((this.e & 1) == 0) {
-            sb.append(" templateVersion");
-        }
-        rfe.b(eu2.o("Missing required properties:", sb));
-        return null;
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((((((this.a ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ (this.d ? 1231 : 1237);
+    }
+
+    public final String toString() {
+        return "OperatingSystem{platform=" + this.a + ", version=" + this.b + ", buildVersion=" + this.c + ", jailbroken=" + this.d + "}";
     }
 }

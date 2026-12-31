@@ -1,90 +1,29 @@
 // default package
 
-import java.net.InetAddress;
-import java.net.Socket;
-import java.security.NoSuchAlgorithmException;
-import java.util.Arrays;
-import java.util.HashSet;
-import javax.net.ssl.HttpsURLConnection;
-import javax.net.ssl.SSLContext;
-import javax.net.ssl.SSLSocket;
-import javax.net.ssl.SSLSocketFactory;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class wnb extends SSLSocketFactory {
-    public final SSLSocketFactory a = HttpsURLConnection.getDefaultSSLSocketFactory();
-    public final boolean b;
-    public final boolean c;
+public final class wnb extends tnb {
+    public long new_value;
+    public long prev_value;
 
-    public wnb() {
-        String[] strArr;
-        try {
-            strArr = SSLContext.getDefault().getSupportedSSLParameters().getProtocols();
-        } catch (NoSuchAlgorithmException unused) {
-            strArr = new String[0];
-        }
-        boolean z = false;
-        boolean z2 = false;
-        for (String str : strArr) {
-            if (str.equals("TLSv1.1")) {
-                z = true;
-            } else if (str.equals("TLSv1.2")) {
-                z2 = true;
-            }
-        }
-        this.b = z;
-        this.c = z2;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channelAdminLogEventActionChangeBackgroundEmoji";
     }
 
-    public final Socket a(Socket socket) {
-        if (!(socket instanceof SSLSocket)) {
-            return socket;
-        }
-        SSLSocket sSLSocket = (SSLSocket) socket;
-        HashSet hashSet = new HashSet(Arrays.asList(sSLSocket.getEnabledProtocols()));
-        if (this.b) {
-            hashSet.add("TLSv1.1");
-        }
-        if (this.c) {
-            hashSet.add("TLSv1.2");
-        }
-        sSLSocket.setEnabledProtocols((String[]) hashSet.toArray(new String[0]));
-        return sSLSocket;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.prev_value = inputSerializedData.readInt64(z);
+        this.new_value = inputSerializedData.readInt64(z);
     }
 
-    @Override // javax.net.ssl.SSLSocketFactory
-    public final Socket createSocket(Socket socket, String str, int i, boolean z) {
-        return a(this.a.createSocket(socket, str, i, z));
-    }
-
-    @Override // javax.net.ssl.SSLSocketFactory
-    public final String[] getDefaultCipherSuites() {
-        return this.a.getDefaultCipherSuites();
-    }
-
-    @Override // javax.net.ssl.SSLSocketFactory
-    public final String[] getSupportedCipherSuites() {
-        return this.a.getSupportedCipherSuites();
-    }
-
-    @Override // javax.net.SocketFactory
-    public final Socket createSocket(String str, int i) {
-        return a(this.a.createSocket(str, i));
-    }
-
-    @Override // javax.net.SocketFactory
-    public final Socket createSocket(String str, int i, InetAddress inetAddress, int i2) {
-        return a(this.a.createSocket(str, i, inetAddress, i2));
-    }
-
-    @Override // javax.net.SocketFactory
-    public final Socket createSocket(InetAddress inetAddress, int i) {
-        return a(this.a.createSocket(inetAddress, i));
-    }
-
-    @Override // javax.net.SocketFactory
-    public final Socket createSocket(InetAddress inetAddress, int i, InetAddress inetAddress2, int i2) {
-        return a(this.a.createSocket(inetAddress, i, inetAddress2, i2));
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1147126836);
+        outputSerializedData.writeInt64(this.prev_value);
+        outputSerializedData.writeInt64(this.new_value);
     }
 }

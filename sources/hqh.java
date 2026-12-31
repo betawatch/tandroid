@@ -1,8 +1,6 @@
 // default package
 
-import java.util.RandomAccess;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class hqh extends jkh implements s1i, RandomAccess {
+public abstract class hqh extends xhh implements Cloneable {
+    public static volatile hqh[] a;
 }

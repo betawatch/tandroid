@@ -1,46 +1,30 @@
 // default package
 
-import java.math.RoundingMode;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract /* synthetic */ class kt3 {
-    public static final /* synthetic */ int[] a;
+public final /* synthetic */ class kt3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mt3 b;
+    public final /* synthetic */ nt3 c;
 
-    static {
-        int[] iArr = new int[RoundingMode.values().length];
-        a = iArr;
-        try {
-            iArr[RoundingMode.UNNECESSARY.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
-        }
-        try {
-            a[RoundingMode.FLOOR.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            a[RoundingMode.CEILING.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            a[RoundingMode.DOWN.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[RoundingMode.UP.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[RoundingMode.HALF_EVEN.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            a[RoundingMode.HALF_UP.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
-        try {
-            a[RoundingMode.HALF_DOWN.ordinal()] = 8;
-        } catch (NoSuchFieldError unused8) {
+    public /* synthetic */ kt3(mt3 mt3Var, nt3 nt3Var, byte b) {
+        this.a = b;
+        this.b = mt3Var;
+        this.c = nt3Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        nt3 nt3Var = this.c;
+        mt3 mt3Var = this.b;
+        switch (b) {
+            case 0:
+                nt3Var.J(mt3Var.a, mt3Var.b);
+                break;
+            default:
+                nt3Var.y(mt3Var.a, mt3Var.b);
+                break;
         }
     }
 }

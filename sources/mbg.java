@@ -1,19 +1,34 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class mbg implements IInterface {
-    public final IBinder a;
+public final class mbg extends lbg {
+    public static final qbg s;
 
-    public mbg(IBinder iBinder) {
-        this.a = iBinder;
+    static {
+        WindowInsets windowInsets;
+        windowInsets = WindowInsets.CONSUMED;
+        s = qbg.h(null, windowInsets);
     }
 
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this.a;
+    public mbg(qbg qbgVar, WindowInsets windowInsets) {
+        super(qbgVar, windowInsets);
+    }
+
+    @Override // lbg, hbg, nbg
+    public ut5 f(int i) {
+        return ut5.c(this.c.getInsets(pbg.a(i)));
+    }
+
+    @Override // lbg, hbg, nbg
+    public ut5 g(int i) {
+        return ut5.c(this.c.getInsetsIgnoringVisibility(pbg.a(i)));
+    }
+
+    @Override // lbg, hbg, nbg
+    public boolean p(int i) {
+        return this.c.isVisible(pbg.a(i));
     }
 }

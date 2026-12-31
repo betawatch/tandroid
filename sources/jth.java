@@ -1,19 +1,19 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class jth {
-    public static final Object a(nr7 nr7Var, eu8 eu8Var, Serializable serializable) {
-        nr7Var.getClass();
-        eu8Var.getClass();
-        Object obj = nr7Var.a.get(eu8Var);
-        if (obj instanceof byte[]) {
-            byte[] bArr = (byte[]) obj;
-            obj = Arrays.copyOf(bArr, bArr.length);
+public final class jth implements lw7 {
+    public static final jth a = new jth();
+
+    static {
+        emg.o(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, new rwg(1)), 2)), 3)));
+    }
+
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return obj == null ? serializable : obj;
+        throw null;
     }
 }

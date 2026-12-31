@@ -1,37 +1,30 @@
 // default package
 
-import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class yge extends ViewGroup.MarginLayoutParams {
-    public ahe a;
-    public ahe b;
+public final class yge extends TLMethod {
+    public ArrayList<y5c> stargift;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yge() {
-        super(-2, -2);
-        ahe aheVar = ahe.e;
-        this.a = aheVar;
-        this.b = aheVar;
-        setMargins(TLObject.FLAG_31, TLObject.FLAG_31, TLObject.FLAG_31, TLObject.FLAG_31);
-        this.a = aheVar;
-        this.b = aheVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return g8d.a(inputSerializedData, i, z);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || yge.class != obj.getClass()) {
-            return false;
-        }
-        yge ygeVar = (yge) obj;
-        return this.b.equals(ygeVar.b) && this.a.equals(ygeVar.a);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.craftStarGift";
     }
 
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1325832113);
+        Vector.serialize(outputSerializedData, this.stargift);
     }
 }

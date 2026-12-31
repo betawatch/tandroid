@@ -1,41 +1,41 @@
 // default package
 
-import org.telegram.ui.TwoStepVerificationActivity;
+import android.view.View;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hk1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zk1 b;
-    public final /* synthetic */ sbb c;
-    public final /* synthetic */ TwoStepVerificationActivity d;
+public final class hk1 extends a61 {
+    public final /* synthetic */ byte k;
+    public final /* synthetic */ Object l;
 
-    public /* synthetic */ hk1(zk1 zk1Var, sbb sbbVar, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
-        this.a = b;
-        this.b = zk1Var;
-        this.c = sbbVar;
-        this.d = twoStepVerificationActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hk1(hx8 hx8Var) {
+        super((View) null);
+        this.k = (byte) 2;
+        this.l = hx8Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
-        sbb sbbVar = this.c;
-        zk1 zk1Var = this.b;
+    @Override // a61
+    public final void b() {
+        byte b = this.k;
+        Object obj = this.l;
         switch (b) {
             case 0:
-                zk1Var.D0.setLoading(false);
-                sbbVar.presentFragment(twoStepVerificationActivity);
+                ((hc2) obj).B2();
                 break;
             case 1:
-                zk1Var.J0.setLoading(false);
-                sbbVar.presentFragment(twoStepVerificationActivity);
+                ((hc2) obj).B2();
                 break;
             default:
-                zk1Var.J0.setLoading(false);
-                sbbVar.presentFragment(twoStepVerificationActivity);
+                ((hx8) obj).invalidateSelf();
                 break;
         }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ hk1(hc2 hc2Var, hc2 hc2Var2, byte b) {
+        super(hc2Var);
+        this.k = b;
+        this.l = hc2Var2;
     }
 }

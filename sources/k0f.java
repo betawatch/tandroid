@@ -1,54 +1,64 @@
 // default package
 
-import java.util.Arrays;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class k0f {
-    public static final String f;
-    public static final String g;
-    public static final String h;
-    public static final String i;
-    public final int a;
-    public final a0f b;
-    public final boolean c;
-    public final int[] d;
-    public final boolean[] e;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class k0f extends hc2 {
+    private final Path Ye;
+    public final Paint Ze;
+    public final /* synthetic */ int af;
+    public final /* synthetic */ int bf;
+    public final /* synthetic */ int cf;
+    public final /* synthetic */ l0f df;
 
-    static {
-        String str = lbf.a;
-        f = "0";
-        g = "1";
-        h = "3";
-        i = "4";
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public k0f(l0f l0fVar, Context context, int i, wue wueVar, int i2, int i3, int i4) {
+        super(context, i, false, null, wueVar);
+        this.df = l0fVar;
+        this.af = i2;
+        this.bf = i3;
+        this.cf = i4;
+        this.Ye = new Path();
+        this.Ze = new Paint(1);
     }
 
-    public k0f(a0f a0fVar, boolean z, int[] iArr, boolean[] zArr) {
-        int i2 = a0fVar.a;
-        this.a = i2;
-        boolean z2 = false;
-        wyh.f(i2 == iArr.length && i2 == zArr.length);
-        this.b = a0fVar;
-        if (z && i2 > 1) {
-            z2 = true;
-        }
-        this.c = z2;
-        this.d = (int[]) iArr.clone();
-        this.e = (boolean[]) zArr.clone();
+    @Override // hc2
+    public final void l1(Canvas canvas) {
+        this.Y4 = 0;
+        this.Z4 = this.W4.size() - 1;
+        super.l1(canvas);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || k0f.class != obj.getClass()) {
-            return false;
-        }
-        k0f k0fVar = (k0f) obj;
-        return this.c == k0fVar.c && this.b.equals(k0fVar.b) && Arrays.equals(this.d, k0fVar.d) && Arrays.equals(this.e, k0fVar.e);
+    @Override // hc2, android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        int l2 = l2(this.af);
+        float d2 = d2(l2);
+        float c2 = c2(l2);
+        RectF rectF = pm.P;
+        rectF.set(getPollButtonsLeft(), d2, getPollButtonsRight(), c2);
+        this.Ye.rewind();
+        this.Ye.addRoundRect(rectF, pm.M(8.0f), pm.M(8.0f), Path.Direction.CW);
+        Paint paint = this.Ze;
+        paint.setColor(0);
+        paint.setShadowLayer(pm.M(2.0f), 0.0f, pm.M(0.66f), ave.q1(this.df.y * 0.2f, -16777216));
+        canvas.drawRoundRect(rectF, pm.M(8.0f), pm.M(8.0f), paint);
+        canvas.clipPath(this.Ye);
+        f1(canvas);
+        canvas.restore();
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(this.e) + ((Arrays.hashCode(this.d) + (((this.b.hashCode() * 31) + (this.c ? 1 : 0)) * 31)) * 31);
+    @Override // hc2, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(this.bf, this.cf);
+    }
+
+    @Override // hc2, android.view.View
+    public final void setPressed(boolean z) {
     }
 }

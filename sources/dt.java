@@ -1,47 +1,34 @@
 // default package
 
-import android.os.Build;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class dt {
-    public final String a;
-    public final el b;
+public final class dt implements gj7 {
+    public final int a;
+    public final String b;
 
-    public dt(String str, el elVar) {
-        String str2 = Build.MODEL;
-        String str3 = Build.VERSION.RELEASE;
-        str.getClass();
-        str2.getClass();
-        str3.getClass();
-        this.a = str;
-        this.b = elVar;
+    public dt(int i, String str) {
+        this.a = i;
+        this.b = str;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof dt)) {
-            return false;
-        }
-        dt dtVar = (dt) obj;
-        if (!vy5.a(this.a, dtVar.a)) {
-            return false;
-        }
-        String str = Build.MODEL;
-        if (!vy5.a(str, str)) {
-            return false;
-        }
-        String str2 = Build.VERSION.RELEASE;
-        return vy5.a(str2, str2) && this.b.equals(dtVar.b);
+    @Override // gj7
+    public final qq4 a() {
+        return null;
     }
 
-    public final int hashCode() {
-        return this.b.hashCode() + ((rl6.b.hashCode() + eu2.k((((Build.MODEL.hashCode() + (this.a.hashCode() * 31)) * 31) + 48517567) * 31, 31, Build.VERSION.RELEASE)) * 31);
+    @Override // gj7
+    public final byte[] c() {
+        return null;
     }
 
     public final String toString() {
-        return "ApplicationInfo(appId=" + this.a + ", deviceModel=" + Build.MODEL + ", sessionSdkVersion=3.0.8, osVersion=" + Build.VERSION.RELEASE + ", logEnvironment=" + rl6.b + ", androidAppInfo=" + this.b + ')';
+        StringBuilder sb = new StringBuilder("Ait(controlCode=");
+        sb.append(this.a);
+        sb.append(",url=");
+        return c50.k(sb, this.b, ")");
+    }
+
+    @Override // gj7
+    public final void b(cx6 cx6Var) {
     }
 }

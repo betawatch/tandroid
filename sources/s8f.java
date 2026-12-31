@@ -1,41 +1,54 @@
 // default package
 
-import java.util.Iterator;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class s8f implements Iterator {
-    public final /* synthetic */ byte a;
+public final class s8f {
+    public static final String f;
+    public static final String g;
+    public static final String h;
+    public static final String i;
+    public final int a;
+    public final i8f b;
+    public final boolean c;
+    public final int[] d;
+    public final boolean[] e;
 
-    @Override // java.util.Iterator
-    public final void remove() {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            case 4:
-                throw new UnsupportedOperationException();
-            case 5:
-                throw new UnsupportedOperationException();
-            case 6:
-                throw new UnsupportedOperationException();
-            case 7:
-                throw new UnsupportedOperationException();
-            case 8:
-                throw new UnsupportedOperationException();
-            case 9:
-                throw new UnsupportedOperationException();
-            case 10:
-                throw new UnsupportedOperationException();
-            case 11:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
+    static {
+        String str = pjf.a;
+        f = "0";
+        g = "1";
+        h = "3";
+        i = "4";
+    }
+
+    public s8f(i8f i8fVar, boolean z, int[] iArr, boolean[] zArr) {
+        int i2 = i8fVar.a;
+        this.a = i2;
+        boolean z2 = false;
+        a7i.f(i2 == iArr.length && i2 == zArr.length);
+        this.b = i8fVar;
+        if (z && i2 > 1) {
+            z2 = true;
         }
+        this.c = z2;
+        this.d = (int[]) iArr.clone();
+        this.e = (boolean[]) zArr.clone();
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || s8f.class != obj.getClass()) {
+            return false;
+        }
+        s8f s8fVar = (s8f) obj;
+        return this.c == s8fVar.c && this.b.equals(s8fVar.b) && Arrays.equals(this.d, s8fVar.d) && Arrays.equals(this.e, s8fVar.e);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.e) + ((Arrays.hashCode(this.d) + (((this.b.hashCode() * 31) + (this.c ? 1 : 0)) * 31)) * 31);
     }
 }

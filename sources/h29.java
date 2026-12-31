@@ -1,65 +1,81 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.DataSettingsActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.ThemeActivity;
+import android.content.SharedPreferences;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h29 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e b;
+public final class h29 implements ss7 {
+    public static final h29 c;
+    public static final List d;
+    public boolean a;
+    public nv8 b;
 
-    public /* synthetic */ h29(e eVar, byte b) {
-        this.a = b;
-        this.b = eVar;
+    static {
+        h29 h29Var = new h29();
+        h29Var.b = new nv8(h29Var, (byte) 11);
+        c = h29Var;
+        d = Arrays.asList(5, 10, 15, 30, 60);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                eVar.presentFragment(new DataSettingsActivity());
-                break;
-            case 1:
-                eVar.presentFragment(new DataSettingsActivity());
-                break;
-            case 2:
-                eVar.presentFragment(new re9());
-                break;
-            case 3:
-                eVar.presentFragment(new wrf());
-                break;
-            case 4:
-                wrf.X0(eVar.getContext(), eVar.getResourceProvider());
-                break;
-            case 5:
-                qk.q0(7, null, eVar);
-                break;
-            case 6:
-                qk.q0(8, null, eVar);
-                break;
-            case 7:
-                ThemeActivity themeActivity = new ThemeActivity(0);
-                themeActivity.b1 = true;
-                eVar.presentFragment(themeActivity);
-                break;
-            case 8:
-                mob.t(1, eVar);
-                break;
-            case 9:
-                eVar.presentFragment(new PremiumPreviewFragment(0, "summarize_limit"));
-                break;
-            default:
-                if (v41.a(eVar)) {
-                    v41.b0(eVar).I(R.raw.contact_check, fj6.M0(2131742558, null), fj6.M0(2131742557, null)).j();
-                    break;
+    public final void a() {
+        this.a = false;
+        if (oia.W0) {
+            ArrayList arrayList = new ArrayList(oia.v1);
+            Collections.sort(arrayList, new eh7((byte) 21));
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                nia niaVar = (nia) obj;
+                if (niaVar != oia.x1 && !niaVar.c && niaVar.d) {
+                    SharedPreferences.Editor edit = gg7.g1().edit();
+                    edit.putBoolean("proxy_enabled", true);
+                    niaVar.a.i(edit);
+                    edit.apply();
+                    oia.x1 = niaVar;
+                    ws7.e().k(ws7.J4, new Object[0]);
+                    ws7.e().k(ws7.L4, new Object[0]);
+                    ConnectionsManager.setProxySettings(true, oia.x1.a);
+                    return;
                 }
-                break;
+            }
+        }
+    }
+
+    @Override // ss7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        nv8 nv8Var = this.b;
+        if (i == ws7.K4) {
+            boolean z = oia.a;
+            if (gg7.g1().getBoolean("proxy_enabled", false) && oia.x1 != null && oia.W0 && oia.v1.size() > 1 && this.a) {
+                a();
+                return;
+            }
+            return;
+        }
+        if (i == ws7.J4) {
+            pm.r(nv8Var);
+            return;
+        }
+        if (i == ws7.V1 && i2 == zhf.w0) {
+            boolean z2 = oia.a;
+            if (((!gg7.g1().getBoolean("proxy_enabled", false) || oia.x1 == null) && !oia.W0) || oia.v1.size() <= 1) {
+                return;
+            }
+            if (ConnectionsManager.getInstance(i2).getConnectionState() != 4) {
+                pm.r(nv8Var);
+            } else {
+                if (this.a) {
+                    return;
+                }
+                pm.i3(nv8Var, ((Integer) d.get(oia.X0)).intValue() * 1000);
+            }
         }
     }
 }

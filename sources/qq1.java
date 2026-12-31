@@ -1,39 +1,46 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final class qq1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yv1 b;
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ c99 e;
+    public final /* synthetic */ float f;
+    public final /* synthetic */ float h;
+    public final /* synthetic */ p99 n;
+    public final /* synthetic */ z77 r;
+    public final /* synthetic */ wu1 s;
 
-    public /* synthetic */ qq1(yv1 yv1Var, byte b) {
-        this.a = b;
-        this.b = yv1Var;
+    public qq1(wu1 wu1Var, boolean z, boolean z2, int i, boolean z3, c99 c99Var, float f, float f2, p99 p99Var, z77 z77Var) {
+        this.s = wu1Var;
+        this.a = z;
+        this.b = z2;
+        this.c = i;
+        this.d = z3;
+        this.e = c99Var;
+        this.f = f;
+        this.h = f2;
+        this.n = p99Var;
+        this.r = z77Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        b12 b12Var;
-        FrameLayout frameLayout;
-        byte b = this.a;
-        yv1 yv1Var = this.b;
-        switch (b) {
-            case 0:
-                if (yv1Var.h3 == this && (b12Var = yv1Var.f1) != null && (frameLayout = yv1Var.g3) != null) {
-                    b12Var.j(frameLayout, false, true);
-                    break;
-                }
-                break;
-            default:
-                AnimatorSet animatorSet = yv1Var.Ea;
-                if (animatorSet != null && !animatorSet.isRunning()) {
-                    yv1Var.Ea.start();
-                    break;
-                }
-                break;
+        if (this.a) {
+            return;
+        }
+        wu1 wu1Var = this.s;
+        if (wu1Var.sd != null) {
+            wu1Var.sd = null;
+            if (this.b) {
+                wu1Var.G6(new pq1(this, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 0));
+            } else {
+                wu1Var.G6(new xi1(this, this.r, (byte) 21));
+            }
+            wu1Var.T5(true);
         }
     }
 }

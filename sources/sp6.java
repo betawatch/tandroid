@@ -1,354 +1,231 @@
 // default package
 
-import java.util.Arrays;
+import android.util.Pair;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class sp6 implements Cloneable {
-    public /* synthetic */ boolean a;
-    public /* synthetic */ long[] b;
-    public /* synthetic */ Object[] c;
-    public /* synthetic */ int d;
+public final class sp6 extends lcg {
+    public final boolean l;
+    public final yye m;
+    public final wye n;
+    public qp6 o;
+    public pp6 p;
+    public boolean q;
+    public boolean r;
+    public boolean s;
 
-    public sp6(int i) {
-        if (i == 0) {
-            this.b = vy5.b;
-            this.c = vy5.c;
-            return;
-        }
-        int i2 = i << 3;
-        int i3 = 4;
-        while (true) {
-            if (i3 >= 32) {
-                break;
-            }
-            int i4 = (1 << i3) - 12;
-            if (i2 <= i4) {
-                i2 = i4;
-                break;
-            }
-            i3++;
-        }
-        int i5 = i2 / 8;
-        this.b = new long[i5];
-        this.c = new Object[i5];
-    }
-
-    public final void a(long j, Long l) {
-        int i = this.d;
-        if (i != 0 && j <= this.b[i - 1]) {
-            k(j, l);
-            return;
-        }
-        if (this.a) {
-            long[] jArr = this.b;
-            if (i >= jArr.length) {
-                Object[] objArr = this.c;
-                int i2 = 0;
-                for (int i3 = 0; i3 < i; i3++) {
-                    Object obj = objArr[i3];
-                    if (obj != wgg.a) {
-                        if (i3 != i2) {
-                            jArr[i2] = jArr[i3];
-                            objArr[i2] = obj;
-                            objArr[i3] = null;
-                        }
-                        i2++;
-                    }
-                }
-                this.a = false;
-                this.d = i2;
-                i = i2;
-            }
-        }
-        if (i >= this.b.length) {
-            int i4 = (i + 1) << 3;
-            int i5 = 4;
-            while (true) {
-                if (i5 >= 32) {
-                    break;
-                }
-                int i6 = (1 << i5) - 12;
-                if (i4 <= i6) {
-                    i4 = i6;
-                    break;
-                }
-                i5++;
-            }
-            int i7 = i4 / 8;
-            this.b = Arrays.copyOf(this.b, i7);
-            this.c = Arrays.copyOf(this.c, i7);
-        }
-        this.b[i] = j;
-        this.c[i] = l;
-        this.d = i + 1;
-    }
-
-    public final void b() {
-        int i = this.d;
-        Object[] objArr = this.c;
-        for (int i2 = 0; i2 < i; i2++) {
-            objArr[i2] = null;
-        }
-        this.d = 0;
-        this.a = false;
-    }
-
-    /* renamed from: c, reason: merged with bridge method [inline-methods] */
-    public final sp6 clone() {
-        Object clone = super.clone();
-        clone.getClass();
-        sp6 sp6Var = (sp6) clone;
-        sp6Var.b = (long[]) this.b.clone();
-        sp6Var.c = (Object[]) this.c.clone();
-        return sp6Var;
-    }
-
-    public final boolean d(long j) {
-        return h(j) >= 0;
-    }
-
-    public final void e(long j) {
-        int c = vy5.c(this.b, this.d, j);
-        if (c >= 0) {
-            Object[] objArr = this.c;
-            Object obj = objArr[c];
-            Object obj2 = wgg.a;
-            if (obj != obj2) {
-                objArr[c] = obj2;
-                this.a = true;
-            }
+    public sp6(li0 li0Var, boolean z) {
+        super(li0Var);
+        this.l = z && li0Var.j();
+        this.m = new yye();
+        this.n = new wye();
+        zye h = li0Var.h();
+        if (h == null) {
+            this.o = new qp6(new rp6(li0Var.i()), yye.p, qp6.h);
+        } else {
+            this.o = new qp6(h, null, null);
+            this.s = true;
         }
     }
 
-    public final Object f(long j) {
+    /* JADX WARN: Removed duplicated region for block: B:12:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x0083  */
+    /* JADX WARN: Removed duplicated region for block: B:38:0x008f  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x00c9  */
+    @Override // lcg
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void A(zye zyeVar) {
+        long j;
+        qp6 qp6Var;
+        pp6 pp6Var;
         Object obj;
-        int c = vy5.c(this.b, this.d, j);
-        if (c < 0 || (obj = this.c[c]) == wgg.a) {
-            return null;
-        }
-        return obj;
-    }
-
-    public final Object g(long j, Object obj) {
-        Object obj2;
-        int c = vy5.c(this.b, this.d, j);
-        return (c < 0 || (obj2 = this.c[c]) == wgg.a) ? obj : obj2;
-    }
-
-    public final int h(long j) {
-        if (this.a) {
-            int i = this.d;
-            long[] jArr = this.b;
-            Object[] objArr = this.c;
-            int i2 = 0;
-            for (int i3 = 0; i3 < i; i3++) {
-                Object obj = objArr[i3];
-                if (obj != wgg.a) {
-                    if (i3 != i2) {
-                        jArr[i2] = jArr[i3];
-                        objArr[i2] = obj;
-                        objArr[i3] = null;
+        k37 a;
+        qp6 qp6Var2;
+        if (this.r) {
+            qp6 qp6Var3 = this.o;
+            this.o = new qp6(zyeVar, qp6Var3.f, qp6Var3.g);
+            pp6 pp6Var2 = this.p;
+            if (pp6Var2 != null) {
+                D(pp6Var2.h);
+            }
+        } else if (zyeVar.p()) {
+            if (this.s) {
+                qp6 qp6Var4 = this.o;
+                qp6Var2 = new qp6(zyeVar, qp6Var4.f, qp6Var4.g);
+            } else {
+                qp6Var2 = new qp6(zyeVar, yye.p, qp6.h);
+            }
+            this.o = qp6Var2;
+        } else {
+            yye yyeVar = this.m;
+            zyeVar.n(0, yyeVar);
+            long j2 = yyeVar.k;
+            Object obj2 = yyeVar.a;
+            pp6 pp6Var3 = this.p;
+            wye wyeVar = this.n;
+            if (pp6Var3 != null) {
+                long j3 = pp6Var3.b;
+                this.o.g(pp6Var3.a.a, wyeVar);
+                long j4 = wyeVar.e + j3;
+                this.o.m(0, yyeVar, 0L);
+                if (j4 != yyeVar.k) {
+                    j = j4;
+                    Pair i = zyeVar.i(yyeVar, wyeVar, 0, j);
+                    Object obj3 = i.first;
+                    long longValue = ((Long) i.second).longValue();
+                    if (this.s) {
+                        qp6Var = new qp6(zyeVar, obj2, obj3);
+                    } else {
+                        qp6 qp6Var5 = this.o;
+                        qp6Var = new qp6(zyeVar, qp6Var5.f, qp6Var5.g);
                     }
-                    i2++;
+                    this.o = qp6Var;
+                    pp6Var = this.p;
+                    if (pp6Var != null && D(longValue)) {
+                        k37 k37Var = pp6Var.a;
+                        obj = k37Var.a;
+                        if (this.o.g != null && obj.equals(qp6.h)) {
+                            obj = this.o.g;
+                        }
+                        a = k37Var.a(obj);
+                        this.s = true;
+                        this.r = true;
+                        n(this.o);
+                        if (a != null) {
+                            pp6 pp6Var4 = this.p;
+                            pp6Var4.getClass();
+                            pp6Var4.a(a);
+                            return;
+                        }
+                        return;
+                    }
                 }
             }
-            this.a = false;
-            this.d = i2;
-        }
-        return vy5.c(this.b, this.d, j);
-    }
-
-    public final boolean i() {
-        return m() == 0;
-    }
-
-    public final long j(int i) {
-        int i2;
-        if (i < 0 || i >= (i2 = this.d)) {
-            xha.n(mob.j(i, "Expected index to be within 0..size()-1, but was "));
-            return 0L;
-        }
-        if (this.a) {
-            long[] jArr = this.b;
-            Object[] objArr = this.c;
-            int i3 = 0;
-            for (int i4 = 0; i4 < i2; i4++) {
-                Object obj = objArr[i4];
-                if (obj != wgg.a) {
-                    if (i4 != i3) {
-                        jArr[i3] = jArr[i4];
-                        objArr[i3] = obj;
-                        objArr[i4] = null;
-                    }
-                    i3++;
+            j = j2;
+            Pair i2 = zyeVar.i(yyeVar, wyeVar, 0, j);
+            Object obj32 = i2.first;
+            long longValue2 = ((Long) i2.second).longValue();
+            if (this.s) {
+            }
+            this.o = qp6Var;
+            pp6Var = this.p;
+            if (pp6Var != null) {
+                k37 k37Var2 = pp6Var.a;
+                obj = k37Var2.a;
+                if (this.o.g != null) {
+                    obj = this.o.g;
+                }
+                a = k37Var2.a(obj);
+                this.s = true;
+                this.r = true;
+                n(this.o);
+                if (a != null) {
                 }
             }
-            this.a = false;
-            this.d = i3;
         }
-        return this.b[i];
+        a = null;
+        this.s = true;
+        this.r = true;
+        n(this.o);
+        if (a != null) {
+        }
     }
 
-    public final void k(long j, Object obj) {
-        int c = vy5.c(this.b, this.d, j);
-        if (c >= 0) {
-            this.c[c] = obj;
+    @Override // lcg
+    public final void B() {
+        if (this.l) {
             return;
         }
-        int i = ~c;
-        int i2 = this.d;
-        Object obj2 = wgg.a;
-        if (i < i2) {
-            Object[] objArr = this.c;
-            if (objArr[i] == obj2) {
-                this.b[i] = j;
-                objArr[i] = obj;
-                return;
-            }
-        }
-        if (this.a) {
-            long[] jArr = this.b;
-            if (i2 >= jArr.length) {
-                Object[] objArr2 = this.c;
-                int i3 = 0;
-                for (int i4 = 0; i4 < i2; i4++) {
-                    Object obj3 = objArr2[i4];
-                    if (obj3 != obj2) {
-                        if (i4 != i3) {
-                            jArr[i3] = jArr[i4];
-                            objArr2[i3] = obj3;
-                            objArr2[i4] = null;
-                        }
-                        i3++;
-                    }
-                }
-                this.a = false;
-                this.d = i3;
-                i = ~vy5.c(this.b, i3, j);
-            }
-        }
-        int i5 = this.d;
-        if (i5 >= this.b.length) {
-            int i6 = (i5 + 1) << 3;
-            int i7 = 4;
-            while (true) {
-                if (i7 >= 32) {
-                    break;
-                }
-                int i8 = (1 << i7) - 12;
-                if (i6 <= i8) {
-                    i6 = i8;
-                    break;
-                }
-                i7++;
-            }
-            int i9 = i6 / 8;
-            this.b = Arrays.copyOf(this.b, i9);
-            this.c = Arrays.copyOf(this.c, i9);
-        }
-        int i10 = this.d - i;
-        if (i10 != 0) {
-            long[] jArr2 = this.b;
-            int i11 = i + 1;
-            jArr2.getClass();
-            System.arraycopy(jArr2, i, jArr2, i11, i10);
-            Object[] objArr3 = this.c;
-            eu.c(i11, i, this.d, objArr3, objArr3);
-        }
-        this.b[i] = j;
-        this.c[i] = obj;
-        this.d++;
+        this.q = true;
+        y(null, this.k);
     }
 
-    public final void l(long j) {
-        int c = vy5.c(this.b, this.d, j);
-        if (c >= 0) {
-            Object[] objArr = this.c;
-            Object obj = objArr[c];
-            Object obj2 = wgg.a;
-            if (obj != obj2) {
-                objArr[c] = obj2;
-                this.a = true;
+    @Override // li0
+    /* renamed from: C, reason: merged with bridge method [inline-methods] */
+    public final pp6 c(k37 k37Var, oh2 oh2Var, long j) {
+        pp6 pp6Var = new pp6(k37Var, oh2Var, j);
+        a7i.q(pp6Var.d == null);
+        li0 li0Var = this.k;
+        pp6Var.d = li0Var;
+        if (!this.r) {
+            this.p = pp6Var;
+            if (!this.q) {
+                this.q = true;
+                y(null, li0Var);
             }
+            return pp6Var;
+        }
+        Object obj = k37Var.a;
+        if (this.o.g != null && obj.equals(qp6.h)) {
+            obj = this.o.g;
+        }
+        pp6Var.a(k37Var.a(obj));
+        return pp6Var;
+    }
+
+    public final boolean D(long j) {
+        pp6 pp6Var = this.p;
+        int b = this.o.b(pp6Var.a.a);
+        if (b == -1) {
+            return false;
+        }
+        qp6 qp6Var = this.o;
+        wye wyeVar = this.n;
+        qp6Var.f(b, wyeVar, false);
+        long j2 = wyeVar.d;
+        if (j2 != -9223372036854775807L && j >= j2) {
+            j = Math.max(0L, j2 - 1);
+        }
+        pp6Var.h = j;
+        return true;
+    }
+
+    @Override // lcg, li0
+    public final boolean a(ww6 ww6Var) {
+        return this.k.a(ww6Var);
+    }
+
+    @Override // li0
+    public final void o(px6 px6Var) {
+        pp6 pp6Var = (pp6) px6Var;
+        if (pp6Var.e != null) {
+            li0 li0Var = pp6Var.d;
+            li0Var.getClass();
+            li0Var.o(pp6Var.e);
+        }
+        if (px6Var == this.p) {
+            this.p = null;
         }
     }
 
-    public final int m() {
-        if (this.a) {
-            int i = this.d;
-            long[] jArr = this.b;
-            Object[] objArr = this.c;
-            int i2 = 0;
-            for (int i3 = 0; i3 < i; i3++) {
-                Object obj = objArr[i3];
-                if (obj != wgg.a) {
-                    if (i3 != i2) {
-                        jArr[i2] = jArr[i3];
-                        objArr[i2] = obj;
-                        objArr[i3] = null;
-                    }
-                    i2++;
-                }
-            }
-            this.a = false;
-            this.d = i2;
-        }
-        return this.d;
+    @Override // or2, li0
+    public final void q() {
+        this.r = false;
+        this.q = false;
+        super.q();
     }
 
-    public final Object n(int i) {
-        int i2;
-        if (i < 0 || i >= (i2 = this.d)) {
-            xha.n(mob.j(i, "Expected index to be within 0..size()-1, but was "));
-            return null;
+    @Override // lcg, li0
+    public final void t(ww6 ww6Var) {
+        if (this.s) {
+            qp6 qp6Var = this.o;
+            zye zyeVar = qp6Var.e;
+            this.o = new qp6(zyeVar instanceof pze ? new pze(((pze) zyeVar).e, ww6Var) : new pze(zyeVar, ww6Var), qp6Var.f, qp6Var.g);
+        } else {
+            this.o = new qp6(new rp6(ww6Var), yye.p, qp6.h);
         }
-        if (this.a) {
-            long[] jArr = this.b;
-            Object[] objArr = this.c;
-            int i3 = 0;
-            for (int i4 = 0; i4 < i2; i4++) {
-                Object obj = objArr[i4];
-                if (obj != wgg.a) {
-                    if (i4 != i3) {
-                        jArr[i3] = jArr[i4];
-                        objArr[i3] = obj;
-                        objArr[i4] = null;
-                    }
-                    i3++;
-                }
-            }
-            this.a = false;
-            this.d = i3;
-        }
-        return this.c[i];
+        this.k.t(ww6Var);
     }
 
-    public final String toString() {
-        if (m() <= 0) {
-            return "{}";
+    @Override // lcg
+    public final k37 z(k37 k37Var) {
+        Object obj = k37Var.a;
+        Object obj2 = this.o.g;
+        if (obj2 != null && obj2.equals(obj)) {
+            obj = qp6.h;
         }
-        StringBuilder sb = new StringBuilder(this.d * 28);
-        sb.append('{');
-        int i = this.d;
-        for (int i2 = 0; i2 < i; i2++) {
-            if (i2 > 0) {
-                sb.append(", ");
-            }
-            sb.append(j(i2));
-            sb.append('=');
-            Object n = n(i2);
-            if (n != sb) {
-                sb.append(n);
-            } else {
-                sb.append("(this Map)");
-            }
-        }
-        sb.append('}');
-        return sb.toString();
-    }
-
-    public sp6() {
-        this(10);
+        return k37Var.a(obj);
     }
 }

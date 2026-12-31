@@ -1,201 +1,150 @@
 // default package
 
+import android.content.res.Resources;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Matrix;
+import android.graphics.Outline;
+import android.graphics.Paint;
 import android.graphics.Rect;
-import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
-import android.text.TextUtils;
-import android.view.MotionEvent;
-import java.util.ArrayList;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.Gravity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class xt9 extends tt9 {
-    public final wu9 c0;
-    public final wu9 d0;
-    public final boolean e0;
-    public final ike[] f0;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class xt9 extends Drawable {
+    public final Bitmap a;
+    public final BitmapShader d;
+    public float f;
+    public final int j;
+    public final int k;
+    public final byte b = 119;
+    public final Paint c = new Paint(3);
+    public final Matrix e = new Matrix();
+    public final Rect g = new Rect();
+    public final RectF h = new RectF();
+    public boolean i = true;
 
-    public xt9(xu9 xu9Var, Rect rect, int i, CharSequence charSequence, CharSequence charSequence2) {
-        super(xu9Var, rect, i);
-        wu9 wu9Var = !TextUtils.isEmpty(charSequence) ? new wu9(xu9Var, charSequence, this.c) : null;
-        this.c0 = wu9Var;
-        wu9 wu9Var2 = TextUtils.isEmpty(charSequence2) ? null : new wu9(xu9Var, charSequence2, this.c);
-        this.d0 = wu9Var2;
-        this.e0 = xu9Var.H();
-        ArrayList arrayList = new ArrayList(2);
-        if (wu9Var != null) {
-            arrayList.add(wu9Var);
-        }
-        if (wu9Var2 != null) {
-            arrayList.add(wu9Var2);
-        }
-        this.f0 = (ike[]) arrayList.toArray(new ike[0]);
-    }
-
-    @Override // tt9
-    public final int J() {
-        Rect rect = this.b;
-        int i = rect.top;
-        wu9 wu9Var = this.c0;
-        int k0 = k0() + (wu9Var != null ? wu9Var.b.getHeight() : 0) + i;
-        wu9 wu9Var2 = this.d0;
-        return k0 + (wu9Var2 != null ? wu9Var2.b.getHeight() : 0) + rect.bottom;
-    }
-
-    @Override // tt9
-    public final int K() {
-        int i;
-        int i2;
-        Rect rect = this.b;
-        wu9 wu9Var = this.d0;
-        if (wu9Var != null) {
-            i = wu9Var.q() + rect.left;
-            i2 = rect.right;
+    public xt9(Resources resources, Bitmap bitmap) {
+        int i = resources != null ? resources.getDisplayMetrics().densityDpi : ws7.p2;
+        this.a = bitmap;
+        if (bitmap == null) {
+            this.k = -1;
+            this.j = -1;
+            this.d = null;
         } else {
-            i = rect.left;
-            wu9 wu9Var2 = this.c0;
-            if (wu9Var2 != null) {
-                return wu9Var2.q() + i + rect.right;
+            this.j = bitmap.getScaledWidth(i);
+            this.k = bitmap.getScaledHeight(i);
+            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+            this.d = new BitmapShader(bitmap, tileMode, tileMode);
+        }
+    }
+
+    public final void a() {
+        if (this.i) {
+            Gravity.apply(this.b, this.j, this.k, getBounds(), this.g, 0);
+            Rect rect = this.g;
+            RectF rectF = this.h;
+            rectF.set(rect);
+            BitmapShader bitmapShader = this.d;
+            if (bitmapShader != null) {
+                float f = rectF.left;
+                float f2 = rectF.top;
+                Matrix matrix = this.e;
+                matrix.setTranslate(f, f2);
+                float width = rectF.width();
+                Bitmap bitmap = this.a;
+                matrix.preScale(width / bitmap.getWidth(), rectF.height() / bitmap.getHeight());
+                bitmapShader.setLocalMatrix(matrix);
+                this.c.setShader(bitmapShader);
             }
-            i2 = rect.right;
-        }
-        return i + i2;
-    }
-
-    @Override // tt9
-    public final int L() {
-        wu9 wu9Var = this.c0;
-        int max = wu9Var != null ? Math.max(0, wu9Var.r()) : 0;
-        wu9 wu9Var2 = this.d0;
-        if (wu9Var2 != null) {
-            max = Math.max(max, wu9Var2.r());
-        }
-        Rect rect = this.b;
-        return rect.left + max + rect.right;
-    }
-
-    @Override // tt9
-    public final ike[] M() {
-        return this.f0;
-    }
-
-    @Override // tt9
-    public final void U() {
-        wu9 wu9Var = this.c0;
-        if (wu9Var != null) {
-            wu9Var.k(this.b0);
-        }
-        wu9 wu9Var2 = this.d0;
-        if (wu9Var2 != null) {
-            wu9Var2.k(this.b0);
+            this.i = false;
         }
     }
 
-    @Override // tt9
-    public final void W() {
-        wu9 wu9Var = this.c0;
-        if (wu9Var != null) {
-            wu9Var.h(this.b0);
-        }
-        wu9 wu9Var2 = this.d0;
-        if (wu9Var2 != null) {
-            wu9Var2.h(this.b0);
-        }
-    }
-
-    @Override // tt9
-    public final void X(Canvas canvas) {
-        wu9 wu9Var = this.c0;
-        if (wu9Var != null) {
-            wu9Var.d(canvas, wu9Var.W);
-        }
-        wu9 wu9Var2 = this.d0;
-        if (wu9Var2 != null) {
-            canvas.save();
-            canvas.translate(j0(), k0() + (wu9Var != null ? wu9Var.b.getHeight() : 0));
-            wu9Var2.d(canvas, wu9Var2.W);
-            canvas.restore();
-        }
-    }
-
-    @Override // tt9
-    public final boolean Z(MotionEvent motionEvent) {
-        wu9 wu9Var = this.c0;
-        int height = wu9Var != null ? wu9Var.b.getHeight() : 0;
-        int k0 = k0();
-        float y = motionEvent.getY();
-        int i = this.b.top;
-        float f = y - i;
-        if (wu9Var != null && f >= 0.0f && f < height) {
-            motionEvent.offsetLocation(0.0f, -i);
-            boolean t = wu9Var.t(motionEvent);
-            motionEvent.offsetLocation(0.0f, r5.top);
-            return t;
-        }
-        wu9 wu9Var2 = this.d0;
-        if (wu9Var2 == null || f < height + k0) {
-            return false;
-        }
-        int j0 = j0();
-        motionEvent.offsetLocation(-j0, -r6);
-        boolean t2 = wu9Var2.t(motionEvent);
-        motionEvent.offsetLocation(j0, i + height + k0);
-        return t2;
-    }
-
-    @Override // tt9
-    public final void a0(int i, int i2, int i3) {
-        this.Y = i;
-        this.Z = i2;
-        this.a0 = i3;
-        wu9 wu9Var = this.c0;
-        if (wu9Var != null) {
-            wu9Var.c = i - wu9Var.f;
-            wu9Var.d = i2;
-            wu9Var.e = i3;
-        }
-        wu9 wu9Var2 = this.d0;
-        if (wu9Var2 != null) {
-            wu9Var2.c = (j0() + i) - wu9Var2.f;
-            wu9Var2.d = k0() + (wu9Var != null ? wu9Var.b.getHeight() : 0) + i2;
-            wu9Var2.e = i3;
-        }
-    }
-
-    public final int j0() {
-        wu9 wu9Var = this.d0;
-        if (wu9Var == null || !this.e0) {
-            return 0;
-        }
-        int i = this.a.C;
-        Rect rect = this.b;
-        return Math.max(0, ((i - rect.left) - rect.right) - wu9Var.r());
-    }
-
-    public final int k0() {
-        if (this.c0 == null || this.d0 == null) {
-            return 0;
-        }
-        return nm.M(4.0f);
-    }
-
-    @Override // tt9
-    public final void l(SpannableStringBuilder spannableStringBuilder) {
-        StaticLayout staticLayout;
-        tt9.m(spannableStringBuilder, this.c0, null);
-        wu9 wu9Var = this.d0;
-        if (wu9Var == null || (staticLayout = wu9Var.b) == null || TextUtils.isEmpty(staticLayout.getText())) {
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Bitmap bitmap = this.a;
+        if (bitmap == null) {
             return;
         }
-        if (spannableStringBuilder.length() > 0 && spannableStringBuilder.charAt(spannableStringBuilder.length() - 1) != '\n') {
-            spannableStringBuilder.append('\n');
+        a();
+        Paint paint = this.c;
+        if (paint.getShader() == null) {
+            canvas.drawBitmap(bitmap, (Rect) null, this.g, paint);
+            return;
         }
-        spannableStringBuilder.append(staticLayout.getText());
+        RectF rectF = this.h;
+        float f = this.f;
+        canvas.drawRoundRect(rectF, f, f, paint);
     }
 
-    @Override // tt9
-    public final boolean w() {
-        return false;
+    @Override // android.graphics.drawable.Drawable
+    public final int getAlpha() {
+        return this.c.getAlpha();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final ColorFilter getColorFilter() {
+        return this.c.getColorFilter();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return this.k;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return this.j;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        Bitmap bitmap;
+        return (this.b != 119 || (bitmap = this.a) == null || bitmap.hasAlpha() || this.c.getAlpha() < 255 || this.f > 0.05f) ? -3 : -1;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void getOutline(Outline outline) {
+        a();
+        outline.setRoundRect(this.g, this.f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        this.i = true;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        Paint paint = this.c;
+        if (i != paint.getAlpha()) {
+            paint.setAlpha(i);
+            invalidateSelf();
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.c.setColorFilter(colorFilter);
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setDither(boolean z) {
+        this.c.setDither(z);
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setFilterBitmap(boolean z) {
+        this.c.setFilterBitmap(z);
+        invalidateSelf();
     }
 }

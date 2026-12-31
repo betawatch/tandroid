@@ -3,28 +3,28 @@ package com.google.android.recaptcha.internal;
 import android.app.Application;
 import com.google.android.gms.tasks.Task;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-final class zzr extends lqb implements lx4 {
+final class zzr extends ajb implements vu4 {
     int zza;
     final /* synthetic */ zzu zzb;
     final /* synthetic */ String zzc;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzr(zzu zzuVar, String str, wy2 wy2Var) {
-        super(2, wy2Var);
+    public zzr(zzu zzuVar, String str, hx2 hx2Var) {
+        super(2, hx2Var);
         this.zzb = zzuVar;
         this.zzc = str;
     }
 
-    @Override // oh0
-    public final wy2 create(Object obj, wy2 wy2Var) {
-        return new zzr(this.zzb, this.zzc, wy2Var);
+    @Override // ih0
+    public final hx2 create(Object obj, hx2 hx2Var) {
+        return new zzr(this.zzb, this.zzc, hx2Var);
     }
 
-    @Override // lx4
+    @Override // vu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzr) create((zzhk) obj, (wy2) obj2)).invokeSuspend(a8f.a);
+        return ((zzr) create((zzhk) obj, (hx2) obj2)).invokeSuspend(fgf.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:22:0x0080, code lost:
@@ -39,31 +39,31 @@ final class zzr extends lqb implements lx4 {
     
         if (r10 != r3) goto L15;
      */
-    @Override // oh0
+    @Override // ih0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object invokeSuspend(Object obj) {
-        dh3 dh3Var;
+        mf3 mf3Var;
         String str;
         int i = this.zza;
-        sz2 sz2Var = sz2.a;
+        dy2 dy2Var = dy2.a;
         try {
             try {
                 if (i == 0) {
-                    wzh.b(obj);
-                    dh3Var = this.zzb.zzc;
-                    if (dh3Var == null) {
-                        dh3Var = null;
+                    x7i.b(obj);
+                    mf3Var = this.zzb.zzc;
+                    if (mf3Var == null) {
+                        mf3Var = null;
                     }
                     this.zza = 1;
-                    obj = dh3Var.await(this);
+                    obj = mf3Var.await(this);
                 } else {
                     if (i != 1) {
-                        wzh.b(obj);
-                        String str2 = ((u84) obj).a;
+                        x7i.b(obj);
+                        String str2 = ((t64) obj).a;
                         if (str2 == null) {
-                            rfe.b("Required value was null.");
+                            une.b("Required value was null.");
                             return null;
                         }
                         String str3 = this.zzc;
@@ -72,35 +72,35 @@ final class zzr extends lqb implements lx4 {
                         zzxi zzf2 = zzxj.zzf();
                         zzf2.zze(str2);
                         zzf.zzf((zzxj) zzf2.zzk());
-                        return new co9((zzxx) zzf.zzk());
+                        return new pi9((zzxx) zzf.zzk());
                     }
-                    wzh.b(obj);
+                    x7i.b(obj);
                 }
-                t84 t84Var = new t84();
+                s64 s64Var = new s64();
                 zzu zzuVar = this.zzb;
                 str = zzuVar.zzb;
                 if (str == null) {
                     str = null;
                 }
-                t84Var.a = str;
-                t84Var.b = this.zzc;
+                s64Var.a = str;
+                s64Var.b = this.zzc;
                 Application zzl = zzu.zzl(zzuVar);
                 zzl.getClass();
-                if4 if4Var = new if4(zzl, if4.s, jp.g, t75.c);
-                the b = uhe.b();
-                b.c = new tc4[]{ong.a};
-                b.a = new ovf(t84Var, (byte) 10);
+                fd4 fd4Var = new fd4(zzl, fd4.s, lp.g, y45.c);
+                wqe b = xqe.b();
+                b.c = new sa4[]{nxg.a};
+                b.a = new w6b(s64Var, (byte) 18);
                 b.d = (char) 34002;
-                Task e = if4Var.e(0, b.a());
+                Task e = fd4Var.e(0, b.a());
                 e.getClass();
-                dh3 zza = zzdf.zza(e);
+                mf3 zza = zzdf.zza(e);
                 this.zza = 2;
                 obj = zza.await(this);
             } catch (Exception unused) {
-                return new co9(new bo9(new zzcg(zzce.zzb, zzcd.zzat, null, null, 12, null)));
+                return new pi9(new oi9(new zzcg(zzce.zzb, zzcd.zzat, null, null, 12, null)));
             }
         } catch (Exception unused2) {
-            return new co9(new bo9(new zzcg(zzce.zzb, zzcd.zzau, null, null, 12, null)));
+            return new pi9(new oi9(new zzcg(zzce.zzb, zzcd.zzau, null, null, 12, null)));
         }
     }
 }

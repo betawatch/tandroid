@@ -1,48 +1,90 @@
 // default package
 
-import android.util.SparseBooleanArray;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
+import java.lang.reflect.Field;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class cq8 {
-    public static final dp4 b;
-    public static final dp4 c;
-    public final f51 a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class cq8 extends erf {
+    public long A0;
+    public boolean B0;
+    public final bq8 C0;
+    public final /* synthetic */ gq8 D0;
 
-    static {
-        SparseBooleanArray sparseBooleanArray = new SparseBooleanArray();
-        for (int i : new int[]{16, 17, 18, 21, 22, 23, 28, 30}) {
-            wyh.q(!false);
-            sparseBooleanArray.append(i, true);
-        }
-        wyh.q(!false);
-        b = new dp4(sparseBooleanArray);
-        SparseBooleanArray sparseBooleanArray2 = new SparseBooleanArray();
-        for (int i2 : new int[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 19, 31, 20, 24, 25, 33, 26, 34, 35, 27, 29, 32}) {
-            wyh.q(!false);
-            sparseBooleanArray2.append(i2, true);
-        }
-        wyh.q(!false);
-        c = new dp4(sparseBooleanArray2);
-    }
-
-    public cq8(dq8 dq8Var) {
-        f51 f51Var = new f51();
-        this.a = f51Var;
-        f51Var.e(dq8Var.a);
-    }
-
-    public final void a(int i, boolean z) {
-        if (z) {
-            this.a.c(i);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cq8(gq8 gq8Var, Context context) {
+        super(context);
+        this.D0 = gq8Var;
+        try {
+            Field declaredField = erf.class.getDeclaredField("r");
+            declaredField.setAccessible(true);
+            bq8 bq8Var = new bq8(this, getContext());
+            this.C0 = bq8Var;
+            declaredField.set(this, bq8Var);
+        } catch (Exception e) {
+            qe4.g(e, true);
         }
     }
 
-    public final dq8 b() {
-        return new dq8(this.a.h());
+    public final boolean A(MotionEvent motionEvent) {
+        bq8 bq8Var;
+        if (motionEvent.getAction() == 0) {
+            this.A0 = System.currentTimeMillis();
+            return true;
+        }
+        if (motionEvent.getAction() == 1) {
+            if (System.currentTimeMillis() - this.A0 <= ViewConfiguration.getTapTimeout() && (bq8Var = this.C0) != null && bq8Var.isFinished()) {
+                this.B0 = true;
+                float x = motionEvent.getX();
+                float width = getWidth() * 0.45f;
+                gq8 gq8Var = this.D0;
+                int i = gq8Var.z1;
+                if (x <= width) {
+                    int i2 = i - 1;
+                    if (i2 >= 0) {
+                        x(i2, true);
+                    }
+                } else if (i + 1 < gq8Var.m1.size()) {
+                    x(gq8Var.z1 + 1, true);
+                }
+                this.B0 = false;
+                return false;
+            }
+        } else if (motionEvent.getAction() == 3) {
+            this.A0 = -1L;
+        }
+        return false;
     }
 
-    public cq8() {
-        this.a = new f51();
+    @Override // erf, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        try {
+            A(motionEvent);
+            return super.onInterceptTouchEvent(motionEvent);
+        } catch (Exception unused) {
+            return false;
+        }
+    }
+
+    @Override // erf, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int M = pm.M(100.0f);
+        if (getChildCount() > 0) {
+            getChildAt(0).measure(i, 0);
+            M = getChildAt(0).getMeasuredHeight();
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(M + this.D0.E1, TLObject.FLAG_30));
+    }
+
+    @Override // erf, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.D0.u1) {
+            return false;
+        }
+        return super.onTouchEvent(motionEvent) || A(motionEvent);
     }
 }

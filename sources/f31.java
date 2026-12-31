@@ -1,114 +1,112 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
+import java.util.LinkedList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class f31 extends FrameLayout {
-    public final /* synthetic */ o41 H;
-    public final t31 a;
-    public final Rect b;
-    public final GestureDetector c;
-    public boolean d;
-    public boolean e;
-    public float f;
-    public float h;
-    public float n;
-    public boolean r;
-    public boolean s;
-    public boolean w;
-    public boolean x;
-    public final /* synthetic */ FrameLayout y;
+public final /* synthetic */ class f31 implements pu3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f31(o41 o41Var, t31 t31Var, FrameLayout frameLayout) {
-        super(t31Var.getContext());
-        this.H = o41Var;
-        this.y = frameLayout;
-        this.b = new Rect();
-        this.a = t31Var;
-        GestureDetector gestureDetector = new GestureDetector(t31Var.getContext(), new d41(this, t31Var));
-        this.c = gestureDetector;
-        gestureDetector.setIsLongpressEnabled(false);
-        addView(t31Var);
+    public /* synthetic */ f31(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:47:0x010e  */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x0119  */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        View.OnClickListener onClickListener;
-        boolean z = this.e;
-        t31 t31Var = this.a;
-        if (!z) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            Rect rect = this.b;
-            t31Var.getHitRect(rect);
-            if (!rect.contains((int) x, (int) y)) {
-                return false;
-            }
-        }
-        this.c.onTouchEvent(motionEvent);
-        int actionMasked = motionEvent.getActionMasked();
-        FrameLayout frameLayout = this.y;
-        o41 o41Var = this.H;
-        byte b = 1;
-        if (actionMasked == 0) {
-            if (!this.e && !this.s) {
-                t31Var.animate().cancel();
-                this.n = 0.0f;
-                this.h = 0.0f;
-                this.r = false;
-                this.f = t31Var.getTranslationX();
-                System.currentTimeMillis();
-                o41 o41Var2 = t31Var.bulletin;
-                this.d = o41Var2 == null || o41Var2.n;
-                this.e = true;
-                o41Var.i(false);
-                if (frameLayout.getParent() != null) {
-                    frameLayout.getParent().requestDisallowInterceptTouchEvent(true);
+    @Override // pu3
+    public final void a(ata ataVar, boolean z, float f, float f2) {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                ct0 ct0Var = (ct0) obj;
+                ((h31) obj2).setInOutOffset(0.0f);
+                if (!z) {
+                    ct0Var.run();
+                    break;
                 }
-                if (t31Var.onClickListener != null) {
-                    t31Var.setPressed(true);
-                    return true;
+                break;
+            case 1:
+                s12 s12Var = (s12) obj2;
+                is0 is0Var = (is0) obj;
+                if (s12Var.C2 == ataVar) {
+                    s12Var.K1.D(1.0f);
+                    s12Var.L1.D(1.0f);
+                    s12Var.K1.u();
+                    s12Var.L1.u();
+                    s12Var.d.invalidate();
+                    is0Var.run();
+                    break;
                 }
-            }
-        } else if ((actionMasked == 1 || actionMasked == 3) && this.e) {
-            if (!this.s) {
-                if (Math.abs(this.f) > t31Var.getWidth() / 3.0f) {
-                    float signum = Math.signum(this.f) * t31Var.getWidth();
-                    float f = this.f;
-                    t31Var.animate().translationX(signum).alpha(((f > 0.0f ? 1 : (f == 0.0f ? 0 : -1)) < 0 && this.w) || ((f > 0.0f ? 1 : (f == 0.0f ? 0 : -1)) > 0 && this.x) ? 0.0f : 1.0f).setDuration(200L).setInterpolator(nm.G).withEndAction(new su(this, signum, b)).start();
-                    this.e = false;
-                    o41Var.i(true);
-                    if (frameLayout.getParent() != null) {
-                        frameLayout.getParent().requestDisallowInterceptTouchEvent(false);
+                break;
+            case 2:
+                l22 l22Var = (l22) obj2;
+                Runnable runnable = (Runnable) obj;
+                if (ataVar == l22Var.K) {
+                    l22Var.K = null;
+                    if (runnable != null) {
+                        runnable.run();
                     }
-                    if (t31Var.onClickListener != null) {
-                        t31Var.setPressed(false);
+                    Runnable runnable2 = l22Var.I;
+                    if (runnable2 != null) {
+                        runnable2.run();
                     }
+                    float f3 = l22Var.h;
+                    if (f3 != -1.0f) {
+                        boolean z2 = l22Var.s;
+                        l22Var.s = true;
+                        l22Var.setOffsetY(f3);
+                        l22Var.h = -1.0f;
+                        l22Var.s = z2;
+                    }
+                    l22Var.n = -2.1474836E9f;
+                    break;
+                }
+                break;
+            case 3:
+                ((d05) obj2).b(0.0f);
+                ((lj4) obj).run();
+                break;
+            case 4:
+                g58 g58Var = (g58) obj2;
+                vk7 vk7Var = (vk7) obj;
+                LinkedList linkedList = g58Var.b0;
+                g58Var.a0 = null;
+                vk7Var.A = null;
+                vk7Var.A();
+                if (!z) {
+                    vk7Var.f = 1.0f;
+                    vk7Var.A();
+                    if (!linkedList.isEmpty()) {
+                        ((Runnable) linkedList.poll()).run();
+                        g58Var.c0.poll();
+                        break;
+                    }
+                }
+                break;
+            case 5:
+                pba pbaVar = (pba) obj2;
+                ata ataVar2 = (ata) obj;
+                if (!z) {
+                    pbaVar.A.remove(ataVar2);
+                    ataVar.d();
+                    break;
+                }
+                break;
+            default:
+                kx1 kx1Var = (kx1) obj2;
+                ata ataVar3 = (ata) obj;
+                if (!z) {
+                    kx1Var.A.remove(ataVar3);
+                    ataVar.d();
+                    break;
                 } else {
-                    t31Var.animate().translationX(0.0f).alpha(1.0f).setDuration(200L).start();
+                    kx1Var.getClass();
+                    break;
                 }
-            }
-            if (actionMasked == 1 && t31Var.isPressed() && (onClickListener = t31Var.onClickListener) != null && !this.r) {
-                onClickListener.onClick(t31Var);
-            }
-            this.e = false;
-            o41Var.i(true);
-            if (frameLayout.getParent() != null) {
-            }
-            if (t31Var.onClickListener != null) {
-            }
         }
-        return true;
     }
 }

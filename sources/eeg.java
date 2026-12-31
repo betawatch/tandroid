@@ -1,53 +1,64 @@
 // default package
 
-import j$.util.Objects;
+import android.os.IBinder;
+import android.os.IInterface;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+import java.util.Set;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class eeg extends ucg {
-    public static final eeg w = new eeg(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
-
-    public eeg(int i, Object[] objArr) {
-        super((byte) 2);
-        this.r = objArr;
-        this.s = i;
+public final class eeg extends w45 {
+    @Override // bi0
+    public final IInterface b(IBinder iBinder) {
+        iBinder.getClass();
+        int i = neg.b;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.firebase.pnv.internal.IFpnvService");
+        return queryLocalInterface instanceof peg ? (peg) queryLocalInterface : new leg(iBinder);
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        ndi.a(i, this.s);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
+    @Override // bi0
+    public final void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+        if (fileDescriptor == null || strArr == null) {
+            return;
+        }
+        super.e(str, fileDescriptor, printWriter, strArr);
     }
 
-    @Override // ucg, o5g
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    @Override // bi0
+    public final sa4[] f() {
+        return trg.b;
     }
 
-    @Override // o5g
-    public final int q() {
-        return this.s;
+    @Override // bi0
+    public final int i() {
+        return 17895000;
     }
 
-    @Override // o5g
-    public final int s() {
-        return 0;
+    @Override // bi0
+    public final void j(fm5 fm5Var, Set set) {
+        if (set != null) {
+            super.j(fm5Var, set);
+        }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
+    @Override // bi0
+    public final String l() {
+        return "com.google.firebase.pnv.internal.IFpnvService";
     }
 
-    @Override // o5g
-    public final Object[] v() {
-        return this.r;
+    @Override // bi0
+    public final String n() {
+        return "com.google.android.gms.firebase.fpnv.service.START";
+    }
+
+    @Override // bi0
+    public final boolean p() {
+        return true;
+    }
+
+    @Override // bi0
+    public final boolean x() {
+        return true;
     }
 }

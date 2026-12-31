@@ -1,42 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class ik0 implements b9a {
-    public final kk0 a;
-    public final long b;
-    public final long c;
-    public final long d;
-    public final long e;
-    public final long f;
+public final class ik0 {
+    public final int a;
+    public final CharSequence b;
 
-    public ik0(kk0 kk0Var, long j, long j2, long j3, long j4, long j5) {
-        this.a = kk0Var;
-        this.b = j;
-        this.c = j2;
-        this.d = j3;
-        this.e = j4;
-        this.f = j5;
+    public ik0(int i, CharSequence charSequence) {
+        this.a = i;
+        this.b = charSequence;
     }
 
-    @Override // b9a
-    public final boolean d() {
-        return true;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof ik0)) {
+            return false;
+        }
+        ik0 ik0Var = (ik0) obj;
+        if (this.a != ik0Var.a) {
+            return false;
+        }
+        CharSequence charSequence = ik0Var.b;
+        CharSequence charSequence2 = this.b;
+        String charSequence3 = charSequence2 != null ? charSequence2.toString() : null;
+        String charSequence4 = charSequence != null ? charSequence.toString() : null;
+        return charSequence3 == null ? charSequence4 == null : charSequence3.equals(charSequence4);
     }
 
-    @Override // b9a
-    public final boolean e() {
-        return false;
-    }
-
-    @Override // b9a
-    public final a9a f(long j) {
-        d9a d9aVar = new d9a(j, jk0.a(this.a.g(j), 0L, this.c, this.d, this.e, this.f));
-        return new a9a(d9aVar, d9aVar);
-    }
-
-    @Override // b9a
-    public final long h() {
-        return this.b;
+    public final int hashCode() {
+        Integer valueOf = Integer.valueOf(this.a);
+        CharSequence charSequence = this.b;
+        return Arrays.hashCode(new Object[]{valueOf, charSequence != null ? charSequence.toString() : null});
     }
 }

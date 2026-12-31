@@ -1,37 +1,39 @@
 // default package
 
-import java.util.concurrent.TimeUnit;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class xhe {
-    public static final String a;
-    public static final long b;
-    public static final int c;
-    public static final int d;
-    public static final long e;
-    public static final jbi f;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class xhe extends TLMethod {
+    public n6c auction;
+    public int version;
 
-    static {
-        String str;
-        int i = prb.a;
-        try {
-            str = System.getProperty("kotlinx.coroutines.scheduler.default.name");
-        } catch (SecurityException unused) {
-            str = null;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        zqd zqdVar;
+        if (1798960364 != i) {
+            zqdVar = null;
+        } else {
+            zqdVar = new zqd();
+            zqdVar.users = new ArrayList<>();
+            zqdVar.chats = new ArrayList<>();
         }
-        if (str == null) {
-            str = "DefaultDispatcher";
-        }
-        a = str;
-        b = y2i.a("kotlinx.coroutines.scheduler.resolution.ns", 100000L, 1L, Long.MAX_VALUE);
-        int i2 = prb.a;
-        if (i2 < 2) {
-            i2 = 2;
-        }
-        c = y2i.b(i2, 8, "kotlinx.coroutines.scheduler.core.pool.size");
-        d = y2i.b(2097150, 4, "kotlinx.coroutines.scheduler.max.pool.size");
-        e = TimeUnit.SECONDS.toNanos(y2i.a("kotlinx.coroutines.scheduler.keep.alive.sec", 60L, 1L, Long.MAX_VALUE));
-        f = jbi.d;
+        return (zqd) TLObject.TLdeserialize("payments.starGiftAuctionState", zqdVar, inputSerializedData, i, z);
+    }
+
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.getStarGiftAuctionState";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1553986774);
+        this.auction.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.version);
     }
 }

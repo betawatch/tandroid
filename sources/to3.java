@@ -1,76 +1,100 @@
 // default package
 
 import android.content.Context;
-import android.view.ViewGroup;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public class to3 extends bh9 {
-    public final Context c;
-    public final int d;
-    public final boolean e;
-    public final boolean f;
-    public final ule h;
+public final /* synthetic */ class to3 implements View.OnClickListener {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object n;
 
-    public to3(int i, ule uleVar, Context context, boolean z, boolean z2) {
-        this.e = z;
-        this.c = context;
-        this.d = i;
-        this.f = z2;
-        this.h = uleVar;
+    public /* synthetic */ to3(k61 k61Var, boolean z, int i, x71 x71Var, Runnable runnable, Context context, wue wueVar) {
+        this.d = k61Var;
+        this.b = z;
+        this.c = i;
+        this.e = x71Var;
+        this.f = runnable;
+        this.h = context;
+        this.n = wueVar;
     }
 
-    @Override // bh9
-    public final boolean D(ci9 ci9Var) {
-        return true;
-    }
-
-    @Override // gh9
-    public final int b() {
-        return zz6.e0(this.d).m1.size();
-    }
-
-    @Override // gh9
-    public void t(ci9 ci9Var, int i) {
-        bxb bxbVar;
-        um5 um5Var = (um5) ci9Var.a;
-        int i2 = this.d;
-        mvc mvcVar = (mvc) zz6.e0(i2).m1.get(i);
-        new q0c();
-        ukc ukcVar = mvcVar.peer;
-        long j = ukcVar.user_id;
-        k2d k2dVar = null;
-        if (j != 0) {
-            k2dVar = mk7.w1(i2).b2(Long.valueOf(mvcVar.peer.user_id));
-            bxbVar = null;
-        } else {
-            long j2 = ukcVar.channel_id;
-            if (j2 != 0) {
-                j = -j2;
-                bxbVar = mk7.w1(i2).O0(Long.valueOf(mvcVar.peer.channel_id));
-            } else {
-                long j3 = ukcVar.chat_id;
-                if (j3 != 0) {
-                    j = -j3;
-                    bxbVar = mk7.w1(i2).O0(Long.valueOf(mvcVar.peer.chat_id));
-                } else {
-                    j = 0;
-                    bxbVar = null;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        boolean z = false;
+        Object obj = this.n;
+        Object obj2 = this.h;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        boolean z2 = this.b;
+        Object obj5 = this.d;
+        switch (b) {
+            case 0:
+                xo3 xo3Var = (xo3) obj5;
+                String str = (String) obj3;
+                String[] strArr = (String[]) obj2;
+                d05 d05Var = (d05) obj;
+                xo3Var.getClass();
+                ArrayList arrayList = new ArrayList();
+                ArrayList arrayList2 = new ArrayList();
+                String M0 = DictationAsr.M0((io3) obj4, str);
+                int length = strArr.length;
+                int i = 0;
+                while (i < length) {
+                    String str2 = strArr[i];
+                    arrayList.add(new m7(xo3Var.h, xo3.S(str2), null, this.c, (z2 && str2.equals(M0)) ? true : z));
+                    arrayList2.add(new ov2(xo3Var, str, str2, (byte) 10));
+                    i++;
+                    z = false;
                 }
-            }
+                d05Var.h(arrayList, arrayList2);
+                break;
+            default:
+                k61 k61Var = (k61) obj5;
+                x71 x71Var = (x71) obj4;
+                Runnable runnable = (Runnable) obj3;
+                Context context = (Context) obj2;
+                wue wueVar = (wue) obj;
+                k61Var.setLoading(true);
+                int i2 = this.c;
+                if (!z2) {
+                    lyd lydVar = new lyd();
+                    qyb qybVar = uv2.r(i2).b0;
+                    lydVar.settings = qybVar;
+                    if (qybVar == null) {
+                        qybVar = new ryb();
+                        lydVar.settings = qybVar;
+                    }
+                    qybVar.hide_read_marks = false;
+                    ConnectionsManager.getInstance(i2).sendRequest(lydVar, new zo0(context, wueVar, k61Var, x71Var, runnable, (byte) 8));
+                    break;
+                } else {
+                    nyd nydVar = new nyd();
+                    nydVar.key = y4c.y;
+                    nydVar.rules.add(new a5c());
+                    ConnectionsManager.getInstance(i2).sendRequest(nydVar, new ub5(k61Var, x71Var, runnable, (byte) 16));
+                    break;
+                }
         }
-        um5Var.setTag(Long.valueOf(j));
-        um5Var.a(j, true, k2dVar != null ? faf.k(k2dVar, true) : bxbVar != null ? bxbVar.monoforum ? lt4.i(i2, bxbVar, false) : bxbVar.title : "");
     }
 
-    @Override // gh9
-    public final ci9 x(ViewGroup viewGroup, int i) {
-        um5 um5Var = new um5(this.h, this.c, this.e);
-        if (this.f && !um5Var.y) {
-            um5Var.y = true;
-            ex7.f(um5Var.h).h(um5Var, ex7.o3, new fn3(um5Var, (byte) 18));
-        }
-        um5Var.setLayoutParams(new oh9(nm.M(80.0f), nm.M(86.0f)));
-        return new mg9(um5Var);
+    public /* synthetic */ to3(xo3 xo3Var, io3 io3Var, String str, String[] strArr, int i, boolean z, d05 d05Var) {
+        this.d = xo3Var;
+        this.e = io3Var;
+        this.f = str;
+        this.h = strArr;
+        this.c = i;
+        this.b = z;
+        this.n = d05Var;
     }
 }

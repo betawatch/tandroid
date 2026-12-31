@@ -1,47 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class wz7 implements e46 {
-    public final e46 a;
-    public final pia b;
+import java.util.Calendar;
+import java.util.Locale;
 
-    public wz7(e46 e46Var) {
-        e46Var.getClass();
-        this.a = e46Var;
-        this.b = new pia(e46Var.d());
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class wz7 {
+    public int a;
+    public int b;
+
+    public wz7(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override // e46
-    public final void b(d50 d50Var, Object obj) {
-        if (obj != null) {
-            d50Var.j(this.a, obj);
-        } else {
-            d50Var.g();
+    public static String a(int i) {
+        int i2 = i % 60;
+        Calendar calendar = Calendar.getInstance();
+        calendar.set(0, 0, 0, ((i - i2) / 60) % 24, i2);
+        rf6 D0 = rf6.D0();
+        if (D0.c == null) {
+            synchronized (D0) {
+                if (D0.c == null) {
+                    Locale locale = D0.y;
+                    if (locale == null) {
+                        locale = Locale.getDefault();
+                    }
+                    String language = locale.getLanguage();
+                    if (language == null) {
+                        language = "en";
+                    }
+                    String lowerCase = language.toLowerCase();
+                    if (!lowerCase.toLowerCase().equals("ar") && !lowerCase.toLowerCase().equals("ko")) {
+                        locale = Locale.US;
+                    }
+                    boolean z = rf6.c0;
+                    D0.c = rf6.k(z ? "HH:mm" : "h:mm a", z ? "HH:mm" : "h:mm a", locale);
+                }
+            }
         }
+        String format = D0.c.format(calendar.getTime());
+        return i > 1440 ? rf6.a0(null, null, 2131752691, format) : format;
     }
 
-    @Override // e46
-    public final Object c(cmi cmiVar) {
-        if (cmiVar.i()) {
-            return cmiVar.l(this.a);
-        }
-        return null;
-    }
-
-    @Override // e46
-    public final oia d() {
-        return this.b;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        return obj != null && wz7.class == obj.getClass() && vy5.a(this.a, ((wz7) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
+    public final String toString() {
+        return a(this.a) + " - " + a(this.b);
     }
 }

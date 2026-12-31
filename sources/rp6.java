@@ -1,23 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class rp6 implements e46 {
-    public static final rp6 a = new rp6();
-    public static final vw8 b = new vw8("kotlin.Long", uw8.e);
+public final class rp6 extends zye {
+    public final ww6 e;
 
-    @Override // e46
-    public final void b(d50 d50Var, Object obj) {
-        d50Var.e(((Number) obj).longValue());
+    public rp6(ww6 ww6Var) {
+        this.e = ww6Var;
     }
 
-    @Override // e46
-    public final Object c(cmi cmiVar) {
-        return Long.valueOf(cmiVar.f());
+    @Override // zye
+    public final yye m(int i, yye yyeVar, long j) {
+        yyeVar.b(yye.p, this.e, null, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, false, true, null, 0L, -9223372036854775807L, 0, 0, 0L);
+        yyeVar.j = true;
+        return yyeVar;
     }
 
-    @Override // e46
-    public final oia d() {
-        return b;
+    @Override // zye
+    public final int o() {
+        return 1;
     }
 }

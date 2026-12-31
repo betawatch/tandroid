@@ -1,52 +1,42 @@
 // default package
 
 import java.util.Iterator;
+import java.util.NoSuchElementException;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public final class iy5 implements Iterator {
-    public final int a;
-    public final int b;
-    public boolean c;
-    public int d;
+    public static final iy5 a;
+    public static final /* synthetic */ iy5[] b;
 
-    public iy5(int i, int i2, int i3) {
-        this.a = i3;
-        this.b = i2;
-        boolean z = false;
-        if (i3 <= 0 ? i >= i2 : i <= i2) {
-            z = true;
-        }
-        this.c = z;
-        this.d = z ? i : i2;
+    static {
+        iy5 iy5Var = new iy5("INSTANCE", 0);
+        a = iy5Var;
+        b = new iy5[]{iy5Var};
+    }
+
+    public static iy5 valueOf(String str) {
+        return (iy5) Enum.valueOf(iy5.class, str);
+    }
+
+    public static iy5[] values() {
+        return (iy5[]) b.clone();
     }
 
     @Override // java.util.Iterator
     public final boolean hasNext() {
-        return this.c;
+        return false;
     }
 
     @Override // java.util.Iterator
-    public final /* bridge */ /* synthetic */ Object next() {
-        return Integer.valueOf(nextInt());
-    }
-
-    public final int nextInt() {
-        int i = this.d;
-        if (i != this.b) {
-            this.d = this.a + i;
-            return i;
-        }
-        if (this.c) {
-            this.c = false;
-            return i;
-        }
-        wa5.o();
-        return 0;
+    public final Object next() {
+        throw new NoSuchElementException();
     }
 
     @Override // java.util.Iterator
     public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+        a7i.p("no calls to next() since the last call to remove()", false);
     }
 }

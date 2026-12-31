@@ -1,26 +1,6 @@
 // default package
 
-import android.view.ViewGroup;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class gy2 extends m8 {
-    public final /* synthetic */ ly2 p;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gy2(ly2 ly2Var, ViewGroup viewGroup) {
-        super(viewGroup, -2, -2);
-        this.p = ly2Var;
-    }
-
-    @Override // m8, android.widget.PopupWindow
-    public final void dismiss() {
-        d(true);
-        oy2 oy2Var = this.p.a;
-        oy2Var.k = null;
-        oy2Var.K = false;
-        if (oy2Var.R) {
-            oy2Var.b();
-        }
-    }
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class gy2 extends Error {
 }

@@ -1,53 +1,34 @@
 // default package
 
-import android.net.ConnectivityManager;
-import android.net.LinkProperties;
-import android.net.Network;
+import android.os.BadParcelableException;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class gug extends ConnectivityManager.NetworkCallback {
-    public final /* synthetic */ nug a;
+public abstract class gug {
+    public static final /* synthetic */ int a = 0;
 
-    public gug(nug nugVar) {
-        this.a = nugVar;
+    static {
+        gug.class.getClassLoader();
     }
 
-    @Override // android.net.ConnectivityManager.NetworkCallback
-    public final void onLinkPropertiesChanged(Network network, LinkProperties linkProperties) {
-        this.a.a(network, linkProperties);
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 
-    @Override // android.net.ConnectivityManager.NetworkCallback
-    public final void onLost(Network network) {
-        nug nugVar = this.a;
-        synchronized (nugVar.h) {
-            if (nugVar.d == null || nugVar.e == null) {
-                return;
-            }
-            nug.j.b("the network is lost", new Object[0]);
-            if (nugVar.e.remove(network)) {
-                nugVar.d.remove(network);
-            }
-            nugVar.b();
+    public static void b(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail > 0) {
+            throw new BadParcelableException(loa.k(dataAvail, "Parcel data not fully consumed, unread size: "));
         }
     }
 
-    @Override // android.net.ConnectivityManager.NetworkCallback
-    public final void onUnavailable() {
-        nug nugVar = this.a;
-        synchronized (nugVar.h) {
-            if (nugVar.d == null || nugVar.e == null) {
-                return;
-            }
-            nug.j.b("all networks are unavailable.", new Object[0]);
-            nugVar.d.clear();
-            nugVar.e.clear();
-            nugVar.b();
-        }
-    }
-
-    @Override // android.net.ConnectivityManager.NetworkCallback
-    public final void onAvailable(Network network) {
+    public static void c(Parcel parcel, IInterface iInterface) {
+        parcel.writeStrongBinder(iInterface.asBinder());
     }
 }

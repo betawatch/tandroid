@@ -1,137 +1,182 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
-import android.os.Process;
-import android.os.SystemClock;
-import java.util.concurrent.CountDownLatch;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public class ks3 extends Thread {
-    private static final int THREAD_PRIORITY_DEFAULT = -1000;
-    private static int indexPointer;
-    public final int index;
-    private long lastTaskTime;
-    private int threadPriority;
-    private volatile Handler handler = null;
-    private CountDownLatch syncLatch = new CountDownLatch(1);
+public final class ks3 {
+    public final int[] a;
+    public final long[] b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public int h;
 
-    public ks3(String str, boolean z) {
-        int i = indexPointer;
-        indexPointer = i + 1;
-        this.index = i;
-        this.threadPriority = THREAD_PRIORITY_DEFAULT;
-        setName(str);
-        if (z) {
-            start();
-        }
-    }
-
-    public void cancelRunnable(Runnable runnable) {
-        try {
-            this.syncLatch.await();
-            this.handler.removeCallbacks(runnable);
-        } catch (Exception e) {
-            ug4.g(e, false);
-        }
-    }
-
-    public void cancelRunnables(Runnable[] runnableArr) {
-        try {
-            this.syncLatch.await();
-            for (Runnable runnable : runnableArr) {
-                this.handler.removeCallbacks(runnable);
-            }
-        } catch (Exception e) {
-            ug4.g(e, false);
-        }
-    }
-
-    public void cleanupQueue() {
-        try {
-            this.syncLatch.await();
-            this.handler.removeCallbacksAndMessages(null);
-        } catch (Exception e) {
-            ug4.g(e, false);
-        }
-    }
-
-    public Handler getHandler() {
-        return this.handler;
-    }
-
-    public long getLastTaskTime() {
-        return this.lastTaskTime;
-    }
-
-    public boolean isReady() {
-        return this.syncLatch.getCount() == 0;
-    }
-
-    public boolean postRunnable(Runnable runnable, long j) {
-        try {
-            this.syncLatch.await();
-        } catch (Exception e) {
-            ug4.g(e, false);
-        }
-        Handler handler = this.handler;
-        return j <= 0 ? handler.post(runnable) : handler.postDelayed(runnable, j);
-    }
-
-    public boolean postToFrontRunnable(Runnable runnable) {
-        try {
-            this.syncLatch.await();
-        } catch (Exception e) {
-            ug4.g(e, false);
-        }
-        return this.handler.postAtFrontOfQueue(runnable);
-    }
-
-    public void recycle() {
-        this.handler.getLooper().quit();
-    }
-
-    @Override // java.lang.Thread, java.lang.Runnable
-    public void run() {
-        Looper.prepare();
-        this.handler = new Handler(Looper.myLooper(), new gs3(this, (byte) 0));
-        this.syncLatch.countDown();
-        int i = this.threadPriority;
-        if (i != THREAD_PRIORITY_DEFAULT) {
-            Process.setThreadPriority(i);
-        }
-        Looper.loop();
-    }
-
-    public void sendMessage(Message message, int i) {
-        try {
-            this.syncLatch.await();
-            Handler handler = this.handler;
-            if (i <= 0) {
-                handler.sendMessage(message);
+    public ks3(String str, String str2) {
+        String[] split;
+        int[] iArr = new int[4];
+        this.a = iArr;
+        long[] jArr = new long[4];
+        this.b = jArr;
+        String[] split2 = str.split("_");
+        if (split2.length >= 11) {
+            iArr[0] = Utilities.A(split2[0]).intValue();
+            iArr[1] = Utilities.A(split2[1]).intValue();
+            iArr[2] = Utilities.A(split2[2]).intValue();
+            iArr[3] = Utilities.A(split2[3]).intValue();
+            jArr[0] = Utilities.A(split2[4]).intValue();
+            jArr[1] = Utilities.A(split2[5]).intValue();
+            jArr[2] = Utilities.A(split2[6]).intValue();
+            jArr[3] = Utilities.A(split2[7]).intValue();
+            this.c = Utilities.A(split2[8]).intValue() == 1;
+            this.d = Utilities.A(split2[9]).intValue() == 1;
+            this.g = Utilities.A(split2[10]).intValue() == 1;
+            if (split2.length >= 12) {
+                this.f = Utilities.A(split2[11]).intValue() == 1;
+                split = null;
             } else {
-                handler.sendMessageDelayed(message, i);
+                split = str2.split("_");
+                this.f = Utilities.A(split[11]).intValue() == 1;
             }
-        } catch (Exception unused) {
+            if (split2.length >= 13) {
+                this.h = Utilities.A(split2[12]).intValue();
+            } else {
+                split = split == null ? str2.split("_") : split;
+                this.h = Utilities.A(split[12]).intValue();
+            }
+            if (split2.length >= 14) {
+                this.e = Utilities.A(split2[13]).intValue() == 1;
+            } else {
+                this.e = Utilities.A((split == null ? str2.split("_") : split)[13]).intValue() == 1;
+            }
         }
     }
 
-    public void handleMessage(Message message) {
+    public final boolean a(ks3 ks3Var) {
+        int[] iArr = this.a;
+        int i = iArr[0];
+        int[] iArr2 = ks3Var.a;
+        if (i == iArr2[0] && iArr[1] == iArr2[1] && iArr[2] == iArr2[2] && iArr[3] == iArr2[3]) {
+            long[] jArr = this.b;
+            long j = jArr[0];
+            long[] jArr2 = ks3Var.b;
+            if (j == jArr2[0] && jArr[1] == jArr2[1] && jArr[2] == jArr2[2] && jArr[3] == jArr2[3] && this.c == ks3Var.c && this.d == ks3Var.d && this.h == ks3Var.h && this.e == ks3Var.e) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    public boolean postRunnable(Runnable runnable) {
-        this.lastTaskTime = SystemClock.elapsedRealtime();
-        return postRunnable(runnable, 0L);
+    public final boolean b() {
+        int i = 0;
+        while (true) {
+            int[] iArr = this.a;
+            if (i >= iArr.length) {
+                return false;
+            }
+            if (iArr[i] != 0) {
+                return true;
+            }
+            i++;
+        }
     }
 
-    public ks3(String str, int i) {
-        int i2 = indexPointer;
-        indexPointer = i2 + 1;
-        this.index = i2;
-        this.threadPriority = i;
-        setName(str);
-        start();
+    public final void c(ks3 ks3Var) {
+        int[] iArr = ks3Var.a;
+        int[] iArr2 = this.a;
+        System.arraycopy(iArr, 0, iArr2, 0, iArr2.length);
+        long[] jArr = ks3Var.b;
+        long[] jArr2 = this.b;
+        System.arraycopy(jArr, 0, jArr2, 0, jArr2.length);
+        this.c = ks3Var.c;
+        this.d = ks3Var.d;
+        this.f = ks3Var.f;
+        this.h = ks3Var.h;
+        this.e = ks3Var.e;
+    }
+
+    public final void d(zkb zkbVar) {
+        this.d = zkbVar.audio_preload_next;
+        this.c = zkbVar.video_preload_large;
+        this.f = zkbVar.phonecalls_less_data;
+        this.h = zkbVar.video_upload_maxbitrate;
+        long max = Math.max(512000, zkbVar.photo_size_max);
+        long[] jArr = this.b;
+        int i = 0;
+        jArr[0] = max;
+        jArr[1] = Math.max(512000L, zkbVar.video_size_max);
+        jArr[2] = Math.max(512000L, zkbVar.file_size_max);
+        while (true) {
+            int[] iArr = this.a;
+            if (i >= iArr.length) {
+                this.e = true;
+                return;
+            }
+            if (zkbVar.photo_size_max == 0 || zkbVar.disabled) {
+                iArr[i] = iArr[i] & (-2);
+            } else {
+                iArr[i] = iArr[i] | 1;
+            }
+            if (zkbVar.video_size_max == 0 || zkbVar.disabled) {
+                iArr[i] = iArr[i] & (-5);
+            } else {
+                iArr[i] = iArr[i] | 4;
+            }
+            if (zkbVar.file_size_max == 0 || zkbVar.disabled) {
+                iArr[i] = iArr[i] & (-9);
+            } else {
+                iArr[i] = iArr[i] | 8;
+            }
+            i++;
+        }
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder();
+        int[] iArr = this.a;
+        sb.append(iArr[0]);
+        sb.append("_");
+        sb.append(iArr[1]);
+        sb.append("_");
+        sb.append(iArr[2]);
+        sb.append("_");
+        sb.append(iArr[3]);
+        sb.append("_");
+        long[] jArr = this.b;
+        sb.append(jArr[0]);
+        sb.append("_");
+        sb.append(jArr[1]);
+        sb.append("_");
+        sb.append(jArr[2]);
+        sb.append("_");
+        sb.append(jArr[3]);
+        sb.append("_");
+        sb.append(this.c ? 1 : 0);
+        sb.append("_");
+        sb.append(this.d ? 1 : 0);
+        sb.append("_");
+        sb.append(this.g ? 1 : 0);
+        sb.append("_");
+        sb.append(this.f ? 1 : 0);
+        sb.append("_");
+        sb.append(this.h);
+        sb.append("_");
+        sb.append(this.e ? 1 : 0);
+        return sb.toString();
+    }
+
+    public ks3(int[] iArr, long j, long j2, long j3, boolean z, boolean z2, boolean z3, boolean z4, int i, boolean z5) {
+        int[] iArr2 = new int[4];
+        this.a = iArr2;
+        this.b = new long[]{j, j2, j3, 524288};
+        System.arraycopy(iArr, 0, iArr2, 0, Math.max(iArr.length, 4));
+        this.c = z;
+        this.d = z2;
+        this.f = z4;
+        this.h = i;
+        this.g = z3;
+        this.e = z5;
     }
 }

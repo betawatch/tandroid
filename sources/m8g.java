@@ -1,55 +1,84 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import java.util.Set;
+import android.net.Uri;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class m8g extends d7g implements x75, y75 {
-    public static final sy5 l = r8g.a;
-    public final Context c;
-    public final yi9 d;
-    public final sy5 e;
-    public final Set f;
-    public final bi4 i;
-    public gua j;
-    public a8g k;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class m8g {
+    public int a;
+    public long b;
+    public long c;
+    public long d;
+    public String e;
+    public String f;
+    public int g;
+    public int h;
+    public long i;
+    public jlb j;
+    public boolean k;
+    public String l;
+    public s8d m;
+    public byte n;
+    public boolean o;
+    public boolean p;
+    public TLObject q;
+    public long r;
 
-    public m8g(Context context, yi9 yi9Var, bi4 bi4Var) {
-        super((byte) 1);
-        this.c = context;
-        this.d = yi9Var;
-        this.i = bi4Var;
-        this.f = (Set) bi4Var.b;
-        this.e = l;
-    }
-
-    @Override // d7g
-    public final void U(g9g g9gVar) {
-        this.d.post(new ay4((Object) this, (Object) g9gVar, false, (byte) 16));
-    }
-
-    @Override // x75
-    public final void onConnected(Bundle bundle) {
-        this.j.B(this);
-    }
-
-    @Override // y75
-    public final void onConnectionFailed(wu2 wu2Var) {
-        this.k.b(wu2Var);
-    }
-
-    @Override // x75
-    public final void onConnectionSuspended(int i) {
-        a8g a8gVar = this.k;
-        y7g y7gVar = (y7g) a8gVar.f.s.get(a8gVar.b);
-        if (y7gVar != null) {
-            if (y7gVar.k) {
-                y7gVar.k(new wu2(17, null, null));
-            } else {
-                y7gVar.onConnectionSuspended(i);
+    /* JADX WARN: Multi-variable type inference failed */
+    public static m8g b(int i, long j, long j2, String str, String str2, int i2, int i3, long j3, jlb jlbVar, boolean z, String str3, s8d s8dVar, int i4, boolean z2, boolean z3) {
+        m8g m8gVar = new m8g();
+        m8gVar.a = i;
+        m8gVar.b = j;
+        m8gVar.c = j2;
+        m8gVar.e = str;
+        m8gVar.f = str2;
+        m8gVar.g = i2;
+        m8gVar.h = i3;
+        m8gVar.i = j3;
+        m8gVar.j = jlbVar;
+        m8gVar.k = z;
+        m8gVar.l = str3;
+        m8gVar.m = s8dVar;
+        m8gVar.n = i4;
+        m8gVar.o = z2;
+        m8gVar.p = z3;
+        if (!z2 && !z3 && !TextUtils.isEmpty(str2)) {
+            try {
+                Uri parse = Uri.parse(str2);
+                m8gVar.o = TextUtils.equals(parse.getQueryParameter("mode"), "compact");
+                m8gVar.p = TextUtils.equals(parse.getQueryParameter("mode"), "fullscreen");
+                return m8gVar;
+            } catch (Exception e) {
+                qe4.g(e, true);
             }
         }
+        return m8gVar;
+    }
+
+    public final void a(TLObject tLObject) {
+        this.q = tLObject;
+        this.r = System.currentTimeMillis();
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof m8g)) {
+            return false;
+        }
+        m8g m8gVar = (m8g) obj;
+        if (this.a != m8gVar.a || this.b != m8gVar.b || this.c != m8gVar.c || !TextUtils.equals(this.f, m8gVar.f) || this.g != m8gVar.g || this.h != m8gVar.h) {
+            return false;
+        }
+        jlb jlbVar = this.j;
+        long j = jlbVar == null ? 0L : jlbVar.id;
+        jlb jlbVar2 = m8gVar.j;
+        if (j != (jlbVar2 == null ? 0L : jlbVar2.id) || this.k != m8gVar.k || !TextUtils.equals(this.l, m8gVar.l)) {
+            return false;
+        }
+        s8d s8dVar = this.m;
+        long j2 = s8dVar == null ? 0L : s8dVar.id;
+        s8d s8dVar2 = m8gVar.m;
+        return j2 == (s8dVar2 != null ? s8dVar2.id : 0L) && this.n == m8gVar.n;
     }
 }

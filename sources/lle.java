@@ -1,66 +1,34 @@
 // default package
 
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
-import android.os.SystemClock;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class lle implements SensorEventListener {
-    @Override // android.hardware.SensorEventListener
-    public final void onSensorChanged(SensorEvent sensorEvent) {
-        float ceil;
-        float f = sensorEvent.values[0];
-        if (f <= 0.0f) {
-            f = 0.1f;
-        }
-        if (a.x || !a.w) {
-            return;
-        }
-        if (f > 500.0f) {
-            ceil = 1.0f;
-            yle.h = 1.0f;
-        } else {
-            ceil = ((float) Math.ceil((Math.log(f) * 9.932299613952637d) + 27.05900001525879d)) / 100.0f;
-            yle.h = ceil;
-        }
-        if (ceil > yle.q) {
-            if (yle.k) {
-                yle.k = false;
-                nm.r(yle.m);
-            }
-            if (yle.j) {
-                return;
-            }
-            yle.j = true;
-            nm.i3(yle.l, Math.abs(yle.i - SystemClock.elapsedRealtime()) < 12000 ? 12000L : 1800L);
-            return;
-        }
-        MediaController x = MediaController.x();
-        if (x.M) {
-            if (x.I()) {
-                return;
-            }
-            dc7 dc7Var = x.y0;
-            if (dc7Var != null && (dc7.f5(dc7Var.k) || x.y0.u4())) {
-                return;
-            }
-        }
-        if (yle.j) {
-            yle.j = false;
-            nm.r(yle.l);
-        }
-        if (yle.k) {
-            return;
-        }
-        yle.k = true;
-        nm.i3(yle.m, Math.abs(yle.i - SystemClock.elapsedRealtime()) < 12000 ? 12000L : 1800L);
+public final class lle extends TLMethod {
+    public int id;
+    public int limit;
+    public String offset;
+    public h4c peer;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (usd) TLObject.TLdeserialize("stats.publicForwards", -1828487648 != i ? null : new usd(), inputSerializedData, i, z);
     }
 
-    @Override // android.hardware.SensorEventListener
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "stats.getStoryPublicForwards";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1505526026);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.id);
+        outputSerializedData.writeString(this.offset);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

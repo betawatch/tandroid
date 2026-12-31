@@ -1,24 +1,55 @@
 // default package
 
-import android.view.View;
+import android.os.Bundle;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fye implements ubf {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class fye extends s79 {
+    public static final String d;
+    public static final String e;
+    public final boolean b;
+    public final boolean c;
 
-    @Override // ubf
-    public final void a(Object obj) {
-        switch (this.a) {
-            case 0:
-                View view = (View) obj;
-                if (view instanceof pye) {
-                    ((pye) view).a(true);
-                    break;
-                }
-                break;
-            default:
-                break;
+    static {
+        String str = pjf.a;
+        d = "1";
+        e = "2";
+    }
+
+    public fye() {
+        this.b = false;
+        this.c = false;
+    }
+
+    @Override // s79
+    public final boolean b() {
+        return this.b;
+    }
+
+    @Override // s79
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(s79.a, 3);
+        bundle.putBoolean(d, this.b);
+        bundle.putBoolean(e, this.c);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof fye)) {
+            return false;
         }
+        fye fyeVar = (fye) obj;
+        return this.c == fyeVar.c && this.b == fyeVar.b;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Boolean.valueOf(this.b), Boolean.valueOf(this.c));
+    }
+
+    public fye(boolean z) {
+        this.b = true;
+        this.c = z;
     }
 }

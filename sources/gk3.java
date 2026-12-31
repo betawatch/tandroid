@@ -1,35 +1,19 @@
 // default package
 
-import org.telegram.ui.LaunchActivity;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gk3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ an3 b;
-    public final /* synthetic */ wrb c;
-    public final /* synthetic */ LaunchActivity d;
+public final class gk3 extends h5a {
+    public final /* synthetic */ jl3 e;
 
-    public /* synthetic */ gk3(an3 an3Var, wrb wrbVar, LaunchActivity launchActivity, byte b) {
-        this.a = b;
-        this.b = an3Var;
-        this.c = wrbVar;
-        this.d = launchActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gk3(jl3 jl3Var, fk3 fk3Var) {
+        super(fk3Var);
+        this.e = jl3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        LaunchActivity launchActivity = this.d;
-        wrb wrbVar = this.c;
-        an3 an3Var = this.b;
-        switch (b) {
-            case 0:
-                an3Var.l4(wrbVar, launchActivity);
-                break;
-            default:
-                an3Var.j4(wrbVar, launchActivity);
-                break;
-        }
+    @Override // h5a, android.widget.PopupWindow
+    public final void dismiss() {
+        super.dismiss();
+        this.e.Q0 = null;
     }
 }

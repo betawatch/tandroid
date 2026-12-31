@@ -1,44 +1,17 @@
 // default package
 
-import android.content.Context;
-import com.google.android.gms.tasks.Task;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class n3i {
-    public static mni j;
-    public static final hcg k;
-    public final String a;
-    public final String b;
-    public final u2i c;
-    public final ssa d;
-    public final Task e;
-    public final Task f;
-    public final String g;
-    public final int h;
-    public final HashMap i = new HashMap();
-
-    static {
-        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
-        objArr[0].getClass();
-        objArr[1].getClass();
-        k = new hcg(objArr);
+public abstract class n3i {
+    public static float a(float f, float f2, float f3, float f4) {
+        double d = f - f3;
+        double d2 = f2 - f4;
+        return (float) Math.sqrt((d2 * d2) + (d * d));
     }
 
-    public n3i(Context context, ssa ssaVar, u2i u2iVar, String str) {
-        this.a = context.getPackageName();
-        this.b = ep2.a(context);
-        this.d = ssaVar;
-        this.c = u2iVar;
-        d5i.l();
-        this.g = str;
-        kq6.w();
-        this.e = kq6.F(new mo7(this, (byte) 5));
-        kq6.w();
-        ssaVar.getClass();
-        this.f = kq6.F(new d3i(ssaVar, (byte) 0));
-        hcg hcgVar = k;
-        this.h = hcgVar.containsKey(str) ? lw3.d(context, (String) hcgVar.get(str), false) : -1;
+    public static float b(int i, int i2, int i3, int i4) {
+        double d = i - i3;
+        double d2 = i2 - i4;
+        return (float) Math.sqrt((d2 * d2) + (d * d));
     }
 }

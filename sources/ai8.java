@@ -1,154 +1,352 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.beta.R;
+import android.graphics.Point;
+import android.text.Layout;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.OverScroller;
+import android.widget.TextView;
+import androidx.core.widget.NestedScrollView;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class ai8 extends cg0 {
-    public final Paint K;
-    public long L;
-    public Drawable M;
-    public Drawable N;
-    public final /* synthetic */ ei8 O;
+public abstract class ai8 extends NestedScrollView {
+    public final Paint c0;
+    public final ata d0;
+    public boolean e0;
+    public float f0;
+    public float g0;
+    public float h0;
+    public final Method i0;
+    public final OverScroller j0;
+    public boolean k0;
+    public int l0;
+    public int m0;
+    public float n0;
+    public boolean o0;
+    public int p0;
+    public final di8 q0;
+    public final FrameLayout r0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ai8(ei8 ei8Var, Context context) {
+    public ai8(Context context, di8 di8Var, FrameLayout frameLayout) {
         super(context);
-        this.O = ei8Var;
-        this.K = new Paint(1);
+        Paint paint = new Paint(1);
+        this.c0 = paint;
+        this.n0 = 1.0f;
+        this.p0 = -1;
+        this.q0 = di8Var;
+        this.r0 = frameLayout;
+        setClipChildren(false);
+        setOverScrollMode(2);
+        paint.setColor(-16777216);
+        setFadingEdgeLength(pm.M(12.0f));
+        setVerticalFadingEdgeEnabled(true);
+        setWillNotDraw(false);
+        ata ataVar = new ata((Object) di8Var, (bn4) ata.p, 0.0f);
+        this.d0 = ataVar;
+        ataVar.m.b(100.0f);
+        ataVar.f(1.0f);
+        ataVar.b(new e30(this, (byte) 11));
+        ataVar.a(new nx0(this, (byte) 8));
+        ataVar.m.a(1.0f);
+        try {
+            Method declaredMethod = NestedScrollView.class.getDeclaredMethod("a", null);
+            this.i0 = declaredMethod;
+            declaredMethod.setAccessible(true);
+        } catch (Exception e) {
+            this.i0 = null;
+            qe4.g(e, true);
+        }
+        try {
+            Field declaredField = NestedScrollView.class.getDeclaredField("d");
+            declaredField.setAccessible(true);
+            this.j0 = (OverScroller) declaredField.get(this);
+        } catch (Exception e2) {
+            this.j0 = null;
+            qe4.g(e2, true);
+        }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:28:0x00ca  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x0104  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x0161  */
-    /* JADX WARN: Removed duplicated region for block: B:72:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:73:0x0150  */
-    @Override // cg0, android.view.View
+    @Override // androidx.core.widget.NestedScrollView
+    public final boolean A(int i, int i2) {
+        if (i2 == 0) {
+            this.d0.d();
+            this.e0 = true;
+            this.f0 = this.q0.getTranslationY();
+            F();
+        }
+        return true;
+    }
+
+    @Override // androidx.core.widget.NestedScrollView
+    public final void C(int i) {
+        OverScroller overScroller;
+        if (this.e0 && i == 0) {
+            this.e0 = false;
+            if (this.f0 != 0.0f && (overScroller = this.j0) != null && overScroller.isFinished()) {
+                float f = this.h0;
+                ata ataVar = this.d0;
+                if (!ataVar.f) {
+                    ataVar.a = f;
+                    ataVar.h();
+                }
+            }
+            E();
+        }
+    }
+
+    public boolean D() {
+        return true;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x004b, code lost:
+    
+        if (r4 > 2) goto L24;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:17:0x0051, code lost:
+    
+        r10 = r10 - r2.getMeasuredHeight();
+        r9 = r1.getPaddingBottom();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:28:0x005c, code lost:
+    
+        r1 = java.lang.Math.min(r5, r4);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:29:0x0060, code lost:
+    
+        if (r1 <= 1) goto L42;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:30:0x0062, code lost:
+    
+        r4 = r1 - 1;
+        r5 = r9.getLineStart(r4);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:32:0x006c, code lost:
+    
+        if (r5 >= r9.getLineEnd(r4)) goto L44;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:34:0x0076, code lost:
+    
+        if (java.lang.Character.isWhitespace(r3.charAt(r5)) == false) goto L43;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:35:0x0078, code lost:
+    
+        r5 = r5 + 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:37:0x007e, code lost:
+    
+        r10 = r10 - (r2.getPaint().getFontMetricsInt(null) * r1);
+        r9 = pm.M(8.0f);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:39:0x007b, code lost:
+    
+        r1 = r1 - 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:42:0x004f, code lost:
+    
+        if (r4 <= 5) goto L22;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0093  */
+    /* JADX WARN: Removed duplicated region for block: B:27:? A[RETURN, SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float f;
-        bw6 bw6Var;
-        Drawable drawable;
-        int l;
-        ei8 ei8Var = this.O;
-        Paint paint = ei8Var.P;
-        cn cnVar = this.e;
-        ImageReceiver imageReceiver = cnVar != null ? cnVar.k : this.a;
-        if (imageReceiver == null) {
-            return;
-        }
-        if (this.c == -1 || this.d == -1) {
-            imageReceiver.g0(0.0f, 0.0f, getWidth(), getHeight());
-            this.b.g0(0.0f, 0.0f, getWidth(), getHeight());
-        } else {
-            float width = (getWidth() - this.c) / 2;
-            int height = getHeight();
-            imageReceiver.g0(width, (height - r3) / 2, this.c, this.d);
-            ImageReceiver imageReceiver2 = this.b;
-            float width2 = (getWidth() - this.c) / 2;
-            int height2 = getHeight();
-            imageReceiver2.g0(width2, (height2 - r4) / 2, this.c, this.d);
-        }
-        if (!ei8Var.n0) {
-            ImageReceiver imageReceiver3 = ei8Var.a.getImageReceiver();
-            if (imageReceiver3.D() && imageReceiver3.l1 == 1.0f && imageReceiver3.U0) {
-                Bitmap m = imageReceiver3.m();
-                l = (m == null || m.hasAlpha()) ? ei8Var.m0 : 0;
-            } else {
-                l = so2.l(yle.u0(yle.R9, ei8Var.R), ei8Var.m0);
-            }
-            if (l != 0) {
-                paint.setColor(l);
-                canvas2 = canvas;
-                canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
-                imageReceiver.g(canvas2);
-                if (ei8Var.U) {
-                    this.b.g(canvas2);
-                    if (ei8Var.T == null) {
-                        if (ei8Var.S == null) {
-                            kza kzaVar = new kza();
-                            ei8Var.S = kzaVar;
-                            kzaVar.h(so2.p(-1, 82));
-                        }
-                        ei8Var.S.setBounds(0, 0, getWidth(), getHeight());
-                        ei8Var.S.draw(canvas2);
-                    }
-                    invalidate();
-                }
-                f = ei8Var.i0;
-                Bitmap bitmap = ei8Var.c0;
-                if (f == 1.0f) {
-                    if (bitmap != null) {
-                        int interpolation = (int) (i63.f.getInterpolation(1.0f - f) * 255.0f);
-                        Paint paint2 = this.K;
-                        paint2.setAlpha(interpolation);
-                        canvas2.drawBitmap(ei8Var.c0, 0.0f, 0.0f, paint2);
-                        long min = Math.min(16L, System.currentTimeMillis() - this.L);
-                        Float f2 = ei8Var.d0;
-                        ei8Var.i0 = zt6.B(min, f2 == null ? 250.0f : f2.floatValue(), ei8Var.i0, 1.0f);
-                        this.L = System.currentTimeMillis();
-                        invalidate();
-                        if (ei8Var.T != null) {
-                            ei8Var.b.invalidate();
-                        }
-                    }
-                } else if (bitmap != null) {
-                    bitmap.recycle();
-                    ei8Var.c0 = null;
-                    ei8Var.d0 = null;
-                    invalidate();
-                }
-                if (ei8Var.s) {
-                    return;
-                }
-                ci8 ci8Var = ei8Var.j0;
-                if ((ci8Var == null || !((h72) ((md1) ci8Var).b).w) && (bw6Var = ei8Var.N) != null && bw6Var.h() && ei8Var.N.d()) {
-                    if (ei8Var.N.i()) {
-                        drawable = this.N;
-                        if (drawable == null) {
-                            drawable = getContext().getResources().getDrawable(R.drawable.media_live_off).mutate();
-                            this.N = drawable;
-                        }
+    public final void H(int i, int i2) {
+        int i3;
+        int fontMetricsInt;
+        int M;
+        if (i != 0 && i2 != 0) {
+            di8 di8Var = this.q0;
+            TextView currentView = di8Var.getCurrentView();
+            CharSequence text = currentView.getText();
+            int hashCode = text.hashCode();
+            Point point = pm.q;
+            boolean z = point.x > point.y;
+            if (this.l0 != hashCode || this.k0 != z || this.m0 != i2) {
+                this.l0 = hashCode;
+                this.k0 = z;
+                this.m0 = i2;
+                currentView.measure(View.MeasureSpec.makeMeasureSpec(i, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(i2, TLObject.FLAG_31));
+                Layout layout = currentView.getLayout();
+                int lineCount = layout.getLineCount();
+                int i4 = z ? 2 : 5;
+                i3 = fontMetricsInt - M;
+                if (i3 < 0) {
+                    if (this.o0) {
+                        this.p0 = i3;
+                        return;
                     } else {
-                        drawable = this.M;
-                        if (drawable == null) {
-                            drawable = getContext().getResources().getDrawable(R.drawable.media_live_on).mutate();
-                            this.M = drawable;
-                        }
+                        ((ViewGroup.MarginLayoutParams) this.r0.getLayoutParams()).topMargin = i3;
+                        this.p0 = -1;
+                        return;
                     }
-                    drawable.setBounds((int) (imageReceiver.O0 + nm.M(8.0f)), (int) (imageReceiver.P0 + nm.M(8.0f)), (int) (imageReceiver.O0 + nm.M(30.0f)), (int) (imageReceiver.P0 + nm.M(26.0f)));
-                    drawable.draw(canvas2);
-                    return;
                 }
                 return;
             }
         }
-        canvas2 = canvas;
-        imageReceiver.g(canvas2);
-        if (ei8Var.U) {
-        }
-        f = ei8Var.i0;
-        Bitmap bitmap2 = ei8Var.c0;
-        if (f == 1.0f) {
-        }
-        if (ei8Var.s) {
+        i3 = -1;
+        if (i3 < 0) {
         }
     }
 
-    @Override // android.view.View
+    @Override // androidx.core.widget.NestedScrollView, android.view.View
+    public final void computeScroll() {
+        OverScroller overScroller;
+        super.computeScroll();
+        if (!this.e0 && this.f0 != 0.0f && (overScroller = this.j0) != null && overScroller.isFinished()) {
+            ata ataVar = this.d0;
+            if (!ataVar.f) {
+                ataVar.a = 0.0f;
+                ataVar.h();
+            }
+        }
+        G();
+    }
+
+    @Override // androidx.core.widget.NestedScrollView, android.view.View
+    public final void draw(Canvas canvas) {
+        int width = getWidth();
+        int height = getHeight();
+        int scrollY = getScrollY();
+        int save = canvas.save();
+        int i = height + scrollY;
+        canvas.clipRect(0, scrollY, width, i);
+        int i2 = (int) (this.n0 * 127.0f);
+        Paint paint = this.c0;
+        paint.setAlpha(i2);
+        canvas.drawRect(0.0f, this.q0.getTranslationY() + this.r0.getTop(), width, i, paint);
+        super.draw(canvas);
+        canvas.restoreToCount(save);
+    }
+
+    @Override // androidx.core.widget.NestedScrollView
+    public final boolean f(int i, int i2, int i3, int[] iArr, int[] iArr2) {
+        iArr[1] = 0;
+        if (this.e0) {
+            float f = this.f0;
+            if ((f > 0.0f && i2 > 0) || (f < 0.0f && i2 < 0)) {
+                float f2 = i2;
+                float f3 = f - f2;
+                if (f > 0.0f) {
+                    if (f3 < 0.0f) {
+                        this.f0 = 0.0f;
+                        iArr[1] = (int) (f2 + f3 + 0.0f);
+                    } else {
+                        this.f0 = f3;
+                        iArr[1] = i2;
+                    }
+                } else if (f3 > 0.0f) {
+                    this.f0 = 0.0f;
+                    iArr[1] = (int) (f2 + f3 + 0.0f);
+                } else {
+                    this.f0 = f3;
+                    iArr[1] = i2;
+                }
+                G();
+                this.q0.setTranslationY(this.f0);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // androidx.core.widget.NestedScrollView
+    public final void g(int i, int i2, int i3, int i4, int[] iArr, int i5, int[] iArr2) {
+        float f;
+        if (i4 != 0) {
+            int round = Math.round((1.0f - Math.abs((-this.f0) / (this.r0.getTop() - (a.getCurrentActionBarHeight() + (D() ? pm.m : 0))))) * i4);
+            if (round != 0) {
+                boolean z = this.e0;
+                di8 di8Var = this.q0;
+                if (z) {
+                    float f2 = this.f0 - round;
+                    this.f0 = f2;
+                    di8Var.setTranslationY(f2);
+                } else {
+                    ata ataVar = this.d0;
+                    if (!ataVar.f) {
+                        OverScroller overScroller = this.j0;
+                        float currVelocity = overScroller != null ? overScroller.getCurrVelocity() : Float.NaN;
+                        if (Float.isNaN(currVelocity)) {
+                            f = 0.0f;
+                        } else {
+                            Point point = pm.q;
+                            float min = Math.min(point.x > point.y ? 3000.0f : 5000.0f, currVelocity);
+                            round = (int) ((round * min) / currVelocity);
+                            f = min * (-this.g0);
+                        }
+                        if (round != 0) {
+                            float f3 = this.f0 - round;
+                            this.f0 = f3;
+                            di8Var.setTranslationY(f3);
+                        }
+                        if (!ataVar.f) {
+                            ataVar.a = f;
+                            ataVar.h();
+                        }
+                    }
+                }
+            }
+            G();
+        }
+    }
+
+    @Override // androidx.core.widget.NestedScrollView, android.view.View
+    public float getBottomFadingEdgeStrength() {
+        return 1.0f;
+    }
+
+    public int getPendingMarginTopDiff() {
+        int i = this.p0;
+        if (i >= 0) {
+            return i - ((ViewGroup.MarginLayoutParams) this.r0.getLayoutParams()).topMargin;
+        }
+        return 0;
+    }
+
+    @Override // androidx.core.widget.NestedScrollView, android.view.View
+    public float getTopFadingEdgeStrength() {
+        return 1.0f;
+    }
+
+    @Override // androidx.core.widget.NestedScrollView
+    public final void i(int i) {
+        super.i(i);
+        this.g0 = Math.signum(i);
+        this.h0 = 0.0f;
+    }
+
+    @Override // androidx.core.widget.NestedScrollView, android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
+        H(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
         super.onMeasure(i, i2);
-        ei8 ei8Var = this.O;
-        bw6 bw6Var = ei8Var.N;
-        ei8Var.l(bw6Var != null && bw6Var.M);
+    }
+
+    @Override // androidx.core.widget.NestedScrollView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            if (motionEvent.getY() < this.q0.getTranslationY() + (this.r0.getTop() - getScrollY())) {
+                return false;
+            }
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    public void E() {
+    }
+
+    public void F() {
+    }
+
+    public void G() {
     }
 }

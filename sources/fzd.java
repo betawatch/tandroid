@@ -1,39 +1,31 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final class fzd extends TLMethod {
-    private int flags;
-    public boolean revoke;
+    public med new_settings;
+    public r0c password;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        pcd pcdVar;
-        if (-275956116 != i) {
-            pcdVar = null;
-        } else {
-            pcdVar = new pcd();
-            pcdVar.messages = new ArrayList<>();
-        }
-        return (pcd) TLObject.TLdeserialize("messages.affectedFoundMessages", pcdVar, inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.deletePhoneCallHistory";
+        return "account.updatePasswordSettings";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-104078327);
-        int flag = TLObject.setFlag(this.flags, 1, this.revoke);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(-1516564433);
+        this.password.serializeToStream(outputSerializedData);
+        this.new_settings.serializeToStream(outputSerializedData);
     }
 }

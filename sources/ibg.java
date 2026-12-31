@@ -1,80 +1,46 @@
 // default package
 
-import java.util.AbstractSet;
-import java.util.Collection;
-import java.util.Iterator;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class ibg extends gla {
-    public final ir2 b;
-    public final /* synthetic */ mdg c;
+public class ibg extends hbg {
+    public ut5 n;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ibg(mdg mdgVar, ir2 ir2Var) {
-        super((byte) 3);
-        this.c = mdgVar;
-        ir2Var.getClass();
-        this.b = ir2Var;
+    public ibg(qbg qbgVar, WindowInsets windowInsets) {
+        super(qbgVar, windowInsets);
+        this.n = null;
     }
 
-    @Override // gla, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final void clear() {
-        Iterator it = iterator();
-        while (true) {
-            d3 d3Var = (d3) it;
-            if (!d3Var.hasNext()) {
-                return;
-            }
-            d3Var.next();
-            d3Var.remove();
+    @Override // nbg
+    public qbg b() {
+        return qbg.h(null, this.c.consumeStableInsets());
+    }
+
+    @Override // nbg
+    public qbg c() {
+        return qbg.h(null, this.c.consumeSystemWindowInsets());
+    }
+
+    @Override // nbg
+    public final ut5 i() {
+        ut5 ut5Var = this.n;
+        if (ut5Var != null) {
+            return ut5Var;
         }
+        WindowInsets windowInsets = this.c;
+        ut5 b = ut5.b(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
+        this.n = b;
+        return b;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.b.containsKey(obj);
+    @Override // nbg
+    public boolean n() {
+        return this.c.isConsumed();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean containsAll(Collection collection) {
-        return this.b.keySet().containsAll(collection);
-    }
-
-    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        return this == obj || this.b.keySet().equals(obj);
-    }
-
-    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
-    public final int hashCode() {
-        return this.b.keySet().hashCode();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean isEmpty() {
-        return this.b.isEmpty();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        return new d3((AbstractSet) this, this.b.entrySet().iterator(), (byte) 7);
-    }
-
-    @Override // gla, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean remove(Object obj) {
-        Collection collection = (Collection) this.b.remove(obj);
-        if (collection == null) {
-            return false;
-        }
-        int size = collection.size();
-        collection.clear();
-        this.c.d -= size;
-        return size > 0;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.b.size();
+    @Override // nbg
+    public void s(ut5 ut5Var) {
+        this.n = ut5Var;
     }
 }

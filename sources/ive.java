@@ -1,127 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewParent;
-import androidx.appcompat.widget.Toolbar;
-import java.util.ArrayList;
+import android.location.Address;
+import android.location.Geocoder;
+import java.util.List;
+import java.util.Locale;
+import org.telegram.messenger.a;
+import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class ive implements ja7 {
-    public p97 a;
-    public t97 b;
-    public final /* synthetic */ Toolbar c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ive implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ThemeActivity b;
 
-    public ive(Toolbar toolbar) {
-        this.c = toolbar;
+    public /* synthetic */ ive(ThemeActivity themeActivity, byte b) {
+        this.a = b;
+        this.b = themeActivity;
     }
 
-    @Override // ja7
-    public final boolean b(nob nobVar) {
-        return false;
-    }
-
-    @Override // ja7
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // ja7
-    public final boolean d(t97 t97Var) {
-        Toolbar toolbar = this.c;
-        KeyEvent.Callback callback = toolbar.r;
-        if (callback instanceof hn2) {
-            ((hn2) callback).onActionViewCollapsed();
-        }
-        toolbar.removeView(toolbar.r);
-        toolbar.removeView(toolbar.n);
-        toolbar.r = null;
-        ArrayList arrayList = toolbar.b0;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            toolbar.addView((View) arrayList.get(size));
-        }
-        arrayList.clear();
-        this.b = null;
-        toolbar.requestLayout();
-        t97Var.C = false;
-        t97Var.n.p(false);
-        toolbar.t();
-        return true;
-    }
-
-    @Override // ja7
-    public final boolean i(t97 t97Var) {
-        Toolbar toolbar = this.c;
-        toolbar.c();
-        ViewParent parent = toolbar.n.getParent();
-        if (parent != toolbar) {
-            if (parent instanceof ViewGroup) {
-                ((ViewGroup) parent).removeView(toolbar.n);
-            }
-            toolbar.addView(toolbar.n);
-        }
-        View actionView = t97Var.getActionView();
-        toolbar.r = actionView;
-        this.b = t97Var;
-        ViewParent parent2 = actionView.getParent();
-        if (parent2 != toolbar) {
-            if (parent2 instanceof ViewGroup) {
-                ((ViewGroup) parent2).removeView(toolbar.r);
-            }
-            jve h = Toolbar.h();
-            h.a = (toolbar.H & ex7.w1) | 8388611;
-            h.b = (byte) 2;
-            toolbar.r.setLayoutParams(h);
-            toolbar.addView(toolbar.r);
-        }
-        for (int childCount = toolbar.getChildCount() - 1; childCount >= 0; childCount--) {
-            View childAt = toolbar.getChildAt(childCount);
-            if (((jve) childAt.getLayoutParams()).b != 2 && childAt != toolbar.a) {
-                toolbar.removeViewAt(childCount);
-                toolbar.b0.add(childAt);
-            }
-        }
-        toolbar.requestLayout();
-        t97Var.C = true;
-        t97Var.n.p(false);
-        KeyEvent.Callback callback = toolbar.r;
-        if (callback instanceof hn2) {
-            ((hn2) callback).onActionViewExpanded();
-        }
-        toolbar.t();
-        return true;
-    }
-
-    @Override // ja7
-    public final void j() {
-        if (this.b != null) {
-            p97 p97Var = this.a;
-            if (p97Var != null) {
-                int size = p97Var.f.size();
-                for (int i = 0; i < size; i++) {
-                    if (this.a.getItem(i) == this.b) {
-                        return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 0;
+        ThemeActivity themeActivity = this.b;
+        switch (b) {
+            case 0:
+                themeActivity.b.k1(new jve(themeActivity, b2));
+                break;
+            default:
+                String str = null;
+                try {
+                    List<Address> fromLocation = new Geocoder(a.b, Locale.getDefault()).getFromLocation(ave.x, ave.y, 1);
+                    if (fromLocation.size() > 0) {
+                        str = fromLocation.get(0).getLocality();
                     }
+                } catch (Exception unused) {
                 }
-            }
-            d(this.b);
+                pm.h3(new q8b(themeActivity, str, (byte) 28));
+                break;
         }
-    }
-
-    @Override // ja7
-    public final void k(Context context, p97 p97Var) {
-        t97 t97Var;
-        p97 p97Var2 = this.a;
-        if (p97Var2 != null && (t97Var = this.b) != null) {
-            p97Var2.d(t97Var);
-        }
-        this.a = p97Var;
-    }
-
-    @Override // ja7
-    public final void e(p97 p97Var, boolean z) {
     }
 }

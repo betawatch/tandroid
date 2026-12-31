@@ -1,38 +1,53 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final class v8e extends TLMethod {
-    public long gift_id;
+    public int expire_date;
+    public int flags;
+    public String link;
+    public h4c peer;
+    public boolean request_needed;
+    public boolean revoked;
+    public String title;
+    public int usage_limit;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        gid gidVar;
-        if (2103169520 != i) {
-            gidVar = null;
-        } else {
-            gidVar = new gid();
-            gidVar.gifts = new ArrayList<>();
-            gidVar.users = new ArrayList<>();
-            gidVar.chats = new ArrayList<>();
-        }
-        return (gid) TLObject.TLdeserialize("payments.starGiftAuctionAcquiredGifts", gidVar, inputSerializedData, i, z);
+        return rmd.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "payments.getStarGiftAuctionAcquiredGifts";
+        return "messages.editExportedChatInvite";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1805831148);
-        outputSerializedData.writeInt64(this.gift_id);
+        outputSerializedData.writeInt32(-1110823051);
+        int flag = TLObject.setFlag(this.flags, 4, this.revoked);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 16, this.title != null);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.link);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.expire_date);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.usage_limit);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeBool(this.request_needed);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            outputSerializedData.writeString(this.title);
+        }
     }
 }

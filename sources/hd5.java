@@ -1,25 +1,55 @@
 // default package
 
-import android.os.SystemClock;
+import android.animation.ValueAnimator;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class hd5 {
-    public final ts7 a;
-    public final fd5 b;
-    public final long c = SystemClock.uptimeMillis();
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public Runnable g;
-    public l23 h;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class hd5 extends ad3 {
+    public float F;
+    public ValueAnimator G;
+    public final HashSet H = new HashSet();
+    public final HashSet I = new HashSet();
+    public float J;
+    public float K;
+    public final /* synthetic */ rd5 L;
 
-    public hd5(ts7 ts7Var, fd5 fd5Var) {
-        this.a = ts7Var;
-        this.b = fd5Var;
+    public hd5(rd5 rd5Var) {
+        this.L = rd5Var;
     }
 
-    public final boolean a() {
-        return SystemClock.uptimeMillis() - this.c < 700;
+    @Override // ad3, ac9
+    public final void g() {
+        super.g();
+        this.I.clear();
+        this.H.clear();
+        this.K = Float.MAX_VALUE;
+        this.L.I1.invalidate();
+    }
+
+    @Override // ad3, ac9
+    public final void m() {
+        boolean isEmpty = this.p.isEmpty();
+        boolean isEmpty2 = this.r.isEmpty();
+        boolean isEmpty3 = this.q.isEmpty();
+        ValueAnimator valueAnimator = this.G;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.G = null;
+        }
+        if (!isEmpty || !isEmpty2 || !isEmpty3) {
+            this.F = 0.0f;
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            this.G = ofFloat;
+            ofFloat.addUpdateListener(new nb4((Object) this, (byte) 19));
+            this.G.addListener(new qg4((Object) this, (byte) 10));
+            this.G.setDuration(350L);
+            this.G.setInterpolator(t43.f);
+            this.G.start();
+            rd5 rd5Var = this.L;
+            rd5Var.I1.invalidate();
+            rd5Var.S3.invalidate();
+        }
+        super.m();
     }
 }

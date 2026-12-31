@@ -1,47 +1,33 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
+import android.view.PixelCopy;
+import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class yl extends CharacterStyle {
+public final /* synthetic */ class yl implements PixelCopy.OnPixelCopyFinishedListener {
     public final /* synthetic */ byte a;
-    public int b;
+    public final /* synthetic */ Object b;
 
-    public yl() {
-        this.a = (byte) 2;
-        this.b = 0;
+    public /* synthetic */ yl(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
+    @Override // android.view.PixelCopy.OnPixelCopyFinishedListener
+    public final void onPixelCopyFinished(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
             case 0:
-                textPaint.setUnderlineText(false);
-                textPaint.setTypeface(nm.o());
-                textPaint.setColor(this.b);
+                ((CountDownLatch) obj).countDown();
                 break;
             case 1:
-                textPaint.setUnderlineText(false);
-                textPaint.setColor(this.b);
-                break;
-            case 2:
-                textPaint.setAlpha((int) ((this.b / 255.0f) * textPaint.getAlpha()));
+                ((CountDownLatch) obj).countDown();
                 break;
             default:
-                textPaint.setColor(yle.q1(textPaint.getAlpha() / 255.0f, this.b));
+                ((Runnable) obj).run();
                 break;
         }
-    }
-
-    public /* synthetic */ yl(int i, byte b) {
-        this.a = b;
-        this.b = i;
-    }
-
-    public /* synthetic */ yl(byte b, int i, boolean z) {
-        this.a = b;
-        this.b = i;
     }
 }

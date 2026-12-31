@@ -2,14 +2,14 @@ package j$.util;
 
 import java.util.Comparator;
 import java.util.function.Consumer;
-import java.util.function.IntConsumer;
+import java.util.function.LongConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class m1 extends j$.time.a implements x0 {
+public final class m1 extends j$.time.a implements z0 {
     @Override // j$.util.Spliterator
     public final /* synthetic */ void forEachRemaining(Consumer consumer) {
-        j$.time.a.i(this, consumer);
+        j$.time.a.j(this, consumer);
     }
 
     @Override // j$.util.Spliterator
@@ -29,27 +29,27 @@ public final class m1 extends j$.time.a implements x0 {
 
     @Override // j$.util.Spliterator
     public final /* synthetic */ boolean tryAdvance(Consumer consumer) {
-        return j$.time.a.z(this, consumer);
+        return j$.time.a.A(this, consumer);
     }
 
-    @Override // j$.time.a, j$.util.d1, j$.util.Spliterator
-    public final /* bridge */ /* synthetic */ x0 trySplit() {
+    @Override // j$.time.a, j$.util.c1, j$.util.Spliterator
+    public final /* bridge */ /* synthetic */ z0 trySplit() {
         return null;
     }
 
-    @Override // j$.time.a, j$.util.d1, j$.util.Spliterator
-    public final /* bridge */ /* synthetic */ d1 trySplit() {
+    @Override // j$.time.a, j$.util.c1, j$.util.Spliterator
+    public final /* bridge */ /* synthetic */ c1 trySplit() {
         return null;
     }
 
-    @Override // j$.util.x0
-    public final void forEachRemaining(IntConsumer intConsumer) {
-        Objects.requireNonNull(intConsumer);
+    @Override // j$.util.z0
+    public final void forEachRemaining(LongConsumer longConsumer) {
+        Objects.requireNonNull(longConsumer);
     }
 
-    @Override // j$.util.x0
-    public final boolean tryAdvance(IntConsumer intConsumer) {
-        Objects.requireNonNull(intConsumer);
+    @Override // j$.util.z0
+    public final boolean tryAdvance(LongConsumer longConsumer) {
+        Objects.requireNonNull(longConsumer);
         return false;
     }
 }

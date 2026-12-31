@@ -1,23 +1,30 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public abstract class ruc extends TLObject {
-    public boolean blocked;
-    public boolean blocked_my_stories_from;
-    public int date;
-    public TLRPC.Message message;
-    public ukc peer_id;
-    public TLRPC.Reaction reaction;
-    public TL_stories.StoryItem story;
-    public long user_id;
+public final class ruc extends TLObject {
+    public byte[] hash;
+    public suc type;
 
-    public static ruc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (ruc) TLObject.TLdeserialize("StoryView", i != -1870436597 ? i != -1329730875 ? i != -1116418231 ? null : new uuc() : new suc() : new tuc(), inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "secureValueHash";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.type = suc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.hash = inputSerializedData.readByteArray(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-316748368);
+        this.type.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByteArray(this.hash);
     }
 }

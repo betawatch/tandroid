@@ -1,11 +1,11 @@
 package j$.util;
 
 import j$.util.function.IntConsumer$-CC;
-import j$.util.stream.n5;
+import j$.util.stream.p5;
 import java.util.function.Consumer;
 import java.util.function.IntConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
 public final /* synthetic */ class i0 implements IntConsumer {
     public final /* synthetic */ byte a;
@@ -25,7 +25,7 @@ public final /* synthetic */ class i0 implements IntConsumer {
                 consumer.accept(Integer.valueOf(i));
                 break;
             default:
-                ((n5) consumer).accept(i);
+                ((p5) consumer).accept(i);
                 break;
         }
     }

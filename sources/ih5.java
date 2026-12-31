@@ -1,47 +1,52 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ih5 implements ValueAnimator.AnimatorUpdateListener {
+public final class ih5 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ nh5 b;
+    public final /* synthetic */ kh5 b;
 
-    public /* synthetic */ ih5(nh5 nh5Var, byte b) {
+    public /* synthetic */ ih5(kh5 kh5Var, byte b) {
         this.a = b;
-        this.b = nh5Var;
+        this.b = kh5Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        boolean z;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        nh5 nh5Var = this.b;
+        kh5 kh5Var = this.b;
         switch (b) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nh5Var.d0 = floatValue;
-                nh5Var.e0.setAlpha(floatValue);
-                nh5Var.a.invalidate();
+                if (kh5Var.f0 == animator) {
+                    kh5Var.f0 = null;
+                    kh5Var.b();
+                    break;
+                }
                 break;
             default:
-                jh5 jh5Var = nh5Var.a;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (floatValue2 < 0.5f) {
-                    z = false;
-                } else {
-                    floatValue2 -= 1.0f;
-                    z = true;
+                if (kh5Var.e0 == animator) {
+                    kh5Var.e0 = null;
+                    break;
                 }
-                if (z && !nh5Var.L0) {
-                    nh5Var.A0.setAlpha(1.0f);
-                    nh5Var.L0 = true;
-                    jh5Var.d.a();
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 1:
+                jh5 jh5Var = this.b.d0;
+                if (jh5Var != null) {
+                    ((pg8) jh5Var).a.i0.requestLayout();
+                    break;
                 }
-                float f = floatValue2 * 180.0f;
-                nh5Var.A0.setRotationY(f);
-                jh5Var.d.setRotationY(f);
+                break;
+            default:
+                super.onAnimationStart(animator);
                 break;
         }
     }

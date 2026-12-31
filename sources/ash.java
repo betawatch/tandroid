@@ -1,15 +1,91 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class ash {
-    public final k2i a;
-    public final prh b;
-    public final sqh c;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
 
-    public /* synthetic */ ash(sbg sbgVar) {
-        this.a = (k2i) sbgVar.b;
-        this.b = (prh) sbgVar.c;
-        this.c = (sqh) sbgVar.d;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public abstract class ash {
+    public static void a(ArrayList arrayList) {
+        HashMap hashMap = new HashMap(arrayList.size());
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            mq2 mq2Var = (mq2) obj;
+            c63 c63Var = new c63(mq2Var);
+            for (k59 k59Var : mq2Var.b) {
+                boolean z = mq2Var.e;
+                d63 d63Var = new d63(k59Var, z);
+                if (!hashMap.containsKey(d63Var)) {
+                    hashMap.put(d63Var, new HashSet());
+                }
+                Set set = (Set) hashMap.get(d63Var);
+                if (!set.isEmpty() && !z) {
+                    throw new IllegalArgumentException("Multiple components provide " + k59Var + ".");
+                }
+                set.add(c63Var);
+            }
+        }
+        Iterator it = hashMap.values().iterator();
+        while (it.hasNext()) {
+            for (c63 c63Var2 : (Set) it.next()) {
+                for (kg3 kg3Var : c63Var2.a.c) {
+                    if (kg3Var.c == 0) {
+                        Set<c63> set2 = (Set) hashMap.get(new d63(kg3Var.a, kg3Var.b == 2));
+                        if (set2 != null) {
+                            for (c63 c63Var3 : set2) {
+                                c63Var2.b.add(c63Var3);
+                                c63Var3.c.add(c63Var2);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        HashSet hashSet = new HashSet();
+        Iterator it2 = hashMap.values().iterator();
+        while (it2.hasNext()) {
+            hashSet.addAll((Set) it2.next());
+        }
+        HashSet hashSet2 = new HashSet();
+        Iterator it3 = hashSet.iterator();
+        while (it3.hasNext()) {
+            c63 c63Var4 = (c63) it3.next();
+            if (c63Var4.c.isEmpty()) {
+                hashSet2.add(c63Var4);
+            }
+        }
+        while (!hashSet2.isEmpty()) {
+            c63 c63Var5 = (c63) hashSet2.iterator().next();
+            hashSet2.remove(c63Var5);
+            i++;
+            Iterator it4 = c63Var5.b.iterator();
+            while (it4.hasNext()) {
+                c63 c63Var6 = (c63) it4.next();
+                c63Var6.c.remove(c63Var5);
+                if (c63Var6.c.isEmpty()) {
+                    hashSet2.add(c63Var6);
+                }
+            }
+        }
+        if (i == arrayList.size()) {
+            return;
+        }
+        ArrayList arrayList2 = new ArrayList();
+        Iterator it5 = hashSet.iterator();
+        while (it5.hasNext()) {
+            c63 c63Var7 = (c63) it5.next();
+            if (!c63Var7.c.isEmpty() && !c63Var7.b.isEmpty()) {
+                arrayList2.add(c63Var7.a);
+            }
+        }
+        throw new lg3("Dependency cycle detected: " + Arrays.toString(arrayList2.toArray()));
     }
 }

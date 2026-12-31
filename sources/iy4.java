@@ -1,48 +1,37 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.os.Bundle;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class iy4 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ly4 b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class iy4 extends r23 {
+    public final String e;
 
-    public /* synthetic */ iy4(ly4 ly4Var, byte b) {
-        this.a = b;
-        this.b = ly4Var;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        ly4 ly4Var = this.b;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                ly4Var.b.d = 0.0f;
-                ly4Var.h0 = null;
-                ly4Var.j(ly4Var.P);
-                break;
-            case 1:
-                super.onAnimationEnd(animator);
-                ly4Var.b.d = 0.0f;
-                ly4Var.h0 = null;
-                ly4Var.j(ly4Var.P);
-                break;
-            case 2:
-                super.onAnimationEnd(animator);
-                ly4Var.b.d = 0.0f;
-                ly4Var.h0 = null;
-                ly4Var.j(ly4Var.P);
-                break;
-            default:
-                super.onAnimationEnd(animator);
-                ly4Var.b.d = 0.0f;
-                ly4Var.h0 = null;
-                ly4Var.j(ly4Var.P);
-                break;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public iy4(String str) {
+        super("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", r2, r3, true, i44.a);
+        str.getClass();
+        Bundle bundle = new Bundle();
+        bundle.putString("androidx.credentials.BUNDLE_KEY_SUBTYPE", "androidx.credentials.BUNDLE_VALUE_SUBTYPE_GET_PUBLIC_KEY_CREDENTIAL_OPTION");
+        bundle.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
+        bundle.putByteArray("androidx.credentials.BUNDLE_KEY_CLIENT_DATA_HASH", null);
+        Bundle bundle2 = new Bundle();
+        bundle2.putString("androidx.credentials.BUNDLE_KEY_SUBTYPE", "androidx.credentials.BUNDLE_VALUE_SUBTYPE_GET_PUBLIC_KEY_CREDENTIAL_OPTION");
+        bundle2.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
+        bundle2.putByteArray("androidx.credentials.BUNDLE_KEY_CLIENT_DATA_HASH", null);
+        this.e = str;
+        if (str.length() != 0) {
+            try {
+                new JSONObject(str);
+                return;
+            } catch (Exception unused) {
+            }
         }
+        qf6.j("requestJson must not be empty, and must be a valid JSON");
+        throw null;
     }
 }

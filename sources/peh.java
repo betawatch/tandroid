@@ -1,19 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class peh implements s08 {
-    public static final peh a = new peh();
+public enum peh implements k1i {
+    b(0),
+    c(1),
+    d(2),
+    e(3);
 
-    static {
-        zkg.l(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, new cpg(1)), 2)), 3)), 4)));
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    peh(int i) {
+        this.a = i;
     }
 
-    @Override // s64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // java.lang.Enum
+    public final String toString() {
+        return "<" + peh.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

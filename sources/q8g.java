@@ -1,20 +1,35 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
+import java.util.Set;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class q8g extends BasePendingResult {
-    public final Status o;
+public final class q8g {
+    public String a;
+    public String b;
+    public Set c;
+    public String d;
+    public String e;
+    public int f;
+    public boolean g;
+    public int h;
+    public boolean i;
+    public int j;
+    public int k;
+    public int l;
+    public int m;
+    public int n;
+    public float o;
+    public int p;
+    public boolean q;
 
-    public q8g(Status status) {
-        super(null);
-        this.o = status;
-    }
-
-    @Override // com.google.android.gms.common.api.internal.BasePendingResult
-    public final do9 d(Status status) {
-        return this.o;
+    public static int a(int i, int i2, String str, String str2) {
+        if (str.isEmpty() || i == -1) {
+            return i;
+        }
+        if (str.equals(str2)) {
+            return i + i2;
+        }
+        return -1;
     }
 }

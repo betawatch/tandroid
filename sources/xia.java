@@ -1,80 +1,157 @@
 // default package
 
-import android.graphics.Paint;
+import android.os.Bundle;
+import java.util.regex.Pattern;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class xia {
-    public final Paint[] a = new Paint[nu8.G(3).length];
-    public ule b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
+public final /* synthetic */ class xia implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tla b;
 
-    public xia(ule uleVar) {
+    public /* synthetic */ xia(tla tlaVar, byte b) {
+        this.a = b;
+        this.b = tlaVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        yja yjaVar;
+        byte b = this.a;
         int i = 0;
+        byte b2 = 1;
+        tla tlaVar = this.b;
+        switch (b) {
+            case 0:
+                tlaVar.e2 = (int) tlaVar.G0.c(tla.l2);
+                tlaVar.n();
+                if (tlaVar.O != null) {
+                    tlaVar.K1();
+                }
+                wka[] wkaVarArr = tlaVar.b0;
+                if (wkaVarArr != null) {
+                    int length = wkaVarArr.length;
+                    while (i < length) {
+                        wka wkaVar = wkaVarArr[i];
+                        if (wkaVar != null) {
+                            int paddingTop = wkaVar.h.getPaddingTop();
+                            yja yjaVar2 = wkaVar.h;
+                            int paddingLeft = yjaVar2.getPaddingLeft();
+                            int V = tlaVar.V(wkaVar.y);
+                            int paddingRight = wkaVar.h.getPaddingRight();
+                            yja yjaVar3 = wkaVar.h;
+                            int U = tlaVar.U(tlaVar.z0());
+                            yjaVar3.l3 = U;
+                            yjaVar2.setPadding(paddingLeft, V, paddingRight, U);
+                            pm.K(wkaVar.h, new zia(wkaVar, paddingTop - wkaVar.h.getPaddingTop(), b2));
+                        }
+                        i++;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                tlaVar.setVisibleHeight(tlaVar.D1);
+                return;
+            case 2:
+                sk.P(tlaVar.getContext(), tlaVar.k1, tlaVar.u1, new yia(tlaVar));
+                return;
+            case 3:
+                Bundle h = dd8.h(2, TeXSymbolParser.TYPE_ATTR);
+                h.putLong("dialog_id", -tlaVar.W0.id);
+                jq6 jq6Var = new jq6(h, null);
+                jq6Var.c = tlaVar.W0;
+                tlaVar.k1.presentFragment(jq6Var);
+                return;
+            case 4:
+                e eVar = tlaVar.k1;
+                neb D = neb.D(eVar.getParentActivity(), eVar.getCurrentAccount());
+                long j = tlaVar.c1;
+                String currentLang = tlaVar.N.getCurrentLang();
+                D.z0 = j;
+                D.A0 = currentLang;
+                D.R(null);
+                D.z0 = j;
+                D.A0 = currentLang;
+                return;
+            case 5:
+                tlaVar.N.f();
+                return;
+            case 6:
+                rja rjaVar = tlaVar.N;
+                if (rjaVar.d()) {
+                    rjaVar.h();
+                    return;
+                } else {
+                    rjaVar.f();
+                    return;
+                }
+            case 7:
+                rja rjaVar2 = tlaVar.N;
+                rjaVar2.b(rjaVar2.getCurrentLang());
+                return;
+            case 8:
+                e eVar2 = tlaVar.k1;
+                eVar2.getMessagesController().g5(false);
+                Bundle bundle = new Bundle();
+                bundle.putLong("user_id", eVar2.getUserConfig().e());
+                eVar2.presentFragment(new wu1(bundle), true);
+                return;
+            case 9:
+                e eVar3 = tlaVar.k1;
+                try {
+                    cw6 mediaDataController = eVar3.getMediaDataController();
+                    long e = eVar3.getUserConfig().e();
+                    Pattern pattern = cw6.X1;
+                    mediaDataController.A0(e, 0, null);
+                    return;
+                } catch (Exception e2) {
+                    qe4.g(e2, true);
+                    return;
+                }
+            case 10:
+                e eVar4 = tlaVar.k1;
+                s8d f = eVar4.getUserConfig().f();
+                sk.r(eVar4, false, null, f, false, true, false, true, new zs9((Object) tlaVar, (Object) f, (byte) 9));
+                return;
+            case 11:
+                sja sjaVar = tlaVar.O;
+                sjaVar.getClass();
+                sjaVar.i(new ny8(sjaVar, (byte) 1), null);
+                return;
+            case 12:
+                tlaVar.O.setReordering(true);
+                return;
+            case 13:
+                break;
+            case 14:
+                tlaVar.s1(false);
+                poa poaVar = tlaVar.f;
+                if (poaVar != null) {
+                    poaVar.y(true);
+                } else {
+                    tlaVar.e.t(true);
+                }
+                tlaVar.T0 = 0;
+                return;
+            default:
+                tlaVar.k0();
+                return;
+        }
         while (true) {
-            Paint[] paintArr = this.a;
-            if (i >= paintArr.length) {
-                this.b = uleVar;
+            wka[] wkaVarArr2 = tlaVar.b0;
+            if (i >= wkaVarArr2.length) {
+                tlaVar.H1();
+                return;
+            }
+            wka wkaVar2 = wkaVarArr2[i];
+            if (wkaVar2 != null && (yjaVar = wkaVar2.h) != null && yjaVar.g0()) {
                 return;
             } else {
-                paintArr[i] = new Paint(5);
                 i++;
             }
         }
-    }
-
-    public final void a(Paint paint, float f) {
-        via M0 = yle.M0(this.b);
-        float f2 = this.c;
-        if (f2 <= 0.0f) {
-            f2 = nm.q.x;
-        }
-        float f3 = f2;
-        float f4 = this.d;
-        if (f4 <= 0.0f) {
-            f4 = nm.q.y;
-        }
-        float f5 = f4;
-        float f6 = this.e;
-        float f7 = this.f;
-        z65 z65Var = M0.e;
-        uia i = M0.i(1);
-        if (!via.d(i)) {
-            i.c.g(paint, f3, f5, f6, f7, f);
-            return;
-        }
-        z65Var.b(i.i);
-        y65 y65Var = i.h;
-        if (y65Var == null) {
-            y65Var = z65.s;
-        }
-        z65Var.d = y65Var;
-        M0.e.g(paint, f3, f5, f6, f7, f * i.k);
-    }
-
-    public final Paint b(float f, int i) {
-        Paint paint = this.a[nu8.F(i)];
-        via M0 = yle.M0(this.b);
-        float f2 = this.c;
-        if (f2 <= 0.0f) {
-            f2 = nm.q.x;
-        }
-        float f3 = f2;
-        float f4 = this.d;
-        if (f4 <= 0.0f) {
-            f4 = nm.q.y;
-        }
-        M0.a(i, paint, f3, f4, this.e, this.f, f);
-        return paint;
-    }
-
-    public final void c(float f, float f2, float f3, float f4) {
-        this.c = f;
-        this.d = f2;
-        this.e = f3;
-        this.f = f4;
     }
 }

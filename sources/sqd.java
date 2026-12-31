@@ -1,37 +1,61 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class sqd extends TLMethod {
-    public long hash;
-
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        v7d v7dVar;
-        if (i != -2027776014) {
-            v7dVar = i != 1140283053 ? null : new x7d();
-        } else {
-            w7d w7dVar = new w7d();
-            w7dVar.providers = new ArrayList<>();
-            v7dVar = w7dVar;
-        }
-        return (v7d) TLObject.TLdeserialize("agent.Providers", v7dVar, inputSerializedData, i, z);
+public class sqd extends rqd {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.resaleStarGifts";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "agent.getProviders";
+    @Override // org.telegram.tgnet.TLObject
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.count = inputSerializedData.readInt32(z);
+        this.gifts = Vector.deserialize(inputSerializedData, new ppd((byte) 7), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.next_offset = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.attributes = Vector.deserialize(inputSerializedData, new une((byte) 18), z);
+            this.attributes_hash = inputSerializedData.readInt64(z);
+        }
+        this.chats = Vector.deserialize(inputSerializedData, new zgc((byte) 27), z);
+        byte b = 8;
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.counters = Vector.deserialize(inputSerializedData, new ppd(b), z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.unlisted_count = inputSerializedData.readInt32(z);
+        }
+        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-837913581);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(1330206437);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeInt32(this.count);
+        Vector.serialize(outputSerializedData, this.gifts);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.next_offset);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            Vector.serialize(outputSerializedData, this.attributes);
+            outputSerializedData.writeInt64(this.attributes_hash);
+        }
+        Vector.serialize(outputSerializedData, this.chats);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            Vector.serialize(outputSerializedData, this.counters);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeInt32(this.unlisted_count);
+        }
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

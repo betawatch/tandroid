@@ -1,21 +1,37 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class vig implements do9 {
-    public final /* synthetic */ byte a;
-    public final Status b;
+public final class vig extends e4 {
+    public static final Parcelable.Creator<vig> CREATOR = new bng(16);
+    public final String a;
 
-    public /* synthetic */ vig(Status status, byte b) {
-        this.a = b;
-        this.b = status;
+    public vig(String str) {
+        this.a = str;
     }
 
-    @Override // do9
-    public final Status a() {
-        byte b = this.a;
-        return this.b;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof vig) {
+            return se1.d(this.a, ((vig) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.l(parcel, 2, this.a);
+        o8i.s(parcel, r);
     }
 }

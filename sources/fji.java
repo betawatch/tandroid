@@ -1,107 +1,38 @@
 // default package
 
-import java.util.AbstractList;
-import java.util.Collection;
-import java.util.List;
-import java.util.RandomAccess;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class fji extends AbstractList implements xki {
-    public boolean a;
+public final class fji extends asi {
+    private static final fji zzb;
+    private int zzd;
+    private int zze = 0;
+    private Object zzf;
+    private long zzg;
 
-    public fji(boolean z) {
-        this.a = z;
+    static {
+        fji fjiVar = new fji();
+        zzb = fjiVar;
+        asi.e(fji.class, fjiVar);
     }
 
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public boolean add(Object obj) {
-        c();
-        return super.add(obj);
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public boolean addAll(int i, Collection collection) {
-        c();
-        return super.addAll(i, collection);
-    }
-
-    public final void c() {
-        if (this.a) {
-            return;
+    @Override // asi
+    public final Object h(int i, asi asiVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        i3g.b();
-    }
-
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public void clear() {
-        c();
-        super.clear();
-    }
-
-    @Override // java.util.AbstractList, java.util.Collection, java.util.List
-    public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+        if (i2 == 2) {
+            return new xti(zzb, "\u0001\u0004\u0001\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001စ\u0000\u0002:\u0000\u00035\u0000\u00048\u0000", new Object[]{"zzf", "zze", "zzd", "zzg"});
         }
-        if (!(obj instanceof List)) {
-            return false;
+        if (i2 == 3) {
+            return new fji();
         }
-        if (!(obj instanceof RandomAccess)) {
-            return super.equals(obj);
+        if (i2 == 4) {
+            return new fmh(zzb);
         }
-        List list = (List) obj;
-        int size = size();
-        if (size != list.size()) {
-            return false;
+        if (i2 != 5) {
+            return null;
         }
-        for (int i = 0; i < size; i++) {
-            if (!get(i).equals(list.get(i))) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override // java.util.AbstractList, java.util.Collection, java.util.List
-    public int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public abstract Object remove(int i);
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean remove(Object obj) {
-        c();
-        int indexOf = indexOf(obj);
-        if (indexOf == -1) {
-            return false;
-        }
-        remove(indexOf);
-        return true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean removeAll(Collection collection) {
-        c();
-        return super.removeAll(collection);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean retainAll(Collection collection) {
-        c();
-        return super.retainAll(collection);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public boolean addAll(Collection collection) {
-        c();
-        return super.addAll(collection);
+        return zzb;
     }
 }

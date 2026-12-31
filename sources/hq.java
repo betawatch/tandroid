@@ -1,25 +1,30 @@
 // default package
 
-import android.app.Activity;
-import android.window.OnBackInvokedCallback;
-import android.window.OnBackInvokedDispatcher;
-import j$.util.Objects;
+import android.content.res.Configuration;
+import android.os.LocaleList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public abstract class hq {
-    public static OnBackInvokedDispatcher a(Activity activity) {
-        return activity.getOnBackInvokedDispatcher();
+    public static void a(Configuration configuration, Configuration configuration2, Configuration configuration3) {
+        LocaleList locales = configuration.getLocales();
+        LocaleList locales2 = configuration2.getLocales();
+        if (locales.equals(locales2)) {
+            return;
+        }
+        configuration3.setLocales(locales2);
+        configuration3.locale = configuration2.locale;
     }
 
-    public static OnBackInvokedCallback b(Object obj, nq nqVar) {
-        Objects.requireNonNull(nqVar);
-        gq gqVar = new gq(nqVar, (byte) 0);
-        sh.a(obj).registerOnBackInvokedCallback(1000000, gqVar);
-        return gqVar;
+    public static tf6 b(Configuration configuration) {
+        return tf6.b(configuration.getLocales().toLanguageTags());
     }
 
-    public static void c(Object obj, Object obj2) {
-        sh.a(obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
+    public static void c(tf6 tf6Var) {
+        LocaleList.setDefault(LocaleList.forLanguageTags(tf6Var.a.a()));
+    }
+
+    public static void d(Configuration configuration, tf6 tf6Var) {
+        configuration.setLocales(LocaleList.forLanguageTags(tf6Var.a.a()));
     }
 }

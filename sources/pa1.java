@@ -1,37 +1,46 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
+import android.os.SystemClock;
+import android.view.ViewGroup;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pa1 implements sbf, tbf, t18 {
-    public final /* synthetic */ ab1 a;
+public final class pa1 implements VideoSink {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ViewGroup b;
 
-    public /* synthetic */ pa1(ab1 ab1Var) {
-        this.a = ab1Var;
+    public /* synthetic */ pa1(ViewGroup viewGroup, byte b) {
+        this.a = b;
+        this.b = viewGroup;
     }
 
-    @Override // tbf
-    public final Boolean f(v6f v6fVar, View view, Integer num, Float f, Float f2) {
-        boolean z;
-        Object obj = v6fVar.H;
-        if (obj instanceof xa1) {
-            this.a.i0(((xa1) obj).c, (wa1) view);
-            z = true;
-        } else {
-            z = false;
+    @Override // org.webrtc.VideoSink
+    public final void onFrame(VideoFrame videoFrame) {
+        switch (this.a) {
+            case 0:
+                boolean z = SystemClock.elapsedRealtime() - ((qa1) this.b).r > 1000;
+                ((qa1) this.b).r = SystemClock.elapsedRealtime();
+                ((qa1) this.b).s = videoFrame.getRotatedWidth();
+                ((qa1) this.b).w = videoFrame.getRotatedHeight();
+                ((qa1) this.b).b.d.onFrame(videoFrame);
+                if (z && !((qa1) this.b).x) {
+                    ((qa1) this.b).x = true;
+                    pm.h3(((qa1) this.b).y);
+                    break;
+                }
+                break;
+            default:
+                ((ef5) this.b).s = SystemClock.elapsedRealtime();
+                ((ef5) this.b).w = videoFrame.getRotatedWidth();
+                ((ef5) this.b).x = videoFrame.getRotatedHeight();
+                hvf hvfVar = ((ef5) this.b).c;
+                if (hvfVar != null) {
+                    hvfVar.d.onFrame(videoFrame);
+                    break;
+                }
+                break;
         }
-        return Boolean.valueOf(z);
-    }
-
-    @Override // sbf
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.r0((v6f) obj, (View) obj2);
-    }
-
-    @Override // t18
-    public final b4g w1(View view, b4g b4gVar) {
-        return this.a.onInsetsInternal(view, b4gVar);
     }
 }

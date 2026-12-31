@@ -1,123 +1,74 @@
 // default package
 
-import java.lang.reflect.Field;
-import java.security.PrivilegedExceptionAction;
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class q2 implements PrivilegedExceptionAction {
-    public final /* synthetic */ byte a;
-
-    @Override // java.security.PrivilegedExceptionAction
-    public final Object run() {
-        int i = 0;
-        switch (this.a) {
-            case 0:
-                Field[] declaredFields = Unsafe.class.getDeclaredFields();
-                int length = declaredFields.length;
-                while (i < length) {
-                    Field field = declaredFields[i];
-                    field.setAccessible(true);
-                    Object obj = field.get(null);
-                    if (Unsafe.class.isInstance(obj)) {
-                        return (Unsafe) Unsafe.class.cast(obj);
-                    }
-                    i++;
-                }
-                throw new NoSuchFieldError("the Unsafe");
-            case 1:
-                Field[] declaredFields2 = Unsafe.class.getDeclaredFields();
-                int length2 = declaredFields2.length;
-                while (i < length2) {
-                    Field field2 = declaredFields2[i];
-                    field2.setAccessible(true);
-                    Object obj2 = field2.get(null);
-                    if (Unsafe.class.isInstance(obj2)) {
-                        return (Unsafe) Unsafe.class.cast(obj2);
-                    }
-                    i++;
-                }
-                return null;
-            case 2:
-                Unsafe unsafe = tpg.a;
-                Field[] declaredFields3 = Unsafe.class.getDeclaredFields();
-                int length3 = declaredFields3.length;
-                while (i < length3) {
-                    Field field3 = declaredFields3[i];
-                    field3.setAccessible(true);
-                    Object obj3 = field3.get(null);
-                    if (Unsafe.class.isInstance(obj3)) {
-                        return (Unsafe) Unsafe.class.cast(obj3);
-                    }
-                    i++;
-                }
-                throw new NoSuchFieldError("the Unsafe");
-            case 3:
-                Field[] declaredFields4 = Unsafe.class.getDeclaredFields();
-                int length4 = declaredFields4.length;
-                while (i < length4) {
-                    Field field4 = declaredFields4[i];
-                    field4.setAccessible(true);
-                    Object obj4 = field4.get(null);
-                    if (Unsafe.class.isInstance(obj4)) {
-                        return (Unsafe) Unsafe.class.cast(obj4);
-                    }
-                    i++;
-                }
-                return null;
-            case 4:
-                Field[] declaredFields5 = Unsafe.class.getDeclaredFields();
-                int length5 = declaredFields5.length;
-                while (i < length5) {
-                    Field field5 = declaredFields5[i];
-                    field5.setAccessible(true);
-                    Object obj5 = field5.get(null);
-                    if (Unsafe.class.isInstance(obj5)) {
-                        return (Unsafe) Unsafe.class.cast(obj5);
-                    }
-                    i++;
-                }
-                return null;
-            case 5:
-                Field[] declaredFields6 = Unsafe.class.getDeclaredFields();
-                int length6 = declaredFields6.length;
-                while (i < length6) {
-                    Field field6 = declaredFields6[i];
-                    field6.setAccessible(true);
-                    Object obj6 = field6.get(null);
-                    if (Unsafe.class.isInstance(obj6)) {
-                        return (Unsafe) Unsafe.class.cast(obj6);
-                    }
-                    i++;
-                }
-                return null;
-            case 6:
-                Field[] declaredFields7 = Unsafe.class.getDeclaredFields();
-                int length7 = declaredFields7.length;
-                while (i < length7) {
-                    Field field7 = declaredFields7[i];
-                    field7.setAccessible(true);
-                    Object obj7 = field7.get(null);
-                    if (Unsafe.class.isInstance(obj7)) {
-                        return (Unsafe) Unsafe.class.cast(obj7);
-                    }
-                    i++;
-                }
-                throw new NoSuchFieldError("the Unsafe");
-            default:
-                Field[] declaredFields8 = Unsafe.class.getDeclaredFields();
-                int length8 = declaredFields8.length;
-                while (i < length8) {
-                    Field field8 = declaredFields8[i];
-                    field8.setAccessible(true);
-                    Object obj8 = field8.get(null);
-                    if (Unsafe.class.isInstance(obj8)) {
-                        return (Unsafe) Unsafe.class.cast(obj8);
-                    }
-                    i++;
-                }
-                return null;
+public final class q2 extends bzg {
+    @Override // bzg
+    public final boolean a(o2 o2Var, l2 l2Var, l2 l2Var2) {
+        synchronized (o2Var) {
+            if (o2Var.b != l2Var) {
+                return false;
+            }
+            o2Var.b = l2Var2;
+            return true;
         }
+    }
+
+    @Override // bzg
+    public final boolean b(u2 u2Var, Object obj, Object obj2) {
+        synchronized (u2Var) {
+            if (u2Var.a != obj) {
+                return false;
+            }
+            u2Var.a = obj2;
+            return true;
+        }
+    }
+
+    @Override // bzg
+    public final boolean c(u2 u2Var, t2 t2Var, t2 t2Var2) {
+        synchronized (u2Var) {
+            if (u2Var.c != t2Var) {
+                return false;
+            }
+            u2Var.c = t2Var2;
+            return true;
+        }
+    }
+
+    @Override // bzg
+    public final l2 d(o2 o2Var) {
+        l2 l2Var;
+        l2 l2Var2 = l2.d;
+        synchronized (o2Var) {
+            l2Var = o2Var.b;
+            if (l2Var != l2Var2) {
+                o2Var.b = l2Var2;
+            }
+        }
+        return l2Var;
+    }
+
+    @Override // bzg
+    public final t2 e(o2 o2Var) {
+        t2 t2Var;
+        t2 t2Var2 = t2.c;
+        synchronized (o2Var) {
+            t2Var = o2Var.c;
+            if (t2Var != t2Var2) {
+                o2Var.c = t2Var2;
+            }
+        }
+        return t2Var;
+    }
+
+    @Override // bzg
+    public final void f(t2 t2Var, t2 t2Var2) {
+        t2Var.b = t2Var2;
+    }
+
+    @Override // bzg
+    public final void g(t2 t2Var, Thread thread) {
+        t2Var.a = thread;
     }
 }

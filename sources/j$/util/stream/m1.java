@@ -11,7 +11,7 @@ import java.util.function.LongFunction;
 import java.util.function.ObjLongConsumer;
 import java.util.function.Supplier;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
 public final /* synthetic */ class m1 implements LongStream {
     public final /* synthetic */ java.util.stream.LongStream a;
@@ -209,8 +209,8 @@ public final /* synthetic */ class m1 implements LongStream {
 
     /* JADX WARN: Type inference failed for: r0v2, types: [java.util.Spliterator$OfLong] */
     @Override // j$.util.stream.LongStream, j$.util.stream.BaseStream
-    public final /* synthetic */ j$.util.a1 spliterator() {
-        return j$.util.y0.a(this.a.spliterator());
+    public final /* synthetic */ j$.util.z0 spliterator() {
+        return j$.util.x0.a(this.a.spliterator());
     }
 
     @Override // j$.util.stream.LongStream
@@ -261,7 +261,7 @@ public final /* synthetic */ class m1 implements LongStream {
 
     @Override // j$.util.stream.BaseStream
     public final /* synthetic */ Spliterator spliterator() {
-        return j$.util.e1.a(this.a.spliterator());
+        return j$.util.d1.a(this.a.spliterator());
     }
 
     @Override // j$.util.stream.BaseStream

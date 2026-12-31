@@ -1,15 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class uz6 {
-    public String a;
-    public long b;
-    public boolean c;
-    public float d = 0.0f;
-    public float e = 1.0f;
+public final /* synthetic */ class uz6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vz6 b;
 
-    public final String toString() {
-        return "@" + this.a + "\n0\n0\n" + this.b + "\n" + (this.c ? 1 : 0) + ";" + this.d + ";" + this.e + "\n0";
+    public /* synthetic */ uz6(vz6 vz6Var, byte b) {
+        this.a = b;
+        this.b = vz6Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        this.b.b();
     }
 }

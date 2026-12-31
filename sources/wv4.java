@@ -1,29 +1,20 @@
 // default package
 
-import android.app.Activity;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class wv4 {
+    public final byte a;
+    public final int b;
+    public final String c;
+    public final zv4 d;
+    public final zv4[] e;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class wv4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Activity b;
-    public final /* synthetic */ dbd c;
-
-    public /* synthetic */ wv4(Activity activity, dbd dbdVar, byte b) {
-        this.a = b;
-        this.b = activity;
-        this.c = dbdVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                f21.u(this.b, this.c.url);
-                break;
-            default:
-                f21.u(this.b, this.c.url);
-                break;
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    public wv4(int i, int i2, String str, zv4 zv4Var, zv4[] zv4VarArr) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = zv4Var;
+        this.e = zv4VarArr;
     }
 }

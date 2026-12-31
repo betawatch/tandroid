@@ -1,31 +1,42 @@
 // default package
 
-import org.telegram.messenger.Utilities;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class a81 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ t81 b;
-    public final /* synthetic */ p c;
-    public final /* synthetic */ i81 d;
+public final class a81 {
+    public long a;
+    public int b;
+    public long c;
+    public final SparseArray d = new SparseArray();
 
-    public /* synthetic */ a81(t81 t81Var, p pVar, i81 i81Var, byte b) {
-        this.a = b;
-        this.b = t81Var;
-        this.c = pVar;
-        this.d = i81Var;
+    public a81(long j) {
+        this.a = j;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                Utilities.e.b(new a81(this.b, this.c, this.d, (byte) 1));
-                break;
-            default:
-                this.b.o0(this.c, this.d);
-                break;
+    public final void a(k81 k81Var, int i) {
+        SparseArray sparseArray = this.d;
+        b81 b81Var = (b81) sparseArray.get(i, null);
+        if (b81Var == null) {
+            b81Var = new b81();
+            sparseArray.put(i, b81Var);
         }
+        long j = k81Var.c;
+        b81Var.a += j;
+        this.c += j;
+        this.b++;
+        b81Var.b.add(k81Var);
+    }
+
+    public final void b(k81 k81Var) {
+        b81 b81Var = (b81) this.d.get(k81Var.d, null);
+        if (b81Var == null || !b81Var.b.remove(k81Var)) {
+            return;
+        }
+        long j = b81Var.a;
+        long j2 = k81Var.c;
+        b81Var.a = j - j2;
+        this.c -= j2;
+        this.b--;
     }
 }

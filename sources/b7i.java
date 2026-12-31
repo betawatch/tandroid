@@ -1,24 +1,19 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.DesugarCollections;
-import java.util.HashMap;
-import java.util.Map;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class b7i {
-    public static Map a(String str, Bundle bundle) {
-        Map map = (Map) bundle.getSerializable(str);
-        if (map == null) {
-            return wch.n;
+public final class b7i implements lw7 {
+    public static final b7i a = new b7i();
+
+    static {
+        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)), 3)), 4)));
+    }
+
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        HashMap hashMap = new HashMap();
-        for (Map.Entry entry : map.entrySet()) {
-            if (entry != null && entry.getKey() != null && entry.getValue() != null) {
-                hashMap.put((Integer) entry.getKey(), (Integer) entry.getValue());
-            }
-        }
-        return DesugarCollections.unmodifiableMap(hashMap);
+        throw null;
     }
 }

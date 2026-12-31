@@ -1,59 +1,144 @@
 // default package
 
-import android.content.Context;
-import java.nio.ByteBuffer;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class tff extends if3 {
-    public final /* synthetic */ yff d;
+public final class tff {
+    public final int a;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public boolean g;
+    public final ArrayList b = new ArrayList();
+    public final pff f = new pff(this, 0);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tff(yff yffVar, Context context) {
-        super(context);
-        this.d = yffVar;
+    public tff(int i) {
+        this.a = i;
+        if (this.c || this.d) {
+            return;
+        }
+        this.d = true;
+        wi7.c0(i).a.b(new pff(this, (byte) 2));
     }
 
-    /* JADX WARN: Type inference failed for: r11v3, types: [float[], java.io.Serializable] */
-    @Override // if3
-    public final sc3 d(Context context) {
-        d50 d50Var = new d50(context, (byte) 2);
-        cw9 cw9Var = new cw9();
-        cw9Var.f = this.d;
-        wt4 wt4Var = new wt4();
-        wt4Var.d = new float[0];
-        wt4Var.e = (byte) 3;
-        wt4Var.c = new float[513];
-        wt4Var.a = new float[1024];
-        wt4Var.b = new float[1024];
-        int[] iArr = new int[1024];
-        wt4Var.f = iArr;
-        iArr[0] = 0;
-        int i = 512;
-        int i2 = 1;
-        while (i2 < 1024) {
-            for (int i3 = 0; i3 < i2; i3++) {
-                int[] iArr2 = wt4Var.f;
-                iArr2[i3 + i2] = iArr2[i3] + i;
+    public final void a() {
+        this.b.clear();
+        d();
+        ws7.f(this.a).k(ws7.g3, new Object[0]);
+        e();
+    }
+
+    public final void b(c5d c5dVar) {
+        ArrayList arrayList;
+        int i = 0;
+        while (true) {
+            arrayList = this.b;
+            if (i >= arrayList.size()) {
+                break;
             }
-            i2 <<= 1;
-            i >>= 1;
+            sff sffVar = (sff) arrayList.get(i);
+            if (sffVar != null && !sffVar.a && sffVar.b == c5dVar.hash) {
+                arrayList.remove(i);
+                i--;
+            }
+            i++;
         }
-        wt4Var.g = new float[1024];
-        wt4Var.h = new float[1024];
-        for (int i4 = 0; i4 < 1024; i4++) {
-            double d = (-3.1415927f) / i4;
-            wt4Var.g[i4] = (float) Math.sin(d);
-            wt4Var.h[i4] = (float) Math.cos(d);
+        if (c5dVar.unconfirmed) {
+            arrayList.add(new sff(this, c5dVar));
         }
-        cw9Var.c = wt4Var;
-        cw9Var.d = new float[1024];
-        cw9Var.a = 0;
-        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(TLObject.FLAG_13);
-        cw9Var.e = allocateDirect;
-        allocateDirect.position(0);
-        d50Var.d = new cl2(new q40[]{new bk1(cw9Var)});
-        return d50Var.b();
+        ws7.f(this.a).k(ws7.g3, new Object[0]);
+        e();
+        d();
+    }
+
+    public final void c(d5d d5dVar) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i >= arrayList.size()) {
+                arrayList.add(new sff(this, d5dVar));
+                ws7.f(this.a).k(ws7.g3, new Object[0]);
+                e();
+                d();
+                return;
+            }
+            sff sffVar = (sff) arrayList.get(i);
+            if (sffVar != null && sffVar.a && sffVar.c == d5dVar.bot_id) {
+                arrayList.remove(i);
+                i--;
+            }
+            i++;
+        }
+    }
+
+    public final void d() {
+        if (this.g) {
+            return;
+        }
+        byte b = 1;
+        if (this.d) {
+            this.e = true;
+        } else {
+            this.g = true;
+            wi7.c0(this.a).a.b(new pff(this, b));
+        }
+    }
+
+    public final void e() {
+        pff pffVar = this.f;
+        pm.r(pffVar);
+        ArrayList arrayList = this.b;
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        int size = arrayList.size();
+        int i = 0;
+        long j = Long.MAX_VALUE;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            j = Math.min(j, ((sff) obj).a());
+        }
+        if (j == Long.MAX_VALUE) {
+            return;
+        }
+        pm.i3(pffVar, Math.max(0L, j * 1000));
+    }
+
+    public final void f(boolean z, ArrayList arrayList, yjf yjfVar) {
+        ArrayList arrayList2 = new ArrayList(arrayList);
+        boolean[] zArr = new boolean[arrayList2.size()];
+        yjf[] yjfVarArr = new yjf[arrayList2.size()];
+        for (int i = 0; i < arrayList2.size(); i++) {
+            yjfVarArr[i] = new k32(zArr, i, z, (sff) arrayList2.get(i));
+        }
+        Utilities.C(new sd7((Object) this, (Object) zArr, (Object) arrayList2, z, (Object) yjfVar, (byte) 25), yjfVarArr);
+        if (z) {
+            HashSet hashSet = new HashSet();
+            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                hashSet.add(Long.valueOf(((sff) arrayList2.get(i2)).b));
+            }
+            int i3 = 0;
+            while (true) {
+                ArrayList arrayList3 = this.b;
+                if (i3 >= arrayList3.size()) {
+                    break;
+                }
+                if (hashSet.contains(Long.valueOf(((sff) arrayList3.get(i3)).b))) {
+                    arrayList3.remove(i3);
+                    i3--;
+                }
+                i3++;
+            }
+            if (hashSet.isEmpty()) {
+                return;
+            }
+            d();
+            ws7.f(this.a).k(ws7.g3, new Object[0]);
+            e();
+        }
     }
 }

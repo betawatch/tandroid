@@ -6,7 +6,7 @@ import java.util.function.BinaryOperator;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
 public final /* synthetic */ class i implements java.util.stream.Collector {
     public final /* synthetic */ Collector a;
@@ -22,7 +22,7 @@ public final /* synthetic */ class i implements java.util.stream.Collector {
 
     @Override // java.util.stream.Collector
     public final /* synthetic */ Set characteristics() {
-        return w3.M(this.a.characteristics());
+        return x3.J(this.a.characteristics());
     }
 
     @Override // java.util.stream.Collector

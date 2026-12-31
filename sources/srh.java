@@ -1,37 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class srh extends a8h {
-    private static final srh zzb;
-    private int zzd;
-    private boolean zze;
-    private boolean zzf;
+public abstract class srh {
+    public static final Class a;
+    public static final boolean b;
 
     static {
-        srh srhVar = new srh();
-        zzb = srhVar;
-        a8h.k(srh.class, srhVar);
+        Class<?> cls;
+        Class<?> cls2 = null;
+        try {
+            cls = Class.forName("libcore.io.Memory");
+        } catch (Throwable unused) {
+            cls = null;
+        }
+        a = cls;
+        try {
+            cls2 = Class.forName("org.robolectric.Robolectric");
+        } catch (Throwable unused2) {
+        }
+        b = cls2 != null;
     }
 
-    @Override // a8h
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new qgh(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001", new Object[]{"zzd", "zze", "zzf"});
-        }
-        if (i2 == 3) {
-            return new srh();
-        }
-        if (i2 == 4) {
-            return new cvg(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+    public static boolean a() {
+        return (a == null || b) ? false : true;
     }
 }

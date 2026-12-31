@@ -1,21 +1,17 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class vfg extends c4 {
-    public static final Parcelable.Creator<vfg> CREATOR = new mfg((byte) 4);
-    public String a;
-    public Bundle b;
+public final class vfg {
+    public final pj7 a;
+    public final int b;
+    public final long c;
+    public final int d;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.l(parcel, 2, this.a);
-        n0i.b(parcel, 3, this.b);
-        n0i.s(parcel, r);
+    public vfg(pj7 pj7Var, int i, long j, int i2) {
+        this.a = pj7Var;
+        this.b = i;
+        this.c = j;
+        this.d = i2;
     }
 }

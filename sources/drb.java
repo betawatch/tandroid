@@ -1,77 +1,139 @@
 // default package
 
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
-import android.net.Uri;
-import android.os.Build;
-import android.util.Log;
-import com.google.firebase.messaging.FirebaseMessaging;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class drb extends BroadcastReceiver {
-    public final /* synthetic */ byte a = 0;
-    public Context b;
-    public Object c;
-
-    public drb(t6i t6iVar) {
-        this.c = t6iVar;
-    }
-
-    public final void a() {
-        if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
-            Log.d("FirebaseMessaging", "Connectivity change received registered");
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class drb extends mqb {
+    @Override // mqb, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.can_view_participants = TLObject.hasFlag(readInt32, 8);
+        this.can_set_username = TLObject.hasFlag(this.flags, 64);
+        this.can_set_stickers = TLObject.hasFlag(this.flags, 128);
+        this.hidden_prehistory = TLObject.hasFlag(this.flags, 1024);
+        this.can_set_location = TLObject.hasFlag(this.flags, 65536);
+        this.has_scheduled = TLObject.hasFlag(this.flags, TLObject.FLAG_19);
+        this.can_view_stats = TLObject.hasFlag(this.flags, TLObject.FLAG_20);
+        this.blocked = TLObject.hasFlag(this.flags, TLObject.FLAG_22);
+        int readInt322 = inputSerializedData.readInt32(z) & (-66846721);
+        this.flags2 = readInt322;
+        this.can_delete_channel = TLObject.hasFlag(readInt322, 1);
+        this.antispam = TLObject.hasFlag(this.flags2, 2);
+        this.participants_hidden = TLObject.hasFlag(this.flags2, 4);
+        this.translations_disabled = TLObject.hasFlag(this.flags2, 8);
+        this.stories_pinned_available = TLObject.hasFlag(this.flags2, 32);
+        this.view_forum_as_messages = TLObject.hasFlag(this.flags2, 64);
+        this.restricted_sponsored = TLObject.hasFlag(this.flags2, 2048);
+        this.can_view_revenue = TLObject.hasFlag(this.flags2, TLObject.FLAG_12);
+        this.paid_media_allowed = TLObject.hasFlag(this.flags2, TLObject.FLAG_14);
+        this.can_view_stars_revenue = TLObject.hasFlag(this.flags2, 32768);
+        this.paid_reactions_available = TLObject.hasFlag(this.flags2, 65536);
+        this.id = inputSerializedData.readInt64(z);
+        this.about = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.participants_count = inputSerializedData.readInt32(z);
         }
-        IntentFilter intentFilter = new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE");
-        it0 it0Var = (it0) this.c;
-        if (it0Var != null) {
-            Context context = ((FirebaseMessaging) it0Var.d).b;
-            this.b = context;
-            context.registerReceiver(this, intentFilter);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.admins_count = inputSerializedData.readInt32(z);
         }
-    }
-
-    public final synchronized void b() {
-        Context context = this.b;
-        if (context != null) {
-            context.unregisterReceiver(this);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.kicked_count = inputSerializedData.readInt32(z);
+            this.banned_count = inputSerializedData.readInt32(z);
         }
-        this.b = null;
-    }
-
-    @Override // android.content.BroadcastReceiver
-    public final void onReceive(Context context, Intent intent) {
-        switch (this.a) {
-            case 0:
-                it0 it0Var = (it0) this.c;
-                if (it0Var != null && it0Var.a()) {
-                    if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
-                        Log.d("FirebaseMessaging", "Connectivity changed. Starting background sync.");
-                    }
-                    it0 it0Var2 = (it0) this.c;
-                    Object obj = it0Var2.d;
-                    FirebaseMessaging.b(it0Var2, 0L);
-                    Context context2 = this.b;
-                    if (context2 != null) {
-                        context2.unregisterReceiver(this);
-                    }
-                    this.c = null;
-                    break;
-                }
-                break;
-            default:
-                Uri data = intent.getData();
-                if ("com.google.android.gms".equals(data != null ? data.getSchemeSpecificPart() : null)) {
-                    ((t6i) this.c).a();
-                    b();
-                    break;
-                }
-                break;
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_13)) {
+            this.online_count = inputSerializedData.readInt32(z);
         }
-    }
-
-    public /* synthetic */ drb() {
+        this.read_inbox_max_id = inputSerializedData.readInt32(z);
+        this.read_outbox_max_id = inputSerializedData.readInt32(z);
+        this.unread_count = inputSerializedData.readInt32(z);
+        this.chat_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.notify_settings = knc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_23)) {
+            this.exported_invite = kxb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.bot_info = Vector.deserialize(inputSerializedData, new une((byte) 3), z);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.migrated_from_chat_id = inputSerializedData.readInt64(z);
+            this.migrated_from_max_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.pinned_msg_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 256)) {
+            this.stickerset = rzc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 512)) {
+            this.available_min_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2048)) {
+            this.folder_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_14)) {
+            this.linked_chat_id = inputSerializedData.readInt64(z);
+        }
+        if (TLObject.hasFlag(this.flags, 32768)) {
+            this.location = xpb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 131072)) {
+            this.slowmode_seconds = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 262144)) {
+            this.slowmode_next_send_date = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_12)) {
+            this.stats_dc = inputSerializedData.readInt32(z);
+        }
+        this.pts = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_21)) {
+            this.call = c2c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 16777216)) {
+            this.ttl_period = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 33554432)) {
+            this.pending_suggestions = Vector.deserializeString(inputSerializedData, z);
+        }
+        if (TLObject.hasFlag(this.flags, 67108864)) {
+            this.groupcall_default_join_as = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_27)) {
+            this.theme_emoticon = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_28)) {
+            this.requests_pending = inputSerializedData.readInt32(z);
+            this.recent_requesters = Vector.deserializeLong(inputSerializedData, z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_29)) {
+            this.default_send_as = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_30)) {
+            this.available_reactions = zsb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags2, TLObject.FLAG_13)) {
+            this.reactions_limit = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags2, 16)) {
+            this.stories = qnc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags2, 128)) {
+            this.wallpaper = ibd.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags2, 256)) {
+            this.boosts_applied = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags2, 512)) {
+            this.boosts_unrestrict = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags2, 1024)) {
+            this.emojiset = rzc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags2, 131072)) {
+            this.bot_verification = ymb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
     }
 }

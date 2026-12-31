@@ -1,65 +1,26 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class vw2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jx2 b;
-    public final /* synthetic */ HashMap c;
-    public final /* synthetic */ ArrayList d;
-    public final /* synthetic */ HashMap e;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class vw2 extends o8 {
+    public final /* synthetic */ ww2 p;
 
-    public /* synthetic */ vw2(jx2 jx2Var, ArrayList arrayList, HashMap hashMap, HashMap hashMap2) {
-        this.a = (byte) 4;
-        this.b = jx2Var;
-        this.d = arrayList;
-        this.c = hashMap;
-        this.e = hashMap2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vw2(ww2 ww2Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = ww2Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        HashMap hashMap = this.e;
-        HashMap hashMap2 = this.c;
-        ArrayList arrayList = this.d;
-        jx2 jx2Var = this.b;
-        switch (b) {
-            case 0:
-                jx2Var.E(hashMap2, arrayList, hashMap, true);
-                jx2Var.N();
-                jx2Var.getNotificationCenter().k(25, new Object[0]);
-                jx2Var.getNotificationCenter().k(26, new Object[0]);
-                break;
-            case 1:
-                jx2Var.E(hashMap2, arrayList, hashMap, true);
-                jx2Var.N();
-                jx2Var.getNotificationCenter().k(25, new Object[0]);
-                jx2Var.getNotificationCenter().k(26, new Object[0]);
-                break;
-            case 2:
-                jx2Var.E(hashMap2, arrayList, hashMap, true);
-                break;
-            case 3:
-                jx2Var.E(hashMap2, arrayList, hashMap, true);
-                jx2Var.getNotificationCenter().k(26, new Object[0]);
-                break;
-            default:
-                jx2Var.g0 = arrayList;
-                jx2Var.h0 = hashMap2;
-                jx2Var.f0 = hashMap;
-                break;
+    @Override // o8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        zw2 zw2Var = this.p.a;
+        zw2Var.k = null;
+        zw2Var.K = false;
+        if (zw2Var.R) {
+            zw2Var.b();
         }
-    }
-
-    public /* synthetic */ vw2(jx2 jx2Var, HashMap hashMap, ArrayList arrayList, HashMap hashMap2, byte b) {
-        this.a = b;
-        this.b = jx2Var;
-        this.c = hashMap;
-        this.d = arrayList;
-        this.e = hashMap2;
     }
 }

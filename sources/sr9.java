@@ -1,103 +1,15 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
+import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class sr9 implements ht9 {
-    public final /* synthetic */ c87 a;
-    public final /* synthetic */ nm0 b;
-    public final /* synthetic */ fs9 c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class sr9 {
+    public final /* synthetic */ boolean[] a;
+    public final /* synthetic */ CountDownLatch b;
 
-    public sr9(fs9 fs9Var, c87 c87Var, nm0 nm0Var) {
-        this.c = fs9Var;
-        this.a = c87Var;
-        this.b = nm0Var;
-    }
-
-    @Override // ht9
-    public final void a() {
-        c87 c87Var = this.a;
-        c87Var.a = (byte) 3;
-        fs9 fs9Var = this.c;
-        fs9Var.k4.remove(c87Var);
-        fs9Var.A4(this.b, c87Var);
-        fs9Var.s3.onContentChanged();
-    }
-
-    @Override // ht9
-    public final void b(int i, int i2) {
-        if (i > 0 && i2 > 0) {
-            c87 c87Var = this.a;
-            c87Var.j = i;
-            c87Var.k = i2;
-        }
-        View L1 = this.c.L1(this.b);
-        if (L1 instanceof ct9) {
-            L1.requestLayout();
-            L1.invalidate();
-        }
-    }
-
-    @Override // ht9
-    public final void c(TLRPC.Photo photo) {
-        int i;
-        int i2;
-        c87 c87Var = this.a;
-        c87Var.g = photo;
-        c87Var.a = (byte) 2;
-        TLRPC.PhotoSize y = pg4.y(photo.sizes, nm.b1(false), false, null, false);
-        if (y != null && (i = y.w) > 0 && (i2 = y.h) > 0) {
-            c87Var.j = i;
-            c87Var.k = i2;
-        }
-        nm0 nm0Var = this.b;
-        TL_iv.PageBlock S3 = fs9.S3(nm0Var, c87Var);
-        if (S3 instanceof TL_iv.pageBlockPhoto) {
-            ((TL_iv.pageBlockPhoto) S3).photo_id = photo.id;
-        }
-        fs9 fs9Var = this.c;
-        fs9Var.k4.remove(c87Var);
-        fs9Var.x4(nm0Var);
-        fs9Var.s3.onContentChanged();
-    }
-
-    @Override // ht9
-    public final void d(TLRPC.Document document) {
-        c87 c87Var = this.a;
-        c87Var.h = document;
-        c87Var.a = (byte) 2;
-        nm0 nm0Var = this.b;
-        TL_iv.PageBlock S3 = fs9.S3(nm0Var, c87Var);
-        if (S3 instanceof TL_iv.pageBlockVideo) {
-            ((TL_iv.pageBlockVideo) S3).video_id = document.id;
-        }
-        fs9 fs9Var = this.c;
-        fs9Var.k4.remove(c87Var);
-        fs9Var.x4(nm0Var);
-        fs9Var.s3.onContentChanged();
-    }
-
-    @Override // ht9
-    public final void g(float f) {
-        this.a.f = f;
-        nm0 nm0Var = this.b;
-        fs9 fs9Var = this.c;
-        View L1 = fs9Var.L1(nm0Var);
-        if (L1 instanceof ct9) {
-            L1.requestLayout();
-            L1.invalidate();
-        }
-        fs9Var.s3.onContentChanged();
-    }
-
-    @Override // ht9
-    public final void e(TLRPC.Document document) {
-    }
-
-    @Override // ht9
-    public final void f(TLRPC.Document document) {
+    public sr9(boolean[] zArr, CountDownLatch countDownLatch) {
+        this.a = zArr;
+        this.b = countDownLatch;
     }
 }

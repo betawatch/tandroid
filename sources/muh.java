@@ -1,23 +1,19 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class muh {
-    public static cs2 a(String str, String str2) {
-        cc0 cc0Var = new cc0(str, str2);
-        bs2 b = cs2.b(cc0.class);
-        b.e = true;
-        b.f = new as2(cc0Var, (byte) 1);
-        return b.b();
+public final class muh implements lw7 {
+    public static final muh a = new muh();
+
+    static {
+        emg.o(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, new rwg(3)), 4)), 5)));
     }
 
-    public static cs2 b(String str, gn4 gn4Var) {
-        bs2 b = cs2.b(cc0.class);
-        b.e = true;
-        b.a(ci3.b(Context.class));
-        b.f = new jx3(str, gn4Var, (byte) 20);
-        return b.b();
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

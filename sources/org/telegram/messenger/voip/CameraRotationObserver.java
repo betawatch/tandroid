@@ -4,7 +4,7 @@ import android.view.WindowManager;
 import org.webrtc.CapturerObserver;
 import org.webrtc.VideoFrame;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 final class CameraRotationObserver implements CapturerObserver {
     private volatile boolean frontFacing;
@@ -22,12 +22,12 @@ final class CameraRotationObserver implements CapturerObserver {
             return 90;
         }
         if (rotation == 2) {
-            return ex7.J2;
+            return ws7.J2;
         }
         if (rotation != 3) {
             return 0;
         }
-        return ex7.s4;
+        return ws7.s4;
     }
 
     @Override // org.webrtc.CapturerObserver
@@ -66,7 +66,7 @@ final class CameraRotationObserver implements CapturerObserver {
             displayRotation = (360 - displayRotation) % 360;
         }
         synchronized (this) {
-            orientation = (wg6.Q != null || (orientationHelper = this.orientationHelper) == null) ? 0 : orientationHelper.getOrientation();
+            orientation = (id6.Q != null || (orientationHelper = this.orientationHelper) == null) ? 0 : orientationHelper.getOrientation();
         }
         OrientationHelper.cameraOrientation = orientation;
         if (z) {

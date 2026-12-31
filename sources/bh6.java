@@ -1,57 +1,45 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.view.Surface;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class bh6 implements Runnable {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class bh6 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Surface b;
-    public final /* synthetic */ SurfaceTexture c;
+    public final /* synthetic */ ih6 b;
 
-    public /* synthetic */ bh6(Surface surface, SurfaceTexture surfaceTexture, byte b) {
+    public /* synthetic */ bh6(ih6 ih6Var, byte b) {
         this.a = b;
-        this.b = surface;
-        this.c = surfaceTexture;
+        this.b = ih6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, jxb jxbVar) {
         byte b = this.a;
-        SurfaceTexture surfaceTexture = this.c;
-        Surface surface = this.b;
+        ih6 ih6Var = this.b;
         switch (b) {
             case 0:
-                if (surface != null) {
-                    surface.release();
-                }
-                surfaceTexture.release();
-                break;
-            case 1:
-                if (surface != null) {
-                    surface.release();
-                }
-                if (surfaceTexture != null) {
-                    surfaceTexture.release();
+                if (jxbVar == null) {
+                    ih6Var.getMessagesController().d4((g8d) tLObject, false);
                     break;
                 }
                 break;
-            case 2:
-                if (surface != null) {
-                    surface.release();
+            case 1:
+                if (jxbVar == null) {
+                    ih6Var.getMessagesController().d4((g8d) tLObject, false);
+                    break;
                 }
-                surfaceTexture.release();
-                break;
-            case 3:
-                nm.h3(new bh6(surface, surfaceTexture, (byte) 4));
                 break;
             default:
-                if (surface != null) {
-                    surface.release();
+                if (!(tLObject instanceof xkd)) {
+                    ih6Var.getClass();
+                    break;
+                } else {
+                    xkd xkdVar = (xkd) tLObject;
+                    ih6Var.getMessagesController().b4(xkdVar.pts, -1, xkdVar.pts_count);
+                    break;
                 }
-                surfaceTexture.release();
-                break;
         }
     }
 }

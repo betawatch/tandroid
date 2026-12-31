@@ -1,24 +1,48 @@
 // default package
 
-import android.view.ActionProvider;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class u97 extends jb2 {
+    public Runnable W;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class u97 implements ActionProvider.VisibilityListener {
-    public final ActionProvider a;
-    public be3 b;
-
-    public u97(x97 x97Var, ActionProvider actionProvider) {
-        this.a = actionProvider;
+    @Override // jb2, ad3
+    public final void N() {
+        super.N();
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            pm.r(runnable);
+            this.W = null;
+        }
+        t97 t97Var = new t97(this, (byte) 0);
+        this.W = t97Var;
+        pm.h3(t97Var);
     }
 
-    @Override // android.view.ActionProvider.VisibilityListener
-    public final void onActionProviderVisibilityChanged(boolean z) {
-        be3 be3Var = this.b;
-        if (be3Var != null) {
-            p97 p97Var = ((t97) be3Var.b).n;
-            p97Var.h = true;
-            p97Var.p(true);
+    @Override // jb2
+    public final void W() {
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            pm.r(runnable);
+            this.W = null;
         }
+        if (n21.a) {
+            qe4.b("chatItemAnimator disable notifications");
+        }
+    }
+
+    @Override // jb2, ad3, ac9
+    public final void g() {
+        super.g();
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            pm.r(runnable);
+        }
+        t97 t97Var = new t97(this, (byte) 1);
+        this.W = t97Var;
+        pm.h3(t97Var);
+    }
+
+    @Override // ad3
+    public final void F() {
     }
 }

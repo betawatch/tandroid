@@ -23,14 +23,13 @@ import java.util.regex.Pattern;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public abstract class DictationAsr {
     public static boolean c;
     public static int k;
-    public static volatile yp3[] a = new yp3[0];
+    public static volatile io3[] a = new io3[0];
     public static volatile String[] b = new String[0];
     public static final String[][] d = {new String[]{"uz-Latn", "uz-Latin-Russian", "uz-Cyrl"}};
     public static final ExecutorService e = Executors.newSingleThreadExecutor();
@@ -42,21 +41,21 @@ public abstract class DictationAsr {
 
     public static void A() {
         byte b2 = 0;
-        for (yp3 yp3Var : k0()) {
-            synchronized (yp3Var) {
-                if (yp3Var.f != 0) {
-                    if (yp3Var.j > 0) {
-                        yp3Var.k.add(Long.valueOf(yp3Var.f));
+        for (io3 io3Var : k0()) {
+            synchronized (io3Var) {
+                if (io3Var.f != 0) {
+                    if (io3Var.j > 0) {
+                        io3Var.k.add(Long.valueOf(io3Var.f));
                     } else {
-                        nativeFree(yp3Var.f);
+                        nativeFree(io3Var.f);
                     }
-                    yp3Var.f = 0L;
+                    io3Var.f = 0L;
                 }
-                u0(yp3Var);
-                yp3Var.l = false;
+                u0(io3Var);
+                io3Var.l = false;
             }
-            synchronized (yp3Var.p) {
-                yp3Var.p.clear();
+            synchronized (io3Var.p) {
+                io3Var.p.clear();
             }
         }
         File[] listFiles = D().listFiles();
@@ -69,55 +68,52 @@ public abstract class DictationAsr {
         ExecutorService executorService = DictationLid.a;
         File file2 = new File(context.getApplicationContext().getFilesDir(), "tinylid.bin");
         file2.delete();
-        dr3.g(file2);
-        mk7.g1().edit().remove("tinylid_etag").remove("tinylid_checked").remove("tinylid_lang").apply();
+        np3.g(file2);
+        gg7.g1().edit().remove("tinylid_etag").remove("tinylid_checked").remove("tinylid_lang").apply();
         DictationLid.e = false;
-        DictationLid.a.execute(new xq3(b2));
-        SharedPreferences.Editor edit = mk7.g1().edit();
-        for (String str : mk7.g1().getAll().keySet()) {
+        DictationLid.a.execute(new hp3(b2));
+        SharedPreferences.Editor edit = gg7.g1().edit();
+        for (String str : gg7.g1().getAll().keySet()) {
             if (str.startsWith("tinyasr_etag_") || str.startsWith("tinyasr_checked_") || str.startsWith("tinyasr_manual_") || str.startsWith("tinyasr_user_lang_")) {
                 edit.remove(str);
             }
         }
         edit.apply();
-        SharedPreferences.Editor edit2 = mk7.g1().edit();
-        for (String str2 : mk7.g1().getAll().keySet()) {
+        SharedPreferences.Editor edit2 = gg7.g1().edit();
+        for (String str2 : gg7.g1().getAll().keySet()) {
             if (str2.startsWith("speech_doc_")) {
                 edit2.remove(str2);
             }
         }
         edit2.apply();
         r0();
-        ug4.b("Dictation: tinyasr: models, VAD, tinypar and tinylid deleted");
+        qe4.b("Dictation: tinyasr: models, VAD, tinypar and tinylid deleted");
         v();
     }
 
-    public static cl2 A0(String str, cl2 cl2Var, boolean z) {
-        yp3 i0 = i0(str, cl2Var, z, true);
+    public static oh2 A0(String str, oh2 oh2Var, boolean z) {
+        io3 i0 = i0(str, oh2Var, z, true);
         if (i0 == null) {
             return null;
         }
-        return new cl2((Object) i0, (Object) str, cl2Var.d, (byte) 8);
+        return new oh2((Object) i0, (Object) str, oh2Var.d, (byte) 10);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:27:0x00c1  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x0138  */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x013a  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x00be  */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x0135  */
+    /* JADX WARN: Removed duplicated region for block: B:51:0x0137  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static cl2 B(cl2 cl2Var, float[] fArr, String[] strArr) {
+    public static oh2 B(oh2 oh2Var, float[] fArr, String[] strArr) {
         byte b2;
-        byte b3;
         float[] fArr2;
-        zq3 n;
-        cl2 cl2Var2 = cl2Var;
+        jp3 n;
         int min = Math.min(fArr.length, 1440000);
         byte[] bArr = new byte[min << 1];
         int i2 = 0;
         while (true) {
-            b2 = 8;
-            b3 = 1;
+            b2 = 1;
             if (i2 >= min) {
                 break;
             }
@@ -147,12 +143,12 @@ public abstract class DictationAsr {
             }
         }
         ExecutorService executorService2 = DictationLid.a;
-        List list = (List) cl2Var2.d;
-        String d0 = d0(DictationLid.d, new cl2((yp3) cl2Var2.b, (String) cl2Var2.c, (list == null || list.isEmpty()) ? tq3.h(a.b) : (List) cl2Var2.d, b2));
-        cl2 cl2Var3 = null;
+        List list = (List) oh2Var.d;
+        String d0 = d0(DictationLid.d, new oh2(oh2Var.b, oh2Var.c, (list == null || list.isEmpty()) ? dp3.h(a.b) : (List) oh2Var.d, (byte) 10));
+        oh2 oh2Var2 = null;
         if (DictationLid.c != 0) {
             try {
-                fArr2 = (float[]) DictationLid.a.submit(new lh3(bArr, iArr, d0, b3)).get();
+                fArr2 = (float[]) DictationLid.a.submit(new uf3(bArr, iArr, d0, b2)).get();
             } catch (Exception unused2) {
             }
             n = DictationLid.n(0.6f, fArr2);
@@ -161,46 +157,46 @@ public abstract class DictationAsr {
                 String str = n.a;
                 if (z) {
                     strArr[0] = str;
-                    cl2Var3 = A0(str, cl2Var2, true);
+                    oh2Var2 = A0(str, oh2Var, true);
                 } else if (!"other".equals(str) || n.b < 0.6f) {
-                    cl2Var3 = y0(DictationLid.d, fArr2, cl2Var2, true);
+                    oh2Var2 = y0(DictationLid.d, fArr2, oh2Var, true);
                 }
             }
-            if (cl2Var3 == null || (n != null && !"nospeech".equals(n.a))) {
-                cl2Var2 = cl2Var3;
+            if (oh2Var2 == null || (n != null && !"nospeech".equals(n.a))) {
+                oh2Var = oh2Var2;
             }
             StringBuilder sb = new StringBuilder("Dictation: tinylid: file, ");
             sb.append(iArr[0]);
             sb.append(" ms speech in ");
             sb.append(SystemClock.elapsedRealtime() - elapsedRealtime);
             sb.append(" ms");
-            sb.append((iArr[0] < 5000 || fArr2 == null || TextUtils.isEmpty(d0)) ? "" : h50.i(" among ", d0));
+            sb.append((iArr[0] < 5000 || fArr2 == null || TextUtils.isEmpty(d0)) ? "" : c50.i(" among ", d0));
             sb.append(": ");
             sb.append(n);
             sb.append(" → ");
-            sb.append(cl2Var2 == null ? cl2Var2 : "unknown language");
-            ug4.b(sb.toString());
-            return cl2Var2;
+            sb.append(oh2Var == null ? oh2Var : "unknown language");
+            qe4.b(sb.toString());
+            return oh2Var;
         }
         fArr2 = null;
         n = DictationLid.n(0.6f, fArr2);
         if (n != null) {
         }
-        if (cl2Var3 == null) {
+        if (oh2Var2 == null) {
         }
-        cl2Var2 = cl2Var3;
+        oh2Var = oh2Var2;
         StringBuilder sb2 = new StringBuilder("Dictation: tinylid: file, ");
         sb2.append(iArr[0]);
         sb2.append(" ms speech in ");
         sb2.append(SystemClock.elapsedRealtime() - elapsedRealtime);
         sb2.append(" ms");
-        sb2.append((iArr[0] < 5000 || fArr2 == null || TextUtils.isEmpty(d0)) ? "" : h50.i(" among ", d0));
+        sb2.append((iArr[0] < 5000 || fArr2 == null || TextUtils.isEmpty(d0)) ? "" : c50.i(" among ", d0));
         sb2.append(": ");
         sb2.append(n);
         sb2.append(" → ");
-        sb2.append(cl2Var2 == null ? cl2Var2 : "unknown language");
-        ug4.b(sb2.toString());
-        return cl2Var2;
+        sb2.append(oh2Var == null ? oh2Var : "unknown language");
+        qe4.b(sb2.toString());
+        return oh2Var;
     }
 
     public static boolean B0(String[] strArr, String[] strArr2) {
@@ -217,10 +213,10 @@ public abstract class DictationAsr {
         return Arrays.equals(strArr3, strArr4);
     }
 
-    public static cl2 C(float[] fArr, String[] strArr, boolean[] zArr) {
+    public static oh2 C(float[] fArr, String[] strArr, boolean[] zArr) {
         boolean z;
         String[] strArr2;
-        cl2 B;
+        oh2 B;
         String str;
         if (strArr != null) {
             strArr[0] = null;
@@ -228,7 +224,7 @@ public abstract class DictationAsr {
         zArr[0] = false;
         Context context = a.b;
         ExecutorService executorService = DictationLid.a;
-        yp3[] k0 = k0();
+        io3[] k0 = k0();
         int length = k0.length;
         int i2 = 0;
         while (true) {
@@ -236,15 +232,15 @@ public abstract class DictationAsr {
                 z = false;
                 break;
             }
-            yp3 yp3Var = k0[i2];
-            if (N(yp3Var) && V(yp3Var)) {
+            io3 io3Var = k0[i2];
+            if (N(io3Var) && V(io3Var)) {
                 z = true;
                 break;
             }
             i2++;
         }
         DictationLid.a(context, z, true);
-        cl2 w0 = w0(null);
+        oh2 w0 = w0(null);
         if (w0 == null || fArr == null || fArr.length == 0 || (B = B(w0, fArr, (strArr2 = new String[1]))) == w0) {
             return null;
         }
@@ -261,7 +257,7 @@ public abstract class DictationAsr {
     }
 
     public static void C0(String str) {
-        mk7.g1().edit().putBoolean("asr_auto", false).putString("asr_langs", str).apply();
+        gg7.g1().edit().putBoolean("asr_auto", false).putString("asr_langs", str).apply();
     }
 
     public static File D() {
@@ -269,12 +265,12 @@ public abstract class DictationAsr {
     }
 
     public static void D0(boolean z) {
-        mk7.g1().edit().putBoolean("asr_auto", z).apply();
+        gg7.g1().edit().putBoolean("asr_auto", z).apply();
     }
 
-    public static void E(yp3 yp3Var, String str) {
-        if (yp3Var != null) {
-            if (N(yp3Var)) {
+    public static void E(io3 io3Var, String str) {
+        if (io3Var != null) {
+            if (N(io3Var)) {
                 if (str != null) {
                     f0(str);
                     v();
@@ -282,17 +278,17 @@ public abstract class DictationAsr {
                 }
                 return;
             }
-            mk7.g1().edit().putBoolean("tinyasr_manual_" + yp3Var.a, true).apply();
+            gg7.g1().edit().putBoolean("tinyasr_manual_" + io3Var.a, true).apply();
             if (str != null) {
-                synchronized (yp3Var.p) {
-                    yp3Var.p.add(str);
+                synchronized (io3Var.p) {
+                    io3Var.p.add(str);
                 }
-                if (yp3Var.m) {
+                if (io3Var.m) {
                     v();
                     return;
                 }
             }
-            F(yp3Var, false);
+            F(io3Var, false);
             Context context = a.b;
             if (context == null) {
                 ExecutorService executorService = DictationLid.a;
@@ -327,25 +323,25 @@ public abstract class DictationAsr {
                 sb.append(str2);
             }
         }
-        SharedPreferences.Editor putString = mk7.g1().edit().putString("asr_langs", sb.toString());
+        SharedPreferences.Editor putString = gg7.g1().edit().putString("asr_langs", sb.toString());
         if (sb.length() == 0) {
             putString.putBoolean("asr_auto", true);
         }
         putString.apply();
     }
 
-    public static void F(yp3 yp3Var, boolean z) {
+    public static void F(io3 io3Var, boolean z) {
         long j2;
-        if (yp3Var.m) {
+        if (io3Var.m) {
             return;
         }
         byte b2 = 1;
-        yp3Var.m = true;
-        yp3Var.n = 0.0f;
+        io3Var.m = true;
+        io3Var.n = 0.0f;
         if (!new File(D(), "silero_vad.onnx").exists()) {
-            pvc f2 = dr3.f(dr3.a(), "silero-vad");
+            y1d f2 = np3.f(np3.a(), "silero-vad");
             if ((f2 != null ? f2.document.size : 0L) > 0) {
-                pvc f3 = dr3.f(dr3.a(), "silero-vad");
+                y1d f3 = np3.f(np3.a(), "silero-vad");
                 j2 = f3 != null ? f3.document.size : 0L;
             } else {
                 j2 = 2300000;
@@ -353,26 +349,26 @@ public abstract class DictationAsr {
             i.putIfAbsent("silero_vad.onnx", new long[]{0, j2});
             v();
         }
-        if (!new File(D(), yp3Var.b()).exists()) {
-            i.putIfAbsent(yp3Var.b(), new long[]{0, yp3Var.e});
+        if (!new File(D(), io3Var.b()).exists()) {
+            i.putIfAbsent(io3Var.b(), new long[]{0, io3Var.e});
             v();
         }
         v();
         H(z);
-        f.execute(new op3(z, yp3Var, b2));
+        f.execute(new yn3(z, io3Var, b2));
     }
 
     public static void F0(String str, String str2) {
-        mk7.g1().edit().putString("asr_variant_" + str, str2).apply();
+        gg7.g1().edit().putString("asr_variant_" + str, str2).apply();
     }
 
-    public static int G(String str, pvc pvcVar, yp3 yp3Var, boolean z) {
+    public static int G(String str, y1d y1dVar, io3 io3Var, boolean z) {
         File file = new File(D(), str);
-        if (pvcVar == null && !file.exists()) {
-            ug4.b("Dictation: tinyasr: " + str + " isn't on the server");
+        if (y1dVar == null && !file.exists()) {
+            qe4.b("Dictation: tinyasr: " + str + " isn't on the server");
         }
         try {
-            return dr3.c(pvcVar, file, z, new fw2((Object) str, (Object) yp3Var, (Object) new long[]{0}, (byte) 7));
+            return np3.c(y1dVar, file, z, new qu2((Object) str, (Object) io3Var, (Object) new long[]{0}, (byte) 7));
         } finally {
             g0(str);
         }
@@ -396,7 +392,7 @@ public abstract class DictationAsr {
 
     public static void H(boolean z) {
         if (X()) {
-            g.execute(new jp3((byte) 0, z));
+            g.execute(new tn3((byte) 0, z));
         }
     }
 
@@ -411,19 +407,19 @@ public abstract class DictationAsr {
         return trim;
     }
 
-    public static void I(long j2, long j3, boolean[] zArr, StringBuilder sb, ArrayList arrayList, xp3 xp3Var, boolean[] zArr2) {
+    public static void I(long j2, long j3, boolean[] zArr, StringBuilder sb, ArrayList arrayList, ho3 ho3Var, boolean[] zArr2) {
         String nativeFileNext;
         while (!zArr2[0] && (nativeFileNext = nativeFileNext(j2)) != null) {
             if (zArr[0]) {
                 zArr[0] = false;
-                ug4.b("Dictation: tinyasr: file, first words in " + (SystemClock.elapsedRealtime() - j3) + " ms");
+                qe4.b("Dictation: tinyasr: file, first words in " + (SystemClock.elapsedRealtime() - j3) + " ms");
             }
             try {
                 t(sb, new JSONArray(nativeFileNext), arrayList, 0);
             } catch (Exception e2) {
-                ug4.d("Dictation: tinyasr: unreadable words (" + nativeFileNext.length() + " chars): " + e2.getClass().getSimpleName());
+                qe4.d("Dictation: tinyasr: unreadable words (" + nativeFileNext.length() + " chars): " + e2.getClass().getSimpleName());
             }
-            o0(xp3Var, zArr2, sb.toString(), arrayList, false);
+            o0(ho3Var, zArr2, sb.toString(), arrayList, false);
         }
     }
 
@@ -432,7 +428,7 @@ public abstract class DictationAsr {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static void I0(ArrayList arrayList, vp3 vp3Var, cl2 cl2Var, wp3 wp3Var, xp3 xp3Var, boolean[] zArr, boolean z) {
+    public static void I0(ArrayList arrayList, fo3 fo3Var, oh2 oh2Var, go3 go3Var, ho3 ho3Var, boolean[] zArr, boolean z) {
         long j2;
         long nativeFileNew;
         int i2;
@@ -440,46 +436,46 @@ public abstract class DictationAsr {
         ArrayList arrayList2;
         long j3;
         int i3;
-        xp3 xp3Var2;
+        ho3 ho3Var2;
         boolean[] zArr2;
         Throwable th;
         ArrayList arrayList3 = arrayList;
-        xp3 xp3Var3 = xp3Var;
+        ho3 ho3Var3 = ho3Var;
         boolean[] zArr3 = zArr;
         if (z) {
-            n92.e(true);
+            g82.e(true);
         }
         try {
             nativePinFast();
         } catch (Throwable unused) {
         }
-        yp3 yp3Var = (yp3) cl2Var.b;
-        long o = z ? o(yp3Var) : n(yp3Var);
+        io3 io3Var = (io3) oh2Var.b;
+        long o = z ? o(io3Var) : n(io3Var);
         long elapsedRealtime = SystemClock.elapsedRealtime();
         if (o == 0) {
             j2 = 0;
             nativeFileNew = 0;
         } else {
             j2 = 0;
-            nativeFileNew = nativeFileNew(o, yp3Var.a((String) cl2Var.c), P() ? 4 : 2);
+            nativeFileNew = nativeFileNew(o, io3Var.a((String) oh2Var.c), P() ? 4 : 2);
         }
-        if (nativeFileNew != j2 && wp3Var != null && !wp3Var.a()) {
-            nativeFileSetContext(nativeFileNew, wp3Var.a, wp3Var.b, wp3Var.c, 0.0f);
+        if (nativeFileNew != j2 && go3Var != null && !go3Var.a()) {
+            nativeFileSetContext(nativeFileNew, go3Var.a, go3Var.b, go3Var.c, 0.0f);
         }
         long j4 = nativeFileNew;
         int i4 = 0;
         if (nativeFileNew == j2) {
             if (z) {
-                n92.e(false);
+                g82.e(false);
             }
-            if (vp3Var != null) {
-                vp3Var.close();
+            if (fo3Var != null) {
+                fo3Var.close();
             }
             if (o != 0) {
-                s0(yp3Var);
+                s0(io3Var);
             }
-            ug4.b("Dictation: tinyasr: can't transcribe");
-            nm.h3(new ah3(zArr3, xp3Var3, (byte) 16));
+            qe4.b("Dictation: tinyasr: can't transcribe");
+            pm.h3(new jf3(zArr3, ho3Var3, (byte) 16));
             return;
         }
         StringBuilder sb2 = new StringBuilder();
@@ -505,9 +501,9 @@ public abstract class DictationAsr {
                                 ArrayList arrayList5 = arrayList4;
                                 j3 = j5;
                                 try {
-                                    I(j3, elapsedRealtime, zArr4, sb3, arrayList5, xp3Var3, zArr3);
+                                    I(j3, elapsedRealtime, zArr4, sb3, arrayList5, ho3Var3, zArr3);
                                     i6 += 48000;
-                                    xp3Var3 = xp3Var;
+                                    ho3Var3 = ho3Var;
                                     zArr3 = zArr;
                                     i5 = i7;
                                     sb2 = sb3;
@@ -517,10 +513,10 @@ public abstract class DictationAsr {
                                     th = th2;
                                     if (z) {
                                     }
-                                    if (vp3Var != null) {
+                                    if (fo3Var != null) {
                                     }
                                     nativeFileFree(j3);
-                                    s0(yp3Var);
+                                    s0(io3Var);
                                     throw th;
                                 }
                             }
@@ -528,7 +524,7 @@ public abstract class DictationAsr {
                         i5++;
                         arrayList3 = arrayList;
                         i4 = i2;
-                        xp3Var3 = xp3Var;
+                        ho3Var3 = ho3Var;
                         zArr3 = zArr;
                         sb2 = sb2;
                         arrayList4 = arrayList4;
@@ -541,13 +537,13 @@ public abstract class DictationAsr {
                     th = th3;
                     j3 = j4;
                     if (z) {
-                        n92.e(false);
+                        g82.e(false);
                     }
-                    if (vp3Var != null) {
-                        vp3Var.close();
+                    if (fo3Var != null) {
+                        fo3Var.close();
                     }
                     nativeFileFree(j3);
-                    s0(yp3Var);
+                    s0(io3Var);
                     throw th;
                 }
             }
@@ -562,43 +558,43 @@ public abstract class DictationAsr {
             arrayList2 = arrayList4;
             j3 = j4;
         }
-        if (vp3Var != null && !zArr[i2]) {
+        if (fo3Var != null && !zArr[i2]) {
             float[] fArr2 = new float[48000];
             while (!zArr[i2]) {
                 i3 = i2;
                 try {
-                    int c2 = vp3Var.c(i3, 48000, fArr2);
+                    int c2 = fo3Var.c(i3, 48000, fArr2);
                     if (c2 <= 0) {
                         break;
                     }
                     nativeFilePush(j3, fArr2, i3, c2);
-                    I(j3, elapsedRealtime, zArr4, sb, arrayList2, xp3Var, zArr);
+                    I(j3, elapsedRealtime, zArr4, sb, arrayList2, ho3Var, zArr);
                     i2 = 0;
                 } catch (Throwable th4) {
-                    ug4.e("Dictation: tinyasr: stream read failed", th4);
+                    qe4.e("Dictation: tinyasr: stream read failed", th4);
                 }
             }
         }
         i3 = 0;
         if (zArr[i3]) {
-            xp3Var2 = xp3Var;
+            ho3Var2 = ho3Var;
             zArr2 = zArr;
         } else {
             nativeFileFinish(j3);
-            xp3Var2 = xp3Var;
+            ho3Var2 = ho3Var;
             zArr2 = zArr;
-            I(j3, elapsedRealtime, zArr4, sb, arrayList2, xp3Var2, zArr2);
+            I(j3, elapsedRealtime, zArr4, sb, arrayList2, ho3Var2, zArr2);
         }
-        ug4.b("Dictation: tinyasr: file " + cl2Var + " in " + nativeFileLang(j3) + ", " + sb.length() + " chars in " + (SystemClock.elapsedRealtime() - elapsedRealtime) + " ms");
+        qe4.b("Dictation: tinyasr: file " + oh2Var + " in " + nativeFileLang(j3) + ", " + sb.length() + " chars in " + (SystemClock.elapsedRealtime() - elapsedRealtime) + " ms");
         if (z) {
-            n92.e(false);
+            g82.e(false);
         }
-        if (vp3Var != null) {
-            vp3Var.close();
+        if (fo3Var != null) {
+            fo3Var.close();
         }
         nativeFileFree(j3);
-        s0(yp3Var);
-        o0(xp3Var2, zArr2, sb.toString(), arrayList2, true);
+        s0(io3Var);
+        o0(ho3Var2, zArr2, sb.toString(), arrayList2, true);
     }
 
     public static boolean J(JSONArray jSONArray, JSONArray jSONArray2) {
@@ -609,12 +605,12 @@ public abstract class DictationAsr {
         return optJSONObject != null && optJSONObject.optBoolean("join");
     }
 
-    public static yp3 J0(String str) {
-        for (yp3 yp3Var : k0()) {
-            if (yp3Var.c(str) && N(yp3Var)) {
-                ArrayList a2 = dr3.a();
-                if (dr3.i(dr3.f(a2, yp3Var.c), new File(D(), yp3Var.b())) || dr3.i(dr3.f(a2, "silero-vad"), new File(D(), "silero_vad.onnx")) || (X() && dr3.i(dr3.f(a2, "tinypar"), new File(D(), "tinypar.tpar")))) {
-                    return yp3Var;
+    public static io3 J0(String str) {
+        for (io3 io3Var : k0()) {
+            if (io3Var.c(str) && N(io3Var)) {
+                ArrayList a2 = np3.a();
+                if (np3.i(np3.f(a2, io3Var.c), new File(D(), io3Var.b())) || np3.i(np3.f(a2, "silero-vad"), new File(D(), "silero_vad.onnx")) || (X() && np3.i(np3.f(a2, "tinypar"), new File(D(), "tinypar.tpar")))) {
+                    return io3Var;
                 }
             }
         }
@@ -636,11 +632,11 @@ public abstract class DictationAsr {
         if (str == null) {
             return 0.0f;
         }
-        for (yp3 yp3Var : k0()) {
-            if (yp3Var.c(str) && O(yp3Var)) {
-                synchronized (yp3Var.p) {
-                    if (yp3Var.p.contains(str)) {
-                        f2 = Math.max(f2, yp3Var.n);
+        for (io3 io3Var : k0()) {
+            if (io3Var.c(str) && O(io3Var)) {
+                synchronized (io3Var.p) {
+                    if (io3Var.p.contains(str)) {
+                        f2 = Math.max(f2, io3Var.n);
                     }
                 }
             }
@@ -654,8 +650,8 @@ public abstract class DictationAsr {
     */
     public static boolean L(int i2) {
         boolean z;
-        if (t9f.q(i2)) {
-            mk7 w1 = mk7.w1(i2);
+        if (zhf.q(i2)) {
+            gg7 w1 = gg7.w1(i2);
             String str = (String) w1.r4.t0.g;
             if (str != null) {
                 int hashCode = str.hashCode();
@@ -702,7 +698,7 @@ public abstract class DictationAsr {
         if (Build.VERSION.SDK_INT < 24) {
             return null;
         }
-        String script = ULocale.addLikelySubtags(a3.a(u)).getScript();
+        String script = ULocale.addLikelySubtags(b3.a(u)).getScript();
         if (TextUtils.isEmpty(script)) {
             return null;
         }
@@ -720,24 +716,24 @@ public abstract class DictationAsr {
     }
 
     public static boolean M() {
-        return mk7.g1().getBoolean("asr_auto", true);
+        return gg7.g1().getBoolean("asr_auto", true);
     }
 
-    public static String M0(yp3 yp3Var, String str) {
+    public static String M0(io3 io3Var, String str) {
         String u = u(str);
         if (u != null && !u.equals(str)) {
-            for (String str2 : yp3Var.d(u)) {
+            for (String str2 : io3Var.d(u)) {
                 if (str2.equalsIgnoreCase(str)) {
                     return str2;
                 }
             }
             str = u;
         }
-        String[] d2 = yp3Var.d(str);
+        String[] d2 = io3Var.d(str);
         if (d2.length == 0) {
             return str;
         }
-        String string = mk7.g1().getString("asr_variant_" + str, null);
+        String string = gg7.g1().getString("asr_variant_" + str, null);
         int length = d2.length;
         for (int i2 = 0; i2 < length; i2++) {
             String str3 = d2[i2];
@@ -748,8 +744,8 @@ public abstract class DictationAsr {
         return d2[0];
     }
 
-    public static boolean N(yp3 yp3Var) {
-        return yp3Var != null && new File(D(), yp3Var.b()).exists() && new File(D(), "silero_vad.onnx").exists();
+    public static boolean N(io3 io3Var) {
+        return io3Var != null && new File(D(), io3Var.b()).exists() && new File(D(), "silero_vad.onnx").exists();
     }
 
     public static int N0() {
@@ -767,53 +763,53 @@ public abstract class DictationAsr {
         }
     }
 
-    public static boolean O(yp3 yp3Var) {
-        return yp3Var != null && yp3Var.m;
+    public static boolean O(io3 io3Var) {
+        return io3Var != null && io3Var.m;
     }
 
-    public static void O0(yp3 yp3Var, boolean z, zp3 zp3Var) {
+    public static void O0(io3 io3Var, boolean z, jo3 jo3Var) {
         byte b2 = 1;
-        if (yp3Var.f != 0) {
-            zp3Var.a(true);
+        if (io3Var.f != 0) {
+            jo3Var.a(true);
             return;
         }
-        if (!N(yp3Var) && !z && !dr3.b()) {
-            zp3Var.a(false);
+        if (!N(io3Var) && !z && !np3.b()) {
+            jo3Var.a(false);
             return;
         }
-        yp3Var.o.add(zp3Var);
-        if (!N(yp3Var)) {
-            F(yp3Var, false);
+        io3Var.o.add(jo3Var);
+        if (!N(io3Var)) {
+            F(io3Var, false);
         } else {
-            if (yp3Var.l) {
+            if (io3Var.l) {
                 return;
             }
-            yp3Var.l = true;
-            e.execute(new tp3(yp3Var, b2));
+            io3Var.l = true;
+            e.execute(new do3(io3Var, b2));
         }
     }
 
     public static boolean P() {
-        return apa.o() == 2;
+        return oia.o() == 2;
     }
 
     public static boolean Q(String str) {
-        String string = mk7.g1().getString("asr_langs", null);
+        String string = gg7.g1().getString("asr_langs", null);
         if (string != null) {
-            return zt6.o(",", string, ",").contains("," + str + ",");
+            return zo6.o(",", string, ",").contains("," + str + ",");
         }
         if (str != null) {
-            yp3[] k0 = k0();
+            io3[] k0 = k0();
             int length = k0.length;
             int i2 = 0;
             while (true) {
                 if (i2 >= length) {
                     break;
                 }
-                yp3 yp3Var = k0[i2];
-                if (!yp3Var.c(str) || !N(yp3Var)) {
+                io3 io3Var = k0[i2];
+                if (!io3Var.c(str) || !N(io3Var)) {
                     i2++;
-                } else if (mk7.g1().getBoolean("tinyasr_user_lang_".concat(str), false)) {
+                } else if (gg7.g1().getBoolean("tinyasr_user_lang_".concat(str), false)) {
                     return true;
                 }
             }
@@ -834,24 +830,24 @@ public abstract class DictationAsr {
         return false;
     }
 
-    public static boolean S(yp3 yp3Var) {
-        return (yp3Var == null || yp3Var.f == 0) ? false : true;
+    public static boolean S(io3 io3Var) {
+        return (io3Var == null || io3Var.f == 0) ? false : true;
     }
 
     public static boolean T(int i2) {
-        if (t9f.h(i2).p()) {
-            return mk7.g1().getBoolean("asr_local_premium", false);
+        if (zhf.h(i2).p()) {
+            return gg7.g1().getBoolean("asr_local_premium", false);
         }
         return true;
     }
 
     public static boolean U(int i2) {
-        return L(i2) && dr3.h();
+        return L(i2) && np3.h();
     }
 
-    public static boolean V(yp3 yp3Var) {
-        if (yp3Var != null) {
-            if (mk7.g1().getBoolean("tinyasr_manual_" + yp3Var.a, false)) {
+    public static boolean V(io3 io3Var) {
+        if (io3Var != null) {
+            if (gg7.g1().getBoolean("tinyasr_manual_" + io3Var.a, false)) {
                 return true;
             }
         }
@@ -868,125 +864,152 @@ public abstract class DictationAsr {
                     fileInputStream.close();
                     return true;
                 }
-                ug4.b("Dictation: tinyasr: isOgg=false read=" + read + " magic=" + String.format(Locale.US, "%02x%02x%02x%02x", Integer.valueOf(bArr[0] & 255), Integer.valueOf(bArr[1] & 255), Integer.valueOf(bArr[2] & 255), Integer.valueOf(bArr[3] & 255)));
+                qe4.b("Dictation: tinyasr: isOgg=false read=" + read + " magic=" + String.format(Locale.US, "%02x%02x%02x%02x", Integer.valueOf(bArr[0] & 255), Integer.valueOf(bArr[1] & 255), Integer.valueOf(bArr[2] & 255), Integer.valueOf(bArr[3] & 255)));
                 fileInputStream.close();
                 return false;
             } finally {
             }
         } catch (IOException e2) {
-            ug4.b("Dictation: tinyasr: isOgg io error: " + e2);
+            qe4.b("Dictation: tinyasr: isOgg io error: " + e2);
             return false;
         }
     }
 
     public static boolean X() {
-        return mk7.g1().getBoolean("asr_paragraphs", true);
+        return gg7.g1().getBoolean("asr_paragraphs", true);
     }
 
     public static boolean Y() {
-        boolean z = z21.a;
-        return mk7.g1().getBoolean("asr_show_detected", false);
+        boolean z = n21.a;
+        return gg7.g1().getBoolean("asr_show_detected", false);
     }
 
     public static boolean Z() {
-        return L(t9f.w0) && dr3.h();
+        return L(zhf.w0) && np3.h();
     }
 
     public static boolean a0() {
         if (Z()) {
-            return s() || dr3.b();
+            return s() || np3.b();
         }
         return false;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public static void b0(String str, boolean[] zArr, y0f y0fVar, cl2 cl2Var, wp3 wp3Var) {
-        jhb jhbVar;
-        jhb jhbVar2;
+    /* JADX WARN: Removed duplicated region for block: B:15:0x00d2  */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x00ee  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static void b0(String str, boolean[] zArr, i9f i9fVar, oh2 oh2Var, go3 go3Var) {
+        boolean z;
+        byte b2;
+        byte b3;
+        fab fabVar;
+        fab fabVar2;
         File file;
         long elapsedRealtime = SystemClock.elapsedRealtime();
         try {
             file = new File(str);
-        } catch (Throwable th) {
-            ug4.e("Dictation: tinyasr: openAudioStream failed", th);
+            z = W(str);
+            try {
+            } catch (Throwable th) {
+                th = th;
+                qe4.e("Dictation: tinyasr: openAudioStream failed", th);
+                b3 = z;
+                fabVar = null;
+                if (fabVar != null) {
+                }
+            }
+        } catch (Throwable th2) {
+            th = th2;
+            z = true;
+            b2 = 0;
         }
-        if (W(str)) {
+        if (z) {
             int[] iArr = new int[3];
+            b3 = 1;
+            b3 = 1;
+            b2 = 0;
             long nativeDecodeOpen = nativeDecodeOpen(str, iArr);
             if (nativeDecodeOpen == 0) {
-                ug4.b("Dictation: tinyasr: nativeDecodeOpen failed err=" + iArr[0] + " errno=" + iArr[1] + " len=" + file.length());
-                jhbVar = null;
+                qe4.b("Dictation: tinyasr: nativeDecodeOpen failed err=" + iArr[0] + " errno=" + iArr[1] + " len=" + file.length());
+                fabVar = null;
             } else {
-                up3 up3Var = new up3();
-                up3Var.a = nativeDecodeOpen;
-                jhbVar = up3Var;
+                eo3 eo3Var = new eo3();
+                eo3Var.a = nativeDecodeOpen;
+                fabVar = eo3Var;
             }
         } else {
-            long[] jArr = uhb.S;
-            jhbVar = new jhb(new ul9(file.getAbsolutePath(), file, false, (byte) 7), 0L, 0L, null, null);
-            if (!(jhbVar.b != null)) {
-                jhbVar.close();
-                jhbVar = null;
+            b3 = 1;
+            b3 = 1;
+            b2 = 0;
+            long[] jArr = qab.S;
+            fabVar = new fab(new xc9(file.getAbsolutePath(), file, (byte) 11), 0L, 0L, null, null);
+            if (!(fabVar.b != null)) {
+                fabVar.close();
+                fabVar = null;
             }
-            if (jhbVar == null) {
-                ug4.b("Dictation: tinyasr: openAudio returned null (not ogg, exists=" + file.exists() + " canRead=" + file.canRead() + " len=" + file.length() + ")");
+            if (fabVar == null) {
+                qe4.b("Dictation: tinyasr: openAudio returned null (not ogg, exists=" + file.exists() + " canRead=" + file.canRead() + " len=" + file.length() + ")");
             }
         }
-        if (jhbVar == null) {
-            ug4.b("Dictation: tinyasr: can't decode " + str);
-            nm.h3(new kp3(zArr, y0fVar, (byte) 0));
+        if (fabVar != null) {
+            qe4.b("Dictation: tinyasr: can't decode " + str);
+            pm.h3(new un3(zArr, i9fVar, b2));
             return;
         }
+        int i2 = b2;
         ArrayList arrayList = new ArrayList();
-        int[] iArr2 = {0};
+        int[] iArr2 = {i2};
         try {
-            boolean q0 = q0(jhbVar, arrayList, iArr2, 96000, zArr);
-            if (zArr[0]) {
-                jhbVar.close();
+            boolean q0 = q0(fabVar, arrayList, iArr2, 96000, zArr);
+            if (zArr[i2]) {
+                fabVar.close();
                 return;
             }
-            if (iArr2[0] == 0) {
-                jhbVar.close();
-                ug4.b("Dictation: tinyasr: empty audio " + str);
-                nm.h3(new kp3(zArr, y0fVar, (byte) 1));
+            if (iArr2[i2] == 0) {
+                fabVar.close();
+                qe4.b("Dictation: tinyasr: empty audio " + str);
+                pm.h3(new un3(zArr, i9fVar, b3));
                 return;
             }
-            ug4.b("Dictation: tinyasr: first " + (iArr2[0] / 16) + " ms decoded in " + (SystemClock.elapsedRealtime() - elapsedRealtime) + " ms");
+            qe4.b("Dictation: tinyasr: first " + (iArr2[0] / 16) + " ms decoded in " + (SystemClock.elapsedRealtime() - elapsedRealtime) + " ms");
             String[] strArr = new String[1];
-            cl2 B = B(cl2Var, x(iArr2[0], arrayList), strArr);
+            oh2 B = B(oh2Var, x(iArr2[0], arrayList), strArr);
             if (!zArr[0] && !q0 && strArr[0] == null && iArr2[0] < 480000) {
-                q0 = q0(jhbVar, arrayList, iArr2, 480000, zArr);
+                q0 = q0(fabVar, arrayList, iArr2, 480000, zArr);
                 if (!zArr[0]) {
-                    B = B(cl2Var, x(iArr2[0], arrayList), strArr);
+                    B = B(oh2Var, x(iArr2[0], arrayList), strArr);
                 }
             }
             if (!zArr[0] && !q0 && strArr[0] == null && iArr2[0] < 1440000) {
-                q0 = q0(jhbVar, arrayList, iArr2, 1440000, zArr);
+                q0 = q0(fabVar, arrayList, iArr2, 1440000, zArr);
                 if (!zArr[0]) {
-                    B = B(cl2Var, x(iArr2[0], arrayList), strArr);
+                    B = B(oh2Var, x(iArr2[0], arrayList), strArr);
                 }
             }
             String G0 = (B == null && strArr[0] == null) ? G0() : null;
             if (G0 != null) {
-                B = A0(G0, cl2Var, true);
-                ug4.b("Dictation: tinylid: file, unknown language: the only one picked → " + B);
+                B = A0(G0, oh2Var, true);
+                qe4.b("Dictation: tinylid: file, unknown language: the only one picked → " + B);
             }
-            cl2 cl2Var2 = B;
+            oh2 oh2Var2 = B;
             if (zArr[0]) {
-                jhbVar.close();
+                fabVar.close();
                 return;
             }
             if (q0) {
-                jhbVar.close();
-                jhbVar2 = null;
+                fabVar.close();
+                fabVar2 = null;
             } else {
-                jhbVar2 = jhbVar;
+                fabVar2 = fabVar;
             }
-            nm.h3(new lp3(zArr, jhbVar2, cl2Var2, y0fVar, arrayList, wp3Var));
-        } catch (Throwable th2) {
-            ug4.e("Dictation: tinyasr: prefix decode failed", th2);
-            jhbVar.close();
-            nm.h3(new kp3(zArr, y0fVar, (byte) 2));
+            pm.h3(new vn3(zArr, fabVar2, oh2Var2, i9fVar, arrayList, go3Var));
+        } catch (Throwable th3) {
+            qe4.e("Dictation: tinyasr: prefix decode failed", th3);
+            fabVar.close();
+            pm.h3(new un3(zArr, i9fVar, (byte) 2));
         }
     }
 
@@ -997,14 +1020,14 @@ public abstract class DictationAsr {
         return b;
     }
 
-    public static String d0(String[] strArr, cl2 cl2Var) {
+    public static String d0(String[] strArr, oh2 oh2Var) {
         LinkedHashSet linkedHashSet = new LinkedHashSet();
-        if (((List) cl2Var.d) != null && M()) {
-            linkedHashSet.addAll((List) cl2Var.d);
+        if (((List) oh2Var.d) != null && M()) {
+            linkedHashSet.addAll((List) oh2Var.d);
         }
         if (strArr != null) {
             for (String str : strArr) {
-                if (!linkedHashSet.contains(str) && i0(str, cl2Var, false, false) != null) {
+                if (!linkedHashSet.contains(str) && i0(str, oh2Var, false, false) != null) {
                     linkedHashSet.add(str);
                 }
             }
@@ -1013,9 +1036,9 @@ public abstract class DictationAsr {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public static void e0(yp3 yp3Var) {
+    public static void e0(io3 io3Var) {
         long elapsedRealtime = SystemClock.elapsedRealtime();
-        File file = new File(D(), yp3Var.b());
+        File file = new File(D(), io3Var.b());
         File file2 = new File(D(), "silero_vad.onnx");
         boolean z = false;
         Object[] objArr = 0;
@@ -1025,42 +1048,42 @@ public abstract class DictationAsr {
         try {
             long nativeLoad = nativeLoad(file.getAbsolutePath(), file2.getAbsolutePath(), null);
             if (nativeLoad == 0) {
-                ug4.d("Dictation: tinyasr: " + yp3Var.a + " rejected (" + file.length() + " + " + file2.length() + " bytes)");
+                qe4.d("Dictation: tinyasr: " + io3Var.a + " rejected (" + file.length() + " + " + file2.length() + " bytes)");
                 file.delete();
-                dr3.g(file);
-                SharedPreferences.Editor edit = mk7.g1().edit();
+                np3.g(file);
+                SharedPreferences.Editor edit = gg7.g1().edit();
                 StringBuilder sb = new StringBuilder("tinyasr_checked_");
-                sb.append(yp3Var.a);
+                sb.append(io3Var.a);
                 edit.remove(sb.toString()).apply();
-                yp3Var.l = false;
-                if (yp3Var.f == 0) {
-                    nm.h3(new op3(z, yp3Var, objArr4 == true ? 1 : 0));
+                io3Var.l = false;
+                if (io3Var.f == 0) {
+                    pm.h3(new yn3(z, io3Var, objArr4 == true ? 1 : 0));
                 }
                 v();
                 return;
             }
             String[] nativeLangs = nativeLangs(nativeLoad);
             if (nativeLangs != null && nativeLangs.length > 0) {
-                yp3Var.d = nativeLangs;
+                io3Var.d = nativeLangs;
             }
-            synchronized (yp3Var) {
-                long j2 = yp3Var.f;
-                yp3Var.f = nativeLoad;
+            synchronized (io3Var) {
+                long j2 = io3Var.f;
+                io3Var.f = nativeLoad;
                 if (j2 != 0) {
-                    if (yp3Var.j > 0) {
-                        yp3Var.k.add(Long.valueOf(j2));
+                    if (io3Var.j > 0) {
+                        io3Var.k.add(Long.valueOf(j2));
                     } else {
                         nativeFree(j2);
                     }
                 }
-                u0(yp3Var);
+                u0(io3Var);
             }
-            ug4.b("Dictation: tinyasr: " + yp3Var.a + " loaded in " + (SystemClock.elapsedRealtime() - elapsedRealtime) + " ms");
-            nm.h3(new op3(true, yp3Var, objArr3 == true ? 1 : 0));
+            qe4.b("Dictation: tinyasr: " + io3Var.a + " loaded in " + (SystemClock.elapsedRealtime() - elapsedRealtime) + " ms");
+            pm.h3(new yn3(true, io3Var, objArr3 == true ? 1 : 0));
         } catch (Throwable th) {
-            ug4.e("Dictation: tinyasr: load failed", th);
-            yp3Var.l = false;
-            nm.h3(new op3(objArr2 == true ? 1 : 0, yp3Var, objArr == true ? 1 : 0));
+            qe4.e("Dictation: tinyasr: load failed", th);
+            io3Var.l = false;
+            pm.h3(new yn3(objArr2 == true ? 1 : 0, io3Var, objArr == true ? 1 : 0));
         }
     }
 
@@ -1068,7 +1091,7 @@ public abstract class DictationAsr {
         if (str == null) {
             return;
         }
-        mk7.g1().edit().putBoolean("tinyasr_user_lang_".concat(str), true).apply();
+        gg7.g1().edit().putBoolean("tinyasr_user_lang_".concat(str), true).apply();
     }
 
     public static void g0(String str) {
@@ -1090,40 +1113,40 @@ public abstract class DictationAsr {
         return !r0.isEmpty();
     }
 
-    public static yp3 i0(String str, cl2 cl2Var, boolean z, boolean z2) {
+    public static io3 i0(String str, oh2 oh2Var, boolean z, boolean z2) {
         List list;
         String u = u(str);
         if (z || M() || Q(u)) {
-            List list2 = z ? null : (List) cl2Var.d;
-            yp3 yp3Var = (yp3) cl2Var.b;
-            if (yp3Var.c(u) && r(u, yp3Var, list2)) {
-                return yp3Var;
+            List list2 = z ? null : (List) oh2Var.d;
+            io3 io3Var = (io3) oh2Var.b;
+            if (io3Var.c(u) && r(u, io3Var, list2)) {
+                return io3Var;
             }
             boolean z3 = z || z2 || (list2 != null && list2.contains(u)) || (!M() && Q(u));
-            for (yp3 yp3Var2 : k0()) {
-                if (yp3Var2.c(u) && N(yp3Var2) && ((z3 || V(yp3Var2)) && r(u, yp3Var2, list2))) {
-                    return yp3Var2;
+            for (io3 io3Var2 : k0()) {
+                if (io3Var2.c(u) && N(io3Var2) && ((z3 || V(io3Var2)) && r(u, io3Var2, list2))) {
+                    return io3Var2;
                 }
             }
-            yp3 j0 = j0(u);
-            if (j0 != null && (((list = (List) cl2Var.d) != null && list.contains(u)) || (z2 && r(u, j0, list2)))) {
+            io3 j0 = j0(u);
+            if (j0 != null && (((list = (List) oh2Var.d) != null && list.contains(u)) || (z2 && r(u, j0, list2)))) {
                 return j0;
             }
         }
         return null;
     }
 
-    public static yp3 j0(String str) {
-        yp3 yp3Var = null;
-        for (yp3 yp3Var2 : k0()) {
-            if (yp3Var2.c(str) && (yp3Var == null || p0(yp3Var2, str) > p0(yp3Var, str))) {
-                yp3Var = yp3Var2;
+    public static io3 j0(String str) {
+        io3 io3Var = null;
+        for (io3 io3Var2 : k0()) {
+            if (io3Var2.c(str) && (io3Var == null || p0(io3Var2, str) > p0(io3Var, str))) {
+                io3Var = io3Var2;
             }
         }
-        return yp3Var;
+        return io3Var;
     }
 
-    public static yp3[] k0() {
+    public static io3[] k0() {
         if (!c) {
             r0();
         }
@@ -1139,17 +1162,17 @@ public abstract class DictationAsr {
         return TextUtils.join("-", strArr);
     }
 
-    public static boolean m0(yp3 yp3Var) {
-        return (yp3Var == null || yp3Var.f != 0 || N(yp3Var) || dr3.b()) ? false : true;
+    public static boolean m0(io3 io3Var) {
+        return (io3Var == null || io3Var.f != 0 || N(io3Var) || np3.b()) ? false : true;
     }
 
-    public static long n(yp3 yp3Var) {
+    public static long n(io3 io3Var) {
         long j2;
-        synchronized (yp3Var) {
-            if (yp3Var.f != 0) {
-                yp3Var.j++;
+        synchronized (io3Var) {
+            if (io3Var.f != 0) {
+                io3Var.j++;
             }
-            j2 = yp3Var.f;
+            j2 = io3Var.f;
         }
         return j2;
     }
@@ -1214,35 +1237,35 @@ public abstract class DictationAsr {
 
     private static native int nativeVersion();
 
-    public static long o(yp3 yp3Var) {
+    public static long o(io3 io3Var) {
         boolean z;
         long j2;
         if (!X() || !new File(D(), "tinypar.tpar").exists()) {
-            return n(yp3Var);
+            return n(io3Var);
         }
-        synchronized (yp3Var.i) {
-            synchronized (yp3Var) {
+        synchronized (io3Var.i) {
+            synchronized (io3Var) {
                 try {
-                    z = (yp3Var.g != 0 || yp3Var.h || yp3Var.f == 0) ? false : true;
+                    z = (io3Var.g != 0 || io3Var.h || io3Var.f == 0) ? false : true;
                 } finally {
                 }
             }
             if (z) {
                 long elapsedRealtime = SystemClock.elapsedRealtime();
                 try {
-                    j2 = nativeLoad(new File(D(), yp3Var.b()).getAbsolutePath(), new File(D(), "silero_vad.onnx").getAbsolutePath(), new File(D(), "tinypar.tpar").getAbsolutePath());
+                    j2 = nativeLoad(new File(D(), io3Var.b()).getAbsolutePath(), new File(D(), "silero_vad.onnx").getAbsolutePath(), new File(D(), "tinypar.tpar").getAbsolutePath());
                 } catch (Throwable th) {
-                    ug4.e("Dictation: tinyasr: load with tinypar failed", th);
+                    qe4.e("Dictation: tinyasr: load with tinypar failed", th);
                     j2 = 0;
                 }
-                synchronized (yp3Var) {
+                synchronized (io3Var) {
                     try {
                         if (j2 == 0) {
-                            yp3Var.h = true;
-                            ug4.d("Dictation: tinyasr: " + yp3Var.a + " with tinypar rejected: no paragraphs");
-                        } else if (yp3Var.g == 0 && yp3Var.f != 0 && X()) {
-                            yp3Var.g = j2;
-                            ug4.b("Dictation: tinyasr: " + yp3Var.a + " with tinypar loaded in " + (SystemClock.elapsedRealtime() - elapsedRealtime) + " ms");
+                            io3Var.h = true;
+                            qe4.d("Dictation: tinyasr: " + io3Var.a + " with tinypar rejected: no paragraphs");
+                        } else if (io3Var.g == 0 && io3Var.f != 0 && X()) {
+                            io3Var.g = j2;
+                            qe4.b("Dictation: tinyasr: " + io3Var.a + " with tinypar loaded in " + (SystemClock.elapsedRealtime() - elapsedRealtime) + " ms");
                         } else {
                             nativeFree(j2);
                         }
@@ -1250,32 +1273,32 @@ public abstract class DictationAsr {
                     }
                 }
             }
-            synchronized (yp3Var) {
-                long j3 = yp3Var.g;
+            synchronized (io3Var) {
+                long j3 = io3Var.g;
                 if (j3 == 0) {
-                    return n(yp3Var);
+                    return n(io3Var);
                 }
-                yp3Var.j++;
+                io3Var.j++;
                 return j3;
             }
         }
     }
 
-    public static void o0(xp3 xp3Var, boolean[] zArr, String str, ArrayList arrayList, boolean z) {
+    public static void o0(ho3 ho3Var, boolean[] zArr, String str, ArrayList arrayList, boolean z) {
         int size = arrayList.size();
         int[] iArr = new int[size];
         for (int i2 = 0; i2 < size; i2++) {
             iArr[i2] = ((Integer) arrayList.get(i2)).intValue();
         }
-        nm.h3(new li7((Object) zArr, (Object) xp3Var, (Object) str, (Object) iArr, z, (byte) 9));
+        pm.h3(new sd7((Object) zArr, (Object) ho3Var, (Object) str, (Object) iArr, z, (byte) 9));
     }
 
     public static void p(Runnable runnable) {
         h.add(runnable);
     }
 
-    public static int p0(yp3 yp3Var, String str) {
-        String[] d2 = yp3Var.d(str);
+    public static int p0(io3 io3Var, String str) {
+        String[] d2 = io3Var.d(str);
         int length = d2.length;
         int i2 = 0;
         int i3 = 0;
@@ -1292,7 +1315,7 @@ public abstract class DictationAsr {
         }
     }
 
-    public static void q(ArrayList arrayList, yp3[] yp3VarArr, String[] strArr, String[] strArr2, long j2) {
+    public static void q(ArrayList arrayList, io3[] io3VarArr, String[] strArr, String[] strArr2, long j2) {
         String l0 = l0(strArr);
         List asList = Arrays.asList(strArr2);
         LinkedHashSet linkedHashSet = new LinkedHashSet();
@@ -1306,31 +1329,31 @@ public abstract class DictationAsr {
         while (i2 < size) {
             Object obj = arrayList.get(i2);
             i2++;
-            if (((yp3) obj).a.equals(l0)) {
+            if (((io3) obj).a.equals(l0)) {
                 return;
             }
         }
-        for (yp3 yp3Var : yp3VarArr) {
-            if (yp3Var.a.equals(l0)) {
+        for (io3 io3Var : io3VarArr) {
+            if (io3Var.a.equals(l0)) {
                 if (j2 > 0) {
-                    yp3Var.e = j2;
+                    io3Var.e = j2;
                 }
-                yp3Var.c = strArr2;
-                arrayList.add(yp3Var);
+                io3Var.c = strArr2;
+                arrayList.add(io3Var);
                 return;
             }
         }
-        arrayList.add(new yp3(l0, strArr3, strArr2, j2));
+        arrayList.add(new io3(l0, strArr3, strArr2, j2));
     }
 
-    public static boolean q0(vp3 vp3Var, ArrayList arrayList, int[] iArr, int i2, boolean[] zArr) {
+    public static boolean q0(fo3 fo3Var, ArrayList arrayList, int[] iArr, int i2, boolean[] zArr) {
         int i3;
         while (!zArr[0] && (i3 = iArr[0]) < i2) {
             int min = Math.min(48000, i2 - i3);
             float[] fArr = new float[min];
             int i4 = 0;
             while (!zArr[0] && i4 < min) {
-                int c2 = vp3Var.c(i4, min - i4, fArr);
+                int c2 = fo3Var.c(i4, min - i4, fArr);
                 if (c2 <= 0) {
                     if (i4 <= 0) {
                         return true;
@@ -1352,14 +1375,14 @@ public abstract class DictationAsr {
         return false;
     }
 
-    public static boolean r(String str, yp3 yp3Var, List list) {
+    public static boolean r(String str, io3 io3Var, List list) {
         if (list == null || "en".equals(str) || list.contains(str) || (!M() && Q(str))) {
             return true;
         }
         Iterator it = list.iterator();
         while (it.hasNext()) {
             String str2 = (String) it.next();
-            if (!"en".equals(str2) && yp3Var.c(str2)) {
+            if (!"en".equals(str2) && io3Var.c(str2)) {
                 return false;
             }
         }
@@ -1367,12 +1390,12 @@ public abstract class DictationAsr {
     }
 
     public static synchronized void r0() {
-        yp3 yp3Var;
+        io3 io3Var;
         int i2;
         String[] strArr;
         synchronized (DictationAsr.class) {
             c = true;
-            yp3[] yp3VarArr = a;
+            io3[] io3VarArr = a;
             ArrayList arrayList = new ArrayList();
             ArrayList arrayList2 = new ArrayList();
             File[] listFiles = D().listFiles();
@@ -1405,15 +1428,15 @@ public abstract class DictationAsr {
                     }
                 }
             }
-            ArrayList a2 = dr3.a();
+            ArrayList a2 = np3.a();
             if (a2 != null) {
                 int size = a2.size();
                 int i5 = 0;
                 while (i5 < size) {
                     int i6 = i5 + 1;
-                    pvc pvcVar = (pvc) a2.get(i5);
-                    if (dr3.j(pvcVar)) {
-                        String[] strArr2 = (String[]) pvcVar.languages.toArray(new String[0]);
+                    y1d y1dVar = (y1d) a2.get(i5);
+                    if (np3.j(y1dVar)) {
+                        String[] strArr2 = (String[]) y1dVar.languages.toArray(new String[0]);
                         int size2 = arrayList2.size();
                         String[] strArr3 = strArr2;
                         int i7 = 0;
@@ -1425,7 +1448,7 @@ public abstract class DictationAsr {
                                 strArr3 = strArr4;
                             }
                         }
-                        q(arrayList, yp3VarArr, strArr3, strArr2, pvcVar.document.size);
+                        q(arrayList, io3VarArr, strArr3, strArr2, y1dVar.document.size);
                     }
                     i5 = i6;
                 }
@@ -1441,10 +1464,10 @@ public abstract class DictationAsr {
                 while (i10 < size4) {
                     Object obj2 = arrayList.get(i10);
                     i10++;
-                    z |= B0(((yp3) obj2).c, strArr5);
+                    z |= B0(((io3) obj2).c, strArr5);
                 }
                 if (!z) {
-                    q(arrayList, yp3VarArr, strArr5, strArr5, new File(D(), l0(strArr5) + ".tzf").length());
+                    q(arrayList, io3VarArr, strArr5, strArr5, new File(D(), l0(strArr5) + ".tzf").length());
                 }
                 i8 = i9;
             }
@@ -1454,23 +1477,23 @@ public abstract class DictationAsr {
                 while (i11 < size5) {
                     Object obj3 = arrayList.get(i11);
                     i11++;
-                    yp3Var = (yp3) obj3;
-                    String[] strArr6 = yp3Var.b;
+                    io3Var = (io3) obj3;
+                    String[] strArr6 = io3Var.b;
                     int length2 = strArr6.length;
                     int i12 = i3;
                     int i13 = i12;
                     while (i12 < length2) {
                         String str = strArr6[i12];
-                        int p0 = p0(yp3Var, str);
+                        int p0 = p0(io3Var, str);
                         int size6 = arrayList.size();
                         int i14 = i3;
                         int i15 = i14;
                         while (i15 < size6) {
                             Object obj4 = arrayList.get(i15);
                             i15++;
-                            yp3 yp3Var2 = (yp3) obj4;
-                            if (yp3Var2 != yp3Var) {
-                                i14 = Math.max(i14, p0(yp3Var2, str));
+                            io3 io3Var2 = (io3) obj4;
+                            if (io3Var2 != io3Var) {
+                                i14 = Math.max(i14, p0(io3Var2, str));
                             }
                         }
                         if (i14 < p0 || i14 == 0) {
@@ -1487,16 +1510,16 @@ public abstract class DictationAsr {
                     while (i16 < size7) {
                         Object obj5 = arrayList.get(i16);
                         i16++;
-                        yp3 yp3Var3 = (yp3) obj5;
-                        if (i13 == 0 && yp3Var3 != yp3Var) {
-                            int length3 = yp3Var3.b.length;
-                            String[] strArr7 = yp3Var.b;
+                        io3 io3Var3 = (io3) obj5;
+                        if (i13 == 0 && io3Var3 != io3Var) {
+                            int length3 = io3Var3.b.length;
+                            String[] strArr7 = io3Var.b;
                             if (length3 > strArr7.length) {
                                 int length4 = strArr7.length;
                                 boolean z2 = true;
                                 for (int i17 = i3; i17 < length4; i17++) {
                                     String str2 = strArr7[i17];
-                                    z2 &= p0(yp3Var3, str2) >= p0(yp3Var, str2);
+                                    z2 &= p0(io3Var3, str2) >= p0(io3Var, str2);
                                 }
                                 if (z2) {
                                     i2 = 1;
@@ -1510,7 +1533,7 @@ public abstract class DictationAsr {
                         i3 = 0;
                     }
                 }
-                arrayList.remove(yp3Var);
+                arrayList.remove(io3Var);
                 i3 = 0;
             }
             LinkedHashSet linkedHashSet = new LinkedHashSet();
@@ -1519,30 +1542,30 @@ public abstract class DictationAsr {
             while (i18 < size8) {
                 Object obj6 = arrayList.get(i18);
                 i18++;
-                Collections.addAll(linkedHashSet, ((yp3) obj6).b);
+                Collections.addAll(linkedHashSet, ((io3) obj6).b);
             }
-            a = (yp3[]) arrayList.toArray(new yp3[0]);
+            a = (io3[]) arrayList.toArray(new io3[0]);
             b = (String[]) linkedHashSet.toArray(new String[0]);
         }
     }
 
     public static boolean s() {
-        for (yp3 yp3Var : k0()) {
-            if (N(yp3Var)) {
+        for (io3 io3Var : k0()) {
+            if (N(io3Var)) {
                 return true;
             }
         }
         return false;
     }
 
-    public static void s0(yp3 yp3Var) {
-        synchronized (yp3Var) {
-            int i2 = yp3Var.j - 1;
-            yp3Var.j = i2;
+    public static void s0(io3 io3Var) {
+        synchronized (io3Var) {
+            int i2 = io3Var.j - 1;
+            io3Var.j = i2;
             if (i2 > 0) {
                 return;
             }
-            ArrayList arrayList = yp3Var.k;
+            ArrayList arrayList = io3Var.k;
             int size = arrayList.size();
             int i3 = 0;
             while (i3 < size) {
@@ -1550,7 +1573,7 @@ public abstract class DictationAsr {
                 i3++;
                 nativeFree(((Long) obj).longValue());
             }
-            yp3Var.k.clear();
+            io3Var.k.clear();
         }
     }
 
@@ -1594,43 +1617,43 @@ public abstract class DictationAsr {
         return str.toLowerCase(Locale.ROOT);
     }
 
-    public static void u0(yp3 yp3Var) {
-        long j2 = yp3Var.g;
+    public static void u0(io3 io3Var) {
+        long j2 = io3Var.g;
         if (j2 != 0) {
-            if (yp3Var.j > 0) {
-                yp3Var.k.add(Long.valueOf(j2));
+            if (io3Var.j > 0) {
+                io3Var.k.add(Long.valueOf(j2));
             } else {
                 nativeFree(j2);
             }
-            yp3Var.g = 0L;
+            io3Var.g = 0L;
         }
-        yp3Var.h = false;
+        io3Var.h = false;
     }
 
     public static void v() {
-        nm.h3(new sd((byte) 29));
+        pm.h3(new ud((byte) 29));
     }
 
-    public static cl2 v0(String str, ArrayList arrayList, ArrayList arrayList2) {
-        yp3 j0 = j0(str);
+    public static oh2 v0(String str, ArrayList arrayList, ArrayList arrayList2) {
+        io3 j0 = j0(str);
         int i2 = 0;
         if (j0 != null) {
             int i3 = -1;
-            for (yp3 yp3Var : k0()) {
-                if (yp3Var.c(str)) {
-                    int p0 = (N(yp3Var) ? 1 : 0) + (p0(yp3Var, str) * 1000);
+            for (io3 io3Var : k0()) {
+                if (io3Var.c(str)) {
+                    int p0 = (N(io3Var) ? 1 : 0) + (p0(io3Var, str) * 1000);
                     int size = arrayList.size();
                     int i4 = 0;
                     while (i4 < size) {
                         Object obj = arrayList.get(i4);
                         i4++;
                         String str2 = (String) obj;
-                        if (!str.equals(str2) && yp3Var.c(str2)) {
+                        if (!str.equals(str2) && io3Var.c(str2)) {
                             p0 += 10;
                         }
                     }
                     if (p0 > i3) {
-                        j0 = yp3Var;
+                        j0 = io3Var;
                         i3 = p0;
                     }
                 }
@@ -1647,14 +1670,14 @@ public abstract class DictationAsr {
                 sb.append(str3);
             }
         }
-        return new cl2((Object) j0, (Object) sb.toString(), (Object) arrayList2, (byte) 8);
+        return new oh2((Object) j0, (Object) sb.toString(), (Object) arrayList2, (byte) 10);
     }
 
     public static String w(String str, String str2, boolean z) {
-        return str.isEmpty() ? str2 : str2.isEmpty() ? str : z ? str.concat(str2) : zt6.o(str, " ", str2);
+        return str.isEmpty() ? str2 : str2.isEmpty() ? str : z ? str.concat(str2) : zo6.o(str, " ", str2);
     }
 
-    public static cl2 w0(ArrayList arrayList) {
+    public static oh2 w0(ArrayList arrayList) {
         ArrayList arrayList2 = new ArrayList();
         int i2 = 0;
         if (arrayList != null) {
@@ -1704,10 +1727,10 @@ public abstract class DictationAsr {
                 return v0(str4, arrayList2, arrayList2);
             }
         }
-        yp3[] k0 = k0();
-        yp3 yp3Var = null;
+        io3[] k0 = k0();
+        io3 io3Var = null;
         if (k0.length == 0) {
-            dr3.k();
+            np3.k();
             return null;
         }
         int length = k0.length;
@@ -1716,22 +1739,22 @@ public abstract class DictationAsr {
             if (i5 >= length) {
                 break;
             }
-            yp3 yp3Var2 = k0[i5];
-            if (N(yp3Var2) && V(yp3Var2)) {
-                yp3Var = yp3Var2;
+            io3 io3Var2 = k0[i5];
+            if (N(io3Var2) && V(io3Var2)) {
+                io3Var = io3Var2;
                 break;
             }
             i5++;
         }
-        for (yp3 yp3Var3 : k0) {
-            if (yp3Var == null && N(yp3Var3)) {
-                yp3Var = yp3Var3;
+        for (io3 io3Var3 : k0) {
+            if (io3Var == null && N(io3Var3)) {
+                io3Var = io3Var3;
             }
         }
-        if (yp3Var == null) {
-            yp3Var = k0[0];
+        if (io3Var == null) {
+            io3Var = k0[0];
         }
-        return new cl2((Object) yp3Var, (Object) TextUtils.join(",", yp3Var.b), (Object) arrayList2, (byte) 8);
+        return new oh2((Object) io3Var, (Object) TextUtils.join(",", io3Var.b), (Object) arrayList2, (byte) 10);
     }
 
     public static float[] x(int i2, ArrayList arrayList) {
@@ -1747,27 +1770,27 @@ public abstract class DictationAsr {
         return fArr;
     }
 
-    public static cl2 x0(cl2 cl2Var, float[] fArr, String[] strArr) {
-        cl2 y0 = y0(strArr, fArr, cl2Var, false);
-        return (y0 == null || M() || ((String) y0.c).indexOf(44) < 0) ? y0 : new cl2(y0.b, (Object) y0.o(), y0.d, (byte) 8);
+    public static oh2 x0(oh2 oh2Var, float[] fArr, String[] strArr) {
+        oh2 y0 = y0(strArr, fArr, oh2Var, false);
+        return (y0 == null || M() || ((String) y0.c).indexOf(44) < 0) ? y0 : new oh2(y0.b, (Object) y0.o(), y0.d, (byte) 10);
     }
 
-    public static wp3 y(int i2, long j2, dc7 dc7Var) {
+    public static go3 y(int i2, long j2, z77 z77Var) {
         String str;
         int max;
         int max2;
-        if (dc7Var != null) {
-            TLRPC.Message message = dc7Var.k;
-            if (message != null) {
-                str = message.message;
-                ArrayList<TLRPC.MessageEntity> arrayList = message.entities;
+        if (z77Var != null) {
+            fac facVar = z77Var.k;
+            if (facVar != null) {
+                str = facVar.message;
+                ArrayList<fec> arrayList = facVar.entities;
                 if (!TextUtils.isEmpty(str) && arrayList != null && !arrayList.isEmpty()) {
                     int length = str.length();
                     boolean[] zArr = new boolean[length];
                     boolean z = false;
                     for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                        TLRPC.MessageEntity messageEntity = arrayList.get(i3);
-                        if (((messageEntity instanceof TLRPC.TL_messageEntityPre) || (messageEntity instanceof TLRPC.TL_messageEntityCode) || (messageEntity instanceof TLRPC.TL_messageEntityUrl) || (messageEntity instanceof TLRPC.TL_messageEntityEmail) || (messageEntity instanceof TLRPC.TL_messageEntityPhone) || (messageEntity instanceof TLRPC.TL_messageEntityBotCommand) || (messageEntity instanceof TLRPC.TL_messageEntityBankCard)) && (max2 = Math.max((max = Math.max(0, Math.min(length, messageEntity.offset))), Math.min(length, messageEntity.offset + messageEntity.length))) > max) {
+                        fec fecVar = arrayList.get(i3);
+                        if (((fecVar instanceof yec) || (fecVar instanceof mec) || (fecVar instanceof ffc) || (fecVar instanceof rec) || (fecVar instanceof xec) || (fecVar instanceof kec) || (fecVar instanceof hec)) && (max2 = Math.max((max = Math.max(0, Math.min(length, fecVar.offset))), Math.min(length, fecVar.offset + fecVar.length))) > max) {
                             z = true;
                             Arrays.fill(zArr, max, max2, true);
                         }
@@ -1781,7 +1804,7 @@ public abstract class DictationAsr {
                     }
                 }
             } else {
-                CharSequence charSequence = dc7Var.z;
+                CharSequence charSequence = z77Var.z;
                 if (charSequence != null) {
                     str = charSequence.toString();
                 }
@@ -1793,24 +1816,24 @@ public abstract class DictationAsr {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public static cl2 y0(String[] strArr, float[] fArr, cl2 cl2Var, boolean z) {
+    public static oh2 y0(String[] strArr, float[] fArr, oh2 oh2Var, boolean z) {
         if (strArr == null || fArr == null || strArr.length != fArr.length) {
             return null;
         }
-        yp3[] k0 = k0();
+        io3[] k0 = k0();
         if (k0.length == 0) {
             return null;
         }
-        yp3[] yp3VarArr = new yp3[fArr.length];
+        io3[] io3VarArr = new io3[fArr.length];
         float[] fArr2 = new float[k0.length];
         Object[] objArr = 0;
         for (int i2 = 0; i2 < fArr.length; i2++) {
             if (fArr[i2] >= 0.1f) {
-                yp3 i0 = i0(strArr[i2], cl2Var, z, false);
-                yp3VarArr[i2] = i0;
+                io3 i0 = i0(strArr[i2], oh2Var, z, false);
+                io3VarArr[i2] = i0;
                 if (i0 != null) {
                     for (int i3 = 0; i3 < k0.length; i3++) {
-                        if (k0[i3] == yp3VarArr[i2]) {
+                        if (k0[i3] == io3VarArr[i2]) {
                             fArr2[i3] = fArr2[i3] + fArr[i2];
                         }
                     }
@@ -1826,48 +1849,48 @@ public abstract class DictationAsr {
         if (fArr2[i4] == 0.0f) {
             return null;
         }
-        yp3 yp3Var = k0[i4];
+        io3 io3Var = k0[i4];
         StringBuilder sb = new StringBuilder();
         int length = fArr.length;
         Integer[] numArr = new Integer[length];
         for (int i6 = 0; i6 < length; i6++) {
             numArr[i6] = Integer.valueOf(i6);
         }
-        Arrays.sort(numArr, new mp3(fArr, objArr == true ? 1 : 0));
+        Arrays.sort(numArr, new wn3(fArr, objArr == true ? 1 : 0));
         for (int i7 = 0; i7 < length; i7++) {
             int intValue = numArr[i7].intValue();
-            if (fArr[intValue] >= 0.1f && yp3VarArr[intValue] == yp3Var) {
+            if (fArr[intValue] >= 0.1f && io3VarArr[intValue] == io3Var) {
                 if (sb.length() > 0) {
                     sb.append(',');
                 }
                 sb.append(strArr[intValue]);
             }
         }
-        String o = cl2Var.o();
-        if (yp3Var.c(o) && !K(sb.toString(), o)) {
+        String o = oh2Var.o();
+        if (io3Var.c(o) && !K(sb.toString(), o)) {
             sb.append(',');
             sb.append(o);
         }
-        return new cl2((Object) yp3Var, (Object) sb.toString(), cl2Var.d, (byte) 8);
+        return new oh2((Object) io3Var, (Object) sb.toString(), oh2Var.d, (byte) 10);
     }
 
     /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:30:0x0090 -> B:28:0x0094). Please report as a decompilation issue!!! */
-    public static wp3 z(int i2, long j2, CharSequence charSequence) {
+    public static go3 z(int i2, long j2, CharSequence charSequence) {
         String str;
         String str2;
-        mk7 w1;
+        gg7 w1;
         if (j2 != 0) {
             try {
-                w1 = mk7.w1(i2);
+                w1 = gg7.w1(i2);
                 str = null;
             } catch (Throwable unused) {
                 str = null;
             }
             if (j2 > 0) {
-                k2d b2 = w1.b2(Long.valueOf(j2));
+                s8d b2 = w1.b2(Long.valueOf(j2));
                 if (b2 != null) {
-                    str = jx2.m(0, b2.first_name, b2.last_name);
-                    String p = faf.p(b2);
+                    str = uv2.m(0, b2.first_name, b2.last_name);
+                    String p = iif.p(b2);
                     if (!TextUtils.isEmpty(p)) {
                         if (TextUtils.isEmpty(str)) {
                             str = p;
@@ -1878,16 +1901,16 @@ public abstract class DictationAsr {
                 } else {
                     str = null;
                 }
-                l2d c2 = w1.c2(j2);
+                t8d c2 = w1.c2(j2);
                 if (c2 != null) {
                     str2 = c2.about;
                 }
                 str2 = null;
             } else {
                 long j3 = -j2;
-                bxb O0 = w1.O0(Long.valueOf(j3));
+                iqb O0 = w1.O0(Long.valueOf(j3));
                 if (O0 != null) {
-                    str = qe2.K(O0, false);
+                    str = gd2.K(false, O0);
                     boolean isEmpty = TextUtils.isEmpty(str);
                     String str3 = O0.title;
                     if (isEmpty) {
@@ -1898,7 +1921,7 @@ public abstract class DictationAsr {
                 } else {
                     str = null;
                 }
-                dxb P0 = w1.P0(j3);
+                lqb P0 = w1.P0(j3);
                 if (P0 != null) {
                     str2 = P0.about;
                 }
@@ -1908,18 +1931,18 @@ public abstract class DictationAsr {
             str2 = null;
             str = null;
         }
-        wp3 wp3Var = new wp3(H0(str), H0(str2), H0(charSequence != null ? charSequence.toString() : null));
-        if (wp3Var.a()) {
+        go3 go3Var = new go3(H0(str), H0(str2), H0(charSequence != null ? charSequence.toString() : null));
+        if (go3Var.a()) {
             return null;
         }
-        return wp3Var;
+        return go3Var;
     }
 
-    public static cl2 z0(String str, cl2 cl2Var) {
-        yp3 i0 = i0(str, cl2Var, false, false);
+    public static oh2 z0(String str, oh2 oh2Var) {
+        io3 i0 = i0(str, oh2Var, false, false);
         if (i0 == null) {
             return null;
         }
-        return new cl2((Object) i0, (Object) str, cl2Var.d, (byte) 8);
+        return new oh2((Object) i0, (Object) str, oh2Var.d, (byte) 10);
     }
 }

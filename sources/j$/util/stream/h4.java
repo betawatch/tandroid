@@ -1,80 +1,67 @@
 package j$.util.stream;
 
-import j$.util.Optional;
 import j$.util.function.Consumer$-CC;
+import java.util.function.BiFunction;
 import java.util.function.BinaryOperator;
 import java.util.function.Consumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class h4 implements r4 {
-    public boolean a;
-    public Object b;
-    public final /* synthetic */ BinaryOperator c;
+public final class h4 extends t4 implements s4 {
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ BiFunction c;
+    public final /* synthetic */ BinaryOperator d;
 
-    public h4(BinaryOperator binaryOperator) {
-        this.c = binaryOperator;
+    public h4(Object obj, BiFunction biFunction, BinaryOperator binaryOperator) {
+        this.b = obj;
+        this.c = biFunction;
+        this.d = binaryOperator;
     }
 
     @Override // java.util.function.Consumer
     /* renamed from: accept */
     public final void x(Object obj) {
-        if (!this.a) {
-            this.b = this.c.apply(this.b, obj);
-        } else {
-            this.a = false;
-            this.b = obj;
-        }
+        this.a = this.c.apply(this.a, obj);
     }
 
     public final /* synthetic */ Consumer andThen(Consumer consumer) {
         return Consumer$-CC.$default$andThen(this, consumer);
     }
 
-    @Override // java.util.function.Supplier
-    public final Object get() {
-        return this.a ? Optional.empty() : Optional.of(this.b);
-    }
-
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final void n(long j) {
-        this.a = true;
-        this.b = null;
+        this.a = this.b;
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final boolean q() {
         return false;
     }
 
-    @Override // j$.util.stream.r4
-    public final void w(r4 r4Var) {
-        h4 h4Var = (h4) r4Var;
-        if (h4Var.a) {
-            return;
-        }
-        x(h4Var.b);
+    @Override // j$.util.stream.s4
+    public final void w(s4 s4Var) {
+        this.a = this.d.apply(this.a, ((h4) s4Var).a);
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final /* synthetic */ void accept(int i) {
-        w3.k();
+        x3.k();
         throw null;
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final /* synthetic */ void accept(long j) {
-        w3.l();
+        x3.l();
         throw null;
     }
 
-    @Override // j$.util.stream.n5, j$.util.stream.k5, java.util.function.DoubleConsumer
+    @Override // j$.util.stream.p5
     public final /* synthetic */ void accept(double d) {
-        w3.d();
+        x3.d();
         throw null;
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final void end() {
     }
 }

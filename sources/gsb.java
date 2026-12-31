@@ -1,31 +1,33 @@
 // default package
 
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnum;
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public enum gsb implements TLEnum {
-    a(-1020528102),
-    b(2080104188),
-    c(84480319),
-    d(-247016673),
-    e(2104224014);
-
-    private final int constructor;
-
-    gsb(int i) {
-        this.constructor = i;
-    }
-
-    @Override // org.telegram.tgnet.TLEnum
-    public final /* synthetic */ boolean is(TLObject tLObject) {
-        return mob.d(this, tLObject);
-    }
-
-    @Override // org.telegram.tgnet.TLEnum
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(this.constructor);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class gsb extends dsb {
+    @Override // dsb, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z) & (-15361);
+        this.flags = readInt32;
+        this.channel = TLObject.hasFlag(readInt32, 1);
+        this.broadcast = TLObject.hasFlag(this.flags, 2);
+        this.isPublic = TLObject.hasFlag(this.flags, 4);
+        this.megagroup = TLObject.hasFlag(this.flags, 8);
+        this.request_needed = TLObject.hasFlag(this.flags, 64);
+        this.verified = TLObject.hasFlag(this.flags, 128);
+        this.scam = TLObject.hasFlag(this.flags, 256);
+        this.fake = TLObject.hasFlag(this.flags, 512);
+        this.title = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.about = inputSerializedData.readString(z);
+        }
+        this.photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.participants_count = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.participants = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
+        }
     }
 }

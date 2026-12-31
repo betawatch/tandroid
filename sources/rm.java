@@ -1,98 +1,48 @@
 // default package
 
-import android.os.SystemClock;
 import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class rm {
-    public final View a;
-    public final Runnable b;
-    public int c;
-    public int d;
-    public boolean e;
-    public final short f;
-    public final i63 g;
-    public boolean h;
-    public long i;
-    public int j;
+public final class rm extends FrameLayout {
+    public boolean a;
+    public int b;
+    public xo c;
+    public xo d;
 
-    /* JADX WARN: Type inference failed for: r2v1, types: [int, short] */
-    public rm(View view, long j, i63 i63Var) {
-        this.f = (short) 200;
-        i63 i63Var2 = i63.f;
-        this.a = view;
-        this.f = (int) j;
-        this.g = i63Var;
-        this.e = true;
+    public xo getSubtitleTextView() {
+        return this.d;
     }
 
-    public final int a(int i, boolean z) {
-        long j = this.f;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (z || j <= 0 || this.e) {
-            this.d = i;
-            this.c = i;
-            this.h = false;
-            this.e = false;
-        } else if (this.d != i) {
-            this.h = true;
-            this.d = i;
-            this.j = this.c;
-            this.i = elapsedRealtime;
-        }
-        if (this.h) {
-            float a = mvh.a((elapsedRealtime - this.i) / j, 0.0f, 1.0f);
-            if (elapsedRealtime - this.i >= 0) {
-                int i2 = this.j;
-                int i3 = this.d;
-                i63 i63Var = this.g;
-                if (i63Var == null) {
-                    this.c = so2.f(a, i2, i3);
-                } else {
-                    this.c = so2.f(i63Var.getInterpolation(a), i2, i3);
-                }
-            }
-            if (a >= 1.0f) {
-                this.h = false;
-            } else {
-                View view = this.a;
-                if (view != null) {
-                    view.invalidate();
-                }
-                Runnable runnable = this.b;
-                if (runnable != null) {
-                    runnable.run();
-                }
-            }
-        }
+    public xo getTitle() {
         return this.c;
     }
 
-    public rm(View view) {
-        this.f = (short) 200;
-        this.g = i63.f;
-        this.a = view;
-        this.e = true;
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        xo xoVar = this.d;
+        xo xoVar2 = this.c;
+        int E = qp8.E(42.0f, a.getCurrentActionBarHeight(), 2) + (this.a ? pm.m : 0);
+        int i5 = this.b;
+        if (xoVar.getVisibility() != 8) {
+            xoVar2.layout(i5, (pm.M(1.0f) + E) - xoVar2.getPaddingTop(), xoVar2.getMeasuredWidth() + i5, xoVar2.getPaddingBottom() + ((pm.M(1.3f) + (xoVar2.getTextHeight() + E)) - xoVar2.getPaddingTop()));
+        } else {
+            xoVar2.layout(i5, (pm.M(11.0f) + E) - xoVar2.getPaddingTop(), xoVar2.getMeasuredWidth() + i5, xoVar2.getPaddingBottom() + ((pm.M(11.0f) + (xoVar2.getTextHeight() + E)) - xoVar2.getPaddingTop()));
+        }
+        xoVar.layout(i5, pm.M(20.0f) + E, xoVar.getMeasuredWidth() + i5, pm.M(24.0f) + xoVar.getTextHeight() + E);
     }
 
-    /* JADX WARN: Type inference failed for: r1v1, types: [int, short] */
-    public rm(View view, long j, i63 i63Var, int i) {
-        this.f = (short) 200;
-        i63 i63Var2 = i63.f;
-        this.a = view;
-        this.f = (int) j;
-        this.g = i63Var;
-        this.e = true;
-    }
-
-    /* JADX WARN: Type inference failed for: r2v1, types: [int, short] */
-    public rm(Runnable runnable, long j, i63 i63Var) {
-        this.f = (short) 200;
-        i63 i63Var2 = i63.f;
-        this.b = runnable;
-        this.f = (int) j;
-        this.g = i63Var;
-        this.e = true;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        xo xoVar = this.c;
+        int paddingRight = xoVar.getPaddingRight() + size;
+        int M = paddingRight - pm.M(16.0f);
+        xoVar.measure(View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(xoVar.getPaddingRight() + pm.M(32.0f), TLObject.FLAG_31));
+        this.d.measure(View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(pm.M(20.0f), TLObject.FLAG_31));
+        setMeasuredDimension(paddingRight, View.MeasureSpec.getSize(i2));
     }
 }

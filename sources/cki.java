@@ -1,58 +1,44 @@
 // default package
 
-import java.lang.ref.WeakReference;
-import java.util.concurrent.Executor;
-import java.util.concurrent.TimeUnit;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class cki implements xsg {
-    public final WeakReference a;
-    public final oii b = new oii(this);
+public final class cki extends asi {
+    private static final esi zzb = new mqf();
+    private static final cki zzd;
+    private int zze;
+    private boolean zzg;
+    private boolean zzh;
+    private noi zzi;
+    private boolean zzj;
+    private long zzl;
+    private long zzm;
+    private String zzf = "";
+    private dsi zzk = bsi.d;
 
-    public cki(bdi bdiVar) {
-        this.a = new WeakReference(bdiVar);
+    static {
+        cki ckiVar = new cki();
+        zzd = ckiVar;
+        asi.e(cki.class, ckiVar);
     }
 
-    @Override // xsg
-    public final void c(Runnable runnable, Executor executor) {
-        this.b.c(runnable, executor);
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean cancel(boolean z) {
-        bdi bdiVar = (bdi) this.a.get();
-        boolean cancel = this.b.cancel(z);
-        if (!cancel || bdiVar == null) {
-            return cancel;
+    @Override // asi
+    public final Object h(int i, asi asiVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        bdiVar.a = null;
-        bdiVar.b = null;
-        bdiVar.c.i(null);
-        return true;
-    }
-
-    @Override // java.util.concurrent.Future
-    public final Object get() {
-        return this.b.get();
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean isCancelled() {
-        return this.b.a instanceof gzg;
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean isDone() {
-        return this.b.isDone();
-    }
-
-    public final String toString() {
-        return this.b.toString();
-    }
-
-    @Override // java.util.concurrent.Future
-    public final Object get(long j, TimeUnit timeUnit) {
-        return this.b.get(j, timeUnit);
+        if (i2 == 2) {
+            return new xti(zzd, "\u0001\b\u0000\u0001\u0001\b\b\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဇ\u0001\u0003ဉ\u0003\u0004ဇ\u0004\u0005ࠬ\u0006ဇ\u0002\u0007ဂ\u0005\bဂ\u0006", new Object[]{"zze", "zzf", "zzg", "zzi", "zzj", "zzk", qci.H, "zzh", "zzl", "zzm"});
+        }
+        if (i2 == 3) {
+            return new cki();
+        }
+        if (i2 == 4) {
+            return new fmh(zzd);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzd;
     }
 }

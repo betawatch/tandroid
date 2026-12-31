@@ -1,147 +1,191 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import android.widget.FrameLayout;
-import java.lang.ref.WeakReference;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.security.MessageDigest;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.ui.LocalTranslate.LocalTranslate;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class hcf implements d44 {
-    public static final long[] d = {128, 64, 32, 16, 8, 4, 2, 1};
-    public boolean a;
-    public int b;
-    public Object c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class hcf extends mgf {
+    public String e;
+    public String f;
+    public ArrayList r;
+    public String[] h = new String[0];
+    public fcf[] n = new fcf[0];
+    public final u8f s = new u8f(this, (byte) 8);
 
-    public hcf(MessageDigest messageDigest, int i) {
-        ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN);
-        this.c = messageDigest;
-        this.b = i;
+    public hcf(String str) {
+        this.e = str;
     }
 
-    public static long b(int i, boolean z, byte[] bArr) {
-        long j = bArr[0] & 255;
-        if (z) {
-            j &= ~d[i - 1];
+    @Override // mgf, org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        Context context2;
+        setHasOwnBackground(true);
+        if (LocalTranslate.g()) {
+            String[] l0 = ute.l0(context, this.currentAccount);
+            this.h = l0;
+            this.n = new fcf[l0.length];
+            String i = LocalTranslate.i(paf.D0());
+            byte b = 0;
+            int i2 = 0;
+            while (true) {
+                String[] strArr = this.h;
+                if (i2 >= strArr.length) {
+                    break;
+                }
+                String str = strArr[i2];
+                fcf[] fcfVarArr = this.n;
+                Context context3 = context;
+                fcf fcfVar = new fcf(context3, str, cf6.u(str), i2 < this.h.length - 1, true);
+                fcfVarArr[i2] = fcfVar;
+                fcfVar.setChecked(str.equals(i));
+                fcfVar.f0 = new gcf(this, str, b);
+                fcfVar.h0 = new mwe((Object) this, (Object) fcfVar, (byte) 19);
+                fcfVar.setOnClickListener(new kpe(this, str, (byte) 7));
+                i2++;
+                context = context3;
+            }
+            context2 = context;
+            cf6.a(this.s);
+            cf6.q();
+        } else {
+            context2 = context;
+            this.r = ecf.p();
         }
-        for (int i2 = 1; i2 < i; i2++) {
-            j = (j << 8) | (bArr[i2] & 255);
-        }
-        return j;
+        this.fragmentView = super.createView(context2);
+        this.a.z1();
+        this.a.setSectionsDrawBackground(true);
+        return this.fragmentView;
     }
 
-    public final boolean a() {
-        m54 m54Var;
-        vy1 vy1Var;
-        ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) this.c;
-        if (chatActivityEnterView.p4) {
-            return (chatActivityEnterView.r4 || (vy1Var = chatActivityEnterView.I0) == null || vy1Var.length() <= 0) && (m54Var = chatActivityEnterView.Y0.C0) != null && m54Var.b() > 0 && !chatActivityEnterView.c4;
+    @Override // mgf
+    public final void e0(ArrayList arrayList, kgf kgfVar) {
+        kgfVar.V();
+        int i = 0;
+        if (this.n.length > 0) {
+            while (true) {
+                fcf[] fcfVarArr = this.n;
+                if (i >= fcfVarArr.length) {
+                    break;
+                }
+                arrayList.add(aff.j(i + 100, fcfVarArr[i]));
+                i++;
+            }
+        } else if (this.r != null) {
+            String D0 = paf.D0();
+            while (i < this.r.size()) {
+                xbf xbfVar = (xbf) this.r.get(i);
+                String str = xbfVar.b;
+                String str2 = xbfVar.c;
+                aff affVar = new aff(10);
+                affVar.d = i + 100;
+                affVar.m = str;
+                affVar.o = str2;
+                affVar.N(TextUtils.equals(xbfVar.a, D0));
+                arrayList.add(affVar);
+                i++;
+            }
         }
-        return false;
+        kgfVar.U();
+        if (this.n.length > 0) {
+            arrayList.add(aff.E(rf6.M0(2131748368, null)));
+        } else {
+            arrayList.add(aff.E(null));
+        }
     }
 
-    public final boolean c(Bitmap bitmap) {
-        if (!this.a) {
-            return true;
+    @Override // mgf
+    public final CharSequence f0() {
+        return rf6.M0(2131743366, null);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final rb9 getListViewForSimpleGlass() {
+        return this.a;
+    }
+
+    @Override // mgf
+    public final void i0(aff affVar, View view) {
+        int i;
+        ArrayList arrayList = this.r;
+        if (arrayList == null || (i = affVar.d) < 100 || i - 100 >= arrayList.size()) {
+            return;
         }
-        WeakReference weakReference = (WeakReference) this.c;
-        if ((weakReference != null ? (Bitmap) weakReference.get() : null) == bitmap) {
-            return ((bitmap == null || bitmap.isRecycled()) ? 0 : bitmap.getGenerationId()) != this.b;
-        }
+        paf.P0(((xbf) this.r.get(affVar.d - 100)).a);
+        this.a.j3.O(true);
+        finishFragment();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
         return true;
     }
 
-    public final void d() {
-        ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) this.c;
-        uwa uwaVar = chatActivityEnterView.e2;
-        if (a()) {
-            AnimatorSet animatorSet = chatActivityEnterView.t4;
-            if (animatorSet != null) {
-                animatorSet.cancel();
-            }
-            chatActivityEnterView.w4 = true;
-            this.a = chatActivityEnterView.r4;
-            chatActivityEnterView.r4 = true;
-            ex7.e().k(ex7.l1, 1);
-            int height = ((((uwaVar.getHeight() - nm.m) - nm.n) - nm.M(6.0f)) - a.getCurrentActionBarHeight()) - chatActivityEnterView.getHeight();
-            chatActivityEnterView.v4 = height;
-            if (chatActivityEnterView.J2 == 2) {
-                int M = nm.M(175.0f);
-                Point point = nm.q;
-                chatActivityEnterView.v4 = Math.min(height, M + (point.x > point.y ? chatActivityEnterView.q3 : chatActivityEnterView.p3));
-            }
-            if (chatActivityEnterView.d9 == null) {
-                chatActivityEnterView.Y0.getLayoutParams().height = chatActivityEnterView.v4;
-            }
-            chatActivityEnterView.Y0.setLayerType(2, null);
-            uwaVar.requestLayout();
-            if (chatActivityEnterView.l6) {
-                uwaVar.setForeground(new pc1(chatActivityEnterView));
-            }
-            this.b = (int) chatActivityEnterView.getTranslationY();
-            zz1 zz1Var = chatActivityEnterView.R3;
-            if (zz1Var != null) {
-                zz1Var.D0();
-            }
+    @Override // mgf
+    public final boolean j0(aff affVar, View view) {
+        return false;
+    }
+
+    public final void k0(String str) {
+        paf.P0(str);
+        String i = LocalTranslate.i(paf.D0());
+        for (fcf fcfVar : this.n) {
+            fcfVar.setChecked(fcfVar.a.equals(i));
+        }
+        String[] u = cf6.u(str);
+        if (cf6.b(u)) {
+            this.f = null;
+            finishFragment();
+            return;
+        }
+        this.f = str;
+        cf6.g(u, new li9(this, str, (byte) 27));
+        for (fcf fcfVar2 : this.n) {
+            fcfVar2.e();
         }
     }
 
-    public final long e(td3 td3Var, boolean z, boolean z2, int i) {
-        int i2;
-        byte[] bArr = (byte[]) this.c;
-        if (!this.a) {
-            if (!td3Var.g(bArr, 0, 1, z)) {
-                return -1L;
-            }
-            int i3 = bArr[0] & 255;
-            int i4 = 0;
-            while (true) {
-                if (i4 >= 8) {
-                    i2 = -1;
-                    break;
-                }
-                if ((d[i4] & i3) != 0) {
-                    i2 = i4 + 1;
-                    break;
-                }
-                i4++;
-            }
-            this.b = i2;
-            if (i2 == -1) {
-                rfe.b("No valid varint length mask found");
-                return 0L;
-            }
-            this.a = true;
-        }
-        int i5 = this.b;
-        if (i5 > i) {
-            this.a = false;
-            return -2L;
-        }
-        if (i5 != 1) {
-            td3Var.g(bArr, 1, i5 - 1, false);
-        }
-        this.a = false;
-        return b(this.b, z2, bArr);
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        cf6.m.remove(this.s);
+        super.onFragmentDestroy();
     }
 
-    public final void f(Bitmap bitmap) {
-        this.c = bitmap != null ? new WeakReference(bitmap) : null;
-        this.b = (bitmap == null || bitmap.isRecycled()) ? 0 : bitmap.getGenerationId();
-        this.a = true;
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        int i;
+        int J1;
+        super.onTransitionAnimationEnd(z, z2);
+        if (!z || z2 || this.e == null || this.a == null) {
+            return;
+        }
+        int i2 = -1;
+        int i3 = 0;
+        while (true) {
+            String[] strArr = this.h;
+            if (i3 >= strArr.length) {
+                break;
+            }
+            if (strArr[i3].equals(this.e)) {
+                i2 = i3;
+            }
+            i3++;
+        }
+        this.e = null;
+        if (i2 < 0 || (J1 = this.a.J1((i = i2 + 100))) < 0) {
+            return;
+        }
+        if (this.a.getLayoutManager() instanceof l86) {
+            ((l86) this.a.getLayoutManager()).g1(J1, pm.M(120.0f));
+        }
+        pm.i3(new y9f(this, i, (byte) 2), 200L);
     }
 
-    public /* synthetic */ hcf(FrameLayout frameLayout) {
-        this.c = frameLayout;
-    }
-
-    public hcf() {
-        this.c = new byte[8];
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

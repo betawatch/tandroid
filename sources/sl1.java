@@ -1,49 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class sl1 extends rl1 {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class sl1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final char b;
+    public final /* synthetic */ wl1 b;
 
-    public /* synthetic */ sl1(char c, byte b) {
+    public /* synthetic */ sl1(wl1 wl1Var, byte b) {
         this.a = b;
-        this.b = c;
+        this.b = wl1Var;
     }
 
-    @Override // vl1
-    public final boolean b(char c) {
-        switch (this.a) {
-            case 0:
-                if (c == this.b) {
-                }
-                break;
-            default:
-                if (c != this.b) {
-                }
-                break;
-        }
-        return false;
-    }
-
-    @Override // rl1, vl1
-    public final vl1 c() {
-        switch (this.a) {
-            case 0:
-                return new sl1(this.b, (byte) 1);
-            default:
-                return new sl1(this.b, (byte) 0);
-        }
-    }
-
-    public final String toString() {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        char c = this.b;
+        wl1 wl1Var = this.b;
         switch (b) {
             case 0:
-                return "CharMatcher.is('" + vl1.d(c) + "')";
+                tl1 tl1Var = wl1Var.o0;
+                if (tl1Var != null) {
+                    tl1Var.J0(wl1Var);
+                    break;
+                }
+                break;
             default:
-                return "CharMatcher.isNot('" + vl1.d(c) + "')";
+                wl1Var.requestLayout();
+                break;
         }
     }
 }

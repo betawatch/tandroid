@@ -1,18 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class g69 extends qt4 {
-    public final /* synthetic */ l69 b;
+import android.view.animation.Interpolator;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g69(l69 l69Var, b9a b9aVar) {
-        super(b9aVar);
-        this.b = l69Var;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class g69 implements Interpolator {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ Interpolator d;
+
+    public /* synthetic */ g69(boolean z, float f, float f2, Interpolator interpolator) {
+        this.a = z;
+        this.b = f;
+        this.c = f2;
+        this.d = interpolator;
     }
 
-    @Override // qt4, b9a
-    public final long h() {
-        return this.b.X;
+    @Override // android.animation.TimeInterpolator
+    public final float getInterpolation(float f) {
+        boolean z = this.a;
+        float f2 = this.b;
+        float f3 = this.c;
+        Interpolator interpolator = this.d;
+        float f4 = (f - f2) / (f3 - f2);
+        return z ? 1.0f - interpolator.getInterpolation(1.0f - o3i.a(f4, 0.0f, 1.0f)) : interpolator.getInterpolation(o3i.a(f4, 0.0f, 1.0f));
     }
 }

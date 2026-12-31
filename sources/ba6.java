@@ -1,104 +1,190 @@
 // default package
 
-import android.app.Activity;
-import android.content.ContextWrapper;
-import android.content.Intent;
-import android.os.Bundle;
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
-import java.lang.ref.WeakReference;
-import java.util.WeakHashMap;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.os.SystemClock;
+import android.text.style.CharacterStyle;
+import android.view.ViewConfiguration;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class ba6 {
-    protected final fa6 mLifecycleFragment;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class ba6 {
+    public static final ArrayList s = new ArrayList();
+    public int a;
+    public int b;
+    public Paint c;
+    public Paint d;
+    public int e;
+    public int f;
+    public final CharacterStyle i;
+    public final float j;
+    public final float k;
+    public Rect m;
+    public float n;
+    public final long q;
+    public final ArrayList g = new ArrayList();
+    public int h = 0;
+    private final Path l = new Path();
+    public long o = -1;
+    public long p = -1;
+    public final boolean r = !a3i.e(360928);
 
-    public ba6(fa6 fa6Var) {
-        this.mLifecycleFragment = fa6Var;
+    public ba6(CharacterStyle characterStyle, wue wueVar, float f, float f2, int i) {
+        this.i = characterStyle;
+        d(ave.u0(ave.we, wueVar));
+        this.j = f;
+        this.k = f2;
+        this.q = (long) Math.min(ViewConfiguration.getTapTimeout() * 1.8f, ViewConfiguration.getLongPressTimeout() * 0.8f);
     }
 
-    public static fa6 getFragment(aa6 aa6Var) {
-        sag sagVar;
-        mtg mtgVar;
-        Activity activity = aa6Var.a;
-        if (!(activity instanceof du4)) {
-            WeakHashMap weakHashMap = sag.b;
-            WeakReference weakReference = (WeakReference) weakHashMap.get(activity);
-            if (weakReference != null && (sagVar = (sag) weakReference.get()) != null) {
-                return sagVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public final boolean a(Canvas canvas) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        float f;
+        boolean z4 = this.r;
+        int M = z4 ? 0 : pm.M(4.0f);
+        boolean z5 = this.a != M;
+        if (this.c == null) {
+            Paint paint = new Paint(1);
+            this.c = paint;
+            paint.setStyle(Paint.Style.FILL_AND_STROKE);
+            this.c.setColor(this.b);
+            this.e = Color.alpha(this.b);
+        }
+        if (this.d == null) {
+            Paint paint2 = new Paint(1);
+            this.d = paint2;
+            paint2.setStyle(Paint.Style.FILL_AND_STROKE);
+            this.d.setColor(this.b);
+            this.f = Color.alpha(this.b);
+        }
+        if (z5) {
+            this.a = M;
+            Paint paint3 = this.c;
+            if (M <= 0) {
+                paint3.setPathEffect(null);
+                this.d.setPathEffect(null);
+            } else {
+                paint3.setPathEffect(new CornerPathEffect(this.a));
+                this.d.setPathEffect(new CornerPathEffect(this.a));
             }
-            try {
-                sag sagVar2 = (sag) activity.getFragmentManager().findFragmentByTag("LifecycleFragmentImpl");
-                if (sagVar2 == null || sagVar2.isRemoving()) {
-                    sagVar2 = new sag();
-                    activity.getFragmentManager().beginTransaction().add(sagVar2, "LifecycleFragmentImpl").commitAllowingStateLoss();
+        }
+        Rect rect = this.m;
+        float f2 = this.k;
+        float f3 = this.j;
+        ArrayList arrayList = this.g;
+        if (rect != null || this.h <= 0) {
+            z = 0;
+            z2 = z4;
+            z3 = true;
+            f = f3;
+        } else {
+            q96 q96Var = (q96) arrayList.get(0);
+            RectF rectF = pm.P;
+            q96Var.computeBounds(rectF, false);
+            this.m = new Rect((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+            for (int i = 1; i < this.h; i++) {
+                q96 q96Var2 = (q96) arrayList.get(i);
+                RectF rectF2 = pm.P;
+                q96Var2.computeBounds(rectF2, false);
+                Rect rect2 = this.m;
+                rect2.left = Math.min(rect2.left, (int) rectF2.left);
+                Rect rect3 = this.m;
+                rect3.top = Math.min(rect3.top, (int) rectF2.top);
+                Rect rect4 = this.m;
+                rect4.right = Math.max(rect4.right, (int) rectF2.right);
+                Rect rect5 = this.m;
+                rect5.bottom = Math.max(rect5.bottom, (int) rectF2.bottom);
+            }
+            z = 0;
+            z2 = z4;
+            z3 = true;
+            f = f3;
+            this.n = (float) Math.sqrt(Math.max(Math.max(Math.pow(this.m.top - f2, 2.0d) + Math.pow(this.m.left - f3, 2.0d), Math.pow(this.m.top - f2, 2.0d) + Math.pow(this.m.right - f3, 2.0d)), Math.max(Math.pow(this.m.bottom - f2, 2.0d) + Math.pow(this.m.left - f3, 2.0d), Math.pow(this.m.bottom - f2, 2.0d) + Math.pow(this.m.right - f3, 2.0d))));
+        }
+        if (z2) {
+            for (int i2 = z; i2 < this.h; i2++) {
+                canvas.drawPath((Path) arrayList.get(i2), this.d);
+            }
+        } else {
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            long j = this.o;
+            if (j < 0) {
+                this.o = elapsedRealtime;
+                j = elapsedRealtime;
+            }
+            float interpolation = t43.f.getInterpolation(Math.min(1.0f, (elapsedRealtime - j) / this.q));
+            float min = 1.0f - (this.p < 0 ? 0.0f : Math.min(1.0f, Math.max(0.0f, ((elapsedRealtime - 75) - r11) / 100.0f)));
+            this.c.setAlpha((int) (Math.min(1.0f, interpolation * 5.0f) * this.e * 0.2f * min));
+            this.c.setStrokeWidth(Math.min(1.0f, 0.0f) * pm.M(5.0f));
+            for (int i3 = z; i3 < this.h; i3++) {
+                ((q96) arrayList.get(i3)).a();
+                canvas.drawPath((Path) arrayList.get(i3), this.c);
+            }
+            this.d.setAlpha((int) (this.f * 0.8f * min));
+            this.d.setStrokeWidth(Math.min(1.0f, 0.0f) * pm.M(5.0f));
+            if (interpolation < 1.0f) {
+                float f4 = interpolation * this.n;
+                canvas.save();
+                this.l.reset();
+                this.l.addCircle(f, f2, f4, Path.Direction.CW);
+                canvas.clipPath(this.l);
+                for (int i4 = z; i4 < this.h; i4++) {
+                    canvas.drawPath((Path) arrayList.get(i4), this.d);
                 }
-                weakHashMap.put(activity, new WeakReference(sagVar2));
-                return sagVar2;
-            } catch (ClassCastException e) {
-                bs3.e("Fragment with tag LifecycleFragmentImpl is not a LifecycleFragmentImpl", e);
-                return null;
+                canvas.restore();
+            } else {
+                for (int i5 = z; i5 < this.h; i5++) {
+                    canvas.drawPath((Path) arrayList.get(i5), this.d);
+                }
+            }
+            if (interpolation < 1.0f || this.p >= 0) {
+                return z3;
             }
         }
-        du4 du4Var = (du4) activity;
-        WeakHashMap weakHashMap2 = mtg.p0;
-        dv4 s = du4Var.s();
-        WeakHashMap weakHashMap3 = mtg.p0;
-        WeakReference weakReference2 = (WeakReference) weakHashMap3.get(du4Var);
-        if (weakReference2 != null && (mtgVar = (mtg) weakReference2.get()) != null) {
-            return mtgVar;
+        return z;
+    }
+
+    public final q96 b() {
+        ArrayList arrayList = s;
+        q96 q96Var = !arrayList.isEmpty() ? (q96) arrayList.remove(0) : new q96(true);
+        q96Var.c = !this.r;
+        q96Var.reset();
+        ArrayList arrayList2 = this.g;
+        arrayList2.add(q96Var);
+        this.h = arrayList2.size();
+        return q96Var;
+    }
+
+    public final void c() {
+        ArrayList arrayList = this.g;
+        if (arrayList.isEmpty()) {
+            return;
         }
-        try {
-            mtg mtgVar2 = (mtg) s.D("SLifecycleFragmentImpl");
-            if (mtgVar2 == null || mtgVar2.x) {
-                mtgVar2 = new mtg();
-                jf0 jf0Var = new jf0(s);
-                jf0Var.f(0, mtgVar2, "SLifecycleFragmentImpl");
-                jf0Var.e(true, true);
-            }
-            weakHashMap3.put(du4Var, new WeakReference(mtgVar2));
-            return mtgVar2;
-        } catch (ClassCastException e2) {
-            bs3.e("Fragment with tag SLifecycleFragmentImpl is not a SupportLifecycleFragmentImpl", e2);
-            return null;
+        s.addAll(arrayList);
+        arrayList.clear();
+        this.h = 0;
+    }
+
+    public final void d(int i) {
+        this.b = i;
+        Paint paint = this.c;
+        if (paint != null) {
+            paint.setColor(i);
+            this.e = Color.alpha(i);
         }
-    }
-
-    public Activity getActivity() {
-        Activity e = this.mLifecycleFragment.e();
-        ryh.h(e);
-        return e;
-    }
-
-    public abstract void onStop();
-
-    public void onDestroy() {
-    }
-
-    public void onResume() {
-    }
-
-    public void onStart() {
-    }
-
-    public void onCreate(Bundle bundle) {
-    }
-
-    public void onSaveInstanceState(Bundle bundle) {
-    }
-
-    public void onActivityResult(int i, int i2, Intent intent) {
-    }
-
-    public static fa6 getFragment(Activity activity) {
-        return getFragment(new aa6(activity));
-    }
-
-    public static fa6 getFragment(ContextWrapper contextWrapper) {
-        throw new UnsupportedOperationException();
-    }
-
-    public void dump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+        Paint paint2 = this.d;
+        if (paint2 != null) {
+            paint2.setColor(i);
+            this.f = Color.alpha(i);
+        }
     }
 }

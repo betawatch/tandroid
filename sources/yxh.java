@@ -1,19 +1,19 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class yxh extends rsh {
-    public final byte[] c;
+public final class yxh implements lw7 {
+    public static final yxh a = new yxh();
 
-    public yxh(byte[] bArr) {
-        super(Arrays.copyOfRange(bArr, 0, 25));
-        this.c = bArr;
+    static {
+        emg.o(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, new rwg(1)), 2)), 3)));
     }
 
-    @Override // rsh
-    public final byte[] T() {
-        return this.c;
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

@@ -1,59 +1,153 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.TextView;
-import android.widget.ViewSwitcher;
-import org.telegram.ui.PhotoViewer;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vn3 implements ViewSwitcher.ViewFactory {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final /* synthetic */ class vn3 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ ArrayList b;
+    public final /* synthetic */ fo3 c;
+    public final /* synthetic */ oh2 d;
+    public final /* synthetic */ go3 e;
+    public final /* synthetic */ i9f f;
+    public final /* synthetic */ boolean[] h;
 
-    public /* synthetic */ vn3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public /* synthetic */ vn3(ArrayList arrayList, fo3 fo3Var, oh2 oh2Var, go3 go3Var, i9f i9fVar, boolean[] zArr) {
+        this.b = arrayList;
+        this.c = fo3Var;
+        this.d = oh2Var;
+        this.e = go3Var;
+        this.f = i9fVar;
+        this.h = zArr;
     }
 
-    @Override // android.widget.ViewSwitcher.ViewFactory
-    public final View makeView() {
-        byte b = this.a;
-        Object obj = this.b;
-        byte b2 = 1;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
             case 0:
-                TextView textView = new TextView((Context) obj);
-                ane.X(textView, yle.a9, null);
-                textView.setTextSize(1, 14.0f);
-                textView.setGravity(17);
-                textView.setLineSpacing(nm.M(2.0f), 1.0f);
-                return textView;
-            case 1:
-                TextView textView2 = new TextView((Context) obj);
-                textView2.setPadding(nm.M(16.0f), nm.M(12.0f), nm.M(16.0f), nm.M(12.0f));
-                textView2.setTextSize(1, 16.0f);
-                ane.X(textView2, yle.A6, null);
-                ane.D(textView2, yle.B6, null);
-                textView2.setMaxLines(1);
-                textView2.setSingleLine(true);
-                textView2.setEllipsize(TextUtils.TruncateAt.END);
-                textView2.setGravity((fj6.a0 ? 5 : 3) | 1);
-                return textView2;
-            case 2:
-                TextView textView3 = new TextView((Context) obj);
-                ane.X(textView3, yle.x6, null);
-                textView3.setGravity(1);
-                textView3.setLineSpacing(nm.M(2.0f), 1.0f);
-                textView3.setTextSize(1, 15.0f);
-                return textView3;
+                final boolean[] zArr = this.h;
+                final fo3 fo3Var = this.c;
+                final oh2 oh2Var = this.d;
+                final i9f i9fVar = this.f;
+                final ArrayList arrayList = this.b;
+                final go3 go3Var = this.e;
+                io3[] io3VarArr = DictationAsr.a;
+                if (!zArr[0]) {
+                    if (oh2Var != null) {
+                        io3 io3Var = (io3) oh2Var.b;
+                        final Runnable[] runnableArr = {null};
+                        if (!DictationAsr.S(io3Var) && !DictationAsr.N(io3Var) && !DictationAsr.m0(io3Var)) {
+                            vb7 vb7Var = new vb7(runnableArr, zArr, oh2Var, i9fVar, xo3.u(oh2Var.o()), new long[2]);
+                            runnableArr[0] = vb7Var;
+                            DictationAsr.p(vb7Var);
+                        }
+                        DictationAsr.O0(io3Var, false, new jo3() { // from class: ao3
+                            @Override // jo3
+                            public final void a(boolean z) {
+                                Runnable[] runnableArr2 = runnableArr;
+                                i9f i9fVar2 = i9fVar;
+                                boolean[] zArr2 = zArr;
+                                fo3 fo3Var2 = fo3Var;
+                                oh2 oh2Var2 = oh2Var;
+                                ArrayList arrayList2 = arrayList;
+                                go3 go3Var2 = go3Var;
+                                io3[] io3VarArr2 = DictationAsr.a;
+                                Runnable runnable = runnableArr2[0];
+                                if (runnable != null) {
+                                    DictationAsr.t0(runnable);
+                                    runnableArr2[0] = null;
+                                    i9fVar2.b(false, null, 0L, 0L);
+                                }
+                                if (zArr2[0]) {
+                                    if (fo3Var2 != null) {
+                                        fo3Var2.close();
+                                    }
+                                } else {
+                                    if (z) {
+                                        new Thread(new vn3(arrayList2, fo3Var2, oh2Var2, go3Var2, i9fVar2, zArr2), "DictationAsrFile").start();
+                                        return;
+                                    }
+                                    if (fo3Var2 != null) {
+                                        fo3Var2.close();
+                                    }
+                                    if (!DictationAsr.m0((io3) oh2Var2.b)) {
+                                        i9fVar2.a(null, null, true);
+                                        return;
+                                    }
+                                    String o = oh2Var2.o();
+                                    HashMap hashMap = k9f.V;
+                                    Integer num = i9fVar2.a;
+                                    hashMap.remove(num);
+                                    k9f.U.remove(num);
+                                    k9f.s(i9fVar2.b, o);
+                                }
+                            }
+                        });
+                        break;
+                    } else {
+                        if (fo3Var != null) {
+                            fo3Var.close();
+                        }
+                        z77 z77Var = i9fVar.b;
+                        Integer valueOf = Integer.valueOf(k9f.v(z77Var));
+                        int i = z77Var.K1;
+                        k9f.q(valueOf);
+                        k9f.U.remove(valueOf);
+                        k9f.V.remove(valueOf);
+                        HashMap hashMap = k9f.R;
+                        if (hashMap != null) {
+                            hashMap.remove(valueOf);
+                        }
+                        if (n21.a) {
+                            qe4.b("local transcription of msg_id=" + z77Var.j1() + ": unknown language, no words");
+                        }
+                        fac facVar = z77Var.k;
+                        facVar.voiceTranscription = "";
+                        facVar.voiceTranscriptionWords = null;
+                        facVar.voiceTranscriptionLocal = true;
+                        facVar.voiceTranscriptionFinal = true;
+                        facVar.voiceTranscriptionOpen = true;
+                        facVar.voiceTranscriptionId = 0L;
+                        k9f.u(z77Var);
+                        ws7 f = ws7.f(i);
+                        Boolean bool = Boolean.TRUE;
+                        f.k(ws7.C1, z77Var, null, null, bool, bool);
+                        break;
+                    }
+                } else if (fo3Var != null) {
+                    fo3Var.close();
+                    break;
+                }
+                break;
             default:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                Drawable[] drawableArr = PhotoViewer.m9;
-                return new xm8(photoViewer.I, photoViewer.X1, photoViewer.U, new nk8(photoViewer, (byte) 1), new dp6(photoViewer, b2));
+                ArrayList arrayList2 = this.b;
+                fo3 fo3Var2 = this.c;
+                oh2 oh2Var2 = this.d;
+                go3 go3Var2 = this.e;
+                i9f i9fVar2 = this.f;
+                boolean[] zArr2 = this.h;
+                try {
+                    DictationAsr.I0(arrayList2, fo3Var2, oh2Var2, go3Var2, i9fVar2, zArr2, true);
+                    break;
+                } catch (Throwable th) {
+                    qe4.e("Dictation: tinyasr: transcription failed", th);
+                    if (fo3Var2 != null) {
+                        fo3Var2.close();
+                    }
+                    pm.h3(new un3(zArr2, i9fVar2, (byte) 3));
+                }
         }
+    }
+
+    public /* synthetic */ vn3(boolean[] zArr, fo3 fo3Var, oh2 oh2Var, i9f i9fVar, ArrayList arrayList, go3 go3Var) {
+        this.h = zArr;
+        this.c = fo3Var;
+        this.d = oh2Var;
+        this.f = i9fVar;
+        this.b = arrayList;
+        this.e = go3Var;
     }
 }

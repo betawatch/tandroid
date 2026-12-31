@@ -1,17 +1,14 @@
 // default package
 
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.VectorLegacy;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class uac extends oac {
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "inputStickerSetEmojiGenericAnimations";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(80008398);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class uac extends tac {
+    @Override // tac, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.title = inputSerializedData.readString(z);
+        this.users = VectorLegacy.deserialize_IntAsLong(inputSerializedData, z);
     }
 }

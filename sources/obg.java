@@ -1,38 +1,35 @@
 // default package
 
-import android.os.Parcel;
-import android.os.RemoteException;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class obg {
-    public final /* synthetic */ df1 a;
-
-    public obg(df1 df1Var) {
-        this.a = df1Var;
-    }
-
-    public final void a() {
-        df1 df1Var = this.a;
-        ieg iegVar = df1Var.e;
-        if (iegVar != null) {
-            try {
-                sj9 sj9Var = df1Var.j;
-                if (sj9Var != null) {
-                    sj9Var.u();
+public abstract class obg {
+    public static int a(int i) {
+        int statusBars;
+        int i2 = 0;
+        for (int i3 = 1; i3 <= 512; i3 <<= 1) {
+            if ((i & i3) != 0) {
+                if (i3 == 1) {
+                    statusBars = WindowInsets.Type.statusBars();
+                } else if (i3 == 2) {
+                    statusBars = WindowInsets.Type.navigationBars();
+                } else if (i3 == 4) {
+                    statusBars = WindowInsets.Type.captionBar();
+                } else if (i3 == 8) {
+                    statusBars = WindowInsets.Type.ime();
+                } else if (i3 == 16) {
+                    statusBars = WindowInsets.Type.systemGestures();
+                } else if (i3 == 32) {
+                    statusBars = WindowInsets.Type.mandatorySystemGestures();
+                } else if (i3 == 64) {
+                    statusBars = WindowInsets.Type.tappableElement();
+                } else if (i3 == 128) {
+                    statusBars = WindowInsets.Type.displayCutout();
                 }
-                xdg xdgVar = (xdg) iegVar;
-                Parcel R = xdgVar.R();
-                int i = jmg.a;
-                R.writeInt(0);
-                xdgVar.V(R, 1);
-            } catch (RemoteException e) {
-                df1.m.a(e, "Unable to call %s on %s.", "onConnected", ieg.class.getSimpleName());
-            }
-            q8b q8bVar = df1Var.l;
-            if (q8bVar != null) {
-                vn2.O((vn2) q8bVar.b, new rni(new so8(3)));
+                i2 |= statusBars;
             }
         }
+        return i2;
     }
 }

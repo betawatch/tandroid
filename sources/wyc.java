@@ -1,33 +1,46 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class wyc extends rvc {
-    public TLRPC.Message message;
-    public int pts;
-    public int pts_count;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "updateNewChannelMessage";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class wyc extends uyc {
+    @Override // uyc, org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.message = TLRPC.Message.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.pts = inputSerializedData.readInt32(z);
-        this.pts_count = inputSerializedData.readInt32(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1656358105);
-        this.message.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.pts);
-        outputSerializedData.writeInt32(this.pts_count);
+        int readInt32 = inputSerializedData.readInt32(z) & (-2147481601);
+        this.flags = readInt32;
+        this.refund = TLObject.hasFlag(readInt32, 8);
+        this.pending = TLObject.hasFlag(this.flags, 16);
+        this.failed = TLObject.hasFlag(this.flags, 64);
+        this.gift = TLObject.hasFlag(this.flags, 1024);
+        this.id = inputSerializedData.readString(z);
+        this.amount = zbi.b(inputSerializedData.readInt64(z));
+        this.date = inputSerializedData.readInt32(z);
+        this.peer = lyc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.title = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.description = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.photo = ocd.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.transaction_date = inputSerializedData.readInt32(z);
+            this.transaction_url = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 128)) {
+            this.bot_payload = inputSerializedData.readByteArray(z);
+        }
+        if (TLObject.hasFlag(this.flags, 256)) {
+            this.msg_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 512)) {
+            this.extended_media = nbi.b(Vector.deserialize(inputSerializedData, new une((byte) 20), z));
+        }
+        aci.a(this);
     }
 }

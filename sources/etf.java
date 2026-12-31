@@ -1,40 +1,87 @@
 // default package
 
-import org.telegram.ui.Wallet.WalletEngine2;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class etf implements Runnable {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class etf extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ WalletEngine2 b;
-    public final /* synthetic */ byte[] c;
-    public final /* synthetic */ tc5 d;
-    public final /* synthetic */ String e;
-    public final /* synthetic */ nbf f;
+    public final /* synthetic */ mtf b;
 
-    public /* synthetic */ etf(WalletEngine2 walletEngine2, byte[] bArr, tc5 tc5Var, String str, nbf nbfVar, byte b) {
+    public /* synthetic */ etf(mtf mtfVar, byte b) {
         this.a = b;
-        this.b = walletEngine2;
-        this.c = bArr;
-        this.d = tc5Var;
-        this.e = str;
-        this.f = nbfVar;
+        this.b = mtfVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        vm vmVar;
+        vm vmVar2;
         byte b = this.a;
-        nbf nbfVar = this.f;
-        String str = this.e;
-        tc5 tc5Var = this.d;
-        byte[] bArr = this.c;
-        WalletEngine2 walletEngine2 = this.b;
+        mtf mtfVar = this.b;
         switch (b) {
             case 0:
-                walletEngine2.lambda$signMessage$14(bArr, tc5Var, str, nbfVar);
+                mtfVar.l1 = null;
+                mtfVar.i1 = 1.0f;
+                mtfVar.b1 = 0.0f;
+                mtfVar.c1 = 0.0f;
+                mtfVar.s.invalidate();
+                break;
+            case 1:
+                duf.d().a.setAlpha(1.0f);
+                pm.i3(new tof(this, (byte) 6), 200L);
+                break;
+            case 2:
+                mtfVar.O0.e();
+                mtfVar.c0.setCornerRadius(-1.0f);
+                mtfVar.H0 = false;
+                mtfVar.c0.f0 = false;
+                mtfVar.t0 = mtfVar.s0;
+                mtfVar.y();
+                break;
+            case 3:
+                for (wf0 wf0Var : mtfVar.Z) {
+                    en enVar = wf0Var.e;
+                    if (enVar != null && (vmVar = enVar.k) != null) {
+                        vmVar.x0 = true;
+                        vmVar.u0(false);
+                    }
+                }
+                break;
+            case 4:
+                mtfVar.s();
+                for (wf0 wf0Var2 : mtfVar.Z) {
+                    en enVar2 = wf0Var2.e;
+                    if (enVar2 != null && (vmVar2 = enVar2.k) != null) {
+                        vmVar2.x0 = false;
+                        vmVar2.v0();
+                    }
+                }
+                mtfVar.V.setVisibility(8);
+                break;
+            case 5:
+                mtfVar.I.setText(rf6.M0(2131742898, null));
+                mtfVar.I.animate().alpha(1.0f).setDuration(70L).setListener(null).start();
+                break;
+            case 6:
+                if (mtfVar.d0.getTag() == null) {
+                    mtfVar.d0.setVisibility(8);
+                    break;
+                }
+                break;
+            case 7:
+                mtfVar.c0.setTranslationX(0.0f);
+                mtfVar.c0.setTranslationY(0.0f);
+                mtfVar.c0.setScaleY(1.0f);
+                mtfVar.c0.setScaleX(1.0f);
+                mtfVar.c0.setVisibility(8);
+                break;
+            case 8:
+                mtfVar.H.setVisibility(8);
                 break;
             default:
-                walletEngine2.lambda$prepareTonConnectTransfer$5(bArr, tc5Var, str, nbfVar);
+                mtfVar.i0.setVisibility(8);
                 break;
         }
     }

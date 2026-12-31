@@ -1,199 +1,92 @@
 // default package
 
-import android.icu.util.ULocale;
-import android.media.MediaCodec;
-import android.os.Build;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.ForkJoinPool;
-import java.util.concurrent.TimeUnit;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.RandomAccess;
+import java.util.Set;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract /* synthetic */ class a3 {
-    public static /* synthetic */ ULocale a(String str) {
-        return new ULocale(str);
+public abstract class a3 extends s3 implements Serializable {
+    public final transient Map e;
+    public transient int f;
+
+    public a3(Map map) {
+        a7i.f(map.isEmpty());
+        this.e = map;
     }
 
-    public static /* synthetic */ MediaCodec.CryptoInfo.Pattern b() {
-        return new MediaCodec.CryptoInfo.Pattern(0, 0);
-    }
-
-    public static void c(mh3 mh3Var) {
-        if ((Build.VERSION.SDK_INT <= 23 || mh3Var != ForkJoinPool.commonPool()) && !mh3Var.a.isTerminated()) {
-            mh3Var.shutdown();
-            throw null;
+    @Override // s3
+    public final void b() {
+        Map map = this.e;
+        Iterator it = map.values().iterator();
+        while (it.hasNext()) {
+            ((Collection) it.next()).clear();
         }
+        map.clear();
+        this.f = 0;
     }
 
-    public static /* synthetic */ void d(ms3 ms3Var) {
-        boolean isTerminated;
-        if ((Build.VERSION.SDK_INT <= 23 || ms3Var != ForkJoinPool.commonPool()) && !(isTerminated = ms3Var.isTerminated())) {
-            ms3Var.shutdown();
-            boolean z = false;
-            while (!isTerminated) {
-                try {
-                    isTerminated = ms3Var.awaitTermination(1L, TimeUnit.DAYS);
-                } catch (InterruptedException unused) {
-                    if (!z) {
-                        ms3Var.shutdownNow();
-                        z = true;
-                    }
-                }
-            }
-            if (z) {
-                Thread.currentThread().interrupt();
-            }
-        }
+    @Override // s3
+    public Map d() {
+        return new f3(this, this.e, (byte) 0);
     }
 
-    public static /* synthetic */ void e(fo7 fo7Var) {
-        boolean isTerminated;
-        if ((Build.VERSION.SDK_INT <= 23 || fo7Var != ForkJoinPool.commonPool()) && !(isTerminated = fo7Var.isTerminated())) {
-            fo7Var.shutdown();
-            boolean z = false;
-            while (!isTerminated) {
-                try {
-                    isTerminated = fo7Var.awaitTermination(1L, TimeUnit.DAYS);
-                } catch (InterruptedException unused) {
-                    if (!z) {
-                        fo7Var.shutdownNow();
-                        z = true;
-                    }
-                }
-            }
-            if (z) {
-                Thread.currentThread().interrupt();
-            }
-        }
+    @Override // s3
+    public Set f() {
+        return new g3(this, this.e);
     }
 
-    public static void f(to7 to7Var) {
-        boolean isTerminated;
-        ExecutorService executorService = to7Var.a;
-        if ((Build.VERSION.SDK_INT <= 23 || to7Var != ForkJoinPool.commonPool()) && !(isTerminated = executorService.isTerminated())) {
-            to7Var.shutdown();
-            boolean z = false;
-            while (!isTerminated) {
-                try {
-                    isTerminated = executorService.awaitTermination(1L, TimeUnit.DAYS);
-                } catch (InterruptedException unused) {
-                    if (!z) {
-                        to7Var.shutdownNow();
-                        z = true;
-                    }
-                }
-            }
-            if (z) {
-                Thread.currentThread().interrupt();
-            }
-        }
+    @Override // s3
+    public final Collection g() {
+        return super.g();
     }
 
-    public static void g(wo7 wo7Var) {
-        boolean isTerminated;
-        ExecutorService executorService = wo7Var.a;
-        if ((Build.VERSION.SDK_INT <= 23 || wo7Var != ForkJoinPool.commonPool()) && !(isTerminated = executorService.isTerminated())) {
-            wo7Var.shutdown();
-            boolean z = false;
-            while (!isTerminated) {
-                try {
-                    isTerminated = executorService.awaitTermination(1L, TimeUnit.DAYS);
-                } catch (InterruptedException unused) {
-                    if (!z) {
-                        wo7Var.shutdownNow();
-                        z = true;
-                    }
-                }
-            }
-            if (z) {
-                Thread.currentThread().interrupt();
-            }
-        }
+    @Override // s3
+    public final Iterator h() {
+        return new c3(this, (byte) 1);
     }
 
-    public static /* synthetic */ void h(ExecutorService executorService) {
-        boolean isTerminated;
-        if ((Build.VERSION.SDK_INT <= 23 || executorService != ForkJoinPool.commonPool()) && !(isTerminated = executorService.isTerminated())) {
-            executorService.shutdown();
-            boolean z = false;
-            while (!isTerminated) {
-                try {
-                    isTerminated = executorService.awaitTermination(1L, TimeUnit.DAYS);
-                } catch (InterruptedException unused) {
-                    if (!z) {
-                        executorService.shutdownNow();
-                        z = true;
-                    }
-                }
-            }
-            if (z) {
-                Thread.currentThread().interrupt();
-            }
+    @Override // s3
+    public final Collection i(Object obj) {
+        Collection collection = (Collection) this.e.get(obj);
+        if (collection == null) {
+            collection = m();
         }
+        List list = (List) collection;
+        return list instanceof RandomAccess ? new j3(this, obj, list, null) : new n3(this, obj, list, (n3) null);
     }
 
-    public static void i(hii hiiVar) {
-        boolean isTerminated;
-        ExecutorService executorService = hiiVar.a;
-        if ((Build.VERSION.SDK_INT <= 23 || hiiVar != ForkJoinPool.commonPool()) && !(isTerminated = executorService.isTerminated())) {
-            hiiVar.shutdown();
-            boolean z = false;
-            while (!isTerminated) {
-                try {
-                    isTerminated = executorService.awaitTermination(1L, TimeUnit.DAYS);
-                } catch (InterruptedException unused) {
-                    if (!z) {
-                        hiiVar.shutdownNow();
-                        z = true;
-                    }
-                }
-            }
-            if (z) {
-                Thread.currentThread().interrupt();
-            }
-        }
+    @Override // s3
+    public final int l() {
+        return this.f;
     }
 
-    public static void j(uii uiiVar) {
-        boolean isTerminated;
-        ExecutorService executorService = uiiVar.a;
-        if ((Build.VERSION.SDK_INT <= 23 || uiiVar != ForkJoinPool.commonPool()) && !(isTerminated = executorService.isTerminated())) {
-            uiiVar.shutdown();
-            boolean z = false;
-            while (!isTerminated) {
-                try {
-                    isTerminated = executorService.awaitTermination(1L, TimeUnit.DAYS);
-                } catch (InterruptedException unused) {
-                    if (!z) {
-                        uiiVar.shutdownNow();
-                        z = true;
-                    }
-                }
-            }
-            if (z) {
-                Thread.currentThread().interrupt();
-            }
-        }
+    public Collection m() {
+        return new ArrayList(3);
     }
 
-    public static /* synthetic */ void k(ExecutorService executorService) {
-        boolean isTerminated;
-        if ((Build.VERSION.SDK_INT <= 23 || executorService != ForkJoinPool.commonPool()) && !(isTerminated = executorService.isTerminated())) {
-            executorService.shutdown();
-            boolean z = false;
-            while (!isTerminated) {
-                try {
-                    isTerminated = executorService.awaitTermination(1L, TimeUnit.DAYS);
-                } catch (InterruptedException unused) {
-                    if (!z) {
-                        executorService.shutdownNow();
-                        z = true;
-                    }
-                }
+    public final boolean n(Object obj, Object obj2) {
+        Map map = this.e;
+        Collection collection = (Collection) map.get(obj);
+        if (collection != null) {
+            if (!collection.add(obj2)) {
+                return false;
             }
-            if (z) {
-                Thread.currentThread().interrupt();
-            }
+            this.f++;
+            return true;
         }
+        Collection m = m();
+        if (!m.add(obj2)) {
+            xi7.j("New Collection violated the Collection spec");
+            return false;
+        }
+        this.f++;
+        map.put(obj, m);
+        return true;
     }
 }

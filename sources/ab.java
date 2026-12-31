@@ -1,45 +1,55 @@
 // default package
 
 import android.content.Context;
-import android.view.ViewGroup;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class ab extends ki2 {
-    public final /* synthetic */ byte d;
-    public final /* synthetic */ ViewGroup e;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class ab extends zef {
+    public static final /* synthetic */ int b = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ab(zy4 zy4Var, Context context, y73 y73Var) {
-        super(24, y73Var, context);
-        this.d = (byte) 2;
-        this.e = zy4Var;
+    static {
+        zef.h(new ab());
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        byte b = this.d;
-        ViewGroup viewGroup = this.e;
-        switch (b) {
-            case 0:
-                super.invalidate();
-                ((db) viewGroup).invalidate();
-                break;
-            case 1:
-                super.invalidate();
-                ((yi3) viewGroup).invalidate();
-                break;
-            default:
-                super.invalidate();
-                ((zy4) viewGroup).invalidate();
-                break;
+    @Override // zef
+    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
+        bb bbVar = (bb) view;
+        if (affVar.H == null) {
+            bbVar.setAsShowMore((ib) affVar.I);
+            return;
         }
+        int i = affVar.A;
+        String charSequence = affVar.m.toString();
+        View.OnClickListener onClickListener = affVar.E;
+        ib ibVar = (ib) affVar.I;
+        ImageView imageView = bbVar.a;
+        imageView.setVisibility(0);
+        int i2 = ibVar.J;
+        int i3 = ibVar.L;
+        TextView textView = bbVar.b;
+        textView.setTextColor(i3);
+        int q1 = ave.q1(0.6f, i3);
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        imageView.setColorFilter(new PorterDuffColorFilter(q1, mode));
+        ImageView imageView2 = bbVar.c;
+        imageView2.setColorFilter(new PorterDuffColorFilter(ave.q1(0.6f, i3), mode));
+        imageView2.setBackground(ave.X(0, ave.q1(0.15f, i3), pm.M(4.0f), pm.M(4.0f)));
+        imageView.setImageResource(i == 0 ? R.drawable.msg_clear_recent : R.drawable.msg_search);
+        textView.setText(charSequence);
+        imageView2.setOnClickListener(onClickListener);
+        bbVar.d.setColor(ave.q1(0.1f, ibVar.L));
+        bbVar.e = z;
+        bbVar.setWillNotDraw(!z);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ab(ViewGroup viewGroup, Context context, ule uleVar, byte b) {
-        super(21, uleVar, context);
-        this.d = b;
-        this.e = viewGroup;
+    @Override // zef
+    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
+        return new bb(context);
     }
 }

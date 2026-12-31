@@ -1,216 +1,146 @@
 // default package
 
+import android.util.Pair;
 import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLMethod;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final /* synthetic */ class wg7 implements RequestDelegate {
+public final /* synthetic */ class wg7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ mk7 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ int g;
-    public final /* synthetic */ long h;
-    public final /* synthetic */ long i;
-    public final /* synthetic */ int j;
-    public final /* synthetic */ int k;
-    public final /* synthetic */ int l;
-    public final /* synthetic */ int m;
-    public final /* synthetic */ int n;
-    public final /* synthetic */ long o;
-    public final /* synthetic */ int p;
-    public final /* synthetic */ boolean q;
-    public final /* synthetic */ int r;
-    public final /* synthetic */ boolean s;
-    public final /* synthetic */ boolean t;
-    public final /* synthetic */ TLMethod u;
+    public final /* synthetic */ wi7 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ String e;
 
-    public /* synthetic */ wg7(mk7 mk7Var, long j, int i, int i2, int i3, long j2, int i4, int i5, int i6, int i7, int i8, int i9, int i10, long j3, int i11, boolean z, int i12, boolean z2, boolean z3, TLMethod tLMethod, byte b) {
+    public /* synthetic */ wg7(wi7 wi7Var, long j, long j2, String str, byte b) {
         this.a = b;
-        this.b = mk7Var;
-        this.h = j;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
-        this.i = j2;
-        this.f = i4;
-        this.g = i5;
-        this.j = i6;
-        this.k = i7;
-        this.l = i8;
-        this.m = i9;
-        this.n = i10;
-        this.o = j3;
-        this.p = i11;
-        this.q = z;
-        this.r = i12;
-        this.s = z2;
-        this.t = z3;
-        this.u = tLMethod;
+        this.b = wi7Var;
+        this.c = j;
+        this.d = j2;
+        this.e = str;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        int i;
-        int i2;
-        byte b = this.a;
-        TLMethod tLMethod = this.u;
-        int i3 = this.d;
-        switch (b) {
+    /* JADX WARN: Code restructure failed: missing block: B:27:0x0122, code lost:
+    
+        if (r12 != 0) goto L33;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r5v0 */
+    /* JADX WARN: Type inference failed for: r5v2, types: [boolean, int] */
+    /* JADX WARN: Type inference failed for: r5v9 */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        long j;
+        SQLiteCursor sQLiteCursor;
+        long j2;
+        ?? r5 = 0;
+        switch (this.a) {
             case 0:
-                v2e v2eVar = (v2e) tLMethod;
-                mk7 mk7Var = this.b;
-                int i4 = this.f;
-                if (tLObject != null) {
-                    ifd ifdVar = (ifd) tLObject;
-                    ArrayList<TLRPC.Message> arrayList = ifdVar.messages;
-                    long j = this.h;
-                    mk7Var.u4(arrayList, j);
-                    int size = ifdVar.messages.size();
-                    int i5 = this.c;
-                    if (size > i5) {
-                        ifdVar.messages.remove(0);
-                    }
-                    int i6 = this.e;
-                    if (i6 != 0 && !ifdVar.messages.isEmpty()) {
-                        i3 = ((TLRPC.Message) h50.g(1, ifdVar.messages)).id;
-                        int size2 = ifdVar.messages.size() - 1;
-                        while (true) {
-                            if (size2 >= 0) {
-                                TLRPC.Message message = ifdVar.messages.get(size2);
-                                if (message.date > i6) {
-                                    i3 = message.id;
-                                } else {
-                                    size2--;
-                                }
-                            }
-                        }
-                    }
-                    mk7Var.Z3(ifdVar, ifdVar.messages.size(), j, this.i, i5, i3, i6, false, i4, this.g, this.j, this.k, this.l, this.m, false, this.n, this.o, this.p, this.q, this.r, this.s, this.t, null);
-                    break;
-                } else {
-                    nm.h3(new ya6(mk7Var, i4, v2eVar, tL_error, (byte) 8));
-                    break;
-                }
-            case 1:
-                q2e q2eVar = (q2e) tLMethod;
-                mk7 mk7Var2 = this.b;
-                int i7 = this.j;
-                if (tLObject == null) {
-                    nm.h3(new ya6(mk7Var2, i7, q2eVar, tL_error, (byte) 7));
-                    break;
-                } else {
-                    ifd ifdVar2 = (ifd) tLObject;
-                    int size3 = ifdVar2.messages.size();
-                    int i8 = this.c;
-                    if (size3 > i8) {
-                        ifdVar2.messages.remove(0);
-                    }
-                    boolean isEmpty = ifdVar2.messages.isEmpty();
-                    int i9 = this.e;
-                    int i10 = this.g;
-                    if (!isEmpty) {
-                        if (i9 == 0) {
-                            int i11 = this.f;
-                            if (i11 != 0 && i10 == 2 && i3 > 0) {
-                                for (int size4 = ifdVar2.messages.size() - 1; size4 >= 0; size4--) {
-                                    TLRPC.Message message2 = ifdVar2.messages.get(size4);
-                                    int i12 = message2.id;
-                                    if (i12 > i11 && !message2.out) {
-                                        i2 = i3;
-                                        i = i12;
-                                        mk7Var2.Z3(ifdVar2, ifdVar2.messages.size(), this.h, this.i, i8, i2, i9, false, i7, i, this.k, this.l, this.m, i10, false, this.n, this.o, this.p, this.q, this.r, this.s, this.t, null);
+                wi7 wi7Var = this.b;
+                long j3 = this.c;
+                long j4 = this.d;
+                String str = this.e;
+                ArrayList arrayList = new ArrayList();
+                SQLiteCursor sQLiteCursor2 = 0;
+                sQLiteCursor2 = 0;
+                try {
+                    try {
+                        SQLiteDatabase sQLiteDatabase = wi7Var.b;
+                        Locale locale = Locale.US;
+                        sQLiteCursor2 = sQLiteDatabase.queryFinalized("SELECT mid, data FROM messages_v2 WHERE uid = " + j3 + " ORDER BY date DESC LIMIT 20", new Object[0]);
+                        while (sQLiteCursor2.next()) {
+                            try {
+                                int intValue = sQLiteCursor2.intValue(r5);
+                                NativeByteBuffer byteBufferValue = sQLiteCursor2.byteBufferValue(1);
+                                fac TLdeserialize = fac.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(r5), r5);
+                                if (TLdeserialize != null) {
+                                    j2 = j3;
+                                    try {
+                                        kvd.b(TLdeserialize, byteBufferValue, zhf.h(wi7Var.currentAccount).n);
+                                    } catch (Exception e) {
+                                        e = e;
+                                        j = j2;
+                                        qe4.g(e, true);
+                                        sQLiteCursor = sQLiteCursor2;
                                         break;
                                     }
-                                }
-                            }
-                        } else {
-                            int i13 = ((TLRPC.Message) h50.g(1, ifdVar2.messages)).id;
-                            int size5 = ifdVar2.messages.size() - 1;
-                            while (true) {
-                                if (size5 >= 0) {
-                                    TLRPC.Message message3 = ifdVar2.messages.get(size5);
-                                    if (message3.date > i9) {
-                                        i3 = message3.id;
-                                    } else {
-                                        size5--;
-                                    }
                                 } else {
-                                    i3 = i13;
+                                    j2 = j3;
                                 }
+                                if (nth.n(TLdeserialize.from_id) == j4) {
+                                    TLdeserialize.flags2 |= TLObject.FLAG_12;
+                                    TLdeserialize.from_rank = str;
+                                    arrayList.add(new Pair(Integer.valueOf(intValue), TLdeserialize));
+                                }
+                                j3 = j2;
+                                r5 = 0;
+                            } catch (Exception e2) {
+                                e = e2;
+                                j2 = j3;
+                                j = j2;
+                                qe4.g(e, true);
+                                sQLiteCursor = sQLiteCursor2;
                             }
                         }
+                        j2 = j3;
+                        sQLiteCursor2.dispose();
+                        int i = 0;
+                        while (i < arrayList.size()) {
+                            int intValue2 = ((Integer) ((Pair) arrayList.get(i)).first).intValue();
+                            fac facVar = (fac) ((Pair) arrayList.get(i)).second;
+                            SQLitePreparedStatement executeFast = wi7Var.b.executeFast("UPDATE messages_v2 SET data = ? WHERE mid = ? AND uid = ?");
+                            executeFast.requery();
+                            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(facVar.getObjectSize());
+                            z77.G5(facVar);
+                            facVar.serializeToStream(nativeByteBuffer);
+                            executeFast.bindByteBuffer(1, nativeByteBuffer);
+                            executeFast.bindInteger(2, intValue2);
+                            j = j2;
+                            try {
+                                executeFast.bindLong(3, j);
+                                executeFast.step();
+                                executeFast.dispose();
+                                nativeByteBuffer.reuse();
+                                i++;
+                                j2 = j;
+                            } catch (Exception e3) {
+                                e = e3;
+                                qe4.g(e, true);
+                                sQLiteCursor = sQLiteCursor2;
+                            }
+                        }
+                        j = j2;
+                        sQLiteCursor = sQLiteCursor2;
+                    } catch (Exception e4) {
+                        e = e4;
+                        j = j3;
                     }
-                    i = 0;
-                    i2 = i3;
-                    mk7Var2.Z3(ifdVar2, ifdVar2.messages.size(), this.h, this.i, i8, i2, i9, false, i7, i, this.k, this.l, this.m, i10, false, this.n, this.o, this.p, this.q, this.r, this.s, this.t, null);
+                    sQLiteCursor.dispose();
+                    if (arrayList.size() > 0) {
+                        pm.h3(new wg7(wi7Var, j, j4, str, (byte) 1));
+                        return;
+                    }
+                    return;
+                } catch (Throwable th) {
+                    if (sQLiteCursor2 != 0) {
+                        sQLiteCursor2.dispose();
+                    }
+                    throw th;
                 }
-                break;
             default:
-                q1e q1eVar = (q1e) tLMethod;
-                mk7 mk7Var3 = this.b;
-                int i14 = this.f;
-                if (tLObject != null) {
-                    ifd ifdVar3 = (ifd) tLObject;
-                    ArrayList<TLRPC.Message> arrayList2 = ifdVar3.messages;
-                    long j2 = this.h;
-                    mk7Var3.u4(arrayList2, j2);
-                    int size6 = ifdVar3.messages.size();
-                    int i15 = this.c;
-                    if (size6 > i15) {
-                        ifdVar3.messages.remove(0);
-                    }
-                    int i16 = this.e;
-                    if (i16 != 0 && !ifdVar3.messages.isEmpty()) {
-                        i3 = ((TLRPC.Message) h50.g(1, ifdVar3.messages)).id;
-                        int size7 = ifdVar3.messages.size() - 1;
-                        while (true) {
-                            if (size7 >= 0) {
-                                TLRPC.Message message4 = ifdVar3.messages.get(size7);
-                                if (message4.date > i16) {
-                                    i3 = message4.id;
-                                } else {
-                                    size7--;
-                                }
-                            }
-                        }
-                    }
-                    mk7Var3.Z3(ifdVar3, ifdVar3.messages.size(), j2, this.i, i15, i3, i16, false, i14, this.g, this.j, this.k, this.l, this.m, false, this.n, this.o, this.p, this.q, this.r, this.s, this.t, null);
-                    break;
-                } else {
-                    nm.h3(new ya6(mk7Var3, i14, q1eVar, tL_error, (byte) 6));
-                    break;
-                }
+                wi7 wi7Var2 = this.b;
+                ws7.f(wi7Var2.currentAccount).k(2, 0);
+                ws7.f(wi7Var2.currentAccount).k(ws7.d4, Long.valueOf(-this.c), Long.valueOf(this.d), this.e);
+                return;
         }
-    }
-
-    public /* synthetic */ wg7(mk7 mk7Var, int i, int i2, int i3, int i4, int i5, long j, long j2, int i6, int i7, int i8, int i9, int i10, long j3, int i11, boolean z, int i12, boolean z2, boolean z3, q2e q2eVar) {
-        this.a = (byte) 1;
-        this.b = mk7Var;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
-        this.f = i4;
-        this.g = i5;
-        this.h = j;
-        this.i = j2;
-        this.j = i6;
-        this.k = i7;
-        this.l = i8;
-        this.m = i9;
-        this.n = i10;
-        this.o = j3;
-        this.p = i11;
-        this.q = z;
-        this.r = i12;
-        this.s = z2;
-        this.t = z3;
-        this.u = q2eVar;
     }
 }

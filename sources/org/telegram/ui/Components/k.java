@@ -4,9 +4,9 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class k extends ab4 {
+public final class k extends z84 {
     public final /* synthetic */ l o;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -15,7 +15,7 @@ public final class k extends ab4 {
         this.o = lVar;
     }
 
-    @Override // ab4
+    @Override // z84
     public final int g(float f, float f2) {
         l lVar = this.o;
         ChatActivityEnterView chatActivityEnterView = lVar.n1;
@@ -25,7 +25,7 @@ public final class k extends ab4 {
         return (!chatActivityEnterView.T || chatActivityEnterView.F2 == null || chatActivityEnterView.e5 <= 0.1f || !lVar.O.contains(f, f2)) ? -1 : 4;
     }
 
-    @Override // ab4
+    @Override // z84
     public final void h(ArrayList arrayList) {
         ChatActivityEnterView chatActivityEnterView = this.o.n1;
         if (chatActivityEnterView.m5) {
@@ -37,24 +37,24 @@ public final class k extends ab4 {
         arrayList.add(4);
     }
 
-    @Override // ab4
-    public final void l(int i, v4 v4Var) {
+    @Override // z84
+    public final void l(int i, x4 x4Var) {
         l lVar = this.o;
         ChatActivityEnterView chatActivityEnterView = lVar.n1;
         if (i == 2) {
             Rect rect = chatActivityEnterView.L4;
             RectF rectF = chatActivityEnterView.J4;
             rect.set((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-            v4Var.h(chatActivityEnterView.L4);
-            v4Var.o(fj6.M0(chatActivityEnterView.g5 > 0.5f ? 2131754923 : 2131754926, null));
+            x4Var.h(chatActivityEnterView.L4);
+            x4Var.o(rf6.M0(chatActivityEnterView.g5 > 0.5f ? 2131754923 : 2131754926, null));
             return;
         }
         if (i == 4) {
             Rect rect2 = chatActivityEnterView.L4;
             RectF rectF2 = lVar.O;
             rect2.set((int) rectF2.left, (int) rectF2.top, (int) rectF2.right, (int) rectF2.bottom);
-            v4Var.h(chatActivityEnterView.L4);
-            v4Var.o(fj6.M0(chatActivityEnterView.S ? 2131754930 : 2131754931, null));
+            x4Var.h(chatActivityEnterView.L4);
+            x4Var.o(rf6.M0(chatActivityEnterView.S ? 2131754930 : 2131754931, null));
         }
     }
 }

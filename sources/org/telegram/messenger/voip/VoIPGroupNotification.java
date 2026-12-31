@@ -20,10 +20,9 @@ import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public class VoIPGroupNotification {
     public static long currentCallId;
@@ -31,27 +30,27 @@ public class VoIPGroupNotification {
     private static HashSet<Integer> ignoreCalls;
     private static Runnable missRunnable;
 
-    /* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+    /* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
     public static final class State implements VoIPServiceState {
         public final long call_id;
         private final int currentAccount;
         private boolean destroyed;
         public final long dialogId;
-        private final r3c groupCall;
-        private final y6c inputGroupCall;
+        private final tyb groupCall;
+        private final c2c inputGroupCall;
         public final int msg_id;
-        private final ArrayList<u3c> participants;
+        private final ArrayList<xyb> participants;
         private final boolean video;
 
-        public State(int i, long j, long j2, int i2, boolean z, r3c r3cVar, ArrayList<u3c> arrayList) {
+        public State(int i, long j, long j2, int i2, boolean z, tyb tybVar, ArrayList<xyb> arrayList) {
             this.currentAccount = i;
             this.dialogId = j;
             this.call_id = j2;
             this.msg_id = i2;
-            a7c a7cVar = new a7c();
-            this.inputGroupCall = a7cVar;
-            a7cVar.msg_id = i2;
-            this.groupCall = r3cVar;
+            e2c e2cVar = new e2c();
+            this.inputGroupCall = e2cVar;
+            e2cVar.msg_id = i2;
+            this.groupCall = tybVar;
             this.participants = arrayList;
             this.video = z;
         }
@@ -71,9 +70,9 @@ public class VoIPGroupNotification {
                 return;
             }
             this.destroyed = true;
-            jlf jlfVar = jlf.p1;
-            if (jlfVar != null) {
-                jlfVar.onStateChanged(getCallState());
+            mtf mtfVar = mtf.p1;
+            if (mtfVar != null) {
+                mtfVar.onStateChanged(getCallState());
             }
         }
 
@@ -88,23 +87,23 @@ public class VoIPGroupNotification {
         }
 
         @Override // org.telegram.messenger.voip.VoIPServiceState
-        public r3c getGroupCall() {
+        public tyb getGroupCall() {
             return this.groupCall;
         }
 
         @Override // org.telegram.messenger.voip.VoIPServiceState
-        public ArrayList<u3c> getGroupParticipants() {
+        public ArrayList<xyb> getGroupParticipants() {
             return this.participants;
         }
 
         @Override // org.telegram.messenger.voip.VoIPServiceState
-        public olc getPrivateCall() {
+        public znc getPrivateCall() {
             return null;
         }
 
         @Override // org.telegram.messenger.voip.VoIPServiceState
-        public k2d getUser() {
-            return mk7.w1(this.currentAccount).b2(Long.valueOf(this.dialogId));
+        public s8d getUser() {
+            return gg7.w1(this.currentAccount).b2(Long.valueOf(this.dialogId));
         }
 
         @Override // org.telegram.messenger.voip.VoIPServiceState
@@ -131,38 +130,38 @@ public class VoIPGroupNotification {
     public static void answer(Context context, int i, int i2) {
         Runnable runnable = missRunnable;
         if (runnable != null) {
-            nm.r(runnable);
+            pm.r(runnable);
         }
         VoIPPreNotificationService.stopRinging();
         State state = currentState;
         if (state == null || state.msg_id != i2) {
             return;
         }
-        r3c r3cVar = state.groupCall;
+        tyb tybVar = state.groupCall;
         boolean isCallingVideo = currentState.isCallingVideo();
         currentState = null;
         currentCallId = 0L;
         ((NotificationManager) context.getSystemService("notification")).cancel(203);
-        a7c a7cVar = new a7c();
-        a7cVar.msg_id = i2;
-        ulf.g(LaunchActivity.N1, i, a7cVar, isCallingVideo, r3cVar, null);
+        e2c e2cVar = new e2c();
+        e2cVar.msg_id = i2;
+        pei.g(LaunchActivity.N1, i, e2cVar, isCallingVideo, tybVar, null);
     }
 
     public static void decline(Context context, int i, int i2) {
         Runnable runnable = missRunnable;
         if (runnable != null) {
-            nm.r(runnable);
+            pm.r(runnable);
         }
         currentState = null;
         currentCallId = 0L;
         ((NotificationManager) context.getSystemService("notification")).cancel(203);
         VoIPPreNotificationService.stopRinging();
-        mae maeVar = new mae();
-        maeVar.msg_id = i2;
-        ConnectionsManager.getInstance(i).sendRequest(maeVar, new vx0(i, (byte) 7));
-        jlf jlfVar = jlf.p1;
-        if (jlfVar != null) {
-            jlfVar.d();
+        nje njeVar = new nje();
+        njeVar.msg_id = i2;
+        ConnectionsManager.getInstance(i).sendRequest(njeVar, new kx0(i, (byte) 7));
+        mtf mtfVar = mtf.p1;
+        if (mtfVar != null) {
+            mtfVar.d();
         }
     }
 
@@ -171,15 +170,15 @@ public class VoIPGroupNotification {
         if (state != null && state.currentAccount == i && currentState.msg_id == i2) {
             Runnable runnable = missRunnable;
             if (runnable != null) {
-                nm.r(runnable);
+                pm.r(runnable);
             }
             currentState = null;
             currentCallId = 0L;
             ((NotificationManager) context.getSystemService("notification")).cancel(203);
             VoIPPreNotificationService.stopRinging();
-            jlf jlfVar = jlf.p1;
-            if (jlfVar != null) {
-                jlfVar.d();
+            mtf mtfVar = mtf.p1;
+            if (mtfVar != null) {
+                mtfVar.d();
             }
         }
     }
@@ -189,33 +188,33 @@ public class VoIPGroupNotification {
         if (state != null && state.currentAccount == i && currentState.call_id == j) {
             Runnable runnable = missRunnable;
             if (runnable != null) {
-                nm.r(runnable);
+                pm.r(runnable);
             }
             currentState = null;
             currentCallId = 0L;
             ((NotificationManager) context.getSystemService("notification")).cancel(203);
             VoIPPreNotificationService.stopRinging();
-            jlf jlfVar = jlf.p1;
-            if (jlfVar != null) {
-                jlfVar.d();
+            mtf mtfVar = mtf.p1;
+            if (mtfVar != null) {
+                mtfVar.d();
             }
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$decline$3(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
-        if (tLObject instanceof y1d) {
-            mk7.w1(i).d4((y1d) tLObject, false);
+    public static /* synthetic */ void lambda$decline$3(int i, TLObject tLObject, jxb jxbVar) {
+        if (tLObject instanceof g8d) {
+            gg7.w1(i).d4((g8d) tLObject, false);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void lambda$request$0(TLObject tLObject, int i, long j, long j2, int i2, boolean z, Context context, String str) {
-        if (tLObject instanceof ijd) {
-            ijd ijdVar = (ijd) tLObject;
-            mk7.w1(i).o4(ijdVar.users, false);
-            mk7.w1(i).h4(ijdVar.chats, false);
-            currentState = new State(i, j, j2, i2, z, ijdVar.call, ijdVar.participants);
+        if (tLObject instanceof csd) {
+            csd csdVar = (csd) tLObject;
+            gg7.w1(i).o4(csdVar.users, false);
+            gg7.w1(i).h4(csdVar.chats, false);
+            currentState = new State(i, j, j2, i2, z, csdVar.call, csdVar.participants);
             showNotification(context, i, j2, i2, j, str);
             return;
         }
@@ -228,14 +227,14 @@ public class VoIPGroupNotification {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$request$1(int i, long j, long j2, int i2, boolean z, Context context, String str, TLObject tLObject, TLRPC.TL_error tL_error) {
-        nm.h3(new aj7(tLObject, i, j, j2, i2, z, context, str));
+    public static /* synthetic */ void lambda$request$1(int i, long j, long j2, int i2, boolean z, Context context, String str, TLObject tLObject, jxb jxbVar) {
+        pm.h3(new we7(tLObject, i, j, j2, i2, z, context, str));
     }
 
     public static void open(Context context, int i, int i2) {
         Runnable runnable = missRunnable;
         if (runnable != null) {
-            nm.r(runnable);
+            pm.r(runnable);
         }
         VoIPPreNotificationService.stopRinging();
         State state = currentState;
@@ -244,12 +243,12 @@ public class VoIPGroupNotification {
         }
         ((NotificationManager) context.getSystemService("notification")).cancel(203);
         VoIPPreNotificationService.stopRinging();
-        Activity X = nm.X(org.telegram.messenger.a.b);
+        Activity X = pm.X(org.telegram.messenger.a.b);
         if (X == null) {
             X = LaunchActivity.N1;
         }
         if (X != null) {
-            jlf.n(X, i);
+            mtf.n(X, i);
         }
     }
 
@@ -264,18 +263,18 @@ public class VoIPGroupNotification {
                     hide(context);
                 }
             } else {
-                if (mk7.w1(i).r4.Y2.f) {
+                if (gg7.w1(i).r4.Y2.f) {
                     return;
                 }
                 HashSet<Integer> hashSet = ignoreCalls;
                 if (hashSet == null || !hashSet.contains(Integer.valueOf(i2))) {
                     currentCallId = j2;
-                    vae vaeVar = new vae();
-                    a7c a7cVar = new a7c();
-                    vaeVar.call = a7cVar;
-                    a7cVar.msg_id = i2;
-                    vaeVar.limit = 3;
-                    ConnectionsManager.getInstance(i).sendRequest(vaeVar, new xh7(context, i, j, str, j2, i2, z));
+                    wje wjeVar = new wje();
+                    e2c e2cVar = new e2c();
+                    wjeVar.call = e2cVar;
+                    e2cVar.msg_id = i2;
+                    wjeVar.limit = 3;
+                    ConnectionsManager.getInstance(i).sendRequest(wjeVar, new td7(context, i, j, str, j2, i2, z));
                 }
             }
         }
@@ -307,8 +306,8 @@ public class VoIPGroupNotification {
         }
         NotificationManager notificationManager2 = (NotificationManager) context.getSystemService("notification");
         Intent putExtra = new Intent(context, (Class<?>) LaunchActivity.class).setAction("voip").putExtra("group_call_invite_msg_id", i2).putExtra("currentAccount", i);
-        Notification.Builder contentIntent = new Notification.Builder(context).setContentTitle(fj6.M0(2131742787, null)).setSmallIcon(R.drawable.call).setContentIntent(PendingIntent.getActivity(context, 0, putExtra, 301989888));
-        SharedPreferences h1 = mk7.h1();
+        Notification.Builder contentIntent = new Notification.Builder(context).setContentTitle(rf6.M0(2131742785, null)).setSmallIcon(R.drawable.call).setContentIntent(PendingIntent.getActivity(context, 0, putExtra, 301989888));
+        SharedPreferences h1 = gg7.h1();
         int i5 = h1.getInt("calls_notification_channel", 0);
         NotificationChannel notificationChannel = notificationManager2.getNotificationChannel("incoming_calls2" + i5);
         if (notificationChannel != null) {
@@ -327,25 +326,25 @@ public class VoIPGroupNotification {
                     intent = putExtra;
                 } else {
                     AudioAttributes build = new AudioAttributes.Builder().setContentType(4).setLegacyStreamType(2).setUsage(2).build();
-                    ml.g();
+                    ol.g();
                     intent = putExtra;
                     cls = LaunchActivity.class;
-                    NotificationChannel notificationChannel4 = new NotificationChannel(mob.j(i5, "incoming_calls4"), fj6.M0(2131748845, null), 4);
+                    NotificationChannel notificationChannel4 = new NotificationChannel(loa.k(i5, "incoming_calls4"), rf6.M0(2131748845, null), 4);
                     try {
                         notificationChannel4.setSound(null, build);
                         z2 = true;
                     } catch (Exception e) {
                         z2 = true;
-                        ug4.g(e, true);
+                        qe4.g(e, true);
                     }
-                    notificationChannel4.setDescription(fj6.M0(2131748844, null));
+                    notificationChannel4.setDescription(rf6.M0(2131748844, null));
                     notificationChannel4.enableVibration(false);
                     notificationChannel4.enableLights(false);
                     notificationChannel4.setBypassDnd(z2);
                     try {
                         notificationManager2.createNotificationChannel(notificationChannel4);
                     } catch (Exception e2) {
-                        ug4.g(e2, z2);
+                        qe4.g(e2, z2);
                     }
                 }
                 contentIntent.setChannelId("incoming_calls4" + i5);
@@ -354,7 +353,7 @@ public class VoIPGroupNotification {
                 intent2.putExtra("call_id", j);
                 intent2.putExtra("group_call_invite_msg_id", i2);
                 intent2.putExtra("currentAccount", i);
-                String M02 = fj6.M0(2131742828, null);
+                String M02 = rf6.M0(2131742826, null);
                 i3 = Build.VERSION.SDK_INT;
                 if (i3 >= 24 || i3 >= 31) {
                     notificationManager = notificationManager2;
@@ -371,7 +370,7 @@ public class VoIPGroupNotification {
                 intent3.putExtra("call_id", j);
                 intent3.putExtra("group_call_invite_msg_id", i2);
                 intent3.putExtra("currentAccount", i);
-                M0 = fj6.M0(2131742914, null);
+                M0 = rf6.M0(2131742912, null);
                 if (i3 >= 24 && i3 < 31) {
                     SpannableString spannableString2 = new SpannableString(M0);
                     spannableString2.setSpan(new ForegroundColorSpan(-16733696), 0, spannableString2.length(), 0);
@@ -388,27 +387,27 @@ public class VoIPGroupNotification {
                 intent4.putExtra("group_call_invite_msg_id", i2);
                 intent4.putExtra("currentAccount", i);
                 contentIntent.setDeleteIntent(PendingIntent.getBroadcast(org.telegram.messenger.a.b, 0, intent4, 167772160));
-                TLObject f2 = mk7.w1(i).f2(j2);
+                TLObject f2 = gg7.w1(i).f2(j2);
                 Bitmap roundAvatarBitmap = VoIPService.getRoundAvatarBitmap(context, i, f2);
-                p = TextUtils.isEmpty(str) ? str : jx2.p(f2);
+                p = TextUtils.isEmpty(str) ? str : uv2.p(f2);
                 if (TextUtils.isEmpty(p)) {
                     p = "___";
                 }
                 if (i3 >= 31) {
-                    contentIntent.setStyle(Notification.CallStyle.forIncomingCall(gb5.a().setName(p).setIcon(Icon.createWithAdaptiveBitmap(roundAvatarBitmap)).build(), broadcast, activity));
+                    contentIntent.setStyle(Notification.CallStyle.forIncomingCall(m85.a().setName(p).setIcon(Icon.createWithAdaptiveBitmap(roundAvatarBitmap)).build(), broadcast, activity));
                 }
                 notificationManager.notify(203, contentIntent.build());
                 VoIPPreNotificationService.startRinging(context, i, j2);
                 runnable = missRunnable;
                 if (runnable != null) {
-                    nm.r(runnable);
+                    pm.r(runnable);
                 }
-                mu muVar = new mu((Object) context, i, i2, (byte) 18);
-                missRunnable = muVar;
-                nm.i3(muVar, mk7.w1(i).f3);
+                nu nuVar = new nu((Object) context, i, i2, (byte) 18);
+                missRunnable = nuVar;
+                pm.i3(nuVar, gg7.w1(i).f3);
             }
-            if (z21.a) {
-                ug4.b("User messed up the notification channel; deleting it and creating a proper one");
+            if (n21.a) {
+                qe4.b("User messed up the notification channel; deleting it and creating a proper one");
             }
             notificationManager2.deleteNotificationChannel("incoming_calls4" + i5);
             i5++;
@@ -423,7 +422,7 @@ public class VoIPGroupNotification {
         intent22.putExtra("call_id", j);
         intent22.putExtra("group_call_invite_msg_id", i2);
         intent22.putExtra("currentAccount", i);
-        String M022 = fj6.M0(2131742828, null);
+        String M022 = rf6.M0(2131742826, null);
         i3 = Build.VERSION.SDK_INT;
         if (i3 >= 24) {
         }
@@ -435,7 +434,7 @@ public class VoIPGroupNotification {
         intent32.putExtra("call_id", j);
         intent32.putExtra("group_call_invite_msg_id", i2);
         intent32.putExtra("currentAccount", i);
-        M0 = fj6.M0(2131742914, null);
+        M0 = rf6.M0(2131742912, null);
         if (i3 >= 24) {
             SpannableString spannableString22 = new SpannableString(M0);
             spannableString22.setSpan(new ForegroundColorSpan(-16733696), 0, spannableString22.length(), 0);
@@ -452,7 +451,7 @@ public class VoIPGroupNotification {
         intent42.putExtra("group_call_invite_msg_id", i2);
         intent42.putExtra("currentAccount", i);
         contentIntent.setDeleteIntent(PendingIntent.getBroadcast(org.telegram.messenger.a.b, 0, intent42, 167772160));
-        TLObject f22 = mk7.w1(i).f2(j2);
+        TLObject f22 = gg7.w1(i).f2(j2);
         Bitmap roundAvatarBitmap2 = VoIPService.getRoundAvatarBitmap(context, i, f22);
         if (TextUtils.isEmpty(str)) {
         }
@@ -465,9 +464,9 @@ public class VoIPGroupNotification {
         runnable = missRunnable;
         if (runnable != null) {
         }
-        mu muVar2 = new mu((Object) context, i, i2, (byte) 18);
-        missRunnable = muVar2;
-        nm.i3(muVar2, mk7.w1(i).f3);
+        nu nuVar2 = new nu((Object) context, i, i2, (byte) 18);
+        missRunnable = nuVar2;
+        pm.i3(nuVar2, gg7.w1(i).f3);
     }
 
     public static void hide(Context context) {

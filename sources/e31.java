@@ -1,50 +1,29 @@
 // default package
 
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class e31 implements Runnable {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class e31 implements qu3 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ o41 b;
+    public final /* synthetic */ h31 b;
+    public final /* synthetic */ au2 c;
 
-    public /* synthetic */ e31(o41 o41Var, byte b) {
+    public /* synthetic */ e31(au2 au2Var, h31 h31Var, byte b) {
         this.a = b;
-        this.b = o41Var;
+        this.c = au2Var;
+        this.b = h31Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // qu3
+    public final void a(ata ataVar, float f, float f2) {
         byte b = this.a;
-        o41 o41Var = this.b;
+        h31 h31Var = this.b;
+        au2 au2Var = this.c;
         switch (b) {
             case 0:
-                FrameLayout frameLayout = o41Var.h;
-                t31 t31Var = o41Var.e;
-                l31 l31Var = o41Var.q;
-                if (l31Var != null && !t31Var.top) {
-                    l31Var.b(0.0f);
-                    o41Var.q.c(o41Var);
-                }
-                t31Var.transitionRunningExit = false;
-                t31Var.onExitTransitionEnd();
-                t31Var.onHide();
-                frameLayout.removeView(o41Var.f);
-                frameLayout.removeOnLayoutChangeListener(o41Var.c);
-                t31Var.onDetach();
-                Runnable runnable = o41Var.w;
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
-            case 1:
-                FrameLayout frameLayout2 = o41Var.h;
-                frameLayout2.removeView(o41Var.f);
-                frameLayout2.removeOnLayoutChangeListener(o41Var.c);
+                ((lx) au2Var).accept(Float.valueOf(h31Var.getTranslationY()));
                 break;
             default:
-                o41Var.b();
+                ((e52) au2Var).accept(Float.valueOf(h31Var.getTranslationY()));
                 break;
         }
     }

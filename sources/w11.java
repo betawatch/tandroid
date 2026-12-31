@@ -1,176 +1,41 @@
 // default package
 
-import android.media.MediaCodecInfo;
-import android.media.MediaCodecList;
-import android.os.Build;
-import j$.util.Map;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
-import java.util.concurrent.CopyOnWriteArrayList;
-import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class w11 {
-    public final NativeInstance a;
-    public volatile boolean f;
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
-    public final Set c = Collections.newSetFromMap(new ConcurrentHashMap());
-    public volatile Set d = Collections.EMPTY_SET;
-    public final CopyOnWriteArrayList e = new CopyOnWriteArrayList();
-    public final HashMap g = new HashMap();
-    public final HashMap h = new HashMap();
-    public final HashMap i = new HashMap();
-    public final HashSet j = new HashSet();
-
-    public w11(NativeInstance nativeInstance) {
-        this.a = nativeInstance;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class w11 extends c21 {
+    @Override // c21
+    public final float a() {
+        return 1.0f;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x005e, code lost:
-    
-        continue;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static String c(String str) {
-        boolean z;
-        for (MediaCodecInfo mediaCodecInfo : new MediaCodecList(0).getCodecInfos()) {
-            if (!mediaCodecInfo.isEncoder()) {
-                String[] supportedTypes = mediaCodecInfo.getSupportedTypes();
-                int length = supportedTypes.length;
-                int i = 0;
-                while (true) {
-                    if (i >= length) {
-                        break;
-                    }
-                    if (supportedTypes[i].equalsIgnoreCase(str)) {
-                        if (Build.VERSION.SDK_INT >= 29) {
-                            z = mediaCodecInfo.isHardwareAccelerated();
-                        } else {
-                            String lowerCase = mediaCodecInfo.getName().toLowerCase();
-                            z = (lowerCase.startsWith("omx.google.") || lowerCase.startsWith("c2.android.") || lowerCase.contains(".sw.")) ? false : true;
-                        }
-                        if (z) {
-                            return mediaCodecInfo.getName();
-                        }
-                    } else {
-                        i++;
-                    }
-                }
-            }
-        }
-        return null;
+    @Override // c21
+    public final float c() {
+        return 1.0f;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0027, code lost:
-    
-        if (r11 < r0.longValue()) goto L31;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x004a, code lost:
-    
-        if (r11 <= r2.longValue()) goto L20;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean a(long j, o11 o11Var) {
-        if (!this.f) {
-            String str = o11Var.a;
-            if (this.d.contains(str) && !this.c.contains(str)) {
-                Long l = (Long) this.i.get(str);
-                if (l != null) {
-                }
-                qe0 a = qe0.a(o11Var.e, o11Var.d);
-                if (a == null || a.c <= 0) {
-                    Map.-EL.merge(this.g, o11Var.a, Long.valueOf(j), new q11((byte) 0));
-                    return false;
-                }
-                Map.-EL.merge(this.h, o11Var.a, Long.valueOf(j), new q11((byte) 0));
-                v11 v11Var = (v11) this.b.get(o11Var.a);
-                if (v11Var == null) {
-                    v11Var = new v11(this, o11Var.a);
-                    this.b.put(o11Var.a, v11Var);
-                }
-                v11 v11Var2 = v11Var;
-                byte[] bArr = o11Var.d;
-                int i = a.b;
-                v11Var2.c.post(new ef7((Object) v11Var2, j, (Object) Arrays.copyOfRange(bArr, i, a.c + i), a.a, (byte) 3));
-                return true;
-            }
-            Long l2 = (Long) this.h.get(str);
-            if (this.j.contains(str)) {
-                if (this.b.containsKey(str)) {
-                    if (l2 != null) {
-                    }
-                }
-            }
-        }
-        Map.-EL.merge(this.g, o11Var.a, Long.valueOf(j), new q11((byte) 0));
-        return false;
+    @Override // c21
+    public final int d() {
+        return R.raw.photo_blur;
     }
 
-    public final void b(String str, Throwable th) {
-        if (z21.a) {
-            ug4.e("[BroadcastHwVideo] " + str + " falls back to software", th);
-        }
-        this.c.add(str);
-        HashSet hashSet = new HashSet(this.d);
-        hashSet.remove(str);
-        this.d = hashSet;
-        e(str);
+    @Override // c21
+    public final float f() {
+        return 0.35f;
     }
 
-    public final void d(long j, int i, long j2) {
-        long[] jArr = {j, j2, i};
-        CopyOnWriteArrayList copyOnWriteArrayList = this.e;
-        copyOnWriteArrayList.add(jArr);
-        long nanoTime = System.nanoTime() / 1000000;
-        while (copyOnWriteArrayList.size() > 2 && ((long[]) copyOnWriteArrayList.get(1))[1] <= nanoTime) {
-            copyOnWriteArrayList.remove(0);
+    @Override // c21
+    public final String h(int i) {
+        if (i == 0) {
+            return "blitWithMaskBlurer";
         }
-        Iterator it = copyOnWriteArrayList.iterator();
-        long[] jArr2 = null;
-        while (it.hasNext()) {
-            long[] jArr3 = (long[]) it.next();
-            if (jArr3[1] > nanoTime) {
-                break;
-            } else {
-                jArr2 = jArr3;
-            }
+        if (i == 1) {
+            return "compositeWithMaskBlurer";
         }
-        if (jArr2 != null) {
-            HashSet hashSet = this.j;
-            ArrayList arrayList = new ArrayList(hashSet);
-            int size = arrayList.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                String str = (String) obj;
-                HashMap hashMap = this.h;
-                Long l = (Long) hashMap.get(str);
-                if (l == null || jArr2[0] > l.longValue()) {
-                    hashSet.remove(str);
-                    hashMap.remove(str);
-                    this.i.remove(str);
-                    e(str);
-                }
-            }
+        if (i != 2) {
+            return null;
         }
-    }
-
-    public final void e(String str) {
-        v11 v11Var = (v11) this.b.remove(str);
-        if (v11Var != null) {
-            v11Var.c.post(new t11(v11Var, (byte) 0));
-        }
+        return "brush";
     }
 }

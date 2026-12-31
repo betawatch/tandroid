@@ -1,32 +1,21 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
 import android.view.View;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class bm extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ View b;
+public final class bm implements View.OnLayoutChangeListener {
+    public final /* synthetic */ rb9 a;
+    public final /* synthetic */ Runnable b;
 
-    public /* synthetic */ bm(View view, byte b) {
-        this.a = b;
-        this.b = view;
+    public bm(rb9 rb9Var, Runnable runnable) {
+        this.a = rb9Var;
+        this.b = runnable;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        switch (this.a) {
-            case 0:
-                this.b.setTranslationX(0.0f);
-                break;
-            case 1:
-                nm.F2(this.b);
-                break;
-            default:
-                nm.F2(this.b);
-                break;
-        }
+    @Override // android.view.View.OnLayoutChangeListener
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        this.a.removeOnLayoutChangeListener(this);
+        this.b.run();
     }
 }

@@ -1,41 +1,72 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
+import android.view.View;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
 public final /* synthetic */ class hk9 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ik9 b;
+    public final /* synthetic */ zk9 b;
+    public final /* synthetic */ hm0 c;
 
-    public /* synthetic */ hk9(ik9 ik9Var, byte b) {
+    public /* synthetic */ hk9(zk9 zk9Var, hm0 hm0Var, byte b) {
         this.a = b;
-        this.b = ik9Var;
+        this.b = zk9Var;
+        this.c = hm0Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        ik9 ik9Var = this.b;
+        hm0 hm0Var = this.c;
+        zk9 zk9Var = this.b;
         switch (b) {
             case 0:
-                kk9 kk9Var = ik9Var.b.d;
-                if (kk9Var != null) {
-                    kk9Var.postRunnable(kk9Var.x);
+                View L1 = zk9Var.T.L1(hm0Var);
+                boolean z = L1 instanceof fn9;
+                om9 om9Var = zk9Var.T;
+                if (!z) {
+                    om9Var.j3.O(false);
+                    break;
+                } else {
+                    ((fn9) L1).h(hm0Var, om9Var.getMapDelegate());
                     break;
                 }
-                break;
             case 1:
-                kk9 kk9Var2 = ik9Var.b.d;
-                if (kk9Var2 != null) {
-                    kk9Var2.postRunnable(kk9Var2.x);
-                    break;
-                }
+                om9 om9Var2 = zk9Var.T;
+                ArrayList arrayList = om9.D4;
+                mlc mlcVar = new mlc();
+                mlcVar.caption_text = new isc();
+                om9Var2.g5(this.c, mlcVar, 0, 0, false, false);
+                break;
+            case 2:
+                zk9Var.T.h5(hm0Var, new llc());
+                break;
+            case 3:
+                zk9Var.T.h5(hm0Var, new tkc());
+                break;
+            case 4:
+                zk9Var.T.h5(hm0Var, new ilc());
+                break;
+            case 5:
+                om9 om9Var3 = zk9Var.T;
+                ArrayList arrayList2 = om9.D4;
+                dkc dkcVar = new dkc();
+                dkcVar.caption_text = new isc();
+                om9Var3.g5(this.c, dkcVar, 0, 0, false, false);
+                break;
+            case 6:
+                zk9Var.T.i5(hm0Var, 0);
+                break;
+            case 7:
+                zk9Var.T.i5(hm0Var, 1);
+                break;
+            case 8:
+                zk9Var.T.i5(hm0Var, 2);
                 break;
             default:
-                mk9 mk9Var = ik9Var.b;
-                kk9 kk9Var3 = mk9Var.d;
-                kk9Var3.getClass();
-                kk9Var3.postRunnable(new jk9(kk9Var3, (byte) 1));
-                mk9Var.d = null;
+                zk9Var.T.i5(hm0Var, 3);
                 break;
         }
     }

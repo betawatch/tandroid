@@ -1,27 +1,19 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class lai implements t9i {
-    public final h96 a;
-    public final c9i b;
+public final class lai implements lw7 {
+    public static final lai a = new lai();
 
-    public lai(Context context, c9i c9iVar) {
-        this.b = c9iVar;
-        k71 k71Var = k71.e;
-        h4f.b(context);
-        f4f c = h4f.a().c(k71Var);
-        if (k71.d.contains(new w64("json"))) {
-            new h96(new e4i(c, (byte) 4));
-        }
-        this.a = new h96(new e4i(c, (byte) 5));
+    static {
+        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    @Override // t9i
-    public final void a(cz czVar) {
-        this.b.getClass();
-        ((g4f) this.a.get()).a(czVar.b ? rb0.a(czVar.k()) : new rb0(null, czVar.k(), ww8.b, null), new cze((byte) 10));
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

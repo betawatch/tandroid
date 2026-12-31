@@ -1,30 +1,22 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class whb implements ubf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xhb b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class whb extends xi5 {
+    public final xo r;
 
-    public /* synthetic */ whb(xhb xhbVar, byte b) {
-        this.a = b;
-        this.b = xhbVar;
-    }
-
-    @Override // ubf
-    public final void a(Object obj) {
-        byte b = this.a;
-        xhb xhbVar = this.b;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
-        switch (b) {
-            case 0:
-                xhbVar.d(tL_messages_stickerSet);
-                break;
-            default:
-                xhbVar.b(tL_messages_stickerSet);
-                break;
-        }
+    public whb(Context context, wue wueVar) {
+        super(context, wueVar);
+        xo xoVar = new xo(context, true, true, true);
+        this.r = xoVar;
+        xoVar.b(0.45f, 240L, t43.h);
+        xoVar.setGravity(rf6.a0 ? 3 : 5);
+        xoVar.setTextSize(pm.M(15.0f));
+        xoVar.setTypeface(pm.o());
+        bwe.U(xoVar, ave.F6, wueVar);
+        addView(xoVar, g2i.d(-2, 24.0f, (rf6.a0 ? 3 : 5) | 80, 24.0f, 0.0f, 24.0f, 0.0f));
+        bwe.h(ave.b5, wueVar, this);
     }
 }

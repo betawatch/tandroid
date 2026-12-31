@@ -3,22 +3,22 @@ package j$.util.stream;
 import j$.util.function.IntConsumer$-CC;
 import java.util.function.IntConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class i0 extends l0 implements l5 {
+public final class i0 extends l0 implements n5 {
     public static final g0 c;
     public static final g0 d;
 
     static {
-        c7 c7Var = c7.INT_VALUE;
+        f7 f7Var = f7.INT_VALUE;
         q qVar = new q((byte) 12);
         q qVar2 = new q((byte) 13);
         j$.util.c0 c0Var = j$.util.c0.c;
-        c = new g0(true, c7Var, c0Var, qVar, qVar2);
-        d = new g0(false, c7Var, c0Var, new q((byte) 12), new q((byte) 13));
+        c = new g0(true, f7Var, c0Var, qVar, qVar2);
+        d = new g0(false, f7Var, c0Var, new q((byte) 12), new q((byte) 13));
     }
 
-    @Override // j$.util.stream.l0, j$.util.stream.n5
+    @Override // j$.util.stream.l0, j$.util.stream.p5
     public final void accept(int i) {
         x(Integer.valueOf(i));
     }

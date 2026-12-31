@@ -1,36 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public class i4a extends b2 implements tz2 {
-    public final wy2 e;
+import android.content.Context;
+import android.view.View;
 
-    public i4a(wy2 wy2Var, jz2 jz2Var) {
-        super(jz2Var, true);
-        this.e = wy2Var;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class i4a extends View {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Integer b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ i4a(Context context, Integer num, byte b) {
+        super(context);
+        this.a = b;
+        this.b = num;
     }
 
-    @Override // w26
-    public final boolean A() {
-        return true;
-    }
-
-    @Override // w26
-    public void f(Object obj) {
-        k6f.c(ish.a(this.e), ggh.a(obj));
-    }
-
-    @Override // w26
-    public void g(Object obj) {
-        this.e.resumeWith(ggh.a(obj));
-    }
-
-    @Override // tz2
-    public final tz2 getCallerFrame() {
-        wy2 wy2Var = this.e;
-        if (wy2Var instanceof tz2) {
-            return (tz2) wy2Var;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        Integer num = this.b;
+        switch (b) {
+            case 0:
+                super.onMeasure(i, i2);
+                if (num != null) {
+                    setPivotX(num.intValue());
+                    break;
+                }
+                break;
+            default:
+                super.onMeasure(i, i2);
+                if (num != null) {
+                    setPivotX(num.intValue());
+                    break;
+                }
+                break;
         }
-        return null;
     }
 }

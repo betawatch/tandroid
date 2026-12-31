@@ -1,31 +1,40 @@
 // default package
 
-import android.view.Menu;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wje implements d66, c66 {
-    public final /* synthetic */ lx3 a;
-    public final /* synthetic */ Menu b;
+public final class wje extends TLMethod {
+    public c2c call;
+    public int limit;
 
-    public /* synthetic */ wje(lx3 lx3Var, Menu menu) {
-        this.a = lx3Var;
-        this.b = menu;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        csd csdVar;
+        if (-1636664659 != i) {
+            csdVar = null;
+        } else {
+            csdVar = new csd();
+            csdVar.participants = new ArrayList<>();
+            csdVar.chats = new ArrayList<>();
+            csdVar.users = new ArrayList<>();
+        }
+        return (csd) TLObject.TLdeserialize("phone.groupCall", csdVar, inputSerializedData, i, z);
     }
 
-    @Override // d66
-    public final void a(String str) {
-        lx3 lx3Var = this.a;
-        lx3Var.b = str;
-        lx3Var.b(this.b);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "phone.getGroupCall";
     }
 
-    @Override // c66
-    public final void l(Exception exc) {
-        ug4.d("mlkit: failed to detect language in selection");
-        ug4.g(exc, true);
-        lx3 lx3Var = this.a;
-        lx3Var.b = null;
-        lx3Var.b(this.b);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(68699611);
+        this.call.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

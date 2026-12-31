@@ -1,161 +1,579 @@
 // default package
 
 import android.graphics.Bitmap;
-import android.graphics.Gainmap;
-import android.opengl.GLES20;
-import android.opengl.GLUtils;
-import android.os.Build;
-import java.util.LinkedHashMap;
+import android.graphics.BitmapFactory;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.RandomAccessFile;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class zl0 extends ws2 {
-    public final LinkedBlockingQueue d;
-    public final g55 e;
+public final class zl0 {
+    public static int A;
+    public static yq B;
+    public static boolean v;
+    public static volatile boolean x;
+    public static ThreadPoolExecutor z;
+    public final xl0 a;
+    public final int b;
+    public final int c;
+    public final AtomicInteger d = new AtomicInteger(0);
+    public final ArrayList e;
     public final boolean f;
-    public nf3 h;
-    public n55 n;
-    public int r;
-    public boolean s;
-    public boolean w;
+    public byte[] g;
+    public final Object h;
+    public int i;
+    public boolean j;
+    public volatile boolean k;
+    public final byte l;
+    public final File m;
+    public int n;
+    public final AtomicBoolean o;
+    public final o1 p;
+    public volatile boolean q;
+    public volatile boolean r;
+    public RandomAccessFile s;
+    public BitmapFactory.Options t;
+    public Bitmap u;
+    public static final ConcurrentHashMap w = new ConcurrentHashMap();
+    public static final int y = Utilities.j(Runtime.getRuntime().availableProcessors() - 2, 6, 1);
 
-    public zl0(g55 g55Var, mef mefVar, boolean z) {
-        super(mefVar);
-        this.e = g55Var;
-        this.d = new LinkedBlockingQueue();
-        this.f = z;
-    }
-
-    @Override // k55
-    public final void C() {
-        ((mef) this.a).f(new xl0(this, (byte) 1), true);
-    }
-
-    @Override // ws2
-    public final void e() {
-        this.d.clear();
-        this.w = false;
-        this.s = false;
-        this.r = 0;
-        n55 n55Var = this.n;
-        if (n55Var != null) {
-            try {
-                n55Var.a();
-                this.n = null;
-            } catch (p55 e) {
-                throw hef.a(e, -9223372036854775807L);
-            }
+    public zl0(File file, xl0 xl0Var, wl0 wl0Var, int i, int i2, boolean z2, int i3) {
+        RandomAccessFile randomAccessFile;
+        ArrayList arrayList = new ArrayList();
+        this.e = arrayList;
+        this.h = new Object();
+        this.o = new AtomicBoolean(false);
+        this.p = new o1(this, (byte) 10);
+        this.a = xl0Var;
+        this.b = i;
+        this.c = i2;
+        this.l = wl0Var.a;
+        String name = file.getName();
+        if (z == null) {
+            int i4 = y;
+            z = new ThreadPoolExecutor(i4, i4, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue());
         }
-        super.e();
-    }
-
-    @Override // ws2
-    public final void i(final Bitmap bitmap, final kw4 kw4Var, final kv2 kv2Var) {
-        ((mef) this.a).f(new lef() { // from class: wl0
-            @Override // lef
-            public final void run() {
-                kv2 kv2Var2 = kv2Var;
-                wyh.e("Bitmap queued but no timestamps provided.", kv2Var2.b());
-                zl0 zl0Var = zl0.this;
-                zl0Var.d.add(new yl0(bitmap, kw4Var, kv2Var2));
-                zl0Var.u();
-                zl0Var.s = false;
-            }
-        }, true);
-    }
-
-    @Override // ws2
-    public final void l() {
-        ((mef) this.a).f(new xl0(this, (byte) 2), true);
-    }
-
-    @Override // ws2
-    public final void q(nf3 nf3Var) {
-        this.r = 0;
-        this.h = nf3Var;
-    }
-
-    @Override // ws2
-    public final void s() {
-        ((mef) this.a).f(new xl0(this, (byte) 0), true);
-    }
-
-    public final void u() {
-        if (this.d.isEmpty() || this.r == 0) {
+        File file2 = new File(le4.k(4), "acache");
+        if (!v) {
+            file2.mkdir();
+            v = true;
+        }
+        StringBuilder sb = new StringBuilder();
+        sb.append(name);
+        sb.append("_");
+        sb.append(i);
+        sb.append("_");
+        sb.append(i2);
+        sb.append(z2 ? "_nolimit" : " ");
+        File file3 = new File(file2, c50.k(sb, i3 != 0 ? loa.k(i3, "_fitz") : "", ".pcache2"));
+        this.m = file3;
+        this.f = i < pm.M(60.0f) && i2 < pm.M(60.0f);
+        if (oia.o() < 2) {
+            this.k = false;
+            this.q = false;
             return;
         }
-        yl0 yl0Var = (yl0) this.d.element();
-        kw4 kw4Var = yl0Var.b;
-        kv2 kv2Var = yl0Var.c;
-        wyh.q(kv2Var.b());
-        long j = yl0Var.b.b;
-        wyh.q(kv2Var.b());
-        int i = kv2Var.e;
-        kv2Var.e = i + 1;
-        long round = Math.round(kv2Var.b * i);
-        wyh.q(round >= 0);
-        long j2 = round + j;
-        if (!this.w) {
-            this.w = true;
-            Bitmap bitmap = yl0Var.a;
-            try {
-                n55 n55Var = this.n;
-                if (n55Var != null) {
-                    n55Var.a();
-                }
-                int[] iArr = new int[1];
-                GLES20.glGenTextures(1, iArr, 0);
-                agg.d();
-                int i2 = iArr[0];
-                agg.a(bitmap.getWidth(), bitmap.getHeight());
-                agg.b(3553, i2, 9729);
-                GLUtils.texImage2D(3553, 0, bitmap, 0);
-                agg.d();
-                et4 et4Var = kw4Var.a;
-                this.n = new n55(i2, -1, et4Var.A, et4Var.B);
-                if (Build.VERSION.SDK_INT >= 34 && bitmap.hasGainmap()) {
-                    nf3 nf3Var = this.h;
-                    nf3Var.getClass();
-                    Gainmap gainmap = bitmap.getGainmap();
-                    gainmap.getClass();
-                    nf3Var.m(gainmap);
-                }
-                if (this.f) {
-                    nf3 nf3Var2 = this.h;
-                    nf3Var2.getClass();
-                    wyh.q(nf3Var2.a.c == 1);
-                    nf3Var2.u = true;
-                    nf3Var2.v = false;
-                }
-            } catch (p55 e) {
-                throw hef.a(e, -9223372036854775807L);
-            }
-        }
-        this.r--;
-        nf3 nf3Var3 = this.h;
-        nf3Var3.getClass();
-        g55 g55Var = this.e;
-        n55 n55Var2 = this.n;
-        n55Var2.getClass();
-        nf3Var3.c(g55Var, n55Var2, j2);
-        et4 et4Var2 = kw4Var.a;
-        int i3 = et4Var2.A;
-        int i4 = et4Var2.B;
-        LinkedHashMap linkedHashMap = nb3.a;
-        synchronized (nb3.class) {
-        }
-        if (yl0Var.c.b()) {
+        this.k = file3.exists();
+        if (!this.k) {
             return;
         }
-        this.w = false;
-        ((yl0) this.d.remove()).a.recycle();
-        if (this.d.isEmpty() && this.s) {
-            nf3 nf3Var4 = this.h;
-            nf3Var4.getClass();
-            nf3Var4.b();
-            nb3.c();
-            this.s = false;
+        try {
+            try {
+                randomAccessFile = new RandomAccessFile(file3, "r");
+                try {
+                    this.q = randomAccessFile.readBoolean();
+                    if (this.q && arrayList.isEmpty()) {
+                        randomAccessFile.seek(randomAccessFile.readInt());
+                        int readInt = randomAccessFile.readInt();
+                        e(randomAccessFile, readInt > 10000 ? 0 : readInt);
+                        if (arrayList.size() == 0) {
+                            this.q = false;
+                            this.k = false;
+                            file3.delete();
+                        } else {
+                            if (this.s != randomAccessFile) {
+                                b();
+                            }
+                            this.s = randomAccessFile;
+                        }
+                    }
+                    if (this.s != randomAccessFile) {
+                        randomAccessFile.close();
+                    }
+                } catch (Throwable th) {
+                    th = th;
+                    try {
+                        th.printStackTrace();
+                        this.m.delete();
+                        this.k = false;
+                        if (this.s == randomAccessFile || randomAccessFile == null) {
+                            return;
+                        }
+                        randomAccessFile.close();
+                    } finally {
+                    }
+                }
+            } catch (Throwable th2) {
+                th = th2;
+                randomAccessFile = null;
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
         }
+    }
+
+    public static void a(CountDownLatch[] countDownLatchArr) {
+        for (CountDownLatch countDownLatch : countDownLatchArr) {
+            if (countDownLatch != null) {
+                boolean z2 = false;
+                while (true) {
+                    try {
+                        countDownLatch.await();
+                        break;
+                    } catch (InterruptedException unused) {
+                        z2 = true;
+                    }
+                }
+                if (z2) {
+                    Thread.currentThread().interrupt();
+                }
+            }
+        }
+    }
+
+    public static void d() {
+        int i = A - 1;
+        A = i;
+        if (i <= 0) {
+            A = 0;
+            a79.V0.postRunnable(new ud((byte) 9));
+        }
+    }
+
+    public final void b() {
+        RandomAccessFile randomAccessFile = this.s;
+        if (randomAccessFile != null) {
+            try {
+                randomAccessFile.close();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:103:0x0104, code lost:
+    
+        a(r4);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:104:0x010b, code lost:
+    
+        if (r2.get() == false) goto L69;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:105:0x010d, code lost:
+    
+        r2.set(true);
+        a(r4);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:107:0x0115, code lost:
+    
+        r0 = (int) r6.length();
+        java.util.Collections.sort(r7, j$.util.Comparator$-CC.comparingInt(new vn(2)));
+        r15[0].b();
+        r3 = r7.size();
+        r15[0].d(r3);
+        r4 = 0;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:109:0x013a, code lost:
+    
+        if (r4 >= r7.size()) goto L149;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:110:0x013c, code lost:
+    
+        r15[0].d(((yl0) r7.get(r4)).c);
+        r15[0].d(((yl0) r7.get(r4)).b);
+        r4 = r4 + 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:112:0x0159, code lost:
+    
+        r6.write(r15[0].a, 0, (r3 << 3) + 4);
+        r15[0].b();
+        r6.seek(0);
+        r6.writeBoolean(true);
+        r6.writeInt(r0);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:113:0x0174, code lost:
+    
+        r2.set(true);
+        a(r4);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:115:0x017a, code lost:
+    
+        r6.close();
+     */
+    /* JADX WARN: Removed duplicated region for block: B:53:0x0085 A[Catch: IOException -> 0x01fb, FileNotFoundException -> 0x0200, all -> 0x020a, TryCatch #15 {FileNotFoundException -> 0x0200, IOException -> 0x01fb, blocks: (B:3:0x0002, B:21:0x004b, B:34:0x0061, B:42:0x006f, B:51:0x0078, B:53:0x0085, B:54:0x008c, B:105:0x010d, B:113:0x0174, B:116:0x017d, B:96:0x01f1, B:99:0x01fa, B:131:0x01dd), top: B:2:0x0002, outer: #3 }] */
+    /* JADX WARN: Removed duplicated region for block: B:59:0x00c0  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void c() {
+        RandomAccessFile randomAccessFile;
+        yq yqVar;
+        Bitmap[] bitmapArr;
+        or5[] or5VarArr;
+        ArrayList arrayList;
+        CountDownLatch[] countDownLatchArr;
+        AtomicBoolean atomicBoolean;
+        CountDownLatch[] countDownLatchArr2;
+        int i;
+        CountDownLatch countDownLatch;
+        RandomAccessFile randomAccessFile2;
+        try {
+            try {
+                try {
+                    if (this.m.exists()) {
+                        RandomAccessFile randomAccessFile3 = null;
+                        try {
+                            try {
+                                randomAccessFile2 = new RandomAccessFile(this.m, "r");
+                                try {
+                                    this.q = randomAccessFile2.readBoolean();
+                                } catch (Throwable unused) {
+                                    randomAccessFile3 = randomAccessFile2;
+                                    try {
+                                        this.m.delete();
+                                    } catch (Throwable unused2) {
+                                    }
+                                    if (this.s != randomAccessFile3 && randomAccessFile3 != null) {
+                                        randomAccessFile3.close();
+                                    }
+                                    randomAccessFile = new RandomAccessFile(this.m, "rw");
+                                    yqVar = B;
+                                    if (yqVar == null) {
+                                    }
+                                    yqVar.a(this.c, this.b);
+                                    yq yqVar2 = B;
+                                    bitmapArr = (Bitmap[]) yqVar2.d;
+                                    or5VarArr = (or5[]) yqVar2.c;
+                                    CountDownLatch[] countDownLatchArr3 = new CountDownLatch[y];
+                                    arrayList = new ArrayList();
+                                    countDownLatchArr = countDownLatchArr3;
+                                    atomicBoolean = new AtomicBoolean(false);
+                                    randomAccessFile.writeBoolean(false);
+                                    randomAccessFile.writeInt(0);
+                                    this.a.b();
+                                    int i2 = 0;
+                                    i = 0;
+                                    while (true) {
+                                        countDownLatch = countDownLatchArr[i];
+                                        if (countDownLatch != null) {
+                                        }
+                                        if (!this.o.get()) {
+                                            break;
+                                        } else {
+                                            break;
+                                        }
+                                        countDownLatchArr = countDownLatchArr2;
+                                    }
+                                    countDownLatchArr2 = countDownLatchArr;
+                                    boolean z2 = n21.a;
+                                    qe4.b("cancelled cache generation");
+                                    atomicBoolean.set(true);
+                                    a(countDownLatchArr2);
+                                    randomAccessFile.close();
+                                    return;
+                                }
+                            } catch (Throwable unused3) {
+                            }
+                        } catch (Throwable unused4) {
+                        }
+                        if (this.q) {
+                            this.e.clear();
+                            randomAccessFile2.seek(randomAccessFile2.readInt());
+                            int readInt = randomAccessFile2.readInt();
+                            if (readInt > 10000) {
+                                readInt = 0;
+                            }
+                            if (readInt > 0) {
+                                e(randomAccessFile2, readInt);
+                                randomAccessFile2.seek(0L);
+                                if (this.s != randomAccessFile2) {
+                                    b();
+                                }
+                                this.s = randomAccessFile2;
+                                this.k = true;
+                                if (this.s != randomAccessFile2) {
+                                    try {
+                                        randomAccessFile2.close();
+                                    } catch (Exception unused5) {
+                                    }
+                                }
+                                return;
+                            }
+                            this.k = false;
+                            this.q = false;
+                        }
+                        if (!this.q) {
+                            this.m.delete();
+                        }
+                        if (this.s != randomAccessFile2) {
+                            randomAccessFile2.close();
+                        }
+                    }
+                    randomAccessFile.writeBoolean(false);
+                    randomAccessFile.writeInt(0);
+                    this.a.b();
+                    int i22 = 0;
+                    i = 0;
+                    while (true) {
+                        countDownLatch = countDownLatchArr[i];
+                        if (countDownLatch != null) {
+                            boolean z3 = false;
+                            while (true) {
+                                try {
+                                    countDownLatch.await();
+                                    break;
+                                } catch (InterruptedException unused6) {
+                                    z3 = true;
+                                }
+                            }
+                            if (z3) {
+                                Thread.currentThread().interrupt();
+                            }
+                        }
+                        if (!this.o.get() || atomicBoolean.get()) {
+                            break;
+                        }
+                        CountDownLatch[] countDownLatchArr4 = countDownLatchArr;
+                        try {
+                            Bitmap bitmap = bitmapArr[i];
+                            try {
+                                or5 or5Var = or5VarArr[i];
+                                if (bitmap == null || bitmap.isRecycled() || or5Var == null) {
+                                    countDownLatchArr2 = countDownLatchArr4;
+                                    atomicBoolean.set(true);
+                                } else {
+                                    int a = this.a.a(bitmap);
+                                    if (a == -1) {
+                                        atomicBoolean.set(true);
+                                        countDownLatchArr2 = countDownLatchArr4;
+                                    } else {
+                                        if (a != 1) {
+                                            break;
+                                        }
+                                        countDownLatchArr2 = countDownLatchArr4;
+                                        try {
+                                            CountDownLatch countDownLatch2 = new CountDownLatch(1);
+                                            countDownLatchArr2[i] = countDownLatch2;
+                                            z.execute(new ul0(this, atomicBoolean, bitmap, or5Var, i22, randomAccessFile, arrayList, countDownLatch2));
+                                            int i3 = i + 1;
+                                            i22++;
+                                            i = i3 >= y ? 0 : i3;
+                                            this.d.set(i22);
+                                        } catch (Throwable th) {
+                                            th = th;
+                                            atomicBoolean.set(true);
+                                            a(countDownLatchArr2);
+                                            try {
+                                                randomAccessFile.close();
+                                            } catch (Exception unused7) {
+                                            }
+                                            throw th;
+                                        }
+                                    }
+                                }
+                                countDownLatchArr = countDownLatchArr2;
+                            } catch (Throwable th2) {
+                                th = th2;
+                                countDownLatchArr2 = countDownLatchArr4;
+                                atomicBoolean.set(true);
+                                a(countDownLatchArr2);
+                                randomAccessFile.close();
+                                throw th;
+                            }
+                        } catch (Throwable th3) {
+                            th = th3;
+                            countDownLatchArr2 = countDownLatchArr4;
+                        }
+                    }
+                    countDownLatchArr2 = countDownLatchArr;
+                    boolean z22 = n21.a;
+                    qe4.b("cancelled cache generation");
+                    atomicBoolean.set(true);
+                    a(countDownLatchArr2);
+                    randomAccessFile.close();
+                    return;
+                } catch (Throwable th4) {
+                    th = th4;
+                    countDownLatchArr2 = countDownLatchArr;
+                }
+                randomAccessFile = new RandomAccessFile(this.m, "rw");
+                yqVar = B;
+                if (yqVar == null) {
+                    yqVar = new yq((byte) 1);
+                    B = yqVar;
+                }
+                yqVar.a(this.c, this.b);
+                yq yqVar22 = B;
+                bitmapArr = (Bitmap[]) yqVar22.d;
+                or5VarArr = (or5[]) yqVar22.c;
+                CountDownLatch[] countDownLatchArr32 = new CountDownLatch[y];
+                arrayList = new ArrayList();
+                countDownLatchArr = countDownLatchArr32;
+                atomicBoolean = new AtomicBoolean(false);
+            } finally {
+                this.a.c();
+            }
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        } catch (IOException e2) {
+            e2.printStackTrace();
+        }
+        this.e.clear();
+        this.e.addAll(arrayList);
+        b();
+        this.s = new RandomAccessFile(this.m, "r");
+        this.q = true;
+        this.k = true;
+    }
+
+    public final void e(RandomAccessFile randomAccessFile, int i) {
+        if (i != 0) {
+            byte[] bArr = new byte[i << 3];
+            randomAccessFile.read(bArr);
+            ByteBuffer wrap = ByteBuffer.wrap(bArr);
+            for (int i2 = 0; i2 < i; i2++) {
+                yl0 yl0Var = new yl0(i2);
+                yl0Var.c = wrap.getInt();
+                yl0Var.b = wrap.getInt();
+                this.e.add(yl0Var);
+            }
+        }
+    }
+
+    public final byte[] f(yl0 yl0Var) {
+        boolean z2 = this.f && Thread.currentThread().getName().startsWith("DispatchQueuePoolThreadSafety_");
+        byte[] bArr = z2 ? (byte[]) w.get(Thread.currentThread()) : this.g;
+        if (bArr != null && bArr.length >= yl0Var.b) {
+            return bArr;
+        }
+        byte[] bArr2 = new byte[(int) (yl0Var.b * 1.3f)];
+        if (!z2) {
+            this.g = bArr2;
+            return bArr2;
+        }
+        w.put(Thread.currentThread(), bArr2);
+        if (!x) {
+            x = true;
+            pm.i3(this.p, 5000L);
+        }
+        return bArr2;
+    }
+
+    public final int g(int i, Bitmap bitmap) {
+        RandomAccessFile randomAccessFile;
+        BitmapFactory.Options options;
+        if (!this.j) {
+            RandomAccessFile randomAccessFile2 = null;
+            try {
+                if (this.q || this.k) {
+                    if (!this.q || (randomAccessFile = this.s) == null) {
+                        randomAccessFile = new RandomAccessFile(this.m, "r");
+                        try {
+                            this.q = randomAccessFile.readBoolean();
+                            if (this.q && this.e.isEmpty()) {
+                                randomAccessFile.seek(randomAccessFile.readInt());
+                                e(randomAccessFile, randomAccessFile.readInt());
+                            }
+                            if (this.e.size() == 0) {
+                                this.q = false;
+                            }
+                            if (!this.q) {
+                                randomAccessFile.close();
+                                return -1;
+                            }
+                        } catch (FileNotFoundException unused) {
+                            randomAccessFile2 = randomAccessFile;
+                            if (this.j && randomAccessFile2 != null) {
+                                try {
+                                    randomAccessFile2.close();
+                                } catch (IOException e) {
+                                    e.printStackTrace();
+                                }
+                            }
+                            return -1;
+                        } catch (Throwable th) {
+                            th = th;
+                            randomAccessFile2 = randomAccessFile;
+                            qe4.g(th, false);
+                            int i2 = this.n + 1;
+                            this.n = i2;
+                            if (i2 > 10) {
+                                this.j = true;
+                            }
+                            if (this.j) {
+                                randomAccessFile2.close();
+                            }
+                            return -1;
+                        }
+                    }
+                    if (this.e.size() != 0) {
+                        yl0 yl0Var = (yl0) this.e.get(Utilities.j(i, this.e.size() - 1, 0));
+                        randomAccessFile.seek(yl0Var.c);
+                        byte[] f = f(yl0Var);
+                        randomAccessFile.readFully(f, 0, yl0Var.b);
+                        if (this.r) {
+                            this.s = null;
+                            randomAccessFile.close();
+                        } else {
+                            if (this.s != randomAccessFile) {
+                                b();
+                            }
+                            this.s = randomAccessFile;
+                        }
+                        if (this.t == null) {
+                            this.t = new BitmapFactory.Options();
+                        }
+                        boolean z2 = bitmap.getConfig() == Bitmap.Config.ALPHA_8;
+                        if (z2) {
+                            Bitmap bitmap2 = this.u;
+                            if (bitmap2 == null || bitmap2.getWidth() != bitmap.getWidth() || this.u.getHeight() != bitmap.getHeight()) {
+                                this.u = Bitmap.createBitmap(bitmap.getWidth(), bitmap.getHeight(), Bitmap.Config.ARGB_8888);
+                            }
+                            options = this.t;
+                            options.inBitmap = this.u;
+                        } else {
+                            options = this.t;
+                            options.inBitmap = bitmap;
+                        }
+                        BitmapFactory.decodeByteArray(f, 0, yl0Var.b, options);
+                        if (z2) {
+                            Utilities.extractAlpha(this.u, bitmap);
+                        }
+                        this.t.inBitmap = null;
+                        return 0;
+                    }
+                }
+            } catch (FileNotFoundException unused2) {
+            } catch (Throwable th2) {
+                th = th2;
+            }
+        }
+        return -1;
+    }
+
+    public final boolean h() {
+        return (this.q && this.k) ? false : true;
     }
 }

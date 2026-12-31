@@ -1,66 +1,73 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.Path;
 import android.graphics.RectF;
-import java.util.ArrayList;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class lqe {
-    public int a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class lqe extends TextView {
+    public static final /* synthetic */ int d = 0;
+    public final mqe a;
     public boolean b;
-    public pqe c;
-    public String d;
-    public long e;
-    public long f;
-    public float g;
-    public float h;
-    public float i;
-    public final RectF j = new RectF();
-    public final sn k;
-    public final /* synthetic */ rqe l;
+    public boolean c;
 
-    public lqe(rqe rqeVar) {
-        this.l = rqeVar;
-        this.k = new sn(360L, rqeVar, i63.h);
+    public lqe(mqe mqeVar, String str) {
+        super(mqeVar.getContext());
+        this.a = mqeVar;
+        wue wueVar = mqeVar.a;
+        setPadding(pm.M(12.66f), pm.M(9.33f), pm.M(12.66f), pm.M(9.33f));
+        bwe.X(this, ave.A6, wueVar);
+        setTypeface(pm.o());
+        setTextSize(1, 14.0f);
+        setText(str);
     }
 
-    public final void a(boolean z) {
-        rqe rqeVar = this.l;
-        if (rqeVar.getMeasuredWidth() > 0) {
-            pqe pqeVar = this.c;
-            if (pqeVar != null) {
-                if (!z) {
-                    return;
-                }
-                pqeVar.a();
-                this.c = null;
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        Path path;
+        Path path2;
+        Path path3;
+        Path path4;
+        boolean z = this.b;
+        mqe mqeVar = this.a;
+        if (z || this.c) {
+            canvas2 = canvas;
+            float M = pm.M(10.0f);
+            float[] fArr = mqeVar.c;
+            float f = mqeVar.h;
+            float f2 = this.b ? M : 0.0f;
+            fArr[1] = f2;
+            fArr[0] = f2;
+            fArr[3] = 0.0f;
+            fArr[2] = 0.0f;
+            fArr[5] = 0.0f;
+            fArr[4] = 0.0f;
+            if (!this.c) {
+                M = 0.0f;
             }
-            Long l = null;
-            boolean z2 = this.b;
-            String str = this.d;
-            int i = rqeVar.H1;
-            int i2 = rqeVar.K1;
-            int i3 = (i - i2) - i2;
-            int M = nm.M(38.0f);
-            long j = this.e;
-            if (j > 2) {
-                l = Long.valueOf(j);
-            }
-            this.c = new pqe(rqeVar, z2, str, i3, M, l, rqeVar.getMaxScrollDuration(), rqeVar.d1, rqeVar.e1, new vib(this, (byte) 27));
+            fArr[7] = M;
+            fArr[6] = M;
+            path = mqeVar.b;
+            path.rewind();
+            RectF rectF = pm.P;
+            rectF.set(f, f, getWidth() + f, ((this.c ? -1 : 1) * f) + getHeight());
+            path2 = mqeVar.b;
+            path2.addRoundRect(rectF, mqeVar.c, Path.Direction.CW);
+            path3 = mqeVar.b;
+            canvas2.drawPath(path3, mqeVar.d);
+            path4 = mqeVar.b;
+            canvas2.drawPath(path4, mqeVar.e);
+        } else {
+            float f3 = mqeVar.h;
+            float f4 = mqeVar.h;
+            canvas2 = canvas;
+            canvas2.drawRect(f3, f3, getWidth() + f4, getHeight() + f4, mqeVar.d);
+            float f5 = mqeVar.h;
+            canvas2.drawRect(f5, f5, getWidth() + f4, getHeight() + f4, mqeVar.e);
         }
-    }
-
-    public final void b() {
-        rqe rqeVar = this.l;
-        ArrayList arrayList = rqeVar.r;
-        int i = this.a;
-        if (i < 0 || i >= arrayList.size()) {
-            return;
-        }
-        jqe jqeVar = (jqe) arrayList.get(this.a);
-        if (rqeVar.getMeasuredWidth() <= 0 || jqeVar != null) {
-            return;
-        }
-        arrayList.set(this.a, new jqe(rqeVar, this.d, (rqeVar.getMeasuredWidth() - rqeVar.getPaddingLeft()) - rqeVar.getPaddingRight()));
+        super.onDraw(canvas2);
     }
 }

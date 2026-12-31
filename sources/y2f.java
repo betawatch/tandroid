@@ -1,27 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final /* synthetic */ class y2f implements d66, c66 {
-    public final /* synthetic */ x3f a;
-    public final /* synthetic */ dc7 b;
-    public final /* synthetic */ p31 c;
-    public final /* synthetic */ wq2 d;
-
-    public /* synthetic */ y2f(x3f x3fVar, dc7 dc7Var, p31 p31Var, wq2 wq2Var) {
-        this.a = x3fVar;
-        this.b = dc7Var;
-        this.c = p31Var;
-        this.d = wq2Var;
+public enum y2f extends s3f {
+    public y2f() {
+        super("DoctypeName", 52);
     }
 
-    @Override // d66
-    public final void a(String str) {
-        nm.h3(new g6b(this.a, this.b, str, this.c, this.d, (byte) 11));
-    }
-
-    @Override // c66
-    public final void l(Exception exc) {
-        nm.h3(new p1b(this.a, this.b, this.c, this.d, (byte) 19));
+    @Override // s3f
+    public final void c(c1f c1fVar, fl1 fl1Var) {
+        t0f t0fVar = c1fVar.m;
+        if (fl1Var.o()) {
+            t0fVar.e.append(fl1Var.e());
+            return;
+        }
+        char d = fl1Var.d();
+        if (d == 0) {
+            c1fVar.m(this);
+            t0fVar.e.append((char) 65533);
+            return;
+        }
+        if (d != ' ') {
+            n1f n1fVar = s3f.a;
+            if (d == '>') {
+                c1fVar.j();
+                c1fVar.c = n1fVar;
+                return;
+            } else if (d == 65535) {
+                c1fVar.l(this);
+                c1fVar.j();
+                c1fVar.c = n1fVar;
+                return;
+            } else if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                t0fVar.e.append(d);
+                return;
+            }
+        }
+        c1fVar.c = s3f.u0;
     }
 }

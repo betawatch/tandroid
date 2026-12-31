@@ -1,22 +1,34 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class eha implements RequestDelegate {
-    public final /* synthetic */ m6e a;
-    public final /* synthetic */ fha b;
+public final class eha extends mq {
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ bia d;
 
-    public eha(fha fhaVar, m6e m6eVar) {
-        this.b = fhaVar;
-        this.a = m6eVar;
+    public /* synthetic */ eha(bia biaVar, byte b) {
+        this.c = b;
+        this.d = biaVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        nm.h3(new e49(this, tL_error, this.a, (byte) 27));
+    @Override // mq
+    public final int i(int i) {
+        byte b = this.c;
+        bia biaVar = this.d;
+        switch (b) {
+            case 0:
+                if (i == 0) {
+                    return biaVar.B1.J;
+                }
+                return 1;
+            case 1:
+                yha yhaVar = biaVar.G1;
+                return (i == yhaVar.x || i == yhaVar.y || i == yhaVar.H || i == yhaVar.J || yhaVar.d(i) == 0) ? 4 : 1;
+            default:
+                if (i == 0) {
+                    return biaVar.C1.J;
+                }
+                return 1;
+        }
     }
 }

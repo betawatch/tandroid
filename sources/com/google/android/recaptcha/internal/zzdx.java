@@ -2,36 +2,36 @@ package com.google.android.recaptcha.internal;
 
 import android.app.Application;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-final class zzdx extends lqb implements lx4 {
+final class zzdx extends ajb implements vu4 {
     int zza;
     final /* synthetic */ Application zzb;
     final /* synthetic */ String zzc;
     final /* synthetic */ long zzd;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzdx(Application application, String str, long j, wy2 wy2Var) {
-        super(2, wy2Var);
+    public zzdx(Application application, String str, long j, hx2 hx2Var) {
+        super(2, hx2Var);
         this.zzb = application;
         this.zzc = str;
         this.zzd = j;
     }
 
-    @Override // oh0
-    public final wy2 create(Object obj, wy2 wy2Var) {
-        return new zzdx(this.zzb, this.zzc, this.zzd, wy2Var);
+    @Override // ih0
+    public final hx2 create(Object obj, hx2 hx2Var) {
+        return new zzdx(this.zzb, this.zzc, this.zzd, hx2Var);
     }
 
-    @Override // lx4
+    @Override // vu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzdx) create((rz2) obj, (wy2) obj2)).invokeSuspend(a8f.a);
+        return ((zzdx) create((cy2) obj, (hx2) obj2)).invokeSuspend(fgf.a);
     }
 
-    @Override // oh0
+    @Override // ih0
     public final Object invokeSuspend(Object obj) {
         int i = this.zza;
-        wzh.b(obj);
+        x7i.b(obj);
         if (i != 0) {
             return obj;
         }
@@ -40,7 +40,7 @@ final class zzdx extends lqb implements lx4 {
         long j = this.zzd;
         this.zza = 1;
         Object zzb = zzdz.zzb(application, str, j, this);
-        sz2 sz2Var = sz2.a;
-        return zzb == sz2Var ? sz2Var : zzb;
+        dy2 dy2Var = dy2.a;
+        return zzb == dy2Var ? dy2Var : zzb;
     }
 }

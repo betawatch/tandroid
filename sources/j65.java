@@ -1,190 +1,168 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.os.Build;
+import android.content.Context;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class j65 extends t55 {
-    public k65 H;
-    public k65 I;
-    public k65 J;
-    public a75 K;
-    public int L;
-    public short M;
-    public int N;
-    public short O;
-    public final RectF P;
-    public final v65 f;
-    public final e65 h;
-    public final iqh n;
-    public final iqh r;
-    public iqh s;
-    public boolean w = true;
-    public boolean x = true;
-    public int y = 1;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class j65 implements RequestDelegate {
+    public final /* synthetic */ byte a = 3;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object g;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object i;
 
-    public j65(v65 v65Var) {
-        k65 k65Var = k65.b;
-        this.H = k65Var;
-        this.I = k65Var;
-        this.J = k65Var;
-        this.M = (short) 255;
-        this.O = (short) 255;
-        this.P = new RectF();
-        this.f = v65Var;
-        this.h = v65Var instanceof e65 ? (e65) v65Var : null;
-        char c = v65Var instanceof c75 ? (char) 2 : (char) 1;
-        int i = Build.VERSION.SDK_INT;
-        if (c == 2) {
-            iqh g65Var = i >= 29 ? new g65(this) : new f65(this, false);
-            this.n = g65Var;
-            this.r = g65Var;
-        } else if (i >= 33) {
-            this.n = new i65(this);
-            this.r = new g65(this);
-        } else if (i >= 31) {
-            this.n = new h65(this);
-            this.r = new g65(this);
-        } else {
-            this.n = new f65(this, true);
-            this.r = new f65(this, false);
+    public /* synthetic */ j65(bf bfVar, l5 l5Var, nz5 nz5Var, long j, Context context, e eVar, int i, bnc bncVar) {
+        this.e = bfVar;
+        this.f = l5Var;
+        this.g = nz5Var;
+        this.b = j;
+        this.h = context;
+        this.c = eVar;
+        this.d = i;
+        this.i = bncVar;
+    }
+
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, final jxb jxbVar) {
+        byte b = this.a;
+        Object obj = this.i;
+        Object obj2 = this.h;
+        Object obj3 = this.g;
+        Object obj4 = this.c;
+        Object obj5 = this.f;
+        Object obj6 = this.e;
+        switch (b) {
+            case 0:
+                final ConnectionsManager connectionsManager = (ConnectionsManager) obj6;
+                final TwoStepVerificationActivity twoStepVerificationActivity = (TwoStepVerificationActivity) obj5;
+                final e eVar = (e) obj4;
+                final xt0 xt0Var = (xt0) obj3;
+                final t00 t00Var = (t00) obj2;
+                final t0c t0cVar = (t0c) obj;
+                final long j = this.b;
+                final int i = this.d;
+                pm.h3(new Runnable() { // from class: k65
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        jxb jxbVar2 = jxb.this;
+                        ConnectionsManager connectionsManager2 = connectionsManager;
+                        TwoStepVerificationActivity twoStepVerificationActivity2 = twoStepVerificationActivity;
+                        e eVar2 = eVar;
+                        long j2 = j;
+                        xt0 xt0Var2 = xt0Var;
+                        t00 t00Var2 = t00Var;
+                        int i2 = i;
+                        if (jxbVar2 == null) {
+                            hje hjeVar = new hje();
+                            hjeVar.ton = true;
+                            hjeVar.peer = gg7.w1(i2).n1(zhf.h(i2).e());
+                            hjeVar.tmp_password = ((lfd) tLObject).tmp_password;
+                            connectionsManager2.sendRequest(hjeVar, new gt0(i2, xt0Var2, t0cVar, twoStepVerificationActivity2, t00Var2, eVar2, j2));
+                            return;
+                        }
+                        if ("SRP_ID_INVALID".equals(jxbVar2.text)) {
+                            connectionsManager2.sendRequest(new twd(), new l65(twoStepVerificationActivity2, eVar2, j2, xt0Var2, t00Var2, i2), 8);
+                            return;
+                        }
+                        q65.a[i2] = false;
+                        twoStepVerificationActivity2.A0();
+                        if (q65.h(jxbVar2, twoStepVerificationActivity2)) {
+                            return;
+                        }
+                        if (!"PASSWORD_MISSING".equals(jxbVar2.text)) {
+                            if (!"PASSWORD_HASH_INVALID".equals(jxbVar2.text)) {
+                                twoStepVerificationActivity2.finishFragment();
+                            }
+                            j41.c0(jxbVar2);
+                            return;
+                        }
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, twoStepVerificationActivity2.getResourceProvider(), twoStepVerificationActivity2.getParentActivity());
+                        String M0 = rf6.M0(2131751220, null);
+                        bf bfVar = alertDialog$Builder.a;
+                        bfVar.V = M0;
+                        bfVar.X = rf6.M0(2131749162, null);
+                        alertDialog$Builder.g(rf6.M0(2131752532, null), null);
+                        alertDialog$Builder.j(rf6.M0(2131751214, null), new m65(twoStepVerificationActivity2, (byte) 0));
+                        twoStepVerificationActivity2.showDialog(bfVar);
+                    }
+                });
+                break;
+            case 1:
+                pm.h3(new lt0((bf) obj6, tLObject, (l5) obj5, (nz5) obj3, this.b, (Context) obj2, (e) obj4, this.d, (bnc) obj));
+                break;
+            case 2:
+                pm.h3(new lt0((yjf) obj6, tLObject, this.d, (Context) obj5, (wue) obj4, (j41) obj3, (Boolean) obj2, this.b, (cz7) obj));
+                break;
+            default:
+                Context context = (Context) obj6;
+                wue wueVar = (wue) obj5;
+                byte[] bArr = (byte[]) obj4;
+                Runnable runnable = (Runnable) obj3;
+                j41 j41Var = (j41) obj2;
+                Runnable runnable2 = (Runnable) obj;
+                if (tLObject == null) {
+                    if (jxbVar != null && "AD_EXPIRED".equalsIgnoreCase(jxbVar.text)) {
+                        pm.i3(new vf9(runnable, j41Var, context, wueVar, (byte) 1), 200L);
+                        break;
+                    }
+                } else if (!(tLObject instanceof nhd)) {
+                    if (!(tLObject instanceof ohd)) {
+                        if (tLObject instanceof mhd) {
+                            pm.i3(new lw8((Object) runnable, (Object) j41Var, this.d, (byte) 5), 200L);
+                            break;
+                        }
+                    } else {
+                        pm.i3(new vf9(runnable, j41Var, context, wueVar, (byte) 0), 200L);
+                        break;
+                    }
+                } else {
+                    pm.h3(new vi3((nhd) tLObject, context, wueVar, this.b, bArr, runnable, j41Var, runnable2, (byte) 1));
+                    break;
+                }
+                break;
         }
-        g(this.b);
     }
 
-    public static float k(float f, int i, int i2) {
-        return (((float) Math.floor((f - r3) / r4)) * i2) + i;
+    public /* synthetic */ j65(yjf yjfVar, int i, Context context, wue wueVar, j41 j41Var, Boolean bool, long j, cz7 cz7Var) {
+        this.e = yjfVar;
+        this.d = i;
+        this.f = context;
+        this.c = wueVar;
+        this.g = j41Var;
+        this.h = bool;
+        this.b = j;
+        this.i = cz7Var;
     }
 
-    @Override // t55
-    public final void a() {
-        Rect bounds = getBounds();
-        if (bounds.isEmpty()) {
-            this.s.b();
-            return;
-        }
-        RectF rectF = this.P;
-        rectF.set(bounds);
-        rectF.offset(this.d, this.e);
-        this.s.a(bounds, rectF);
+    public /* synthetic */ j65(Context context, wue wueVar, long j, byte[] bArr, Runnable runnable, j41 j41Var, Runnable runnable2, int i) {
+        this.e = context;
+        this.f = wueVar;
+        this.b = j;
+        this.c = bArr;
+        this.g = runnable;
+        this.h = j41Var;
+        this.i = runnable2;
+        this.d = i;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x002a, code lost:
-    
-        if ((r0 instanceof f65) != false) goto L10;
-     */
-    @Override // android.graphics.drawable.Drawable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        if (bounds.isEmpty() || this.c <= 0) {
-            return;
-        }
-        canvas.save();
-        canvas.clipRect(bounds);
-        canvas.translate(bounds.left, bounds.top);
-        if (!canvas.isHardwareAccelerated()) {
-            iqh iqhVar = this.s;
-            iqhVar.getClass();
-        }
-        this.s.c(canvas);
-        canvas.restore();
-    }
-
-    @Override // t55
-    public final boolean e() {
-        return this.s.d();
-    }
-
-    @Override // t55
-    public final void f(int i) {
-        this.s.e(i / 255.0f);
-        invalidateSelf();
-    }
-
-    @Override // t55
-    public final void g(u65 u65Var) {
-        boolean z = u65Var.a;
-        iqh iqhVar = this.r;
-        iqh iqhVar2 = z ? this.n : iqhVar;
-        iqh iqhVar3 = this.s;
-        if (iqhVar3 != iqhVar2) {
-            if (iqhVar3 != null) {
-                iqhVar3.b();
-            }
-            this.s = iqhVar2;
-            iqhVar2.e(this.c / 255.0f);
-            if (this.s == iqhVar) {
-                this.x = true;
-            } else {
-                this.w = true;
-            }
-            invalidateSelf();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override // t55
-    public final boolean j() {
-        this.s.getClass();
-        return !(r0 instanceof f65);
-    }
-
-    public final LinearGradient l(k65 k65Var, float f, float f2, int i, int i2) {
-        int i3 = k65Var == null ? -1 : k65Var.a;
-        float f3 = 0.0f;
-        float f4 = f - 0.0f;
-        float max = Math.max(0.0f, f4 - f2);
-        if (i3 != -1) {
-            max = Math.min(i3, max);
-        }
-        float f5 = 1.0f / i2;
-        int i4 = this.y;
-        boolean z = i4 == 1 || i4 == 2;
-        if (z) {
-            f3 = -0.0f;
-        } else {
-            f4 = 0.0f;
-        }
-        float f6 = (f4 + f3) * f5;
-        float max2 = (Math.max(max * f5, 0.001f) * (z ? -1.0f : 1.0f)) + f6;
-        int[] iArr = new int[8];
-        a95.a(a95.i, i, iArr);
-        int i5 = this.y;
-        return (i5 == 1 || i5 == 4) ? new LinearGradient(0.0f, max2, 0.0f, f6, iArr, (float[]) null, Shader.TileMode.CLAMP) : new LinearGradient(max2, 0.0f, f6, 0.0f, iArr, (float[]) null, Shader.TileMode.CLAMP);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        this.w = true;
-        this.x = true;
-    }
-
-    @Override // t55, rle
-    public final void updateColors() {
-        a75 a75Var = this.K;
-        if (a75Var != null) {
-            this.L = yle.q1(this.M / 255.0f, a75Var.b);
-            this.N = yle.q1(this.O / 255.0f, this.K.b);
-        }
-        this.w = true;
-        this.x = true;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public /* synthetic */ j65(ConnectionsManager connectionsManager, TwoStepVerificationActivity twoStepVerificationActivity, e eVar, long j, xt0 xt0Var, t00 t00Var, int i, t0c t0cVar) {
+        this.e = connectionsManager;
+        this.f = twoStepVerificationActivity;
+        this.c = eVar;
+        this.b = j;
+        this.g = xt0Var;
+        this.h = t00Var;
+        this.d = i;
+        this.i = t0cVar;
     }
 }

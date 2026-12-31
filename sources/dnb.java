@@ -1,45 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class dnb {
-    public static final dnb e;
-    public boolean a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-    static {
-        dnb dnbVar = new dnb();
-        dnbVar.a = true;
-        dnbVar.b = true;
-        dnbVar.c = false;
-        dnbVar.d = false;
-        e = dnbVar;
-        dnbVar.a = true;
-        dnbVar.b = true;
-        dnbVar.c = false;
-        dnbVar.d = false;
-    }
-
-    public static String a(String str, Class cls, boolean z) {
-        if (cls == null) {
-            return "ANONYMOUS";
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class dnb extends cnb {
+    @Override // cnb, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.can_modify_custom_description = TLObject.hasFlag(readInt32, 2);
+        this.icon = inputSerializedData.readInt64(z);
+        this.company = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.custom_description = toe.a(inputSerializedData.readString(z));
         }
-        if (cls.isArray()) {
-            Class<?> componentType = cls.getComponentType();
-            StringBuffer stringBuffer = new StringBuffer();
-            stringBuffer.append(a(componentType.getName(), componentType, z));
-            stringBuffer.append("[]");
-            return stringBuffer.toString();
-        }
-        if (!z) {
-            return str.replace('$', '.');
-        }
-        int lastIndexOf = str.lastIndexOf(46);
-        if (lastIndexOf != -1) {
-            str = str.substring(lastIndexOf + 1);
-        }
-        return str.replace('$', '.');
     }
 }

@@ -1,53 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class uje extends FrameLayout {
-    public final ImageView a;
-    public final bwa b;
-    public final ule c;
-    public boolean d;
+public final class uje extends TLMethod {
+    public c2c call;
+    public String title;
 
-    public uje(Context context, ule uleVar) {
-        super(context);
-        this.c = uleVar;
-        bwa bwaVar = new bwa(context);
-        this.b = bwaVar;
-        ane.W(bwaVar, yle.d5, uleVar);
-        bwaVar.setTextSize(16);
-        bwaVar.setGravity(19);
-        addView(bwaVar, euh.d(-1, 48.0f, 16, 22.0f, 0.0f, 56.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        ane.s(imageView, yle.w6, uleVar, PorterDuff.Mode.SRC_IN);
-        addView(imageView, euh.d(24, 24.0f, 8388629, 0.0f, 0.0f, 16.0f, 0.0f));
-        int i = yle.b5;
-        int i2 = qle.a;
-        int v0 = yle.v0(null, i, false);
-        setBackground(qle.d(v0, qle.b(v0), new float[0]));
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return g8d.a(inputSerializedData, i, z);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (this.d) {
-            ule uleVar = this.c;
-            Paint c = uleVar != null ? uleVar.c("paintDivider") : null;
-            if (c == null) {
-                c = yle.h0;
-            }
-            canvas.drawLine(nm.M(22.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, c);
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "phone.editGroupCallTitle";
     }
 
-    public void setDivider(boolean z) {
-        this.d = z;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(480685066);
+        this.call.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.title);
     }
 }

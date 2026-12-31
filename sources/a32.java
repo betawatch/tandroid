@@ -1,36 +1,41 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class a32 implements t22, sbf, tbf {
-    public final /* synthetic */ g32 a;
+public final /* synthetic */ class a32 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b32 b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ int d;
 
-    public /* synthetic */ a32(g32 g32Var) {
-        this.a = g32Var;
+    public /* synthetic */ a32(b32 b32Var, String str, int i, byte b) {
+        this.a = b;
+        this.b = b32Var;
+        this.c = str;
+        this.d = i;
     }
 
-    @Override // tbf
-    public final Boolean f(v6f v6fVar, View view, Integer num, Float f, Float f2) {
-        this.a.e0(v6fVar, view);
-        return Boolean.TRUE;
-    }
-
-    @Override // t22
-    public final float get() {
-        g32 g32Var = this.a;
-        float bottom = g32Var.O.getBottom();
-        dn3 dn3Var = g32Var.R;
-        if (dn3Var == null) {
-            return bottom;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                b32 b32Var = this.b;
+                String str = this.c;
+                int i = this.d;
+                b32Var.getClass();
+                pm.h3(new a32(b32Var, str, i, (byte) 1));
+                break;
+            default:
+                b32 b32Var2 = this.b;
+                String str2 = this.c;
+                int i2 = this.d;
+                b32Var2.getClass();
+                int i3 = zhf.w0;
+                Utilities.g.b(new p01(b32Var2, str2, new ArrayList(uv2.r(i3).c0.values()), new ArrayList(uv2.r(i3).i0), i3, i2));
+                break;
         }
-        return Math.max(bottom, nm.V1(bottom, ((dn3Var.getPaddingBottom() + (dn3Var.getPaddingTop() + dn3Var.getTop())) + dn3Var.getMetadata().g.a) - nm.M(14.0f), dn3Var.getMetadata().c.a));
-    }
-
-    @Override // sbf
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.e0((v6f) obj, (View) obj2);
     }
 }

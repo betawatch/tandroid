@@ -1,57 +1,38 @@
 // default package
 
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.SortedSet;
+import android.content.Context;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class fla extends ela implements SortedSet {
-    @Override // java.util.SortedSet
-    public final Comparator comparator() {
-        return ((SortedSet) this.a).comparator();
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class fla extends hh3 {
+    public final /* synthetic */ gla e5;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fla(gla glaVar, Context context, int i, wue wueVar) {
+        super(null, context, true, i, wueVar);
+        this.e5 = glaVar;
     }
 
-    @Override // java.util.SortedSet
-    public final Object first() {
-        Iterator it = this.a.iterator();
-        it.getClass();
-        ut8 ut8Var = this.b;
-        ut8Var.getClass();
-        while (it.hasNext()) {
-            Object next = it.next();
-            if (ut8Var.apply(next)) {
-                return next;
-            }
+    @Override // hh3
+    public final boolean V() {
+        return false;
+    }
+
+    @Override // hh3
+    public final boolean getIsPinned() {
+        gla glaVar = this.e5;
+        ArrayList arrayList = glaVar.f;
+        yja yjaVar = glaVar.s;
+        if (yjaVar == null || yjaVar.getAdapter() != glaVar) {
+            return false;
         }
-        wa5.o();
-        return null;
-    }
-
-    @Override // java.util.SortedSet
-    public final SortedSet headSet(Object obj) {
-        return new fla(((SortedSet) this.a).headSet(obj), this.b);
-    }
-
-    @Override // java.util.SortedSet
-    public final Object last() {
-        SortedSet sortedSet = (SortedSet) this.a;
-        while (true) {
-            Object last = sortedSet.last();
-            if (this.b.apply(last)) {
-                return last;
-            }
-            sortedSet = sortedSet.headSet(last);
+        glaVar.s.getClass();
+        int U = RecyclerView.U(this);
+        if (U < 0 || U >= arrayList.size()) {
+            return false;
         }
-    }
-
-    @Override // java.util.SortedSet
-    public final SortedSet subSet(Object obj, Object obj2) {
-        return new fla(((SortedSet) this.a).subSet(obj, obj2), this.b);
-    }
-
-    @Override // java.util.SortedSet
-    public final SortedSet tailSet(Object obj) {
-        return new fla(((SortedSet) this.a).tailSet(obj), this.b);
+        return ((ox9) arrayList.get(U)).b;
     }
 }

@@ -1,89 +1,65 @@
 // default package
 
-import java.util.ArrayList;
+import android.os.SystemClock;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public abstract class fg9 extends bh9 {
-    public boolean c;
-    public boolean d;
-    public ArrayList e;
-    public ArrayList f;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class fg9 {
+    public final double a;
+    public final double b;
+    public final long c;
+    public final long d;
+    public final int e;
+    public final ArrayBlockingQueue f;
+    public final ThreadPoolExecutor g;
+    public final ncf h;
+    public final oj3 i;
+    public int j;
+    public long k;
 
-    public final void E() {
-        this.c = false;
-        if (!this.d && this.e.isEmpty() && this.f.isEmpty()) {
-            return;
-        }
-        ((lu1) this).J(false);
+    public fg9(ncf ncfVar, xea xeaVar, oj3 oj3Var) {
+        double d = xeaVar.d;
+        double d2 = xeaVar.e;
+        this.a = d;
+        this.b = d2;
+        this.c = xeaVar.f * 1000;
+        this.h = ncfVar;
+        this.i = oj3Var;
+        this.d = SystemClock.elapsedRealtime();
+        int i = (int) d;
+        this.e = i;
+        ArrayBlockingQueue arrayBlockingQueue = new ArrayBlockingQueue(i);
+        this.f = arrayBlockingQueue;
+        this.g = new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, arrayBlockingQueue);
+        this.j = 0;
+        this.k = 0L;
     }
 
-    @Override // gh9
-    public void f() {
-        if (this.c) {
-            this.d = true;
-        } else {
-            super.f();
+    public final int a() {
+        if (this.k == 0) {
+            this.k = System.currentTimeMillis();
         }
+        int currentTimeMillis = (int) ((System.currentTimeMillis() - this.k) / this.c);
+        int size = this.f.size();
+        int i = this.j;
+        int min = size == this.e ? Math.min(100, i + currentTimeMillis) : Math.max(0, i - currentTimeMillis);
+        if (this.j != min) {
+            this.j = min;
+            this.k = System.currentTimeMillis();
+        }
+        return min;
     }
 
-    @Override // gh9
-    public void g(int i) {
-        if (this.c) {
-            return;
+    public final void b(aa0 aa0Var, TaskCompletionSource taskCompletionSource) {
+        String str = "Sending report through Google DataTransport: " + aa0Var.b;
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", str, null);
         }
-        super.g(i);
-    }
-
-    @Override // gh9
-    public void i(int i) {
-        ArrayList arrayList = this.e;
-        if (!this.c) {
-            super.i(i);
-        } else {
-            arrayList.add(Integer.valueOf(i));
-            arrayList.add(1);
-        }
-    }
-
-    @Override // gh9
-    public void m(int i, int i2) {
-        if (this.c) {
-            return;
-        }
-        super.m(i, i2);
-    }
-
-    @Override // gh9
-    public void p(int i, int i2) {
-        ArrayList arrayList = this.e;
-        if (!this.c) {
-            super.p(i, i2);
-        } else {
-            arrayList.add(Integer.valueOf(i));
-            arrayList.add(Integer.valueOf(i2));
-        }
-    }
-
-    @Override // gh9
-    public void q(int i, int i2) {
-        ArrayList arrayList = this.f;
-        if (!this.c) {
-            super.q(i, i2);
-        } else {
-            arrayList.add(Integer.valueOf(i));
-            arrayList.add(Integer.valueOf(i2));
-        }
-    }
-
-    @Override // gh9
-    public void s(int i) {
-        ArrayList arrayList = this.f;
-        if (!this.c) {
-            super.s(i);
-        } else {
-            arrayList.add(Integer.valueOf(i));
-            arrayList.add(1);
-        }
+        this.h.a(new mb0(null, aa0Var.a, xr8.c, null), new th((Object) this, (Object) taskCompletionSource, SystemClock.elapsedRealtime() - this.d < 2000, (Object) aa0Var, (byte) 6));
     }
 }

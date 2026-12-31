@@ -1,41 +1,72 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
+import android.content.Context;
+import android.os.Build;
+import android.view.Surface;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final /* synthetic */ class zmf implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
+public final class zmf {
+    public final Context a;
+    public boolean b;
+    public wmf c;
+    public boolean d;
+    public Surface e;
+    public float f;
+    public float g;
+    public float h = 1.0f;
+    public int i = 0;
+    public long j;
+    public long k;
+    public long l;
+    public long m;
+    public long n;
+    public long o;
+    public long p;
+    public long q;
 
-    public /* synthetic */ zmf(VoIPService voIPService, byte b) {
-        this.a = b;
-        this.b = voIPService;
+    public zmf(Context context) {
+        this.a = context;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.destroyConverting();
-                break;
-            case 1:
-                voIPService.lambda$updateConnectionState$79();
-                break;
-            case 2:
-                voIPService.lambda$updateConnectionState$80();
-                break;
-            case 3:
-                voIPService.lambda$playConnectedSound$85();
-                break;
-            case 4:
-                voIPService.lambda$onConnectionStateChanged$114();
-                break;
-            default:
-                voIPService.lambda$onConnectionStateChanged$115();
-                break;
+    public final void a() {
+        Surface surface;
+        if (Build.VERSION.SDK_INT < 30 || (surface = this.e) == null || this.i == Integer.MIN_VALUE || this.g == 0.0f || !surface.isValid()) {
+            return;
         }
+        this.g = 0.0f;
+        bna.x(this.e, 0.0f);
+    }
+
+    public final void b() {
+        this.o = -1L;
+        this.l = -1L;
+        this.n = -9223372036854775807L;
+        this.j = 0L;
+        this.k = 0L;
+    }
+
+    public final void c(boolean z) {
+        Surface surface;
+        float f;
+        if (Build.VERSION.SDK_INT < 30 || (surface = this.e) == null || this.i == Integer.MIN_VALUE || !surface.isValid()) {
+            return;
+        }
+        if (this.d) {
+            float f2 = this.f;
+            if (f2 != -1.0f) {
+                f = f2 * this.h;
+                if (z && this.g == f) {
+                    return;
+                }
+                this.g = f;
+                bna.x(this.e, f);
+            }
+        }
+        f = 0.0f;
+        if (z) {
+        }
+        this.g = f;
+        bna.x(this.e, f);
     }
 }

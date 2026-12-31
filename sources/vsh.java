@@ -1,26 +1,19 @@
 // default package
 
-import android.os.Parcel;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class vsh extends h5g implements byh {
-    public vsh() {
-        super("com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 8);
+public final class vsh implements lw7 {
+    public static final vsh a = new vsh();
+
+    static {
+        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)), 3)));
     }
 
-    @Override // h5g
-    public final boolean e(Parcel parcel, int i) {
-        if (i != 1) {
-            if (i != 2) {
-                return false;
-            }
-            zze();
-            return true;
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        ubh ubhVar = (ubh) rmg.a(parcel, ubh.CREATOR);
-        rmg.b(parcel);
-        t(ubhVar);
-        return true;
+        throw null;
     }
 }

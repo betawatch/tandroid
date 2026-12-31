@@ -1,1142 +1,435 @@
 // default package
 
-import android.app.Activity;
-import android.content.Intent;
-import android.content.SharedPreferences;
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import android.graphics.RectF;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.RemoteException;
+import android.content.ClipboardManager;
+import android.text.TextUtils;
 import android.text.style.CharacterStyle;
-import android.util.Log;
+import android.text.style.URLSpan;
 import android.view.View;
-import android.webkit.WebView;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import android.view.ViewGroup;
+import android.view.ViewParent;
+import android.widget.TextView;
+import j$.util.Objects;
 import java.io.File;
-import java.io.FileOutputStream;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.locks.ReentrantLock;
-import org.chromium.support_lib_boundary.StaticsBoundaryInterface;
-import org.chromium.support_lib_boundary.WebViewProviderBoundaryInterface;
-import org.chromium.support_lib_boundary.WebViewProviderFactoryBoundaryInterface;
-import org.telegram.messenger.Utilities;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
-import org.telegram.ui.StickersActivity;
+import org.telegram.tgnet.Vector;
+import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class q8b implements cua, doa, yob, v8a, id2, f9, ojf, vh8, s0g, t7g, c8g, pj9, ifg, ye6, OnCompleteListener, cka {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class q8b implements Runnable {
     public final /* synthetic */ byte a;
-    public Object b;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public q8b() {
-        this.a = (byte) 2;
-        this.b = new yji((byte) 18);
+    public /* synthetic */ q8b(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    @Override // id2
-    public final boolean A1(pd2 pd2Var, bxb bxbVar) {
-        return false;
-    }
-
-    @Override // cka
-    public final /* synthetic */ void B(aja ajaVar) {
-        ((zxh) this.b).h = (df1) ajaVar;
-    }
-
-    @Override // id2
-    public final void B1(dc7 dc7Var, String str, String str2, String str3, String str4, int i, int i2) {
-        toe toeVar = (toe) this.b;
-        vib vibVar = toeVar.I;
-        if (toeVar.a()) {
-            toeVar.H = 2;
-            nm.r(vibVar);
-            nm.i3(vibVar, 5000L);
-        }
-    }
-
-    @Override // cka
-    public final void C(aja ajaVar, boolean z) {
-        zxh.j.b("onSessionResumed with wasSuspended = %b", Boolean.valueOf(z));
-        zxh zxhVar = (zxh) this.b;
-        zxhVar.h = (df1) ajaVar;
-        zxhVar.c();
-        ryh.h(zxhVar.g);
-        s9i b = zxhVar.c.b(zxhVar.g);
-        g9i m = h9i.m(b.d());
-        m.c();
-        h9i.p((h9i) m.b, z);
-        b.c();
-        u9i.p((u9i) b.b, (h9i) m.a());
-        zxhVar.a.a((u9i) b.a(), ex7.D3);
-        zxh.b(zxhVar);
-        zxhVar.e();
-    }
-
-    @Override // id2
-    public final boolean C0(long j) {
-        return false;
-    }
-
-    @Override // cka
-    public final /* bridge */ /* synthetic */ void D(aja ajaVar, int i) {
-        zxh zxhVar = (zxh) this.b;
-        zxhVar.h = (df1) ajaVar;
-        zxh.a(zxhVar, i);
-    }
-
-    @Override // cua
-    public final float E0() {
-        int h;
-        switch (this.a) {
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:105:0x01e9  */
+    /* JADX WARN: Removed duplicated region for block: B:108:0x01f0  */
+    /* JADX WARN: Removed duplicated region for block: B:114:0x01e0  */
+    /* JADX WARN: Removed duplicated region for block: B:201:0x03b4 A[Catch: all -> 0x03de, TryCatch #2 {all -> 0x03de, blocks: (B:185:0x02fb, B:188:0x030b, B:190:0x032b, B:192:0x0335, B:194:0x0345, B:196:0x034b, B:199:0x039c, B:201:0x03b4, B:202:0x03b8, B:207:0x036f, B:209:0x0373), top: B:184:0x02fb }] */
+    /* JADX WARN: Removed duplicated region for block: B:97:0x01c5  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        int i;
+        boolean z;
+        ogc ogcVar;
+        long j;
+        v84 v84Var;
+        eb8 eb8Var;
+        y40 y40Var;
+        bb9 bb9Var;
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
             case 0:
-                h = di0.h(((l9b) this.b).f0);
+                gg7.w1(((s8b) obj2).Q.a).S1().b0((m7d) obj);
                 break;
-            default:
-                h = di0.h(((wfe) this.b).f0);
+            case 1:
+                s8b s8bVar = (s8b) obj2;
+                jxb jxbVar = (jxb) obj;
+                bbb bbbVar = s8bVar.c;
+                bbbVar.w = true;
+                t8b t8bVar = s8bVar.Q;
+                if (t8bVar.m(jxbVar)) {
+                    bbbVar.x = null;
+                } else {
+                    bbbVar.x = jxbVar;
+                }
+                s8bVar.d = true;
+                s8bVar.M = true;
+                s8bVar.L = true;
+                t8bVar.w.d(bbbVar);
                 break;
-        }
-        return h50.d(9.66f, h, 0);
-    }
-
-    @Override // id2
-    public final boolean E1() {
-        return false;
-    }
-
-    @Override // doa
-    public final void G() {
-        ((StickersActivity) this.b).m0();
-    }
-
-    @Override // id2
-    public final void H(pd2 pd2Var, int i, float f, float f2, boolean z) {
-        toe toeVar = (toe) this.b;
-        vib vibVar = toeVar.I;
-        if (toeVar.a()) {
-            toeVar.H = 0;
-            pd2Var.invalidate();
-            nm.r(vibVar);
-            nm.i3(vibVar, 5000L);
-        }
-    }
-
-    @Override // c8g
-    public final void I(int i) {
-        wu2 wu2Var;
-        q9g q9gVar = (q9g) this.b;
-        ReentrantLock reentrantLock = q9gVar.o;
-        reentrantLock.lock();
-        try {
-            if (q9gVar.n || (wu2Var = q9gVar.m) == null || !wu2Var.d()) {
-                q9gVar.n = false;
-                q9gVar.b.I(i);
-                q9gVar.m = null;
-                q9gVar.l = null;
-            } else {
-                q9gVar.n = true;
-                q9gVar.e.onConnectionSuspended(i);
-            }
-        } finally {
-            reentrantLock.unlock();
-        }
-    }
-
-    @Override // cua
-    public final int I0() {
-        switch (this.a) {
-            case 0:
-                return ((l9b) this.b).g0;
-            default:
-                return ((wfe) this.b).g0;
-        }
-    }
-
-    @Override // id2
-    public final boolean J() {
-        return false;
-    }
-
-    @Override // id2
-    public final boolean K1(nn nnVar) {
-        return false;
-    }
-
-    @Override // id2
-    public final boolean L() {
-        return false;
-    }
-
-    @Override // id2
-    public final boolean M1(pd2 pd2Var, k2d k2dVar) {
-        return false;
-    }
-
-    @Override // id2
-    public final int N() {
-        return 0;
-    }
-
-    @Override // id2
-    public final int P(pd2 pd2Var) {
-        return 0;
-    }
-
-    @Override // id2
-    public final hw1 R() {
-        return null;
-    }
-
-    @Override // id2
-    public final go8 R1() {
-        return null;
-    }
-
-    @Override // cka
-    public final /* bridge */ /* synthetic */ void T(aja ajaVar, int i) {
-        zxh zxhVar = (zxh) this.b;
-        zxhVar.h = (df1) ajaVar;
-        zxh.a(zxhVar, i);
-    }
-
-    @Override // id2
-    public final boolean T1(long j) {
-        return false;
-    }
-
-    @Override // s0g
-    public final String[] U() {
-        return ((WebViewProviderFactoryBoundaryInterface) this.b).getSupportedFeatures();
-    }
-
-    @Override // id2
-    public final boolean U0(pd2 pd2Var, gvc gvcVar) {
-        return false;
-    }
-
-    @Override // c8g
-    public final void V(Bundle bundle) {
-        q9g q9gVar = (q9g) this.b;
-        ReentrantLock reentrantLock = q9gVar.o;
-        reentrantLock.lock();
-        try {
-            Bundle bundle2 = q9gVar.k;
-            if (bundle2 == null) {
-                q9gVar.k = bundle;
-            } else if (bundle != null) {
-                bundle2.putAll(bundle);
-            }
-            q9gVar.l = wu2.f;
-            q9gVar.j();
-        } finally {
-            reentrantLock.unlock();
-        }
-    }
-
-    @Override // id2
-    public final String W0(pd2 pd2Var) {
-        return null;
-    }
-
-    @Override // id2
-    public final boolean X() {
-        return false;
-    }
-
-    @Override // id2
-    public final boolean X1(dc7 dc7Var) {
-        return true;
-    }
-
-    @Override // id2
-    public final CharacterStyle Y(pd2 pd2Var) {
-        return null;
-    }
-
-    @Override // ojf
-    public final void Z(ArrayList arrayList) {
-        ijf ijfVar = ((qjf) this.b).P;
-        if (ijfVar == null) {
-            return;
-        }
-        ijfVar.a(arrayList);
-    }
-
-    @Override // id2
-    public final boolean Z1(pd2 pd2Var) {
-        return false;
-    }
-
-    @Override // ojf
-    public final void a(float f) {
-        qjf qjfVar = (qjf) this.b;
-        View[] viewArr = qjfVar.e;
-        if (f == 1.0f) {
-            if (viewArr[1] != null) {
-                qjfVar.G();
-                qjfVar.h.put(qjfVar.f[1], viewArr[1]);
-                qjfVar.removeView(viewArr[1]);
-                qjfVar.F(viewArr[0], 0.0f);
-                viewArr[1] = null;
-            }
-            qjfVar.A(qjfVar.b);
-            return;
-        }
-        View view = viewArr[1];
-        if (view == null) {
-            return;
-        }
-        if (qjfVar.H) {
-            qjfVar.F(view, (1.0f - f) * viewArr[0].getMeasuredWidth());
-            qjfVar.F(viewArr[0], (-r0.getMeasuredWidth()) * f);
-        } else {
-            qjfVar.F(view, (1.0f - f) * (-viewArr[0].getMeasuredWidth()));
-            qjfVar.F(viewArr[0], r0.getMeasuredWidth() * f);
-        }
-        qjfVar.x(false);
-    }
-
-    @Override // id2
-    public final boolean a0() {
-        return ((toe) this.b).a();
-    }
-
-    @Override // id2
-    public final boolean a1(pd2 pd2Var, TL_iv.PageBlock pageBlock) {
-        return false;
-    }
-
-    @Override // pj9
-    public final void accept(Object obj, Object obj2) {
-        byte b = 0;
-        byte b2 = 1;
-        switch (this.a) {
-            case 15:
-                gc8 gc8Var = (gc8) this.b;
-                acg acgVar = (acg) obj;
-                Bundle B = acgVar.B();
-                B.putBoolean("com.google.android.gms.wallet.EXTRA_USING_AUTO_RESOLVABLE_RESULT", true);
-                qbg qbgVar = new qbg((TaskCompletionSource) obj2, b);
+            case 2:
+                s8b s8bVar2 = (s8b) obj2;
+                s8bVar2.c.c((File) obj);
+                pm.h3(new p8b(s8bVar2, r3));
+                break;
+            case 3:
+                ((e9b) obj2).j((ArrayList) obj);
+                break;
+            case 4:
+                z7b z7bVar = (z7b) obj;
+                wi7 wi7Var = ((e9b) obj2).b;
+                SQLiteDatabase sQLiteDatabase = wi7Var.b;
+                LongSparseIntArray longSparseIntArray = new LongSparseIntArray();
                 try {
-                    qii qiiVar = (qii) acgVar.k();
-                    Parcel obtain = Parcel.obtain();
-                    obtain.writeInterfaceToken("com.google.android.gms.wallet.internal.IOwService");
-                    int i = ang.a;
-                    obtain.writeInt(1);
-                    gc8Var.writeToParcel(obtain, 0);
-                    obtain.writeInt(1);
-                    B.writeToParcel(obtain, 0);
-                    obtain.writeStrongBinder(qbgVar);
-                    try {
-                        qiiVar.a.transact(19, obtain, null, 1);
-                        obtain.recycle();
-                        return;
-                    } catch (Throwable th) {
-                        obtain.recycle();
-                        throw th;
+                    SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized("SELECT dialog_id, max_read FROM stories_counter", new Object[0]);
+                    while (queryFinalized.next()) {
+                        longSparseIntArray.put(queryFinalized.longValue(0), queryFinalized.intValue(1));
                     }
-                } catch (RemoteException e) {
-                    Log.e("WalletClientImpl", "RemoteException getting payment data", e);
-                    Bundle bundle = Bundle.EMPTY;
-                    qbgVar.R(Status.h, null);
+                } catch (Exception e) {
+                    wi7Var.p(e, true);
+                }
+                pm.h3(new q8b(z7bVar, longSparseIntArray, (byte) 5));
+                break;
+            case 5:
+                ((z7b) obj2).a((LongSparseIntArray) obj);
+                break;
+            case 6:
+                ((e9b) obj2).f((z7b) obj);
+                break;
+            case 7:
+                ((z7b) obj2).a((dtd) obj);
+                break;
+            case 8:
+                e9b e9bVar = (e9b) obj2;
+                m7d m7dVar = (m7d) obj;
+                wi7 wi7Var2 = e9bVar.b;
+                SQLiteDatabase sQLiteDatabase2 = wi7Var2.b;
+                try {
+                    long n = nth.n(m7dVar.peer);
+                    e0d e0dVar = m7dVar.story;
+                    int i2 = e0dVar.id;
+                    if (e0dVar instanceof g0d) {
+                        Locale locale = Locale.US;
+                        SQLiteCursor queryFinalized2 = sQLiteDatabase2.queryFinalized("SELECT data, custom_params FROM stories WHERE dialog_id = " + n + " AND story_id = " + i2, new Object[0]);
+                        if (queryFinalized2.next()) {
+                            NativeByteBuffer byteBufferValue = queryFinalized2.byteBufferValue(0);
+                            NativeByteBuffer byteBufferValue2 = queryFinalized2.byteBufferValue(1);
+                            if (byteBufferValue != null) {
+                                vab.a(e0d.a(byteBufferValue, byteBufferValue.readInt32(true), true), byteBufferValue2);
+                                byteBufferValue.reuse();
+                            }
+                            if (byteBufferValue2 != null) {
+                                byteBufferValue2.reuse();
+                            }
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        queryFinalized2.dispose();
+                        sQLiteDatabase2.executeFast("DELETE FROM stories WHERE dialog_id = " + n + " AND story_id = " + i2).stepThis().dispose();
+                        if (z) {
+                            i = -1;
+                            SQLiteCursor queryFinalized3 = sQLiteDatabase2.queryFinalized("SELECT count, max_read FROM stories_counter WHERE dialog_id = " + n, new Object[0]);
+                            r3 = queryFinalized3.next() ? queryFinalized3.intValue(1) : (byte) 0;
+                            queryFinalized3.dispose();
+                            Locale locale2 = Locale.US;
+                            sQLiteDatabase2.executeFast("UPDATE stories_counter SET count = " + (r3 + i) + " WHERE dialog_id = " + n).stepThis().dispose();
+                            break;
+                        }
+                        i = 0;
+                        SQLiteCursor queryFinalized32 = sQLiteDatabase2.queryFinalized("SELECT count, max_read FROM stories_counter WHERE dialog_id = " + n, new Object[0]);
+                        if (queryFinalized32.next()) {
+                        }
+                        queryFinalized32.dispose();
+                        Locale locale22 = Locale.US;
+                        sQLiteDatabase2.executeFast("UPDATE stories_counter SET count = " + (r3 + i) + " WHERE dialog_id = " + n).stepThis().dispose();
+                    } else {
+                        if (e0dVar instanceof f0d) {
+                            e9bVar.l(n, e0dVar);
+                            Locale locale3 = Locale.US;
+                            SQLiteCursor queryFinalized4 = sQLiteDatabase2.queryFinalized("SELECT story_id FROM stories WHERE dialog_id = " + n + " AND story_id = " + i2, new Object[0]);
+                            boolean next = queryFinalized4.next();
+                            queryFinalized4.dispose();
+                            if (!next) {
+                                i = 1;
+                                SQLiteCursor queryFinalized322 = sQLiteDatabase2.queryFinalized("SELECT count, max_read FROM stories_counter WHERE dialog_id = " + n, new Object[0]);
+                                if (queryFinalized322.next()) {
+                                }
+                                queryFinalized322.dispose();
+                                Locale locale222 = Locale.US;
+                                sQLiteDatabase2.executeFast("UPDATE stories_counter SET count = " + (r3 + i) + " WHERE dialog_id = " + n).stepThis().dispose();
+                            }
+                        }
+                        i = 0;
+                        SQLiteCursor queryFinalized3222 = sQLiteDatabase2.queryFinalized("SELECT count, max_read FROM stories_counter WHERE dialog_id = " + n, new Object[0]);
+                        if (queryFinalized3222.next()) {
+                        }
+                        queryFinalized3222.dispose();
+                        Locale locale2222 = Locale.US;
+                        sQLiteDatabase2.executeFast("UPDATE stories_counter SET count = " + (r3 + i) + " WHERE dialog_id = " + n).stepThis().dispose();
+                    }
+                } catch (Throwable th) {
+                    wi7Var2.p(th, true);
                     return;
                 }
-            case 17:
-                el6 el6Var = (el6) this.b;
-                u8i u8iVar = (u8i) ((qtg) obj).k();
-                hqg hqgVar = new hqg((TaskCompletionSource) obj2, (byte) 1);
-                Parcel R = u8iVar.R();
-                int i2 = rmg.a;
-                R.writeInt(1);
-                el6Var.writeToParcel(R, 0);
-                rmg.c(R, hqgVar);
-                R.writeString(null);
-                u8iVar.V(R, 63);
-                return;
-            case 20:
-                xxh xxhVar = new xxh((TaskCompletionSource) obj2, b);
-                qdg qdgVar = (qdg) ((zai) obj).k();
-                String[] strArr = (String[]) this.b;
-                Parcel R2 = qdgVar.R();
-                jmg.d(R2, xxhVar);
-                R2.writeStringArray(strArr);
-                qdgVar.W(R2, 5);
-                return;
-            default:
-                hw5 hw5Var = (hw5) this.b;
-                nsh nshVar = new nsh((TaskCompletionSource) obj2, b2);
-                n4h n4hVar = (n4h) ((t5i) obj).k();
-                Parcel obtain2 = Parcel.obtain();
-                obtain2.writeInterfaceToken("com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService");
-                int i3 = ymg.a;
-                obtain2.writeStrongBinder(nshVar);
-                obtain2.writeInt(1);
-                hw5Var.writeToParcel(obtain2, 0);
-                n4hVar.a(obtain2, 1);
-                return;
-        }
-    }
-
-    @Override // ojf
-    public final void b(int i, boolean z) {
-        qjf qjfVar = (qjf) this.b;
-        qjfVar.H = z;
-        qjfVar.d = i;
-        qjfVar.K(1);
-        qjfVar.z(i, z);
-        View[] viewArr = qjfVar.e;
-        View view = viewArr[0];
-        int measuredWidth = view != null ? view.getMeasuredWidth() : 0;
-        View view2 = viewArr[1];
-        if (view2 != null) {
-            if (z) {
-                qjfVar.F(view2, measuredWidth);
-            } else {
-                qjfVar.F(view2, -measuredWidth);
-            }
-        }
-    }
-
-    @Override // id2
-    public final boolean c() {
-        switch (this.a) {
-            case 5:
-                return ((toe) this.b).a();
-            default:
-                qjf qjfVar = (qjf) this.b;
-                return (qjfVar.y || qjfVar.L) ? false : true;
-        }
-    }
-
-    @Override // s0g
-    public final WebViewProviderBoundaryInterface createWebView(WebView webView) {
-        return (WebViewProviderBoundaryInterface) f01.a(WebViewProviderBoundaryInterface.class, ((WebViewProviderFactoryBoundaryInterface) this.b).createWebView(webView));
-    }
-
-    @Override // t7g
-    public final void d() {
-        v7g v7gVar = (v7g) this.b;
-        ReentrantLock reentrantLock = v7gVar.a;
-        reentrantLock.lock();
-        try {
-            v7gVar.m = new n7g(v7gVar, v7gVar.j, v7gVar.k, v7gVar.d, v7gVar.l, reentrantLock, v7gVar.c);
-            v7gVar.m.q0();
-            v7gVar.b.signalAll();
-        } finally {
-            v7gVar.a.unlock();
-        }
-    }
-
-    @Override // t7g
-    public final ji0 e(ji0 ji0Var) {
-        throw new IllegalStateException("GoogleApiClient is not connected yet.");
-    }
-
-    @Override // ojf
-    public final void f() {
-        ((qjf) this.b).r();
-    }
-
-    @Override // v8a
-    public final int f0() {
-        return 0;
-    }
-
-    @Override // cka
-    public final /* bridge */ /* synthetic */ void g(aja ajaVar, int i) {
-        zxh zxhVar = (zxh) this.b;
-        zxhVar.h = (df1) ajaVar;
-        zxh.a(zxhVar, i);
-    }
-
-    @Override // id2
-    public final boolean g2(int i) {
-        return false;
-    }
-
-    @Override // v8a
-    public final CharSequence getContentDescription() {
-        return null;
-    }
-
-    @Override // s0g
-    public final StaticsBoundaryInterface getStatics() {
-        return (StaticsBoundaryInterface) f01.a(StaticsBoundaryInterface.class, ((WebViewProviderFactoryBoundaryInterface) this.b).getStatics());
-    }
-
-    @Override // c8g
-    public final void h(wu2 wu2Var) {
-        q9g q9gVar = (q9g) this.b;
-        ReentrantLock reentrantLock = q9gVar.o;
-        reentrantLock.lock();
-        try {
-            q9gVar.l = wu2Var;
-            q9gVar.j();
-        } finally {
-            reentrantLock.unlock();
-        }
-    }
-
-    @Override // id2
-    public final boolean h0(pd2 pd2Var, boolean z) {
-        return false;
-    }
-
-    @Override // id2
-    public final boolean h2(pd2 pd2Var, dc7 dc7Var) {
-        return false;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0039 A[LOOP:0: B:8:0x0033->B:10:0x0039, LOOP_END] */
-    @Override // ifg
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void i0(String str, long j, int i, w2g w2gVar, long j2, long j3) {
-        int i2;
-        Iterator it;
-        mjg mjgVar = (mjg) this.b;
-        try {
-            i2 = i;
-            try {
-                mjgVar.a(new vig(new Status(i2, null, null, null), (byte) 2));
-            } catch (IllegalStateException e) {
-                e = e;
-                zl6 zl6Var = sj9.k;
-                Log.e(zl6Var.a, zl6Var.d("Result already set when calling onRequestCompleted", new Object[0]), e);
-                it = mjgVar.q.i.iterator();
-                while (it.hasNext()) {
+            case 9:
+                Runnable runnable = (Runnable) obj;
+                if (!((uw0) obj2).b) {
+                    runnable.run();
+                    break;
                 }
-            }
-        } catch (IllegalStateException e2) {
-            e = e2;
-            i2 = i;
-        }
-        it = mjgVar.q.i.iterator();
-        while (it.hasNext()) {
-            ((rj9) it.next()).h(str, j, i2, j2, j3);
-            i2 = i;
-        }
-    }
-
-    @Override // id2
-    public final boolean j() {
-        return true;
-    }
-
-    @Override // cka
-    public final void k(aja ajaVar) {
-        zl6 zl6Var = zxh.j;
-        zl6Var.b("onSessionStarting", new Object[0]);
-        zxh zxhVar = (zxh) this.b;
-        zxhVar.h = (df1) ajaVar;
-        if (zxhVar.g != null) {
-            Log.w(zl6Var.a, zl6Var.d("Start a session while there's already an active session. Create a new one.", new Object[0]));
-        }
-        zxhVar.d();
-        y5i y5iVar = zxhVar.c;
-        h2i h2iVar = zxhVar.g;
-        s9i b = y5iVar.b(h2iVar);
-        if (h2iVar.j == 1) {
-            g9i m = h9i.m(b.d());
-            m.c();
-            h9i.r((h9i) m.b, 17);
-            b.e((h9i) m.a());
-        }
-        zxhVar.a.a((u9i) b.a(), ex7.x3);
-    }
-
-    @Override // t7g
-    public final boolean k0() {
-        return true;
-    }
-
-    @Override // id2
-    public final zje k2() {
-        return null;
-    }
-
-    @Override // ojf
-    public final boolean l(int i) {
-        ijf ijfVar = ((qjf) this.b).P;
-        if (ijfVar == null) {
-            return false;
-        }
-        return ijfVar.c(i);
-    }
-
-    @Override // vh8
-    public final void m(ArrayList arrayList) {
-        vn2 vn2Var = (vn2) this.b;
-        try {
-            if (arrayList.isEmpty()) {
-                return;
-            }
-            nha nhaVar = (nha) arrayList.get(0);
-            if (nhaVar.c != null) {
-                vn2Var.f = new File(pg4.B(4), Utilities.b.nextInt() + ".jpg");
-                Point f1 = nm.f1();
-                Bitmap H = zt5.H(nhaVar.c, null, (float) f1.x, (float) f1.y, true);
-                H.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream((File) vn2Var.f));
-                ((fxf) vn2Var.e).b((File) vn2Var.f, H, true);
-            }
-        } catch (Throwable th) {
-            ug4.g(th, true);
-        }
-    }
-
-    @Override // doa
-    public final boolean m0() {
-        ((StickersActivity) this.b).m0();
-        return true;
-    }
-
-    @Override // id2
-    public final boolean m1(pd2 pd2Var, gvc gvcVar, boolean z) {
-        return false;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:12:0x00ad  */
-    /* JADX WARN: Removed duplicated region for block: B:13:0x00c1  */
-    @Override // cka
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void n0(aja ajaVar, String str) {
-        h2i h2iVar;
-        zl6 zl6Var = zxh.j;
-        boolean z = false;
-        zl6Var.b("onSessionResuming with sessionId = %s", str);
-        zxh zxhVar = (zxh) this.b;
-        zxhVar.h = (df1) ajaVar;
-        SharedPreferences sharedPreferences = zxhVar.f;
-        boolean g = zxhVar.g(str);
-        scg scgVar = zxhVar.b;
-        if (g) {
-            zl6Var.b("Use the existing ApplicationAnalyticsSession if it is available and valid.", new Object[0]);
-            ryh.h(zxhVar.g);
-        } else {
-            if (sharedPreferences == null) {
-                zl6 zl6Var2 = h2i.k;
-            } else {
-                h2iVar = new h2i(scgVar);
-                h2iVar.i = sharedPreferences.getBoolean("is_output_switcher_enabled", false);
-                if (sharedPreferences.contains("application_id")) {
-                    h2iVar.b = sharedPreferences.getString("application_id", "");
-                    if (sharedPreferences.contains("receiver_metrics_id")) {
-                        h2iVar.c = sharedPreferences.getString("receiver_metrics_id", "");
-                        if (sharedPreferences.contains("analytics_session_id")) {
-                            h2iVar.d = sharedPreferences.getLong("analytics_session_id", 0L);
-                            if (sharedPreferences.contains("event_sequence_number")) {
-                                h2iVar.e = sharedPreferences.getInt("event_sequence_number", 0);
-                                if (sharedPreferences.contains("receiver_session_id")) {
-                                    h2iVar.f = sharedPreferences.getString("receiver_session_id", "");
-                                    h2iVar.g = sharedPreferences.getInt("device_capabilities", 0);
-                                    h2iVar.h = sharedPreferences.getString("device_model_name", "");
-                                    h2iVar.j = sharedPreferences.getInt("analytics_session_start_type", 0);
-                                    zxhVar.g = h2iVar;
-                                    if (zxhVar.g(str)) {
-                                        zl6Var.b("The restored ApplicationAnalyticsSession is not valid, create a new one.", new Object[0]);
-                                        h2i h2iVar2 = new h2i(scgVar);
-                                        h2i.l++;
-                                        zxhVar.g = h2iVar2;
-                                        df1 df1Var = zxhVar.h;
-                                        if (df1Var != null && df1Var.g.f) {
-                                            z = true;
-                                        }
-                                        h2iVar2.i = z;
-                                        zl6 zl6Var3 = ze1.l;
-                                        ryh.e("Must be called from the main thread.");
-                                        ze1 ze1Var = ze1.n;
-                                        ryh.h(ze1Var);
-                                        ryh.e("Must be called from the main thread.");
-                                        h2iVar2.b = ze1Var.e.a;
-                                        h2i h2iVar3 = zxhVar.g;
-                                        ryh.h(h2iVar3);
-                                        h2iVar3.f = str;
-                                    } else {
-                                        zl6Var.b("Use the restored ApplicationAnalyticsSession if it is valid.", new Object[0]);
-                                        ryh.h(zxhVar.g);
-                                        h2i.l = zxhVar.g.d + 1;
-                                    }
-                                }
+                break;
+            case 10:
+                uw0 uw0Var = (uw0) obj;
+                ((Runnable[]) obj2)[0] = null;
+                ((q8b) uw0Var.d).run();
+                o5b o5bVar = (o5b) uw0Var.e;
+                if (o5bVar != null) {
+                    o5bVar.J();
+                    break;
+                }
+                break;
+            case 11:
+                f9b f9bVar = (f9b) obj2;
+                View view = (View) obj;
+                f9bVar.getClass();
+                try {
+                    view.performHapticFeedback(0);
+                } catch (Exception unused) {
+                }
+                a61 a61Var = f9bVar.H;
+                if (a61Var != null) {
+                    a61Var.c(false);
+                }
+                ViewParent parent = view.getParent();
+                if (parent instanceof ViewGroup) {
+                    ((ViewGroup) parent).requestDisallowInterceptTouchEvent(false);
+                }
+                f9bVar.N = false;
+                f9bVar.e();
+                break;
+            case 12:
+                t9b t9bVar = (t9b) obj2;
+                ba6 ba6Var = (ba6) obj;
+                ba6 ba6Var2 = t9bVar.a;
+                if (ba6Var == ba6Var2 && ba6Var2 != null) {
+                    CharacterStyle characterStyle = ba6Var2.i;
+                    if (characterStyle instanceof URLSpan) {
+                        u9b u9bVar = t9bVar.v;
+                        x96 x96Var = t9bVar.c;
+                        Objects.requireNonNull(x96Var);
+                        u9bVar.O.H((URLSpan) characterStyle, u9bVar, new jva((Object) x96Var, (byte) 25));
+                        t9bVar.a = null;
+                        break;
+                    }
+                }
+                break;
+            case 13:
+                AtomicBoolean atomicBoolean = (AtomicBoolean) obj2;
+                an1 an1Var = (an1) obj;
+                if (atomicBoolean != null) {
+                    atomicBoolean.set(true);
+                }
+                an1Var.run();
+                break;
+            case 14:
+                Runnable runnable2 = (Runnable) obj;
+                if (!((qab) obj2).i) {
+                    runnable2.run();
+                    break;
+                }
+                break;
+            case 15:
+                bbb bbbVar2 = (bbb) obj2;
+                TLObject tLObject = (TLObject) obj;
+                bbbVar2.e1 = 0;
+                if (tLObject instanceof Vector) {
+                    bbbVar2.V0 = new ArrayList();
+                    Vector vector = (Vector) tLObject;
+                    for (int i3 = 0; i3 < vector.objects.size(); i3++) {
+                        szc szcVar = (szc) vector.objects.get(i3);
+                        TLRPC.Document document = szcVar.cover;
+                        if (document == null && !szcVar.covers.isEmpty()) {
+                            document = szcVar.covers.get(0);
+                        }
+                        if (document == null && (szcVar instanceof uzc)) {
+                            uzc uzcVar = (uzc) szcVar;
+                            if (!uzcVar.documents.isEmpty()) {
+                                document = uzcVar.documents.get(0);
                             }
+                        }
+                        if (document != null) {
+                            d1c d1cVar = new d1c((byte) 0);
+                            d1cVar.id = document.id;
+                            d1cVar.access_hash = document.access_hash;
+                            d1cVar.file_reference = document.file_reference;
+                            bbbVar2.V0.add(d1cVar);
+                        }
+                    }
+                    break;
+                }
+                break;
+            case 16:
+                qbb qbbVar = (qbb) obj2;
+                TLObject tLObject2 = (TLObject) obj;
+                if (tLObject2 instanceof tpd) {
+                    tpd tpdVar = (tpd) tLObject2;
+                    gg7.w1(qbbVar.a).o4(tpdVar.users, false);
+                    gg7.w1(qbbVar.a).h4(tpdVar.chats, false);
+                    mfc mfcVar = tpdVar.media;
+                    if (mfcVar instanceof ogc) {
+                        ogcVar = (ogc) mfcVar;
+                        if (ogcVar == null) {
+                            tcd tcdVar = ogcVar.webpage;
+                            qbbVar.a2 = tcdVar;
+                            if (qbb.X0(tcdVar)) {
+                                tcd tcdVar2 = qbbVar.a2;
+                                j = tcdVar2 == null ? 0L : tcdVar2.id;
+                                qbbVar.Z1 = j;
+                                qbbVar.a2 = null;
+                                qbbVar.b2 = j != 0;
+                                v84Var = qbbVar.R1;
+                                if (v84Var != null) {
+                                    v84Var.O(true);
+                                    break;
+                                }
+                            } else {
+                                qbbVar.Z1 = 0L;
+                            }
+                        } else {
+                            qbbVar.a2 = null;
+                            qbbVar.Z1 = 0L;
+                        }
+                        j = 0;
+                        qbbVar.b2 = j != 0;
+                        v84Var = qbbVar.R1;
+                        if (v84Var != null) {
                         }
                     }
                 }
-            }
-            h2iVar = null;
-            zxhVar.g = h2iVar;
-            if (zxhVar.g(str)) {
-            }
-        }
-        ryh.h(zxhVar.g);
-        s9i b = zxhVar.c.b(zxhVar.g);
-        g9i m = h9i.m(b.d());
-        m.c();
-        h9i.r((h9i) m.b, 10);
-        b.e((h9i) m.a());
-        g9i m2 = h9i.m(b.d());
-        m2.c();
-        h9i.p((h9i) m2.b, true);
-        b.c();
-        u9i.p((u9i) b.b, (h9i) m2.a());
-        zxhVar.a.a((u9i) b.a(), ex7.C3);
-    }
-
-    @Override // id2
-    public final boolean n1() {
-        return false;
-    }
-
-    @Override // v8a
-    public final void o(boolean z, float f) {
-        ooe ooeVar = (ooe) this.b;
-        ooeVar.q1 = f;
-        ooeVar.y1();
-    }
-
-    @Override // cka
-    public final void o0(aja ajaVar, String str) {
-        zxh.j.b("onSessionStarted with sessionId = %s", str);
-        zxh zxhVar = (zxh) this.b;
-        zxhVar.h = (df1) ajaVar;
-        zxhVar.c();
-        h2i h2iVar = zxhVar.g;
-        h2iVar.f = str;
-        zxhVar.a.a((u9i) zxhVar.c.b(h2iVar).a(), ex7.y3);
-        zxh.b(zxhVar);
-        zxhVar.e();
-    }
-
-    @Override // id2
-    public final /* synthetic */ boolean o1(dc7 dc7Var) {
-        return oq1.a(dc7Var);
-    }
-
-    @Override // com.google.android.gms.tasks.OnCompleteListener
-    public final void onComplete(Task task) {
-        switch (this.a) {
+                ogcVar = null;
+                if (ogcVar == null) {
+                }
+                j = 0;
+                qbbVar.b2 = j != 0;
+                v84Var = qbbVar.R1;
+                if (v84Var != null) {
+                }
+                break;
+            case 17:
+                qbb qbbVar2 = (qbb) obj2;
+                TextView textView = (TextView) obj;
+                ClipboardManager clipboardManager = (ClipboardManager) qbbVar2.getContext().getSystemService("clipboard");
+                yv3 yv3Var = qbbVar2.S1.d;
+                r2 = ((TextUtils.isEmpty(yv3Var.getText()) || TextUtils.equals(yv3Var.getText(), "https://") || TextUtils.isEmpty(yv3Var.getText().toString())) && clipboardManager != null && clipboardManager.hasPrimaryClip()) ? (byte) 1 : (byte) 0;
+                qp8.u(textView.animate().alpha(r2 != 0 ? 1.0f : 0.0f).scaleX(r2 != 0 ? 1.0f : 0.7f).scaleY(r2 == 0 ? 0.7f : 1.0f), t43.h, 300L);
+                break;
+            case 18:
+                tbb tbbVar = (tbb) obj2;
+                wj5 wj5Var = (wj5) obj;
+                tbbVar.d.removeView(wj5Var);
+                if (wj5Var == tbbVar.c) {
+                    tbbVar.b = null;
+                    tbbVar.invalidate();
+                    tbbVar.b(false);
+                    break;
+                }
+                break;
             case 19:
-                ((CountDownLatch) this.b).countDown();
-                break;
-            default:
-                df1.h((df1) ((xbg) this.b).c, "joinApplication", task);
-                break;
-        }
-    }
-
-    @Override // id2
-    public final boolean p1(pd2 pd2Var, int i) {
-        return i == ((toe) this.b).H;
-    }
-
-    @Override // ye6
-    public final void q(Object obj) {
-        xe6 xe6Var;
-        cz czVar = ((esg) this.b).b;
-        synchronized (czVar) {
-            czVar.b = false;
-            xe6Var = ((ze6) czVar.c).b;
-        }
-        if (xe6Var != null) {
-            ((if4) czVar.d).c(xe6Var, 2441);
-        }
-    }
-
-    @Override // t7g
-    public final void q0() {
-        v7g v7gVar = (v7g) this.b;
-        Iterator it = ((ut) v7gVar.f.values()).iterator();
-        while (it.hasNext()) {
-            ((q75) it.next()).c();
-        }
-        v7gVar.o.J = Collections.EMPTY_SET;
-    }
-
-    @Override // cka
-    public final void s(aja ajaVar, int i) {
-        zxh.j.b("onSessionSuspended with reason = %d", Integer.valueOf(i));
-        zxh zxhVar = (zxh) this.b;
-        zxhVar.h = (df1) ajaVar;
-        zxhVar.c();
-        ryh.h(zxhVar.g);
-        zxhVar.a.a(zxhVar.c.a(zxhVar.g, i), ex7.B3);
-        zxh.b(zxhVar);
-        zxhVar.e.removeCallbacks(zxhVar.d);
-    }
-
-    @Override // vh8
-    public final void t0() {
-        try {
-            Intent intent = new Intent("android.intent.action.PICK");
-            intent.setType("image/*");
-            ((Activity) ((vn2) this.b).c).startActivityForResult(intent, 11);
-        } catch (Exception e) {
-            ug4.g(e, true);
-        }
-    }
-
-    @Override // ifg
-    public final void v(String str, long j, long j2, long j3) {
-        mjg mjgVar = (mjg) this.b;
-        try {
-            mjgVar.a(new vig(new Status(2103, null, null, null), (byte) 1));
-        } catch (IllegalStateException e) {
-            zl6 zl6Var = sj9.k;
-            Log.e(zl6Var.a, zl6Var.d("Result already set when calling onRequestReplaced", new Object[0]), e);
-        }
-        Iterator it = mjgVar.q.i.iterator();
-        while (it.hasNext()) {
-            ((rj9) it.next()).h(str, j, 2103, j2, j3);
-        }
-    }
-
-    @Override // id2
-    public final boolean v0(pd2 pd2Var, TLRPC.PollAnswer pollAnswer) {
-        return false;
-    }
-
-    @Override // id2
-    public final String w(long j) {
-        return null;
-    }
-
-    @Override // cua
-    public final void x(boolean z) {
-        switch (this.a) {
-            case 0:
-                l9b l9bVar = (l9b) this.b;
-                fo0 fo0Var = l9bVar.c0;
-                if (fo0Var != null) {
-                    fo0Var.a(z, true);
-                }
-                y85 y85Var = l9bVar.s;
-                if (y85Var != null) {
-                    y85Var.invalidate();
+                tcb tcbVar = (tcb) obj2;
+                HashMap j0 = ((wi7) obj).j0();
+                if (!j0.isEmpty()) {
+                    pm.h3(new q8b(tcbVar, j0, (byte) 20));
                     break;
                 }
                 break;
-            default:
-                wfe wfeVar = (wfe) this.b;
-                fo0 fo0Var2 = wfeVar.c0;
-                if (fo0Var2 != null) {
-                    fo0Var2.a(z, true);
+            case 20:
+                tcb tcbVar2 = (tcb) obj2;
+                HashMap hashMap = (HashMap) obj;
+                HashMap hashMap2 = tcbVar2.I1;
+                if (hashMap2 == null) {
+                    hashMap2 = new HashMap();
+                    tcbVar2.I1 = hashMap2;
                 }
-                y85 y85Var2 = wfeVar.s;
-                if (y85Var2 != null) {
-                    y85Var2.invalidate();
+                hashMap2.putAll(hashMap);
+                break;
+            case 21:
+                k61 k61Var = (k61) obj2;
+                Runnable runnable3 = (Runnable) obj;
+                if (k61Var != null) {
+                    k61Var.setLoading(false);
+                }
+                runnable3.run();
+                break;
+            case 22:
+                neb nebVar = (neb) obj2;
+                nebVar.d(false);
+                pm.r(nebVar.k2);
+                nebVar.k2 = null;
+                nebVar.W1 = false;
+                ((Runnable) obj).run();
+                break;
+            case 23:
+                ((q8b) obj).run();
+                ((neb) obj2).p0();
+                break;
+            case 24:
+                dfb dfbVar = (dfb) obj;
+                efb efbVar = ((web) obj2).d;
+                xb8 currentPeerView = efbVar.r0.getCurrentPeerView();
+                if (currentPeerView != null && (eb8Var = currentPeerView.G0) != null && (y40Var = efbVar.J0) != null && ((dfb) y40Var.c) == dfbVar) {
+                    eb8Var.invalidate();
+                    break;
+                }
+                break;
+            case 25:
+                gg7.w1(((xhb) obj2).a.a).A5((rwb) obj, null);
+                break;
+            case 26:
+                ((ol3) obj2).a((iqb) obj);
+                break;
+            case 27:
+                zue zueVar = (zue) obj2;
+                zueVar.b((File) obj, zueVar.l0);
+                pm.h3(new ln4(zueVar, r2));
+                break;
+            case 28:
+                ThemeActivity themeActivity = (ThemeActivity) obj2;
+                String str = (String) obj;
+                ave.w = str;
+                if (str == null) {
+                    ave.w = String.format("(%.06f, %.06f)", Double.valueOf(ave.x), Double.valueOf(ave.y));
+                }
+                ave.v1();
+                rb9 rb9Var = themeActivity.b;
+                if (rb9Var != null && (bb9Var = (bb9) rb9Var.N(themeActivity.c0)) != null) {
+                    View view2 = bb9Var.a;
+                    if (view2 instanceof pte) {
+                        ((pte) view2).c(rf6.M0(2131753735, "AutoNightUpdateLocation"), ave.w, false, false);
+                        break;
+                    }
+                }
+                break;
+            default:
+                ThemeActivity themeActivity2 = (ThemeActivity) obj2;
+                View view3 = (View) obj;
+                themeActivity2.getMessagesController().X4(true);
+                if (view3 instanceof vre) {
+                    ((vre) view3).setChecked(themeActivity2.getMessagesController().l5());
                     break;
                 }
                 break;
         }
-    }
-
-    @Override // id2
-    public final boolean x0(pd2 pd2Var) {
-        return false;
-    }
-
-    @Override // id2
-    public final void x1(pd2 pd2Var, int i) {
-        toe toeVar = (toe) this.b;
-        vib vibVar = toeVar.I;
-        if (toeVar.a()) {
-            toeVar.H = 2;
-            pd2Var.invalidate();
-            nm.r(vibVar);
-            nm.i3(vibVar, 5000L);
-        }
-    }
-
-    @Override // id2
-    public final int y0() {
-        return 0;
-    }
-
-    @Override // id2
-    public final void z1(pd2 pd2Var, d5d d5dVar, String str, boolean z) {
-        f21.u(pd2Var.getContext(), str);
-    }
-
-    public /* synthetic */ q8b(if4 if4Var, String[] strArr) {
-        this.a = (byte) 20;
-        this.b = strArr;
-    }
-
-    public /* synthetic */ q8b(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    public /* synthetic */ q8b(byte b) {
-        this.a = b;
-    }
-
-    @Override // id2
-    public final void J1() {
-    }
-
-    @Override // id2
-    public final void b1() {
-    }
-
-    @Override // id2
-    public final void d2() {
-    }
-
-    @Override // id2
-    public final void i2() {
-    }
-
-    @Override // id2
-    public final void n() {
-    }
-
-    @Override // id2
-    public final void s0() {
-    }
-
-    @Override // id2
-    public final void t() {
-    }
-
-    @Override // v8a
-    public final void y() {
-    }
-
-    @Override // ojf
-    public final void z0() {
-    }
-
-    @Override // id2
-    public final void A(pd2 pd2Var) {
-    }
-
-    @Override // id2
-    public final void D1(pd2 pd2Var) {
-    }
-
-    @Override // id2
-    public final void F(pd2 pd2Var) {
-    }
-
-    @Override // id2
-    public final void H0(pd2 pd2Var) {
-    }
-
-    @Override // t7g
-    public final void M(int i) {
-    }
-
-    @Override // id2
-    public final void O(pd2 pd2Var) {
-    }
-
-    @Override // id2
-    public final void P1(pd2 pd2Var) {
-    }
-
-    @Override // id2
-    public final void Q(pd2 pd2Var) {
-    }
-
-    @Override // id2
-    public final void Q1(pd2 pd2Var) {
-    }
-
-    @Override // id2
-    public final void S(dc7 dc7Var) {
-    }
-
-    @Override // id2
-    public final void S0(pd2 pd2Var) {
-    }
-
-    @Override // id2
-    public final void V1(pd2 pd2Var) {
-    }
-
-    @Override // id2
-    public final void W(int i) {
-    }
-
-    @Override // id2
-    public final void Y0(pd2 pd2Var) {
-    }
-
-    @Override // id2
-    public final void c0(dc7 dc7Var) {
-    }
-
-    @Override // id2
-    public final void c1(pd2 pd2Var) {
-    }
-
-    @Override // id2
-    public final void d0(String str) {
-    }
-
-    @Override // id2
-    public final void e1(pd2 pd2Var) {
-    }
-
-    @Override // id2
-    public final void e2(pd2 pd2Var) {
-    }
-
-    @Override // id2
-    public final void f1(pd2 pd2Var) {
-    }
-
-    @Override // id2
-    public final void g0(pd2 pd2Var) {
-    }
-
-    @Override // t7g
-    public final void i(Bundle bundle) {
-    }
-
-    @Override // id2
-    public final void k1(pd2 pd2Var) {
-    }
-
-    @Override // id2
-    public final void l2(pd2 pd2Var) {
-    }
-
-    @Override // id2
-    public final void p(pd2 pd2Var) {
-    }
-
-    @Override // id2
-    public final void t1(zb7 zb7Var) {
-    }
-
-    @Override // id2
-    public final void G0(pd2 pd2Var, boolean z) {
-    }
-
-    @Override // id2
-    public final void G1(pd2 pd2Var, es0 es0Var) {
-    }
-
-    @Override // id2
-    public final void P0(pd2 pd2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-    }
-
-    @Override // id2
-    public final void S1(String str, String str2) {
-    }
-
-    @Override // id2
-    public final void Y1(pd2 pd2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
-    }
-
-    @Override // id2
-    public final void e0(pd2 pd2Var, int i) {
-    }
-
-    @Override // id2
-    public final void j0(pd2 pd2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-    }
-
-    @Override // id2
-    public final void s1(pd2 pd2Var, boolean z) {
-    }
-
-    @Override // id2
-    public final void u(pd2 pd2Var, whc whcVar) {
-    }
-
-    @Override // id2
-    public final void u0(pd2 pd2Var, f18 f18Var) {
-    }
-
-    @Override // id2
-    public final void w0(pd2 pd2Var, long j) {
-    }
-
-    @Override // id2
-    public final void E(pd2 pd2Var, TLRPC.Document document, RectF rectF) {
-    }
-
-    @Override // id2
-    public final void K(pd2 pd2Var, CharacterStyle characterStyle, boolean z) {
-    }
-
-    @Override // id2
-    public final void O1(pd2 pd2Var, TLObject tLObject, boolean z) {
-    }
-
-    @Override // id2
-    public final void T0(pd2 pd2Var, float f, float f2) {
-    }
-
-    @Override // id2
-    public final void b2(pd2 pd2Var, float f, float f2) {
-    }
-
-    @Override // id2
-    public final void f2(pd2 pd2Var, boolean z, boolean z2) {
-    }
-
-    @Override // id2
-    public final void j1(pd2 pd2Var, float f, float f2) {
-    }
-
-    @Override // id2
-    public final void l0(pd2 pd2Var, int i, int i2) {
-    }
-
-    @Override // t7g
-    public final void p0(wu2 wu2Var, mp mpVar, boolean z) {
-    }
-
-    @Override // id2
-    public final void y1(pd2 pd2Var, boolean z, boolean z2) {
-    }
-
-    @Override // id2
-    public final void z(pd2 pd2Var, float f, float f2) {
-    }
-
-    @Override // id2
-    public final void V0(pd2 pd2Var, k2d k2dVar, TLRPC.Document document, String str) {
-    }
-
-    @Override // id2
-    public final void W1(pd2 pd2Var, k2d k2dVar, float f, float f2) {
-    }
-
-    @Override // id2
-    public final void r(pd2 pd2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
-    }
-
-    @Override // id2
-    public final void r0(pd2 pd2Var, float f, float f2, boolean z) {
-    }
-
-    @Override // id2
-    public final void d1(pd2 pd2Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
-    }
-
-    @Override // id2
-    public final void g1(pd2 pd2Var, ArrayList arrayList, int i, int i2, int i3) {
-    }
-
-    @Override // id2
-    public final void b0(pd2 pd2Var, bxb bxbVar, int i, float f, float f2, boolean z) {
     }
 }

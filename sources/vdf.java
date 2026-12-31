@@ -1,37 +1,54 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class vdf extends TLRPC.TL_messageEntityCustomEmoji {
-    public String a;
-    public wdf b;
-    public byte c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class vdf extends gr2 {
+    public final gga d;
+    public final Matrix e;
+    public final Matrix f;
 
-    @Override // org.telegram.tgnet.TLRPC.TL_messageEntityCustomEmoji, org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        super.readParams(inputSerializedData, z);
-        this.c = inputSerializedData.readByte(z);
-        if (inputSerializedData.readBool(z)) {
-            this.a = inputSerializedData.readString(z);
-        }
-        if (TextUtils.isEmpty(this.a)) {
-            this.a = null;
-        }
+    public vdf() {
+        super((byte) 3);
+        this.d = new gga(Shader.TileMode.CLAMP);
+        this.e = new Matrix();
+        this.f = new Matrix();
     }
 
-    @Override // org.telegram.tgnet.TLRPC.TL_messageEntityCustomEmoji, org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        super.serializeToStream(outputSerializedData);
-        outputSerializedData.writeByte(this.c);
-        outputSerializedData.writeBool(!TextUtils.isEmpty(this.a));
-        if (TextUtils.isEmpty(this.a)) {
-            return;
-        }
-        outputSerializedData.writeString(this.a);
+    @Override // x4g
+    public final void o0(Canvas canvas, l4g l4gVar) {
+        Bitmap bitmap = l4gVar.h;
+        Paint paint = (Paint) this.a;
+        paint.setAlpha(l4gVar.a);
+        canvas.save();
+        Matrix matrix = l4gVar.c;
+        canvas.concat(matrix);
+        canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
+        canvas.restore();
+        Bitmap d = l4gVar.d();
+        gga ggaVar = this.d;
+        ggaVar.c(d);
+        Matrix matrix2 = l4gVar.d;
+        Matrix matrix3 = this.f;
+        matrix2.invert(matrix3);
+        Matrix matrix4 = this.e;
+        matrix4.set(matrix);
+        matrix4.postConcat(matrix3);
+        BitmapShader bitmapShader = ggaVar.d;
+        bitmapShader.setLocalMatrix(matrix4);
+        Paint paint2 = (Paint) this.c;
+        paint2.setShader(bitmapShader);
+        Bitmap bitmap2 = l4gVar.k;
+        paint2.setAlpha(l4gVar.a);
+        canvas.save();
+        canvas.concat(matrix2);
+        canvas.drawBitmap(bitmap2, 0.0f, 0.0f, paint2);
+        canvas.restore();
     }
 }

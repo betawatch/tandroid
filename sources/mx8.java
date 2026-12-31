@@ -1,32 +1,41 @@
 // default package
 
-import org.telegram.ui.PrivacyControlActivity;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class mx8 implements re {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PrivacyControlActivity b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class mx8 implements xq5 {
+    public final /* synthetic */ Runnable[] a;
 
-    public /* synthetic */ mx8(PrivacyControlActivity privacyControlActivity, byte b) {
-        this.a = b;
-        this.b = privacyControlActivity;
+    public mx8(Runnable[] runnableArr) {
+        this.a = runnableArr;
     }
 
-    @Override // re
-    public final void u(ze zeVar, int i) {
-        byte b = this.a;
-        PrivacyControlActivity privacyControlActivity = this.b;
-        switch (b) {
-            case 0:
-                privacyControlActivity.R0();
-                break;
-            case 1:
-                privacyControlActivity.finishFragment();
-                break;
-            default:
-                privacyControlActivity.finishFragment();
-                break;
+    @Override // xq5
+    public final void T(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        if (imageReceiver.A()) {
+            Runnable[] runnableArr = this.a;
+            if (runnableArr[0] != null) {
+                a79 x = imageReceiver.x();
+                if (x == null) {
+                    runnableArr[0].run();
+                    runnableArr[0] = null;
+                } else if (x.u()) {
+                    x.C0 = new nv8(runnableArr, (byte) 5);
+                } else {
+                    runnableArr[0].run();
+                    runnableArr[0] = null;
+                }
+            }
         }
+    }
+
+    @Override // xq5
+    public final void I(ImageReceiver imageReceiver) {
+    }
+
+    @Override // xq5
+    public final void t0(int i, Drawable drawable) {
     }
 }

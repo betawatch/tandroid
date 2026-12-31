@@ -1,79 +1,25 @@
 // default package
 
 import android.content.Context;
-import android.text.TextUtils;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MotionEvent;
+import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class y12 extends ay3 {
-    public final /* synthetic */ w22 g0;
+public final class y12 extends FragmentContextView {
+    public final /* synthetic */ FrameLayout a1;
+    public final /* synthetic */ c22 b1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y12(w22 w22Var, Context context, g22 g22Var, ule uleVar) {
-        super(context, g22Var, null, 1, true, uleVar);
-        this.g0 = w22Var;
+    public y12(c22 c22Var, Context context, e eVar, FrameLayout frameLayout, wue wueVar, FrameLayout frameLayout2) {
+        super(context, eVar, frameLayout, false, wueVar);
+        this.b1 = c22Var;
+        this.a1 = frameLayout2;
     }
 
-    @Override // ay3
-    public final void g() {
-        super.g();
-        u54 emojiView = getEmojiView();
-        if (emojiView != null) {
-            emojiView.A0 = false;
-            emojiView.z2 = false;
-            emojiView.setShouldDrawBackground(false);
-            emojiView.setBottomInset(this.g0.W.e);
-        }
-    }
-
-    @Override // ay3
-    public final void j(ActionMode actionMode, Menu menu) {
-        e eVar = this.g0.n1;
-        if (eVar instanceof yv1) {
-            yv1.M6(menu, ((yv1) eVar).h, true, true, true, true);
-        }
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        w22 w22Var = this.g0;
-        y12 y12Var = w22Var.b2;
-        if (!w22Var.D2) {
-            if (motionEvent.getX() <= y12Var.getEditText().getLeft() || motionEvent.getX() >= y12Var.getEditText().getRight() || motionEvent.getY() <= y12Var.getEditText().getTop() || motionEvent.getY() >= y12Var.getEditText().getBottom()) {
-                w22Var.A0(y12Var.getEditText(), false);
-            } else {
-                w22Var.A0(y12Var.getEditText(), true);
-            }
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.g0.w1();
-    }
-
-    @Override // ay3
-    public final void r() {
-        this.g0.i1();
-    }
-
-    @Override // ay3
-    public final void t(int i, int i2) {
-        w22 w22Var = this.g0;
-        w22Var.w1();
-        if (w22Var.k1) {
-            w22Var.Z0(i2 > 2 && !TextUtils.isEmpty(getEditText().getText().toString().trim()));
-        }
-    }
-
-    @Override // ay3
-    public final void x() {
-        this.g0.t3 = true;
+    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
+    public final void setVisibility(int i) {
+        this.b1.R.j(this.a1, i == 0, true);
     }
 }

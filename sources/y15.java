@@ -1,38 +1,68 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import java.util.ArrayList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final class y15 extends View {
-    public final /* synthetic */ c25 a;
+    public final a25 a;
+    public String b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y15(c25 c25Var, Context context) {
+    public y15(Context context) {
         super(context);
-        this.a = c25Var;
+        a25 a25Var = new a25(this, 1.0f);
+        this.a = a25Var;
+        a25Var.setCallback(this);
+    }
+
+    public final void a(int i, int i2) {
+        ((Paint) this.a.b).setShader(new LinearGradient(0.0f, 0.0f, pm.M(48.0f), pm.M(48.0f), new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+    }
+
+    public final void b(String str, boolean z) {
+        this.b = str;
+        this.a.h(z ? 10 : 11, str, z);
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        int width = getWidth();
+        int height = getHeight();
+        a25 a25Var = this.a;
+        a25Var.setBounds(0, 0, width, height);
+        a25Var.draw(canvas);
+    }
+
+    public CharSequence getText() {
+        return this.b;
     }
 
     @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        int M;
-        int size = View.MeasureSpec.getSize(i);
-        int i3 = c25.U1;
-        c25 c25Var = this.a;
-        ArrayList arrayList = c25Var.m1;
-        ov ovVar = c25Var.q1;
-        int measuredHeight = ovVar.getMeasuredHeight();
-        int i4 = 0;
-        if (measuredHeight > 0) {
-            if (arrayList.isEmpty()) {
-                M = 0;
-            } else {
-                M = nm.M(44.0f) * (arrayList.size() + 1);
-            }
-            i4 = Math.max(0, (((measuredHeight + c25Var.C1) - ovVar.getPaddingTop()) - M) - ovVar.getPaddingBottom());
-        }
-        setMeasuredDimension(size, i4);
+        setMeasuredDimension(pm.M(50.0f), pm.M(50.0f));
+    }
+
+    public void setBackdrop(twc twcVar) {
+        this.a.e(twcVar, false, false);
+        invalidate();
+    }
+
+    public void setColor(int i) {
+        this.a.f(i);
+    }
+
+    public void setStrokeColor(int i) {
+        this.a.r.setColor(i);
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return this.a == drawable || super.verifyDrawable(drawable);
     }
 }

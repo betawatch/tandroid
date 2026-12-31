@@ -1,21 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class jzh {
-    public final y6i a;
-    public final yyh b;
-    public final nyh c;
-    public final w2i d;
-    public final l2i e;
-    public final mvg f;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public /* synthetic */ jzh(qq qqVar) {
-        this.a = (y6i) qqVar.a;
-        this.b = (yyh) qqVar.b;
-        this.c = (nyh) qqVar.c;
-        this.d = (w2i) qqVar.d;
-        this.e = (l2i) qqVar.e;
-        this.f = (mvg) qqVar.f;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public abstract class jzh {
+    public static void a(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+        } else {
+            parcel.writeInt(1);
+            parcelable.writeToParcel(parcel, 0);
+        }
     }
 }

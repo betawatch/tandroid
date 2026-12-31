@@ -1,36 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class yh5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zh5 b;
+import java.util.LinkedHashMap;
 
-    public /* synthetic */ yh5(zh5 zh5Var, byte b) {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class yh5 implements er3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+
+    public /* synthetic */ yh5(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = zh5Var;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        zh5 zh5Var = this.b;
-        switch (b) {
+    @Override // er3
+    public final void dispose() {
+        switch (this.a) {
             case 0:
-                int width = zh5Var.getWidth();
-                int height = zh5Var.getHeight();
-                if (zh5Var.w && !zh5Var.y && width > 0 && height > 0 && !zh5Var.a.isEmpty() && zh5Var.I > 0.0f && zh5Var.b() && Math.abs(Math.log((width / height) / zh5Var.I)) > 0.06d) {
-                    zh5Var.f(true);
-                    break;
-                }
-                break;
+                zh5 zh5Var = (zh5) this.b;
+                zh5Var.c.removeCallbacks((rze) this.c);
+                return;
             default:
-                if (zh5Var.y) {
-                    zh5Var.g();
-                    zh5Var.post(new yh5(zh5Var, (byte) 0));
-                    break;
+                String str = (String) this.b;
+                om7 om7Var = (om7) this.c;
+                synchronized (pm7.b) {
+                    LinkedHashMap linkedHashMap = pm7.c;
+                    pm7 pm7Var = (pm7) linkedHashMap.get(str);
+                    if (pm7Var != null) {
+                        pm7Var.a.remove(om7Var);
+                        if (pm7Var.a.isEmpty()) {
+                            linkedHashMap.remove(str);
+                            pm7Var.stopWatching();
+                        }
+                    }
                 }
-                break;
+                return;
         }
     }
 }

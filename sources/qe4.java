@@ -1,43 +1,224 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class qe4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int[] b;
-    public final /* synthetic */ int c;
+import android.graphics.Typeface;
+import android.os.Debug;
+import android.util.Log;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.OutputStreamWriter;
+import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.messenger.a;
+import org.telegram.messenger.time.FastDateFormat;
+import org.telegram.messenger.video.MediaCodecVideoConvertor;
 
-    public /* synthetic */ qe4(int[] iArr, int i) {
-        this.a = (byte) 0;
-        this.c = i;
-        this.b = iArr;
-    }
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class qe4 {
+    public static boolean j = false;
+    public static volatile qe4 k;
+    public static long l;
+    public OutputStreamWriter a;
+    public FastDateFormat b;
+    public FastDateFormat c;
+    public tq3 d;
+    public File e;
+    public File f;
+    public boolean g;
+    public OutputStreamWriter h;
+    public File i;
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        int[] iArr = this.b;
-        switch (b) {
-            case 0:
-                ve4.k.d(i, iArr[0], 0, false);
-                break;
-            case 1:
-                nm.h3(new qe4((byte) 2, i, iArr));
-                break;
-            default:
-                int i2 = iArr[0];
-                if (i2 != 0) {
-                    ve4.a(ve4.k.d(i, i2, 0, false));
-                    break;
-                }
-                break;
+    public static void a() {
+        File[] listFiles;
+        h();
+        File R0 = pm.R0();
+        if (R0 == null || (listFiles = R0.listFiles()) == null) {
+            return;
+        }
+        for (File file : listFiles) {
+            if ((j().e == null || !file.getAbsolutePath().equals(j().e.getAbsolutePath())) && (j().f == null || !file.getAbsolutePath().equals(j().f.getAbsolutePath()))) {
+                j();
+                file.delete();
+            }
         }
     }
 
-    public /* synthetic */ qe4(byte b, int i, int[] iArr) {
-        this.a = b;
-        this.b = iArr;
-        this.c = i;
+    public static void b(String str) {
+        if (n21.a) {
+            h();
+            Log.d("tmessages", str);
+            if (j().a != null) {
+                j().d.b(new av2(str, (byte) 4));
+            }
+        }
+    }
+
+    public static void c(boolean z) {
+        if (z || System.currentTimeMillis() - l >= 30000) {
+            l = System.currentTimeMillis();
+            try {
+                Debug.dumpHprofData(new File(pm.R0(), j().b.format(System.currentTimeMillis()) + "_heap.hprof").getAbsolutePath());
+            } catch (Exception e) {
+                g(e, true);
+            }
+        }
+    }
+
+    public static void d(String str) {
+        if (n21.a) {
+            h();
+            Log.e("tmessages", str);
+            if (j().a != null) {
+                j().d.b(new av2(str, (byte) 3));
+            }
+        }
+    }
+
+    public static void e(String str, Throwable th) {
+        if (n21.a) {
+            h();
+            Log.e("tmessages", str, th);
+            if (j().a != null) {
+                j().d.b(new ly3(str, th, (byte) 25));
+            }
+        }
+    }
+
+    public static void f(Throwable th) {
+        g(th, true);
+    }
+
+    public static void g(Throwable th, boolean z) {
+        if (n21.a) {
+            if (!(th instanceof InterruptedException) && !(th instanceof MediaCodecVideoConvertor.ConversionCanceledException) && !(th instanceof pe4) && z) {
+                Typeface typeface = pm.a;
+                a.a(th);
+            }
+            byte b = 0;
+            if (th.getMessage() != null && th.getMessage().contains("disk image is malformed") && !j) {
+                b("copy malformed files");
+                j = true;
+                File file = new File(a.h(), "malformed_database/");
+                file.mkdirs();
+                wi7 c0 = wi7.c0(zhf.w0);
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(c0.c);
+                arrayList.add(c0.d);
+                arrayList.add(c0.e);
+                for (int i = 0; i < arrayList.size(); i++) {
+                    try {
+                        pm.E((File) arrayList.get(i), new File(file, ((File) arrayList.get(i)).getName()));
+                    } catch (IOException e) {
+                        g(e, true);
+                    }
+                }
+            }
+            h();
+            th.printStackTrace();
+            if (j().a != null) {
+                j().d.b(new oe4(th, b));
+            } else {
+                th.printStackTrace();
+            }
+        }
+    }
+
+    public static void h() {
+        j().k();
+    }
+
+    public static void i(Throwable th, boolean z) {
+        if (n21.a) {
+            if (th instanceof OutOfMemoryError) {
+                j();
+                c(false);
+            }
+            if (z && !(th instanceof InterruptedException) && !(th instanceof MediaCodecVideoConvertor.ConversionCanceledException) && !(th instanceof pe4)) {
+                Typeface typeface = pm.a;
+                a.a(th);
+            }
+            h();
+            th.printStackTrace();
+            if (j().a != null) {
+                j().d.b(new oe4(th, (byte) 1));
+            } else {
+                th.printStackTrace();
+            }
+        }
+    }
+
+    public static qe4 j() {
+        qe4 qe4Var;
+        qe4 qe4Var2 = k;
+        if (qe4Var2 != null) {
+            return qe4Var2;
+        }
+        synchronized (qe4.class) {
+            qe4Var = k;
+            if (qe4Var == null) {
+                qe4Var = new qe4();
+                qe4Var.a = null;
+                qe4Var.b = null;
+                qe4Var.c = null;
+                qe4Var.d = null;
+                qe4Var.e = null;
+                qe4Var.f = null;
+                qe4Var.h = null;
+                qe4Var.i = null;
+                k = qe4Var;
+                if (n21.a) {
+                    qe4Var.k();
+                }
+            }
+        }
+        return qe4Var;
+    }
+
+    public static void l(String str) {
+        if (n21.a) {
+            h();
+            Log.w("tmessages", str);
+            if (j().a != null) {
+                j().d.b(new av2(str, (byte) 2));
+            }
+        }
+    }
+
+    public final void k() {
+        File R0;
+        if (this.g) {
+            return;
+        }
+        Locale locale = Locale.US;
+        this.b = FastDateFormat.getInstance("dd_MM_yyyy_HH_mm_ss.SSS", locale);
+        FastDateFormat fastDateFormat = FastDateFormat.getInstance("dd_MM_yyyy_HH_mm_ss", locale);
+        this.c = fastDateFormat;
+        String format = fastDateFormat.format(System.currentTimeMillis());
+        try {
+            R0 = pm.R0();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        if (R0 == null) {
+            return;
+        }
+        this.e = new File(R0, format + ".txt");
+        this.i = new File(R0, format + "_mtproto.txt");
+        try {
+            this.d = new tq3("logQueue");
+            this.e.createNewFile();
+            OutputStreamWriter outputStreamWriter = new OutputStreamWriter(new FileOutputStream(this.e));
+            this.a = outputStreamWriter;
+            outputStreamWriter.write("-----start log " + format + "-----\n");
+            this.a.flush();
+            OutputStreamWriter outputStreamWriter2 = new OutputStreamWriter(new FileOutputStream(this.i));
+            this.h = outputStreamWriter2;
+            outputStreamWriter2.write("-----start log " + format + "-----\n");
+            this.h.flush();
+        } catch (Exception e2) {
+            e2.printStackTrace();
+        }
+        this.g = true;
     }
 }

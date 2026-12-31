@@ -1,60 +1,42 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
+import android.view.View;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class orf extends FrameLayout implements rle {
-    public final ule a;
-    public final ImageView b;
-    public final TextView c;
-    public final TextView d;
+public final class orf extends m86 {
+    public final /* synthetic */ wf2 r;
 
-    public orf(Context context, ule uleVar) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public orf(wf2 wf2Var, Context context) {
         super(context);
-        this.a = uleVar;
-        setPadding(nm.M(36.0f), nm.M(8.0f), nm.M(36.0f), nm.M(8.0f));
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        addView(imageView, euh.d(28, 28.0f, 51, 0.0f, 2.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, euh.d(-1, -2.0f, 55, 42.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        eu2.t(textView, 1, 14.0f);
-        TextView l = y69.l(linearLayout, textView, euh.t(-1, -2, 55, 0, 0, 0, 2), context);
-        this.d = l;
-        l.setTextSize(1, 14.0f);
-        linearLayout.addView(l, euh.t(-1, -2, 55, 0, 0, 0, 2));
-        updateColors();
+        this.r = wf2Var;
     }
 
-    public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {
-        this.b.setImageResource(i);
-        this.c.setText(charSequence);
-        this.d.setText(charSequence2);
-    }
-
-    @Override // rle
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(yle.A6));
-        hashSet.add(Integer.valueOf(yle.t6));
-    }
-
-    @Override // rle
-    public final void updateColors() {
-        int i = yle.A6;
-        ule uleVar = this.a;
-        this.b.setColorFilter(new PorterDuffColorFilter(yle.u0(i, uleVar), PorterDuff.Mode.SRC_IN));
-        this.c.setTextColor(yle.u0(i, uleVar));
-        this.d.setTextColor(yle.u0(yle.t6, uleVar));
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x0032, code lost:
+    
+        if ((pm.M(21.0f) + r6.getRight()) > ((trf) r5.r.J).getMeasuredWidth()) goto L12;
+     */
+    @Override // m86, nc9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void g(View view, mc9 mc9Var) {
+        int j = j(o(), view);
+        if (j > 0 || (j == 0 && view.getLeft() - pm.M(21.0f) < 0)) {
+            j += pm.M(60.0f);
+        } else {
+            if (j >= 0) {
+                if (j == 0) {
+                }
+            }
+            j -= pm.M(60.0f);
+        }
+        int k = k(p(), view);
+        int max = Math.max(ws7.J2, m((int) Math.sqrt((k * k) + (j * j))));
+        if (max > 0) {
+            mc9Var.b(-j, -k, max, this.j);
+        }
     }
 }

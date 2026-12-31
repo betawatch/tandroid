@@ -1,47 +1,57 @@
 // default package
 
-import java.nio.BufferUnderflowException;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public abstract class nxh {
-    public static int a(ByteBuffer byteBuffer) {
-        int i = 0;
-        for (int i2 = 0; i2 < 8; i2++) {
-            byte b = byteBuffer.get();
-            i |= (b & Byte.MAX_VALUE) << (i2 * 7);
-            if ((b & 128) == 0) {
-                return i;
-            }
-        }
-        return i;
-    }
-
-    public static ArrayList b(ByteBuffer byteBuffer) {
-        ByteBuffer asReadOnlyBuffer = byteBuffer.asReadOnlyBuffer();
-        ArrayList arrayList = new ArrayList();
-        while (asReadOnlyBuffer.hasRemaining()) {
-            ByteBuffer duplicate = asReadOnlyBuffer.duplicate();
-            try {
-                byte b = asReadOnlyBuffer.get();
-                int i = (b >> 3) & 15;
-                if (((b >> 2) & 1) != 0) {
-                    asReadOnlyBuffer.get();
+    /* JADX WARN: Removed duplicated region for block: B:18:0x002e  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x001f  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static final Object a(dye dyeVar, j83 j83Var, Throwable th, hx2 hx2Var) {
+        wo4 wo4Var;
+        int i;
+        try {
+            if (hx2Var instanceof wo4) {
+                wo4Var = (wo4) hx2Var;
+                int i2 = wo4Var.c;
+                if ((i2 & TLObject.FLAG_31) != 0) {
+                    wo4Var.c = i2 - TLObject.FLAG_31;
+                    Object obj = wo4Var.b;
+                    i = wo4Var.c;
+                    if (i != 0) {
+                        x7i.b(obj);
+                        wo4Var.a = th;
+                        wo4Var.c = 1;
+                        Object a = j83Var.a(dyeVar, th, wo4Var);
+                        Object obj2 = dy2.a;
+                        if (a == obj2) {
+                            return obj2;
+                        }
+                    } else {
+                        if (i != 1) {
+                            une.b("call to 'resume' before 'invoke' with coroutine");
+                            return null;
+                        }
+                        th = wo4Var.a;
+                        x7i.b(obj);
+                    }
+                    return fgf.a;
                 }
-                int a = ((b >> 1) & 1) != 0 ? a(asReadOnlyBuffer) : asReadOnlyBuffer.remaining();
-                if (asReadOnlyBuffer.position() + a > asReadOnlyBuffer.limit()) {
-                    break;
-                }
-                duplicate.limit(asReadOnlyBuffer.position());
-                ByteBuffer duplicate2 = asReadOnlyBuffer.duplicate();
-                duplicate2.limit(asReadOnlyBuffer.position() + a);
-                arrayList.add(new x08(i, duplicate2));
-                asReadOnlyBuffer.position(asReadOnlyBuffer.position() + a);
-            } catch (BufferUnderflowException unused) {
             }
+            if (i != 0) {
+            }
+            return fgf.a;
+        } catch (Throwable th2) {
+            if (th != null && th != th2) {
+                gwh.a(th2, th);
+            }
+            throw th2;
         }
-        return arrayList;
+        wo4Var = new wo4(hx2Var);
+        Object obj3 = wo4Var.b;
+        i = wo4Var.c;
     }
 }

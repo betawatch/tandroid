@@ -4,28 +4,28 @@ import android.content.Context;
 import com.google.firebase.components.ComponentRegistrar;
 import java.util.List;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public class LanguageIdRegistrar implements ComponentRegistrar {
     @Override // com.google.firebase.components.ComponentRegistrar
     public final List getComponents() {
-        bs2 b = cs2.b(bch.class);
-        b.a(ci3.b(Context.class));
-        b.a(new ci3(2, 0, aag.class));
-        b.f = yji.e;
-        cs2 b2 = b.b();
-        bs2 b3 = cs2.b(h66.class);
-        b3.a(ci3.b(bch.class));
-        b3.a(ci3.b(x84.class));
-        b3.f = fm5.e;
+        lq2 b = mq2.b(pjh.class);
+        b.a(kg3.b(Context.class));
+        b.a(new kg3(2, 0, phg.class));
+        b.f = jri.e;
+        mq2 b2 = b.b();
+        lq2 b3 = mq2.b(w26.class);
+        b3.a(kg3.b(pjh.class));
+        b3.a(kg3.b(w64.class));
+        b3.f = bj5.e;
         Object[] objArr = {b2, b3.b()};
         for (int i = 0; i < 2; i++) {
-            mii miiVar = dli.f;
+            xpi xpiVar = osi.f;
             if (objArr[i] == null) {
-                i3g.j(mob.j(i, "at index "));
+                scg.i(loa.k(i, "at index "));
                 return null;
             }
         }
-        return dli.m(2, objArr);
+        return osi.m(2, objArr);
     }
 }

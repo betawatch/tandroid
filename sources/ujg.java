@@ -1,21 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public abstract class ujg {
-    public static final Object a = new Object();
-    public static int b;
-    public static boolean c;
+import java.util.concurrent.atomic.AtomicInteger;
 
-    public static void a() {
-        synchronized (a) {
-            if (c) {
-                return;
-            }
-            c = true;
-            Thread thread = new Thread(new uua((byte) 26), "widget-engine-memory");
-            thread.setDaemon(true);
-            thread.start();
-        }
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class ujg {
+    public final long a;
+    public long b;
+    public long c;
+    public final AtomicInteger d;
+    public final byte e;
+
+    public ujg(u10 u10Var) {
+        this.e = u10Var.a;
+        long currentTimeMillis = System.currentTimeMillis();
+        this.a = currentTimeMillis;
+        this.b = currentTimeMillis;
+        this.d = new AtomicInteger(1);
     }
 }

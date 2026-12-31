@@ -1,14 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class dj2 {
-    public final long a;
-    public final oi9 b = new oi9(0, false);
-    public final oi9 c = new oi9(0, false);
-    public oi9 d;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public dj2(long j) {
-        this.a = j;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class dj2 extends e4 {
+    public static final Parcelable.Creator<dj2> CREATOR = new m41((byte) 8);
+    public final boolean a;
+
+    public dj2(boolean z) {
+        this.a = z;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = o8i.r(parcel, 20293);
+        o8i.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        o8i.s(parcel, r);
     }
 }

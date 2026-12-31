@@ -1,45 +1,38 @@
 // default package
 
-import java.util.Iterator;
-import java.util.List;
-import org.telegram.tgnet.ResultCallback;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class rg2 implements ResultCallback {
-    public final /* synthetic */ fne a;
-    public final /* synthetic */ rm1 b;
+public final /* synthetic */ class rg2 implements te, wjf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vg2 b;
 
-    public rg2(fne fneVar, rm1 rm1Var) {
-        this.a = fneVar;
-        this.b = rm1Var;
+    public /* synthetic */ rg2(vg2 vg2Var, byte b) {
+        this.a = b;
+        this.b = vg2Var;
     }
 
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onComplete(Object obj) {
-        rm1 rm1Var;
-        y24 y24Var;
-        Iterator it = ((List) obj).iterator();
-        do {
-            boolean hasNext = it.hasNext();
-            rm1Var = this.b;
-            if (!hasNext) {
-                rm1Var.onComplete(null);
-                return;
-            }
-            y24Var = (y24) it.next();
-        } while (!this.a.equals(y24Var.c));
-        y24Var.l();
-        rm1Var.onComplete(y24Var);
+    @Override // wjf
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.b.l0((aff) obj, (View) obj2);
     }
 
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(TLRPC.TL_error tL_error) {
-        this.b.onComplete(null);
-    }
-
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(Throwable th) {
+    @Override // te
+    public final void q(bf bfVar, int i) {
+        byte b = this.a;
+        vg2 vg2Var = this.b;
+        switch (b) {
+            case 0:
+                vg2Var.m0();
+                break;
+            case 1:
+                vg2Var.finishFragment();
+                break;
+            default:
+                vg2Var.m0();
+                break;
+        }
     }
 }

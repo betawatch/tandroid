@@ -7,24 +7,30 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
 public final class yee extends TLMethod {
-    public ArrayList<String> msg_hash;
+    public h4c peer;
+    public int shortcut_id;
+    public ArrayList<Integer> id = new ArrayList<>();
+    public ArrayList<Long> random_id = new ArrayList<>();
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return fmd.a(inputSerializedData, i, z);
+        return g8d.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "wallet.getTransactionsByMsgHash";
+        return "messages.sendQuickReplyMessages";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1497663139);
-        Vector.serializeString(outputSerializedData, this.msg_hash);
+        outputSerializedData.writeInt32(1819610593);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.shortcut_id);
+        Vector.serializeInt(outputSerializedData, this.id);
+        Vector.serializeLong(outputSerializedData, this.random_id);
     }
 }

@@ -1,62 +1,51 @@
 // default package
 
-import java.text.SimpleDateFormat;
-import java.util.Locale;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class qvg {
-    public static final StringBuilder a;
+public final class qvg extends mtg {
+    public final transient xkg c;
+    public final transient Object[] d;
+    public final transient int e;
 
-    static {
-        Locale locale = Locale.ROOT;
-        new SimpleDateFormat("MM-dd HH:mm:ss.SSS", locale);
-        new SimpleDateFormat("MM-dd HH:mm:ss", locale);
-        a = new StringBuilder(33);
+    public qvg(xkg xkgVar, Object[] objArr, int i) {
+        this.c = xkgVar;
+        this.d = objArr;
+        this.e = i;
     }
 
-    public static void a(long j, StringBuilder sb) {
-        if (j == 0) {
-            sb.append("0s");
-            return;
-        }
-        sb.ensureCapacity(sb.length() + 27);
-        boolean z = false;
-        if (j < 0) {
-            sb.append("-");
-            if (j != Long.MIN_VALUE) {
-                j = -j;
-            } else {
-                j = Long.MAX_VALUE;
-                z = true;
+    @Override // csg
+    public final int c(Object[] objArr) {
+        return k().c(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.c.get(key))) {
+                return true;
             }
         }
-        if (j >= 86400000) {
-            sb.append(j / 86400000);
-            sb.append("d");
-            j %= 86400000;
-        }
-        if (true == z) {
-            j = 25975808;
-        }
-        if (j >= 3600000) {
-            sb.append(j / 3600000);
-            sb.append("h");
-            j %= 3600000;
-        }
-        if (j >= 60000) {
-            sb.append(j / 60000);
-            sb.append("m");
-            j %= 60000;
-        }
-        if (j >= 1000) {
-            sb.append(j / 1000);
-            sb.append("s");
-            j %= 1000;
-        }
-        if (j > 0) {
-            sb.append(j);
-            sb.append("ms");
-        }
+        return false;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return k().listIterator(0);
+    }
+
+    @Override // mtg
+    public final tsg n() {
+        return new jvg(this);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.e;
     }
 }

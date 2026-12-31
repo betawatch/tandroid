@@ -1,47 +1,29 @@
 // default package
 
-import java.util.Arrays;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class rob {
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class rob extends tnb {
+    public fyb new_topic;
+    public fyb prev_topic;
 
-    public /* synthetic */ rob(l20 l20Var) {
-        this.a = l20Var.a;
-        this.b = l20Var.b;
-        this.c = l20Var.c;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channelAdminLogEventActionEditTopic";
     }
 
-    public final iii a() {
-        vn2 vn2Var = new vn2((byte) 26, false);
-        Boolean bool = Boolean.FALSE;
-        vn2Var.b = bool;
-        vn2Var.c = Boolean.valueOf(this.a);
-        vn2Var.d = Boolean.valueOf(this.b);
-        vn2Var.e = bool;
-        vn2Var.f = Boolean.valueOf(this.c);
-        return new iii(vn2Var);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.prev_topic = fyb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.new_topic = fyb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof rob)) {
-            return false;
-        }
-        rob robVar = (rob) obj;
-        return this.a == robVar.a && this.b == robVar.b && this.c == robVar.c && kxh.a(null, null);
-    }
-
-    public final int hashCode() {
-        Boolean valueOf = Boolean.valueOf(this.a);
-        Boolean valueOf2 = Boolean.valueOf(this.b);
-        Boolean valueOf3 = Boolean.valueOf(this.c);
-        Boolean bool = Boolean.FALSE;
-        return Arrays.hashCode(new Object[]{bool, valueOf, valueOf2, bool, valueOf3, null});
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-261103096);
+        this.prev_topic.serializeToStream(outputSerializedData);
+        this.new_topic.serializeToStream(outputSerializedData);
     }
 }

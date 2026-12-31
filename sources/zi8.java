@@ -1,115 +1,76 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.NativeByteBuffer;
+import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class zi8 {
-    public float a = 0.0f;
-    public float b = 25.0f;
-    public float c = 50.0f;
-    public float d = 75.0f;
-    public float e = 100.0f;
-    public float[] f;
+public final class zi8 implements gj7 {
+    public final int a;
+    public final String b;
+    public final String c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final byte[] h;
 
-    public final float[] a() {
-        float f = this.a;
-        float f2 = this.b / 100.0f;
-        float f3 = this.c / 100.0f;
-        float f4 = this.d / 100.0f;
-        float f5 = this.e;
-        char c = 2;
-        int i = 5;
-        char c2 = '\f';
-        char c3 = '\r';
-        float[] fArr = {-0.001f, f / 100.0f, 0.0f, f / 100.0f, 0.25f, f2, 0.5f, f3, 0.75f, f4, 1.0f, f5 / 100.0f, 1.001f, f5 / 100.0f};
-        int i2 = 100;
-        ArrayList arrayList = new ArrayList(100);
-        ArrayList arrayList2 = new ArrayList(100);
-        arrayList2.add(Float.valueOf(fArr[0]));
-        arrayList2.add(Float.valueOf(fArr[1]));
-        int i3 = 1;
-        while (i3 < i) {
-            int i4 = (i3 - 1) << 1;
-            float f6 = fArr[i4];
-            float f7 = fArr[i4 + 1];
-            int i5 = i3 << 1;
-            float f8 = fArr[i5];
-            float f9 = fArr[i5 + 1];
-            int i6 = i3 + 1;
-            int i7 = i6 << 1;
-            char c4 = c;
-            float f10 = fArr[i7];
-            char c5 = c2;
-            float f11 = fArr[i7 + 1];
-            int i8 = (i3 + 2) << 1;
-            float f12 = fArr[i8];
-            float f13 = fArr[i8 + 1];
-            char c6 = c3;
-            int i9 = 1;
-            while (i9 < i2) {
-                float f14 = i9 * 0.01f;
-                float f15 = f14 * f14;
-                float f16 = f15 * f14;
-                float z = ((((((f8 * 3.0f) - f6) - (f10 * 3.0f)) + f12) * f16) + ((((f10 * 4.0f) + ((f6 * 2.0f) - (f8 * 5.0f))) - f12) * f15) + sh4.z(f10, f6, f14, f8 * 2.0f)) * 0.5f;
-                float max = Math.max(0.0f, Math.min(1.0f, ((((((f9 * 3.0f) - f7) - (f11 * 3.0f)) + f13) * f16) + ((((4.0f * f11) + ((2.0f * f7) - (5.0f * f9))) - f13) * f15) + sh4.z(f11, f7, f14, f9 * 2.0f)) * 0.5f));
-                if (z > f6) {
-                    arrayList2.add(Float.valueOf(z));
-                    arrayList2.add(Float.valueOf(max));
-                }
-                if ((i9 - 1) % 2 == 0) {
-                    arrayList.add(Float.valueOf(max));
-                }
-                i9++;
-                i2 = 100;
-            }
-            arrayList2.add(Float.valueOf(f10));
-            arrayList2.add(Float.valueOf(f11));
-            i3 = i6;
-            c = c4;
-            c2 = c5;
-            c3 = c6;
-            i = 5;
-            i2 = 100;
-        }
-        arrayList2.add(Float.valueOf(fArr[c2]));
-        arrayList2.add(Float.valueOf(fArr[c3]));
-        this.f = new float[arrayList.size()];
-        int i10 = 0;
-        while (true) {
-            float[] fArr2 = this.f;
-            if (i10 >= fArr2.length) {
-                break;
-            }
-            fArr2[i10] = ((Float) arrayList.get(i10)).floatValue();
-            i10++;
-        }
-        int size = arrayList2.size();
-        float[] fArr3 = new float[size];
-        for (int i11 = 0; i11 < size; i11++) {
-            fArr3[i11] = ((Float) arrayList2.get(i11)).floatValue();
-        }
-        return fArr3;
+    public zi8(int i, String str, String str2, int i2, int i3, int i4, int i5, byte[] bArr) {
+        this.a = i;
+        this.b = str;
+        this.c = str2;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
+        this.g = i5;
+        this.h = bArr;
     }
 
-    public final boolean b() {
-        return ((double) Math.abs(this.a - 0.0f)) < 1.0E-5d && ((double) Math.abs(this.b - 25.0f)) < 1.0E-5d && ((double) Math.abs(this.c - 50.0f)) < 1.0E-5d && ((double) Math.abs(this.d - 75.0f)) < 1.0E-5d && ((double) Math.abs(this.e - 100.0f)) < 1.0E-5d;
+    public static zi8 d(h48 h48Var) {
+        int m = h48Var.m();
+        String n = rj7.n(h48Var.y(h48Var.m(), StandardCharsets.US_ASCII));
+        String y = h48Var.y(h48Var.m(), StandardCharsets.UTF_8);
+        int m2 = h48Var.m();
+        int m3 = h48Var.m();
+        int m4 = h48Var.m();
+        int m5 = h48Var.m();
+        int m6 = h48Var.m();
+        byte[] bArr = new byte[m6];
+        h48Var.k(0, m6, bArr);
+        return new zi8(m, n, y, m2, m3, m4, m5, bArr);
     }
 
-    public final void c(NativeByteBuffer nativeByteBuffer) {
-        this.a = nativeByteBuffer.readFloat(true);
-        this.b = nativeByteBuffer.readFloat(true);
-        this.c = nativeByteBuffer.readFloat(true);
-        this.d = nativeByteBuffer.readFloat(true);
-        this.e = nativeByteBuffer.readFloat(true);
+    @Override // gj7
+    public final qq4 a() {
+        return null;
     }
 
-    public final void d(NativeByteBuffer nativeByteBuffer) {
-        nativeByteBuffer.writeFloat(this.a);
-        nativeByteBuffer.writeFloat(this.b);
-        nativeByteBuffer.writeFloat(this.c);
-        nativeByteBuffer.writeFloat(this.d);
-        nativeByteBuffer.writeFloat(this.e);
+    @Override // gj7
+    public final void b(cx6 cx6Var) {
+        cx6Var.a(this.a, this.h);
+    }
+
+    @Override // gj7
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || zi8.class != obj.getClass()) {
+            return false;
+        }
+        zi8 zi8Var = (zi8) obj;
+        return this.a == zi8Var.a && this.b.equals(zi8Var.b) && this.c.equals(zi8Var.c) && this.d == zi8Var.d && this.e == zi8Var.e && this.f == zi8Var.f && this.g == zi8Var.g && Arrays.equals(this.h, zi8Var.h);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.h) + ((((((((os2.k(os2.k((527 + this.a) * 31, 31, this.b), 31, this.c) + this.d) * 31) + this.e) * 31) + this.f) * 31) + this.g) * 31);
+    }
+
+    public final String toString() {
+        return "Picture: mimeType=" + this.b + ", description=" + this.c;
     }
 }

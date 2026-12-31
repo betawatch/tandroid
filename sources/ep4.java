@@ -1,31 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ep4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jp4 b;
-    public final /* synthetic */ fq9 c;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ ep4(jp4 jp4Var, fq9 fq9Var, byte b) {
-        this.a = b;
-        this.b = jp4Var;
-        this.c = fq9Var;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class ep4 extends ix2 {
+    public fp4 a;
+    public Object b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ fp4 d;
+    public int e;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ep4(fp4 fp4Var, hx2 hx2Var) {
+        super(hx2Var);
+        this.d = fp4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        fq9 fq9Var = this.c;
-        jp4 jp4Var = this.b;
-        jp4Var.getClass();
-        switch (b) {
-            case 0:
-                nm.i3(new ep4(jp4Var, fq9Var, (byte) 1), 320L);
-                break;
-            default:
-                fq9Var.a(new fn3(jp4Var, (byte) 9));
-                break;
-        }
+    @Override // ih0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.c(null, this);
     }
 }

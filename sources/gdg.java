@@ -1,61 +1,51 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class gdg extends c4 {
-    public static final Parcelable.Creator<gdg> CREATOR = new zag((byte) 19);
-    public final lgh a;
-    public final lgh b;
-    public final lgh c;
-    public final int d;
+public final class gdg extends hdg {
+    public final transient int r;
+    public final transient int s;
+    public final /* synthetic */ hdg w;
 
-    public gdg(lgh lghVar, lgh lghVar2, lgh lghVar3, int i) {
-        this.a = lghVar;
-        this.b = lghVar2;
-        this.c = lghVar3;
-        this.d = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gdg(hdg hdgVar, int i, int i2) {
+        super((byte) 0);
+        this.w = hdgVar;
+        this.r = i;
+        this.s = i2;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof gdg)) {
-            return false;
-        }
-        gdg gdgVar = (gdg) obj;
-        return kxh.a(this.a, gdgVar.a) && kxh.a(this.b, gdgVar.b) && kxh.a(this.c, gdgVar.c) && this.d == gdgVar.d;
+    @Override // edg
+    public final int g() {
+        return this.w.h() + this.r + this.s;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, Integer.valueOf(this.d)});
+    @Override // java.util.List
+    public final Object get(int i) {
+        gfi.a(i, this.s);
+        return this.w.get(i + this.r);
     }
 
-    public final String toString() {
-        lgh lghVar = this.a;
-        String b = xug.b(lghVar == null ? null : lghVar.p());
-        lgh lghVar2 = this.b;
-        String b2 = xug.b(lghVar2 == null ? null : lghVar2.p());
-        lgh lghVar3 = this.c;
-        String b3 = xug.b(lghVar3 != null ? lghVar3.p() : null);
-        StringBuilder n = mob.n("HmacSecretExtension{coseKeyAgreement=", b, ", saltEnc=", b2, ", saltAuth=");
-        n.append(b3);
-        n.append(", getPinUvAuthProtocol=");
-        return mob.k(n, this.d, "}");
+    @Override // edg
+    public final int h() {
+        return this.w.h() + this.r;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        lgh lghVar = this.a;
-        n0i.c(parcel, 1, lghVar == null ? null : lghVar.p());
-        lgh lghVar2 = this.b;
-        n0i.c(parcel, 2, lghVar2 == null ? null : lghVar2.p());
-        lgh lghVar3 = this.c;
-        n0i.c(parcel, 3, lghVar3 != null ? lghVar3.p() : null);
-        n0i.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        n0i.s(parcel, r);
+    @Override // edg
+    public final Object[] k() {
+        return this.w.k();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // hdg, java.util.List
+    /* renamed from: y, reason: merged with bridge method [inline-methods] */
+    public final hdg subList(int i, int i2) {
+        gfi.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

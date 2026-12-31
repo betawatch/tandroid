@@ -1,69 +1,32 @@
 // default package
 
-import android.content.ClipDescription;
-import android.net.Uri;
-import android.os.Bundle;
-import android.os.ResultReceiver;
-import android.text.TextUtils;
-import android.view.inputmethod.InputConnection;
-import android.view.inputmethod.InputConnectionWrapper;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class xw5 extends InputConnectionWrapper {
-    public final /* synthetic */ yw5 a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class xw5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yw5 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xw5(InputConnection inputConnection, yw5 yw5Var) {
-        super(inputConnection, false);
-        this.a = yw5Var;
+    public /* synthetic */ xw5(yw5 yw5Var, byte b) {
+        this.a = b;
+        this.b = yw5Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // android.view.inputmethod.InputConnectionWrapper, android.view.inputmethod.InputConnection
-    public final boolean performPrivateCommand(String str, Bundle bundle) {
-        Object[] objArr;
-        ResultReceiver resultReceiver;
-        yw5 yw5Var = this.a;
-        boolean z = false;
-        z = false;
-        z = false;
-        z = false;
-        if (bundle != null) {
-            if (TextUtils.equals("androidx.core.view.inputmethod.InputConnectionCompat.COMMIT_CONTENT", str)) {
-                objArr = false;
-            } else if (TextUtils.equals("android.support.v13.view.inputmethod.InputConnectionCompat.COMMIT_CONTENT", str)) {
-                objArr = true;
-            }
-            try {
-                resultReceiver = (ResultReceiver) bundle.getParcelable(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_RESULT_RECEIVER" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_RESULT_RECEIVER");
-                try {
-                    Uri uri = (Uri) bundle.getParcelable(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_URI" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_URI");
-                    ClipDescription clipDescription = (ClipDescription) bundle.getParcelable(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_DESCRIPTION" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_DESCRIPTION");
-                    Uri uri2 = (Uri) bundle.getParcelable(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_LINK_URI" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_LINK_URI");
-                    int i = bundle.getInt(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_FLAGS" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_FLAGS");
-                    Bundle bundle2 = (Bundle) bundle.getParcelable(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_OPTS" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_OPTS");
-                    if (uri != null && clipDescription != null) {
-                        z = yw5Var.b(new nk4(uri, clipDescription, uri2), i, bundle2);
-                    }
-                    if (resultReceiver != null) {
-                        resultReceiver.send(z ? 1 : 0, null);
-                    }
-                } catch (Throwable th) {
-                    th = th;
-                    if (resultReceiver != null) {
-                        resultReceiver.send(0, null);
-                    }
-                    throw th;
-                }
-            } catch (Throwable th2) {
-                th = th2;
-                resultReceiver = null;
-            }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        yw5 yw5Var = this.b;
+        switch (b) {
+            case 0:
+                yw5Var.e.W1 = null;
+                yw5Var.requestLayout();
+                break;
+            default:
+                yw5Var.e.W1 = null;
+                yw5Var.a = false;
+                break;
         }
-        if (z) {
-            return true;
-        }
-        return super.performPrivateCommand(str, bundle);
     }
 }

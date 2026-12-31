@@ -1,29 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class wb1 implements gw3 {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class wb1 implements xu4 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ cc1 b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ wb1(cc1 cc1Var, byte b) {
-        this.a = b;
-        this.b = cc1Var;
+    public /* synthetic */ wb1(on7 on7Var, nn7 nn7Var) {
+        this.a = (byte) 1;
+        this.b = on7Var;
     }
 
-    @Override // gw3
-    public final void a(sza szaVar, float f, float f2) {
+    @Override // xu4
+    public final Object a(Object obj, Object obj2, Object obj3) {
         byte b = this.a;
-        cc1 cc1Var = this.b;
+        fgf fgfVar = fgf.a;
+        Object obj4 = this.b;
         switch (b) {
             case 0:
-                cc1Var.g0 = cc1Var.S ? f / 500.0f : 1.0f - (f / 500.0f);
-                cc1Var.fragmentView.invalidate();
+                ((z1) obj4).invoke((Throwable) obj);
+                break;
+            case 1:
+                on7 on7Var = (on7) obj4;
+                on7.h.set(on7Var, null);
+                on7Var.f(null);
                 break;
             default:
-                cc1Var.J = f / 500.0f;
-                cc1Var.fragmentView.invalidate();
+                ((f8a) obj4).b();
                 break;
         }
+        return fgfVar;
+    }
+
+    public /* synthetic */ wb1(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

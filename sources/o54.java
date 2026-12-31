@@ -1,68 +1,226 @@
 // default package
 
-import android.text.TextUtils;
-import android.util.LongSparseArray;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
+import android.content.Context;
+import android.graphics.DashPathEffect;
+import android.graphics.Paint;
+import android.os.Build;
+import android.view.MotionEvent;
+import android.view.ViewConfiguration;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class o54 implements Runnable {
-    public String a;
-    public int b;
-    public final ArrayList c = new ArrayList();
-    public final HashMap d = new HashMap();
-    public final HashMap e = new HashMap();
-    public final HashMap f = new HashMap();
-    public final ArrayList h = new ArrayList();
-    public final ArrayList n = new ArrayList();
-    public final ArrayList r = new ArrayList(0);
-    public final ArrayList s = new ArrayList(0);
-    public final LongSparseArray w = new LongSparseArray(0);
-    public final /* synthetic */ p54 x;
+public abstract class o54 extends FrameLayout {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public int d;
+    public final un e;
+    public boolean f;
+    public final /* synthetic */ p54 h;
 
-    public o54(p54 p54Var) {
-        this.x = p54Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public o54(p54 p54Var, Context context) {
+        super(context);
+        this.h = p54Var;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        Paint paint3 = new Paint(1);
+        this.c = paint3;
+        this.e = new un(this, 0L, 250L, t43.h);
+        this.f = true;
+        setWillNotDraw(false);
+        paint.setColor(-1);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setStrokeWidth(pm.M(2.0f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setPathEffect(new DashPathEffect(new float[]{pm.M(10.0f), pm.M(10.0f)}, 0.5f));
+        paint.setShadowLayer(pm.O(0.75f), 0.0f, 0.0f, 1342177280);
+        paint2.setColor(-15033089);
+        paint3.setColor(-1);
+        paint3.setStyle(style);
+        paint3.setStrokeWidth(pm.O(2.66f));
+        paint3.setShadowLayer(pm.O(0.75f), 0.0f, 0.0f, 1342177280);
     }
 
-    public final void a(Runnable runnable, boolean z) {
-        String[] H0 = nm.H0();
-        zz6.e0(this.x.U.g1).d2(false, H0.length == 0 ? "" : H0[0], this.a, new n62((Object) this, z, (Object) runnable, (byte) 1), z);
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        p54 p54Var = this.x;
-        u54 u54Var = p54Var.U;
-        if (TextUtils.isEmpty(p54Var.R)) {
-            gh9 adapter = u54Var.H0.getAdapter();
-            m54 m54Var = u54Var.C0;
-            if (adapter != m54Var) {
-                u54Var.H0.setAdapter(m54Var);
-            }
-            p54Var.f();
-            return;
+    public int a(float f, float f2) {
+        float M = pm.M(1.0f);
+        float M2 = pm.M(19.5f);
+        float f3 = M + M2;
+        float f4 = f3 * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f4;
+        float x = vp1.x(getMeasuredHeight(), f4, 2.0f, f3);
+        if (f > f3 - M2 && f2 > x - M2 && f < f3 + M2 && f2 < x + M2) {
+            return 1;
         }
-        byte b = 1;
-        int i = p54Var.Q + 1;
-        p54Var.Q = i;
-        this.b = i;
-        this.a = p54Var.R;
-        p54Var.H = false;
-        this.c.clear();
-        this.d.clear();
-        this.e.clear();
-        this.f.clear();
-        this.h.clear();
-        this.r.clear();
-        this.s.clear();
-        this.w.clear();
-        u54Var.K0.d(true);
-        if ("premium".equalsIgnoreCase(this.a)) {
-            Utilities.C(new m34(this, b), new n54(this, b));
-        } else {
-            Utilities.C(new m34(this, b), new n54(this, (byte) 2), new n54(this, (byte) 3), new n54(this, (byte) 4), new n54(this, (byte) 5), new n54(this, (byte) 6), new n54(this, (byte) 7));
+        float f5 = f3 + measuredWidth;
+        return (f <= f5 - M2 || f2 <= x - M2 || f >= f5 + M2 || f2 >= x + M2) ? 0 : 2;
+    }
+
+    public final void b() {
+        p54 p54Var = this.h;
+        pa9 selectionBounds = p54Var.getSelectionBounds();
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) getLayoutParams();
+        layoutParams.leftMargin = (int) selectionBounds.a;
+        layoutParams.topMargin = (int) selectionBounds.b;
+        layoutParams.width = (int) selectionBounds.c;
+        layoutParams.height = (int) selectionBounds.d;
+        setLayoutParams(layoutParams);
+        setRotation(p54Var.getRotation());
+    }
+
+    public float getShowAlpha() {
+        return this.e.e(this.f);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:22:0x0093, code lost:
+    
+        if (r0 != 3) goto L67;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0048  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0065  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x008e  */
+    /* JADX WARN: Removed duplicated region for block: B:60:0x0152  */
+    /* JADX WARN: Removed duplicated region for block: B:69:0x0059  */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        boolean z2;
+        double atan2;
+        n54 n54Var;
+        int actionMasked = motionEvent.getActionMasked();
+        float rawX = motionEvent.getRawX();
+        float rawY = motionEvent.getRawY();
+        p54 p54Var = this.h;
+        n54 n54Var2 = p54Var.K;
+        k54 k54Var = p54Var.N;
+        float[] fArr = p54Var.k0;
+        float[] fArr2 = p54Var.j0;
+        n54Var2.u(rawX, rawY, fArr2);
+        boolean z3 = motionEvent.getPointerCount() > 1 && this.d == 3;
+        if (z3) {
+            if (Build.VERSION.SDK_INT < 29) {
+                z = false;
+                float[] fArr3 = p54Var.l0;
+                if (z) {
+                    fArr3[0] = fArr2[0];
+                    fArr3[1] = fArr2[1];
+                } else {
+                    fArr3[0] = (fArr2[0] + fArr[0]) / 2.0f;
+                    fArr3[1] = (fArr2[1] + fArr[1]) / 2.0f;
+                }
+                if (p54Var.h0 != z) {
+                    p54Var.b = fArr2[0];
+                    p54Var.c = fArr2[1];
+                    p54Var.d = fArr[0];
+                    p54Var.e = fArr[1];
+                    p54Var.f = fArr3[0];
+                    p54Var.h = fArr3[1];
+                    this.f = !z;
+                    invalidate();
+                }
+                p54Var.h0 = z;
+                float[] fArr4 = p54Var.l0;
+                float f = fArr4[0];
+                float f2 = fArr4[1];
+                if (actionMasked == 0) {
+                    if (actionMasked != 1) {
+                        if (actionMasked == 2) {
+                            int i = this.d;
+                            if (i == 3) {
+                                float[] fArr5 = p54Var.j0;
+                                float f3 = fArr5[0];
+                                float f4 = fArr5[1];
+                                float[] fArr6 = p54Var.k0;
+                                z2 = p54Var.c(f3, f4, fArr6[0], fArr6[1], z);
+                            } else if (i != 0) {
+                                float f5 = f - p54Var.b;
+                                float f6 = f2 - p54Var.c;
+                                if (p54Var.w || Math.abs(f5) > pm.M(2.0f) || Math.abs(f6) > pm.M(2.0f)) {
+                                    if (!p54Var.w && (n54Var = p54Var.K) != null) {
+                                        n54Var.x();
+                                    }
+                                    p54Var.w = true;
+                                    pm.r(k54Var);
+                                    int[] v = p54Var.K.v(p54Var);
+                                    float a = n3i.a(v[0], v[1], p54Var.b, p54Var.c);
+                                    float a2 = n3i.a(v[0], v[1], f, f2);
+                                    float f7 = 0.0f;
+                                    if (a > 0.0f) {
+                                        p54Var.j(a2 / a);
+                                    }
+                                    int i2 = this.d;
+                                    if (i2 == 1) {
+                                        atan2 = Math.atan2(v[1] - f2, v[0] - f);
+                                    } else {
+                                        if (i2 == 2) {
+                                            atan2 = Math.atan2(f2 - v[1], f - v[0]);
+                                        }
+                                        p54Var.f((float) Math.toDegrees(f7));
+                                        p54Var.b = f;
+                                        p54Var.c = f2;
+                                    }
+                                    f7 = (float) atan2;
+                                    p54Var.f((float) Math.toDegrees(f7));
+                                    p54Var.b = f;
+                                    p54Var.c = f2;
+                                }
+                                z2 = true;
+                            }
+                        }
+                        z2 = false;
+                    }
+                    p54Var.d(actionMasked == 3);
+                    this.d = 0;
+                    this.f = true;
+                    invalidate();
+                    z2 = true;
+                } else {
+                    p54Var.i0 = false;
+                    int a3 = a(motionEvent.getX(), motionEvent.getY());
+                    if (a3 != 0) {
+                        this.d = a3;
+                        p54Var.b = fArr2[0];
+                        p54Var.c = fArr2[1];
+                        p54Var.f = f;
+                        p54Var.h = f2;
+                        p54Var.r = false;
+                        p54Var.s = true;
+                        if (getParent() instanceof i54) {
+                            ((i54) getParent()).invalidate();
+                        }
+                        if (a3 == 3 && (p54Var instanceof o89)) {
+                            pm.i3(k54Var, ViewConfiguration.getLongPressTimeout());
+                        }
+                        z2 = true;
+                    }
+                    z2 = false;
+                }
+                p54Var.i0 = z;
+                return !super.onTouchEvent(motionEvent) || z2;
+            }
+            p54Var.K.u(motionEvent.getRawX(1), motionEvent.getRawY(1), fArr);
+        }
+        z = z3;
+        float[] fArr32 = p54Var.l0;
+        if (z) {
+        }
+        if (p54Var.h0 != z) {
+        }
+        p54Var.h0 = z;
+        float[] fArr42 = p54Var.l0;
+        float f8 = fArr42[0];
+        float f22 = fArr42[1];
+        if (actionMasked == 0) {
+        }
+        p54Var.i0 = z;
+        if (super.onTouchEvent(motionEvent)) {
         }
     }
 }

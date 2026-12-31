@@ -1,89 +1,30 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.view.animation.OvershootInterpolator;
+import android.os.Bundle;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fy4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ Object d;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class fy4 extends r23 {
+    public final String e;
 
-    public /* synthetic */ fy4(Object obj, float f, float f2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = f;
-        this.c = f2;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        View view;
-        byte b = this.a;
-        float f = this.c;
-        float f2 = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                gy4 gy4Var = (gy4) obj;
-                ly4 ly4Var = gy4Var.b;
-                ValueAnimator valueAnimator = ly4Var.g0;
-                dy4 dy4Var = ly4Var.l0;
-                dy4 dy4Var2 = ly4Var.k0;
-                if (valueAnimator != null) {
-                    valueAnimator.removeAllListeners();
-                    ly4Var.g0.cancel();
-                    ly4Var.g0 = null;
-                }
-                AnimatorSet animatorSet = ly4Var.h0;
-                if (animatorSet != null) {
-                    animatorSet.removeAllListeners();
-                    ly4Var.h0.cancel();
-                    ly4Var.h0 = null;
-                }
-                if (Math.abs(ly4Var.b.d) <= 10.0f) {
-                    nm.r(ly4Var.i0);
-                    ly4Var.h0 = new AnimatorSet();
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(ly4Var.b.d, f2);
-                    ofFloat.addUpdateListener(dy4Var2);
-                    ofFloat.setDuration(220L);
-                    i63 i63Var = i63.h;
-                    ofFloat.setInterpolator(i63Var);
-                    ValueAnimator ofFloat2 = ValueAnimator.ofFloat(f2, 0.0f);
-                    ofFloat2.addUpdateListener(dy4Var2);
-                    ofFloat2.setStartDelay(220L);
-                    ofFloat2.setDuration(600L);
-                    OvershootInterpolator overshootInterpolator = nm.H;
-                    ofFloat2.setInterpolator(overshootInterpolator);
-                    ValueAnimator ofFloat3 = ValueAnimator.ofFloat(ly4Var.b.i, f);
-                    ofFloat3.addUpdateListener(dy4Var);
-                    ofFloat3.setDuration(220L);
-                    ofFloat3.setInterpolator(i63Var);
-                    ValueAnimator ofFloat4 = ValueAnimator.ofFloat(f, 0.0f);
-                    ofFloat4.addUpdateListener(dy4Var);
-                    ofFloat4.setStartDelay(220L);
-                    ofFloat4.setDuration(600L);
-                    ofFloat4.setInterpolator(overshootInterpolator);
-                    ly4Var.h0.playTogether(ofFloat, ofFloat2, ofFloat3, ofFloat4);
-                    ly4Var.h0.addListener(new ui4((Object) gy4Var, (byte) 3));
-                    ly4Var.h0.start();
-                    break;
-                } else {
-                    ly4Var.l();
-                    break;
-                }
-            default:
-                ch9 ch9Var = (ch9) ((i16) obj).b;
-                if (ch9Var.g1 != null && (view = ch9Var.P1) != null) {
-                    ch9Var.s1(view, f2, f, true);
-                    ch9Var.g1 = null;
-                    break;
-                }
-                break;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public fy4(String str) {
+        super("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", r2, new Bundle(), false, i44.a);
+        Bundle bundle = new Bundle();
+        bundle.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
+        this.e = str;
+        if (str.length() != 0) {
+            try {
+                new JSONObject(str);
+                return;
+            } catch (Exception unused) {
+            }
         }
+        qf6.j("credentialJson must not be empty, and must be a valid JSON");
+        throw null;
     }
 }

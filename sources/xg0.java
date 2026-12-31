@@ -1,24 +1,112 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class xg0 extends c4 {
-    public static final Parcelable.Creator<xg0> CREATOR = new mnh((byte) 27);
-    public String a;
-    public String b;
-    public int c;
+public abstract class xg0 implements l40 {
+    public h40 b;
+    public h40 c;
+    public h40 d;
+    public h40 e;
+    public ByteBuffer f;
+    public ByteBuffer g;
+    public boolean h;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.l(parcel, 2, this.a);
-        n0i.l(parcel, 3, this.b);
-        int i2 = this.c;
-        n0i.q(parcel, 4, 4);
-        parcel.writeInt(i2);
-        n0i.s(parcel, r);
+    public xg0() {
+        ByteBuffer byteBuffer = l40.a;
+        this.f = byteBuffer;
+        this.g = byteBuffer;
+        h40 h40Var = h40.e;
+        this.d = h40Var;
+        this.e = h40Var;
+        this.b = h40Var;
+        this.c = h40Var;
+    }
+
+    public h40 a(h40 h40Var) {
+        if (h40Var.c == 2) {
+            return h40Var.a == -1 ? h40.e : h40Var;
+        }
+        throw new k40(h40Var);
+    }
+
+    @Override // l40
+    public boolean d() {
+        return this.h && this.g == l40.a;
+    }
+
+    @Override // l40
+    public ByteBuffer e() {
+        ByteBuffer byteBuffer = this.g;
+        this.g = l40.a;
+        return byteBuffer;
+    }
+
+    @Override // l40
+    public final void f(j40 j40Var) {
+        this.g = l40.a;
+        this.h = false;
+        this.b = this.d;
+        this.c = this.e;
+        b();
+    }
+
+    @Override // l40
+    public final h40 h(h40 h40Var) {
+        this.d = h40Var;
+        this.e = a(h40Var);
+        return isActive() ? this.e : h40.e;
+    }
+
+    @Override // l40
+    public final void i() {
+        this.h = true;
+        c();
+    }
+
+    @Override // l40
+    public boolean isActive() {
+        return this.e != h40.e;
+    }
+
+    public final ByteBuffer l(int i) {
+        if (this.f.capacity() < i) {
+            this.f = ByteBuffer.allocateDirect(i).order(ByteOrder.nativeOrder());
+        } else {
+            this.f.clear();
+        }
+        ByteBuffer byteBuffer = this.f;
+        this.g = byteBuffer;
+        return byteBuffer;
+    }
+
+    @Override // l40
+    public final void reset() {
+        ByteBuffer byteBuffer = l40.a;
+        this.g = byteBuffer;
+        this.h = false;
+        this.f = byteBuffer;
+        h40 h40Var = h40.e;
+        this.d = h40Var;
+        this.e = h40Var;
+        this.b = h40Var;
+        this.c = h40Var;
+        k();
+    }
+
+    public void b() {
+    }
+
+    public void c() {
+    }
+
+    public void k() {
+    }
+
+    @Override // l40
+    public long j(long j) {
+        return j;
     }
 }

@@ -1,50 +1,56 @@
 // default package
 
+import android.content.Context;
 import android.view.View;
 import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class p44 extends i58 {
-    public final /* synthetic */ u54 c;
+public final class p44 extends e {
+    public long a;
+    public iqb b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public l44 f;
+    public eq0 h;
 
-    public p44(u54 u54Var) {
-        this.c = u54Var;
-    }
-
-    @Override // i58
-    public final void a(ajf ajfVar, Object obj) {
-        ajfVar.removeView((View) obj);
-    }
-
-    @Override // i58
-    public final int b() {
-        return this.c.e.size();
-    }
-
-    @Override // i58
-    public final CharSequence d(int i) {
-        if (i == 0) {
-            return fj6.M0(2131751119, null);
-        }
-        if (i == 1) {
-            return fj6.M0(2131754875, null);
-        }
-        if (i != 2) {
-            return null;
-        }
-        return fj6.M0(2131754751, null);
-    }
-
-    @Override // i58
-    public final Object e(ajf ajfVar, int i) {
-        FrameLayout frameLayout = ((q54) this.c.e.get(i)).b;
-        ajfVar.addView(frameLayout);
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.simpleActionBar.setActionBarMenuOnItemClick(new tg2(this, (byte) 15));
+        this.simpleActionBar.setTitle(rf6.M0(2131743394, null));
+        FrameLayout frameLayout = new FrameLayout(context);
+        l44 l44Var = new l44(this, new z82(this, (byte) 27), new et3((Object) this, (byte) 9), null);
+        this.f = l44Var;
+        l44Var.z1();
+        this.f.setSectionsDrawBackground(true);
+        frameLayout.addView(this.f, g2i.e(-1, -1, ws7.D1));
+        this.fragmentView = frameLayout;
         return frameLayout;
     }
 
-    @Override // i58
-    public final boolean f(View view, Object obj) {
-        return view == obj;
+    @Override // org.telegram.ui.ActionBar.e
+    public final rb9 getListViewForSimpleGlass() {
+        return this.f;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        this.b = getMessagesController().O0(Long.valueOf(-this.a));
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

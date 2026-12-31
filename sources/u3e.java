@@ -1,39 +1,36 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final class u3e extends TLMethod {
-    public boolean archived;
-    public oac stickerset;
+    public c0c channel;
+    private int flags;
+    public boolean profiles_enabled;
+    public boolean signatures_enabled;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        ugd ugdVar;
-        if (i != 904138920) {
-            ugdVar = i != 946083368 ? null : new wgd();
-        } else {
-            vgd vgdVar = new vgd();
-            vgdVar.sets = new ArrayList<>();
-            ugdVar = vgdVar;
-        }
-        return (ugd) TLObject.TLdeserialize("messages.StickerSetInstallResult", ugdVar, inputSerializedData, i, z);
+        return g8d.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.installStickerSet";
+        return "channels.toggleSignatures";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-946871200);
-        this.stickerset.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.archived);
+        outputSerializedData.writeInt32(1099781276);
+        int flag = TLObject.setFlag(this.flags, 1, this.signatures_enabled);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.profiles_enabled);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.channel.serializeToStream(outputSerializedData);
     }
 }

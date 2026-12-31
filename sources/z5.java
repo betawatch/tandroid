@@ -1,225 +1,175 @@
 // default package
 
 import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import android.animation.AnimatorSet;
-import android.animation.ArgbEvaluator;
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
-import android.transition.ChangeBounds;
-import android.transition.TransitionValues;
-import android.util.Property;
-import android.view.View;
 import android.view.ViewGroup;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class z5 extends ChangeBounds {
+public final class z5 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
+    public boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ z5(byte b) {
+    /* JADX WARN: Multi-variable type inference failed */
+    public z5(l7b l7bVar, int i, boolean z) {
+        this.a = (byte) 5;
+        this.d = l7bVar;
+        this.b = i;
+        this.c = z;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        Object obj = this.d;
+        switch (b) {
+            case 1:
+                this.b = true;
+                ActionBarLayout actionBarLayout = (ActionBarLayout) obj;
+                actionBarLayout.n1 = false;
+                actionBarLayout.s.setAlpha(1.0f);
+                actionBarLayout.O(true);
+                actionBarLayout.r1 = null;
+                break;
+            case 2:
+            default:
+                super.onAnimationCancel(animator);
+                break;
+            case 3:
+                s12 s12Var = (s12) obj;
+                if (animator.equals(s12Var.Y1)) {
+                    s12Var.Y1 = null;
+                    break;
+                }
+                break;
+            case 4:
+                AnimatorSet[] animatorSetArr = ((tl6) obj).O;
+                int i = !this.b ? 1 : 0;
+                AnimatorSet animatorSet = animatorSetArr[i];
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    animatorSetArr[i] = null;
+                    break;
+                }
+                break;
+            case 5:
+                AnimatorSet[] animatorSetArr2 = ((l7b) obj).B1;
+                boolean z = this.b;
+                AnimatorSet animatorSet2 = animatorSetArr2[z ? 1 : 0];
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    animatorSetArr2[z ? 1 : 0] = null;
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        g12 g12Var;
+        byte b = this.a;
+        boolean z = this.c;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                a aVar = (a) obj;
+                kpa[] kpaVarArr = aVar.n;
+                kpa kpaVar = kpaVarArr[1];
+                if (kpaVar != null && kpaVar.getParent() != null) {
+                    ((ViewGroup) kpaVarArr[1].getParent()).removeView(kpaVarArr[1]);
+                }
+                kpaVarArr[1] = null;
+                aVar.B0 = false;
+                if (this.b && z) {
+                    aVar.r.setVisibility(8);
+                }
+                aVar.requestLayout();
+                break;
+            case 1:
+                ActionBarLayout actionBarLayout = (ActionBarLayout) obj;
+                if (!this.b) {
+                    actionBarLayout.n1 = false;
+                    actionBarLayout.s.setAlpha(1.0f);
+                    actionBarLayout.O(z);
+                    actionBarLayout.r1 = null;
+                    break;
+                }
+                break;
+            case 2:
+                ld0 ld0Var = (ld0) obj;
+                ld0Var.K = null;
+                boolean z2 = this.b;
+                ld0Var.w0(false, z2 ? 1.0f : 0.0f);
+                if (z) {
+                    cd0 cd0Var = ld0Var.a;
+                    cd0Var.x = -1.0f;
+                    cd0Var.setExpanded(z2);
+                    break;
+                }
+                break;
+            case 3:
+                boolean z3 = this.b;
+                s12 s12Var = (s12) obj;
+                if (animator.equals(s12Var.Y1)) {
+                    if (!z3) {
+                        if (!s12Var.R0) {
+                            s12Var.P1.setVisibility(4);
+                        }
+                        s12Var.T1.setVisibility(4);
+                    } else if (s12Var.e2 && ((g12Var = s12Var.K1) == null || g12Var.X())) {
+                        s12Var.E2.setVisibility(4);
+                    }
+                    if (z) {
+                        s12Var.w1();
+                        s12Var.a2.setVisibility(z3 ? 0 : 8);
+                    }
+                    s12Var.Y1 = null;
+                    break;
+                }
+                break;
+            case 4:
+                tl6 tl6Var = (tl6) obj;
+                AnimatorSet[] animatorSetArr = tl6Var.O;
+                boolean z4 = this.b;
+                AnimatorSet animatorSet = animatorSetArr[!z4 ? 1 : 0];
+                if (animatorSet != null && animatorSet.equals(animator) && !z && z4 && tl6Var.Q.getAlpha() != 1.0f) {
+                    tl6Var.Q.setAlpha(1.0f);
+                    tl6Var.Q.setScaleX(1.0f);
+                    tl6Var.Q.setScaleY(1.0f);
+                    tl6Var.Q.setVisibility(0);
+                    break;
+                }
+                break;
+            default:
+                l7b l7bVar = (l7b) obj;
+                AnimatorSet[] animatorSetArr2 = l7bVar.B1;
+                boolean z5 = this.b;
+                AnimatorSet animatorSet2 = animatorSetArr2[z5 ? 1 : 0];
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    if (!z) {
+                        l7bVar.C1[z5 ? 1 : 0].setVisibility(4);
+                    }
+                    animatorSetArr2[z5 ? 1 : 0] = null;
+                    break;
+                }
+                break;
+        }
+    }
+
+    public z5(ActionBarLayout actionBarLayout, boolean z) {
+        this.a = (byte) 1;
+        this.d = actionBarLayout;
+        this.c = z;
+    }
+
+    public /* synthetic */ z5(Object obj, boolean z, boolean z2, byte b) {
         this.a = b;
-    }
-
-    @Override // android.transition.ChangeBounds, android.transition.Transition
-    public final void captureEndValues(TransitionValues transitionValues) {
-        switch (this.a) {
-            case 0:
-                super.captureEndValues(transitionValues);
-                View view = transitionValues.view;
-                if (view instanceof bwa) {
-                    transitionValues.values.put("text_size", Float.valueOf(((bwa) view).getTextPaint().getTextSize()));
-                    break;
-                }
-                break;
-            default:
-                super.captureEndValues(transitionValues);
-                View view2 = transitionValues.view;
-                if (view2 instanceof z64) {
-                    int i = ((z64) view2).n;
-                    int i2 = ((z64) view2).r;
-                    int i3 = ((z64) view2).s;
-                    int i4 = ((z64) view2).w;
-                    transitionValues.values.put("back_color_end_close", Integer.valueOf(i));
-                    transitionValues.values.put("round_end_close", Integer.valueOf(i2));
-                    transitionValues.values.put("decline_call_alpha_end_close", Integer.valueOf(i3));
-                    transitionValues.values.put("close_text_alpha_end_close", Integer.valueOf(i4));
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // android.transition.ChangeBounds, android.transition.Transition
-    public final void captureStartValues(TransitionValues transitionValues) {
-        switch (this.a) {
-            case 0:
-                super.captureStartValues(transitionValues);
-                View view = transitionValues.view;
-                if (view instanceof bwa) {
-                    transitionValues.values.put("text_size", Float.valueOf(((bwa) view).getTextPaint().getTextSize()));
-                    break;
-                }
-                break;
-            default:
-                super.captureStartValues(transitionValues);
-                View view2 = transitionValues.view;
-                if (view2 instanceof z64) {
-                    int i = ((z64) view2).n;
-                    int i2 = ((z64) view2).r;
-                    int i3 = ((z64) view2).s;
-                    int i4 = ((z64) view2).w;
-                    transitionValues.values.put("back_color_end_close", Integer.valueOf(i));
-                    transitionValues.values.put("round_end_close", Integer.valueOf(i2));
-                    transitionValues.values.put("decline_call_alpha_end_close", Integer.valueOf(i3));
-                    transitionValues.values.put("close_text_alpha_end_close", Integer.valueOf(i4));
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // android.transition.ChangeBounds, android.transition.Transition
-    public final Animator createAnimator(ViewGroup viewGroup, final TransitionValues transitionValues, TransitionValues transitionValues2) {
-        final byte b = 0;
-        final byte b2 = 1;
-        switch (this.a) {
-            case 0:
-                if (transitionValues != null && (transitionValues.view instanceof bwa)) {
-                    AnimatorSet animatorSet = new AnimatorSet();
-                    if (transitionValues2 != null) {
-                        Animator createAnimator = super.createAnimator(viewGroup, transitionValues, transitionValues2);
-                        float floatValue = ((Float) transitionValues.values.get("text_size")).floatValue() / ((Float) transitionValues2.values.get("text_size")).floatValue();
-                        transitionValues.view.setScaleX(floatValue);
-                        transitionValues.view.setScaleY(floatValue);
-                        if (createAnimator != null) {
-                            animatorSet.playTogether(createAnimator);
-                        }
-                    }
-                    animatorSet.playTogether(ObjectAnimator.ofFloat(transitionValues.view, (Property<View, Float>) View.SCALE_X, 1.0f));
-                    animatorSet.playTogether(ObjectAnimator.ofFloat(transitionValues.view, (Property<View, Float>) View.SCALE_Y, 1.0f));
-                    animatorSet.addListener(new y5(transitionValues, (byte) 0));
-                    break;
-                } else {
-                    break;
-                }
-                break;
-            default:
-                if (transitionValues != null && transitionValues2 != null && (transitionValues.view instanceof z64)) {
-                    AnimatorSet animatorSet2 = new AnimatorSet();
-                    Animator createAnimator2 = super.createAnimator(viewGroup, transitionValues, transitionValues2);
-                    if (createAnimator2 != null) {
-                        animatorSet2.playTogether(createAnimator2);
-                    }
-                    Integer num = (Integer) transitionValues.values.get("back_color_end_close");
-                    Integer num2 = (Integer) transitionValues2.values.get("back_color_end_close");
-                    Integer num3 = (Integer) transitionValues.values.get("round_end_close");
-                    Integer num4 = (Integer) transitionValues2.values.get("round_end_close");
-                    Integer num5 = (Integer) transitionValues.values.get("decline_call_alpha_end_close");
-                    Integer num6 = (Integer) transitionValues2.values.get("decline_call_alpha_end_close");
-                    Integer num7 = (Integer) transitionValues.values.get("close_text_alpha_end_close");
-                    Integer num8 = (Integer) transitionValues2.values.get("close_text_alpha_end_close");
-                    ValueAnimator valueAnimator = new ValueAnimator();
-                    valueAnimator.setIntValues(num.intValue(), num2.intValue());
-                    valueAnimator.setEvaluator(new ArgbEvaluator());
-                    valueAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: y64
-                        @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                        public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                            byte b3 = b;
-                            TransitionValues transitionValues3 = transitionValues;
-                            switch (b3) {
-                                case 0:
-                                    ((z64) transitionValues3.view).n = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
-                                    break;
-                                case 1:
-                                    ((z64) transitionValues3.view).r = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
-                                    break;
-                                case 2:
-                                    ((z64) transitionValues3.view).s = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
-                                    break;
-                                default:
-                                    ((z64) transitionValues3.view).w = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
-                                    break;
-                            }
-                        }
-                    });
-                    animatorSet2.playTogether(valueAnimator);
-                    ValueAnimator ofInt = ValueAnimator.ofInt(num3.intValue(), num4.intValue());
-                    ofInt.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: y64
-                        @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                        public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                            byte b3 = b2;
-                            TransitionValues transitionValues3 = transitionValues;
-                            switch (b3) {
-                                case 0:
-                                    ((z64) transitionValues3.view).n = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
-                                    break;
-                                case 1:
-                                    ((z64) transitionValues3.view).r = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
-                                    break;
-                                case 2:
-                                    ((z64) transitionValues3.view).s = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
-                                    break;
-                                default:
-                                    ((z64) transitionValues3.view).w = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
-                                    break;
-                            }
-                        }
-                    });
-                    animatorSet2.playTogether(ofInt);
-                    ValueAnimator ofInt2 = ValueAnimator.ofInt(num5.intValue(), num6.intValue(), num6.intValue(), num6.intValue(), num6.intValue(), num6.intValue(), num6.intValue());
-                    final byte b3 = 2;
-                    ofInt2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: y64
-                        @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                        public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                            byte b32 = b3;
-                            TransitionValues transitionValues3 = transitionValues;
-                            switch (b32) {
-                                case 0:
-                                    ((z64) transitionValues3.view).n = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
-                                    break;
-                                case 1:
-                                    ((z64) transitionValues3.view).r = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
-                                    break;
-                                case 2:
-                                    ((z64) transitionValues3.view).s = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
-                                    break;
-                                default:
-                                    ((z64) transitionValues3.view).w = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
-                                    break;
-                            }
-                        }
-                    });
-                    animatorSet2.playTogether(ofInt2);
-                    ValueAnimator ofInt3 = ValueAnimator.ofInt(num7.intValue(), num7.intValue(), (int) (num8.intValue() * 0.25f), (int) (num8.intValue() * 0.5f), (int) (num8.intValue() * 0.75f), num8.intValue());
-                    final byte b4 = 3;
-                    ofInt3.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: y64
-                        @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                        public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                            byte b32 = b4;
-                            TransitionValues transitionValues3 = transitionValues;
-                            switch (b32) {
-                                case 0:
-                                    ((z64) transitionValues3.view).n = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
-                                    break;
-                                case 1:
-                                    ((z64) transitionValues3.view).r = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
-                                    break;
-                                case 2:
-                                    ((z64) transitionValues3.view).s = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
-                                    break;
-                                default:
-                                    ((z64) transitionValues3.view).w = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
-                                    break;
-                            }
-                        }
-                    });
-                    animatorSet2.playTogether(ofInt3);
-                    animatorSet2.addListener(new y5(transitionValues, (byte) 1));
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return super.createAnimator(viewGroup, transitionValues, transitionValues2);
+        this.d = obj;
+        this.b = z;
+        this.c = z2;
     }
 }

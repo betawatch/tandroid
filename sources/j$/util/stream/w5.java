@@ -1,28 +1,42 @@
 package j$.util.stream;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public abstract /* synthetic */ class w5 {
-    public static final /* synthetic */ int[] a;
+public final class w5 extends i5 {
+    public long b;
+    public long c;
+    public final /* synthetic */ x5 d;
 
-    static {
-        int[] iArr = new int[c7.values().length];
-        a = iArr;
-        try {
-            iArr[c7.REFERENCE.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public w5(x5 x5Var, p5 p5Var) {
+        super(p5Var);
+        this.d = x5Var;
+        this.b = x5Var.l;
+        long j = x5Var.m;
+        this.c = j < 0 ? Long.MAX_VALUE : j;
+    }
+
+    @Override // j$.util.stream.m5, j$.util.stream.p5
+    public final void accept(double d) {
+        long j = this.b;
+        if (j != 0) {
+            this.b = j - 1;
+            return;
         }
-        try {
-            a[c7.INT_VALUE.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
+        long j2 = this.c;
+        if (j2 > 0) {
+            this.c = j2 - 1;
+            this.a.accept(d);
         }
-        try {
-            a[c7.LONG_VALUE.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            a[c7.DOUBLE_VALUE.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
+    }
+
+    @Override // j$.util.stream.i5, j$.util.stream.p5
+    public final void n(long j) {
+        this.a.n(a6.a(j, this.d.l, this.c));
+    }
+
+    @Override // j$.util.stream.i5, j$.util.stream.p5
+    public final boolean q() {
+        return this.c == 0 || this.a.q();
     }
 }

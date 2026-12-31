@@ -1,12 +1,42 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public abstract class c8d extends TLObject {
-    public static c8d a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (c8d) TLObject.TLdeserialize("auth.Authorization", i != 782418132 ? i != 872119224 ? i != 1148485274 ? null : new e8d() : new f8d() : new d8d(), inputSerializedData, i, z);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class c8d extends a2d {
+    public boolean delete;
+    public scd exception;
+    public int flags;
+    public boolean open_external_browser;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateWebBrowserException";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.delete = TLObject.hasFlag(readInt32, 2);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.open_external_browser = inputSerializedData.readBool(z);
+        }
+        this.exception = scd.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(335872721);
+        int flag = TLObject.setFlag(this.flags, 2, this.delete);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeBool(this.open_external_browser);
+        }
+        this.exception.serializeToStream(outputSerializedData);
     }
 }

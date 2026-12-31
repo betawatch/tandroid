@@ -1,110 +1,127 @@
 // default package
 
-import java.util.ArrayList;
+import android.app.Activity;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.Space;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class vff {
-    public final boolean a;
-    public final int b;
-    public final int c;
-    public final ArrayList d;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class vff extends FrameLayout implements tue {
+    public final LinearLayout a;
+    public final TextView b;
+    public final TextView c;
+    public final uff d;
+    public final uff e;
+    public int f;
+    public int h;
 
-    public vff(xff xffVar) {
-        ArrayList arrayList = new ArrayList();
-        this.d = arrayList;
-        this.a = xffVar.b;
-        this.b = xffVar.i;
-        this.c = xffVar.j;
-        arrayList.add(xffVar);
+    public vff(Activity activity) {
+        super(activity);
+        setClickable(true);
+        LinearLayout linearLayout = new LinearLayout(activity);
+        this.a = linearLayout;
+        linearLayout.setOrientation(1);
+        TextView textView = new TextView(activity);
+        this.b = textView;
+        textView.setGravity(17);
+        textView.setTextSize(1, 14.0f);
+        textView.setTypeface(pm.o());
+        textView.setText(rf6.M0(2131743304, null));
+        linearLayout.addView(textView, g2i.q(-1, -2, 0.0f, 55, 28, 8, 28, 0));
+        TextView textView2 = new TextView(activity);
+        this.c = textView2;
+        textView2.setGravity(17);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setLineSpacing(pm.O(2.0f), 1.0f);
+        linearLayout.addView(textView2, g2i.q(-1, -2, 0.0f, 55, 28, 2, 28, 0));
+        LinearLayout linearLayout2 = new LinearLayout(activity);
+        linearLayout2.setOrientation(0);
+        linearLayout2.setGravity(17);
+        linearLayout2.addView(new Space(activity), g2i.p(-2, 1, 17.0f, 1));
+        uff uffVar = new uff(activity);
+        this.d = uffVar;
+        uffVar.setPadding(pm.M(10.0f), pm.M(5.0f), pm.M(10.0f), pm.M(7.0f));
+        uffVar.setTypeface(pm.o());
+        uffVar.setTextSize(1, 14.22f);
+        uffVar.setText(rf6.M0(2131743323, null));
+        linearLayout2.addView(uffVar, g2i.o(-2, 30));
+        linearLayout2.addView(new Space(activity), g2i.p(-2, 1, 17.0f, 1));
+        uff uffVar2 = new uff(activity);
+        this.e = uffVar2;
+        uffVar2.setPadding(pm.M(10.0f), pm.M(5.0f), pm.M(10.0f), pm.M(7.0f));
+        uffVar2.setTypeface(pm.o());
+        uffVar2.setTextSize(1, 14.22f);
+        uffVar2.setText(rf6.M0(2131743313, null));
+        linearLayout2.addView(uffVar2, g2i.o(-2, 30));
+        linearLayout2.addView(new Space(activity), g2i.p(-2, 1, 17.0f, 1));
+        linearLayout.addView(linearLayout2, g2i.k(28.0f, 4.0f, 28.0f, 8.0f, -1, -2));
+        addView(linearLayout, g2i.e(-1, -1, ws7.D1));
+        updateColors();
     }
 
-    public final xff a() {
-        ArrayList arrayList = this.d;
-        xff xffVar = null;
-        if (arrayList.isEmpty()) {
-            return null;
+    public static String a(sff sffVar) {
+        if (sffVar == null) {
+            return "";
         }
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            xff xffVar2 = (xff) obj;
-            if (xffVar2.b()) {
-                return xffVar2;
-            }
+        String str = sffVar.f;
+        String valueOf = String.valueOf(sffVar.e);
+        if (!TextUtils.isEmpty(str) && !valueOf.isEmpty()) {
+            valueOf = valueOf.concat(", ");
         }
-        long j = Long.MAX_VALUE;
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            xff xffVar3 = (xff) arrayList.get(i2);
-            if (xffVar3.k < j && yff.D0(xffVar3.m)) {
-                j = xffVar3.k;
-                xffVar = xffVar3;
-            }
-        }
-        return xffVar != null ? xffVar : (xff) arrayList.get(0);
+        return c50.i(valueOf, str);
     }
 
-    public final int b() {
-        int min = Math.min(this.b, this.c);
-        if (Math.abs(min - 2160) < 55) {
-            return 2160;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        if (size <= 0) {
+            size = pm.q.x;
         }
-        if (Math.abs(min - 1440) < 55) {
-            return 1440;
-        }
-        if (Math.abs(min - 1080) < 55) {
-            return 1080;
-        }
-        if (Math.abs(min - 720) < 55) {
-            return 720;
-        }
-        if (Math.abs(min - 480) < 55) {
-            return 480;
-        }
-        if (Math.abs(min - 360) < 55) {
-            return 360;
-        }
-        if (Math.abs(min - 240) < 55) {
-            return 240;
-        }
-        return Math.abs(min + (-144)) < 55 ? ex7.Z1 : min;
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec((size - getPaddingLeft()) - getPaddingRight(), TLObject.FLAG_30);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(pm.q.y, TLObject.FLAG_31);
+        LinearLayout linearLayout = this.a;
+        linearLayout.measure(makeMeasureSpec, makeMeasureSpec2);
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + linearLayout.getMeasuredHeight() + 1, TLObject.FLAG_30));
     }
 
-    public final String toString() {
-        String str;
-        boolean z = apa.N0;
-        boolean z2 = this.a;
-        String str2 = "";
-        if (!z) {
-            StringBuilder sb = new StringBuilder();
-            sb.append(b());
-            sb.append("p");
-            if (z2) {
-                str2 = " (" + fj6.M0(2131745981, null) + ")";
-            }
-            sb.append(str2);
-            return sb.toString();
+    @Override // tue
+    public final void updateColors() {
+        TextView textView;
+        uff uffVar;
+        uff uffVar2;
+        TextView textView2 = this.b;
+        if (textView2 == null || (textView = this.c) == null || (uffVar = this.d) == null || (uffVar2 = this.e) == null) {
+            return;
         }
-        StringBuilder sb2 = new StringBuilder();
-        sb2.append(this.b);
-        sb2.append("x");
-        sb2.append(this.c);
-        if (z2) {
-            str = " (" + fj6.M0(2131745981, null) + ")";
-        } else {
-            str = "";
+        textView2.setTextColor(ave.v0(null, ave.A6, false));
+        textView.setTextColor(ave.v0(null, ave.s6, false));
+        int i = ave.C6;
+        uffVar.setTextColor(ave.v0(null, i, false));
+        int q1 = ave.q1(ave.I.o() ? 0.3f : 0.15f, ave.v0(null, i, false));
+        if (uffVar.getBackground() == null) {
+            uffVar.setBackground(ave.d0(q1, 7, pm.M(8.0f)));
+        } else if (q1 != this.f) {
+            ave.G1(uffVar.getBackground(), q1, true);
         }
-        sb2.append(str);
-        sb2.append("\n");
-        ArrayList arrayList = this.d;
-        sb2.append(nm.j0((long) ((xff) arrayList.get(0)).l, false, false).replace(" ", ""));
-        sb2.append("/s");
-        if (((xff) arrayList.get(0)).m != null) {
-            str2 = ", " + ((xff) arrayList.get(0)).m;
+        int i2 = ave.k7;
+        uffVar2.setTextColor(ave.v0(null, i2, false));
+        int q12 = ave.q1(ave.I.o() ? 0.3f : 0.15f, ave.v0(null, i2, false));
+        if (uffVar2.getBackground() == null) {
+            uffVar2.setBackground(ave.d0(q12, 7, pm.M(8.0f)));
+        } else if (q12 != this.h) {
+            ave.G1(uffVar2.getBackground(), q12, true);
         }
-        sb2.append(str2);
-        return sb2.toString();
+        this.f = q1;
+        this.h = q12;
+    }
+
+    @Override // tue
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

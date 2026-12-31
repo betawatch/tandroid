@@ -1,53 +1,45 @@
 // default package
 
-import java.util.Arrays;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class clh extends nlh {
-    public final String a;
+public final class clh extends cih {
+    public final transient Object s;
 
-    public clh(String str) {
-        this.a = str;
+    public clh(Object obj) {
+        super((byte) 5);
+        this.s = obj;
     }
 
-    @Override // java.lang.Comparable
-    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
-        nlh nlhVar = (nlh) obj;
-        int zza = nlhVar.zza();
-        int c = nlh.c((byte) 96);
-        if (c != zza) {
-            return c - nlhVar.zza();
-        }
-        String str = ((clh) nlhVar).a;
-        int length = str.length();
-        String str2 = this.a;
-        if (str2.length() == length) {
-            return str2.compareTo(str);
-        }
-        return str2.length() - str.length();
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.s.equals(obj);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || clh.class != obj.getClass()) {
-            return false;
-        }
-        return this.a.equals(((clh) obj).a);
-    }
-
+    @Override // cih, java.util.Collection, java.util.Set
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(nlh.c((byte) 96)), this.a});
+        return this.s.hashCode();
     }
 
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return new hih(this.s);
+    }
+
+    @Override // edg
+    public final int p(Object[] objArr) {
+        objArr[0] = this.s;
+        return 1;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return 1;
+    }
+
+    @Override // java.util.AbstractCollection
     public final String toString() {
-        return h50.k(new StringBuilder("\""), this.a, "\"");
-    }
-
-    @Override // nlh
-    public final int zza() {
-        return nlh.c((byte) 96);
+        return zo6.o("[", this.s.toString(), "]");
     }
 }

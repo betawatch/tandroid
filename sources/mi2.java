@@ -1,159 +1,117 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class mi2 extends vo {
-    public final /* synthetic */ byte s;
-    public Object w;
+public class mi2 extends Drawable {
+    public static final pa4 h = new pa4((byte) 1);
+    public float a;
+    public final float b;
+    public long c;
+    public final float[] d;
+    public final Paint e;
+    public float f;
+    public final RectF g;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ mi2(FrameLayout frameLayout, Context context, byte b) {
-        super(context, false, false, false);
-        this.s = b;
-        this.w = frameLayout;
+    public mi2(float f, float f2, int i) {
+        this.a = pm.M(18.0f);
+        this.b = pm.M(2.25f);
+        this.c = -1L;
+        this.d = new float[2];
+        Paint paint = new Paint();
+        this.e = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        this.g = new RectF();
+        this.a = f;
+        this.b = f2;
+        b(i);
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.s) {
-            case 4:
-                int measuredWidth = (int) ((getMeasuredWidth() - getDrawable().c()) - nm.M(20.0f));
-                Drawable drawable = (Drawable) this.w;
-                drawable.setBounds(measuredWidth, nu8.E(17.0f, getMeasuredHeight(), 2), nm.M(17.0f) + measuredWidth, (nm.M(17.0f) + getMeasuredHeight()) / 2);
-                drawable.draw(canvas);
-                super.dispatchDraw(canvas);
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
+    public static void a(float f, float[] fArr) {
+        float f2 = (1520.0f * f) / 5400.0f;
+        fArr[0] = Math.max(0.0f, f2 - 20.0f);
+        fArr[1] = f2;
+        for (int i = 0; i < 4; i++) {
+            pa4 pa4Var = h;
+            fArr[1] = (pa4Var.getInterpolation((f - (i * 1350)) / 667.0f) * 250.0f) + fArr[1];
+            fArr[0] = (pa4Var.getInterpolation((f - (r4 + 667)) / 667.0f) * 250.0f) + fArr[0];
         }
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        switch (this.s) {
-            case 3:
-                super.invalidate();
-                ys8 ys8Var = (ys8) this.w;
-                at8 at8Var = ys8Var.d;
-                if (ys8Var == at8Var.k1.getPinnedHeader()) {
-                    at8Var.k1.invalidate();
-                    break;
-                }
-                break;
-            default:
-                super.invalidate();
-                break;
+    public final void b(int i) {
+        this.e.setColor(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        if (this.c < 0) {
+            this.c = SystemClock.elapsedRealtime();
         }
+        float elapsedRealtime = (SystemClock.elapsedRealtime() - this.c) % 5400;
+        float[] fArr = this.d;
+        a(elapsedRealtime, fArr);
+        float f = this.f;
+        float f2 = fArr[0];
+        canvas.drawArc(this.g, f + f2, fArr[1] - f2, false, this.e);
+        invalidateSelf();
     }
 
-    @Override // vo, android.view.View
-    public final void onDraw(Canvas canvas) {
-        int q1;
-        switch (this.s) {
-            case 0:
-                super.onDraw(canvas);
-                ((oi2) this.w).f();
-                break;
-            case 1:
-                ShapeDrawable shapeDrawable = (ShapeDrawable) this.w;
-                if (shapeDrawable != null && shapeDrawable.getPaint().getColor() != (q1 = yle.q1(0.15f, yle.v0(null, yle.F6, false)))) {
-                    shapeDrawable.getPaint().setColor(q1);
-                }
-                shapeDrawable.setBounds(0, 0, (int) (getDrawable().c() + getPaddingLeft() + getPaddingRight()), getMeasuredHeight());
-                shapeDrawable.draw(canvas);
-                super.onDraw(canvas);
-                break;
-            case 5:
-                canvas.save();
-                canvas.translate(nm.M(15.0f), 0.0f);
-                super.onDraw(canvas);
-                canvas.translate(((getMeasuredWidth() - d()) / 2.0f) - nm.M(30.0f), nm.M(11.0f));
-                ((h9f) this.w).b.draw(canvas);
-                canvas.restore();
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
-        }
+    @Override // android.graphics.drawable.Drawable
+    public int getIntrinsicHeight() {
+        return (int) (this.a + this.b);
     }
 
-    @Override // vo, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.s) {
-            case 2:
-                mf6 mf6Var = (mf6) this.w;
-                TextView textView = mf6Var.f;
-                TextView textView2 = mf6Var.d;
-                int size = View.MeasureSpec.getSize(i);
-                if (size <= 0) {
-                    size = nm.q.x - nm.M(20.0f);
-                }
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) ((size - nu8.e(textView2, textView2.getPaint())) - nu8.e(textView, textView.getPaint())), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(24.0f), TLObject.FLAG_30));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
+    @Override // android.graphics.drawable.Drawable
+    public int getIntrinsicWidth() {
+        return (int) (this.a + this.b);
     }
 
-    @Override // android.view.View
-    public final boolean post(Runnable runnable) {
-        switch (this.s) {
-            case 3:
-                at8 at8Var = ((ys8) this.w).d;
-                bo boVar = at8.K1;
-                return at8Var.b.post(runnable);
-            default:
-                return super.post(runnable);
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    @Override // android.view.View
-    public final boolean postDelayed(Runnable runnable, long j) {
-        switch (this.s) {
-            case 3:
-                at8 at8Var = ((ys8) this.w).d;
-                bo boVar = at8.K1;
-                return at8Var.b.postDelayed(runnable, j);
-            default:
-                return super.postDelayed(runnable, j);
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.e.setAlpha(i);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ mi2(Context context, boolean z, boolean z2, boolean z3) {
-        super(context, z, z2, z3);
-        this.s = (byte) 1;
+    @Override // android.graphics.drawable.Drawable
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        float f = i;
+        float f2 = i3 - i;
+        float f3 = this.b;
+        float f4 = this.a;
+        float f5 = i2;
+        float f6 = i4 - i2;
+        this.g.set(vp1.x(f2 - (f3 / 2.0f), f4, 2.0f, f), (((f6 - (f3 / 2.0f)) - f4) / 2.0f) + f5, ((((f3 / 2.0f) + f2) + f4) / 2.0f) + f, ((((f3 / 2.0f) + f6) + f4) / 2.0f) + f5);
+        super.setBounds(i, i2, i3, i4);
+        this.e.setStrokeWidth(f3);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mi2(h9f h9fVar, Context context) {
-        super(context, true, true, true);
-        this.s = (byte) 5;
-        this.w = h9fVar;
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mi2(mf6 mf6Var, Context context) {
-        super(context, false, true, true);
-        this.s = (byte) 2;
-        this.w = mf6Var;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mi2(z8b z8bVar, Context context, Drawable drawable) {
-        super(context, false, false, false);
-        this.s = (byte) 4;
-        this.w = drawable;
+    public mi2(int i) {
+        this.a = pm.M(18.0f);
+        this.b = pm.M(2.25f);
+        this.c = -1L;
+        this.d = new float[2];
+        Paint paint = new Paint();
+        this.e = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        this.g = new RectF();
+        b(i);
     }
 }

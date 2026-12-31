@@ -1,19 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class td1 implements phb, zd1 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vd1 b;
+import java.util.HashSet;
 
-    public /* synthetic */ td1(vd1 vd1Var, byte b) {
-        this.a = b;
-        this.b = vd1Var;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class td1 {
+    public static final td1 b = new td1(new int[]{0, 1, 2, 3, 4, 5, 6, 7});
+    public final HashSet a = new HashSet();
+
+    static {
+        new td1(new int[]{1, 2, 3, 4, 5, 6, 7});
     }
 
-    @Override // phb, zd1
-    public final long get() {
-        byte b = this.a;
-        return this.b.U();
+    public td1(int[] iArr) {
+        for (int i : iArr) {
+            this.a.add(Integer.valueOf(i));
+        }
     }
 }

@@ -1,38 +1,28 @@
 // default package
 
-import java.util.concurrent.CountDownLatch;
+import java.util.TreeMap;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final /* synthetic */ class sg3 implements lef {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class sg3 {
+    public final String a;
+    public final String b;
+    public final long c;
+    public long d = 0;
+    public int e;
+    public final int f;
+    public final int g;
+    public int[] h;
+    public final TreeMap i;
 
-    public /* synthetic */ sg3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override // lef
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((CountDownLatch) obj).countDown();
-                break;
-            case 1:
-                fs6 fs6Var = ((lie) obj).d;
-                fs6Var.getClass();
-                fs6Var.y();
-                nb3.c();
-                break;
-            case 2:
-                ((fs6) obj).C();
-                break;
-            default:
-                ((ws2) obj).e();
-                break;
-        }
+    public sg3(String str, String str2, long j, int i, int i2, int i3, int[] iArr, TreeMap treeMap) {
+        this.a = str;
+        this.b = str2;
+        this.c = j;
+        this.e = i;
+        this.f = i2;
+        this.g = i3;
+        this.h = iArr;
+        this.i = treeMap;
     }
 }

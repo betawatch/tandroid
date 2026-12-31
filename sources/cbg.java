@@ -1,107 +1,90 @@
 // default package
 
-import android.os.IInterface;
-import android.os.Parcel;
+import android.graphics.Rect;
+import android.util.Log;
+import android.view.WindowInsets;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class cbg extends h5g implements IInterface {
+public final class cbg extends gbg {
+    public static Field e = null;
+    public static boolean f = false;
+    public static Constructor g = null;
+    public static boolean h = false;
+    public WindowInsets c;
+    public ut5 d;
+
     public cbg() {
-        super("com.google.android.gms.wearable.internal.IWearableCallbacks", (byte) 12);
+        this.c = k();
     }
 
-    public void T(zih zihVar) {
-        throw new UnsupportedOperationException();
-    }
-
-    public void U() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // h5g
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        switch (i) {
-            case 2:
-                throw mob.o(parcel);
-            case 3:
-                throw mob.o(parcel);
-            case 4:
-                throw mob.o(parcel);
-            case 5:
-                throw mob.o(parcel);
-            case 6:
-                throw mob.o(parcel);
-            case 7:
-                zih zihVar = (zih) bng.a(parcel, zih.CREATOR);
-                bng.b(parcel);
-                T(zihVar);
-                break;
-            case 8:
-                throw mob.o(parcel);
-            case 9:
-                throw mob.o(parcel);
-            case 10:
-                throw mob.o(parcel);
-            case 11:
-                bng.b(parcel);
-                U();
-                break;
-            case 12:
-                throw mob.o(parcel);
-            case 13:
-                throw mob.o(parcel);
-            case 14:
-                throw mob.o(parcel);
-            case 15:
-                throw mob.o(parcel);
-            case 16:
-                throw mob.o(parcel);
-            case 17:
-                throw mob.o(parcel);
-            case 18:
-                throw mob.o(parcel);
-            case 19:
-                throw mob.o(parcel);
-            case 20:
-                throw mob.o(parcel);
-            case 21:
-            case 24:
-            case 25:
-            case 31:
-            case 32:
-            case 33:
-            default:
-                return false;
-            case 22:
-                throw mob.o(parcel);
-            case 23:
-                throw mob.o(parcel);
-            case 26:
-                throw mob.o(parcel);
-            case 27:
-                throw mob.o(parcel);
-            case 28:
-                throw mob.o(parcel);
-            case 29:
-                throw mob.o(parcel);
-            case ex7.S /* 30 */:
-                throw mob.o(parcel);
-            case 34:
-                throw mob.o(parcel);
-            case 35:
-                throw mob.o(parcel);
-            case 36:
-                throw mob.o(parcel);
-            case 37:
-                throw mob.o(parcel);
-            case 38:
-                throw mob.o(parcel);
-            case 39:
-                throw mob.o(parcel);
-            case 40:
-                throw mob.o(parcel);
+    private static WindowInsets k() {
+        if (!f) {
+            try {
+                e = WindowInsets.class.getDeclaredField("CONSUMED");
+            } catch (ReflectiveOperationException e2) {
+                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets.CONSUMED field", e2);
+            }
+            f = true;
         }
-        parcel2.writeNoException();
-        return true;
+        Field field = e;
+        if (field != null) {
+            try {
+                WindowInsets windowInsets = (WindowInsets) field.get(null);
+                if (windowInsets != null) {
+                    return new WindowInsets(windowInsets);
+                }
+            } catch (ReflectiveOperationException e3) {
+                Log.i("WindowInsetsCompat", "Could not get value from WindowInsets.CONSUMED field", e3);
+            }
+        }
+        if (!h) {
+            try {
+                g = WindowInsets.class.getConstructor(Rect.class);
+            } catch (ReflectiveOperationException e4) {
+                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets(Rect) constructor", e4);
+            }
+            h = true;
+        }
+        Constructor constructor = g;
+        if (constructor != null) {
+            try {
+                return (WindowInsets) constructor.newInstance(new Rect());
+            } catch (ReflectiveOperationException e5) {
+                Log.i("WindowInsetsCompat", "Could not invoke WindowInsets(Rect) constructor", e5);
+            }
+        }
+        return null;
+    }
+
+    @Override // gbg
+    public qbg b() {
+        a();
+        qbg h2 = qbg.h(null, this.c);
+        ut5[] ut5VarArr = this.b;
+        nbg nbgVar = h2.a;
+        nbgVar.q(ut5VarArr);
+        nbgVar.s(this.d);
+        return h2;
+    }
+
+    @Override // gbg
+    public void f(ut5 ut5Var) {
+        this.d = ut5Var;
+    }
+
+    @Override // gbg
+    public void h(ut5 ut5Var) {
+        WindowInsets windowInsets = this.c;
+        if (windowInsets != null) {
+            this.c = windowInsets.replaceSystemWindowInsets(ut5Var.a, ut5Var.b, ut5Var.c, ut5Var.d);
+        }
+    }
+
+    public cbg(qbg qbgVar) {
+        super(qbgVar);
+        this.c = qbgVar.g();
     }
 }

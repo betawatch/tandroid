@@ -1,43 +1,70 @@
 // default package
 
+import android.content.Context;
 import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import java.util.WeakHashMap;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class sp4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ up4 b;
+public final class sp4 extends FrameLayout {
+    public final xo a;
+    public final xo b;
 
-    public /* synthetic */ sp4(up4 up4Var, byte b) {
-        this.a = b;
-        this.b = up4Var;
+    public sp4(Context context) {
+        super(context);
+        xo xoVar = new xo(context, true, true, false);
+        this.a = xoVar;
+        xoVar.setTextSize(pm.M(15.0f));
+        xoVar.setTypeface(pm.o());
+        int i = ave.F6;
+        bwe.U(xoVar, i, null);
+        xoVar.setGravity(rf6.a0 ? 5 : 3);
+        addView(xoVar, g2i.d(-1, 20.0f, (rf6.a0 ? 5 : 3) | 80, 21.0f, 15.0f, 21.0f, 2.0f));
+        xo xoVar2 = new xo(context, true, true, true);
+        this.b = xoVar2;
+        xoVar2.b(0.45f, 250L, t43.h);
+        xoVar2.setTextSize(pm.M(15.0f));
+        bwe.U(xoVar2, i, null);
+        xoVar2.setGravity(rf6.a0 ? 3 : 5);
+        addView(xoVar2, g2i.d(-2, 20.0f, (rf6.a0 ? 3 : 5) | 80, 21.0f, 15.0f, 21.0f, 2.0f));
+        WeakHashMap weakHashMap = fqf.a;
+        new tpf(R.id.tag_accessibility_heading, Boolean.class, 0, 28, (byte) 2).a(this, Boolean.TRUE);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        up4 up4Var = this.b;
-        switch (b) {
-            case 0:
-                View view = up4Var.m;
-                if (view.getWindowVisibility() == 0 && view.isShown()) {
-                    tp4 tp4Var = up4Var.s;
-                    tp4Var.getClass();
-                    System.currentTimeMillis();
-                    tp4Var.c = false;
-                    up4Var.s.a();
-                    break;
-                }
-                break;
-            default:
-                View view2 = up4Var.m;
-                if (view2.getWindowVisibility() == 0 && view2.isShown()) {
-                    tp4 tp4Var2 = up4Var.s;
-                    tp4Var2.b = false;
-                    tp4Var2.a();
-                    break;
-                }
-                break;
+    public final void a(String str, Runnable runnable) {
+        boolean z = !rf6.a0;
+        xo xoVar = this.b;
+        xoVar.c(str, z, true);
+        xoVar.setOnClickListener(new sm3(runnable, (byte) 3));
+    }
+
+    public final void b(String str, boolean z) {
+        boolean z2;
+        xo xoVar = this.a;
+        if (z) {
+            xoVar.a();
+            if (!rf6.a0) {
+                z2 = true;
+                xoVar.c(str, z2, true);
+            }
         }
+        z2 = false;
+        xoVar.c(str, z2, true);
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.TextView");
+        accessibilityNodeInfo.setText(this.a.getText());
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 }

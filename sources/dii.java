@@ -1,21 +1,25 @@
 // default package
 
-import java.util.concurrent.locks.AbstractOwnableSynchronizer;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class dii extends AbstractOwnableSynchronizer implements Runnable {
-    public final c5f a;
+public enum dii implements ivg {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    b(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF23(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF31(3);
 
-    public /* synthetic */ dii(c5f c5fVar) {
-        this.a = c5fVar;
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    dii(int i) {
+        this.a = i;
     }
 
-    public final String toString() {
-        return this.a.toString();
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // ivg
+    public final int zza() {
+        return this.a;
     }
 }

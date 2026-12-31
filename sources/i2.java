@@ -1,62 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class i2 extends Throwable {
-    public final /* synthetic */ byte a;
+public final class i2 implements Runnable {
+    public final o2 a;
+    public final ib6 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ i2(String str, byte b) {
-        super(str);
-        this.a = b;
+    public i2(o2 o2Var, ib6 ib6Var) {
+        this.a = o2Var;
+        this.b = ib6Var;
     }
 
-    private final synchronized Throwable a() {
-        return this;
-    }
-
-    private final synchronized Throwable b() {
-        return this;
-    }
-
-    private final synchronized Throwable c() {
-        return this;
-    }
-
-    private final synchronized Throwable d() {
-        return this;
-    }
-
-    private final synchronized Throwable e() {
-        return this;
-    }
-
-    private final synchronized Throwable f() {
-        return this;
-    }
-
-    @Override // java.lang.Throwable
-    public final synchronized Throwable fillInStackTrace() {
-        switch (this.a) {
-            case 0:
-                a();
-                break;
-            case 1:
-                b();
-                break;
-            case 2:
-                c();
-                break;
-            case 3:
-                d();
-                break;
-            case 4:
-                e();
-                break;
-            default:
-                f();
-                break;
+    @Override // java.lang.Runnable
+    public final void run() {
+        if (this.a.a == this) {
+            Object k = o2.k(this.b);
+            if (u2.h.b(this.a, this, k)) {
+                o2.h(this.a, false);
+            }
         }
-        return this;
     }
 }

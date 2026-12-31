@@ -1,164 +1,93 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import org.telegram.messenger.voip.VoIPGroupNotification;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class td7 implements me9 {
-    public final /* synthetic */ e a;
-    public final /* synthetic */ be7 b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class td7 implements RequestDelegate {
+    public final /* synthetic */ byte a = 2;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ long f;
+    public final /* synthetic */ boolean g;
+    public final /* synthetic */ Object h;
 
-    public td7(be7 be7Var, e eVar) {
-        this.b = be7Var;
-        this.a = eVar;
+    public /* synthetic */ td7(gg7 gg7Var, long j, int i, int i2, long j2, boolean z, zn1 zn1Var) {
+        this.b = gg7Var;
+        this.c = j;
+        this.d = i;
+        this.e = i2;
+        this.f = j2;
+        this.g = z;
+        this.h = zn1Var;
     }
 
-    @Override // me9
-    public final void B(View view, af9 af9Var, boolean z, boolean z2) {
-        byte b;
-        long j;
-        boolean z3;
-        e eVar;
-        boolean z4;
-        af9 af9Var2 = af9Var;
-        if (af9Var2 != null) {
-            be7 be7Var = this.b;
-            sd7 sd7Var = be7Var.h0;
-            qd7 qd7Var = be7Var.d0;
-            int i = be7Var.c;
-            if (sd7Var != null) {
-                boolean z5 = !t9f.h(i).p() && af9Var2.d;
-                pd2 pd2Var = be7Var.T;
-                if (pd2Var != null) {
-                    dc7 messageObject = pd2Var.getMessageObject();
-                    if (messageObject == null) {
-                        return;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, jxb jxbVar) {
+        byte b = this.a;
+        Object obj = this.h;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                gg7 gg7Var = (gg7) obj2;
+                h4c h4cVar = (h4c) obj;
+                long j = this.c;
+                if (j != 0) {
+                    gg7Var.getMessagesStorage().w1(j);
+                }
+                if (jxbVar == null) {
+                    wkd wkdVar = (wkd) tLObject;
+                    int i = wkdVar.offset;
+                    long j2 = this.f;
+                    if (i > 0) {
+                        gg7Var.W(j2, 0, this.d, this.e, this.g, h4cVar, 0L);
                     }
-                    TLRPC.Message message = messageObject.k;
-                    long j2 = message.effect;
-                    long j3 = af9Var2.c;
-                    b = 4;
-                    int i2 = message.flags2;
-                    if (j3 == j2) {
-                        message.flags2 = i2 & (-5);
-                        message.effect = 0L;
-                        z4 = true;
-                    } else {
-                        message.flags2 = i2 | 4;
-                        message.effect = j3;
-                        z4 = false;
-                    }
-                    if (!z5) {
-                        be7Var.T.O3(messageObject, be7Var.j(messageObject), be7Var.Q.size() > 1, false, false);
-                        be7Var.h0.setSelectedReactionAnimated(z4 ? null : af9Var2);
-                        if (be7Var.h0.getReactionsWindow() != null && be7Var.h0.getReactionsWindow().m != null) {
-                            y63 y63Var = be7Var.h0.getReactionsWindow().m;
-                            if (z4) {
-                                af9Var2 = null;
-                            }
-                            y63Var.setSelectedReaction(af9Var2);
-                            be7Var.h0.getReactionsWindow().a.invalidate();
-                        }
-                    }
-                    qd7Var.c();
-                    if (!z4) {
-                        qd7Var.n(be7Var.T, 0, false, false);
-                    }
-                    if (z5) {
-                        TLRPC.Message message2 = messageObject.k;
-                        message2.effect = j2;
-                        if (j2 == 0) {
-                            message2.flags2 &= -5;
-                        }
-                    }
-                    rd7 rd7Var = be7Var.a0;
-                    if (rd7Var != null) {
-                        rd7Var.setEffect(messageObject.k.effect);
-                    }
-                    be7Var.m(messageObject.k.effect);
+                    gg7Var.b4(wkdVar.pts, -1, wkdVar.pts_count);
+                    wi7 messagesStorage = gg7Var.getMessagesStorage();
+                    messagesStorage.a.b(new yh7(messagesStorage, j2, (byte) 4));
+                    break;
+                }
+                break;
+            case 1:
+                gg7 gg7Var2 = (gg7) obj2;
+                zn1 zn1Var = (zn1) obj;
+                if (jxbVar != null) {
+                    pm.h3(new pt6(zn1Var, (byte) 11));
+                    break;
                 } else {
-                    b = 4;
-                    if (be7Var.o0 != null) {
-                        long j4 = af9Var2.c;
-                        if (j4 == be7Var.L) {
-                            be7Var.L = 0L;
-                            z3 = true;
-                            j = 0;
-                        } else {
-                            be7Var.L = j4;
-                            j = j4;
-                            z3 = false;
-                        }
-                        rd7 rd7Var2 = be7Var.a0;
-                        if (rd7Var2 != null) {
-                            rd7Var2.setEffect(j);
-                        }
-                        be7Var.m(be7Var.L);
-                        if (!z5) {
-                            ksb b1 = be7Var.L == 0 ? null : mk7.w1(i).b1(be7Var.L);
-                            an anVar = be7Var.M;
-                            if (anVar != null) {
-                                if (be7Var.L == 0 || b1 == null) {
-                                    anVar.g(null, true);
-                                } else {
-                                    anVar.g(oz3.g(b1.emoticon), true);
-                                }
-                            }
-                            be7Var.h0.setSelectedReactionAnimated(z3 ? null : af9Var2);
-                            if (be7Var.h0.getReactionsWindow() != null && be7Var.h0.getReactionsWindow().m != null) {
-                                y63 y63Var2 = be7Var.h0.getReactionsWindow().m;
-                                if (z3) {
-                                    af9Var2 = null;
-                                }
-                                y63Var2.setSelectedReaction(af9Var2);
-                                be7Var.h0.getReactionsWindow().a.invalidate();
-                            }
-                        }
-                        qd7Var.c();
-                        if (!z3) {
-                            TLRPC.TL_message tL_message = new TLRPC.TL_message();
-                            long j5 = be7Var.L;
-                            tL_message.effect = j5;
-                            if (j5 != 0) {
-                                tL_message.flags2 |= 4;
-                            }
-                            be7Var.d0.d(null, 0, null, new dc7(i, tL_message, false, false), 0, false, false, 0.0f, 0.0f, true);
-                        }
-                    }
+                    wkd wkdVar2 = (wkd) tLObject;
+                    gg7Var2.b4(wkdVar2.pts, -1, wkdVar2.pts_count);
+                    gg7Var2.getMessagesStorage().a.b(new we7(gg7Var2, this.c, this.d, this.e, this.f, wkdVar2, this.g, zn1Var));
+                    break;
                 }
-                if (z5 && (eVar = this.a) != null) {
-                    new v41(be7Var.J, be7Var.b).Q(R.raw.star_premium_2, 36, nm.S2(fj6.M0(2131754206, null), -1, 2, new xh0(eVar, b), null)).j();
-                }
-                be7Var.K.invalidate();
-            }
+            default:
+                VoIPGroupNotification.lambda$request$1(this.d, this.c, this.f, this.e, this.g, (Context) obj2, (String) obj, tLObject, jxbVar);
+                break;
         }
     }
 
-    @Override // me9
-    public final boolean J() {
-        return true;
+    public /* synthetic */ td7(gg7 gg7Var, long j, long j2, int i, int i2, boolean z, h4c h4cVar) {
+        this.b = gg7Var;
+        this.c = j;
+        this.f = j2;
+        this.d = i;
+        this.e = i2;
+        this.g = z;
+        this.h = h4cVar;
     }
 
-    @Override // me9
-    public final boolean L() {
-        return false;
-    }
-
-    @Override // me9
-    public final boolean n0() {
-        return false;
-    }
-
-    @Override // me9
-    public final void b0() {
-    }
-
-    @Override // me9
-    public final void a0(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+    public /* synthetic */ td7(Context context, int i, long j, String str, long j2, int i2, boolean z) {
+        this.d = i;
+        this.c = j;
+        this.f = j2;
+        this.e = i2;
+        this.g = z;
+        this.b = context;
+        this.h = str;
     }
 }

@@ -1,137 +1,82 @@
 // default package
 
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class z5i extends z8f {
-    public final /* synthetic */ byte b;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ z5i(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
-    }
-
-    @Override // z8f
-    public final byte j(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (!d6i.g) {
-                    break;
-                } else {
-                    break;
-                }
+public abstract class z5i {
+    public static boolean a(int i, CharSequence charSequence) {
+        if (i >= charSequence.length()) {
+            return false;
+        }
+        char charAt = charSequence.charAt(i);
+        switch (charAt) {
+            case '!':
+            case '\"':
+            case '#':
+            case '$':
+            case '%':
+            case '&':
+            case '\'':
+            case '(':
+            case ')':
+            case '*':
+            case '+':
+            case ',':
+            case '-':
+            case '.':
+            case '/':
+                return true;
             default:
-                if (!d6i.g) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return d6i.o(j, obj);
-    }
-
-    @Override // z8f
-    public final void l(long j, Object obj, byte b) {
-        switch (this.b) {
-            case 0:
-                if (!d6i.g) {
-                    d6i.j(obj, j, b);
-                    break;
-                } else {
-                    d6i.h(j, obj, b);
-                    break;
-                }
-            default:
-                if (!d6i.g) {
-                    d6i.j(obj, j, b);
-                    break;
-                } else {
-                    d6i.h(j, obj, b);
-                    break;
-                }
-        }
-    }
-
-    @Override // z8f
-    public final void m(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-        }
-    }
-
-    @Override // z8f
-    public final void n(Object obj, long j, float f) {
-        switch (this.b) {
-            case 0:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-            default:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-        }
-    }
-
-    @Override // z8f
-    public final void o(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (!d6i.g) {
-                    d6i.j(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    d6i.h(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-            default:
-                if (!d6i.g) {
-                    d6i.j(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    d6i.h(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
+                switch (charAt) {
+                    case ws7.u0 /* 58 */:
+                    case ws7.v0 /* 59 */:
+                    case ws7.w0 /* 60 */:
+                    case ws7.x0 /* 61 */:
+                    case ws7.y0 /* 62 */:
+                    case ws7.z0 /* 63 */:
+                    case '@':
+                        return true;
+                    default:
+                        switch (charAt) {
+                            case ws7.b1 /* 91 */:
+                            case ws7.c1 /* 92 */:
+                            case ws7.d1 /* 93 */:
+                            case ws7.e1 /* 94 */:
+                            case ws7.f1 /* 95 */:
+                            case '`':
+                                return true;
+                            default:
+                                switch (charAt) {
+                                    case '{':
+                                    case ws7.H1 /* 124 */:
+                                    case ws7.I1 /* 125 */:
+                                    case ws7.J1 /* 126 */:
+                                        return true;
+                                    default:
+                                        return false;
+                                }
+                        }
                 }
         }
     }
 
-    @Override // z8f
-    public final boolean q(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (d6i.g) {
-                    if (d6i.n(j, obj) == 0) {
-                    }
-                } else if (d6i.o(j, obj) == 0) {
-                }
-                break;
-            default:
-                if (d6i.g) {
-                    if (d6i.n(j, obj) == 0) {
-                    }
-                } else if (d6i.o(j, obj) == 0) {
-                }
-                break;
+    public static int b(char c, String str, int i, int i2) {
+        while (i < i2) {
+            if (str.charAt(i) != c) {
+                return i;
+            }
+            i++;
         }
-        return true;
+        return i2;
     }
 
-    @Override // z8f
-    public final float r(long j, Object obj) {
-        switch (this.b) {
+    public static int c(int i, int i2, CharSequence charSequence) {
+        while (i < i2) {
+            char charAt = charSequence.charAt(i);
+            if (charAt != '\t' && charAt != ' ') {
+                return i;
+            }
+            i++;
         }
-        return Float.intBitsToFloat(this.a.getInt(obj, j));
-    }
-
-    @Override // z8f
-    public final double t(long j, Object obj) {
-        switch (this.b) {
-        }
-        return Double.longBitsToDouble(this.a.getLong(obj, j));
+        return i2;
     }
 }

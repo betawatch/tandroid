@@ -1,6 +1,6 @@
 package j$.util.stream;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
 public interface g2 extends h2 {
     @Override // j$.util.stream.h2
@@ -15,5 +15,5 @@ public interface g2 extends h2 {
     Object newArray(int i);
 
     @Override // j$.util.stream.h2
-    j$.util.d1 spliterator();
+    j$.util.c1 spliterator();
 }

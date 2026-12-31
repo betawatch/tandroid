@@ -1,28 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class pyh implements yzh {
-    public yzh[] a;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.widget.LinearLayout;
+import java.util.Locale;
 
-    @Override // yzh
-    public final boolean zza(Class cls) {
-        for (yzh yzhVar : this.a) {
-            if (yzhVar.zza(cls)) {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public abstract class pyh {
+    public static boolean a(LinearLayout linearLayout, MotionEvent motionEvent, int i) {
+        float f = i;
+        return motionEvent.getX() >= f && motionEvent.getY() >= f && motionEvent.getX() <= ((float) (linearLayout.getWidth() - i)) && motionEvent.getY() <= ((float) (linearLayout.getHeight() - i));
+    }
+
+    public static boolean b(String str, String str2) {
+        if (TextUtils.isEmpty(str2)) {
+            return true;
+        }
+        if (str != null) {
+            Locale locale = Locale.ROOT;
+            String lowerCase = str.toLowerCase(locale);
+            String trim = (str2 == null ? "" : str2.toLowerCase(locale)).trim();
+            if (trim.isEmpty()) {
                 return true;
+            }
+            for (int i = 0; i < lowerCase.length(); i++) {
+                if ((i == 0 || Character.isWhitespace(lowerCase.charAt(i - 1))) && lowerCase.startsWith(trim, i)) {
+                    return true;
+                }
             }
         }
         return false;
-    }
-
-    @Override // yzh
-    public final n2i zzb(Class cls) {
-        for (yzh yzhVar : this.a) {
-            if (yzhVar.zza(cls)) {
-                return yzhVar.zzb(cls);
-            }
-        }
-        String name = cls.getName();
-        throw new UnsupportedOperationException(name.length() != 0 ? "No factory is available for message type: ".concat(name) : new String("No factory is available for message type: "));
     }
 }

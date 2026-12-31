@@ -1,21 +1,59 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class hmc extends TLObject {
-    public boolean chosen;
-    public boolean correct;
-    public int flags;
-    public byte[] option;
-    public ArrayList<ukc> recent_voters;
-    public int voters;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public class hmc extends emc {
+    public urc text;
+    public String type;
 
-    public static hmc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (hmc) TLObject.TLdeserialize("PollAnswerVoters", i != 910500618 ? i != 997055186 ? null : new TLRPC.TL_pollAnswerVoters_layer223() : new imc(), inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "pageListOrderedItemText";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.checkbox = TLObject.hasFlag(readInt32, 1);
+        this.checked = TLObject.hasFlag(this.flags, 2);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.num = inputSerializedData.readString(z);
+        }
+        this.text = urc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.value = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.type = inputSerializedData.readString(z);
+        }
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(352522633);
+        int flag = TLObject.setFlag(this.flags, 1, this.checkbox);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.checked);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.num != null);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 16, this.type != null);
+        this.flags = flag4;
+        outputSerializedData.writeInt32(flag4);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.num);
+        }
+        this.text.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeInt32(this.value);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            outputSerializedData.writeString(this.type);
+        }
     }
 }

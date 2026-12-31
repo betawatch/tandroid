@@ -1,16 +1,23 @@
 // default package
 
-import android.graphics.Bitmap;
-import java.util.List;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
 public final class kwf {
-    public final Bitmap a;
-    public final List b;
-
-    public kwf(Bitmap bitmap, int i, List list) {
-        this.b = list;
-        this.a = bitmap;
-    }
+    public String a;
+    public boolean b;
+    public boolean c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public float l;
+    public boolean m;
+    public float n;
+    public float o;
+    public int p;
+    public boolean q;
 }

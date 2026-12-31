@@ -19,7 +19,7 @@ import java.util.function.ToIntFunction;
 import java.util.function.ToLongFunction;
 import java.util.stream.DoubleStream;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
 public interface Stream<T> extends BaseStream<T, Stream<T>> {
     boolean allMatch(Predicate predicate);
@@ -92,7 +92,7 @@ public interface Stream<T> extends BaseStream<T, Stream<T>> {
 
     f0 u(j$.time.v vVar);
 
-    /* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+    /* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
     public final /* synthetic */ class VivifiedWrapper implements Stream {
         public final /* synthetic */ java.util.stream.Stream a;
 
@@ -134,7 +134,7 @@ public interface Stream<T> extends BaseStream<T, Stream<T>> {
 
         @Override // j$.util.stream.Stream
         public final /* synthetic */ Stream d(j$.time.v vVar) {
-            return convert(this.a.flatMap(w3.N(vVar)));
+            return convert(this.a.flatMap(x3.K(vVar)));
         }
 
         @Override // j$.util.stream.Stream
@@ -231,7 +231,7 @@ public interface Stream<T> extends BaseStream<T, Stream<T>> {
 
         @Override // j$.util.stream.Stream
         public final /* synthetic */ LongStream n(j$.time.v vVar) {
-            return m1.g(this.a.flatMapToLong(w3.N(vVar)));
+            return m1.g(this.a.flatMapToLong(x3.K(vVar)));
         }
 
         @Override // j$.util.stream.Stream
@@ -261,7 +261,7 @@ public interface Stream<T> extends BaseStream<T, Stream<T>> {
 
         @Override // j$.util.stream.Stream
         public final /* synthetic */ IntStream s(j$.time.v vVar) {
-            return IntStream.VivifiedWrapper.convert(this.a.flatMapToInt(w3.N(vVar)));
+            return IntStream.VivifiedWrapper.convert(this.a.flatMapToInt(x3.K(vVar)));
         }
 
         @Override // j$.util.stream.BaseStream
@@ -281,7 +281,7 @@ public interface Stream<T> extends BaseStream<T, Stream<T>> {
 
         @Override // j$.util.stream.BaseStream
         public final /* synthetic */ Spliterator spliterator() {
-            return j$.util.e1.a(this.a.spliterator());
+            return j$.util.d1.a(this.a.spliterator());
         }
 
         @Override // j$.util.stream.Stream
@@ -301,7 +301,7 @@ public interface Stream<T> extends BaseStream<T, Stream<T>> {
 
         @Override // j$.util.stream.Stream
         public final /* synthetic */ f0 u(j$.time.v vVar) {
-            return d0.g(this.a.flatMapToDouble(w3.N(vVar)));
+            return d0.g(this.a.flatMapToDouble(x3.K(vVar)));
         }
 
         @Override // j$.util.stream.BaseStream
@@ -335,7 +335,7 @@ public interface Stream<T> extends BaseStream<T, Stream<T>> {
         }
     }
 
-    /* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+    /* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
     public final /* synthetic */ class Wrapper implements java.util.stream.Stream {
         public /* synthetic */ Wrapper() {
         }
@@ -407,22 +407,22 @@ public interface Stream<T> extends BaseStream<T, Stream<T>> {
 
         @Override // java.util.stream.Stream
         public final /* synthetic */ java.util.stream.Stream flatMap(Function function) {
-            return convert(Stream.this.d(w3.N(function)));
+            return convert(Stream.this.d(x3.K(function)));
         }
 
         @Override // java.util.stream.Stream
         public final /* synthetic */ DoubleStream flatMapToDouble(Function function) {
-            return e0.g(Stream.this.u(w3.N(function)));
+            return e0.g(Stream.this.u(x3.K(function)));
         }
 
         @Override // java.util.stream.Stream
         public final /* synthetic */ java.util.stream.IntStream flatMapToInt(Function function) {
-            return IntStream.Wrapper.convert(Stream.this.s(w3.N(function)));
+            return IntStream.Wrapper.convert(Stream.this.s(x3.K(function)));
         }
 
         @Override // java.util.stream.Stream
         public final /* synthetic */ java.util.stream.LongStream flatMapToLong(Function function) {
-            return n1.g(Stream.this.n(w3.N(function)));
+            return n1.g(Stream.this.n(x3.K(function)));
         }
 
         @Override // java.util.stream.Stream

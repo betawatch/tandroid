@@ -1,78 +1,45 @@
 // default package
 
-import android.os.Handler;
-import android.view.MotionEvent;
-import android.view.View;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class r44 implements View.OnTouchListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class r44 {
+    public final y44 a;
+    public final byte[] b;
 
-    public /* synthetic */ r44(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public r44(y44 y44Var, byte[] bArr) {
+        if (y44Var == null) {
+            scg.i("encoding is null");
+            throw null;
+        }
+        if (bArr == null) {
+            scg.i("bytes is null");
+            throw null;
+        }
+        this.a = y44Var;
+        this.b = bArr;
     }
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                u54 u54Var = ((v44) obj).J;
-                if (motionEvent.getAction() != 0) {
-                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                        u54Var.f = false;
-                        break;
-                    }
-                } else {
-                    u54Var.f = true;
-                    break;
-                }
-                break;
-            case 1:
-                u54 u54Var2 = ((i34) obj).K;
-                if (motionEvent.getAction() != 0) {
-                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                        u54Var2.f = false;
-                        break;
-                    }
-                } else {
-                    u54Var2.f = true;
-                    break;
-                }
-                break;
-            case 2:
-                u54 u54Var3 = ((p54) obj).U;
-                if (motionEvent.getAction() != 0) {
-                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                        u54Var3.f = false;
-                        break;
-                    }
-                } else {
-                    u54Var3.f = true;
-                    break;
-                }
-                break;
-            default:
-                re6 re6Var = (re6) obj;
-                pe6 pe6Var = re6Var.K;
-                Handler handler = re6Var.O;
-                zq zqVar = re6Var.S;
-                int action = motionEvent.getAction();
-                int x = (int) motionEvent.getX();
-                int y = (int) motionEvent.getY();
-                if (action == 0 && zqVar != null && zqVar.isShowing() && x >= 0 && x < zqVar.getWidth() && y >= 0 && y < zqVar.getHeight()) {
-                    handler.postDelayed(pe6Var, 250L);
-                    break;
-                } else if (action == 1) {
-                    handler.removeCallbacks(pe6Var);
-                    break;
-                }
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof r44)) {
+            return false;
+        }
+        r44 r44Var = (r44) obj;
+        if (this.a.equals(r44Var.a)) {
+            return Arrays.equals(this.b, r44Var.b);
         }
         return false;
+    }
+
+    public final int hashCode() {
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
+    }
+
+    public final String toString() {
+        return "EncodedPayload{encoding=" + this.a + ", bytes=[...]}";
     }
 }

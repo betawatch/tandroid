@@ -1,19 +1,170 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import java.io.ByteArrayInputStream;
+import java.io.Serializable;
+import java.util.Iterator;
+import java.util.Locale;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class znh implements s08 {
-    public static final znh a = new znh();
+public class znh implements Iterable, Serializable {
+    public static final znh c = new znh(iqh.a);
+    public int a = 0;
+    public final byte[] b;
 
     static {
-        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)), 4)));
+        int i = lmh.a;
     }
 
-    @Override // s64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public znh(byte[] bArr) {
+        bArr.getClass();
+        this.b = bArr;
+    }
+
+    public static int n(int i, int i2, int i3) {
+        int i4 = i2 - i;
+        if ((i | i2 | i4 | (i3 - i2)) >= 0) {
+            return i4;
         }
-        throw null;
+        if (i < 0) {
+            lq3.d(of4.q(i, "Beginning index: ", " < 0"));
+            return 0;
+        }
+        if (i2 < i) {
+            lq3.d(c50.h(i, i2, "Beginning index larger than ending index: ", ", "));
+            return 0;
+        }
+        lq3.d(c50.h(i2, i3, "End index: ", " >= "));
+        return 0;
+    }
+
+    public static znh o(int i, byte[] bArr) {
+        n(0, i, bArr.length);
+        byte[] bArr2 = new byte[i];
+        System.arraycopy(bArr, 0, bArr2, 0, i);
+        return new znh(bArr2);
+    }
+
+    public byte c(int i) {
+        return this.b[i];
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if ((obj instanceof znh) && k() == ((znh) obj).k()) {
+            if (k() == 0) {
+                return true;
+            }
+            if (!(obj instanceof znh)) {
+                return obj.equals(this);
+            }
+            znh znhVar = (znh) obj;
+            int i = this.a;
+            int i2 = znhVar.a;
+            if (i == 0 || i2 == 0 || i == i2) {
+                int k = k();
+                if (k > znhVar.k()) {
+                    scg.b(k, k());
+                    return false;
+                }
+                if (k > znhVar.k()) {
+                    qf6.j(c50.h(k, znhVar.k(), "Ran off end of other: 0, ", ", "));
+                    return false;
+                }
+                byte[] bArr = znhVar.b;
+                int h = h() + k;
+                int h2 = h();
+                int h3 = znhVar.h();
+                while (h2 < h) {
+                    if (this.b[h2] == bArr[h3]) {
+                        h2++;
+                        h3++;
+                    }
+                }
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public byte g(int i) {
+        return this.b[i];
+    }
+
+    public int h() {
+        return 0;
+    }
+
+    public final int hashCode() {
+        int i = this.a;
+        if (i != 0) {
+            return i;
+        }
+        int k = k();
+        int h = h();
+        byte[] bArr = iqh.a;
+        int i2 = k;
+        for (int i3 = h; i3 < h + k; i3++) {
+            i2 = (i2 * 31) + this.b[i3];
+        }
+        if (i2 == 0) {
+            i2 = 1;
+        }
+        this.a = i2;
+        return i2;
+    }
+
+    @Override // java.lang.Iterable
+    public final /* synthetic */ Iterator iterator() {
+        return new s61(this);
+    }
+
+    public int k() {
+        return this.b.length;
+    }
+
+    public void l(int i, byte[] bArr) {
+        System.arraycopy(this.b, 0, bArr, 0, i);
+    }
+
+    public final ByteArrayInputStream m() {
+        return new ByteArrayInputStream(this.b, h(), k());
+    }
+
+    public final byte[] p() {
+        int k = k();
+        if (k == 0) {
+            return iqh.a;
+        }
+        byte[] bArr = new byte[k];
+        l(k, bArr);
+        return bArr;
+    }
+
+    public final String toString() {
+        znh jnhVar;
+        String concat;
+        Locale locale = Locale.ROOT;
+        String hexString = Integer.toHexString(System.identityHashCode(this));
+        int k = k();
+        if (k() <= 50) {
+            concat = ali.a(this);
+        } else {
+            int n = n(0, 47, k());
+            if (n == 0) {
+                jnhVar = c;
+            } else {
+                jnhVar = new jnh(this.b, h(), n);
+            }
+            concat = ali.a(jnhVar).concat("...");
+        }
+        StringBuilder sb = new StringBuilder("<ByteString@");
+        sb.append(hexString);
+        sb.append(" size=");
+        sb.append(k);
+        sb.append(" contents=\"");
+        return c50.k(sb, concat, "\">");
     }
 }

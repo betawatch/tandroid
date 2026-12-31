@@ -1,45 +1,64 @@
 // default package
 
-import android.content.DialogInterface;
-import java.util.Iterator;
-import java.util.Map;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.Arrays;
+import java.util.List;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class c21 implements DialogInterface.OnCancelListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public abstract class c21 {
+    public static final List a = Arrays.asList(new a21(), new v11(), new x11(), new z11(), new w11(), new y11());
 
-    public /* synthetic */ c21(int i, byte b) {
-        this.a = b;
-        this.b = i;
+    public float a() {
+        return 0.85f;
     }
 
-    @Override // android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        byte b = this.a;
-        int i = this.b;
-        switch (b) {
-            case 0:
-                ConnectionsManager.getInstance(t9f.w0).cancelRequest(i, true);
-                break;
-            default:
-                fj6 D0 = fj6.D0();
-                if (i != 0) {
-                    Iterator it = D0.T.entrySet().iterator();
-                    while (it.hasNext()) {
-                        bj6 bj6Var = (bj6) ((Map.Entry) it.next()).getValue();
-                        if (bj6Var.c == i) {
-                            ConnectionsManager.getInstance(bj6Var.d).cancelRequest(i, true);
-                            it.remove();
-                            bj6Var.a();
-                            break;
-                        }
-                    }
-                    break;
-                }
-                break;
+    public int b() {
+        return -16777216;
+    }
+
+    public float c() {
+        return 0.25f;
+    }
+
+    public int d() {
+        return R.raw.photo_arrow;
+    }
+
+    public float e() {
+        return 1.0f;
+    }
+
+    public float f() {
+        return 0.4f;
+    }
+
+    public float g() {
+        return 1.0f;
+    }
+
+    public String h(int i) {
+        if (i == 0) {
+            return "blitWithMask";
         }
+        if (i == 1) {
+            return "compositeWithMask";
+        }
+        if (i != 2) {
+            return null;
+        }
+        return "brush";
+    }
+
+    public float i() {
+        return 1.0f;
+    }
+
+    public float j() {
+        return 0.15f;
+    }
+
+    public int k() {
+        return R.drawable.paint_radial_brush;
     }
 }

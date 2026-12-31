@@ -1,19 +1,29 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class e15 {
-    public final long a;
-    public d15 b;
-    public ArrayList c;
-    public og2 d;
-    public boolean e;
-    public boolean f;
-    public ArrayList g;
+public final class e15 extends zef {
+    public static final /* synthetic */ int b = 0;
 
-    public e15(long j) {
-        this.a = j;
+    static {
+        zef.h(new e15());
+    }
+
+    @Override // zef
+    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
+        b7a b7aVar = (b7a) view;
+        iqb iqbVar = (iqb) affVar.H;
+        b7aVar.h(iqbVar.participants_count, iqbVar);
+        b7aVar.setDivider(z);
+    }
+
+    @Override // zef
+    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
+        b7a b7aVar = new b7a(context, false, false, wueVar, false);
+        b7aVar.setCellBackgroundVisible(false);
+        return b7aVar;
     }
 }

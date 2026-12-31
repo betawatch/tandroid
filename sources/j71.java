@@ -1,96 +1,28 @@
 // default package
 
-import java.io.InputStream;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class j71 extends na {
+    public final c71 c;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class j71 {
-    public static int f;
-    public InputStream a;
-    public int b;
-    public int c;
-    public int d;
-    public ml1 e;
-
-    public final int a() {
-        int i = this.d;
-        if (i == 8) {
-            this.b = this.c;
-            this.c = this.a.read();
-            i = 0;
-            this.d = 0;
-            if (this.b == -1) {
-                return -1;
-            }
-        }
-        int i2 = (this.b >> (7 - i)) & 1;
-        this.d = i + 1;
-        ml1 ml1Var = this.e;
-        char c = i2 == 0 ? '0' : '1';
-        int i3 = ml1Var.c;
-        char[] cArr = ml1Var.b;
-        if (i3 < cArr.length - 1) {
-            cArr[i3] = c;
-            ml1Var.c = i3 + 1;
-        }
-        f++;
-        return i2;
+    public j71(int i, c71 c71Var) {
+        super(i, false);
+        this.c = c71Var;
     }
 
-    public final boolean b(String str) {
-        boolean z = a() != 0;
-        f(str, z ? "1" : "0");
-        return z;
-    }
-
-    public final long c(int i) {
-        if (i > 64) {
-            ej6.j("Can not readByte more then 64 bit");
-            return 0L;
+    public final boolean equals(Object obj) {
+        c71 c71Var;
+        if (this == obj) {
+            return true;
         }
-        long j = 0;
-        for (int i2 = 0; i2 < i; i2++) {
-            j = (j << 1) | a();
+        if (obj == null || j71.class != obj.getClass()) {
+            return false;
         }
-        return j;
-    }
-
-    public final long d(int i, String str) {
-        long c = c(i);
-        f(str, String.valueOf(c));
-        return c;
-    }
-
-    public final int e(String str) {
-        int i = 0;
-        int i2 = 0;
-        while (a() == 0) {
-            i2++;
+        j71 j71Var = (j71) obj;
+        if (this.a != j71Var.a) {
+            return false;
         }
-        if (i2 > 0) {
-            i = (int) (((1 << i2) - 1) + c(i2));
-        }
-        f(str, String.valueOf(i));
-        return i;
-    }
-
-    public final void f(String str, String str2) {
-        StringBuilder sb = new StringBuilder();
-        int i = f;
-        ml1 ml1Var = this.e;
-        String valueOf = String.valueOf(i - ml1Var.c);
-        int length = 8 - valueOf.length();
-        sb.append("@".concat(valueOf));
-        for (int i2 = 0; i2 < length; i2++) {
-            sb.append(' ');
-        }
-        sb.append(str);
-        int length2 = (100 - sb.length()) - ml1Var.c;
-        for (int i3 = 0; i3 < length2; i3++) {
-            sb.append(' ');
-        }
-        sb.append(ml1Var);
-        sb.append(" (" + str2 + ")");
-        ml1Var.c = 0;
+        c71 c71Var2 = this.c;
+        return c71Var2 == null || (c71Var = j71Var.c) == null || c71Var2.a == c71Var.a;
     }
 }

@@ -1,69 +1,19 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.content.res.Configuration;
-import android.content.res.Resources;
-import android.os.Build;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class zkh {
-    public static Boolean a;
-    public static Boolean b;
-    public static Boolean c;
-    public static Boolean d;
-    public static Boolean e;
-    public static Boolean f;
-    public static Boolean g;
+public final class zkh implements lw7 {
+    public static final zkh a = new zkh();
 
-    public static boolean a(Context context) {
-        PackageManager packageManager = context.getPackageManager();
-        Boolean bool = f;
-        if (bool == null) {
-            bool = Boolean.valueOf(Build.VERSION.SDK_INT >= 26 && packageManager.hasSystemFeature("android.hardware.type.automotive"));
-            f = bool;
-        }
-        return bool.booleanValue();
+    static {
+        emg.o(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, new rwg(1)), 2)), 3)));
     }
 
-    public static boolean b(Resources resources) {
-        boolean z = false;
-        if (resources == null) {
-            return false;
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        Boolean bool = d;
-        if (bool == null) {
-            Configuration configuration = resources.getConfiguration();
-            if ((configuration.screenLayout & 15) <= 3 && configuration.smallestScreenWidthDp >= 600) {
-                z = true;
-            }
-            bool = Boolean.valueOf(z);
-            d = bool;
-        }
-        return bool.booleanValue();
-    }
-
-    public static boolean c(Context context) {
-        Resources resources = context.getResources();
-        if (resources == null) {
-            return false;
-        }
-        Boolean bool = b;
-        if (bool == null) {
-            bool = Boolean.valueOf((resources.getConfiguration().screenLayout & 15) > 3 || b(resources));
-            b = bool;
-        }
-        return bool.booleanValue();
-    }
-
-    public static boolean d(Context context) {
-        PackageManager packageManager = context.getPackageManager();
-        Boolean bool = g;
-        if (bool == null) {
-            bool = Boolean.valueOf(packageManager.hasSystemFeature("com.google.android.tv") || packageManager.hasSystemFeature("android.hardware.type.television") || packageManager.hasSystemFeature("android.software.leanback"));
-            g = bool;
-        }
-        return bool.booleanValue();
+        throw null;
     }
 }

@@ -1,145 +1,190 @@
 // default package
 
+import android.text.TextUtils;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Collections;
 import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class vp7 implements zy3 {
-    public final r88 a;
-    public final wp7 b;
-    public final String c;
-    public final int d;
-    public final String e;
-    public e0f f;
-    public String g;
-    public byte h = 0;
-    public int i;
-    public boolean j;
-    public boolean k;
-    public long l;
-    public int m;
-    public long n;
+public final /* synthetic */ class vp7 implements Runnable {
+    public final /* synthetic */ byte a = 3;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object n;
 
-    public vp7(String str, int i, String str2) {
-        r88 r88Var = new r88(4);
-        this.a = r88Var;
-        r88Var.a[0] = -1;
-        this.b = new wp7();
-        this.n = -9223372036854775807L;
-        this.c = str;
+    public /* synthetic */ vp7(int i, k61 k61Var, fyc fycVar, TLObject tLObject, boolean z, boolean z2, sy0[] sy0VarArr) {
+        this.e = k61Var;
+        this.h = sy0VarArr;
         this.d = i;
-        this.e = str2;
+        this.b = z;
+        this.n = fycVar;
+        this.c = z2;
+        this.f = tLObject;
     }
 
-    @Override // zy3
-    public final void e(r88 r88Var) {
-        this.f.getClass();
-        while (r88Var.a() > 0) {
-            byte b = this.h;
-            r88 r88Var2 = this.a;
-            if (b == 0) {
-                byte[] bArr = r88Var.a;
-                int i = r88Var.b;
-                int i2 = r88Var.c;
-                while (true) {
-                    if (i >= i2) {
-                        r88Var.N(i2);
-                        break;
-                    }
-                    byte b2 = bArr[i];
-                    boolean z = (b2 & 255) == 255;
-                    boolean z2 = this.k && (b2 & 224) == 224;
-                    this.k = z;
-                    if (z2) {
-                        r88Var.N(i + 1);
-                        this.k = false;
-                        r88Var2.a[1] = bArr[i];
-                        this.i = 2;
-                        this.h = (byte) 1;
-                        break;
-                    }
-                    i++;
-                }
-            } else if (b == 1) {
-                int min = Math.min(r88Var.a(), 4 - this.i);
-                r88Var.k(this.i, min, r88Var2.a);
-                int i3 = this.i + min;
-                this.i = i3;
-                if (i3 >= 4) {
-                    r88Var2.N(0);
-                    int m = r88Var2.m();
-                    wp7 wp7Var = this.b;
-                    if (wp7Var.a(m)) {
-                        this.m = wp7Var.c;
-                        if (!this.j) {
-                            this.l = (wp7Var.g * 1000000) / wp7Var.d;
-                            dt4 dt4Var = new dt4();
-                            dt4Var.a = this.g;
-                            dt4Var.r = xn7.n(this.e);
-                            dt4Var.s = xn7.n(wp7Var.b);
-                            dt4Var.t = TLObject.FLAG_12;
-                            dt4Var.M = wp7Var.e;
-                            dt4Var.O = wp7Var.d;
-                            dt4Var.d = this.c;
-                            dt4Var.f = this.d;
-                            this.f.g(new et4(dt4Var));
-                            this.j = true;
-                        }
-                        r88Var2.N(0);
-                        this.f.e(4, r88Var2);
-                        this.h = (byte) 2;
+    /* JADX WARN: Removed duplicated region for block: B:59:0x01a0  */
+    /* JADX WARN: Removed duplicated region for block: B:61:0x01a5  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        File file;
+        ds9 ds9Var;
+        File file2;
+        switch (this.a) {
+            case 0:
+                ((rq7) this.e).n1((TLObject) this.f, (nq7) this.h, this.d, this.b, (String) this.n, this.c);
+                return;
+            case 1:
+                kt9 kt9Var = (kt9) this.e;
+                ds9 ds9Var2 = (ds9) this.f;
+                boolean z = this.b;
+                File file3 = (File) this.h;
+                boolean z2 = this.c;
+                int i = this.d;
+                ht9 ht9Var = (ht9) this.n;
+                kt9Var.getClass();
+                long nanoTime = System.nanoTime();
+                try {
+                    ds9Var2.g();
+                    kt9Var.o.b("preview output finalized: size=" + ds9Var2.a.length() + ", replace=" + z + ", elapsedMs=" + kt9.i(nanoTime));
+                    kt9Var.k();
+                    if (z) {
+                        kt9Var.D(file3, ds9Var2, kt9Var.S, kt9Var.T, z2, i);
+                        file = file3;
+                        ds9Var = ds9Var2;
                     } else {
-                        this.i = 0;
-                        this.h = (byte) 1;
+                        file = file3;
+                        ds9Var = ds9Var2;
+                        try {
+                            try {
+                                File file4 = ds9Var.a;
+                                long j = kt9Var.W;
+                                if (j <= 0) {
+                                    j = kt9Var.N;
+                                }
+                                kt9Var.d(ht9Var, file4, j, true);
+                            } catch (Exception e) {
+                                e = e;
+                                kt9Var.i.post(new ws9(kt9Var, e, (byte) 0));
+                                if (file != null) {
+                                    i8i.c(file);
+                                }
+                                if (z) {
+                                    file2 = ds9Var.a;
+                                    i8i.c(file2);
+                                    return;
+                                }
+                                return;
+                            }
+                        } catch (Throwable th) {
+                            th = th;
+                            if (file != null) {
+                                i8i.c(file);
+                            }
+                            if (z) {
+                                i8i.c(ds9Var.a);
+                            }
+                            throw th;
+                        }
                     }
+                    kt9Var.d0 = null;
+                    if (file != null) {
+                        i8i.c(file);
+                    }
+                } catch (Exception e2) {
+                    e = e2;
+                    file = file3;
+                    ds9Var = ds9Var2;
+                } catch (Throwable th2) {
+                    th = th2;
+                    file = file3;
+                    ds9Var = ds9Var2;
+                    if (file != null) {
+                    }
+                    if (z) {
+                    }
+                    throw th;
                 }
-            } else {
-                if (b != 2) {
-                    rfe.a();
+                if (z) {
+                    file2 = ds9Var.a;
+                    i8i.c(file2);
                     return;
                 }
-                int min2 = Math.min(r88Var.a(), this.m - this.i);
-                this.f.e(min2, r88Var);
-                int i4 = this.i + min2;
-                this.i = i4;
-                if (i4 >= this.m) {
-                    wyh.q(this.n != -9223372036854775807L);
-                    this.f.a(this.n, 1, this.m, 0, null);
-                    this.n += this.l;
-                    this.i = 0;
-                    this.h = (byte) 0;
+                return;
+            case 2:
+                hba hbaVar = (hba) this.e;
+                boolean z3 = this.b;
+                fac facVar = (fac) this.f;
+                ArrayList arrayList = (ArrayList) this.h;
+                boolean z4 = this.c;
+                ArrayList arrayList2 = (ArrayList) this.n;
+                int i2 = this.d;
+                hbaVar.getMessagesController().Z(arrayList, null, null, facVar.dialog_id, false, z4 ? 1 : 0, false, 0L, null, 0, !z4 && z3, (!z3 || facVar == null) ? 0 : facVar.id);
+                hbaVar.getMessagesController().E5(z3 ? 1 : 0, facVar.dialog_id, arrayList2);
+                hbaVar.getMediaDataController().y0(facVar.dialog_id);
+                hbaVar.c0(i2);
+                hbaVar.h0(i2, z4);
+                return;
+            default:
+                k61 k61Var = (k61) this.e;
+                sy0[] sy0VarArr = (sy0[]) this.h;
+                int i3 = this.d;
+                boolean z5 = this.b;
+                fyc fycVar = (fyc) this.n;
+                boolean z6 = this.c;
+                TLObject tLObject = (TLObject) this.f;
+                k61Var.setLoading(false);
+                sy0 sy0Var = sy0VarArr[0];
+                if (sy0Var != null) {
+                    sy0Var.dismiss();
                 }
-            }
+                l0b.v(i3, false).P();
+                e T = LaunchActivity.T();
+                if (T != null) {
+                    j41.b0(T).V(Collections.singletonList(tLObject), rf6.M0(2131744415, null), pm.X2((!z5 || TextUtils.isEmpty(fycVar.title)) ? (!z6 || TextUtils.isEmpty(fycVar.title)) ? rf6.a0(null, null, 2131744414, rf6.u(fycVar.until_date, false)) : rf6.a0(null, null, 2131744417, rf6.u(fycVar.until_date, false), fycVar.title) : rf6.a0(null, null, 2131744418, rf6.u(fycVar.until_date, false), fycVar.title)), null).k(false);
+                    return;
+                }
+                return;
         }
     }
 
-    @Override // zy3
-    public final void g() {
-        this.h = (byte) 0;
-        this.i = 0;
-        this.k = false;
-        this.n = -9223372036854775807L;
+    public /* synthetic */ vp7(rq7 rq7Var, TLObject tLObject, nq7 nq7Var, int i, boolean z, String str, boolean z2) {
+        this.e = rq7Var;
+        this.f = tLObject;
+        this.h = nq7Var;
+        this.d = i;
+        this.b = z;
+        this.n = str;
+        this.c = z2;
     }
 
-    @Override // zy3
-    public final void j(int i, long j) {
-        this.n = j;
+    public /* synthetic */ vp7(kt9 kt9Var, ds9 ds9Var, boolean z, File file, boolean z2, int i, ht9 ht9Var) {
+        this.e = kt9Var;
+        this.f = ds9Var;
+        this.b = z;
+        this.h = file;
+        this.c = z2;
+        this.d = i;
+        this.n = ht9Var;
     }
 
-    @Override // zy3
-    public final void k(zb4 zb4Var, g5f g5fVar) {
-        g5fVar.a();
-        g5fVar.b();
-        this.g = g5fVar.e;
-        g5fVar.b();
-        this.f = zb4Var.Z0(g5fVar.d, 1);
-    }
-
-    @Override // zy3
-    public final void h() {
-    }
-
-    @Override // zy3
-    public final void i() {
+    public /* synthetic */ vp7(hba hbaVar, boolean z, fac facVar, ArrayList arrayList, boolean z2, ArrayList arrayList2, int i) {
+        this.e = hbaVar;
+        this.b = z;
+        this.f = facVar;
+        this.h = arrayList;
+        this.c = z2;
+        this.n = arrayList2;
+        this.d = i;
     }
 }

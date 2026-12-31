@@ -1,6 +1,6 @@
 package com.google.android.recaptcha;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public final class RecaptchaAction {
     public static final Companion Companion = new Companion(null);
@@ -35,7 +35,7 @@ public final class RecaptchaAction {
         if (this == obj) {
             return true;
         }
-        return (obj instanceof RecaptchaAction) && vy5.a(this.action, ((RecaptchaAction) obj).action);
+        return (obj instanceof RecaptchaAction) && lv5.a(this.action, ((RecaptchaAction) obj).action);
     }
 
     public final String getAction() {
@@ -47,10 +47,10 @@ public final class RecaptchaAction {
     }
 
     public String toString() {
-        return h50.k(new StringBuilder("RecaptchaAction(action="), this.action, ")");
+        return c50.k(new StringBuilder("RecaptchaAction(action="), this.action, ")");
     }
 
-    /* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+    /* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
     public static final class Companion {
         private Companion() {
         }
@@ -59,12 +59,12 @@ public final class RecaptchaAction {
             return new RecaptchaAction(str, null);
         }
 
-        public /* synthetic */ Companion(wc3 wc3Var) {
+        public /* synthetic */ Companion(hb3 hb3Var) {
             this();
         }
     }
 
-    public /* synthetic */ RecaptchaAction(String str, wc3 wc3Var) {
+    public /* synthetic */ RecaptchaAction(String str, hb3 hb3Var) {
         this(str);
     }
 }

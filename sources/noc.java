@@ -1,17 +1,49 @@
 // default package
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class noc extends koc {
+public final class noc extends znc {
+    private int flags;
+
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "requirementToContactPremium";
+        return "phoneCallWaiting";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.video = TLObject.hasFlag(readInt32, 64);
+        this.id = inputSerializedData.readInt64(z);
+        this.access_hash = inputSerializedData.readInt64(z);
+        this.date = inputSerializedData.readInt32(z);
+        this.admin_id = inputSerializedData.readInt64(z);
+        this.participant_id = inputSerializedData.readInt64(z);
+        this.protocol = foc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.receive_date = inputSerializedData.readInt32(z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-444472087);
+        outputSerializedData.writeInt32(-987599081);
+        int flag = TLObject.setFlag(this.flags, 64, this.video);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt64(this.id);
+        outputSerializedData.writeInt64(this.access_hash);
+        outputSerializedData.writeInt32(this.date);
+        outputSerializedData.writeInt64(this.admin_id);
+        outputSerializedData.writeInt64(this.participant_id);
+        this.protocol.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.receive_date);
+        }
     }
 }

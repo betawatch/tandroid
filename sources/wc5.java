@@ -1,51 +1,32 @@
 // default package
 
-import org.telegram.ui.Wallet.c;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class wc5 implements ax7 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class wc5 implements ss7 {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ LaunchActivity b;
+    public final /* synthetic */ l5 c;
 
-    public /* synthetic */ wc5(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
+    public wc5(long j, LaunchActivity launchActivity, l5 l5Var) {
+        this.a = j;
+        this.b = launchActivity;
+        this.c = l5Var;
     }
 
-    @Override // ax7
-    public final void didReceivedNotification(int i, int i2, Object[] objArr) {
-        byte b = this.a;
-        Object obj = this.e;
-        Object obj2 = this.d;
-        Object obj3 = this.c;
-        Object obj4 = this.b;
-        switch (b) {
-            case 0:
-                c cVar = (c) obj3;
-                tc5 tc5Var = (tc5) obj2;
-                Runnable[] runnableArr = (Runnable[]) obj;
-                if (((int[]) obj4)[0] == 2 && cVar.C() >= tc5Var.c) {
-                    runnableArr[0].run();
-                    break;
-                }
-                break;
-            default:
-                ex7 ex7Var = (ex7) obj3;
-                ax7[] ax7VarArr = (ax7[]) obj2;
-                Runnable runnable = (Runnable) obj;
-                if (((bb5) obj4).d() != null) {
-                    ex7Var.n(ax7VarArr[0], ex7.k4);
-                    runnable.run();
-                    break;
-                }
-                break;
+    @Override // ss7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        ed2 ed2Var;
+        tyb tybVar;
+        if (VoIPService.getSharedInstance() != null) {
+            ws7.e().n(this, ws7.w2);
+            VoIPService sharedInstance = VoIPService.getSharedInstance();
+            if (sharedInstance == null || (ed2Var = sharedInstance.groupCall) == null || (tybVar = ed2Var.b) == null || tybVar.id != this.a || this.b.isFinishing()) {
+                return;
+            }
+            rd5.O0(this.b, this.c, null, null, false, null);
         }
     }
 }

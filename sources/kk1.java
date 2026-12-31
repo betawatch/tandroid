@@ -1,32 +1,31 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class kk1 extends lk1 {
+    public final Throwable a;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class kk1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ TLRPC.TL_error b;
-
-    public /* synthetic */ kk1(TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = tL_error;
+    public kk1(Throwable th) {
+        this.a = th;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.b;
-        switch (b) {
-            case 0:
-                v41.e0(tL_error);
-                break;
-            default:
-                if (tL_error != null) {
-                    v41.e0(tL_error);
-                    break;
-                }
-                break;
+    public final boolean equals(Object obj) {
+        if (obj instanceof kk1) {
+            return lv5.a(this.a, ((kk1) obj).a);
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        Throwable th = this.a;
+        if (th != null) {
+            return th.hashCode();
+        }
+        return 0;
+    }
+
+    @Override // lk1
+    public final String toString() {
+        return "Closed(" + this.a + ')';
     }
 }

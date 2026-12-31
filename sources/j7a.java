@@ -1,29 +1,29 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.text.TextUtils;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class j7a extends sh9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ap0 b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class j7a {
+    public boolean a = true;
+    public boolean b;
+    public String c;
 
-    public /* synthetic */ j7a(ap0 ap0Var, byte b) {
-        this.a = b;
-        this.b = ap0Var;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && j7a.class == obj.getClass()) {
+                j7a j7aVar = (j7a) obj;
+                boolean z = (TextUtils.isEmpty(this.c) && TextUtils.isEmpty(j7aVar.c)) || Objects.equals(this.c, j7aVar.c);
+                if (this.a != j7aVar.a || this.b != j7aVar.b || !z) {
+                }
+            }
+            return false;
+        }
+        return true;
     }
 
-    @Override // sh9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        byte b = this.a;
-        ap0 ap0Var = this.b;
-        switch (b) {
-            case 0:
-                ((im3) ap0Var.c).T();
-                break;
-            default:
-                ((im3) ap0Var.c).T();
-                break;
-        }
+    public final int hashCode() {
+        return Objects.hash(Boolean.valueOf(this.a), Boolean.valueOf(this.b), this.c);
     }
 }

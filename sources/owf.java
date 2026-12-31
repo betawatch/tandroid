@@ -1,224 +1,103 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.CheckBox;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public abstract class owf extends FrameLayout implements rle {
-    public int a;
-    public boolean b;
-    public final nwf[] c;
-    public byte d;
-    public boolean e;
-    public boolean f;
-    public boolean h;
-    public final Paint n;
-    public final Paint r;
-    public final Paint s;
-    public final Drawable w;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class owf implements yjf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vwf b;
+    public final /* synthetic */ String[] c;
 
-    public owf(Context context, int i) {
-        super(context);
-        this.b = true;
-        this.d = (byte) 3;
-        this.c = new nwf[i];
-        final int i2 = 0;
-        while (true) {
-            nwf[] nwfVarArr = this.c;
-            if (i2 >= nwfVarArr.length) {
-                Paint paint = new Paint();
-                this.n = paint;
-                paint.setColor(855638016);
-                this.r = new Paint(1);
-                this.w = h50.e(context, R.drawable.background_selected);
-                Paint paint2 = new Paint();
-                this.s = paint2;
-                paint2.setColor(yle.v0(null, yle.ui, false));
-                return;
-            }
-            final nwf nwfVar = new nwf(this, context);
-            nwfVarArr[i2] = nwfVar;
-            nwfVar.setClipToOutline(true);
-            addView(nwfVar);
-            nwfVar.setOnClickListener(new yf((Object) this, (Object) nwfVar, i2, (byte) 22));
-            nwfVar.setOnLongClickListener(new View.OnLongClickListener() { // from class: mwf
-                @Override // android.view.View.OnLongClickListener
-                public final boolean onLongClick(View view) {
-                    int i3 = i2;
-                    return owf.this.b(nwfVar.h, i3);
-                }
-            });
-            i2++;
-        }
+    public /* synthetic */ owf(vwf vwfVar, String[] strArr, byte b) {
+        this.a = b;
+        this.b = vwfVar;
+        this.c = strArr;
     }
 
-    public abstract void a(int i, Object obj);
-
-    public boolean b(Object obj, int i) {
-        return false;
-    }
-
-    public final void c(int i, boolean z, boolean z2) {
-        nwf nwfVar = this.c[i];
-        od0 od0Var = nwfVar.a;
-        CheckBox checkBox = nwfVar.c;
-        if (checkBox.getVisibility() != 0) {
-            checkBox.setVisibility(0);
-        }
-        checkBox.b(z, z2);
-        AnimatorSet animatorSet = nwfVar.f;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            nwfVar.f = null;
-        }
-        if (z2) {
-            AnimatorSet animatorSet2 = new AnimatorSet();
-            nwfVar.f = animatorSet2;
-            animatorSet2.playTogether(ObjectAnimator.ofFloat(od0Var, "scaleX", z ? 0.8875f : 1.0f), ObjectAnimator.ofFloat(od0Var, "scaleY", z ? 0.8875f : 1.0f));
-            nwfVar.f.setDuration(200L);
-            nwfVar.f.addListener(new uqa(nwfVar, z, (byte) 13));
-            nwfVar.f.start();
-        } else {
-            od0Var.setScaleX(z ? 0.8875f : 1.0f);
-            od0Var.setScaleY(z ? 0.8875f : 1.0f);
-        }
-        nwfVar.invalidate();
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void d(int i, boolean z, boolean z2) {
-        boolean z3;
-        boolean z4;
-        this.d = i;
-        this.e = z;
-        this.f = z2;
-        int i2 = 0;
-        while (true) {
-            nwf[] nwfVarArr = this.c;
-            if (i2 >= nwfVarArr.length) {
-                return;
-            }
-            tif tifVar = null;
-            if ((z || z2) && (i2 == 0 || i2 == i - 1)) {
-                nwf nwfVar = nwfVarArr[i2];
-                int M = nm.M(16.0f);
-                boolean z5 = i2 == 0;
-                boolean z6 = i2 == i + (-1);
-                hk hkVar = uif.a;
-                if ((z5 || z6) && (z || z2)) {
-                    z3 = z;
-                    z4 = z2;
-                    tifVar = new tif(M, z5, z3, z6, z4);
+    @Override // yjf
+    public final void a(Object obj) {
+        bq3 bq3Var;
+        bq3 bq3Var2;
+        ywf ywfVar;
+        byte b = this.a;
+        String[] strArr = this.c;
+        vwf vwfVar = this.b;
+        Integer num = (Integer) obj;
+        switch (b) {
+            case 0:
+                if (num.intValue() != 0) {
+                    String str = strArr[num.intValue() - 1];
+                    io3 j0 = DictationAsr.j0(str);
+                    boolean z = (j0 == null || DictationAsr.N(j0)) ? false : true;
+                    DictationAsr.C0(str);
+                    DictationAsr.E(j0, str);
+                    if (z && vwfVar.c == 2 && vwfVar.e0 == null && vwfVar.m0 == null) {
+                        vwfVar.T.clear();
+                        vwfVar.r();
+                    }
+                    String M = xo3.M(str);
+                    vwfVar.t0 = M;
+                    lwf lwfVar = vwfVar.R;
+                    if (lwfVar != null) {
+                        lwfVar.setLanguage(M);
+                    }
+                    if (vwfVar.c == 2 && (bq3Var = vwfVar.f) != null) {
+                        bq3Var.m(str);
+                    }
+                    vwfVar.x();
+                    break;
                 } else {
-                    z3 = z;
-                    z4 = z2;
+                    DictationAsr.D0(true);
+                    break;
                 }
-                nwfVar.setOutlineProvider(tifVar);
-            } else {
-                nwfVarArr[i2].setOutlineProvider(null);
-                z3 = z;
-                z4 = z2;
-            }
-            nwfVarArr[i2].setVisibility(i2 < i ? 0 : 8);
-            nwfVarArr[i2].clearAnimation();
-            i2++;
-            z = z3;
-            z2 = z4;
+                break;
+            default:
+                vwfVar.getClass();
+                if (num.intValue() != 0) {
+                    String str2 = strArr[num.intValue() - 1];
+                    io3 j02 = DictationAsr.j0(str2);
+                    boolean z2 = (j02 == null || DictationAsr.N(j02)) ? false : true;
+                    DictationAsr.C0(str2);
+                    DictationAsr.E(j02, str2);
+                    if (z2 && vwfVar.c == 2 && (ywfVar = vwfVar.h) != null) {
+                        vwfVar.n = "";
+                        if (ywfVar.V1) {
+                            ywfVar.D1 = null;
+                        }
+                        ywfVar.q0 = "";
+                        ywfVar.E1 = -1;
+                        ywfVar.r0 = null;
+                        ywfVar.u0.clear();
+                        ywfVar.a1 = true;
+                        ywfVar.J0 = 0.0f;
+                        ywfVar.I0 = 0.0f;
+                        ywfVar.K0 = 0.0f;
+                        ywfVar.L0 = 0.0f;
+                        ywfVar.N0 = -1.0f;
+                        ywfVar.M0 = -1.0f;
+                        ywfVar.P0 = -1.0f;
+                        ywfVar.R0 = false;
+                        ywfVar.Y0 = 0L;
+                        ywfVar.Z0 = 0.0f;
+                        ywfVar.G0 = true;
+                        ywfVar.f1 = true;
+                        ywfVar.invalidate();
+                    }
+                    ywf ywfVar2 = vwfVar.h;
+                    if (ywfVar2 != null) {
+                        ywfVar2.setLanguage(xo3.M(str2));
+                    }
+                    if (vwfVar.c == 2 && (bq3Var2 = vwfVar.f) != null) {
+                        bq3Var2.m(str2);
+                    }
+                    vwfVar.x();
+                    break;
+                } else {
+                    DictationAsr.D0(true);
+                    break;
+                }
+                break;
         }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void e(Object obj, int i, int i2, Object obj2) {
-        this.h = i;
-        nwf[] nwfVarArr = this.c;
-        if (obj == null) {
-            nwfVarArr[i2].setVisibility(8);
-            nwfVarArr[i2].clearAnimation();
-        } else {
-            nwfVarArr[i2].setVisibility(0);
-            nwfVarArr[i2].a(obj, obj2);
-        }
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        for (int i = 0; i < this.d; i++) {
-            this.c[i].invalidate();
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        if (this.d == 1) {
-            super.onLayout(z, i, i2, i3, i4);
-            return;
-        }
-        int M = nm.M(12.0f);
-        int M2 = this.e ? nm.M(12.0f) : 0;
-        for (int i5 = 0; i5 < this.d; i5++) {
-            nwf[] nwfVarArr = this.c;
-            int measuredWidth = nwfVarArr[i5].getMeasuredWidth();
-            nwf nwfVar = nwfVarArr[i5];
-            nwfVar.layout(M, M2, M + measuredWidth, nwfVar.getMeasuredHeight() + M2);
-            M = y69.v(3.0f, measuredWidth, M);
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3 = 0;
-        if (this.d == 1) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(3.0f) + this.a, TLObject.FLAG_30));
-            setPadding(0, 0, 0, nm.M(3.0f));
-            return;
-        }
-        int size = View.MeasureSpec.getSize(i);
-        int M = size - nm.M(oq1.i(this.d, 1, 3, 24));
-        int i4 = M / this.d;
-        boolean z = this.h;
-        int M2 = (z == 0 || z == 2 || z == 3) ? nm.M(180.0f) : i4;
-        setMeasuredDimension(size, nm.M(this.f ? 12.0f : 3.0f) + (this.e ? nm.M(12.0f) : 0) + M2);
-        while (true) {
-            byte b = this.d;
-            if (i3 >= b) {
-                return;
-            }
-            this.c[i3].measure(View.MeasureSpec.makeMeasureSpec(i3 == b + (-1) ? M : i4, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(M2, TLObject.FLAG_30));
-            M -= i4;
-            i3++;
-        }
-    }
-
-    public void setSize(int i) {
-        if (this.a != i) {
-            this.a = i;
-            requestLayout();
-        }
-    }
-
-    @Override // rle
-    public final void updateColors() {
-        try {
-            this.s.setColor(yle.v0(null, yle.ui, false));
-            invalidate();
-        } catch (Exception e) {
-            ug4.g(e, true);
-        }
-    }
-
-    @Override // rle
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,17 +1,41 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public abstract class wcd extends TLObject {
-    public ArrayList<ksb> effects = new ArrayList<>();
-    public ArrayList<TLRPC.Document> documents = new ArrayList<>();
+public class wcd extends ucd {
+    public static final int constructor = 29770178;
+    public int center_color;
+    public int edge_color;
+    public int end_date;
+    public fwc gift;
+    public int text_color;
 
-    public static wcd a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (wcd) TLObject.TLdeserialize("messages.AvailableEffects", i != -1109696146 ? i != -772957605 ? null : new ycd() : new xcd(), inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public String getName() {
+        return "webPageAttributeStarGiftAuction";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        jxc jxcVar;
+        this.gift = fwc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.end_date = inputSerializedData.readInt32(z);
+        fwc fwcVar = this.gift;
+        if (fwcVar == null || (jxcVar = fwcVar.background) == null) {
+            return;
+        }
+        this.center_color = jxcVar.center_color;
+        this.edge_color = jxcVar.edge_color;
+        this.text_color = jxcVar.text_color;
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(constructor);
+        this.gift.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.end_date);
     }
 }

@@ -1,40 +1,78 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class ts5 extends rq6 {
-    public final /* synthetic */ byte g;
-    public final String h;
-    public final String i;
+public final class ts5 implements a3a {
+    public final pe a;
+    public final pe b;
+    public long c;
 
-    public /* synthetic */ ts5(String str, String str2, byte b) {
-        this.g = b;
-        this.h = str;
-        this.i = str2;
+    public ts5(long j, long[] jArr, long[] jArr2) {
+        pe peVar;
+        pe peVar2;
+        a7i.f(jArr.length == jArr2.length);
+        int length = jArr2.length;
+        if (length <= 0 || jArr2[0] <= 0) {
+            peVar = new pe(length, (byte) 9);
+            this.a = peVar;
+            peVar2 = new pe(length, (byte) 9);
+            this.b = peVar2;
+        } else {
+            int i = length + 1;
+            peVar = new pe(i, (byte) 9);
+            this.a = peVar;
+            peVar2 = new pe(i, (byte) 9);
+            this.b = peVar2;
+            peVar.m(0L);
+            peVar2.m(0L);
+        }
+        peVar.o(jArr);
+        peVar2.o(jArr2);
+        this.c = j;
     }
 
-    @Override // rq6
-    public final void a(xrg xrgVar) {
-        switch (this.g) {
-            case 0:
-                xrgVar.i(this);
-                break;
-            default:
-                xrgVar.s(this);
-                break;
-        }
+    @Override // a3a
+    public final boolean d() {
+        return this.b.b > 0;
     }
 
-    @Override // rq6
-    public final String f() {
-        byte b = this.g;
-        String str = this.i;
-        String str2 = this.h;
-        switch (b) {
-            case 0:
-                return "destination=" + str2 + ", title=" + str;
-            default:
-                return "destination=" + str2 + ", title=" + str;
+    @Override // a3a
+    public final boolean e() {
+        return false;
+    }
+
+    @Override // a3a
+    public final z2a f(long j) {
+        pe peVar = this.b;
+        if (peVar.b == 0) {
+            c3a c3aVar = c3a.c;
+            return new z2a(c3aVar, c3aVar);
         }
+        int c = pjf.c(peVar, j);
+        long G = peVar.G(c);
+        pe peVar2 = this.a;
+        c3a c3aVar2 = new c3a(G, peVar2.G(c));
+        if (G == j || c == peVar.b - 1) {
+            return new z2a(c3aVar2, c3aVar2);
+        }
+        int i = c + 1;
+        return new z2a(c3aVar2, new c3a(peVar.G(i), peVar2.G(i)));
+    }
+
+    @Override // a3a
+    public final long h() {
+        return this.c;
+    }
+
+    public final void i(long j, long j2) {
+        pe peVar = this.b;
+        int i = peVar.b;
+        pe peVar2 = this.a;
+        if (i == 0 && j > 0) {
+            peVar2.m(0L);
+            peVar.m(0L);
+        }
+        peVar2.m(j2);
+        peVar.m(j);
     }
 }

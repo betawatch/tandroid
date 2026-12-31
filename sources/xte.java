@@ -1,49 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public enum xte extends wue {
-    public xte() {
-        super("CommentEnd", 48);
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import android.widget.ViewSwitcher;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public class xte extends ViewSwitcher {
+    public final void a(CharSequence charSequence, boolean z, boolean z2) {
+        if (z2 || !TextUtils.equals(charSequence, getCurrentView().getText())) {
+            if (!z) {
+                getCurrentView().setText(charSequence);
+            } else {
+                getNextView().setText(charSequence);
+                showNext();
+            }
+        }
     }
 
-    @Override // wue
-    public final void c(gse gseVar, yl1 yl1Var) {
-        wre wreVar = gseVar.n;
-        char d = yl1Var.d();
-        vte vteVar = wue.n0;
-        if (d == 0) {
-            gseVar.m(this);
-            StringBuilder sb = wreVar.e;
-            sb.append("--");
-            sb.append((char) 65533);
-            gseVar.c = vteVar;
-            return;
-        }
-        if (d == '!') {
-            gseVar.m(this);
-            gseVar.c = wue.q0;
-            return;
-        }
-        if (d == '-') {
-            gseVar.m(this);
-            wreVar.e.append('-');
-            return;
-        }
-        rse rseVar = wue.a;
-        if (d == '>') {
-            gseVar.i();
-            gseVar.c = rseVar;
-        } else if (d == 65535) {
-            gseVar.l(this);
-            gseVar.i();
-            gseVar.c = rseVar;
+    @Override // android.widget.ViewSwitcher, android.widget.ViewAnimator, android.view.ViewGroup
+    public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
+        if (view instanceof TextView) {
+            super.addView(view, i, layoutParams);
         } else {
-            gseVar.m(this);
-            StringBuilder sb2 = wreVar.e;
-            sb2.append("--");
-            sb2.append(d);
-            gseVar.c = vteVar;
+            h58.d();
         }
+    }
+
+    @Override // android.widget.ViewAnimator
+    public TextView getCurrentView() {
+        return (TextView) super.getCurrentView();
+    }
+
+    @Override // android.widget.ViewSwitcher
+    public TextView getNextView() {
+        return (TextView) super.getNextView();
+    }
+
+    public void setText(CharSequence charSequence) {
+        a(charSequence, true, false);
     }
 }

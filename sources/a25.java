@@ -1,82 +1,207 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.CornerPathEffect;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Shader;
 import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class a25 extends LinearLayout {
-    public final v15 a;
-    public final cg0 b;
-    public final zc c;
-    public final TextView d;
-    public final TextView e;
-    public final TextView f;
-    public final /* synthetic */ c25 h;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public class a25 extends yp2 {
+    public ore c;
+    public ore d;
+    public final un e;
+    private Path f;
+    private final Path h;
+    public final Paint n;
+    public final Paint r;
+    public final float s;
+    public y2b w;
+    public boolean x;
+    public int y;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a25(c25 c25Var, Context context) {
-        super(context);
-        this.h = c25Var;
-        setOrientation(0);
-        setGravity(16);
-        setOutlineProvider(null);
-        int i = c25.U1;
-        ule uleVar = c25Var.K0;
-        int i2 = c25Var.x1;
-        v15 v15Var = new v15(context, uleVar);
-        this.a = v15Var;
-        addView(v15Var, euh.t(18, 18, 16, 20, 0, 0, 0));
-        FrameLayout frameLayout = new FrameLayout(context);
-        cg0 cg0Var = new cg0(context);
-        this.b = cg0Var;
-        byte b = c25Var.k1;
-        int i3 = b == 3 ? 24 : 28;
-        frameLayout.addView(cg0Var, euh.e(i3, i3, 17));
-        zc zcVar = new zc(context, (byte) 4);
-        this.c = zcVar;
-        frameLayout.addView(zcVar, euh.e(24, 24, 17));
-        if (b == 3) {
-            cg0Var.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.SRC_IN));
+    public a25(View view, float f) {
+        super(view);
+        this.e = new un(new lj4(this, (byte) 27), 320L, t43.h, 0);
+        this.f = new Path();
+        this.h = new Path();
+        Paint paint = new Paint(1);
+        this.n = paint;
+        Paint paint2 = new Paint(1);
+        this.r = paint2;
+        this.y = -1;
+        Path path = this.f;
+        this.s = f;
+        d(path, f, false);
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+        ((Paint) this.b).setColor(-698031);
+        ((Paint) this.b).setPathEffect(new CornerPathEffect(pm.M(2.33f)));
+        paint2.setColor(0);
+        paint2.setStyle(Paint.Style.STROKE);
+        paint2.setStrokeJoin(Paint.Join.ROUND);
+        paint2.setStrokeCap(Paint.Cap.ROUND);
+    }
+
+    public static void d(Path path, float f, final boolean z) {
+        zjf zjfVar = new zjf() { // from class: z15
+            @Override // zjf
+            public final Object a(Object obj) {
+                Float f2 = (Float) obj;
+                return Float.valueOf(z ? 48.0f - f2.floatValue() : f2.floatValue());
+            }
+        };
+        path.rewind();
+        float f2 = f * 24.5f;
+        path.moveTo(of4.j((Float) zjfVar.a(Float.valueOf(46.83f)), f), pm.M(f2));
+        path.lineTo(of4.j((Float) zjfVar.a(Float.valueOf(23.5f)), f), pm.M(1.17f * f));
+        path.cubicTo(of4.j((Float) zjfVar.a(Float.valueOf(22.75f)), f), pm.M(0.42f * f), of4.j((Float) zjfVar.a(Float.valueOf(21.73f)), f), 0.0f, of4.j((Float) zjfVar.a(Float.valueOf(20.68f)), f), 0.0f);
+        float f3 = f * 0.05f;
+        path.cubicTo(of4.j((Float) zjfVar.a(Float.valueOf(19.62f)), f), 0.0f, of4.j((Float) zjfVar.a(Float.valueOf(2.73f)), f), pm.M(f3), of4.j((Float) zjfVar.a(Float.valueOf(1.55f)), f), pm.M(f3));
+        path.cubicTo(of4.j((Float) zjfVar.a(Float.valueOf(0.36f)), f), pm.M(f3), of4.j((Float) zjfVar.a(Float.valueOf(-0.23f)), f), pm.M(1.4885f * f), of4.j((Float) zjfVar.a(Float.valueOf(0.6f)), f), pm.M(2.32f * f));
+        path.lineTo(of4.j((Float) zjfVar.a(Float.valueOf(45.72f)), f), pm.M(47.44f * f));
+        float j = of4.j((Float) zjfVar.a(Float.valueOf(46.56f)), f);
+        float M = pm.M(48.28f * f);
+        Float valueOf = Float.valueOf(48.0f);
+        path.cubicTo(j, M, of4.j((Float) zjfVar.a(valueOf), f), pm.M(47.68f * f), of4.j((Float) zjfVar.a(valueOf), f), pm.M(46.5f * f));
+        path.cubicTo(of4.j((Float) zjfVar.a(valueOf), f), pm.M(45.31f * f), of4.j((Float) zjfVar.a(valueOf), f), pm.M(28.38f * f), of4.j((Float) zjfVar.a(valueOf), f), pm.M(27.32f * f));
+        path.cubicTo(of4.j((Float) zjfVar.a(valueOf), f), pm.M(26.26f * f), of4.j((Float) zjfVar.a(Float.valueOf(47.5f)), f), pm.M(25.24f * f), of4.j((Float) zjfVar.a(Float.valueOf(46.82f)), f), pm.M(f2));
+        path.close();
+    }
+
+    public final void c(Canvas canvas, ore oreVar, float f) {
+        canvas.save();
+        canvas.translate(f, f);
+        float width = (getBounds().width() / 2.0f) + pm.M(this.x ? -7.0f : 6.0f);
+        float height = (getBounds().height() / 2.0f) - pm.M(this.x ? 5.0f : 6.0f);
+        canvas.rotate(this.x ? -45.0f : 45.0f, width, height);
+        float min = Math.min(1.0f, pm.M(40.0f) / oreVar.c);
+        canvas.scale(min, min, width, height);
+        oreVar.c(width - (oreVar.j() / 2.0f), height + pm.M(1.0f), 1.0f, this.y, canvas);
+        canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Canvas canvas2;
+        canvas.save();
+        canvas.translate(getBounds().right - pm.M(48.0f), getBounds().top);
+        Paint paint = this.r;
+        if (paint.getAlpha() > 0) {
+            paint.setStrokeWidth(pm.M(1.33f) << 1);
+            canvas.drawPath(this.f, paint);
         }
-        addView(frameLayout, euh.t(28, 28, 16, 14, 0, 0, 0));
-        TextView textView = new TextView(context);
-        this.d = textView;
-        textView.setTextSize(1, 15.0f);
-        textView.setTextColor(i2);
-        textView.setSingleLine();
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        if (b == 0) {
-            textView.setTypeface(nm.o());
+        canvas.drawPath(this.f, (Paint) this.b);
+        y2b y2bVar = this.w;
+        float f = this.s;
+        if (y2bVar != null) {
+            float f2 = f * 48.0f;
+            canvas2 = canvas;
+            canvas2.saveLayer(0.0f, 0.0f, pm.M(f2), pm.M(f2), null);
+            this.w.f(0, 0, pm.M(48.0f), pm.M(48.0f));
+            this.w.d();
+            this.w.a(canvas2, -1);
+            this.h.set(this.f);
+            this.h.toggleInverseFillType();
+            canvas2.drawPath(this.h, this.n);
+            canvas2.restore();
+            invalidateSelf();
+        } else {
+            canvas2 = canvas;
         }
-        addView(textView, euh.q(-2, -2, 0.0f, 16, 10, 0, 0, 0));
-        TextView textView2 = new TextView(context);
-        this.e = textView2;
-        textView2.setTextSize(1, 10.0f);
-        textView2.setTextColor(-14509328);
-        textView2.setGravity(17);
-        textView2.setPadding(nm.M(5.0f), 0, nm.M(5.0f), 0);
-        textView2.setBackground(yle.Z(nm.M(7.0f), yle.q1(0.1f, -14509328)));
-        addView(textView2, euh.q(-2, 15, 0.0f, 16, 6, 0, 0, 0));
-        addView(new View(context), euh.l(1.0f, 0, 1));
-        TextView textView3 = new TextView(context);
-        this.f = textView3;
-        textView3.setTextSize(1, 15.0f);
-        textView3.setTypeface(nm.o());
-        textView3.setTextColor(i2);
-        textView3.setSingleLine();
-        Drawable mutate = context.getResources().getDrawable(R.drawable.mini_gram_14_color).mutate();
-        mutate.setBounds(0, 0, nm.M(13.0f), nm.M(13.0f));
-        textView3.setCompoundDrawables(mutate, null, null, null);
-        textView3.setCompoundDrawablePadding(nm.M(3.0f));
-        addView(textView3, euh.q(-2, -2, 0.0f, 16, 8, 0, 20, 0));
+        if (this.c != null) {
+            un unVar = this.e;
+            float f3 = unVar.f(false, 1.0f);
+            if (!unVar.i) {
+                this.d = null;
+            }
+            canvas2.save();
+            if (this.d == null || !unVar.i) {
+                c(canvas2, this.c, 0.0f);
+            } else {
+                canvas2.clipPath(this.f);
+                float M = pm.M(f * 64.0f);
+                c(canvas2, this.d, M * f3);
+                c(canvas2, this.c, (1.0f - f3) * (-M));
+            }
+            canvas2.restore();
+        }
+        canvas2.restore();
+    }
+
+    public final void e(twc twcVar, boolean z, boolean z2) {
+        float f;
+        float f2;
+        Paint paint = (Paint) this.b;
+        if (twcVar == null) {
+            paint.setShader(null);
+            return;
+        }
+        boolean z3 = this.x ? !z : z;
+        float M = pm.M(48.0f);
+        float M2 = pm.M(48.0f);
+        int i = twcVar.center_color | (-16777216);
+        float f3 = -0.1f;
+        float f4 = 0.05f;
+        if (z3) {
+            f = -0.15f;
+            f2 = 0.07f;
+        } else {
+            f = -0.1f;
+            f2 = 0.05f;
+        }
+        float f5 = 0.0f;
+        int a = ave.a(f2, f - (z2 ? 0.125f : 0.0f), i);
+        int i2 = twcVar.edge_color | (-16777216);
+        if (z3) {
+            f3 = -0.15f;
+            f4 = 0.07f;
+        }
+        int[] iArr = {a, ave.a(f4, f3 - (z2 ? 0.125f : 0.0f), i2)};
+        float f6 = 1.0f;
+        if (!z3) {
+            f5 = 1.0f;
+            f6 = 0.0f;
+        }
+        paint.setShader(new LinearGradient(0.0f, 0.0f, M, M2, iArr, new float[]{f6, f5}, Shader.TileMode.CLAMP));
+    }
+
+    public final void f(int i) {
+        Paint paint = (Paint) this.b;
+        paint.setShader(null);
+        paint.setColor(i);
+    }
+
+    public final void g() {
+        Path path = this.f;
+        this.x = true;
+        d(path, this.s, true);
+    }
+
+    public final void h(int i, String str, boolean z) {
+        this.d = null;
+        this.e.f(true, 1.0f);
+        this.c = new ore(str, i, z ? pm.o() : null);
+        invalidateSelf();
+    }
+
+    public final void i(int i, String str) {
+        ore oreVar = this.c;
+        if (oreVar == null) {
+            h(i, str, true);
+        } else {
+            if (TextUtils.equals(oreVar.i(), str)) {
+                return;
+            }
+            this.d = this.c;
+            this.c = new ore(str, i, pm.o());
+            this.e.f(true, 0.0f);
+            invalidateSelf();
+        }
     }
 }

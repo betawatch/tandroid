@@ -1,40 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class cc0 {
-    public final String a;
-    public final String b;
+public final class cc0 extends bp7 {
+    public final ap7 a;
+    public final zo7 b;
 
-    public cc0(String str, String str2) {
-        this.a = str;
-        if (str2 != null) {
-            this.b = str2;
-        } else {
-            i3g.j("Null version");
-            throw null;
-        }
+    public cc0(ap7 ap7Var, zo7 zo7Var) {
+        this.a = ap7Var;
+        this.b = zo7Var;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof cc0)) {
-            return false;
+        if (obj instanceof bp7) {
+            bp7 bp7Var = (bp7) obj;
+            ap7 ap7Var = this.a;
+            if (ap7Var != null ? ap7Var.equals(((cc0) bp7Var).a) : ((cc0) bp7Var).a == null) {
+                zo7 zo7Var = this.b;
+                cc0 cc0Var = (cc0) bp7Var;
+                if (zo7Var != null ? zo7Var.equals(cc0Var.b) : cc0Var.b == null) {
+                    return true;
+                }
+            }
         }
-        cc0 cc0Var = (cc0) obj;
-        return this.a.equals(cc0Var.a) && this.b.equals(cc0Var.b);
+        return false;
     }
 
     public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
+        ap7 ap7Var = this.a;
+        int hashCode = ((ap7Var == null ? 0 : ap7Var.hashCode()) ^ 1000003) * 1000003;
+        zo7 zo7Var = this.b;
+        return hashCode ^ (zo7Var != null ? zo7Var.hashCode() : 0);
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("LibraryVersion{libraryName=");
-        sb.append(this.a);
-        sb.append(", version=");
-        return h50.k(sb, this.b, "}");
+        return "NetworkConnectionInfo{networkType=" + this.a + ", mobileSubtype=" + this.b + "}";
     }
 }

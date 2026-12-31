@@ -2,14 +2,14 @@ package android.support.v4.media;
 
 import androidx.media.AudioAttributesImplApi21;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public final class AudioAttributesImplApi21Parcelizer extends androidx.media.AudioAttributesImplApi21Parcelizer {
-    public static AudioAttributesImplApi21 read(gdf gdfVar) {
-        return androidx.media.AudioAttributesImplApi21Parcelizer.read(gdfVar);
+    public static AudioAttributesImplApi21 read(jlf jlfVar) {
+        return androidx.media.AudioAttributesImplApi21Parcelizer.read(jlfVar);
     }
 
-    public static void write(AudioAttributesImplApi21 audioAttributesImplApi21, gdf gdfVar) {
-        androidx.media.AudioAttributesImplApi21Parcelizer.write(audioAttributesImplApi21, gdfVar);
+    public static void write(AudioAttributesImplApi21 audioAttributesImplApi21, jlf jlfVar) {
+        androidx.media.AudioAttributesImplApi21Parcelizer.write(audioAttributesImplApi21, jlfVar);
     }
 }

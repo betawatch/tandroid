@@ -1,98 +1,27 @@
 // default package
 
-import android.view.View;
-import android.widget.Toast;
-import org.telegram.ui.PhotoViewer;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hna implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ noa b;
+public final class hna {
+    public static final hna a;
+    public static final hna b;
+    public static final /* synthetic */ hna[] c;
 
-    public /* synthetic */ hna(noa noaVar, byte b) {
-        this.a = b;
-        this.b = noaVar;
+    static {
+        hna hnaVar = new hna("DEFAULT", 0);
+        a = hnaVar;
+        hna hnaVar2 = new hna("RECORDING", 1);
+        b = hnaVar2;
+        c = new hna[]{hnaVar, hnaVar2};
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        noa noaVar = this.b;
-        switch (b) {
-            case 0:
-                noaVar.L0(true);
-                break;
-            case 1:
-                noaVar.Y1.a(!r6.a.q, true);
-                noaVar.R0();
-                break;
-            case 2:
-                m8 m8Var = noaVar.D2;
-                if (m8Var != null && m8Var.isShowing()) {
-                    noaVar.D2.d(true);
-                }
-                noaVar.L0(false);
-                break;
-            case 3:
-                m8 m8Var2 = noaVar.D2;
-                if (m8Var2 != null && m8Var2.isShowing()) {
-                    noaVar.D2.d(true);
-                }
-                noaVar.L0(true);
-                break;
-            case 4:
-                String[] strArr = noaVar.i2;
-                if (noaVar.O1.m() == 0) {
-                    if (noaVar.h2 || strArr[0] != null) {
-                        noaVar.dismiss();
-                        PhotoViewer.s0().A(true, false);
-                        if (strArr[0] != null || !noaVar.f2) {
-                            noaVar.getContext();
-                            noaVar.B0();
-                            break;
-                        } else {
-                            noaVar.g2 = true;
-                            Toast.makeText(noaVar.getContext(), fj6.M0(2131748415, null), 0).show();
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 5:
-                String[] strArr2 = noaVar.i2;
-                if (noaVar.O1.m() == 0) {
-                    if (noaVar.h2 || strArr2[0] != null) {
-                        noaVar.dismiss();
-                        if (strArr2[0] != null || !noaVar.f2) {
-                            noaVar.getContext();
-                            noaVar.B0();
-                            break;
-                        } else {
-                            noaVar.g2 = true;
-                            Toast.makeText(noaVar.getContext(), fj6.M0(2131748415, null), 0).show();
-                            break;
-                        }
-                    }
-                }
-                break;
-            default:
-                String[] strArr3 = noaVar.i2;
-                if (noaVar.O1.m() == 0) {
-                    if (noaVar.h2 || strArr3[0] != null) {
-                        noaVar.dismiss();
-                        if (strArr3[0] != null || !noaVar.f2) {
-                            noaVar.getContext();
-                            noaVar.B0();
-                            break;
-                        } else {
-                            noaVar.g2 = true;
-                            Toast.makeText(noaVar.getContext(), fj6.M0(2131748415, null), 0).show();
-                            break;
-                        }
-                    }
-                }
-                break;
-        }
+    public static hna valueOf(String str) {
+        return (hna) Enum.valueOf(hna.class, str);
+    }
+
+    public static hna[] values() {
+        return (hna[]) c.clone();
     }
 }

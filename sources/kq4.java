@@ -1,29 +1,19 @@
 // default package
 
-import java.util.ArrayList;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class kq4 implements hq4 {
+    public final aq4 a;
+    public final aq4 b;
+    public final int c;
+    public final int d;
+    public final String e;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class kq4 implements fw3 {
-    public final /* synthetic */ ArrayList a;
-    public final /* synthetic */ k53 b;
-
-    public kq4(k53 k53Var, ArrayList arrayList) {
-        this.b = k53Var;
-        this.a = arrayList;
-    }
-
-    @Override // fw3
-    public final void a(sza szaVar, boolean z, float f, float f2) {
-        ArrayList arrayList = szaVar.k;
-        int indexOf = arrayList.indexOf(this);
-        if (indexOf >= 0) {
-            arrayList.set(indexOf, null);
-        }
-        ArrayList arrayList2 = this.a;
-        arrayList2.add(szaVar);
-        if (arrayList2.size() == 2) {
-            this.b.b();
-        }
+    public kq4(aq4 aq4Var, aq4 aq4Var2, int i, int i2, String str) {
+        this.a = aq4Var;
+        this.b = aq4Var2;
+        this.d = i;
+        this.c = i2;
+        this.e = str;
     }
 }

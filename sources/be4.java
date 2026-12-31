@@ -1,80 +1,77 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Typeface;
-import android.text.Layout;
-import android.text.Spanned;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.style.LeadingMarginSpan;
-import android.text.style.LineHeightSpan;
-import android.text.style.MetricAffectingSpan;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class be4 extends MetricAffectingSpan implements LeadingMarginSpan, LineHeightSpan {
-    public final dm2 a;
-    public final boolean b;
-    public final boolean c;
-    public final zb7 d;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class be4 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ ArrayList c;
 
-    public be4(dm2 dm2Var, boolean z, boolean z2, boolean z3, TextPaint textPaint) {
-        zb7 zb7Var = new zb7();
-        this.d = zb7Var;
-        this.a = dm2Var;
-        this.b = z;
-        this.c = z2;
-        zb7Var.q(dm2Var.a, z3);
-        TextPaint textPaint2 = new TextPaint(textPaint);
-        a(textPaint2);
-        zb7Var.e = StaticLayout.Builder.obtain("M", 0, 1, textPaint2, nm.M(100.0f)).setIncludePad(false).build();
+    public /* synthetic */ be4(int i, ArrayList arrayList) {
+        this.b = i;
+        this.c = arrayList;
     }
 
-    public final void a(TextPaint textPaint) {
-        textPaint.setTextSize(nm.M(apa.S0 - this.a.c));
-        textPaint.setTypeface(Typeface.MONOSPACE);
-    }
-
-    public final int b() {
-        return nm.M(12.0f) + (this.c ? 0 : nm.M(8.0f));
-    }
-
-    public final int c() {
-        return this.d.i() + (this.b ? 0 : nm.M(8.0f));
-    }
-
-    @Override // android.text.style.LineHeightSpan
-    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
-        if (charSequence instanceof Spanned) {
-            Spanned spanned = (Spanned) charSequence;
-            if (i <= spanned.getSpanStart(this)) {
-                fontMetricsInt.ascent -= c();
-                fontMetricsInt.top -= c();
-            }
-            if (i2 >= spanned.getSpanEnd(this)) {
-                fontMetricsInt.descent = b() + fontMetricsInt.descent;
-                fontMetricsInt.bottom = b() + fontMetricsInt.bottom;
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                ArrayList arrayList = this.c;
+                int i = this.b;
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    File file = (File) arrayList.get(i2);
+                    File file2 = new File(file.getAbsolutePath() + ".enc");
+                    if (file2.exists()) {
+                        try {
+                            if (!file2.delete()) {
+                                file2.deleteOnExit();
+                            }
+                        } catch (Exception e) {
+                            qe4.g(e, true);
+                        }
+                        try {
+                            File file3 = new File(a.b.getCacheDir(), file.getName() + ".enc.key");
+                            if (!file3.delete()) {
+                                file3.deleteOnExit();
+                            }
+                        } catch (Exception e2) {
+                            qe4.g(e2, true);
+                        }
+                    } else if (file.exists()) {
+                        try {
+                            if (!file.delete()) {
+                                file.deleteOnExit();
+                            }
+                        } catch (Exception e3) {
+                            qe4.g(e3, true);
+                        }
+                    }
+                    try {
+                        File file4 = new File(file.getParentFile(), "q_" + file.getName());
+                        if (file4.exists() && !file4.delete()) {
+                            file4.deleteOnExit();
+                        }
+                    } catch (Exception e4) {
+                        qe4.g(e4, true);
+                    }
+                }
+                if (i == 2) {
+                    sq5.z().f();
+                    break;
+                }
+                break;
+            default:
+                gg7.w1(this.b).o4(this.c, true);
+                break;
         }
     }
 
-    @Override // android.text.style.LeadingMarginSpan
-    public final int getLeadingMargin(boolean z) {
-        return nm.M(14.0f);
-    }
-
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        a(textPaint);
-    }
-
-    @Override // android.text.style.MetricAffectingSpan
-    public final void updateMeasureState(TextPaint textPaint) {
-        a(textPaint);
-    }
-
-    @Override // android.text.style.LeadingMarginSpan
-    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
+    public /* synthetic */ be4(ArrayList arrayList, int i) {
+        this.c = arrayList;
+        this.b = i;
     }
 }

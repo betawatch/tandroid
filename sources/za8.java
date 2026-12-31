@@ -1,127 +1,79 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class za8 implements TextWatcher {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class za8 extends FrameLayout {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ mb8 b;
+    public final /* synthetic */ xb8 b;
 
-    public /* synthetic */ za8(mb8 mb8Var, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ za8(xb8 xb8Var, Context context, byte b) {
+        super(context);
         this.a = b;
-        this.b = mb8Var;
+        this.b = xb8Var;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        boolean z;
-        String str;
-        int indexOf;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        int x;
         byte b = this.a;
-        mb8 mb8Var = this.b;
+        xb8 xb8Var = this.b;
         switch (b) {
             case 0:
-                if (!mb8Var.d1 && mb8Var.X0 != 0 && mb8Var.c0[0].length() == mb8Var.X0) {
-                    mb8Var.P.callOnClick();
+                if (xb8Var.j2.getVisibility() == 0 && xb8Var.j2.getLayoutParams().width != (x = (int) (((xb8Var.e2.getX() + xb8Var.e2.getMeasuredWidth()) - xb8Var.j2.getX()) + pm.M(10.0f)))) {
+                    xb8Var.j2.getLayoutParams().width = x;
+                    xb8Var.j2.invalidate();
+                    xb8Var.j2.requestLayout();
+                }
+                super.dispatchDraw(canvas);
+                break;
+            case 1:
+                super.dispatchDraw(canvas);
+                if (xb8Var.h1 && xb8Var.v0 != null) {
+                    canvas.save();
+                    canvas.translate((getMeasuredWidth() - xb8Var.v0.c()) - pm.M(6.0f), 0.0f);
+                    float f = xb8Var.x0.f(false, xb8Var.z0 ? 1.0f : 0.0f);
+                    canvas.scale(f, f, xb8Var.v0.c() / 2.0f, pm.M(20.0f));
+                    wo woVar = xb8Var.v0;
+                    woVar.C = ws7.d4;
+                    woVar.draw(canvas);
+                    canvas.restore();
                     break;
                 }
                 break;
             default:
-                ArrayList arrayList = mb8Var.Y0;
-                HashMap hashMap = mb8Var.a1;
-                if (!mb8Var.d1) {
-                    mb8Var.d1 = true;
-                    String i = kh8.i(mb8Var.c0[1].getText().toString(), false);
-                    mb8Var.c0[1].setText(i);
-                    vm5 vm5Var = (vm5) mb8Var.c0[2];
-                    if (i.length() == 0) {
-                        vm5Var.setHintText((String) null);
-                        vm5Var.setHint(fj6.M0(2131746904, null));
-                        mb8Var.c0[0].setText(fj6.M0(2131752057, null));
-                    } else {
-                        int i2 = 4;
-                        if (i.length() > 4) {
-                            while (true) {
-                                if (i2 >= 1) {
-                                    String substring = i.substring(0, i2);
-                                    if (((String) hashMap.get(substring)) != null) {
-                                        String str2 = i.substring(i2) + mb8Var.c0[2].getText().toString();
-                                        mb8Var.c0[1].setText(substring);
-                                        str = str2;
-                                        i = substring;
-                                        z = true;
-                                    } else {
-                                        i2--;
-                                    }
-                                } else {
-                                    z = false;
-                                    str = null;
-                                }
-                            }
-                            if (!z) {
-                                str = i.substring(1) + mb8Var.c0[2].getText().toString();
-                                EditTextBoldCursor editTextBoldCursor = mb8Var.c0[1];
-                                i = i.substring(0, 1);
-                                editTextBoldCursor.setText(i);
-                            }
-                        } else {
-                            z = false;
-                            str = null;
-                        }
-                        String str3 = (String) hashMap.get(i);
-                        if (str3 == null || (indexOf = arrayList.indexOf(str3)) == -1) {
-                            vm5Var.setHintText((String) null);
-                            vm5Var.setHint(fj6.M0(2131746904, null));
-                            mb8Var.c0[0].setText(fj6.M0(2131742170, null));
-                        } else {
-                            mb8Var.c0[0].setText((CharSequence) arrayList.get(indexOf));
-                            String str4 = (String) mb8Var.b1.get(i);
-                            if (str4 != null) {
-                                vm5Var.setHintText(str4.replace('X', (char) 8211));
-                                vm5Var.setHint((CharSequence) null);
-                            }
-                        }
-                        if (!z) {
-                            EditTextBoldCursor editTextBoldCursor2 = mb8Var.c0[1];
-                            editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
-                        }
-                        if (str != null) {
-                            vm5Var.requestFocus();
-                            vm5Var.setText(str);
-                            vm5Var.setSelection(vm5Var.length());
-                        }
-                    }
-                    mb8Var.d1 = false;
+                super.dispatchDraw(canvas);
+                if (xb8Var.h1 && xb8Var.u0 != null) {
+                    canvas.save();
+                    canvas.translate((getMeasuredWidth() - xb8Var.u0.c()) - pm.M(6.0f), 0.0f);
+                    float f2 = xb8Var.w0.f(false, xb8Var.y0 ? 1.0f : 0.0f);
+                    canvas.scale(f2, f2, xb8Var.u0.c() / 2.0f, pm.M(20.0f));
+                    wo woVar2 = xb8Var.u0;
+                    woVar2.C = ws7.d4;
+                    woVar2.draw(canvas);
+                    canvas.restore();
                     break;
                 }
                 break;
         }
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
         byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+        xb8 xb8Var = this.b;
+        switch (b) {
+            case 1:
+                return drawable == xb8Var.v0 || super.verifyDrawable(drawable);
+            case 2:
+                return drawable == xb8Var.u0 || super.verifyDrawable(drawable);
+            default:
+                return super.verifyDrawable(drawable);
+        }
     }
 }

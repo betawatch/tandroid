@@ -1,27 +1,16 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class f50 {
-    public static final f50 a;
-    public static final f50 b;
-    public static final /* synthetic */ f50[] c;
+import java.nio.ShortBuffer;
 
-    static {
-        f50 f50Var = new f50("DISABLED", 0);
-        a = f50Var;
-        f50 f50Var2 = new f50("RNNOISE", 1);
-        b = f50Var2;
-        c = new f50[]{f50Var, f50Var2};
-    }
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public interface f50 {
+    public static final rfi i = new rfi();
+    public static final hsi j = new hsi(29);
+    public static final qci k = new qci(24);
+    public static final qci l = new qci(28);
 
-    public static f50 valueOf(String str) {
-        return (f50) Enum.valueOf(f50.class, str);
-    }
+    void G0(ShortBuffer shortBuffer, int i2, ShortBuffer shortBuffer2, int i3);
 
-    public static f50[] values() {
-        return (f50[]) c.clone();
-    }
+    int v1(int i2, int i3, int i4);
 }

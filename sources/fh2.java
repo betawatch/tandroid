@@ -1,89 +1,9 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public interface fh2 extends er3 {
+    boolean a(Throwable th);
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class fh2 implements jf2 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ boolean[] e;
-    public final /* synthetic */ vh2 f;
-
-    public fh2(vh2 vh2Var, int i, long j, int i2, boolean z, boolean[] zArr) {
-        this.f = vh2Var;
-        this.a = i;
-        this.b = j;
-        this.c = i2;
-        this.d = z;
-        this.e = zArr;
-    }
-
-    @Override // jf2
-    public final void a(k2d k2dVar) {
-        this.f.E0(k2dVar);
-    }
-
-    @Override // jf2
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        vh2 vh2Var = this.f;
-        ArrayList arrayList = vh2Var.I;
-        long j = this.b;
-        int i2 = this.a;
-        if (i2 != 0) {
-            if (i2 == 1 && i == 0) {
-                vh2Var.H0(j);
-                return;
-            }
-            return;
-        }
-        int i3 = 0;
-        while (true) {
-            if (i3 >= arrayList.size()) {
-                break;
-            }
-            TLObject tLObject = (TLObject) arrayList.get(i3);
-            if (tLObject instanceof TLRPC.ChannelParticipant) {
-                if (dc7.G1(((TLRPC.ChannelParticipant) tLObject).peer) == j) {
-                    TLRPC.ChannelParticipant tL_channelParticipantAdmin = i == 1 ? new TLRPC.TL_channelParticipantAdmin() : new TLRPC.TL_channelParticipant();
-                    tL_channelParticipantAdmin.admin_rights = tL_chatAdminRights;
-                    tL_channelParticipantAdmin.banned_rights = tL_chatBannedRights;
-                    tL_channelParticipantAdmin.inviter_id = vh2Var.getUserConfig().e();
-                    if (j > 0) {
-                        llc llcVar = new llc();
-                        tL_channelParticipantAdmin.peer = llcVar;
-                        llcVar.user_id = j;
-                    } else {
-                        hlc hlcVar = new hlc();
-                        tL_channelParticipantAdmin.peer = hlcVar;
-                        hlcVar.channel_id = -j;
-                    }
-                    tL_channelParticipantAdmin.date = this.c;
-                    tL_channelParticipantAdmin.flags |= 4;
-                    tL_channelParticipantAdmin.rank = str;
-                    arrayList.set(i3, tL_channelParticipantAdmin);
-                }
-            } else if (tLObject instanceof TLRPC.ChatParticipant) {
-                TLRPC.ChatParticipant chatParticipant = (TLRPC.ChatParticipant) tLObject;
-                TLRPC.ChatParticipant tL_chatParticipantAdmin = i == 1 ? new TLRPC.TL_chatParticipantAdmin() : new TLRPC.TL_chatParticipant();
-                tL_chatParticipantAdmin.user_id = chatParticipant.user_id;
-                tL_chatParticipantAdmin.date = chatParticipant.date;
-                tL_chatParticipantAdmin.inviter_id = chatParticipant.inviter_id;
-                int indexOf = vh2Var.r.participants.participants.indexOf(chatParticipant);
-                if (indexOf >= 0) {
-                    vh2Var.r.participants.participants.set(indexOf, tL_chatParticipantAdmin);
-                }
-                vh2Var.C0();
-            }
-            i3++;
-        }
-        if (i != 1 || this.d) {
-            return;
-        }
-        this.e[0] = true;
-    }
+    xy5 getParent();
 }

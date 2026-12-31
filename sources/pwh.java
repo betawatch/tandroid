@@ -1,19 +1,59 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import com.google.android.gms.common.api.Status;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class pwh implements s08 {
-    public static final pwh a = new pwh();
+public final class pwh extends sig {
+    public ceh b;
 
-    static {
-        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)));
-    }
-
-    @Override // s64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // sig
+    public final void T(nqh nqhVar) {
+        String str;
+        int i = nqhVar.a;
+        switch (i) {
+            case 4000:
+                str = "TARGET_NODE_NOT_CONNECTED";
+                break;
+            case 4001:
+                str = "DUPLICATE_LISTENER";
+                break;
+            case 4002:
+                str = "UNKNOWN_LISTENER";
+                break;
+            case 4003:
+                str = "DATA_ITEM_TOO_LARGE";
+                break;
+            case 4004:
+                str = "INVALID_TARGET_NODE";
+                break;
+            case 4005:
+                str = "ASSET_UNAVAILABLE";
+                break;
+            case 4006:
+                str = "DUPLICATE_CAPABILITY";
+                break;
+            case 4007:
+                str = "UNKNOWN_CAPABILITY";
+                break;
+            case 4008:
+                str = "WIFI_CREDENTIAL_SYNC_NO_CREDENTIAL_FETCHED";
+                break;
+            case 4009:
+                str = "UNSUPPORTED_BY_TARGET";
+                break;
+            case 4010:
+                str = "ACCOUNT_KEY_CREATION_FAILED";
+                break;
+            default:
+                str = loh.a(i);
+                break;
         }
-        throw null;
+        yfh yfhVar = new yfh(new Status(i, str, null, null), nqhVar.b);
+        ceh cehVar = this.b;
+        if (cehVar != null) {
+            cehVar.a(yfhVar);
+            this.b = null;
+        }
     }
 }

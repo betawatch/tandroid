@@ -1,54 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import android.content.Intent;
+import java.util.ArrayList;
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public final class w9 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ u9 c;
-    public final /* synthetic */ gs2 d;
 
-    public /* synthetic */ w9(gs2 gs2Var, String str, u9 u9Var, byte b) {
-        this.a = b;
-        this.d = gs2Var;
-        this.b = str;
-        this.c = u9Var;
-    }
-
-    public final void a(Object obj) {
-        byte b = this.a;
-        String str = this.b;
-        gs2 gs2Var = this.d;
-        u9 u9Var = this.c;
-        switch (b) {
+    public final Object a(Intent intent, int i) {
+        switch (this.a) {
             case 0:
-                Integer num = (Integer) gs2Var.b.get(str);
-                if (num == null) {
-                    gn4.i("Attempting to launch an unregistered ActivityResultLauncher with contract ", u9Var, " and input ", obj, ". You must ensure the ActivityResultLauncher is registered before calling launch().");
-                    return;
+                if (i == -1 && intent != null) {
+                    String[] stringArrayExtra = intent.getStringArrayExtra("androidx.activity.result.contract.extra.PERMISSIONS");
+                    int[] intArrayExtra = intent.getIntArrayExtra("androidx.activity.result.contract.extra.PERMISSION_GRANT_RESULTS");
+                    if (intArrayExtra != null && stringArrayExtra != null) {
+                        ArrayList arrayList = new ArrayList(intArrayExtra.length);
+                        for (int i2 : intArrayExtra) {
+                            arrayList.add(Boolean.valueOf(i2 == 0));
+                        }
+                        ArrayList arrayList2 = new ArrayList();
+                        for (String str : stringArrayExtra) {
+                            if (str != null) {
+                                arrayList2.add(str);
+                            }
+                        }
+                        Iterator it = arrayList2.iterator();
+                        Iterator it2 = arrayList.iterator();
+                        ArrayList arrayList3 = new ArrayList(Math.min(bm2.c(arrayList2, 10), bm2.c(arrayList, 10)));
+                        while (it.hasNext() && it2.hasNext()) {
+                            arrayList3.add(new u38(it.next(), it2.next()));
+                        }
+                        break;
+                    }
                 }
-                gs2Var.d.add(str);
-                try {
-                    gs2Var.b(num.intValue(), u9Var, obj);
-                    return;
-                } catch (Exception e) {
-                    gs2Var.d.remove(str);
-                    throw e;
-                }
-            default:
-                Integer num2 = (Integer) gs2Var.b.get(str);
-                if (num2 == null) {
-                    gn4.i("Attempting to launch an unregistered ActivityResultLauncher with contract ", u9Var, " and input ", obj, ". You must ensure the ActivityResultLauncher is registered before calling launch().");
-                    return;
-                }
-                gs2Var.d.add(str);
-                try {
-                    gs2Var.b(num2.intValue(), u9Var, obj);
-                    return;
-                } catch (Exception e2) {
-                    gs2Var.d.remove(str);
-                    throw e2;
-                }
+                break;
         }
+        return new t9(intent, i);
     }
 }

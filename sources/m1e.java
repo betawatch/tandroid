@@ -5,52 +5,26 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
 public final class m1e extends TLMethod {
-    public Boolean closed;
-    private int flags;
-    public Long icon_emoji_id;
-    public int limit;
-    public int offset_date;
-    public int offset_id;
-    public int offset_topic;
-    public g8c peer;
-    public String q;
+    public w7c bot;
+    public long hash;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (ued) TLObject.TLdeserialize("messages.forumTopics", -1446089067 != i ? null : new ued(), inputSerializedData, i, z);
+        return upd.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.getForumTopics";
+        return "bots.getProfileWidgetPublicData";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-963894886);
-        int flag = TLObject.setFlag(this.flags, 1, this.q != null);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.icon_emoji_id != null);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.closed != null);
-        this.flags = flag3;
-        outputSerializedData.writeInt32(flag3);
-        this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.q);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt64(this.icon_emoji_id.longValue());
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeBool(this.closed.booleanValue());
-        }
-        outputSerializedData.writeInt32(this.offset_date);
-        outputSerializedData.writeInt32(this.offset_id);
-        outputSerializedData.writeInt32(this.offset_topic);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(1923143539);
+        this.bot.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

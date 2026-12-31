@@ -1,131 +1,55 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class ov4 implements Parcelable {
-    public static final Parcelable.Creator<ov4> CREATOR = new y41((byte) 20);
-    public final int H;
-    public final boolean I;
-    public final String a;
-    public final String b;
-    public final boolean c;
-    public final boolean d;
-    public final int e;
-    public final int f;
-    public final String h;
-    public final boolean n;
-    public final boolean r;
-    public final boolean s;
-    public final boolean w;
-    public final int x;
-    public final String y;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ov4 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ float d;
+    public final /* synthetic */ Object e;
 
-    public ov4(Parcel parcel) {
-        this.a = parcel.readString();
-        this.b = parcel.readString();
-        this.c = parcel.readInt() != 0;
-        this.d = parcel.readInt() != 0;
-        this.e = parcel.readInt();
-        this.f = parcel.readInt();
-        this.h = parcel.readString();
-        this.n = parcel.readInt() != 0;
-        this.r = parcel.readInt() != 0;
-        this.s = parcel.readInt() != 0;
-        this.w = parcel.readInt() != 0;
-        this.x = parcel.readInt();
-        this.y = parcel.readString();
-        this.H = parcel.readInt();
-        this.I = parcel.readInt() != 0;
+    public /* synthetic */ ov4(Object obj, float f, float f2, float f3, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.b = f;
+        this.c = f2;
+        this.d = f3;
     }
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder(128);
-        sb.append("FragmentState{");
-        sb.append(this.a);
-        sb.append(" (");
-        sb.append(this.b);
-        sb.append(")}:");
-        if (this.c) {
-            sb.append(" fromLayout");
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        float f = this.d;
+        float f2 = this.c;
+        float f3 = this.b;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                lv4 lv4Var = ((vv4) obj).b;
+                lv4Var.d = f3 * floatValue;
+                lv4Var.e = f2 * floatValue;
+                lv4Var.i = floatValue * f;
+                break;
+            case 1:
+                jf5 jf5Var = (jf5) obj;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jf5Var.C0 = of4.A(1.0f, floatValue2, 1.0f, f3 * floatValue2);
+                jf5Var.v0 = f2 * floatValue2;
+                jf5Var.w0 = f * floatValue2;
+                jf5Var.invalidate();
+                break;
+            default:
+                mtf mtfVar = (mtf) obj;
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mtfVar.i1 = of4.A(1.0f, floatValue3, 1.0f, f3 * floatValue3);
+                mtfVar.b1 = f2 * floatValue3;
+                mtfVar.c1 = f * floatValue3;
+                mtfVar.s.invalidate();
+                break;
         }
-        if (this.d) {
-            sb.append(" dynamicContainer");
-        }
-        int i = this.f;
-        if (i != 0) {
-            sb.append(" id=0x");
-            sb.append(Integer.toHexString(i));
-        }
-        String str = this.h;
-        if (str != null && !str.isEmpty()) {
-            sb.append(" tag=");
-            sb.append(str);
-        }
-        if (this.n) {
-            sb.append(" retainInstance");
-        }
-        if (this.r) {
-            sb.append(" removing");
-        }
-        if (this.s) {
-            sb.append(" detached");
-        }
-        if (this.w) {
-            sb.append(" hidden");
-        }
-        String str2 = this.y;
-        if (str2 != null) {
-            nu8.A(" targetWho=", str2, " targetRequestCode=", sb);
-            sb.append(this.H);
-        }
-        if (this.I) {
-            sb.append(" userVisibleHint");
-        }
-        return sb.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
-        parcel.writeString(this.b);
-        parcel.writeInt(this.c ? 1 : 0);
-        parcel.writeInt(this.d ? 1 : 0);
-        parcel.writeInt(this.e);
-        parcel.writeInt(this.f);
-        parcel.writeString(this.h);
-        parcel.writeInt(this.n ? 1 : 0);
-        parcel.writeInt(this.r ? 1 : 0);
-        parcel.writeInt(this.s ? 1 : 0);
-        parcel.writeInt(this.w ? 1 : 0);
-        parcel.writeInt(this.x);
-        parcel.writeString(this.y);
-        parcel.writeInt(this.H);
-        parcel.writeInt(this.I ? 1 : 0);
-    }
-
-    public ov4(au4 au4Var) {
-        this.a = au4Var.getClass().getName();
-        this.b = au4Var.e;
-        this.c = au4Var.H;
-        this.d = au4Var.J;
-        this.e = au4Var.R;
-        this.f = au4Var.S;
-        this.h = au4Var.T;
-        this.n = au4Var.W;
-        this.r = au4Var.x;
-        this.s = au4Var.V;
-        this.w = au4Var.U;
-        this.x = au4Var.g0.ordinal();
-        this.y = au4Var.n;
-        this.H = au4Var.r;
-        this.I = au4Var.b0;
     }
 }

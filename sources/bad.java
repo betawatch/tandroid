@@ -2,28 +2,30 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class bad extends aad {
+public class bad extends t9d {
+    int flags;
+
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "contacts.contacts";
+        return "userStatusRecently";
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.contacts = Vector.deserialize(inputSerializedData, new u9d((byte) 3), z);
-        this.saved_count = inputSerializedData.readInt32(z);
-        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.by_me = TLObject.hasFlag(readInt32, 1);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-353862078);
-        Vector.serialize(outputSerializedData, this.contacts);
-        outputSerializedData.writeInt32(this.saved_count);
-        Vector.serialize(outputSerializedData, this.users);
+        outputSerializedData.writeInt32(2065268168);
+        int flag = TLObject.setFlag(this.flags, 1, this.by_me);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
     }
 }

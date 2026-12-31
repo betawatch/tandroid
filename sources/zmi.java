@@ -1,122 +1,38 @@
 // default package
 
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class zmi extends z8f {
-    public final /* synthetic */ byte b;
+public final class zmi extends asi {
+    private static final zmi zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ zmi(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    static {
+        zmi zmiVar = new zmi();
+        zzb = zmiVar;
+        asi.e(zmi.class, zmiVar);
     }
 
-    @Override // z8f
-    public final double k(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
+    @Override // asi
+    public final Object h(int i, asi asiVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        return Double.longBitsToDouble(unsafe.getLong(obj, j));
-    }
-
-    @Override // z8f
-    public final float p(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
+        if (i2 == 2) {
+            ojh ojhVar = ojh.w;
+            return new xti(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001", new Object[]{"zzd", "zze", ojhVar, "zzf", ojhVar});
         }
-        return Float.intBitsToFloat(unsafe.getInt(obj, j));
-    }
-
-    @Override // z8f
-    public final void s(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (!ani.g) {
-                    ani.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    ani.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-            default:
-                if (!ani.g) {
-                    ani.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    ani.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
+        if (i2 == 3) {
+            return new zmi();
         }
-    }
-
-    @Override // z8f
-    public final void u(Object obj, long j, byte b) {
-        switch (this.b) {
-            case 0:
-                if (!ani.g) {
-                    ani.d(obj, j, b);
-                    break;
-                } else {
-                    ani.c(obj, j, b);
-                    break;
-                }
-            default:
-                if (!ani.g) {
-                    ani.d(obj, j, b);
-                    break;
-                } else {
-                    ani.c(obj, j, b);
-                    break;
-                }
+        if (i2 == 4) {
+            return new bmi(zzb);
         }
-    }
-
-    @Override // z8f
-    public final void v(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
+        if (i2 != 5) {
+            return null;
         }
-    }
-
-    @Override // z8f
-    public final void w(Object obj, long j, float f) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-            default:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-        }
-    }
-
-    @Override // z8f
-    public final boolean x(Object obj, long j) {
-        switch (this.b) {
-            case 0:
-                if (!ani.g) {
-                    break;
-                } else {
-                    break;
-                }
-            default:
-                if (!ani.g) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return ani.k(obj, j);
+        return zzb;
     }
 }

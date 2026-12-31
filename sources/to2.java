@@ -1,189 +1,119 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
-import org.telegram.messenger.a;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public class to2 extends ReplacementSpan {
-    public int H;
-    public int I;
-    public final byte J;
-    public float K;
-    public float L;
-    public float M;
-    public boolean N;
-    public Paint.FontMetricsInt O;
-    public boolean a;
-    public int b;
-    public Drawable c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public int h;
-    public int n;
-    public float r;
-    public float s;
-    public float w;
-    public float x;
-    public int y;
+public final class to2 extends LinearLayout implements tue {
+    public final wue a;
+    public final t87 b;
+    public final FrameLayout c;
+    public final ImageView d;
+    public final TextView e;
+    public final TextView f;
+    public final boolean h;
+    public boolean n;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public to2(int i, Drawable drawable) {
-        this.a = true;
-        this.d = true;
-        this.e = true;
-        this.f = false;
-        this.n = 0;
-        this.x = 1.0f;
-        this.K = 1.0f;
-        this.L = 1.0f;
-        this.M = 1.0f;
-        this.c = drawable;
-        if (drawable != null) {
-            drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
+    public to2(wue wueVar, Context context, boolean z) {
+        super(context);
+        this.a = wueVar;
+        this.h = z;
+        setOrientation(0);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.c = frameLayout;
+        t87 t87Var = new t87((byte) 1);
+        this.b = t87Var;
+        frameLayout.setBackground(t87Var);
+        ImageView imageView = new ImageView(context);
+        this.d = imageView;
+        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        frameLayout.addView(imageView, g2i.e(24, 24, 17));
+        LinearLayout j = dd8.j(context, 1);
+        TextView textView = new TextView(context);
+        this.e = textView;
+        textView.setTextSize(1, 16.0f);
+        TextView l = dd8.l(j, textView, g2i.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2), context);
+        this.f = l;
+        l.setGravity(17);
+        l.setMinWidth(pm.M(20.66f));
+        l.setPadding(pm.M(6.33f), 0, pm.M(6.33f), 0);
+        l.setTextSize(1, 16.0f);
+        if (rf6.a0) {
+            addView(l, g2i.j(13.33f, 0.0f));
+            addView(j, g2i.q(0, -2, 1.0f, 23, 20, 0, z ? 12 : 16, 0));
+            addView(frameLayout, g2i.t(28, 28, 21, 0, 0, z ? 9 : 14, 0));
+        } else {
+            addView(frameLayout, g2i.t(28, 28, 19, z ? 9 : 14, 0, 0, 0));
+            addView(j, g2i.q(0, -2, 1.0f, 23, z ? 12 : 16, 0, 20, 0));
+            addView(l, g2i.j(0.0f, 13.33f));
         }
-        this.J = i;
+        updateColors();
+        setUnreadMode(true);
     }
 
-    public final void a(int i) {
-        this.h = i;
-        this.e = i < 0;
+    public final void a(int i, int i2, int i3, CharSequence charSequence, CharSequence charSequence2, boolean z) {
+        this.c.setVisibility(i3 != 0 ? 0 : 8);
+        this.e.setTranslationX(i3 == 0 ? pm.M(2.0f) : 0.0f);
+        this.b.b(i, i2);
+        this.d.setImageResource(i3);
+        setTitle(charSequence);
+        setValue(charSequence2);
+        setUnreadMode(z);
     }
 
-    public final void b(Paint.FontMetricsInt fontMetricsInt) {
-        this.N = true;
-        this.O = fontMetricsInt;
-        if (fontMetricsInt != null) {
-            c(Math.abs(this.O.ascent) + Math.abs(fontMetricsInt.descent));
-            if (this.H == 0) {
-                c(nm.M(20.0f));
-            }
-        }
+    @Override // tue
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(ave.A6));
+        hashSet.add(Integer.valueOf(ave.O8));
     }
 
-    public final void c(int i) {
-        this.H = i;
-        this.c.setBounds(0, 0, i, i);
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(this.h ? 44.0f : 50.0f), TLObject.FLAG_30));
     }
 
-    public final void d(float f) {
-        this.r = 0.0f;
-        this.s = f;
+    public void setTitle(CharSequence charSequence) {
+        this.e.setText(charSequence);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0035  */
-    @Override // android.text.style.ReplacementSpan
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        boolean z;
-        if (this.a) {
-            if (this.d) {
-                int i6 = this.y;
-                if (i6 == 0) {
-                    if (this.f && (paint instanceof TextPaint)) {
-                        i6 = ((TextPaint) paint).linkColor;
-                    } else if (this.e) {
-                        i6 = paint.getColor();
-                        z = true;
-                        if (this.b != i6) {
-                            this.b = i6;
-                            this.c.setColorFilter(new PorterDuffColorFilter(this.b, PorterDuff.Mode.SRC_IN));
-                        }
-                    } else {
-                        i6 = yle.v0(null, this.h, false);
-                    }
-                }
-                z = false;
-                if (this.b != i6) {
-                }
-            } else {
-                z = false;
-            }
-            canvas.save();
-            Drawable drawable = this.c;
-            int i7 = i5 - (drawable != null ? drawable.getBounds().bottom : i5);
-            byte b = this.J;
-            if (b != 1) {
-                if (b == 2) {
-                    int h = nu8.h(i5, i3, 2, i3);
-                    Drawable drawable2 = this.c;
-                    i7 = h - (drawable2 != null ? drawable2.getBounds().height() / 2 : 0);
-                } else if (b == 0) {
-                    int i8 = i5 - i3;
-                    int i9 = this.H;
-                    if (i9 == 0) {
-                        i9 = this.c.getIntrinsicHeight();
-                    }
-                    i7 = nu8.h(i8, i9, 2, i3) + nm.M(this.n);
-                }
-            }
-            canvas.translate(f + this.r, i7 + this.s);
-            if (this.c != null) {
-                float f2 = this.L;
-                if (f2 != 1.0f || this.M != 1.0f) {
-                    canvas.scale(f2, this.M, 0.0f, r5.getBounds().centerY());
-                }
-                float f3 = this.w;
-                if (f3 != 1.0f) {
-                    canvas.rotate(f3, this.c.getBounds().centerX(), this.c.getBounds().centerY());
-                }
-                Drawable drawable3 = this.c;
-                if (z) {
-                    drawable3.setAlpha((int) ((paint.getAlpha() / Color.alpha(this.b)) * this.x * 255.0f));
-                } else {
-                    drawable3.setAlpha((int) (paint.getAlpha() * this.x));
-                }
-                this.c.draw(canvas);
-            }
-            canvas.restore();
+    public void setUnreadMode(boolean z) {
+        if (this.n != z) {
+            this.n = z;
+            float f = z ? 13.0f : 16.0f;
+            TextView textView = this.f;
+            textView.setTextSize(1, f);
+            textView.setTypeface(z ? pm.o() : null);
+            int i = z ? ave.Q8 : ave.h6;
+            wue wueVar = this.a;
+            bwe.X(textView, i, wueVar);
+            textView.setBackground(z ? ave.Z(pm.M(10.33f), ave.u0(ave.O8, wueVar)) : null);
         }
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (this.N && this.O != null) {
-            if (fontMetricsInt == null) {
-                fontMetricsInt = new Paint.FontMetricsInt();
-            }
-            Paint.FontMetricsInt fontMetricsInt2 = this.O;
-            fontMetricsInt.ascent = fontMetricsInt2.ascent;
-            fontMetricsInt.descent = fontMetricsInt2.descent;
-            fontMetricsInt.top = fontMetricsInt2.top;
-            fontMetricsInt.bottom = fontMetricsInt2.bottom;
-            return (int) (Math.abs(this.K) * Math.abs(this.L) * this.H);
-        }
-        int i3 = this.I;
-        float f = this.L;
-        if (i3 != 0) {
-            return (int) (Math.abs(f) * this.I);
-        }
-        float abs = Math.abs(this.K) * Math.abs(f);
-        int i4 = this.H;
-        if (i4 == 0) {
-            i4 = this.c.getIntrinsicWidth();
-        }
-        return (int) (abs * i4);
+    public void setValue(CharSequence charSequence) {
+        int i = !TextUtils.isEmpty(charSequence) ? 0 : 8;
+        TextView textView = this.f;
+        textView.setVisibility(i);
+        textView.setText(charSequence);
     }
 
-    public to2(Drawable drawable) {
-        this(0, drawable);
-    }
-
-    public to2(int i, int i2) {
-        this(i2, a.b.getDrawable(i).mutate());
-    }
-
-    public to2(int i) {
-        this(i, 0);
+    @Override // tue
+    public final void updateColors() {
+        int i = ave.A6;
+        wue wueVar = this.a;
+        this.e.setTextColor(ave.u0(i, wueVar));
+        int u0 = ave.u0(this.n ? ave.Q8 : ave.h6, wueVar);
+        TextView textView = this.f;
+        textView.setTextColor(u0);
+        textView.setBackground(this.n ? ave.Z(pm.M(10.33f), ave.u0(ave.O8, wueVar)) : null);
+        this.b.b = wueVar != null ? wueVar.a() : ave.I.o();
     }
 }

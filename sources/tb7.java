@@ -1,31 +1,39 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class tb7 implements zm {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class tb7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ gg7 b;
+    public final /* synthetic */ rfd c;
 
-    public /* synthetic */ tb7(Object obj, byte b) {
+    public /* synthetic */ tb7(gg7 gg7Var, rfd rfdVar, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = gg7Var;
+        this.c = rfdVar;
     }
 
-    @Override // zm
-    public final void a(TLRPC.Document document) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.b;
+        rfd rfdVar = this.c;
+        gg7 gg7Var = this.b;
         switch (b) {
             case 0:
-                nm.h3(new y57((dc7) obj, document, (byte) 4));
-                break;
-            case 1:
-                nm.h3(new b99((m99) obj, document));
+                if (rfdVar != null) {
+                    gg7Var.w5 = rfdVar;
+                    gg7Var.getNotificationCenter().k(ws7.a6, new Object[0]);
+                    break;
+                }
                 break;
             default:
-                nm.h3(new o1b(obj, (Object) document, (byte) 22));
+                je7 je7Var = gg7Var.v5;
+                if (rfdVar != null) {
+                    gg7Var.w5 = rfdVar;
+                    gg7Var.getNotificationCenter().k(ws7.a6, new Object[0]);
+                }
+                pm.r(je7Var);
+                pm.i3(je7Var, 3600010L);
                 break;
         }
     }

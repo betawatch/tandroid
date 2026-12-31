@@ -1,69 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class lg6 extends FrameLayout {
-    public final ig6 a;
-    public final cg0 b;
-    public final sd0 c;
-    public final ImageView d;
-    public final jg6 e;
-    public ng6 f;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class lg6 extends hc9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vg6 b;
 
-    public lg6(Context context) {
-        super(context);
-        u0i.a(this);
-        ig6 ig6Var = new ig6(this, context);
-        this.a = ig6Var;
-        ig6Var.setOrientation(0);
-        addView(ig6Var, euh.d(-2, -2.0f, ex7.D1, 0.0f, 0.0f, 6.0f, 0.0f));
-        this.c = new sd0((ule) null);
-        cg0 cg0Var = new cg0(context);
-        this.b = cg0Var;
-        cg0Var.setRoundRadius(nm.M(11.0f));
-        ig6Var.addView(cg0Var, euh.q(22, 22, 0.0f, 51, 3, 2, 7, 2));
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        imageView.setVisibility(8);
-        ig6Var.addView(imageView, euh.t(18, 18, 19, 0, 0, 3, 0));
-        jg6 jg6Var = new jg6(context);
-        this.e = jg6Var;
-        jg6Var.setLines(1);
-        jg6Var.setSingleLine();
-        jg6Var.setTextColor(-1);
-        jg6Var.setTextSize(1, 14.0f);
-        jg6Var.setTypeface(nm.o());
-        ig6Var.addView(jg6Var, euh.t(-2, -2, 16, 0, 0, 7, 0));
+    public /* synthetic */ lg6(vg6 vg6Var, byte b) {
+        this.a = b;
+        this.b = vg6Var;
     }
 
-    public void set(ng6 ng6Var) {
-        this.f = ng6Var;
-        long j = ng6Var.b;
-        int i = t9f.w0;
-        cg0 cg0Var = this.b;
-        sd0 sd0Var = this.c;
-        if (j >= 0) {
-            k2d b2 = mk7.w1(i).b2(Long.valueOf(ng6Var.b));
-            sd0Var.p(b2);
-            cg0Var.g(b2, sd0Var);
-        } else {
-            bxb O0 = mk7.w1(i).O0(Long.valueOf(-ng6Var.b));
-            sd0Var.o(O0);
-            cg0Var.g(O0, sd0Var);
+    @Override // hc9
+    public final void a(RecyclerView recyclerView, int i) {
+        byte b = this.a;
+        vg6 vg6Var = this.b;
+        switch (b) {
+            case 0:
+                if (i == 1 && vg6Var.x0 && vg6Var.y0) {
+                    pm.x1(vg6Var.getParentActivity().getCurrentFocus());
+                    break;
+                }
+                break;
+            default:
+                boolean z = i != 0;
+                vg6Var.Q = z;
+                if (!z && vg6Var.L != null) {
+                    vg6Var.L = null;
+                    break;
+                }
+                break;
         }
-        int i2 = ng6Var.e;
-        ImageView imageView = this.d;
-        if (i2 > 0) {
-            imageView.setImageDrawable(new uf1(getContext(), ng6Var.e));
-            imageView.setVisibility(0);
-        } else {
-            imageView.setVisibility(8);
+    }
+
+    @Override // hc9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        switch (this.a) {
+            case 1:
+                vg6 vg6Var = this.b;
+                vg6Var.V0(false);
+                if (vg6Var.L != null) {
+                    vg6Var.N += i2;
+                    break;
+                }
+                break;
         }
-        this.e.setText(gj3.k(t9f.w0, ng6Var.b));
-        this.a.invalidate();
     }
 }

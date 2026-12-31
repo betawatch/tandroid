@@ -1,75 +1,19 @@
 package j$.util.stream;
 
-import j$.util.Spliterator;
-import java.util.function.IntFunction;
-import org.telegram.tgnet.TLObject;
+import java.util.function.Consumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class p5 extends d5 {
-    public final /* synthetic */ long l;
-    public final /* synthetic */ long m;
+public interface p5 extends Consumer {
+    void accept(double d);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p5(f5 f5Var, int i, long j, long j2) {
-        super(f5Var, i);
-        this.l = j;
-        this.m = j2;
-    }
+    void accept(int i);
 
-    @Override // j$.util.stream.a
-    public final h2 J(a aVar, Spliterator spliterator, IntFunction intFunction) {
-        long j;
-        long j2;
-        long F = aVar.F(spliterator);
-        if (F > 0 && spliterator.hasCharacteristics(TLObject.FLAG_14)) {
-            a aVar2 = aVar;
-            while (aVar2.e > 0) {
-                aVar2 = aVar2.b;
-            }
-            return w3.A(aVar, w3.Z(aVar2.H(), spliterator, this.l, this.m), true, intFunction);
-        }
-        if (b7.ORDERED.n(aVar.f)) {
-            return (h2) new x5(this, aVar, spliterator, intFunction, this.l, this.m).invoke();
-        }
-        Spliterator S = aVar.S(spliterator);
-        long j3 = this.l;
-        long j4 = this.m;
-        if (j3 <= F) {
-            long j5 = F - j3;
-            j = j4 >= 0 ? Math.min(j4, j5) : j5;
-            j2 = 0;
-        } else {
-            j = j4;
-            j2 = j3;
-        }
-        return w3.A(this, new b8(S, j2, j), true, intFunction);
-    }
+    void accept(long j);
 
-    @Override // j$.util.stream.a
-    public final Spliterator K(a aVar, Spliterator spliterator) {
-        long F = aVar.F(spliterator);
-        if (F > 0 && spliterator.hasCharacteristics(TLObject.FLAG_14)) {
-            Spliterator S = aVar.S(spliterator);
-            long j = this.l;
-            return new v7(S, j, w3.z(j, this.m));
-        }
-        if (b7.ORDERED.n(aVar.f)) {
-            return ((h2) new x5(this, aVar, spliterator, new d1((byte) 12), this.l, this.m).invoke()).spliterator();
-        }
-        Spliterator S2 = aVar.S(spliterator);
-        long j2 = this.l;
-        long j3 = this.m;
-        if (j2 <= F) {
-            long j4 = F - j2;
-            j3 = j3 >= 0 ? Math.min(j3, j4) : j4;
-            j2 = 0;
-        }
-        return new b8(S2, j2, j3);
-    }
+    void end();
 
-    @Override // j$.util.stream.a
-    public final n5 M(int i, n5 n5Var) {
-        return new o5(this, n5Var);
-    }
+    void n(long j);
+
+    boolean q();
 }

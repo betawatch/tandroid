@@ -1,77 +1,27 @@
 // default package
 
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
+import java.io.FileOutputStream;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final /* synthetic */ class fg4 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ ArrayList c;
+public final class fg4 extends ix2 {
+    public FileOutputStream a;
+    public FileOutputStream b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ gg4 d;
+    public int e;
 
-    public /* synthetic */ fg4(int i, ArrayList arrayList) {
-        this.b = i;
-        this.c = arrayList;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fg4(gg4 gg4Var, ix2 ix2Var) {
+        super(ix2Var);
+        this.d = gg4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                ArrayList arrayList = this.c;
-                int i = this.b;
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    File file = (File) arrayList.get(i2);
-                    File file2 = new File(file.getAbsolutePath() + ".enc");
-                    if (file2.exists()) {
-                        try {
-                            if (!file2.delete()) {
-                                file2.deleteOnExit();
-                            }
-                        } catch (Exception e) {
-                            ug4.g(e, true);
-                        }
-                        try {
-                            File file3 = new File(a.b.getCacheDir(), file.getName() + ".enc.key");
-                            if (!file3.delete()) {
-                                file3.deleteOnExit();
-                            }
-                        } catch (Exception e2) {
-                            ug4.g(e2, true);
-                        }
-                    } else if (file.exists()) {
-                        try {
-                            if (!file.delete()) {
-                                file.deleteOnExit();
-                            }
-                        } catch (Exception e3) {
-                            ug4.g(e3, true);
-                        }
-                    }
-                    try {
-                        File file4 = new File(file.getParentFile(), "q_" + file.getName());
-                        if (file4.exists() && !file4.delete()) {
-                            file4.deleteOnExit();
-                        }
-                    } catch (Exception e4) {
-                        ug4.g(e4, true);
-                    }
-                }
-                if (i == 2) {
-                    zt5.z().f();
-                    break;
-                }
-                break;
-            default:
-                mk7.w1(this.b).o4(this.c, true);
-                break;
-        }
-    }
-
-    public /* synthetic */ fg4(ArrayList arrayList, int i) {
-        this.c = arrayList;
-        this.b = i;
+    @Override // ih0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.b(null, this);
     }
 }

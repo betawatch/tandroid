@@ -1,67 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public abstract class wci {
-    public jhi a(phi phiVar) {
-        jhi jhiVar;
-        jhi jhiVar2 = jhi.d;
-        synchronized (phiVar) {
-            jhiVar = phiVar.b;
-            if (jhiVar != jhiVar2) {
-                phiVar.b = jhiVar2;
-            }
+    public static final Object a(long j, vu4 vu4Var, hx2 hx2Var) {
+        Object fq2Var;
+        Object C;
+        if (j <= 0) {
+            throw new qze("Timed out immediately", null);
         }
-        return jhiVar;
-    }
-
-    public nhi b(phi phiVar) {
-        nhi nhiVar;
-        nhi nhiVar2 = nhi.c;
-        synchronized (phiVar) {
-            nhiVar = phiVar.c;
-            if (nhiVar != nhiVar2) {
-                phiVar.c = nhiVar2;
-            }
+        rze rzeVar = new rze(j, hx2Var);
+        s1i.c(rzeVar, true, new fr3(cth.b(rzeVar.e.getContext()).a(rzeVar.f, rzeVar, rzeVar.d)));
+        try {
+            pef.a(2, vu4Var);
+            fq2Var = vu4Var.invoke(rzeVar, rzeVar);
+        } catch (Throwable th) {
+            fq2Var = new fq2(th, false);
         }
-        return nhiVar;
-    }
-
-    public void c(nhi nhiVar, nhi nhiVar2) {
-        nhiVar.b = nhiVar2;
-    }
-
-    public void d(nhi nhiVar, Thread thread) {
-        nhiVar.a = thread;
-    }
-
-    public boolean e(phi phiVar, jhi jhiVar, jhi jhiVar2) {
-        synchronized (phiVar) {
-            if (phiVar.b != jhiVar) {
-                return false;
-            }
-            phiVar.b = jhiVar2;
-            return true;
+        Object obj = dy2.a;
+        if (fq2Var == obj || (C = rzeVar.C(fq2Var)) == hog.b) {
+            return obj;
         }
-    }
-
-    public boolean f(phi phiVar, Object obj, Object obj2) {
-        synchronized (phiVar) {
-            if (phiVar.a != obj) {
-                return false;
+        if (C instanceof fq2) {
+            Throwable th2 = ((fq2) C).a;
+            if (!(th2 instanceof qze)) {
+                throw th2;
             }
-            phiVar.a = obj2;
-            return true;
-        }
-    }
-
-    public boolean g(phi phiVar, nhi nhiVar, nhi nhiVar2) {
-        synchronized (phiVar) {
-            if (phiVar.c != nhiVar) {
-                return false;
+            if (((qze) th2).a != rzeVar) {
+                throw th2;
             }
-            phiVar.c = nhiVar2;
-            return true;
+            if (fq2Var instanceof fq2) {
+                throw ((fq2) fq2Var).a;
+            }
+        } else {
+            fq2Var = hog.a(C);
         }
+        return fq2Var;
     }
 }

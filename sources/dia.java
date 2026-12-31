@@ -1,128 +1,110 @@
 // default package
 
-import android.graphics.Bitmap;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class dia implements wy {
-    public final long a;
-    public final boolean b;
-    public final boolean c;
-    public final et4 d;
-    public final et4 e;
-    public boolean f;
-    public boolean g;
-    public final /* synthetic */ fia h;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class dia extends Drawable {
+    public final Paint a;
+    public final a79 b;
+    public final Drawable c;
+    public final wue d;
+    public int e;
+    public int f;
+    public int g;
 
-    public dia(fia fiaVar, long j) {
-        this.h = fiaVar;
-        this.a = j;
-        boolean z = fiaVar.y || fiaVar.b.contains(1);
-        this.b = z;
-        boolean z2 = fiaVar.z || fiaVar.b.contains(2);
-        this.c = z2;
-        wyh.q(z || z2);
-        dt4 dt4Var = new dt4();
-        dt4Var.s = xn7.n("audio/raw");
-        this.d = new et4(dt4Var);
-        dt4 dt4Var2 = new dt4();
-        dt4Var2.s = xn7.n("audio/raw");
-        dt4Var2.O = 44100;
-        dt4Var2.M = 2;
-        dt4Var2.P = 2;
-        this.e = new et4(dt4Var2);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:21:0x006b A[Catch: RuntimeException -> 0x007a, cb4 -> 0x0085, TRY_LEAVE, TryCatch #2 {cb4 -> 0x0085, RuntimeException -> 0x007a, blocks: (B:34:0x0028, B:37:0x0032, B:39:0x003c, B:41:0x0042, B:42:0x004c, B:17:0x0050, B:19:0x0058, B:21:0x006b), top: B:33:0x0028 }] */
-    /* JADX WARN: Removed duplicated region for block: B:31:? A[RETURN, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a() {
-        boolean z = false;
-        boolean z2 = true;
-        boolean z3 = this.b && !this.f;
-        boolean z4 = this.c && !this.g;
-        wyh.q(z3 || z4);
-        fia fiaVar = this.h;
-        if (z3) {
-            try {
-                eia d = fiaVar.d(this.e);
-                if (d == null) {
-                    z = true;
-                } else {
-                    fia fiaVar2 = d.d;
-                    if (fiaVar2.k.decrementAndGet() == 0 && !fiaVar2.j()) {
-                        fiaVar2.f.f(new l8a(d, (byte) 16));
-                    }
-                    this.f = true;
-                }
-            } catch (cb4 e) {
-                fiaVar.a(e);
-                return;
-            } catch (RuntimeException e2) {
-                fiaVar.a(cb4.a(1000, e2));
-                return;
-            }
-        }
-        if (z4) {
-            if (fiaVar.d(fia.B) != null) {
-                Bitmap createBitmap = Bitmap.createBitmap(16, 16, Bitmap.Config.ARGB_8888);
-                createBitmap.eraseColor(-16777216);
-                fiaVar.i(createBitmap);
-                this.g = true;
-            }
-            if (z2) {
-                return;
-            }
-            fiaVar.f.g(new l8a(this, (byte) 15), 10L);
+    public dia(Context context, View view, boolean z, int i, wue wueVar) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.g = ws7.d4;
+        this.d = wueVar;
+        this.e = ave.u0(ave.Qk, wueVar);
+        this.f = ave.u0(ave.Rk, wueVar);
+        paint.setShader(new LinearGradient(0.0f, 0.0f, pm.M(56.0f), pm.M(56.0f), new int[]{this.e, this.f}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+        if (!z) {
+            this.b = null;
+            Drawable e = c50.e(context, i);
+            this.c = e;
+            e.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
             return;
         }
-        z2 = z;
-        if (z2) {
-        }
+        a79 a79Var = new a79(R.raw.story_repost, pm.M(42.0f), pm.M(42.0f), true, null);
+        this.b = a79Var;
+        a79Var.N(view);
+        pm.i3(new sy4(a79Var, (byte) 8), 450L);
+        this.c = null;
     }
 
-    @Override // wy
-    public final int b(i50 i50Var) {
-        boolean z = this.b && !this.f;
-        boolean z2 = this.c && !this.g;
-        if (z) {
-            if (z2) {
-                i50Var.a = 0;
-                return 2;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Paint paint = this.a;
+        wue wueVar = this.d;
+        try {
+            int u0 = ave.u0(ave.Qk, wueVar);
+            int u02 = ave.u0(ave.Rk, wueVar);
+            if (u0 != this.e || u02 != this.f) {
+                this.e = u0;
+                this.f = u02;
+                paint.setShader(new LinearGradient(0.0f, 0.0f, pm.M(56.0f), pm.M(56.0f), new int[]{u0, u02}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
             }
-        } else if (!z2) {
-            i50Var.a = 99;
-            return 2;
+        } catch (Exception e) {
+            qe4.g(e, true);
         }
-        i50Var.a = 50;
-        return 2;
+        canvas.save();
+        canvas.translate(getBounds().left, getBounds().top);
+        RectF rectF = pm.P;
+        rectF.set(0.0f, 0.0f, getBounds().width(), getBounds().height());
+        paint.setAlpha(this.g);
+        float min = (this.g / 255.0f) * (Math.min(getBounds().width(), getBounds().height()) / 2.0f);
+        canvas.drawRoundRect(rectF, min, min, paint);
+        canvas.restore();
+        Drawable drawable = this.b;
+        int M = pm.M(drawable != null ? 20.0f : 15.0f);
+        Rect rect = pm.Q;
+        rect.set(getBounds().centerX() - M, getBounds().centerY() - M, getBounds().centerX() + M, getBounds().centerY() + M);
+        if (drawable == null) {
+            drawable = this.c;
+        }
+        if (drawable != null) {
+            drawable.setBounds(rect);
+            drawable.setAlpha(this.g);
+            drawable.draw(canvas);
+        }
     }
 
-    @Override // wy
-    public final jv5 e() {
-        return lj9.h;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return pm.M(56.0f);
     }
 
-    @Override // wy
-    public final void start() {
-        long j = this.a;
-        fia fiaVar = this.h;
-        fiaVar.f(j);
-        boolean z = this.c;
-        boolean z2 = this.b;
-        fiaVar.c((z2 && z) ? 2 : 1);
-        if (z2) {
-            fiaVar.g(2, this.d);
-        }
-        if (z) {
-            fiaVar.g(2, fia.B);
-        }
-        a();
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return pm.M(56.0f);
     }
 
-    @Override // wy
-    public final void release() {
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.g = i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

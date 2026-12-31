@@ -1,23 +1,37 @@
 // default package
 
-import org.webrtc.RendererCommon;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.Choreographer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class ai5 implements RendererCommon.RendererEvents {
-    public final /* synthetic */ bi5 a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public abstract class ai5 {
+    private static volatile Choreographer choreographer;
 
-    public ai5(bi5 bi5Var) {
-        this.a = bi5Var;
+    static {
+        Object oi9Var;
+        try {
+            oi9Var = new zh5(a(Looper.getMainLooper()), false);
+        } catch (Throwable th) {
+            oi9Var = new oi9(th);
+        }
+        if (oi9Var instanceof oi9) {
+            oi9Var = null;
+        }
     }
 
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFirstFrameRendered() {
-        nm.h3(new s45(this.a, (byte) 17));
-    }
-
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
-        nm.h3(new s45(this.a, (byte) 17));
+    public static final Handler a(Looper looper) {
+        if (Build.VERSION.SDK_INT < 28) {
+            try {
+                return (Handler) Handler.class.getDeclaredConstructor(Looper.class, Handler.Callback.class, Boolean.TYPE).newInstance(looper, null, Boolean.TRUE);
+            } catch (NoSuchMethodException unused) {
+                return new Handler(looper);
+            }
+        }
+        Object invoke = Handler.class.getDeclaredMethod("createAsync", Looper.class).invoke(null, looper);
+        invoke.getClass();
+        return (Handler) invoke;
     }
 }

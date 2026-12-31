@@ -5,30 +5,45 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
 public final class b6e extends TLMethod {
-    public int msg_id;
-    public ArrayList<byte[]> options;
-    public g8c peer;
+    private int flags;
+    public int limit;
+    public String query;
+    public boolean refresh;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
+        wid widVar;
+        if (-1096716611 != i) {
+            widVar = null;
+        } else {
+            widVar = new wid();
+            widVar.items = new ArrayList<>();
+            widVar.chats = new ArrayList<>();
+            widVar.users = new ArrayList<>();
+        }
+        return (wid) TLObject.TLdeserialize("feed.forYouFeed", widVar, inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.sendVote";
+        return "feed.getForYou";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(283795844);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
-        Vector.serializeByteArray(outputSerializedData, this.options);
+        outputSerializedData.writeInt32(867755499);
+        int flag = TLObject.setFlag(this.flags, 2, this.refresh);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 1, this.query != null);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.query);
+        }
+        outputSerializedData.writeInt32(this.limit);
     }
 }

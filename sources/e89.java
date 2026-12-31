@@ -1,66 +1,32 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class e89 extends c4 {
-    public static final Parcelable.Creator<e89> CREATOR;
-    public final i89 a;
-    public final lgh b;
-    public final ArrayList c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class e89 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ k89 b;
+    public final /* synthetic */ TLObject c;
 
-    static {
-        mog.y(2, lqg.a, lqg.b);
-        CREATOR = new zag((byte) 27);
+    public /* synthetic */ e89(k89 k89Var, TLObject tLObject, byte b) {
+        this.a = b;
+        this.b = k89Var;
+        this.c = tLObject;
     }
 
-    public e89(String str, byte[] bArr, ArrayList arrayList) {
-        lgh lghVar = lgh.c;
-        lgh o = lgh.o(bArr.length, bArr);
-        ryh.h(str);
-        try {
-            this.a = i89.a(str);
-            this.b = o;
-            this.c = arrayList;
-        } catch (h89 e) {
-            throw new IllegalArgumentException(e);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLObject tLObject = this.c;
+        k89 k89Var = this.b;
+        switch (b) {
+            case 0:
+                ws7.f(k89Var.b).d(new e89(k89Var, tLObject, (byte) 1));
+                break;
+            default:
+                k89Var.b(tLObject);
+                break;
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof e89)) {
-            return false;
-        }
-        e89 e89Var = (e89) obj;
-        ArrayList arrayList = e89Var.c;
-        if (!this.a.equals(e89Var.a) || !kxh.a(this.b, e89Var.b)) {
-            return false;
-        }
-        ArrayList arrayList2 = this.c;
-        return arrayList2 == null ? arrayList == null : arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c});
-    }
-
-    public final String toString() {
-        String valueOf = String.valueOf(this.a);
-        String b = xug.b(this.b.p());
-        return h50.k(mob.n("PublicKeyCredentialDescriptor{\n type=", valueOf, ", \n id=", b, ", \n transports="), String.valueOf(this.c), "}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        this.a.getClass();
-        n0i.l(parcel, 2, "public-key");
-        n0i.c(parcel, 3, this.b.p());
-        n0i.p(parcel, 4, this.c);
-        n0i.s(parcel, r);
     }
 }

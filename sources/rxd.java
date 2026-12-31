@@ -1,39 +1,29 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final class rxd extends TLMethod {
-    public int hash;
-    public String lang_code;
+    public long hash;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -2016381538) {
-            tLObject = i != -1815339214 ? null : new mbd();
-        } else {
-            lbd lbdVar = new lbd();
-            lbdVar.countries = new ArrayList<>();
-            tLObject = lbdVar;
-        }
-        return (kbd) TLObject.TLdeserialize("help.CountriesList", tLObject, inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "help.getCountriesList";
+        return "account.resetAuthorization";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1935116200);
-        outputSerializedData.writeString(this.lang_code);
-        outputSerializedData.writeInt32(this.hash);
+        outputSerializedData.writeInt32(-545786948);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

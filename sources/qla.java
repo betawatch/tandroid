@@ -1,57 +1,74 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
 import android.view.View;
-import android.widget.TextView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class qla extends u6f {
-    static {
-        u6f.h(new qla());
+public final class qla extends gsf {
+    public final /* synthetic */ rla h;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qla(rla rlaVar, t8b t8bVar, long j, int i) {
+        super(i, j, t8bVar);
+        this.h = rlaVar;
     }
 
-    public static v6f i(int i, int i2, int i3, int i4, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3) {
-        v6f M = v6f.M(qla.class);
-        M.d = i;
-        M.k = i4;
-        M.m = charSequence;
-        M.n = charSequence2;
-        M.o = charSequence3;
-        M.C = (i3 << 32) | (i2 & 4294967295L);
-        return M;
+    @Override // gsf
+    public final void a(ArrayList arrayList) {
+        yja yjaVar;
+        z77 messageObject;
+        rla rlaVar = this.h;
+        tla tlaVar = rlaVar.J;
+        int i = 0;
+        while (true) {
+            wka[] wkaVarArr = tlaVar.b0;
+            if (i >= wkaVarArr.length) {
+                yjaVar = null;
+                break;
+            }
+            yja yjaVar2 = wkaVarArr[i].h;
+            if (yjaVar2 != null && yjaVar2.getAdapter() == rlaVar) {
+                yjaVar = tlaVar.b0[i].h;
+                break;
+            }
+            i++;
+        }
+        if (yjaVar != null) {
+            for (int i2 = 0; i2 < yjaVar.getChildCount(); i2++) {
+                View childAt = yjaVar.getChildAt(i2);
+                if ((childAt instanceof wla) && (messageObject = ((wla) childAt).getMessageObject()) != null && messageObject.K4()) {
+                    arrayList.add(Integer.valueOf(messageObject.l.id));
+                }
+            }
+        }
     }
 
-    @Override // u6f
-    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
-        long j = v6fVar.C;
-        int i = (int) j;
-        int i2 = (int) (j >>> 32);
-        rla rlaVar = (rla) view;
-        int i3 = v6fVar.k;
-        CharSequence charSequence = v6fVar.m;
-        CharSequence charSequence2 = v6fVar.n;
-        CharSequence charSequence3 = v6fVar.o;
-        TextView textView = rlaVar.e;
-        TextView textView2 = rlaVar.f;
-        rlaVar.n = (i == 0 && i2 == 0) ? false : true;
-        rlaVar.c.setVisibility(i3 != 0 ? 0 : 8);
-        textView.setTranslationX(i3 == 0 ? nm.M(2.0f) : 0.0f);
-        textView2.setTranslationX(i3 == 0 ? nm.M(2.0f) : 0.0f);
-        rlaVar.b.b(i, i2);
-        rlaVar.d.setImageResource(i3);
-        textView.setText(charSequence);
-        boolean isEmpty = TextUtils.isEmpty(charSequence2);
-        rlaVar.r = !isEmpty;
-        textView2.setVisibility(isEmpty ? 8 : 0);
-        textView2.setText(charSequence2);
-        rlaVar.setValue(charSequence3);
-        rlaVar.updateColors();
-    }
-
-    @Override // u6f
-    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
-        return new rla(context, uleVar);
+    @Override // gsf
+    public final boolean d(ArrayList arrayList, ktd ktdVar) {
+        e0d e0dVar;
+        l8b l8bVar = this.h.s;
+        ArrayList<x0d> arrayList2 = ktdVar.views;
+        l8bVar.getClass();
+        if (arrayList != null && arrayList2 != null) {
+            boolean z = false;
+            for (int i = 0; i < arrayList.size(); i++) {
+                Integer num = (Integer) arrayList.get(i);
+                num.getClass();
+                if (i >= arrayList2.size()) {
+                    break;
+                }
+                x0d x0dVar = arrayList2.get(i);
+                z77 z77Var = (z77) l8bVar.j.get(num);
+                if (z77Var != null && (e0dVar = z77Var.l) != null) {
+                    e0dVar.views = x0dVar;
+                    z = true;
+                }
+            }
+            if (z) {
+                l8bVar.x();
+            }
+        }
+        return true;
     }
 }

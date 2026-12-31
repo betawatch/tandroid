@@ -1,153 +1,63 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.view.KeyEvent;
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicInteger;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import android.util.SparseIntArray;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vv0 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public final class vv0 extends do5 {
+    public final /* synthetic */ byte d;
 
-    public /* synthetic */ vv0(w61 w61Var, dz0[] dz0VarArr, int i, TLObject tLObject, String str) {
-        this.a = (byte) 12;
-        this.c = w61Var;
-        this.e = dz0VarArr;
-        this.b = i;
-        this.f = tLObject;
-        this.d = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ vv0(wue wueVar, byte b) {
+        super(wueVar);
+        this.d = b;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.d;
-        Object obj2 = this.e;
-        Object obj3 = this.f;
-        Object obj4 = this.c;
-        switch (b) {
+    @Override // do5
+    public final void k() {
+        switch (this.d) {
             case 0:
-                nm.h3(new bv((hx0) obj4, (String) obj, tLObject, tL_error, this.b, (dx0) obj2, (fx0) obj3));
+                SparseIntArray sparseIntArray = (SparseIntArray) this.b;
+                sparseIntArray.append(ave.b5, -14803426);
+                sparseIntArray.append(ave.U6, -16777216);
                 break;
             case 1:
-                nm.h3(new pg(tLObject, this.b, (ze) obj4, (Context) obj, (ule) obj2, (bj5) obj3));
+                SparseIntArray sparseIntArray2 = (SparseIntArray) this.b;
+                sparseIntArray2.append(ave.b5, -14803426);
+                sparseIntArray2.append(ave.U6, -16777216);
                 break;
             case 2:
-                nm.h3(new pg(obj4, this.b, tLObject, obj, obj2, obj3, (byte) 5));
+                ((SparseIntArray) this.b).put(ave.tf, en2.p(-1, 30));
                 break;
             case 3:
-                nm.h3(new bv(tL_error, tLObject, (ArrayList) obj4, this.b, (AtomicInteger) obj, (ArrayList) obj2, (ip1) obj3));
+                SparseIntArray sparseIntArray3 = (SparseIntArray) this.b;
+                sparseIntArray3.append(ave.b5, -14737633);
+                sparseIntArray3.append(ave.U6, -13421773);
                 break;
             case 4:
-                nm.h3(new bv((ze) obj4, (e21) obj, tLObject, this.b, (Activity) obj2, (b7c) obj3, tL_error));
+                ((SparseIntArray) this.b).put(ave.tf, -1071635414);
                 break;
             case 5:
-                String str = LaunchActivity.I1;
-                nm.h3(new bv((ax7) obj4, tLObject, obj2, (TLObject) tL_error, obj3, this.b, (String) obj, (byte) 10));
+                SparseIntArray sparseIntArray4 = (SparseIntArray) this.b;
+                sparseIntArray4.put(ave.tf, en2.f(0.2f, -16777216, -1));
+                sparseIntArray4.put(ave.Ie, en2.f(0.5f, -16777216, -1));
                 break;
             case 6:
-                String str2 = LaunchActivity.I1;
-                nm.h3(new bv((LaunchActivity) obj4, tL_error, tLObject, (i7c) obj2, (m66) obj3, this.b, (String) obj));
+                ((SparseIntArray) this.b).put(ave.tf, en2.p(-1, 30));
                 break;
             case 7:
-                String str3 = LaunchActivity.I1;
-                nm.h3(new bv((LaunchActivity) obj4, tL_error, tLObject, this.b, (ze) obj2, (m66) obj3, (String) obj));
+                ((SparseIntArray) this.b).put(ave.tf, en2.p(-1, 30));
                 break;
             case 8:
-                nm.h3(new bv((z87) obj4, this.b, (ArrayList) obj, (sp6) obj2, tL_error, tLObject, (mk7) obj3));
-                break;
-            case 9:
-                nm.h3(new pg((Object) tLObject, this.b, (TLObject) obj4, obj, obj2, obj3, (byte) 9));
-                break;
-            case 10:
-                nm.h3(new pg(obj4, obj, this.b, (Object) tLObject, obj2, obj3, (byte) 10));
-                break;
-            case 11:
-                nm.h3(new pg((w61) obj4, tLObject, (dz0[]) obj, (ule) obj2, this.b, (lyd) obj3));
-                break;
-            case 12:
-                nm.h3(new xe7(obj4, obj2, this.b, obj3, obj, (byte) 29));
-                break;
-            case 13:
-                nm.h3(new bv((ze) obj4, tLObject, this.b, (TLRPC.Document) obj, tL_error, this.e, (nce) obj3));
+                SparseIntArray sparseIntArray5 = (SparseIntArray) this.b;
+                sparseIntArray5.append(ave.b5, -14737633);
+                sparseIntArray5.append(ave.U6, -13421773);
                 break;
             default:
-                nm.h3(new pg((xhb) obj4, tLObject, this.d, (ArrayList) obj2, (boolean[]) obj3, this.b));
+                SparseIntArray sparseIntArray6 = (SparseIntArray) this.b;
+                sparseIntArray6.append(ave.b5, -14803426);
+                sparseIntArray6.append(ave.U6, -16777216);
                 break;
         }
-    }
-
-    public /* synthetic */ vv0(int i, Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.f = obj4;
-    }
-
-    public /* synthetic */ vv0(w61 w61Var, dz0[] dz0VarArr, ule uleVar, int i, lyd lydVar) {
-        this.a = (byte) 11;
-        this.c = w61Var;
-        this.d = dz0VarArr;
-        this.e = uleVar;
-        this.b = i;
-        this.f = lydVar;
-    }
-
-    public /* synthetic */ vv0(xhb xhbVar, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
-        this.a = (byte) 14;
-        this.c = xhbVar;
-        this.d = obj;
-        this.e = arrayList;
-        this.f = zArr;
-        this.b = i;
-    }
-
-    public /* synthetic */ vv0(KeyEvent.Callback callback, Object obj, int i, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.c = callback;
-        this.d = obj;
-        this.b = i;
-        this.e = obj2;
-        this.f = obj3;
-    }
-
-    public /* synthetic */ vv0(Object obj, int i, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
-        this.e = obj3;
-        this.f = obj4;
-    }
-
-    public /* synthetic */ vv0(LaunchActivity launchActivity, int i, ze zeVar, m66 m66Var, String str) {
-        this.a = (byte) 7;
-        this.c = launchActivity;
-        this.b = i;
-        this.e = zeVar;
-        this.f = m66Var;
-        this.d = str;
-    }
-
-    public /* synthetic */ vv0(LaunchActivity launchActivity, Object obj, Object obj2, int i, String str, byte b) {
-        this.a = b;
-        this.c = launchActivity;
-        this.e = obj;
-        this.f = obj2;
-        this.b = i;
-        this.d = str;
     }
 }

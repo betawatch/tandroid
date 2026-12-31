@@ -1,34 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class d8b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Runnable b;
-    public final /* synthetic */ Runnable c;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ d8b(Runnable runnable, Runnable runnable2, byte b) {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class d8b implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ t8b c;
+    public final /* synthetic */ yjf d;
+
+    public /* synthetic */ d8b(t8b t8bVar, long j, yjf yjfVar, byte b) {
         this.a = b;
-        this.b = runnable;
-        this.c = runnable2;
+        this.c = t8bVar;
+        this.b = j;
+        this.d = yjfVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        Runnable runnable2 = this.b;
-        switch (b) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, jxb jxbVar) {
+        switch (this.a) {
             case 0:
-                runnable2.run();
-                runnable.run();
+                pm.h3(new a69((Object) this, (Object) tLObject, this.b, this.d, (byte) 11));
                 break;
             default:
-                hle.b(runnable2);
-                if (runnable != null) {
-                    nm.h3(runnable);
-                    break;
-                }
+                pm.h3(new a69((Object) this, (Object) tLObject, this.b, (Object) this.d, (byte) 12));
                 break;
         }
     }

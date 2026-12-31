@@ -1,66 +1,84 @@
 // default package
 
-import java.io.IOException;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class g83 implements kh6 {
-    public final /* synthetic */ j83 a;
+public final class g83 extends ajb implements vu4 {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ g83(j83 j83Var) {
-        this.a = j83Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ g83(Object obj, hx2 hx2Var, byte b) {
+        super(2, hx2Var);
+        this.a = b;
+        this.c = obj;
     }
 
-    @Override // kh6
-    public final void E(nh6 nh6Var, long j, long j2) {
-        w88 w88Var = (w88) nh6Var;
-        j83 j83Var = this.a;
-        hh6 hh6Var = new hh6(w88Var.a, w88Var.b, j);
-        vbb vbbVar = w88Var.d;
-        hh6Var.d = vbbVar.c;
-        hh6Var.e = vbbVar.d;
-        hh6Var.f = j2;
-        hh6Var.g = vbbVar.b;
-        ih6 ih6Var = new ih6(hh6Var);
-        j83Var.n.getClass();
-        j83Var.r.q(ih6Var, w88Var.c);
-        j83Var.N = ((Long) w88Var.f).longValue() - j;
-        j83Var.z(true);
-    }
-
-    public final void a() {
-        long j;
-        j83 j83Var = this.a;
-        synchronized (jjg.b) {
-            j = jjg.c ? jjg.d : -9223372036854775807L;
+    @Override // ih0
+    public final hx2 create(Object obj, hx2 hx2Var) {
+        byte b = this.a;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                return new g83((a93) obj2, hx2Var, (byte) 0);
+            default:
+                return new g83((ty5) obj2, hx2Var, (byte) 1);
         }
-        j83Var.N = j;
-        j83Var.z(true);
     }
 
-    @Override // kh6
-    public final void i(nh6 nh6Var, long j, long j2, boolean z) {
-        this.a.x((w88) nh6Var, j, j2);
+    @Override // vu4
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        fgf fgfVar = fgf.a;
+        switch (b) {
+            case 0:
+                return ((g83) create((uo4) obj, (hx2) obj2)).invokeSuspend(fgfVar);
+            default:
+                return ((g83) create((cy2) obj, (hx2) obj2)).invokeSuspend(fgfVar);
+        }
     }
 
-    @Override // kh6
-    public final lh6 o0(nh6 nh6Var, long j, long j2, IOException iOException, int i) {
-        w88 w88Var = (w88) nh6Var;
-        j83 j83Var = this.a;
-        wq wqVar = j83Var.r;
-        hh6 hh6Var = new hh6(w88Var.a, w88Var.b, j);
-        vbb vbbVar = w88Var.d;
-        hh6Var.d = vbbVar.c;
-        hh6Var.e = vbbVar.d;
-        hh6Var.f = j2;
-        hh6Var.g = vbbVar.b;
-        wqVar.t(new ih6(hh6Var), w88Var.c, iOException, true);
-        j83Var.n.getClass();
-        j83Var.y(iOException);
-        return d57.y;
-    }
-
-    @Override // kh6
-    public final void R(nh6 nh6Var, long j, long j2, int i) {
+    @Override // ih0
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.c;
+        dy2 dy2Var = dy2.a;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                if (!z) {
+                    x7i.b(obj);
+                    this.b = true;
+                    if (((a93) obj2).e(this) == dy2Var) {
+                        return dy2Var;
+                    }
+                } else {
+                    if (!z) {
+                        une.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    x7i.b(obj);
+                }
+                return fgf.a;
+            default:
+                boolean z2 = this.b;
+                if (!z2) {
+                    x7i.b(obj);
+                    to4 data = ((ty5) obj2).c.a.getData();
+                    this.b = true;
+                    obj = pxh.b(data, this);
+                    if (obj == dy2Var) {
+                        return dy2Var;
+                    }
+                } else {
+                    if (!z2) {
+                        une.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    x7i.b(obj);
+                }
+                in7 in7Var = (in7) obj;
+                return in7Var != null ? in7Var.a() : g44.a;
+        }
     }
 }

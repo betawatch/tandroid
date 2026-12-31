@@ -1,86 +1,42 @@
 // default package
 
-import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class tf7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mk7 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ boolean f;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class tf7 {
+    public final String a;
+    public final String[] b;
+    public final String c;
+    public int d;
 
-    public /* synthetic */ tf7(mk7 mk7Var, long j, int i, int i2, boolean z, byte b) {
-        this.a = b;
-        this.b = mk7Var;
-        this.c = j;
-        this.d = i;
-        this.e = i2;
-        this.f = z;
+    public tf7(String str, String[] strArr, String str2) {
+        this.a = str;
+        this.b = strArr;
+        this.c = str2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        long j;
-        int i;
-        switch (this.a) {
-            case 0:
-                nm.h3(new tf7(this.b, this.c, this.d, this.e, this.f, (byte) 1));
-                break;
-            default:
-                mk7 mk7Var = this.b;
-                sp6 sp6Var = mk7Var.W;
-                long j2 = this.c;
-                g0c g0cVar = (g0c) sp6Var.f(j2);
-                int i2 = this.e;
-                if (g0cVar != null) {
-                    int i3 = g0cVar.unread_count;
-                    int i4 = this.d;
-                    if (i4 == 0 || i2 >= g0cVar.top_message) {
-                        g0cVar.unread_count = 0;
-                    } else {
-                        int max = Math.max(i3 - i4, 0);
-                        g0cVar.unread_count = max;
-                        if (i2 != Integer.MIN_VALUE && max > (i = g0cVar.top_message - i2)) {
-                            g0cVar.unread_count = i;
-                        }
-                    }
-                    boolean z = g0cVar.unread_mark;
-                    if (z) {
-                        g0cVar.unread_mark = false;
-                        mk7Var.getMessagesStorage().M1(g0cVar.id, false);
-                    }
-                    if ((i3 != 0 || z) && g0cVar.unread_count == 0) {
-                        j = j2;
-                        mk7Var.t2(j, 0L, null);
-                        if (mk7Var.m0()) {
-                            mk7Var.m5(null);
-                            mk7Var.getNotificationCenter().k(3, new Object[0]);
-                        }
-                    } else {
-                        j = j2;
-                    }
-                    mk7Var.getNotificationCenter().k(2, 256);
-                } else {
-                    j = j2;
-                }
-                long j3 = j;
-                if (!this.f) {
-                    mk7Var.getNotificationsController().L(null, j3, 0, i2, false);
-                    LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
-                    longSparseIntArray.put(j3, 0);
-                    mk7Var.getNotificationsController().J(longSparseIntArray);
-                    break;
-                } else {
-                    mk7Var.getNotificationsController().L(null, j3, 0, i2, true);
-                    LongSparseIntArray longSparseIntArray2 = new LongSparseIntArray(1);
-                    longSparseIntArray2.put(j3, -1);
-                    mk7Var.getNotificationsController().J(longSparseIntArray2);
-                    break;
-                }
-                break;
+    public final boolean equals(Object obj) {
+        if (obj instanceof tf7) {
+            return this.a.equals(((tf7) obj).a);
         }
+        return false;
+    }
+
+    public final String toString() {
+        SerializedData serializedData = new SerializedData();
+        serializedData.writeInt32(this.d);
+        serializedData.writeInt32(0);
+        serializedData.writeString(this.a);
+        String[] strArr = this.b;
+        serializedData.writeInt32(strArr != null ? strArr.length : 0);
+        if (strArr != null) {
+            for (String str : strArr) {
+                serializedData.writeString(str);
+            }
+        }
+        serializedData.writeString(this.c);
+        return Utilities.f(serializedData.toByteArray());
     }
 }

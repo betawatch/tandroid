@@ -1,62 +1,98 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class n36 {
-    public static final n36 d = new n36();
-    public final cl2 a = new cl2((byte) 23);
-    public final fm5 b = yig.a;
-    public final oag c = new oag((byte) 27);
+import android.os.Bundle;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.LaunchActivity;
 
-    public final Object a(e46 e46Var, String str) {
-        byte b;
-        e46Var.getClass();
-        fs6 fs6Var = new fs6(str);
-        Object l = new cmi(this, y4g.c, fs6Var, e46Var.d()).l(e46Var);
-        String str2 = (String) fs6Var.f;
-        int i = fs6Var.b;
-        while (i != -1 && i < str2.length()) {
-            int i2 = i + 1;
-            char charAt = str2.charAt(i);
-            if (charAt != ' ' && charAt != '\n' && charAt != '\r' && charAt != '\t') {
-                fs6Var.b = i2;
-                b = nrg.a(charAt);
-                break;
-            }
-            i = i2;
-        }
-        fs6Var.b = str2.length();
-        b = 10;
-        if (b == 10) {
-            return l;
-        }
-        fs6.n(fs6Var, "Expected EOF after parsing, but had " + str.charAt(fs6Var.b - 1) + " instead", 0, 6);
-        throw null;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class n36 implements dl3 {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ LaunchActivity b;
+    public final /* synthetic */ s8d c;
+    public final /* synthetic */ String d;
+    public final /* synthetic */ int e;
+
+    public /* synthetic */ n36(LaunchActivity launchActivity, s8d s8dVar, String str, int i) {
+        this.b = launchActivity;
+        this.c = s8dVar;
+        this.d = str;
+        this.e = i;
     }
 
-    public final String b(e46 e46Var, Object obj) {
-        char[] cArr;
-        e46Var.getClass();
-        ml1 ml1Var = new ml1((byte) 1);
-        ll1 ll1Var = ll1.c;
-        synchronized (ll1Var) {
-            vt vtVar = ll1Var.a;
-            cArr = null;
-            char[] cArr2 = (char[]) (vtVar.isEmpty() ? null : vtVar.removeLast());
-            if (cArr2 != null) {
-                ll1Var.b -= cArr2.length;
-                cArr = cArr2;
-            }
+    @Override // dl3
+    public final boolean J() {
+        byte b = this.a;
+        return false;
+    }
+
+    @Override // dl3
+    public final boolean t(jl3 jl3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, l6f l6fVar) {
+        byte b = this.a;
+        int i3 = this.e;
+        String str = this.d;
+        s8d s8dVar = this.c;
+        LaunchActivity launchActivity = this.b;
+        switch (b) {
+            case 0:
+                String str2 = LaunchActivity.I1;
+                long j = ((vi7) arrayList.get(0)).a;
+                b3c b3cVar = new b3c();
+                z1c z1cVar = new z1c();
+                b3cVar.id = z1cVar;
+                z1cVar.short_name = str;
+                z1cVar.bot_id = gg7.w1(i3).u1(s8dVar);
+                hba.B(i3).o0(gg7.w1(i3).n1(j), b3cVar, 0L, 0L);
+                Bundle m = os2.m("scrollToTopOnResume", true);
+                if (nth.B(j)) {
+                    m.putInt("enc_id", (int) (j & 4294967295L));
+                } else if (nth.D(j)) {
+                    m.putLong("user_id", j);
+                } else {
+                    m.putLong("chat_id", -j);
+                }
+                if (gg7.w1(i3).C(m, jl3Var, null, null)) {
+                    ws7.f(i3).k(4, new Object[0]);
+                    ((ActionBarLayout) launchActivity.O()).U(new wu1(m), true, false);
+                    break;
+                }
+                break;
+            default:
+                String str3 = LaunchActivity.I1;
+                long j2 = ((vi7) arrayList.get(0)).a;
+                Bundle m2 = os2.m("scrollToTopOnResume", true);
+                if (nth.B(j2)) {
+                    m2.putInt("enc_id", (int) (j2 & 4294967295L));
+                } else if (nth.D(j2)) {
+                    m2.putLong("user_id", j2);
+                } else {
+                    m2.putLong("chat_id", -j2);
+                }
+                m2.putString("attach_bot", iif.p(s8dVar));
+                if (str != null) {
+                    m2.putString("attach_bot_start_command", str);
+                }
+                if (gg7.w1(i3).C(m2, jl3Var, null, null)) {
+                    ws7.f(i3).k(4, new Object[0]);
+                    ((ActionBarLayout) launchActivity.O()).U(new wu1(m2), true, false);
+                    break;
+                }
+                break;
         }
-        if (cArr == null) {
-            cArr = new char[128];
-        }
-        ml1Var.b = cArr;
-        try {
-            new d50(new f51((Object) ml1Var, (byte) 4), this, y4g.c, new d50[y4g.n.c()]).j(e46Var, obj);
-            return ml1Var.toString();
-        } finally {
-            ml1Var.b();
-        }
+        return true;
+    }
+
+    @Override // dl3
+    public final boolean w(jl3 jl3Var) {
+        byte b = this.a;
+        return false;
+    }
+
+    public /* synthetic */ n36(LaunchActivity launchActivity, String str, int i, s8d s8dVar) {
+        this.b = launchActivity;
+        this.d = str;
+        this.e = i;
+        this.c = s8dVar;
     }
 }

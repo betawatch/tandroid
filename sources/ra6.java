@@ -1,15 +1,12 @@
 // default package
 
-import android.animation.ValueAnimator;
-import java.util.ArrayList;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class ra6 extends vh6 {
+    public final byte d;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class ra6 {
-    public boolean a;
-    public final ArrayList b = new ArrayList();
-    public float c;
-    public boolean d;
-    public float e;
-    public ValueAnimator f;
+    /* JADX WARN: Multi-variable type inference failed */
+    public ra6(int i) {
+        this.d = i;
+    }
 }

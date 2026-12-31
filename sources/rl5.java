@@ -1,35 +1,25 @@
 // default package
 
-import j$.util.Objects;
-import org.telegram.tgnet.TLRPC;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class rl5 {
-    public final long a;
-    public final int b;
+public final class rl5 extends et5 {
+    public static final Pattern e = Pattern.compile("^(?:<[A-Za-z][A-Za-z0-9-]*(?:\\s+[a-zA-Z_:][a-zA-Z0-9:._-]*(?:\\s*=\\s*(?:[^\"'=<>`\\x00-\\x20]+|'[^']*'|\"[^\"]*\"))?)*\\s*/?>|</[A-Za-z][A-Za-z0-9-]*\\s*[>]|<!---->|<!--(?:-?[^>-])(?:-?[^-])*-->|[<][?].*?[?][>]|<![A-Z]+\\s+[^>]*>|<!\\[CDATA\\[[\\s\\S]*?\\]\\]>)", 2);
 
-    public rl5(TLRPC.Message message) {
-        long E0 = dc7.E0(message);
-        int i = message.id;
-        this.a = E0;
-        this.b = i;
+    @Override // et5
+    public final an6 b() {
+        String a = a(e);
+        if (a == null) {
+            return null;
+        }
+        fk2 fk2Var = new fk2((byte) 1);
+        fk2Var.h = a;
+        return fk2Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && rl5.class == obj.getClass()) {
-            rl5 rl5Var = (rl5) obj;
-            if (this.a == rl5Var.a && this.b == rl5Var.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Integer.valueOf(this.b));
+    @Override // et5
+    public final char c() {
+        return '<';
     }
 }

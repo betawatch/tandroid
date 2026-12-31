@@ -12,60 +12,60 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public class ExecutorsRegistrar implements ComponentRegistrar {
-    public static final h96 a = new h96(new ss2((byte) 1));
-    public static final h96 b = new h96(new ss2((byte) 2));
-    public static final h96 c = new h96(new ss2((byte) 3));
-    public static final h96 d = new h96(new ss2((byte) 4));
+    public static final w56 a = new w56(new cr2((byte) 1));
+    public static final w56 b = new w56(new cr2((byte) 2));
+    public static final w56 c = new w56(new cr2((byte) 3));
+    public static final w56 d = new w56(new cr2((byte) 4));
 
-    public static mh3 a() {
+    public static vf3 a() {
         StrictMode.ThreadPolicy.Builder detectNetwork = new StrictMode.ThreadPolicy.Builder().detectNetwork();
         detectNetwork.detectResourceMismatches();
         if (Build.VERSION.SDK_INT >= 26) {
             detectNetwork.detectUnbufferedIo();
         }
-        return new mh3(Executors.newFixedThreadPool(4, new o73("Firebase Background", 10, detectNetwork.penaltyLog().build())), (ScheduledExecutorService) d.get());
+        return new vf3(Executors.newFixedThreadPool(4, new y53("Firebase Background", 10, detectNetwork.penaltyLog().build())), (ScheduledExecutorService) d.get());
     }
 
     @Override // com.google.firebase.components.ComponentRegistrar
     public final List getComponents() {
-        sa9 sa9Var = new sa9(mf0.class, ScheduledExecutorService.class);
-        sa9[] sa9VarArr = {new sa9(mf0.class, ExecutorService.class), new sa9(mf0.class, Executor.class)};
+        k59 k59Var = new k59(gf0.class, ScheduledExecutorService.class);
+        k59[] k59VarArr = {new k59(gf0.class, ExecutorService.class), new k59(gf0.class, Executor.class)};
         HashSet hashSet = new HashSet();
         HashSet hashSet2 = new HashSet();
         HashSet hashSet3 = new HashSet();
-        hashSet.add(sa9Var);
+        hashSet.add(k59Var);
         for (int i = 0; i < 2; i++) {
-            xyh.a(sa9VarArr[i], "Null interface");
+            d7i.a(k59VarArr[i], "Null interface");
         }
-        Collections.addAll(hashSet, sa9VarArr);
-        cs2 cs2Var = new cs2(null, new HashSet(hashSet), new HashSet(hashSet2), 0, 0, new bs3((byte) 16), hashSet3);
-        sa9 sa9Var2 = new sa9(pm0.class, ScheduledExecutorService.class);
-        sa9[] sa9VarArr2 = {new sa9(pm0.class, ExecutorService.class), new sa9(pm0.class, Executor.class)};
+        Collections.addAll(hashSet, k59VarArr);
+        mq2 mq2Var = new mq2(null, new HashSet(hashSet), new HashSet(hashSet2), 0, 0, new lq3((byte) 16), hashSet3);
+        k59 k59Var2 = new k59(jm0.class, ScheduledExecutorService.class);
+        k59[] k59VarArr2 = {new k59(jm0.class, ExecutorService.class), new k59(jm0.class, Executor.class)};
         HashSet hashSet4 = new HashSet();
         HashSet hashSet5 = new HashSet();
         HashSet hashSet6 = new HashSet();
-        hashSet4.add(sa9Var2);
+        hashSet4.add(k59Var2);
         for (int i2 = 0; i2 < 2; i2++) {
-            xyh.a(sa9VarArr2[i2], "Null interface");
+            d7i.a(k59VarArr2[i2], "Null interface");
         }
-        Collections.addAll(hashSet4, sa9VarArr2);
-        cs2 cs2Var2 = new cs2(null, new HashSet(hashSet4), new HashSet(hashSet5), 0, 0, new bs3((byte) 17), hashSet6);
-        sa9 sa9Var3 = new sa9(la6.class, ScheduledExecutorService.class);
-        sa9[] sa9VarArr3 = {new sa9(la6.class, ExecutorService.class), new sa9(la6.class, Executor.class)};
+        Collections.addAll(hashSet4, k59VarArr2);
+        mq2 mq2Var2 = new mq2(null, new HashSet(hashSet4), new HashSet(hashSet5), 0, 0, new lq3((byte) 17), hashSet6);
+        k59 k59Var3 = new k59(a76.class, ScheduledExecutorService.class);
+        k59[] k59VarArr3 = {new k59(a76.class, ExecutorService.class), new k59(a76.class, Executor.class)};
         HashSet hashSet7 = new HashSet();
         HashSet hashSet8 = new HashSet();
         HashSet hashSet9 = new HashSet();
-        hashSet7.add(sa9Var3);
+        hashSet7.add(k59Var3);
         for (int i3 = 0; i3 < 2; i3++) {
-            xyh.a(sa9VarArr3[i3], "Null interface");
+            d7i.a(k59VarArr3[i3], "Null interface");
         }
-        Collections.addAll(hashSet7, sa9VarArr3);
-        cs2 cs2Var3 = new cs2(null, new HashSet(hashSet7), new HashSet(hashSet8), 0, 0, new bs3((byte) 18), hashSet9);
-        bs2 a2 = cs2.a(new sa9(g7f.class, Executor.class));
-        a2.f = new bs3((byte) 19);
-        return Arrays.asList(cs2Var, cs2Var2, cs2Var3, a2.b());
+        Collections.addAll(hashSet7, k59VarArr3);
+        mq2 mq2Var3 = new mq2(null, new HashSet(hashSet7), new HashSet(hashSet8), 0, 0, new lq3((byte) 18), hashSet9);
+        lq2 a2 = mq2.a(new k59(lff.class, Executor.class));
+        a2.f = new lq3((byte) 19);
+        return Arrays.asList(mq2Var, mq2Var2, mq2Var3, a2.b());
     }
 }

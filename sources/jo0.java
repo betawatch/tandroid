@@ -1,112 +1,46 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.TLObject;
+import java.util.Calendar;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class jo0 extends la {
-    public CharSequence c;
-    public g8c d;
-    public bxb e;
-    public Object f;
-    public boolean g;
-    public long h;
-    public int i;
-    public int j;
-    public List k;
-    public byte l;
-    public TLObject m;
+public final /* synthetic */ class jo0 implements rv7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Calendar c;
+    public final /* synthetic */ int d;
 
-    public static jo0 b(int i, bxb bxbVar, boolean z) {
-        jo0 jo0Var = new jo0(9, false);
-        jo0Var.e = bxbVar;
-        jo0Var.d = null;
-        jo0Var.g = z;
-        jo0Var.i = i;
-        return jo0Var;
+    public /* synthetic */ jo0(long j, Calendar calendar, int i, byte b) {
+        this.a = b;
+        this.b = j;
+        this.c = calendar;
+        this.d = i;
     }
 
-    public static jo0 c(CharSequence charSequence, boolean z) {
-        jo0 jo0Var = new jo0(7, false);
-        jo0Var.c = charSequence;
-        jo0Var.g = z;
-        return jo0Var;
-    }
-
-    public static jo0 d(etc etcVar, int i, long j, boolean z, boolean z2) {
-        jo0 jo0Var = new jo0(17, z);
-        jo0Var.i = i;
-        jo0Var.h = j;
-        jo0Var.m = etcVar;
-        jo0Var.g = z2;
-        return jo0Var;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public static jo0 e(int i, int i2, ArrayList arrayList, boolean z) {
-        jo0 jo0Var = new jo0(11, i2 == i);
-        jo0Var.l = i;
-        jo0Var.g = z;
-        jo0Var.f = arrayList;
-        return jo0Var;
-    }
-
-    public static jo0 f(String str) {
-        jo0 jo0Var = new jo0(6, false);
-        jo0Var.c = str;
-        return jo0Var;
-    }
-
-    public static boolean g(List list, List list2) {
-        if (list != null) {
-            if (list2 == null || list.size() != list2.size()) {
-                return false;
-            }
-            for (int i = 0; i < list.size(); i++) {
-                if (((Integer) list.get(i)).intValue() != ((Integer) list2.get(i)).intValue()) {
-                    return false;
+    @Override // rv7
+    public final String b(int i) {
+        byte b = this.a;
+        int i2 = this.d;
+        Calendar calendar = this.c;
+        long j = this.b;
+        switch (b) {
+            case 0:
+                if (i == 0) {
+                    return rf6.M0(2131748137, "MessageScheduleToday");
                 }
-            }
-            return true;
+                long j2 = (i * 86400000) + j;
+                calendar.setTimeInMillis(j2);
+                return calendar.get(1) == i2 ? rf6.D0().v0().format(j2) : rf6.D0().x0().format(j2);
+            default:
+                if (i == 0) {
+                    return rf6.M0(2131748137, null);
+                }
+                long j3 = (i * 86400000) + j;
+                calendar.setTimeInMillis(j3);
+                if (calendar.get(1) != i2) {
+                    return rf6.D0().x0().format(j3);
+                }
+                return rf6.D0().z0().format(j3) + " " + rf6.D0().v0().format(j3);
         }
-        if (list2 == null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override // la
-    public final boolean a(la laVar) {
-        jo0 jo0Var;
-        int i;
-        int i2;
-        if (this == laVar) {
-            return true;
-        }
-        if (jo0.class == laVar.getClass() && (i = (jo0Var = (jo0) laVar).a) == (i2 = this.a)) {
-            return i2 == 0 ? this.g == jo0Var.g : i == 17 ? this.i == jo0Var.i && this.h == jo0Var.h && this.m == jo0Var.m && this.g == jo0Var.g && this.b == jo0Var.b : i2 == 5 ? this.i == jo0Var.i && g(this.k, jo0Var.k) : i2 == 13 && this.i == jo0Var.i && TextUtils.equals(this.c, jo0Var.c);
-        }
-        return false;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || jo0.class != obj.getClass()) {
-            return false;
-        }
-        jo0 jo0Var = (jo0) obj;
-        int i = this.a;
-        if (i != jo0Var.a) {
-            return false;
-        }
-        if (i != 0) {
-            return i == 17 ? this.i == jo0Var.i && this.m == jo0Var.m : i == 5 ? g(this.k, jo0Var.k) : i == 13 ? TextUtils.equals(this.c, jo0Var.c) : this.e == jo0Var.e && this.f == jo0Var.f && this.d == jo0Var.d && this.m == jo0Var.m && this.g == jo0Var.g && this.i == jo0Var.i && this.j == jo0Var.j && this.h == jo0Var.h && this.l == jo0Var.l && TextUtils.equals(this.c, jo0Var.c);
-        }
-        return true;
     }
 }

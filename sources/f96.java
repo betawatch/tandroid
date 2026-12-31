@@ -1,46 +1,71 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
-import org.telegram.messenger.beta.R;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public enum f96 {
-    h("DefaultIcon", R.drawable.icon_background_sa, R.mipmap.icon_foreground_sa, 2131754190, false),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF39("VintageIcon", R.drawable.icon_6_background_sa, R.mipmap.icon_6_foreground_sa, 2131754186, false),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF59("AquaIcon", R.drawable.icon_4_background_sa, R.mipmap.icon_foreground_sa, 2131754192, false),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF79("PremiumIcon", R.drawable.icon_3_background_sa, R.mipmap.icon_3_foreground_sa, 2131754188, true),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF99("TurboIcon", R.drawable.icon_5_background_sa, R.mipmap.icon_5_foreground_sa, 2131754187, true),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF119("NoxIcon", R.mipmap.icon_2_background_sa, R.mipmap.icon_foreground_sa, 2131754189, true);
+public final class f96 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ i96 b;
 
-    public final String a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final boolean e;
-    public ComponentName f;
-
-    f96(String str, int i, int i2, int i3, boolean z) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = z;
+    public /* synthetic */ f96(i96 i96Var, byte b) {
+        this.a = b;
+        this.b = i96Var;
     }
 
-    public final ComponentName a(Context context) {
-        ComponentName componentName = this.f;
-        if (componentName != null) {
-            return componentName;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
+        i96 i96Var = this.b;
+        switch (b) {
+            case 0:
+                if (!i96Var.R) {
+                    if (editable.toString().equals("0")) {
+                        i96Var.J.setText("");
+                        break;
+                    } else {
+                        try {
+                            int parseInt = Integer.parseInt(editable.toString());
+                            if (parseInt <= 100000) {
+                                i96Var.i0(parseInt);
+                                break;
+                            } else {
+                                i96Var.j0();
+                                break;
+                            }
+                        } catch (NumberFormatException unused) {
+                            i96Var.j0();
+                            return;
+                        }
+                    }
+                }
+                break;
+            default:
+                wx3.l(editable, i96Var.O.getPaint().getFontMetricsInt(), false);
+                break;
         }
-        ComponentName componentName2 = new ComponentName(context.getPackageName(), "org.telegram.messenger." + this.a);
-        this.f = componentName2;
-        return componentName2;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

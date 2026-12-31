@@ -1,23 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class mbi {
-    public final vii a;
-    public final kbi b;
-    public final qai c;
-    public final sgi d;
-    public final ghi e;
-    public final dhi f;
-    public final ryg g;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ mbi(sve sveVar) {
-        this.a = (vii) sveVar.b;
-        this.b = (kbi) sveVar.c;
-        this.c = (qai) sveVar.d;
-        this.d = (sgi) sveVar.e;
-        this.e = (ghi) sveVar.f;
-        this.f = (dhi) sveVar.g;
-        this.g = (ryg) sveVar.h;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public abstract class mbi {
+    public static void a(sec secVar, int i) {
+        secVar.flags = i;
+        secVar.relative = TLObject.hasFlag(i, 1);
+        secVar.short_time = TLObject.hasFlag(i, 2);
+        secVar.long_time = TLObject.hasFlag(i, 4);
+        secVar.short_date = TLObject.hasFlag(i, 8);
+        secVar.long_date = TLObject.hasFlag(i, 16);
+        secVar.day_of_week = TLObject.hasFlag(i, 32);
     }
 }

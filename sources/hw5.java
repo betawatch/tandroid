@@ -1,23 +1,34 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class hw5 extends c4 {
-    public static final Parcelable.Creator<hw5> CREATOR = new o4h((byte) 0);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class hw5 extends ClickableSpan {
+    public final /* synthetic */ sy0[] a;
+    public final /* synthetic */ csb b;
 
-    public final boolean equals(Object obj) {
-        return this == obj || (obj instanceof hw5);
+    public hw5(sy0[] sy0VarArr, csb csbVar) {
+        this.a = sy0VarArr;
+        this.b = csbVar;
     }
 
-    public final int hashCode() {
-        return 0;
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        this.a[0].dismiss();
+        e T = LaunchActivity.T();
+        if (T != null) {
+            T.presentFragment(ProfileActivity.m3(this.b.user_id));
+        }
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        n0i.s(parcel, n0i.r(parcel, 20293));
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
     }
 }

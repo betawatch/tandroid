@@ -1,19 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class h8h implements s08 {
-    public static final h8h a = new h8h();
+public interface h8h {
+    Object a();
 
-    static {
-        zkg.l(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, new cpg(1)), 2)), 3)));
-    }
+    void b(Object obj);
 
-    @Override // s64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
-    }
+    void c(Object obj, byte[] bArr, int i, int i2, kog kogVar);
+
+    void d(kwg kwgVar, kwg kwgVar2);
+
+    int e(kwg kwgVar);
+
+    boolean f(kwg kwgVar, kwg kwgVar2);
+
+    boolean g(Object obj);
 }

@@ -2,22 +2,22 @@ package j$.util.stream;
 
 import java.util.function.LongConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class j0 extends l0 implements m5 {
+public final class j0 extends l0 implements o5 {
     public static final g0 c;
     public static final g0 d;
 
     static {
-        c7 c7Var = c7.LONG_VALUE;
+        f7 f7Var = f7.LONG_VALUE;
         q qVar = new q((byte) 14);
         q qVar2 = new q((byte) 15);
         j$.util.d0 d0Var = j$.util.d0.c;
-        c = new g0(true, c7Var, d0Var, qVar, qVar2);
-        d = new g0(false, c7Var, d0Var, new q((byte) 14), new q((byte) 15));
+        c = new g0(true, f7Var, d0Var, qVar, qVar2);
+        d = new g0(false, f7Var, d0Var, new q((byte) 14), new q((byte) 15));
     }
 
-    @Override // j$.util.stream.l0, j$.util.stream.n5
+    @Override // j$.util.stream.l0, j$.util.stream.p5
     public final void accept(long j) {
         x(Long.valueOf(j));
     }

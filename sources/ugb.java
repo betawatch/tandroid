@@ -1,151 +1,548 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.Typeface;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes3.dex */
-public final class ugb {
-    public static CharSequence[] y;
-    public int a;
-    public Long b;
-    public Integer c;
-    public Integer d;
-    public boolean e;
-    public TLRPC.Document g;
-    public SpannableStringBuilder k;
-    public String l;
-    public boolean m;
-    public mie n;
-    public mie o;
-    public boolean p;
-    public boolean q;
-    public View r;
-    public Runnable s;
-    public int x;
-    public boolean f = true;
-    public final sn h = new sn(0, 350, i63.h);
-    public final m61 i = new m61((View) null);
-    public final qw9 j = yle.W(553648127, 0, 0);
-    public final Paint t = new Paint(1);
-    public final Paint u = new Paint(1);
-    private final Path v = new Path();
-    public final RectF w = new RectF();
+public final class ugb extends bhb {
+    public final String c;
+    public final bhb[] d;
 
-    public static CharSequence d() {
-        CharSequence[] charSequenceArr = y;
-        if (charSequenceArr == null) {
-            charSequenceArr = new CharSequence[2];
-            y = charSequenceArr;
-        }
-        if (charSequenceArr[0] == null) {
-            charSequenceArr[0] = new SpannableStringBuilder("u");
-            to2 to2Var = new to2(R.drawable.filled_widget_music, 0);
-            to2Var.c(nm.M(16.0f));
-            to2Var.K = 1.0f;
-            float f = -nm.M(1.0f);
-            float M = nm.M(1.0f);
-            to2Var.r = f;
-            to2Var.s = M;
-            ((SpannableStringBuilder) y[0]).setSpan(to2Var, 0, 1, 33);
-        }
-        return y[0];
+    public ugb(String str, bhb[] bhbVarArr) {
+        this.c = str;
+        this.d = bhbVarArr;
     }
 
-    public final void a(Canvas canvas, float f) {
-        Typeface o;
-        float f2;
-        if (this.n == null) {
-            CharSequence charSequence = this.k;
-            if (charSequence == null) {
-                charSequence = "";
-            }
-            if (this.g != null) {
-                o = null;
-                f2 = 12.0f;
-            } else {
-                o = nm.o();
-                f2 = 14.0f;
-            }
-            this.n = new mie(charSequence, f2, o);
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Code restructure failed: missing block: B:172:0x03a2, code lost:
+    
+        if (r5.equals("<=") == false) goto L256;
+     */
+    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
+    @Override // bhb
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object c(wz4 wz4Var) {
+        char c;
+        int compareTo;
+        Double valueOf = Double.valueOf(0.0d);
+        String str = this.c;
+        char c2 = 2;
+        int i = 0;
+        switch (str.hashCode()) {
+            case -2097799243:
+                if (str.equals("geometry-type")) {
+                    c = 0;
+                    break;
+                }
+                c = 65535;
+                break;
+            case -1354795244:
+                if (str.equals("concat")) {
+                    c = 1;
+                    break;
+                }
+                c = 65535;
+                break;
+            case -1034364087:
+                if (str.equals("number")) {
+                    c = 2;
+                    break;
+                }
+                c = 65535;
+                break;
+            case -946884697:
+                if (str.equals("coalesce")) {
+                    c = 3;
+                    break;
+                }
+                c = 65535;
+                break;
+            case -891985903:
+                if (str.equals("string")) {
+                    c = 4;
+                    break;
+                }
+                c = 65535;
+                break;
+            case -838876085:
+                if (str.equals("upcase")) {
+                    c = 5;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 33:
+                if (str.equals("!")) {
+                    c = 6;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 37:
+                if (str.equals("%")) {
+                    c = 7;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 42:
+                if (str.equals("*")) {
+                    c = '\b';
+                    break;
+                }
+                c = 65535;
+                break;
+            case 43:
+                if (str.equals("+")) {
+                    c = '\t';
+                    break;
+                }
+                c = 65535;
+                break;
+            case 45:
+                if (str.equals("-")) {
+                    c = '\n';
+                    break;
+                }
+                c = 65535;
+                break;
+            case 47:
+                if (str.equals("/")) {
+                    c = 11;
+                    break;
+                }
+                c = 65535;
+                break;
+            case ws7.w0 /* 60 */:
+                if (str.equals("<")) {
+                    c = '\f';
+                    break;
+                }
+                c = 65535;
+                break;
+            case ws7.y0 /* 62 */:
+                if (str.equals(">")) {
+                    c = '\r';
+                    break;
+                }
+                c = 65535;
+                break;
+            case 1084:
+                if (str.equals("!=")) {
+                    c = 14;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 1921:
+                if (str.equals("<=")) {
+                    c = 15;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 1952:
+                if (str.equals("==")) {
+                    c = 16;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 1983:
+                if (str.equals(">=")) {
+                    c = 17;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 3355:
+                if (str.equals("id")) {
+                    c = 18;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 3365:
+                if (str.equals("in")) {
+                    c = 19;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 96673:
+                if (str.equals("all")) {
+                    c = 20;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 96748:
+                if (str.equals("any")) {
+                    c = 21;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 102230:
+                if (str.equals("get")) {
+                    c = 22;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 103066:
+                if (str.equals("has")) {
+                    c = 23;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 107876:
+                if (str.equals("max")) {
+                    c = 24;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 108114:
+                if (str.equals("min")) {
+                    c = 25;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 3046192:
+                if (str.equals("case")) {
+                    c = 26;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 64711720:
+                if (str.equals("boolean")) {
+                    c = 27;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 1097052886:
+                if (str.equals("to-boolean")) {
+                    c = 28;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 1215694555:
+                if (str.equals("to-number")) {
+                    c = 29;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 1358072739:
+                if (str.equals("to-string")) {
+                    c = 30;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 1414351249:
+                if (str.equals("to-color")) {
+                    c = 31;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 1427537618:
+                if (str.equals("downcase")) {
+                    c = ' ';
+                    break;
+                }
+                c = 65535;
+                break;
+            default:
+                c = 65535;
+                break;
         }
-        if (this.o == null || this.m) {
-            String str = this.l;
-            this.o = new mie(str != null ? str : "", 14.0f, null);
+        double d = 1.0d;
+        bhb[] bhbVarArr = this.d;
+        switch (c) {
+            case 0:
+                blf blfVar = (blf) wz4Var.b;
+                if (blfVar == null) {
+                    return null;
+                }
+                int i2 = blfVar.c;
+                if (i2 == 1) {
+                    return "Point";
+                }
+                if (i2 == 2) {
+                    return "LineString";
+                }
+                if (i2 != 3) {
+                    return null;
+                }
+                return "Polygon";
+            case 1:
+                StringBuilder sb = new StringBuilder();
+                int length = bhbVarArr.length;
+                while (i < length) {
+                    Object c3 = bhbVarArr[i].c(wz4Var);
+                    if (c3 != null) {
+                        sb.append(bhb.g(c3));
+                    }
+                    i++;
+                }
+                return sb.toString();
+            case 2:
+                int length2 = bhbVarArr.length;
+                while (i < length2) {
+                    Object c4 = bhbVarArr[i].c(wz4Var);
+                    if (c4 instanceof Double) {
+                        return c4;
+                    }
+                    i++;
+                }
+                return valueOf;
+            case 3:
+                int length3 = bhbVarArr.length;
+                while (i < length3) {
+                    Object c5 = bhbVarArr[i].c(wz4Var);
+                    if (c5 != null) {
+                        return c5;
+                    }
+                    i++;
+                }
+                return null;
+            case 4:
+                int length4 = bhbVarArr.length;
+                while (i < length4) {
+                    Object c6 = bhbVarArr[i].c(wz4Var);
+                    if (c6 instanceof String) {
+                        return c6;
+                    }
+                    i++;
+                }
+                return "";
+            case 5:
+                Object i3 = i(wz4Var, 0);
+                if (i3 != null) {
+                    return bhb.g(i3).toUpperCase(Locale.ROOT);
+                }
+                return null;
+            case 6:
+                return Boolean.valueOf(!bhb.h(i(wz4Var, 0)));
+            case 7:
+                return Double.valueOf(bhb.f(i(wz4Var, 0), 0.0f) % bhb.f(i(wz4Var, 1), 1.0f));
+            case '\b':
+                while (i < bhbVarArr.length) {
+                    d *= bhb.f(bhbVarArr[i].c(wz4Var), 0.0f);
+                    i++;
+                }
+                return Double.valueOf(d);
+            case '\t':
+                double d2 = 0.0d;
+                while (i < bhbVarArr.length) {
+                    d2 += bhb.f(bhbVarArr[i].c(wz4Var), 0.0f);
+                    i++;
+                }
+                return Double.valueOf(d2);
+            case '\n':
+                return bhbVarArr.length == 1 ? Double.valueOf(-bhb.f(i(wz4Var, 0), 0.0f)) : Double.valueOf(bhb.f(i(wz4Var, 0), 0.0f) - bhb.f(i(wz4Var, 1), 0.0f));
+            case 11:
+                return Double.valueOf(bhb.f(i(wz4Var, 0), 0.0f) / bhb.f(i(wz4Var, 1), 1.0f));
+            case '\f':
+            case '\r':
+            case 15:
+            case 17:
+                Object i4 = i(wz4Var, 0);
+                Object i5 = i(wz4Var, 1);
+                if ((i4 instanceof Double) && (i5 instanceof Double)) {
+                    compareTo = Double.compare(((Double) i4).doubleValue(), ((Double) i5).doubleValue());
+                } else {
+                    if (!(i4 instanceof String) || !(i5 instanceof String)) {
+                        return Boolean.FALSE;
+                    }
+                    compareTo = ((String) i4).compareTo((String) i5);
+                }
+                switch (str.hashCode()) {
+                    case ws7.w0 /* 60 */:
+                        if (str.equals("<")) {
+                            c2 = 0;
+                            break;
+                        }
+                        c2 = 65535;
+                        break;
+                    case ws7.y0 /* 62 */:
+                        if (str.equals(">")) {
+                            c2 = 1;
+                            break;
+                        }
+                        c2 = 65535;
+                        break;
+                    case 1921:
+                        break;
+                    default:
+                        c2 = 65535;
+                        break;
+                }
+                switch (c2) {
+                    case 0:
+                        return Boolean.valueOf(compareTo < 0);
+                    case 1:
+                        return Boolean.valueOf(compareTo > 0);
+                    case 2:
+                        return Boolean.valueOf(compareTo <= 0);
+                    default:
+                        return Boolean.valueOf(compareTo >= 0);
+                }
+            case 14:
+                return Boolean.valueOf(!bhb.b(i(wz4Var, 0), i(wz4Var, 1)));
+            case 16:
+                return Boolean.valueOf(bhb.b(i(wz4Var, 0), i(wz4Var, 1)));
+            case 18:
+                if (((blf) wz4Var.b) != null) {
+                    return Double.valueOf(r0.b);
+                }
+                return null;
+            case 19:
+                Object i6 = i(wz4Var, 0);
+                Object i7 = i(wz4Var, 1);
+                if (i6 == null) {
+                    return Boolean.FALSE;
+                }
+                if (!(i7 instanceof List)) {
+                    return Boolean.valueOf((i7 instanceof String) && ((String) i7).contains(bhb.g(i6)));
+                }
+                Iterator it = ((List) i7).iterator();
+                while (it.hasNext()) {
+                    if (bhb.b(i6, it.next())) {
+                        return Boolean.TRUE;
+                    }
+                }
+                return Boolean.FALSE;
+            case 20:
+                int length5 = bhbVarArr.length;
+                while (i < length5) {
+                    if (!bhb.h(bhbVarArr[i].c(wz4Var))) {
+                        return Boolean.FALSE;
+                    }
+                    i++;
+                }
+                return Boolean.TRUE;
+            case 21:
+                int length6 = bhbVarArr.length;
+                while (i < length6) {
+                    if (bhb.h(bhbVarArr[i].c(wz4Var))) {
+                        return Boolean.TRUE;
+                    }
+                    i++;
+                }
+                return Boolean.FALSE;
+            case 22:
+                Object i8 = i(wz4Var, 0);
+                blf blfVar2 = (blf) wz4Var.b;
+                if (blfVar2 == null || !(i8 instanceof String)) {
+                    return null;
+                }
+                return blfVar2.c((String) i8);
+            case 23:
+                Object i9 = i(wz4Var, 0);
+                blf blfVar3 = (blf) wz4Var.b;
+                return Boolean.valueOf((blfVar3 == null || !(i9 instanceof String) || blfVar3.c((String) i9) == null) ? false : true);
+            case 24:
+                int length7 = bhbVarArr.length;
+                double d3 = -1.7976931348623157E308d;
+                while (i < length7) {
+                    d3 = Math.max(d3, bhb.f(bhbVarArr[i].c(wz4Var), 0.0f));
+                    i++;
+                }
+                return Double.valueOf(d3);
+            case 25:
+                int length8 = bhbVarArr.length;
+                double d4 = Double.MAX_VALUE;
+                while (i < length8) {
+                    d4 = Math.min(d4, bhb.f(bhbVarArr[i].c(wz4Var), 0.0f));
+                    i++;
+                }
+                return Double.valueOf(d4);
+            case 26:
+                while (true) {
+                    int i10 = i + 1;
+                    if (i10 >= bhbVarArr.length) {
+                        if (bhbVarArr.length % 2 == 1) {
+                            return bhbVarArr[bhbVarArr.length - 1].c(wz4Var);
+                        }
+                        return null;
+                    }
+                    if (bhb.h(bhbVarArr[i].c(wz4Var))) {
+                        return bhbVarArr[i10].c(wz4Var);
+                    }
+                    i += 2;
+                }
+            case 27:
+                int length9 = bhbVarArr.length;
+                while (i < length9) {
+                    Object c7 = bhbVarArr[i].c(wz4Var);
+                    if (c7 instanceof Boolean) {
+                        return c7;
+                    }
+                    i++;
+                }
+                return Boolean.FALSE;
+            case 28:
+                return Boolean.valueOf(bhb.h(i(wz4Var, 0)));
+            case 29:
+                int length10 = bhbVarArr.length;
+                while (i < length10) {
+                    Object c8 = bhbVarArr[i].c(wz4Var);
+                    if (c8 instanceof Double) {
+                        return c8;
+                    }
+                    if (c8 instanceof String) {
+                        try {
+                            return Double.valueOf(Double.parseDouble((String) c8));
+                        } catch (NumberFormatException unused) {
+                        }
+                    }
+                    if (c8 instanceof Boolean) {
+                        return Double.valueOf(((Boolean) c8).booleanValue() ? 1.0d : 0.0d);
+                    }
+                    i++;
+                }
+                return valueOf;
+            case ws7.S /* 30 */:
+                Object i11 = i(wz4Var, 0);
+                return i11 != null ? bhb.g(i11) : "";
+            case 31:
+                Object i12 = i(wz4Var, 0);
+                if (i12 instanceof vgb) {
+                    return i12;
+                }
+                if (i12 instanceof String) {
+                    return bhb.d((String) i12);
+                }
+                return null;
+            case ' ':
+                Object i13 = i(wz4Var, 0);
+                if (i13 != null) {
+                    return bhb.g(i13).toLowerCase(Locale.ROOT);
+                }
+                return null;
+            default:
+                return null;
         }
-        float e = this.h.e(this.f);
-        Paint paint = this.t;
-        paint.setColor(TLObject.FLAG_30);
-        int min = (int) Math.min(f, Math.max(this.n.c, this.o.c) + nm.Y1(e, nm.M(20.0f), nm.M(18.0f)));
-        this.x = min;
-        int Y1 = nm.Y1(e, nm.M(42.0f), nm.M(22.0f));
-        float f3 = min;
-        RectF rectF = this.w;
-        rectF.set(0.0f, 0.0f, f3, Y1);
-        canvas.save();
-        float a = this.i.a(0.02f);
-        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        float Y12 = nm.Y1(e, nm.M(5.0f), nm.M(11.0f));
-        canvas.drawRoundRect(rectF, Y12, Y12, paint);
-        canvas.save();
-        this.v.rewind();
-        this.v.addRoundRect(rectF, Y12, Y12, Path.Direction.CW);
-        canvas.clipPath(this.v);
-        qw9 qw9Var = this.j;
-        qw9Var.setBounds(0, 0, min, Y1);
-        qw9Var.draw(canvas);
-        canvas.restore();
-        canvas.save();
-        canvas.clipRect(0, 0, nm.M(3.0f), nm.M(42.0f));
-        RectF rectF2 = nm.P;
-        rectF2.set(0.0f, 0.0f, nm.M(10.0f), nm.M(42.0f));
-        Paint paint2 = this.u;
-        paint2.setColor(-1);
-        float f4 = 1.0f - e;
-        paint2.setAlpha((int) (255.0f * f4));
-        canvas.drawRoundRect(rectF2, nm.M(5.0f), nm.M(5.0f), paint2);
-        canvas.restore();
-        int M = min - nm.M(20.0f);
-        if (f3 < f) {
-            M = (int) Math.min(nm.M(12.0f) + M, f - nm.M(20.0f));
-        }
-        mie mieVar = this.n;
-        float f5 = M;
-        mieVar.p = f5;
-        mieVar.c(nm.Y1(e, nm.M(10.0f), nm.M(7.0f)), nm.Y1(e, nm.M(12.0f), nm.M(11.0f)), 1.0f, -1, canvas);
-        mie mieVar2 = this.o;
-        mieVar2.p = f5;
-        mieVar2.c(nm.M(10.0f), nm.M(30.0f), f4, -1, canvas);
-        canvas.restore();
     }
 
-    public final int b() {
-        return nm.M(this.f ? 22.0f : 42.0f);
-    }
-
-    public final void c() {
-        if (this.p || this.q || this.b == null || this.c == null || this.r == null) {
-            return;
+    public final Object i(wz4 wz4Var, int i) {
+        bhb[] bhbVarArr = this.d;
+        if (i < bhbVarArr.length) {
+            return bhbVarArr[i].c(wz4Var);
         }
-        this.q = true;
-        mk7.w1(this.a).S1().f0(this.c.intValue(), this.b.longValue(), new fq9(this, (byte) 18));
-    }
-
-    public final void e(float f, float f2, boolean z) {
-        this.i.c(z);
-        int[] iArr = z ? new int[]{android.R.attr.state_pressed, android.R.attr.state_enabled} : new int[0];
-        qw9 qw9Var = this.j;
-        qw9Var.setState(iArr);
-        if (z) {
-            qw9Var.setHotspot(f, f2);
-        }
+        return null;
     }
 }

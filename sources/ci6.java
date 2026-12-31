@@ -1,33 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class ci6 implements di6 {
-    public final /* synthetic */ ei6 a;
-    public final /* synthetic */ gi6 b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public enum ci6 implements n19 {
+    b(0),
+    c(1),
+    d(2),
+    e(3),
+    f(4),
+    h(5),
+    n(6);
 
-    public ci6(ei6 ei6Var, gi6 gi6Var) {
-        this.a = ei6Var;
-        this.b = gi6Var;
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    ci6(int i) {
+        this.a = i;
     }
 
-    @Override // di6
-    public final void a(String str) {
-        ei6 ei6Var = this.a;
-        if (str != null) {
-            ei6Var.a(str, true);
-            return;
-        }
-        ei6Var.n = true;
-        if (ei6Var.r) {
-            nm.r(ei6Var);
-        }
-        ei6Var.r = false;
-        this.b.b(null);
-    }
-
-    @Override // di6
-    public final void b(String str) {
-        this.a.a(str, false);
+    @Override // n19
+    public final int a() {
+        return this.a;
     }
 }

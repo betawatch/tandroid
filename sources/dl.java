@@ -1,28 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class dl {
-    public static final Class a;
-    public static final boolean b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public interface dl {
+    void a(ax6 ax6Var);
 
-    static {
-        Class<?> cls;
-        Class<?> cls2 = null;
-        try {
-            cls = Class.forName("libcore.io.Memory");
-        } catch (Throwable unused) {
-            cls = null;
-        }
-        a = cls;
-        try {
-            cls2 = Class.forName("org.robolectric.Robolectric");
-        } catch (Throwable unused2) {
-        }
-        b = cls2 != null;
-    }
+    void b(fa3 fa3Var);
 
-    public static boolean a() {
-        return (a == null || b) ? false : true;
-    }
+    void c(cl clVar, int i, long j);
+
+    void n(dpf dpfVar);
+
+    void onRenderedFirstFrame(cl clVar);
+
+    void onSeekStarted(cl clVar);
+
+    void s(n74 n74Var);
+
+    void u(cl clVar, ax6 ax6Var);
+
+    void w(cl clVar, int i);
+
+    void y(e84 e84Var, uh2 uh2Var);
 }

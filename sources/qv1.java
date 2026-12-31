@@ -1,48 +1,86 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qv1 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rv1 b;
+public final /* synthetic */ class qv1 implements am7, dl3 {
+    public final /* synthetic */ ChatActivityEnterView a;
+    public final /* synthetic */ z77 b;
+    public final /* synthetic */ TL_keyboard.TL_buttonTypeRequestPeer c;
 
-    public /* synthetic */ qv1(rv1 rv1Var, byte b) {
-        this.a = b;
-        this.b = rv1Var;
+    public /* synthetic */ qv1(ChatActivityEnterView chatActivityEnterView, z77 z77Var, TL_keyboard.TL_buttonTypeRequestPeer tL_buttonTypeRequestPeer) {
+        this.a = chatActivityEnterView;
+        this.b = z77Var;
+        this.c = tL_buttonTypeRequestPeer;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        rv1 rv1Var = this.b;
-        switch (b) {
-            case 0:
-                rv1Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                View view = rv1Var.b.fragmentView;
-                if (view != null) {
-                    view.invalidate();
-                    break;
-                }
-                break;
-            case 1:
-                rv1Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                View view2 = rv1Var.b.fragmentView;
-                if (view2 != null) {
-                    view2.invalidate();
-                    break;
-                }
-                break;
-            default:
-                rv1Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                View view3 = rv1Var.b.fragmentView;
-                if (view3 != null) {
-                    view3.invalidate();
-                    break;
-                }
-                break;
+    @Override // dl3
+    public final boolean J() {
+        return false;
+    }
+
+    @Override // am7
+    public final void a(ArrayList arrayList) {
+        float f = ChatActivityEnterView.s9;
+        if (arrayList.isEmpty()) {
+            return;
         }
+        ree reeVar = new ree();
+        ChatActivityEnterView chatActivityEnterView = this.a;
+        gg7 w1 = gg7.w1(chatActivityEnterView.U);
+        z77 z77Var = this.b;
+        reeVar.peer = w1.p1(z77Var.k.peer_id);
+        reeVar.flags |= 1;
+        reeVar.msg_id = z77Var.j1();
+        reeVar.button_id = this.c.button_id;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            reeVar.requested_peers.add(gg7.w1(chatActivityEnterView.U).n1(((Long) obj).longValue()));
+        }
+        ConnectionsManager.getInstance(chatActivityEnterView.U).sendRequest(reeVar, null);
+    }
+
+    @Override // dl3
+    public final boolean t(jl3 jl3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, l6f l6fVar) {
+        float f = ChatActivityEnterView.s9;
+        if (!arrayList.isEmpty()) {
+            ree reeVar = new ree();
+            ChatActivityEnterView chatActivityEnterView = this.a;
+            gg7 w1 = gg7.w1(chatActivityEnterView.U);
+            z77 z77Var = this.b;
+            reeVar.peer = w1.p1(z77Var.k.peer_id);
+            reeVar.flags |= 1;
+            reeVar.msg_id = z77Var.j1();
+            reeVar.button_id = this.c.button_id;
+            HashSet hashSet = new HashSet();
+            int size = arrayList.size();
+            int i3 = 0;
+            while (i3 < size) {
+                Object obj = arrayList.get(i3);
+                i3++;
+                hashSet.add(Long.valueOf(((vi7) obj).a));
+            }
+            Iterator it = hashSet.iterator();
+            while (it.hasNext()) {
+                reeVar.requested_peers.add(gg7.w1(chatActivityEnterView.U).n1(((Long) it.next()).longValue()));
+            }
+            ConnectionsManager.getInstance(chatActivityEnterView.U).sendRequest(reeVar, null);
+        }
+        jl3Var.finishFragment();
+        return true;
+    }
+
+    @Override // dl3
+    public final boolean w(jl3 jl3Var) {
+        return false;
     }
 }

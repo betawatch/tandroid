@@ -1,19 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class ksg implements s08 {
-    public static final ksg a = new ksg();
+import java.io.Serializable;
+import java.util.Arrays;
 
-    static {
-        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)), 4)));
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class ksg implements Serializable {
+    public final Object a;
+
+    public ksg(Object obj) {
+        this.a = obj;
     }
 
-    @Override // s64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final boolean equals(Object obj) {
+        if (obj instanceof ksg) {
+            return kgi.a(this.a, ((ksg) obj).a);
         }
-        throw null;
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
+    public final String toString() {
+        return zo6.o("Suppliers.ofInstance(", this.a.toString(), ")");
     }
 }

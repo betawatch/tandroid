@@ -1,115 +1,128 @@
 // default package
 
-import android.app.Activity;
 import android.content.Context;
-import android.graphics.Point;
-import android.view.KeyEvent;
-import android.view.ViewGroup;
-import java.util.ArrayList;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class xm2 extends gh9 {
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ Context d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ KeyEvent.Callback f;
+public final class xm2 extends View {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public float d;
+    public float e;
+    public final Drawable f;
+    public final float[] h;
+    public final /* synthetic */ cn2 n;
 
-    public /* synthetic */ xm2(KeyEvent.Callback callback, Context context, Object obj, byte b) {
-        this.c = b;
-        this.f = callback;
-        this.d = context;
-        this.e = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xm2(cn2 cn2Var, Context context) {
+        super(context);
+        this.n = cn2Var;
+        this.a = new Paint(1);
+        this.b = new Paint(1);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.h = new float[3];
+        setPadding(pm.M(14.0f), pm.M(3.0f), pm.M(14.0f), pm.M(3.0f));
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.FILL_AND_STROKE);
+        paint.setStrokeWidth(pm.M(3.0f));
+        this.f = context.getDrawable(R.drawable.knob_shadow);
     }
 
-    @Override // gh9
-    public final int b() {
-        switch (this.c) {
-            case 0:
-                return vm2.a().size();
-            default:
-                return ((be7) this.f).Q.size();
+    public final void a(MotionEvent motionEvent) {
+        float f;
+        this.d = (motionEvent.getX() - getPaddingLeft()) / ((getWidth() - getPaddingLeft()) - getPaddingRight());
+        float y = (motionEvent.getY() - getPaddingTop()) / ((getHeight() - getPaddingTop()) - getPaddingBottom());
+        this.e = y;
+        float[] fArr = this.h;
+        fArr[0] = y * 360.0f;
+        float f2 = this.d;
+        if (f2 <= 0.22f) {
+            f = 1.0f - (f2 / 0.22f);
+        } else {
+            if (f2 < 0.78f) {
+                fArr[1] = 1.0f;
+                fArr[2] = 1.0f;
+                int HSVToColor = Color.HSVToColor(fArr);
+                cn2 cn2Var = this.n;
+                cn2Var.o1 = HSVToColor;
+                cn2Var.z0(HSVToColor, 0);
+                invalidate();
+            }
+            f = (f2 - 0.78f) / 0.22000003f;
         }
+        fArr[1] = pm.V1(1.0f, 0.0f, f);
+        float f3 = this.d;
+        fArr[2] = f3 > 0.22f ? pm.V1(1.0f, 0.0f, (f3 - 0.78f) / 0.22000003f) : 1.0f;
+        int HSVToColor2 = Color.HSVToColor(fArr);
+        cn2 cn2Var2 = this.n;
+        cn2Var2.o1 = HSVToColor2;
+        cn2Var2.z0(HSVToColor2, 0);
+        invalidate();
     }
 
-    @Override // gh9
-    public final void t(ci9 ci9Var, int i) {
-        byte b = this.c;
-        KeyEvent.Callback callback = this.f;
-        int i2 = 0;
-        switch (b) {
-            case 0:
-                ym2 ym2Var = (ym2) ci9Var.a;
-                vm2 vm2Var = (vm2) vm2.a().get(i);
-                boolean z = i == ym2Var.s;
-                ym2Var.setDrawable(new wm2(vm2Var, false));
-                ym2Var.b(vm2Var.equals(((zm2) callback).b), z);
-                ym2Var.s = i;
-                break;
-            default:
-                be7 be7Var = (be7) callback;
-                ArrayList arrayList = be7Var.Q;
-                dc7 dc7Var = (dc7) arrayList.get((b() - 1) - i);
-                pd2 pd2Var = (pd2) ci9Var.a;
-                xb7 j = be7Var.j(dc7Var);
-                pd2Var.setInvalidatesParent(j != null);
-                pd2Var.O3(dc7Var, j, false, false, false);
-                if (!be7Var.S.i() && arrayList.size() >= 10) {
-                    i2 = arrayList.size() % 10;
-                }
-                if (i == i2 && !dc7Var.D5()) {
-                    be7Var.T = pd2Var;
-                    Point point = nm.q;
-                    pd2Var.R3(point.x, point.y);
-                    be7Var.U = dc7Var.j1();
-                    break;
-                }
-                break;
-        }
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        RectF rectF = pm.P;
+        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+        canvas.drawRoundRect(rectF, pm.M(8.0f), pm.M(8.0f), this.a);
+        canvas.drawRoundRect(rectF, pm.M(8.0f), pm.M(8.0f), this.b);
+        float M = pm.M(13.0f);
+        Paint paint = this.c;
+        float strokeWidth = M - (paint.getStrokeWidth() / 2.0f);
+        float M2 = pm.M(16.0f);
+        int width = (getWidth() - getPaddingLeft()) - getPaddingRight();
+        int height = (getHeight() - getPaddingTop()) - getPaddingBottom();
+        float f = width;
+        float a = o3i.a(this.d * f, M2, f - M2) + getPaddingLeft();
+        float f2 = height;
+        float a2 = o3i.a(this.e * f2, M2, f2 - M2) + getPaddingTop();
+        Rect rect = pm.Q;
+        Drawable drawable = this.f;
+        drawable.getPadding(rect);
+        int i = (int) ((a - M) - rect.left);
+        int i2 = (int) ((a2 - M) - rect.top);
+        float f3 = rect.bottom;
+        drawable.setBounds(i, i2, (int) (a + M + f3), (int) (a2 + M + f3));
+        drawable.draw(canvas);
+        canvas.drawCircle(a, a2, M, paint);
+        i18.J1(a, a2, strokeWidth, en2.p(this.n.o1, ws7.d4), canvas);
     }
 
-    @Override // gh9
-    public final ci9 x(ViewGroup viewGroup, int i) {
-        byte b = this.c;
-        Context context = this.d;
-        switch (b) {
-            case 0:
-                ym2 ym2Var = new ym2((Activity) context);
-                ym2Var.setLayoutParams(new oh9(nm.M(46.0f), nm.M(56.0f)));
-                ym2Var.setBackground(yle.d0(553648127, 1, -1));
-                return new mg9(ym2Var);
-            default:
-                be7 be7Var = (be7) this.f;
-                ae7 ae7Var = new ae7(be7Var, context, be7Var.c, (ule) this.e);
-                ae7Var.setDelegate(new ach());
-                return new mg9(ae7Var);
-        }
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        this.a.setShader(new LinearGradient(0.0f, getPaddingTop(), 0.0f, i2 - getPaddingBottom(), new int[]{-65536, -256, -16711936, -16711681, -16776961, -65281, -65536}, (float[]) null, Shader.TileMode.CLAMP));
+        this.b.setShader(new LinearGradient(getPaddingLeft(), 0.0f, i - getPaddingRight(), 0.0f, new int[]{-1, 0, 0, -16777216}, new float[]{0.06f, 0.22f, 0.78f, 0.94f}, Shader.TileMode.MIRROR));
     }
 
-    @Override // gh9
-    public final void y(ci9 ci9Var) {
-        switch (this.c) {
-            case 0:
-                ym2 ym2Var = (ym2) ci9Var.a;
-                ((jp4) this.e).a(ym2Var);
-                int i = ym2Var.s;
-                if (i >= 0 && i < vm2.a().size()) {
-                    vm2 vm2Var = (vm2) vm2.a().get(ym2Var.s);
-                    ym2Var.setDrawable(new wm2(vm2Var, false));
-                    ym2Var.b(vm2Var.equals(((zm2) this.f).b), false);
-                    break;
-                }
-                break;
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 0) {
+            getParent().requestDisallowInterceptTouchEvent(true);
+            a(motionEvent);
+        } else if (actionMasked == 1) {
+            getParent().requestDisallowInterceptTouchEvent(false);
+            a(motionEvent);
+        } else if (actionMasked == 2) {
+            a(motionEvent);
+        } else if (actionMasked == 3) {
+            getParent().requestDisallowInterceptTouchEvent(false);
         }
-    }
-
-    @Override // gh9
-    public final void z(ci9 ci9Var) {
-        switch (this.c) {
-            case 0:
-                jp4 jp4Var = (jp4) this.e;
-                jp4Var.d.remove((ym2) ci9Var.a);
-                break;
-        }
+        return true;
     }
 }

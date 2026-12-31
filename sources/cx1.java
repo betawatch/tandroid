@@ -1,73 +1,99 @@
 // default package
 
-import android.text.InputFilter;
-import android.text.Spanned;
-import java.math.BigDecimal;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cx1 implements InputFilter {
-    public final /* synthetic */ byte a;
+public final class cx1 extends bz1 {
+    public final /* synthetic */ byte C0 = 0;
+    public final /* synthetic */ ChatActivityEnterView D0;
 
-    public /* synthetic */ cx1(byte b) {
-        this.a = b;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cx1(ChatActivityEnterView chatActivityEnterView, Context context, wue wueVar) {
+        super(R.drawable.input_done, wueVar, context, true);
+        this.D0 = chatActivityEnterView;
     }
 
-    @Override // android.text.InputFilter
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        StringBuilder sb = null;
-        switch (this.a) {
+    @Override // bz1
+    public final boolean b() {
+        switch (this.C0) {
             case 0:
-                float f = ChatActivityEnterView.s9;
-                for (int i5 = i; i5 < i2; i5++) {
-                    char charAt = charSequence.charAt(i5);
-                    if (charAt == '\n' || charAt == '\r') {
-                        sb = new StringBuilder(i2 - i);
-                        while (i < i2) {
-                            char charAt2 = charSequence.charAt(i);
-                            if (charAt2 != '\n' && charAt2 != '\r') {
-                                sb.append(charAt2);
-                            }
-                            i++;
-                        }
-                        return sb;
-                    }
-                }
-                return sb;
+                return this.D0.e();
             default:
-                StringBuilder sb2 = new StringBuilder();
-                sb2.append(spanned.subSequence(0, i3).toString());
-                sb2.append((Object) charSequence.subSequence(i, i2));
-                sb2.append((Object) spanned.subSequence(i4, spanned.length()));
-                String sb3 = sb2.toString();
-                int max = Math.max(sb3.indexOf(46), sb3.indexOf(44));
-                if (max >= 0 && (sb3.length() - max) - 1 > 9) {
-                    return spanned.subSequence(i3, i4);
-                }
-                if (xvf.u0(sb3).compareTo(BigDecimal.valueOf(4611686018427387903L, 9)) > 0) {
-                    return spanned.subSequence(i3, i4);
-                }
-                if (i == i2) {
-                    return null;
-                }
-                boolean z = false;
-                for (int i6 = 0; i6 < sb3.length(); i6++) {
-                    char charAt3 = sb3.charAt(i6);
-                    if (charAt3 == '.' || charAt3 == ',') {
-                        if (z) {
-                            return spanned.subSequence(i3, i4);
-                        }
-                        z = true;
-                    }
-                }
-                if (i3 == 0 && (sb3.startsWith(".") || sb3.startsWith(","))) {
-                    return "0" + ((Object) charSequence.subSequence(i, i2));
-                }
-                if (sb3.startsWith("00")) {
-                    return spanned.subSequence(i3, i4);
-                }
-                return null;
+                return super.b();
         }
+    }
+
+    @Override // bz1, android.view.View
+    public final void draw(Canvas canvas) {
+        switch (this.C0) {
+            case 0:
+                if (!this.D0.G7) {
+                    super.draw(canvas);
+                    break;
+                }
+                break;
+            default:
+                super.draw(canvas);
+                break;
+        }
+    }
+
+    @Override // bz1
+    public final boolean e() {
+        byte b = this.C0;
+        ChatActivityEnterView chatActivityEnterView = this.D0;
+        switch (b) {
+            case 0:
+                return !chatActivityEnterView.e() && chatActivityEnterView.K0 == Integer.MAX_VALUE;
+            default:
+                return !chatActivityEnterView.i4;
+        }
+    }
+
+    @Override // bz1
+    public final boolean f() {
+        switch (this.C0) {
+            case 0:
+                w97 w97Var = this.D0.P0;
+                if ((w97Var == null || w97Var.x0) && this.w <= 0) {
+                }
+                break;
+        }
+        return true;
+    }
+
+    @Override // bz1
+    public final boolean j() {
+        switch (this.C0) {
+            case 0:
+                return this.D0.l6;
+            default:
+                return super.j();
+        }
+    }
+
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        switch (this.C0) {
+            case 0:
+                super.setAlpha(f);
+                float f2 = ChatActivityEnterView.s9;
+                this.D0.z2();
+                break;
+            default:
+                super.setAlpha(f);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cx1(ChatActivityEnterView chatActivityEnterView, Activity activity, int i, wue wueVar) {
+        super(i, wueVar, activity, true);
+        this.D0 = chatActivityEnterView;
     }
 }

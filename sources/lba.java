@@ -1,59 +1,30 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.view.View;
+import android.widget.LinearLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class lba extends AnimatorListenerAdapter {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ kba b;
-    public final /* synthetic */ boolean[] c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ kba e;
-    public final /* synthetic */ mba f;
+public final class lba extends LinearLayout {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ int b;
 
-    public lba(mba mbaVar, boolean z, kba kbaVar, boolean[] zArr, boolean z2, kba kbaVar2) {
-        this.f = mbaVar;
-        this.a = z;
-        this.b = kbaVar;
-        this.c = zArr;
-        this.d = z2;
-        this.e = kbaVar2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lba(Context context, int i, int i2) {
+        super(context);
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        kba kbaVar;
-        mba mbaVar = this.f;
-        tx5 tx5Var = mbaVar.s;
-        boolean z = this.a;
-        float f = z ? 1.0f : 0.0f;
-        mbaVar.M = f;
-        nm.a2(mbaVar.c, mbaVar.d, f, mbaVar.e);
-        tx5Var.invalidate();
-        if (!z) {
-            mbaVar.w.setAlpha(mbaVar.M);
-        }
-        if (mbaVar.M < 0.5f && !z && (kbaVar = this.b) != null) {
-            boolean[] zArr = this.c;
-            if (!zArr[0]) {
-                zArr[0] = true;
-                kbaVar.run();
-            }
-        }
-        if (!z) {
-            if (this.d) {
-                mbaVar.a.b = false;
-                mbaVar.T.l0.invalidate();
-            }
-            ex7.e().k(ex7.m1, 4);
-        }
-        mbaVar.O = null;
-        tx5Var.invalidate();
-        kba kbaVar2 = this.e;
-        if (kbaVar2 != null) {
-            kbaVar2.run();
-        }
+    @Override // android.view.View
+    public final int getSuggestedMinimumWidth() {
+        return pm.M(260.0f);
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), this.a), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), this.b), View.MeasureSpec.getMode(i2)));
     }
 }

@@ -1,65 +1,58 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Iterator;
-import java.util.Set;
-import java.util.SortedSet;
+import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public abstract class b1i {
-    public static boolean a(Set set, Object obj) {
-        if (set == obj) {
-            return true;
+    public static int a(int i, int i2) {
+        RoundingMode roundingMode = RoundingMode.CEILING;
+        roundingMode.getClass();
+        if (i2 == 0) {
+            throw new ArithmeticException("/ by zero");
         }
-        if (!(obj instanceof Set)) {
-            return false;
+        int i3 = i / i2;
+        int i4 = i - (i2 * i3);
+        if (i4 == 0) {
+            return i3;
         }
-        Set set2 = (Set) obj;
-        try {
-            if (set.size() == set2.size()) {
-                return set.containsAll(set2);
-            }
-            return false;
-        } catch (ClassCastException | NullPointerException unused) {
-            return false;
+        int i5 = ((i ^ i2) >> 31) | 1;
+        switch (xu5.a[roundingMode.ordinal()]) {
+            case 1:
+                l3i.b(i4 == 0);
+                return i3;
+            case 2:
+                return i3;
+            case 3:
+                if (i5 >= 0) {
+                    return i3;
+                }
+                break;
+            case 4:
+                break;
+            case 5:
+                if (i5 <= 0) {
+                    return i3;
+                }
+                break;
+            case 6:
+            case 7:
+            case 8:
+                int abs = Math.abs(i4);
+                int abs2 = abs - (Math.abs(i2) - abs);
+                if (abs2 == 0) {
+                    RoundingMode roundingMode2 = RoundingMode.HALF_UP;
+                    RoundingMode roundingMode3 = RoundingMode.HALF_EVEN;
+                    return i3;
+                }
+                if (abs2 <= 0) {
+                    return i3;
+                }
+                break;
+            default:
+                c85.i();
+                return 0;
         }
-    }
-
-    public static ela b(Set set, ut8 ut8Var) {
-        if (set instanceof SortedSet) {
-            Set set2 = (SortedSet) set;
-            if (!(set2 instanceof ela)) {
-                return new fla(set2, ut8Var);
-            }
-            ela elaVar = (ela) set2;
-            ut8 ut8Var2 = elaVar.b;
-            ut8Var2.getClass();
-            return new fla((SortedSet) elaVar.a, new vt8(Arrays.asList(ut8Var2, ut8Var)));
-        }
-        if (!(set instanceof ela)) {
-            set.getClass();
-            return new ela(set, ut8Var);
-        }
-        ela elaVar2 = (ela) set;
-        ut8 ut8Var3 = elaVar2.b;
-        ut8Var3.getClass();
-        return new ela(elaVar2.a, new vt8(Arrays.asList(ut8Var3, ut8Var)));
-    }
-
-    public static int c(Set set) {
-        Iterator it = set.iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            Object next = it.next();
-            i = ~(~(i + (next != null ? next.hashCode() : 0)));
-        }
-        return i;
-    }
-
-    public static dla d(rv5 rv5Var, rv5 rv5Var2) {
-        wyh.l(rv5Var, "set1");
-        wyh.l(rv5Var2, "set2");
-        return new dla(rv5Var, rv5Var2, (byte) 0);
+        return i3 + i5;
     }
 }

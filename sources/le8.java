@@ -1,389 +1,205 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.KeyEvent;
-import android.view.MotionEvent;
+import android.graphics.Point;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.SessionsActivity;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class le8 extends ch9 {
-    public final /* synthetic */ byte i3;
-    public final /* synthetic */ Object j3;
+public final class le8 extends cqa {
+    public int a0;
+    public boolean b0;
+    public int c0;
+    public final /* synthetic */ pe8 d0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ le8(byte b, Context context, Object obj) {
+    public le8(pe8 pe8Var, Context context) {
         super(context, null);
-        this.i3 = b;
-        this.j3 = obj;
+        this.d0 = pe8Var;
     }
 
-    @Override // ch9
-    public final boolean O0(View view, float f, float f2) {
-        switch (this.i3) {
-            case 7:
-                return true;
-            case 11:
-                if (!((pjf) this.j3).n) {
-                    return true;
-                }
-                int M = nm.M(6.0f);
-                RectF rectF = ((njf) view).c;
-                float f3 = M;
-                return rectF.left - f3 >= f || rectF.right + f3 <= f;
-            default:
-                return super.O0(view, f, f2);
-        }
-    }
-
-    @Override // ch9
-    public final boolean Z0() {
-        switch (this.i3) {
-            case 10:
-                return getAdapter() != null && ((cbf) this.j3).A1 && getAdapter().b() <= 2;
-            default:
-                return super.Z0();
-        }
-    }
-
-    @Override // android.view.ViewGroup
-    public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
-        switch (this.i3) {
-            case 11:
-                super.addView(view, i, layoutParams);
-                if (!((pjf) this.j3).c0) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
-                    view.setAlpha(1.0f);
-                    break;
-                } else {
-                    view.setScaleX(0.3f);
-                    view.setScaleY(0.3f);
-                    view.setAlpha(0.0f);
-                    break;
-                }
-            default:
-                super.addView(view, i, layoutParams);
-                break;
-        }
-    }
-
-    @Override // ch9
-    public final Integer d1(int i) {
-        int i2;
-        switch (this.i3) {
-            case 3:
-                return 0;
-            case 4:
-            default:
-                return super.d1(i);
-            case 5:
-                i2 = ((SessionsActivity) this.j3).terminateAllSessionsRow;
-                ule uleVar = this.r2;
-                return i == i2 ? Integer.valueOf(yle.q1(0.1f, yle.u0(yle.j7, uleVar))) : Integer.valueOf(yle.u0(yle.c6, uleVar));
-        }
-    }
-
-    @Override // ch9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        View view;
-        byte b = this.i3;
-        int i = 0;
-        Object obj = this.j3;
-        switch (b) {
-            case 0:
-                me8 me8Var = (me8) obj;
-                Paint paint = me8Var.x;
-                RectF rectF = me8Var.s;
-                RectF rectF2 = me8Var.r;
-                RectF rectF3 = me8Var.n;
-                xb6 xb6Var = me8Var.b;
-                if (!me8Var.f.isEmpty()) {
-                    float f = me8Var.e.f(false, me8Var.d);
-                    double d = f;
-                    int j = Utilities.j((int) Math.floor(d), r7.size() - 1, 0);
-                    int j2 = Utilities.j((int) Math.ceil(d), r7.size() - 1, 0);
-                    View m = xb6Var.m(j);
-                    View m2 = xb6Var.m(j2);
-                    if (m != null) {
-                        view = m;
-                    } else if (m2 != null) {
-                        view = m2;
-                    }
-                    rectF3.set(view.getLeft(), view.getTop(), view.getRight(), view.getBottom());
-                    if (m2 != null) {
-                        m = m2;
-                    }
-                    rectF2.set(m.getLeft(), m.getTop(), m.getRight(), m.getBottom());
-                    nm.Z1(f - j, rectF3, rectF2, rectF);
-                    paint.setColor(me8Var.y);
-                    float height = rectF.height() / 2.0f;
-                    canvas.drawRoundRect(rectF, height, height, paint);
-                    super.dispatchDraw(canvas);
-                    break;
-                }
-                super.dispatchDraw(canvas);
-                break;
-            case 4:
-                im3 im3Var = (im3) obj;
-                xb6 xb6Var2 = im3Var.i0;
-                re3 re3Var = im3Var.g0;
-                e7a e7aVar = im3Var.h0;
-                if (e7aVar != null && re3Var != null && xb6Var2 != null && e7aVar.q0) {
-                    canvas.save();
-                    invalidate();
-                    int b2 = e7aVar.b() - 1;
-                    while (true) {
-                        if (i < getChildCount()) {
-                            View childAt = getChildAt(i);
-                            if (RecyclerView.U(childAt) == b2) {
-                                canvas.clipRect(0.0f, 0.0f, getWidth(), childAt.getTranslationY() + childAt.getBottom());
-                            } else {
-                                i++;
-                            }
-                        }
-                    }
-                }
-                super.dispatchDraw(canvas);
-                if (e7aVar != null && re3Var != null && xb6Var2 != null && e7aVar.q0) {
-                    canvas.restore();
-                }
-                if (e7aVar != null && e7aVar.s0 != null) {
-                    canvas.save();
-                    canvas.translate(e7aVar.s0.getLeft(), e7aVar.s0.getTranslationY() + e7aVar.s0.getTop());
-                    e7aVar.s0.draw(canvas);
-                    canvas.restore();
-                    break;
-                }
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // ch9, android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        byte b = this.i3;
-        Object obj = this.j3;
-        switch (b) {
-            case 1:
-                ne9 ne9Var = (ne9) obj;
-                if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                    if (motionEvent.getAction() == 1 && ne9Var.getPullingLeftProgress() > 0.95f) {
-                        ne9Var.o();
-                    } else if (ne9Var.F0 != 0.0f) {
-                        ValueAnimator valueAnimator = ne9Var.C0;
-                        if (valueAnimator != null) {
-                            valueAnimator.cancel();
-                        }
-                        ValueAnimator ofFloat = ValueAnimator.ofFloat(ne9Var.F0, 0.0f);
-                        ne9Var.C0 = ofFloat;
-                        ofFloat.addUpdateListener(new h09(ne9Var, (byte) 11));
-                        ne9Var.C0.setDuration(150L);
-                        ne9Var.C0.start();
-                    }
-                }
-                break;
-            case 3:
-                LinearLayout linearLayout = ((m6a) obj).f;
-                if (linearLayout == null || linearLayout.getAlpha() <= 0.5f) {
-                    break;
-                }
-                break;
-            case 9:
-                h2f h2fVar = (h2f) obj;
-                if (motionEvent.getAction() == 0 && motionEvent.getY() < h2fVar.D0(true) - getTop()) {
-                    h2fVar.dismiss();
-                    break;
-                } else {
-                    break;
-                }
-                break;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // ch9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        byte b = this.i3;
-        Object obj = this.j3;
-        switch (b) {
-            case 1:
-                af9 af9Var = ((ne9) obj).p0;
-                if (af9Var == null || !(view instanceof le9) || !((le9) view).e.equals(af9Var)) {
-                    break;
-                }
-                break;
-            case 8:
-                meb mebVar = (meb) obj;
-                qq qqVar = mebVar.e2;
-                if (!(view instanceof qcb) || !mebVar.K1) {
-                    break;
-                } else {
-                    int b2 = mebVar.l1.W(view).b();
-                    canvas.save();
-                    ArrayList arrayList = (ArrayList) qqVar.d;
-                    canvas.rotate(arrayList.isEmpty() ? 0.0f : ((Float) arrayList.get(b2 - ((b2 / 6) * 6))).floatValue(), (view.getMeasuredWidth() / 2.0f) + view.getLeft(), (view.getMeasuredHeight() / 2.0f) + view.getTop());
-                    ArrayList arrayList2 = (ArrayList) qqVar.e;
-                    float floatValue = arrayList2.isEmpty() ? 0.0f : ((Float) arrayList2.get(b2 - ((b2 / 6) * 6))).floatValue();
-                    ArrayList arrayList3 = (ArrayList) qqVar.f;
-                    canvas.translate(floatValue, arrayList3.isEmpty() ? 0.0f : ((Float) arrayList3.get(b2 - ((b2 / 6) * 6))).floatValue());
-                    boolean drawChild = super.drawChild(canvas, view, j);
-                    canvas.restore();
-                    invalidate();
-                    break;
-                }
-                break;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        switch (this.i3) {
-            case 0:
-                super.invalidate();
-                vd8 vd8Var = ((me8) this.j3).J;
-                if (vd8Var != null) {
-                    vd8Var.run();
-                    break;
-                }
-                break;
-            default:
-                super.invalidate();
-                break;
-        }
-    }
-
-    @Override // ch9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        byte b = this.i3;
-        ule uleVar = this.r2;
-        Object obj = this.j3;
-        switch (b) {
-            case 6:
-                return super.onInterceptTouchEvent(motionEvent) || oy2.e().h(motionEvent, ((kta) obj).k1, null, uleVar);
-            case 7:
-            default:
-                return super.onInterceptTouchEvent(motionEvent);
-            case 8:
-                meb mebVar = (meb) obj;
-                if (mebVar.K1) {
-                    return super.onInterceptTouchEvent(motionEvent);
-                }
-                return super.onInterceptTouchEvent(motionEvent) || oy2.e().h(motionEvent, mebVar.l1, mebVar.f2, uleVar);
-        }
-    }
-
-    @Override // ch9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    /* JADX WARN: Removed duplicated region for block: B:36:0x009c  */
+    /* JADX WARN: Removed duplicated region for block: B:43:0x00c8  */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x00d4  */
+    /* JADX WARN: Removed duplicated region for block: B:49:0x00de  */
+    /* JADX WARN: Removed duplicated region for block: B:56:0x00b8  */
+    @Override // cqa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        byte b = this.i3;
-        Object obj = this.j3;
-        switch (b) {
-            case 2:
-                super.onLayout(z, i, i2, i3, i4);
-                ((z5a) obj).a();
-                break;
-            case 7:
-                ((a1b) obj).z0();
-                super.onLayout(z, i, i2, i3, i4);
-                break;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                break;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        int i9;
+        int i10;
+        jw3 jw3Var;
+        int measuredHeight;
+        int measuredHeight2;
+        int i11 = this.a0;
+        int i12 = i3 - i;
+        pe8 pe8Var = this.d0;
+        if (i11 != i12) {
+            this.a0 = i12;
+            st stVar = pe8Var.P;
+            if (stVar != null) {
+                stVar.f();
+            }
+            o8 o8Var = pe8Var.q0;
+            if (o8Var != null && o8Var.isShowing()) {
+                pe8Var.q0.d(true);
+            }
+        }
+        int childCount = getChildCount();
+        int emojiPadding = (pe8Var.h0 == null || pe8Var.d0.getParent() != this || pm.M(20.0f) < 0 || pm.E || pm.S1()) ? 0 : pe8Var.h0.getEmojiPadding();
+        setBottomClip(emojiPadding);
+        for (int i13 = 0; i13 < childCount; i13++) {
+            View childAt = getChildAt(i13);
+            if (childAt.getVisibility() != 8) {
+                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
+                int measuredWidth = childAt.getMeasuredWidth();
+                int measuredHeight3 = childAt.getMeasuredHeight();
+                int i14 = layoutParams.gravity;
+                if (i14 == -1) {
+                    i14 = 51;
+                }
+                int i15 = i14 & ws7.w1;
+                int i16 = i14 & 7;
+                if (i16 == 1) {
+                    i5 = ((i12 - measuredWidth) / 2) + layoutParams.leftMargin;
+                    i6 = layoutParams.rightMargin;
+                } else if (i16 != 5) {
+                    i7 = getPaddingLeft() + layoutParams.leftMargin;
+                    if (i15 == 16) {
+                        if (i15 == 48) {
+                            i10 = layoutParams.topMargin + getPaddingTop();
+                        } else if (i15 != 80) {
+                            i10 = layoutParams.topMargin;
+                        } else {
+                            i8 = ((i4 - emojiPadding) - i2) - measuredHeight3;
+                            i9 = layoutParams.bottomMargin;
+                        }
+                        jw3Var = pe8Var.h0;
+                        if (jw3Var != null && jw3Var.n(childAt)) {
+                            if (pm.S1()) {
+                                measuredHeight = getMeasuredHeight();
+                                measuredHeight2 = childAt.getMeasuredHeight();
+                            } else {
+                                measuredHeight = getMeasuredHeight();
+                                measuredHeight2 = childAt.getMeasuredHeight();
+                            }
+                            i10 = measuredHeight - measuredHeight2;
+                        }
+                        childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
+                    } else {
+                        i8 = ((((i4 - emojiPadding) - i2) - measuredHeight3) / 2) + layoutParams.topMargin;
+                        i9 = layoutParams.bottomMargin;
+                    }
+                    i10 = i8 - i9;
+                    jw3Var = pe8Var.h0;
+                    if (jw3Var != null) {
+                        if (pm.S1()) {
+                        }
+                        i10 = measuredHeight - measuredHeight2;
+                    }
+                    childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
+                } else {
+                    i5 = (i12 - measuredWidth) - layoutParams.rightMargin;
+                    i6 = getPaddingRight();
+                }
+                i7 = i5 - i6;
+                if (i15 == 16) {
+                }
+                i10 = i8 - i9;
+                jw3Var = pe8Var.h0;
+                if (jw3Var != null) {
+                }
+                childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
+            }
+        }
+        K();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        jw3 jw3Var;
+        int size = View.MeasureSpec.getSize(i2);
+        int size2 = View.MeasureSpec.getSize(i);
+        boolean S1 = pm.S1();
+        pe8 pe8Var = this.d0;
+        if (S1) {
+            pe8Var.k0 = (byte) 4;
+        } else {
+            Point point = pm.q;
+            if (point.x > point.y) {
+                pe8Var.k0 = (byte) 4;
+            } else {
+                pe8Var.k0 = (byte) 3;
+            }
+        }
+        this.b0 = true;
+        int M = ((size2 - pm.M(4.0f)) - pm.M(4.0f)) / pe8Var.k0;
+        pe8Var.V = M;
+        if (this.c0 != M) {
+            this.c0 = M;
+            pm.h3(new ke8(this, (byte) 1));
+        }
+        boolean z = pe8Var.c0;
+        me8 me8Var = pe8Var.Q;
+        if (z) {
+            me8Var.x1(1);
+        } else {
+            me8Var.x1(Math.max(1, ((pe8Var.k0 - 1) * pm.M(2.0f)) + (pe8Var.V * pe8Var.k0)));
+        }
+        this.b0 = false;
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
+        int size3 = View.MeasureSpec.getSize(i);
+        int size4 = View.MeasureSpec.getSize(makeMeasureSpec);
+        setMeasuredDimension(size3, size4);
+        int J = J();
+        if (pm.M(20.0f) >= 0 && !pm.E && pe8Var.h0 != null && pe8Var.d0.getParent() == this) {
+            size4 -= pe8Var.h0.getEmojiPadding();
+            makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size4, TLObject.FLAG_30);
+        }
+        int i3 = size4;
+        int i4 = makeMeasureSpec;
+        if (J > pm.M(20.0f) && (jw3Var = pe8Var.h0) != null) {
+            this.b0 = true;
+            jw3Var.k();
+            this.b0 = false;
+        }
+        jw3 jw3Var2 = pe8Var.h0;
+        if (jw3Var2 != null && jw3Var2.e) {
+            pe8Var.fragmentView.setTranslationY(0.0f);
+            pe8Var.O.setTranslationY(0.0f);
+            pe8Var.R.setTranslationY(0.0f);
+        }
+        int childCount = getChildCount();
+        for (int i5 = 0; i5 < childCount; i5++) {
+            View childAt = getChildAt(i5);
+            if (childAt != null && childAt.getVisibility() != 8) {
+                jw3 jw3Var3 = pe8Var.h0;
+                if (jw3Var3 == null || !jw3Var3.n(childAt)) {
+                    measureChildWithMargins(childAt, i, 0, i4, 0);
+                } else if (!pm.E && !pm.S1()) {
+                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, TLObject.FLAG_30));
+                } else if (pm.S1()) {
+                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(Math.min(pm.M(pm.S1() ? 200.0f : 320.0f), getPaddingTop() + (i3 - pm.m)), TLObject.FLAG_30));
+                } else {
+                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getPaddingTop() + (i3 - pm.m), TLObject.FLAG_30));
+                }
+            }
         }
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onRequestFocusInDescendants(int i, Rect rect) {
-        switch (this.i3) {
-            case 9:
-                return true;
-            default:
-                return super.onRequestFocusInDescendants(i, rect);
-        }
-    }
-
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.ViewParent
-    public final void requestChildFocus(View view, View view2) {
-        switch (this.i3) {
-            case 9:
-                break;
-            default:
-                super.requestChildFocus(view, view2);
-                break;
-        }
-    }
-
-    @Override // ch9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    @Override // android.view.View, android.view.ViewParent
     public final void requestLayout() {
-        byte b = this.i3;
-        Object obj = this.j3;
-        switch (b) {
-            case 6:
-                if (!((kta) obj).p1) {
-                    super.requestLayout();
-                    break;
-                }
-                break;
-            case 7:
-            default:
-                super.requestLayout();
-                break;
-            case 8:
-                if (!((meb) obj).Z1) {
-                    super.requestLayout();
-                    break;
-                }
-                break;
+        if (this.b0) {
+            return;
         }
-    }
-
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        switch (this.i3) {
-            case 11:
-                super.setAlpha(f);
-                ((pjf) this.j3).invalidate();
-                break;
-            default:
-                super.setAlpha(f);
-                break;
-        }
-    }
-
-    @Override // ch9, android.view.View
-    public final void setTranslationY(float f) {
-        switch (this.i3) {
-            case 10:
-                super.setTranslationY(f);
-                getLocationInWindow(new int[2]);
-                break;
-            default:
-                super.setTranslationY(f);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ le8(KeyEvent.Callback callback, Context context, ule uleVar, byte b) {
-        super(context, uleVar);
-        this.i3 = b;
-        this.j3 = callback;
-    }
-
-    private final void I1(View view, View view2) {
+        super.requestLayout();
     }
 }

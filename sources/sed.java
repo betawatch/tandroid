@@ -1,46 +1,26 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final class sed extends red {
-    public int count;
-    private int flags;
-    public long hash;
-    public boolean premium;
-    public ArrayList<juc> sets;
-    public ArrayList<Long> unread;
+    public int retry_date;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.featuredStickers";
+        return "account.resetPasswordFailedWait";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.premium = TLObject.hasFlag(readInt32, 1);
-        this.hash = inputSerializedData.readInt64(z);
-        this.count = inputSerializedData.readInt32(z);
-        this.sets = Vector.deserialize(inputSerializedData, new u9d((byte) 17), z);
-        this.unread = Vector.deserializeLong(inputSerializedData, z);
+        this.retry_date = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1103615738);
-        int flag = TLObject.setFlag(this.flags, 1, this.premium);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt64(this.hash);
-        outputSerializedData.writeInt32(this.count);
-        Vector.serialize(outputSerializedData, this.sets);
-        Vector.serializeLong(outputSerializedData, this.unread);
+        outputSerializedData.writeInt32(-478701471);
+        outputSerializedData.writeInt32(this.retry_date);
     }
 }

@@ -1,16 +1,19 @@
 // default package
 
-import java.io.DataInputStream;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class cxh implements lw7 {
+    public static final cxh a = new cxh();
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public abstract class cxh {
-    public static float[] a(DataInputStream dataInputStream) {
-        int readInt = dataInputStream.readInt();
-        float[] fArr = new float[readInt];
-        for (int i = 0; i < readInt; i++) {
-            fArr[i] = dataInputStream.readFloat();
+    static {
+        emg.o(emg.j(yxg.class, emg.n(emg.j(yxg.class, new rwg(1)), 2)));
+    }
+
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return fArr;
+        throw null;
     }
 }

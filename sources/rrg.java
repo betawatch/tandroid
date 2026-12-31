@@ -1,16 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import java.util.Iterator;
+import java.util.Map;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class rrg {
-    public static void a(int i, int i2, int i3) {
-        if (i < 0 || i2 > i3) {
-            ej6.h(i3, eu2.p("fromIndex: ", i, ", toIndex: ", i2, ", size: "));
-        } else {
-            if (i <= i2) {
-                return;
-            }
-            ej6.j(h50.h(i, i2, "fromIndex: ", " > toIndex: "));
+public final class rrg extends nog {
+    public final transient xkg h;
+    public final transient Object[] n;
+    public final transient boolean r;
+
+    public rrg(xkg xkgVar, Object[] objArr) {
+        super((byte) 0);
+        this.h = xkgVar;
+        this.n = objArr;
+        this.r = true;
+    }
+
+    @Override // pmg
+    public final int c(Object[] objArr) {
+        sng sngVar = this.f;
+        if (sngVar == null) {
+            sngVar = new mrg(this);
+            this.f = sngVar;
         }
+        return sngVar.c(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.h.get(key))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        sng sngVar = this.f;
+        if (sngVar == null) {
+            sngVar = new mrg(this);
+            this.f = sngVar;
+        }
+        return sngVar.listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

@@ -1,15 +1,48 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class xyb extends uyb {
-    @Override // uyb, org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.chat_id = inputSerializedData.readInt32(z);
-        this.participants = Vector.deserialize(inputSerializedData, new nfe((byte) 6), z);
-        this.version = inputSerializedData.readInt32(z);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public abstract class xyb extends TLObject {
+    public String about;
+    public int active_date;
+    public float amplitude;
+    public boolean can_self_unmute;
+    public int date;
+    public int flags;
+    public int hasCameraFrame;
+    public int hasPresentationFrame;
+    public boolean hasVoice;
+    public boolean hasVoiceDelayed;
+    public boolean just_joined;
+    public long lastActiveDate;
+    public long lastRaiseHandDate;
+    public long lastSpeakTime;
+    public int lastTypingDate;
+    public long lastVisibleDate;
+    public long lastVoiceUpdateTime;
+    public boolean left;
+    public boolean min;
+    public boolean muted;
+    public boolean muted_by_you;
+    public long paid_stars_total;
+    public bnc peer;
+    public yyb presentation;
+    public String presentationEndpoint;
+    public long raise_hand_rating;
+    public boolean self;
+    public int source;
+    public boolean versioned;
+    public yyb video;
+    public String videoEndpoint;
+    public int videoIndex;
+    public boolean video_joined;
+    public int volume;
+    public boolean volume_by_admin;
+
+    public static xyb a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (xyb) TLObject.TLdeserialize("GroupCallParticipant", i != -341428482 ? i != 708691884 ? null : new azb() : new bzb(), inputSerializedData, i, z);
     }
 }

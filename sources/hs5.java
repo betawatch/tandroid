@@ -1,206 +1,144 @@
 // default package
 
 import j$.util.Objects;
-import java.util.List;
-import java.util.Map;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Set;
+import java.util.SortedSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class hs5 implements mn7 {
-    public final int a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final boolean e;
-    public final int f;
+public abstract class hs5 extends rr5 implements Set, j$.util.Set {
+    public static final /* synthetic */ int c = 0;
+    public transient vr5 b;
 
-    public hs5(int i, String str, String str2, String str3, boolean z, int i2) {
-        wyh.f(i2 == -1 || i2 > 0);
-        this.a = i;
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
-        this.e = z;
-        this.f = i2;
+    public static int o(int i) {
+        int max = Math.max(i, 2);
+        if (max >= 751619276) {
+            a7i.e("collection too large", max < 1073741824);
+            return TLObject.FLAG_30;
+        }
+        int highestOneBit = Integer.highestOneBit(max - 1) << 1;
+        while (highestOneBit * 0.7d < max) {
+            highestOneBit <<= 1;
+        }
+        return highestOneBit;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:12:0x004b  */
-    /* JADX WARN: Removed duplicated region for block: B:15:0x005f  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0073  */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0087  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x00a1  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x00c9  */
-    /* JADX WARN: Removed duplicated region for block: B:43:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x0096  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x007c  */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x0068  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x0054  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static hs5 d(Map map) {
-        boolean z;
-        int i;
-        List list;
-        String str;
-        List list2;
-        String str2;
-        List list3;
-        String str3;
-        List list4;
-        boolean z2;
-        List list5;
-        int i2;
-        List list6 = (List) map.get("icy-br");
-        boolean z3 = true;
-        int i3 = -1;
-        if (list6 != null) {
-            String str4 = (String) list6.get(0);
-            try {
-                i2 = Integer.parseInt(str4) * 1000;
-                if (i2 > 0) {
-                    z = true;
-                } else {
-                    try {
-                        tgg.g("IcyHeaders", "Invalid bitrate: " + str4);
-                        z = false;
-                        i2 = -1;
-                    } catch (NumberFormatException unused) {
-                        oq1.s("Invalid bitrate header: ", str4, "IcyHeaders");
-                        z = false;
-                        i = i2;
-                        list = (List) map.get("icy-genre");
-                        if (list == null) {
-                        }
-                        list2 = (List) map.get("icy-name");
-                        if (list2 == null) {
-                        }
-                        list3 = (List) map.get("icy-url");
-                        if (list3 == null) {
-                        }
-                        list4 = (List) map.get("icy-pub");
-                        if (list4 == null) {
-                        }
-                        list5 = (List) map.get("icy-metaint");
-                        if (list5 != null) {
-                        }
-                        int i4 = i3;
-                        if (z) {
-                        }
-                    }
-                }
-            } catch (NumberFormatException unused2) {
-                i2 = -1;
+    public static hs5 p(int i, Object... objArr) {
+        if (i == 0) {
+            return de9.s;
+        }
+        if (i == 1) {
+            Object obj = objArr[0];
+            Objects.requireNonNull(obj);
+            return new vpa(obj);
+        }
+        int o = o(i);
+        Object[] objArr2 = new Object[o];
+        int i2 = o - 1;
+        int i3 = 0;
+        int i4 = 0;
+        for (int i5 = 0; i5 < i; i5++) {
+            Object obj2 = objArr[i5];
+            if (obj2 == null) {
+                scg.i(loa.k(i5, "at index "));
+                return null;
             }
-            i = i2;
-        } else {
-            z = false;
-            i = -1;
-        }
-        list = (List) map.get("icy-genre");
-        if (list == null) {
-            str = (String) list.get(0);
-            z = true;
-        } else {
-            str = null;
-        }
-        list2 = (List) map.get("icy-name");
-        if (list2 == null) {
-            str2 = (String) list2.get(0);
-            z = true;
-        } else {
-            str2 = null;
-        }
-        list3 = (List) map.get("icy-url");
-        if (list3 == null) {
-            str3 = (String) list3.get(0);
-            z = true;
-        } else {
-            str3 = null;
-        }
-        list4 = (List) map.get("icy-pub");
-        if (list4 == null) {
-            z2 = ((String) list4.get(0)).equals("1");
-            z = true;
-        } else {
-            z2 = false;
-        }
-        list5 = (List) map.get("icy-metaint");
-        if (list5 != null) {
-            String str5 = (String) list5.get(0);
-            try {
-                int parseInt = Integer.parseInt(str5);
-                if (parseInt > 0) {
-                    i3 = parseInt;
-                } else {
-                    try {
-                        tgg.g("IcyHeaders", "Invalid metadata interval: " + str5);
-                        z3 = z;
-                    } catch (NumberFormatException unused3) {
-                        i3 = parseInt;
-                        oq1.s("Invalid metadata interval: ", str5, "IcyHeaders");
-                        int i42 = i3;
-                        if (z) {
-                        }
-                    }
+            int hashCode = obj2.hashCode();
+            int a = vyh.a(hashCode);
+            while (true) {
+                int i6 = a & i2;
+                Object obj3 = objArr2[i6];
+                if (obj3 == null) {
+                    objArr[i4] = obj2;
+                    objArr2[i6] = obj2;
+                    i3 += hashCode;
+                    i4++;
+                    break;
                 }
-                z = z3;
-            } catch (NumberFormatException unused4) {
+                if (obj3.equals(obj2)) {
+                    break;
+                }
+                a++;
             }
         }
-        int i422 = i3;
-        if (z) {
-            return new hs5(i, str, str2, str3, z2, i422);
+        Arrays.fill(objArr, i4, i, (Object) null);
+        if (i4 == 1) {
+            Object obj4 = objArr[0];
+            Objects.requireNonNull(obj4);
+            return new vpa(obj4);
         }
-        return null;
-    }
-
-    @Override // mn7
-    public final et4 a() {
-        return null;
-    }
-
-    @Override // mn7
-    public final void b(a17 a17Var) {
-        String str = this.c;
-        if (str != null) {
-            a17Var.H = str;
+        if (o(i4) < o / 2) {
+            return p(i4, objArr);
         }
-        String str2 = this.b;
-        if (str2 != null) {
-            a17Var.F = str2;
+        int length = objArr.length;
+        if (i4 < (length >> 1) + (length >> 2)) {
+            objArr = Arrays.copyOf(objArr, i4);
         }
+        return new de9(i3, i2, i4, objArr, objArr2);
     }
 
-    @Override // mn7
-    public final byte[] c() {
-        return null;
+    public static hs5 q(Collection collection) {
+        if ((collection instanceof hs5) && !(collection instanceof SortedSet)) {
+            hs5 hs5Var = (hs5) collection;
+            if (!hs5Var.m()) {
+                return hs5Var;
+            }
+        }
+        Object[] array = collection.toArray();
+        return p(array.length, array);
     }
 
+    public static hs5 t(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, Object... objArr) {
+        a7i.e("the total number of elements must fit in an int", objArr.length <= 2147483641);
+        int length = objArr.length + 6;
+        Object[] objArr2 = new Object[length];
+        objArr2[0] = obj;
+        objArr2[1] = obj2;
+        objArr2[2] = obj3;
+        objArr2[3] = obj4;
+        objArr2[4] = obj5;
+        objArr2[5] = obj6;
+        System.arraycopy(objArr, 0, objArr2, 6, objArr.length);
+        return p(length, objArr2);
+    }
+
+    @Override // rr5
+    public vr5 c() {
+        vr5 vr5Var = this.b;
+        if (vr5Var != null) {
+            return vr5Var;
+        }
+        vr5 r = r();
+        this.b = r;
+        return r;
+    }
+
+    @Override // java.util.Collection, java.util.Set
     public final boolean equals(Object obj) {
-        if (this == obj) {
+        if (obj == this) {
             return true;
         }
-        if (obj != null && hs5.class == obj.getClass()) {
-            hs5 hs5Var = (hs5) obj;
-            if (this.a == hs5Var.a && Objects.equals(this.b, hs5Var.b) && Objects.equals(this.c, hs5Var.c) && Objects.equals(this.d, hs5Var.d) && this.e == hs5Var.e && this.f == hs5Var.f) {
-                return true;
-            }
+        if ((obj instanceof hs5) && s() && ((hs5) obj).s() && hashCode() != obj.hashCode()) {
+            return false;
         }
-        return false;
+        return d9i.a(this, obj);
     }
 
-    public final int hashCode() {
-        int i = (527 + this.a) * 31;
-        String str = this.b;
-        int hashCode = (i + (str != null ? str.hashCode() : 0)) * 31;
-        String str2 = this.c;
-        int hashCode2 = (hashCode + (str2 != null ? str2.hashCode() : 0)) * 31;
-        String str3 = this.d;
-        return ((((hashCode2 + (str3 != null ? str3.hashCode() : 0)) * 31) + (this.e ? 1 : 0)) * 31) + this.f;
+    @Override // java.util.Collection, java.util.Set
+    public int hashCode() {
+        return d9i.c(this);
     }
 
-    public final String toString() {
-        return "IcyHeaders: name=\"" + this.c + "\", genre=\"" + this.b + "\", bitrate=" + this.a + ", metadataInterval=" + this.f;
+    public vr5 r() {
+        Object[] array = toArray(rr5.a);
+        mp4 mp4Var = vr5.b;
+        return vr5.o(array.length, array);
+    }
+
+    public final boolean s() {
+        return this instanceof de9;
     }
 }

@@ -1,33 +1,62 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class itd extends TLMethod {
-    public String address;
-    public y4c channel;
-    public w6c geo_point;
+public final class itd extends TLObject {
+    public ArrayList<iqb> chats;
+    public int count;
+    private int flags;
+    public ArrayList<Integer> pinned_to_top;
+    public ArrayList<e0d> stories;
+    public ArrayList<s8d> users;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
+    public static itd a(InputSerializedData inputSerializedData, int i, boolean z) {
+        itd itdVar;
+        if (1673780490 != i) {
+            itdVar = null;
+        } else {
+            itdVar = new itd();
+            itdVar.stories = new ArrayList<>();
+            itdVar.pinned_to_top = new ArrayList<>();
+            itdVar.chats = new ArrayList<>();
+            itdVar.users = new ArrayList<>();
+        }
+        return (itd) TLObject.TLdeserialize("stories.stories", itdVar, inputSerializedData, i, z);
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "channels.editLocation";
+        return "stories.stories";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.count = inputSerializedData.readInt32(z);
+        this.stories = Vector.deserialize(inputSerializedData, new une((byte) 21), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.pinned_to_top = Vector.deserializeInt(inputSerializedData, z);
+        }
+        this.chats = Vector.deserialize(inputSerializedData, new zgc((byte) 27), z);
+        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1491484525);
-        this.channel.serializeToStream(outputSerializedData);
-        this.geo_point.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.address);
+        outputSerializedData.writeInt32(1673780490);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeInt32(this.count);
+        Vector.serialize(outputSerializedData, this.stories);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            Vector.serializeInt(outputSerializedData, this.pinned_to_top);
+        }
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

@@ -1,46 +1,236 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import androidx.media3.decoder.ffmpeg.FfmpegLibrary;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public abstract class oi0 extends ma {
-    public final boolean d;
-    public final boolean e;
-    public final ArrayList f = new ArrayList();
-    public String h;
-    public ni0 n;
-    public mi0 r;
-    public int s;
-    public boolean w;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public abstract class oi0 implements vl8 {
+    public boolean H;
+    public boolean I;
+    public k37 K;
+    public qe3 M;
+    public final byte b;
+    public df9 d;
+    public int e;
+    public sl8 f;
+    public xjb h;
+    public byte n;
+    public ax9 r;
+    public qq4[] s;
+    public long w;
+    public long x;
+    public final Object a = new Object();
+    public final oj3 c = new oj3(11, false);
+    public long y = Long.MIN_VALUE;
+    public zye J = zye.a;
+    public long L = -9223372036854775807L;
 
-    public oi0(boolean z, boolean z2) {
-        this.d = z;
-        this.e = z2;
+    /* JADX WARN: Multi-variable type inference failed */
+    public oi0(int i) {
+        this.b = i;
     }
 
-    public final void F() {
-        if (this.r != null) {
-            Utilities.g.a(this.r);
-            this.r = null;
+    public final int A(oj3 oj3Var, ia3 ia3Var, int i) {
+        boolean z = (i & 1) != 0;
+        ax9 ax9Var = this.r;
+        ax9Var.getClass();
+        int p = ax9Var.p(oj3Var, ia3Var, i);
+        if (p == -4) {
+            if (ia3Var.isEndOfStream()) {
+                if (!z) {
+                    this.y = Long.MIN_VALUE;
+                }
+                return this.H ? -4 : -3;
+            }
+            long j = ia3Var.e + this.w;
+            ia3Var.e = j;
+            if (!z) {
+                this.y = Math.max(this.y, j);
+                return p;
+            }
+        } else if (p == -5) {
+            qq4 qq4Var = (qq4) oj3Var.c;
+            qq4Var.getClass();
+            long j2 = qq4Var.y;
+            if (j2 != Long.MAX_VALUE) {
+                pq4 a = qq4Var.a();
+                a.x = j2 + this.w;
+                oj3Var.c = new qq4(a);
+            }
         }
-        this.s++;
+        return p;
     }
 
-    public final void G(String str) {
-        F();
-        if (TextUtils.isEmpty(str)) {
-            this.f.clear();
-            this.w = false;
-            f();
-        } else {
-            this.w = true;
-            js3 js3Var = Utilities.g;
-            mi0 mi0Var = new mi0((nk6) this, str, (byte) 0);
-            this.r = mi0Var;
-            js3Var.c(mi0Var, 400L);
+    public abstract void B(long j, long j2);
+
+    public final void C(qq4[] qq4VarArr, ax9 ax9Var, long j, long j2, k37 k37Var) {
+        a7i.q(!this.H);
+        this.r = ax9Var;
+        this.K = k37Var;
+        J();
+        if (this.y == Long.MIN_VALUE) {
+            this.y = j;
         }
+        this.s = qq4VarArr;
+        this.w = j2;
+        y(qq4VarArr, j, j2, k37Var);
+    }
+
+    public final void D(long j, boolean z, boolean z2) {
+        this.H = false;
+        this.x = j;
+        this.y = j;
+        if (!z2) {
+            z2 = F(j) != 0;
+        }
+        r(j, z, z2);
+    }
+
+    public final int F(long j) {
+        ax9 ax9Var = this.r;
+        ax9Var.getClass();
+        return ax9Var.n(j - this.w);
+    }
+
+    public int G(qq4 qq4Var) {
+        String str = qq4Var.t;
+        String str2 = FfmpegLibrary.a;
+        return !rj7.m(str) ? dd8.b(0, 0, 0, 0) : !FfmpegLibrary.d(str) ? dd8.b(1, 0, 0, 0) : qq4Var.X != 0 ? dd8.b(2, 0, 0, 0) : ws7.V1;
+    }
+
+    public int H() {
+        return 0;
+    }
+
+    public boolean I(long j) {
+        return false;
+    }
+
+    public final void J() {
+        k37 k37Var;
+        if (this.J.p() || (k37Var = this.K) == null) {
+            this.L = -9223372036854775807L;
+            return;
+        }
+        int b = this.J.b(k37Var.a);
+        if (b == -1) {
+            this.L = -9223372036854775807L;
+            return;
+        }
+        this.L = this.J.f(b, new wye(), false).d;
+        int i = k37Var.b;
+        if (i != -1) {
+            this.L = ha.c.a(i).e[k37Var.c];
+            return;
+        }
+        int i2 = k37Var.e;
+        if (i2 != -1) {
+            ha.c.a(i2).getClass();
+            this.L = 0L;
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0028  */
+    /* JADX WARN: Removed duplicated region for block: B:15:0x002a  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final n74 e(Throwable th, qq4 qq4Var, boolean z, int i) {
+        int i2;
+        if (qq4Var != null && !this.I) {
+            this.I = true;
+            try {
+                i2 = G(qq4Var) & 7;
+            } catch (n74 unused) {
+            } finally {
+                this.I = false;
+            }
+            return new n74(1, th, i, i(), this.e, qq4Var, qq4Var != null ? 4 : i2, this.K, z);
+        }
+        i2 = 4;
+        return new n74(1, th, i, i(), this.e, qq4Var, qq4Var != null ? 4 : i2, this.K, z);
+    }
+
+    public long g(long j, long j2) {
+        if (this.n == 1) {
+            return (m() || l()) ? 1000000L : 10000L;
+        }
+        return 10000L;
+    }
+
+    public mq6 h() {
+        return null;
+    }
+
+    public String i() {
+        return "FfmpegAudioRenderer";
+    }
+
+    public final boolean k() {
+        return this.y == Long.MIN_VALUE;
+    }
+
+    public boolean l() {
+        return k();
+    }
+
+    public boolean m() {
+        return true;
+    }
+
+    public final boolean n() {
+        if (k()) {
+            return this.H;
+        }
+        ax9 ax9Var = this.r;
+        ax9Var.getClass();
+        return ax9Var.j();
+    }
+
+    public final void u() {
+        qe3 qe3Var;
+        synchronized (this.a) {
+            qe3Var = this.M;
+        }
+        if (qe3Var != null) {
+            qe3Var.g.getClass();
+        }
+    }
+
+    public void f() {
+    }
+
+    public void o() {
+    }
+
+    public void t() {
+    }
+
+    public void v() {
+    }
+
+    public void w() {
+    }
+
+    public void x() {
+    }
+
+    public void z() {
+    }
+
+    public void E(float f, float f2) {
+    }
+
+    @Override // vl8
+    public void d(int i, Object obj) {
+    }
+
+    public void p(boolean z, boolean z2) {
+    }
+
+    public void r(long j, boolean z, boolean z2) {
+    }
+
+    public void y(qq4[] qq4VarArr, long j, long j2, k37 k37Var) {
     }
 }

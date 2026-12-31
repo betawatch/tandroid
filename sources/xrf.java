@@ -1,135 +1,178 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
+import android.graphics.PointF;
 import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.Typeface;
-import android.os.Build;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
-import org.telegram.messenger.a;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class xrf extends ReplacementSpan {
-    public static Typeface x;
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final ule e;
-    public final TextPaint f;
-    public final Paint h;
-    public final RectF n;
-    public LinearGradient r;
-    public float s;
-    public int w;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class xrf implements ViewTreeObserver.OnPreDrawListener, View.OnAttachStateChangeListener {
+    public static final int[] f = new int[2];
+    public static final RectF h = new RectF();
+    public static final float[] n = new float[2];
+    public final View a;
+    public ViewTreeObserver b;
+    public boolean c;
+    public final WeakHashMap d = new WeakHashMap();
+    public final RectF e = new RectF();
 
-    public xrf(String str, String str2, String str3, String str4, ule uleVar) {
-        TextPaint textPaint = new TextPaint(1);
-        this.f = textPaint;
-        this.h = new Paint(1);
-        this.n = new RectF();
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = uleVar;
-        Typeface typeface = x;
-        if (typeface == null) {
-            if (Build.VERSION.SDK_INT >= 26) {
-                ml.e();
-                typeface = new Typeface.Builder(a.b.getAssets(), "fonts/rmono_var.ttf").setFontVariationSettings("'wght' 500").setWeight(500).build();
-                x = typeface;
-            } else {
-                typeface = nm.r1("fonts/rmono.ttf");
-                x = typeface;
+    public xrf(View view) {
+        this.a = view;
+        view.addOnAttachStateChangeListener(this);
+        a();
+    }
+
+    public static boolean b(View view, ViewGroup viewGroup, PointF pointF) {
+        RectF rectF = h;
+        boolean c = c(view, viewGroup, rectF);
+        if (c) {
+            pointF.x = rectF.left;
+            pointF.y = rectF.top;
+        }
+        return c;
+    }
+
+    public static boolean c(View view, View view2, RectF rectF) {
+        float f2 = 0.0f;
+        View view3 = view;
+        float f3 = 0.0f;
+        float f4 = 0.0f;
+        while (view3 != null && view3 != view2) {
+            f3 += view3.getX();
+            f4 += view3.getY();
+            Object parent = view3.getParent();
+            if (!(parent instanceof View)) {
+                break;
+            }
+            view3 = (View) parent;
+            f3 -= view3.getScrollX();
+            f4 -= view3.getScrollY();
+        }
+        if (view3 != view2) {
+            if (view3 != null) {
+                float f5 = 0.0f;
+                while (view2 != view3) {
+                    float x = view2.getX() + f2;
+                    float y = view2.getY() + f5;
+                    Object parent2 = view2.getParent();
+                    if (parent2 instanceof View) {
+                        view2 = (View) parent2;
+                        f5 = y - view2.getScrollY();
+                        f2 = x - view2.getScrollX();
+                    }
+                }
+                float[] fArr = n;
+                fArr[0] = f2;
+                fArr[1] = f5;
+                f3 -= fArr[0];
+                f4 -= fArr[1];
+            }
+            return false;
+        }
+        rectF.set(f3, f4, view.getWidth() + f3, view.getHeight() + f4);
+        return true;
+    }
+
+    public final void a() {
+        ViewTreeObserver viewTreeObserver;
+        View view = this.a;
+        if (view.isAttachedToWindow() && (viewTreeObserver = view.getViewTreeObserver()) != null && viewTreeObserver.isAlive()) {
+            this.b = viewTreeObserver;
+            if (this.c) {
+                return;
+            }
+            viewTreeObserver.addOnPreDrawListener(this);
+            this.c = true;
+        }
+    }
+
+    public final void d(View view, ViewGroup viewGroup, vrf vrfVar, boolean z) {
+        wrf wrfVar = new wrf(viewGroup, vrfVar);
+        wrfVar.d = z;
+        WeakHashMap weakHashMap = this.d;
+        List list = (List) weakHashMap.get(view);
+        if (list == null) {
+            list = new ArrayList(1);
+            weakHashMap.put(view, list);
+        }
+        list.add(wrfVar);
+        RectF rectF = this.e;
+        c(view, viewGroup, rectF);
+        wrfVar.c.set(rectF);
+        if (!this.c) {
+            a();
+        }
+        if (z) {
+            new qqf(view, this);
+        }
+    }
+
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        ViewTreeObserver viewTreeObserver = this.a.getViewTreeObserver();
+        ViewTreeObserver viewTreeObserver2 = this.b;
+        if (viewTreeObserver != viewTreeObserver2) {
+            if (this.c && viewTreeObserver2 != null && viewTreeObserver2.isAlive()) {
+                this.b.removeOnPreDrawListener(this);
+            }
+            this.c = false;
+            this.b = null;
+            a();
+        }
+        WeakHashMap weakHashMap = this.d;
+        if (!weakHashMap.isEmpty()) {
+            for (Map.Entry entry : weakHashMap.entrySet()) {
+                View view = (View) entry.getKey();
+                List<wrf> list = (List) entry.getValue();
+                if (view != null && list != null) {
+                    for (wrf wrfVar : list) {
+                        boolean z = wrfVar.d;
+                        RectF rectF = wrfVar.c;
+                        ViewGroup viewGroup = wrfVar.a;
+                        RectF rectF2 = this.e;
+                        if (z) {
+                            int[] iArr = f;
+                            view.getLocationOnScreen(iArr);
+                            rectF2.set(iArr[0], iArr[1], view.getWidth() + r10, view.getHeight() + iArr[1]);
+                            viewGroup.getLocationOnScreen(iArr);
+                            rectF2.offset(-iArr[0], -iArr[1]);
+                        } else if (c(view, viewGroup, rectF2)) {
+                        }
+                        if (!wrfVar.e || !rectF2.equals(rectF)) {
+                            rectF.set(rectF2);
+                            wrfVar.e = true;
+                            try {
+                                wrfVar.b.a(view, new RectF(rectF2));
+                            } catch (Throwable unused) {
+                            }
+                        }
+                    }
+                }
             }
         }
-        textPaint.setTypeface(typeface);
+        return true;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float f2;
-        float f3;
-        float textSize = paint.getTextSize() * 0.95f;
-        Paint paint2 = this.f;
-        paint2.setTextSize(textSize);
-        int color = paint.getColor();
-        paint2.setColor(color);
-        int u0 = yle.u0(yle.U6, this.e);
-        Paint paint3 = this.h;
-        paint3.setColor(u0);
-        Paint.FontMetricsInt fontMetricsInt = paint2.getFontMetricsInt();
-        float f4 = i4;
-        float f5 = ((fontMetricsInt.ascent + fontMetricsInt.descent) / 2.0f) + f4;
-        float M = nm.M(6.0f);
-        float M2 = nm.M(21.0f);
-        float M3 = nm.M(5.0f);
-        String str = this.a;
-        float f6 = M2 / 2.0f;
-        float f7 = f5 - f6;
-        float f8 = 2.0f * M3;
-        float measureText = paint2.measureText(str) + f + f8;
-        float f9 = f5 + f6;
-        RectF rectF = this.n;
-        rectF.set(f, f7, measureText, f9);
-        canvas.drawRoundRect(rectF, M, M, paint3);
-        canvas.drawText(str, f + M3, f4, paint2);
-        float M4 = nm.M(3.0f) + rectF.right;
-        String str2 = this.b;
-        float measureText2 = (paint2.measureText(" ") * 0.3f) + paint2.measureText(str2);
-        String str3 = this.c;
-        float measureText3 = paint2.measureText(str3) + measureText2;
-        rectF.set(M4, f7, M4 + measureText3 + f8, f9);
-        canvas.drawRoundRect(rectF, M, M, paint3);
-        float f10 = M4 + M3;
-        LinearGradient linearGradient = this.r;
-        if (linearGradient != null && this.s == f10 && this.w == color) {
-            f2 = f8;
-            f3 = f10;
-        } else {
-            float max = Math.max(0.0f, Math.min(0.4f, paint2.measureText("0") / measureText3));
-            f2 = f8;
-            float min = Math.min(0.49f, ((0.5f - max) * 0.75f) + max);
-            int q1 = yle.q1(0.0f, color);
-            linearGradient = new LinearGradient(f10, 0.0f, f10 + measureText3, 0.0f, new int[]{color, color, q1, q1, color, color}, new float[]{0.0f, max, min, 1.0f - min, 1.0f - max, 1.0f}, Shader.TileMode.CLAMP);
-            f3 = f10;
-            this.r = linearGradient;
-            this.s = f3;
-            this.w = color;
-        }
-        paint2.setShader(linearGradient);
-        canvas.drawText(str2, f3, f4, paint2);
-        canvas.drawText(str3, (f3 + measureText3) - paint2.measureText(str3), f4, paint2);
-        paint2.setShader(null);
-        float M5 = nm.M(3.0f) + rectF.right;
-        String str4 = this.d;
-        rectF.set(M5, f7, paint2.measureText(str4) + M5 + f2, f9);
-        canvas.drawRoundRect(rectF, M, M, paint3);
-        canvas.drawText(str4, M5 + M3, f4, paint2);
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        a();
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        float textSize = paint.getTextSize() * 0.95f;
-        TextPaint textPaint = this.f;
-        textPaint.setTextSize(textSize);
-        if (fontMetricsInt != null) {
-            Paint.FontMetricsInt fontMetricsInt2 = textPaint.getFontMetricsInt();
-            float f = (fontMetricsInt2.ascent + fontMetricsInt2.descent) / 2.0f;
-            int floor = (int) Math.floor(f - (nm.M(21.0f) / 2.0f));
-            fontMetricsInt.top = floor;
-            fontMetricsInt.ascent = floor;
-            int ceil = (int) Math.ceil((nm.M(21.0f) / 2.0f) + f);
-            fontMetricsInt.bottom = ceil;
-            fontMetricsInt.descent = ceil;
-            fontMetricsInt.leading = 0;
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        ViewTreeObserver viewTreeObserver;
+        if (view == this.a) {
+            if (this.c && (viewTreeObserver = this.b) != null && viewTreeObserver.isAlive()) {
+                this.b.removeOnPreDrawListener(this);
+            }
+            this.c = false;
+            this.b = null;
         }
-        float M = nm.M(5.0f) * 2.0f;
-        return (int) Math.ceil((nm.M(3.0f) * 2.0f) + textPaint.measureText(this.d) + textPaint.measureText(this.c) + (textPaint.measureText(" ") * 0.3f) + textPaint.measureText(this.b) + textPaint.measureText(this.a) + M + M + M);
     }
 }

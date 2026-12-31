@@ -1,33 +1,25 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public abstract class dsc extends TLObject {
-    public static dsc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject gscVar;
-        switch (i) {
-            case -822614104:
-                gscVar = new gsc();
-                break;
-            case -607231095:
-                gscVar = new isc();
-                break;
-            case -259174037:
-                gscVar = new hsc();
-                break;
-            case 910391095:
-                gscVar = new esc();
-                break;
-            case 2029777832:
-                gscVar = new fsc();
-                break;
-            default:
-                gscVar = null;
-                break;
-        }
-        return (dsc) TLObject.TLdeserialize("StarGiftAttributeRarity", gscVar, inputSerializedData, i, z);
+public final class dsc extends urc {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "textConcat";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.texts = Vector.deserialize(inputSerializedData, new gp9((byte) 0), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2120376535);
+        Vector.serialize(outputSerializedData, this.texts);
     }
 }

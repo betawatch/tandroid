@@ -1,190 +1,55 @@
 // default package
 
-import android.app.Notification;
-import android.app.PendingIntent;
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Bitmap;
-import android.net.Uri;
-import android.os.Build;
-import android.os.Bundle;
-import androidx.core.graphics.drawable.IconCompat;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class rx7 {
-    public ql6 A;
-    public long B;
-    public boolean C;
-    public final boolean D;
-    public px7 E;
-    public final Notification F;
-    public final ArrayList G;
-    public final Context a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public final ArrayList d;
-    public CharSequence e;
-    public CharSequence f;
-    public PendingIntent g;
-    public IconCompat h;
-    public int i;
-    public int j;
-    public boolean k;
-    public ay7 l;
-    public CharSequence m;
-    public byte n;
-    public int o;
-    public boolean p;
-    public String q;
-    public boolean r;
-    public String s;
-    public boolean t;
-    public String u;
-    public Bundle v;
-    public int w;
-    public int x;
-    public String y;
-    public String z;
+public final class rx7 implements t66, ub1 {
+    public final o66 a;
+    public final gs4 b;
+    public sx7 c;
+    public final /* synthetic */ tx7 d;
 
-    public rx7(Context context, String str) {
-        this.b = new ArrayList();
-        this.c = new ArrayList();
-        this.d = new ArrayList();
-        this.k = true;
-        this.t = false;
-        this.w = 0;
-        this.x = 0;
-        this.C = false;
-        Notification notification = new Notification();
-        this.F = notification;
-        this.a = context;
-        this.y = str;
-        notification.when = System.currentTimeMillis();
-        notification.audioStreamType = -1;
-        this.j = 0;
-        this.G = new ArrayList();
-        this.D = true;
+    public rx7(tx7 tx7Var, o66 o66Var, gs4 gs4Var) {
+        gs4Var.getClass();
+        this.d = tx7Var;
+        this.a = o66Var;
+        this.b = gs4Var;
+        o66Var.a(this);
     }
 
-    public static CharSequence c(CharSequence charSequence) {
-        return charSequence == null ? charSequence : charSequence.length() > 5120 ? charSequence.subSequence(0, 5120) : charSequence;
-    }
-
-    public final void a(int i, PendingIntent pendingIntent, String str) {
-        this.b.add(new gx7(i != 0 ? IconCompat.e(null, "", i) : null, str, pendingIntent, new Bundle(), null, true, 0, true));
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final Notification b() {
-        Notification build;
-        i51 i51Var = new i51(this);
-        rx7 rx7Var = (rx7) i51Var.d;
-        ay7 ay7Var = rx7Var.l;
-        if (ay7Var != null) {
-            ay7Var.b(i51Var);
+    @Override // t66
+    public final void b(w66 w66Var, m66 m66Var) {
+        if (m66Var == m66.ON_START) {
+            tx7 tx7Var = this.d;
+            wt wtVar = tx7Var.b;
+            gs4 gs4Var = this.b;
+            wtVar.addLast(gs4Var);
+            sx7 sx7Var = new sx7(tx7Var, gs4Var);
+            gs4Var.b.add(sx7Var);
+            tx7Var.c();
+            gs4Var.c = new q03(0, tx7Var, tx7.class, "updateEnabledCallbacks", "updateEnabledCallbacks()V", 0, (byte) 4);
+            this.c = sx7Var;
+            return;
         }
-        Notification.Builder builder = (Notification.Builder) i51Var.c;
-        boolean z = i51Var.a;
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 26) {
-            build = builder.build();
-        } else if (i >= 24) {
-            build = builder.build();
-            if (z != 0) {
-                if (build.getGroup() != null && (build.flags & 512) != 0 && z == 2) {
-                    i51.o(build);
-                }
-                if (build.getGroup() != null && (build.flags & 512) == 0 && z == 1) {
-                    i51.o(build);
-                }
+        if (m66Var != m66.ON_STOP) {
+            if (m66Var == m66.ON_DESTROY) {
+                cancel();
             }
         } else {
-            builder.setExtras((Bundle) i51Var.e);
-            build = builder.build();
-            if (z != 0) {
-                if (build.getGroup() != null && (build.flags & 512) != 0 && z == 2) {
-                    i51.o(build);
-                }
-                if (build.getGroup() != null && (build.flags & 512) == 0 && z == 1) {
-                    i51.o(build);
-                }
-            }
-        }
-        if (ay7Var != null) {
-            rx7Var.l.getClass();
-            Bundle bundle = build.extras;
-            if (bundle != null) {
-                ay7Var.a(bundle);
-            }
-        }
-        return build;
-    }
-
-    public final void d(String str) {
-        this.f = c(str);
-    }
-
-    public final void e(CharSequence charSequence) {
-        this.e = c(charSequence);
-    }
-
-    public final void f(int i, boolean z) {
-        Notification notification = this.F;
-        if (z) {
-            notification.flags |= i;
-        } else {
-            notification.flags &= ~i;
-        }
-    }
-
-    public final void g(Bitmap bitmap) {
-        IconCompat c;
-        if (bitmap == null) {
-            c = null;
-        } else {
-            if (Build.VERSION.SDK_INT < 27) {
-                Resources resources = this.a.getResources();
-                int dimensionPixelSize = resources.getDimensionPixelSize(R.dimen.compat_notification_large_icon_max_width);
-                int dimensionPixelSize2 = resources.getDimensionPixelSize(R.dimen.compat_notification_large_icon_max_height);
-                if (bitmap.getWidth() > dimensionPixelSize || bitmap.getHeight() > dimensionPixelSize2) {
-                    double min = Math.min(dimensionPixelSize / Math.max(1, bitmap.getWidth()), dimensionPixelSize2 / Math.max(1, bitmap.getHeight()));
-                    bitmap = Bitmap.createScaledBitmap(bitmap, (int) Math.ceil(bitmap.getWidth() * min), (int) Math.ceil(bitmap.getHeight() * min), true);
-                }
-            }
-            c = IconCompat.c(bitmap);
-        }
-        this.h = c;
-    }
-
-    public final void h(Uri uri) {
-        Notification notification = this.F;
-        notification.sound = uri;
-        notification.audioStreamType = 5;
-        notification.audioAttributes = qx7.a(qx7.d(qx7.c(qx7.b(), 4), 5));
-    }
-
-    public final void i(ay7 ay7Var) {
-        if (this.l != ay7Var) {
-            this.l = ay7Var;
-            if (ay7Var.a != this) {
-                ay7Var.a = this;
-                i(ay7Var);
+            sx7 sx7Var2 = this.c;
+            if (sx7Var2 != null) {
+                sx7Var2.cancel();
             }
         }
     }
 
-    public final void j(String str) {
-        this.m = c(str);
-    }
-
-    public final void k(String str) {
-        this.F.tickerText = c(str);
-    }
-
-    public rx7(Context context) {
-        this(context, null);
+    @Override // ub1
+    public final void cancel() {
+        this.a.b(this);
+        this.b.b.remove(this);
+        sx7 sx7Var = this.c;
+        if (sx7Var != null) {
+            sx7Var.cancel();
+        }
+        this.c = null;
     }
 }

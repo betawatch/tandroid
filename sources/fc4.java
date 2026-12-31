@@ -1,75 +1,53 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.view.ActionMode;
-import android.view.Menu;
-import org.telegram.messenger.beta.R;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class fc4 extends ox3 {
-    public final rm i2;
-    public int j2;
-    public final uo k2;
-    public final /* synthetic */ int l2;
-    public final /* synthetic */ ule m2;
+public final class fc4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fc4(Activity activity, ule uleVar, int i, ule uleVar2) {
-        super(activity, uleVar);
-        this.l2 = i;
-        this.m2 = uleVar2;
-        this.i2 = new rm(this);
-        uo uoVar = new uo(false, true, true);
-        this.k2 = uoVar;
-        uoVar.n(0.2f, 160L, i63.h);
-        uoVar.w(nm.M(15.33f));
-        uoVar.setCallback(this);
-        uoVar.b = 5;
+    public /* synthetic */ fc4(Object obj, int i, Object obj2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = i;
+        this.c = obj2;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        int a = this.i2.a(yle.u0(this.j2 < 0 ? yle.j7 : yle.J5, this.m2), false);
-        uo uoVar = this.k2;
-        uoVar.u(a);
-        uoVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-        uoVar.draw(canvas);
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor
-    public final void o(ActionMode actionMode, Menu menu) {
-        if (menu.findItem(R.id.menu_bold) != null) {
-            return;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        Object obj = this.c;
+        int i = this.b;
+        Object obj2 = this.d;
+        switch (b) {
+            case 0:
+                mc4 mc4Var = (mc4) obj2;
+                mc4Var.K = i;
+                mc4Var.L = 0.0f;
+                ((xx3) obj).run();
+                for (int i2 = 0; i2 < mc4Var.getChildCount(); i2++) {
+                    mc4Var.getChildAt(i2).setAlpha(0.0f);
+                    mc4Var.getChildAt(i2).setTranslationY(pm.M(6.0f));
+                }
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                mc4Var.N = ofFloat;
+                ofFloat.addUpdateListener(new nb4((Object) this, (byte) 3));
+                ofFloat.addListener(new qf2((Object) this, (byte) 28));
+                ofFloat.setDuration(360L);
+                ofFloat.setInterpolator(t43.h);
+                ofFloat.start();
+                break;
+            default:
+                yq yqVar = (yq) obj2;
+                ((rb9) yqVar.d).scrollBy(0, i - ((int[]) obj)[0]);
+                yqVar.c = null;
+                break;
         }
-        menu.removeItem(android.R.id.shareText);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(fj6.M0(2131753626, null));
-        spannableStringBuilder.setSpan(new s6f(nm.o()), 0, spannableStringBuilder.length(), 33);
-        menu.add(R.id.menu_groupbolditalic, R.id.menu_bold, 6, spannableStringBuilder);
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(fj6.M0(2131748729, null));
-        spannableStringBuilder2.setSpan(new s6f(nm.r1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
-        menu.add(R.id.menu_groupbolditalic, R.id.menu_italic, 7, spannableStringBuilder2);
-        menu.add(R.id.menu_groupbolditalic, R.id.menu_link, 8, fj6.M0(2131751667, null));
-        menu.add(R.id.menu_groupbolditalic, R.id.menu_regular, 9, fj6.M0(2131745868, null));
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, sx3, android.widget.TextView
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        super.onTextChanged(charSequence, i, i2, i3);
-        uo uoVar = this.k2;
-        if (uoVar != null) {
-            this.j2 = this.l2 - charSequence.length();
-            uoVar.a();
-            uoVar.t(this.j2 > 4 ? "" : String.valueOf(this.j2), true, true);
-        }
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.k2 || super.verifyDrawable(drawable);
     }
 }

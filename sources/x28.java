@@ -1,38 +1,83 @@
 // default package
 
-import org.telegram.messenger.PushListenerController;
+import android.app.Activity;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class x28 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ int c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class x28 extends wu1 {
+    public final /* synthetic */ rjf je;
+    public final /* synthetic */ g38 ke;
 
-    public /* synthetic */ x28(int i, String str) {
-        this.c = i;
-        this.b = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public x28(g38 g38Var, rjf rjfVar) {
+        super(null);
+        this.ke = g38Var;
+        this.je = rjfVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                o41 t = d38.h().t(fj6.a0(null, null, i, str), null);
-                t.u = true;
-                t.j();
-                break;
-            default:
-                PushListenerController.lambda$sendRegistrationToServer$1(str, i);
-                break;
+    @Override // wu1, lz1
+    public final long a() {
+        return 0L;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // wu1, rg6
+    public final void c(mfc mfcVar, int i, boolean z, int i2, long j) {
+        y9c y9cVar;
+        y9c y9cVar2;
+        if (mfcVar instanceof xfc) {
+            y9cVar2 = new y9c();
+            y9cVar2.geo = mfcVar.geo;
+        } else {
+            if (!(mfcVar instanceof mgc)) {
+                return;
+            }
+            mgc mgcVar = (mgc) mfcVar;
+            long j2 = mgcVar.query_id;
+            if (j2 == -1 || j2 == -2) {
+                y9c y9cVar3 = new y9c();
+                y9cVar3.geo = mfcVar.geo;
+                myb mybVar = mgcVar.geoAddress;
+                y9cVar3.address = mybVar;
+                if (mybVar != null) {
+                    y9cVar3.flags |= 1;
+                }
+                Utilities.e.b(new dr7(mfcVar, y9cVar3, (byte) 19));
+                y9cVar = y9cVar3;
+            } else {
+                w9c w9cVar = new w9c();
+                w9cVar.query_id = mgcVar.query_id;
+                w9cVar.result_id = mgcVar.result_id;
+                y9cVar = w9cVar;
+            }
+            y9cVar2 = y9cVar;
         }
+        this.je.a(mfcVar, y9cVar2);
     }
 
-    public /* synthetic */ x28(String str, int i) {
-        this.b = str;
-        this.c = i;
+    @Override // wu1
+    public final boolean g8() {
+        return false;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final Activity getParentActivity() {
+        return pm.X(this.ke.getContext());
+    }
+
+    @Override // wu1, org.telegram.ui.ActionBar.e
+    public final wue getResourceProvider() {
+        return this.ke.m1;
+    }
+
+    @Override // wu1, lz1
+    public final s8d h() {
+        return zhf.h(this.currentAccount).f();
+    }
+
+    @Override // wu1, org.telegram.ui.ActionBar.e
+    public final boolean isLightStatusBar() {
+        return false;
     }
 }

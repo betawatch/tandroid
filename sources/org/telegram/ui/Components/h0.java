@@ -5,7 +5,7 @@ import android.text.TextWatcher;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.ThemeEditorView;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final class h0 implements TextWatcher {
     public final /* synthetic */ i0 a;
@@ -24,22 +24,22 @@ public final class h0 implements TextWatcher {
         int length = obj.length();
         ThemeEditorView.EditorAlert editorAlert = this.a.c;
         if (length != 0) {
-            h64 h64Var = editorAlert.n1;
-            if (h64Var != null) {
-                h64Var.setText(fj6.M0(2131747703, null));
+            j44 j44Var = editorAlert.n1;
+            if (j44Var != null) {
+                j44Var.setText(rf6.M0(2131747703, null));
             }
         } else {
-            gh9 adapter = editorAlert.l1.getAdapter();
+            vb9 adapter = editorAlert.l1.getAdapter();
             ThemeEditorView.EditorAlert editorAlert2 = this.a.c;
             if (adapter != editorAlert2.q1) {
-                int z0 = editorAlert2.z0();
-                this.a.c.n1.setText(fj6.M0(2131747766, null));
+                int y0 = editorAlert2.y0();
+                this.a.c.n1.setText(rf6.M0(2131747766, null));
                 this.a.c.n1.c();
                 ThemeEditorView.EditorAlert editorAlert3 = this.a.c;
                 editorAlert3.l1.setAdapter(editorAlert3.q1);
                 this.a.c.q1.f();
-                if (z0 > 0) {
-                    this.a.c.p1.g1(0, -z0);
+                if (y0 > 0) {
+                    this.a.c.p1.g1(0, -y0);
                 }
             }
         }
@@ -55,14 +55,14 @@ public final class h0 implements TextWatcher {
         if (obj.length() != 0) {
             int i = e0Var.d + 1;
             e0Var.d = i;
-            e0Var.h = new n19(e0Var, obj, i, (byte) 27);
+            e0Var.h = new lw8((Object) e0Var, (Object) obj, i, (byte) 27);
             Utilities.g.c(e0Var.h, 300L);
             return;
         }
         e0Var.e.clear();
         ThemeEditorView.EditorAlert editorAlert4 = e0Var.r;
         int i2 = ThemeEditorView.EditorAlert.F1;
-        editorAlert4.y1 = editorAlert4.z0();
+        editorAlert4.y1 = editorAlert4.y0();
         e0Var.d = -1;
         e0Var.f();
     }

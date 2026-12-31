@@ -1,15 +1,153 @@
 // default package
 
-import java.util.HashMap;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PathMeasure;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.animation.LinearInterpolator;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class lzf {
-    public final int a;
-    public final HashMap b = new HashMap();
-    public final HashMap c = new HashMap();
+public final class lzf extends View {
+    public ValueAnimator H;
+    public final Paint a;
+    private final Path b;
+    public final PathMeasure c;
+    public final String d;
+    public final RectF e;
+    public final float[] f;
+    public final float[] h;
+    public String n;
+    public float[] r;
+    public float s;
+    public float w;
+    public float x;
+    public float y;
 
-    public lzf(int i) {
-        this.a = i;
+    public lzf(Context context, String str) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Path();
+        this.c = new PathMeasure();
+        this.e = new RectF();
+        this.f = new float[2];
+        this.h = new float[2];
+        this.d = wzf.u0(str.toUpperCase().replace('_', ' ').replace('-', ' ')).concat("   ·   ");
+        paint.setColor(-16747826);
+        paint.setTextSize(pm.M(12.0f));
+        paint.setTypeface(pm.r1("fonts/rmono.ttf"));
+    }
+
+    public final void a() {
+        if (!isAttachedToWindow() || this.x <= 0.0f) {
+            return;
+        }
+        ValueAnimator valueAnimator = this.H;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, this.x);
+        this.H = ofFloat;
+        ofFloat.setDuration(Math.max(1L, (long) ((this.x / pm.M(24.0f)) * 1000.0f)));
+        this.H.setInterpolator(new LinearInterpolator());
+        this.H.setRepeatCount(-1);
+        this.H.addUpdateListener(new fbb(this, (byte) 26));
+        this.H.start();
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        ValueAnimator valueAnimator = this.H;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.H = null;
+        }
+        super.onDetachedFromWindow();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        super.onDraw(canvas);
+        if (this.r == null || this.w <= 0.0f || this.x <= 0.0f) {
+            return;
+        }
+        int i = 0;
+        float f = 0.0f;
+        while (i < this.n.length()) {
+            float f2 = this.r[i] * this.s;
+            float f3 = ((f2 / 2.0f) + f) - this.y;
+            float f4 = this.w;
+            float f5 = f3 % f4;
+            if (f5 < 0.0f) {
+                f5 += f4;
+            }
+            if (this.n.charAt(i) != ' ') {
+                PathMeasure pathMeasure = this.c;
+                float[] fArr = this.f;
+                if (pathMeasure.getPosTan(f5, fArr, this.h)) {
+                    canvas.save();
+                    canvas.translate(fArr[0], fArr[1]);
+                    canvas.rotate((float) Math.toDegrees(Math.atan2(r7[1], r7[0])));
+                    canvas2 = canvas;
+                    canvas2.drawText(this.n, i, i + 1, (-this.r[i]) / 2.0f, pm.M(3.0f), this.a);
+                    canvas2.restore();
+                    f += f2;
+                    i++;
+                    canvas = canvas2;
+                }
+            }
+            canvas2 = canvas;
+            f += f2;
+            i++;
+            canvas = canvas2;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        float M = pm.M(12.0f) + pm.M(266.0f);
+        RectF rectF = this.e;
+        rectF.set(((i - pm.M(212.0f)) / 2.0f) - pm.M(12.0f), pm.M(22.0f) - pm.M(12.0f), ((pm.M(212.0f) + i) / 2.0f) + pm.M(12.0f), M);
+        this.b.reset();
+        this.b.addRoundRect(rectF, pm.M(32.0f), pm.M(32.0f), Path.Direction.CW);
+        Path path = this.b;
+        PathMeasure pathMeasure = this.c;
+        pathMeasure.setPath(path, true);
+        this.w = pathMeasure.getLength();
+        Paint paint = this.a;
+        String str = this.d;
+        int h = loa.h(this.w, paint.measureText(str), 1);
+        StringBuilder sb = new StringBuilder(str.length() * h);
+        int i5 = 0;
+        for (int i6 = 0; i6 < h; i6++) {
+            sb.append(str);
+        }
+        String sb2 = sb.toString();
+        this.n = sb2;
+        this.r = new float[sb2.length()];
+        float f = 0.0f;
+        while (i5 < this.n.length()) {
+            int i7 = i5 + 1;
+            this.r[i5] = paint.measureText(this.n, i5, i7);
+            f += this.r[i5];
+            i5 = i7;
+        }
+        float f2 = this.w;
+        this.s = f2 / f;
+        this.x = f2 / h;
+        a();
     }
 }

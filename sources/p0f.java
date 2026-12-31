@@ -1,80 +1,106 @@
 // default package
 
-import android.content.Context;
+import android.app.Activity;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.Region;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes3.dex */
-public final class p0f extends u6f {
-    public static final /* synthetic */ int b = 0;
+public final class p0f extends View implements wm4 {
+    public final Drawable a;
+    public final int b;
+    public Bitmap c;
+    public final Paint d;
+    public final Paint e;
+    public float f;
+    public final un h;
+    private final Path n;
 
-    static {
-        u6f.h(new p0f());
+    public p0f(Activity activity) {
+        super(activity);
+        Paint paint = new Paint(1);
+        this.d = paint;
+        Paint paint2 = new Paint(3);
+        this.e = paint2;
+        this.h = new un(this, 0L, 350L, t43.h);
+        this.n = new Path();
+        this.a = activity.getResources().getDrawable(R.drawable.media_dual_camera2_shadow).mutate();
+        this.b = R.drawable.media_dual_camera2;
+        paint.setColor(-1);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
     }
 
-    public static v6f i(TL_wallet.walletTransaction wallettransaction, q0f q0fVar) {
-        v6f M = v6f.M(p0f.class);
-        o0f o0fVar = new o0f(wallettransaction);
-        o0fVar.set(wallettransaction);
-        o0fVar.id = wallettransaction.id;
-        o0fVar.random_id = wallettransaction.random_id;
-        o0fVar.gasless = wallettransaction.gasless;
-        o0fVar.gaslessMessageBodyHash = wallettransaction.gaslessMessageBodyHash;
-        o0fVar.normalMessageBodyHash = wallettransaction.normalMessageBodyHash;
-        o0fVar.nft = wallettransaction.nft;
-        M.H = o0fVar;
-        M.I = q0fVar;
-        TL_wallet.WalletTransactionPeer walletTransactionPeer = wallettransaction.peer;
-        M.m = walletTransactionPeer == null ? null : q0fVar.a(walletTransactionPeer.address);
-        return M;
-    }
-
-    public static boolean j(TL_wallet.walletTransaction wallettransaction, TL_wallet.walletTransaction wallettransaction2) {
-        TL_wallet.walletTransaction wallettransaction3 = wallettransaction instanceof o0f ? ((o0f) wallettransaction).a : wallettransaction;
-        TL_wallet.walletTransaction wallettransaction4 = wallettransaction2 instanceof o0f ? ((o0f) wallettransaction2).a : wallettransaction2;
-        return wallettransaction3 == wallettransaction4 || c.D0(wallettransaction, wallettransaction2) || c.D0(wallettransaction3, wallettransaction4);
-    }
-
-    @Override // u6f
-    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
-        ((r0f) view).h((TL_wallet.walletTransaction) v6fVar.H, (q0f) v6fVar.I, z);
-    }
-
-    @Override // u6f
-    public final boolean c(v6f v6fVar, v6f v6fVar2) {
-        Object obj = v6fVar.H;
-        if (!(obj instanceof TL_wallet.walletTransaction)) {
-            return false;
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (this.c == null) {
+            this.c = BitmapFactory.decodeResource(getResources(), this.b);
         }
-        Object obj2 = v6fVar2.H;
-        if (obj2 instanceof TL_wallet.walletTransaction) {
-            return ((TL_wallet.walletTransaction) obj).equals((TL_wallet.walletTransaction) obj2);
-        }
-        return false;
     }
 
-    @Override // u6f
-    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
-        return new r0f(i, uleVar, context);
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        Bitmap bitmap = this.c;
+        if (bitmap != null) {
+            bitmap.recycle();
+            this.c = null;
+        }
     }
 
-    @Override // u6f
-    public final boolean e(v6f v6fVar, v6f v6fVar2) {
-        Object obj = v6fVar.H;
-        if (!(obj instanceof TL_wallet.walletTransaction)) {
-            return false;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float f = this.h.f(false, this.f);
+        Drawable drawable = this.a;
+        int intrinsicWidth = drawable.getIntrinsicWidth();
+        int intrinsicHeight = drawable.getIntrinsicHeight();
+        Rect rect = pm.Q;
+        rect.set((getWidth() - intrinsicWidth) / 2, (getHeight() - intrinsicHeight) / 2, (getWidth() + intrinsicWidth) / 2, (getHeight() + intrinsicHeight) / 2);
+        if (f <= 0.0f) {
+            drawable.setBounds(rect);
+            drawable.draw(canvas);
+        } else if (f < 1.0f) {
+            canvas.save();
+            this.n.rewind();
+            this.n.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, pm.M(16.0f) * f, Path.Direction.CW);
+            canvas.clipPath(this.n, Region.Op.DIFFERENCE);
+            drawable.setBounds(rect);
+            drawable.draw(canvas);
+            canvas.restore();
         }
-        Object obj2 = v6fVar2.H;
-        if (obj2 instanceof TL_wallet.walletTransaction) {
-            return j((TL_wallet.walletTransaction) obj, (TL_wallet.walletTransaction) obj2);
+        if (f > 0.0f) {
+            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), ws7.d4, 31);
+            canvas.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, pm.M(16.0f) * f, this.d);
+            canvas.save();
+            Bitmap bitmap = this.c;
+            if (bitmap != null) {
+                canvas.drawBitmap(bitmap, (Rect) null, rect, this.e);
+            }
+            canvas.restore();
+            canvas.restore();
         }
-        return false;
     }
 
-    @Override // u6f
-    public final boolean f() {
-        return true;
+    @Override // wm4
+    public void setInvert(float f) {
+        this.a.setColorFilter(new PorterDuffColorFilter(en2.f(f, -1, -16777216), PorterDuff.Mode.MULTIPLY));
+        this.d.setColor(en2.f(f, -1, -16777216));
+    }
+
+    public void setValue(boolean z) {
+        this.f = z ? 1.0f : 0.0f;
+        invalidate();
     }
 }

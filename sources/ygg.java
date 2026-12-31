@@ -1,38 +1,63 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Set;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class ygg extends afg implements Set {
-    public transient dgg f;
+public final class ygg implements Handler.Callback {
+    public final m59 a;
+    public final od9 n;
+    public final ArrayList b = new ArrayList();
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public volatile boolean e = false;
+    public final AtomicInteger f = new AtomicInteger(0);
+    public boolean h = false;
+    public final Object r = new Object();
 
-    @Override // java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    return containsAll(set);
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
-        }
-        return false;
+    public ygg(Looper looper, m59 m59Var) {
+        this.a = m59Var;
+        this.n = new od9(looper, this);
     }
 
-    @Override // java.util.Collection, java.util.Set
-    public final int hashCode() {
-        Iterator it = iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            Object next = it.next();
-            i += next != null ? next.hashCode() : 0;
+    public final void a(d55 d55Var) {
+        z6i.h(d55Var);
+        synchronized (this.r) {
+            ArrayList arrayList = this.d;
+            if (arrayList.contains(d55Var)) {
+                String valueOf = String.valueOf(d55Var);
+                StringBuilder sb = new StringBuilder(valueOf.length() + 67);
+                sb.append("registerConnectionFailedListener(): listener ");
+                sb.append(valueOf);
+                sb.append(" is already registered");
+                Log.w("GmsClientEvents", sb.toString());
+            } else {
+                arrayList.add(d55Var);
+            }
         }
-        return i;
+    }
+
+    @Override // android.os.Handler.Callback
+    public final boolean handleMessage(Message message) {
+        int i = message.what;
+        if (i != 1) {
+            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 34);
+            sb.append("Don't know how to handle message: ");
+            sb.append(i);
+            Log.wtf("GmsClientEvents", sb.toString(), new Exception());
+            return false;
+        }
+        c55 c55Var = (c55) message.obj;
+        synchronized (this.r) {
+            if (this.e && this.a.K() && this.b.contains(c55Var)) {
+                c55Var.onConnected(null);
+            }
+        }
+        return true;
     }
 }

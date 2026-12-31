@@ -1,70 +1,54 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.os.SystemClock;
-import java.lang.reflect.Array;
+import java.util.HashMap;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public abstract class l65 {
-    public static final Paint a;
-    public static final LinearGradient b;
-    public static final Matrix c;
-    public static final RectF d;
-    public static int e;
-    public static int f;
-    public static final ColorFilter[][] g;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class l65 implements RequestDelegate {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ ss7 d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object g;
 
-    static {
-        Paint paint = new Paint(1);
-        a = paint;
-        Paint paint2 = new Paint(1);
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, 16777215, -1, tileMode);
-        b = linearGradient;
-        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{-637534209, 872415231, 234881023, 654311423}, new float[]{0.0f, 0.4f, 0.75f, 1.0f}, tileMode);
-        c = new Matrix();
-        d = new RectF();
-        paint.setShader(linearGradient);
-        paint2.setShader(linearGradient2);
-        paint2.setStyle(Paint.Style.STROKE);
-        e = -16733772;
-        f = -14774554;
-        g = (ColorFilter[][]) Array.newInstance((Class<?>) ColorFilter.class, 2, 49);
+    public /* synthetic */ l65(gg7 gg7Var, HashMap hashMap, String str, bm6 bm6Var, long j, int i) {
+        this.d = gg7Var;
+        this.e = hashMap;
+        this.f = str;
+        this.g = bm6Var;
+        this.b = j;
+        this.c = i;
     }
 
-    public static void a(Canvas canvas, float f2, float f3, float f4, float f5, float f6, boolean z, float f7, float f8) {
-        if (f7 <= 0.01f) {
-            return;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, jxb jxbVar) {
+        byte b = this.a;
+        Object obj = this.g;
+        Object obj2 = this.f;
+        Object obj3 = this.e;
+        ss7 ss7Var = this.d;
+        switch (b) {
+            case 0:
+                pm.h3(new it0(jxbVar, tLObject, (TwoStepVerificationActivity) ss7Var, (e) obj3, this.b, (xt0) obj2, (t00) obj, this.c));
+                break;
+            default:
+                pm.h3(new jg((gg7) ss7Var, (HashMap) obj3, (String) obj2, tLObject, (bm6) obj, this.b, this.c));
+                break;
         }
-        int round = Math.round(((((float) Math.sin(((SystemClock.uptimeMillis() / 1000.0d) * 0.9d) + 1.3d)) * 0.5f) + 0.5f) * 48.0f);
-        ColorFilter[][] colorFilterArr = g;
-        ColorFilter colorFilter = colorFilterArr[z ? 1 : 0][round];
-        if (colorFilter == null) {
-            float f9 = round / 48.0f;
-            int e2 = z ? rq3.e(so2.f(f9, -14717953, -7447553)) : so2.f(f9, e, f);
-            ColorFilter[] colorFilterArr2 = colorFilterArr[z ? 1 : 0];
-            colorFilter = new PorterDuffColorFilter(e2, PorterDuff.Mode.SRC_IN);
-            colorFilterArr2[round] = colorFilter;
-        }
-        Paint paint = a;
-        paint.setColorFilter(colorFilter);
-        float f10 = f5 - f3;
-        Matrix matrix = c;
-        matrix.setScale(1.0f, 0.65f * f10);
-        matrix.postTranslate(0.0f, (f10 * 0.35f) + f3);
-        b.setLocalMatrix(matrix);
-        paint.setAlpha((int) (Math.min(1.0f, (f8 * 0.11f) + (z ? 0.26f : 0.2f)) * f7 * 255.0f));
-        RectF rectF = d;
-        rectF.set(f2, f3, f4, f5);
-        canvas.drawRoundRect(rectF, f6, f6, paint);
+    }
+
+    public /* synthetic */ l65(TwoStepVerificationActivity twoStepVerificationActivity, e eVar, long j, xt0 xt0Var, t00 t00Var, int i) {
+        this.d = twoStepVerificationActivity;
+        this.e = eVar;
+        this.b = j;
+        this.f = xt0Var;
+        this.g = t00Var;
+        this.c = i;
     }
 }

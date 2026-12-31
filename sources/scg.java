@@ -1,77 +1,100 @@
 // default package
 
-import android.content.Context;
-import android.os.Looper;
-import android.os.Parcel;
 import android.util.Log;
-import j$.util.DesugarCollections;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import com.google.android.recaptcha.internal.zzdm;
+import com.google.android.recaptcha.internal.zzsw;
+import com.google.android.recaptcha.internal.zzsx;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class scg extends h5g {
-    public static final zl6 d = new zl6("AppVisibilityProxy", null);
-    public static final boolean e = true;
-    public final Set b;
-    public byte c;
-
-    public scg() {
-        super("com.google.android.gms.cast.framework.IAppVisibilityListener", (byte) 4);
-        this.b = DesugarCollections.synchronizedSet(new HashSet());
-        this.c = e ? (byte) 1 : (byte) 0;
+public final /* synthetic */ class scg implements Continuation {
+    public static /* synthetic */ void a() {
+        throw new UnsupportedOperationException();
     }
 
-    @Override // h5g
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        if (i == 1) {
-            u08 u08Var = new u08(this);
-            parcel2.writeNoException();
-            jmg.d(parcel2, u08Var);
-            return true;
+    public static /* synthetic */ void b(int i, int i2) {
+        throw new IllegalArgumentException("Length too large: " + i + i2);
+    }
+
+    public static /* synthetic */ void c(int i, int i2, Object obj) {
+        StringBuilder sb = new StringBuilder(i);
+        sb.append(obj);
+        sb.append(i2);
+        throw new IllegalArgumentException(sb.toString());
+    }
+
+    public static /* synthetic */ void d(int i, int i2, Throwable th) {
+        throw new zzdm(i, i2, th);
+    }
+
+    public static /* synthetic */ void e(int i, Object obj) {
+        throw new IllegalStateException("Source subfield " + i + ((Object) " is present but null: ") + ((Object) obj.toString()));
+    }
+
+    public static /* synthetic */ void f(int i, String str) {
+        throw new IllegalStateException(str + i);
+    }
+
+    public static /* synthetic */ void g(int i, StringBuilder sb) {
+        sb.append(i);
+        throw new IllegalArgumentException(sb.toString());
+    }
+
+    public static /* synthetic */ void h(long j) {
+        throw new IllegalArgumentException("UTF-8 length does not fit in int: " + j);
+    }
+
+    public static /* synthetic */ void i(String str) {
+        throw new NullPointerException(str);
+    }
+
+    public static /* synthetic */ void j(Throwable th) {
+        throw new gq2(th);
+    }
+
+    public static /* synthetic */ void k() {
+        throw new zzsw("Protocol message tag had invalid wire type.");
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static /* synthetic */ void l(int i, int i2) {
+        throw new ArrayIndexOutOfBoundsException("Failed writing " + ((char) i) + ((Object) " at index ") + i2);
+    }
+
+    public static /* synthetic */ void m(String str) {
+        throw new fhh(str);
+    }
+
+    public static /* synthetic */ void n(String str) {
+        throw new zzsx(str);
+    }
+
+    @Override // com.google.android.gms.tasks.Continuation
+    public final Object then(Task task) {
+        Task forException;
+        String message;
+        task.getClass();
+        qf4 qf4Var = qf4.e;
+        boolean isSuccessful = task.isSuccessful();
+        fj0 fj0Var = beg.b;
+        if (isSuccessful) {
+            fj0Var.a("Successfully completed the operation", new Object[0]);
+            Task forResult = Tasks.forResult(qf4Var.invoke(task.getResult()));
+            forResult.getClass();
+            return forResult;
         }
-        Set set = this.b;
-        zl6 zl6Var = d;
-        byte b = 0;
-        if (i == 2) {
-            Log.i(zl6Var.a, zl6Var.d("onAppEnteredForeground", new Object[0]));
-            this.c = (byte) 1;
-            Iterator it = set.iterator();
-            while (it.hasNext()) {
-                ((rgg) it.next()).a.m();
-            }
-            parcel2.writeNoException();
-            return true;
+        Log.e(fj0Var.b, fj0Var.b("Failed to fetch the Verification Support Info: " + task.getException(), new Object[0]));
+        Exception exception = task.getException();
+        if (exception == null || (message = exception.getMessage()) == null || zfb.f(0, 2, message, "test_number_token is invalid") < 0) {
+            forException = Tasks.forException(new nk4(exception instanceof pp ? ((pp) exception).getStatus().a : 55501, "Failed to fetch the Verification Support Info"));
+        } else {
+            fj0Var.a("Backend rejected the test number token.", new Object[0]);
+            forException = Tasks.forException(new nk4(55507, "Invalid test number ID(s) - might be empty, expired or duplicated."));
         }
-        if (i != 3) {
-            if (i != 4) {
-                return false;
-            }
-            parcel2.writeNoException();
-            parcel2.writeInt(12451000);
-            return true;
-        }
-        Log.i(zl6Var.a, zl6Var.d("onAppEnteredBackground", new Object[0]));
-        this.c = (byte) 2;
-        Iterator it2 = set.iterator();
-        while (it2.hasNext()) {
-            ugg uggVar = ((rgg) it2.next()).a;
-            ugg.f.b("Stopping RouteDiscovery.", new Object[0]);
-            uggVar.c.clear();
-            if (Looper.myLooper() == Looper.getMainLooper()) {
-                ul9 ul9Var = uggVar.e;
-                x37 x37Var = (x37) ul9Var.c;
-                if (x37Var == null) {
-                    x37Var = x37.d((Context) ul9Var.b);
-                    ul9Var.c = x37Var;
-                }
-                x37Var.h(uggVar);
-            } else {
-                new yi9(Looper.getMainLooper(), (byte) 3).post(new yfg(uggVar, b));
-            }
-        }
-        parcel2.writeNoException();
-        return true;
+        forException.getClass();
+        return forException;
     }
 }

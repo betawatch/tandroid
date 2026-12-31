@@ -1,32 +1,27 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class gj0 extends c4 {
-    public static final Parcelable.Creator<gj0> CREATOR = new f7g((byte) 22);
-    public final boolean a;
+public final /* synthetic */ class gj0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ij0 b;
 
-    public gj0(boolean z) {
-        this.a = z;
+    public /* synthetic */ gj0(ij0 ij0Var, byte b) {
+        this.a = b;
+        this.b = ij0Var;
     }
 
-    public final boolean equals(Object obj) {
-        return (obj instanceof gj0) && this.a == ((gj0) obj).a;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        n0i.s(parcel, r);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ij0 ij0Var = this.b;
+        switch (b) {
+            case 0:
+                ij0Var.a(null, false);
+                break;
+            default:
+                ij0Var.b(true);
+                break;
+        }
     }
 }

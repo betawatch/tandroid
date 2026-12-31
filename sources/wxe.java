@@ -1,118 +1,38 @@
 // default package
 
+import android.graphics.Canvas;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class wxe extends k16 {
-    public boolean e;
-    public final /* synthetic */ xxe f;
+public final class wxe extends FrameLayout {
+    public TextView a;
+    public ImageView b;
+    public boolean c;
 
-    public wxe(xxe xxeVar) {
-        this.f = xxeVar;
+    public final void a(String str, boolean z, boolean z2) {
+        this.a.setText(str);
+        this.b.setVisibility(z ? 0 : 4);
+        this.c = z2;
     }
 
-    @Override // k16
-    public final void a(RecyclerView recyclerView, ci9 ci9Var) {
-        super.a(recyclerView, ci9Var);
-        ci9Var.a.setPressed(false);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.c) {
+            canvas.drawLine(rf6.a0 ? 0.0f : pm.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (rf6.a0 ? pm.M(20.0f) : 0), getMeasuredHeight() - 1, ave.h0);
+        }
     }
 
-    @Override // k16
-    public final int f(RecyclerView recyclerView, ci9 ci9Var) {
-        xxe xxeVar = this.f;
-        ArrayList arrayList = xxeVar.b;
-        int m = k16.m(0, 0);
-        int b = ci9Var.b();
-        if (b >= 0 && b < arrayList.size() && ((qxe) arrayList.get(b)).c != null && qe2.y(15, xxeVar.e())) {
-            TLRPC.TL_forumTopic tL_forumTopic = ((qxe) arrayList.get(b)).c;
-            if (xxeVar.e0.isEmpty()) {
-                View view = ci9Var.a;
-                if ((view instanceof uxe) && tL_forumTopic.id == 1) {
-                    this.e = true;
-                    ((uxe) view).setSliding(true);
-                    return k16.m(0, 4);
-                }
-            }
-            if (tL_forumTopic.pinned) {
-                return k16.m(3, 0);
-            }
-        }
-        return m;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(50.0f) + (this.c ? 1 : 0), TLObject.FLAG_30));
     }
 
-    @Override // k16
-    public final boolean l() {
-        return !this.f.e0.isEmpty();
-    }
-
-    @Override // k16
-    public final boolean o(RecyclerView recyclerView, ci9 ci9Var, ci9 ci9Var2) {
-        int b;
-        xxe xxeVar = this.f;
-        ArrayList arrayList = xxeVar.b;
-        if (ci9Var.f != ci9Var2.f || (b = ci9Var2.b()) < 0 || b >= arrayList.size() || ((qxe) arrayList.get(b)).c == null || !((qxe) arrayList.get(b)).c.pinned) {
-            return false;
-        }
-        pxe pxeVar = xxeVar.r;
-        int b2 = ci9Var.b();
-        int b3 = ci9Var2.b();
-        xxe xxeVar2 = pxeVar.d;
-        ArrayList arrayList2 = xxeVar2.b;
-        arrayList2.add(b3, (qxe) arrayList2.remove(b2));
-        lh9 itemAnimator = xxeVar2.R.getItemAnimator();
-        mxe mxeVar = xxeVar2.M0;
-        if (itemAnimator != mxeVar) {
-            xxeVar2.R.setItemAnimator(mxeVar);
-        }
-        pxeVar.j(b2, b3);
-        return true;
-    }
-
-    @Override // k16
-    public final void q(ci9 ci9Var, int i) {
-        xxe xxeVar = this.f;
-        if (i != 0) {
-            xxeVar.R.P0(false);
-            ci9Var.a.setPressed(true);
-            return;
-        }
-        ArrayList arrayList = xxeVar.b;
-        ArrayList arrayList2 = new ArrayList();
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            TLRPC.TL_forumTopic tL_forumTopic = ((qxe) arrayList.get(i2)).c;
-            if (tL_forumTopic != null && tL_forumTopic.pinned) {
-                arrayList2.add(Integer.valueOf(tL_forumTopic.id));
-            }
-        }
-        xxeVar.getMessagesController().m4.x(arrayList2, xxeVar.a);
-    }
-
-    @Override // k16
-    public final void r(ci9 ci9Var) {
-        if (ci9Var != null) {
-            uxe uxeVar = (uxe) ci9Var.a;
-            TLRPC.TL_forumTopic tL_forumTopic = uxeVar.Q;
-            xxe xxeVar = this.f;
-            if (tL_forumTopic != null) {
-                wwe wweVar = xxeVar.getMessagesController().m4;
-                long j = xxeVar.a;
-                TLRPC.TL_forumTopic tL_forumTopic2 = uxeVar.Q;
-                wweVar.B(tL_forumTopic2.id, j, tL_forumTopic2.hidden);
-            }
-            xxeVar.g1 = uxeVar;
-            kxe kxeVar = xxeVar.R;
-            boolean z = !uxeVar.Q.hidden;
-            int i = vxe.r3;
-            kxeVar.K1(z, uxeVar);
-            xxeVar.h1(true, true);
-            TLRPC.TL_forumTopic tL_forumTopic3 = uxeVar.g5;
-            if (tL_forumTopic3 != null) {
-                uxeVar.setTopicIcon(tL_forumTopic3);
-            }
-        }
+    public void setTypeChecked(boolean z) {
+        this.b.setVisibility(z ? 0 : 4);
     }
 }

@@ -1,41 +1,153 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.MotionEvent;
-import androidx.appcompat.widget.ContentFrameLayout;
+import android.content.Context;
+import android.content.IntentFilter;
+import android.location.Location;
+import android.location.LocationManager;
+import android.os.PowerManager;
+import android.util.Log;
+import java.util.Calendar;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class lq extends ContentFrameLayout {
-    public final /* synthetic */ nq r;
+public final class lq extends mq {
+    public final /* synthetic */ byte c = 0;
+    public final /* synthetic */ pq d;
+    public final Object e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lq(nq nqVar, vy2 vy2Var) {
-        super(vy2Var);
-        this.r = nqVar;
+    public lq(pq pqVar, Context context) {
+        super(pqVar);
+        this.d = pqVar;
+        this.e = (PowerManager) context.getApplicationContext().getSystemService("power");
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        return this.r.i(keyEvent) || super.dispatchKeyEvent(keyEvent);
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            int x = (int) motionEvent.getX();
-            int y = (int) motionEvent.getY();
-            if (x < -5 || y < -5 || x > getWidth() + 5 || y > getHeight() + 5) {
-                nq nqVar = this.r;
-                nqVar.h(nqVar.q(0), true);
-                return true;
-            }
+    @Override // mq
+    public final IntentFilter d() {
+        switch (this.c) {
+            case 0:
+                IntentFilter intentFilter = new IntentFilter();
+                intentFilter.addAction("android.os.action.POWER_SAVE_MODE_CHANGED");
+                return intentFilter;
+            default:
+                IntentFilter intentFilter2 = new IntentFilter();
+                intentFilter2.addAction("android.intent.action.TIME_SET");
+                intentFilter2.addAction("android.intent.action.TIMEZONE_CHANGED");
+                intentFilter2.addAction("android.intent.action.TIME_TICK");
+                return intentFilter2;
         }
-        return super.onInterceptTouchEvent(motionEvent);
     }
 
-    @Override // android.view.View
-    public final void setBackgroundResource(int i) {
-        setBackgroundDrawable(wsg.a(getContext(), i));
+    @Override // mq
+    public final int e() {
+        Location location;
+        boolean z;
+        long j;
+        Location location2;
+        byte b = this.c;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                if (!((PowerManager) obj).isPowerSaveMode()) {
+                    break;
+                }
+                break;
+            default:
+                c27 c27Var = (c27) obj;
+                thb thbVar = (thb) c27Var.d;
+                LocationManager locationManager = (LocationManager) c27Var.c;
+                if (thbVar.a > System.currentTimeMillis()) {
+                    z = thbVar.b;
+                } else {
+                    Context context = (Context) c27Var.b;
+                    Location location3 = null;
+                    if (k6i.b(context, "android.permission.ACCESS_COARSE_LOCATION") == 0) {
+                        try {
+                        } catch (Exception e) {
+                            Log.d("TwilightManager", "Failed to get last known location", e);
+                        }
+                        if (locationManager.isProviderEnabled("network")) {
+                            location2 = locationManager.getLastKnownLocation("network");
+                            location = location2;
+                        }
+                        location2 = null;
+                        location = location2;
+                    } else {
+                        location = null;
+                    }
+                    if (k6i.b(context, "android.permission.ACCESS_FINE_LOCATION") == 0) {
+                        try {
+                            if (locationManager.isProviderEnabled("gps")) {
+                                location3 = locationManager.getLastKnownLocation("gps");
+                            }
+                        } catch (Exception e2) {
+                            Log.d("TwilightManager", "Failed to get last known location", e2);
+                        }
+                    }
+                    if (location3 != null && (location == null || location3.getTime() > location.getTime())) {
+                        location = location3;
+                    }
+                    if (location != null) {
+                        long currentTimeMillis = System.currentTimeMillis();
+                        tdf tdfVar = tdf.d;
+                        if (tdfVar == null) {
+                            tdfVar = new tdf();
+                            tdf.d = tdfVar;
+                        }
+                        tdf tdfVar2 = tdfVar;
+                        tdfVar2.a(location.getLatitude(), location.getLongitude(), currentTimeMillis - 86400000);
+                        tdfVar2.a(location.getLatitude(), location.getLongitude(), currentTimeMillis);
+                        z = tdfVar2.c;
+                        long j2 = tdfVar2.b;
+                        long j3 = tdfVar2.a;
+                        tdfVar2.a(location.getLatitude(), location.getLongitude(), currentTimeMillis + 86400000);
+                        long j4 = tdfVar2.b;
+                        if (j2 == -1 || j3 == -1) {
+                            j = currentTimeMillis + 43200000;
+                        } else {
+                            if (currentTimeMillis > j3) {
+                                j2 = j4;
+                            } else if (currentTimeMillis > j2) {
+                                j2 = j3;
+                            }
+                            j = j2 + 60000;
+                        }
+                        thbVar.b = z;
+                        thbVar.a = j;
+                    } else {
+                        Log.i("TwilightManager", "Could not get last known location. This is probably because the app does not have any location permissions. Falling back to hardcoded sunrise/sunset values.");
+                        int i = Calendar.getInstance().get(11);
+                        if (i < 6 || i >= 22) {
+                            z = true;
+                        }
+                    }
+                }
+                if (!z) {
+                    break;
+                }
+                break;
+        }
+        return 1;
+    }
+
+    @Override // mq
+    public final void k() {
+        byte b = this.c;
+        pq pqVar = this.d;
+        switch (b) {
+            case 0:
+                pqVar.d(true);
+                break;
+            default:
+                pqVar.d(true);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lq(pq pqVar, c27 c27Var) {
+        super(pqVar);
+        this.d = pqVar;
+        this.e = c27Var;
     }
 }

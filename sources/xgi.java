@@ -1,26 +1,30 @@
 // default package
 
-import android.util.LruCache;
-import java.util.ArrayList;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class xgi extends LruCache {
-    public final /* synthetic */ h07 a;
+public final class xgi {
+    public final ugi a;
+    public final Integer b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xgi(h07 h07Var) {
-        super(20);
-        this.a = h07Var;
+    public /* synthetic */ xgi(mqg mqgVar) {
+        this.a = (ugi) mqgVar.a;
+        this.b = (Integer) mqgVar.b;
     }
 
-    @Override // android.util.LruCache
-    public final /* bridge */ /* synthetic */ void entryRemoved(boolean z, Object obj, Object obj2, Object obj3) {
-        ArrayList arrayList = (ArrayList) this.a.g;
-        Integer num = (Integer) obj;
-        if (z) {
-            ryh.h(arrayList);
-            arrayList.add(num);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if (!(obj instanceof xgi)) {
+            return false;
+        }
+        xgi xgiVar = (xgi) obj;
+        return t5i.a(this.a, xgiVar.a) && t5i.a(this.b, xgiVar.b) && t5i.a(null, null) && t5i.a(null, null);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
     }
 }

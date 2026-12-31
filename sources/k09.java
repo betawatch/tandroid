@@ -1,34 +1,33 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.Stories.ProfileStoriesView;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class k09 implements RequestDelegate {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class k09 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ m09 b;
+    public final /* synthetic */ qv8 b;
 
-    public /* synthetic */ k09(m09 m09Var, byte b) {
+    public /* synthetic */ k09(qv8 qv8Var, byte b) {
         this.a = b;
-        this.b = m09Var;
+        this.b = qv8Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        byte b2 = 1;
-        m09 m09Var = this.b;
+        qv8 qv8Var = this.b;
         switch (b) {
             case 0:
-                oxd oxdVar = new oxd();
-                oxdVar.suggestion = "VALIDATE_PASSWORD";
-                oxdVar.peer = new o8c();
-                m09Var.c.getConnectionsManager().sendRequest(oxdVar, new k09(m09Var, b2));
+                int i = ProfileStoriesView.w0;
+                ProfileActivity profileActivity = qv8Var.y0;
+                RectF rectF = ProfileActivity.o7;
+                profileActivity.x3(false);
                 break;
             default:
-                m09Var.c.getMessagesController().c3(true);
+                qv8Var.invalidate();
                 break;
         }
     }

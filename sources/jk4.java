@@ -1,79 +1,160 @@
 // default package
 
-import android.graphics.Point;
+import android.app.Dialog;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.content.res.TypedArray;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.text.TextUtils;
+import android.util.Log;
+import android.util.TypedValue;
+import android.view.ContextThemeWrapper;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class jk4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mk4 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public class jk4 extends nh3 {
+    public final Handler E0 = new Handler(Looper.getMainLooper());
+    public final bt3 F0 = new bt3(this, 8);
+    public el0 G0;
+    public int H0;
+    public int I0;
+    public ImageView J0;
+    public TextView K0;
 
-    public /* synthetic */ jk4(mk4 mk4Var, int i, int i2, byte b) {
-        this.a = b;
-        this.b = mk4Var;
-        this.c = i;
-        this.d = i2;
+    @Override // mr4
+    public final void E() {
+        this.Y = true;
+        this.E0.removeCallbacksAndMessages(null);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i;
-        switch (this.a) {
-            case 0:
-                mk4 mk4Var = this.b;
-                int i2 = this.c;
-                int i3 = this.d;
-                if (mk4Var.a0 != i2 || mk4Var.b0 != i3) {
-                    mk4Var.a0 = i2;
-                    mk4Var.b0 = i3;
-                    int o = apa.o();
-                    int i4 = 1920;
-                    if (o != 1) {
-                        if (o != 2) {
-                            i4 = 720;
-                        } else {
-                            Point point = nm.q;
-                            i4 = Math.min(1920, Math.max(point.x, point.y));
-                        }
-                    }
-                    if (apa.o() == 0 && ((i = mk4Var.a0) > 1280 || mk4Var.b0 > 1280)) {
-                        mk4Var.a0 = i / 2;
-                        mk4Var.b0 /= 2;
-                    }
-                    int i5 = mk4Var.a0;
-                    if (i5 > i4 || mk4Var.b0 > i4) {
-                        int i6 = mk4Var.b0;
-                        if (i5 > i6) {
-                            mk4Var.b0 = (int) (i6 / (i4 / i5));
-                            mk4Var.a0 = i4;
-                        } else {
-                            mk4Var.a0 = (int) (i5 / (i4 / i6));
-                            mk4Var.b0 = i4;
-                        }
-                    }
-                    mk4Var.d0 = false;
-                    mk4Var.d();
-                    mk4Var.h0.run();
-                    break;
-                }
-                break;
-            case 1:
-                mk4 mk4Var2 = this.b;
-                int i7 = this.c;
-                int i8 = this.d;
-                mk4Var2.n = i7;
-                mk4Var2.r = i8;
-                break;
-            default:
-                mk4 mk4Var3 = this.b;
-                int i9 = this.c;
-                int i10 = this.d;
-                yn0 yn0Var = mk4Var3.M;
-                yn0Var.l = i9;
-                yn0Var.m = i10;
-                break;
+    @Override // mr4
+    public final void F() {
+        this.Y = true;
+        el0 el0Var = this.G0;
+        el0Var.w = 0;
+        el0Var.d(1);
+        el0 el0Var2 = this.G0;
+        String q = q(R.string.fingerprint_dialog_touch_sensor);
+        hn7 hn7Var = el0Var2.y;
+        if (hn7Var == null) {
+            hn7Var = new hn7();
+            el0Var2.y = hn7Var;
         }
+        el0.f(hn7Var, q);
+    }
+
+    @Override // nh3
+    public final Dialog P() {
+        pe peVar = new pe(K());
+        al0 al0Var = this.G0.d;
+        String str = null;
+        String str2 = al0Var != null ? al0Var.a : null;
+        ae aeVar = (ae) peVar.c;
+        aeVar.f = str2;
+        View inflate = LayoutInflater.from((ContextThemeWrapper) aeVar.c).inflate(R.layout.fingerprint_dialog_layout, (ViewGroup) null);
+        TextView textView = (TextView) inflate.findViewById(R.id.fingerprint_subtitle);
+        if (textView != null) {
+            this.G0.getClass();
+            textView.setVisibility(8);
+        }
+        TextView textView2 = (TextView) inflate.findViewById(R.id.fingerprint_description);
+        if (textView2 != null) {
+            al0 al0Var2 = this.G0.d;
+            String str3 = al0Var2 != null ? al0Var2.b : null;
+            if (TextUtils.isEmpty(str3)) {
+                textView2.setVisibility(8);
+            } else {
+                textView2.setVisibility(0);
+                textView2.setText(str3);
+            }
+        }
+        this.J0 = (ImageView) inflate.findViewById(R.id.fingerprint_icon);
+        this.K0 = (TextView) inflate.findViewById(R.id.fingerprint_error);
+        if (a2h.b(this.G0.c())) {
+            str = q(R.string.confirm_device_credential_password);
+        } else {
+            el0 el0Var = this.G0;
+            String str4 = el0Var.i;
+            if (str4 != null) {
+                str = str4;
+            } else {
+                al0 al0Var3 = el0Var.d;
+                if (al0Var3 != null && (str = al0Var3.c) == null) {
+                    str = "";
+                }
+            }
+        }
+        dl0 dl0Var = new dl0(this, (byte) 1);
+        aeVar.g = str;
+        aeVar.j = dl0Var;
+        aeVar.i = inflate;
+        cf s = peVar.s();
+        s.setCanceledOnTouchOutside(false);
+        return s;
+    }
+
+    public final int Q(int i) {
+        Context n = n();
+        pr4 k = k();
+        if (n == null || k == null) {
+            Log.w("FingerprintFragment", "Unable to get themed color. Context or activity is null.");
+            return 0;
+        }
+        TypedValue typedValue = new TypedValue();
+        n.getTheme().resolveAttribute(i, typedValue, true);
+        TypedArray obtainStyledAttributes = k.obtainStyledAttributes(typedValue.data, new int[]{i});
+        int color = obtainStyledAttributes.getColor(0, 0);
+        obtainStyledAttributes.recycle();
+        return color;
+    }
+
+    @Override // nh3, android.content.DialogInterface.OnCancelListener
+    public final void onCancel(DialogInterface dialogInterface) {
+        el0 el0Var = this.G0;
+        hn7 hn7Var = el0Var.v;
+        if (hn7Var == null) {
+            hn7Var = new hn7();
+            el0Var.v = hn7Var;
+        }
+        el0.f(hn7Var, Boolean.TRUE);
+    }
+
+    @Override // nh3, mr4
+    public final void z(Bundle bundle) {
+        super.z(bundle);
+        pr4 k = k();
+        if (k != null) {
+            el0 el0Var = (el0) new w6b(k).b(el0.class);
+            this.G0 = el0Var;
+            hn7 hn7Var = el0Var.x;
+            if (hn7Var == null) {
+                hn7Var = new hn7();
+                el0Var.x = hn7Var;
+            }
+            hn7Var.d(this, new lh3((Object) this, (byte) 4));
+            el0 el0Var2 = this.G0;
+            hn7 hn7Var2 = el0Var2.y;
+            if (hn7Var2 == null) {
+                hn7Var2 = new hn7();
+                el0Var2.y = hn7Var2;
+            }
+            hn7Var2.d(this, new b93(this));
+        }
+        if (Build.VERSION.SDK_INT >= 26) {
+            this.H0 = Q(ik4.a());
+        } else {
+            Context n = n();
+            this.H0 = n != null ? n.getColor(R.color.biometric_error_color) : 0;
+        }
+        this.I0 = Q(android.R.attr.textColorSecondary);
     }
 }

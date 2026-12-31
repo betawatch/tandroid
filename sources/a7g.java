@@ -1,33 +1,192 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
+import android.text.TextUtils;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class a7g extends w6g {
-    public final /* synthetic */ TaskCompletionSource h;
-    public final /* synthetic */ w6g n;
-    public final /* synthetic */ l5g r;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class a7g implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ba4 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a7g(l5g l5gVar, TaskCompletionSource taskCompletionSource, TaskCompletionSource taskCompletionSource2, w6g w6gVar) {
-        super(taskCompletionSource);
-        this.h = taskCompletionSource2;
-        this.n = w6gVar;
-        this.r = l5gVar;
+    public /* synthetic */ a7g(ba4 ba4Var, byte b) {
+        this.a = b;
+        this.b = ba4Var;
     }
 
-    @Override // w6g
-    public final void b() {
-        synchronized (this.r.f) {
-            l5g l5gVar = this.r;
-            TaskCompletionSource taskCompletionSource = this.h;
-            l5gVar.e.add(taskCompletionSource);
-            taskCompletionSource.getTask().addOnCompleteListener(new ul9(l5gVar, taskCompletionSource, false, (byte) 16));
-            if (this.r.l.getAndIncrement() > 0) {
-                this.r.b.b("Already connected to the service.", new Object[0]);
-            }
-            l5g.b(this.r, this.n);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        final byte b2 = 1;
+        final byte b3 = 0;
+        final ba4 ba4Var = this.b;
+        switch (b) {
+            case 0:
+                if (!ba4Var.c) {
+                    ba4Var.c = true;
+                    long currentTimeMillis = System.currentTimeMillis();
+                    final ArrayList arrayList = new ArrayList();
+                    for (d7g d7gVar : ((HashMap) ba4Var.d).values()) {
+                        if (!TextUtils.isEmpty(d7gVar.b) && currentTimeMillis - d7gVar.a <= 604800000) {
+                            arrayList.add(0, d7gVar);
+                            if (arrayList.size() >= 100) {
+                                Utilities.e.b(new Runnable() { // from class: b7g
+                                    @Override // java.lang.Runnable
+                                    public final void run() {
+                                        byte b4 = b2;
+                                        ArrayList arrayList2 = arrayList;
+                                        ba4 ba4Var2 = ba4Var;
+                                        switch (b4) {
+                                            case 0:
+                                                for (int i = 0; i < arrayList2.size(); i++) {
+                                                    d7g d7gVar2 = (d7g) arrayList2.get(i);
+                                                    ((HashMap) ba4Var2.d).put(d7gVar2.b, d7gVar2);
+                                                }
+                                                ba4Var2.a = true;
+                                                ba4Var2.b = false;
+                                                break;
+                                            default:
+                                                File file = new File(le4.B(4), "webmetacache.dat");
+                                                if (!file.exists()) {
+                                                    try {
+                                                        file.createNewFile();
+                                                    } catch (Exception e) {
+                                                        qe4.g(e, true);
+                                                        ba4Var2.c = false;
+                                                        return;
+                                                    }
+                                                }
+                                                c7g c7gVar = new c7g();
+                                                c7gVar.a.addAll(arrayList2);
+                                                SerializedData serializedData = new SerializedData(c7gVar.getObjectSize());
+                                                c7gVar.serializeToStream(serializedData);
+                                                try {
+                                                    FileOutputStream fileOutputStream = new FileOutputStream(file);
+                                                    fileOutputStream.write(serializedData.toByteArray());
+                                                    fileOutputStream.close();
+                                                } catch (Exception e2) {
+                                                    qe4.g(e2, true);
+                                                }
+                                                pm.h3(new a7g(ba4Var2, (byte) 2));
+                                                break;
+                                        }
+                                    }
+                                });
+                                break;
+                            }
+                        }
+                    }
+                    Utilities.e.b(new Runnable() { // from class: b7g
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            byte b4 = b2;
+                            ArrayList arrayList2 = arrayList;
+                            ba4 ba4Var2 = ba4Var;
+                            switch (b4) {
+                                case 0:
+                                    for (int i = 0; i < arrayList2.size(); i++) {
+                                        d7g d7gVar2 = (d7g) arrayList2.get(i);
+                                        ((HashMap) ba4Var2.d).put(d7gVar2.b, d7gVar2);
+                                    }
+                                    ba4Var2.a = true;
+                                    ba4Var2.b = false;
+                                    break;
+                                default:
+                                    File file = new File(le4.B(4), "webmetacache.dat");
+                                    if (!file.exists()) {
+                                        try {
+                                            file.createNewFile();
+                                        } catch (Exception e) {
+                                            qe4.g(e, true);
+                                            ba4Var2.c = false;
+                                            return;
+                                        }
+                                    }
+                                    c7g c7gVar = new c7g();
+                                    c7gVar.a.addAll(arrayList2);
+                                    SerializedData serializedData = new SerializedData(c7gVar.getObjectSize());
+                                    c7gVar.serializeToStream(serializedData);
+                                    try {
+                                        FileOutputStream fileOutputStream = new FileOutputStream(file);
+                                        fileOutputStream.write(serializedData.toByteArray());
+                                        fileOutputStream.close();
+                                    } catch (Exception e2) {
+                                        qe4.g(e2, true);
+                                    }
+                                    pm.h3(new a7g(ba4Var2, (byte) 2));
+                                    break;
+                            }
+                        }
+                    });
+                }
+                break;
+            case 1:
+                File file = new File(le4.B(4), "webmetacache.dat");
+                if (file.exists()) {
+                    final ArrayList arrayList2 = new ArrayList();
+                    try {
+                        SerializedData serializedData = new SerializedData(file);
+                        c7g c7gVar = new c7g();
+                        c7gVar.readParams(serializedData, true);
+                        arrayList2.addAll(c7gVar.a);
+                    } catch (Exception e) {
+                        qe4.g(e, true);
+                    }
+                    pm.h3(new Runnable() { // from class: b7g
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            byte b4 = b3;
+                            ArrayList arrayList22 = arrayList2;
+                            ba4 ba4Var2 = ba4Var;
+                            switch (b4) {
+                                case 0:
+                                    for (int i = 0; i < arrayList22.size(); i++) {
+                                        d7g d7gVar2 = (d7g) arrayList22.get(i);
+                                        ((HashMap) ba4Var2.d).put(d7gVar2.b, d7gVar2);
+                                    }
+                                    ba4Var2.a = true;
+                                    ba4Var2.b = false;
+                                    break;
+                                default:
+                                    File file2 = new File(le4.B(4), "webmetacache.dat");
+                                    if (!file2.exists()) {
+                                        try {
+                                            file2.createNewFile();
+                                        } catch (Exception e2) {
+                                            qe4.g(e2, true);
+                                            ba4Var2.c = false;
+                                            return;
+                                        }
+                                    }
+                                    c7g c7gVar2 = new c7g();
+                                    c7gVar2.a.addAll(arrayList22);
+                                    SerializedData serializedData2 = new SerializedData(c7gVar2.getObjectSize());
+                                    c7gVar2.serializeToStream(serializedData2);
+                                    try {
+                                        FileOutputStream fileOutputStream = new FileOutputStream(file2);
+                                        fileOutputStream.write(serializedData2.toByteArray());
+                                        fileOutputStream.close();
+                                    } catch (Exception e22) {
+                                        qe4.g(e22, true);
+                                    }
+                                    pm.h3(new a7g(ba4Var2, (byte) 2));
+                                    break;
+                            }
+                        }
+                    });
+                    break;
+                } else {
+                    ba4Var.a = true;
+                    break;
+                }
+            default:
+                ba4Var.c = false;
+                break;
         }
     }
 }

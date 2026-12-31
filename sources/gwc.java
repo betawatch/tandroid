@@ -2,31 +2,33 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class gwc extends rvc {
-    public long channel_id;
-    public int id;
-    public int views;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class gwc extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public fwc gift;
+    public exc state;
+    public ixc user_state;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateChannelMessageViews";
+        return "starGiftActiveAuctionState";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.channel_id = inputSerializedData.readInt64(z);
-        this.id = inputSerializedData.readInt32(z);
-        this.views = inputSerializedData.readInt32(z);
+        this.gift = fwc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.state = exc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.user_state = ixc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-232346616);
-        outputSerializedData.writeInt64(this.channel_id);
-        outputSerializedData.writeInt32(this.id);
-        outputSerializedData.writeInt32(this.views);
+        outputSerializedData.writeInt32(-753154979);
+        this.gift.serializeToStream(outputSerializedData);
+        this.state.serializeToStream(outputSerializedData);
+        this.user_state.serializeToStream(outputSerializedData);
     }
 }

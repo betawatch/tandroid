@@ -2,40 +2,24 @@
 
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class qfd extends TLObject {
-    public int cache_time;
-    public ArrayList<g4c> peer_types;
-    public long query_id;
-    public ntb result;
-    public ArrayList<k2d> users;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "messages.preparedInlineMessage";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.query_id = inputSerializedData.readInt64(z);
-        this.result = ntb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.peer_types = Vector.deserializeEnum(inputSerializedData, new rfe((byte) 8), z);
-        this.cache_time = inputSerializedData.readInt32(z);
-        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-11046771);
-        outputSerializedData.writeInt64(this.query_id);
-        this.result.serializeToStream(outputSerializedData);
-        Vector.serializeEnum(outputSerializedData, this.peer_types);
-        outputSerializedData.writeInt32(this.cache_time);
-        Vector.serialize(outputSerializedData, this.users);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public abstract class qfd extends TLObject {
+    /* JADX WARN: Multi-variable type inference failed */
+    public static qfd a(InputSerializedData inputSerializedData, int i, boolean z) {
+        sfd sfdVar;
+        if (i == -1021538482) {
+            sfdVar = new sfd();
+        } else if (i != 2045480115) {
+            sfdVar = null;
+        } else {
+            rfd rfdVar = new rfd();
+            rfdVar.external_exceptions = new ArrayList<>();
+            rfdVar.inapp_exceptions = new ArrayList<>();
+            sfdVar = rfdVar;
+        }
+        return (qfd) TLObject.TLdeserialize("account.WebBrowserSettings", sfdVar, inputSerializedData, i, z);
     }
 }

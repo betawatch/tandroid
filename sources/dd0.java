@@ -1,110 +1,38 @@
 // default package
 
 import android.app.Activity;
-import android.content.Context;
-import android.content.Intent;
-import android.os.Build;
-import java.util.ArrayList;
-import org.telegram.messenger.FilesMigrationService;
-import org.telegram.messenger.a;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class dd0 extends dz0 {
-    public final /* synthetic */ byte k1 = 1;
-    public e l1;
+public final class dd0 extends FrameLayout {
+    private Path a;
+    public final Paint b;
+    public final /* synthetic */ ld0 c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dd0(qd0 qd0Var, Activity activity) {
-        super(activity, true);
-        this.l1 = qd0Var;
+    public dd0(ld0 ld0Var, Activity activity) {
+        super(activity);
+        this.c = ld0Var;
+        this.a = new Path();
+        this.b = new Paint(1);
     }
 
-    @Override // dz0
-    public final boolean A() {
-        switch (this.k1) {
-            case 1:
-                return false;
-            default:
-                return super.A();
-        }
-    }
-
-    @Override // dz0
-    public final void C() {
-        switch (this.k1) {
-            case 0:
-                super.C();
-                qd0 qd0Var = (qd0) this.l1;
-                nm.a3(qd0Var.getParentActivity(), qd0Var.getClassGuid());
-                qd0Var.U = null;
-                break;
-            default:
-                super.C();
-                break;
-        }
-    }
-
-    @Override // dz0, android.app.Dialog, android.content.DialogInterface, zh0
-    public final void dismiss() {
-        switch (this.k1) {
-            case 0:
-                super.dismiss();
-                qd0 qd0Var = (qd0) this.l1;
-                qd0Var.M.I1(qd0Var.h0);
-                qd0Var.f = true;
-                qd0Var.fragmentView.invalidate();
-                qd0Var.e.animate().setListener(new g0(this, (byte) 18)).alpha(0.0f).setDuration(200L).start();
-                break;
-            default:
-                super.dismiss();
-                FilesMigrationService.e = null;
-                break;
-        }
-    }
-
-    @Override // dz0
-    public final boolean z() {
-        switch (this.k1) {
-            case 1:
-                return false;
-            default:
-                return super.z();
-        }
-    }
-
-    public final void z0() {
-        Activity parentActivity = ((an3) this.l1).getParentActivity();
-        boolean z = false;
-        boolean z2 = parentActivity.checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") == 0;
-        int i = Build.VERSION.SDK_INT;
-        if ((i >= 33 && parentActivity.checkSelfPermission("android.permission.READ_MEDIA_IMAGES") == 0 && parentActivity.checkSelfPermission("android.permission.READ_MEDIA_VIDEO") == 0 && parentActivity.checkSelfPermission("android.permission.READ_MEDIA_AUDIO") == 0) || (i < 33 && parentActivity.checkSelfPermission("android.permission.READ_EXTERNAL_STORAGE") == 0)) {
-            z = true;
-        }
-        if (z && z2) {
-            boolean z3 = FilesMigrationService.c;
-            a.b.startService(new Intent(a.b, (Class<?>) FilesMigrationService.class));
-            dismiss();
-            return;
-        }
-        ArrayList arrayList = new ArrayList();
-        if (!z) {
-            if (i >= 33) {
-                arrayList.add("android.permission.READ_MEDIA_IMAGES");
-                arrayList.add("android.permission.READ_MEDIA_VIDEO");
-                arrayList.add("android.permission.READ_MEDIA_AUDIO");
-            } else {
-                arrayList.add("android.permission.READ_EXTERNAL_STORAGE");
-            }
-        }
-        if (!z2) {
-            arrayList.add("android.permission.WRITE_EXTERNAL_STORAGE");
-        }
-        parentActivity.requestPermissions((String[]) arrayList.toArray(new String[arrayList.size()]), 4);
-    }
-
-    public /* synthetic */ dd0(Context context, boolean z) {
-        super(context, z);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Paint paint = this.b;
+        ave.m(paint);
+        paint.setColor(ave.u0(ave.A8, this.c.getResourceProvider()));
+        paint.setAlpha((int) (getAlpha() * 255.0f));
+        RectF rectF = pm.P;
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        this.a.rewind();
+        this.a.addRoundRect(rectF, pm.M(12.0f), pm.M(12.0f), Path.Direction.CW);
+        canvas.drawPath(this.a, paint);
+        super.dispatchDraw(canvas);
     }
 }

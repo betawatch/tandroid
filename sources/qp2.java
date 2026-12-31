@@ -1,84 +1,183 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import java.util.AbstractMap;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class qp2 implements nbf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ up2 b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public abstract class qp2 implements Iterator {
+    public final /* synthetic */ byte a = 0;
+    public int b;
+    public int c;
+    public int d;
+    public final /* synthetic */ AbstractMap e;
 
-    public /* synthetic */ qp2(up2 up2Var, byte b) {
-        this.a = b;
-        this.b = up2Var;
+    public qp2(sp2 sp2Var, byte b) {
+        this.e = sp2Var;
+        this.b = sp2Var.f;
+        this.c = sp2Var.isEmpty() ? -1 : 0;
+        this.d = -1;
     }
 
-    @Override // nbf
-    public final void a(Object obj, Object obj2) {
-        ArrayList<uzb> arrayList;
-        TLRPC.ChatPhoto chatPhoto;
-        byte b = this.a;
-        int i = 0;
-        up2 up2Var = this.b;
-        switch (b) {
+    public abstract Object a(int i);
+
+    public abstract Object b(int i);
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        switch (this.a) {
             case 0:
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (tL_error != null) {
-                    v41.b0(up2Var).g0(tL_error, false);
-                    break;
+                if (this.c >= 0) {
+                }
+                break;
+            case 1:
+                if (this.c >= 0) {
                 }
                 break;
             default:
-                ArrayList arrayList2 = (ArrayList) obj;
-                arrayList2.add(v6f.l(ex7.V1, up2Var.s));
-                if (qe2.y(1, up2Var.M)) {
-                    bxb bxbVar = up2Var.M;
-                    v6f c = v6f.c(ex7.W1, R.drawable.outline_profile_photo, fj6.M0((bxbVar == null || (chatPhoto = bxbVar.photo) == null || (chatPhoto instanceof TLRPC.TL_chatPhotoEmpty)) ? 2131751774 : 2131751775, null));
-                    c.r = true;
-                    arrayList2.add(c);
-                    arrayList2.add(v6f.G(2, nm.M(14.0f)));
-                    arrayList2.add(v6f.u(0, fj6.M0(2131751797, null)));
-                    arrayList2.add(v6f.j(7, up2Var.r));
-                    arrayList2.add(v6f.G(1, nm.M(14.0f)));
-                }
-                if (qe2.w(2, up2Var.M)) {
-                    arrayList2.add(v6f.u(3, fj6.M0(2131751795, null)));
-                    v6f z = v6f.z(ex7.f2, fj6.M0(2131751766, null), fj6.M0(2131751765, null));
-                    z.N(up2Var.n);
-                    arrayList2.add(z);
-                    v6f z2 = v6f.z(ex7.g2, fj6.M0(2131751764, null), fj6.M0(2131751763, null));
-                    z2.N(!up2Var.n);
-                    arrayList2.add(z2);
-                    arrayList2.add(v6f.G(4, nm.M(14.0f)));
-                }
-                if (qe2.N(up2Var.M)) {
-                    String M0 = fj6.M0(2131751888, null);
-                    dxb dxbVar = up2Var.N;
-                    arrayList2.add(v6f.d(ex7.X1, R.drawable.msg_admins, M0, dxbVar != null ? Integer.toString(dxbVar.admins_count) : ""));
-                    String M02 = fj6.M0(2131751818, null);
-                    dxb dxbVar2 = up2Var.N;
-                    arrayList2.add(v6f.d(ex7.Y1, R.drawable.community_requests_outline_24, M02, dxbVar2 != null ? Integer.toString(dxbVar2.requests_pending) : ""));
-                    String M03 = fj6.M0(2131751804, null);
-                    dxb dxbVar3 = up2Var.N;
-                    arrayList2.add(v6f.d(ex7.Z1, R.drawable.msg_user_remove, M03, dxbVar3 != null ? Integer.toString(dxbVar3.kicked_count) : ""));
-                }
-                arrayList2.add(v6f.G(5, nm.M(14.0f)));
-                v6f c2 = v6f.c(ex7.b2, R.drawable.msg_groups_create, fj6.M0(2131751841, null));
-                c2.r = true;
-                arrayList2.add(c2);
-                dxb dxbVar4 = up2Var.N;
-                if (dxbVar4 != null && (arrayList = dxbVar4.linked_peers) != null) {
-                    int size = arrayList.size();
-                    while (i < size) {
-                        uzb uzbVar = arrayList.get(i);
-                        i++;
-                        arrayList2.add(v6f.x(up2Var.getMessagesController().f2(gj3.n(uzbVar.peer))));
-                    }
-                    break;
+                if (this.c >= 0) {
                 }
                 break;
         }
+        return false;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        byte b = this.a;
+        AbstractMap abstractMap = this.e;
+        Object obj = null;
+        switch (b) {
+            case 0:
+                sp2 sp2Var = (sp2) abstractMap;
+                if (sp2Var.f != this.b) {
+                    uh.c();
+                    break;
+                } else if (!hasNext()) {
+                    c85.o();
+                    break;
+                } else {
+                    int i = this.c;
+                    this.d = i;
+                    obj = a(i);
+                    int i2 = this.c + 1;
+                    this.c = i2 < sp2Var.h ? i2 : -1;
+                    break;
+                }
+            case 1:
+                sp2 sp2Var2 = (sp2) abstractMap;
+                if (sp2Var2.f != this.b) {
+                    uh.c();
+                    break;
+                } else if (!hasNext()) {
+                    c85.o();
+                    break;
+                } else {
+                    int i3 = this.c;
+                    this.d = i3;
+                    obj = b(i3);
+                    int i4 = this.c + 1;
+                    this.c = i4 < sp2Var2.h ? i4 : -1;
+                    break;
+                }
+            default:
+                sp2 sp2Var3 = (sp2) abstractMap;
+                if (sp2Var3.f != this.b) {
+                    uh.c();
+                    break;
+                } else if (!hasNext()) {
+                    c85.o();
+                    break;
+                } else {
+                    int i5 = this.c;
+                    this.d = i5;
+                    obj = b(i5);
+                    int i6 = this.c + 1;
+                    this.c = i6 < sp2Var3.h ? i6 : -1;
+                    break;
+                }
+        }
+        return obj;
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        byte b = this.a;
+        AbstractMap abstractMap = this.e;
+        switch (b) {
+            case 0:
+                sp2 sp2Var = (sp2) abstractMap;
+                if (sp2Var.f != this.b) {
+                    uh.c();
+                    break;
+                } else {
+                    a7i.p("no calls to next() since the last call to remove()", this.d >= 0);
+                    this.b += 32;
+                    int i = this.d;
+                    Object obj = sp2.x;
+                    sp2Var.remove(sp2Var.g(i));
+                    this.c--;
+                    this.d = -1;
+                    break;
+                }
+            case 1:
+                sp2 sp2Var2 = (sp2) abstractMap;
+                int i2 = sp2Var2.f;
+                int i3 = this.b;
+                if (i2 != i3) {
+                    uh.c();
+                    break;
+                } else {
+                    int i4 = this.d;
+                    if (!(i4 >= 0)) {
+                        une.b("no calls to next() since the last call to remove()");
+                        break;
+                    } else {
+                        this.b = i3 + 32;
+                        Object[] objArr = sp2Var2.d;
+                        objArr.getClass();
+                        sp2Var2.remove(objArr[i4]);
+                        this.c--;
+                        this.d = -1;
+                        break;
+                    }
+                }
+            default:
+                sp2 sp2Var3 = (sp2) abstractMap;
+                int i5 = sp2Var3.f;
+                int i6 = this.b;
+                if (i5 != i6) {
+                    uh.c();
+                    break;
+                } else {
+                    int i7 = this.d;
+                    if (!(i7 >= 0)) {
+                        une.b("no calls to next() since the last call to remove()");
+                        break;
+                    } else {
+                        this.b = i6 + 32;
+                        Object[] objArr2 = sp2Var3.d;
+                        objArr2.getClass();
+                        sp2Var3.remove(objArr2[i7]);
+                        this.c--;
+                        this.d = -1;
+                        break;
+                    }
+                }
+        }
+    }
+
+    public qp2(sp2 sp2Var, char c) {
+        this.e = sp2Var;
+        this.b = sp2Var.f;
+        this.c = sp2Var.isEmpty() ? -1 : 0;
+        this.d = -1;
+    }
+
+    public qp2(sp2 sp2Var) {
+        this.e = sp2Var;
+        this.b = sp2Var.f;
+        this.c = sp2Var.isEmpty() ? -1 : 0;
+        this.d = -1;
     }
 }

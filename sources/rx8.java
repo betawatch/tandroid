@@ -1,55 +1,107 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PrivacyControlActivity;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.os.Build;
+import android.view.View;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rx8 implements ubf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sx8 b;
+public final class rx8 {
+    public static final float[] n = new ColorMatrix().getArray();
+    public static final float[] o;
+    public static final bj5 p;
+    public final y25 a;
+    public final x25 b;
+    public final en0 c;
+    public final en0 d;
+    public final en0 e;
+    public final h45 f;
+    public final en0 g;
+    public final ed9 h = new ed9(0, false);
+    public final ed9 i = new ed9(0, false);
+    public int j;
+    public boolean k;
+    public float l;
+    public float m;
 
-    public /* synthetic */ rx8(sx8 sx8Var, byte b) {
-        this.a = b;
-        this.b = sx8Var;
+    static {
+        ColorMatrix colorMatrix = new ColorMatrix();
+        pm.i(colorMatrix, 0.65f);
+        pm.p2(colorMatrix, 0.5f);
+        o = colorMatrix.getArray();
+        p = new bj5((byte) 25);
     }
 
-    @Override // ubf
-    public final void a(Object obj) {
-        osb osbVar;
-        int i;
-        int i2;
-        byte b = this.a;
-        sx8 sx8Var = this.b;
-        switch (b) {
-            case 0:
-                PrivacyControlActivity privacyControlActivity = sx8Var.d;
-                privacyControlActivity.Q = ((Integer) obj).intValue();
-                nm.Z3(privacyControlActivity.o0, privacyControlActivity.c);
-                privacyControlActivity.W0();
-                break;
-            default:
-                osb osbVar2 = (osb) obj;
-                tpd tpdVar = new tpd();
-                tpdVar.birthday = osbVar2;
-                PrivacyControlActivity privacyControlActivity2 = sx8Var.d;
-                l2d c2 = privacyControlActivity2.getMessagesController().c2(privacyControlActivity2.getUserConfig().e());
-                if (c2 != null) {
-                    osbVar = c2.birthday;
-                    c2.flags2 |= 32;
-                    c2.birthday = osbVar2;
-                    privacyControlActivity2.getMessagesStorage().r2(c2, false);
+    public rx8(j35 j35Var, xh0 xh0Var) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            xh0Var.m = true;
+            y25 y25Var = xh0Var.h;
+            this.a = y25Var;
+            this.b = y25Var != null ? y25Var.d(4) : null;
+        } else {
+            this.a = null;
+            this.b = null;
+        }
+        b45 qx8Var = new qx8(this, null);
+        b45 qx8Var2 = new qx8(this, new px8(xh0Var.c));
+        this.c = a(j35Var, qx8Var);
+        en0 a = a(j35Var, qx8Var2);
+        this.d = a;
+        a.k = true;
+        h45 h45Var = new h45(qx8Var2, new px8(xh0Var.g));
+        this.f = h45Var;
+        en0 a2 = a(j35Var, h45Var);
+        this.e = a2;
+        a2.k = true;
+        this.g = a(j35Var, new px8(xh0Var.c));
+    }
+
+    public final en0 a(j35 j35Var, b45 b45Var) {
+        en0 en0Var = new en0(b45Var, b45Var, b45Var);
+        en0Var.j = j35Var;
+        en0Var.g = this.h;
+        en0Var.f = this.i;
+        return en0Var;
+    }
+
+    public final void b() {
+        Iterator it = this.i.iterator();
+        while (it.hasNext()) {
+            ((cn0) it.next()).updateColors();
+        }
+        Iterator it2 = this.h.iterator();
+        while (it2.hasNext()) {
+            ((View) it2.next()).invalidate();
+        }
+    }
+
+    public final void c(float f) {
+        y25 y25Var;
+        ColorMatrixColorFilter colorMatrixColorFilter;
+        if (this.l != f) {
+            this.l = f;
+            if (Build.VERSION.SDK_INT >= 31 && (y25Var = this.a) != null) {
+                if (f > 0.0f) {
+                    float[] fArr = n;
+                    int length = fArr.length;
+                    float[] fArr2 = new float[length];
+                    for (int i = 0; i < length; i++) {
+                        fArr2[i] = pm.V1(fArr[i], o[i], f);
+                    }
+                    colorMatrixColorFilter = new ColorMatrixColorFilter(fArr2);
                 } else {
-                    osbVar = null;
+                    colorMatrixColorFilter = null;
                 }
-                privacyControlActivity2.getMessagesController().n2();
-                privacyControlActivity2.getConnectionsManager().sendRequest(tpdVar, new pc8(sx8Var, c2, osbVar, (byte) 3), 1024);
-                i = ((e) privacyControlActivity2).currentAccount;
-                mk7.w1(i).A4(0L, "BIRTHDAY_SETUP");
-                i2 = ((e) privacyControlActivity2).currentAccount;
-                ex7.f(i2).k(ex7.p5, new Object[0]);
-                privacyControlActivity2.Y0(true);
-                break;
+                if (y25Var.k != colorMatrixColorFilter) {
+                    y25Var.k = colorMatrixColorFilter;
+                    for (int i2 = 0; i2 < y25Var.b; i2++) {
+                        ((w25) y25Var.a.get(i2)).c(colorMatrixColorFilter);
+                    }
+                }
+            }
+            b();
         }
     }
 }

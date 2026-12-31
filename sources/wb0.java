@@ -1,32 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class wb0 extends sb4 {
-    public final Integer a;
+public final class wb0 {
+    public final String a;
+    public final long b;
+    public final long c;
 
-    public wb0(Integer num) {
-        this.a = num;
+    public wb0(long j, long j2, String str) {
+        this.a = str;
+        this.b = j;
+        this.c = j2;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof sb4)) {
-            return false;
+        if (obj instanceof wb0) {
+            wb0 wb0Var = (wb0) obj;
+            if (this.a.equals(wb0Var.a) && this.b == wb0Var.b && this.c == wb0Var.c) {
+                return true;
+            }
         }
-        Integer num = this.a;
-        wb0 wb0Var = (wb0) ((sb4) obj);
-        return num == null ? wb0Var.a == null : num.equals(wb0Var.a);
+        return false;
     }
 
     public final int hashCode() {
-        Integer num = this.a;
-        return 1000003 ^ (num == null ? 0 : num.hashCode());
+        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
+        long j = this.b;
+        long j2 = this.c;
+        return ((hashCode ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2));
     }
 
     public final String toString() {
-        return "ExternalPRequestContext{originAssociatedProductId=" + this.a + "}";
+        StringBuilder sb = new StringBuilder("InstallationTokenResult{token=");
+        sb.append(this.a);
+        sb.append(", tokenExpirationTimestamp=");
+        sb.append(this.b);
+        sb.append(", tokenCreationTimestamp=");
+        return zo6.r(sb, this.c, "}");
     }
 }

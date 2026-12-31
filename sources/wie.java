@@ -1,63 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class wie extends FrameLayout {
-    public static Paint d;
-    public final TextView a;
-    public int b;
-    public float c;
+public final class wie extends TLMethod {
+    public long amount;
+    public int duration;
+    public long random_id;
+    public String slug;
 
-    public wie(Context context) {
-        super(context);
-        this.c = 1.0f;
-        if (d == null) {
-            d = new Paint(1);
-        }
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setTextColor(-14606047);
-        textView.setTextSize(1, 16.0f);
-        textView.setLines(1);
-        textView.setMaxLines(1);
-        textView.setSingleLine(true);
-        textView.setGravity((fj6.a0 ? 5 : 3) | 16);
-        textView.setPadding(0, 0, 0, nm.M(3.0f));
-        boolean z = fj6.a0;
-        addView(textView, euh.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? 21 : 57, 0.0f, z ? 57 : 21, 0.0f));
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return erd.a(inputSerializedData, i, z);
     }
 
-    @Override // android.view.View
-    public float getAlpha() {
-        return this.c;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.sendStarGiftOnchainOffer";
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int i = this.b;
-        if (i != 0) {
-            d.setColor(i);
-            d.setAlpha((int) (this.c * 255.0f));
-            canvas.drawCircle(!fj6.a0 ? nm.M(28.0f) : getMeasuredWidth() - nm.M(28.0f), getMeasuredHeight() / 2, nm.M(10.0f), d);
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(50.0f), TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public void setAlpha(float f) {
-        this.c = f;
-        invalidate();
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1250062274);
+        outputSerializedData.writeString(this.slug);
+        outputSerializedData.writeInt64(this.amount);
+        outputSerializedData.writeInt32(this.duration);
+        outputSerializedData.writeInt64(this.random_id);
     }
 }

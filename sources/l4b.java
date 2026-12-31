@@ -1,31 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class l4b extends s61 {
-    public final ule T;
-    public String U;
-    public int V;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class l4b extends ce2 {
+    public final /* synthetic */ boolean[] g1;
+    public final /* synthetic */ t4b h1;
+    public final /* synthetic */ n4b i1;
 
-    public l4b(Context context, ule uleVar) {
-        super(context);
-        this.T = uleVar;
-        ane.X(this, yle.A6, uleVar);
-        setTextSize(1, 14.0f);
-        setPadding(0, nm.M(4.0f), 0, nm.M(4.0f));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public l4b(n4b n4bVar, long j, long j2, jqb jqbVar, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z, boolean[] zArr, t4b t4bVar) {
+        super(j, j2, jqbVar, null, tL_chatBannedRights, str, 0, true, z, null);
+        this.i1 = n4bVar;
+        this.g1 = zArr;
+        this.h1 = t4bVar;
     }
 
-    public final void f(String str, int i, n1b n1bVar) {
-        if (str == this.U && this.V == i) {
-            return;
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        if (!z && z2 && this.g1[0]) {
+            t4b t4bVar = this.h1;
+            if (j41.a(t4bVar)) {
+                j41.C(this.i1.a.first_name, t4bVar).j();
+            }
         }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(oz3.m(str, getPaint().getFontMetricsInt(), false, null, 0));
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) t61.b(dc.R0(i), n1bVar != null ? new n19(this, n1bVar, i, (byte) 16) : null, this.T, null));
-        setText(spannableStringBuilder);
-        this.U = str;
-        this.V = i;
     }
 }

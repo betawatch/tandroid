@@ -5,7 +5,7 @@ import java.util.Spliterator;
 import java.util.function.Consumer;
 import java.util.function.DoubleConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
 public final /* synthetic */ class s0 implements u0 {
     public final /* synthetic */ Spliterator.OfDouble a;
@@ -39,7 +39,7 @@ public final /* synthetic */ class s0 implements u0 {
         return this.a.estimateSize();
     }
 
-    @Override // j$.util.d1
+    @Override // j$.util.c1
     public final /* synthetic */ void forEachRemaining(Object obj) {
         this.a.forEachRemaining((Spliterator.OfDouble) obj);
     }
@@ -63,12 +63,12 @@ public final /* synthetic */ class s0 implements u0 {
         return this.a.hashCode();
     }
 
-    @Override // j$.util.d1
+    @Override // j$.util.c1
     public final /* synthetic */ boolean tryAdvance(Object obj) {
         return this.a.tryAdvance((Spliterator.OfDouble) obj);
     }
 
-    @Override // j$.util.u0, j$.util.d1, j$.util.Spliterator
+    @Override // j$.util.u0, j$.util.c1, j$.util.Spliterator
     public final /* synthetic */ u0 trySplit() {
         return a(this.a.trySplit());
     }
@@ -93,13 +93,13 @@ public final /* synthetic */ class s0 implements u0 {
         return this.a.tryAdvance(doubleConsumer);
     }
 
-    @Override // j$.util.d1, j$.util.Spliterator
-    public final /* synthetic */ d1 trySplit() {
-        return b1.a(this.a.trySplit());
+    @Override // j$.util.c1, j$.util.Spliterator
+    public final /* synthetic */ c1 trySplit() {
+        return a1.a(this.a.trySplit());
     }
 
     @Override // j$.util.Spliterator
     public final /* synthetic */ Spliterator trySplit() {
-        return e1.a(this.a.trySplit());
+        return d1.a(this.a.trySplit());
     }
 }

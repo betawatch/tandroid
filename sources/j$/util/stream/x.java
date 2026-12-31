@@ -3,23 +3,23 @@ package j$.util.stream;
 import j$.util.Objects;
 import java.util.function.DoubleConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class x extends g5 {
+public final class x extends i5 {
     public boolean b;
     public final j$.util.e0 c;
     public final /* synthetic */ y d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x(y yVar, n5 n5Var) {
-        super(n5Var);
+    public x(y yVar, p5 p5Var) {
+        super(p5Var);
         this.d = yVar;
-        n5 n5Var2 = this.a;
-        Objects.requireNonNull(n5Var2);
-        this.c = new j$.util.e0(n5Var2, (byte) 1);
+        p5 p5Var2 = this.a;
+        Objects.requireNonNull(p5Var2);
+        this.c = new j$.util.e0(p5Var2, (byte) 1);
     }
 
-    @Override // j$.util.stream.k5, java.util.function.DoubleConsumer
+    @Override // j$.util.stream.m5, j$.util.stream.p5
     public final void accept(double d) {
         f0 f0Var = (f0) ((j$.time.v) this.d.m).apply(d);
         if (f0Var != null) {
@@ -47,12 +47,12 @@ public final class x extends g5 {
         }
     }
 
-    @Override // j$.util.stream.g5, j$.util.stream.n5
+    @Override // j$.util.stream.i5, j$.util.stream.p5
     public final void n(long j) {
         this.a.n(-1L);
     }
 
-    @Override // j$.util.stream.g5, j$.util.stream.n5
+    @Override // j$.util.stream.i5, j$.util.stream.p5
     public final boolean q() {
         this.b = true;
         return this.a.q();

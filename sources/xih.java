@@ -1,18 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class xih implements s08 {
+public final class xih implements lw7 {
     public static final xih a = new xih();
-    public static final lf4 b = new lf4("maxLabels", h50.o(zkg.i(kqg.class, new cpg(1))));
-    public static final lf4 c = new lf4("confidenceThreshold", h50.o(zkg.i(kqg.class, new cpg(2))));
-    public static final lf4 d = new lf4("customLocalModelOptions", h50.o(zkg.i(kqg.class, new cpg(3))));
 
-    @Override // s64
-    public final void a(Object obj, Object obj2) {
-        t08 t08Var = (t08) obj2;
-        t08Var.a(b, null);
-        t08Var.a(c, ((f3i) obj).a);
-        t08Var.a(d, null);
+    static {
+        emg.o(loa.q(ykg.class, emg.k(loa.q(ykg.class, new xjg(1)), 2)));
+    }
+
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

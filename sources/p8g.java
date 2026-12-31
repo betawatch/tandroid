@@ -1,43 +1,75 @@
 // default package
 
-import android.app.PendingIntent;
-import android.content.Context;
-import android.content.Intent;
-import android.os.Looper;
-import android.os.Message;
-import android.util.Log;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class p8g extends yi9 {
-    public final Context a;
-    public final /* synthetic */ v75 b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class p8g {
+    public static final Pattern c = Pattern.compile("\\[voice=\"([^\"]*)\"\\]");
+    public static final Pattern d = Pattern.compile("^((?:[0-9]*\\.)?[0-9]+)(px|em|%)$");
+    public final h48 a = new h48();
+    public final StringBuilder b = new StringBuilder();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p8g(v75 v75Var, Context context) {
-        super(Looper.myLooper() == null ? Looper.getMainLooper() : Looper.myLooper(), (byte) 1);
-        this.b = v75Var;
-        this.a = context.getApplicationContext();
+    public static String a(h48 h48Var, StringBuilder sb) {
+        boolean z = false;
+        sb.setLength(0);
+        int i = h48Var.b;
+        int i2 = h48Var.c;
+        while (i < i2 && !z) {
+            char c2 = (char) h48Var.a[i];
+            if ((c2 < 'A' || c2 > 'Z') && ((c2 < 'a' || c2 > 'z') && !((c2 >= '0' && c2 <= '9') || c2 == '#' || c2 == '-' || c2 == '.' || c2 == '_'))) {
+                z = true;
+            } else {
+                i++;
+                sb.append(c2);
+            }
+        }
+        h48Var.O(i - h48Var.b);
+        return sb.toString();
     }
 
-    @Override // android.os.Handler
-    public final void handleMessage(Message message) {
-        int i = message.what;
-        if (i != 1) {
-            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 39);
-            sb.append("Don't know how to handle this message: ");
-            sb.append(i);
-            Log.w("GoogleApiAvailability", sb.toString());
-            return;
+    public static String b(h48 h48Var, StringBuilder sb) {
+        c(h48Var);
+        if (h48Var.a() == 0) {
+            return null;
         }
-        int i2 = w75.a;
-        v75 v75Var = this.b;
-        Context context = this.a;
-        int c = v75Var.c(context, i2);
-        int i3 = p85.e;
-        if (c == 1 || c == 2 || c == 3 || c == 9) {
-            Intent a = v75Var.a(c, context, "n");
-            v75Var.g(context, c, a == null ? null : PendingIntent.getActivity(context, 0, a, 201326592));
+        String a = a(h48Var, sb);
+        return !a.isEmpty() ? a : String.valueOf((char) h48Var.A());
+    }
+
+    public static void c(h48 h48Var) {
+        while (true) {
+            for (boolean z = true; h48Var.a() > 0 && z; z = false) {
+                int i = h48Var.b;
+                byte[] bArr = h48Var.a;
+                byte b = bArr[i];
+                char c2 = (char) b;
+                if (c2 == '\t' || c2 == '\n' || c2 == '\f' || c2 == '\r' || c2 == ' ') {
+                    h48Var.O(1);
+                } else {
+                    int i2 = h48Var.c;
+                    int i3 = i + 2;
+                    if (i3 <= i2) {
+                        int i4 = i + 1;
+                        if (b == 47 && bArr[i4] == 42) {
+                            while (true) {
+                                int i5 = i3 + 1;
+                                if (i5 >= i2) {
+                                    break;
+                                }
+                                if (((char) bArr[i3]) == '*' && ((char) bArr[i5]) == '/') {
+                                    i3 += 2;
+                                    i2 = i3;
+                                } else {
+                                    i3 = i5;
+                                }
+                            }
+                            h48Var.O(i2 - h48Var.b);
+                        }
+                    }
+                }
+            }
+            return;
         }
     }
 }

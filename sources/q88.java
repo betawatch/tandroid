@@ -1,20 +1,13 @@
 // default package
 
-import android.app.ActivityManager;
-import android.os.Build;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public interface q88 {
+    void G0(fje fjeVar);
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class q88 {
-    public static final boolean a;
+    void Q();
 
-    static {
-        ClassLoader classLoader;
-        char[] cArr = r88.d;
-        boolean z = true;
-        if (!aug.a("robolectric", Build.FINGERPRINT) && (((classLoader = r88.class.getClassLoader()) == null || (classLoader.getResource("androidx/test/espresso/Espresso.class") == null && classLoader.getResource("org/junit/runner/Runner.class") == null && classLoader.getResource("androidx/test/platform/app/InstrumentationRegistry.class") == null)) && !ActivityManager.isRunningInTestHarness())) {
-            z = false;
-        }
-        a = z;
-    }
+    boolean R(String str, String str2, boolean z, f4c f4cVar, anc ancVar);
+
+    void Y(led ledVar);
 }

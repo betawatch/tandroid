@@ -1,6 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public interface u8h extends y8h {
+public final class u8h implements lw7 {
+    public static final u8h a = new u8h();
+    public static final hd4 b = new hd4("logEventKey", c50.o(emg.j(yxg.class, new rwg(1))));
+    public static final hd4 c = new hd4("eventCount", c50.o(emg.j(yxg.class, new rwg(2))));
+    public static final hd4 d = new hd4("inferenceDurationStats", c50.o(emg.j(yxg.class, new rwg(3))));
+
+    @Override // u44
+    public final void a(Object obj, Object obj2) {
+        a3h a3hVar = (a3h) obj;
+        mw7 mw7Var = (mw7) obj2;
+        mw7Var.a(b, a3hVar.a);
+        mw7Var.a(c, a3hVar.b);
+        mw7Var.a(d, a3hVar.c);
+    }
 }

@@ -1,32 +1,44 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class lyc extends rvc {
-    public long bot_id;
-    public int qts;
-    public long user_id;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public abstract class lyc extends TLObject {
+    public bnc peer;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "updateManagedBot";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.user_id = inputSerializedData.readInt64(z);
-        this.bot_id = inputSerializedData.readInt64(z);
-        this.qts = inputSerializedData.readInt32(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1216408986);
-        outputSerializedData.writeInt64(this.user_id);
-        outputSerializedData.writeInt64(this.bot_id);
-        outputSerializedData.writeInt32(this.qts);
+    public static lyc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tycVar;
+        switch (i) {
+            case -1779253276:
+                tycVar = new tyc();
+                break;
+            case -1269320843:
+                tycVar = new pyc();
+                break;
+            case -670195363:
+                tycVar = new myc();
+                break;
+            case -382740222:
+                tycVar = new qyc();
+                break;
+            case -110658899:
+                tycVar = new nyc();
+                break;
+            case 621656824:
+                tycVar = new syc();
+                break;
+            case 1617438738:
+                tycVar = new oyc();
+                break;
+            case 2069236235:
+                tycVar = new ryc();
+                break;
+            default:
+                tycVar = null;
+                break;
+        }
+        return (lyc) TLObject.TLdeserialize("StarsTransactionPeer", tycVar, inputSerializedData, i, z);
     }
 }

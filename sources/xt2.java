@@ -1,62 +1,103 @@
 // default package
 
-import android.content.SharedPreferences;
+import j$.util.Objects;
+import java.io.IOException;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class xt2 extends bu2 {
-    public final boolean d;
-    public final int e;
-    public volatile boolean f;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class xt2 implements yu3 {
+    public final /* synthetic */ byte a;
+    public String b;
 
-    public xt2(int i, String str, boolean z) {
-        super(str);
-        this.d = z;
-        this.e = i;
-        this.f = z;
+    public xt2(String str) {
+        this.a = (byte) 2;
+        str.getClass();
+        this.b = str;
     }
 
-    @Override // bu2
-    public final boolean b(SharedPreferences.Editor editor, pcc pccVar) {
-        boolean z;
-        if (!(pccVar instanceof rcc) || (z = ((rcc) pccVar).value) == this.f) {
-            return false;
+    public static xt2 d(h48 h48Var) {
+        String str;
+        h48Var.O(2);
+        int A = h48Var.A();
+        int i = A >> 1;
+        byte b = 1;
+        int A2 = ((A & 1) << 5) | ((h48Var.A() >> 3) & 31);
+        if (i == 4 || i == 5 || i == 7 || i == 8) {
+            str = "dvhe";
+        } else if (i == 9) {
+            str = "dvav";
+        } else {
+            if (i != 10) {
+                return null;
+            }
+            str = "dav1";
         }
-        this.f = z;
-        editor.putBoolean(e(), z);
-        return true;
+        StringBuilder sb = new StringBuilder(str);
+        sb.append(i < 10 ? ".0" : ".");
+        sb.append(i);
+        sb.append(A2 < 10 ? ".0" : ".");
+        sb.append(A2);
+        return new xt2(sb.toString(), b);
     }
 
-    @Override // bu2
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.e != 2) {
-            return false;
-        }
-        boolean z = this.f;
-        boolean z2 = this.d;
-        if (z == z2) {
-            return false;
-        }
-        this.f = z2;
-        editor.remove(e());
-        return true;
+    public static CharSequence e(Object obj) {
+        Objects.requireNonNull(obj);
+        return obj instanceof CharSequence ? (CharSequence) obj : obj.toString();
     }
 
-    @Override // bu2
-    public final void d(SharedPreferences sharedPreferences) {
+    @Override // yu3
+    public final int a(int i) {
+        return -1;
+    }
+
+    @Override // yu3
+    public final boolean b(int i) {
+        return false;
+    }
+
+    public final void c(StringBuilder sb, Iterator it) {
         try {
-            this.f = sharedPreferences.getBoolean(e(), this.d);
-        } catch (ClassCastException e) {
-            ug4.g(e, true);
-            this.f = this.d;
+            if (it.hasNext()) {
+                sb.append(e(it.next()));
+                while (it.hasNext()) {
+                    sb.append((CharSequence) this.b);
+                    sb.append(e(it.next()));
+                }
+            }
+        } catch (IOException e) {
+            xi7.j(e);
         }
     }
 
-    public final boolean f() {
-        return this.f;
+    @Override // yu3
+    public final char charAt(int i) {
+        return this.b.charAt(i);
+    }
+
+    @Override // yu3
+    public final int length() {
+        return this.b.length();
+    }
+
+    @Override // yu3
+    public final CharSequence subSequence(int i, int i2) {
+        return this.b.subSequence(i, i2);
     }
 
     public final String toString() {
-        return this.a + "=" + this.f;
+        switch (this.a) {
+            case 3:
+                return this.b;
+            case 4:
+                return "<" + this.b + '>';
+            default:
+                return super.toString();
+        }
+    }
+
+    public /* synthetic */ xt2(String str, byte b) {
+        this.a = b;
+        this.b = str;
     }
 }

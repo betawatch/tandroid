@@ -1,61 +1,48 @@
 // default package
 
 import android.content.Context;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class f38 implements Runnable {
-    public final /* synthetic */ m1b H;
-    public final /* synthetic */ Context a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ TL_stars.TL_starGiftUnique c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ ule e;
-    public final /* synthetic */ ubf f;
-    public final /* synthetic */ v41 h;
-    public final /* synthetic */ long n;
-    public final /* synthetic */ TLRPC.TL_textWithEntities r;
-    public final /* synthetic */ boolean s;
-    public final /* synthetic */ Runnable w;
-    public final /* synthetic */ Runnable x;
-    public final /* synthetic */ um9 y;
+public final class f38 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
+    public float a0;
+    public float b0;
+    public final a61 c0;
+    public boolean d0;
 
-    public /* synthetic */ f38(Context context, int i, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, ule uleVar, ubf ubfVar, v41 v41Var, long j2, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z, Runnable runnable, Runnable runnable2, um9 um9Var, m1b m1bVar) {
-        this.a = context;
-        this.b = i;
-        this.c = tL_starGiftUnique;
-        this.d = j;
-        this.e = uleVar;
-        this.f = ubfVar;
-        this.h = v41Var;
-        this.n = j2;
-        this.r = tL_textWithEntities;
-        this.s = z;
-        this.w = runnable;
-        this.x = runnable2;
-        this.y = um9Var;
-        this.H = m1bVar;
+    public f38(g38 g38Var, Context context) {
+        super(context, g38Var.m1);
+        this.c0 = new a61(this);
+        this.d0 = true;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        Context context = this.a;
-        int i = this.b;
-        long j = this.n;
-        TLRPC.TL_textWithEntities tL_textWithEntities = this.r;
-        boolean z = this.s;
-        ule uleVar = this.e;
-        ubf ubfVar = this.f;
-        v41 v41Var = this.h;
-        n38 n38Var = new n38(context, i, j, tL_textWithEntities, z, uleVar, ubfVar, v41Var, this.w, this.x, this.y, this.H);
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
-        Boolean valueOf = Boolean.valueOf(tL_starGiftUnique.fixed_sale);
-        ubfVar.a(Boolean.TRUE);
-        m9e m9eVar = new m9e();
-        m9eVar.slug = tL_starGiftUnique.slug;
-        ConnectionsManager.getInstance(i).sendRequest(m9eVar, new e95(ubfVar, i, context, uleVar, v41Var, valueOf, this.d, n38Var));
+    @Override // org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float a = this.c0.a(0.05f);
+        if (a < 1.0f) {
+            canvas.save();
+            canvas.scale(a, a, this.a0, this.b0);
+        }
+        super.dispatchDraw(canvas);
+        if (a < 1.0f) {
+            canvas.restore();
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        int action = motionEvent.getAction();
+        a61 a61Var = this.c0;
+        if (action == 0) {
+            this.a0 = motionEvent.getX();
+            this.b0 = motionEvent.getY();
+            a61Var.c(this.d0);
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            a61Var.c(false);
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

@@ -1,21 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public enum g7h implements wth {
-    b(0),
-    c(1),
-    d(2);
+public final class g7h implements lw7 {
+    public static final g7h a = new g7h();
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    g7h(int i) {
-        this.a = i;
+    static {
+        emg.o(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, new tkg(1)), 2)), 3)));
     }
 
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "<" + g7h.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

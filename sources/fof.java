@@ -1,27 +1,34 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class fof extends CharacterStyle implements UpdateAppearance {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class fof implements Runnable {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ VideoPlayerHolderBase b;
+    public final /* synthetic */ float c;
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
+    public /* synthetic */ fof(VideoPlayerHolderBase videoPlayerHolderBase, float f, byte b) {
+        this.a = b;
+        this.b = videoPlayerHolderBase;
+        this.c = f;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        float f = this.c;
+        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
+        switch (b) {
             case 0:
-                int alpha = textPaint.getAlpha();
-                textPaint.setColor(iof.S3);
-                textPaint.setAlpha((int) (alpha * 1.0f));
+                videoPlayerHolderBase.lambda$setSpeed$5(f);
+                break;
+            case 1:
+                videoPlayerHolderBase.lambda$play$7(f);
                 break;
             default:
-                int alpha2 = textPaint.getAlpha();
-                textPaint.setColor(vof.e2);
-                textPaint.setAlpha(alpha2 / 2);
-                textPaint.clearShadowLayer();
+                videoPlayerHolderBase.lambda$setVolume$10(f);
                 break;
         }
     }

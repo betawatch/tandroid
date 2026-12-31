@@ -1,69 +1,82 @@
 // default package
 
 import android.content.Context;
-import android.view.ContextThemeWrapper;
 import android.view.View;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class z06 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
-    public final /* synthetic */ byte a0 = 0;
-    public final /* synthetic */ Object b0;
+public final class z06 extends FrameLayout implements tue {
+    public final kpa a;
+    public final de0 b;
+    public boolean c;
+    public int d;
+    public final /* synthetic */ a16 e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z06(h16 h16Var, Context context, ule uleVar, int i) {
-        super(R.drawable.popup_fixed_alert4, i, uleVar, context);
-        this.b0 = h16Var;
+    public z06(a16 a16Var, Context context) {
+        super(context);
+        this.e = a16Var;
+        int i = ave.c6;
+        this.d = ave.v0(null, i, false);
+        kpa kpaVar = new kpa(context);
+        this.a = kpaVar;
+        kpaVar.setTextSize(16);
+        kpaVar.setEllipsizeByGradient(true);
+        kpaVar.setRightPadding(pm.M(68.0f));
+        bwe.W(kpaVar, ave.d5, null);
+        addView(kpaVar, g2i.d(0, -2.0f, 19, 19.0f, 0.0f, 19.0f, 0.0f));
+        de0 de0Var = new de0(context, false);
+        this.b = de0Var;
+        de0Var.a.a = true;
+        de0Var.setStyle(11);
+        de0Var.setAvatarsTextSize(pm.M(22.0f));
+        addView(de0Var, g2i.d(56, -1.0f, 21, 0.0f, 0.0f, 4.0f, 0.0f));
+        setBackground(ave.W(ave.v0(null, i, false), 0, 4));
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        switch (this.a0) {
-            case 1:
-                super.onAttachedToWindow();
-                qi6.a((axe) ((odf) this.b0).k);
-                break;
-            default:
-                super.onAttachedToWindow();
-                break;
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        switch (this.a0) {
-            case 1:
-                super.onDetachedFromWindow();
-                qi6.m.remove((axe) ((odf) this.b0).k);
-                break;
-            default:
-                super.onDetachedFromWindow();
-                break;
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout, android.widget.FrameLayout, android.view.View
+    @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        int i3;
-        switch (this.a0) {
-            case 0:
-                h16 h16Var = (h16) this.b0;
-                if (this == h16Var.H && (i3 = h16Var.p0) > 0) {
-                    i2 = View.MeasureSpec.makeMeasureSpec(Math.min(i3, View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2));
-                }
-                super.onMeasure(i, i2);
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
+        View view = (View) getParent();
+        if (view != null && view.getWidth() > 0) {
+            i = View.MeasureSpec.makeMeasureSpec(view.getWidth(), TLObject.FLAG_30);
+        }
+        this.c = true;
+        kpa kpaVar = this.a;
+        kpaVar.setVisibility(8);
+        super.onMeasure(i, i2);
+        kpaVar.setVisibility(0);
+        kpaVar.getLayoutParams().width = getMeasuredWidth();
+        this.c = false;
+        this.e.g();
+        super.onMeasure(i, i2);
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.c) {
+            return;
+        }
+        super.requestLayout();
+    }
+
+    @Override // tue
+    public final void updateColors() {
+        try {
+            int v0 = ave.v0(null, ave.c6, false);
+            if (v0 != this.d) {
+                this.d = v0;
+                ave.G1(getBackground(), v0, true);
+                invalidate();
+            }
+        } catch (Exception e) {
+            qe4.g(e, true);
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z06(odf odfVar, ContextThemeWrapper contextThemeWrapper) {
-        super(0, 0, null, contextThemeWrapper);
-        this.b0 = odfVar;
+    @Override // tue
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

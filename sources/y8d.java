@@ -1,106 +1,68 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLParseException;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class y8d extends l8d {
-    private int flags;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "auth.sentCode";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
+public final class y8d extends u8d {
+    @Override // u8d, org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        TLObject t8dVar;
-        this.flags = inputSerializedData.readInt32(z);
-        int readInt32 = inputSerializedData.readInt32(z);
-        g8d g8dVar = null;
-        switch (readInt32) {
-            case -2113903484:
-                t8dVar = new t8d();
-                break;
-            case -1542017919:
-                t8dVar = new x8d();
-                break;
-            case -1521934870:
-                t8dVar = new u8d();
-                break;
-            case -1425815847:
-                t8dVar = new r8d();
-                break;
-            case -1284008785:
-                t8dVar = new w8d();
-                break;
-            case -1073693790:
-                t8dVar = new v8d();
-                break;
-            case -648651719:
-                t8dVar = new s8d();
-                break;
-            case -196020837:
-                t8dVar = new p8d();
-                break;
-            case 10475318:
-                t8dVar = new q8d();
-                break;
-            case 1035688326:
-                t8dVar = new n8d();
-                break;
-            case 1398007207:
-                t8dVar = new o8d();
-                break;
-            default:
-                t8dVar = null;
-                break;
-        }
-        this.type = (m8d) TLObject.TLdeserialize("auth.SentCodeType", t8dVar, inputSerializedData, readInt32, z);
-        this.phone_code_hash = inputSerializedData.readString(z);
+        int readInt32 = inputSerializedData.readInt32(z) & (-2130706433);
+        this.flags = readInt32;
+        this.blocked = TLObject.hasFlag(readInt32, 1);
+        this.phone_calls_available = TLObject.hasFlag(this.flags, 16);
+        this.phone_calls_private = TLObject.hasFlag(this.flags, 32);
+        this.can_pin_message = TLObject.hasFlag(this.flags, 128);
+        this.has_scheduled = TLObject.hasFlag(this.flags, TLObject.FLAG_12);
+        this.video_calls_available = TLObject.hasFlag(this.flags, TLObject.FLAG_13);
+        this.voice_messages_forbidden = TLObject.hasFlag(this.flags, TLObject.FLAG_20);
+        this.translations_disabled = TLObject.hasFlag(this.flags, TLObject.FLAG_23);
+        this.id = inputSerializedData.readInt64(z);
         if (TLObject.hasFlag(this.flags, 2)) {
-            int readInt322 = inputSerializedData.readInt32(z);
-            switch (readInt322) {
-                case -702884114:
-                    g8dVar = g8d.d;
-                    break;
-                case 116234636:
-                    g8dVar = g8d.c;
-                    break;
-                case 577556219:
-                    g8dVar = g8d.b;
-                    break;
-                case 1923290508:
-                    g8dVar = g8d.e;
-                    break;
-                case 1948046307:
-                    g8dVar = g8d.a;
-                    break;
-            }
-            if (g8dVar == null) {
-                TLParseException.doThrowOrLog(inputSerializedData, "auth.CodeType", readInt322, z);
-            }
-            this.next_type = g8dVar;
+            this.about = inputSerializedData.readString(z);
+        }
+        this.settings = nnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_21)) {
+            this.personal_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
         if (TLObject.hasFlag(this.flags, 4)) {
-            this.timeout = inputSerializedData.readInt32(z);
+            this.profile_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1577067778);
-        outputSerializedData.writeInt32(this.flags);
-        this.type.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.phone_code_hash);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.next_type.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_22)) {
+            this.fallback_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeInt32(this.timeout);
+        this.notify_settings = knc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.bot_info = qlb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.pinned_msg_id = inputSerializedData.readInt32(z);
+        }
+        this.common_chats_count = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 2048)) {
+            this.folder_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_14)) {
+            this.ttl_period = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 32768)) {
+            this.theme = jbi.a(inputSerializedData.readString(z));
+        }
+        if (TLObject.hasFlag(this.flags, 65536)) {
+            this.private_forward_name = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 131072)) {
+            this.bot_group_admin_rights = jqb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 262144)) {
+            this.bot_broadcast_admin_rights = jqb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_19)) {
+            Vector.deserialize(inputSerializedData, new zgc((byte) 28), z);
+            this.flags &= -524289;
         }
     }
 }

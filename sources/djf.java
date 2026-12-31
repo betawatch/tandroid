@@ -1,352 +1,178 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.util.SparseArray;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.WeakHashMap;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public abstract class djf extends e {
-    public final SparseArray a;
-    public tx5 b;
-    public cjf c;
-    public int d;
-    public float e;
-    public boolean f;
-    public boolean h;
-    public String n;
-    public int r;
-    public Runnable s;
+public class djf extends FrameLayout {
+    public ValueAnimator a;
+    public float b;
+    public boolean c;
+    public Boolean d;
+    public final /* synthetic */ fjf e;
 
-    public djf() {
-        super(null);
-        this.a = new SparseArray();
-        this.d = -1;
-        this.e = 0.0f;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public djf(fjf fjfVar, Context context) {
+        super(context);
+        this.e = fjfVar;
+        this.c = false;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public void addThemeColorKeys(HashSet hashSet) {
-        super.addThemeColorKeys(hashSet);
-        SparseArray sparseArray = this.a;
-        int size = sparseArray.size();
-        for (int i = 0; i < size; i++) {
-            bjf bjfVar = (bjf) sparseArray.valueAt(i);
-            if (bjfVar != null) {
-                e eVar = bjfVar.a;
-                if (eVar.fragmentView != null) {
-                    eVar.addThemeColorKeys(hashSet);
+    @Override // android.view.ViewGroup, android.view.View
+    public void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(0, getPaddingTop(), getMeasuredWidth(), getMeasuredHeight());
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f;
+        canvas.save();
+        fjf fjfVar = this.e;
+        Drawable drawable = fjfVar.p1;
+        RectF rectF = fjfVar.v1;
+        int M = pm.M(6.0f) + (fjfVar.w1 - fjfVar.u0);
+        int M2 = (fjfVar.w1 - fjfVar.u0) - pm.M(13.0f);
+        int M3 = pm.M(50.0f) + getMeasuredHeight();
+        int i = fjfVar.u0;
+        int i2 = pm.m;
+        int i3 = M2 + i2;
+        int i4 = M + i2;
+        int i5 = (M3 + i) - i2;
+        float translationY = getTranslationY() + i + i3;
+        int i6 = pm.m;
+        if (translationY < (i6 << 1)) {
+            int min = (int) Math.min(i6, ((r8 - i3) - fjfVar.u0) - getTranslationY());
+            i3 -= min;
+            i5 += min;
+            f = 1.0f - Math.min(1.0f, (min << 1) / pm.m);
+        } else {
+            f = 1.0f;
+        }
+        float translationY2 = getTranslationY() + fjfVar.u0 + i3;
+        float f2 = pm.m;
+        int min2 = translationY2 < f2 ? (int) Math.min(f2, ((r7 - i3) - fjfVar.u0) - getTranslationY()) : 0;
+        drawable.setBounds(0, i3, getMeasuredWidth(), i5);
+        drawable.draw(canvas);
+        if (!fjfVar.L1) {
+            if (f != 1.0f) {
+                ave.q0.setColor(fjfVar.y1);
+                rectF.set(fjfVar.v0, fjfVar.u0 + i3, getMeasuredWidth() - fjfVar.v0, pm.M(24.0f) + fjfVar.u0 + i3);
+                canvas.drawRoundRect(rectF, pm.M(12.0f) * f, pm.M(12.0f) * f, ave.q0);
+            }
+            int M4 = pm.M(36.0f);
+            rectF.set((getMeasuredWidth() - M4) / 2, i4, (getMeasuredWidth() + M4) / 2, pm.M(4.0f) + i4);
+            ave.q0.setColor(ave.v0(null, fjfVar.B1, false));
+            canvas.drawRoundRect(rectF, pm.M(2.0f), pm.M(2.0f), ave.q0);
+        }
+        if (min2 > 0) {
+            ave.q0.setColor(fjfVar.y1);
+        }
+        boolean z = min2 > pm.m / 2;
+        Boolean bool = this.d;
+        if (bool == null || bool.booleanValue() != z) {
+            boolean z2 = pm.B(ave.u0(ave.b5, fjfVar.K0)) > 0.721f;
+            boolean z3 = pm.B(ave.s(ave.u0(ave.m8, fjfVar.K0), 855638016)) > 0.721f;
+            this.d = Boolean.valueOf(z);
+            if (!z) {
+                z2 = z3;
+            }
+            pm.s3(fjfVar.getWindow(), z2);
+        }
+        canvas.restore();
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            float y = motionEvent.getY();
+            fjf fjfVar = this.e;
+            if (y < fjfVar.w1) {
+                fjfVar.dismiss();
+                return true;
+            }
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.e.H0();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int M;
+        int size = View.MeasureSpec.getSize(i2);
+        this.c = true;
+        fjf fjfVar = this.e;
+        u98 u98Var = fjfVar.m1;
+        int i3 = fjfVar.v0;
+        setPadding(i3, pm.m, i3, 0);
+        this.c = false;
+        int paddingTop = size - getPaddingTop();
+        if (fjfVar.d) {
+            M = pm.M(8.0f);
+            fjfVar.n0(false);
+            int i4 = fjfVar.w1;
+            if (i4 != 0) {
+                float f = i4;
+                this.b = f;
+                setTranslationY(f);
+                ValueAnimator valueAnimator = this.a;
+                if (valueAnimator != null) {
+                    valueAnimator.removeAllListeners();
+                    this.a.cancel();
                 }
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(this.b, 0.0f);
+                this.a = ofFloat;
+                ofFloat.addUpdateListener(new fbb(this, (byte) 21));
+                this.a.setDuration(250L);
+                this.a.setInterpolator(kb.w);
+                this.a.addListener(new msa(this, (byte) 26));
+                this.a.start();
+            } else if (this.a != null) {
+                setTranslationY(this.b);
             }
+        } else {
+            M = (paddingTop - ((paddingTop / 5) * 3)) + pm.M(8.0f);
+            fjfVar.s0 = true;
         }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void clearViews() {
-        cjf cjfVar = this.c;
-        if (cjfVar != null) {
-            this.d = cjfVar.getCurrentPosition();
+        if (u98Var.getPaddingTop() != M) {
+            this.c = true;
+            u98Var.setPadding(0, M, 0, 0);
+            this.c = false;
         }
-        SparseArray sparseArray = this.a;
-        int size = sparseArray.size();
-        for (int i = 0; i < size; i++) {
-            bjf bjfVar = (bjf) sparseArray.valueAt(i);
-            if (bjfVar != null) {
-                e eVar = bjfVar.a;
-                if (bjfVar.d) {
-                    eVar.onPause();
-                    bjfVar.d = false;
-                }
-                eVar.clearViews();
-            }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return !this.e.L && super.onTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.c) {
+            return;
         }
-        super.clearViews();
+        super.requestLayout();
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final a createActionBar(Context context) {
-        return null;
-    }
-
-    /* JADX WARN: Type inference failed for: r3v4, types: [boolean, int] */
-    @Override // org.telegram.ui.ActionBar.e
-    public View createView(Context context) {
-        byte b = 1;
-        this.hasOwnBackground = true;
-        yq6 yq6Var = (yq6) this;
-        this.b = new tx5((byte) 5, context, yq6Var);
-        cjf cjfVar = new cjf(this, context);
-        this.c = cjfVar;
-        int i = this.d;
-        int i2 = i;
-        if (i == -1) {
-            ?? r3 = yq6Var.w;
-            this.d = r3;
-            i2 = r3;
-        }
-        cjfVar.setPosition(i2);
-        this.c.setAdapter(new ap0((byte) 11, context, this));
-        this.b.addView(this.c, euh.c(-1.0f, -1));
-        tx5 tx5Var = this.b;
-        this.fragmentView = tx5Var;
-        nhf nhfVar = new nhf(this, b);
-        WeakHashMap weakHashMap = cif.a;
-        uhf.i(tx5Var, nhfVar);
-        return this.fragmentView;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean drawEdgeNavigationBar() {
-        return false;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public ArrayList getThemeDescriptions() {
-        ArrayList arrayList = new ArrayList();
-        SparseArray sparseArray = this.a;
-        int size = sparseArray.size();
-        for (int i = 0; i < size; i++) {
-            bjf bjfVar = (bjf) sparseArray.valueAt(i);
-            if (bjfVar != null) {
-                e eVar = bjfVar.a;
-                if (eVar.fragmentView != null) {
-                    arrayList.addAll(eVar.getThemeDescriptions());
-                }
-            }
-        }
-        return arrayList;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void h0() {
-        SparseArray sparseArray = this.a;
-        int size = sparseArray.size();
-        for (int i = 0; i < size; i++) {
-            bjf bjfVar = (bjf) sparseArray.valueAt(i);
-            int keyAt = sparseArray.keyAt(i);
-            if (bjfVar != null) {
-                e eVar = bjfVar.a;
-                if (eVar.fragmentView != null) {
-                    float p = this.c.p(keyAt);
-                    boolean z = this.f;
-                    float f = z ? this.e : 0.0f;
-                    boolean z2 = this.h;
-                    if (bjfVar.g <= 0.0f && p > 0.0f && z) {
-                        ((xq6) eVar).L();
-                    }
-                    bjfVar.g = p;
-                    float f2 = bjfVar.f;
-                    float f3 = f * p;
-                    bjfVar.f = f3;
-                    boolean z3 = true;
-                    boolean z4 = f3 > f2;
-                    if (!bjfVar.d && p > 0.0f && z && eVar.fragmentView != null) {
-                        eVar.onResume();
-                        bjfVar.d = true;
-                    }
-                    if (!bjfVar.e && ((f2 == 0.0f || f2 == 1.0f) && f2 != f3 && Math.abs(f2 - f3) != 1.0f)) {
-                        eVar.onTransitionAnimationStart(z4, false);
-                        bjfVar.e = true;
-                    }
-                    if (bjfVar.e && f2 != f3) {
-                        eVar.onTransitionAnimationProgress(z4, z4 ? f3 : 1.0f - f3);
-                    }
-                    if (bjfVar.e && (f3 == 0.0f || f3 == 1.0f)) {
-                        eVar.onTransitionAnimationEnd(z4, false);
-                        bjfVar.e = false;
-                    }
-                    boolean z5 = bjfVar.c;
-                    if (z5 || f3 < 1.0f) {
-                        z3 = z5;
-                    } else {
-                        eVar.onBecomeFullyVisible();
-                        bjfVar.c = true;
-                    }
-                    if (z3 && ((f3 == 0.0f && !z2) || p == 0.0f)) {
-                        eVar.onBecomeFullyHidden();
-                        bjfVar.c = false;
-                    }
-                    if (bjfVar.d && ((f3 == 0.0f && !z) || p == 0.0f)) {
-                        eVar.onPause();
-                        bjfVar.d = false;
-                    }
-                }
-            }
-        }
-    }
-
-    public abstract e i0(int i);
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isLightStatusBar() {
-        e k0 = k0();
-        return (k0 == null || k0.fragmentView == null) ? super.isLightStatusBar() : k0.isLightStatusBar();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    public final void j0(int i) {
-        SparseArray sparseArray = this.a;
-        bjf bjfVar = (bjf) sparseArray.get(i);
-        if (bjfVar != null) {
-            e eVar = bjfVar.a;
-            if (bjfVar.c) {
-                eVar.onBecomeFullyHidden();
-            }
-            if (bjfVar.d) {
-                eVar.onPause();
-            }
-            eVar.onFragmentDestroy();
-            eVar.setParentLayout(null);
-        }
-        sparseArray.remove(i);
-    }
-
-    public final e k0() {
-        cjf cjfVar = this.c;
-        if (cjfVar == null) {
-            return null;
-        }
-        bjf bjfVar = (bjf) this.a.get(cjfVar.getCurrentPosition());
-        if (bjfVar != null) {
-            return bjfVar.a;
-        }
-        return null;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public boolean onBackPressed(boolean z) {
-        if (!hasShownSheet()) {
-            e k0 = k0();
-            gva simpleActionBar = k0 != null ? k0.getSimpleActionBar() : null;
-            if (simpleActionBar == null || (simpleActionBar.i0 == null && (simpleActionBar.R || !simpleActionBar.Q))) {
-                if (k0 == null || k0.onBackPressed(z)) {
-                    return super.onBackPressed(z);
-                }
-            } else if (z) {
-                simpleActionBar.S();
-                return false;
-            }
-        } else if (z) {
-            closeSheet();
-            return false;
-        }
-        return false;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onBecomeFullyHidden() {
-        super.onBecomeFullyHidden();
-        this.e = 0.0f;
-        this.h = false;
-        h0();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onBecomeFullyVisible() {
-        super.onBecomeFullyVisible();
-        this.e = 1.0f;
-        this.h = true;
-        h0();
-        checkSystemBarColors();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        SparseArray sparseArray = this.a;
-        int size = sparseArray.size();
-        for (int i = 0; i < size; i++) {
-            bjf bjfVar = (bjf) sparseArray.valueAt(i);
-            boolean z = bjfVar.b;
-            e eVar = bjfVar.a;
-            if (z) {
-                eVar.onFragmentDestroy();
-                eVar.setParentLayout(null);
-            }
-        }
-        sparseArray.clear();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public void onPause() {
-        super.onPause();
-        this.f = false;
-        h0();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onRequestPermissionsResultFragment(int i, String[] strArr, int[] iArr) {
-        e k0 = k0();
-        if (k0 != null) {
-            k0.onRequestPermissionsResultFragment(i, strArr, iArr);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public void onResume() {
-        super.onResume();
-        this.f = true;
-        checkSystemBarColors();
-        h0();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public void onThemeColorsChanged() {
-        super.onThemeColorsChanged();
-        SparseArray sparseArray = this.a;
-        int size = sparseArray.size();
-        for (int i = 0; i < size; i++) {
-            bjf bjfVar = (bjf) sparseArray.valueAt(i);
-            if (bjfVar != null) {
-                e eVar = bjfVar.a;
-                if (eVar.fragmentView != null) {
-                    try {
-                        eVar.onThemeColorsChanged();
-                    } catch (Exception e) {
-                        ug4.g(e, true);
-                    }
-                }
-            }
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationProgress(boolean z, float f) {
-        super.onTransitionAnimationProgress(z, f);
-        if (!z) {
-            f = 1.0f - f;
-        }
-        this.e = f;
-        h0();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void setTitleOverlayText(String str, int i, Runnable runnable) {
-        super.setTitleOverlayText(str, i, runnable);
-        this.n = str;
-        this.r = i;
-        this.s = runnable;
-        SparseArray sparseArray = this.a;
-        int size = sparseArray.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            bjf bjfVar = (bjf) sparseArray.valueAt(i2);
-            if (bjfVar != null) {
-                bjfVar.a.setTitleOverlayText(str, i, runnable);
-            }
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void setTitleOverlayTextIfActionBarAttached(String str, int i, Runnable runnable) {
-        setTitleOverlayText(str, i, runnable);
+    @Override // android.view.View
+    public void setTranslationY(float f) {
+        super.setTranslationY(f);
+        invalidate();
     }
 }

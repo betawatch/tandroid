@@ -1,132 +1,58 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.text.TextUtils;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.util.regex.Pattern;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public abstract class qwf {
-    public static final Pattern a = Pattern.compile("^(.+_\\d+_.+_v\\d+(_debug)?\\.jpg|-?\\d+_-?\\d+\\.jpg|wallpaper_thumb_-?\\d+\\.png)$");
-    public static final Object b = new Object();
-    public static volatile File c;
+public final /* synthetic */ class qwf implements yjf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x005c, code lost:
-    
-        if (r1 == false) goto L36;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static boolean a(File file, File file2) {
-        boolean z = false;
-        if (file == null) {
-            return false;
-        }
-        if (file.equals(file2)) {
-            return true;
-        }
-        synchronized (b) {
-            File file3 = new File(file2.getParentFile(), file2.getName() + ".tmp");
-            try {
-                FileInputStream fileInputStream = new FileInputStream(file);
-                try {
-                    FileOutputStream fileOutputStream = new FileOutputStream(file3);
-                    try {
-                        fileOutputStream.getChannel().transferFrom(fileInputStream.getChannel(), 0L, fileInputStream.getChannel().size());
-                        fileOutputStream.getFD().sync();
-                        fileOutputStream.close();
-                        fileInputStream.close();
-                        z = file3.renameTo(file2);
-                    } finally {
-                    }
-                } finally {
-                }
-            } finally {
-                try {
-                    return z;
-                } finally {
-                }
-            }
-        }
-        return z;
+    public /* synthetic */ qwf(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public static File b(String str) {
-        File file = c;
-        if (file == null) {
-            file = new File(a.h(), "wallpaper");
-            file.mkdirs();
-            c = file;
-        }
-        if (str == null) {
-            return new File(file, ".none");
-        }
-        File file2 = new File(file, str);
-        if (file2.exists()) {
-            return file2;
-        }
-        synchronized (b) {
-            File file3 = new File(a.h(), str);
-            return (!file3.isFile() || file2.exists() || file3.renameTo(file2)) ? file2 : file3;
-        }
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:20:0x004a, code lost:
-    
-        if (r0 == false) goto L28;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static boolean c(Bitmap bitmap, Bitmap.CompressFormat compressFormat, File file) {
-        boolean z = false;
-        if (bitmap == null) {
-            return false;
-        }
-        synchronized (b) {
-            File file2 = new File(file.getParentFile(), file.getName() + ".tmp");
-            try {
-                FileOutputStream fileOutputStream = new FileOutputStream(file2);
-                try {
-                    if (!bitmap.compress(compressFormat, 87, fileOutputStream)) {
-                        fileOutputStream.close();
-                        return false;
-                    }
-                    fileOutputStream.flush();
-                    fileOutputStream.getFD().sync();
-                    fileOutputStream.close();
-                    z = file2.renameTo(file);
-                } finally {
+    @Override // yjf
+    public final void a(Object obj) {
+        kgf kgfVar;
+        byte b;
+        byte b2 = this.a;
+        Object obj2 = this.b;
+        switch (b2) {
+            case 0:
+                ((vwf) ((r7g) obj2).d).l(obj);
+                break;
+            case 1:
+                pm.h3(new psf((y1g) obj2, (t8d) obj, r1));
+                break;
+            case 2:
+                c2g c2gVar = (c2g) obj2;
+                r1 = ((Integer) obj).intValue() == 0 ? (byte) 12 : (byte) 24;
+                if (c2gVar.a != r1) {
+                    c2gVar.a = r1;
+                    c2gVar.e0(c2gVar.getParentActivity());
+                    c2gVar.k0();
+                    c2gVar.h.setText(c2gVar.s != null ? rf6.V(null, null, 2131742498, Integer.valueOf(r1)) : rf6.V(null, null, 2131742496, Integer.valueOf(r1)));
+                    break;
                 }
-            } finally {
-                try {
-                    return z;
-                } finally {
+                break;
+            case 3:
+                n6g n6gVar = (n6g) obj2;
+                n6gVar.r = ((ArrayList) obj).size();
+                za zaVar = n6gVar.a;
+                if (zaVar != null && (kgfVar = zaVar.j3) != null && zaVar.K) {
+                    kgfVar.O(true);
+                    break;
                 }
-            }
+                break;
+            default:
+                ybg ybgVar = (ybg) obj2;
+                if (((e16) obj) == e16.d && ((b = ybgVar.s) == 2 || b == 3)) {
+                    ybgVar.s = (byte) 1;
+                }
+                ybgVar.h.run();
+                break;
         }
-    }
-
-    public static File d(String str) {
-        String str2;
-        if (TextUtils.isEmpty(str)) {
-            str2 = null;
-        } else {
-            str2 = Utilities.a(str) + ".wp";
-        }
-        return b(str2);
-    }
-
-    public static File e(String str) {
-        if (TextUtils.isEmpty(str)) {
-            str = null;
-        }
-        return b(str);
     }
 }

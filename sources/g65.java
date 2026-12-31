@@ -1,61 +1,123 @@
 // default package
 
-import android.graphics.Canvas;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
 import android.graphics.LinearGradient;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.RenderNode;
+import android.graphics.Shader;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class g65 extends iqh {
-    public final RenderNode a = aw1.r();
-    public final Paint b = new Paint(1);
-    public final /* synthetic */ j65 c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public class g65 {
+    public boolean a;
+    public boolean b;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public Shader i;
+    public boolean m;
+    public final Paint c = new Paint(1);
+    public final RectF h = new RectF();
+    public final Matrix j = new Matrix();
+    public Bitmap k = null;
+    public final int[] l = new int[4];
 
-    public g65(j65 j65Var) {
-        this.c = j65Var;
-    }
-
-    @Override // iqh
-    public final void a(Rect rect, RectF rectF) {
-        j65 j65Var = this.c;
-        if (j65Var.x || !this.a.hasDisplayList()) {
-            int width = rect.width();
-            int height = rect.height();
-            int i = j65Var.y;
-            float f = (i == 1 || i == 4) ? height : width;
-            k65 k65Var = j65Var.J;
-            k65Var.getClass();
-            LinearGradient l = j65Var.l(k65Var, f, 0.0f, j65Var.N, 1);
-            Paint paint = this.b;
-            paint.setShader(l);
-            this.a.setPosition(0, 0, width, height);
-            this.a.beginRecording().drawRect(0.0f, 0.0f, width, height, paint);
-            this.a.endRecording();
-            paint.setShader(null);
-            j65Var.x = false;
+    public final int a() {
+        int i = this.d;
+        int i2 = this.e;
+        if (i2 != 0) {
+            i = en2.f(0.5f, i, i2);
         }
+        int i3 = this.f;
+        if (i3 != 0) {
+            i = en2.f(0.5f, i, i3);
+        }
+        int i4 = this.g;
+        return i4 != 0 ? en2.f(0.5f, i, i4) : i;
     }
 
-    @Override // iqh
-    public final void b() {
-        this.a.discardDisplayList();
+    public final void b(float f, float f2, float f3, float f4) {
+        RectF rectF = pm.P;
+        rectF.set(f, f2, f3, f4);
+        c(rectF);
     }
 
-    @Override // iqh
-    public final void c(Canvas canvas) {
-        canvas.drawRenderNode(this.a);
+    public final void c(RectF rectF) {
+        RectF rectF2 = this.h;
+        if (rectF2.top == rectF.top && rectF2.bottom == rectF.bottom && rectF2.left == rectF.left && rectF2.right == rectF.right) {
+            return;
+        }
+        rectF2.set(rectF);
+        e();
     }
 
-    @Override // iqh
-    public final boolean d() {
-        return this.a.hasDisplayList();
+    public final void d(int i, int i2, int i3, int i4) {
+        if (this.i != null && this.d == i && this.e == i2 && this.f == i3 && this.g == i4) {
+            return;
+        }
+        this.d = i;
+        int[] iArr = this.l;
+        iArr[0] = i;
+        this.e = i2;
+        iArr[1] = i2;
+        this.f = i3;
+        iArr[2] = i3;
+        this.g = i4;
+        iArr[3] = i4;
+        Paint paint = this.c;
+        if (i2 == 0) {
+            this.i = null;
+            paint.setShader(null);
+            paint.setColor(i);
+        } else if (i3 == 0) {
+            if (this.a && this.b) {
+                LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 80.0f, 80.0f, new int[]{i, i2}, (float[]) null, Shader.TileMode.CLAMP);
+                this.i = linearGradient;
+                paint.setShader(linearGradient);
+            } else {
+                LinearGradient linearGradient2 = new LinearGradient(this.a ? 80.0f : 0.0f, 0.0f, 0.0f, 80.0f, new int[]{i, i2}, (float[]) null, Shader.TileMode.CLAMP);
+                this.i = linearGradient2;
+                paint.setShader(linearGradient2);
+            }
+        } else if (!this.m) {
+            Bitmap bitmap = this.k;
+            if (bitmap == null) {
+                bitmap = Bitmap.createBitmap(60, 80, Bitmap.Config.ARGB_8888);
+                this.k = bitmap;
+            }
+            Utilities.generateGradient(bitmap, 0, 0.0f, iArr);
+            Bitmap bitmap2 = this.k;
+            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+            BitmapShader bitmapShader = new BitmapShader(bitmap2, tileMode, tileMode);
+            this.i = bitmapShader;
+            paint.setShader(bitmapShader);
+        } else if (this.a && this.b) {
+            LinearGradient linearGradient3 = new LinearGradient(0.0f, 0.0f, 80.0f, 80.0f, new int[]{i, i2, i3}, (float[]) null, Shader.TileMode.CLAMP);
+            this.i = linearGradient3;
+            paint.setShader(linearGradient3);
+        } else {
+            LinearGradient linearGradient4 = new LinearGradient(this.a ? 80.0f : 0.0f, 0.0f, 0.0f, 80.0f, new int[]{i, i2, i3}, (float[]) null, Shader.TileMode.CLAMP);
+            this.i = linearGradient4;
+            paint.setShader(linearGradient4);
+        }
+        e();
     }
 
-    @Override // iqh
-    public final void e(float f) {
-        this.a.setAlpha(f);
+    public void e() {
+        if (this.i == null) {
+            return;
+        }
+        RectF rectF = this.h;
+        float width = rectF.width() / 60.0f;
+        float height = rectF.height() / 80.0f;
+        Matrix matrix = this.j;
+        matrix.reset();
+        matrix.postTranslate(rectF.left, rectF.top);
+        matrix.preScale(width, height);
+        this.i.setLocalMatrix(matrix);
     }
 }

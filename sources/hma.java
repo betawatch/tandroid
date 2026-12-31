@@ -1,68 +1,97 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import android.util.Log;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public abstract class hma extends LinearLayout {
-    public TextView a;
-    public od6 b;
-    public TextView c;
-    public TextView d;
-    public int e;
-    public int f;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class hma extends ajb implements vu4 {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public final /* synthetic */ lma c;
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ hma(lma lmaVar, hx2 hx2Var, byte b) {
+        super(2, hx2Var);
+        this.a = b;
+        this.c = lmaVar;
     }
 
-    public void setType(int i) {
-        int i2 = this.f;
-        TextView textView = this.c;
-        od6 od6Var = this.b;
-        TextView textView2 = this.a;
-        TextView textView3 = this.d;
-        this.e = i;
-        if (i != 0) {
-            if (i == 1) {
-                textView2.setText(fj6.M0(2131742114, null));
-                od6Var.setText(fj6.M0(2131742113, null));
-                textView.setText(fj6.M0(2131742111, null));
-                textView3.setVisibility(0);
-                textView3.setText(fj6.M0(2131742112, null));
-                return;
-            }
-            if (i == 2) {
-                textView2.setText(fj6.M0(2131749185, null));
-                od6Var.setText(fj6.M0(2131749186, null));
-                textView.setText(fj6.M0(2131749187, null));
-                textView3.setVisibility(8);
-                return;
-            }
-            return;
+    @Override // ih0
+    public final hx2 create(Object obj, hx2 hx2Var) {
+        byte b = this.a;
+        lma lmaVar = this.c;
+        switch (b) {
+            case 0:
+                return new hma(lmaVar, hx2Var, (byte) 0);
+            default:
+                return new hma(lmaVar, hx2Var, (byte) 1);
         }
-        textView2.setText(fj6.a0(null, null, 2131752079, mob.l(new StringBuilder("+"), mk7.w1(i2).b2(Long.valueOf(t9f.h(i2).n)).phone, kh8.g())));
-        String M0 = fj6.M0(2131752078, null);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
-        int indexOf = M0.indexOf("**");
-        int lastIndexOf = M0.lastIndexOf("**");
-        if (indexOf >= 0 && lastIndexOf >= 0 && indexOf != lastIndexOf) {
-            spannableStringBuilder.replace(lastIndexOf, lastIndexOf + 2, (CharSequence) "");
-            spannableStringBuilder.replace(indexOf, indexOf + 2, (CharSequence) "");
-            try {
-                spannableStringBuilder.setSpan(new z6f(fj6.M0(2131752077, null), (oke) null), indexOf, lastIndexOf - 2, 33);
-            } catch (Exception e) {
-                ug4.g(e, true);
-            }
+    }
+
+    @Override // vu4
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        fgf fgfVar = fgf.a;
+        cy2 cy2Var = (cy2) obj;
+        hx2 hx2Var = (hx2) obj2;
+        switch (b) {
         }
-        od6Var.setText(spannableStringBuilder);
-        textView.setText(fj6.M0(2131752075, null));
-        textView3.setVisibility(0);
-        textView3.setText(fj6.M0(2131752076, null));
+        return ((hma) create(cy2Var, hx2Var)).invokeSuspend(fgfVar);
+    }
+
+    @Override // ih0
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        Object obj2 = fgf.a;
+        Object obj3 = dy2.a;
+        lma lmaVar = this.c;
+        hx2 hx2Var = null;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                if (z) {
+                    if (z) {
+                        x7i.b(obj);
+                        return obj2;
+                    }
+                    une.b("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                x7i.b(obj);
+                nw3 nw3Var = new nw3((Object) lmaVar.e.getData(), (Object) new gma(lmaVar, null), (byte) 7);
+                l83 l83Var = new l83(lmaVar, (byte) 2);
+                this.b = true;
+                return nw3Var.o(l83Var, this) == obj3 ? obj3 : obj2;
+            default:
+                boolean z2 = this.b;
+                try {
+                    if (!z2) {
+                        x7i.b(obj);
+                        a83 a83Var = lmaVar.e;
+                        jma jmaVar = new jma(lmaVar, hx2Var, (byte) 0);
+                        this.b = true;
+                        if (a83Var.a(jmaVar, this) == obj3) {
+                            obj2 = obj3;
+                        }
+                    } else {
+                        if (!z2) {
+                            une.b("call to 'resume' before 'invoke' with coroutine");
+                            return null;
+                        }
+                        x7i.b(obj);
+                    }
+                    return obj2;
+                } catch (Exception e) {
+                    Log.d("FirebaseSessions", "App backgrounded, failed to update data. Message: " + e.getMessage());
+                    gda gdaVar = lmaVar.h;
+                    if (gdaVar == null) {
+                        lv5.f("localSessionData");
+                        throw null;
+                    }
+                    lmaVar.d.getClass();
+                    lmaVar.h = gda.a(gdaVar, null, qye.a(), null, 5);
+                    return obj2;
+                }
+        }
     }
 }

@@ -1,40 +1,87 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract /* synthetic */ class se3 {
-    public static final /* synthetic */ int[] a;
+import android.opengl.GLES30;
+import java.util.ArrayDeque;
+import java.util.concurrent.ConcurrentLinkedQueue;
 
-    static {
-        int[] iArr = new int[x96.values().length];
-        try {
-            iArr[x96.ON_CREATE.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class se3 implements omf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
+
+    public /* synthetic */ se3(Object obj, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
+    }
+
+    @Override // omf
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                xe3 xe3Var = (xe3) this.c;
+                long j = this.b;
+                synchronized (xe3Var) {
+                    while (xe3Var.h.d() < xe3Var.h.c && xe3Var.i.f() <= j) {
+                        aue aueVar = xe3Var.h;
+                        ArrayDeque arrayDeque = aueVar.b;
+                        a7i.q(!arrayDeque.isEmpty());
+                        aueVar.a.add((t25) arrayDeque.remove());
+                        xe3Var.i.k();
+                        long k = xe3Var.j.k();
+                        if (k != -1) {
+                            GLES30.glDeleteSync(k);
+                        }
+                        wng.d();
+                    }
+                    xe3Var.c();
+                }
+                return;
+            case 1:
+                gf3 gf3Var = (gf3) this.c;
+                long j2 = this.b;
+                dk4 dk4Var = gf3Var.k;
+                m25 m25Var = gf3Var.c;
+                ConcurrentLinkedQueue concurrentLinkedQueue = dk4Var.k;
+                dk4Var.h.h();
+                if (dk4Var.o == null) {
+                    a7i.q(!dk4Var.p);
+                    if (concurrentLinkedQueue.isEmpty()) {
+                        return;
+                    }
+                    uye uyeVar = (uye) concurrentLinkedQueue.remove();
+                    dk4Var.i(m25Var, uyeVar.a, uyeVar.b, j2);
+                    if (concurrentLinkedQueue.isEmpty() && dk4Var.t) {
+                        hm2 hm2Var = dk4Var.w;
+                        hm2Var.getClass();
+                        hm2Var.D();
+                        dk4Var.t = false;
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                dk4 dk4Var2 = (dk4) this.c;
+                long j3 = this.b;
+                xv4 xv4Var = dk4Var2.m;
+                aue aueVar2 = dk4Var2.l;
+                a7i.q(dk4Var2.o != null);
+                while (aueVar2.d() < aueVar2.c && xv4Var.f() <= j3) {
+                    ArrayDeque arrayDeque2 = aueVar2.b;
+                    a7i.q(!arrayDeque2.isEmpty());
+                    aueVar2.a.add((t25) arrayDeque2.remove());
+                    xv4Var.k();
+                    long k2 = dk4Var2.n.k();
+                    if (k2 != -1) {
+                        GLES30.glDeleteSync(k2);
+                    }
+                    wng.d();
+                    dk4Var2.u.C();
+                }
+                return;
         }
-        try {
-            iArr[x96.ON_START.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            iArr[x96.ON_RESUME.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            iArr[x96.ON_PAUSE.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            iArr[x96.ON_STOP.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            iArr[x96.ON_DESTROY.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            iArr[x96.ON_ANY.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
-        a = iArr;
     }
 }

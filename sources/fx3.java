@@ -1,28 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class fx3 extends uo {
-    public final /* synthetic */ byte e0;
-    public final /* synthetic */ ox3 f0;
+import org.webrtc.EglThread;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ fx3(ox3 ox3Var, byte b) {
-        super(false, false, false);
-        this.e0 = b;
-        this.f0 = ox3Var;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class fx3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ EglThread b;
+
+    public /* synthetic */ fx3(EglThread eglThread, byte b) {
+        this.a = b;
+        this.b = eglThread;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void invalidateSelf() {
-        byte b = this.e0;
-        ox3 ox3Var = this.f0;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        EglThread eglThread = this.b;
         switch (b) {
             case 0:
-                ox3Var.invalidate();
+                eglThread.lambda$onRenderWindowOpen$2();
                 break;
             default:
-                ox3Var.invalidate();
+                eglThread.lambda$onRenderWindowClose$3();
                 break;
         }
     }

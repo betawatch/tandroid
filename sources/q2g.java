@@ -1,120 +1,187 @@
 // default package
 
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.text.TextPaint;
-import java.util.Locale;
-import org.json.JSONObject;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes3.dex */
-public abstract class q2g {
-    public static final int[] a = {yle.la, yle.Pc, yle.Yd, yle.Rc, yle.Hd};
-    public static final int[] b = {yle.lb, yle.Qc, yle.dc, yle.Sc, yle.Nb};
-    public static final int[] c = {yle.ob, yle.pb, yle.qb};
+public final class q2g extends e {
+    public final ArrayList a;
+    public ScrollView b;
+    public ImageView c;
+    public LinearLayout d;
+    public k61 e;
+    public Runnable f;
+    public boolean h;
 
-    public static String a(ule uleVar, boolean z) {
-        boolean a2 = uleVar != null ? uleVar.a() : yle.I.o();
-        int[] iArr = z ? b : a;
-        try {
-            int s = yle.s(a2 ? -16777216 : -1, b(uleVar, z));
-            int u0 = yle.u0(iArr[1], uleVar);
-            int u02 = yle.u0(iArr[2], uleVar);
-            int u03 = yle.u0(iArr[3], uleVar);
-            int u04 = yle.u0(iArr[4], uleVar);
-            int u05 = yle.u0(yle.xi, uleVar);
-            int u06 = yle.u0(yle.Bi, uleVar);
-            int s2 = yle.s(s, yle.q1(0.1f, u04));
-            JSONObject jSONObject = new JSONObject();
-            jSONObject.put("bg_color", c(s, s));
-            jSONObject.put("text_color", c(u0, s));
-            jSONObject.put("hint_color", c(u02, s));
-            jSONObject.put("link_color", c(u03, s));
-            jSONObject.put("button_color", c(u05, s));
-            jSONObject.put("button_text_color", c(u06, u05));
-            jSONObject.put("secondary_bg_color", c(s2, s));
-            jSONObject.put("accent_text_color", c(u04, s));
-            jSONObject.put("subtitle_text_color", c(u02, s));
-            jSONObject.put("destructive_text_color", c(yle.u0(yle.j7, uleVar), s));
-            jSONObject.put("section_bg_color", c(s, s));
-            jSONObject.put("section_header_text_color", c(u04, s));
-            jSONObject.put("section_separator_color", c(yle.q1(0.12f, u0), s));
-            jSONObject.put("header_bg_color", c(s2, s));
-            jSONObject.put("bottom_bar_bg_color", c(s2, s));
-            JSONObject jSONObject2 = new JSONObject();
-            jSONObject2.put("text", c(u04, s));
-            JSONObject jSONObject3 = new JSONObject();
-            jSONObject3.put("colorScheme", a2 ? "dark" : "light");
-            jSONObject3.put("params", jSONObject);
-            jSONObject3.put("button", jSONObject2);
-            jSONObject3.put("text", f());
-            return jSONObject3.toString();
-        } catch (Exception e) {
-            ug4.g(e, true);
-            return h50.k(new StringBuilder("{\"colorScheme\":\""), a2 ? "dark" : "light", "\"}");
-        }
+    public q2g() {
+        super(null);
+        this.a = new ArrayList();
     }
 
-    public static int b(ule uleVar, boolean z) {
-        int u0 = yle.u0(z ? b[0] : a[0], uleVar);
-        if (z) {
-            int[] iArr = c;
-            int i = iArr[0];
-            if ((uleVar != null ? uleVar.j(i) : yle.dm.get(i)) != 0) {
-                int red = Color.red(u0);
-                int green = Color.green(u0);
-                int blue = Color.blue(u0);
-                int i2 = 1;
-                for (int i3 : iArr) {
-                    int j = uleVar != null ? uleVar.j(i3) : yle.dm.get(i3);
-                    if (j != 0) {
-                        int red2 = Color.red(j) + red;
-                        int green2 = Color.green(j) + green;
-                        i2++;
-                        blue = Color.blue(j) + blue;
-                        green = green2;
-                        red = red2;
-                    }
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        final byte b = 0;
+        this.actionBar.setAddToContainer(false);
+        this.actionBar.setOccupyStatusBar(false);
+        FrameLayout frameLayout = new FrameLayout(context);
+        bwe.h(ave.X5, this.resourceProvider, frameLayout);
+        this.fragmentView = frameLayout;
+        ScrollView scrollView = new ScrollView(context);
+        this.b = scrollView;
+        final byte b2 = 1;
+        scrollView.setFillViewport(true);
+        this.b.setVerticalScrollBarEnabled(false);
+        this.b.setClipToPadding(false);
+        this.b.setPadding(0, pm.M(96.0f), 0, 0);
+        frameLayout.addView(this.b, g2i.c(-1.0f, -1));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.setPadding(pm.M(36.0f), 0, pm.M(36.0f), pm.M(24.0f));
+        linearLayout.setClipToPadding(false);
+        this.b.addView(linearLayout, new FrameLayout.LayoutParams(-1, -2));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        ImageView imageView2 = this.c;
+        int i = ave.A6;
+        bwe.s(imageView2, i, this.resourceProvider, PorterDuff.Mode.SRC_IN);
+        this.c.setImageResource(R.drawable.ic_ab_close);
+        ImageView imageView3 = this.c;
+        int i2 = ave.c6;
+        bwe.R(imageView3, ave.d0(ave.u0(i2, this.resourceProvider), 3, -1), null, bwe.M(i2), this.resourceProvider);
+        this.c.setOnClickListener(new View.OnClickListener(this) { // from class: p2g
+            public final /* synthetic */ q2g b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b;
+                q2g q2gVar = this.b;
+                switch (b3) {
+                    case 0:
+                        q2gVar.finishFragment();
+                        break;
+                    default:
+                        q2gVar.e0();
+                        break;
                 }
-                return Color.argb(Color.alpha(u0), red / i2, green / i2, blue / i2);
+            }
+        });
+        frameLayout.addView(this.c, g2i.d(48, 48.0f, 51, 4.0f, 12.0f, 0.0f, 0.0f));
+        wf0 wf0Var = new wf0(context);
+        wf0Var.setAspectFit(true);
+        wf0Var.getImageReceiver().d = pm.u0();
+        cw6.e0(pm.u0()).g2(wf0Var, "RestrictedEmoji", "📝", "100_100");
+        wf0Var.getImageReceiver().M(1);
+        linearLayout.addView(wf0Var, g2i.t(100, 100, 1, 0, 0, 0, 12));
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 20.0f);
+        textView.setTypeface(pm.o());
+        textView.setGravity(1);
+        bwe.X(textView, i, this.resourceProvider);
+        textView.setText(rf6.M0(this.h ? 2131742552 : 2131742475, null));
+        TextView l = dd8.l(linearLayout, textView, g2i.t(-1, -2, 1, 32, 0, 32, 10), context);
+        l.setTextSize(1, 14.0f);
+        l.setGravity(1);
+        bwe.X(l, ave.t6, this.resourceProvider);
+        l.setText(rf6.M0(this.h ? 2131742551 : 2131742474, null));
+        linearLayout.addView(l, g2i.t(-1, -2, 1, 32, 0, 32, 8));
+        LinearLayout linearLayout2 = new LinearLayout(context);
+        this.d = linearLayout2;
+        linearLayout2.setOrientation(0);
+        this.d.setGravity(1);
+        linearLayout.addView(this.d, g2i.t(-1, -2, 1, 4, 24, 4, 0));
+        linearLayout.addView(new View(context), g2i.l(1.0f, -1, 0));
+        k61 k61Var = new k61(this.resourceProvider, context, true);
+        this.e = k61Var;
+        k61Var.f();
+        this.e.setText(rf6.M0(2131742560, null));
+        this.e.setOnClickListener(new View.OnClickListener(this) { // from class: p2g
+            public final /* synthetic */ q2g b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b2;
+                q2g q2gVar = this.b;
+                switch (b3) {
+                    case 0:
+                        q2gVar.finishFragment();
+                        break;
+                    default:
+                        q2gVar.e0();
+                        break;
+                }
+            }
+        });
+        linearLayout.addView(this.e, g2i.t(-1, 48, 1, 0, 24, 0, 0));
+        f0();
+        return this.fragmentView;
+    }
+
+    public final void e0() {
+        ArrayList arrayList = this.a;
+        if (arrayList.size() == 12 || arrayList.size() == 24) {
+            x3g x3gVar = new x3g(arrayList, new tof(this, (byte) 25));
+            x3gVar.setCurrentAccount(this.currentAccount);
+            presentFragment(x3gVar);
+        }
+    }
+
+    public final void f0() {
+        LinearLayout linearLayout = this.d;
+        if (linearLayout != null) {
+            linearLayout.removeAllViews();
+            Context context = this.d.getContext();
+            ArrayList arrayList = this.a;
+            boolean z = true;
+            int size = (arrayList.size() + 1) / 2;
+            this.d.addView(j2g.q0(0, size, this.resourceProvider, context, arrayList), g2i.p(0, -2, 1.0f, 48));
+            this.d.addView(new View(context), g2i.o(10, 0));
+            this.d.addView(j2g.q0(size, arrayList.size(), this.resourceProvider, context, arrayList), g2i.p(0, -2, 1.0f, 48));
+            k61 k61Var = this.e;
+            if (k61Var != null) {
+                if (arrayList.size() != 12 && arrayList.size() != 24) {
+                    z = false;
+                }
+                k61Var.setEnabled(z);
             }
         }
-        return u0;
     }
 
-    public static String c(int i, int i2) {
-        int s = yle.s(i2, i);
-        return String.format(Locale.US, "#%02x%02x%02x", Integer.valueOf(Color.red(s)), Integer.valueOf(Color.green(s)), Integer.valueOf(Color.blue(s)));
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
     }
 
-    public static String d(boolean z) {
-        return h50.k(new StringBuilder("{\"colorScheme\":\""), z ? "dark" : "light", "\"}");
-    }
-
-    public static int e(ule uleVar, boolean z) {
-        int i = (uleVar == null ? !yle.I.o() : !uleVar.a()) ? 0 : 1;
-        for (int i2 : z ? b : a) {
-            i = (i * 31) + yle.u0(i2, uleVar);
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onInsets(int i, int i2, int i3, int i4) {
+        ScrollView scrollView = this.b;
+        if (scrollView != null) {
+            scrollView.setPadding(i, pm.M(96.0f) + i2, i3, i4);
         }
-        if (z) {
-            for (int i3 : c) {
-                i = (i * 31) + (uleVar != null ? uleVar.j(i3) : yle.dm.get(i3));
-            }
+        ImageView imageView = this.c;
+        if (imageView != null) {
+            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) imageView.getLayoutParams();
+            layoutParams.leftMargin = pm.M(4.0f) + i;
+            layoutParams.topMargin = pm.M(12.0f) + i2;
+            this.c.setLayoutParams(layoutParams);
         }
-        int u0 = (((yle.u0(yle.j7, uleVar) + ((yle.u0(yle.Bi, uleVar) + ((yle.u0(yle.xi, uleVar) + (i * 31)) * 31)) * 31)) * 31) + apa.S0) * 31;
-        TextPaint textPaint = yle.i2;
-        return ew9.k0() + ((u0 + (textPaint != null ? Float.floatToIntBits(textPaint.getTextSize()) : 0)) * 31);
-    }
-
-    public static JSONObject f() {
-        JSONObject jSONObject = new JSONObject();
-        jSONObject.put("fontSize", apa.S0);
-        TextPaint textPaint = yle.i2;
-        if (textPaint != null && textPaint.getTextSize() > 0.0f) {
-            Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
-            jSONObject.put("lineHeight", Math.round(Math.max(1.0f, Math.min(3.0f, ((fontMetrics.descent - fontMetrics.ascent) + fontMetrics.leading) / textPaint.getTextSize())) * 100.0f) / 100.0d);
-        }
-        jSONObject.put("padding", "8px " + Math.round(ew9.k0() / nm.p) + "px");
-        return jSONObject;
     }
 }

@@ -1,19 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import android.content.res.Configuration;
+import android.os.Build;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class wph implements s08 {
-    public static final wph a = new wph();
-
-    static {
-        zkg.l(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, new cpg(1)), 2)));
-    }
-
-    @Override // s64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+public abstract class wph {
+    public static tf6 a(Configuration configuration) {
+        return Build.VERSION.SDK_INT >= 24 ? new tf6(new wf6(ej0.j(configuration))) : tf6.a(configuration.locale);
     }
 }

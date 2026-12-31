@@ -1,148 +1,24 @@
 // default package
 
-import android.content.ContentResolver;
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Typeface;
-import android.graphics.fonts.Font;
-import android.graphics.fonts.FontFamily;
-import android.graphics.fonts.FontStyle;
-import android.os.ParcelFileDescriptor;
-import android.util.Log;
-import java.io.IOException;
-import java.util.List;
+import android.view.View;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class q6f extends t4i {
-    public static Font f(FontFamily fontFamily, int i) {
-        FontStyle fontStyle = new FontStyle((i & 1) != 0 ? 700 : 400, (i & 2) != 0 ? 1 : 0);
-        Font font = fontFamily.getFont(0);
-        int h = h(fontStyle, font.getStyle());
-        for (int i2 = 1; i2 < fontFamily.getSize(); i2++) {
-            Font font2 = fontFamily.getFont(i2);
-            int h2 = h(fontStyle, font2.getStyle());
-            if (h2 < h) {
-                font = font2;
-                h = h2;
-            }
-        }
-        return font;
-    }
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class q6f implements yjf {
+    public final /* synthetic */ byte a;
 
-    public static FontFamily g(at4[] at4VarArr, ContentResolver contentResolver) {
-        int i;
-        ParcelFileDescriptor openFileDescriptor;
-        int length = at4VarArr.length;
-        FontFamily.Builder builder = null;
-        while (i < length) {
-            at4 at4Var = at4VarArr[i];
-            try {
-                openFileDescriptor = contentResolver.openFileDescriptor(at4Var.a, "r", null);
-            } catch (IOException e) {
-                Log.w("TypefaceCompatApi29Impl", "Font load failed", e);
-            }
-            if (openFileDescriptor == null) {
-                i = openFileDescriptor == null ? i + 1 : 0;
-            } else {
-                try {
-                    Font build = new Font.Builder(openFileDescriptor).setWeight(at4Var.c).setSlant(at4Var.d ? 1 : 0).setTtcIndex(at4Var.b).build();
-                    if (builder == null) {
-                        builder = new FontFamily.Builder(build);
-                    } else {
-                        builder.addFont(build);
-                    }
-                } catch (Throwable th) {
-                    try {
-                        openFileDescriptor.close();
-                    } catch (Throwable th2) {
-                        th.addSuppressed(th2);
-                    }
-                    throw th;
+    @Override // yjf
+    public final void a(Object obj) {
+        switch (this.a) {
+            case 0:
+                View view = (View) obj;
+                if (view instanceof z6f) {
+                    ((z6f) view).a(true);
+                    break;
                 }
-            }
-            openFileDescriptor.close();
-        }
-        if (builder == null) {
-            return null;
-        }
-        return builder.build();
-    }
-
-    public static int h(FontStyle fontStyle, FontStyle fontStyle2) {
-        return (Math.abs(fontStyle.getWeight() - fontStyle2.getWeight()) / 100) + (fontStyle.getSlant() == fontStyle2.getSlant() ? 0 : 2);
-    }
-
-    @Override // t4i
-    public final Typeface a(Context context, ws4 ws4Var, Resources resources, int i) {
-        try {
-            FontFamily.Builder builder = null;
-            for (xs4 xs4Var : ws4Var.a) {
-                try {
-                    Font build = new Font.Builder(resources, xs4Var.f).setWeight(xs4Var.b).setSlant(xs4Var.c ? 1 : 0).setTtcIndex(xs4Var.e).setFontVariationSettings(xs4Var.d).build();
-                    if (builder == null) {
-                        builder = new FontFamily.Builder(build);
-                    } else {
-                        builder.addFont(build);
-                    }
-                } catch (IOException unused) {
-                }
-            }
-            if (builder == null) {
-                return null;
-            }
-            FontFamily build2 = builder.build();
-            return new Typeface.CustomFallbackBuilder(build2).setStyle(f(build2, i).getStyle()).build();
-        } catch (Exception e) {
-            Log.w("TypefaceCompatApi29Impl", "Font load failed", e);
-            return null;
-        }
-    }
-
-    @Override // t4i
-    public final Typeface b(Context context, at4[] at4VarArr, int i) {
-        try {
-            FontFamily g = g(at4VarArr, context.getContentResolver());
-            if (g == null) {
-                return null;
-            }
-            return new Typeface.CustomFallbackBuilder(g).setStyle(f(g, i).getStyle()).build();
-        } catch (Exception e) {
-            Log.w("TypefaceCompatApi29Impl", "Font load failed", e);
-            return null;
-        }
-    }
-
-    @Override // t4i
-    public final Typeface c(Context context, List list, int i) {
-        ContentResolver contentResolver = context.getContentResolver();
-        try {
-            FontFamily g = g((at4[]) list.get(0), contentResolver);
-            if (g == null) {
-                return null;
-            }
-            Typeface.CustomFallbackBuilder customFallbackBuilder = new Typeface.CustomFallbackBuilder(g);
-            for (int i2 = 1; i2 < list.size(); i2++) {
-                FontFamily g2 = g((at4[]) list.get(i2), contentResolver);
-                if (g2 != null) {
-                    customFallbackBuilder.addCustomFallback(g2);
-                }
-            }
-            return customFallbackBuilder.setStyle(f(g, i).getStyle()).build();
-        } catch (Exception e) {
-            Log.w("TypefaceCompatApi29Impl", "Font load failed", e);
-            return null;
-        }
-    }
-
-    @Override // t4i
-    public final Typeface d(Context context, Resources resources, int i, String str, int i2) {
-        try {
-            Font build = new Font.Builder(resources, i).build();
-            return new Typeface.CustomFallbackBuilder(new FontFamily.Builder(build).build()).setStyle(build.getStyle()).build();
-        } catch (Exception e) {
-            Log.w("TypefaceCompatApi29Impl", "Font load failed", e);
-            return null;
+                break;
+            default:
+                break;
         }
     }
 }

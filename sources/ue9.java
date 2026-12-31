@@ -1,81 +1,68 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
+import android.graphics.PointF;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class ue9 extends cg0 {
-    public boolean K;
-    public cn L;
-    public en M;
-    public boolean N;
-    public final /* synthetic */ we9 O;
+public final class ue9 {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public double g;
+    public int h;
+    public int i;
+    public ByteBuffer j;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ue9(we9 we9Var, Context context) {
-        super(context);
-        this.O = we9Var;
-        getImageReceiver().R(3);
+    public final boolean a(PointF pointF, float f, float f2, float f3, int i) {
+        if ((i != -1 && i >= this.i) || this.j.position() == this.j.limit()) {
+            d();
+            return false;
+        }
+        if (i != -1) {
+            this.j.position(i * 20);
+        }
+        this.j.putFloat(pointF.x);
+        this.j.putFloat(pointF.y);
+        this.j.putFloat(f);
+        this.j.putFloat(f2);
+        this.j.putFloat(f3);
+        return true;
     }
 
-    @Override // cg0, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.N = true;
-        cn cnVar = this.L;
-        if (cnVar != null) {
-            cnVar.b(this);
+    public final void b(int i) {
+        int i2 = this.h + i;
+        if (i2 > this.i || this.j == null) {
+            d();
         }
-        en enVar = this.M;
-        if (enVar != null) {
-            enVar.f(this);
-        }
+        this.h = i2;
     }
 
-    @Override // cg0, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.N = false;
-        cn cnVar = this.L;
-        if (cnVar != null) {
-            cnVar.o(this);
-        }
-        en enVar = this.M;
-        if (enVar != null) {
-            enVar.d(this);
-        }
-    }
-
-    @Override // cg0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        cn cnVar = this.L;
-        if (cnVar != null) {
-            cnVar.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-            this.L.setAlpha(ex7.d4);
-            this.L.draw(canvas);
-            this.K = true;
+    public final void c() {
+        this.h = 0;
+        if (this.j != null) {
             return;
         }
-        en enVar = this.M;
-        if (enVar != null) {
-            enVar.e(0, 0, getMeasuredWidth(), getMeasuredHeight());
-            this.M.b(canvas);
-            this.K = true;
-            return;
+        this.i = 256;
+        ByteBuffer allocateDirect = ByteBuffer.allocateDirect((5 << 8) << 2);
+        this.j = allocateDirect;
+        allocateDirect.order(ByteOrder.nativeOrder());
+        this.j.position(0);
+    }
+
+    public final void d() {
+        if (this.j != null) {
+            this.j = null;
         }
-        if (getImageReceiver().x() != null && getImageReceiver().x().m0) {
-            this.K = true;
-        }
-        if (!this.K && getImageReceiver().x() != null && !getImageReceiver().x().m0) {
-            we9 we9Var = this.O;
-            if (we9Var.a != 2 || we9Var.z) {
-                getImageReceiver().x().J(0, false, false);
-                getImageReceiver().x().start();
-            } else {
-                getImageReceiver().x().J(getImageReceiver().x().e[0] - 1, false, false);
-            }
-        }
-        super.onDraw(canvas);
+        int max = Math.max(this.i << 1, 256);
+        this.i = max;
+        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(max * 20);
+        this.j = allocateDirect;
+        allocateDirect.order(ByteOrder.nativeOrder());
+        this.j.position(0);
     }
 }

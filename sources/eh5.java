@@ -1,33 +1,53 @@
 // default package
 
-import android.graphics.RenderNode;
-import android.view.View;
-import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class eh5 extends ah5 {
-    public final /* synthetic */ hh5 h;
+public final /* synthetic */ class eh5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fh5 b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ int d;
 
-    public eh5(hh5 hh5Var) {
-        this.h = hh5Var;
-        this.e = -1;
+    public /* synthetic */ eh5(fh5 fh5Var, String str, int i, byte b) {
+        this.a = b;
+        this.b = fh5Var;
+        this.c = str;
+        this.d = i;
     }
 
-    @Override // gh9
-    public final ci9 x(ViewGroup viewGroup, int i) {
-        zg5 zg5Var = new zg5(viewGroup.getContext());
-        zg5Var.setPadding(nm.M(22.0f), 0, nm.M(22.0f), 0);
-        yg5 yg5Var = new yg5(zg5Var);
-        hh5 hh5Var = this.h;
-        View view = hh5Var.a1;
-        RenderNode renderNode = hh5Var.Y0;
-        float f = hh5Var.Z0;
-        zg5 zg5Var2 = yg5Var.v;
-        zg5Var2.K = view;
-        zg5Var2.I = renderNode;
-        zg5Var2.J = f;
-        zg5Var2.setDelegate(hh5Var.c1);
-        return yg5Var;
+    @Override // java.lang.Runnable
+    public final void run() {
+        ArrayList arrayList = null;
+        switch (this.a) {
+            case 0:
+                fh5 fh5Var = this.b;
+                String str = this.c;
+                int i = this.d;
+                if (fh5Var.e != null) {
+                    fh5Var.e = null;
+                    pm.h3(new eh5(fh5Var, str, i, (byte) 1));
+                    break;
+                }
+                break;
+            default:
+                fh5 fh5Var2 = this.b;
+                String str2 = this.c;
+                int i2 = this.d;
+                fh5Var2.e = null;
+                if (!gd2.T(fh5Var2.x.O1) && fh5Var2.x.P1 != null) {
+                    arrayList = new ArrayList(fh5Var2.x.P1.participants.participants);
+                }
+                ArrayList arrayList2 = arrayList;
+                if (arrayList2 != null) {
+                    Utilities.g.b(new jt6(fh5Var2, str2, i2, arrayList2, (byte) 27));
+                } else {
+                    fh5Var2.h = false;
+                }
+                fh5Var2.d.g(str2, gd2.w(3, fh5Var2.x.O1), false, true, false, gd2.T(fh5Var2.x.O1) ? fh5Var2.x.O1.id : 0L, false, 2, i2);
+                break;
+        }
     }
 }

@@ -1,107 +1,51 @@
 // default package
 
-import android.app.Activity;
-import android.app.Fragment;
-import android.content.Intent;
-import android.os.Bundle;
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
-import java.util.Iterator;
-import java.util.Map;
+import android.view.View;
+import androidx.appcompat.widget.ActionBarOverlayLayout;
 import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class sag extends Fragment implements fa6 {
-    public static final WeakHashMap b = new WeakHashMap();
-    public final so8 a = new so8();
+public final class sag extends csf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ uag b;
 
-    @Override // fa6
-    public final void a(String str, ba6 ba6Var) {
-        this.a.a(str, ba6Var);
+    public /* synthetic */ sag(uag uagVar, byte b) {
+        this.a = b;
+        this.b = uagVar;
     }
 
-    @Override // fa6
-    public final ba6 b(Class cls, String str) {
-        return (ba6) cls.cast(((Map) this.a.b).get(str));
-    }
-
-    @Override // android.app.Fragment
-    public final void dump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
-        super.dump(str, fileDescriptor, printWriter, strArr);
-        Iterator it = ((Map) this.a.b).values().iterator();
-        while (it.hasNext()) {
-            ((ba6) it.next()).dump(str, fileDescriptor, printWriter, strArr);
-        }
-    }
-
-    @Override // fa6
-    public final Activity e() {
-        return getActivity();
-    }
-
-    @Override // android.app.Fragment
-    public final void onActivityResult(int i, int i2, Intent intent) {
-        super.onActivityResult(i, i2, intent);
-        Iterator it = ((Map) this.a.b).values().iterator();
-        while (it.hasNext()) {
-            ((ba6) it.next()).onActivityResult(i, i2, intent);
-        }
-    }
-
-    @Override // android.app.Fragment
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        this.a.b(bundle);
-    }
-
-    @Override // android.app.Fragment
-    public final void onDestroy() {
-        super.onDestroy();
-        so8 so8Var = this.a;
-        so8Var.a = (byte) 5;
-        Iterator it = ((Map) so8Var.b).values().iterator();
-        while (it.hasNext()) {
-            ((ba6) it.next()).onDestroy();
-        }
-    }
-
-    @Override // android.app.Fragment
-    public final void onResume() {
-        super.onResume();
-        so8 so8Var = this.a;
-        so8Var.a = (byte) 3;
-        Iterator it = ((Map) so8Var.b).values().iterator();
-        while (it.hasNext()) {
-            ((ba6) it.next()).onResume();
-        }
-    }
-
-    @Override // android.app.Fragment
-    public final void onSaveInstanceState(Bundle bundle) {
-        super.onSaveInstanceState(bundle);
-        this.a.c(bundle);
-    }
-
-    @Override // android.app.Fragment
-    public final void onStart() {
-        super.onStart();
-        so8 so8Var = this.a;
-        so8Var.a = (byte) 2;
-        Iterator it = ((Map) so8Var.b).values().iterator();
-        while (it.hasNext()) {
-            ((ba6) it.next()).onStart();
-        }
-    }
-
-    @Override // android.app.Fragment
-    public final void onStop() {
-        super.onStop();
-        so8 so8Var = this.a;
-        so8Var.a = (byte) 4;
-        Iterator it = ((Map) so8Var.b).values().iterator();
-        while (it.hasNext()) {
-            ((ba6) it.next()).onStop();
+    @Override // bsf
+    public final void c() {
+        View view;
+        byte b = this.a;
+        uag uagVar = this.b;
+        switch (b) {
+            case 0:
+                if (uagVar.o && (view = uagVar.g) != null) {
+                    view.setTranslationY(0.0f);
+                    uagVar.d.setTranslationY(0.0f);
+                }
+                uagVar.d.setVisibility(8);
+                uagVar.d.setTransitioning(false);
+                uagVar.s = null;
+                e17 e17Var = uagVar.k;
+                if (e17Var != null) {
+                    e17Var.n(uagVar.j);
+                    uagVar.j = null;
+                    uagVar.k = null;
+                }
+                ActionBarOverlayLayout actionBarOverlayLayout = uagVar.c;
+                if (actionBarOverlayLayout != null) {
+                    WeakHashMap weakHashMap = fqf.a;
+                    vpf.c(actionBarOverlayLayout);
+                    break;
+                }
+                break;
+            default:
+                uagVar.s = null;
+                uagVar.d.requestLayout();
+                break;
         }
     }
 }

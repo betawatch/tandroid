@@ -1,347 +1,166 @@
 // default package
 
-import android.content.Context;
-import android.os.SystemClock;
-import android.view.Choreographer;
-import java.nio.charset.StandardCharsets;
-import java.util.Locale;
-import org.json.JSONObject;
-import org.telegram.utils.twidget.z;
+import android.app.Activity;
+import android.graphics.drawable.ShapeDrawable;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.Vector;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes3.dex */
-public final class f2g {
-    public long A;
-    public int B;
-    public long C;
-    public final String a;
-    public final String b;
-    public final Context c;
-    public v1g d;
-    public z e;
-    public o2g f;
-    public k2g g;
-    public int h;
-    public int i;
-    public int j;
-    public boolean k;
-    public boolean m;
-    public boolean n;
-    public boolean o;
-    public int p;
-    public int q;
-    public String r;
-    public String s;
-    public String t;
-    public volatile String w;
-    public boolean x;
-    public boolean y;
-    public boolean z;
-    public String u = "{}";
-    public String v = "{}";
-    public boolean l = false;
+public final /* synthetic */ class f2g implements rjf {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ c b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public f2g(Context context, String str, String str2) {
-        this.c = context.getApplicationContext();
-        this.a = str;
-        this.b = str2;
+    public /* synthetic */ f2g(oyf oyfVar, c cVar, ConnectionsManager connectionsManager) {
+        this.c = oyfVar;
+        this.b = cVar;
+        this.d = connectionsManager;
     }
 
-    public final void a() {
-        z zVar;
-        if (this.n || z.a()) {
-            return;
-        }
-        this.n = true;
-        z zVar2 = this.e;
-        if (zVar2 != null) {
-            zVar2.I = true;
-            return;
-        }
-        String str = this.r;
-        if (str == null && this.s == null && this.t == null) {
-            zVar = new z(this.c, this.b, q2g.d(this.l), null, null);
-        } else {
-            Context context = this.c;
-            String str2 = this.b;
-            if (str == null) {
-                str = q2g.d(this.l);
-            }
-            zVar = new z(context, str2, str, this.s, this.t);
-        }
-        String str3 = "{\"data\":" + this.u + ",\"context\":" + this.v + "}";
-        boolean z = false;
-        if (str3 != null) {
-            zVar.j = str3;
-            try {
-                JSONObject optJSONObject = new JSONObject(str3).optJSONObject("context");
-                zVar.e0 = optJSONObject != null && "profile".equals(optJSONObject.optString("surface"));
-                zVar.d = new r1g(optJSONObject);
-            } catch (Exception unused) {
-                zVar.d = new r1g(null);
-            }
-        }
-        zVar.f(this.w);
-        zVar.z = this.A;
-        zVar.R = this;
-        zVar.T = this;
-        if (this.m && !this.o) {
-            z = true;
-        }
-        zVar.g(z);
-        this.e = zVar;
-        this.p++;
-        l2g.a.execute(new o1f(zVar, this.i, (byte) 12));
-    }
-
-    public final void b(int i, String str, long j) {
-        z zVar = this.e;
-        if (zVar != null) {
-            r1g r1gVar = zVar.d;
-            boolean z = i == 0;
-            synchronized (r1gVar) {
-                if (r1gVar.j && z) {
-                    r1gVar.h = SystemClock.elapsedRealtime();
-                }
-                r1gVar.j = false;
-                r1gVar.i = false;
-            }
-            long j2 = zVar.v;
-            if (zVar.A || j2 == 0) {
-                return;
-            }
-            zVar.c.a(j2, j, i, str == null ? null : str.getBytes(StandardCharsets.UTF_8));
-        }
-    }
-
-    public final void c() {
-        int i;
-        z zVar = this.e;
-        if (zVar == null || zVar.A || zVar.v == 0 || zVar.K) {
-            return;
-        }
-        o2g o2gVar = zVar.N;
-        if (o2gVar == null || (((i = zVar.M) != 0 && Math.abs(o2gVar.d - i) > 1) || !o2gVar.a())) {
-            zVar.K = true;
-            zVar.c.g(zVar.v);
-        }
-    }
-
-    public final o2g d() {
-        z zVar = this.e;
-        o2g o2gVar = zVar == null ? null : zVar.N;
-        if (o2gVar != null && (this.f == null || zVar.B)) {
-            return o2gVar;
-        }
-        o2g o2gVar2 = this.f;
-        return (o2gVar2 == null || Math.abs(o2gVar2.d - this.i) > 1) ? o2gVar != null ? o2gVar : this.f : this.f;
-    }
-
-    public final boolean e() {
-        o2g o2gVar;
-        z zVar = this.e;
-        if (zVar == null || (o2gVar = zVar.N) == null) {
-            return false;
-        }
-        return o2gVar.h || zVar.F;
-    }
-
-    public final boolean f() {
-        z zVar;
-        o2g o2gVar;
-        if (this.q == this.p || (zVar = this.e) == null || (o2gVar = zVar.N) == null) {
-            return false;
-        }
-        if (!o2gVar.h && !zVar.F) {
-            return false;
-        }
-        this.q = this.p;
-        if (this.d == null) {
-            return true;
-        }
-        z1g.b();
-        w1g g = z1g.g(this);
-        if (g == null) {
-            return true;
-        }
-        z1g.s(g);
-        return true;
-    }
-
-    public final void g(String str) {
-        if (this.d != null) {
-            ug4.d("widget " + this.a + ": " + str);
-        }
-        k2g k2gVar = this.g;
-        if (k2gVar != null) {
-            k2gVar.a.d();
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void h(z zVar) {
-        o2g o2gVar;
-        w1g g;
-        k2g k2gVar;
-        if (zVar != this.e || (o2gVar = zVar.N) == null) {
-            return;
-        }
-        if (this.f == null || zVar.B) {
-            this.f = null;
-            this.j = o2gVar.d;
-            boolean z = o2gVar.i;
-            Object[] objArr = z != this.k;
-            this.k = z;
-            int max = Math.max(1, o2gVar.e);
-            boolean z2 = max != this.h;
-            this.h = max;
-            k2g k2gVar2 = this.g;
-            if (k2gVar2 != null) {
-                j2g j2gVar = k2gVar2.a;
-                if (z2) {
-                    j2gVar.h();
-                }
-                j2gVar.d();
-            }
-            if ((z2 || objArr != false) && this.d != null && (g = z1g.g(this)) != null && this.h > 0) {
-                int e = z1g.e(this.j);
-                int max2 = Math.max(50, Math.min(600, z1g.e(this.h)));
-                boolean z3 = this.k;
-                if (e > 0 && g.f == 0 && !g.k && !g.o && z1g.k(g.a()).a(e, max2, z3)) {
-                    cn7 c0 = cn7.c0(g.b);
-                    c0.a.b(new sk7(c0, g.c, g.d, e, max2, z3 ? 1 : 0, (byte) 2));
-                }
-                ew9 ew9Var = g.w;
-                if (ew9Var != null) {
-                    ew9Var.q0("frame off screen");
-                }
-            }
-            if (!f() || z2 || (k2gVar = this.g) == null) {
-                return;
-            }
-            j2g j2gVar2 = k2gVar.a;
-            j2gVar2.h();
-            j2gVar2.d();
-        }
-    }
-
-    public final void i(String str) {
-        if (str == null || str.equals(this.u)) {
-            return;
-        }
-        this.u = str;
-        z zVar = this.e;
-        if (zVar != null) {
-            long j = zVar.v;
-            if (zVar.A || j == 0) {
-                return;
-            }
-            zVar.c.c(j, str.getBytes(StandardCharsets.UTF_8));
-        }
-    }
-
-    public final synchronized void j(float f, float f2, boolean z) {
-        byte b = 0;
-        boolean z2 = f > 0.0f;
-        if (!z) {
-            if (this.x && z2 == this.y) {
-                return;
-            }
-        }
-        this.x = z;
-        this.y = z2;
-        String format = String.format(Locale.US, "{\"top\":0,\"right\":0,\"bottom\":%.2f,\"left\":0,\"cornerLeft\":0,\"cornerRight\":%.2f}", Float.valueOf(f), Float.valueOf(f2));
-        if (format.equals(this.w)) {
-            return;
-        }
-        this.w = format;
-        nm.h3(new e2g(this, b));
-    }
-
-    public final void k(String str) {
-        if (str == null || str.equals(this.r)) {
-            return;
-        }
-        this.r = str;
-        this.l = str.contains("\"dark\"");
-        z zVar = this.e;
-        if (zVar == null || zVar.A || str == null || str.equals(zVar.H)) {
-            return;
-        }
-        zVar.H = str;
-        str.contains("\"dark\"");
-        long j = zVar.v;
-        if (j != 0) {
-            zVar.c.i(j, str.getBytes(StandardCharsets.UTF_8));
-        }
-    }
-
-    public final void l(boolean z) {
-        this.m = z;
-        z zVar = this.e;
-        if (zVar != null) {
-            zVar.g(z && !this.o);
-        }
-    }
-
-    public final void m(int i) {
-        if (i <= 0 || i == this.i) {
-            return;
-        }
-        this.i = i;
-        z zVar = this.e;
-        if (zVar == null || i <= 0 || i == zVar.M || zVar.A) {
-            return;
-        }
-        zVar.M = i;
-        long j = zVar.v;
-        if (j != 0) {
-            zVar.c.m(j, i / zVar.l);
-        }
-    }
-
-    public final void n() {
-        this.n = false;
-        if (this.e != null) {
-            o2g d = d();
-            if (d != null) {
-                this.f = d;
-            }
-            z zVar = this.e;
-            if (!zVar.A) {
-                zVar.A = true;
-                zVar.R = null;
-                zVar.a.removeCallbacks(zVar.W);
-                zVar.a.removeCallbacks(zVar.V);
-                zVar.a.removeCallbacks(zVar.X);
-                zVar.a.removeCallbacks(zVar.b0);
-                if (zVar.J) {
-                    Choreographer.getInstance().removeFrameCallback(zVar.Y);
-                }
-                zVar.J = false;
-                synchronized (zVar.s) {
-                    o2g o2gVar = zVar.O;
-                    if (o2gVar != null) {
-                        o2gVar.a.b();
+    /* JADX WARN: Removed duplicated region for block: B:34:0x0070  */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x0079  */
+    @Override // rjf
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(Object obj, Object obj2) {
+        String str;
+        String str2;
+        String str3;
+        byte b = this.a;
+        sjc sjcVar = null;
+        str = "NULL_ERROR";
+        Object obj3 = this.d;
+        Object obj4 = this.c;
+        byte b2 = 0;
+        switch (b) {
+            case 0:
+                j2g j2gVar = (j2g) obj4;
+                Long l = (Long) obj;
+                String str4 = (String) obj2;
+                ((bf) obj3).dismiss();
+                if (l != null) {
+                    Activity parentActivity = j2gVar.getParentActivity();
+                    if (parentActivity != null) {
+                        bh2 bh2Var = new bh2(1, j2gVar.getResourceProvider(), parentActivity);
+                        int i = ave.c6;
+                        rq9 d0 = ave.d0(j2gVar.getThemedColor(i), 7, pm.M(12.0f));
+                        xve M = bwe.M(i);
+                        wue resourceProvider = j2gVar.getResourceProvider();
+                        bh2Var.setBackground(d0);
+                        bwe.j(bh2Var, d0, null, M, resourceProvider);
+                        bh2Var.e(rf6.M0(2131742278, null), "", false, false, false);
+                        bh2Var.setMultiline(true);
+                        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) bh2Var.getCheckBoxView().getLayoutParams();
+                        layoutParams.topMargin = 0;
+                        layoutParams.gravity = (rf6.a0 ? 5 : 3) | 16;
+                        bh2Var.getCheckBoxView().setLayoutParams(layoutParams);
+                        bh2Var.setPadding(rf6.a0 ? pm.M(4.0f) : 0, pm.M(12.0f), rf6.a0 ? 0 : pm.M(4.0f), pm.M(12.0f));
+                        TextView textView = new TextView(parentActivity);
+                        textView.setTextSize(1, 14.0f);
+                        bwe.X(textView, ave.d5, j2gVar.getResourceProvider());
+                        textView.setGravity(17);
+                        int M2 = pm.M(10.0f);
+                        int i2 = ave.U6;
+                        ShapeDrawable Z = ave.Z(M2, j2gVar.getThemedColor(i2));
+                        xve M3 = bwe.M(i2);
+                        wue resourceProvider2 = j2gVar.getResourceProvider();
+                        textView.setBackground(Z);
+                        bwe.j(textView, Z, M3, null, resourceProvider2);
+                        textView.setPadding(pm.M(16.0f), pm.M(12.0f), pm.M(16.0f), pm.M(12.0f));
+                        long longValue = l.longValue();
+                        c cVar = this.b;
+                        textView.setText(longValue > 0 ? rf6.V(null, null, 2131742276, c.t(l.longValue(), false), cVar.s(l.longValue(), true)) : rf6.M0(2131742277, null));
+                        textView.setVisibility(8);
+                        bh2Var.setOnClickListener(new kpe(bh2Var, textView, (byte) 21));
+                        LinearLayout n = of4.n(parentActivity, 1);
+                        n.addView(bh2Var, g2i.t(-1, -2, 83, 8, 0, 8, 0));
+                        n.addView(textView, g2i.k(16.0f, 8.0f, 16.0f, 16.0f, -1, -2));
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, j2gVar.getResourceProvider(), parentActivity);
+                        String M0 = rf6.M0(2131742537, null);
+                        bf bfVar = alertDialog$Builder.a;
+                        bfVar.V = M0;
+                        bfVar.X = rf6.M0(2131742538, null);
+                        bfVar.K = (byte) 6;
+                        alertDialog$Builder.n(n);
+                        bfVar.a = pm.M(312.0f);
+                        alertDialog$Builder.g(rf6.M0(2131752532, null), null);
+                        alertDialog$Builder.j(rf6.M0(2131742542, null), new zu((Object) j2gVar, (Object) bh2Var, (Object) cVar, (Object) l, (byte) 28));
+                        j2gVar.showDialog(bfVar);
+                        TextView textView2 = (TextView) bfVar.d(-1);
+                        if (textView2 != null) {
+                            bwe.X(textView2, ave.k7, bfVar.m1);
+                            break;
+                        }
                     }
-                    zVar.O = null;
-                    zVar.P = null;
+                } else {
+                    j41.b0(j2gVar).g0(str4 != null ? str4 : "NULL_ERROR", false);
+                    break;
                 }
-                long j = zVar.v;
-                zVar.v = 0L;
-                if (j != 0) {
-                    l2g.a.execute(new xy9(zVar, j, (byte) 13));
+                break;
+            default:
+                oyf oyfVar = (oyf) obj4;
+                ConnectionsManager connectionsManager = (ConnectionsManager) obj3;
+                Vector vector = (Vector) obj;
+                jxb jxbVar = (jxb) obj2;
+                if (vector == null) {
+                    if (jxbVar == null || (str2 = jxbVar.text) == null) {
+                        str2 = "NULL_ERROR";
+                    }
+                    oyfVar.a(str2);
+                    if (jxbVar != null && (str3 = jxbVar.text) != null) {
+                        str = str3;
+                    }
+                    j41.d0(str);
+                    break;
+                } else if (vector.objects.size() <= 0) {
+                    oyfVar.a("NO_PROVIDERS");
+                    j41.d0("NO_PROVIDERS");
+                    break;
+                } else {
+                    ArrayList<T> arrayList = vector.objects;
+                    int size = arrayList.size();
+                    int i3 = 0;
+                    while (i3 < size) {
+                        Object obj5 = arrayList.get(i3);
+                        i3++;
+                        sjc sjcVar2 = (sjc) obj5;
+                        if (sjcVar2.supports_base_currencies && (sjcVar2.crypto_currencies.contains("GRAM") || sjcVar2.crypto_currencies.contains("gram"))) {
+                            sjcVar = sjcVar2;
+                            if (sjcVar == null) {
+                                zge zgeVar = new zge();
+                                c cVar2 = this.b;
+                                zgeVar.address = cVar2.A();
+                                zgeVar.crypto_currency = "gram";
+                                zgeVar.base_currency = cVar2.h.g();
+                                zgeVar.provider = sjcVar.id;
+                                connectionsManager.sendRequestTyped(zgeVar, new mc(b2), new j2b(oyfVar, (byte) 14));
+                                break;
+                            } else {
+                                oyfVar.a("NO_SUITABLE_PROVIDER");
+                                j41.d0("NO_SUITABLE_PROVIDER");
+                                break;
+                            }
+                        }
+                    }
+                    if (sjcVar == null) {
+                    }
                 }
-            }
-            this.e = null;
-            if (this.z) {
-                this.z = false;
-                v1g v1gVar = this.d;
-                if (v1gVar != null) {
-                    v1gVar.getClass();
-                    z1g.E();
-                }
-            }
+                break;
         }
+    }
+
+    public /* synthetic */ f2g(j2g j2gVar, bf bfVar, c cVar) {
+        this.c = j2gVar;
+        this.d = bfVar;
+        this.b = cVar;
     }
 }

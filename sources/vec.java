@@ -2,25 +2,40 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.json.TLJsonBuilder;
+import org.telegram.tgnet.json.TLJsonParser;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class vec extends aec {
-    public long community_id;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class vec extends fec {
+    @Override // org.telegram.tgnet.json.TLJsonParser.Deserializable
+    public final void deserializeFromJson(TLJsonParser tLJsonParser) {
+        this.offset = tLJsonParser.readInt32("offset", 0);
+        this.length = tLJsonParser.readInt32("length", 0);
+    }
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messageActionChatJoinedViaCommunity";
+        return "messageEntityMention";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.community_id = inputSerializedData.readInt64(z);
+        this.offset = inputSerializedData.readInt32(z);
+        this.length = inputSerializedData.readInt32(z);
+    }
+
+    @Override // org.telegram.tgnet.json.TLJsonBuilder.Serializable
+    public final void serializeToJson(TLJsonBuilder tLJsonBuilder) {
+        tLJsonBuilder.writeString("_", "messageEntityMention");
+        tLJsonBuilder.writeInt32("offset", this.offset);
+        tLJsonBuilder.writeInt32("length", this.length);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1250688640);
-        outputSerializedData.writeInt64(this.community_id);
+        outputSerializedData.writeInt32(-100378723);
+        outputSerializedData.writeInt32(this.offset);
+        outputSerializedData.writeInt32(this.length);
     }
 }

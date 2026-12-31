@@ -1,59 +1,44 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
 public final class ace extends TLMethod {
-    public g6c file;
+    public ArrayList<qic> filters = new ArrayList<>();
     public int flags;
-    public boolean save;
-    public boolean suggest;
-    public sbc user_id;
-    public g6c video;
-    public TLRPC.VideoSize video_emoji_markup;
-    public double video_start_ts;
+    public h4c peer;
+    public h4c saved_peer_id;
+    public int top_msg_id;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return pjd.a(inputSerializedData, i, z);
+        return Vector.TLDeserialize(inputSerializedData, i, z, new ctd((byte) 19));
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "photos.uploadContactProfilePhoto";
+        return "messages.getSearchCounters";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-515093903);
-        int flag = TLObject.setFlag(this.flags, 8, this.suggest);
+        outputSerializedData.writeInt32(465367808);
+        int flag = TLObject.setFlag(this.flags, 4, this.saved_peer_id != null);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 16, this.save);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 1, this.file != null);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 2, this.video != null);
-        this.flags = flag4;
-        int flag5 = TLObject.setFlag(flag4, 32, this.video_emoji_markup != null);
-        this.flags = flag5;
-        outputSerializedData.writeInt32(flag5);
-        this.user_id.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.file.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.video.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
         if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeDouble(this.video_start_ts);
+            this.saved_peer_id.serializeToStream(outputSerializedData);
         }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.video_emoji_markup.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.top_msg_id);
         }
+        Vector.serialize(outputSerializedData, this.filters);
     }
 }

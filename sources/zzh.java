@@ -1,30 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public abstract class zzh {
-    public static void a(al9 al9Var, ule uleVar) {
-        al9Var.p(yle.u0(yle.xi, uleVar), uleVar != null ? uleVar.a() : yle.I.o());
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class zzh extends e4 {
+    public static final Parcelable.Creator<zzh> CREATOR = new avh((byte) 14);
+    public final int a;
+    public final float b;
+    public final int c;
+
+    public zzh(int i, int i2, float f, int i3) {
+        if (i != 1) {
+            qf6.j("Unknown language.");
+            throw null;
+        }
+        this.a = i2;
+        this.b = f;
+        this.c = i3;
     }
 
-    public static int b(nm0 nm0Var) {
-        if (nm0Var == null) {
-            return 0;
-        }
-        return c(nm0Var) + (Math.max(0, nm0Var.c) > 0 ? nm.M(oq1.i(r4, 1, 24, 28)) : 0);
-    }
-
-    public static int c(nm0 nm0Var) {
-        if ((nm0Var == null ? 0 : nm0Var.k.size()) <= 0) {
-            return 0;
-        }
-        return nm.M(((r1 - 1) << 4) + 12);
-    }
-
-    public static int d(nm0 nm0Var) {
-        if ((nm0Var == null ? 0 : nm0Var.k.size()) <= 0) {
-            return 0;
-        }
-        return nm.M(((r1 - 1) << 4) + 8);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.q(parcel, 2, 4);
+        parcel.writeInt(1);
+        o8i.q(parcel, 3, 4);
+        parcel.writeInt(this.a);
+        o8i.q(parcel, 4, 4);
+        parcel.writeFloat(this.b);
+        o8i.q(parcel, 5, 4);
+        parcel.writeInt(this.c);
+        o8i.s(parcel, r);
     }
 }

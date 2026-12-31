@@ -1,102 +1,502 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.text.Layout;
-import android.text.SpannableString;
-import android.text.style.CharacterStyle;
-import android.text.style.ClickableSpan;
-import android.view.MotionEvent;
+import android.graphics.Rect;
+import android.graphics.SurfaceTexture;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.webrtc.VideoSink;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class md6 extends bwa {
-    public final ule R0;
-    public final ld6 S0;
-    public pd6 T0;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class md6 implements sj8 {
+    public static md6 H;
+    public vj8 a;
+    public id6 b;
+    public efb c;
+    public ld6 d;
+    public tj8 e;
+    public od6 f;
+    public jd6 h;
+    public VideoSink n;
+    public pv9 r;
+    public boolean s;
+    public final kd6 w = new kd6(this, 1);
+    public LaunchActivity x;
+    public boolean y;
 
-    public md6(Context context, ule uleVar) {
-        super(context);
-        this.S0 = new ld6(this);
-        this.R0 = uleVar;
+    public static boolean a(id6 id6Var) {
+        vj8 vj8Var;
+        md6 md6Var = H;
+        return (id6Var == null || md6Var == null || md6Var.b != id6Var || (vj8Var = md6Var.a) == null || !vj8Var.f() || md6Var.a.c == 0) ? false : true;
     }
 
-    @Override // bwa, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.save();
-        canvas.translate(getLayoutX(), getLayoutY());
-        if (this.S0.g(canvas)) {
-            invalidate();
+    @Override // sj8
+    public final boolean B(boolean z, float f, d3a d3aVar) {
+        return false;
+    }
+
+    @Override // sj8
+    public final boolean D() {
+        return false;
+    }
+
+    @Override // sj8
+    public final void H(Rect rect) {
+        rect.setEmpty();
+    }
+
+    @Override // sj8
+    public final View J(LaunchActivity launchActivity) {
+        id6 id6Var = this.b;
+        return new jd6(launchActivity, id6Var != null ? id6Var.e : zhf.w0);
+    }
+
+    @Override // sj8
+    public final void K(View view) {
+        if (view == this.h) {
+            ld6 ld6Var = this.d;
+            if (ld6Var != null) {
+                ld6Var.a = null;
+            }
+            this.h = null;
         }
-        canvas.restore();
+        jd6 jd6Var = (jd6) view;
+        due dueVar = jd6Var.c;
+        if (dueVar != null) {
+            dueVar.e();
+        }
+        jd6Var.y = false;
+        jd6Var.f(false, false);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:25:0x00b4  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x00d4  */
-    @Override // bwa, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        ClickableSpan clickableSpan;
-        CharacterStyle characterStyle;
-        ld6 ld6Var = this.S0;
+    @Override // sj8
+    public final boolean M() {
+        return false;
+    }
+
+    @Override // sj8
+    public final void N(View view) {
+        jd6 jd6Var;
+        id6 id6Var = this.b;
+        if (id6Var == null || view != (jd6Var = this.h)) {
+            return;
+        }
+        if (id6Var instanceof ou9) {
+            this.r = ((ou9) id6Var).X;
+            this.s = true;
+            jd6Var.a(id6Var);
+        } else {
+            iu9 iu9Var = (iu9) id6Var;
+            this.n = iu9Var.e0;
+            d().a = this.h.getSink();
+            iu9Var.L(d());
+        }
+        this.b.F(1.0f);
+        c(true);
+    }
+
+    @Override // sj8
+    public final View O() {
+        return null;
+    }
+
+    @Override // sj8
+    public final boolean P() {
+        id6 id6Var;
+        efb efbVar = this.c;
+        return (efbVar == null || efbVar.K0 || (id6Var = this.b) == null || efbVar.E0 != id6Var) ? false : true;
+    }
+
+    @Override // sj8
+    public final void R(wj8 wj8Var) {
+        id6 id6Var = this.b;
+        if (id6Var == null) {
+            return;
+        }
+        if (id6Var instanceof ou9) {
+            ou9 ou9Var = (ou9) id6Var;
+            this.r = ou9Var.X;
+            this.s = true;
+            od6 od6Var = new od6(wj8Var);
+            this.f = od6Var;
+            ou9Var.L(od6Var);
+            return;
+        }
+        iu9 iu9Var = (iu9) id6Var;
+        this.e = new tj8(wj8Var);
+        d().a = this.e;
+        this.n = iu9Var.e0;
+        iu9Var.L(d());
+    }
+
+    @Override // sj8
+    public final int S() {
+        return 0;
+    }
+
+    @Override // sj8
+    public final int X() {
+        int i;
+        jd6 jd6Var;
+        id6 id6Var = this.b;
+        if (id6Var instanceof ou9) {
+            int i2 = ((ou9) id6Var).Z;
+            if (i2 > 0) {
+                return i2;
+            }
+            return 9;
+        }
+        ld6 ld6Var = this.d;
+        if (ld6Var != null && ld6Var.b > 0) {
+            return this.d.b;
+        }
+        efb efbVar = this.c;
+        due dueVar = (efbVar == null || (jd6Var = efbVar.H0) == null) ? null : jd6Var.c;
+        if (dueVar == null || (i = dueVar.e) <= 0) {
+            return 9;
+        }
+        return i;
+    }
+
+    @Override // sj8
+    public final boolean Z() {
+        id6 id6Var = this.b;
+        return (id6Var == null || id6Var.w) ? false : true;
+    }
+
+    public final void b(id6 id6Var) {
+        id6 id6Var2 = this.b;
+        if (id6Var2 != id6Var) {
+            if (id6Var2 instanceof ou9) {
+                ((ou9) id6Var2).b0 = null;
+            }
+            this.b = id6Var;
+            if (id6Var instanceof ou9) {
+                ((ou9) id6Var).b0 = new kd6(this, (byte) 0);
+            }
+        }
+    }
+
+    public final void c(boolean z) {
+        teb tebVar;
+        efb efbVar = this.c;
+        if (efbVar == null || (tebVar = efbVar.s) == null) {
+            return;
+        }
+        tebVar.setVisibility(z ? 8 : 0);
+    }
+
+    @Override // sj8
+    public final boolean c0() {
+        return true;
+    }
+
+    public final ld6 d() {
+        ld6 ld6Var = this.d;
         if (ld6Var != null) {
-            Layout layout = getLayout();
-            int x = (int) motionEvent.getX();
-            int y = (int) motionEvent.getY();
-            Layout layout2 = getLayout();
-            if (layout2 != null) {
-                int layoutX = (int) (x - getLayoutX());
-                int layoutY = (int) (y - getLayoutY());
-                int lineForVertical = layout2.getLineForVertical(layoutY);
-                float f = layoutX;
-                int offsetForHorizontal = layout2.getOffsetForHorizontal(lineForVertical, f);
-                float lineLeft = layout2.getLineLeft(lineForVertical);
-                if (lineLeft <= f && layout2.getLineWidth(lineForVertical) + lineLeft >= f && layoutY >= 0 && layoutY <= layout2.getHeight()) {
-                    ClickableSpan[] clickableSpanArr = (ClickableSpan[]) new SpannableString(layout2.getText()).getSpans(offsetForHorizontal, offsetForHorizontal, ClickableSpan.class);
-                    if (clickableSpanArr.length != 0 && !nm.E1()) {
-                        clickableSpan = clickableSpanArr[0];
-                        if (clickableSpan == null && motionEvent.getAction() == 0) {
-                            pd6 pd6Var = new pd6(clickableSpan, this.R0, motionEvent.getX(), motionEvent.getY(), 0);
-                            this.T0 = pd6Var;
-                            ld6Var.a(pd6Var, null);
-                            SpannableString spannableString = new SpannableString(layout.getText());
-                            int spanStart = spannableString.getSpanStart(this.T0.i);
-                            int spanEnd = spannableString.getSpanEnd(this.T0.i);
-                            ed6 b = this.T0.b();
-                            b.d(layout, spanStart, 0.0f);
-                            layout.getSelectionPath(spanStart, spanEnd, b);
-                            return true;
-                        }
-                        if (motionEvent.getAction() == 1) {
-                            ld6Var.e(true);
-                            pd6 pd6Var2 = this.T0;
-                            if (pd6Var2 != null && (characterStyle = pd6Var2.i) == clickableSpan) {
-                                if (characterStyle instanceof ClickableSpan) {
-                                    ((ClickableSpan) characterStyle).onClick(this);
-                                }
-                                this.T0 = null;
-                                return true;
-                            }
-                            this.T0 = null;
-                        }
-                        if (motionEvent.getAction() == 3) {
-                            ld6Var.e(true);
-                            this.T0 = null;
-                        }
-                    }
+            return ld6Var;
+        }
+        ld6 ld6Var2 = new ld6(this);
+        this.d = ld6Var2;
+        return ld6Var2;
+    }
+
+    @Override // sj8
+    public final nl8 d0() {
+        return null;
+    }
+
+    @Override // sj8
+    public final void e() {
+        if (this.y) {
+            return;
+        }
+        this.y = true;
+        id6 id6Var = this.b;
+        if (id6Var != null) {
+            id6Var.F(0.0f);
+        }
+    }
+
+    @Override // sj8
+    public final boolean e0() {
+        return false;
+    }
+
+    @Override // sj8
+    public final void f0() {
+        VideoSink videoSink;
+        this.y = false;
+        id6 id6Var = this.b;
+        efb efbVar = this.c;
+        boolean z = (this.h == null && this.n == null && !this.s) ? false : true;
+        this.a = null;
+        b(null);
+        ld6 ld6Var = this.d;
+        if (ld6Var != null) {
+            ld6Var.a = null;
+        }
+        tj8 tj8Var = this.e;
+        if (tj8Var != null) {
+            tj8Var.a();
+            this.e = null;
+        }
+        if (!z || efbVar == null) {
+            this.c = null;
+            if (id6Var != null && !id6Var.w && (efbVar == null || efbVar.E0 != id6Var)) {
+                if (id6Var.n || id6Var == id6.Q) {
+                    id6Var.d();
+                } else {
+                    id6Var.h();
                 }
             }
-            clickableSpan = null;
-            if (clickableSpan == null) {
+            od6 od6Var = this.f;
+            if (od6Var != null) {
+                wj8 wj8Var = od6Var.a;
+                SurfaceTexture surfaceTexture = wj8Var.a;
+                wj8Var.a = null;
+                this.f = null;
+                od6Var.c(surfaceTexture);
+                return;
             }
-            if (motionEvent.getAction() == 1) {
-            }
-            if (motionEvent.getAction() == 3) {
+            return;
+        }
+        c(false);
+        if ((id6Var instanceof iu9) && (videoSink = this.n) != null) {
+            ((iu9) id6Var).L(videoSink);
+        }
+        if ((id6Var instanceof ou9) && this.s) {
+            ((ou9) id6Var).L(this.r);
+        }
+        this.n = null;
+        this.r = null;
+        this.s = false;
+        od6 od6Var2 = this.f;
+        if (od6Var2 != null) {
+            wj8 wj8Var2 = od6Var2.a;
+            SurfaceTexture surfaceTexture2 = wj8Var2.a;
+            wj8Var2.a = null;
+            this.f = null;
+            od6Var2.c(surfaceTexture2);
+        }
+        this.c = null;
+        efbVar.o(false);
+    }
+
+    @Override // sj8
+    public final boolean g() {
+        return !this.y;
+    }
+
+    @Override // sj8
+    public final long getDuration() {
+        return 0L;
+    }
+
+    @Override // sj8
+    public final void i() {
+        if (this.y) {
+            this.y = false;
+            id6 id6Var = this.b;
+            if (id6Var != null) {
+                id6Var.F(1.0f);
             }
         }
-        return this.T0 != null || super.onTouchEvent(motionEvent);
+    }
+
+    @Override // sj8
+    public final void i0(View view) {
+        this.h = (jd6) view;
+    }
+
+    @Override // sj8
+    public final long k() {
+        return 0L;
+    }
+
+    @Override // sj8
+    public final void k0() {
+        LaunchActivity launchActivity;
+        id6 id6Var = this.b;
+        if (id6Var != null) {
+            int i = id6Var.e;
+            if (!id6Var.w) {
+                if (i != zhf.w0 && (launchActivity = LaunchActivity.N1) != null) {
+                    launchActivity.P0(i);
+                }
+                e T = LaunchActivity.T();
+                e0d t = gg7.w1(i).S1().t(id6Var.c, id6Var.b);
+                if (t == null) {
+                    t = id6Var.a;
+                }
+                if (T != null && t != null && T.getContext() != null) {
+                    T.getOrCreateStoryViewer().E(i, T.getContext(), t, null);
+                    return;
+                }
+                vj8 vj8Var = this.a;
+                if (vj8Var != null) {
+                    vj8Var.b();
+                    return;
+                }
+                return;
+            }
+        }
+        vj8 vj8Var2 = this.a;
+        if (vj8Var2 != null) {
+            vj8Var2.b();
+        }
+    }
+
+    @Override // sj8
+    public final void l(View view) {
+        VideoSink videoSink;
+        c(false);
+        if (view == this.h) {
+            ld6 ld6Var = this.d;
+            if (ld6Var != null) {
+                ld6Var.a = null;
+            }
+            id6 id6Var = this.b;
+            if ((id6Var instanceof iu9) && (videoSink = this.n) != null) {
+                ((iu9) id6Var).L(videoSink);
+            }
+            id6 id6Var2 = this.b;
+            if ((id6Var2 instanceof ou9) && this.s) {
+                ((ou9) id6Var2).L(this.r);
+            }
+            this.n = null;
+            this.r = null;
+            this.s = false;
+            this.h = null;
+        }
+    }
+
+    @Override // sj8
+    public final int m() {
+        return 0;
+    }
+
+    @Override // sj8
+    public final int m0() {
+        int i;
+        jd6 jd6Var;
+        id6 id6Var = this.b;
+        if (id6Var instanceof ou9) {
+            int i2 = ((ou9) id6Var).a0;
+            if (i2 > 0) {
+                return i2;
+            }
+            return 16;
+        }
+        ld6 ld6Var = this.d;
+        if (ld6Var != null && ld6Var.c > 0) {
+            return this.d.c;
+        }
+        efb efbVar = this.c;
+        due dueVar = (efbVar == null || (jd6Var = efbVar.H0) == null) ? null : jd6Var.c;
+        if (dueVar == null || (i = dueVar.f) <= 0) {
+            return 16;
+        }
+        return i;
+    }
+
+    @Override // sj8
+    public final ts9 p0() {
+        return null;
+    }
+
+    @Override // sj8
+    public final void q(SurfaceTexture surfaceTexture, Bitmap bitmap) {
+        VideoSink videoSink;
+        if (this.f != null) {
+            id6 id6Var = this.b;
+            if ((id6Var instanceof ou9) && this.s) {
+                ((ou9) id6Var).L(this.r);
+            }
+            this.r = null;
+            this.s = false;
+            od6 od6Var = this.f;
+            this.f = null;
+            if (od6Var != null) {
+                od6Var.c(surfaceTexture);
+                return;
+            } else {
+                surfaceTexture.release();
+                return;
+            }
+        }
+        tj8 tj8Var = this.e;
+        this.e = null;
+        ld6 ld6Var = this.d;
+        if (ld6Var != null) {
+            ld6Var.a = null;
+        }
+        id6 id6Var2 = this.b;
+        if ((id6Var2 instanceof iu9) && (videoSink = this.n) != null) {
+            ((iu9) id6Var2).L(videoSink);
+        }
+        this.n = null;
+        if (tj8Var != null) {
+            tj8Var.a();
+        }
+        surfaceTexture.release();
+    }
+
+    @Override // sj8
+    public final float q0() {
+        return 0.0f;
+    }
+
+    @Override // sj8
+    public final boolean t() {
+        return false;
+    }
+
+    @Override // sj8
+    public final boolean u0() {
+        return false;
+    }
+
+    @Override // sj8
+    public final boolean w0() {
+        return true;
+    }
+
+    @Override // sj8
+    public final boolean x() {
+        return true;
+    }
+
+    @Override // sj8
+    public final boolean y0() {
+        return false;
+    }
+
+    @Override // sj8
+    public final void U() {
+    }
+
+    @Override // sj8
+    public final void Y(float f) {
+    }
+
+    @Override // sj8
+    public final void f(long j) {
+    }
+
+    @Override // sj8
+    public final void z0(int i) {
+    }
+
+    @Override // sj8
+    public final void r0(int i, ArrayList arrayList) {
+    }
+
+    @Override // sj8
+    public final void t0(Canvas canvas, int i, int i2) {
     }
 }

@@ -3,24 +3,27 @@
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Path;
-import android.widget.TextView;
+import android.view.View;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class c10 extends r4b {
+public final class c10 extends vxa {
     Path L0;
     public final float[] M0;
-    public final /* synthetic */ e10 N0;
+    public final /* synthetic */ short N0;
+    public final /* synthetic */ g10 O0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c10(e10 e10Var, Context context, ule uleVar, u00 u00Var, z20 z20Var, z20 z20Var2, z20 z20Var3, z20 z20Var4, z20 z20Var5, z20 z20Var6) {
-        super(context, uleVar, u00Var, z20Var, null, z20Var2, z20Var3, z20Var4, z20Var5, z20Var6);
-        this.N0 = e10Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public c10(g10 g10Var, Context context, wue wueVar, mz mzVar, u20 u20Var, u20 u20Var2, u20 u20Var3, u20 u20Var4, u20 u20Var5, u20 u20Var6, int i) {
+        super(context, wueVar, mzVar, u20Var, null, u20Var2, u20Var3, u20Var4, u20Var5, u20Var6);
+        this.O0 = g10Var;
+        this.N0 = i;
         this.L0 = new Path();
         this.M0 = new float[8];
     }
 
-    @Override // r4b, android.view.ViewGroup, android.view.View
+    @Override // vxa, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         canvas.save();
         canvas.clipPath(this.L0);
@@ -28,29 +31,42 @@ public final class c10 extends r4b {
         canvas.restore();
     }
 
-    @Override // r4b
-    public final int getFinalHeight() {
-        return nm.M(288.0f);
-    }
-
-    @Override // r4b
-    public final float getRealHeight() {
-        return nm.M(288.0f);
-    }
-
-    @Override // r4b
-    public final void k(int i) {
-        TextView textView = this.N0.V1;
-        if (textView == null || !yle.G1(textView.getBackground(), i, false)) {
-            return;
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.b) {
+            return true;
         }
-        textView.invalidate();
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override // vxa
+    public final int getFinalHeight() {
+        return pm.M(this.N0);
+    }
+
+    @Override // vxa
+    public final float getRealHeight() {
+        return pm.M(this.N0);
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        d10 d10Var = this.O0.W1;
+        if (d10Var != null) {
+            d10Var.invalidate();
+        }
+    }
+
+    @Override // vxa
+    public final void k(int i) {
+        this.O0.W1.setRibbonColor(i);
     }
 
     @Override // android.view.View
     public final void onSizeChanged(int i, int i2, int i3, int i4) {
         super.onSizeChanged(i, i2, i3, i4);
-        float M = nm.M(12.0f);
+        float M = pm.M(12.0f);
         float[] fArr = this.M0;
         fArr[3] = M;
         fArr[2] = M;

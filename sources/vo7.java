@@ -1,27 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import android.view.View;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class vo7 extends p2 implements Runnable {
-    public final Runnable n;
+public interface vo7 {
+    void k(int i, View view);
 
-    public vo7(Runnable runnable) {
-        runnable.getClass();
-        this.n = runnable;
-    }
+    void m(View view, int i, int i2, int i3, int i4, int i5);
 
-    @Override // t2
-    public final String j() {
-        return "task=[" + this.n + "]";
-    }
+    boolean n(View view, View view2, int i, int i2);
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        try {
-            this.n.run();
-        } catch (Throwable th) {
-            m(th);
-            throw th;
-        }
-    }
+    void q(View view, View view2, int i, int i2);
+
+    void r(View view, int i, int i2, int[] iArr, int i3);
 }

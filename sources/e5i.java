@@ -1,10 +1,16 @@
 // default package
 
-import java.io.Closeable;
+import java.io.DataInputStream;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class e5i implements Closeable {
-    public static final /* synthetic */ int a = 0;
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public abstract class e5i {
+    public static float[] a(DataInputStream dataInputStream) {
+        int readInt = dataInputStream.readInt();
+        float[] fArr = new float[readInt];
+        for (int i = 0; i < readInt; i++) {
+            fArr[i] = dataInputStream.readFloat();
+        }
+        return fArr;
+    }
 }

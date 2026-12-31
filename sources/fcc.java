@@ -2,42 +2,25 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class fcc extends ecc {
-    public byte[] anchor_public_key;
-    private int flags;
-    public s4d proof;
-    public byte[] public_key;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class fcc extends gac {
+    public long new_creator_id;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "inputWalletImported";
+        return "messageActionNewCreatorPending";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.public_key = inputSerializedData.readByteArray(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.anchor_public_key = inputSerializedData.readByteArray(z);
-        }
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.proof = (s4d) TLObject.TLdeserialize("walletOwnershipProof", 1622985485 != readInt32 ? null : new s4d(), inputSerializedData, readInt32, z);
+        this.new_creator_id = inputSerializedData.readInt64(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1722182203);
-        int flag = TLObject.setFlag(this.flags, 1, this.anchor_public_key != null);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeByteArray(this.public_key);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeByteArray(this.anchor_public_key);
-        }
-        this.proof.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1333866363);
+        outputSerializedData.writeInt64(this.new_creator_id);
     }
 }

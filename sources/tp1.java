@@ -1,52 +1,123 @@
 // default package
 
-import android.text.style.URLSpan;
 import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tp1 implements vbf {
+public final /* synthetic */ class tp1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ wu1 b;
 
-    public /* synthetic */ tp1(Object obj, Object obj2, byte b) {
+    public /* synthetic */ tp1(wu1 wu1Var, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        this.b = wu1Var;
     }
 
-    @Override // vbf
-    public final Object a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        xr1 xr1Var;
+        hc2 hc2Var;
+        z77 primaryMessageObject;
+        fac facVar;
         byte b = this.a;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
+        hc2 hc2Var2 = null;
+        wu1 wu1Var = this.b;
         switch (b) {
             case 0:
-                yv1 yv1Var = (yv1) obj3;
-                View view = (View) obj2;
-                yv1Var.t6((URLSpan) obj, false, yv1Var.A5, view instanceof pd2 ? (pd2) view : null);
-                return Boolean.TRUE;
+                wu1Var.i6 = null;
+                if (wu1Var.getParentActivity() != null) {
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, wu1Var.Na, wu1Var.getParentActivity());
+                    boolean T = gd2.T(wu1Var.e);
+                    bf bfVar = alertDialog$Builder.a;
+                    if (!T || wu1Var.e.megagroup) {
+                        bfVar.X = rf6.M0(2131748725, null);
+                        bfVar.V = rf6.M0(2131748724, null);
+                    } else {
+                        bfVar.X = rf6.M0(2131748727, null);
+                        bfVar.V = rf6.M0(2131748726, null);
+                    }
+                    alertDialog$Builder.j(rf6.M0(2131748723, null), new xl1(wu1Var, (byte) 6));
+                    alertDialog$Builder.g(rf6.M0(2131752532, null), new xl1(wu1Var, (byte) 7));
+                    wu1Var.showDialog(bfVar);
+                    break;
+                }
+                break;
             case 1:
-                return gr8.d((View) obj, (String) obj3, (String) obj2, null, null);
-            default:
-                v4b v4bVar = (v4b) obj3;
-                TL_stars.StarGift starGift = (TL_stars.StarGift) obj;
-                ((ubf) obj2).a(starGift);
-                u3b u3bVar = v4bVar.Z1.Q;
-                for (s3b s3bVar : u3bVar.n) {
-                    if (s3bVar != null) {
-                        TL_stars.StarGift starGift2 = s3bVar.r;
-                        if (starGift2 == null) {
-                            starGift2 = null;
-                        }
-                        if (starGift2 == starGift) {
-                            s3bVar.c(true);
+                wu1Var.r5();
+                break;
+            case 2:
+                wu1Var.d5();
+                break;
+            case 3:
+                if (!e.hasSheets(wu1Var) && (xr1Var = wu1Var.e0) != null) {
+                    xr1Var.setFieldFocused(true);
+                    wu1Var.e0.v1();
+                    break;
+                }
+                break;
+            case 4:
+                wu1Var.Yd();
+                wu1Var.W7();
+                pm.e0(wu1Var.E0, new zl1(wu1Var, (byte) 5));
+                wu1Var.N5();
+                pr1 pr1Var = wu1Var.q3;
+                if (pr1Var != null) {
+                    pr1Var.setTranslationX(wu1Var.x7() / 2.0f);
+                }
+                or1 or1Var = wu1Var.r3;
+                if (or1Var != null) {
+                    or1Var.setTranslationX(wu1Var.x7() / 2.0f);
+                }
+                FrameLayout frameLayout = wu1Var.j1;
+                if (frameLayout != null) {
+                    frameLayout.setTranslationX(wu1Var.x7() / 2.0f);
+                }
+                wu1Var.l5();
+                wu1Var.M5();
+                break;
+            case 5:
+                y4f m0 = y4f.m0(-wu1Var.q6, 0L);
+                m0.H = wu1Var;
+                wu1Var.presentFragment(m0);
+                break;
+            case 6:
+                FrameLayout.LayoutParams e = g2i.e(-1, -2, 87);
+                e.bottomMargin = wu1Var.e0.getMeasuredHeight();
+                wu1Var.q1.addView(wu1Var.R1, e);
+                wu1Var.R1.setTranslationY(-pm.n);
+                wu1Var.R1.q(0.0f, wu1Var.e0.getEmojiButton().getX() + pm.M(22.0f));
+                wu1Var.R1.y();
+                break;
+            case 7:
+                int i = wu1.Yd;
+                wu1Var.s5();
+                break;
+            case 8:
+                int i2 = wu1.Yd;
+                if (wu1Var.S1 == null) {
+                    for (int childCount = wu1Var.E0.getChildCount() - 1; childCount >= 0; childCount--) {
+                        View childAt = wu1Var.E0.getChildAt(childCount);
+                        if ((childAt instanceof hc2) && (primaryMessageObject = (hc2Var = (hc2) childAt).getPrimaryMessageObject()) != null && (facVar = primaryMessageObject.k) != null && facVar.via_business_bot_id != 0) {
+                            hc2Var2 = hc2Var;
                         }
                     }
+                    wu1Var.mc(hc2Var2);
+                    break;
                 }
-                return new wy6((Object) v4bVar, (Object) starGift, (Object) new yn9(u3bVar, starGift, (byte) 18), (byte) 12);
+                break;
+            case 9:
+                int i3 = wu1.Yd;
+                wu1Var.sb();
+                break;
+            default:
+                if (wu1Var.getParentLayout() != null) {
+                    l6f.U0(wu1Var);
+                    break;
+                }
+                break;
         }
     }
 }

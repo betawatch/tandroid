@@ -1,77 +1,111 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.BaseAdapter;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.ComposeShader;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.Rect;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class ke6 extends BaseAdapter {
-    public int a = -1;
-    public final /* synthetic */ le6 b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class ke6 extends Drawable {
+    public final Bitmap a;
+    public final Paint b = new Paint(2);
+    public long c;
+    public LinearGradient d;
+    public final Matrix e;
+    public float f;
+    public float g;
+    public final wf0 h;
+    public int i;
+    public int j;
 
-    public ke6(le6 le6Var) {
-        this.b = le6Var;
-        a();
+    public ke6(wf0 wf0Var, String str, int i, int i2) {
+        Bitmap bitmap;
+        try {
+            Path b = jjb.b(str);
+            bitmap = Bitmap.createBitmap(i, i2, Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(bitmap);
+            canvas.scale(i / 512.0f, i2 / 512.0f);
+            Paint paint = new Paint();
+            paint.setColor(-1);
+            canvas.drawPath(b, paint);
+        } catch (Exception e) {
+            qe4.g(e, true);
+            bitmap = null;
+        }
+        this.a = bitmap;
+        this.h = wf0Var;
+        this.e = new Matrix();
     }
 
-    public final void a() {
-        p97 p97Var = this.b.c;
-        t97 t97Var = p97Var.v;
-        if (t97Var != null) {
-            p97Var.i();
-            ArrayList arrayList = p97Var.j;
-            int size = arrayList.size();
-            for (int i = 0; i < size; i++) {
-                if (((t97) arrayList.get(i)) == t97Var) {
-                    this.a = i;
-                    return;
-                }
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Bitmap bitmap = this.a;
+        if (bitmap == null) {
+            return;
+        }
+        int i = ave.b5;
+        int i2 = ave.c5;
+        int v0 = ave.v0(null, i, false);
+        int v02 = ave.v0(null, i2, false);
+        int i3 = this.i;
+        Paint paint = this.b;
+        Matrix matrix = this.e;
+        if (i3 != v0 || this.j != v02) {
+            this.i = v0;
+            this.j = v02;
+            int y0 = pm.y0(v02, v0);
+            paint.setColor(v02);
+            float M = pm.M(500.0f);
+            this.g = M;
+            LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, M, 0.0f, new int[]{v02, y0, v02}, new float[]{0.0f, 0.18f, 0.36f}, Shader.TileMode.REPEAT);
+            this.d = linearGradient;
+            linearGradient.setLocalMatrix(matrix);
+            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+            paint.setShader(new ComposeShader(this.d, new BitmapShader(bitmap, tileMode, tileMode), PorterDuff.Mode.MULTIPLY));
+        }
+        Rect bounds = getBounds();
+        canvas.drawRect(bounds.left, bounds.top, bounds.right, bounds.bottom, paint);
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long abs = Math.abs(this.c - elapsedRealtime);
+        if (abs > 17) {
+            abs = 16;
+        }
+        this.c = elapsedRealtime;
+        this.f = zo6.e(abs, this.g, 1800.0f, this.f);
+        while (true) {
+            float f = this.f;
+            float f2 = this.g * 2.0f;
+            if (f < f2) {
+                matrix.setTranslate(f, 0.0f);
+                this.d.setLocalMatrix(matrix);
+                this.h.invalidate();
+                return;
             }
+            this.f = f - f2;
         }
-        this.a = -1;
     }
 
-    @Override // android.widget.Adapter
-    /* renamed from: b, reason: merged with bridge method [inline-methods] */
-    public final t97 getItem(int i) {
-        p97 p97Var = this.b.c;
-        p97Var.i();
-        ArrayList arrayList = p97Var.j;
-        int i2 = this.a;
-        if (i2 >= 0 && i >= i2) {
-            i++;
-        }
-        return (t97) arrayList.get(i);
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    @Override // android.widget.Adapter
-    public final int getCount() {
-        p97 p97Var = this.b.c;
-        p97Var.i();
-        int size = p97Var.j.size();
-        return this.a < 0 ? size : size - 1;
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
     }
 
-    @Override // android.widget.Adapter
-    public final long getItemId(int i) {
-        return i;
-    }
-
-    @Override // android.widget.Adapter
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        if (view == null) {
-            view = this.b.b.inflate(R.layout.abc_list_menu_item_layout, viewGroup, false);
-        }
-        ((la7) view).a(getItem(i));
-        return view;
-    }
-
-    @Override // android.widget.BaseAdapter
-    public final void notifyDataSetChanged() {
-        a();
-        super.notifyDataSetChanged();
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,46 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
+import org.telegram.tgnet.ConnectionsManager;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
 public final class qpe {
-    public static final ppe Companion = new ppe();
-    public final long a;
-    public final long b;
-    public final long c;
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public float[] f;
+    public boolean g;
 
-    public /* synthetic */ qpe(int i, long j, long j2, long j3) {
-        if (1 != (i & 1)) {
-            lyh.a(i, 1, ope.a.d());
-            throw null;
+    public final int a(int i) {
+        if (i <= 0) {
+            return ConnectionsManager.DEFAULT_DATACENTER_ID;
         }
-        this.a = j;
-        this.b = (i & 2) == 0 ? j * 1000 : j2;
-        if ((i & 4) == 0) {
-            this.c = j / 1000;
-        } else {
-            this.c = j3;
+        int i2 = 0;
+        for (float f : this.f) {
+            i2 = f <= i ? i2 + 1 : i2 + ((int) Math.ceil((r3 * 1.12f) / r4));
         }
+        return Math.max(1, i2);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final int b(int i) {
+        int i2;
+        int i3;
+        if (!this.g && i > 1 && this.f != null) {
+            int i4 = this.d;
+            int i5 = this.e;
+            if (i4 < i5) {
+                if (a(i5) > i) {
+                    i2 = this.c;
+                    i3 = this.e;
+                    return i2 + i3;
+                }
+                int i6 = this.d;
+                int i7 = this.e;
+                while (i6 < i7) {
+                    int i8 = (i6 + i7) >>> 1;
+                    if (a(i8) <= i) {
+                        i7 = i8;
+                    } else {
+                        i6 = i8 + 1;
+                    }
+                }
+                return this.c + i6;
+            }
         }
-        return (obj instanceof qpe) && this.a == ((qpe) obj).a;
-    }
-
-    public final int hashCode() {
-        long j = this.a;
-        return (int) (j ^ (j >>> 32));
-    }
-
-    public final String toString() {
-        return "Time(ms=" + this.a + ')';
-    }
-
-    public qpe(long j) {
-        this.a = j;
-        this.b = j * 1000;
-        this.c = j / 1000;
+        i2 = this.c;
+        i3 = this.e;
+        return i2 + i3;
     }
 }

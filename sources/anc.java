@@ -2,35 +2,30 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class anc extends ymc {
-    public int boosts;
-    public int date;
-    public long stars;
+public final class anc extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public String id;
+    public String title;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "prepaidStarsGiveaway";
+        return "paymentSavedCredentialsCard";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.id = inputSerializedData.readInt64(z);
-        this.stars = inputSerializedData.readInt64(z);
-        this.quantity = inputSerializedData.readInt32(z);
-        this.boosts = inputSerializedData.readInt32(z);
-        this.date = inputSerializedData.readInt32(z);
+        this.id = inputSerializedData.readString(z);
+        this.title = inputSerializedData.readString(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1700956192);
-        outputSerializedData.writeInt64(this.id);
-        outputSerializedData.writeInt64(this.stars);
-        outputSerializedData.writeInt32(this.quantity);
-        outputSerializedData.writeInt32(this.boosts);
-        outputSerializedData.writeInt32(this.date);
+        outputSerializedData.writeInt32(-842892769);
+        outputSerializedData.writeString(this.id);
+        outputSerializedData.writeString(this.title);
     }
 }

@@ -1,9 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public interface di6 {
-    void a(String str);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class di6 {
+    public final long a;
+    public final ci6 b;
 
-    void b(String str);
+    public di6(long j, ci6 ci6Var) {
+        this.a = j;
+        this.b = ci6Var;
+    }
 }

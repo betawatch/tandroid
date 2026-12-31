@@ -1,62 +1,48 @@
 // default package
 
-import android.graphics.Rect;
-import android.text.Layout;
-import org.telegram.tgnet.tl.TL_iv;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class jv9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qv9 b;
+    public final /* synthetic */ Runnable c;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class jv9 implements ike {
-    public final /* synthetic */ Layout a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ ov9 d;
-
-    public jv9(ov9 ov9Var, Layout layout, int i, int i2) {
-        this.d = ov9Var;
-        this.a = layout;
-        this.b = i;
-        this.c = i2;
+    public /* synthetic */ jv9(qv9 qv9Var, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = qv9Var;
+        this.c = runnable;
     }
 
-    @Override // ike
-    public final Layout a() {
-        return this.a;
-    }
-
-    @Override // ike
-    public final Rect c() {
-        return null;
-    }
-
-    @Override // ike
-    public final CharSequence getPrefix() {
-        return null;
-    }
-
-    @Override // ike
-    public final int getRow() {
-        return 0;
-    }
-
-    @Override // ike
-    public final CharSequence getText() {
-        TL_iv.RichText richText;
-        nm0 nm0Var = this.d.a;
-        if (nm0Var == null) {
-            return "";
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        qv9 qv9Var = this.b;
+        switch (b) {
+            case 0:
+                if (!qv9Var.h) {
+                    runnable.run();
+                    break;
+                }
+                break;
+            default:
+                if (!qv9Var.h) {
+                    qv9Var.h = true;
+                    qv9Var.e.C();
+                    qv9Var.b.removeCallbacks(qv9Var.n);
+                    e84 e84Var = qv9Var.f;
+                    if (e84Var != null) {
+                        e84Var.h1();
+                        qv9Var.f = null;
+                    }
+                    qv9Var.g = null;
+                    qv9Var.a.quitSafely();
+                }
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
         }
-        TL_iv.PageBlock pageBlock = nm0Var.b;
-        return (!(pageBlock instanceof TL_iv.pageBlockTable) || (richText = ((TL_iv.pageBlockTable) pageBlock).title) == null) ? "" : dw9.r(richText, null, true);
-    }
-
-    @Override // ike
-    public final int getX() {
-        return this.b;
-    }
-
-    @Override // ike
-    public final int getY() {
-        return this.c;
     }
 }

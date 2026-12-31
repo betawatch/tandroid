@@ -1,38 +1,36 @@
 // default package
 
-import android.util.SparseArray;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class x89 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ a99 b;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class x89 {
-    public static final x89 a;
-    public static final /* synthetic */ x89[] b;
-
-    static {
-        x89 x89Var = new x89("DEFAULT", 0);
-        a = x89Var;
-        x89 x89Var2 = new x89("UNMETERED_ONLY", 1);
-        x89 x89Var3 = new x89("UNMETERED_OR_DAILY", 2);
-        x89 x89Var4 = new x89("FAST_IF_RADIO_AWAKE", 3);
-        x89 x89Var5 = new x89("NEVER", 4);
-        x89 x89Var6 = new x89("UNRECOGNIZED", 5);
-        b = new x89[]{x89Var, x89Var2, x89Var3, x89Var4, x89Var5, x89Var6};
-        SparseArray sparseArray = new SparseArray();
-        sparseArray.put(0, x89Var);
-        sparseArray.put(1, x89Var2);
-        sparseArray.put(2, x89Var3);
-        sparseArray.put(3, x89Var4);
-        sparseArray.put(4, x89Var5);
-        sparseArray.put(-1, x89Var6);
+    public /* synthetic */ x89(a99 a99Var, byte b) {
+        this.a = b;
+        this.b = a99Var;
     }
 
-    public static x89 valueOf(String str) {
-        return (x89) Enum.valueOf(x89.class, str);
-    }
-
-    public static x89[] values() {
-        return (x89[]) b.clone();
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                if (this.b.a.getImageReceiver().x() != null && !this.b.a.getImageReceiver().x().m0 && !this.b.a.getImageReceiver().x().u()) {
+                    this.b.a.getImageReceiver().x().start();
+                }
+                this.b.I = false;
+                break;
+            default:
+                a99 a99Var = this.b;
+                c99 c99Var = a99Var.T;
+                try {
+                    a99Var.performHapticFeedback(0);
+                } catch (Exception unused) {
+                }
+                c99Var.q0 = c99Var.a0.indexOf(a99Var.e);
+                c99Var.p0 = a99Var.e;
+                c99Var.invalidate();
+                break;
+        }
     }
 }

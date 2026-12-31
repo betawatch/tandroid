@@ -1,38 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public enum nue extends wue {
-    public nue() {
-        super("DoctypeSystemIdentifier_doubleQuoted", 62);
-    }
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.os.SystemClock;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.a;
 
-    @Override // wue
-    public final void c(gse gseVar, yl1 yl1Var) {
-        xre xreVar = gseVar.m;
-        char d = yl1Var.d();
-        if (d == 0) {
-            gseVar.m(this);
-            xreVar.g.append((char) 65533);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class nue implements SensorEventListener {
+    @Override // android.hardware.SensorEventListener
+    public final void onSensorChanged(SensorEvent sensorEvent) {
+        float ceil;
+        float f = sensorEvent.values[0];
+        if (f <= 0.0f) {
+            f = 0.1f;
+        }
+        if (a.x || !a.w) {
             return;
         }
-        if (d == '\"') {
-            gseVar.c = wue.F0;
-            return;
-        }
-        rse rseVar = wue.a;
-        if (d == '>') {
-            gseVar.m(this);
-            gseVar.j();
-            gseVar.c = rseVar;
+        if (f > 500.0f) {
+            ceil = 1.0f;
+            ave.h = 1.0f;
         } else {
-            if (d != 65535) {
-                xreVar.g.append(d);
+            ceil = ((float) Math.ceil((Math.log(f) * 9.932299613952637d) + 27.05900001525879d)) / 100.0f;
+            ave.h = ceil;
+        }
+        if (ceil > ave.q) {
+            if (ave.k) {
+                ave.k = false;
+                pm.r(ave.m);
+            }
+            if (ave.j) {
                 return;
             }
-            gseVar.l(this);
-            gseVar.j();
-            gseVar.c = rseVar;
+            ave.j = true;
+            pm.i3(ave.l, Math.abs(ave.i - SystemClock.elapsedRealtime()) < 12000 ? 12000L : 1800L);
+            return;
         }
+        MediaController x = MediaController.x();
+        if (x.M) {
+            if (x.I()) {
+                return;
+            }
+            z77 z77Var = x.y0;
+            if (z77Var != null && (z77.f5(z77Var.k) || x.y0.u4())) {
+                return;
+            }
+        }
+        if (ave.j) {
+            ave.j = false;
+            pm.r(ave.l);
+        }
+        if (ave.k) {
+            return;
+        }
+        ave.k = true;
+        pm.i3(ave.m, Math.abs(ave.i - SystemClock.elapsedRealtime()) < 12000 ? 12000L : 1800L);
+    }
+
+    @Override // android.hardware.SensorEventListener
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

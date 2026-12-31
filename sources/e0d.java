@@ -1,57 +1,87 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class e0d extends rvc {
-    private int flags;
-    public int folder_id;
-    public int max_id;
-    public ukc peer;
-    public int pts;
-    public int pts_count;
-    public int still_unread_count;
-    public int top_msg_id;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public abstract class e0d extends TLObject {
+    public ArrayList<Integer> albums;
+    public String attachPath;
+    public String caption;
+    public boolean close_friends;
+    public boolean contacts;
+    public int date;
+    public String detectedLng;
+    public long dialogId;
+    public boolean edited;
+    public int expire_date;
+    public int fileReference;
+    public String firstFramePath;
+    public int flags;
+    public bnc from_id;
+    public d0d fwd_from;
+    public int id;
+    public boolean isPublic;
+    public boolean justUploaded;
+    public long lastUpdateTime;
+    public mfc media;
+    public int messageId;
+    public int messageType;
+    public boolean min;
+    public TLRPC.Document music;
+    public boolean noforwards;
+    public boolean out;
+    public rcb parsedPrivacy;
+    public boolean pinned;
+    public boolean selected_contacts;
+    public int sent_paid_reaction_count;
+    public pmc sent_paid_reaction_privacy;
+    public qqc sent_reaction;
+    public boolean translated;
+    public String translatedLng;
+    public TLRPC.TL_textWithEntities translatedText;
+    public x0d views;
+    public ArrayList<fec> entities = new ArrayList<>();
+    public ArrayList<r9c> media_areas = new ArrayList<>();
+    public ArrayList<ypc> privacy = new ArrayList<>();
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "updateReadHistoryInbox";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        if (TLObject.hasFlag(readInt32, 1)) {
-            this.folder_id = inputSerializedData.readInt32(z);
+    public static e0d a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject k0dVar;
+        switch (i) {
+            case -1352440415:
+                k0dVar = new k0d();
+                break;
+            case -487799091:
+                k0dVar = new f0d();
+                break;
+            case -302947087:
+                k0dVar = new m0d();
+                break;
+            case -5388013:
+                k0dVar = new h0d();
+                break;
+            case 379894076:
+                k0dVar = new n0d();
+                break;
+            case 1153718222:
+                k0dVar = new j0d();
+                break;
+            case 1374088783:
+                k0dVar = new g0d();
+                break;
+            case 1445635639:
+                k0dVar = new i0d();
+                break;
+            case 2041735716:
+                k0dVar = new l0d();
+                break;
+            default:
+                k0dVar = null;
+                break;
         }
-        this.peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.top_msg_id = inputSerializedData.readInt32(z);
-        }
-        this.max_id = inputSerializedData.readInt32(z);
-        this.still_unread_count = inputSerializedData.readInt32(z);
-        this.pts = inputSerializedData.readInt32(z);
-        this.pts_count = inputSerializedData.readInt32(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1635468135);
-        outputSerializedData.writeInt32(this.flags);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.folder_id);
-        }
-        this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt32(this.top_msg_id);
-        }
-        outputSerializedData.writeInt32(this.max_id);
-        outputSerializedData.writeInt32(this.still_unread_count);
-        outputSerializedData.writeInt32(this.pts);
-        outputSerializedData.writeInt32(this.pts_count);
+        return (e0d) TLObject.TLdeserialize("StoryItem", k0dVar, inputSerializedData, i, z);
     }
 }

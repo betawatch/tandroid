@@ -1,46 +1,78 @@
 // default package
 
-import java.util.HashMap;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class k02 extends HashMap {
+public final class k02 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ x80 c;
 
-    public /* synthetic */ k02(Object obj, byte b) {
+    public /* synthetic */ k02(x80 x80Var, boolean z, byte b) {
         this.a = b;
-        this.b = obj;
+        this.c = x80Var;
+        this.b = z;
     }
 
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final Object get(Object obj) {
-        switch (this.a) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        int M;
+        byte b = this.a;
+        boolean z = this.b;
+        x80 x80Var = this.c;
+        switch (b) {
             case 0:
-                byte b = ((n02) this.b).w;
-                ic9 ic9Var = (ic9) super.get(obj);
-                if (ic9Var != null) {
-                    return ic9Var;
+                s12 s12Var = (s12) x80Var.e;
+                if (z) {
+                    s12Var.E2.setVisibility(8);
+                    M = pm.M(36.0f);
+                } else {
+                    s12Var.L2.setVisibility(8);
+                    M = 0;
                 }
-                m02 m02Var = (m02) obj;
-                ic9 ic9Var2 = new ic9(m02Var.c, nm.M(b), nm.M(b));
-                put(m02Var, ic9Var2);
-                return ic9Var2;
+                for (int i = 0; i < s12Var.J1.size(); i++) {
+                    ((m22) s12Var.J1.valueAt(i)).setMeasureOffsetY(M);
+                }
+                if (((ValueAnimator) x80Var.b) == animator) {
+                    x80Var.b = null;
+                    break;
+                }
+                break;
             default:
-                return super.get(obj);
+                s12 s12Var2 = (s12) x80Var.e;
+                s12Var2.I2 = z;
+                if (!z) {
+                    s12Var2.J2.setVisibility(8);
+                    break;
+                }
+                break;
         }
     }
 
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final Object put(Object obj, Object obj2) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
         switch (this.a) {
-            case 1:
-                String str = (String) obj;
-                String str2 = (String) obj2;
-                ((ms7) this.b).f.put(str == null ? str : str.toLowerCase(), str2);
-                return (String) super.put(str, str2);
+            case 0:
+                s12 s12Var = (s12) this.c.e;
+                if (this.b) {
+                    s12Var.L2.setAlpha(0.0f);
+                    s12Var.L2.setVisibility(0);
+                    int M = pm.M(36.0f);
+                    for (int i = 0; i < s12Var.J1.size(); i++) {
+                        ((m22) s12Var.J1.valueAt(i)).setMeasureOffsetY(M);
+                    }
+                    break;
+                } else {
+                    s12Var.E2.setAlpha(0.0f);
+                    s12Var.E2.setVisibility(0);
+                    break;
+                }
             default:
-                return super.put(obj, obj2);
+                super.onAnimationStart(animator);
+                break;
         }
     }
 }

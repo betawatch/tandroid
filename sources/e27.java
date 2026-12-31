@@ -1,68 +1,63 @@
 // default package
 
-import android.view.animation.Animation;
-import androidx.mediarouter.app.OverlayListView;
-import java.util.ArrayList;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class e27 implements Animation.AnimationListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ n27 b;
+public final class e27 implements k07 {
+    public final h27 a;
 
-    public /* synthetic */ e27(n27 n27Var, byte b) {
-        this.a = b;
-        this.b = n27Var;
+    public e27(h27 h27Var) {
+        this.a = h27Var;
     }
 
-    @Override // android.view.animation.Animation.AnimationListener
-    public final void onAnimationEnd(Animation animation) {
-        switch (this.a) {
-            case 0:
-                this.b.j(true);
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-    }
-
-    @Override // android.view.animation.Animation.AnimationListener
-    public final void onAnimationRepeat(Animation animation) {
-        byte b = this.a;
-    }
-
-    @Override // android.view.animation.Animation.AnimationListener
-    public final void onAnimationStart(Animation animation) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                n27 n27Var = this.b;
-                OverlayListView overlayListView = n27Var.Y;
-                ArrayList arrayList = overlayListView.a;
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    y48 y48Var = (y48) obj;
-                    if (!y48Var.j) {
-                        y48Var.i = overlayListView.getDrawingTime();
-                        y48Var.j = true;
-                    }
-                }
-                n27Var.Y.postDelayed(n27Var.I0, n27Var.B0);
-                break;
+        if (obj == null || obj.getClass() != e27.class) {
+            return false;
         }
+        return Objects.equals(this.a, ((e27) obj).a);
     }
 
-    private final void a(Animation animation) {
+    public final int hashCode() {
+        return Objects.hash(this.a);
     }
 
-    private final void b(Animation animation) {
+    @Override // k07
+    public final void g() {
     }
 
-    private final void c(Animation animation) {
+    @Override // k07
+    public final void b(int i) {
     }
 
-    private final void d(Animation animation) {
+    @Override // k07
+    public final void a(int i, zca zcaVar) {
+    }
+
+    @Override // k07
+    public final void f(int i, i66 i66Var) {
+    }
+
+    @Override // k07
+    public final void h(int i, jl8 jl8Var) {
+    }
+
+    @Override // k07
+    public final void j(int i, yda ydaVar) {
+    }
+
+    @Override // k07
+    public final void d(int i, int i2, int i3) {
+    }
+
+    @Override // k07
+    public final void m(int i, ul8 ul8Var, jl8 jl8Var, boolean z, boolean z2) {
+    }
+
+    @Override // k07
+    public final void n(int i, vda vdaVar, boolean z, boolean z2, int i2) {
     }
 }

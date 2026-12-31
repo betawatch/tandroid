@@ -1,15 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class ryg {
-    public final hyg a;
-    public final Integer b;
-    public final y8i c;
+public final class ryg implements lw7 {
+    public static final ryg a = new ryg();
 
-    public /* synthetic */ ryg(sbg sbgVar) {
-        this.a = (hyg) sbgVar.b;
-        this.b = (Integer) sbgVar.c;
-        this.c = (y8i) sbgVar.d;
+    static {
+        emg.o(emg.h(amg.class, new tkg(1)));
+    }
+
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

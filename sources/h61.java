@@ -1,110 +1,68 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.SpannableString;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h61 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ j61 b;
+public final class h61 extends ReplacementSpan {
+    public final wue a;
+    public final ore c;
+    public final Runnable d;
+    public a61 e;
+    public Integer f;
+    public int n;
+    public final Paint b = new Paint(1);
+    public float h = 0.15f;
 
-    public /* synthetic */ h61(j61 j61Var, byte b) {
-        this.a = b;
-        this.b = j61Var;
+    public h61(String str, Runnable runnable, wue wueVar) {
+        this.a = wueVar;
+        this.d = runnable;
+        this.c = new ore(str, 12.0f, null);
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final j61 j61Var = this.b;
-        switch (b) {
-            case 0:
-                final byte b2 = 1;
-                nm.h3(new Runnable() { // from class: g61
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        j61 j61Var2 = j61Var;
-                        switch (b3) {
-                            case 0:
-                                int i = j61Var2.a;
-                                if (tLObject2 instanceof eub) {
-                                    eub eubVar = (eub) tLObject2;
-                                    j61Var2.b.add(eubVar);
-                                    ex7.f(i).k(128, new Object[0]);
-                                    ex7.f(i).k(ex7.M1, eubVar);
-                                    j61Var2.f();
-                                    break;
-                                }
-                                break;
-                            default:
-                                ArrayList arrayList = j61Var2.b;
-                                int i2 = j61Var2.a;
-                                if (tLObject2 instanceof u5d) {
-                                    u5d u5dVar = (u5d) tLObject2;
-                                    arrayList.clear();
-                                    arrayList.addAll(u5dVar.links);
-                                    mk7.w1(i2).o4(u5dVar.users, false);
-                                    mk7.w1(i2).h4(u5dVar.chats, false);
-                                    cn7.c0(i2).s1(u5dVar.users, u5dVar.chats, true, true);
-                                    ex7.f(i2).k(128, new Object[0]);
-                                    j61Var2.f();
-                                } else {
-                                    ug4.g(new RuntimeException("Unexpected response from server!"), true);
-                                }
-                                j61Var2.c = false;
-                                j61Var2.d = true;
-                                break;
-                        }
-                    }
-                });
-                break;
-            default:
-                final byte b3 = 0;
-                nm.h3(new Runnable() { // from class: g61
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        j61 j61Var2 = j61Var;
-                        switch (b32) {
-                            case 0:
-                                int i = j61Var2.a;
-                                if (tLObject2 instanceof eub) {
-                                    eub eubVar = (eub) tLObject2;
-                                    j61Var2.b.add(eubVar);
-                                    ex7.f(i).k(128, new Object[0]);
-                                    ex7.f(i).k(ex7.M1, eubVar);
-                                    j61Var2.f();
-                                    break;
-                                }
-                                break;
-                            default:
-                                ArrayList arrayList = j61Var2.b;
-                                int i2 = j61Var2.a;
-                                if (tLObject2 instanceof u5d) {
-                                    u5d u5dVar = (u5d) tLObject2;
-                                    arrayList.clear();
-                                    arrayList.addAll(u5dVar.links);
-                                    mk7.w1(i2).o4(u5dVar.users, false);
-                                    mk7.w1(i2).h4(u5dVar.chats, false);
-                                    cn7.c0(i2).s1(u5dVar.users, u5dVar.chats, true, true);
-                                    ex7.f(i2).k(128, new Object[0]);
-                                    j61Var2.f();
-                                } else {
-                                    ug4.g(new RuntimeException("Unexpected response from server!"), true);
-                                }
-                                j61Var2.c = false;
-                                j61Var2.d = true;
-                                break;
-                        }
-                    }
-                });
-                break;
+    public static SpannableString b(String str, Runnable runnable, wue wueVar, Integer num) {
+        SpannableString spannableString = new SpannableString("btn");
+        h61 h61Var = new h61(str, runnable, wueVar);
+        spannableString.setSpan(h61Var, 0, spannableString.length(), 33);
+        h61Var.f = num;
+        return spannableString;
+    }
+
+    public final int a() {
+        return (int) (this.c.c + pm.M(14.0f));
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float O = pm.O(17.0f);
+        float f2 = (i3 + i5) / 2.0f;
+        float f3 = f + this.n;
+        RectF rectF = pm.P;
+        float f4 = O / 2.0f;
+        rectF.set(f3, f2 - f4, a() + f3, f2 + f4);
+        a61 a61Var = this.e;
+        float a = a61Var == null ? 1.0f : a61Var.a(0.025f);
+        canvas.save();
+        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
+        Integer num = this.f;
+        int intValue = num != null ? num.intValue() : ave.u0(ave.xi, this.a);
+        int q1 = ave.q1(this.h, intValue);
+        Paint paint2 = this.b;
+        paint2.setColor(q1);
+        canvas.drawRoundRect(rectF, f4, f4, paint2);
+        this.c.c(f3 + pm.M(7.0f), f2, 1.0f, intValue, canvas);
+        canvas.restore();
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt != null) {
+            paint.getFontMetricsInt(fontMetricsInt);
         }
+        return a() + this.n;
     }
 }

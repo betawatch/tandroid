@@ -2,26 +2,51 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class ncd extends mcd {
+public final class ncd extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public long bot_id;
+    public String browser;
+    public int date_active;
+    public int date_created;
+    public String domain;
+    public long hash;
+    public String ip;
+    public String platform;
+    public String region;
+
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "help.timezonesList";
+        return "webAuthorization";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.timezones = Vector.deserialize(inputSerializedData, new u9d((byte) 15), z);
-        this.hash = inputSerializedData.readInt32(z);
+        this.hash = inputSerializedData.readInt64(z);
+        this.bot_id = inputSerializedData.readInt64(z);
+        this.domain = inputSerializedData.readString(z);
+        this.browser = inputSerializedData.readString(z);
+        this.platform = inputSerializedData.readString(z);
+        this.date_created = inputSerializedData.readInt32(z);
+        this.date_active = inputSerializedData.readInt32(z);
+        this.ip = inputSerializedData.readString(z);
+        this.region = inputSerializedData.readString(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2071260529);
-        Vector.serialize(outputSerializedData, this.timezones);
-        outputSerializedData.writeInt32(this.hash);
+        outputSerializedData.writeInt32(-1493633966);
+        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt64(this.bot_id);
+        outputSerializedData.writeString(this.domain);
+        outputSerializedData.writeString(this.browser);
+        outputSerializedData.writeString(this.platform);
+        outputSerializedData.writeInt32(this.date_created);
+        outputSerializedData.writeInt32(this.date_active);
+        outputSerializedData.writeString(this.ip);
+        outputSerializedData.writeString(this.region);
     }
 }

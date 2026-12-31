@@ -1,84 +1,36 @@
 package j$.util.stream;
 
-import j$.util.Objects;
-import j$.util.function.IntConsumer$-CC;
-import java.util.Arrays;
-import java.util.Iterator;
 import java.util.function.Consumer;
-import java.util.function.IntConsumer;
+import java.util.function.DoubleConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public class t6 extends x6 implements IntConsumer {
-    @Override // java.util.function.IntConsumer
-    public final void accept(int i) {
-        p();
-        int[] iArr = (int[]) this.e;
-        int i2 = this.b;
-        this.b = i2 + 1;
-        iArr[i2] = i;
+public final class t6 extends z6 implements j$.util.u0 {
+    public final /* synthetic */ u6 g;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public t6(u6 u6Var, int i, int i2, int i3, int i4) {
+        super(u6Var, i, i2, i3, i4);
+        this.g = u6Var;
     }
 
-    public final /* synthetic */ IntConsumer andThen(IntConsumer intConsumer) {
-        return IntConsumer$-CC.$default$andThen(this, intConsumer);
+    @Override // j$.util.stream.z6
+    public final void a(int i, Object obj, Object obj2) {
+        ((DoubleConsumer) obj2).accept(((double[]) obj)[i]);
     }
 
-    @Override // java.lang.Iterable
-    public final void forEach(Consumer consumer) {
-        if (consumer instanceof IntConsumer) {
-            d((IntConsumer) consumer);
-        } else {
-            if (j8.a) {
-                j8.a(getClass(), "{0} calling SpinedBuffer.OfInt.forEach(Consumer)");
-                throw null;
-            }
-            j$.time.a.i((s6) spliterator(), consumer);
-        }
+    @Override // j$.util.stream.z6
+    public final j$.util.c1 c(int i, int i2, int i3, int i4) {
+        return new t6(this.g, i, i2, i3, i4);
     }
 
-    @Override // j$.util.stream.x6
-    public final void i(Object obj, int i, int i2, Object obj2) {
-        int[] iArr = (int[]) obj;
-        IntConsumer intConsumer = (IntConsumer) obj2;
-        while (i < i2) {
-            intConsumer.accept(iArr[i]);
-            i++;
-        }
+    @Override // j$.util.Spliterator
+    public final /* synthetic */ void forEachRemaining(Consumer consumer) {
+        j$.time.a.h(this, consumer);
     }
 
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        j$.util.x0 spliterator = spliterator();
-        Objects.requireNonNull(spliterator);
-        return new j$.util.g1(spliterator);
-    }
-
-    @Override // j$.util.stream.x6
-    public final int j(Object obj) {
-        return ((int[]) obj).length;
-    }
-
-    @Override // j$.util.stream.x6
-    public final Object[] m() {
-        return new int[8][];
-    }
-
-    @Override // j$.util.stream.x6
-    public final Object newArray(int i) {
-        return new int[i];
-    }
-
-    @Override // j$.util.stream.x6, java.lang.Iterable, j$.util.stream.h2
-    /* renamed from: r, reason: merged with bridge method [inline-methods] */
-    public j$.util.x0 spliterator() {
-        return new s6(this, 0, this.c, 0, this.b);
-    }
-
-    public final String toString() {
-        int[] iArr = (int[]) b();
-        if (iArr.length < 200) {
-            return String.format("%s[length=%d, chunks=%d]%s", getClass().getSimpleName(), Integer.valueOf(iArr.length), Integer.valueOf(this.c), Arrays.toString(iArr));
-        }
-        return String.format("%s[length=%d, chunks=%d]%s...", getClass().getSimpleName(), Integer.valueOf(iArr.length), Integer.valueOf(this.c), Arrays.toString(Arrays.copyOf(iArr, ex7.d3)));
+    @Override // j$.util.Spliterator
+    public final /* synthetic */ boolean tryAdvance(Consumer consumer) {
+        return j$.time.a.y(this, consumer);
     }
 }

@@ -1,44 +1,39 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import java.io.Serializable;
+import java.util.Comparator;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class tp2 extends FrameLayout implements rle {
-    public final cg0 a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class tp2 extends g08 implements Serializable {
+    public final Comparator a;
 
-    public tp2(Context context) {
-        super(context);
-        cg0 cg0Var = new cg0(context);
-        this.a = cg0Var;
-        cg0Var.setRoundRadius(nm.M(20.0f));
-        addView(cg0Var, euh.d(72, 72.0f, 81, 0.0f, 0.0f, 0.0f, 28.0f));
+    public tp2(Comparator comparator) {
+        comparator.getClass();
+        this.a = comparator;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        Drawable drawable = yle.P0;
-        cg0 cg0Var = this.a;
-        su3.a(canvas, drawable, (cg0Var.getWidth() / 2.0f) + cg0Var.getLeft(), (cg0Var.getHeight() / 2.0f) + cg0Var.getTop(), cg0Var.getHeight());
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj, obj2);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(136.0f), TLObject.FLAG_30));
+    @Override // java.util.Comparator
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof tp2) {
+            return this.a.equals(((tp2) obj).a);
+        }
+        return false;
     }
 
-    @Override // rle
-    public final void updateColors() {
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 
-    @Override // rle
-    public final void addColorKeys(HashSet hashSet) {
+    public final String toString() {
+        return this.a.toString();
     }
 }

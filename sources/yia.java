@@ -1,242 +1,128 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.text.StaticLayout;
+import android.os.Bundle;
+import android.util.SparseArray;
 import java.util.ArrayList;
-import java.util.Stack;
+import java.util.Collections;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class yia {
-    public final pm1 a;
-    public StaticLayout b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public boolean j;
-    public jn k;
-    public int n;
-    public int o;
-    public final ArrayList h = new ArrayList();
-    public final Stack i = new Stack();
-    private final Path l = new Path();
-    public boolean m = true;
-    public final ArrayList p = new ArrayList();
-    public final ArrayList q = new ArrayList();
-    public final RectF r = new RectF();
+public final /* synthetic */ class yia implements bs4, ui7, dl3 {
+    public final /* synthetic */ tla a;
 
-    public yia(pm1 pm1Var) {
-        this.a = pm1Var;
+    public /* synthetic */ yia(tla tlaVar) {
+        this.a = tlaVar;
     }
 
-    public final boolean a(int i, int i2) {
-        RectF rectF;
-        ArrayList arrayList;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        ArrayList arrayList2;
-        float f;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        if (!this.m) {
-            return false;
+    @Override // dl3
+    public final boolean J() {
+        return false;
+    }
+
+    @Override // ui7
+    public final void a(String str) {
+        this.a.D0(str);
+    }
+
+    public final void b(boolean z) {
+        tla tlaVar = this.a;
+        if (!z) {
+            tlaVar.requestLayout();
         }
-        this.m = false;
-        this.n = i;
-        this.o = 0;
-        int M = nm.M(4.0f);
-        StaticLayout staticLayout = this.b;
-        ArrayList arrayList3 = this.p;
-        arrayList3.clear();
-        int lineCount = staticLayout == null ? 0 : staticLayout.getLineCount();
-        int M2 = nm.M(11.0f);
-        int M3 = nm.M(8.0f);
-        int i11 = 0;
-        for (int i12 = 0; i12 < lineCount; i12 = zt6.g(i11, i12, 1, arrayList3)) {
-            int ceil = (int) Math.ceil(staticLayout.getLineWidth(i12));
-            if (i12 == 0 || (i10 = i11 - ceil) <= 0 || i10 > (M2 * 1.5f) + M3) {
-                i11 = ceil;
-            }
-        }
-        for (int i13 = lineCount - 2; i13 >= 0; i13--) {
-            int intValue = ((Integer) arrayList3.get(i13)).intValue();
-            int i14 = i11 - intValue;
-            if (i14 <= 0 || i14 > (M2 * 1.5f) + M3) {
-                i11 = intValue;
-            }
-            arrayList3.set(i13, Integer.valueOf(i11));
-        }
-        int M4 = nm.M(3.0f);
-        int M5 = nm.M(6.0f);
-        int i15 = M2 - M4;
-        ArrayList arrayList4 = this.q;
-        arrayList4.clear();
-        this.l.reset();
-        float f2 = i2;
-        this.l.moveTo(f2, M);
-        int i16 = 0;
-        int i17 = 0;
+        tlaVar.setVisibleHeight(tlaVar.D1);
+    }
+
+    @Override // dl3
+    public final boolean t(jl3 jl3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, l6f l6fVar) {
+        tla tlaVar = this.a;
+        SparseArray[] sparseArrayArr = tlaVar.S0;
+        e eVar = tlaVar.k1;
+        ArrayList arrayList2 = new ArrayList();
+        boolean z3 = true;
+        int i3 = 1;
         while (true) {
-            rectF = this.r;
-            if (i16 >= lineCount) {
+            int i4 = 0;
+            if (i3 < 0) {
                 break;
             }
-            float f3 = f2;
-            int intValue2 = ((Integer) arrayList3.get(i16)).intValue();
-            int lineBottom = staticLayout.getLineBottom(i16);
-            StaticLayout staticLayout2 = staticLayout;
-            int i18 = lineCount - 1;
-            if (i16 < i18) {
-                i5 = lineCount;
-                i6 = ((Integer) arrayList3.get(i16 + 1)).intValue();
-            } else {
-                i5 = lineCount;
-                i6 = 0;
+            ArrayList arrayList3 = new ArrayList();
+            for (int i5 = 0; i5 < sparseArrayArr[i3].size(); i5++) {
+                arrayList3.add(Integer.valueOf(sparseArrayArr[i3].keyAt(i5)));
             }
-            int i19 = lineBottom - i17;
-            if (i16 == 0 || intValue2 > i11) {
-                i19 = nm.M(3.0f) + i19;
+            Collections.sort(arrayList3);
+            int size = arrayList3.size();
+            while (i4 < size) {
+                Object obj = arrayList3.get(i4);
+                i4++;
+                Integer num = (Integer) obj;
+                if (num.intValue() > 0) {
+                    arrayList2.add((z77) sparseArrayArr[i3].get(num.intValue()));
+                }
             }
-            if (i16 == i18 || intValue2 > i6) {
-                i19 = nm.M(3.0f) + i19;
-            }
-            int i20 = M3;
-            float f4 = (intValue2 / 2.0f) + f3;
-            int i21 = (i16 == i18 || intValue2 >= i6 || i16 == 0 || intValue2 >= i11) ? i20 : M5;
-            if (i16 == 0 || intValue2 > i11) {
-                arrayList2 = arrayList3;
-                f = f4;
-                i7 = M5;
-                i8 = i19;
-                rectF.set((f - M4) - M2, M, f + i15, (M2 << 1) + M);
-                d();
-                this.l.arcTo(rectF, -90.0f, 90.0f);
-            } else if (intValue2 < i11) {
-                f = f4;
-                float f5 = f + i15;
-                i7 = M5;
-                i8 = i19;
-                arrayList2 = arrayList3;
-                rectF.set(f5, M, (i21 << 1) + f5, r15 + M);
-                d();
-                this.l.arcTo(rectF, -90.0f, -90.0f);
-            } else {
-                arrayList2 = arrayList3;
-                f = f4;
-                i7 = M5;
-                i8 = i19;
-            }
-            M += i8;
-            if (i16 == i18 || intValue2 >= i6) {
-                i9 = i8;
-            } else {
-                M -= nm.M(3.0f);
-                i9 = i8 - nm.M(3.0f);
-            }
-            if (i16 != 0 && intValue2 < i11) {
-                M -= nm.M(3.0f);
-                i9 -= nm.M(3.0f);
-            }
-            arrayList4.add(Integer.valueOf(i9));
-            if (i16 == i18 || intValue2 > i6) {
-                rectF.set((f - M4) - M2, M - (M2 << 1), f + i15, M);
-                d();
-                this.l.arcTo(rectF, 0.0f, 90.0f);
-            } else if (intValue2 < i6) {
-                float f6 = f + i15;
-                rectF.set(f6, M - r4, (i21 << 1) + f6, M);
-                d();
-                this.l.arcTo(rectF, 180.0f, -90.0f);
-            }
-            i16++;
-            i11 = intValue2;
-            i17 = lineBottom;
-            f2 = f3;
-            staticLayout = staticLayout2;
-            lineCount = i5;
-            M3 = i20;
-            M5 = i7;
-            arrayList3 = arrayList2;
+            sparseArrayArr[i3].clear();
+            i3--;
         }
-        ArrayList arrayList5 = arrayList3;
-        int i22 = M3;
-        int i23 = M5;
-        int i24 = lineCount - 1;
-        int i25 = i24;
-        while (i25 >= 0) {
-            if (i25 != 0) {
-                arrayList = arrayList5;
-                i3 = ((Integer) arrayList.get(i25 - 1)).intValue();
-            } else {
-                arrayList = arrayList5;
-                i3 = 0;
-            }
-            int intValue3 = ((Integer) arrayList.get(i25)).intValue();
-            int intValue4 = i25 != i24 ? ((Integer) arrayList.get(i25 + 1)).intValue() : 0;
-            float f7 = i2 - (intValue3 / 2);
-            int i26 = (i25 == i24 || intValue3 >= intValue4 || i25 == 0 || intValue3 >= i3) ? i22 : i23;
-            if (i25 == i24 || intValue3 > intValue4) {
-                arrayList5 = arrayList;
-                i4 = i24;
-                rectF.set(f7 - i15, M - (M2 << 1), M4 + f7 + M2, M);
-                d();
-                this.l.arcTo(rectF, 90.0f, 90.0f);
-            } else if (intValue3 < intValue4) {
-                float f8 = f7 - i15;
-                arrayList5 = arrayList;
-                i4 = i24;
-                rectF.set(f8 - (i26 << 1), M - r15, f8, M);
-                d();
-                this.l.arcTo(rectF, 90.0f, -90.0f);
-            } else {
-                arrayList5 = arrayList;
-                i4 = i24;
-            }
-            M -= ((Integer) arrayList4.get(i25)).intValue();
-            if (i25 == 0 || intValue3 > i3) {
-                rectF.set(f7 - i15, M, f7 + M4 + M2, (M2 << 1) + M);
-                d();
-                this.l.arcTo(rectF, 180.0f, 90.0f);
-            } else if (intValue3 < i3) {
-                float f9 = f7 - i15;
-                rectF.set(f9 - (i26 << 1), M, f9, r12 + M);
-                d();
-                this.l.arcTo(rectF, 0.0f, -90.0f);
-            }
-            i25--;
-            i24 = i4;
+        tlaVar.T0 = 0;
+        tlaVar.s1(false);
+        gla glaVar = tlaVar.K;
+        if (glaVar != null) {
+            glaVar.x.clear();
         }
-        this.l.close();
-        return true;
+        UndoView undoView = null;
+        if (arrayList.size() <= 1 && ((vi7) arrayList.get(0)).a != eVar.getUserConfig().e() && charSequence == null) {
+            long j = ((vi7) arrayList.get(0)).a;
+            Bundle m = os2.m("scrollToTopOnResume", true);
+            if (nth.B(j)) {
+                m.putInt("enc_id", (int) (j & 4294967295L));
+            } else {
+                if (nth.D(j)) {
+                    m.putLong("user_id", j);
+                } else {
+                    m.putLong("chat_id", -j);
+                }
+                if (!eVar.getMessagesController().C(m, jl3Var, null, null)) {
+                    return true;
+                }
+            }
+            eVar.getNotificationCenter().k(ws7.s, new Object[0]);
+            wu1 wu1Var = new wu1(m);
+            xq4.a(wu1Var, (vi7) arrayList.get(0));
+            jl3Var.presentFragment(wu1Var, true);
+            wu1Var.tc(arrayList2);
+            return true;
+        }
+        tlaVar.P1(true);
+        int i6 = 0;
+        while (i6 < arrayList.size()) {
+            long j2 = ((vi7) arrayList.get(i6)).a;
+            if (charSequence != null) {
+                eVar.getSendMessagesHelper().q0(fba.d(charSequence.toString(), j2, null, null, null, true, null, null, null, true, 0, 0, null, false));
+            }
+            eVar.getSendMessagesHelper().p0(arrayList2, j2, false, false, true, 0, 0, null, -1, 0L, 0L, null);
+            i6++;
+            z3 = z3;
+            undoView = undoView;
+        }
+        boolean z4 = z3;
+        UndoView undoView2 = undoView;
+        jl3Var.finishFragment();
+        UndoView undoView3 = eVar instanceof ProfileActivity ? ((ProfileActivity) eVar).P : undoView2;
+        if (undoView3 == null) {
+            return z4;
+        }
+        if (arrayList.size() == z4) {
+            undoView3.m(((vi7) arrayList.get(0)).a, Integer.valueOf(arrayList2.size()), 53);
+            return z4;
+        }
+        undoView3.k(0L, 53, Integer.valueOf(arrayList2.size()), Integer.valueOf(arrayList.size()), null, null);
+        return z4;
     }
 
-    public final void b(Canvas canvas, Paint paint, Paint paint2) {
-        canvas.drawPath(this.l, paint);
-        if (paint2 != null) {
-            canvas.drawPath(this.l, paint2);
-        }
-    }
-
-    public final void c(RectF rectF, float f) {
-        this.l.rewind();
-        this.l.addRoundRect(rectF, f, f, Path.Direction.CW);
-        this.n = (int) rectF.left;
-        this.o = (int) Math.ceil(rectF.right);
-    }
-
-    public final void d() {
-        float f = this.n;
-        RectF rectF = this.r;
-        this.n = (int) Math.min(f, rectF.left);
-        this.o = (int) Math.max(this.o, rectF.right);
+    @Override // dl3
+    public final boolean w(jl3 jl3Var) {
+        return false;
     }
 }

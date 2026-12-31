@@ -1,51 +1,38 @@
 // default package
 
-import android.database.DataSetObservable;
-import android.database.DataSetObserver;
-import android.view.View;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public abstract class i58 {
-    public final DataSetObservable a = new DataSetObservable();
-    public DataSetObserver b;
+public final class i58 extends g58 {
+    public final /* synthetic */ j58 n0;
 
-    public void a(ajf ajfVar, Object obj) {
-        ajfVar.removeView(((vw) obj).b);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public i58(j58 j58Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.n0 = j58Var;
     }
 
-    public abstract int b();
-
-    public int c(Object obj) {
-        return -1;
-    }
-
-    public CharSequence d(int i) {
-        return null;
-    }
-
-    public abstract Object e(ajf ajfVar, int i);
-
-    public boolean f(View view, Object obj) {
-        return ((vw) obj).b == view;
-    }
-
-    public void g() {
-        synchronized (this) {
-            DataSetObserver dataSetObserver = this.b;
-            if (dataSetObserver != null) {
-                dataSetObserver.onChanged();
-            }
+    @Override // g58
+    public final void h(float f) {
+        LaunchActivity launchActivity = LaunchActivity.N1;
+        if (launchActivity == null) {
+            return;
         }
-        this.a.notifyChanged();
+        ft3 ft3Var = launchActivity.B0;
+        ft3Var.setScaleX(pm.V1(1.0f, 1.25f, f));
+        ft3Var.setScaleY(pm.V1(1.0f, 1.25f, f));
     }
 
-    public final void i(DataSetObserver dataSetObserver) {
-        synchronized (this) {
-            this.b = dataSetObserver;
+    @Override // g58
+    public final void j() {
+        super/*android.app.Dialog*/.dismiss();
+        LaunchActivity launchActivity = LaunchActivity.N1;
+        if (launchActivity == null) {
+            return;
         }
-    }
-
-    public void h(int i) {
+        ft3 ft3Var = launchActivity.B0;
+        ft3Var.setScaleX(1.0f);
+        ft3Var.setScaleY(1.0f);
     }
 }

@@ -1,18 +1,55 @@
 // default package
 
-import android.content.ComponentName;
-import java.util.ArrayDeque;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class hy7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ly7 b;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class hy7 {
-    public final ComponentName a;
-    public or5 c;
-    public boolean b = false;
-    public final ArrayDeque d = new ArrayDeque();
-    public int e = 0;
+    public /* synthetic */ hy7(ly7 ly7Var, byte b) {
+        this.a = b;
+        this.b = ly7Var;
+    }
 
-    public hy7(ComponentName componentName) {
-        this.a = componentName;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ly7 ly7Var = this.b;
+        switch (b) {
+            case 0:
+                if (ly7Var.j2) {
+                    ly7Var.j2 = false;
+                    ly7Var.b2.setLoading(false);
+                    ly7Var.W0();
+                    break;
+                }
+                break;
+            case 1:
+                if (!ly7Var.h2) {
+                    ly7Var.h2 = true;
+                    ly7Var.g2 = false;
+                    ly7Var.f2 = false;
+                    ly7Var.dismiss();
+                    Runnable runnable = ly7Var.q2;
+                    if (runnable != null) {
+                        runnable.run();
+                    }
+                }
+                if (!ly7Var.i2) {
+                    ly7Var.i2 = true;
+                    Runnable runnable2 = ly7Var.s2;
+                    if (runnable2 != null) {
+                        runnable2.run();
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                ly7Var.V0();
+                break;
+            default:
+                ly7Var.dismiss();
+                break;
+        }
     }
 }

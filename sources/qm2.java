@@ -1,72 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class qm2 {
-    public int a;
-    public bh0 b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public interface qm2 {
+    void f(boolean z);
 
-    public abstract void a(int i);
+    void g();
 
-    public abstract int b();
+    int h0(int i);
 
-    public abstract boolean c();
-
-    public abstract void d(int i);
-
-    public abstract int e(int i);
-
-    public abstract boolean f();
-
-    public abstract h71 g();
-
-    public abstract double h();
-
-    public abstract int i();
-
-    public abstract int j();
-
-    public abstract long k();
-
-    public abstract float l();
-
-    public abstract int m();
-
-    public abstract long n();
-
-    public abstract int o();
-
-    public abstract long p();
-
-    public abstract int q();
-
-    public abstract long r();
-
-    public abstract String s();
-
-    public abstract String t();
-
-    public abstract int u();
-
-    public abstract int v();
-
-    public abstract long w();
-
-    public abstract boolean x(int i);
-
-    public final void y() {
-        int u;
-        do {
-            u = u();
-            if (u == 0) {
-                return;
-            }
-            int i = this.a;
-            if (i >= 100) {
-                throw new ez5("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
-            }
-            this.a = i + 1;
-            this.a--;
-        } while (x(u));
-    }
+    void v(int i, int i2, boolean z);
 }

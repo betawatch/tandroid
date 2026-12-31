@@ -1,46 +1,61 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class fmc extends dmc {
-    private int flags;
+public class fmc extends emc {
+    public ArrayList<wjc> blocks = new ArrayList<>();
+    public String type;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "phoneConnectionWebrtc";
+        return "pageListOrderedItemBlocks";
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
         int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.turn = TLObject.hasFlag(readInt32, 1);
-        this.stun = TLObject.hasFlag(this.flags, 2);
-        this.id = inputSerializedData.readInt64(z);
-        this.ip = inputSerializedData.readString(z);
-        this.ipv6 = inputSerializedData.readString(z);
-        this.port = inputSerializedData.readInt32(z);
-        this.username = inputSerializedData.readString(z);
-        this.password = inputSerializedData.readString(z);
+        this.checkbox = TLObject.hasFlag(readInt32, 1);
+        this.checked = TLObject.hasFlag(this.flags, 2);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.num = inputSerializedData.readString(z);
+        }
+        this.blocks = Vector.deserialize(inputSerializedData, new une((byte) 14), z);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.value = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.type = inputSerializedData.readString(z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1667228533);
-        int flag = TLObject.setFlag(this.flags, 1, this.turn);
+        outputSerializedData.writeInt32(-1879910928);
+        int flag = TLObject.setFlag(this.flags, 1, this.checkbox);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.stun);
+        int flag2 = TLObject.setFlag(flag, 2, this.checked);
         this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        outputSerializedData.writeInt64(this.id);
-        outputSerializedData.writeString(this.ip);
-        outputSerializedData.writeString(this.ipv6);
-        outputSerializedData.writeInt32(this.port);
-        outputSerializedData.writeString(this.username);
-        outputSerializedData.writeString(this.password);
+        int flag3 = TLObject.setFlag(flag2, 4, this.num != null);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 16, this.type != null);
+        this.flags = flag4;
+        outputSerializedData.writeInt32(flag4);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.num);
+        }
+        Vector.serialize(outputSerializedData, this.blocks);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeInt32(this.value);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            outputSerializedData.writeString(this.type);
+        }
     }
 }

@@ -1,26 +1,13 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class m4c extends i4c {
-    public String slug;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "inputAiComposeToneSlug";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
+public final class m4c extends j4c {
+    @Override // j4c, org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.slug = inputSerializedData.readString(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(530584407);
-        outputSerializedData.writeString(this.slug);
+        this.channel_id = inputSerializedData.readInt32(z);
+        this.access_hash = inputSerializedData.readInt64(z);
     }
 }

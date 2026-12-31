@@ -1,15 +1,39 @@
 // default package
 
-import java.util.TimeZone;
+import android.content.Intent;
+import android.net.Uri;
+import android.view.View;
+import java.io.Serializable;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes3.dex */
-public abstract class iyf {
-    public static String a;
-    public static hyf b;
+public final /* synthetic */ class iyf implements te, wjf, xjf {
+    public final /* synthetic */ wzf a;
 
-    public static boolean a() {
-        String id = TimeZone.getDefault().getID();
-        return (id.startsWith("US/") || "America/Nassau".equals(id) || "America/Belize".equals(id) || "America/Cayman".equals(id) || "Pacific/Palau".equals(id)) ? false : true;
+    public /* synthetic */ iyf(wzf wzfVar) {
+        this.a = wzfVar;
+    }
+
+    @Override // xjf
+    public final Boolean f(aff affVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.valueOf(this.a.j0(affVar, view));
+    }
+
+    @Override // wjf
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.i0((aff) obj, (View) obj2);
+    }
+
+    @Override // te
+    public final void q(bf bfVar, int i) {
+        wzf wzfVar = this.a;
+        try {
+            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+            wzfVar.getParentActivity().startActivity(intent);
+        } catch (Exception e) {
+            qe4.g(e, true);
+        }
     }
 }

@@ -1,144 +1,75 @@
 package j$.util.stream;
 
 import j$.util.Spliterator;
-import java.util.concurrent.CountedCompleter;
 import java.util.function.IntFunction;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class x5 extends b {
-    public final a j;
-    public final IntFunction k;
-    public final long l;
-    public final long m;
-    public long n;
-    public volatile boolean o;
+public final class x5 extends a0 {
+    public final /* synthetic */ long l;
+    public final /* synthetic */ long m;
 
-    public x5(x5 x5Var, Spliterator spliterator) {
-        super(x5Var, spliterator);
-        this.j = x5Var.j;
-        this.k = x5Var.k;
-        this.l = x5Var.l;
-        this.m = x5Var.m;
-    }
-
-    @Override // j$.util.stream.d
-    public final Object a() {
-        if (b()) {
-            b7 b7Var = b7.SIZED;
-            a aVar = this.j;
-            int i = aVar.c;
-            int i2 = b7Var.e;
-            z1 I = this.j.I((i & i2) == i2 ? aVar.F(this.b) : -1L, this.k);
-            n5 M = this.j.M(this.a.f, I);
-            a aVar2 = this.a;
-            aVar2.A(this.b, aVar2.R(M));
-            return I.build();
-        }
-        z1 I2 = this.j.I(-1L, this.k);
-        if (this.l == 0) {
-            n5 M2 = this.j.M(this.a.f, I2);
-            a aVar3 = this.a;
-            aVar3.A(this.b, aVar3.R(M2));
-        } else {
-            this.a.Q(this.b, I2);
-        }
-        h2 build = I2.build();
-        this.n = build.count();
-        this.o = true;
-        this.b = null;
-        return build;
-    }
-
-    @Override // j$.util.stream.d
-    public final d c(Spliterator spliterator) {
-        return new x5(this, spliterator);
-    }
-
-    @Override // j$.util.stream.b
-    public final void f() {
-        this.i = true;
-        if (this.o) {
-            d(w3.G(this.j.H()));
-        }
-    }
-
-    @Override // j$.util.stream.b
-    public final Object h() {
-        return w3.G(this.j.H());
-    }
-
-    public final long j(long j) {
-        if (this.o) {
-            return this.n;
-        }
-        x5 x5Var = (x5) this.d;
-        x5 x5Var2 = (x5) this.e;
-        if (x5Var == null || x5Var2 == null) {
-            return this.n;
-        }
-        long j2 = x5Var.j(j);
-        return j2 >= j ? j2 : x5Var2.j(j) + j2;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:48:0x00e3, code lost:
-    
-        if (r2 >= r0) goto L46;
-     */
-    @Override // j$.util.stream.d, java.util.concurrent.CountedCompleter
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onCompletion(CountedCompleter countedCompleter) {
-        x5 x5Var;
-        h2 G;
-        d dVar = this.d;
-        if (dVar != null) {
-            this.n = ((x5) dVar).n + ((x5) this.e).n;
-            if (this.i) {
-                this.n = 0L;
-                G = w3.G(this.j.H());
-            } else {
-                G = this.n == 0 ? w3.G(this.j.H()) : ((x5) this.d).n == 0 ? (h2) ((x5) this.e).i() : w3.E(this.j.H(), (h2) ((x5) this.d).i(), (h2) ((x5) this.e).i());
-            }
-            h2 h2Var = G;
-            if (b()) {
-                h2Var = h2Var.e(this.l, this.m >= 0 ? Math.min(h2Var.count(), this.l + this.m) : this.n, this.k);
-            }
-            d(h2Var);
-            this.o = true;
-        }
-        if (this.m >= 0 && !b()) {
-            long j = this.l + this.m;
-            long j2 = this.o ? this.n : j(j);
-            if (j2 < j) {
-                x5 x5Var2 = (x5) ((d) getCompleter());
-                x5 x5Var3 = this;
-                while (true) {
-                    if (x5Var2 != null) {
-                        if (x5Var3 == x5Var2.e && (x5Var = (x5) x5Var2.d) != null) {
-                            long j3 = x5Var.j(j) + j2;
-                            if (j3 >= j) {
-                                break;
-                            } else {
-                                j2 = j3;
-                            }
-                        }
-                        x5Var3 = x5Var2;
-                        x5Var2 = (x5) ((d) x5Var2.getCompleter());
-                    }
-                }
-            }
-            g();
-        }
-        super.onCompletion(countedCompleter);
-    }
-
-    public x5(a aVar, a aVar2, Spliterator spliterator, IntFunction intFunction, long j, long j2) {
-        super(aVar2, spliterator);
-        this.j = aVar;
-        this.k = intFunction;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public x5(c0 c0Var, int i, long j, long j2) {
+        super(c0Var, i);
         this.l = j;
         this.m = j2;
+    }
+
+    @Override // j$.util.stream.a
+    public final h2 J(a aVar, Spliterator spliterator, IntFunction intFunction) {
+        long j;
+        long j2;
+        long F = aVar.F(spliterator);
+        if (F > 0 && spliterator.hasCharacteristics(TLObject.FLAG_14)) {
+            a aVar2 = aVar;
+            while (aVar2.e > 0) {
+                aVar2 = aVar2.b;
+            }
+            return x3.z(aVar, a6.h(aVar2.H(), spliterator, this.l, this.m), true);
+        }
+        if (e7.ORDERED.n(aVar.f)) {
+            return (h2) new z5(this, aVar, spliterator, intFunction, this.l, this.m).invoke();
+        }
+        j$.util.u0 u0Var = (j$.util.u0) aVar.S(spliterator);
+        long j3 = this.l;
+        long j4 = this.m;
+        if (j3 <= F) {
+            long j5 = F - j3;
+            j = j4 >= 0 ? Math.min(j4, j5) : j5;
+            j2 = 0;
+        } else {
+            j = j4;
+            j2 = j3;
+        }
+        return x3.z(this, new a8(u0Var, j2, j), true);
+    }
+
+    @Override // j$.util.stream.a
+    public final Spliterator K(a aVar, Spliterator spliterator) {
+        long F = aVar.F(spliterator);
+        if (F > 0 && spliterator.hasCharacteristics(TLObject.FLAG_14)) {
+            j$.util.u0 u0Var = (j$.util.u0) aVar.S(spliterator);
+            long j = this.l;
+            return new u7(u0Var, j, a6.b(j, this.m));
+        }
+        if (e7.ORDERED.n(aVar.f)) {
+            return ((h2) new z5(this, aVar, spliterator, new d1((byte) 23), this.l, this.m).invoke()).spliterator();
+        }
+        j$.util.u0 u0Var2 = (j$.util.u0) aVar.S(spliterator);
+        long j2 = this.l;
+        long j3 = this.m;
+        if (j2 <= F) {
+            long j4 = F - j2;
+            j3 = j3 >= 0 ? Math.min(j3, j4) : j4;
+            j2 = 0;
+        }
+        return new a8(u0Var2, j2, j3);
+    }
+
+    @Override // j$.util.stream.a
+    public final p5 M(int i, p5 p5Var) {
+        return new w5(this, p5Var);
     }
 }

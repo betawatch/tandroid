@@ -1,24 +1,45 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class ehc extends ugc {
-    @Override // ugc, org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = (inputSerializedData.readInt32(z) & (-1048353)) | 16;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public class ehc extends dhc {
+    public static final int constructor = 1269016922;
+
+    @Override // org.telegram.tgnet.TLObject
+    public String getName() {
+        return "messageReactor";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.name_hidden = TLObject.hasFlag(readInt32, 1);
-        this.saved = TLObject.hasFlag(this.flags, 4);
-        this.converted = TLObject.hasFlag(this.flags, 8);
-        this.gift = TL_stars.StarGift.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.message = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.top = TLObject.hasFlag(readInt32, 1);
+        this.my = TLObject.hasFlag(this.flags, 2);
+        this.anonymous = TLObject.hasFlag(this.flags, 4);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.peer_id = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        this.convert_stars = inputSerializedData.readInt64(z);
+        this.count = inputSerializedData.readInt32(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(constructor);
+        int flag = TLObject.setFlag(this.flags, 1, this.top);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.my);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.anonymous);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.peer_id.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeInt32(this.count);
     }
 }

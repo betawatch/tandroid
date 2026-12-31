@@ -1,40 +1,34 @@
 // default package
 
-import org.telegram.ui.FiltersSetupActivity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pm3 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ rm3 b;
-    public final /* synthetic */ sj7 c;
-    public final /* synthetic */ boolean d;
+public final class pm3 extends LinearLayout {
+    Path a;
+    public Paint b;
 
-    public /* synthetic */ pm3(rm3 rm3Var, sj7 sj7Var, boolean z) {
-        this.b = rm3Var;
-        this.c = sj7Var;
-        this.d = z;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.d;
-        sj7 sj7Var = this.c;
-        rm3 rm3Var = this.b;
-        switch (b) {
-            case 0:
-                rm3Var.b.presentFragment(z ? new FiltersSetupActivity() : new ik4(sj7Var, null));
-                break;
-            default:
-                rm3Var.b.getMessagesController().b5(sj7Var, !z);
-                break;
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onDraw(Canvas canvas) {
+        int v0 = ave.v0(null, ave.X5, false);
+        Paint paint = this.b;
+        if (paint.getColor() != v0) {
+            paint.setColor(v0);
         }
+        canvas.drawPath(this.a, paint);
+        super.onDraw(canvas);
     }
 
-    public /* synthetic */ pm3(rm3 rm3Var, boolean z, sj7 sj7Var) {
-        this.b = rm3Var;
-        this.d = z;
-        this.c = sj7Var;
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.a.rewind();
+        RectF rectF = pm.P;
+        rectF.set(pm.M(12.0f), pm.M(6.0f), getMeasuredWidth() - pm.M(12.0f), getMeasuredHeight() - pm.M(12.0f));
+        this.a.addRoundRect(rectF, pm.M(10.0f), pm.M(10.0f), Path.Direction.CW);
     }
 }

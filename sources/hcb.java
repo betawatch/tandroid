@@ -1,37 +1,42 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class hcb extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ icb b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class hcb extends qcb {
+    public final /* synthetic */ ncb Q;
 
-    public /* synthetic */ hcb(icb icbVar, byte b) {
-        this.a = b;
-        this.b = icbVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hcb(ncb ncbVar, Context context, wue wueVar, ecb ecbVar) {
+        super(context, wueVar, ecbVar);
+        this.Q = ncbVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        icb icbVar = this.b;
-        switch (b) {
-            case 0:
-                icbVar.H = 1.0f;
-                icbVar.invalidate();
-                icbVar.K = null;
-                break;
-            case 1:
-                icbVar.m(((Float) icbVar.w.getAnimatedValue()).floatValue());
-                icbVar.w = null;
-                break;
-            default:
-                super.onAnimationEnd(animator);
-                icbVar.J = null;
-                break;
+    @Override // qcb
+    public final void setContainerHeight(float f) {
+        super.setContainerHeight(f);
+        ncb ncbVar = this.Q;
+        qa5 qa5Var = ncbVar.H;
+        float y = getY();
+        FrameLayout frameLayout = ncbVar.e;
+        qa5Var.setTranslationY((Math.min(pm.M(150.0f), this.N) + (y - (frameLayout == null ? 0 : frameLayout.getPaddingTop()))) - 1.0f);
+        if (frameLayout != null) {
+            frameLayout.invalidate();
+        }
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        ncb ncbVar = this.Q;
+        qa5 qa5Var = ncbVar.H;
+        float y = getY();
+        FrameLayout frameLayout = ncbVar.e;
+        qa5Var.setTranslationY((Math.min(pm.M(150.0f), this.N) + (y - (frameLayout == null ? 0 : frameLayout.getPaddingTop()))) - 1.0f);
+        if (frameLayout != null) {
+            frameLayout.invalidate();
         }
     }
 }

@@ -1,117 +1,74 @@
 // default package
 
-import android.content.Context;
-import android.content.res.AssetManager;
-import android.net.Uri;
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.io.InputStream;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class ty extends qh0 {
-    public final AssetManager a;
-    public Uri b;
-    public InputStream c;
-    public long d;
-    public boolean e;
+public final class ty implements jg3 {
+    public final char a;
 
-    public ty(Context context) {
-        super(false);
-        this.a = context.getAssets();
-    }
-
-    @Override // i93
-    public final void close() {
-        this.b = null;
-        try {
-            try {
-                InputStream inputStream = this.c;
-                if (inputStream != null) {
-                    inputStream.close();
-                }
-            } catch (IOException e) {
-                throw new sy(e, 2000);
-            }
-        } finally {
-            this.c = null;
-            if (this.e) {
-                this.e = false;
-                transferEnded();
-            }
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public ty(byte b) {
+        this('*');
+        switch (b) {
+            case 1:
+                this('_');
+                break;
+            default:
+                break;
         }
     }
 
-    @Override // i93
-    public final Uri getUri() {
-        return this.b;
-    }
-
-    @Override // i93
-    public final long open(o93 o93Var) {
-        try {
-            Uri uri = o93Var.a;
-            long j = o93Var.e;
-            this.b = uri;
-            String path = uri.getPath();
-            path.getClass();
-            if (path.startsWith("/android_asset/")) {
-                path = path.substring(15);
-            } else if (path.startsWith("/")) {
-                path = path.substring(1);
-            }
-            transferInitializing(o93Var);
-            InputStream open = this.a.open(path, 1);
-            this.c = open;
-            if (open.skip(j) < j) {
-                throw new sy(null, 2008);
-            }
-            long j2 = o93Var.f;
-            if (j2 != -1) {
-                this.d = j2;
-            } else {
-                long available = this.c.available();
-                this.d = available;
-                if (available == 2147483647L) {
-                    this.d = -1L;
-                }
-            }
-            this.e = true;
-            transferStarted(o93Var);
-            return this.d;
-        } catch (sy e) {
-            throw e;
-        } catch (IOException e2) {
-            throw new sy(e2, e2 instanceof FileNotFoundException ? 2005 : 2000);
+    @Override // jg3
+    public final void a(pre preVar, pre preVar2, int i) {
+        String.valueOf(this.a);
+        x34 x34Var = i == 1 ? new x34((byte) 0) : new x34((byte) 3);
+        an6 an6Var = (an6) preVar.f;
+        while (an6Var != null && an6Var != preVar2) {
+            an6 an6Var2 = (an6) an6Var.f;
+            x34Var.b(an6Var);
+            an6Var = an6Var2;
+        }
+        x34Var.g();
+        an6 an6Var3 = (an6) preVar.f;
+        x34Var.f = an6Var3;
+        if (an6Var3 != null) {
+            an6Var3.e = x34Var;
+        }
+        x34Var.e = preVar;
+        preVar.f = x34Var;
+        an6 an6Var4 = (an6) preVar.b;
+        x34Var.b = an6Var4;
+        if (((an6) x34Var.f) == null) {
+            an6Var4.d = x34Var;
         }
     }
 
-    @Override // a93
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
-        }
-        long j = this.d;
-        if (j != 0) {
-            if (j != -1) {
-                try {
-                    i2 = (int) Math.min(j, i2);
-                } catch (IOException e) {
-                    throw new sy(e, 2000);
-                }
-            }
-            InputStream inputStream = this.c;
-            String str = lbf.a;
-            int read = inputStream.read(bArr, i, i2);
-            if (read != -1) {
-                long j2 = this.d;
-                if (j2 != -1) {
-                    this.d = j2 - read;
-                }
-                bytesTransferred(read);
-                return read;
+    @Override // jg3
+    public final char b() {
+        return this.a;
+    }
+
+    @Override // jg3
+    public final int c() {
+        return 1;
+    }
+
+    @Override // jg3
+    public final int d(ig3 ig3Var, ig3 ig3Var2) {
+        if (ig3Var.d || ig3Var2.c) {
+            int i = ig3Var2.h;
+            if (i % 3 != 0 && (ig3Var.h + i) % 3 == 0) {
+                return 0;
             }
         }
-        return -1;
+        return (ig3Var.g < 2 || ig3Var2.g < 2) ? 1 : 2;
+    }
+
+    @Override // jg3
+    public final char e() {
+        return this.a;
+    }
+
+    public ty(char c) {
+        this.a = c;
     }
 }

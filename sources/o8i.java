@@ -1,80 +1,206 @@
 // default package
 
-import java.util.ListIterator;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.List;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class o8i extends s8f implements ListIterator {
-    public final int b;
-    public int c;
-    public final zci d;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o8i(zci zciVar, int i) {
-        super((byte) 3);
-        int size = zciVar.size();
-        if (i < 0 || i > size) {
-            bs3.d(m9i.c(i, size, "index"));
-            throw null;
+public abstract class o8i {
+    public static void a(Parcel parcel, int i, Boolean bool) {
+        if (bool == null) {
+            return;
         }
-        this.b = size;
-        this.c = i;
-        this.d = zciVar;
+        q(parcel, i, 4);
+        parcel.writeInt(bool.booleanValue() ? 1 : 0);
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            wa5.o();
-            return null;
+    public static void b(Parcel parcel, int i, Bundle bundle) {
+        if (bundle == null) {
+            return;
         }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
+        int r = r(parcel, i);
+        parcel.writeBundle(bundle);
+        s(parcel, r);
     }
 
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            wa5.o();
-            return null;
+    public static void c(Parcel parcel, int i, byte[] bArr) {
+        if (bArr == null) {
+            return;
         }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
+        int r = r(parcel, i);
+        parcel.writeByteArray(bArr);
+        s(parcel, r);
     }
 
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
+    public static void d(Parcel parcel, int i, byte[][] bArr) {
+        if (bArr == null) {
+            return;
+        }
+        int r = r(parcel, i);
+        parcel.writeInt(bArr.length);
+        for (byte[] bArr2 : bArr) {
+            parcel.writeByteArray(bArr2);
+        }
+        s(parcel, r);
     }
 
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    public static void e(Parcel parcel, int i, Float f) {
+        if (f == null) {
+            return;
+        }
+        q(parcel, i, 4);
+        parcel.writeFloat(f.floatValue());
+    }
+
+    public static void f(Parcel parcel, int i, IBinder iBinder) {
+        if (iBinder == null) {
+            return;
+        }
+        int r = r(parcel, i);
+        parcel.writeStrongBinder(iBinder);
+        s(parcel, r);
+    }
+
+    public static void g(Parcel parcel, int i, int[] iArr) {
+        if (iArr == null) {
+            return;
+        }
+        int r = r(parcel, i);
+        parcel.writeIntArray(iArr);
+        s(parcel, r);
+    }
+
+    public static void h(Parcel parcel, int i, List list) {
+        if (list == null) {
+            return;
+        }
+        int r = r(parcel, i);
+        int size = list.size();
+        parcel.writeInt(size);
+        for (int i2 = 0; i2 < size; i2++) {
+            parcel.writeInt(((Integer) list.get(i2)).intValue());
+        }
+        s(parcel, r);
+    }
+
+    public static void i(Parcel parcel, int i, Integer num) {
+        if (num == null) {
+            return;
+        }
+        q(parcel, i, 4);
+        parcel.writeInt(num.intValue());
+    }
+
+    public static void j(Parcel parcel, int i, long[] jArr) {
+        if (jArr == null) {
+            return;
+        }
+        int r = r(parcel, i);
+        parcel.writeLongArray(jArr);
+        s(parcel, r);
+    }
+
+    public static void k(Parcel parcel, int i, Parcelable parcelable, int i2) {
+        if (parcelable == null) {
+            return;
+        }
+        int r = r(parcel, i);
+        parcelable.writeToParcel(parcel, i2);
+        s(parcel, r);
+    }
+
+    public static void l(Parcel parcel, int i, String str) {
+        if (str == null) {
+            return;
+        }
+        int r = r(parcel, i);
+        parcel.writeString(str);
+        s(parcel, r);
+    }
+
+    public static void m(Parcel parcel, int i, String[] strArr) {
+        if (strArr == null) {
+            return;
+        }
+        int r = r(parcel, i);
+        parcel.writeStringArray(strArr);
+        s(parcel, r);
+    }
+
+    public static void n(Parcel parcel, int i, List list) {
+        if (list == null) {
+            return;
+        }
+        int r = r(parcel, i);
+        parcel.writeStringList(list);
+        s(parcel, r);
+    }
+
+    public static void o(Parcel parcel, int i, Parcelable[] parcelableArr, int i2) {
+        if (parcelableArr == null) {
+            return;
+        }
+        int r = r(parcel, i);
+        parcel.writeInt(parcelableArr.length);
+        for (Parcelable parcelable : parcelableArr) {
+            if (parcelable == null) {
+                parcel.writeInt(0);
+            } else {
+                int dataPosition = parcel.dataPosition();
+                parcel.writeInt(1);
+                int dataPosition2 = parcel.dataPosition();
+                parcelable.writeToParcel(parcel, i2);
+                int dataPosition3 = parcel.dataPosition();
+                parcel.setDataPosition(dataPosition);
+                parcel.writeInt(dataPosition3 - dataPosition2);
+                parcel.setDataPosition(dataPosition3);
+            }
+        }
+        s(parcel, r);
+    }
+
+    public static void p(Parcel parcel, int i, List list) {
+        if (list == null) {
+            return;
+        }
+        int r = r(parcel, i);
+        int size = list.size();
+        parcel.writeInt(size);
+        for (int i2 = 0; i2 < size; i2++) {
+            Parcelable parcelable = (Parcelable) list.get(i2);
+            if (parcelable == null) {
+                parcel.writeInt(0);
+            } else {
+                int dataPosition = parcel.dataPosition();
+                parcel.writeInt(1);
+                int dataPosition2 = parcel.dataPosition();
+                parcelable.writeToParcel(parcel, 0);
+                int dataPosition3 = parcel.dataPosition();
+                parcel.setDataPosition(dataPosition);
+                parcel.writeInt(dataPosition3 - dataPosition2);
+                parcel.setDataPosition(dataPosition3);
+            }
+        }
+        s(parcel, r);
+    }
+
+    public static void q(Parcel parcel, int i, int i2) {
+        parcel.writeInt((i2 << 16) | i);
+    }
+
+    public static int r(Parcel parcel, int i) {
+        parcel.writeInt(i | (-65536));
+        parcel.writeInt(0);
+        return parcel.dataPosition();
+    }
+
+    public static void s(Parcel parcel, int i) {
+        int dataPosition = parcel.dataPosition();
+        parcel.setDataPosition(i - 4);
+        parcel.writeInt(dataPosition - i);
+        parcel.setDataPosition(dataPosition);
     }
 }

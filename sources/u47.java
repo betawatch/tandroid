@@ -1,29 +1,32 @@
 // default package
 
-import android.media.session.MediaSessionManager;
-import android.text.TextUtils;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public class u47 extends q47 {
-    @Override // q47
-    public final f67 c() {
-        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
-        f67 f67Var = new f67();
-        String packageName = currentControllerInfo.getPackageName();
-        if (packageName == null) {
-            i3g.j("package shouldn't be null");
-            return null;
-        }
-        if (TextUtils.isEmpty(packageName)) {
-            ej6.j("packageName should be nonempty");
-            return null;
-        }
-        f67Var.a = new i67(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
-        return f67Var;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class u47 implements zv6, cx2 {
+    public final /* synthetic */ d57 a;
+
+    public /* synthetic */ u47(d57 d57Var) {
+        this.a = d57Var;
     }
 
-    @Override // q47
-    public final void e(f67 f67Var) {
+    @Override // zv6
+    public final void c(String str, ArrayList arrayList) {
+        d57 d57Var = this.a;
+        d57Var.R = arrayList;
+        d57Var.M = null;
+        d57Var.E0 = null;
+        d57Var.y = null;
+        d57Var.H = null;
+        d57Var.N = null;
+        d57Var.U = null;
+        d57Var.Q = null;
+        d57Var.O = null;
+        d57Var.T = null;
+        d57Var.f();
+        nw3 nw3Var = d57Var.Z;
+        ArrayList arrayList2 = d57Var.R;
+        nw3Var.T((arrayList2 == null || arrayList2.isEmpty()) ? false : true);
     }
 }

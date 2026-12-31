@@ -1,66 +1,36 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xu0 implements DialogInterface.OnCancelListener {
+public final /* synthetic */ class xu0 implements View.OnFocusChangeListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ m08 b;
+    public final /* synthetic */ EditTextBoldCursor c;
 
-    public /* synthetic */ xu0(Object obj, int i, byte b) {
+    public /* synthetic */ xu0(m08 m08Var, EditTextBoldCursor editTextBoldCursor, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = i;
+        this.b = m08Var;
+        this.c = editTextBoldCursor;
     }
 
-    @Override // android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
+    @Override // android.view.View.OnFocusChangeListener
+    public final void onFocusChange(View view, boolean z) {
         byte b = this.a;
-        int i = this.b;
-        Object obj = this.c;
+        EditTextBoldCursor editTextBoldCursor = this.c;
+        m08 m08Var = this.b;
         switch (b) {
             case 0:
-                ConnectionsManager.getInstance(((bv0) obj).a).cancelRequest(i, true);
+                m08Var.c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
                 break;
             case 1:
-                ((ng1) obj).p0(i);
-                break;
-            case 2:
-                ((kv1) obj).a.getConnectionsManager().cancelRequest(i, true);
-                break;
-            case 3:
-                float f = ChatActivityEnterView.s9;
-                ((ChatActivityEnterView) obj).H3.getConnectionsManager().cancelRequest(i, true);
-                break;
-            case 4:
-                bb2 bb2Var = (bb2) obj;
-                bb2Var.S0 = false;
-                bb2Var.b = null;
-                bb2Var.getConnectionsManager().cancelRequest(i, true);
-                break;
-            case 5:
-                ConnectionsManager.getInstance(((v44) ((s44) obj).c.b).J.g1).cancelRequest(i, true);
-                break;
-            case 6:
-                ConnectionsManager.getInstance(((og5) obj).m1.a).cancelRequest(i, true);
-                break;
-            case 7:
-                ((lk6) obj).getConnectionsManager().cancelRequest(i, true);
-                break;
-            case 8:
-                ((t7a) obj).getConnectionsManager().cancelRequest(i, true);
-                break;
-            case 9:
-                ((yoe) obj).l0(i);
+                m08Var.c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
                 break;
             default:
-                waf wafVar = (waf) obj;
-                wafVar.p = false;
-                ConnectionsManager.getInstance(wafVar.b).cancelRequest(i, true);
+                m08Var.c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
                 break;
         }
     }

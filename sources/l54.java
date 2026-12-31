@@ -1,34 +1,60 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.animation.ValueAnimator;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class l54 extends qcb {
-    public final /* synthetic */ byte S;
+public final /* synthetic */ class l54 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p54 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ l54(Context context, boolean z, ule uleVar, byte b) {
-        super(uleVar, context, z);
-        this.S = b;
+    public /* synthetic */ l54(p54 p54Var, byte b) {
+        this.a = b;
+        this.b = p54Var;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.S) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        p54 p54Var = this.b;
+        switch (b) {
             case 0:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(82.0f), TLObject.FLAG_30));
+                p54Var.g(pm.d2(p54Var.Q, p54Var.n0, p54Var.V.getAnimatedFraction()));
                 break;
             case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(82.0f), TLObject.FLAG_30));
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                p54Var.s0 = floatValue;
+                p54Var.setAlpha(floatValue);
+                o54 o54Var = p54Var.M;
+                if (o54Var != null) {
+                    o54Var.setScaleX(Utilities.i(p54Var.s0 * 1.25f, 1.0f, 0.0f) * pm.V1(0.9f, 1.0f, p54Var.o0));
+                    p54Var.M.setScaleY(Utilities.i(p54Var.s0 * 1.25f, 1.0f, 0.0f) * pm.V1(0.9f, 1.0f, p54Var.o0));
+                    p54Var.M.setAlpha(Math.max(0.0f, p54Var.s0 - 0.8f) * p54Var.o0 * 5.0f);
+                }
+                p54Var.invalidate();
                 break;
             case 2:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(82.0f), TLObject.FLAG_30));
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                p54Var.o0 = floatValue2;
+                o54 o54Var2 = p54Var.M;
+                if (o54Var2 != null) {
+                    o54Var2.setScaleX(Utilities.i(p54Var.s0 * 1.25f, 1.0f, 0.0f) * pm.V1(0.9f, 1.0f, floatValue2));
+                    p54Var.M.setScaleY(Utilities.i(p54Var.s0 * 1.25f, 1.0f, 0.0f) * pm.V1(0.9f, 1.0f, p54Var.o0));
+                    p54Var.M.setAlpha(Math.max(0.0f, p54Var.s0 - 0.8f) * p54Var.o0 * 5.0f);
+                    break;
+                }
+                break;
+            case 3:
+                p54Var.k();
+                break;
+            case 4:
+                p54Var.k();
                 break;
             default:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(82.0f), TLObject.FLAG_30));
+                float d2 = pm.d2(p54Var.n0, p54Var.Q, valueAnimator.getAnimatedFraction());
+                p54Var.T = d2;
+                p54Var.g(d2);
                 break;
         }
     }

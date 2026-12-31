@@ -1,13 +1,38 @@
 // default package
 
-import android.app.PendingIntent;
-import androidx.core.graphics.drawable.IconCompat;
+import android.window.BackEvent;
+import android.window.OnBackAnimationCallback;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class px7 {
-    public PendingIntent a;
-    public IconCompat b;
-    public int c;
-    public int d;
+public final class px7 implements OnBackAnimationCallback {
+    public final /* synthetic */ hu4 a;
+    public final /* synthetic */ hu4 b;
+    public final /* synthetic */ fu4 c;
+    public final /* synthetic */ fu4 d;
+
+    public px7(hu4 hu4Var, hu4 hu4Var2, fu4 fu4Var, fu4 fu4Var2) {
+        this.a = hu4Var;
+        this.b = hu4Var2;
+        this.c = fu4Var;
+        this.d = fu4Var2;
+    }
+
+    public final void onBackCancelled() {
+        this.d.invoke();
+    }
+
+    public final void onBackInvoked() {
+        this.c.invoke();
+    }
+
+    public final void onBackProgressed(BackEvent backEvent) {
+        backEvent.getClass();
+        this.b.invoke(new af0(backEvent));
+    }
+
+    public final void onBackStarted(BackEvent backEvent) {
+        backEvent.getClass();
+        this.a.invoke(new af0(backEvent));
+    }
 }

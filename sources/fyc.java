@@ -1,34 +1,27 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class fyc extends rvc {
-    public y6c call;
-    public ArrayList<u3c> participants;
-    public int version;
+public abstract class fyc extends TLObject {
+    public boolean bot_canceled;
+    public boolean can_refulfill;
+    public boolean canceled;
+    public String chat_invite_hash;
+    public int flags;
+    public String id;
+    public String invoice_slug;
+    public boolean missing_balance;
+    public bnc peer;
+    public ocd photo;
+    public gyc pricing;
+    public String title;
+    public int until_date;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "updateGroupCallParticipants";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.call = y6c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.participants = Vector.deserialize(inputSerializedData, new wxc((byte) 1), z);
-        this.version = inputSerializedData.readInt32(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-219423922);
-        this.call.serializeToStream(outputSerializedData);
-        Vector.serialize(outputSerializedData, this.participants);
-        outputSerializedData.writeInt32(this.version);
+    public static fyc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (fyc) TLObject.TLdeserialize("StarsSubscription", i != -797707802 ? i != 779004698 ? i != 1401868056 ? null : new iyc() : new hyc() : new TL_stars.TL_starsSubscription_old(), inputSerializedData, i, z);
     }
 }

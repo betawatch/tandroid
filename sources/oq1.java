@@ -1,130 +1,52 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public abstract /* synthetic */ class oq1 {
-    public static boolean a(dc7 dc7Var) {
-        return dc7Var != null && dc7.E0(dc7Var.k) == 1271266957;
+public final class oq1 extends o8 {
+    public final /* synthetic */ c99 p;
+    public final /* synthetic */ wu1 q;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public oq1(wu1 wu1Var, jg1 jg1Var, c99 c99Var) {
+        super(jg1Var, -2, -2);
+        this.q = wu1Var;
+        this.p = c99Var;
     }
 
-    public static wt2 b() {
-        return new wt2();
+    @Override // o8
+    public final void d(boolean z) {
+        super.d(z);
+        c99 c99Var = this.p;
+        if (c99Var != null) {
+            c99Var.a(z);
+        }
     }
 
-    public static zt2 c() {
-        zt2 zt2Var = new zt2();
-        zt2Var.e = -1.7976931348623157E308d;
-        zt2Var.f = Double.MAX_VALUE;
-        return zt2Var;
-    }
-
-    public static cu2 d() {
-        return new cu2();
-    }
-
-    public static float e(float f, float f2, float f3) {
-        return (nm.O(f) * f2) + f3;
-    }
-
-    public static float f(float f, float f2, float f3, float f4) {
-        return f4 - ((f * f2) * f3);
-    }
-
-    public static float g(float f, float f2, float f3, float f4, float f5) {
-        return (((f * f2) + f3) * f4) + f5;
-    }
-
-    public static int h(float f, int i, int i2) {
-        return (i - nm.M(f)) + i2;
-    }
-
-    public static int i(int i, int i2, int i3, int i4) {
-        return ((i - i2) * i3) + i4;
-    }
-
-    public static int j(int i, int i2, Drawable drawable) {
-        return (drawable.getIntrinsicHeight() / i) + i2;
-    }
-
-    public static tza k(float f, float f2, float f3) {
-        tza tzaVar = new tza(f);
-        tzaVar.b(f2);
-        tzaVar.a(f3);
-        return tzaVar;
-    }
-
-    public static SharedPreferences l(StringBuilder sb, int i, Context context, int i2) {
-        sb.append(i);
-        return context.getSharedPreferences(sb.toString(), i2);
-    }
-
-    public static Integer m(int i, ArrayList arrayList, int i2, ArrayList arrayList2, int i3) {
-        arrayList.add(fj6.M0(i, null));
-        arrayList2.add(Integer.valueOf(i2));
-        return Integer.valueOf(i3);
-    }
-
-    public static Object n(int i, List list) {
-        return list.get(list.size() - i);
-    }
-
-    public static String o(int i, String str) {
-        return i + str;
-    }
-
-    public static void p(int i, HashMap hashMap, String str, int i2, String str2) {
-        hashMap.put(str, Integer.valueOf(i));
-        hashMap.put(str2, Integer.valueOf(i2));
-    }
-
-    public static void q(zia ziaVar) {
-        zl9.a().getClass();
-        zl9.b(ziaVar);
-    }
-
-    public static void r(Paint paint, Paint.Style style, float f) {
-        paint.setStyle(style);
-        paint.setStrokeWidth(nm.O(f));
-    }
-
-    public static void s(String str, String str2, String str3) {
-        tgg.g(str3, str + str2);
-    }
-
-    public static /* synthetic */ boolean t(j3c j3cVar) {
-        return j3cVar != null;
-    }
-
-    public static boolean u(String str) {
-        return new File(str).exists();
-    }
-
-    public static float v(float f, float f2, float f3, float f4) {
-        return Math.max(f4, f3 - (f / f2));
-    }
-
-    public static int w(int i, int i2, Drawable drawable) {
-        return (drawable.getIntrinsicWidth() / i) + i2;
-    }
-
-    public static float x(float f, float f2, float f3, float f4) {
-        return ((f - f2) / f3) + f4;
-    }
-
-    public static int y(int i, int i2, Drawable drawable) {
-        return i2 - (drawable.getIntrinsicHeight() / i);
-    }
-
-    public static int z(int i, int i2, Drawable drawable) {
-        return i2 - (drawable.getIntrinsicWidth() / i);
+    @Override // o8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        wu1 wu1Var = this.q;
+        if (wu1Var.p9 == this) {
+            c41 c41Var = c41.x;
+            c41 c41Var2 = wu1Var.G1;
+            if (c41Var == c41Var2 && c41Var2 != null) {
+                c41Var2.b();
+                wu1Var.G1 = null;
+            }
+            wu1Var.p9 = null;
+            wu1Var.u9 = null;
+            wu1Var.t9 = null;
+            wu1Var.G0.R = true;
+            if (wu1Var.q9) {
+                wu1Var.F6(false, true, 0.0f);
+            } else {
+                wu1Var.q9 = true;
+            }
+            xr1 xr1Var = wu1Var.e0;
+            if (xr1Var == null || xr1Var.getEditField() == null) {
+                return;
+            }
+            wu1Var.e0.getEditField().setAllowDrawCursor(true);
+        }
     }
 }

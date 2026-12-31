@@ -1,48 +1,13 @@
 // default package
 
-import android.view.View;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class e8a extends hv4 implements vu4 {
+    public static final e8a a = new e8a(2, g8a.class, "createSegment", "createSegment(JLkotlinx/coroutines/sync/SemaphoreSegment;)Lkotlinx/coroutines/sync/SemaphoreSegment;", 1);
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class e8a implements t18, re {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ i8a b;
-
-    public /* synthetic */ e8a(i8a i8aVar, byte b) {
-        this.a = b;
-        this.b = i8aVar;
-    }
-
-    @Override // re
-    public final void u(ze zeVar, int i) {
-        byte b = this.a;
-        i8a i8aVar = this.b;
-        switch (b) {
-            case 1:
-                ze zeVar2 = i8aVar.h0;
-                if (zeVar2 != null) {
-                    zeVar2.dismiss();
-                    break;
-                }
-                break;
-            default:
-                ze zeVar3 = i8aVar.h0;
-                if (zeVar3 != null) {
-                    zeVar3.dismiss();
-                    i8aVar.h0 = null;
-                }
-                i8aVar.dismiss();
-                break;
-        }
-    }
-
-    @Override // t18
-    public final b4g w1(View view, b4g b4gVar) {
-        ex5 J0 = nm.J0(b4gVar, false);
-        i8a i8aVar = this.b;
-        i8aVar.e = J0;
-        i8aVar.c.setPadding(J0.a, J0.b, J0.c, J0.d);
-        i8aVar.b.requestLayout();
-        return b4g.b;
+    @Override // vu4
+    public final Object invoke(Object obj, Object obj2) {
+        int i = g8a.a;
+        return new h8a(((Number) obj).longValue(), (h8a) obj2, 0);
     }
 }

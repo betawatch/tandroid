@@ -1,64 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class oki implements Cloneable {
-    public final pki a;
-    public pki b;
+public final class oki {
+    public Object a;
+    public nri b;
+    public kti c;
+    public boolean d;
 
-    public oki(pki pkiVar) {
-        this.a = pkiVar;
-        if (pkiVar.g()) {
-            ej6.j("Default instance must be immutable.");
-            throw null;
-        }
-        this.b = (pki) pkiVar.h(4, null);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0029, code lost:
-    
-        if (r2 != false) goto L10;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final pki a() {
-        pki b = b();
-        byte byteValue = ((Byte) b.h(1, null)).byteValue();
-        if (byteValue != 1) {
-            if (byteValue != 0) {
-                boolean g = kmi.c.a(b.getClass()).g(b);
-                b.h(2, true == g ? b : null);
+    public final void a(Object obj) {
+        this.d = true;
+        nri nriVar = this.b;
+        if (nriVar != null) {
+            zpi zpiVar = nriVar.b;
+            zpiVar.getClass();
+            if (obj == null) {
+                obj = gii.h;
             }
-            throw new wr2("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
+            if (gii.f.d(zpiVar, null, obj)) {
+                gii.d(zpiVar);
+                this.a = null;
+                this.b = null;
+                this.c = null;
+            }
         }
-        return b;
     }
 
-    public final pki b() {
-        boolean g = this.b.g();
-        pki pkiVar = this.b;
-        if (!g) {
-            return pkiVar;
+    public final void finalize() {
+        kti ktiVar;
+        nri nriVar = this.b;
+        if (nriVar != null) {
+            zpi zpiVar = nriVar.b;
+            if (!zpiVar.isDone()) {
+                if (gii.f.d(zpiVar, null, new ljh(new w3("The completer object was garbage collected - this future would otherwise never complete. The tag was: ".concat(String.valueOf(this.a)), (byte) 3)))) {
+                    gii.d(zpiVar);
+                }
+            }
         }
-        pkiVar.getClass();
-        kmi.c.a(pkiVar.getClass()).a(pkiVar);
-        pkiVar.d();
-        return this.b;
-    }
-
-    public final void c() {
-        if (this.b.g()) {
+        if (this.d || (ktiVar = this.c) == null) {
             return;
         }
-        pki pkiVar = (pki) this.a.h(4, null);
-        kmi.c.a(pkiVar.getClass()).c(pkiVar, this.b);
-        this.b = pkiVar;
-    }
-
-    public final Object clone() {
-        oki okiVar = (oki) this.a.h(5, null);
-        okiVar.b = b();
-        return okiVar;
+        ktiVar.i(null);
     }
 }

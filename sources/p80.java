@@ -1,22 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class p80 implements s08 {
-    public static final p80 a = new p80();
-    public static final lf4 b = lf4.c("rolloutVariant");
-    public static final lf4 c = lf4.c("parameterKey");
-    public static final lf4 d = lf4.c("parameterValue");
-    public static final lf4 e = lf4.c("templateVersion");
+import java.io.File;
+import org.telegram.messenger.Utilities;
 
-    @Override // s64
-    public final void a(Object obj, Object obj2) {
-        s13 s13Var = (s13) obj;
-        t08 t08Var = (t08) obj2;
-        t08Var.a(b, ((kb0) s13Var).a);
-        kb0 kb0Var = (kb0) s13Var;
-        t08Var.a(c, kb0Var.b);
-        t08Var.a(d, kb0Var.c);
-        t08Var.g(e, kb0Var.d);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class p80 extends d71 {
+    public final long e;
+
+    public p80(File file) {
+        super(file);
+        this.e = Utilities.getLastUsageFileTime(file.getAbsolutePath());
     }
 }

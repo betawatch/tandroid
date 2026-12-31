@@ -1,25 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class uhh implements s08 {
+public final class uhh implements lw7 {
     public static final uhh a = new uhh();
-    public static final lf4 b = new lf4("maxMs", h50.o(zkg.h(gog.class, new bmg(1))));
-    public static final lf4 c = new lf4("minMs", h50.o(zkg.h(gog.class, new bmg(2))));
-    public static final lf4 d = new lf4("avgMs", h50.o(zkg.h(gog.class, new bmg(3))));
-    public static final lf4 e = new lf4("firstQuartileMs", h50.o(zkg.h(gog.class, new bmg(4))));
-    public static final lf4 f = new lf4("medianMs", h50.o(zkg.h(gog.class, new bmg(5))));
-    public static final lf4 g = new lf4("thirdQuartileMs", h50.o(zkg.h(gog.class, new bmg(6))));
 
-    @Override // s64
-    public final void a(Object obj, Object obj2) {
-        y8i y8iVar = (y8i) obj;
-        t08 t08Var = (t08) obj2;
-        t08Var.a(b, y8iVar.a);
-        t08Var.a(c, y8iVar.b);
-        t08Var.a(d, y8iVar.c);
-        t08Var.a(e, y8iVar.d);
-        t08Var.a(f, y8iVar.e);
-        t08Var.a(g, y8iVar.f);
+    static {
+        emg.o(loa.q(ykg.class, new xjg(1)));
+    }
+
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

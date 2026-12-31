@@ -2,34 +2,32 @@
 
 import android.content.Context;
 import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class bc extends u6f {
+public final class bc extends zef {
     static {
-        u6f.h(new bc());
+        zef.h(new bc());
     }
 
-    public static v6f i(int i, String str, String str2) {
-        v6f M = v6f.M(bc.class);
-        M.k = i;
-        M.m = str;
-        M.n = str2;
+    public static aff i(int i, int i2, CharSequence charSequence, String str) {
+        aff M = aff.M(bc.class);
+        M.d = i;
+        M.A = i2;
+        M.k = R.drawable.filled_earn_stars;
+        M.m = charSequence;
+        M.n = str;
         return M;
     }
 
-    @Override // u6f
-    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
-        ((cc) view).a(v6fVar.k, v6fVar.m, v6fVar.n);
+    @Override // zef
+    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
+        ((cc) view).a(affVar.A, affVar.k, affVar.m, affVar.n);
     }
 
-    @Override // u6f
-    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
-        return new cc(uleVar, context, false);
-    }
-
-    @Override // u6f
-    public final boolean f() {
-        return false;
+    @Override // zef
+    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
+        return new cc(context, wueVar);
     }
 }

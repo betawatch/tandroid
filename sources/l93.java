@@ -1,28 +1,66 @@
 // default package
 
-import java.io.IOException;
+import android.content.res.Configuration;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public class l93 extends IOException {
-    public final int a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class l93 extends View implements tue {
+    Path a;
+    public Paint b;
+    public boolean c;
 
-    public l93(int i) {
-        this.a = i;
+    @Override // android.view.View
+    public final void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        requestLayout();
     }
 
-    public l93(Exception exc, int i) {
-        super(exc);
-        this.a = i;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.drawPath(this.a, this.b);
     }
 
-    public l93(String str, int i) {
-        super(str);
-        this.a = i;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(13.0f), TLObject.FLAG_30));
+        setTop(this.c);
     }
 
-    public l93(String str, Exception exc, int i) {
-        super(str, exc);
-        this.a = i;
+    public void setTop(boolean z) {
+        this.a.rewind();
+        this.c = z;
+        if (z) {
+            float M = pm.M(14.0f);
+            RectF rectF = pm.P;
+            rectF.set(0.0f, pm.M(4.0f), getMeasuredWidth(), pm.M(4.0f) + (getMeasuredHeight() << 1));
+            this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
+            return;
+        }
+        float M2 = pm.M(8.0f);
+        RectF rectF2 = pm.P;
+        rectF2.set(0.0f, ((-getMeasuredHeight()) << 1) - pm.M(4.0f), getMeasuredWidth(), getMeasuredHeight() - pm.M(4.0f));
+        this.a.addRoundRect(rectF2, M2, M2, Path.Direction.CW);
+    }
+
+    @Override // tue
+    public final void updateColors() {
+        try {
+            this.b.setColor(ave.v0(null, ave.X5, false));
+            invalidate();
+        } catch (Exception e) {
+            qe4.g(e, true);
+        }
+    }
+
+    @Override // tue
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

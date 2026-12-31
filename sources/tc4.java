@@ -1,67 +1,35 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class tc4 extends c4 {
-    public static final Parcelable.Creator<tc4> CREATOR = new mfg(18);
-    public final String a;
+public final class tc4 {
+    public final Long a;
     public final int b;
-    public final long c;
-    public final boolean d;
+    public final String c;
 
-    public tc4(String str, int i, long j, boolean z) {
-        this.a = str;
+    public tc4(Long l, int i, String str) {
+        this.a = l;
         this.b = i;
-        this.c = j;
-        this.d = z;
-    }
-
-    public final long b() {
-        long j = this.c;
-        return j == -1 ? this.b : j;
+        this.c = str;
     }
 
     public final boolean equals(Object obj) {
-        if (obj instanceof tc4) {
-            tc4 tc4Var = (tc4) obj;
-            if (kxh.a(this.a, tc4Var.a) && b() == tc4Var.b() && this.d == tc4Var.d) {
-                return true;
-            }
-        }
-        return false;
+        return (obj instanceof tc4) && obj.toString().equals(toString());
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, Long.valueOf(b()), Boolean.valueOf(this.d)});
+        return toString().hashCode();
     }
 
     public final String toString() {
-        kf4 kf4Var = new kf4(this);
-        kf4Var.r(this.a, "name");
-        kf4Var.r(Long.valueOf(b()), "version");
-        kf4Var.r(Boolean.valueOf(this.d), "is_fully_rolled_out");
-        return kf4Var.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.l(parcel, 1, this.a);
-        n0i.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        long b = b();
-        n0i.q(parcel, 3, 8);
-        parcel.writeLong(b);
-        n0i.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        n0i.s(parcel, r);
-    }
-
-    public tc4(String str, long j) {
-        this(str, -1, j, false);
+        StringBuilder sb = new StringBuilder();
+        Long l = this.a;
+        sb.append(l == null ? "-" : l.toString());
+        sb.append("#");
+        sb.append(this.b);
+        sb.append(" ");
+        String str = this.c;
+        sb.append(str != null ? str : "-");
+        return sb.toString();
     }
 }

@@ -1,35 +1,55 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import android.app.Activity;
+import android.content.Context;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class gg implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ y1d c;
+    public final /* synthetic */ bf b;
+    public final /* synthetic */ Context c;
 
-    public /* synthetic */ gg(int i, y1d y1dVar, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = y1dVar;
+    public /* synthetic */ gg(bf bfVar, Context context) {
+        this.a = (byte) 2;
+        this.c = context;
+        this.b = bfVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        y1d y1dVar = this.c;
-        int i = this.b;
+        bf bfVar = this.b;
+        Context context = this.c;
         switch (b) {
             case 0:
-                mk7.w1(i).d4(y1dVar, false);
+                if (bfVar != null) {
+                    bfVar.dismiss();
+                }
+                j4h.u(context, rf6.M0(2131752838, null));
                 break;
             case 1:
-                ConnectionsManager.lambda$onUnparsedMessageReceived$11(i, y1dVar);
+                if (bfVar != null) {
+                    bfVar.dismiss();
+                }
+                j4h.u(context, rf6.M0(2131752838, null));
                 break;
             default:
-                mk7.w1(i).d4(y1dVar, false);
+                if (!((Activity) context).isFinishing()) {
+                    try {
+                        bfVar.dismiss();
+                        break;
+                    } catch (Exception e) {
+                        qe4.g(e, true);
+                    }
+                }
                 break;
         }
+    }
+
+    public /* synthetic */ gg(bf bfVar, Context context, byte b) {
+        this.a = b;
+        this.b = bfVar;
+        this.c = context;
     }
 }

@@ -1,44 +1,27 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.view.View;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class cn3 extends View {
-    public final Paint a;
-    public final Matrix b;
-    public LinearGradient c;
-    public int d;
-    public float e;
-    public float f;
+public final class cn3 extends hh3 {
+    public final /* synthetic */ byte e5;
 
-    public cn3(Context context) {
-        super(context);
-        this.a = new Paint(1);
-        this.b = new Matrix();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ cn3(jl3 jl3Var, Context context, boolean z, int i, wue wueVar) {
+        super(jl3Var, context, z, i, wueVar);
+        this.e5 = (byte) 2;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), this.e + this.f, this.a);
+    @Override // hh3
+    public final boolean V() {
+        byte b = this.e5;
+        return false;
     }
 
-    public void setColor(int i) {
-        if (this.d != i) {
-            this.d = i;
-            int alpha = Color.alpha(i);
-            LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{so2.p(i, (alpha * ex7.I3) / ex7.d4), so2.p(i, (alpha * ex7.V2) / ex7.d4), so2.p(i, (alpha * ex7.Z1) / ex7.d4), so2.p(i, 0)}, (float[]) null, Shader.TileMode.CLAMP);
-            this.c = linearGradient;
-            this.a.setShader(linearGradient);
-            this.c.setLocalMatrix(this.b);
-            invalidate();
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ cn3(byte b, Context context, boolean z) {
+        super(context, z);
+        this.e5 = b;
     }
 }

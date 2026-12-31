@@ -1,29 +1,29 @@
 // default package
 
-import org.webrtc.RenderSynchronizer;
+import android.text.Editable;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class fk9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ RenderSynchronizer b;
+public interface fk9 {
+    void E(gk9 gk9Var, int i, int i2);
 
-    public /* synthetic */ fk9(RenderSynchronizer renderSynchronizer, byte b) {
-        this.a = b;
-        this.b = renderSynchronizer;
-    }
+    void J0(CharSequence charSequence);
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        RenderSynchronizer renderSynchronizer = this.b;
-        switch (b) {
-            case 0:
-                renderSynchronizer.lambda$registerListener$1();
-                break;
-            default:
-                renderSynchronizer.lambda$new$0();
-                break;
-        }
-    }
+    boolean M(gk9 gk9Var);
+
+    void R0(Editable editable);
+
+    void T0(gk9 gk9Var);
+
+    boolean W0(boolean z);
+
+    void d(gk9 gk9Var);
+
+    boolean j0(gk9 gk9Var);
+
+    void k0();
+
+    boolean l();
+
+    void s(int i, int i2);
 }

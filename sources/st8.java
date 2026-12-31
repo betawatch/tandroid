@@ -1,104 +1,86 @@
 // default package
 
+import android.app.Activity;
+import android.app.Fragment;
 import android.os.Build;
-import android.text.PrecomputedText;
-import android.text.TextDirectionHeuristic;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import j$.util.Objects;
+import android.os.Bundle;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class st8 {
-    public final TextPaint a;
-    public final TextDirectionHeuristic b;
-    public final int c;
-    public final int d;
+public final class st8 extends z34 {
+    final /* synthetic */ tt8 this$0;
 
-    public st8(TextPaint textPaint, TextDirectionHeuristic textDirectionHeuristic, int i, int i2) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            new PrecomputedText.Params.Builder(textPaint).setBreakStrategy(i).setHyphenationFrequency(i2).setTextDirection(textDirectionHeuristic).build();
-        }
-        this.a = textPaint;
-        this.b = textDirectionHeuristic;
-        this.c = i;
-        this.d = i2;
-    }
+    /* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+    public static final class a extends z34 {
+        final /* synthetic */ tt8 this$0;
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+        public a(tt8 tt8Var) {
+            this.this$0 = tt8Var;
         }
-        if (!(obj instanceof st8)) {
-            return false;
+
+        @Override // android.app.Application.ActivityLifecycleCallbacks
+        public void onActivityPostResumed(Activity activity) {
+            activity.getClass();
+            this.this$0.a();
         }
-        st8 st8Var = (st8) obj;
-        int i = st8Var.c;
-        TextPaint textPaint = st8Var.a;
-        if (this.c != i || this.d != st8Var.d) {
-            return false;
-        }
-        TextPaint textPaint2 = this.a;
-        if (textPaint2.getTextSize() != textPaint.getTextSize() || textPaint2.getTextScaleX() != textPaint.getTextScaleX() || textPaint2.getTextSkewX() != textPaint.getTextSkewX() || textPaint2.getLetterSpacing() != textPaint.getLetterSpacing() || !TextUtils.equals(textPaint2.getFontFeatureSettings(), textPaint.getFontFeatureSettings()) || textPaint2.getFlags() != textPaint.getFlags()) {
-            return false;
-        }
-        if (Build.VERSION.SDK_INT >= 24) {
-            if (!textPaint2.getTextLocales().equals(textPaint.getTextLocales())) {
-                return false;
+
+        @Override // android.app.Application.ActivityLifecycleCallbacks
+        public void onActivityPostStarted(Activity activity) {
+            activity.getClass();
+            tt8 tt8Var = this.this$0;
+            int i = tt8Var.a + 1;
+            tt8Var.a = i;
+            if (i == 1 && tt8Var.d) {
+                tt8Var.f.e(m66.ON_START);
+                tt8Var.d = false;
             }
-        } else if (!textPaint2.getTextLocale().equals(textPaint.getTextLocale())) {
-            return false;
         }
-        if (textPaint2.getTypeface() == null) {
-            if (textPaint.getTypeface() != null) {
-                return false;
-            }
-        } else if (!textPaint2.getTypeface().equals(textPaint.getTypeface())) {
-            return false;
-        }
-        return this.b == st8Var.b;
     }
 
-    public final int hashCode() {
-        int i = Build.VERSION.SDK_INT;
-        TextDirectionHeuristic textDirectionHeuristic = this.b;
-        int i2 = this.d;
-        int i3 = this.c;
-        TextPaint textPaint = this.a;
-        return i >= 24 ? Objects.hash(Float.valueOf(textPaint.getTextSize()), Float.valueOf(textPaint.getTextScaleX()), Float.valueOf(textPaint.getTextSkewX()), Float.valueOf(textPaint.getLetterSpacing()), Integer.valueOf(textPaint.getFlags()), textPaint.getTextLocales(), textPaint.getTypeface(), Boolean.valueOf(textPaint.isElegantTextHeight()), textDirectionHeuristic, Integer.valueOf(i3), Integer.valueOf(i2)) : Objects.hash(Float.valueOf(textPaint.getTextSize()), Float.valueOf(textPaint.getTextScaleX()), Float.valueOf(textPaint.getTextSkewX()), Float.valueOf(textPaint.getLetterSpacing()), Integer.valueOf(textPaint.getFlags()), textPaint.getTextLocale(), textPaint.getTypeface(), Boolean.valueOf(textPaint.isElegantTextHeight()), textDirectionHeuristic, Integer.valueOf(i3), Integer.valueOf(i2));
+    public st8(tt8 tt8Var) {
+        this.this$0 = tt8Var;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("{");
-        StringBuilder sb2 = new StringBuilder("textSize=");
-        TextPaint textPaint = this.a;
-        sb2.append(textPaint.getTextSize());
-        sb.append(sb2.toString());
-        sb.append(", textScaleX=" + textPaint.getTextScaleX());
-        sb.append(", textSkewX=" + textPaint.getTextSkewX());
-        sb.append(", letterSpacing=" + textPaint.getLetterSpacing());
-        sb.append(", elegantTextHeight=" + textPaint.isElegantTextHeight());
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 24) {
-            sb.append(", textLocale=" + textPaint.getTextLocales());
-        } else {
-            sb.append(", textLocale=" + textPaint.getTextLocale());
+    @Override // z34, android.app.Application.ActivityLifecycleCallbacks
+    public void onActivityCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
+        if (Build.VERSION.SDK_INT < 29) {
+            int i = eg9.b;
+            Fragment findFragmentByTag = activity.getFragmentManager().findFragmentByTag("androidx.lifecycle.LifecycleDispatcher.report_fragment_tag");
+            findFragmentByTag.getClass();
+            ((eg9) findFragmentByTag).a = this.this$0.n;
         }
-        sb.append(", typeface=" + textPaint.getTypeface());
-        if (i >= 26) {
-            sb.append(", variationSettings=" + textPaint.getFontVariationSettings());
-        }
-        sb.append(", textDir=" + this.b);
-        sb.append(", breakStrategy=" + this.c);
-        sb.append(", hyphenationFrequency=" + this.d);
-        sb.append("}");
-        return sb.toString();
     }
 
-    public st8(PrecomputedText.Params params) {
-        this.a = params.getTextPaint();
-        this.b = params.getTextDirection();
-        this.c = params.getBreakStrategy();
-        this.d = params.getHyphenationFrequency();
+    @Override // z34, android.app.Application.ActivityLifecycleCallbacks
+    public void onActivityPaused(Activity activity) {
+        activity.getClass();
+        tt8 tt8Var = this.this$0;
+        int i = tt8Var.b - 1;
+        tt8Var.b = i;
+        if (i == 0) {
+            Handler handler = tt8Var.e;
+            handler.getClass();
+            handler.postDelayed(tt8Var.h, 700L);
+        }
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public void onActivityPreCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
+        rt8.a(activity, new a(this.this$0));
+    }
+
+    @Override // z34, android.app.Application.ActivityLifecycleCallbacks
+    public void onActivityStopped(Activity activity) {
+        activity.getClass();
+        tt8 tt8Var = this.this$0;
+        int i = tt8Var.a - 1;
+        tt8Var.a = i;
+        if (i == 0 && tt8Var.c) {
+            tt8Var.f.e(m66.ON_STOP);
+            tt8Var.d = true;
+        }
     }
 }

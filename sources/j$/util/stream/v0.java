@@ -4,34 +4,34 @@ import java.util.function.IntConsumer;
 import java.util.function.IntFunction;
 import java.util.function.IntUnaryOperator;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class v0 extends h5 {
+public final class v0 extends j5 {
     public final /* synthetic */ byte b;
     public final /* synthetic */ a c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ v0(a aVar, n5 n5Var, byte b) {
-        super(n5Var);
+    public /* synthetic */ v0(a aVar, p5 p5Var, byte b) {
+        super(p5Var);
         this.b = b;
         this.c = aVar;
     }
 
-    @Override // j$.util.stream.l5, j$.util.stream.n5
+    @Override // j$.util.stream.n5, j$.util.stream.p5
     public final void accept(int i) {
         byte b = this.b;
         a aVar = this.c;
-        n5 n5Var = this.a;
+        p5 p5Var = this.a;
         switch (b) {
             case 0:
-                n5Var.accept((n5) ((IntFunction) ((s) aVar).m).apply(i));
+                p5Var.accept((p5) ((IntFunction) ((s) aVar).m).apply(i));
                 break;
             case 1:
                 ((IntConsumer) ((w0) aVar).m).accept(i);
-                n5Var.accept(i);
+                p5Var.accept(i);
                 break;
             default:
-                n5Var.accept(((IntUnaryOperator) ((w0) aVar).m).applyAsInt(i));
+                p5Var.accept(((IntUnaryOperator) ((w0) aVar).m).applyAsInt(i));
                 break;
         }
     }

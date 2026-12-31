@@ -1,69 +1,47 @@
 // default package
 
-import android.opengl.GLES20;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public class qe0 {
-    public int a;
-    public int b;
-    public int c;
+public final class qe0 extends bz5 {
+    public static final /* synthetic */ long n = jy.a.objectFieldOffset(qe0.class.getDeclaredField("_disposer$volatile"));
+    private volatile /* synthetic */ Object _disposer$volatile;
+    public final xb1 e;
+    public er3 f;
+    public final /* synthetic */ se0 h;
 
-    public qe0(String str, String str2) {
-        int n = hy9.n(35633, str);
-        this.b = n;
-        int n2 = hy9.n(35632, str2);
-        this.c = n2;
-        int m = hy9.m(n, n2);
-        this.a = m;
-        int glGetUniformLocation = GLES20.glGetUniformLocation(m, "sTexture");
-        GLES20.glUseProgram(m);
-        GLES20.glUniform1i(glGetUniformLocation, 0);
+    public qe0(se0 se0Var, xb1 xb1Var) {
+        this.h = se0Var;
+        this.e = xb1Var;
     }
 
-    public static qe0 a(int i, byte[] bArr) {
-        ok5 ok5Var = new ok5();
-        ok5Var.a = bArr;
-        ok5Var.b = Math.min(i, bArr.length);
-        if (ok5Var.b() != -1590787827) {
-            return null;
+    @Override // bz5
+    public final void l(Throwable th) {
+        xb1 xb1Var = this.e;
+        if (th != null) {
+            xt2 E = xb1Var.E(new fq2(th, false), null);
+            if (E != null) {
+                xb1Var.e(E);
+                re0 re0Var = (re0) jy.a.getObjectVolatile(this, n);
+                if (re0Var != null) {
+                    re0Var.b();
+                    return;
+                }
+                return;
+            }
+            return;
         }
-        ok5Var.c();
-        ok5Var.b();
-        int b = ok5Var.b();
-        if (ok5Var.d || b <= 0) {
-            return null;
+        AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = se0.b;
+        se0 se0Var = this.h;
+        if (atomicIntegerFieldUpdater.decrementAndGet(se0Var) == 0) {
+            mf3[] mf3VarArr = se0Var.a;
+            ArrayList arrayList = new ArrayList(mf3VarArr.length);
+            for (mf3 mf3Var : mf3VarArr) {
+                arrayList.add(mf3Var.getCompleted());
+            }
+            xb1Var.resumeWith(arrayList);
         }
-        int b2 = ok5Var.b();
-        ok5Var.c();
-        int b3 = ok5Var.b();
-        ok5Var.b();
-        if (ok5Var.d || b2 < 0) {
-            return null;
-        }
-        long j = ok5Var.c + b2;
-        if (j > i) {
-            return null;
-        }
-        int i2 = (int) j;
-        return new qe0(b3, i2, i - i2);
-    }
-
-    public final void b() {
-        GLES20.glDeleteProgram(this.a);
-        GLES20.glDeleteShader(this.b);
-        GLES20.glDeleteShader(this.c);
-    }
-
-    public /* synthetic */ qe0(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-    }
-
-    public qe0() {
-        this.a = 0;
-        this.b = 0;
-        this.c = 0;
     }
 }

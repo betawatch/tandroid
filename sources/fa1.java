@@ -1,38 +1,43 @@
 // default package
 
-import android.view.View;
+import android.os.Bundle;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fa1 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ab1 b;
+public final class fa1 extends mg5 {
+    public final /* synthetic */ e A0;
+    public final /* synthetic */ int z0;
 
-    public /* synthetic */ fa1(ab1 ab1Var, byte b) {
-        this.a = b;
-        this.b = ab1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fa1(Bundle bundle, int i, e eVar) {
+        super(bundle);
+        this.z0 = i;
+        this.A0 = eVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        switch (this.a) {
-            case 0:
-                Long l = (Long) view.getTag();
-                ab1 ab1Var = this.b;
-                oe2 i1 = ab1Var.getMessagesController().i1(l.longValue(), false, null);
-                bxb O0 = ab1Var.getMessagesController().O0(l);
-                ab1Var.P = O0;
-                if (i1 == null) {
-                    ab1Var.Q = l;
-                    ab1Var.getMessagesController().h3(0, l.longValue(), true);
-                    break;
-                } else {
-                    ulf.l(O0, null, false, null, ab1Var.getParentActivity(), ab1Var, ab1Var.getAccountInstance());
-                    break;
-                }
-            default:
-                ab1.s0(this.b);
-                break;
+    @Override // mg5
+    public final void y0(HashSet hashSet) {
+        int size = hashSet.size();
+        int i = this.z0;
+        if (size == 1) {
+            s8d b2 = gg7.w1(i).b2((Long) hashSet.iterator().next());
+            t8d c2 = gg7.w1(i).c2(b2.id);
+            if (c2 == null) {
+                lne lneVar = new lne();
+                lneVar.id = gg7.w1(i).s1(b2.id);
+                ConnectionsManager.getInstance(i).sendRequest(lneVar, new ue7((Object) this, i, (Object) b2, (byte) 2));
+                return;
+            }
+            pei.m(b2, false, c2.video_calls_available, getParentActivity(), c2, l5.a(i));
+        } else {
+            lje ljeVar = new lje();
+            ljeVar.random_id = Utilities.b.nextInt();
+            ConnectionsManager.getInstance(i).sendRequest(ljeVar, new ue7(i, (Object) hashSet, (Object) this.A0, (byte) 3));
         }
+        finishFragment();
     }
 }

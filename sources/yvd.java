@@ -3,29 +3,44 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
 public final class yvd extends TLMethod {
-    public ArrayList<Long> id;
+    public c1c document;
+    private int flags;
+    public ArrayList<s7c> settings;
+    public String slug;
+    public String title;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
+        return c1d.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "contacts.editCloseFriends";
+        return "account.createTheme";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1167653392);
-        Vector.serializeLong(outputSerializedData, this.id);
+        outputSerializedData.writeInt32(1697530880);
+        int flag = TLObject.setFlag(this.flags, 4, this.document != null);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 8, this.settings != null);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeString(this.slug);
+        outputSerializedData.writeString(this.title);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.document.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            Vector.serialize(outputSerializedData, this.settings);
+        }
     }
 }

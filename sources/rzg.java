@@ -1,101 +1,97 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.nio.charset.Charset;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* loaded from: classes.dex */
-public final class rzg {
-    public static final rzg c = new rzg();
-    public final hug a;
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public abstract class rzg {
+    public static boolean a;
 
-    public rzg() {
-        String[] strArr = {"com.google.protobuf.AndroidProto3SchemaFactory"};
-        hug hugVar = null;
-        for (int i = 0; i <= 0; i++) {
+    public static boolean a(int i, s8d s8dVar) {
+        String p;
+        if (s8dVar != null && (p = iif.p(s8dVar)) != null) {
             try {
-                hugVar = (hug) Class.forName(strArr[0]).getConstructor(null).newInstance(null);
-            } catch (Throwable unused) {
-                hugVar = null;
-            }
-            if (hugVar != null) {
-                break;
+                Matcher matcher = Pattern.compile("t\\.me/([a-zA-Z0-9]+)/?").matcher((String) gg7.w1(i).r4.r3.g);
+                if (matcher.find()) {
+                    if (p.equalsIgnoreCase(matcher.group(1))) {
+                        return true;
+                    }
+                }
+            } catch (Exception e) {
+                qe4.g(e, true);
+                return false;
             }
         }
-        this.a = hugVar == null ? new hug() : hugVar;
+        return false;
     }
 
-    public final t0h a(Class cls) {
-        nyg nygVar;
-        ssg ssgVar;
-        h4h h4hVar;
-        jlg jlgVar;
-        wvg wvgVar;
-        t0h n;
-        Class cls2;
-        Charset charset = epg.a;
-        if (cls == null) {
-            i3g.j("messageType");
-            return null;
+    public static void b(int i) {
+        if (a || zhf.w0 != i) {
+            return;
         }
-        ConcurrentHashMap concurrentHashMap = this.b;
-        t0h t0hVar = (t0h) concurrentHashMap.get(cls);
-        if (t0hVar != null) {
-            return t0hVar;
+        Context context = LaunchActivity.N1;
+        if (context == null) {
+            context = a.b;
         }
-        hug hugVar = this.a;
-        hugVar.getClass();
-        Class cls3 = e1h.a;
-        if (!vog.class.isAssignableFrom(cls) && (cls2 = e1h.a) != null && !cls2.isAssignableFrom(cls)) {
-            ej6.j("Message classes must extend GeneratedMessage or GeneratedMessageLite");
-            return null;
+        if (context == null) {
+            return;
         }
-        d0h zzb = hugVar.a.zzb(cls);
-        if (!((zzb.b.d & 2) == 2)) {
-            if (vog.class.isAssignableFrom(cls)) {
-                int i = zzb.b.d & 1;
-                nygVar = uyg.b;
-                if (i == 1) {
-                    ssgVar = ssg.b;
-                    h4hVar = e1h.d;
-                    jlgVar = tlg.a;
-                } else {
-                    ssgVar = ssg.b;
-                    h4hVar = e1h.d;
-                    jlgVar = null;
-                }
-                wvgVar = cwg.b;
-            } else {
-                if ((zzb.b.d & 1) == 1) {
-                    nygVar = uyg.a;
-                    ssgVar = ssg.a;
-                    h4hVar = e1h.b;
-                    jlgVar = tlg.b;
-                    if (jlgVar == null) {
-                        rfe.b("Protobuf runtime is not correctly loaded.");
-                        return null;
-                    }
-                } else {
-                    nygVar = uyg.a;
-                    ssgVar = ssg.a;
-                    h4hVar = e1h.c;
-                    jlgVar = null;
-                }
-                wvgVar = cwg.a;
-            }
-            n = kxg.n(zzb, nygVar, ssgVar, h4hVar, jlgVar, wvgVar);
-        } else if (vog.class.isAssignableFrom(cls)) {
-            n = new wxg(e1h.d, tlg.a, zzb.a);
-        } else {
-            h4h h4hVar2 = e1h.b;
-            jlg jlgVar2 = tlg.b;
-            if (jlgVar2 == null) {
-                rfe.b("Protobuf runtime is not correctly loaded.");
-                return null;
-            }
-            n = new wxg(h4hVar2, jlgVar2, zzb.a);
+        e T = LaunchActivity.T();
+        c(i, T != null ? T.getResourceProvider() : null, context);
+    }
+
+    public static void c(int i, wue wueVar, Context context) {
+        if (a) {
+            return;
         }
-        t0h t0hVar2 = (t0h) concurrentHashMap.putIfAbsent(cls, n);
-        return t0hVar2 != null ? t0hVar2 : n;
+        byte b = 1;
+        byte b2 = 0;
+        sy0 g = dd8.g(1, wueVar, context, false);
+        rg7 rg7Var = new rg7(i, context, r5, b);
+        LinearLayout j = dd8.j(context, 1);
+        j.setPadding(pm.M(16.0f), pm.M(20.0f), pm.M(16.0f), pm.M(8.0f));
+        j.setClipChildren(false);
+        j.setClipToPadding(false);
+        d79 d79Var = new d79(context);
+        d79Var.f(R.raw.media_forbidden, pm.M(115.0f), pm.M(115.0f), null);
+        d79Var.d();
+        j.addView(d79Var, g2i.t(ws7.z1, ws7.z1, 17, 0, 0, 0, 9));
+        TextView textView = new TextView(context);
+        qp8.w(textView, 1, 20.0f);
+        qp8.y(textView, ave.A6, wueVar, null, 2131754691);
+        textView.setGravity(17);
+        j.addView(textView, g2i.t(-1, -2, 17, 0, 0, 0, 23));
+        x84 x84Var = new x84(1, wueVar, context);
+        x84Var.a(R.drawable.msg_block2, rf6.M0(2131754702, null), rf6.M0(2131754703, null));
+        j.addView(x84Var, g2i.t(-1, -2, 17, 0, 0, 0, 0));
+        x84 x84Var2 = new x84(1, wueVar, context);
+        x84Var2.a(R.drawable.menu_privacy, rf6.M0(2131754700, null), rf6.M0(2131754701, null));
+        j.addView(x84Var2, g2i.t(-1, -2, 17, 0, 0, 0, 0));
+        x84 x84Var3 = new x84(1, wueVar, context);
+        x84Var3.a(R.drawable.menu_feature_hourglass, rf6.M0(2131754698, null), pm.S2(rf6.a0(null, null, 2131754699, rf6.f0(gg7.w1(i).r4.q3.f())), -1, 0, new b1(rg7Var, (byte) 2), null));
+        j.addView(x84Var3, g2i.t(-1, -2, 17, 0, 0, 0, 0));
+        k61 k61Var = new k61(wueVar, context, true);
+        k61Var.i(rf6.M0(2131754693, null), false, true);
+        k61Var.setOnClickListener(new j1(rg7Var, b));
+        j.addView(k61Var, g2i.t(-1, 48, 7, 0, 13, 0, 4));
+        k61 k61Var2 = new k61(wueVar, context, false);
+        k61Var2.i(rf6.M0(2131754692, null), false, true);
+        k61Var2.setOnClickListener(new i5(r5, b2));
+        j.addView(k61Var2, g2i.t(-1, 48, 7, 0, 0, 0, 0));
+        g.Q = j;
+        sy0[] sy0VarArr = {g};
+        g.U0 = false;
+        g.D();
+        a = true;
+        sy0VarArr[0].show();
+        sy0VarArr[0].setOnDismissListener(new j5(b2));
     }
 }

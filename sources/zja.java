@@ -1,33 +1,59 @@
 // default package
 
-import java.util.Locale;
-import java.util.UUID;
+import android.os.Bundle;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class zja {
-    public final upe a;
-    public final acf b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class zja implements pg5, zka {
+    public final /* synthetic */ tla a;
 
-    public zja(upe upeVar, acf acfVar) {
-        upeVar.getClass();
-        acfVar.getClass();
-        this.a = upeVar;
-        this.b = acfVar;
+    public /* synthetic */ zja(tla tlaVar) {
+        this.a = tlaVar;
     }
 
-    public final sja a(sja sjaVar) {
-        String str;
-        this.b.getClass();
-        UUID randomUUID = UUID.randomUUID();
-        randomUUID.getClass();
-        String uuid = randomUUID.toString();
-        uuid.getClass();
-        String lowerCase = qnb.c(uuid, "-", "").toLowerCase(Locale.ROOT);
-        lowerCase.getClass();
-        String str2 = (sjaVar == null || (str = sjaVar.b) == null) ? lowerCase : str;
-        int i = sjaVar != null ? sjaVar.c + 1 : 0;
-        this.a.getClass();
-        return new sja(lowerCase, str2, i, upe.a().b);
+    @Override // zka
+    public final c8 A(String str) {
+        woa woaVar = this.a.h;
+        return woaVar.d(0, 0, null, str, true, true, woaVar.q0);
+    }
+
+    @Override // pg5
+    public final void h(qg5 qg5Var, long j) {
+        Bundle bundle = new Bundle();
+        bundle.putLong("chat_id", j);
+        bundle.putBoolean("just_created_chat", true);
+        qg5Var.presentFragment(new wu1(bundle), true);
+        pka pkaVar = this.a.I;
+        e eVar = pkaVar.r.k1;
+        if (pkaVar.n != 0) {
+            eVar.getConnectionsManager().cancelRequest(pkaVar.n, true);
+            pkaVar.n = 0;
+        }
+        pkaVar.d.clear();
+        pkaVar.e = false;
+        pkaVar.h = false;
+        pkaVar.E(0L);
+        s8d b2 = eVar.getMessagesController().b2(Long.valueOf(pkaVar.F()));
+        if (b2 != null) {
+            eVar.getMessagesController().i3(b2, eVar.getClassGuid(), true, null);
+        }
+    }
+
+    @Override // zka
+    public final c8 p0(int i, Runnable runnable, String str, boolean z, boolean z2) {
+        tla tlaVar = this.a;
+        c8 e = tlaVar.h.e(0, i, str);
+        if (z) {
+            int i2 = ave.j7;
+            e.d(tlaVar.e0(i2), tlaVar.e0(i2));
+        }
+        e.setOnClickListener(new qw2(this, z2, runnable));
+        return e;
+    }
+
+    @Override // zka
+    public final void t() {
+        this.a.h.a(-1);
     }
 }

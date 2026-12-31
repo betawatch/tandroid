@@ -3,9 +3,9 @@ package com.google.android.recaptcha.internal;
 import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-final class zzah extends lqb implements lx4 {
+final class zzah extends ajb implements vu4 {
     Object zza;
     Object zzb;
     Object zzc;
@@ -15,26 +15,26 @@ final class zzah extends lqb implements lx4 {
     final /* synthetic */ zzhk zzg;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzah(zzxn zzxnVar, zzaj zzajVar, zzhk zzhkVar, wy2 wy2Var) {
-        super(2, wy2Var);
+    public zzah(zzxn zzxnVar, zzaj zzajVar, zzhk zzhkVar, hx2 hx2Var) {
+        super(2, hx2Var);
         this.zze = zzxnVar;
         this.zzf = zzajVar;
         this.zzg = zzhkVar;
     }
 
-    @Override // oh0
-    public final wy2 create(Object obj, wy2 wy2Var) {
-        return new zzah(this.zze, this.zzf, this.zzg, wy2Var);
+    @Override // ih0
+    public final hx2 create(Object obj, hx2 hx2Var) {
+        return new zzah(this.zze, this.zzf, this.zzg, hx2Var);
     }
 
-    @Override // lx4
+    @Override // vu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzah) create((rz2) obj, (wy2) obj2)).invokeSuspend(a8f.a);
+        return ((zzah) create((cy2) obj, (hx2) obj2)).invokeSuspend(fgf.a);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:12:0x00b4  */
     /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:12:0x00b4 -> B:5:0x0082). Please report as a decompilation issue!!! */
-    @Override // oh0
+    @Override // ih0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -46,16 +46,16 @@ final class zzah extends lqb implements lx4 {
         Iterator it2;
         zzhk zzhkVar;
         int i = this.zzd;
-        sz2 sz2Var = sz2.a;
+        dy2 dy2Var = dy2.a;
         if (i == 0) {
-            wzh.b(obj);
+            x7i.b(obj);
             zzxn zzxnVar = this.zze;
             if (!zzxnVar.zzU()) {
-                return new co9(new bo9(new zzcg(zzce.zzb, zzcd.zzab, null, null, 12, null)));
+                return new pi9(new oi9(new zzcg(zzce.zzb, zzcd.zzab, null, null, 12, null)));
             }
             zzk = zzxnVar.zzk();
             if (zzk.zzi().zzn()) {
-                return new co9(new bo9(new zzcg(zzce.zzb, zzcd.zzab, null, null, 12, null)));
+                return new pi9(new oi9(new zzcg(zzce.zzb, zzcd.zzab, null, null, 12, null)));
             }
             zzaj zzajVar = this.zzf;
             zzajVar.zzb = zzk.zzi();
@@ -66,23 +66,23 @@ final class zzah extends lqb implements lx4 {
                 zzhkVar = (zzhk) this.zzc;
                 it2 = (Iterator) this.zzb;
                 zzxpVar = (zzxp) this.zza;
-                wzh.b(obj);
+                x7i.b(obj);
                 this.zza = zzxpVar;
                 this.zzb = it2;
                 this.zzc = null;
                 this.zzd = 2;
-                if (zzhj.zzb(zzhkVar, (zzhf) obj, this) != sz2Var) {
+                if (zzhj.zzb(zzhkVar, (zzhf) obj, this) != dy2Var) {
                     it = it2;
                     zzk = zzxpVar;
                 }
-                return sz2Var;
+                return dy2Var;
             }
             it = (Iterator) this.zzb;
             zzk = (zzxp) this.zza;
-            wzh.b(obj);
+            x7i.b(obj);
         }
         if (!it.hasNext()) {
-            return new co9(a8f.a);
+            return new pi9(fgf.a);
         }
         zzar zzarVar = (zzar) it.next();
         zzhk zzhkVar2 = this.zzg;
@@ -91,7 +91,7 @@ final class zzah extends lqb implements lx4 {
         this.zzc = zzhkVar2;
         this.zzd = 1;
         obj = zzarVar.zzd(zzk, this);
-        if (obj != sz2Var) {
+        if (obj != dy2Var) {
             zzxp zzxpVar2 = zzk;
             it2 = it;
             zzhkVar = zzhkVar2;
@@ -100,9 +100,9 @@ final class zzah extends lqb implements lx4 {
             this.zzb = it2;
             this.zzc = null;
             this.zzd = 2;
-            if (zzhj.zzb(zzhkVar, (zzhf) obj, this) != sz2Var) {
+            if (zzhj.zzb(zzhkVar, (zzhf) obj, this) != dy2Var) {
             }
         }
-        return sz2Var;
+        return dy2Var;
     }
 }

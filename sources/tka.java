@@ -1,32 +1,47 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.SessionsActivity;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class tka extends UndoView {
-    public final /* synthetic */ SessionsActivity n0;
+public final /* synthetic */ class tka implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ uka b;
+    public final /* synthetic */ String c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tka(SessionsActivity sessionsActivity, Context context) {
-        super(context);
-        this.n0 = sessionsActivity;
+    public /* synthetic */ tka(uka ukaVar, String str, byte b) {
+        this.a = b;
+        this.b = ukaVar;
+        this.c = str;
     }
 
-    @Override // org.telegram.ui.Components.UndoView
-    public final void d(int i, boolean z) {
-        int i2;
-        if (!z && getCurrentInfoObject() != null) {
-            isb isbVar = (isb) getCurrentInfoObject();
-            pod podVar = new pod();
-            podVar.hash = isbVar.hash;
-            i2 = ((e) this.n0).currentAccount;
-            ConnectionsManager.getInstance(i2).sendRequest(podVar, new se7(this, isbVar, (byte) 24));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = 1;
+        switch (this.a) {
+            case 0:
+                uka ukaVar = this.b;
+                String str = this.c;
+                ukaVar.getClass();
+                pm.h3(new tka(ukaVar, str, b));
+                break;
+            default:
+                uka ukaVar2 = this.b;
+                String str2 = this.c;
+                ArrayList arrayList = null;
+                ukaVar2.f = null;
+                if (!gd2.T(ukaVar2.n) && ukaVar2.s.W0 != null) {
+                    arrayList = new ArrayList(ukaVar2.s.W0.participants.participants);
+                }
+                ukaVar2.r = 2;
+                if (arrayList != null) {
+                    Utilities.g.b(new lea(ukaVar2, str2, arrayList, (byte) 5));
+                } else {
+                    ukaVar2.r = 1;
+                }
+                ukaVar2.e.g(str2, false, false, true, false, gd2.T(ukaVar2.n) ? ukaVar2.n.id : 0L, false, 2, 1);
+                break;
         }
-        super.d(i, z);
     }
 }

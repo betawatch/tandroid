@@ -1,74 +1,34 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.media.MediaCodecInfo;
-import android.text.TextUtils;
-import android.util.Pair;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.concurrent.ExecutionException;
-import org.telegram.tgnet.ConnectionsManager;
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ld3 implements nd3, Continuation, NativeLifecycleLock.NativePointerCallable, dib {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ String b;
+public final class ld3 implements pn7 {
+    public static final String b = du4.a;
+    public final ns5 a;
 
-    public /* synthetic */ ld3(vn2 vn2Var, String str) {
-        this.a = (byte) 3;
-        this.b = str;
+    public ld3(ns5 ns5Var) {
+        this.a = ns5Var;
     }
 
-    @Override // nd3
-    public final int a(MediaCodecInfo mediaCodecInfo) {
-        wt wtVar = v64.a;
-        MediaCodecInfo.EncoderCapabilities encoderCapabilities = mediaCodecInfo.getCapabilitiesForType(this.b).getEncoderCapabilities();
-        encoderCapabilities.getClass();
-        if (encoderCapabilities.isBitrateModeSupported(1)) {
-            return 0;
-        }
-        return ConnectionsManager.DEFAULT_DATACENTER_ID;
+    @Override // java.lang.AutoCloseable
+    public final void close() {
+        this.a.close();
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        MediaStream lambda$createLocalMediaStream$1;
-        lambda$createLocalMediaStream$1 = PeerConnectionFactory.lambda$createLocalMediaStream$1(this.b, j);
-        return lambda$createLocalMediaStream$1;
+    @Override // pn7
+    public final void g(gj7 gj7Var) {
+        this.a.g(gj7Var);
     }
 
-    @Override // dib
-    public final Bitmap k(BitmapFactory.Options options) {
-        return BitmapFactory.decodeFile(this.b, options);
+    @Override // pn7
+    public final void h(int i, ByteBuffer byteBuffer, e21 e21Var) {
+        this.a.h(i, byteBuffer, e21Var);
     }
 
-    @Override // com.google.android.gms.tasks.Continuation
-    public final Object then(Task task) {
-        byte b = this.a;
-        String str = this.b;
-        switch (b) {
-            case 2:
-                if (!task.isSuccessful()) {
-                    throw new ExecutionException(task.getException());
-                }
-                String str2 = (String) task.getResult();
-                if (TextUtils.isEmpty(str2) || !str2.endsWith(str)) {
-                    throw new ExecutionException(new IllegalArgumentException("Unexpected Error: FID NOT matching!"));
-                }
-                return str;
-            default:
-                return !task.isSuccessful() ? Tasks.forException(vn2.s(task)) : Tasks.forResult(new Pair((String) task.getResult(), str));
-        }
-    }
-
-    public /* synthetic */ ld3(String str, byte b) {
-        this.a = b;
-        this.b = str;
+    @Override // pn7
+    public final int k(qq4 qq4Var) {
+        return this.a.k(qq4Var);
     }
 }

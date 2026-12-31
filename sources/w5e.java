@@ -4,40 +4,27 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public final class w5e extends TLMethod {
-    public int count;
-    private int flags;
-    public TL_stars.PaidReactionPrivacy isPrivate;
-    public int msg_id;
-    public g8c peer;
-    public long random_id;
+    public long hash;
+    public h4c peer;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
+        return (qid) TLObject.TLdeserialize("ephemeral.WelcomeMessages", i != 273664114 ? i != 1509940017 ? null : new sid() : new rid(), inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.sendPaidReaction";
+        return "ephemeral.getWelcomeMessages";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1488702288);
-        int flag = TLObject.setFlag(this.flags, 1, this.isPrivate != null);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(-610614899);
         this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
-        outputSerializedData.writeInt32(this.count);
-        outputSerializedData.writeInt64(this.random_id);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.isPrivate.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt64(this.hash);
     }
 }

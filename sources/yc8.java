@@ -1,120 +1,174 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import java.util.HashMap;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.m;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class yc8 implements TextWatcher {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ m b;
+public final class yc8 extends cqa {
+    public int a0;
+    public boolean b0;
+    public final /* synthetic */ ad8 c0;
 
-    public /* synthetic */ yc8(m mVar, byte b) {
-        this.a = b;
-        this.b = mVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yc8(ad8 ad8Var, Context context) {
+        super(context, null);
+        this.c0 = ad8Var;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        boolean z;
-        String str;
-        String str2;
-        byte b = this.a;
-        m mVar = this.b;
-        switch (b) {
-            case 0:
-                if (mVar.g0 != 0 && editable.length() == mVar.g0) {
-                    mVar.O0(false);
-                    break;
+    /* JADX WARN: Removed duplicated region for block: B:29:0x0089  */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x00b5  */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x00c1  */
+    /* JADX WARN: Removed duplicated region for block: B:42:0x00cb  */
+    /* JADX WARN: Removed duplicated region for block: B:49:0x00a5  */
+    @Override // cqa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        int i9;
+        int i10;
+        jw3 jw3Var;
+        int measuredHeight;
+        int measuredHeight2;
+        int i11 = this.a0;
+        int i12 = i3 - i;
+        ad8 ad8Var = this.c0;
+        if (i11 != i12) {
+            this.a0 = i12;
+            o8 o8Var = ad8Var.O;
+            if (o8Var != null && o8Var.isShowing()) {
+                ad8Var.O.d(true);
+            }
+        }
+        int childCount = getChildCount();
+        int emojiPadding = (pm.M(20.0f) < 0 || pm.E || pm.S1()) ? 0 : ad8Var.S.getEmojiPadding();
+        setBottomClip(emojiPadding);
+        for (int i13 = 0; i13 < childCount; i13++) {
+            View childAt = getChildAt(i13);
+            if (childAt.getVisibility() != 8) {
+                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
+                int measuredWidth = childAt.getMeasuredWidth();
+                int measuredHeight3 = childAt.getMeasuredHeight();
+                int i14 = layoutParams.gravity;
+                if (i14 == -1) {
+                    i14 = 51;
                 }
-                break;
-            default:
-                HashMap hashMap = mVar.c;
-                if (!mVar.q0) {
-                    mVar.q0 = true;
-                    String i = kh8.i(mVar.f[8].getText().toString(), false);
-                    mVar.f[8].setText(i);
-                    vm5 vm5Var = (vm5) mVar.f[9];
-                    if (i.length() == 0) {
-                        vm5Var.setHintText((String) null);
-                        vm5Var.setHint(fj6.M0(2131746904, null));
+                int i15 = i14 & ws7.w1;
+                int i16 = i14 & 7;
+                if (i16 == 1) {
+                    i5 = ((i12 - measuredWidth) / 2) + layoutParams.leftMargin;
+                    i6 = layoutParams.rightMargin;
+                } else if (i16 != 5) {
+                    i7 = getPaddingLeft() + layoutParams.leftMargin;
+                    if (i15 == 16) {
+                        if (i15 == 48) {
+                            i10 = layoutParams.topMargin + getPaddingTop();
+                        } else if (i15 != 80) {
+                            i10 = layoutParams.topMargin;
+                        } else {
+                            i8 = ((i4 - emojiPadding) - i2) - measuredHeight3;
+                            i9 = layoutParams.bottomMargin;
+                        }
+                        jw3Var = ad8Var.S;
+                        if (jw3Var != null && jw3Var.n(childAt)) {
+                            if (pm.S1()) {
+                                measuredHeight = getMeasuredHeight();
+                                measuredHeight2 = childAt.getMeasuredHeight();
+                            } else {
+                                measuredHeight = getMeasuredHeight();
+                                measuredHeight2 = childAt.getMeasuredHeight();
+                            }
+                            i10 = measuredHeight - measuredHeight2;
+                        }
+                        childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
                     } else {
-                        int i2 = 4;
-                        if (i.length() > 4) {
-                            while (true) {
-                                if (i2 >= 1) {
-                                    String substring = i.substring(0, i2);
-                                    if (((String) hashMap.get(substring)) != null) {
-                                        String str3 = i.substring(i2) + mVar.f[9].getText().toString();
-                                        mVar.f[8].setText(substring);
-                                        str = str3;
-                                        i = substring;
-                                        z = true;
-                                    } else {
-                                        i2--;
-                                    }
-                                } else {
-                                    z = false;
-                                    str = null;
-                                }
-                            }
-                            if (!z) {
-                                str = i.substring(1) + mVar.f[9].getText().toString();
-                                EditTextBoldCursor editTextBoldCursor = mVar.f[8];
-                                i = i.substring(0, 1);
-                                editTextBoldCursor.setText(i);
-                            }
-                        } else {
-                            z = false;
-                            str = null;
-                        }
-                        String str4 = (String) hashMap.get(i);
-                        if (str4 == null || mVar.a.indexOf(str4) == -1 || (str2 = (String) mVar.d.get(i)) == null) {
-                            vm5Var.setHintText((String) null);
-                            vm5Var.setHint(fj6.M0(2131746904, null));
-                        } else {
-                            vm5Var.setHintText(str2.replace('X', (char) 8211));
-                            vm5Var.setHint((CharSequence) null);
-                        }
-                        if (!z) {
-                            EditTextBoldCursor editTextBoldCursor2 = mVar.f[8];
-                            editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
-                        }
-                        if (str != null) {
-                            vm5Var.requestFocus();
-                            vm5Var.setText(str);
-                            vm5Var.setSelection(vm5Var.length());
-                        }
+                        i8 = ((((i4 - emojiPadding) - i2) - measuredHeight3) / 2) + layoutParams.topMargin;
+                        i9 = layoutParams.bottomMargin;
                     }
-                    mVar.q0 = false;
-                    break;
+                    i10 = i8 - i9;
+                    jw3Var = ad8Var.S;
+                    if (jw3Var != null) {
+                        if (pm.S1()) {
+                        }
+                        i10 = measuredHeight - measuredHeight2;
+                    }
+                    childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
+                } else {
+                    i5 = (i12 - measuredWidth) - layoutParams.rightMargin;
+                    i6 = getPaddingRight();
                 }
-                break;
+                i7 = i5 - i6;
+                if (i15 == 16) {
+                }
+                i10 = i8 - i9;
+                jw3Var = ad8Var.S;
+                if (jw3Var != null) {
+                }
+                childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
+            }
+        }
+        K();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        yc8 yc8Var;
+        int i3;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        int M = pm.M(20.0f);
+        int i4 = 0;
+        ad8 ad8Var = this.c0;
+        if (M < 0) {
+            this.b0 = true;
+            ad8Var.S.k();
+            this.b0 = false;
+        } else if (!pm.E) {
+            size2 -= ad8Var.S.getEmojiPadding();
+            i2 = View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30);
+        }
+        int i5 = i2;
+        int childCount = getChildCount();
+        while (i4 < childCount) {
+            View childAt = this.getChildAt(i4);
+            if (childAt != null && childAt.getVisibility() != 8) {
+                jw3 jw3Var = ad8Var.S;
+                if (jw3Var == null || !jw3Var.n(childAt)) {
+                    yc8Var = this;
+                    i3 = i;
+                    yc8Var.measureChildWithMargins(childAt, i3, 0, i5, 0);
+                    i4++;
+                    this = yc8Var;
+                    i = i3;
+                } else if (!pm.E && !pm.S1()) {
+                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, TLObject.FLAG_30));
+                } else if (pm.S1()) {
+                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(Math.min(pm.M(pm.S1() ? 200.0f : 320.0f), this.getPaddingTop() + (size2 - pm.m)), TLObject.FLAG_30));
+                } else {
+                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.getPaddingTop() + (size2 - pm.m), TLObject.FLAG_30));
+                }
+            }
+            yc8Var = this;
+            i3 = i;
+            i4++;
+            this = yc8Var;
+            i = i3;
         }
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.b0) {
+            return;
+        }
+        super.requestLayout();
     }
 }

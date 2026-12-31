@@ -1,55 +1,26 @@
 // default package
 
-import org.webrtc.DataChannel;
-import org.webrtc.NativeLifecycleLock;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class p83 implements NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativeCallable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ DataChannel b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class p83 extends ix2 {
+    public a93 a;
+    public on7 b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ a93 d;
+    public int e;
 
-    public /* synthetic */ p83(DataChannel dataChannel, byte b) {
-        this.a = b;
-        this.b = dataChannel;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public p83(a93 a93Var, ix2 ix2Var) {
+        super(ix2Var);
+        this.d = a93Var;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativeCallable
-    public final Object call() {
-        DataChannel.State lambda$state$4;
-        String lambda$label$2;
-        Integer lambda$id$3;
-        Long lambda$bufferedAmount$5;
-        byte b = this.a;
-        DataChannel dataChannel = this.b;
-        switch (b) {
-            case 1:
-                lambda$state$4 = dataChannel.lambda$state$4();
-                return lambda$state$4;
-            case 2:
-            default:
-                lambda$bufferedAmount$5 = dataChannel.lambda$bufferedAmount$5();
-                return lambda$bufferedAmount$5;
-            case 3:
-                lambda$label$2 = dataChannel.lambda$label$2();
-                return lambda$label$2;
-            case 4:
-                lambda$id$3 = dataChannel.lambda$id$3();
-                return lambda$id$3;
-        }
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
-    public final void run() {
-        byte b = this.a;
-        DataChannel dataChannel = this.b;
-        switch (b) {
-            case 0:
-                dataChannel.lambda$close$6();
-                break;
-            default:
-                dataChannel.lambda$unregisterObserver$1();
-                break;
-        }
+    @Override // ih0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.e(this);
     }
 }

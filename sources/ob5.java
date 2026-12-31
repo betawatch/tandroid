@@ -1,43 +1,50 @@
 // default package
 
-import org.json.JSONException;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class ob5 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ pb5 c;
+public final /* synthetic */ class ob5 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
 
-    public ob5(pb5 pb5Var, int i, long j) {
-        this.c = pb5Var;
-        this.a = i;
-        this.b = j;
+    public /* synthetic */ ob5(rf6 rf6Var, boolean z, int i) {
+        this.a = (byte) 1;
+        this.d = rf6Var;
+        this.b = z;
+        this.c = i;
     }
 
-    public final void a(e0g e0gVar, i0g i0gVar, i0g i0gVar2, boolean z) {
-        StringBuilder sb = new StringBuilder("websocket disconnected; closedByServer=");
-        sb.append(z);
-        sb.append(", serverCloseCode=");
-        sb.append(i0gVar == null ? "none" : Integer.valueOf(i0gVar.b()));
-        sb.append(", clientCloseCode=");
-        sb.append(i0gVar2 != null ? Integer.valueOf(i0gVar2.b()) : "none");
-        nm.h3(new ww6((Object) this.c, (Object) e0gVar, this.a, (Object) sb.toString(), (byte) 25));
-    }
-
-    public final void b(e0g e0gVar, String str) {
-        StringBuilder sb = new StringBuilder("[gram-wallet-streaming] account=");
-        sb.append(this.c.a);
-        sb.append(" generation=");
-        int i = this.a;
-        sb.append(i);
-        sb.append(" receive <- ");
-        sb.append(str);
-        ug4.b(sb.toString());
-        try {
-            nm.h3(new ww6((Object) this, (Object) e0gVar, i, (Object) j0i.c(str), (byte) 26));
-        } catch (JSONException unused) {
-            nm.h3(new nb5((Object) this, (Object) e0gVar, i, (byte) 0));
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, jxb jxbVar) {
+        byte b = this.a;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                pm.h3(new vs1(obj, (Object) tLObject, this.c, this.b, (byte) 5));
+                break;
+            case 1:
+                rf6 rf6Var = (rf6) obj;
+                if (tLObject instanceof Vector) {
+                    pm.h3(new vs1((Object) rf6Var, tLObject, this.b, this.c, (byte) 7));
+                    break;
+                }
+                break;
+            default:
+                ((VoIPService) obj).lambda$startGroupCall$32(this.c, this.b, tLObject, jxbVar);
+                break;
         }
+    }
+
+    public /* synthetic */ ob5(ss7 ss7Var, int i, boolean z, byte b) {
+        this.a = b;
+        this.d = ss7Var;
+        this.c = i;
+        this.b = z;
     }
 }

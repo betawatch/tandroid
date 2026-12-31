@@ -1,24 +1,19 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public enum kvh {
-    b(Void.class, null),
-    c(Integer.class, 0),
-    d(Long.class, 0L),
-    e(Float.class, Float.valueOf(0.0f)),
-    f(Double.class, Double.valueOf(0.0d)),
-    h(Boolean.class, Boolean.FALSE),
-    n(String.class, ""),
-    r(noh.class, noh.c),
-    s(Integer.class, null),
-    w(Object.class, null);
+public final class kvh implements lw7 {
+    public static final kvh a = new kvh();
 
-    public final Class a;
+    static {
+        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)));
+    }
 
-    kvh(Class cls, Serializable serializable) {
-        this.a = cls;
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

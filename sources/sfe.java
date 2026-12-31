@@ -1,49 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final /* synthetic */ class sfe implements bua, lc4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wfe b;
+public final class sfe extends TLMethod {
+    public boolean enabled;
+    public int flags;
+    public h4c peer;
+    public int request_msg_id;
 
-    public /* synthetic */ sfe(wfe wfeVar, byte b) {
-        this.a = b;
-        this.b = wfeVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return g8d.a(inputSerializedData, i, z);
     }
 
-    @Override // lc4
-    public final void G(int i, float f, float f2, mc4 mc4Var) {
-        byte b = this.a;
-        wfe wfeVar = this.b;
-        switch (b) {
-            case 1:
-                wfeVar.P0();
-                break;
-            case 2:
-                wfeVar.P0();
-                break;
-            default:
-                wfeVar.a0.setAlpha(f);
-                break;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.toggleNoForwards";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1308091851);
+        outputSerializedData.writeInt32(this.flags);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.enabled);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.request_msg_id);
         }
-    }
-
-    @Override // lc4
-    public final void V(float f, int i) {
-        byte b = this.a;
-    }
-
-    @Override // bua
-    public final int b() {
-        return this.b.e0;
-    }
-
-    private final void a(float f, int i) {
-    }
-
-    private final void c(float f, int i) {
-    }
-
-    private final void d(float f, int i) {
     }
 }

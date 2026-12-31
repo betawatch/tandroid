@@ -1,9 +1,32 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import java.lang.ref.WeakReference;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public interface z52 {
-    void c(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j);
+public final class z52 implements bx4 {
+    public final WeakReference a;
+
+    public z52(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout) {
+        this.a = new WeakReference(chatAttachAlertPhotoLayout);
+    }
+
+    @Override // bx4
+    public final void a(yw4 yw4Var, int[] iArr) {
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.a.get();
+        if (chatAttachAlertPhotoLayout == null) {
+            cx4.a().c(this);
+            return;
+        }
+        boolean z = ChatAttachAlertPhotoLayout.T1;
+        if (chatAttachAlertPhotoLayout.V != null) {
+            if (yw4Var == chatAttachAlertPhotoLayout.r1 && chatAttachAlertPhotoLayout.s1 == null) {
+                return;
+            }
+            chatAttachAlertPhotoLayout.s1 = yw4Var;
+            pm.r(chatAttachAlertPhotoLayout.t1);
+            chatAttachAlertPhotoLayout.h0();
+        }
+    }
 }

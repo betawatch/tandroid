@@ -1,54 +1,38 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class exh extends uwh {
-    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
+public final class exh extends ofh {
+    private static final exh zzb;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // uwh
-    public final void a(ith ithVar, ith ithVar2, long j) {
-        ArrayList arrayList;
-        List list = (List) d6i.l(ithVar2, j);
-        int size = list.size();
-        List list2 = (List) d6i.l(ithVar, j);
-        if (list2.isEmpty()) {
-            list2 = list2 instanceof zwh ? new kwh(size) : ((list2 instanceof s1i) && (list2 instanceof fvh)) ? ((fvh) list2).zza(size) : new ArrayList(size);
-            d6i.d(j, ithVar, list2);
-        } else {
-            if (c.isAssignableFrom(list2.getClass())) {
-                ArrayList arrayList2 = new ArrayList(list2.size() + size);
-                arrayList2.addAll(list2);
-                d6i.d(j, ithVar, arrayList2);
-                arrayList = arrayList2;
-            } else if (list2 instanceof o5i) {
-                o5i o5iVar = (o5i) list2;
-                kwh kwhVar = new kwh(o5iVar.a.size() + size);
-                kwhVar.addAll(o5iVar);
-                d6i.d(j, ithVar, kwhVar);
-                arrayList = kwhVar;
-            } else if ((list2 instanceof s1i) && (list2 instanceof fvh)) {
-                fvh fvhVar = (fvh) list2;
-                if (!fvhVar.zza()) {
-                    list2 = fvhVar.zza(list2.size() + size);
-                    d6i.d(j, ithVar, list2);
-                }
-            }
-            list2 = arrayList;
+    static {
+        exh exhVar = new exh();
+        zzb = exhVar;
+        ofh.k(exh.class, exhVar);
+    }
+
+    public static exh n() {
+        return zzb;
+    }
+
+    @Override // ofh
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        int size2 = list2.size();
-        int size3 = list.size();
-        if (size2 > 0 && size3 > 0) {
-            list2.addAll(list);
+        if (i2 == 2) {
+            return new eoh(zzb, "\u0004\u0000", null);
         }
-        if (size2 > 0) {
-            list = list2;
+        if (i2 == 3) {
+            return new exh();
         }
-        d6i.d(j, ithVar, list);
+        if (i2 == 4) {
+            return new q2h(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

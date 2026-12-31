@@ -1,32 +1,37 @@
 // default package
 
-import java.util.ArrayList;
+import java.io.FileOutputStream;
+import java.nio.ByteBuffer;
+import java.nio.channels.FileChannel;
+import java.nio.channels.WritableByteChannel;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class se4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tg b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class se4 implements WritableByteChannel {
+    public final FileOutputStream a;
+    public final FileChannel b;
 
-    public /* synthetic */ se4(tg tgVar, byte b) {
-        this.a = b;
-        this.b = tgVar;
+    public se4(FileOutputStream fileOutputStream) {
+        this.a = fileOutputStream;
+        this.b = fileOutputStream.getChannel();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        tg tgVar = this.b;
-        switch (b) {
-            case 0:
-                ((bf4) tgVar.c).a(tgVar.b, -4, (ArrayList) tgVar.d);
-                break;
-            case 1:
-                ((bf4) tgVar.c).a(tgVar.b, -3, (ArrayList) tgVar.d);
-                break;
-            default:
-                ((bf4) tgVar.c).a(tgVar.b, -4, (ArrayList) tgVar.d);
-                break;
-        }
+    public final void a(long j) {
+        this.b.position(j);
+    }
+
+    @Override // java.nio.channels.Channel, java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        this.a.close();
+    }
+
+    @Override // java.nio.channels.Channel
+    public final boolean isOpen() {
+        return this.b.isOpen();
+    }
+
+    @Override // java.nio.channels.WritableByteChannel
+    public final int write(ByteBuffer byteBuffer) {
+        return this.b.write(byteBuffer);
     }
 }

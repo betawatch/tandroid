@@ -1,23 +1,19 @@
 // default package
 
-import android.net.Uri;
-import java.util.Collections;
-import java.util.Map;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class ujh {
-    public static o93 a(tl9 tl9Var, String str, vc9 vc9Var, int i) {
-        Map map = Collections.EMPTY_MAP;
-        Uri d = b5i.d(str, vc9Var.c);
-        long j = vc9Var.a;
-        long j2 = vc9Var.b;
-        String a = tl9Var.a();
-        if (a == null) {
-            a = b5i.d(((wi0) tl9Var.b.get(0)).a, vc9Var.c).toString();
+public final class ujh implements lw7 {
+    public static final ujh a = new ujh();
+
+    static {
+        emg.o(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, new xjg(1)), 2)), 3)), 4)));
+    }
+
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        String str2 = a;
-        wyh.l(d, "The uri must be set.");
-        return new o93(d, 1, null, lj9.h, j, j2, str2, i);
+        throw null;
     }
 }

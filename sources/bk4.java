@@ -1,30 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class bk4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ck4 b;
+import org.telegram.tgnet.ConnectionsManager;
 
-    public /* synthetic */ bk4(ck4 ck4Var, byte b) {
-        this.a = b;
-        this.b = ck4Var;
-    }
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class bk4 extends i3b {
+    public final Throwable b;
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ck4 ck4Var = this.b;
-        switch (b) {
-            case 0:
-                ck4Var.d();
-                break;
-            case 1:
-                ck4Var.a();
-                break;
-            default:
-                ck4Var.b(ck4Var.H);
-                break;
-        }
+    public bk4(Throwable th) {
+        super(ConnectionsManager.DEFAULT_DATACENTER_ID);
+        this.b = th;
     }
 }

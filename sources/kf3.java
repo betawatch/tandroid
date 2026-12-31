@@ -1,33 +1,269 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import android.view.Surface;
+import java.util.ArrayDeque;
+import java.util.List;
+import java.util.concurrent.Executor;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class kf3 extends v84 {
-    public static final kf3 d;
-    public qz2 c;
+public final class kf3 implements cpf {
+    public final umf a;
+    public final vmf b;
+    public final anf c;
+    public final ArrayDeque d;
+    public final fm4 e;
+    public Surface f;
+    public qq4 g;
+    public long h;
+    public zof i;
+    public Executor j;
+    public jmf k;
 
-    static {
-        int i = xhe.c;
-        int i2 = xhe.d;
-        long j = xhe.e;
-        String str = xhe.a;
-        kf3 kf3Var = new kf3();
-        kf3Var.c = new qz2(i, j, str, i2);
-        d = kf3Var;
+    public kf3(umf umfVar, vmf vmfVar, xjb xjbVar) {
+        this.a = umfVar;
+        this.b = vmfVar;
+        umfVar.k = xjbVar;
+        fm4 fm4Var = new fm4(new mm2(umfVar, (byte) 22));
+        this.e = fm4Var;
+        this.c = new anf(new e17(this), umfVar, vmfVar, fm4Var);
+        this.d = new ArrayDeque();
+        this.g = new qq4(new pq4());
+        this.h = -9223372036854775807L;
+        this.i = zof.F;
+        this.j = new mc((byte) 2);
+        this.k = new hf3();
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        throw new UnsupportedOperationException("Dispatchers.Default cannot be closed");
+    @Override // cpf
+    public final Surface a() {
+        Surface surface = this.f;
+        surface.getClass();
+        return surface;
     }
 
-    @Override // mz2
-    public final void d(jz2 jz2Var, Runnable runnable) {
-        this.c.b(runnable, false);
+    @Override // cpf
+    public final void b() {
+        anf anfVar = this.c;
+        long j = anfVar.i;
+        if (j == -9223372036854775807L) {
+            j = Long.MIN_VALUE;
+            anfVar.i = Long.MIN_VALUE;
+            anfVar.j = Long.MIN_VALUE;
+        }
+        anfVar.k = j;
     }
 
-    @Override // mz2
-    public final String toString() {
-        return "Dispatchers.Default";
+    @Override // cpf
+    public final void c(float f) {
+        this.a.g(f);
+    }
+
+    @Override // cpf
+    public final boolean d() {
+        anf anfVar = this.c;
+        long j = anfVar.k;
+        return j != -9223372036854775807L && anfVar.j == j;
+    }
+
+    @Override // cpf
+    public final void e() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // cpf
+    public final void f(Surface surface, ypa ypaVar) {
+        this.f = surface;
+        this.a.f(surface);
+    }
+
+    @Override // cpf
+    public final boolean g(long j, apf apfVar) {
+        this.d.add(apfVar);
+        anf anfVar = this.c;
+        anfVar.f.b(j);
+        anfVar.i = j;
+        anfVar.k = -9223372036854775807L;
+        this.j.execute(new qb3((Object) this, (byte) 5));
+        return true;
+    }
+
+    @Override // cpf
+    public final void h() {
+        this.b.b();
+        umf umfVar = this.a;
+        umfVar.d = false;
+        umfVar.h = -9223372036854775807L;
+        zmf zmfVar = umfVar.b;
+        zmfVar.d = false;
+        wmf wmfVar = zmfVar.c;
+        if (wmfVar != null) {
+            wmfVar.b();
+        }
+        zmfVar.a();
+    }
+
+    @Override // cpf
+    public final void i() {
+        this.b.b();
+        this.a.d();
+    }
+
+    @Override // cpf
+    public final void j(long j) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // cpf
+    public final void k(int i) {
+        zmf zmfVar = this.a.b;
+        if (zmfVar.i == i) {
+            return;
+        }
+        zmfVar.i = i;
+        zmfVar.c(true);
+    }
+
+    @Override // cpf
+    public final void l() {
+        this.f = null;
+        this.a.f(null);
+    }
+
+    @Override // cpf
+    public final boolean m(qq4 qq4Var) {
+        return true;
+    }
+
+    @Override // cpf
+    public final void n(boolean z) {
+        if (z) {
+            umf umfVar = this.a;
+            umfVar.b.b();
+            umfVar.f = -9223372036854775807L;
+            umfVar.e = Math.min(umfVar.e, 1);
+            umfVar.h = -9223372036854775807L;
+            umfVar.m = false;
+        }
+        this.b.b();
+        anf anfVar = this.c;
+        wr wrVar = anfVar.d;
+        xv4 xv4Var = anfVar.f;
+        xv4Var.a = 0;
+        xv4Var.b = -1;
+        xv4Var.c = 0;
+        anfVar.i = -9223372036854775807L;
+        anfVar.j = -9223372036854775807L;
+        anfVar.k = -9223372036854775807L;
+        wr wrVar2 = anfVar.e;
+        if (wrVar2.u() > 0) {
+            a7i.f(wrVar2.u() > 0);
+            while (wrVar2.u() > 1) {
+                wrVar2.m();
+            }
+            Object m = wrVar2.m();
+            m.getClass();
+            anfVar.m = ((Long) m).longValue();
+        }
+        if (wrVar.u() > 0) {
+            a7i.f(wrVar.u() > 0);
+            while (wrVar.u() > 1) {
+                wrVar.m();
+            }
+            Object m2 = wrVar.m();
+            m2.getClass();
+            wrVar.b(0L, (dpf) m2);
+        }
+        this.d.clear();
+    }
+
+    @Override // cpf
+    public final void o(List list) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // cpf
+    public final void p(long j, long j2) {
+        try {
+            this.c.a(j, j2);
+        } catch (n74 e) {
+            throw new bpf(e, this.g);
+        }
+    }
+
+    @Override // cpf
+    public final void q(boolean z) {
+        this.a.c(z);
+    }
+
+    @Override // cpf
+    public final boolean r(boolean z) {
+        return this.a.b(z);
+    }
+
+    @Override // cpf
+    public final void s(jmf jmfVar) {
+        this.k = jmfVar;
+    }
+
+    @Override // cpf
+    public final boolean t() {
+        return true;
+    }
+
+    @Override // cpf
+    public final void u(int i, long j, qq4 qq4Var, List list) {
+        a7i.q(list.isEmpty());
+        int i2 = qq4Var.A;
+        int i3 = qq4Var.B;
+        qq4 qq4Var2 = this.g;
+        int i4 = qq4Var2.A;
+        anf anfVar = this.c;
+        if (i2 != i4 || i3 != qq4Var2.B) {
+            wr wrVar = anfVar.d;
+            long j2 = anfVar.i;
+            wrVar.b(j2 == -9223372036854775807L ? 0L : j2 + 1, new dpf(i2, i3));
+        }
+        float f = qq4Var.F;
+        if (f != this.g.F) {
+            fm4 fm4Var = this.e;
+            fm4Var.f = f;
+            fm4Var.a.c();
+            fm4Var.b.c();
+            fm4Var.c = false;
+            fm4Var.d = -9223372036854775807L;
+            fm4Var.e = 0;
+            fm4Var.c();
+        }
+        this.g = qq4Var;
+        if (j != this.h) {
+            if (anfVar.f.c == 0) {
+                anfVar.b.e(i);
+                anfVar.m = j;
+            } else {
+                wr wrVar2 = anfVar.e;
+                long j3 = anfVar.i;
+                wrVar2.b(j3 == -9223372036854775807L ? -4611686018427387904L : j3 + 1, Long.valueOf(j));
+            }
+            this.h = j;
+        }
+    }
+
+    @Override // cpf
+    public final void v() {
+        umf umfVar = this.a;
+        if (umfVar.e == 0) {
+            umfVar.e = 1;
+        }
+    }
+
+    @Override // cpf
+    public final void w(ej4 ej4Var) {
+        this.i = ej4Var;
+        this.j = mq3.a;
+    }
+
+    @Override // cpf
+    public final void release() {
     }
 }

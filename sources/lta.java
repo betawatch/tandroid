@@ -1,19 +1,31 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class lta extends c4 {
-    public static final Parcelable.Creator<lta> CREATOR = new zag((byte) 22);
-    public ArrayList a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class lta extends c86 {
+    public final Paint q;
+    public int r;
+    public final wue s;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.n(parcel, 1, this.a);
-        n0i.s(parcel, r);
+    public lta(kl1 kl1Var, wue wueVar) {
+        super(kl1Var, false, null);
+        Paint paint = new Paint();
+        this.q = paint;
+        this.r = 0;
+        this.s = wueVar;
+        this.c.setStrokeWidth(pm.O(1.0f));
+        Paint paint2 = this.c;
+        Paint.Style style = Paint.Style.STROKE;
+        paint2.setStyle(style);
+        paint.setStyle(style);
+        this.c.setAntiAlias(false);
+    }
+
+    @Override // c86
+    public final void a() {
+        super.a();
+        this.r = en2.f(0.3f, ave.u0(ave.X5, this.s), this.m);
     }
 }

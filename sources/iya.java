@@ -1,22 +1,39 @@
 // default package
 
-import android.media.Spatializer;
-import android.media.Spatializer$OnSpatializerStateChangedListener;
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class iya implements Spatializer$OnSpatializerStateChangedListener {
-    public final /* synthetic */ Runnable a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class iya implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lya b;
 
-    public iya(Runnable runnable) {
-        this.a = runnable;
+    public /* synthetic */ iya(lya lyaVar, byte b) {
+        this.a = b;
+        this.b = lyaVar;
     }
 
-    public final void onSpatializerAvailableChanged(Spatializer spatializer, boolean z) {
-        this.a.run();
-    }
-
-    public final void onSpatializerEnabledChanged(Spatializer spatializer, boolean z) {
-        this.a.run();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        lya lyaVar = this.b;
+        switch (b) {
+            case 0:
+                lyaVar.invalidate();
+                pm.h3(new iya(lyaVar, (byte) 1));
+                break;
+            default:
+                kya kyaVar = lyaVar.e;
+                if (kyaVar != null) {
+                    lyaVar.getVisibilityFactor();
+                    ProfileActivity profileActivity = ((eu8) kyaVar).b;
+                    RectF rectF = ProfileActivity.o7;
+                    profileActivity.r.setTranslationX(profileActivity.u2(profileActivity.Q6, profileActivity.S6));
+                    profileActivity.r.setTranslationY(profileActivity.v2(profileActivity.T6));
+                    break;
+                }
+                break;
+        }
     }
 }

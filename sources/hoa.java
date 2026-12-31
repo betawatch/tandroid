@@ -1,350 +1,763 @@
 // default package
 
+import android.content.Context;
+import android.content.IntentFilter;
+import android.content.SharedPreferences;
+import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkCapabilities;
+import android.os.Build;
+import android.os.SystemClock;
+import android.telephony.SubscriptionManager;
 import android.text.TextUtils;
+import android.util.Base64;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Locale;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
+import java.util.Set;
+import org.telegram.messenger.SmsReceiver;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hoa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ koa b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ String d;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class hoa extends jh0 {
+    public static final hoa[] a0 = new hoa[4];
+    public static volatile long b0;
+    public static boolean c0;
+    public boolean H;
+    public int I;
+    public pv6 J;
+    public long K;
+    public yjf L;
+    public boolean M;
+    public volatile long N;
+    public volatile int O;
+    public volatile String P;
+    public int Q;
+    public final joa R;
+    public String S;
+    public int T;
+    public String U;
+    public boolean V;
+    public coa W;
+    public String X;
+    public j6c Y;
+    public l6c Z;
+    public volatile boolean a;
+    public boolean b;
+    public volatile hfd c;
+    public int d;
+    public long e;
+    public final ArrayList f;
+    public int h;
+    public String n;
+    public int r;
+    public int s;
+    public int w;
+    public boolean x;
+    public boolean y;
 
-    public /* synthetic */ hoa(koa koaVar, int i, String str) {
-        this.a = (byte) 1;
-        this.b = koaVar;
-        this.c = i;
-        this.d = str;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:201:0x03b4, code lost:
-    
-        if (r6.contains(" " + r9) == false) goto L164;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:69:0x0173, code lost:
-    
-        if (r5.contains(" " + r12) == false) goto L63;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:207:0x0429 A[Catch: Exception -> 0x0451, LOOP:7: B:192:0x037a->B:207:0x0429, LOOP_END, TryCatch #2 {Exception -> 0x0451, blocks: (B:5:0x0010, B:12:0x0037, B:19:0x0053, B:22:0x005b, B:23:0x007a, B:47:0x00c6, B:50:0x00d9, B:51:0x0103, B:53:0x0109, B:56:0x0123, B:58:0x012a, B:61:0x0137, B:63:0x0141, B:66:0x015a, B:68:0x0160, B:71:0x0177, B:77:0x0187, B:79:0x018e, B:85:0x01bb, B:86:0x01ef, B:89:0x01c6, B:75:0x01ff, B:105:0x0216, B:106:0x022e, B:108:0x0234, B:109:0x025d, B:111:0x0263, B:116:0x027b, B:118:0x0283, B:121:0x029a, B:123:0x02a0, B:157:0x02b5, B:126:0x02b8, B:129:0x02bf, B:132:0x02cc, B:135:0x02d2, B:137:0x02d8, B:139:0x02dc, B:141:0x02e0, B:147:0x02e4, B:144:0x02e8, B:164:0x0307, B:165:0x030a, B:166:0x0312, B:168:0x0318, B:170:0x0322, B:172:0x0326, B:174:0x0329, B:178:0x032c, B:179:0x033d, B:181:0x0343, B:184:0x034e, B:188:0x0369, B:190:0x0370, B:193:0x037c, B:195:0x0384, B:198:0x039b, B:200:0x03a1, B:203:0x03b8, B:209:0x03c3, B:211:0x03ca, B:213:0x03de, B:214:0x03e5, B:216:0x03f1, B:217:0x0425, B:221:0x03fc, B:207:0x0429, B:229:0x0433), top: B:4:0x0010 }] */
-    /* JADX WARN: Removed duplicated region for block: B:208:0x03c3 A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:75:0x01ff A[Catch: Exception -> 0x0451, LOOP:2: B:60:0x0135->B:75:0x01ff, LOOP_END, TryCatch #2 {Exception -> 0x0451, blocks: (B:5:0x0010, B:12:0x0037, B:19:0x0053, B:22:0x005b, B:23:0x007a, B:47:0x00c6, B:50:0x00d9, B:51:0x0103, B:53:0x0109, B:56:0x0123, B:58:0x012a, B:61:0x0137, B:63:0x0141, B:66:0x015a, B:68:0x0160, B:71:0x0177, B:77:0x0187, B:79:0x018e, B:85:0x01bb, B:86:0x01ef, B:89:0x01c6, B:75:0x01ff, B:105:0x0216, B:106:0x022e, B:108:0x0234, B:109:0x025d, B:111:0x0263, B:116:0x027b, B:118:0x0283, B:121:0x029a, B:123:0x02a0, B:157:0x02b5, B:126:0x02b8, B:129:0x02bf, B:132:0x02cc, B:135:0x02d2, B:137:0x02d8, B:139:0x02dc, B:141:0x02e0, B:147:0x02e4, B:144:0x02e8, B:164:0x0307, B:165:0x030a, B:166:0x0312, B:168:0x0318, B:170:0x0322, B:172:0x0326, B:174:0x0329, B:178:0x032c, B:179:0x033d, B:181:0x0343, B:184:0x034e, B:188:0x0369, B:190:0x0370, B:193:0x037c, B:195:0x0384, B:198:0x039b, B:200:0x03a1, B:203:0x03b8, B:209:0x03c3, B:211:0x03ca, B:213:0x03de, B:214:0x03e5, B:216:0x03f1, B:217:0x0425, B:221:0x03fc, B:207:0x0429, B:229:0x0433), top: B:4:0x0010 }] */
-    /* JADX WARN: Removed duplicated region for block: B:76:0x0187 A[SYNTHETIC] */
-    /* JADX WARN: Type inference failed for: r3v23 */
-    /* JADX WARN: Type inference failed for: r3v24 */
-    /* JADX WARN: Type inference failed for: r3v35 */
-    /* JADX WARN: Type inference failed for: r3v37 */
-    @Override // java.lang.Runnable
+    /* JADX WARN: Removed duplicated region for block: B:11:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:12:0x00a7 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x00fa  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void run() {
-        boolean z;
-        int i;
-        koa koaVar;
-        String str;
-        String[] strArr;
-        int i2;
-        int i3;
-        TLRPC.TL_chatAdminRights tL_chatAdminRights;
-        int i4;
-        koa koaVar2;
-        String str2;
-        ?? r3;
-        byte b = this.a;
-        int i5 = this.c;
-        String str3 = this.d;
-        koa koaVar3 = this.b;
-        switch (b) {
-            case 0:
-                koaVar3.f = null;
-                cn7.c0(koaVar3.O.a).a.b(new hoa(koaVar3, str3, i5, (byte) 2));
-                hoa hoaVar = new hoa(koaVar3, i5, str3);
-                koaVar3.h = hoaVar;
-                nm.h3(hoaVar);
-                break;
-            case 1:
-                koaVar3.h = null;
-                int i6 = koaVar3.r;
-                int i7 = this.c;
-                if (i7 == i6) {
-                    koaVar3.e.g(this.d, true, true, true, true, 0L, false, 0, i7);
-                    break;
-                }
-                break;
-            default:
-                noa noaVar = koaVar3.O;
+    public hoa(int i) {
+        super(i);
+        SerializedData serializedData;
+        hfd hfdVar;
+        hfd hfdVar2;
+        String string;
+        SerializedData serializedData2;
+        l6c l6cVar;
+        this.d = -1;
+        this.f = new ArrayList();
+        this.O = -1;
+        this.Q = -1;
+        this.R = new joa(i);
+        SharedPreferences z = z();
+        this.a = z.getBoolean("simb_frozen", false);
+        SerializedData serializedData3 = null;
+        String string2 = z.getString("simb_state", null);
+        if (string2 != null) {
+            try {
+                serializedData = new SerializedData(Base64.decode(string2, 0));
                 try {
-                    String lowerCase = str3.trim().toLowerCase();
-                    byte b2 = 8;
-                    try {
-                        if (lowerCase.length() == 0) {
-                            koaVar3.r = -1;
-                            nm.h3(new n19(koaVar3, koaVar3.r, new ArrayList(), b2));
-                            break;
-                        } else {
-                            String S0 = fj6.D0().S0(lowerCase, true, false);
-                            if (lowerCase.equals(S0) || S0.length() == 0) {
-                                S0 = null;
-                            }
-                            int i8 = (S0 != null ? 1 : 0) + 1;
-                            String[] strArr2 = new String[i8];
-                            strArr2[0] = lowerCase;
-                            if (S0 != null) {
-                                strArr2[1] = S0;
-                            }
-                            ArrayList arrayList = new ArrayList();
-                            ArrayList arrayList2 = new ArrayList();
-                            sp6 sp6Var = new sp6();
-                            SQLiteCursor queryFinalized = cn7.c0(noaVar.a).b.queryFinalized("SELECT did, date FROM dialogs ORDER BY date DESC LIMIT 400", new Object[0]);
-                            while (queryFinalized.next()) {
-                                long longValue = queryFinalized.longValue(0);
-                                coa coaVar = new coa();
-                                coaVar.c = queryFinalized.intValue(1);
-                                sp6Var.k(longValue, coaVar);
-                                if (gj3.D(longValue)) {
-                                    if (!arrayList.contains(Long.valueOf(longValue))) {
-                                        arrayList.add(Long.valueOf(longValue));
-                                    }
-                                } else if (gj3.y(longValue)) {
-                                    long j = -longValue;
-                                    if (!arrayList2.contains(Long.valueOf(j))) {
-                                        arrayList2.add(Long.valueOf(j));
-                                    }
-                                }
-                            }
-                            queryFinalized.dispose();
-                            String str4 = ";;;";
-                            if (arrayList.isEmpty()) {
-                                i = i5;
-                                koaVar = koaVar3;
-                                str = ";;;";
-                                strArr = strArr2;
-                                i2 = 0;
-                            } else {
-                                SQLiteDatabase sQLiteDatabase = cn7.c0(noaVar.a).b;
-                                Locale locale = Locale.US;
-                                SQLiteCursor queryFinalized2 = sQLiteDatabase.queryFinalized("SELECT data, status, name FROM users WHERE uid IN(" + TextUtils.join(",", arrayList) + ")", new Object[0]);
-                                int i9 = 0;
-                                while (queryFinalized2.next()) {
-                                    String stringValue = queryFinalized2.stringValue(2);
-                                    int i10 = i9;
-                                    String[] strArr3 = strArr2;
-                                    String S02 = fj6.D0().S0(stringValue, true, false);
-                                    if (stringValue.equals(S02)) {
-                                        S02 = null;
-                                    }
-                                    int lastIndexOf = stringValue.lastIndexOf(str4);
-                                    String substring = lastIndexOf != -1 ? stringValue.substring(lastIndexOf + 3) : null;
-                                    int i11 = 0;
-                                    boolean z2 = false;
-                                    while (true) {
-                                        if (i11 < i8) {
-                                            int i12 = i11;
-                                            String str5 = strArr3[i12];
-                                            if (stringValue.startsWith(str5)) {
-                                                i4 = i5;
-                                            } else {
-                                                i4 = i5;
-                                                if (!stringValue.contains(" " + str5)) {
-                                                    if (S02 != null) {
-                                                        if (!S02.startsWith(str5)) {
-                                                            break;
-                                                        }
-                                                    }
-                                                    r3 = (substring == null || !substring.startsWith(str5)) ? z2 : 2;
-                                                    if (r3 == 0) {
-                                                        NativeByteBuffer byteBufferValue = queryFinalized2.byteBufferValue(0);
-                                                        if (byteBufferValue != null) {
-                                                            k2d TLdeserialize = k2d.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                                                            byteBufferValue.reuse();
-                                                            coa coaVar2 = (coa) sp6Var.f(TLdeserialize.id);
-                                                            h3d h3dVar = TLdeserialize.status;
-                                                            if (h3dVar != null) {
-                                                                koaVar2 = koaVar3;
-                                                                str2 = str4;
-                                                                z = true;
-                                                                try {
-                                                                    h3dVar.expires = queryFinalized2.intValue(1);
-                                                                } catch (Exception e) {
-                                                                    e = e;
-                                                                    ug4.g(e, z);
-                                                                }
-                                                            } else {
-                                                                koaVar2 = koaVar3;
-                                                                str2 = str4;
-                                                                z = true;
-                                                            }
-                                                            if (r3 == z) {
-                                                                coaVar2.d = nm.s0(TLdeserialize.first_name, TLdeserialize.last_name, str5);
-                                                            } else {
-                                                                coaVar2.d = nm.s0("@" + faf.p(TLdeserialize), null, "@" + str5);
-                                                            }
-                                                            coaVar2.b = TLdeserialize;
-                                                            coaVar2.a.id = TLdeserialize.id;
-                                                            i9 = i10 + 1;
-                                                        }
-                                                    } else {
-                                                        i11 = i12 + 1;
-                                                        z2 = r3;
-                                                        i5 = i4;
-                                                    }
-                                                }
-                                            }
-                                            r3 = 1;
-                                            if (r3 == 0) {
-                                            }
-                                        } else {
-                                            i4 = i5;
-                                        }
-                                    }
-                                    koaVar2 = koaVar3;
-                                    str2 = str4;
-                                    i9 = i10;
-                                    strArr2 = strArr3;
-                                    i5 = i4;
-                                    koaVar3 = koaVar2;
-                                    str4 = str2;
-                                }
-                                i = i5;
-                                i2 = i9;
-                                koaVar = koaVar3;
-                                str = str4;
-                                strArr = strArr2;
-                                queryFinalized2.dispose();
-                            }
-                            if (!arrayList2.isEmpty()) {
-                                SQLiteDatabase sQLiteDatabase2 = cn7.c0(noaVar.a).b;
-                                Locale locale2 = Locale.US;
-                                SQLiteCursor queryFinalized3 = sQLiteDatabase2.queryFinalized("SELECT data, name FROM chats WHERE uid IN(" + TextUtils.join(",", arrayList2) + ")", new Object[0]);
-                                while (queryFinalized3.next()) {
-                                    String stringValue2 = queryFinalized3.stringValue(1);
-                                    String S03 = fj6.D0().S0(stringValue2, true, false);
-                                    if (stringValue2.equals(S03)) {
-                                        S03 = null;
-                                    }
-                                    for (int i13 = 0; i13 < i8; i13++) {
-                                        String str6 = strArr[i13];
-                                        if (!stringValue2.startsWith(str6)) {
-                                            if (!stringValue2.contains(" " + str6)) {
-                                                if (S03 != null) {
-                                                    if (!S03.startsWith(str6)) {
-                                                        if (!S03.contains(" " + str6)) {
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                        NativeByteBuffer byteBufferValue2 = queryFinalized3.byteBufferValue(0);
-                                        if (byteBufferValue2 != null) {
-                                            bxb TLdeserialize2 = bxb.TLdeserialize(byteBufferValue2, byteBufferValue2.readInt32(false), false);
-                                            byteBufferValue2.reuse();
-                                            if (TLdeserialize2 != null && !qe2.r0(TLdeserialize2) && (!qe2.T(TLdeserialize2) || TLdeserialize2.creator || (((tL_chatAdminRights = TLdeserialize2.admin_rights) != null && tL_chatAdminRights.post_messages) || TLdeserialize2.megagroup))) {
-                                                coa coaVar3 = (coa) sp6Var.f(-TLdeserialize2.id);
-                                                coaVar3.d = nm.s0(TLdeserialize2.title, null, str6);
-                                                coaVar3.b = TLdeserialize2;
-                                                coaVar3.a.id = -TLdeserialize2.id;
-                                                i2++;
-                                            }
-                                        }
-                                    }
-                                }
-                                queryFinalized3.dispose();
-                            }
-                            ArrayList arrayList3 = new ArrayList(i2);
-                            for (int i14 = 0; i14 < sp6Var.m(); i14++) {
-                                coa coaVar4 = (coa) sp6Var.n(i14);
-                                if (coaVar4.b != null && coaVar4.d != null) {
-                                    arrayList3.add(coaVar4);
-                                }
-                            }
-                            SQLiteCursor queryFinalized4 = cn7.c0(noaVar.a).b.queryFinalized("SELECT u.data, u.status, u.name, u.uid FROM contacts as c CROSS JOIN users as u ON u.uid = c.uid", new Object[0]);
-                            while (queryFinalized4.next()) {
-                                if (sp6Var.h(queryFinalized4.longValue(3)) < 0) {
-                                    String stringValue3 = queryFinalized4.stringValue(2);
-                                    String S04 = fj6.D0().S0(stringValue3, true, false);
-                                    String str7 = stringValue3.equals(S04) ? null : S04;
-                                    String str8 = str;
-                                    int lastIndexOf2 = stringValue3.lastIndexOf(str8);
-                                    String substring2 = lastIndexOf2 != -1 ? stringValue3.substring(lastIndexOf2 + 3) : null;
-                                    int i15 = 0;
-                                    char c = 0;
-                                    while (true) {
-                                        if (i15 < i8) {
-                                            String str9 = strArr[i15];
-                                            if (!stringValue3.startsWith(str9)) {
-                                                if (!stringValue3.contains(" " + str9)) {
-                                                    if (str7 != null) {
-                                                        if (!str7.startsWith(str9)) {
-                                                            break;
-                                                        }
-                                                    }
-                                                    if (substring2 != null && substring2.startsWith(str9)) {
-                                                        c = 2;
-                                                    }
-                                                    if (c == 0) {
-                                                        NativeByteBuffer byteBufferValue3 = queryFinalized4.byteBufferValue(0);
-                                                        if (byteBufferValue3 != null) {
-                                                            k2d TLdeserialize3 = k2d.TLdeserialize(byteBufferValue3, byteBufferValue3.readInt32(false), false);
-                                                            byteBufferValue3.reuse();
-                                                            coa coaVar5 = new coa();
-                                                            h3d h3dVar2 = TLdeserialize3.status;
-                                                            if (h3dVar2 != null) {
-                                                                h3dVar2.expires = queryFinalized4.intValue(1);
-                                                            }
-                                                            i3 = i8;
-                                                            coaVar5.a.id = TLdeserialize3.id;
-                                                            coaVar5.b = TLdeserialize3;
-                                                            if (c == 1) {
-                                                                coaVar5.d = nm.s0(TLdeserialize3.first_name, TLdeserialize3.last_name, str9);
-                                                            } else {
-                                                                coaVar5.d = nm.s0("@" + faf.p(TLdeserialize3), null, "@" + str9);
-                                                            }
-                                                            arrayList3.add(coaVar5);
-                                                        }
-                                                    } else {
-                                                        i15++;
-                                                    }
-                                                }
-                                            }
-                                            c = 1;
-                                            if (c == 0) {
-                                            }
-                                        }
-                                    }
-                                    i3 = i8;
-                                    str = str8;
-                                    i8 = i3;
-                                }
-                            }
-                            queryFinalized4.dispose();
-                            Collections.sort(arrayList3, new k3a((byte) 9));
-                            nm.h3(new n19((Object) koaVar, i, (Object) arrayList3, (byte) 8));
-                            break;
-                        }
-                    } catch (Exception e2) {
-                        e = e2;
-                        z = true;
+                    int readInt32 = serializedData.readInt32(true);
+                    if (102119109 != readInt32) {
+                        int i2 = hfd.a;
+                        hfdVar = null;
+                    } else {
+                        hfdVar = new hfd();
                     }
-                } catch (Exception e3) {
-                    e = e3;
-                    z = true;
+                    hfdVar2 = (hfd) TLObject.TLdeserialize("account.simBindState", hfdVar, (InputSerializedData) serializedData, readInt32, true);
+                    serializedData.cleanup();
+                } catch (Throwable th) {
+                    th = th;
+                    try {
+                        qe4.g(th, true);
+                        if (serializedData != null) {
+                            serializedData.cleanup();
+                        }
+                        hfdVar2 = null;
+                        this.c = hfdVar2;
+                        this.d = z.getInt("simb_anchor", -1);
+                        this.e = z.getLong("simb_seq", 0L);
+                        this.h = z.getInt("simb_last_report", 0);
+                        this.r = z.getInt("simb_next_check_done", 0);
+                        this.S = z.getString("simb_outcome", null);
+                        this.T = z.getInt("simb_state_time", 0);
+                        this.U = z.getString("simb_corr", null);
+                        string = z.getString("simb_outbox", null);
+                        if (string != null) {
+                        }
+                        if (this.a) {
+                        }
+                    } finally {
+                        if (serializedData != null) {
+                            serializedData.cleanup();
+                        }
+                    }
                 }
-                break;
+            } catch (Throwable th2) {
+                th = th2;
+                serializedData = null;
+            }
+            this.c = hfdVar2;
+            this.d = z.getInt("simb_anchor", -1);
+            this.e = z.getLong("simb_seq", 0L);
+            this.h = z.getInt("simb_last_report", 0);
+            this.r = z.getInt("simb_next_check_done", 0);
+            this.S = z.getString("simb_outcome", null);
+            this.T = z.getInt("simb_state_time", 0);
+            this.U = z.getString("simb_corr", null);
+            string = z.getString("simb_outbox", null);
+            if (string != null) {
+                try {
+                    serializedData2 = new SerializedData(Base64.decode(string, 0));
+                } catch (Throwable th3) {
+                    th = th3;
+                }
+                try {
+                    int readInt322 = serializedData2.readInt32(true);
+                    for (int i3 = 0; i3 < readInt322; i3++) {
+                        ArrayList arrayList = this.f;
+                        int readInt323 = serializedData2.readInt32(true);
+                        if (-1093926184 != readInt323) {
+                            int i4 = l6c.a;
+                            l6cVar = null;
+                        } else {
+                            l6cVar = new l6c();
+                        }
+                        arrayList.add((l6c) TLObject.TLdeserialize("inputSimStatus", l6cVar, (InputSerializedData) serializedData2, readInt323, true));
+                    }
+                    serializedData2.cleanup();
+                } catch (Throwable th4) {
+                    th = th4;
+                    serializedData3 = serializedData2;
+                    try {
+                        qe4.g(th, true);
+                        this.f.clear();
+                        if (this.a) {
+                        }
+                    } finally {
+                        if (serializedData != null) {
+                            serializedData.cleanup();
+                        }
+                    }
+                }
+            }
+            if (this.a) {
+                return;
+            }
+            ConnectionsManager.native_setSimBindFrozen(this.currentAccount, true);
+            return;
+        }
+        hfdVar2 = null;
+        this.c = hfdVar2;
+        this.d = z.getInt("simb_anchor", -1);
+        this.e = z.getLong("simb_seq", 0L);
+        this.h = z.getInt("simb_last_report", 0);
+        this.r = z.getInt("simb_next_check_done", 0);
+        this.S = z.getString("simb_outcome", null);
+        this.T = z.getInt("simb_state_time", 0);
+        this.U = z.getString("simb_corr", null);
+        string = z.getString("simb_outbox", null);
+        if (string != null) {
+        }
+        if (this.a) {
         }
     }
 
-    public /* synthetic */ hoa(koa koaVar, String str, int i, byte b) {
-        this.a = b;
-        this.b = koaVar;
-        this.d = str;
-        this.c = i;
+    public static String C(l6c l6cVar) {
+        StringBuilder sb = new StringBuilder();
+        sb.append(l6cVar.status);
+        sb.append(':');
+        sb.append(l6cVar.matched_subscription_id);
+        sb.append(':');
+        sb.append(l6cVar.ambiguous);
+        sb.append(':');
+        sb.append(l6cVar.active_subscription_count);
+        ArrayList<k6c> arrayList = l6cVar.slots;
+        if (arrayList != null) {
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                k6c k6cVar = arrayList.get(i);
+                i++;
+                k6c k6cVar2 = k6cVar;
+                sb.append('/');
+                sb.append(k6cVar2.slot_index);
+                sb.append(',');
+                sb.append(k6cVar2.subscription_id);
+                sb.append(',');
+                sb.append(k6cVar2.number_readable);
+                sb.append(',');
+                sb.append(k6cVar2.number_matches);
+            }
+        }
+        return sb.toString();
+    }
+
+    public static String f(l6c l6cVar) {
+        StringBuilder sb = new StringBuilder();
+        sb.append(l6cVar.status);
+        sb.append(" seq=");
+        sb.append(l6cVar.seq);
+        sb.append(" matched=");
+        sb.append(l6cVar.matched_subscription_id);
+        sb.append(" ambiguous=");
+        sb.append(l6cVar.ambiguous);
+        sb.append(" count=");
+        sb.append(l6cVar.active_subscription_count);
+        ArrayList<k6c> arrayList = l6cVar.slots;
+        if (arrayList != null) {
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                k6c k6cVar = arrayList.get(i);
+                i++;
+                k6c k6cVar2 = k6cVar;
+                sb.append(" [slot ");
+                sb.append(k6cVar2.slot_index);
+                sb.append(" sub=");
+                sb.append(k6cVar2.subscription_id);
+                sb.append(" readable=");
+                sb.append(k6cVar2.number_readable);
+                sb.append(" matches=");
+                sb.append(k6cVar2.number_matches);
+                sb.append(" mcc=");
+                sb.append(k6cVar2.home_mcc_mnc);
+                sb.append(']');
+            }
+        }
+        if (l6cVar.env != null) {
+            sb.append(" env wifi=");
+            sb.append(l6cVar.env.wifi);
+            sb.append(" cell=");
+            sb.append(l6cVar.env.cellular);
+            sb.append(" vpn=");
+            sb.append(l6cVar.env.vpn);
+            sb.append(" airplane=");
+            sb.append(l6cVar.env.airplane);
+        }
+        return sb.toString();
+    }
+
+    public static String g(hfd hfdVar) {
+        if (hfdVar == null) {
+            return "null";
+        }
+        return "bound=" + hfdVar.bound + " primary=" + hfdVar.primary + " weak=" + hfdVar.weak + " required=" + hfdVar.required + " restricted=" + hfdVar.restricted + " limited=" + hfdVar.limited + " until=" + hfdVar.until_date + " prompt=" + hfdVar.prompt + " next_check=" + hfdVar.next_check + " last_seq=" + hfdVar.last_seq;
+    }
+
+    public static hoa n(int i) {
+        hoa hoaVar;
+        hoa[] hoaVarArr = a0;
+        hoa hoaVar2 = hoaVarArr[i];
+        if (hoaVar2 != null) {
+            return hoaVar2;
+        }
+        synchronized (hoa.class) {
+            hoaVar = hoaVarArr[i];
+            if (hoaVar == null) {
+                hoaVar = new hoa(i);
+                hoaVarArr[i] = hoaVar;
+            }
+        }
+        return hoaVar;
+    }
+
+    public static boolean o(int i) {
+        return n(i).a;
+    }
+
+    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:18:0x0048 -> B:15:0x004b). Please report as a decompilation issue!!! */
+    public static void t() {
+        if (c0) {
+            return;
+        }
+        c0 = true;
+        Context context = a.b;
+        if (w4.o(context)) {
+            try {
+                re.w(context, new gt((byte) 4), new IntentFilter("android.intent.action.SIM_STATE_CHANGED"), 4);
+            } catch (Throwable th) {
+                qe4.g(th, true);
+            }
+            try {
+                SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
+                if (subscriptionManager != null) {
+                    goa goaVar = new goa();
+                    goaVar.a = true;
+                    if (Build.VERSION.SDK_INT >= 30) {
+                        subscriptionManager.addOnSubscriptionsChangedListener(context.getMainExecutor(), goaVar);
+                    } else {
+                        subscriptionManager.addOnSubscriptionsChangedListener(goaVar);
+                    }
+                }
+            } catch (Throwable th2) {
+                qe4.g(th2, true);
+            }
+        }
+    }
+
+    public final void A(d7d d7dVar) {
+        if (d7dVar.state == null) {
+            return;
+        }
+        Utilities.d.b(new s2a((Object) this, (Object) d7dVar, (byte) 21));
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0040  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int B() {
+        int i;
+        hfd hfdVar = this.c;
+        if (hfdVar != null && hfdVar.prompt != null && !this.a && getMessagesController().r4.C.f) {
+            awc awcVar = hfdVar.prompt;
+            if (awcVar == awc.b) {
+                if (!v4.j(a.b)) {
+                    i = 0;
+                    if (w4.q(a.b).b == 1) {
+                        int f = getMessagesController().r4.F.f();
+                        if ((this.M && i == 1) || getConnectionsManager().getCurrentTime() - z().getInt("simb_prompted", 0) >= f) {
+                            return i;
+                        }
+                    }
+                }
+            } else if (awcVar == awc.a && !s()) {
+                i = 1;
+                if (w4.q(a.b).b == 1) {
+                }
+            }
+        }
+        return -1;
+    }
+
+    public final void D() {
+        String encodeToString;
+        SharedPreferences.Editor edit = z().edit();
+        edit.putBoolean("simb_frozen", this.a);
+        hfd hfdVar = this.c;
+        if (hfdVar == null) {
+            encodeToString = null;
+        } else {
+            SerializedData serializedData = new SerializedData(hfdVar.getObjectSize());
+            hfdVar.serializeToStream(serializedData);
+            encodeToString = Base64.encodeToString(serializedData.toByteArray(), 2);
+            serializedData.cleanup();
+        }
+        edit.putString("simb_state", encodeToString);
+        edit.putInt("simb_anchor", this.d);
+        edit.putInt("simb_last_report", this.h);
+        edit.putInt("simb_next_check_done", this.r);
+        edit.putString("simb_outcome", this.S);
+        edit.putInt("simb_state_time", this.T);
+        edit.putString("simb_corr", this.U);
+        if (this.f.isEmpty()) {
+            edit.remove("simb_outbox");
+        } else {
+            SerializedData serializedData2 = new SerializedData();
+            serializedData2.writeInt32(this.f.size());
+            ArrayList arrayList = this.f;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ((l6c) obj).serializeToStream(serializedData2);
+            }
+            edit.putString("simb_outbox", Base64.encodeToString(serializedData2.toByteArray(), 2));
+            serializedData2.cleanup();
+        }
+        edit.apply();
+    }
+
+    public final void E(long j, String str, boolean z) {
+        if (this.J != null) {
+            Utilities.d.a(this.J);
+        }
+        this.J = new pv6((Object) this, (Object) str, z, (byte) 26);
+        Utilities.d.c(this.J, j);
+    }
+
+    public final void F(boolean z) {
+        if (this.a != z) {
+            this.a = z;
+            ConnectionsManager.native_setSimBindFrozen(this.currentAccount, z);
+            D();
+            pm.h3(new coa(this, (byte) 4));
+            if (z) {
+                return;
+            }
+            v("unfrozen");
+            pm.h3(new coa(this, (byte) 3));
+        }
+    }
+
+    public final String a() {
+        s8d f = getUserConfig().f();
+        if (f != null) {
+            return f.phone;
+        }
+        return null;
+    }
+
+    public final void b(g8d g8dVar, String str) {
+        ArrayList z0 = gg7.z0(g8dVar, d7d.class);
+        if (!z0.isEmpty()) {
+            c(((d7d) c50.g(1, z0)).state, str);
+        }
+        getMessagesController().d4(g8dVar, false);
+    }
+
+    public final void c(hfd hfdVar, String str) {
+        awc awcVar;
+        int i;
+        awc awcVar2 = awc.c;
+        StringBuilder p = qp8.p("state from ", str, ": ");
+        p.append(g(hfdVar));
+        v(p.toString());
+        hfd hfdVar2 = this.c;
+        this.c = hfdVar;
+        this.T = (int) (System.currentTimeMillis() / 1000);
+        byte b = 0;
+        if (hfdVar.bound && hfdVar.primary) {
+            pm.h3(new doa(b));
+        }
+        if ((hfdVar2 != null && hfdVar2.primary && !hfdVar.primary) || !hfdVar.bound) {
+            this.d = -1;
+            this.f.clear();
+        }
+        if (hfdVar.bound && hfdVar.primary && this.d <= 0 && (i = this.Q) > 0) {
+            this.d = i;
+        }
+        this.Q = -1;
+        D();
+        pm.h3(new coa(this, (byte) 4));
+        if (hfdVar.restricted != this.a) {
+            F(hfdVar.restricted);
+        }
+        if (this.U != null && !this.a && !p() && (awcVar = hfdVar.prompt) != awc.a && awcVar != awc.b) {
+            h("recovery", this.V ? "cleared_tap" : "cleared_auto", this.U);
+            this.U = null;
+            D();
+        }
+        boolean z = hfdVar2 != null && hfdVar2.prompt == awcVar2;
+        if (hfdVar.prompt == awcVar2 && !z && r() && e()) {
+            E(0L, "resume", false);
+        }
+        y();
+    }
+
+    public final long d(String str, boolean z) {
+        if (r()) {
+            boolean z2 = "recovery".equals(str) || "permission_result".equals(str);
+            if (z2 || e()) {
+                t41 m = v4.m(this.d, a.b, a());
+                if (m.b) {
+                    v("check (" + str + "): transitional SIM state");
+                    int i = this.I;
+                    this.I = i + 1;
+                    if (i < 6) {
+                        E(10000L, str, z);
+                        return 0L;
+                    }
+                } else {
+                    this.I = 0;
+                    String C = C((l6c) m.c);
+                    int currentTime = getConnectionsManager().getCurrentTime();
+                    if (z || !C.equals(this.n) || currentTime - this.h >= 180) {
+                        l6c l6cVar = (l6c) m.c;
+                        l6cVar.trigger = str;
+                        l6cVar.seq = w();
+                        l6cVar.check_date = (int) (System.currentTimeMillis() / 1000);
+                        l6cVar.fresh = true;
+                        this.n = C;
+                        StringBuilder p = qp8.p("check (", str, "): ");
+                        p.append(f(l6cVar));
+                        v(p.toString());
+                        k(l6cVar, C);
+                        D();
+                        if (z2) {
+                            this.w = 0;
+                        }
+                        m();
+                        return l6cVar.seq;
+                    }
+                }
+            }
+        }
+        return 0L;
+    }
+
+    public final boolean e() {
+        hfd hfdVar = this.c;
+        if (getMessagesController().r4.C.f) {
+            return true;
+        }
+        return hfdVar != null && hfdVar.required;
+    }
+
+    public final void h(String str, String str2, String str3) {
+        joa joaVar = this.R;
+        if (joaVar.f()) {
+            g6c j = j(str);
+            j.ui_event = str2;
+            j.correlation_id = str3;
+            joaVar.a(j);
+        }
+    }
+
+    public final void i(String str, String str2) {
+        if (this.R.f()) {
+            g6c j = j("bind");
+            j.correlation_id = str2;
+            j.code_entry = str;
+            if (!"none".equals(str)) {
+                if (SmsReceiver.d) {
+                    j.retriever_result = SmsReceiver.b;
+                    j.retriever_error = SmsReceiver.c;
+                } else {
+                    j.retriever_result = "not_started";
+                }
+            }
+            this.R.a(j);
+        }
+    }
+
+    public final g6c j(String str) {
+        String str2;
+        int i;
+        String str3;
+        NetworkCapabilities networkCapabilities;
+        Context context = a.b;
+        g6c g6cVar = new g6c();
+        g6cVar.event_id = String.format(Locale.US, "%016x", Long.valueOf(Utilities.b.nextLong()));
+        g6cVar.trigger = str;
+        String str4 = "other";
+        try {
+            ConnectivityManager connectivityManager = (ConnectivityManager) context.getSystemService("connectivity");
+            Network activeNetwork = connectivityManager != null ? connectivityManager.getActiveNetwork() : null;
+            networkCapabilities = activeNetwork != null ? connectivityManager.getNetworkCapabilities(activeNetwork) : null;
+        } catch (Throwable unused) {
+        }
+        if (networkCapabilities == null) {
+            str2 = "offline";
+        } else if (networkCapabilities.hasTransport(1) || networkCapabilities.hasTransport(3)) {
+            str2 = "wifi";
+        } else {
+            if (networkCapabilities.hasTransport(0)) {
+                str2 = "cellular";
+            }
+            str2 = "other";
+        }
+        g6cVar.network = str2;
+        g6cVar.client_date = (int) (System.currentTimeMillis() / 1000);
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        x38 q = w4.q(context);
+        int[] iArr = new int[1];
+        g6cVar.subscriptions = w4.r(context, iArr);
+        g6cVar.check_duration_ms = (int) Math.min(3600000L, SystemClock.elapsedRealtime() - elapsedRealtime);
+        g6cVar.active_subscription_count = iArr[0];
+        g6cVar.flags |= 10;
+        hfd hfdVar = this.c;
+        if (hfdVar != null && hfdVar.bound && hfdVar.primary) {
+            byte b = q.b;
+            if (b != 1) {
+                if (b == 2) {
+                    str4 = "no_subscription";
+                }
+            } else if (((int[]) q.c).length != 0) {
+                int i2 = this.d;
+                str4 = i2 <= 0 ? "bound_missing" : q.b(i2) ? "bound_ready" : "different_subscription";
+            } else if (Build.VERSION.SDK_INT < 29 && context.checkSelfPermission("android.permission.READ_PHONE_STATE") != 0) {
+                str4 = "permission_missing";
+            }
+            g6cVar.reason = str4;
+            int i3 = this.d;
+            g6cVar.sim_changed = i3 > 0 && ((int[]) q.c).length > 0 && !q.b(i3);
+        }
+        byte b2 = q.b;
+        g6cVar.sim_present = b2 == 1;
+        if (b2 == 1) {
+            j6c j6cVar = new j6c();
+            int i4 = this.d;
+            int i5 = (i4 <= 0 || !q.b(i4)) ? -1 : this.d;
+            if (i5 < 0) {
+                int[] iArr2 = (int[]) q.c;
+                if (iArr2.length == 1) {
+                    i5 = iArr2[0];
+                }
+            }
+            if (i5 > 0) {
+                j6cVar.subscription_id = i5;
+                j6cVar.flags |= 1;
+            } else if (((int[]) q.c).length > 1) {
+                j6cVar.ambiguous = true;
+            }
+            if (i5 > 0) {
+                int i6 = 0;
+                while (true) {
+                    int[] iArr3 = (int[]) q.c;
+                    if (i6 >= iArr3.length) {
+                        str3 = null;
+                        break;
+                    }
+                    if (iArr3[i6] == i5) {
+                        str3 = ((String[]) q.d)[i6];
+                        break;
+                    }
+                    i6++;
+                }
+            } else {
+                str3 = (String) q.e;
+            }
+            j6cVar.carrier = str3;
+            g6cVar.sim = ((j6cVar.flags & 1) == 0 && !j6cVar.ambiguous && TextUtils.isEmpty(str3)) ? null : j6cVar;
+        }
+        int i7 = this.d;
+        if (i7 > 0) {
+            g6cVar.local_bound_subscription_id = i7;
+            g6cVar.flags |= 64;
+        }
+        if (hfdVar != null && (i = this.T) > 0) {
+            g6cVar.cached_state_age_seconds = Math.max(0, Math.min(31536000, g6cVar.client_date - i));
+            g6cVar.flags |= 512;
+        }
+        g6cVar.last_server_outcome = this.S;
+        return g6cVar;
+    }
+
+    public final void k(l6c l6cVar, String str) {
+        ArrayList arrayList = this.f;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            if (str.equals(C((l6c) arrayList.get(size)))) {
+                arrayList.remove(size);
+            }
+        }
+        arrayList.add(l6cVar);
+        while (arrayList.size() > 8) {
+            arrayList.remove(0);
+        }
+    }
+
+    public final void l(int i, yjf yjfVar) {
+        this.V = false;
+        if (i != 0) {
+            h("recovery", "stuck", this.U);
+        }
+        pm.h3(new hw1(yjfVar, i, (byte) 5));
+    }
+
+    public final void m() {
+        int currentTime;
+        if (this.y) {
+            return;
+        }
+        ArrayList arrayList = this.f;
+        if (arrayList.isEmpty() || (currentTime = getConnectionsManager().getCurrentTime()) < this.s || currentTime < this.w) {
+            return;
+        }
+        this.y = true;
+        l6c l6cVar = (l6c) arrayList.get(0);
+        oxd oxdVar = new oxd();
+        oxdVar.status = l6cVar;
+        getConnectionsManager().sendRequest(oxdVar, new boa(this, l6cVar, (byte) 0), 2);
+    }
+
+    public final boolean p() {
+        hfd hfdVar = this.c;
+        return (hfdVar == null || !hfdVar.limited || this.a) ? false : true;
+    }
+
+    public final boolean q(String str) {
+        if (TextUtils.isEmpty(str)) {
+            return false;
+        }
+        for (String str2 : (Set) getMessagesController().r4.E.g) {
+            if (!str2.isEmpty() && str.startsWith(str2)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final boolean r() {
+        hfd hfdVar = this.c;
+        return hfdVar != null && hfdVar.bound && hfdVar.primary;
+    }
+
+    public final boolean s() {
+        hfd hfdVar = this.c;
+        return (hfdVar == null || !hfdVar.bound || hfdVar.primary) ? false : true;
+    }
+
+    public final void u(coa coaVar) {
+        Utilities.d.b(new s2a((Object) this, (Object) coaVar, (byte) 25));
+    }
+
+    public final void v(String str) {
+        if (n21.a) {
+            qe4.b("simbind" + this.currentAccount + ": " + str);
+        }
+    }
+
+    public final synchronized long w() {
+        long currentTimeMillis;
+        long j = this.e;
+        currentTimeMillis = j > 0 ? j + 1 : System.currentTimeMillis();
+        hfd hfdVar = this.c;
+        if (hfdVar != null) {
+            long j2 = hfdVar.last_seq;
+            if (j2 > 0 && j2 + 1 > currentTimeMillis) {
+                currentTimeMillis = j2 + 1;
+            }
+        }
+        this.e = currentTimeMillis;
+        z().edit().putLong("simb_seq", this.e).commit();
+        return currentTimeMillis;
+    }
+
+    public final void x() {
+        Utilities.d.b(new coa(this, (byte) 11));
+    }
+
+    public final void y() {
+        if (p() || B() >= 0) {
+            pm.h3(new coa(this, (byte) 5));
+        }
+    }
+
+    public final SharedPreferences z() {
+        return gg7.w1(this.currentAccount).d4;
     }
 }

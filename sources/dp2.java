@@ -1,45 +1,69 @@
 // default package
 
-import java.util.HashMap;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.a;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class dp2 {
-    public static final dp2 a;
-    public static final HashMap b;
-    public static final /* synthetic */ dp2[] c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public abstract class dp2 extends FrameLayout {
+    public a a;
+    public final kz1 b;
+    public final FrameLayout c;
+    public pgf d;
+    public boolean e;
+    public final /* synthetic */ fp2 f;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    dp2 EF0;
-
-    static {
-        dp2 dp2Var = new dp2("X86_32", 0);
-        dp2 dp2Var2 = new dp2("X86_64", 1);
-        dp2 dp2Var3 = new dp2("ARM_UNKNOWN", 2);
-        dp2 dp2Var4 = new dp2("PPC", 3);
-        dp2 dp2Var5 = new dp2("PPC64", 4);
-        dp2 dp2Var6 = new dp2("ARMV6", 5);
-        dp2 dp2Var7 = new dp2("ARMV7", 6);
-        dp2 dp2Var8 = new dp2("UNKNOWN", 7);
-        a = dp2Var8;
-        dp2 dp2Var9 = new dp2("ARMV7S", 8);
-        dp2 dp2Var10 = new dp2("ARM64", 9);
-        c = new dp2[]{dp2Var, dp2Var2, dp2Var3, dp2Var4, dp2Var5, dp2Var6, dp2Var7, dp2Var8, dp2Var9, dp2Var10};
-        HashMap hashMap = new HashMap(4);
-        b = hashMap;
-        hashMap.put("armeabi-v7a", dp2Var7);
-        hashMap.put("armeabi", dp2Var6);
-        hashMap.put("arm64-v8a", dp2Var10);
-        hashMap.put("x86", dp2Var);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dp2(fp2 fp2Var, Context context) {
+        super(context);
+        this.f = fp2Var;
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.c = frameLayout;
+        frameLayout.setPadding(0, 0, 0, 0);
+        frameLayout.setClipToPadding(true);
+        addView(frameLayout, g2i.e(-1, -1, ws7.D1));
+        kz1 kz1Var = new kz1(getContext());
+        this.b = kz1Var;
+        kz1Var.setupColorKey(ave.U6);
+        kz1Var.setFadeZoneBottom(pm.M(72.0f) + pm.n);
+        kz1Var.setFadeHeightBottom(pm.M(24.0f));
+        kz1Var.setFadeZoneTop(pm.M(64.0f) + pm.m);
+        kz1Var.a.b(-pm.M(20.0f), false);
+        frameLayout.addView(kz1Var, g2i.g());
     }
 
-    public static dp2 valueOf(String str) {
-        return (dp2) Enum.valueOf(dp2.class, str);
+    public final void a() {
+        this.d.l(new qo2(this, (byte) 2));
+        cp2 cp2Var = new cp2(this);
+        cp2Var.n(350L);
+        cp2Var.o(t43.h);
+        cp2Var.C = false;
+        cp2Var.m = false;
+        this.d.setItemAnimator(cp2Var);
     }
 
-    public static dp2[] values() {
-        return (dp2[]) c.clone();
+    public float b() {
+        float f = pm.q.y;
+        for (int i = 0; i < this.d.getChildCount(); i++) {
+            View childAt = this.d.getChildAt(i);
+            rc9 W = this.d.W(childAt);
+            if (W != null) {
+                aff G = this.d.j3.G(W.b());
+                if (G != null && G.d != 99) {
+                    f = Math.min(childAt.getY() + this.c.getPaddingTop(), f);
+                }
+            }
+        }
+        return f;
+    }
+
+    public void c() {
+        float b = b();
+        a aVar = this.a;
+        if (aVar != null) {
+            aVar.setTranslationY(Math.max(pm.m, b));
+        }
     }
 }

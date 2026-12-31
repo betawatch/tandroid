@@ -1,126 +1,80 @@
 // default package
 
-import java.lang.reflect.Field;
-import sun.misc.Unsafe;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class z8f {
-    public final Unsafe a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class z8f extends zef {
+    public static final /* synthetic */ int b = 0;
 
-    public double A(Object obj, long j) {
-        return this.a.getDouble(obj, j);
+    static {
+        zef.h(new z8f());
     }
 
-    public byte B(long j, Object obj) {
-        return this.a.getByte(obj, j);
+    public static aff i(TL_wallet.walletTransaction wallettransaction, a9f a9fVar) {
+        aff M = aff.M(z8f.class);
+        y8f y8fVar = new y8f(wallettransaction);
+        y8fVar.set(wallettransaction);
+        y8fVar.id = wallettransaction.id;
+        y8fVar.random_id = wallettransaction.random_id;
+        y8fVar.gasless = wallettransaction.gasless;
+        y8fVar.gaslessMessageBodyHash = wallettransaction.gaslessMessageBodyHash;
+        y8fVar.normalMessageBodyHash = wallettransaction.normalMessageBodyHash;
+        y8fVar.nft = wallettransaction.nft;
+        M.H = y8fVar;
+        M.I = a9fVar;
+        dcd dcdVar = wallettransaction.peer;
+        M.m = dcdVar == null ? null : a9fVar.a(dcdVar.address);
+        return M;
     }
 
-    public boolean a(long j, Object obj) {
-        return this.a.getBoolean(obj, j);
+    public static boolean j(TL_wallet.walletTransaction wallettransaction, TL_wallet.walletTransaction wallettransaction2) {
+        TL_wallet.walletTransaction wallettransaction3 = wallettransaction instanceof y8f ? ((y8f) wallettransaction).a : wallettransaction;
+        TL_wallet.walletTransaction wallettransaction4 = wallettransaction2 instanceof y8f ? ((y8f) wallettransaction2).a : wallettransaction2;
+        return wallettransaction3 == wallettransaction4 || c.D0(wallettransaction, wallettransaction2) || c.D0(wallettransaction3, wallettransaction4);
     }
 
-    public double b(long j, Object obj) {
-        return this.a.getDouble(obj, j);
+    @Override // zef
+    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
+        ((b9f) view).h((TL_wallet.walletTransaction) affVar.H, (a9f) affVar.I, z);
     }
 
-    public float c(long j, Object obj) {
-        return this.a.getFloat(obj, j);
-    }
-
-    public void d(Object obj, long j, boolean z) {
-        this.a.putBoolean(obj, j, z);
-    }
-
-    public void e(long j, Object obj, byte b) {
-        this.a.putByte(obj, j, b);
-    }
-
-    public void f(Object obj, long j, double d) {
-        this.a.putDouble(obj, j, d);
-    }
-
-    public void g(Object obj, long j, float f) {
-        this.a.putFloat(obj, j, f);
-    }
-
-    public boolean h() {
-        Unsafe unsafe = this.a;
-        if (unsafe == null) {
+    @Override // zef
+    public final boolean c(aff affVar, aff affVar2) {
+        Object obj = affVar.H;
+        if (!(obj instanceof TL_wallet.walletTransaction)) {
             return false;
         }
-        try {
-            Class<?> cls = unsafe.getClass();
-            cls.getMethod("objectFieldOffset", Field.class);
-            cls.getMethod("arrayBaseOffset", Class.class);
-            cls.getMethod("arrayIndexScale", Class.class);
-            Class<?> cls2 = Long.TYPE;
-            cls.getMethod("getInt", Object.class, cls2);
-            cls.getMethod("putInt", Object.class, cls2, Integer.TYPE);
-            cls.getMethod("getLong", Object.class, cls2);
-            cls.getMethod("putLong", Object.class, cls2, cls2);
-            cls.getMethod("getObject", Object.class, cls2);
-            cls.getMethod("putObject", Object.class, cls2, Object.class);
-            return true;
-        } catch (Throwable th) {
-            a9f.i(th);
+        Object obj2 = affVar2.H;
+        if (obj2 instanceof TL_wallet.walletTransaction) {
+            return ((TL_wallet.walletTransaction) obj).equals((TL_wallet.walletTransaction) obj2);
+        }
+        return false;
+    }
+
+    @Override // zef
+    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
+        return new b9f(i, wueVar, context);
+    }
+
+    @Override // zef
+    public final boolean e(aff affVar, aff affVar2) {
+        Object obj = affVar.H;
+        if (!(obj instanceof TL_wallet.walletTransaction)) {
             return false;
         }
+        Object obj2 = affVar2.H;
+        if (obj2 instanceof TL_wallet.walletTransaction) {
+            return j((TL_wallet.walletTransaction) obj, (TL_wallet.walletTransaction) obj2);
+        }
+        return false;
     }
 
-    public abstract boolean i();
-
-    public byte j(long j, Object obj) {
-        return this.a.getByte(obj, j);
-    }
-
-    public abstract double k(Object obj, long j);
-
-    public void l(long j, Object obj, byte b) {
-        this.a.putByte(obj, j, b);
-    }
-
-    public void m(Object obj, long j, double d) {
-        this.a.putDouble(obj, j, d);
-    }
-
-    public void n(Object obj, long j, float f) {
-        this.a.putFloat(obj, j, f);
-    }
-
-    public void o(Object obj, long j, boolean z) {
-        this.a.putBoolean(obj, j, z);
-    }
-
-    public abstract float p(Object obj, long j);
-
-    public boolean q(long j, Object obj) {
-        return this.a.getBoolean(obj, j);
-    }
-
-    public float r(long j, Object obj) {
-        return this.a.getFloat(obj, j);
-    }
-
-    public abstract void s(Object obj, long j, boolean z);
-
-    public double t(long j, Object obj) {
-        return this.a.getDouble(obj, j);
-    }
-
-    public abstract void u(Object obj, long j, byte b);
-
-    public abstract void v(Object obj, long j, double d);
-
-    public abstract void w(Object obj, long j, float f);
-
-    public abstract boolean x(Object obj, long j);
-
-    public boolean y(long j, Object obj) {
-        return this.a.getBoolean(obj, j);
-    }
-
-    public float z(long j, Object obj) {
-        return this.a.getFloat(obj, j);
+    @Override // zef
+    public final boolean f() {
+        return true;
     }
 }

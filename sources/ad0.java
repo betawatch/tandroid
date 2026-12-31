@@ -1,42 +1,14 @@
 // default package
 
-import org.telegram.ui.PremiumPreviewFragment;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.q;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ad0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qd0 b;
-
-    public /* synthetic */ ad0(qd0 qd0Var, byte b) {
-        this.a = b;
-        this.b = qd0Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        qd0 qd0Var = this.b;
-        switch (b) {
-            case 0:
-                if (!qd0Var.W) {
-                    if (qd0Var.Q <= 0.0f) {
-                        qd0Var.v0(!qd0Var.a.w, true, false);
-                        break;
-                    } else {
-                        if (qd0Var.P != null) {
-                            qd0Var.I = 1.0f;
-                            qd0Var.J = true;
-                        }
-                        nm.x1(qd0Var.fragmentView);
-                        break;
-                    }
-                }
-                break;
-            default:
-                qd0Var.getClass();
-                qd0Var.presentFragment(new PremiumPreviewFragment(0, "avatar"));
-                break;
-        }
+public final class ad0 extends q {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(300.0f), TLObject.FLAG_30));
     }
 }

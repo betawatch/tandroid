@@ -1,277 +1,337 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
+import android.util.SparseArray;
+import j$.util.Objects;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.math.RoundingMode;
 import java.nio.ByteBuffer;
-import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class tn7 extends ui0 implements Handler.Callback {
-    public final d8i N;
-    public final z94 O;
-    public final Handler P;
-    public final qn7 Q;
-    public h1i R;
-    public boolean S;
-    public boolean T;
-    public long U;
-    public on7 V;
-    public long W;
+public final class tn7 {
+    public static final long t = pjf.X(500);
+    public final String a;
+    public final dig b;
+    public final dig c;
+    public final SparseArray d;
+    public final qq4 e;
+    public boolean f;
+    public boolean g;
+    public int h;
+    public long i;
+    public long j;
+    public long k;
+    public pn7 l;
+    public final byte m;
+    public boolean n;
+    public boolean o;
+    public long p;
+    public long q;
+    public volatile int r;
+    public volatile int s;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tn7(z94 z94Var, Looper looper) {
-        super(5);
-        Handler handler;
-        d8i d8iVar = d8i.d;
-        this.O = z94Var;
-        if (looper == null) {
-            handler = null;
-        } else {
-            String str = lbf.a;
-            handler = new Handler(looper, this);
+    /* JADX WARN: Multi-variable type inference failed */
+    public tn7(String str, dig digVar, dig digVar2, int i, qq4 qq4Var) {
+        this.a = str;
+        this.b = digVar;
+        this.c = digVar2;
+        boolean z = false;
+        a7i.f(i == 0 || i == 1);
+        this.m = i;
+        if ((i == 0 && qq4Var == null) || (i == 1 && qq4Var != null)) {
+            z = true;
         }
-        this.P = handler;
-        this.N = d8iVar;
-        this.Q = new qn7();
-        this.W = -9223372036854775807L;
+        a7i.e("appendVideoFormat must be present if and only if muxerMode is MUXER_MODE_MUX_PARTIAL.", z);
+        this.e = qq4Var;
+        this.d = new SparseArray();
+        this.h = -2;
+        this.p = -9223372036854775807L;
+        this.j = Long.MAX_VALUE;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x0036, code lost:
+    public static sn7 c(SparseArray sparseArray) {
+        if (sparseArray.size() == 0) {
+            return null;
+        }
+        sn7 sn7Var = (sn7) sparseArray.valueAt(0);
+        for (int i = 1; i < sparseArray.size(); i++) {
+            sn7 sn7Var2 = (sn7) sparseArray.valueAt(i);
+            if (sn7Var2.f < sn7Var.f) {
+                sn7Var = sn7Var2;
+            }
+        }
+        return sn7Var;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void a(qq4 qq4Var) {
+        int i;
+        String str = qq4Var.t;
+        int h = rj7.h(str);
+        int i2 = 0;
+        a7i.h(h == 1 || h == 2, "Unsupported track format: %s", str);
+        if (h == 2) {
+            pq4 a = qq4Var.a();
+            a.F = (qq4Var.G + this.r) % 360;
+            qq4Var = new qq4(a);
+            if (this.m == 1) {
+                qq4 qq4Var2 = this.e;
+                qq4Var2.getClass();
+                boolean c = qq4Var.c(qq4Var2);
+                List list = qq4Var.w;
+                List list2 = qq4Var2.w;
+                if (!c) {
+                    if (Objects.equals(qq4Var2.t, "video/avc") && Objects.equals(qq4Var.t, "video/avc") && list2.size() == 2 && list.size() == 2 && Arrays.equals((byte[]) list2.get(1), (byte[]) list.get(1))) {
+                        byte[] bArr = (byte[]) list2.get(0);
+                        byte[] bArr2 = (byte[]) list.get(0);
+                        if (7 < bArr.length && bArr.length == bArr2.length) {
+                            int i3 = 0;
+                            while (true) {
+                                if (i3 >= bArr.length) {
+                                    int i4 = 0;
+                                    while (true) {
+                                        byte[] bArr3 = jpg.a;
+                                        if (i4 < 4) {
+                                            if (bArr[i4] != bArr3[i4]) {
+                                                break;
+                                            } else {
+                                                i4++;
+                                            }
+                                        } else if ((bArr[4] & 31) == 7 && bArr[5] != 0) {
+                                            if (bArr2[7] < bArr[7]) {
+                                                list = list2;
+                                            }
+                                        }
+                                    }
+                                } else if (i3 != 7 && bArr[i3] != bArr2[i3]) {
+                                    break;
+                                } else {
+                                    i3++;
+                                }
+                            }
+                        }
+                    }
+                    list = null;
+                }
+                if (list == null) {
+                    throw new rn7("Switching to MUXER_MODE_APPEND will fail.");
+                }
+                pq4 a2 = qq4Var.a();
+                a2.v = list;
+                qq4Var = new qq4(a2);
+            }
+        }
+        if (this.m != 2) {
+            int i5 = this.s;
+            a7i.p("The track count should be set before the formats are added.", i5 > 0);
+            a7i.p("All track formats have already been added.", this.d.size() < i5);
+            a7i.o(h, "There is already a track of type %s", !(this.d.indexOfKey(h) >= 0));
+            pn7 pn7Var = this.l;
+            if (pn7Var == null) {
+                dig digVar = this.b;
+                String str2 = this.a;
+                Object obj = digVar.a;
+                try {
+                    ld3 ld3Var = new ld3(new ns5(new ll7(new se4(new FileOutputStream(str2)))));
+                    this.l = ld3Var;
+                    pn7Var = ld3Var;
+                } catch (FileNotFoundException e) {
+                    throw new qn7("Error creating file output stream", e);
+                }
+            }
+            sn7 sn7Var = new sn7(pn7Var.k(qq4Var), qq4Var);
+            if (h == 1 && (i = qq4Var.R) > 0) {
+                this.q = pjf.g0(i, 1000000L, qq4Var.P, RoundingMode.FLOOR);
+            }
+            this.d.put(h, sn7Var);
+            pjf.M(h);
+            LinkedHashMap linkedHashMap = y93.a;
+            synchronized (y93.class) {
+            }
+            if (qq4Var.m != null) {
+                while (true) {
+                    gj7[] gj7VarArr = qq4Var.m.a;
+                    if (i2 >= gj7VarArr.length) {
+                        break;
+                    }
+                    this.l.g(gj7VarArr[i2]);
+                    i2++;
+                }
+            }
+            if (this.d.size() == i5) {
+                this.f = true;
+                return;
+            }
+            return;
+        }
+        if (h != 2) {
+            if (h == 1) {
+                a7i.q(this.d.indexOfKey(1) >= 0);
+                qq4 qq4Var3 = ((sn7) this.d.get(1)).a;
+                if (!Objects.equals(qq4Var3.t, qq4Var.t)) {
+                    throw new rn7("Audio format mismatch - sampleMimeType: " + qq4Var3.t + " != " + qq4Var.t);
+                }
+                if (qq4Var3.N != qq4Var.N) {
+                    throw new rn7("Audio format mismatch - channelCount: " + qq4Var3.N + " != " + qq4Var.N);
+                }
+                if (qq4Var3.P == qq4Var.P) {
+                    if (!qq4Var3.c(qq4Var)) {
+                        throw new rn7("Audio format mismatch - initializationData.");
+                    }
+                    return;
+                }
+                throw new rn7("Audio format mismatch - sampleRate: " + qq4Var3.P + " != " + qq4Var.P);
+            }
+            return;
+        }
+        a7i.q(this.d.indexOfKey(2) >= 0);
+        qq4 qq4Var4 = ((sn7) this.d.get(2)).a;
+        if (!Objects.equals(qq4Var4.t, qq4Var.t)) {
+            throw new rn7("Video format mismatch - sampleMimeType: " + qq4Var4.t + " != " + qq4Var.t);
+        }
+        if (qq4Var4.A != qq4Var.A) {
+            throw new rn7("Video format mismatch - width: " + qq4Var4.A + " != " + qq4Var.A);
+        }
+        if (qq4Var4.B != qq4Var.B) {
+            throw new rn7("Video format mismatch - height: " + qq4Var4.B + " != " + qq4Var.B);
+        }
+        if (qq4Var4.G == qq4Var.G) {
+            qq4 qq4Var5 = this.e;
+            qq4Var5.getClass();
+            if (!qq4Var.c(qq4Var5)) {
+                throw new rn7("The initialization data of the newly added track format doesn't match appendVideoFormat.");
+            }
+            return;
+        }
+        throw new rn7("Video format mismatch - rotationDegrees: " + qq4Var4.G + " != " + qq4Var.G);
+    }
+
+    public final void b(int i) {
+        boolean z = true;
+        if (i == 0 && this.m == 1) {
+            return;
+        }
+        this.f = false;
+        pn7 pn7Var = this.l;
+        if (pn7Var != null) {
+            try {
+                pn7Var.close();
+            } catch (qn7 e) {
+                if (i == 1) {
+                    String message = e.getMessage();
+                    message.getClass();
+                    if (message.equals("Failed to stop the MediaMuxer")) {
+                        return;
+                    }
+                }
+                throw e;
+            }
+        }
+        if (i == 0) {
+            long length = new File(this.a).length();
+            if (length <= 0) {
+                length = -1;
+            }
+            c94 c94Var = ((dc3) this.c.a).o;
+            if (length <= 0 && length != -1) {
+                z = false;
+            }
+            a7i.d(length, "Invalid file size = %s", z);
+            c94Var.c = length;
+        }
+    }
+
+    public final boolean d(String str) {
+        return ((ms5) this.b.a).a(rj7.h(str)).contains(str);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x0043, code lost:
     
-        if (r12 < (r15.e - 1000000)) goto L39;
+        if (rj7.h(r4.a.t) != r11) goto L14;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:17:0x0050, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x005a, code lost:
     
-        r2 = A(r1, r15, 0);
+        if ((r14 - r10.i) <= r6) goto L19;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x0054, code lost:
-    
-        if (r2 != (-4)) goto L36;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:20:0x005a, code lost:
-    
-        if (r15.isEndOfStream() == false) goto L29;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x005c, code lost:
-    
-        r11.S = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x0065, code lost:
-    
-        if (r15.e < r11.x) goto L39;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x0067, code lost:
-    
-        r15.r = r11.U;
-        r15.c();
-        r1 = r11.R;
-        r2 = lbf.a;
-        r1 = r1.a(r15);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x0076, code lost:
-    
-        if (r1 == null) goto L39;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:26:0x0078, code lost:
-    
-        r2 = new java.util.ArrayList(r1.a.length);
-        K(r1, r2);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x0087, code lost:
-    
-        if (r2.isEmpty() != false) goto L39;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x0089, code lost:
-    
-        r11.V = new on7(L(r15.e), (mn7[]) r2.toArray(new mn7[0]));
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:30:0x00a0, code lost:
-    
-        if (r2 != (-5)) goto L39;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:31:0x00a2, code lost:
-    
-        r15 = (et4) r1.c;
-        r15.getClass();
-        r11.U = r15.y;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:35:0x004e, code lost:
-    
-        if (r7 >= (r2 - 1000000)) goto L24;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:36:0x003a, code lost:
-    
-        if (r2 == (-3)) goto L20;
-     */
-    @Override // ui0
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0067 A[DONT_GENERATE] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void B(long j, long j2) {
-        boolean z = true;
-        while (z) {
-            if (!this.S && this.V == null) {
-                qn7 qn7Var = this.Q;
-                qn7Var.clear();
-                ey3 ey3Var = this.c;
-                ey3Var.b();
-                int A = A(ey3Var, qn7Var, 5);
-                if (A != -3 || qn7Var.isEndOfStream()) {
-                    if (A == -4) {
-                        if (!qn7Var.isEndOfStream()) {
-                        }
-                        long j3 = this.L;
-                        long j4 = j - this.w;
-                        if (j3 != -9223372036854775807L) {
-                        }
-                    }
+    public final boolean e(int i, ByteBuffer byteBuffer, boolean z, long j) {
+        Object[] objArr;
+        a7i.f(this.d.indexOfKey(i) >= 0);
+        sn7 sn7Var = (sn7) this.d.get(i);
+        SparseArray sparseArray = this.d;
+        if (this.f) {
+            if (sparseArray.size() != 1) {
+                long j2 = j - ((sn7) sparseArray.get(i)).f;
+                long j3 = t;
+                if (j2 > j3) {
+                    sn7 c = c(sparseArray);
+                    c.getClass();
                 }
-            }
-            on7 on7Var = this.V;
-            if (on7Var == null || on7Var.b > L(j)) {
-                z = false;
-            } else {
-                on7 on7Var2 = this.V;
-                Handler handler = this.P;
-                if (handler != null) {
-                    handler.obtainMessage(1, on7Var2).sendToTarget();
-                } else {
-                    M(on7Var2);
-                }
-                this.V = null;
-                z = true;
-            }
-            if (this.S && this.V == null) {
-                this.T = true;
-            }
-        }
-    }
-
-    @Override // ui0
-    public final int G(et4 et4Var) {
-        if (this.N.j(et4Var)) {
-            return y69.b(et4Var.X == 0 ? 4 : 2, 0, 0, 0);
-        }
-        return y69.b(0, 0, 0, 0);
-    }
-
-    public final void K(on7 on7Var, ArrayList arrayList) {
-        int i = 0;
-        while (true) {
-            mn7[] mn7VarArr = on7Var.a;
-            if (i >= mn7VarArr.length) {
-                return;
-            }
-            et4 a = mn7VarArr[i].a();
-            if (a != null) {
-                d8i d8iVar = this.N;
-                if (d8iVar.j(a)) {
-                    h1i c = d8iVar.c(a);
-                    byte[] c2 = mn7VarArr[i].c();
+                if (i != this.h) {
+                    sn7 c2 = c(sparseArray);
                     c2.getClass();
-                    qn7 qn7Var = this.Q;
-                    qn7Var.clear();
-                    qn7Var.b(c2.length);
-                    ByteBuffer byteBuffer = qn7Var.c;
-                    String str = lbf.a;
-                    byteBuffer.put(c2);
-                    qn7Var.c();
-                    on7 a2 = c.a(qn7Var);
-                    if (a2 != null) {
-                        K(a2, arrayList);
-                    }
-                    i++;
+                    this.i = c2.f;
                 }
             }
-            arrayList.add(mn7VarArr[i]);
-            i++;
-        }
-    }
-
-    public final long L(long j) {
-        wyh.q(j != -9223372036854775807L);
-        wyh.q(this.W != -9223372036854775807L);
-        return j - this.W;
-    }
-
-    public final void M(on7 on7Var) {
-        z94 z94Var = this.O;
-        fa4 fa4Var = z94Var.a;
-        c17 c17Var = fa4Var.o0;
-        df6 df6Var = fa4Var.m;
-        a17 a = c17Var.a();
-        int i = 0;
-        while (true) {
-            mn7[] mn7VarArr = on7Var.a;
-            if (i >= mn7VarArr.length) {
-                break;
+            objArr = true;
+            pjf.M(i);
+            LinkedHashMap linkedHashMap = y93.a;
+            synchronized (y93.class) {
             }
-            mn7VarArr[i].b(a);
-            i++;
-        }
-        fa4Var.o0 = new c17(a);
-        c17 S0 = fa4Var.S0();
-        if (!S0.equals(fa4Var.Q)) {
-            fa4Var.Q = S0;
-            df6Var.c(14, new uu3(z94Var, (byte) 14));
-        }
-        df6Var.c(28, new uu3(on7Var, (byte) 15));
-        df6Var.b();
-    }
-
-    @Override // android.os.Handler.Callback
-    public final boolean handleMessage(Message message) {
-        if (message.what == 1) {
-            M((on7) message.obj);
+            if (i == 2) {
+                if (this.p == -9223372036854775807L) {
+                    this.p = j;
+                }
+            } else if (i == 1) {
+                j -= this.q;
+            }
+            if (objArr != true) {
+                return false;
+            }
+            if (sn7Var.e == 0) {
+                if (i == 2 && this.d.indexOfKey(1) >= 0 && j > 0) {
+                    a7i.q(this.p != -9223372036854775807L);
+                    log.g("MuxerWrapper", "Shifting first video timestamp from " + j + " to zero.");
+                    j = 0L;
+                }
+                sn7Var.c = j;
+            }
+            sn7Var.e++;
+            sn7Var.d += byteBuffer.remaining();
+            sn7Var.f = Math.max(sn7Var.f, j);
+            r9f r9fVar = (r9f) ((dc3) this.c.a).h.b;
+            r29 r29Var = r9fVar.t;
+            if (r29Var != null) {
+                ScheduledFuture scheduledFuture = (ScheduledFuture) r29Var.d;
+                scheduledFuture.getClass();
+                scheduledFuture.cancel(false);
+                r29Var.d = ((ScheduledExecutorService) r29Var.b).schedule(new b5g((i9b) r29Var.c, (byte) 1), r29Var.a, TimeUnit.MILLISECONDS);
+            } else {
+                a7i.q(((long) r9fVar.e) == -9223372036854775807L);
+            }
+            this.l.getClass();
+            this.l.h(sn7Var.b, byteBuffer, new e21(j, byteBuffer.remaining(), z ? 1 : 0));
+            pjf.M(i);
+            y93.b();
+            this.h = i;
             return true;
         }
-        rfe.a();
-        return false;
-    }
-
-    @Override // ui0
-    public final String i() {
-        return "MetadataRenderer";
-    }
-
-    @Override // ui0
-    public final boolean l() {
-        return this.T;
-    }
-
-    @Override // ui0
-    public final boolean m() {
-        return true;
-    }
-
-    @Override // ui0
-    public final void p() {
-        this.V = null;
-        this.R = null;
-        this.W = -9223372036854775807L;
-    }
-
-    @Override // ui0
-    public final void r(long j, boolean z, boolean z2) {
-        this.V = null;
-        this.S = false;
-        this.T = false;
-    }
-
-    @Override // ui0
-    public final void y(et4[] et4VarArr, long j, long j2, h77 h77Var) {
-        this.R = this.N.c(et4VarArr[0]);
-        on7 on7Var = this.V;
-        if (on7Var != null) {
-            long j3 = on7Var.b;
-            long j4 = (this.W + j3) - j2;
-            if (j3 != j4) {
-                on7Var = new on7(j4, on7Var.a);
-            }
-            this.V = on7Var;
+        objArr = false;
+        pjf.M(i);
+        LinkedHashMap linkedHashMap2 = y93.a;
+        synchronized (y93.class) {
         }
-        this.W = j2;
     }
 }

@@ -1,26 +1,95 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class qkh {
-    public static final Object a(long j, wy2 wy2Var) {
-        if (j > 0) {
-            mc1 mc1Var = new mc1(1, ish.a(wy2Var));
-            mc1Var.s();
-            if (j < Long.MAX_VALUE) {
-                b(mc1Var.e).b(j, mc1Var);
-            }
-            Object q = mc1Var.q();
-            if (q == sz2.a) {
-                return q;
-            }
-        }
-        return a8f.a;
+public final class qkh extends cih {
+    public static final Object[] I;
+    public static final qkh J;
+    public final transient int H;
+    public final transient Object[] s;
+    public final transient int w;
+    public final transient Object[] x;
+    public final transient int y;
+
+    static {
+        Object[] objArr = new Object[0];
+        I = objArr;
+        J = new qkh(0, 0, 0, objArr, objArr);
     }
 
-    public static final hh3 b(jz2 jz2Var) {
-        hz2 hz2Var = jz2Var.get(fm5.b);
-        hh3 hh3Var = hz2Var instanceof hh3 ? (hh3) hz2Var : null;
-        return hh3Var == null ? rd3.a : hh3Var;
+    public qkh(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
+        super((byte) 5);
+        this.s = objArr;
+        this.w = i;
+        this.x = objArr2;
+        this.y = i2;
+        this.H = i3;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj != null) {
+            Object[] objArr = this.x;
+            if (objArr.length != 0) {
+                int a = eki.a(obj.hashCode());
+                while (true) {
+                    int i = a & this.y;
+                    Object obj2 = objArr[i];
+                    if (obj2 == null) {
+                        return false;
+                    }
+                    if (obj2.equals(obj)) {
+                        return true;
+                    }
+                    a = i + 1;
+                }
+            }
+        }
+        return false;
+    }
+
+    @Override // cih, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return this.w;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        ghh ghhVar = this.n;
+        if (ghhVar == null) {
+            ghhVar = ghh.z(this.H, this.s);
+            this.n = ghhVar;
+        }
+        return ghhVar.listIterator(0);
+    }
+
+    @Override // edg
+    public final int p(Object[] objArr) {
+        Object[] objArr2 = this.s;
+        int i = this.H;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override // edg
+    public final int q() {
+        return this.H;
+    }
+
+    @Override // edg
+    public final int s() {
+        return 0;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.H;
+    }
+
+    @Override // edg
+    public final Object[] x() {
+        return this.s;
     }
 }

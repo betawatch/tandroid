@@ -1,27 +1,34 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.graphics.LinearGradient;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class a3b extends ClickableSpan {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ v4b b;
+public final class a3b extends AnimatorListenerAdapter {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ b3b e;
 
-    public a3b(v4b v4bVar, long j) {
-        this.b = v4bVar;
-        this.a = j;
+    public a3b(b3b b3bVar, int i, int i2, int i3, int i4) {
+        this.e = b3bVar;
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        this.b.Y1(this.a);
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(textPaint.linkColor);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        int f = en2.f(1.0f, this.a, this.b);
+        b3b b3bVar = this.e;
+        b3bVar.r = f;
+        b3bVar.s = en2.f(1.0f, this.c, this.d);
+        b3bVar.H = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{b3bVar.r, b3bVar.s}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        b3bVar.invalidate();
     }
 }

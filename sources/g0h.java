@@ -1,19 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import j$.util.DesugarCollections;
+import java.util.List;
+
 /* loaded from: classes.dex */
-public final class g0h implements s08 {
-    public static final g0h a = new g0h();
+public abstract class g0h {
+    public static final j1h a = new j1h();
+    public static final k1h b = new k1h();
 
-    static {
-        zkg.l(mob.p(jdg.class, new icg(1)));
-    }
-
-    @Override // s64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public void a(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) gdh.l(j, obj);
+        if (list instanceof c0h) {
+            unmodifiableList = ((c0h) list).j();
+        } else if (j1h.c.isAssignableFrom(list.getClass())) {
+            return;
+        } else {
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
         }
-        throw null;
+        gdh.d(j, obj, unmodifiableList);
     }
+
+    public abstract void b(kwg kwgVar, kwg kwgVar2, long j);
 }

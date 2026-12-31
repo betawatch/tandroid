@@ -1,32 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public enum dte extends wue {
-    public dte() {
-        super("ScriptDataDoubleEscapedDash", 29);
+import android.graphics.Path;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public class dte extends Path {
+    private Path a;
+
+    public dte(Path path) {
+        this.a = path;
     }
 
-    @Override // wue
-    public final void c(gse gseVar, yl1 yl1Var) {
-        char d = yl1Var.d();
-        bte bteVar = wue.V;
-        if (d == 0) {
-            gseVar.m(this);
-            gseVar.f((char) 65533);
-            gseVar.c = bteVar;
-        } else if (d == '-') {
-            gseVar.f(d);
-            gseVar.c = wue.X;
-        } else if (d == '<') {
-            gseVar.f(d);
-            gseVar.c = wue.Y;
-        } else if (d != 65535) {
-            gseVar.f(d);
-            gseVar.c = bteVar;
-        } else {
-            gseVar.l(this);
-            gseVar.c = wue.a;
-        }
+    @Override // android.graphics.Path
+    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
+        this.a.addRect(f, f2, f3, f4, direction);
     }
 }

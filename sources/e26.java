@@ -1,116 +1,135 @@
 // default package
 
 import android.content.Context;
-import android.os.Process;
-import android.util.Log;
-import java.util.LinkedHashSet;
-import java.util.List;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class e26 {
-    public static final /* synthetic */ d46[] d;
-    public final String a;
-    public final ThreadLocal b;
-    public final cu8 c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class e26 extends FrameLayout {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ oh8 b;
 
-    static {
-        q69 q69Var = new q69(jb1.NO_RECEIVER, e26.class, "dataStore", "getDataStore(Landroid/content/Context;)Landroidx/datastore/core/DataStore;", 0);
-        pi9.a.getClass();
-        d = new d46[]{q69Var};
-    }
-
-    public e26(Context context, String str) {
-        cu8 cu8Var;
-        context.getClass();
-        this.a = str;
-        this.b = new ThreadLocal();
-        final byte b = 0;
-        xa8 xa8Var = new xa8((Object) new xw4(this) { // from class: b26
-            public final /* synthetic */ e26 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // xw4
-            public final Object invoke(Object obj) {
-                byte b2 = b;
-                e26 e26Var = this.b;
-                switch (b2) {
-                    case 0:
-                        wz2 wz2Var = (wz2) obj;
-                        wz2Var.getClass();
-                        Log.w(pi9.a(e26.class).b(), "CorruptionException in " + e26Var.a + " DataStore running in process " + Process.myPid(), wz2Var);
-                        return new nr7(true);
-                    default:
-                        Context context2 = (Context) obj;
-                        context2.getClass();
-                        String str2 = e26Var.a;
-                        LinkedHashSet linkedHashSet = xsa.a;
-                        linkedHashSet.getClass();
-                        return on2.a(new vsa(context2, str2, ysa.a, new x93(linkedHashSet, null, (byte) 3), new wsa(3, null)));
-                }
-            }
-        }, (byte) 13);
-        final byte b2 = 1;
-        xw4 xw4Var = new xw4(this) { // from class: b26
-            public final /* synthetic */ e26 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // xw4
-            public final Object invoke(Object obj) {
-                byte b22 = b2;
-                e26 e26Var = this.b;
-                switch (b22) {
-                    case 0:
-                        wz2 wz2Var = (wz2) obj;
-                        wz2Var.getClass();
-                        Log.w(pi9.a(e26.class).b(), "CorruptionException in " + e26Var.a + " DataStore running in process " + Process.myPid(), wz2Var);
-                        return new nr7(true);
-                    default:
-                        Context context2 = (Context) obj;
-                        context2.getClass();
-                        String str2 = e26Var.a;
-                        LinkedHashSet linkedHashSet = xsa.a;
-                        linkedHashSet.getClass();
-                        return on2.a(new vsa(context2, str2, ysa.a, new x93(linkedHashSet, null, (byte) 3), new wsa(3, null)));
-                }
-            }
-        };
-        kf3 kf3Var = rs3.a;
-        ie3 ie3Var = ie3.c;
-        xpb xpbVar = new xpb();
-        ie3Var.getClass();
-        uy2 a = pih.a(ghh.c(ie3Var, xpbVar));
-        i96 i96Var = new i96(str, xa8Var, xw4Var, a);
-        d[0].getClass();
-        cu8 cu8Var2 = (cu8) i96Var.c;
-        if (cu8Var2 == null) {
-            synchronized (i96Var.b) {
-                if (((cu8) i96Var.c) == null) {
-                    Context applicationContext = context.getApplicationContext();
-                    applicationContext.getClass();
-                    List list = (List) xw4Var.invoke(applicationContext);
-                    du8 du8Var = new du8((byte) 0, applicationContext, i96Var);
-                    i96Var.c = new cu8(new cu8(new pa3(new wh4(wki.d, uh4.c, new vh4(du8Var, (byte) 2)), on2.a(new xj1(list, null, (byte) 3)), xa8Var, a)));
-                }
-                cu8Var = (cu8) i96Var.c;
-                cu8Var.getClass();
-            }
-            cu8Var2 = cu8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public e26(oh8 oh8Var, Context context, byte b) {
+        super(context);
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = oh8Var;
+                super(context);
+                setWillNotDraw(false);
+                break;
+            default:
+                this.b = oh8Var;
+                break;
         }
-        this.c = cu8Var2;
     }
 
-    public final void a(xw4 xw4Var) {
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                super.onDraw(canvas);
+                oh8 oh8Var = this.b;
+                Paint paint = oh8Var.g1;
+                p18 p18Var = oh8Var.Y0;
+                paint.setAlpha((int) ((1.0f - oh8Var.i1) * p18Var.getAlpha() * 102.0f));
+                RectF rectF = pm.P;
+                p18Var.b(rectF);
+                float translationY = p18Var.getTranslationY() + oh8Var.G0.getTranslationY() + p18Var.getTop() + r3.getTop();
+                float f = rectF.left;
+                a28 a28Var = oh8Var.Z0;
+                rectF.set(pm.V1(f, a28Var.getLeft(), oh8Var.i1), pm.V1(rectF.top + translationY, a28Var.getTop() - a28Var.getTranslationY(), oh8Var.i1), pm.V1(rectF.right, a28Var.getRight(), oh8Var.i1), pm.V1(translationY + rectF.bottom, a28Var.getBottom() - a28Var.getTranslationY(), oh8Var.i1));
+                float M = pm.M(pm.Y1(oh8Var.i1, 32, 16));
+                Paint paint2 = oh8Var.h1;
+                int alpha = paint2.getAlpha();
+                paint2.setAlpha((int) (alpha * oh8Var.i1));
+                canvas.drawRoundRect(rectF, M, M, paint2);
+                paint2.setAlpha(alpha);
+                canvas.drawRoundRect(rectF, M, M, paint);
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
+        }
     }
 
-    public final Object b(eu8 eu8Var, Long l) {
-        eu8Var.getClass();
-        return rwg.a(new c26(this, eu8Var, l, null, (byte) 0));
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                super.onLayout(z, i, i2, i3, i4);
+                oh8 oh8Var = this.b;
+                LinearLayout linearLayout = oh8Var.b1;
+                if (((ViewGroup.MarginLayoutParams) linearLayout.getLayoutParams()).topMargin == 0) {
+                    int M = pm.M(52.0f) + getPaddingLeft();
+                    int width = ((getWidth() - getPaddingRight()) - pm.M(12.0f)) - oh8Var.d1.getMeasuredWidth();
+                    int measuredWidth = linearLayout.getMeasuredWidth();
+                    int left = linearLayout.getLeft();
+                    if (left + measuredWidth > width) {
+                        left = width - measuredWidth;
+                    }
+                    if (left >= M) {
+                        M = left;
+                    }
+                    if (M != linearLayout.getLeft()) {
+                        linearLayout.layout(M, linearLayout.getTop(), measuredWidth + M, linearLayout.getBottom());
+                        break;
+                    }
+                }
+                break;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                break;
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, i2);
+                int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - pm.M(52.0f);
+                oh8 oh8Var = this.b;
+                int measuredWidth2 = (measuredWidth - oh8Var.d1.getMeasuredWidth()) - pm.M(12.0f);
+                int M = pm.M(48.0f);
+                TextView textView = oh8Var.c1;
+                int ceil = M + ((int) Math.ceil(qp8.e(textView, textView.getPaint())));
+                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) oh8Var.b1.getLayoutParams();
+                int M2 = ceil <= measuredWidth2 ? 0 : pm.M(40.0f);
+                if (marginLayoutParams.topMargin != M2) {
+                    marginLayoutParams.topMargin = M2;
+                    super.onMeasure(i, i2);
+                    break;
+                }
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 1:
+                if (motionEvent.getActionMasked() == 0) {
+                    oh8 oh8Var = this.b;
+                    if (oh8Var.j1) {
+                        oh8Var.v0(false);
+                        return true;
+                    }
+                }
+                return super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
     }
 }

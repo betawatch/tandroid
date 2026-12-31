@@ -1,101 +1,56 @@
 // default package
 
-import android.media.MediaExtractor;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.camera.Size;
-import org.telegram.ui.Components.AnimatedFileNative;
-import org.telegram.ui.PhotoViewer;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.RadialProgress2;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class rm8 implements Runnable {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ PhotoViewer d;
+public final class rm8 extends jm8 {
+    public final z77 b;
+    public final RadialProgress2 c;
 
-    public rm8(PhotoViewer photoViewer, String str, long j, int i) {
-        this.d = photoViewer;
-        this.a = str;
-        this.b = j;
-        this.c = i;
+    public rm8(z77 z77Var) {
+        this.b = z77Var;
+        RadialProgress2 radialProgress2 = new RadialProgress2(null, null);
+        this.c = radialProgress2;
+        TLRPC.Document I0 = z77Var.I0();
+        if (z77.k3(I0)) {
+            TLRPC.PhotoSize y = le4.y(I0.thumbs, pm.M(22.0f), true, null, false);
+            radialProgress2.i(le4.y(I0.thumbs, pm.M(44.0f), true, y, true), y, I0, z77Var);
+        } else {
+            String u0 = z77.u0(I0, true);
+            if (TextUtils.isEmpty(u0)) {
+                radialProgress2.h(null, null, null);
+            } else {
+                radialProgress2.g(u0);
+            }
+        }
+        radialProgress2.f(ave.Te, ave.Ue, ave.fd, ave.gd);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        if (this.d.L8 == this) {
-            int B = MediaController.B(this.a);
-            int[] iArr = new int[11];
-            AnimatedFileNative.d(this.a, iArr, this.b);
-            boolean z = false;
-            this.d.y8 = (iArr[0] == 0 || ((iArr[10] != 0) && iArr[9] == 0)) ? false : true;
-            PhotoViewer photoViewer = this.d;
-            if (B == -1) {
-                B = iArr[3];
-            }
-            photoViewer.u8 = B;
-            photoViewer.v8 = B;
-            if (this.d.y8) {
-                PhotoViewer photoViewer2 = this.d;
-                int i = iArr[1];
-                photoViewer2.q8 = i;
-                photoViewer2.s8 = i;
-                PhotoViewer photoViewer3 = this.d;
-                int i2 = iArr[2];
-                photoViewer3.r8 = i2;
-                photoViewer3.t8 = i2;
-                PhotoViewer photoViewer4 = this.d;
-                int max = Math.max(photoViewer4.q8, this.d.r8);
-                if (max > 1280) {
-                    photoViewer4.n8 = 4;
-                } else if (max > 854) {
-                    photoViewer4.n8 = 3;
-                } else if (max > 640) {
-                    photoViewer4.n8 = 2;
-                } else {
-                    photoViewer4.n8 = 1;
-                }
-                PhotoViewer photoViewer5 = this.d;
-                int i3 = this.c;
-                if (i3 == -1) {
-                    i3 = photoViewer5.F1();
-                }
-                photoViewer5.m8 = i3;
-                PhotoViewer photoViewer6 = this.d;
-                if (photoViewer6.u8 != 0 && photoViewer6.g2 != 1) {
-                    Size h = photoViewer6.h();
-                    if (h.getWidth() == photoViewer6.q8 && h.getHeight() == photoViewer6.r8) {
-                        MediaController.q(h.getWidth(), h.getHeight(), photoViewer6.v8, false);
-                    } else {
-                        MediaController.q(h.getWidth(), h.getHeight(), MediaController.O(photoViewer6.r8, photoViewer6.q8, photoViewer6.v8, h.getHeight(), h.getWidth()), false);
-                    }
-                }
-                PhotoViewer photoViewer7 = this.d;
-                String str = this.a;
-                MediaExtractor mediaExtractor = new MediaExtractor();
-                try {
-                    try {
-                        mediaExtractor.setDataSource(str);
-                        int r = MediaController.r(mediaExtractor, false);
-                        if (r >= 0) {
-                            if (mediaExtractor.getTrackFormat(r).getString("mime").equals("video/avc")) {
-                                z = true;
-                            }
-                        }
-                    } catch (Exception e) {
-                        ug4.g(e, true);
-                    }
-                    mediaExtractor.release();
-                    photoViewer7.z8 = z;
-                } catch (Throwable th) {
-                    mediaExtractor.release();
-                    throw th;
-                }
-            }
-            if (this.d.L8 != this) {
-                return;
-            }
-            nm.h3(new s28(this, this, iArr, (byte) 19));
-        }
+    @Override // jm8
+    public final void a(View view) {
+        super.a(view);
+        RadialProgress2 radialProgress2 = this.c;
+        radialProgress2.l(view);
+        radialProgress2.d();
+        radialProgress2.setIcon(0, false, false);
+    }
+
+    @Override // jm8
+    public final void b() {
+        super.b();
+        this.c.e();
+    }
+
+    @Override // jm8
+    public final void c(Canvas canvas, int i, int i2) {
+        RadialProgress2 radialProgress2 = this.c;
+        radialProgress2.setCircleRadius(i / 2);
+        radialProgress2.o(0, 0, i, i2);
+        radialProgress2.draw(canvas);
     }
 }

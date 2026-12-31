@@ -1,20 +1,31 @@
 // default package
 
-import android.graphics.RectF;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.Context;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class w02 {
-    public long c;
-    public long d;
-    public int e;
-    public float[] i;
-    public final RectF a = new RectF();
-    public final RectF b = new RectF();
-    public int f = ConnectionsManager.DEFAULT_DATACENTER_ID;
-    public int g = ConnectionsManager.DEFAULT_DATACENTER_ID;
-    public int h = -1;
-    public final HashMap j = new HashMap();
+public final class w02 extends bz1 {
+    public final /* synthetic */ s12 C0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public w02(s12 s12Var, wue wueVar, Context context) {
+        super(R.drawable.send_plane_24, wueVar, context, false);
+        this.C0 = s12Var;
+    }
+
+    @Override // bz1
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // bz1
+    public final boolean e() {
+        return !this.C0.g2;
+    }
+
+    @Override // bz1
+    public final int getFillColor() {
+        return ave.u0(ave.M5, this.C0.a);
+    }
 }

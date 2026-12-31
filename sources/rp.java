@@ -1,60 +1,35 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.List;
-import java.util.TreeSet;
+import android.os.Build;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class rp extends c4 {
-    public static final Parcelable.Creator<rp> CREATOR = new f7g((byte) 6);
-    public final ArrayList a;
-    public final boolean b;
-    public final String c;
-    public final String d;
+public class rp extends sp {
+    public final /* synthetic */ byte d;
 
-    public rp(ArrayList arrayList, boolean z, String str, String str2) {
-        ryh.h(arrayList);
-        this.a = arrayList;
-        this.b = z;
-        this.c = str;
-        this.d = str2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ rp(String str, String str2, byte b) {
+        super(str, str2);
+        this.d = b;
     }
 
-    public static rp b(List list, boolean z) {
-        TreeSet treeSet = new TreeSet(b27.h);
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            Collections.addAll(treeSet, ((k48) it.next()).a());
+    @Override // sp
+    public final boolean a() {
+        switch (this.d) {
+            case 0:
+                return true;
+            case 1:
+                return Build.VERSION.SDK_INT >= 24;
+            case 2:
+                return false;
+            case 3:
+                return Build.VERSION.SDK_INT >= 26;
+            case 4:
+                return Build.VERSION.SDK_INT >= 27;
+            case 5:
+                return Build.VERSION.SDK_INT >= 28;
+            default:
+                return Build.VERSION.SDK_INT >= 29;
         }
-        return new rp(new ArrayList(treeSet), z, null, null);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == null || !(obj instanceof rp)) {
-            return false;
-        }
-        rp rpVar = (rp) obj;
-        return this.b == rpVar.b && kxh.a(this.a, rpVar.a) && kxh.a(this.c, rpVar.c) && kxh.a(this.d, rpVar.d);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.b), this.a, this.c, this.d});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.p(parcel, 1, this.a);
-        n0i.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        n0i.l(parcel, 3, this.c);
-        n0i.l(parcel, 4, this.d);
-        n0i.s(parcel, r);
     }
 }

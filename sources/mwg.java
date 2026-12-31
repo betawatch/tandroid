@@ -1,27 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class mwg extends c4 {
-    public static final Parcelable.Creator<mwg> CREATOR = new pvg((byte) 2);
-    public final int a;
-    public final ArrayList b;
+public final class mwg implements lw7 {
+    public static final mwg a = new mwg();
 
-    public mwg(int i, ArrayList arrayList) {
-        this.a = i;
-        this.b = arrayList;
+    static {
+        emg.o(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, new xjg(1)), 2)), 3)));
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        n0i.p(parcel, 3, this.b);
-        n0i.s(parcel, r);
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

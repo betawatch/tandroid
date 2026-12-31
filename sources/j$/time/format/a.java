@@ -7,7 +7,7 @@ import j$.util.Objects;
 import j$.util.function.BiConsumer$-CC;
 import j$.util.function.BiFunction$-CC;
 import j$.util.function.Function$-CC;
-import j$.util.s1;
+import j$.util.r1;
 import j$.util.stream.Collectors;
 import j$.util.z;
 import java.util.ArrayList;
@@ -25,7 +25,7 @@ import java.util.function.IntFunction;
 import java.util.function.Supplier;
 import java.util.function.ToDoubleFunction;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
 public final /* synthetic */ class a implements IntFunction, Supplier, BiConsumer, BinaryOperator, Function, DoubleFunction, ToDoubleFunction {
     public final /* synthetic */ byte a;
@@ -87,7 +87,7 @@ public final /* synthetic */ class a implements IntFunction, Supplier, BiConsume
                 ((Set) obj).add(obj2);
                 break;
             case 20:
-                ((s1) obj).a((CharSequence) obj2);
+                ((r1) obj).a((CharSequence) obj2);
                 break;
             case 25:
                 ((LinkedHashSet) obj).add(obj2);
@@ -133,15 +133,15 @@ public final /* synthetic */ class a implements IntFunction, Supplier, BiConsume
                 list.addAll((List) obj2);
                 return list;
             case 21:
-                s1 s1Var = (s1) obj;
-                s1 s1Var2 = (s1) obj2;
-                s1Var.getClass();
-                Objects.requireNonNull(s1Var2);
-                if (s1Var2.d != null) {
-                    s1Var2.b();
-                    s1Var.a(s1Var2.d[0]);
+                r1 r1Var = (r1) obj;
+                r1 r1Var2 = (r1) obj2;
+                r1Var.getClass();
+                Objects.requireNonNull(r1Var2);
+                if (r1Var2.d != null) {
+                    r1Var2.b();
+                    r1Var.a(r1Var2.d[0]);
                 }
-                return s1Var;
+                return r1Var;
             default:
                 Set set3 = (Set) obj;
                 Set set4 = (Set) obj2;
@@ -234,7 +234,7 @@ public final /* synthetic */ class a implements IntFunction, Supplier, BiConsume
                 Set set = Collectors.a;
                 return obj;
             default:
-                return ((s1) obj).toString();
+                return ((r1) obj).toString();
         }
     }
 

@@ -1,51 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class q5g extends r5g {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ r5g w;
+import com.google.android.gms.tasks.OnFailureListener;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q5g(r5g r5gVar, int i, int i2) {
-        super((byte) 0);
-        this.w = r5gVar;
-        this.r = i;
-        this.s = i2;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class q5g implements OnFailureListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ k61 b;
+
+    public /* synthetic */ q5g(k61 k61Var, byte b) {
+        this.a = b;
+        this.b = k61Var;
     }
 
-    @Override // o5g
-    public final int g() {
-        return this.w.h() + this.r + this.s;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        p6i.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override // o5g
-    public final int h() {
-        return this.w.h() + this.r;
-    }
-
-    @Override // o5g
-    public final Object[] k() {
-        return this.w.k();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // r5g, java.util.List
-    /* renamed from: y, reason: merged with bridge method [inline-methods] */
-    public final r5g subList(int i, int i2) {
-        p6i.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    @Override // com.google.android.gms.tasks.OnFailureListener
+    public final void onFailure(Exception exc) {
+        byte b = this.a;
+        k61 k61Var = this.b;
+        switch (b) {
+            case 0:
+                qe4.d("wear-auth: /answer send failed: " + exc.getMessage());
+                k61Var.setLoading(false);
+                break;
+            default:
+                qe4.d("wear-auth: /token send failed: " + exc.getMessage());
+                k61Var.setLoading(false);
+                break;
+        }
     }
 }

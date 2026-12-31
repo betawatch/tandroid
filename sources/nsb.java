@@ -1,61 +1,29 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnum;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLParseException;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public enum nsb implements TLEnum {
-    a(1527845466),
-    b(-1012849566),
-    c(-69724536),
-    d(-1212997976),
-    e(1834973166);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class nsb extends msb {
+    public final /* synthetic */ byte a;
 
-    private final int constructor;
-
-    nsb(int i) {
-        this.constructor = i;
+    public /* synthetic */ nsb(byte b) {
+        this.a = b;
     }
 
-    public static nsb a(InputSerializedData inputSerializedData, int i, boolean z) {
-        nsb nsbVar;
-        switch (i) {
-            case -1212997976:
-                nsbVar = d;
-                break;
-            case -1012849566:
-                nsbVar = b;
-                break;
-            case -69724536:
-                nsbVar = c;
-                break;
-            case 1527845466:
-                nsbVar = a;
-                break;
-            case 1834973166:
-                nsbVar = e;
+    @Override // msb, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        switch (this.a) {
+            case 0:
+                this.user_id = inputSerializedData.readInt32(z);
+                this.inviter_id = inputSerializedData.readInt32(z);
+                this.date = inputSerializedData.readInt32(z);
                 break;
             default:
-                nsbVar = null;
+                this.user_id = inputSerializedData.readInt64(z);
+                this.inviter_id = inputSerializedData.readInt64(z);
+                this.date = inputSerializedData.readInt32(z);
                 break;
         }
-        if (nsbVar == null) {
-            TLParseException.doThrowOrLog(inputSerializedData, "BaseTheme", i, z);
-        }
-        return nsbVar;
-    }
-
-    @Override // org.telegram.tgnet.TLEnum
-    public final /* synthetic */ boolean is(TLObject tLObject) {
-        return mob.d(this, tLObject);
-    }
-
-    @Override // org.telegram.tgnet.TLEnum
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(this.constructor);
     }
 }

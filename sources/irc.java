@@ -1,43 +1,39 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnum;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class irc extends TLObject {
-    public static final /* synthetic */ int a = 0;
-    public int backdrop_id;
-    public int center_color;
-    public int edge_color;
-    public String name;
-    public int pattern_color;
-    public int text_color;
+public enum irc implements TLEnum {
+    a(-1376497949),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(-1685456582),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(-170010905),
+    b(-606798099),
+    c(177124030),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF8(-1041980751),
+    d(-1631091139),
+    e(777640226),
+    f(1490799288),
+    h(505595789);
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "shareThemeBackdropOption";
+    private final int constructor;
+
+    irc(int i) {
+        this.constructor = i;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.backdrop_id = inputSerializedData.readInt32(z);
-        this.name = inputSerializedData.readString(z);
-        this.center_color = inputSerializedData.readInt32(z);
-        this.edge_color = inputSerializedData.readInt32(z);
-        this.pattern_color = inputSerializedData.readInt32(z);
-        this.text_color = inputSerializedData.readInt32(z);
+    @Override // org.telegram.tgnet.TLEnum
+    public final /* synthetic */ boolean is(TLObject tLObject) {
+        return loa.d(this, tLObject);
     }
 
-    @Override // org.telegram.tgnet.TLObject
+    @Override // org.telegram.tgnet.TLEnum
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1170331218);
-        outputSerializedData.writeInt32(this.backdrop_id);
-        outputSerializedData.writeString(this.name);
-        outputSerializedData.writeInt32(this.center_color);
-        outputSerializedData.writeInt32(this.edge_color);
-        outputSerializedData.writeInt32(this.pattern_color);
-        outputSerializedData.writeInt32(this.text_color);
+        outputSerializedData.writeInt32(this.constructor);
     }
 }

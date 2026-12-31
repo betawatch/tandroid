@@ -1,6 +1,6 @@
 package j$.util.stream;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
 public final class u extends b0 {
     public final /* synthetic */ byte l;
@@ -12,22 +12,22 @@ public final class u extends b0 {
     }
 
     @Override // j$.util.stream.a
-    public final n5 M(int i, n5 n5Var) {
+    public final p5 M(int i, p5 p5Var) {
         switch (this.l) {
             case 0:
-                return new t(this, n5Var, (byte) 0);
+                return new t(this, p5Var, (byte) 0);
             case 1:
-                return n5Var;
+                return p5Var;
             case 2:
-                return new t(this, n5Var, (byte) 3);
+                return new t(this, p5Var, (byte) 3);
             case 3:
-                return new x0(n5Var, (byte) 1);
+                return new x0(p5Var, (byte) 1);
             case 4:
-                return new x0(this, n5Var, (byte) 3);
+                return new x0(this, p5Var, (byte) 3);
             case 5:
-                return new f1(n5Var);
+                return new f1(p5Var);
             default:
-                return new f1(this, n5Var, (byte) 3);
+                return new f1(this, p5Var, (byte) 3);
         }
     }
 }

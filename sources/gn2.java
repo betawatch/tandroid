@@ -1,62 +1,67 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class gn2 implements vu4 {
+    public final /* synthetic */ byte a;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class gn2 extends FrameLayout {
-    public final vo a;
-    public final View b;
-    public final ule c;
-
-    public gn2(Context context, ule uleVar) {
-        super(context);
-        this.c = uleVar;
-        vo voVar = new vo(context, false, false, false);
-        this.a = voVar;
-        int i = yle.A6;
-        ane.U(voVar, i, uleVar);
-        voVar.setTextSize(nm.M(14.0f));
-        voVar.setGravity(fj6.a0 ? 5 : 3);
-        voVar.setImportantForAccessibility(2);
-        voVar.setOnWidthUpdatedListener(new wa2(this, (byte) 11));
-        addView(voVar, euh.i(-2.0f, -2.0f, 8388627, 21.0f, 0.0f, 38.0f, 3.0f));
-        View view = new View(context);
-        this.b = view;
-        Drawable mutate = getContext().getResources().getDrawable(R.drawable.arrow_more).mutate();
-        ane.x(this, mutate, i, uleVar, PorterDuff.Mode.MULTIPLY);
-        view.setBackground(mutate);
-        addView(view, euh.i(14.0f, 14.0f, 8388627, 21.0f, 1.0f, 0.0f, 3.0f));
+    public /* synthetic */ gn2(byte b) {
+        this.a = b;
     }
 
-    public final void a() {
-        float c = this.a.getDrawable().c() + nm.M(1.0f);
-        boolean z = fj6.a0;
-        View view = this.b;
-        if (z) {
-            view.setTranslationX(-c);
-        } else {
-            view.setTranslationX(c);
+    @Override // vu4
+    public final Object invoke(Object obj, Object obj2) {
+        hn2 hn2Var;
+        switch (this.a) {
+            case 0:
+                String str = (String) obj;
+                sx2 sx2Var = (sx2) obj2;
+                str.getClass();
+                sx2Var.getClass();
+                if (str.length() == 0) {
+                    return sx2Var.toString();
+                }
+                return str + ", " + sx2Var;
+            case 1:
+                ux2 ux2Var = (ux2) obj;
+                sx2 sx2Var2 = (sx2) obj2;
+                ux2Var.getClass();
+                sx2Var2.getClass();
+                ux2 minusKey = ux2Var.minusKey(sx2Var2.getKey());
+                c44 c44Var = c44.a;
+                if (minusKey == c44Var) {
+                    return sx2Var2;
+                }
+                bj5 bj5Var = bj5.b;
+                xx2 xx2Var = (xx2) minusKey.get(bj5Var);
+                if (xx2Var == null) {
+                    hn2Var = new hn2(sx2Var2, minusKey);
+                } else {
+                    ux2 minusKey2 = minusKey.minusKey(bj5Var);
+                    if (minusKey2 == c44Var) {
+                        return new hn2(xx2Var, sx2Var2);
+                    }
+                    hn2Var = new hn2(xx2Var, new hn2(sx2Var2, minusKey2));
+                }
+                return hn2Var;
+            case 2:
+                return Boolean.valueOf(((Boolean) obj).booleanValue());
+            case 3:
+                return ((ux2) obj).plus((sx2) obj2);
+            case 4:
+                return ((ux2) obj).plus((sx2) obj2);
+            case 5:
+                return Integer.valueOf(((Integer) obj).intValue() + 1);
+            case 6:
+                return obj;
+            case 7:
+                if (obj == null) {
+                    return null;
+                }
+                v8f.e();
+                return null;
+            default:
+                return (aye) obj;
         }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(46.0f), TLObject.FLAG_30));
-        a();
-    }
-
-    public void setColor(int i) {
-        ule uleVar = this.c;
-        int u0 = yle.u0(i, uleVar);
-        ane.U(this.a, i, uleVar);
-        this.b.getBackground().setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.MULTIPLY));
     }
 }

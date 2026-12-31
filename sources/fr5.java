@@ -1,21 +1,20 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class fr5 extends ActionBarLayout {
-    public final /* synthetic */ ag0 C1;
+public final class fr5 {
+    public final TLObject a;
+    public s8d b;
+    public final byte c;
+    public final boolean d;
+    public boolean e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fr5(Activity activity, ag0 ag0Var) {
-        super(activity, false);
-        this.C1 = ag0Var;
-    }
-
-    @Override // org.telegram.ui.ActionBar.ActionBarLayout, lr5
-    public final dz0 getBottomSheet() {
-        return ((dz0[]) this.C1.b)[0];
+    /* JADX WARN: Multi-variable type inference failed */
+    public fr5(int i, TLObject tLObject) {
+        this.a = tLObject;
+        this.c = i;
+        this.d = (tLObject instanceof s8d) && ((s8d) tLObject).self;
     }
 }

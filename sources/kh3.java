@@ -1,143 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class kh3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mh3 b;
-    public final /* synthetic */ Runnable c;
-    public final /* synthetic */ be3 d;
+import android.app.Dialog;
+import android.content.DialogInterface;
+import android.widget.ImageView;
+import org.telegram.ui.PhotoViewer;
 
-    public /* synthetic */ kh3(mh3 mh3Var, Runnable runnable, be3 be3Var, byte b) {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class kh3 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ kh3(Object obj, byte b) {
         this.a = b;
-        this.b = mh3Var;
-        this.c = runnable;
-        this.d = be3Var;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        final be3 be3Var = this.d;
-        final Runnable runnable = this.c;
-        mh3 mh3Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                final byte b2 = 0;
-                mh3Var.a.execute(new Runnable() { // from class: ih3
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        be3 be3Var2 = be3Var;
-                        Runnable runnable2 = runnable;
-                        switch (b3) {
-                            case 0:
-                                try {
-                                    runnable2.run();
-                                    return;
-                                } catch (Exception e) {
-                                    ((oh3) be3Var2.b).l(e);
-                                    throw e;
-                                }
-                            case 1:
-                                try {
-                                    runnable2.run();
-                                    return;
-                                } catch (Exception e2) {
-                                    ((oh3) be3Var2.b).l(e2);
-                                    return;
-                                }
-                            default:
-                                oh3 oh3Var = (oh3) be3Var2.b;
-                                try {
-                                    runnable2.run();
-                                    oh3Var.k(null);
-                                    return;
-                                } catch (Exception e3) {
-                                    oh3Var.l(e3);
-                                    return;
-                                }
-                        }
-                    }
-                });
-                break;
-            case 1:
-                final byte b3 = 2;
-                mh3Var.a.execute(new Runnable() { // from class: ih3
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        be3 be3Var2 = be3Var;
-                        Runnable runnable2 = runnable;
-                        switch (b32) {
-                            case 0:
-                                try {
-                                    runnable2.run();
-                                    return;
-                                } catch (Exception e) {
-                                    ((oh3) be3Var2.b).l(e);
-                                    throw e;
-                                }
-                            case 1:
-                                try {
-                                    runnable2.run();
-                                    return;
-                                } catch (Exception e2) {
-                                    ((oh3) be3Var2.b).l(e2);
-                                    return;
-                                }
-                            default:
-                                oh3 oh3Var = (oh3) be3Var2.b;
-                                try {
-                                    runnable2.run();
-                                    oh3Var.k(null);
-                                    return;
-                                } catch (Exception e3) {
-                                    oh3Var.l(e3);
-                                    return;
-                                }
-                        }
-                    }
-                });
+                nh3 nh3Var = (nh3) obj;
+                Dialog dialog = nh3Var.z0;
+                if (dialog != null) {
+                    nh3Var.onDismiss(dialog);
+                    break;
+                }
                 break;
             default:
-                final byte b4 = 1;
-                mh3Var.a.execute(new Runnable() { // from class: ih3
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b4;
-                        be3 be3Var2 = be3Var;
-                        Runnable runnable2 = runnable;
-                        switch (b32) {
-                            case 0:
-                                try {
-                                    runnable2.run();
-                                    return;
-                                } catch (Exception e) {
-                                    ((oh3) be3Var2.b).l(e);
-                                    throw e;
-                                }
-                            case 1:
-                                try {
-                                    runnable2.run();
-                                    return;
-                                } catch (Exception e2) {
-                                    ((oh3) be3Var2.b).l(e2);
-                                    return;
-                                }
-                            default:
-                                oh3 oh3Var = (oh3) be3Var2.b;
-                                try {
-                                    runnable2.run();
-                                    oh3Var.k(null);
-                                    return;
-                                } catch (Exception e3) {
-                                    oh3Var.l(e3);
-                                    return;
-                                }
-                        }
-                    }
-                });
+                ImageView imageView = ((PhotoViewer) obj).H3;
+                if (imageView != null) {
+                    imageView.animate().alpha(0.0f).withEndAction(new ke8(this, (byte) 4)).setDuration(150L).start();
+                    break;
+                }
                 break;
         }
     }

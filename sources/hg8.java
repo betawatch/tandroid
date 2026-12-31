@@ -1,29 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class hg8 implements Runnable {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class hg8 implements yjf {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ xjb b;
+    public final /* synthetic */ mg8 b;
+    public final /* synthetic */ boolean c;
 
-    public /* synthetic */ hg8(xjb xjbVar, byte b) {
+    public /* synthetic */ hg8(mg8 mg8Var, boolean z, byte b) {
         this.a = b;
-        this.b = xjbVar;
+        this.b = mg8Var;
+        this.c = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // yjf
+    public final void a(Object obj) {
         byte b = this.a;
-        xjb xjbVar = this.b;
+        boolean z = this.c;
+        mg8 mg8Var = this.b;
         switch (b) {
             case 0:
-                xjbVar.dismiss();
-                break;
-            case 1:
-                xjbVar.dismiss();
+                j41.F(mg8Var.b.i0, z).j();
                 break;
             default:
-                xjbVar.onBackPressed();
+                j41.F(mg8Var.b.i0, z).j();
                 break;
         }
     }

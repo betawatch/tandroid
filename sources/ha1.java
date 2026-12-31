@@ -1,75 +1,66 @@
 // default package
 
-import java.util.HashSet;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.ui.Components.CheckBoxBase;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ha1 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ab1 b;
-    public final /* synthetic */ ze c;
-    public final /* synthetic */ HashSet d;
-    public final /* synthetic */ a7c e;
-    public final /* synthetic */ boolean f;
+public final class ha1 extends FrameLayout {
+    public final int a;
+    public final de0 b;
+    public final ImageView c;
+    public final f09 d;
+    public final xg2 e;
+    public Drawable f;
+    public Drawable h;
 
-    public /* synthetic */ ha1(ab1 ab1Var, ze zeVar, HashSet hashSet, a7c a7cVar, boolean z, byte b) {
-        this.a = b;
-        this.b = ab1Var;
-        this.c = zeVar;
-        this.d = hashSet;
-        this.e = a7cVar;
-        this.f = z;
-    }
-
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        switch (this.a) {
-            case 0:
-                final ab1 ab1Var = this.b;
-                ab1Var.getClass();
-                final byte b = 0;
-                final ze zeVar = this.c;
-                final HashSet hashSet = this.d;
-                final a7c a7cVar = this.e;
-                final boolean z = this.f;
-                nm.h3(new Runnable() { // from class: ka1
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        switch (b) {
-                            case 0:
-                                ab1Var.q0(zeVar, tLObject, hashSet, a7cVar, z, tL_error);
-                                break;
-                            default:
-                                ab1Var.p0(zeVar, tLObject, hashSet, a7cVar, z, tL_error);
-                                break;
-                        }
-                    }
-                });
-                break;
-            default:
-                final byte b2 = 1;
-                final ab1 ab1Var2 = this.b;
-                final ze zeVar2 = this.c;
-                final HashSet hashSet2 = this.d;
-                final a7c a7cVar2 = this.e;
-                final boolean z2 = this.f;
-                nm.h3(new Runnable() { // from class: ka1
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        switch (b2) {
-                            case 0:
-                                ab1Var2.q0(zeVar2, tLObject, hashSet2, a7cVar2, z2, tL_error);
-                                break;
-                            default:
-                                ab1Var2.p0(zeVar2, tLObject, hashSet2, a7cVar2, z2, tL_error);
-                                break;
-                        }
-                    }
-                });
-                break;
+    public ha1(Context context, int i) {
+        super(context);
+        this.a = i;
+        f09 f09Var = new f09(context, null);
+        this.d = f09Var;
+        f09Var.Q0 = true;
+        f09Var.I0 = true;
+        f09Var.setPadding(rf6.a0 ? pm.M(32.0f) : 0, 0, rf6.a0 ? 0 : pm.M(32.0f), 0);
+        int M = pm.M(rf6.a0 ? 2.0f : -2.0f);
+        int i2 = -pm.M(7.0f);
+        f09Var.e0 = M;
+        f09Var.f0 = i2;
+        addView(f09Var, g2i.c(-1.0f, -1));
+        de0 de0Var = new de0(context, false);
+        this.b = de0Var;
+        de0Var.setAvatarsTextSize(pm.M(18.0f));
+        de0Var.setStepFactor(0.4f);
+        de0Var.setSize(pm.M(29.0f));
+        de0Var.setCentered(true);
+        de0Var.setVisibility(8);
+        addView(de0Var, g2i.d(72, -1.0f, rf6.a0 ? 5 : 3, -2.0f, 0.0f, 0.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        bwe.s(imageView, ave.Rl, null, PorterDuff.Mode.SRC_IN);
+        int i3 = ave.c6;
+        rq9 d0 = ave.d0(ave.v0(null, i3, false), 1, -1);
+        xve M2 = bwe.M(i3);
+        imageView.setBackground(d0);
+        bwe.j(imageView, d0, null, M2, null);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setContentDescription(rf6.M0(2131752577, null));
+        addView(imageView, g2i.d(48, 48.0f, (rf6.a0 ? 3 : 5) | 16, 8.0f, 0.0f, 8.0f, 0.0f));
+        xg2 xg2Var = new xg2(21, null, context);
+        this.e = xg2Var;
+        CheckBoxBase checkBoxBase = xg2Var.getCheckBoxBase();
+        int v0 = ave.v0(null, ave.Ql, false);
+        if (checkBoxBase.x != v0) {
+            checkBoxBase.x = v0;
+            checkBoxBase.b();
         }
+        xg2Var.b(-1, ave.X5, ave.e7);
+        xg2Var.setDrawUnchecked(false);
+        xg2Var.setDrawBackgroundAsArc(3);
+        addView(xg2Var, g2i.d(24, 24.0f, (rf6.a0 ? 5 : 3) | 48, 42.0f, 32.0f, 42.0f, 0.0f));
     }
 }

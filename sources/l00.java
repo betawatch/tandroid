@@ -1,97 +1,209 @@
 // default package
 
-import android.os.Bundle;
-import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.ActionMode;
+import android.view.MotionEvent;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class l00 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
+public final class l00 extends xv3 {
+    public final /* synthetic */ byte i2;
+    public final /* synthetic */ Object j2;
 
-    public /* synthetic */ l00(Object obj, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = j;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public l00(Context context, wue wueVar, Drawable drawable) {
+        super(context, wueVar);
+        this.i2 = (byte) 0;
+        this.j2 = drawable;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        long j = this.b;
-        Object obj = this.c;
-        switch (b) {
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.i2) {
             case 0:
-                t00 t00Var = (t00) obj;
-                e T = LaunchActivity.T();
-                if (T != null) {
-                    if (!faf.C(j)) {
-                        Bundle bundle = new Bundle();
-                        if (j > 0) {
-                            bundle.putLong("user_id", j);
-                            if (j == t9f.h(t00Var.a).e()) {
-                                bundle.putBoolean("my_profile", true);
-                            }
+                super.dispatchDraw(canvas);
+                Drawable drawable = (Drawable) this.j2;
+                drawable.setBounds(0, pm.M(8.0f), pm.M(20.0f), pm.M(28.0f));
+                drawable.draw(canvas);
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // bw3
+    public final int e() {
+        switch (this.i2) {
+            case 1:
+            case 2:
+                return 3;
+            default:
+                return super.e();
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        switch (this.i2) {
+            case 3:
+                if (!cm5.b) {
+                    super.invalidate();
+                    break;
+                }
+                break;
+            default:
+                super.invalidate();
+                break;
+        }
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final InputConnection onCreateInputConnection(EditorInfo editorInfo) {
+        switch (this.i2) {
+            case 1:
+                InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
+                editorInfo.imeOptions &= -1073741825;
+                return onCreateInputConnection;
+            case 2:
+                InputConnection onCreateInputConnection2 = super.onCreateInputConnection(editorInfo);
+                if (((in8) this.j2).s) {
+                    editorInfo.imeOptions &= -1073741825;
+                }
+                return onCreateInputConnection2;
+            default:
+                return super.onCreateInputConnection(editorInfo);
+        }
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final void onFocusChanged(boolean z, int i, Rect rect) {
+        byte b = this.i2;
+        Object obj = this.j2;
+        switch (b) {
+            case 2:
+                super.onFocusChanged(z, i, rect);
+                ((in8) obj).j(z);
+                break;
+            case 3:
+                if (z) {
+                    ((h4a) obj).J.o();
+                    pm.i3(new e5a(this, (byte) 0), 200L);
+                }
+                super.onFocusChanged(z, i, rect);
+                break;
+            default:
+                super.onFocusChanged(z, i, rect);
+                break;
+        }
+    }
+
+    @Override // bw3, android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        switch (this.i2) {
+            case 1:
+                super.onSizeChanged(i, i2, i3, i4);
+                postOnAnimation(new hp1(this, (byte) 1));
+                break;
+            default:
+                super.onSizeChanged(i, i2, i3, i4);
+                break;
+        }
+    }
+
+    @Override // xv3, android.widget.EditText, android.widget.TextView
+    public final boolean onTextContextMenuItem(int i) {
+        ClipData primaryClip;
+        switch (this.i2) {
+            case 2:
+                if (i == 16908322 && (primaryClip = ((ClipboardManager) getContext().getSystemService("clipboard")).getPrimaryClip()) != null && primaryClip.getItemCount() == 1 && pm.t(primaryClip.getItemAt(0).getText(), "\n") > 0) {
+                    CharSequence text = primaryClip.getItemAt(0).getText();
+                    ArrayList arrayList = new ArrayList();
+                    StringBuilder sb = new StringBuilder();
+                    for (int i2 = 0; i2 < text.length(); i2++) {
+                        char charAt = text.charAt(i2);
+                        if (charAt == '\n') {
+                            arrayList.add(sb.toString());
+                            sb.setLength(0);
                         } else {
-                            bundle.putLong("chat_id", -j);
+                            sb.append(charAt);
                         }
-                        bundle.putBoolean("open_gifts", true);
-                        T.presentFragment(new ProfileActivity(bundle, null));
+                    }
+                    if (!TextUtils.isEmpty(sb)) {
+                        arrayList.add(sb);
+                    }
+                    if (((in8) this.j2).m(arrayList)) {
                     }
                 }
-                Runnable runnable = t00Var.h2;
-                if (runnable != null) {
-                    runnable.run();
-                }
-                t00Var.dismiss();
                 break;
-            case 1:
-                an3 an3Var = (an3) obj;
-                mk7 messagesController = an3Var.getMessagesController();
-                long j2 = this.b;
-                boolean t2 = messagesController.t2(j2, 0L, null);
-                if (t2) {
-                    an3Var.getNotificationsController().T(j2, 4, 0L);
-                } else {
-                    an3Var.getNotificationsController().T(j2, 3, 0L);
-                }
-                v41.A(an3Var, !t2, null).j();
-                an3Var.finishPreviewFragment();
-                break;
+        }
+        return super.onTextContextMenuItem(i);
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        byte b = this.i2;
+        Object obj = this.j2;
+        byte b2 = 1;
+        switch (b) {
             case 2:
-                x45 x45Var = (x45) obj;
-                e T2 = LaunchActivity.T();
-                if (T2 != null) {
-                    x45Var.dismiss();
-                    T2.presentFragment(ProfileActivity.m3(j));
+                if (isEnabled()) {
+                    if (motionEvent.getAction() == 1) {
+                        ((in8) obj).l(this);
+                    }
                     break;
                 }
                 break;
             case 3:
-                h36 h36Var = (h36) obj;
-                h36Var.dismiss();
-                s3e s3eVar = new s3e();
-                s3eVar.hash = h36Var.l1;
-                ConnectionsManager.getInstance(h36Var.a).sendRequestTyped(s3eVar, null, new b15((Object) h36Var, this.b, (Object) s3eVar, (byte) 1), 2);
-                break;
-            case 4:
-                tg8 tg8Var = (tg8) obj;
-                Bundle bundle2 = new Bundle();
-                if (j >= 0) {
-                    bundle2.putLong("user_id", j);
+                if (motionEvent.getAction() != 1 || !((h4a) obj).J.s()) {
+                    break;
                 } else {
-                    bundle2.putLong("chat_id", -j);
+                    pm.i3(new e5a(this, b2), 200L);
+                    break;
                 }
-                tg8Var.n0.L(new ProfileActivity(bundle2, null));
                 break;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // xv3, org.telegram.ui.Components.EditTextBoldCursor, android.view.View
+    public final ActionMode startActionMode(ActionMode.Callback callback, int i) {
+        switch (this.i2) {
+            case 2:
+                ActionMode startActionMode = super.startActionMode(callback, i);
+                ((in8) this.j2).h(this, startActionMode);
+                return startActionMode;
             default:
-                ((rf9) obj).f.a(Long.valueOf(j));
-                break;
+                return super.startActionMode(callback, i);
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ l00(FrameLayout frameLayout, Context context, wue wueVar, byte b) {
+        super(context, wueVar);
+        this.i2 = b;
+        this.j2 = frameLayout;
+    }
+
+    @Override // xv3, org.telegram.ui.Components.EditTextBoldCursor, android.view.View
+    public final ActionMode startActionMode(ActionMode.Callback callback) {
+        switch (this.i2) {
+            case 2:
+                ActionMode startActionMode = super.startActionMode(callback);
+                ((in8) this.j2).h(this, startActionMode);
+                return startActionMode;
+            default:
+                return super.startActionMode(callback);
         }
     }
 }

@@ -1,38 +1,22 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.content.Context;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class up0 implements ubf {
-    public final /* synthetic */ yp0 a;
-    public final /* synthetic */ anc b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ ymc e;
+public final class up0 extends kn6 {
+    public final /* synthetic */ byte n;
 
-    public /* synthetic */ up0(yp0 yp0Var, anc ancVar, long j, long j2, ymc ymcVar) {
-        this.a = yp0Var;
-        this.b = ancVar;
-        this.c = j;
-        this.d = j2;
-        this.e = ymcVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ up0(Context context, wue wueVar, byte b) {
+        super(context, wueVar);
+        this.n = b;
     }
 
-    @Override // ubf
-    public final void a(Object obj) {
-        yp0 yp0Var = this.a;
-        yp0Var.dismiss();
-        if (this.b == null) {
-            nm.i3(new j20(yp0Var, this.e, (byte) 16), 220L);
-            return;
+    @Override // kn6
+    public final int getFullHeight() {
+        switch (this.n) {
         }
-        e T = LaunchActivity.T();
-        if (T != null) {
-            yv1 ra = yv1.ra(this.c);
-            ra.whenFullyVisible(new vp0(ra, this.d, (byte) 0));
-            T.presentFragment(ra);
-        }
+        return pm.M(50.0f);
     }
 }

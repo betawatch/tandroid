@@ -1,37 +1,33 @@
 // default package
 
-import android.graphics.Color;
-import org.telegram.messenger.Utilities;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class rc {
-    public final float a;
-    public final gj2 b;
-    public final gj2 c;
+public final /* synthetic */ class rc implements mb6, zt2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
 
-    public rc(float f) {
-        this.a = f;
-        this.b = a(10.0f * f, new qc(f, (byte) 0));
-        this.c = a(4.0f * f, new qc(f, (byte) 1));
+    public /* synthetic */ rc(float f, byte b) {
+        this.a = b;
+        this.b = f;
     }
 
-    public static gj2 a(float f, qc qcVar) {
-        float pow;
-        float[] fArr = new float[32];
-        int[] iArr = new int[32];
-        for (int i = 0; i < 32; i++) {
-            fArr[i] = (i * f) / 31.0f;
-            switch (qcVar.a) {
-                case 0:
-                    pow = (float) Math.pow(Math.max(0.0d, 1.0d - (r4 / (qcVar.b * 10.0f))), 2.2d);
-                    break;
-                default:
-                    pow = (((float) Math.exp((-r4) / (qcVar.b * 0.9f))) - 0.011743626f) / 0.9882564f;
-                    break;
-            }
-            iArr[i] = Color.argb(Math.round(Utilities.i(pow, 1.0f, 0.0f) * 255.0f), ex7.d4, ex7.d4, ex7.d4);
+    @Override // zt2
+    public final void accept(Object obj) {
+        byte b = this.a;
+        float f = this.b;
+        yl8 yl8Var = (yl8) obj;
+        switch (b) {
+            case 3:
+                yl8Var.c(f);
+                break;
+            default:
+                yl8Var.R(f);
+                break;
         }
-        return new gj2(fArr, iArr, (byte) 4);
+    }
+
+    @Override // mb6
+    public final void invoke(Object obj) {
+        ((ll8) obj).q(this.b);
     }
 }

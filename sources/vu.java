@@ -1,38 +1,30 @@
 // default package
 
-import android.view.View;
+import android.content.DialogInterface;
+import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vu implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ kx b;
-    public final /* synthetic */ View c;
+public final /* synthetic */ class vu implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l b;
 
-    public /* synthetic */ vu(kx kxVar, View view) {
-        this.b = kxVar;
-        this.c = view;
+    public /* synthetic */ vu(l lVar, byte b) {
+        this.a = b;
+        this.b = lVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        View view = this.c;
-        kx kxVar = this.b;
+        l lVar = this.b;
         switch (b) {
             case 0:
-                view.post(new vu(kxVar, view));
+                lVar.o0 = null;
                 break;
             default:
-                kxVar.M.clear();
-                kxVar.O.set(null);
-                view.invalidate();
+                lVar.c.e(true);
                 break;
         }
-    }
-
-    public /* synthetic */ vu(View view, kx kxVar) {
-        this.c = view;
-        this.b = kxVar;
     }
 }

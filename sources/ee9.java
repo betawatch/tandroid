@@ -1,31 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class ee9 extends la {
-    public final af9 c;
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
 
-    public ee9(int i, af9 af9Var) {
-        super(i, false);
-        this.c = af9Var;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class ee9 implements Executor {
+    public final /* synthetic */ ExecutorService a;
+    public final /* synthetic */ c85 b;
+
+    public ee9(ExecutorService executorService, c85 c85Var) {
+        this.a = executorService;
+        this.b = c85Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && ee9.class == obj.getClass()) {
-            ee9 ee9Var = (ee9) obj;
-            int i = this.a;
-            int i2 = ee9Var.a;
-            if (i == i2 && (i == 0 || i == 3)) {
-                af9 af9Var = this.c;
-                return af9Var != null && af9Var.equals(ee9Var.c);
-            }
-            if (i == i2) {
-                return true;
-            }
-        }
-        return false;
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        this.a.execute(runnable);
     }
 }

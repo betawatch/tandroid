@@ -1,44 +1,45 @@
 // default package
 
-import android.text.Editable;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class b92 implements z52, d32 {
-    public final /* synthetic */ i92 a;
-    public final /* synthetic */ w22 b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class b92 extends kb {
+    public final /* synthetic */ o2a x;
 
-    public /* synthetic */ b92(i92 i92Var, w22 w22Var) {
-        this.a = i92Var;
-        this.b = w22Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public b92(o2a o2aVar, o2a o2aVar2) {
+        super(o2aVar2);
+        this.x = o2aVar;
     }
 
-    @Override // z52
-    public final void c(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        w22 w22Var = this.b;
-        if (messageMedia == null || messageMedia.geo == null) {
-            w22Var.W(true);
-            return;
+    @Override // kb
+    public final boolean b() {
+        boolean z;
+        boolean z2;
+        f92 f92Var = (f92) this.x.c;
+        fo5 parentLayout = f92Var.getParentLayout();
+        z = ((e) f92Var).inPreviewMode;
+        if (z || pm.S1()) {
+            return false;
         }
-        TL_iv.pageBlockMap pageblockmap = new TL_iv.pageBlockMap();
-        pageblockmap.geo = messageMedia.geo;
-        pageblockmap.zoom = 15;
-        pageblockmap.w = 600;
-        pageblockmap.h = 400;
-        i92 i92Var = this.a;
-        i92Var.N.W1(pageblockmap);
-        i92Var.s0(true);
-        w22Var.W(true);
+        z2 = ((e) f92Var).inBubbleMode;
+        return (z2 || pm.E || parentLayout == null) ? false : true;
     }
 
-    @Override // d32
-    public final void d(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
-        if (!arrayList.isEmpty()) {
-            this.a.N.f2((dc7) arrayList.get(0));
+    @Override // kb
+    public final void e(float f, float f2, boolean z) {
+        f92 f92Var = (f92) this.x.c;
+        if (f92Var.getParentLayout() != null) {
+            boolean z2 = ((ActionBarLayout) f92Var.getParentLayout()).n;
         }
-        this.b.W(true);
+    }
+
+    @Override // kb
+    public final void g(boolean z) {
+        f92 f92Var = (f92) this.x.c;
+        f92Var.w.setVisibility(0);
+        f92Var.w.animate().alpha(!z ? 1.0f : 0.0f).withEndAction(new yhf(this, z, (byte) 10)).start();
     }
 }

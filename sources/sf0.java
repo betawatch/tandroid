@@ -1,44 +1,40 @@
 // default package
 
-import android.graphics.Bitmap;
-import org.telegram.messenger.Utilities;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class sf0 implements vf0 {
-    public final /* synthetic */ wf0 a;
-    public final /* synthetic */ uug[] b;
-    public final /* synthetic */ Runnable[] c;
-    public final /* synthetic */ my5[] d;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class sf0 extends et5 {
+    public static final Pattern e = mp6.m;
 
-    public /* synthetic */ sf0(wf0 wf0Var, uug[] uugVarArr, Runnable[] runnableArr, my5[] my5VarArr) {
-        this.a = wf0Var;
-        this.b = uugVarArr;
-        this.c = runnableArr;
-        this.d = my5VarArr;
+    @Override // et5
+    public final an6 b() {
+        int i = this.d + 1;
+        this.d = i;
+        mp6 mp6Var = this.a;
+        mp6Var.g = i;
+        if (mp6Var.d() == '\n') {
+            x34 x34Var = new x34((byte) 1);
+            this.d++;
+            return x34Var;
+        }
+        if (this.d < this.c.length()) {
+            String str = this.c;
+            int i2 = this.d;
+            if (e.matcher(str.substring(i2, i2 + 1)).matches()) {
+                String str2 = this.c;
+                int i3 = this.d;
+                this.a.getClass();
+                pre preVar = new pre(str2.substring(i3, i3 + 1));
+                this.d++;
+                return preVar;
+            }
+        }
+        return e("\\");
     }
 
-    @Override // vf0
-    public final void dispose() {
-        wf0 wf0Var = this.a;
-        uug[] uugVarArr = this.b;
-        Runnable[] runnableArr = this.c;
-        my5[] my5VarArr = this.d;
-        uugVarArr[0] = null;
-        if (wf0Var.e.contains(runnableArr)) {
-            js3 js3Var = Utilities.e;
-            js3Var.getClass();
-            for (Runnable runnable : runnableArr) {
-                js3Var.a(runnable);
-            }
-            wf0Var.e.remove(runnableArr);
-        }
-        for (my5 my5Var : my5VarArr) {
-            Bitmap bitmap = (Bitmap) wf0Var.b.remove(my5Var);
-            wf0Var.c.remove(my5Var);
-            if (bitmap != null) {
-                bitmap.recycle();
-            }
-        }
+    @Override // et5
+    public final char c() {
+        return '\\';
     }
 }

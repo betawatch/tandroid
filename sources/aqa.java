@@ -1,32 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class aqa implements ubf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nsa b;
+import android.content.Context;
+import android.widget.FrameLayout;
 
-    public /* synthetic */ aqa(nsa nsaVar, byte b) {
-        this.a = b;
-        this.b = nsaVar;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class aqa extends FrameLayout {
+    public final zpa a;
+    public float b;
+    public float c;
+    public boolean d;
+    public final /* synthetic */ cqa e;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public aqa(cqa cqaVar, Context context) {
+        super(context);
+        this.e = cqaVar;
+        setVisibility(4);
+        zpa zpaVar = new zpa(cqaVar, context, (byte) 1);
+        this.a = zpaVar;
+        addView(zpaVar, new FrameLayout.LayoutParams(0, 0, 51));
     }
 
-    @Override // ubf
-    public final void a(Object obj) {
-        t8a t8aVar;
-        byte b = this.a;
-        nsa nsaVar = this.b;
-        qfb qfbVar = (qfb) obj;
-        switch (b) {
-            case 0:
-                nsaVar.getClass();
-                t8aVar = new t8a(nsaVar, qfbVar, (byte) 17);
-                break;
-            default:
-                int[] iArr = nsa.i2;
-                t8aVar = new t8a(nsaVar, qfbVar, (byte) 17);
-                break;
+    public final void a() {
+        if (this.e.P == null) {
+            return;
         }
-        nm.i3(t8aVar, 100L);
+        setTranslationX((r1.getLeft() + this.b) - ((getWidth() / 2.0f) + getLeft()));
+        setTranslationY((r0.P.getTop() + this.c) - ((getHeight() / 2.0f) + getTop()));
+    }
+
+    public final void b() {
+        zpa zpaVar;
+        setVisibility(((!this.d || (zpaVar = this.e.P) == null) ? 4 : zpaVar.getVisibility()) == 0 ? 0 : 4);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        a();
     }
 }

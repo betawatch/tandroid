@@ -1,288 +1,196 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.text.TextUtils;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.graphics.Path;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes3.dex */
-public abstract class ss9 {
-    public static EditTextBoldCursor a(Context context, ule uleVar, String str, String str2) {
-        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
-        editTextBoldCursor.setTextSize(1, 18.0f);
-        ane.X(editTextBoldCursor, yle.d5, uleVar);
-        editTextBoldCursor.setHintText(str);
-        ane.l(editTextBoldCursor, 34, yle.B6, uleVar);
-        ane.l(editTextBoldCursor, 35, yle.F6, uleVar);
-        editTextBoldCursor.setSingleLine(true);
-        editTextBoldCursor.setFocusable(true);
-        editTextBoldCursor.setTransformHintToHeaderOnFocus(false);
-        editTextBoldCursor.setTransformHintToHeader(true);
-        if (str2 == null) {
-            str2 = "";
-        }
-        editTextBoldCursor.setText(str2);
-        ane.F(editTextBoldCursor, yle.e6, yle.f6, yle.j7, uleVar);
-        editTextBoldCursor.setImeOptions(5);
-        editTextBoldCursor.setBackgroundDrawable(null);
-        editTextBoldCursor.setPadding(0, 0, 0, 0);
-        ane.C(editTextBoldCursor, yle.fg, uleVar);
-        ane.l(editTextBoldCursor, 36, yle.gg, uleVar);
-        return editTextBoldCursor;
-    }
+public final class ss9 {
+    final Path a = new Path();
+    public final float[] b = new float[1024];
+    public final float[] c = new float[1024];
+    public final float[] d = new float[1024];
+    public final float[] e = new float[4];
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public boolean j;
 
-    public static h16 b(h16 h16Var, e eVar, final es9 es9Var, final boolean z) {
-        TL_iv.textButton textbutton;
-        ts9 ts9Var = es9Var.d;
-        TL_keyboard.InlineButtonType inlineButtonType = (ts9Var == null || (textbutton = ts9Var.a) == null) ? null : textbutton.type;
-        final byte b = 1;
-        if (inlineButtonType == null) {
-            final byte b2 = 0;
-            h16Var.b(R.drawable.media_link_24, fj6.M0(2131752150, null), new Runnable() { // from class: os9
-                @Override // java.lang.Runnable
-                public final void run() {
-                    byte b3 = b2;
-                    boolean z2 = z;
-                    es9 es9Var2 = es9Var;
-                    switch (b3) {
-                        case 0:
-                            ss9.i(es9Var2, z2);
-                            break;
-                        default:
-                            ss9.h(es9Var2, z2);
-                            break;
-                    }
-                }
-            }, false);
-            h16Var.b(R.drawable.msg_copy, fj6.M0(2131751690, null), new Runnable() { // from class: os9
-                @Override // java.lang.Runnable
-                public final void run() {
-                    byte b3 = b;
-                    boolean z2 = z;
-                    es9 es9Var2 = es9Var;
-                    switch (b3) {
-                        case 0:
-                            ss9.i(es9Var2, z2);
-                            break;
-                        default:
-                            ss9.h(es9Var2, z2);
-                            break;
-                    }
-                }
-            }, false);
-            h16Var.b(R.drawable.left_status_profile, fj6.M0(2131745527, null), new kz6((Object) eVar, (Object) es9Var, z, (byte) 20), false);
-            h16Var.c0();
-            return h16Var;
+    public final void a(float[] fArr, float f, float f2, float f3, float f4) {
+        boolean z;
+        float[] fArr2;
+        float f5;
+        float f6;
+        float[] fArr3;
+        int i;
+        float f7;
+        float f8;
+        float f9;
+        boolean z2 = this.j;
+        float[] fArr4 = this.e;
+        if (z2 && this.f == f && this.g == f2 && this.h == f3 && this.i == f4 && Arrays.equals(fArr4, fArr)) {
+            return;
         }
-        if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUrl) {
-            i(es9Var, z);
-            return null;
-        }
-        if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeCopy) {
-            h(es9Var, z);
-            return null;
-        }
-        if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUserProfile) {
-            es9Var.f.t3(true);
-            k(eVar, z, new ps9(es9Var, (byte) 2));
-        }
-        return null;
-    }
-
-    public static h16 c(h16 h16Var, e eVar, final Context context, final ule uleVar, final cs9 cs9Var, final boolean z) {
-        int i = cs9Var.b;
-        TL_iv.pageBlockButtonRow d = cs9Var.d();
-        TL_keyboard.PageButton pageButton = (d == null || i < 0 || i >= d.buttons.size()) ? null : d.buttons.get(i);
-        TL_keyboard.InlineButtonType inlineButtonType = pageButton == null ? null : pageButton.type;
-        if (inlineButtonType == null) {
-            final byte b = 0;
-            h16Var.b(R.drawable.media_link_24, fj6.M0(2131752150, null), new Runnable() { // from class: qs9
-                @Override // java.lang.Runnable
-                public final void run() {
-                    byte b2 = b;
-                    boolean z2 = z;
-                    cs9 cs9Var2 = cs9Var;
-                    ule uleVar2 = uleVar;
-                    Context context2 = context;
-                    switch (b2) {
-                        case 0:
-                            ss9.e(context2, uleVar2, cs9Var2, z2);
-                            break;
-                        default:
-                            ss9.d(context2, uleVar2, cs9Var2, z2);
-                            break;
-                    }
-                }
-            }, false);
-            final byte b2 = 1;
-            h16Var.b(R.drawable.msg_copy, fj6.M0(2131751690, null), new Runnable() { // from class: qs9
-                @Override // java.lang.Runnable
-                public final void run() {
-                    byte b22 = b2;
-                    boolean z2 = z;
-                    cs9 cs9Var2 = cs9Var;
-                    ule uleVar2 = uleVar;
-                    Context context2 = context;
-                    switch (b22) {
-                        case 0:
-                            ss9.e(context2, uleVar2, cs9Var2, z2);
-                            break;
-                        default:
-                            ss9.d(context2, uleVar2, cs9Var2, z2);
-                            break;
-                    }
-                }
-            }, false);
-            h16Var.b(R.drawable.left_status_profile, fj6.M0(2131745527, null), new li7(eVar, (Object) context, (Object) uleVar, (Object) cs9Var, z, (byte) 17), false);
-            h16Var.c0();
-            return h16Var;
-        }
-        if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUrl) {
-            e(context, uleVar, cs9Var, z);
-            return null;
-        }
-        if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeCopy) {
-            d(context, uleVar, cs9Var, z);
-            return null;
-        }
-        if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUserProfile) {
-            f(eVar, context, uleVar, cs9Var, z);
-        }
-        return null;
-    }
-
-    public static void d(Context context, ule uleVar, cs9 cs9Var, boolean z) {
-        boolean c = cs9Var.c();
-        int i = cs9Var.b;
-        TL_iv.pageBlockButtonRow d = cs9Var.d();
-        TL_keyboard.PageButton pageButton = (d == null || i < 0 || i >= d.buttons.size()) ? null : d.buttons.get(i);
-        TL_keyboard.InlineButtonType inlineButtonType = pageButton == null ? null : pageButton.type;
-        g(context, uleVar, cs9Var, z, fj6.M0(c ? 2131745530 : 2131745534, null), fj6.M0(2131745538, null), inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeCopy ? ((TL_keyboard.TL_inlineButtonTypeCopy) inlineButtonType).copy_text : "", new ns9(cs9Var, (byte) 2));
-    }
-
-    public static void e(Context context, ule uleVar, cs9 cs9Var, boolean z) {
-        boolean c = cs9Var.c();
-        int i = cs9Var.b;
-        TL_iv.pageBlockButtonRow d = cs9Var.d();
-        TL_keyboard.PageButton pageButton = (d == null || i < 0 || i >= d.buttons.size()) ? null : d.buttons.get(i);
-        TL_keyboard.InlineButtonType inlineButtonType = pageButton == null ? null : pageButton.type;
-        g(context, uleVar, cs9Var, z, fj6.M0(c ? 2131745529 : 2131745533, null), fj6.M0(2131745536, null), inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUrl ? ((TL_keyboard.TL_inlineButtonTypeUrl) inlineButtonType).url : "http://", new ns9(cs9Var, (byte) 0));
-    }
-
-    public static void f(e eVar, Context context, ule uleVar, cs9 cs9Var, boolean z) {
-        boolean c = cs9Var.c();
-        LinearLayout j = y69.j(context, 1);
-        int i = 0;
-        j.setPadding(nm.M(24.0f), 0, nm.M(24.0f), 0);
-        String M0 = fj6.M0(2131745537, null);
-        int i2 = cs9Var.b;
-        TL_iv.pageBlockButtonRow d = cs9Var.d();
-        TL_keyboard.PageButton pageButton = (d == null || i2 < 0 || i2 >= d.buttons.size()) ? null : d.buttons.get(i2);
-        EditTextBoldCursor a = a(context, uleVar, M0, pageButton == null ? "" : dw9.l(pageButton.text));
-        j.addView(a, euh.o(-1, 64));
-        pj7 pj7Var = new pj7(a, eVar, z, cs9Var, (byte) 12);
-        AlertDialog$Builder alertDialog$Builder = z ? new AlertDialog$Builder(0, uleVar, context) : new ef(0, uleVar, context);
-        String M02 = fj6.M0(c ? 2131745528 : 2131745532, null);
-        ze zeVar = alertDialog$Builder.a;
-        zeVar.V = M02;
-        alertDialog$Builder.n(j);
-        alertDialog$Builder.j(fj6.M0(2131747363, null), new rh(c, (Object) pj7Var, (Object) a, (Object) cs9Var, (byte) 7));
-        if (c) {
-            alertDialog$Builder.h(fj6.M0(2131745535, null), new o79((Object) pj7Var, (byte) 13));
-            String M03 = fj6.M0(2131751521, null);
-            ns9 ns9Var = new ns9(cs9Var, (byte) 1);
-            zeVar.t0 = M03;
-            zeVar.u0 = ns9Var;
-            alertDialog$Builder.g(fj6.M0(2131752532, null), null);
-            zeVar.K0 = true;
-            i = -4;
+        float f10 = f3 / 2.0f;
+        float f11 = f + f10;
+        float f12 = f10 + f2;
+        float f13 = 0.0f;
+        float[] fArr5 = this.b;
+        if (f4 <= 0.0f || f3 <= f4 * 2.0f) {
+            z = true;
+            nt9.a(f11, f12, Math.max(0.0f, f3 - (f4 * 2.0f)), fArr, fArr5);
         } else {
-            alertDialog$Builder.g(fj6.M0(2131752532, null), null);
+            float[] fArr6 = this.c;
+            nt9.a(f11, f12, f3, fArr, fArr6);
+            int length = fArr6.length / 2;
+            int i2 = 0;
+            z = true;
+            while (true) {
+                fArr2 = this.d;
+                if (i2 >= length) {
+                    break;
+                }
+                int i3 = i2 + 1;
+                int i4 = (i3 % length) << 1;
+                int i5 = (((i2 + length) - 1) % length) << 1;
+                float f14 = -(fArr6[i4 + 1] - fArr6[i5 + 1]);
+                float f15 = f13;
+                float f16 = fArr6[i4] - fArr6[i5];
+                float hypot = (float) Math.hypot(f14, f16);
+                if (hypot > f15) {
+                    f9 = f14 / hypot;
+                    f16 /= hypot;
+                } else {
+                    f9 = f14;
+                }
+                int i6 = i2 << 1;
+                float f17 = fArr6[i6];
+                int i7 = i6 + 1;
+                if (of4.A(f12, fArr6[i7], f16, (f11 - f17) * f9) < f15) {
+                    f9 = -f9;
+                    f16 = -f16;
+                }
+                fArr2[i6] = (f9 * f4) + f17;
+                fArr2[i7] = (f16 * f4) + fArr6[i7];
+                i2 = i3;
+                f13 = f15;
+            }
+            float f18 = f13;
+            int i8 = 0;
+            while (i8 < length) {
+                int i9 = i8 << 1;
+                float f19 = fArr6[i9] - f11;
+                int i10 = i9 + 1;
+                float f20 = fArr6[i10] - f12;
+                int i11 = i8;
+                int i12 = length;
+                float hypot2 = (float) Math.hypot(f19, f20);
+                if (hypot2 <= f4) {
+                    fArr5[i9] = f11;
+                    fArr5[i10] = f12;
+                    fArr3 = fArr6;
+                } else {
+                    float f21 = f19 / hypot2;
+                    float f22 = f20 / hypot2;
+                    int i13 = -64;
+                    float f23 = Float.MAX_VALUE;
+                    while (true) {
+                        f5 = 1.0f;
+                        if (i13 >= 64) {
+                            break;
+                        }
+                        int i14 = (((i11 + i13) % i12) + i12) % i12;
+                        int i15 = (i14 + 1) % i12;
+                        int i16 = i14 << 1;
+                        float f24 = fArr2[i16];
+                        float f25 = f24 - f11;
+                        float f26 = fArr2[i16 + 1];
+                        float f27 = f26 - f12;
+                        int i17 = i15 << 1;
+                        int i18 = i13;
+                        float f28 = fArr2[i17] - f24;
+                        float f29 = fArr2[i17 + 1] - f26;
+                        int i19 = i10;
+                        float f30 = (f21 * f29) - (f22 * f28);
+                        if (Math.abs(f30) < 1.0E-9f) {
+                            f8 = f22;
+                        } else {
+                            f8 = f22;
+                            float c = c50.c(f27, f28, f25 * f29, f30);
+                            float c2 = c50.c(f27, f21, f25 * f8, f30);
+                            if (c > f18 && c2 >= f18 && c2 <= 1.0f && c < f23) {
+                                f23 = c;
+                            }
+                        }
+                        i13 = i18 + 1;
+                        f22 = f8;
+                        i10 = i19;
+                    }
+                    int i20 = i10;
+                    float f31 = f22;
+                    float min = f23 == Float.MAX_VALUE ? hypot2 - f4 : Math.min(f23, hypot2 - (0.5f * f4));
+                    int i21 = 0;
+                    while (i21 < 4 && min > f18) {
+                        float f32 = (f21 * min) + f11;
+                        float f33 = (f31 * min) + f12;
+                        int length2 = fArr6.length / 2;
+                        f6 = min;
+                        fArr3 = fArr6;
+                        float f34 = Float.MAX_VALUE;
+                        int i22 = -64;
+                        while (i22 < 64) {
+                            int i23 = (((i11 + i22) % length2) + length2) % length2;
+                            int i24 = (i23 + 1) % length2;
+                            int i25 = i23 << 1;
+                            float f35 = fArr3[i25];
+                            float f36 = fArr3[i25 + 1];
+                            int i26 = i24 << 1;
+                            float f37 = fArr3[i26] - f35;
+                            float f38 = fArr3[i26 + 1] - f36;
+                            float f39 = (f38 * f38) + (f37 * f37);
+                            if (f39 > f18) {
+                                float f40 = (((f33 - f36) * f38) + ((f32 - f35) * f37)) / f39;
+                                i = i22;
+                                f7 = Math.max(f18, Math.min(f5, f40));
+                            } else {
+                                i = i22;
+                                f7 = 0.0f;
+                            }
+                            float f41 = f32 - ((f37 * f7) + f35);
+                            float f42 = f33 - ((f38 * f7) + f36);
+                            f34 = Math.min(f34, (f42 * f42) + (f41 * f41));
+                            i22 = i + 1;
+                            f18 = 0.0f;
+                            f5 = 1.0f;
+                        }
+                        float sqrt = (float) Math.sqrt(f34);
+                        if (sqrt >= 0.99f * f4) {
+                            break;
+                        }
+                        min = Math.max(0.0f, f6 - (f4 - sqrt));
+                        i21++;
+                        fArr6 = fArr3;
+                        f18 = 0.0f;
+                        f5 = 1.0f;
+                    }
+                    f6 = min;
+                    fArr3 = fArr6;
+                    fArr5[i9] = (f21 * f6) + f11;
+                    fArr5[i20] = (f31 * f6) + f12;
+                }
+                i8 = i11 + 1;
+                length = i12;
+                fArr6 = fArr3;
+                f18 = 0.0f;
+            }
         }
-        j(alertDialog$Builder, a, i, uleVar);
-    }
-
-    public static void g(Context context, ule uleVar, cs9 cs9Var, boolean z, String str, String str2, String str3, ns9 ns9Var) {
-        LinearLayout j = y69.j(context, 1);
-        j.setPadding(nm.M(24.0f), 0, nm.M(24.0f), 0);
-        String M0 = fj6.M0(2131745537, null);
-        int i = cs9Var.b;
-        TL_iv.pageBlockButtonRow d = cs9Var.d();
-        TL_keyboard.PageButton pageButton = (d == null || i < 0 || i >= d.buttons.size()) ? null : d.buttons.get(i);
-        EditTextBoldCursor a = a(context, uleVar, M0, pageButton == null ? "" : dw9.l(pageButton.text));
-        EditTextBoldCursor a2 = a(context, uleVar, str2, str3);
-        j.addView(a, euh.o(-1, 64));
-        j.addView(a2, euh.o(-1, 64));
-        AlertDialog$Builder alertDialog$Builder = z ? new AlertDialog$Builder(0, uleVar, context) : new ef(0, uleVar, context);
-        alertDialog$Builder.a.V = str;
-        alertDialog$Builder.n(j);
-        alertDialog$Builder.j(fj6.M0(2131747363, null), new ue8((Object) a, (Object) a2, (Object) ns9Var, (byte) 7));
-        if (cs9Var.c()) {
-            alertDialog$Builder.h(fj6.M0(2131751521, null), new ns9(cs9Var, (byte) 3));
-            alertDialog$Builder.g(fj6.M0(2131752532, null), null);
-        } else {
-            alertDialog$Builder.g(fj6.M0(2131752532, null), null);
-        }
-        if (!TextUtils.isEmpty(a.getText())) {
-            a = a2;
-        }
-        j(alertDialog$Builder, a, cs9Var.c() ? -3 : 0, uleVar);
-    }
-
-    public static void h(es9 es9Var, boolean z) {
-        TL_iv.textButton textbutton;
-        ts9 ts9Var = es9Var.d;
-        TL_keyboard.InlineButtonType inlineButtonType = (ts9Var == null || (textbutton = ts9Var.a) == null) ? null : textbutton.type;
-        boolean z2 = inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeCopy;
-        String l = z2 ? ((TL_keyboard.TL_inlineButtonTypeCopy) inlineButtonType).copy_text : dw9.l(es9Var.e);
-        es9Var.f.t3(false);
-        es9Var.a.J(fj6.M0(z2 ? 2131745530 : 2131745534, null), fj6.M0(2131745538, null), l, false, !z, new ps9(es9Var, (byte) 1));
-    }
-
-    public static void i(es9 es9Var, boolean z) {
-        TL_iv.textButton textbutton;
-        ts9 ts9Var = es9Var.d;
-        TL_keyboard.InlineButtonType inlineButtonType = (ts9Var == null || (textbutton = ts9Var.a) == null) ? null : textbutton.type;
-        boolean z2 = inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUrl;
-        String str = z2 ? ((TL_keyboard.TL_inlineButtonTypeUrl) inlineButtonType).url : "http://";
-        es9Var.f.t3(false);
-        es9Var.a.J(fj6.M0(z2 ? 2131745529 : 2131745533, null), fj6.M0(2131745536, null), str, true, !z, new ps9(es9Var, (byte) 0));
-    }
-
-    public static void j(AlertDialog$Builder alertDialog$Builder, EditTextBoldCursor editTextBoldCursor, int i, ule uleVar) {
-        ze zeVar = alertDialog$Builder.a;
-        zeVar.setOnShowListener(new aj4(editTextBoldCursor, (byte) 1));
-        zeVar.r(250L);
-        if (i == 0 || !(zeVar.d(i) instanceof TextView)) {
-            return;
-        }
-        ane.X((TextView) zeVar.d(i), yle.k7, uleVar);
-    }
-
-    public static void k(e eVar, boolean z, rs9 rs9Var) {
-        if (eVar == null) {
-            return;
-        }
-        Bundle bundle = new Bundle();
-        bundle.putBoolean("onlySelect", true);
-        bundle.putBoolean("checkCanWrite", false);
-        bundle.putInt("dialogsType", 4);
-        an3 an3Var = new an3(bundle);
-        an3Var.H2 = new o79((Object) rs9Var, (byte) 12);
-        if (!z) {
-            eVar.presentFragment(an3Var);
-            return;
-        }
-        ai0 ai0Var = new ai0();
-        ai0Var.a = true;
-        eVar.showAsSheet(an3Var, ai0Var);
+        ts9.g(fArr5, this.a);
+        System.arraycopy(fArr, 0, fArr4, 0, fArr4.length);
+        this.f = f;
+        this.g = f2;
+        this.h = f3;
+        this.i = f4;
+        this.j = z;
     }
 }

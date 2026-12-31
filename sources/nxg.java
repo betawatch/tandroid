@@ -1,19 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class nxg implements s08 {
-    public static final nxg a = new nxg();
+public abstract class nxg {
+    public static final sa4 a;
+    public static final sa4 b;
+    public static final sa4[] c;
 
     static {
-        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)));
-    }
-
-    @Override // s64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+        sa4 sa4Var = new sa4("EXECUTE", 1L);
+        a = sa4Var;
+        sa4 sa4Var2 = new sa4("INIT", 1L);
+        b = sa4Var2;
+        c = new sa4[]{sa4Var, sa4Var2};
     }
 }

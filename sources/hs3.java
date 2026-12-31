@@ -1,13 +1,75 @@
 // default package
 
-import android.os.Handler;
-import android.os.Message;
+import java.util.ArrayList;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.tgnet.NativeByteBuffer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final /* synthetic */ class hs3 implements Handler.Callback {
-    @Override // android.os.Handler.Callback
-    public final boolean handleMessage(Message message) {
-        return true;
+public final /* synthetic */ class hs3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ls3 b;
+
+    public /* synthetic */ hs3(ls3 ls3Var, byte b) {
+        this.a = b;
+        this.b = ls3Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ls3 ls3Var = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = new ArrayList();
+                ArrayList arrayList2 = new ArrayList();
+                ArrayList arrayList3 = new ArrayList();
+                try {
+                    ls3Var.getMessagesStorage().b.executeFast("DELETE FROM downloading_documents WHERE state = 1 AND rowid NOT IN (SELECT rowid FROM downloading_documents WHERE state = 1 ORDER BY date DESC LIMIT 100)").stepThis().dispose();
+                    SQLiteCursor queryFinalized = ls3Var.getMessagesStorage().b.queryFinalized("SELECT data, state FROM downloading_documents ORDER BY date DESC", new Object[0]);
+                    while (queryFinalized.next()) {
+                        NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
+                        int intValue = queryFinalized.intValue(1);
+                        if (byteBufferValue != null) {
+                            fac TLdeserialize = fac.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
+                            if (TLdeserialize != null) {
+                                kvd.b(TLdeserialize, byteBufferValue, zhf.h(ls3Var.currentAccount).n);
+                                z77 z77Var = new z77(ls3Var.currentAccount, TLdeserialize, false, false);
+                                arrayList3.add(z77Var);
+                                if (intValue == 0) {
+                                    arrayList.add(z77Var);
+                                } else {
+                                    arrayList2.add(z77Var);
+                                }
+                            }
+                            byteBufferValue.reuse();
+                        }
+                    }
+                    queryFinalized.dispose();
+                } catch (Exception e) {
+                    qe4.g(e, true);
+                }
+                ls3Var.getFileLoader().m(arrayList);
+                ls3Var.getFileLoader().m(arrayList2);
+                pm.h3(new ov2(ls3Var, arrayList, arrayList2, (byte) 13));
+                break;
+            case 1:
+                ls3Var.getNotificationCenter().a(ls3Var, ws7.b2);
+                ls3Var.getNotificationCenter().a(ls3Var, ws7.a2);
+                ls3Var.getNotificationCenter().a(ls3Var, ws7.Z1);
+                ls3Var.getNotificationCenter().a(ls3Var, ws7.Y1);
+                ls3Var.getNotificationCenter().a(ls3Var, ws7.T1);
+                ls3Var.getNotificationCenter().a(ls3Var, ws7.U1);
+                ls3Var.s(false);
+                break;
+            default:
+                try {
+                    ls3Var.getMessagesStorage().b.executeFast("DELETE FROM downloading_documents WHERE state = 1").stepThis().dispose();
+                    break;
+                } catch (Exception e2) {
+                    qe4.g(e2, true);
+                    return;
+                }
+        }
     }
 }

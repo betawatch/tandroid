@@ -1,14 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class rm4 extends fo9 {
-    public final float c;
-    public final int d;
+import android.os.Build;
+import android.util.SparseBooleanArray;
 
-    public rm4(float f, float f2, float f3, int i) {
-        super(f, f2);
-        this.c = f3;
-        this.d = i;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class rm4 {
+    public final SparseBooleanArray a;
+
+    public rm4(SparseBooleanArray sparseBooleanArray) {
+        this.a = sparseBooleanArray;
+    }
+
+    public final int a(int i) {
+        SparseBooleanArray sparseBooleanArray = this.a;
+        a7i.j(i, sparseBooleanArray.size());
+        return sparseBooleanArray.keyAt(i);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof rm4) {
+            rm4 rm4Var = (rm4) obj;
+            SparseBooleanArray sparseBooleanArray = rm4Var.a;
+            int i = Build.VERSION.SDK_INT;
+            SparseBooleanArray sparseBooleanArray2 = this.a;
+            if (i >= 24) {
+                return sparseBooleanArray2.equals(sparseBooleanArray);
+            }
+            if (sparseBooleanArray2.size() == sparseBooleanArray.size()) {
+                for (int i2 = 0; i2 < sparseBooleanArray2.size(); i2++) {
+                    if (a(i2) == rm4Var.a(i2)) {
+                    }
+                }
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i = Build.VERSION.SDK_INT;
+        SparseBooleanArray sparseBooleanArray = this.a;
+        if (i >= 24) {
+            return sparseBooleanArray.hashCode();
+        }
+        int size = sparseBooleanArray.size();
+        for (int i2 = 0; i2 < sparseBooleanArray.size(); i2++) {
+            size = (size * 31) + a(i2);
+        }
+        return size;
     }
 }

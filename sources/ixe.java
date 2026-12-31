@@ -1,50 +1,95 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.app.Activity;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.graphics.BlendMode;
+import android.graphics.Paint;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.os.Build;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.Components.RadialProgress2;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class ixe extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ xxe c;
+public final class ixe extends qb9 {
+    public final Context c;
+    public final /* synthetic */ kxe d;
 
-    public /* synthetic */ ixe(xxe xxeVar, boolean z, byte b) {
-        this.a = b;
-        this.c = xxeVar;
-        this.b = z;
+    public ixe(kxe kxeVar, Context context) {
+        this.d = kxeVar;
+        this.c = context;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        int i;
-        byte b = this.a;
-        xxe xxeVar = this.c;
-        boolean z = this.b;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                xxeVar.e1(z ? 1.0f : 0.0f);
-                if (!z) {
-                    Activity parentActivity = xxeVar.getParentActivity();
-                    i = ((e) xxeVar).classGuid;
-                    nm.l3(parentActivity, i);
-                    xxeVar.v0.setVisibility(8);
-                    xxeVar.c1(true);
-                    break;
-                } else {
-                    xxeVar.u0.setVisibility(8);
-                    break;
-                }
-            default:
-                if (!z) {
-                    xxeVar.s0.setVisibility(8);
-                    break;
-                }
-                break;
+    @Override // qb9
+    public final boolean D(rc9 rc9Var) {
+        return false;
+    }
+
+    @Override // vb9
+    public final int b() {
+        ArrayList arrayList = this.d.Z0;
+        if (arrayList != null) {
+            return arrayList.size();
         }
+        return 0;
+    }
+
+    @Override // vb9
+    public final int d(int i) {
+        return 0;
+    }
+
+    @Override // vb9
+    public final void t(rc9 rc9Var, int i) {
+        BlendMode blendMode;
+        m78 m78Var = (m78) rc9Var.a;
+        kxe kxeVar = this.d;
+        m78Var.setPattern((mbd) kxeVar.Z0.get(i));
+        m78Var.getImageReceiver().r1 = new PorterDuffColorFilter(kxeVar.o1, kxeVar.x1);
+        if (Build.VERSION.SDK_INT >= 29) {
+            int i2 = 0;
+            if (kxeVar.b == 1) {
+                int C0 = ave.C0(ave.Ae);
+                long j = kxeVar.w.l;
+                int i3 = (int) j;
+                if (i3 != 0) {
+                    i2 = i3;
+                } else if (j == 0) {
+                    i2 = C0;
+                }
+            } else if (kxeVar.G1 instanceof g5g) {
+                i2 = kxeVar.h1;
+            }
+            if (i2 == 0 || kxeVar.q1 < 0.0f) {
+                m78Var.getImageReceiver().O(null);
+                return;
+            }
+            ImageReceiver imageReceiver = kxeVar.C0.getImageReceiver();
+            blendMode = BlendMode.SOFT_LIGHT;
+            imageReceiver.O(blendMode);
+        }
+    }
+
+    @Override // vb9
+    public final rc9 x(ViewGroup viewGroup, int i) {
+        int i2 = this.d.M1;
+        je8 je8Var = new je8(this, (byte) 26);
+        m78 m78Var = new m78(this.c);
+        m78Var.K = new RectF();
+        int i3 = zhf.w0;
+        m78Var.N = i3;
+        m78Var.setRoundRadius(pm.M(6.0f));
+        m78Var.b0 = i2;
+        m78Var.a0 = je8Var;
+        RadialProgress2 radialProgress2 = new RadialProgress2(m78Var, null);
+        m78Var.L = radialProgress2;
+        radialProgress2.o(pm.M(30.0f), pm.M(30.0f), pm.M(70.0f), pm.M(70.0f));
+        m78Var.U = new Paint(3);
+        m78Var.W = ls3.q(i3).k();
+        m78Var.setOutlineProvider(new jk((byte) 6));
+        m78Var.setClipToOutline(true);
+        return new bb9(m78Var);
     }
 }

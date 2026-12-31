@@ -1,31 +1,53 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class rdc extends mdc {
-    public long query_id;
-    public String result_id;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "inputMediaAreaVenue";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class rdc extends hdc {
+    @Override // hdc, org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.coordinates = ndc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.query_id = inputSerializedData.readInt64(z);
-        this.result_id = inputSerializedData.readString(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1300094593);
-        this.coordinates.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.query_id);
-        outputSerializedData.writeString(this.result_id);
+        int readInt32 = inputSerializedData.readInt32(z) & (-524289);
+        this.flags = readInt32;
+        this.name_hidden = TLObject.hasFlag(readInt32, 1);
+        this.saved = TLObject.hasFlag(this.flags, 4);
+        this.converted = TLObject.hasFlag(this.flags, 8);
+        this.upgraded = TLObject.hasFlag(this.flags, 32);
+        this.refunded = TLObject.hasFlag(this.flags, 512);
+        this.can_upgrade = TLObject.hasFlag(this.flags, 1024);
+        this.prepaid_upgrade = TLObject.hasFlag(this.flags, TLObject.FLAG_13);
+        this.upgrade_separate = TLObject.hasFlag(this.flags, 65536);
+        this.auction_acquired = TLObject.hasFlag(this.flags, 131072);
+        this.gift = fwc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.message = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.convert_stars = inputSerializedData.readInt64(z);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.upgrade_msg_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 256)) {
+            this.upgrade_stars = inputSerializedData.readInt64(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2048)) {
+            this.from_id = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_12)) {
+            this.peer = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.saved_id = inputSerializedData.readInt64(z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_14)) {
+            this.prepaid_upgrade_hash = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 32768)) {
+            this.gift_msg_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 262144)) {
+            this.to_id = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
     }
 }

@@ -1,73 +1,16 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Shader;
-import android.graphics.Typeface;
-import android.text.Layout;
-import android.text.TextPaint;
-import android.widget.TextView;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class v25 extends TextView {
-    public int a;
-    public float b;
-    public Typeface c;
-    public final Paint d;
-    public int e;
-
-    public v25(Context context) {
-        super(context);
-        this.a = -1;
-        Paint paint = new Paint();
-        this.d = paint;
-        this.e = -1;
-        setSingleLine();
-        setEllipsize(null);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class v25 extends Exception {
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public v25(String str) {
+        this(str, wd9.e);
+        mp4 mp4Var = vr5.b;
     }
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        Layout layout = getLayout();
-        if (layout == null || layout.getLineCount() <= 0 || layout.getLineWidth(0) <= ((getWidth() - getPaddingLeft()) - getPaddingRight()) + 0.5f) {
-            super.draw(canvas);
-            return;
-        }
-        int width = getWidth();
-        int height = getHeight();
-        int M = nm.M(18.0f);
-        int i = this.e;
-        Paint paint = this.d;
-        if (i != width) {
-            this.e = width;
-            paint.setShader(new LinearGradient(width - M, 0.0f, width, 0.0f, 0, -16777216, Shader.TileMode.CLAMP));
-        }
-        float f = width;
-        float f2 = height;
-        int saveLayer = canvas.saveLayer(0.0f, 0.0f, f, f2, null);
-        super.draw(canvas);
-        canvas.drawRect(width - M, 0.0f, f, f2, paint);
-        canvas.restoreToCount(saveLayer);
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        TextPaint paint = getPaint();
-        if (this.a < 0 || this.b != paint.getTextSize() || this.c != paint.getTypeface()) {
-            this.b = paint.getTextSize();
-            this.c = paint.getTypeface();
-            this.a = (int) Math.ceil((paint.measureText("abcdefghijklmnopqrstuvwxyz") / 26.0f) * 11.0f);
-        }
-        int paddingRight = getPaddingRight() + getPaddingLeft() + this.a;
-        if (getMeasuredWidth() > paddingRight) {
-            setMeasuredDimension(paddingRight, getMeasuredHeight());
-        }
+    public v25(String str, wd9 wd9Var) {
+        super(str);
+        vr5.q(wd9Var);
     }
 }

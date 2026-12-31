@@ -1,68 +1,68 @@
 // default package
 
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Bitmap;
+import android.media.MediaDescription;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class fw6 extends uv6 {
-    public String B;
-    public String C;
-    public String D;
-    public int E;
-    public int F;
-    public int G;
-    public boolean H;
-    public CharSequence I;
-    public TLRPC.Document J;
-    public TLRPC.Photo K;
-    public TLRPC.PhotoSize L;
-    public TLRPC.PhotoSize M;
-    public ntb N;
-    public HashMap O;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class fw6 implements Parcelable {
+    public static final Parcelable.Creator<fw6> CREATOR = new m41((byte) 26);
+    public final String a;
+    public final CharSequence b;
+    public final CharSequence c;
+    public final CharSequence d;
+    public final Bitmap e;
+    public byte[] f;
+    public final Uri h;
+    public final Bundle n;
+    public final Uri r;
+    public MediaDescription s;
 
-    @Override // uv6
-    public final String a() {
-        if (this.L != null) {
-            pg4.I(t9f.w0);
-            return pg4.M(this.L, null, true, true).getAbsolutePath();
-        }
-        if (this.J == null) {
-            return zt5.w(this.C).getAbsolutePath();
-        }
-        pg4.I(t9f.w0);
-        return pg4.M(this.J, null, true, true).getAbsolutePath();
+    public fw6(String str, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, Bitmap bitmap, Uri uri, Bundle bundle, Uri uri2) {
+        this.a = str;
+        this.b = charSequence;
+        this.c = charSequence2;
+        this.d = charSequence3;
+        this.e = bitmap;
+        this.h = uri;
+        this.n = bundle;
+        this.r = uri2;
     }
 
-    /* renamed from: f, reason: merged with bridge method [inline-methods] */
-    public final fw6 clone() {
-        fw6 fw6Var = new fw6();
-        fw6Var.B = this.B;
-        fw6Var.C = this.C;
-        fw6Var.D = this.D;
-        fw6Var.E = this.E;
-        fw6Var.F = this.F;
-        fw6Var.G = this.G;
-        fw6Var.H = this.H;
-        fw6Var.I = this.I;
-        fw6Var.J = this.J;
-        fw6Var.K = this.K;
-        fw6Var.L = this.L;
-        fw6Var.M = this.M;
-        fw6Var.N = this.N;
-        fw6Var.O = this.O;
-        return fw6Var;
+    public final MediaDescription a() {
+        MediaDescription mediaDescription = this.s;
+        if (mediaDescription != null) {
+            return mediaDescription;
+        }
+        MediaDescription.Builder builder = new MediaDescription.Builder();
+        builder.setMediaId(this.a);
+        builder.setTitle(this.b);
+        builder.setSubtitle(this.c);
+        builder.setDescription(this.d);
+        builder.setIconBitmap(this.e);
+        builder.setIconUri(this.h);
+        builder.setExtras(this.n);
+        builder.setMediaUri(this.r);
+        MediaDescription build = builder.build();
+        this.s = build;
+        return build;
     }
 
-    public final String g() {
-        if (this.L != null) {
-            pg4.I(t9f.w0);
-            return pg4.M(this.L, null, true, true).getAbsolutePath();
-        }
-        if (this.J == null) {
-            return this.C;
-        }
-        pg4.I(t9f.w0);
-        return pg4.M(this.J, null, true, true).getAbsolutePath();
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final String toString() {
+        return ((Object) this.b) + ", " + ((Object) this.c) + ", " + ((Object) this.d);
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        a().writeToParcel(parcel, i);
     }
 }

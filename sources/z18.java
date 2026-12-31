@@ -1,55 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class z18 implements ea6, jc1 {
-    public final z96 a;
-    public final uu4 b;
-    public a28 c;
-    public final /* synthetic */ b28 d;
-
-    public z18(b28 b28Var, z96 z96Var, uu4 uu4Var) {
-        uu4Var.getClass();
-        this.d = b28Var;
-        this.a = z96Var;
-        this.b = uu4Var;
-        z96Var.a(this);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class z18 extends qb9 {
+    @Override // qb9
+    public final boolean D(rc9 rc9Var) {
+        return true;
     }
 
-    @Override // ea6
-    public final void b(ha6 ha6Var, x96 x96Var) {
-        if (x96Var == x96.ON_START) {
-            b28 b28Var = this.d;
-            vt vtVar = b28Var.b;
-            uu4 uu4Var = this.b;
-            vtVar.addLast(uu4Var);
-            a28 a28Var = new a28(b28Var, uu4Var);
-            uu4Var.b.add(a28Var);
-            b28Var.c();
-            uu4Var.c = new f23(0, b28Var, b28.class, "updateEnabledCallbacks", "updateEnabledCallbacks()V", 0, (byte) 4);
-            this.c = a28Var;
-            return;
-        }
-        if (x96Var != x96.ON_STOP) {
-            if (x96Var == x96.ON_DESTROY) {
-                cancel();
-            }
-        } else {
-            a28 a28Var2 = this.c;
-            if (a28Var2 != null) {
-                a28Var2.cancel();
-            }
-        }
+    @Override // vb9
+    public final int b() {
+        return y18.a().size();
     }
 
-    @Override // jc1
-    public final void cancel() {
-        this.a.b(this);
-        this.b.b.remove(this);
-        a28 a28Var = this.c;
-        if (a28Var != null) {
-            a28Var.cancel();
+    @Override // vb9
+    public final void t(rc9 rc9Var, int i) {
+        o18 o18Var = (o18) rc9Var.a;
+        y18 y18Var = (y18) y18.a().get(i);
+        o18Var.getClass();
+        o18Var.setTypeface(y18Var.b());
+        String str = y18Var.c;
+        if (str == null) {
+            str = rf6.N0(y18Var.b);
         }
-        this.c = null;
+        o18Var.setText(str);
     }
 }

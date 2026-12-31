@@ -1,64 +1,37 @@
 // default package
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import java.lang.ref.WeakReference;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class ume {
-    public int a;
-    public int b = -1;
-    public byte c;
-    public float d;
-    public WeakReference e;
-    public ule f;
-    public int g;
-    public PorterDuff.Mode h;
-    public PorterDuffColorFilter i;
-    public WeakReference j;
-    public boolean k;
-    public byte l;
-    public boolean m;
-    public xme n;
-    public yme o;
+public final class ume extends TLMethod {
+    public boolean add_to_recent;
+    private int flags;
+    public h4c peer;
+    public qqc reaction;
+    public int story_id;
 
-    public final boolean a() {
-        WeakReference weakReference = this.e;
-        return weakReference != null && weakReference.get() == null;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return g8d.a(inputSerializedData, i, z);
     }
 
-    public final int b() {
-        int i = this.a;
-        int i2 = this.b;
-        byte b = this.c;
-        float f = this.d;
-        ule uleVar = this.f;
-        if (uleVar == null) {
-            WeakReference weakReference = this.e;
-            uleVar = weakReference != null ? (ule) weakReference.get() : null;
-        }
-        return ane.P(i, i2, b, f, uleVar);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "stories.sendReaction";
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void c(int i, int i2, int i3, float f, ule uleVar) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = f;
-        if (uleVar == null) {
-            this.e = null;
-            this.f = null;
-            return;
-        }
-        Class<?> cls = uleVar.getClass();
-        if (cls.isSynthetic() || cls.getName().contains("$$Lambda") || cls.getName().contains("$$ExternalSynthetic")) {
-            this.e = null;
-            this.f = uleVar;
-        } else {
-            this.e = new WeakReference(uleVar);
-            this.f = null;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2144810674);
+        int flag = TLObject.setFlag(this.flags, 1, this.add_to_recent);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.story_id);
+        this.reaction.serializeToStream(outputSerializedData);
     }
 }

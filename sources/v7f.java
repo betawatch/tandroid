@@ -1,35 +1,30 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.Components.UndoView;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class v7f implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ UndoView b;
+public final class v7f {
+    public static final v7f a;
+    public static final v7f b;
+    public static final v7f c;
+    public static final /* synthetic */ v7f[] d;
 
-    public /* synthetic */ v7f(UndoView undoView, byte b) {
-        this.a = b;
-        this.b = undoView;
+    static {
+        v7f v7fVar = new v7f("TOP", 0);
+        a = v7fVar;
+        v7f v7fVar2 = new v7f("LEFT", 1);
+        b = v7fVar2;
+        v7f v7fVar3 = new v7f("BOTTOM", 2);
+        c = v7fVar3;
+        d = new v7f[]{v7fVar, v7fVar2, v7fVar3};
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        UndoView undoView = this.b;
-        switch (b) {
-            case 0:
-                int i = UndoView.m0;
-                if (undoView.a()) {
-                    undoView.d(1, false);
-                    break;
-                }
-                break;
-            default:
-                int i2 = UndoView.m0;
-                undoView.d(1, false);
-                break;
-        }
+    public static v7f valueOf(String str) {
+        return (v7f) Enum.valueOf(v7f.class, str);
+    }
+
+    public static v7f[] values() {
+        return (v7f[]) d.clone();
     }
 }

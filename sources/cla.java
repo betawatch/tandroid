@@ -1,89 +1,60 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class cla {
-    public final bma a;
-    public final bma b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class cla extends ei8 {
+    public final /* synthetic */ dla a;
 
-    public cla(bma bmaVar, bma bmaVar2) {
-        bmaVar.getClass();
-        bmaVar2.getClass();
-        this.a = bmaVar;
-        this.b = bmaVar2;
+    public cla(dla dlaVar) {
+        this.a = dlaVar;
     }
 
-    public final double a() {
-        Double d = this.a.d();
-        if (d != null) {
-            double doubleValue = d.doubleValue();
-            if (0.0d <= doubleValue && doubleValue <= 1.0d) {
-                return doubleValue;
-            }
-        }
-        Double d2 = this.b.d();
-        if (d2 != null) {
-            double doubleValue2 = d2.doubleValue();
-            if (0.0d <= doubleValue2 && doubleValue2 <= 1.0d) {
-                return doubleValue2;
-            }
-        }
-        return 1.0d;
+    @Override // ei8, ki8
+    public final boolean K() {
+        return true;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x004a, code lost:
-    
-        if (r5.b.a(r0) != r4) goto L21;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x004c, code lost:
-    
-        return r4;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x0040, code lost:
-    
-        if (r5.a.a(r0) != r4) goto L18;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0035  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0022  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object b(xy2 xy2Var) {
-        bla blaVar;
-        int i;
-        if (xy2Var instanceof bla) {
-            blaVar = (bla) xy2Var;
-            int i2 = blaVar.c;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                blaVar.c = i2 - TLObject.FLAG_31;
-                Object obj = blaVar.a;
-                i = blaVar.c;
-                sz2 sz2Var = sz2.a;
-                if (i != 0) {
-                    wzh.b(obj);
-                    blaVar.c = 1;
+    @Override // ei8, ki8
+    public final li8 M(z77 z77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        ImageReceiver imageReceiver;
+        hc2 hc2Var;
+        z77 messageObject;
+        ela elaVar = this.a.c;
+        yja yjaVar = elaVar.r;
+        if (yjaVar != null) {
+            int childCount = yjaVar.getChildCount();
+            for (int i2 = 0; i2 < childCount; i2++) {
+                View childAt = elaVar.r.getChildAt(i2);
+                if (!(childAt instanceof hc2) || z77Var == null || (messageObject = (hc2Var = (hc2) childAt).getMessageObject()) == null || messageObject.j1() != z77Var.j1()) {
+                    imageReceiver = null;
                 } else {
-                    if (i != 1) {
-                        if (i == 2) {
-                            wzh.b(obj);
-                            return a8f.a;
-                        }
-                        rfe.b("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    wzh.b(obj);
+                    ArrayList arrayList = messageObject.s0;
+                    imageReceiver = (arrayList == null || i < 0 || i >= arrayList.size()) ? hc2Var.b2(i) : hc2Var.b2(((Integer) messageObject.s0.get(i)).intValue());
                 }
-                blaVar.c = 2;
+                if (imageReceiver != null) {
+                    int[] iArr = new int[2];
+                    childAt.getLocationInWindow(iArr);
+                    li8 li8Var = new li8();
+                    li8Var.b = iArr[0];
+                    li8Var.c = childAt.getPaddingTop() + iArr[1];
+                    li8Var.d = elaVar.r;
+                    li8Var.m = null;
+                    li8Var.a = imageReceiver;
+                    if (z) {
+                        li8Var.e = imageReceiver.o();
+                    }
+                    li8Var.h = imageReceiver.y();
+                    li8Var.j = 0;
+                    li8Var.i = 0;
+                    return li8Var;
+                }
             }
         }
-        blaVar = new bla(this, xy2Var);
-        Object obj2 = blaVar.a;
-        i = blaVar.c;
-        sz2 sz2Var2 = sz2.a;
-        if (i != 0) {
-        }
-        blaVar.c = 2;
+        return null;
     }
 }

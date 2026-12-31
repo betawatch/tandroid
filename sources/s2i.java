@@ -1,23 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public interface s2i {
-    boolean a(Object obj);
+public final class s2i implements lw7 {
+    public static final s2i a = new s2i();
 
-    void b(Object obj);
+    static {
+        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)));
+    }
 
-    void c(Object obj, byte[] bArr, int i, int i2, vgg vggVar);
-
-    void d(Object obj, whe wheVar);
-
-    boolean e(ith ithVar, ith ithVar2);
-
-    void f(ith ithVar, ith ithVar2);
-
-    int g(ith ithVar);
-
-    Object zza();
-
-    int zzb(Object obj);
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
+    }
 }

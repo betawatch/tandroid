@@ -1,22 +1,14 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.tl.TL_chatlists;
-import org.telegram.ui.ActionBar.e;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class ek4 extends si9 {
+    public final float c;
+    public final int d;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class ek4 extends ck4 {
-    public final /* synthetic */ fk4 I;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ek4(fk4 fk4Var, Context context, e eVar, int i, int i2) {
-        super(context, eVar, i, i2);
-        this.I = fk4Var;
-    }
-
-    @Override // ck4
-    public final void b(TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite) {
-        this.I.e.z0(tL_exportedChatlistInvite);
+    public ek4(float f, float f2, float f3, int i) {
+        super(f, f2);
+        this.c = f3;
+        this.d = i;
     }
 }

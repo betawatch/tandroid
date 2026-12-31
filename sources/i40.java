@@ -1,236 +1,280 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
+import android.os.SystemClock;
 import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ImageView;
+import android.util.Log;
+import java.io.File;
 import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
+import java.util.Collections;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class i40 extends bh9 {
-    public final Activity c;
-    public ArrayList d = new ArrayList();
-    public String e;
-    public g40 f;
-    public boolean h;
-    public final /* synthetic */ j40 n;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class i40 implements vri {
+    public long a;
+    public Object b;
+    public Object c;
 
-    public i40(j40 j40Var, Activity activity) {
-        this.n = j40Var;
-        this.c = activity;
-    }
-
-    @Override // bh9
-    public final boolean D(ci9 ci9Var) {
-        return (this.n.n2 && ci9Var.b() == 0) ? false : true;
-    }
-
-    public final void E(String str) {
-        if (this.f != null) {
-            Utilities.g.a(this.f);
-            this.f = null;
-        }
-        if (str == null) {
-            this.e = null;
-            this.d.clear();
-            f();
-        } else {
-            js3 js3Var = Utilities.g;
-            g40 g40Var = new g40(this, str, (byte) 0);
-            this.f = g40Var;
-            js3Var.c(g40Var, 300L);
+    public i40(byte b) {
+        switch (b) {
+            case 3:
+                this.b = new ArrayList();
+                this.c = new ArrayList();
+                this.a = -1L;
+                break;
+            default:
+                this.a = 0L;
+                this.b = zye.a;
+                this.c = null;
+                break;
         }
     }
 
-    @Override // gh9
-    public final int b() {
-        int size;
-        j40 j40Var = this.n;
-        boolean z = j40Var.n2;
-        if (j40Var.o1) {
-            size = this.d.size();
-        } else {
-            if (j40Var.p2.size() <= 1) {
-                return 0;
+    public static String c(long j, String str, String str2) {
+        try {
+            JSONObject jSONObject = new JSONObject();
+            jSONObject.put("token", str);
+            jSONObject.put("appVersion", str2);
+            jSONObject.put("timestamp", j);
+            return jSONObject.toString();
+        } catch (JSONException e) {
+            Log.w("FirebaseMessaging", "Failed to encode token: " + e);
+            return null;
+        }
+    }
+
+    public static i40 f(String str) {
+        Object obj = null;
+        if (TextUtils.isEmpty(str)) {
+            return null;
+        }
+        if (!str.startsWith("{")) {
+            return new i40(0L, str, obj);
+        }
+        try {
+            JSONObject jSONObject = new JSONObject(str);
+            return new i40(jSONObject.getLong("timestamp"), jSONObject.getString("token"), jSONObject.getString("appVersion"));
+        } catch (JSONException e) {
+            Log.w("FirebaseMessaging", "Failed to parse token: " + e);
+            return null;
+        }
+    }
+
+    public static boolean g(uad uadVar, uad uadVar2) {
+        hrc hrcVar;
+        if (uadVar == null || uadVar2 == null) {
+            return uadVar == uadVar2;
+        }
+        hrc hrcVar2 = uadVar.rect;
+        return hrcVar2 != null && (hrcVar = uadVar2.rect) != null && hrcVar2.x == hrcVar.x && hrcVar2.y == hrcVar.y && hrcVar2.w == hrcVar.w && hrcVar2.h == hrcVar.h;
+    }
+
+    public static boolean h(xad xadVar, xad xadVar2) {
+        if ((xadVar instanceof cbd) && (xadVar2 instanceof cbd)) {
+            cbd cbdVar = (cbd) xadVar;
+            cbd cbdVar2 = (cbd) xadVar2;
+            return g(cbdVar.primary, cbdVar2.primary) && g(cbdVar.secondary, cbdVar2.secondary);
+        }
+        if ((xadVar instanceof yad) && (xadVar2 instanceof yad)) {
+            yad yadVar = (yad) xadVar;
+            yad yadVar2 = (yad) xadVar2;
+            return yadVar.swapped == yadVar2.swapped && yadVar.pip == yadVar2.pip;
+        }
+        if ((xadVar instanceof bbd) && (xadVar2 instanceof bbd)) {
+            vad vadVar = ((bbd) xadVar).shape;
+            return vadVar != null && vadVar == ((bbd) xadVar2).shape;
+        }
+        if ((xadVar instanceof zad) && (xadVar2 instanceof zad)) {
+            zad zadVar = (zad) xadVar;
+            zad zadVar2 = (zad) xadVar2;
+            return zadVar.left == zadVar2.left && zadVar.bottom == zadVar2.bottom;
+        }
+        if (!(xadVar instanceof abd) || !(xadVar2 instanceof abd)) {
+            return false;
+        }
+        abd abdVar = (abd) xadVar;
+        abd abdVar2 = (abd) xadVar2;
+        return abdVar.x == abdVar2.x && abdVar.y == abdVar2.y;
+    }
+
+    public final j40 a() {
+        Object obj;
+        if (!((zye) this.b).p() && (obj = this.c) != null) {
+            a7i.f(((zye) this.b).b(obj) != -1);
+        }
+        return new j40(this);
+    }
+
+    public final synchronized tad b(int i, int i2) {
+        ArrayList arrayList = new ArrayList((ArrayList) this.c);
+        Collections.sort(arrayList, new eh7((byte) 27));
+        xad[] xadVarArr = new xad[4];
+        boolean[] zArr = new boolean[4];
+        ArrayList arrayList2 = new ArrayList();
+        int i3 = 0;
+        boolean z = true;
+        while (true) {
+            if (i3 >= arrayList.size()) {
+                break;
             }
-            size = j40Var.p2.size();
-        }
-        return size + (z ? 1 : 0);
-    }
-
-    @Override // gh9
-    public final int d(int i) {
-        return (this.n.n2 && i == 0) ? 1 : 0;
-    }
-
-    @Override // gh9
-    public final void f() {
-        super.f();
-        j40 j40Var = this.n;
-        View view = j40Var.n1;
-        r30 r30Var = j40Var.q1;
-        final byte b = 1;
-        if ((j40Var.p2.size() > 1) != this.h) {
-            boolean z = j40Var.p2.size() > 1;
-            this.h = z;
-            if (z) {
-                r30Var.setVisibility(0);
-                r30Var.setTranslationY(nm.q.y);
-                r30Var.animate().translationY(0.0f).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: f40
-                    public final /* synthetic */ i40 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                        byte b2 = r2;
-                        i40 i40Var = this.b;
-                        switch (b2) {
-                            case 0:
-                                i40Var.n.b.invalidate();
-                                break;
-                            default:
-                                i40Var.n.b.invalidate();
-                                break;
-                        }
-                    }
-                }).setDuration(420L).setInterpolator(i63.h).start();
-            } else {
-                r30Var.animate().translationY(nm.q.y).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: f40
-                    public final /* synthetic */ i40 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                        byte b2 = b;
-                        i40 i40Var = this.b;
-                        switch (b2) {
-                            case 0:
-                                i40Var.n.b.invalidate();
-                                break;
-                            default:
-                                i40Var.n.b.invalidate();
-                                break;
-                        }
-                    }
-                }).setDuration(420L).setInterpolator(i63.h).withEndAction(new qz(this, (byte) 7)).start();
+            nr9 nr9Var = (nr9) arrayList.get(i3);
+            xad xadVar = nr9Var.d;
+            char c = xadVar instanceof cbd ? (char) 0 : xadVar instanceof yad ? (char) 1 : xadVar instanceof bbd ? (char) 2 : (char) 3;
+            xad xadVar2 = xadVarArr[c];
+            xad xadVar3 = xadVar2;
+            if (xadVar2 == null) {
+                if (c == 1) {
+                    xadVar3 = new yad();
+                } else if (c != 2) {
+                    xadVar3 = c != 3 ? null : new zad();
+                } else {
+                    bbd bbdVar = new bbd();
+                    bbdVar.shape = vad.a;
+                    xadVar3 = bbdVar;
+                }
             }
+            if (xadVar3 == null || !h(xadVar3, nr9Var.d) || (nr9Var.c && xadVarArr[c] != null && !zArr[c])) {
+                xadVarArr[c] = nr9Var.d;
+                zArr[c] = nr9Var.c;
+                arrayList2.add(nr9Var);
+                if (c == 0) {
+                    cbd cbdVar = (cbd) nr9Var.d;
+                    uad uadVar = cbdVar.primary;
+                    hrc hrcVar = uadVar != null ? uadVar.rect : null;
+                    if (cbdVar.secondary == null && hrcVar != null && hrcVar.x == 0 && hrcVar.y == 0 && hrcVar.w == i * 10 && hrcVar.h == i2 * 10) {
+                    }
+                }
+                z = false;
+            }
+            i3++;
         }
-        int size = j40Var.p2.size();
-        m30 m30Var = j40Var.w1;
-        if (size > 1) {
-            ane.h(yle.Aj, j40Var.K0, m30Var);
-            view.setVisibility(0);
-            r30Var.setPadding(0, r30Var.getPaddingTop(), 0, nm.M(231.0f));
-        } else {
-            ane.h(yle.Aj, j40Var.K0, m30Var);
-            view.setVisibility(0);
-            r30Var.setPadding(0, r30Var.getPaddingTop(), 0, 0);
+        if (z) {
+            return null;
         }
-        j40Var.t1.setVisibility((j40Var.p1 && j40Var.s1.b() == 0) ? (byte) 0 : (byte) 8);
-        j40Var.P0();
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0024, code lost:
-    
-        if ((r11 + 1) < r9.d.size()) goto L24;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0061, code lost:
-    
-        r11 = false;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:53:0x005f, code lost:
-    
-        r11 = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:59:0x005d, code lost:
-    
-        if (((r0.p2.size() - r11) - 2) >= 0) goto L24;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:61:0x0043, code lost:
-    
-        if ((r11 + 1) < r0.p2.size()) goto L24;
-     */
-    @Override // gh9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void t(ci9 ci9Var, int i) {
-        dc7 dc7Var;
-        boolean z;
-        j40 j40Var = this.n;
-        if (j40Var.n2) {
-            if (i == 0) {
-                return;
-            } else {
-                i--;
+        while (arrayList2.size() > 1024) {
+            int i4 = 0;
+            boolean z2 = false;
+            boolean z3 = false;
+            while (i4 < arrayList2.size() && arrayList2.size() > 1024) {
+                if (((nr9) arrayList2.get(i4)).d instanceof abd) {
+                    if (z3) {
+                        arrayList2.remove(i4);
+                        i4--;
+                        z2 = true;
+                    }
+                    z3 = !z3;
+                }
+                i4++;
+            }
+            if (!z2) {
+                break;
             }
         }
-        k40 k40Var = (k40) ci9Var.a;
-        byte b = 1;
-        if (j40Var.o1) {
-            dc7Var = (dc7) this.d.get(i);
-        } else if (j40Var.o2 == null ? !apa.K0 : apa.K0) {
-            ArrayList arrayList = j40Var.p2;
-            dc7Var = (dc7) arrayList.get((arrayList.size() - i) - 1);
-        } else {
-            dc7Var = (dc7) j40Var.p2.get(i);
+        tad tadVar = new tad();
+        for (int i5 = 0; i5 < arrayList2.size() && i5 < 1024; i5++) {
+            nr9 nr9Var2 = (nr9) arrayList2.get(i5);
+            wad wadVar = new wad();
+            wadVar.pts = (nr9Var2.b * 90000) / 1000000;
+            wadVar.instant = nr9Var2.c;
+            wadVar.data = nr9Var2.d;
+            tadVar.events.add(wadVar);
         }
-        if (dc7Var != null) {
-            dc7Var.a6(this.e, true);
-        }
-        f8 f8Var = j40Var.E0() ? new f8(this, k40Var, b) : null;
-        ane.h(yle.b5, j40Var.K0, k40Var);
-        boolean E0 = j40Var.E0();
-        b0 b0Var = (j40Var.E0() || j40Var.r2 || dc7Var.j1() <= 0) ? null : new b0(this, k40Var, dc7Var, (byte) 10);
-        RadialProgress2 radialProgress2 = k40Var.L;
-        ImageView imageView = k40Var.w;
-        k40Var.x = dc7Var;
-        if (k40Var.y != z) {
-            k40Var.invalidate();
-        }
-        k40Var.y = z;
-        imageView.setImageResource(E0 ? R.drawable.list_reorder : R.drawable.ic_ab_other);
-        imageView.setVisibility((E0 || b0Var != null) ? 0 : 8);
-        imageView.setOnClickListener(b0Var);
-        imageView.setOnTouchListener(f8Var);
-        TLRPC.Document I0 = dc7Var.I0();
-        TLRPC.PhotoSize y = I0 != null ? pg4.y(I0.thumbs, 90, false, null, false) : null;
-        if ((y instanceof TLRPC.TL_photoSize) || (y instanceof TLRPC.TL_photoSizeProgressive)) {
-            radialProgress2.h(y, I0, dc7Var);
-        } else {
-            String v0 = dc7Var.v0(true);
-            if (TextUtils.isEmpty(v0)) {
-                radialProgress2.h(null, null, null);
-            } else {
-                radialProgress2.g(v0);
-            }
-        }
-        k40Var.requestLayout();
-        k40Var.b(false, false);
+        return tadVar;
     }
 
-    @Override // gh9
-    public final ci9 x(ViewGroup viewGroup, int i) {
-        Activity activity = this.c;
-        if (i != 1) {
-            return new mg9(new k40(MediaController.x().G0 == null ? 0 : 1, this.n.K0, activity));
+    public final synchronized void d(long j, long j2) {
+        ArrayList arrayList;
+        ((ArrayList) this.b).clear();
+        Collections.sort((ArrayList) this.c, new eh7((byte) 27));
+        nr9[] nr9VarArr = new nr9[4];
+        ArrayList arrayList2 = new ArrayList();
+        int i = 0;
+        while (true) {
+            int size = ((ArrayList) this.c).size();
+            arrayList = (ArrayList) this.c;
+            char c = 1;
+            if (i >= size) {
+                break;
+            }
+            nr9 nr9Var = (nr9) arrayList.get(i);
+            long j3 = nr9Var.b;
+            if (j3 <= j) {
+                xad xadVar = nr9Var.d;
+                if (xadVar instanceof cbd) {
+                    c = 0;
+                } else if (!(xadVar instanceof yad)) {
+                    c = xadVar instanceof bbd ? (char) 2 : (char) 3;
+                }
+                nr9VarArr[c] = nr9Var;
+            } else if (j3 < j2) {
+                nr9Var.b = j3 - j;
+                arrayList2.add(nr9Var);
+            }
+            i++;
         }
-        h82 h82Var = new h82(activity, (byte) 3);
-        h82Var.setTag(-33024);
-        return new mg9(h82Var);
+        arrayList.clear();
+        for (int i2 = 0; i2 < 4; i2++) {
+            nr9 nr9Var2 = nr9VarArr[i2];
+            if (nr9Var2 != null) {
+                ((ArrayList) this.c).add(new nr9(0L, true, nr9Var2.d));
+            }
+        }
+        ((ArrayList) this.c).addAll(arrayList2);
+    }
+
+    public final synchronized void e(long j, long j2) {
+        if (!((ArrayList) this.b).isEmpty()) {
+            long j3 = this.a;
+            long min = (j3 < 0 || j2 <= j3) ? j2 : j2 - Math.min((j2 - j3) / 2, 8000L);
+            int i = 0;
+            while (i < ((ArrayList) this.b).size()) {
+                nr9 nr9Var = (nr9) ((ArrayList) this.b).get(i);
+                if (nr9Var.a <= j) {
+                    nr9Var.b = min;
+                    ((ArrayList) this.c).add(nr9Var);
+                    ((ArrayList) this.b).remove(i);
+                    i--;
+                }
+                i++;
+            }
+        }
+        this.a = j2;
+    }
+
+    public final synchronized void i() {
+        ((ArrayList) this.b).clear();
+        this.a = -1L;
+    }
+
+    public final synchronized void j() {
+        ((ArrayList) this.b).clear();
+    }
+
+    @Override // vri
+    public final yy zza() {
+        e0i e0iVar = (e0i) this.b;
+        uii uiiVar = (uii) this.c;
+        long j = this.a;
+        o4f o4fVar = new o4f((byte) 4);
+        o4fVar.d = dii.b;
+        qqf qqfVar = new qqf((byte) 26);
+        qqfVar.d = e0iVar.e.a();
+        qqfVar.b = uiiVar;
+        qqfVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
+        o4fVar.f = new roi(qqfVar);
+        return new yy(o4fVar, 0);
+    }
+
+    public /* synthetic */ i40(long j, Object obj, Object obj2) {
+        this.b = obj;
+        this.c = obj2;
+        this.a = j;
+    }
+
+    public i40(File file, long j, byte[] bArr) {
+        this.b = file;
+        this.a = j;
+        this.c = bArr == null ? null : (byte[]) bArr.clone();
     }
 }

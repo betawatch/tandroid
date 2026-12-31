@@ -1,19 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class oeh implements s08 {
-    public static final oeh a = new oeh();
+public final class oeh extends w0i {
+    private static final oeh zzd;
+    private static volatile m9i zze;
+    private u2i zzc = dai.d;
 
     static {
-        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)));
+        oeh oehVar = new oeh();
+        zzd = oehVar;
+        w0i.g(oeh.class, oehVar);
     }
 
-    @Override // s64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, m9i] */
+    @Override // w0i
+    public final Object d(int i) {
+        m9i m9iVar;
+        switch (xfh.a[i - 1]) {
+            case 1:
+                return new oeh();
+            case 2:
+                return new leh(zzd);
+            case 3:
+                return new bai(zzd, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001b", new Object[]{"zzc", gfh.class});
+            case 4:
+                return zzd;
+            case 5:
+                m9i m9iVar2 = zze;
+                if (m9iVar2 != null) {
+                    return m9iVar2;
+                }
+                synchronized (oeh.class) {
+                    m9i m9iVar3 = zze;
+                    m9iVar = m9iVar3;
+                    if (m9iVar3 == null) {
+                        ?? r0iVar = new r0i();
+                        zze = r0iVar;
+                        m9iVar = r0iVar;
+                    }
+                }
+                return m9iVar;
+            case 6:
+                return (byte) 1;
+            default:
+                scg.a();
+            case 7:
+                return null;
         }
-        throw null;
     }
 }

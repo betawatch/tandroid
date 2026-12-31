@@ -1,120 +1,109 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.ImageView;
-import android.widget.ToggleButton;
-import org.telegram.messenger.voip.VoIPService;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class v51 extends ImageView {
+public final /* synthetic */ class v51 implements RequestDelegate {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ x51 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v51(ay3 ay3Var, Context context) {
-        super(context);
-        this.a = (byte) 1;
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 1:
-                super.dispatchDraw(canvas);
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // android.widget.ImageView, android.view.View
-    public final boolean hasOverlappingRendering() {
-        switch (this.a) {
-            case 3:
-                return isEnabled();
-            default:
-                return super.hasOverlappingRendering();
-        }
-    }
-
-    @Override // android.widget.ImageView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 4:
-                super.onDraw(canvas);
-                invalidate();
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.a) {
-            case 6:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setClassName(ToggleButton.class.getName());
-                accessibilityNodeInfo.setCheckable(true);
-                VoIPService sharedInstance = VoIPService.getSharedInstance();
-                if (sharedInstance != null) {
-                    accessibilityNodeInfo.setChecked(sharedInstance.isSpeakerphoneOn());
-                    break;
-                }
-                break;
-            default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                break;
-        }
-    }
-
-    @Override // android.widget.ImageView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        float f;
-        float f2;
-        switch (this.a) {
-            case 0:
-                super.onMeasure(i, i2);
-                Matrix imageMatrix = getImageMatrix();
-                int measuredWidth = (getMeasuredWidth() - getPaddingLeft()) - getPaddingRight();
-                int measuredHeight = (getMeasuredHeight() - getPaddingTop()) - getPaddingBottom();
-                int intrinsicWidth = getDrawable().getIntrinsicWidth();
-                int intrinsicHeight = getDrawable().getIntrinsicHeight();
-                if (intrinsicWidth * measuredHeight > intrinsicHeight * measuredWidth) {
-                    f = measuredHeight;
-                    f2 = intrinsicHeight;
-                } else {
-                    f = measuredWidth;
-                    f2 = intrinsicWidth;
-                }
-                float f3 = f / f2;
-                imageMatrix.setScale(f3, f3);
-                setImageMatrix(imageMatrix);
-                break;
-            case 2:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), TLObject.FLAG_30));
-                break;
-            case 5:
-                int size = View.MeasureSpec.getSize(i);
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ v51(Context context, byte b) {
-        super(context);
+    public /* synthetic */ v51(x51 x51Var, byte b) {
         this.a = b;
+        this.b = x51Var;
+    }
+
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, jxb jxbVar) {
+        byte b = this.a;
+        final x51 x51Var = this.b;
+        switch (b) {
+            case 0:
+                final byte b2 = 1;
+                pm.h3(new Runnable() { // from class: u51
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        TLObject tLObject2 = tLObject;
+                        x51 x51Var2 = x51Var;
+                        switch (b3) {
+                            case 0:
+                                int i = x51Var2.a;
+                                if (tLObject2 instanceof lnb) {
+                                    lnb lnbVar = (lnb) tLObject2;
+                                    x51Var2.b.add(lnbVar);
+                                    ws7.f(i).k(128, new Object[0]);
+                                    ws7.f(i).k(ws7.M1, lnbVar);
+                                    x51Var2.f();
+                                    break;
+                                }
+                                break;
+                            default:
+                                ArrayList arrayList = x51Var2.b;
+                                int i2 = x51Var2.a;
+                                if (tLObject2 instanceof wdd) {
+                                    wdd wddVar = (wdd) tLObject2;
+                                    arrayList.clear();
+                                    arrayList.addAll(wddVar.links);
+                                    gg7.w1(i2).o4(wddVar.users, false);
+                                    gg7.w1(i2).h4(wddVar.chats, false);
+                                    wi7.c0(i2).s1(wddVar.users, wddVar.chats, true, true);
+                                    ws7.f(i2).k(128, new Object[0]);
+                                    x51Var2.f();
+                                } else {
+                                    qe4.g(new RuntimeException("Unexpected response from server!"), true);
+                                }
+                                x51Var2.c = false;
+                                x51Var2.d = true;
+                                break;
+                        }
+                    }
+                });
+                break;
+            default:
+                final byte b3 = 0;
+                pm.h3(new Runnable() { // from class: u51
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        TLObject tLObject2 = tLObject;
+                        x51 x51Var2 = x51Var;
+                        switch (b32) {
+                            case 0:
+                                int i = x51Var2.a;
+                                if (tLObject2 instanceof lnb) {
+                                    lnb lnbVar = (lnb) tLObject2;
+                                    x51Var2.b.add(lnbVar);
+                                    ws7.f(i).k(128, new Object[0]);
+                                    ws7.f(i).k(ws7.M1, lnbVar);
+                                    x51Var2.f();
+                                    break;
+                                }
+                                break;
+                            default:
+                                ArrayList arrayList = x51Var2.b;
+                                int i2 = x51Var2.a;
+                                if (tLObject2 instanceof wdd) {
+                                    wdd wddVar = (wdd) tLObject2;
+                                    arrayList.clear();
+                                    arrayList.addAll(wddVar.links);
+                                    gg7.w1(i2).o4(wddVar.users, false);
+                                    gg7.w1(i2).h4(wddVar.chats, false);
+                                    wi7.c0(i2).s1(wddVar.users, wddVar.chats, true, true);
+                                    ws7.f(i2).k(128, new Object[0]);
+                                    x51Var2.f();
+                                } else {
+                                    qe4.g(new RuntimeException("Unexpected response from server!"), true);
+                                }
+                                x51Var2.c = false;
+                                x51Var2.d = true;
+                                break;
+                        }
+                    }
+                });
+                break;
+        }
     }
 }

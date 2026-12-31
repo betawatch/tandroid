@@ -1,40 +1,20 @@
 // default package
 
-import android.os.Build;
-import android.view.View;
-import android.view.WindowInsets;
-import java.util.WeakHashMap;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class thf implements View.OnApplyWindowInsetsListener {
-    public b4g a = null;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ t18 c;
+public final class thf extends e4 {
+    public static final Parcelable.Creator<thf> CREATOR = new avh((byte) 29);
+    public String a;
+    public String b;
 
-    public thf(View view, t18 t18Var) {
-        this.b = view;
-        this.c = t18Var;
-    }
-
-    @Override // android.view.View.OnApplyWindowInsetsListener
-    public WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
-        b4g h = b4g.h(view, windowInsets);
-        int i = Build.VERSION.SDK_INT;
-        t18 t18Var = this.c;
-        if (i < 30) {
-            uhf.a(windowInsets, this.b);
-            if (h.equals(this.a)) {
-                return t18Var.w1(view, h).g();
-            }
-        }
-        this.a = h;
-        b4g w1 = t18Var.w1(view, h);
-        if (i >= 30) {
-            return w1.g();
-        }
-        WeakHashMap weakHashMap = cif.a;
-        shf.c(view);
-        return w1.g();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.l(parcel, 2, this.a);
+        o8i.l(parcel, 3, this.b);
+        o8i.s(parcel, r);
     }
 }

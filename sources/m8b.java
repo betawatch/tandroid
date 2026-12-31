@@ -1,33 +1,21 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class m8b extends ClickableSpan {
-    public final /* synthetic */ dz0[] a;
-    public final /* synthetic */ long b;
+public final class m8b {
+    public int a;
+    public String b;
+    public TLRPC.Photo c;
+    public TLRPC.Document d;
 
-    public m8b(dz0[] dz0VarArr, long j) {
-        this.a = dz0VarArr;
-        this.b = j;
-    }
-
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        this.a[0].dismiss();
-        e T = LaunchActivity.T();
-        if (T != null) {
-            T.presentFragment(yv1.ra(this.b));
-        }
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
+    public static m8b a(c0d c0dVar) {
+        m8b m8bVar = new m8b();
+        m8bVar.a = c0dVar.album_id;
+        m8bVar.b = c0dVar.title;
+        m8bVar.c = c0dVar.icon_photo;
+        m8bVar.d = c0dVar.icon_video;
+        return m8bVar;
     }
 }

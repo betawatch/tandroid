@@ -1,84 +1,60 @@
 // default package
 
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stories;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
 public final class dda {
-    public final ImageReceiver a;
-    public int b;
-    public StaticLayout c;
-    public final TextPaint d;
-    public cea e;
-    public final /* synthetic */ eda f;
+    public static final cda Companion = new cda();
+    public final Boolean a;
+    public final Double b;
+    public final Integer c;
+    public final Integer d;
+    public final Long e;
 
-    public dda(eda edaVar) {
-        this.f = edaVar;
-        ImageReceiver imageReceiver = new ImageReceiver(edaVar);
-        this.a = imageReceiver;
-        TextPaint textPaint = new TextPaint(1);
-        this.d = textPaint;
-        imageReceiver.C1 = true;
-        imageReceiver.o0(nm.M(6.0f));
-        textPaint.setColor(-1);
-        textPaint.setTextSize(nm.M(13.0f));
+    public /* synthetic */ dda(int i, Boolean bool, Double d, Integer num, Integer num2, Long l) {
+        if (31 != (i & 31)) {
+            u6i.a(i, 31, bda.a.d());
+            throw null;
+        }
+        this.a = bool;
+        this.b = d;
+        this.c = num;
+        this.d = num2;
+        this.e = l;
     }
 
-    public final void a(int i) {
-        eda edaVar = this.f;
-        ArrayList arrayList = edaVar.I;
-        if (i < 0 || i >= arrayList.size()) {
-            return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        this.e = (cea) arrayList.get(i);
-        boolean z = edaVar.w;
-        ImageReceiver imageReceiver = this.a;
-        if (z) {
-            imageReceiver.H();
+        if (!(obj instanceof dda)) {
+            return false;
         }
-        cea ceaVar = this.e;
-        TL_stories.StoryItem storyItem = ceaVar.a;
-        if (storyItem != null) {
-            mgb.x(imageReceiver, storyItem);
-        } else {
-            wfb wfbVar = ceaVar.b;
-            b95[] b95VarArr = mgb.a;
-            if (wfbVar.c.K) {
-                imageReceiver.X(au5.g(wfbVar.f), "320_180", null, null, null, 0L, null, null, 0);
-            } else {
-                imageReceiver.X(au5.g(wfbVar.e), "320_180", null, null, null, 0L, null, null, 0);
-            }
-        }
-        b();
+        dda ddaVar = (dda) obj;
+        return lv5.a(this.a, ddaVar.a) && lv5.a(this.b, ddaVar.b) && lv5.a(this.c, ddaVar.c) && lv5.a(this.d, ddaVar.d) && lv5.a(this.e, ddaVar.e);
     }
 
-    public final void b() {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        TL_stories.StoryItem storyItem = this.e.a;
-        if (storyItem != null) {
-            eda.a(spannableStringBuilder, storyItem.views, false);
-        }
-        if (spannableStringBuilder.length() == 0) {
-            this.c = null;
-            return;
-        }
-        eda edaVar = this.f;
-        int i = (int) (edaVar.N + 1.0f);
-        Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
-        TextPaint textPaint = this.d;
-        StaticLayout c = mab.c(spannableStringBuilder, textPaint, i, alignment, 0.0f, null, ConnectionsManager.DEFAULT_DATACENTER_ID, 1, true);
-        this.c = c;
-        if (c.getLineCount() > 1) {
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("");
-            eda.a(spannableStringBuilder2, this.e.a.views, true);
-            this.c = mab.c(spannableStringBuilder2, textPaint, (int) (edaVar.N + 1.0f), alignment, 0.0f, null, ConnectionsManager.DEFAULT_DATACENTER_ID, 2, true);
-        }
+    public final int hashCode() {
+        Boolean bool = this.a;
+        int hashCode = (bool == null ? 0 : bool.hashCode()) * 31;
+        Double d = this.b;
+        int hashCode2 = (hashCode + (d == null ? 0 : d.hashCode())) * 31;
+        Integer num = this.c;
+        int hashCode3 = (hashCode2 + (num == null ? 0 : num.hashCode())) * 31;
+        Integer num2 = this.d;
+        int hashCode4 = (hashCode3 + (num2 == null ? 0 : num2.hashCode())) * 31;
+        Long l = this.e;
+        return hashCode4 + (l != null ? l.hashCode() : 0);
+    }
+
+    public final String toString() {
+        return "SessionConfigs(sessionsEnabled=" + this.a + ", sessionSamplingRate=" + this.b + ", sessionTimeoutSeconds=" + this.c + ", cacheDurationSeconds=" + this.d + ", cacheUpdatedTimeSeconds=" + this.e + ')';
+    }
+
+    public dda(Boolean bool, Double d, Integer num, Integer num2, Long l) {
+        this.a = bool;
+        this.b = d;
+        this.c = num;
+        this.d = num2;
+        this.e = l;
     }
 }

@@ -1,10 +1,21 @@
 // default package
 
-import java.util.List;
-import java.util.RandomAccess;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public interface y8h extends List, RandomAccess {
-    y8h zzd(int i);
+public final class y8h implements lw7 {
+    public static final y8h a = new y8h();
+    public static final hd4 b = new hd4("errorCode", c50.o(emg.j(yxg.class, new rwg(1))));
+    public static final hd4 c = new hd4("isColdCall", c50.o(emg.j(yxg.class, new rwg(2))));
+    public static final hd4 d = new hd4("imageInfo", c50.o(emg.j(yxg.class, new rwg(3))));
+    public static final hd4 e = new hd4("detectorOptions", c50.o(emg.j(yxg.class, new rwg(4))));
+
+    @Override // u44
+    public final void a(Object obj, Object obj2) {
+        o2h o2hVar = (o2h) obj;
+        mw7 mw7Var = (mw7) obj2;
+        mw7Var.a(b, o2hVar.a);
+        mw7Var.a(c, o2hVar.b);
+        mw7Var.a(d, null);
+        mw7Var.a(e, o2hVar.c);
+    }
 }

@@ -1,39 +1,35 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public abstract class juc extends TLObject {
-    public TLRPC.Document cover;
-    public ArrayList<TLRPC.Document> covers = new ArrayList<>();
-    public TLRPC.StickerSet set;
+public final class juc extends huc {
+    public byte[] data_hash;
+    public String field;
+    public String text;
+    public suc type;
 
-    public static juc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tL_stickerSetFullCovered_layer146;
-        switch (i) {
-            case TLRPC.TL_stickerSetFullCovered_layer146.constructor /* 451763941 */:
-                tL_stickerSetFullCovered_layer146 = new TLRPC.TL_stickerSetFullCovered_layer146();
-                break;
-            case 872932635:
-                tL_stickerSetFullCovered_layer146 = new muc();
-                break;
-            case luc.constructor /* 1087454222 */:
-                tL_stickerSetFullCovered_layer146 = new luc();
-                break;
-            case 1678812626:
-                tL_stickerSetFullCovered_layer146 = new kuc();
-                break;
-            case 2008112412:
-                tL_stickerSetFullCovered_layer146 = new nuc();
-                break;
-            default:
-                tL_stickerSetFullCovered_layer146 = null;
-                break;
-        }
-        return (juc) TLObject.TLdeserialize("StickerSetCovered", tL_stickerSetFullCovered_layer146, inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "secureValueErrorData";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.type = suc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.data_hash = inputSerializedData.readByteArray(z);
+        this.field = inputSerializedData.readString(z);
+        this.text = inputSerializedData.readString(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-391902247);
+        this.type.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByteArray(this.data_hash);
+        outputSerializedData.writeString(this.field);
+        outputSerializedData.writeString(this.text);
     }
 }

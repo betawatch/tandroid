@@ -1,126 +1,102 @@
 // default package
 
-import android.os.Build;
-import android.text.TextUtils;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.SpannableStringBuilder;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
 import android.view.View;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class qhf {
-    public final int a;
-    public final Class b;
-    public final byte c;
-    public final byte d;
-    public final /* synthetic */ byte e;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class qhf extends ReplacementSpan {
+    public View a;
+    public float d;
+    public boolean e;
+    public long f;
+    public boolean n;
+    public boolean r;
+    public int b = 1;
+    public int c = 2;
+    public final t43 h = new t43(0.0f, 0.5f, 0.5f, 1.0f);
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public qhf(int i, Class cls, int i2, int i3, byte b) {
-        this.e = b;
-        this.a = i;
-        this.b = cls;
-        this.d = i2;
-        this.c = i3;
+    public static CharSequence a(TextView textView, String str) {
+        int i;
+        int i2;
+        SpannableStringBuilder spannableStringBuilder = null;
+        int i3 = 0;
+        while (i3 < str.length()) {
+            if (str.charAt(i3) == 8230) {
+                i2 = 1;
+            } else {
+                if (str.charAt(i3) == '.' && (i = i3 + 2) < str.length() && str.charAt(i3 + 1) == '.' && str.charAt(i) == '.') {
+                    i2 = 3;
+                }
+                i3++;
+            }
+            if (spannableStringBuilder == null) {
+                spannableStringBuilder = new SpannableStringBuilder(str);
+            }
+            qhf qhfVar = new qhf();
+            qhfVar.a = textView;
+            qhfVar.n = false;
+            spannableStringBuilder.setSpan(qhfVar, i3, i3 + i2, 33);
+            i3 += i2 - 1;
+            i3++;
+        }
+        return spannableStringBuilder == null ? str : spannableStringBuilder;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:26:0x0073, code lost:
-    
-        if (r0 == r1) goto L46;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x00a0, code lost:
-    
-        r2 = !r2;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:40:0x009f, code lost:
-    
-        r2 = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:53:0x009d, code lost:
-    
-        if (r0 == r1) goto L46;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(View view, Object obj) {
-        Object tag;
-        boolean z;
-        boolean z2;
-        boolean z3;
-        int i = Build.VERSION.SDK_INT;
-        byte b = this.e;
-        byte b2 = this.c;
-        if (i >= b2) {
-            switch (b) {
-                case 0:
-                    xhf.f(view, ((Boolean) obj).booleanValue());
-                    break;
-                case 1:
-                    xhf.e(view, (CharSequence) obj);
-                    break;
-                default:
-                    xhf.d(view, ((Boolean) obj).booleanValue());
-                    break;
-            }
-            return;
-        }
-        int i2 = Build.VERSION.SDK_INT;
-        int i3 = this.a;
-        if (i2 >= b2) {
-            switch (b) {
-                case 0:
-                    tag = Boolean.valueOf(xhf.c(view));
-                    break;
-                case 1:
-                    tag = xhf.a(view);
-                    break;
-                default:
-                    tag = Boolean.valueOf(xhf.b(view));
-                    break;
-            }
-        } else {
-            tag = view.getTag(i3);
-            if (!this.b.isInstance(tag)) {
-                tag = null;
-            }
-        }
-        boolean z4 = false;
-        switch (b) {
-            case 0:
-                Boolean bool = (Boolean) tag;
-                Boolean bool2 = (Boolean) obj;
-                boolean z5 = bool != null && bool.booleanValue();
-                if (bool2 != null && bool2.booleanValue()) {
-                    z = true;
-                    break;
-                } else {
-                    z = false;
-                    break;
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float f2;
+        TextPaint textPaint = (TextPaint) paint;
+        float measureText = paint.measureText("…") / 3.0f;
+        float f3 = -(this.r ? textPaint.getFontMetrics().ascent : textPaint.getFontMetrics().top);
+        float f4 = (textPaint.getFontMetrics().bottom - textPaint.getFontMetrics().top) * (this.n ? 0.05f : 0.0365f);
+        float f5 = f3 - f4;
+        if (!this.e) {
+            float f6 = this.d + 0.053333335f;
+            this.d = f6;
+            if (f6 > 1.0f) {
+                this.d = 0.0f;
+                int i6 = this.b - 1;
+                this.b = i6;
+                this.c--;
+                if (i6 < 0) {
+                    this.b = 1;
+                    this.c = 2;
+                    this.e = true;
+                    this.f = System.currentTimeMillis();
                 }
-                break;
-            case 1:
-                z2 = !TextUtils.equals((CharSequence) tag, (CharSequence) obj);
-                break;
-            default:
-                Boolean bool3 = (Boolean) tag;
-                Boolean bool4 = (Boolean) obj;
-                boolean z6 = bool3 != null && bool3.booleanValue();
-                if (bool4 != null && bool4.booleanValue()) {
-                    z3 = true;
-                    break;
-                } else {
-                    z3 = false;
-                    break;
-                }
-        }
-        if (z2) {
-            View.AccessibilityDelegate e = cif.e(view);
-            r4 r4Var = e != null ? e instanceof q4 ? ((q4) e).a : new r4(e) : null;
-            if (r4Var == null) {
-                r4Var = new r4();
             }
-            cif.l(view, r4Var);
-            view.setTag(i3, obj);
-            cif.h(this.d, view);
+        } else if (System.currentTimeMillis() - this.f > 1000) {
+            this.e = false;
         }
+        for (int i7 = 0; i7 < 3; i7++) {
+            float f7 = measureText / 2.0f;
+            float f8 = (i7 * measureText) + f + f7;
+            if (i7 == this.b) {
+                f8 = pm.V1(f8, os2.i(measureText, i7 + 1, f, f7), this.d);
+                float f9 = this.d;
+                f2 = pm.V1(f5, f5 - f7, this.h.getInterpolation(f9 < 0.5f ? f9 / 0.5f : of4.z(f9, 0.5f, 0.5f, 1.0f)));
+            } else {
+                if (i7 == this.c) {
+                    f8 = pm.V1(f8, os2.i(measureText, i7 - 1, f, f7), this.d);
+                }
+                f2 = f5;
+            }
+            canvas.drawCircle(f8, f2, f4, paint);
+        }
+        View view = this.a;
+        if (view != null) {
+            view.invalidate();
+        }
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return (int) paint.measureText("…");
     }
 }

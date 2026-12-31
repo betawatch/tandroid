@@ -1,224 +1,143 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.RandomAccess;
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.Context;
+import android.opengl.GLES20;
+import android.opengl.GLES30;
+import android.util.AtomicFile;
+import java.io.File;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class rth extends jkh implements s1i, RandomAccess {
-    public static final rth d;
-    public int[] b;
-    public int c;
-
-    static {
-        rth rthVar = new rth(new int[0], 0);
-        d = rthVar;
-        rthVar.a = false;
-    }
-
-    public rth(int[] iArr, int i) {
-        this.b = iArr;
-        this.c = i;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final /* synthetic */ void add(int i, Object obj) {
-        int i2;
-        int intValue = ((Integer) obj).intValue();
-        c();
-        if (i < 0 || i > (i2 = this.c)) {
-            bs3.d(k(i));
-            return;
-        }
-        int[] iArr = this.b;
-        if (i2 < iArr.length) {
-            System.arraycopy(iArr, i, iArr, i + 1, i2 - i);
-        } else {
-            int[] iArr2 = new int[y69.g(i2, 3, 2, 1)];
-            System.arraycopy(iArr, 0, iArr2, 0, i);
-            System.arraycopy(this.b, i, iArr2, i + 1, this.c - i);
-            this.b = iArr2;
-        }
-        this.b[i] = intValue;
-        this.c++;
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override // jkh, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean addAll(Collection collection) {
-        c();
-        Charset charset = buh.a;
-        collection.getClass();
-        if (!(collection instanceof rth)) {
-            return super.addAll(collection);
-        }
-        rth rthVar = (rth) collection;
-        int i = rthVar.c;
-        if (i == 0) {
-            return false;
-        }
-        int i2 = this.c;
-        if (ConnectionsManager.DEFAULT_DATACENTER_ID - i2 < i) {
-            throw new OutOfMemoryError();
-        }
-        int i3 = i2 + i;
-        int[] iArr = this.b;
-        if (i3 > iArr.length) {
-            iArr = Arrays.copyOf(iArr, i3);
-            this.b = iArr;
-        }
-        System.arraycopy(rthVar.b, 0, iArr, this.c, rthVar.c);
-        this.c = i3;
-        ((AbstractList) this).modCount++;
-        return true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return indexOf(obj) != -1;
-    }
-
-    @Override // jkh, java.util.AbstractList, java.util.Collection, java.util.List
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof rth)) {
-            return super.equals(obj);
-        }
-        rth rthVar = (rth) obj;
-        if (this.c != rthVar.c) {
-            return false;
-        }
-        int[] iArr = rthVar.b;
-        for (int i = 0; i < this.c; i++) {
-            if (this.b[i] != iArr[i]) {
-                return false;
+public abstract class rth {
+    /* JADX WARN: Can't wrap try/catch for region: R(9:0|1|(2:5|(9:7|8|(2:11|9)|12|13|(1:15)|16|17|(2:21|22)))|(4:(4:69|70|(1:72)|40)|31|32|(4:(1:35)|(1:37)|(1:39)|40)(2:42|43))|26|27|28|29|(1:(1:49))) */
+    /* JADX WARN: Code restructure failed: missing block: B:60:0x0122, code lost:
+    
+        r0 = e;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:61:0x0123, code lost:
+    
+        r1 = 0;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:62:0x011f, code lost:
+    
+        r0 = th;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:63:0x0120, code lost:
+    
+        r1 = 0;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:53:0x0134  */
+    /* JADX WARN: Removed duplicated region for block: B:55:0x0139  */
+    /* JADX WARN: Removed duplicated region for block: B:57:? A[SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static int a(Context context, String str, String str2) {
+        Throwable th;
+        int i;
+        RuntimeException runtimeException;
+        Throwable th2;
+        int a;
+        int glCreateProgram = GLES20.glCreateProgram();
+        String glGetString = GLES20.glGetString(7938);
+        int i2 = 0;
+        AtomicFile atomicFile = null;
+        if (glGetString != null && glGetString.startsWith("OpenGL ES 3.")) {
+            int[] iArr = new int[1];
+            GLES20.glGetIntegerv(34814, iArr, 0);
+            if (iArr[0] != 0) {
+                try {
+                    MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
+                    String[] strArr = {"gl-program-v1", "diamond", str, str2, "position", "normal", GLES20.glGetString(7936), GLES20.glGetString(7937), GLES20.glGetString(7938), GLES20.glGetString(35724)};
+                    for (int i3 = 0; i3 < 10; i3++) {
+                        messageDigest.update(strArr[i3].getBytes(StandardCharsets.UTF_8));
+                        messageDigest.update((byte) 0);
+                    }
+                    StringBuilder sb = new StringBuilder();
+                    for (byte b : messageDigest.digest()) {
+                        sb.append(Character.forDigit((b >> 4) & 15, 16));
+                        sb.append(Character.forDigit(b & 15, 16));
+                    }
+                    File file = new File(context.getCodeCacheDir(), "gl-programs");
+                    if (file.isDirectory() || file.mkdirs()) {
+                        atomicFile = new AtomicFile(new File(file, ((Object) sb) + ".bin"));
+                    }
+                } catch (Exception unused) {
+                }
             }
         }
-        return true;
-    }
-
-    public final void g(int i) {
-        c();
-        int i2 = this.c;
-        int[] iArr = this.b;
-        if (i2 == iArr.length) {
-            int[] iArr2 = new int[y69.g(i2, 3, 2, 1)];
-            System.arraycopy(iArr, 0, iArr2, 0, i2);
-            this.b = iArr2;
-            iArr = iArr2;
-        }
-        int i3 = this.c;
-        this.c = i3 + 1;
-        iArr[i3] = i;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object get(int i) {
-        h(i);
-        return Integer.valueOf(this.b[i]);
-    }
-
-    public final void h(int i) {
-        if (i < 0 || i >= this.c) {
-            bs3.d(k(i));
-        }
-    }
-
-    @Override // jkh, java.util.AbstractList, java.util.Collection, java.util.List
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.c; i2++) {
-            i = (i * 31) + this.b[i2];
-        }
-        return i;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final int indexOf(Object obj) {
-        if (!(obj instanceof Integer)) {
-            return -1;
-        }
-        int intValue = ((Integer) obj).intValue();
-        int i = this.c;
-        for (int i2 = 0; i2 < i; i2++) {
-            if (this.b[i2] == intValue) {
-                return i2;
+        try {
+            if (atomicFile != null) {
+                try {
+                    if (!lyh.b(glCreateProgram, atomicFile)) {
+                        GLES30.glProgramParameteri(glCreateProgram, 33367, 1);
+                    }
+                    return glCreateProgram;
+                } catch (RuntimeException e) {
+                    runtimeException = e;
+                    i = 0;
+                    try {
+                        GLES20.glDeleteProgram(glCreateProgram);
+                        throw runtimeException;
+                    } catch (Throwable th3) {
+                        th2 = th3;
+                        th = th2;
+                        if (i2 != 0) {
+                            GLES20.glDeleteShader(i2);
+                        }
+                        if (i == 0) {
+                            throw th;
+                        }
+                        GLES20.glDeleteShader(i);
+                        throw th;
+                    }
+                } catch (Throwable th4) {
+                    th = th4;
+                    i = 0;
+                    if (i2 != 0) {
+                    }
+                    if (i == 0) {
+                    }
+                }
+            }
+            GLES20.glAttachShader(glCreateProgram, a);
+            GLES20.glAttachShader(glCreateProgram, i);
+            GLES20.glBindAttribLocation(glCreateProgram, 0, "position");
+            GLES20.glBindAttribLocation(glCreateProgram, 1, "normal");
+            GLES20.glLinkProgram(glCreateProgram);
+            int[] iArr2 = new int[1];
+            GLES20.glGetProgramiv(glCreateProgram, 35714, iArr2, 0);
+            if (iArr2[0] == 0) {
+                throw new IllegalStateException(GLES20.glGetProgramInfoLog(glCreateProgram));
+            }
+            if (atomicFile != null) {
+                lyh.c(glCreateProgram, atomicFile);
+            }
+            if (a != 0) {
+                GLES20.glDeleteShader(a);
+            }
+            if (i != 0) {
+                GLES20.glDeleteShader(i);
+            }
+            return glCreateProgram;
+        } catch (RuntimeException e2) {
+            e = e2;
+            i2 = a;
+            runtimeException = e;
+            GLES20.glDeleteProgram(glCreateProgram);
+            throw runtimeException;
+        } catch (Throwable th5) {
+            th2 = th5;
+            i2 = a;
+            th = th2;
+            if (i2 != 0) {
+            }
+            if (i == 0) {
             }
         }
-        return -1;
-    }
-
-    public final String k(int i) {
-        int i2 = this.c;
-        StringBuilder sb = new StringBuilder(35);
-        sb.append("Index:");
-        sb.append(i);
-        sb.append(", Size:");
-        sb.append(i2);
-        return sb.toString();
-    }
-
-    @Override // jkh, java.util.AbstractList, java.util.List
-    public final /* synthetic */ Object remove(int i) {
-        c();
-        h(i);
-        int[] iArr = this.b;
-        int i2 = iArr[i];
-        if (i < this.c - 1) {
-            System.arraycopy(iArr, i + 1, iArr, i, (r2 - i) - 1);
-        }
-        this.c--;
-        ((AbstractList) this).modCount++;
-        return Integer.valueOf(i2);
-    }
-
-    @Override // java.util.AbstractList
-    public final void removeRange(int i, int i2) {
-        c();
-        if (i2 < i) {
-            bs3.d("toIndex < fromIndex");
-            return;
-        }
-        int[] iArr = this.b;
-        System.arraycopy(iArr, i2, iArr, i, this.c - i2);
-        this.c -= i2 - i;
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final /* synthetic */ Object set(int i, Object obj) {
-        int intValue = ((Integer) obj).intValue();
-        c();
-        h(i);
-        int[] iArr = this.b;
-        int i2 = iArr[i];
-        iArr[i] = intValue;
-        return Integer.valueOf(i2);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.c;
-    }
-
-    @Override // fvh
-    public final /* synthetic */ fvh zza(int i) {
-        if (i >= this.c) {
-            return new rth(Arrays.copyOf(this.b, i), this.c);
-        }
-        s98.d();
-        return null;
-    }
-
-    @Override // jkh, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final /* synthetic */ boolean add(Object obj) {
-        g(((Integer) obj).intValue());
-        return true;
+        a = lyh.a(35633, str);
+        i = lyh.a(35632, str2);
     }
 }

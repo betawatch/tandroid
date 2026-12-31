@@ -1,36 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class tpa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nsa b;
-    public final /* synthetic */ boolean c;
+import org.telegram.tgnet.ConnectionsManager;
 
-    public /* synthetic */ tpa(nsa nsaVar, boolean z, byte b) {
-        this.a = b;
-        this.b = nsaVar;
-        this.c = z;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class tpa extends ji0 {
+    public final int I;
+    public final qq4 J;
+    public long K;
+    public boolean L;
+
+    public tpa(t73 t73Var, z73 z73Var, qq4 qq4Var, int i, Object obj, long j, long j2, long j3, int i2, qq4 qq4Var2) {
+        super(t73Var, z73Var, qq4Var, i, obj, j, j2, -9223372036854775807L, -9223372036854775807L, j3);
+        this.I = i2;
+        this.J = qq4Var2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        nsa nsaVar = this.b;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    nsaVar.d0.setVisibility(8);
-                    break;
-                }
-                break;
-            default:
-                if (!z) {
-                    nsaVar.h0.setVisibility(8);
-                    break;
-                }
-                break;
+    @Override // zd6
+    public final void a() {
+        w4b w4bVar = this.r;
+        e17 e17Var = this.y;
+        e17Var.getClass();
+        int i = 0;
+        for (yw9 yw9Var : (yw9[]) e17Var.c) {
+            if (yw9Var.I != 0) {
+                yw9Var.I = 0L;
+                yw9Var.C = true;
+            }
         }
+        m8f F = e17Var.F(this.I);
+        F.g(this.J);
+        try {
+            long open = w4bVar.open(this.b.b(this.K));
+            if (open != -1) {
+                open += this.K;
+            }
+            ec3 ec3Var = new ec3(w4bVar, this.K, open);
+            while (true) {
+                long j = this.K;
+                if (i == -1) {
+                    F.a(this.h, 1, (int) j, 0, null);
+                    fsh.a(w4bVar);
+                    this.L = true;
+                    return;
+                }
+                this.K = j + i;
+                i = F.f(ec3Var, ConnectionsManager.DEFAULT_DATACENTER_ID, true);
+            }
+        } catch (Throwable th) {
+            fsh.a(w4bVar);
+            throw th;
+        }
+    }
+
+    @Override // kq6
+    public final boolean d() {
+        return this.L;
+    }
+
+    @Override // zd6
+    public final void b() {
     }
 }

@@ -1,19 +1,42 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RenderNode;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class k15 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d25 b;
+    public final /* synthetic */ yjf c;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class k15 {
-    public final RenderNode a = aw1.o();
-
-    public final Canvas a(int i, int i2) {
-        this.a.setPosition(0, 0, i, i2);
-        return this.a.beginRecording(i, i2);
+    public /* synthetic */ k15(d25 d25Var, yjf yjfVar, byte b) {
+        this.a = b;
+        this.b = d25Var;
+        this.c = yjfVar;
     }
 
-    public final void b() {
-        this.a.endRecording();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        yjf yjfVar = this.c;
+        d25 d25Var = this.b;
+        switch (b) {
+            case 0:
+                if (yjfVar != null) {
+                    yjfVar.a(Boolean.FALSE);
+                }
+                d25Var.dismiss();
+                break;
+            case 1:
+                if (yjfVar != null) {
+                    yjfVar.a(Boolean.FALSE);
+                }
+                d25Var.dismiss();
+                break;
+            default:
+                if (yjfVar != null) {
+                    yjfVar.a(Boolean.FALSE);
+                }
+                d25Var.dismiss();
+                break;
+        }
     }
 }

@@ -1,23 +1,13 @@
 package j$.util.stream;
 
-import java.util.function.LongPredicate;
+import java.security.AccessController;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class n8 extends i5 implements r8 {
-    public n8(h6 h6Var, n5 n5Var, boolean z) {
-        super(n5Var);
-    }
+public abstract class n8 {
+    public static final boolean a = ((Boolean) AccessController.doPrivileged(new j$.util.s1((byte) 2))).booleanValue();
 
-    @Override // j$.util.stream.m5, j$.util.stream.n5
-    public final void accept(long j) {
-        LongPredicate longPredicate = null;
-        longPredicate.test(j);
-        throw null;
-    }
-
-    @Override // j$.util.stream.r8
-    public final long v() {
-        return 0L;
+    public static void a(Class cls, String str) {
+        throw new UnsupportedOperationException(cls + " tripwire tripped but logging not supported: " + str);
     }
 }

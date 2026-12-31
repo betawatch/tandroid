@@ -1,85 +1,110 @@
 // default package
 
-import android.content.Context;
-import android.widget.TextView;
-import java.util.ArrayList;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class on1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ ax7 e;
+    public final /* synthetic */ wu1 b;
+    public final /* synthetic */ bf[] c;
+    public final /* synthetic */ int d;
 
-    public /* synthetic */ on1(yv1 yv1Var, long j, boolean z, boolean z2) {
-        this.a = (byte) 0;
-        this.e = yv1Var;
-        this.d = j;
-        this.b = z;
-        this.c = z2;
+    public /* synthetic */ on1(wu1 wu1Var, bf[] bfVarArr, int i, byte b) {
+        this.a = b;
+        this.b = wu1Var;
+        this.c = bfVarArr;
+        this.d = i;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        int i = 2131751837;
-        long j = this.d;
-        boolean z = this.c;
-        boolean z2 = this.b;
-        ax7 ax7Var = this.e;
+        final int i = this.d;
+        bf[] bfVarArr = this.c;
+        final wu1 wu1Var = this.b;
+        final byte b2 = 0;
         switch (b) {
             case 0:
-                ((yv1) ax7Var).n9(j, z2, z);
+                bf bfVar = bfVarArr[0];
+                if (bfVar != null) {
+                    final byte b3 = 1;
+                    bfVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: ao1
+                        @Override // android.content.DialogInterface.OnCancelListener
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            byte b4 = b3;
+                            int i2 = i;
+                            wu1 wu1Var2 = wu1Var;
+                            switch (b4) {
+                                case 0:
+                                    wu1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    break;
+                                case 1:
+                                    wu1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    break;
+                                default:
+                                    wu1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    break;
+                            }
+                        }
+                    });
+                    wu1Var.showDialog(bfVarArr[0]);
+                    break;
+                }
                 break;
             case 1:
-                up2 up2Var = (up2) ax7Var;
-                String M0 = fj6.M0(2131751838, null);
-                if (z2) {
-                    i = 2131751840;
-                } else if (z) {
-                    i = 2131751839;
-                }
-                qk.s0(up2Var, M0, fj6.M0(i, null), fj6.M0(2131745852, null), true, new op2(up2Var, j, (byte) 0));
-                break;
-            case 2:
-                uq2 uq2Var = (uq2) ax7Var;
-                Context context = uq2Var.getContext();
-                ule uleVar = uq2Var.K0;
-                String M02 = fj6.M0(2131751838, null);
-                if (z2) {
-                    i = 2131751840;
-                } else if (z) {
-                    i = 2131751839;
-                }
-                ze M = qk.M(context, uleVar, M02, fj6.M0(i, null), fj6.M0(2131745852, null), new tu((Object) uq2Var, j, (byte) 10));
-                M.show();
-                TextView textView = (TextView) M.d(-1);
-                if (textView != null) {
-                    ane.X(textView, yle.k7, null);
+                bf bfVar2 = bfVarArr[0];
+                if (bfVar2 != null) {
+                    bfVar2.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: ao1
+                        @Override // android.content.DialogInterface.OnCancelListener
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            byte b4 = b2;
+                            int i2 = i;
+                            wu1 wu1Var2 = wu1Var;
+                            switch (b4) {
+                                case 0:
+                                    wu1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    break;
+                                case 1:
+                                    wu1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    break;
+                                default:
+                                    wu1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    break;
+                            }
+                        }
+                    });
+                    wu1Var.showDialog(bfVarArr[0]);
                     break;
                 }
                 break;
             default:
-                mk7 mk7Var = (mk7) ax7Var;
-                ArrayList arrayList = z2 ? mk7Var.r0 : mk7Var.q0;
-                if (!z) {
-                    arrayList.remove(Long.valueOf(j));
-                    break;
-                } else if (!arrayList.contains(Long.valueOf(j))) {
-                    arrayList.add(Long.valueOf(j));
+                bf bfVar3 = bfVarArr[0];
+                if (bfVar3 != null) {
+                    final byte b4 = 2;
+                    bfVar3.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: ao1
+                        @Override // android.content.DialogInterface.OnCancelListener
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            byte b42 = b4;
+                            int i2 = i;
+                            wu1 wu1Var2 = wu1Var;
+                            switch (b42) {
+                                case 0:
+                                    wu1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    break;
+                                case 1:
+                                    wu1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    break;
+                                default:
+                                    wu1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    break;
+                            }
+                        }
+                    });
+                    wu1Var.showDialog(bfVarArr[0]);
                     break;
                 }
                 break;
         }
-    }
-
-    public /* synthetic */ on1(ax7 ax7Var, boolean z, boolean z2, long j, byte b) {
-        this.a = b;
-        this.e = ax7Var;
-        this.b = z;
-        this.c = z2;
-        this.d = j;
     }
 }

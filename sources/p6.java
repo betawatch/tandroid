@@ -1,80 +1,50 @@
 // default package
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.net.InetSocketAddress;
-import java.net.Socket;
-import java.util.ArrayList;
-import java.util.logging.Level;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
 public final class p6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public Object c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ e b;
+    public final /* synthetic */ e c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ ActionBarLayout e;
 
-    public /* synthetic */ p6(Object obj, Object obj2, boolean z, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.c = obj2;
-        this.b = z;
+    public p6(ActionBarLayout actionBarLayout, boolean z, e eVar, e eVar2, boolean z2) {
+        this.e = actionBarLayout;
+        this.a = z;
+        this.b = eVar;
+        this.c = eVar2;
+        this.d = z2;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        int i = 0;
-        switch (this.a) {
-            case 0:
-                ActionBarLayout actionBarLayout = (ActionBarLayout) this.d;
-                if (actionBarLayout.e == this) {
-                    actionBarLayout.e = null;
-                    ((e) this.c).onTransitionAnimationStart(true, false);
-                    actionBarLayout.g0(true, true, this.b);
-                    break;
+        ActionBarLayout actionBarLayout = this.e;
+        if (actionBarLayout.d == this) {
+            actionBarLayout.d = null;
+            if (this.a) {
+                e eVar = this.b;
+                if (eVar != null) {
+                    eVar.onTransitionAnimationStart(false, false);
                 }
-                break;
-            case 1:
-                rc2 rc2Var = (rc2) this.d;
-                ArrayList arrayList = (ArrayList) this.c;
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    qe3 qe3Var = (qe3) obj;
-                    rc2Var.S(qe3Var.a, qe3Var, this.b);
+                this.c.onTransitionAnimationStart(true, false);
+                actionBarLayout.g0(true, true, this.d);
+                return;
+            }
+            Runnable runnable = actionBarLayout.e;
+            if (runnable != null) {
+                pm.r(runnable);
+                boolean z = actionBarLayout.b1;
+                Runnable runnable2 = actionBarLayout.e;
+                if (z) {
+                    runnable2.run();
+                } else {
+                    pm.i3(runnable2, 200L);
                 }
-                arrayList.clear();
-                rc2Var.u.remove(arrayList);
-                break;
-            default:
-                try {
-                    ((os7) this.d).a.bind(new InetSocketAddress(61578));
-                    this.b = true;
-                    do {
-                        try {
-                            Socket accept = ((os7) this.d).a.accept();
-                            accept.setSoTimeout(5000);
-                            InputStream inputStream = accept.getInputStream();
-                            os7 os7Var = (os7) this.d;
-                            os7Var.c.F(new is7(os7Var, inputStream, accept));
-                        } catch (IOException e) {
-                            os7.d.log(Level.FINE, "Communication with the client broken", (Throwable) e);
-                        }
-                    } while (!((os7) this.d).a.isClosed());
-                } catch (IOException e2) {
-                    this.c = e2;
-                    return;
-                }
+            }
         }
-    }
-
-    public p6(os7 os7Var) {
-        this.a = (byte) 2;
-        this.d = os7Var;
-        this.b = false;
     }
 }

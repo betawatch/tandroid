@@ -1,82 +1,29 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class do3 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ ci9 b;
-    public final /* synthetic */ View c;
-    public final /* synthetic */ ViewPropertyAnimator d;
-    public final /* synthetic */ bl3 e;
+public final /* synthetic */ class do3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ io3 b;
 
-    public do3(bl3 bl3Var, ci9 ci9Var, ViewPropertyAnimator viewPropertyAnimator, View view) {
-        this.e = bl3Var;
-        this.b = ci9Var;
-        this.d = viewPropertyAnimator;
-        this.c = view;
+    public /* synthetic */ do3(io3 io3Var, byte b) {
+        this.a = b;
+        this.b = io3Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 1:
-                this.c.setAlpha(1.0f);
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
-        }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        ci9 ci9Var = this.b;
-        bl3 bl3Var = this.e;
-        ViewPropertyAnimator viewPropertyAnimator = this.d;
+        io3 io3Var = this.b;
         switch (b) {
             case 0:
-                viewPropertyAnimator.setListener(null);
-                this.c.setAlpha(1.0f);
-                bl3Var.d(ci9Var);
-                bl3Var.x.remove(ci9Var);
-                bl3Var.A();
+                DictationAsr.e0(io3Var);
                 break;
             default:
-                viewPropertyAnimator.setListener(null);
-                bl3Var.u(ci9Var);
-                bl3Var.v.remove(ci9Var);
-                bl3Var.A();
-                View view = ci9Var.a;
-                if (view instanceof yi3) {
-                    ((yi3) view).setMoving(false);
-                    break;
-                }
+                DictationAsr.e0(io3Var);
                 break;
         }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                this.e.y();
-                break;
-        }
-    }
-
-    public do3(bl3 bl3Var, ci9 ci9Var, View view, ViewPropertyAnimator viewPropertyAnimator) {
-        this.e = bl3Var;
-        this.b = ci9Var;
-        this.c = view;
-        this.d = viewPropertyAnimator;
-    }
-
-    private final void a(Animator animator) {
     }
 }

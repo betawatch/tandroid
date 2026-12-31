@@ -1,52 +1,52 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Collection;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class yu5 extends zu5 {
-    public Object[] a;
-    public int b;
+public final class yu5 implements Iterator {
+    public final int a;
+    public final int b;
     public boolean c;
+    public int d;
 
-    public yu5(int i) {
-        seh.b(i, "initialCapacity");
-        this.a = new Object[i];
-        this.b = 0;
-    }
-
-    public final void c(Object obj) {
-        obj.getClass();
-        e(1);
-        Object[] objArr = this.a;
-        int i = this.b;
-        this.b = i + 1;
-        objArr[i] = obj;
-    }
-
-    public final void d(Iterable iterable) {
-        if (iterable instanceof Collection) {
-            Collection collection = (Collection) iterable;
-            e(collection.size());
-            if (collection instanceof av5) {
-                this.b = ((av5) collection).g(this.b, this.a);
-                return;
-            }
+    public yu5(int i, int i2, int i3) {
+        this.a = i3;
+        this.b = i2;
+        boolean z = false;
+        if (i3 <= 0 ? i >= i2 : i <= i2) {
+            z = true;
         }
-        Iterator it = iterable.iterator();
-        while (it.hasNext()) {
-            a(it.next());
-        }
+        this.c = z;
+        this.d = z ? i : i2;
     }
 
-    public final void e(int i) {
-        Object[] objArr = this.a;
-        int b = zu5.b(objArr.length, this.b + i);
-        if (b > objArr.length || this.c) {
-            this.a = Arrays.copyOf(this.a, b);
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.c;
+    }
+
+    @Override // java.util.Iterator
+    public final /* bridge */ /* synthetic */ Object next() {
+        return Integer.valueOf(nextInt());
+    }
+
+    public final int nextInt() {
+        int i = this.d;
+        if (i != this.b) {
+            this.d = this.a + i;
+            return i;
+        }
+        if (this.c) {
             this.c = false;
+            return i;
         }
+        c85.o();
+        return 0;
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

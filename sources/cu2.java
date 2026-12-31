@@ -1,15 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class cu2 extends yt2 {
-    public float d;
+import org.telegram.tgnet.TLRPC;
 
-    public final du2 u(cl2 cl2Var) {
-        float f = this.d;
-        r(f >= -3.4028235E38f && f <= Float.MAX_VALUE, Float.valueOf(f));
-        du2 du2Var = new du2(s(), this.a, this.d);
-        q(cl2Var, du2Var);
-        return du2Var;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class cu2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nu2 b;
+    public final /* synthetic */ s8d c;
+
+    public /* synthetic */ cu2(nu2 nu2Var, s8d s8dVar, byte b) {
+        this.a = b;
+        this.b = nu2Var;
+        this.c = s8dVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        String str;
+        byte b = this.a;
+        s8d s8dVar = this.c;
+        nu2 nu2Var = this.b;
+        switch (b) {
+            case 0:
+                if (s8dVar != null && nu2Var.Q == null && nu2Var.R == null) {
+                    if (s8dVar.phone == null && (str = nu2Var.P) != null) {
+                        s8dVar.phone = oc8.i(str, false);
+                    }
+                    nu2Var.b.setText(s8dVar.first_name);
+                    yv3 yv3Var = nu2Var.b.d;
+                    yv3Var.setSelection(yv3Var.length());
+                    nu2Var.c.setText(s8dVar.last_name);
+                }
+                t8d c2 = nu2Var.getMessagesController().c2(nu2Var.L);
+                if (c2 != null) {
+                    TLRPC.TL_textWithEntities tL_textWithEntities = c2.note;
+                    zv3 zv3Var = nu2Var.d;
+                    if (tL_textWithEntities != null) {
+                        zv3Var.setText(tL_textWithEntities);
+                    } else {
+                        zv3Var.setText("");
+                    }
+                }
+                if (nu2Var.N) {
+                    nu2Var.d.d.requestFocus();
+                    pm.J3(nu2Var.d.d);
+                    break;
+                }
+                break;
+            default:
+                nu2Var.k0(s8dVar);
+                break;
+        }
     }
 }

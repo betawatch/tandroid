@@ -1,19 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class txg implements s08 {
-    public static final txg a = new txg();
-
-    static {
-        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
-    }
-
-    @Override // s64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
-    }
+public abstract class txg {
+    public static final sa4[] a = {new sa4("app_client", 4), new sa4("carrier_auth", 1), new sa4("wear3_oem_companion", 1), new sa4("wear_consent", 2), new sa4("wear_consent_recordoptin", 1), new sa4("wear_consent_supervised", 1), new sa4("wear_fast_pair_account_key_sync", 1), new sa4("wear_get_related_configs", 1), new sa4("wear_get_node_id", 1), new sa4("wear_retry_connection", 1), new sa4("wear_set_cloud_sync_setting_by_node", 1), new sa4("wear_update_config", 1), new sa4("wear_update_connection_retry_strategy", 1), new sa4("wearable_services", 1)};
 }

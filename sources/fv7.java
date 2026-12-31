@@ -1,157 +1,117 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
 import android.view.View;
-import android.view.ViewTreeObserver;
-import android.widget.LinearLayout;
-import java.util.WeakHashMap;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ActionBar.a;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class fv7 implements ViewTreeObserver.OnGlobalLayoutListener {
-    public final /* synthetic */ LinearLayout a;
-    public final /* synthetic */ int[] b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ ValueAnimator[] e;
-    public final /* synthetic */ float[] f;
-    public final /* synthetic */ h16 h;
+public final class fv7 extends qb9 {
+    public final Context c;
+    public ArrayList d = new ArrayList();
+    public ArrayList e = new ArrayList();
+    public ev7 f;
+    public final sz9 h;
+    public final /* synthetic */ NotificationsCustomSettingsActivity n;
 
-    public fv7(LinearLayout linearLayout, int[] iArr, int i, int i2, ValueAnimator[] valueAnimatorArr, float[] fArr, h16 h16Var) {
-        this.a = linearLayout;
-        this.b = iArr;
-        this.c = i;
-        this.d = i2;
-        this.e = valueAnimatorArr;
-        this.f = fArr;
-        this.h = h16Var;
+    public fv7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, Context context) {
+        this.n = notificationsCustomSettingsActivity;
+        this.c = context;
+        sz9 sz9Var = new sz9(true);
+        this.h = sz9Var;
+        sz9Var.a = new q56(this, (byte) 28);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:37:0x00a9  */
-    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onGlobalLayout() {
-        final float f;
-        ValueAnimator valueAnimator;
-        final float f2;
-        final float f3;
-        int i;
-        int A;
-        int i2;
-        final LinearLayout linearLayout = this.a;
-        if (!linearLayout.isAttachedToWindow()) {
-            linearLayout.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+    @Override // qb9
+    public final boolean D(rc9 rc9Var) {
+        return true;
+    }
+
+    public final Object E(int i) {
+        ArrayList arrayList = this.h.e;
+        if (i >= 0 && i < this.d.size()) {
+            return this.d.get(i);
+        }
+        int l = os2.l(1, i, this.d);
+        if (l < 0 || l >= arrayList.size()) {
+            return null;
+        }
+        return arrayList.get(l);
+    }
+
+    public final void F(String str) {
+        if (this.f != null) {
+            Utilities.g.a(this.f);
+            this.f = null;
+        }
+        byte b = 0;
+        if (str != null) {
+            tq3 tq3Var = Utilities.g;
+            ev7 ev7Var = new ev7(this, str, b);
+            this.f = ev7Var;
+            tq3Var.c(ev7Var, 300L);
             return;
         }
-        int[] iArr = this.b;
-        if (iArr[1] == 0) {
-            int[] iArr2 = new int[2];
-            linearLayout.getLocationOnScreen(iArr2);
-            iArr[1] = iArr2[1];
-        }
-        WeakHashMap weakHashMap = cif.a;
-        b4g a = vhf.a(linearLayout);
-        boolean z = a != null && a.a.p(8);
-        int i3 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        if (z) {
-            int i4 = iArr[0];
-            if ((i4 != Integer.MAX_VALUE && i4 != Integer.MIN_VALUE) || (i2 = a.a.f(8).d) <= 0) {
+        this.d.clear();
+        this.e.clear();
+        this.h.f(null, null);
+        sz9 sz9Var = this.h;
+        int i = this.n.s;
+        sz9Var.g(null, true, (i == 1 || i == 3) ? false : true, true, false, 0L, false, 0, 0);
+        f();
+    }
+
+    @Override // vb9
+    public final int b() {
+        int size = this.d.size();
+        ArrayList arrayList = this.h.e;
+        return !arrayList.isEmpty() ? arrayList.size() + 1 + size : size;
+    }
+
+    @Override // vb9
+    public final int d(int i) {
+        return i == this.d.size() ? 1 : 0;
+    }
+
+    @Override // vb9
+    public final void t(rc9 rc9Var, int i) {
+        int i2 = rc9Var.f;
+        View view = rc9Var.a;
+        if (i2 != 0) {
+            if (i2 != 1) {
                 return;
             }
-            View rootView = linearLayout.getRootView();
-            int[] iArr3 = new int[2];
-            rootView.getLocationOnScreen(iArr3);
-            i3 = (rootView.getHeight() + iArr3[1]) - i2;
+            ((qa5) view).setText(rf6.M0(2131754369, "AddToExceptions"));
+            return;
         }
-        if (i3 != iArr[0]) {
-            iArr[0] = i3;
-            int i5 = this.c;
-            final float f4 = i5;
-            float f5 = 0.0f;
-            if (z && (A = zt6.A(8.0f, i3, (i = iArr[1]))) < i5) {
-                int i6 = this.d;
-                float max = Math.max(A, i6);
-                if (A >= i6) {
-                    f = 0.0f;
-                    f4 = max;
-                    ValueAnimator[] valueAnimatorArr = this.e;
-                    valueAnimator = valueAnimatorArr[0];
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                    }
-                    final float[] fArr = this.f;
-                    f2 = fArr[0];
-                    f3 = fArr[1];
-                    if (f2 == f || f3 != f4) {
-                        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                        valueAnimatorArr[0] = ofFloat;
-                        final h16 h16Var = this.h;
-                        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: ev7
-                            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                            public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                                float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                float f6 = f;
-                                float f7 = f2;
-                                float z2 = sh4.z(f6, f7, floatValue, f7);
-                                float[] fArr2 = fArr;
-                                fArr2[0] = z2;
-                                float f8 = f4;
-                                float f9 = f3;
-                                fArr2[1] = sh4.z(f8, f9, floatValue, f9);
-                                h16Var.a0(z2);
-                                LinearLayout linearLayout2 = linearLayout;
-                                linearLayout2.getLayoutParams().height = Math.round(fArr2[1]);
-                                linearLayout2.requestLayout();
-                            }
-                        });
-                        valueAnimatorArr[0].setDuration(250L);
-                        valueAnimatorArr[0].setInterpolator(new i63(0.2d, 0.0d, 0.0d, 1.0d));
-                        valueAnimatorArr[0].start();
-                    }
-                    return;
-                }
-                int max2 = Math.max(0, Math.min(i6 - A, i - (nm.M(8.0f) + (a.getCurrentActionBarHeight() + nm.m))));
-                f5 = -max2;
-                f4 = Math.min(i5, A + max2);
-            }
-            f = f5;
-            ValueAnimator[] valueAnimatorArr2 = this.e;
-            valueAnimator = valueAnimatorArr2[0];
-            if (valueAnimator != null) {
-            }
-            final float[] fArr2 = this.f;
-            f2 = fArr2[0];
-            f3 = fArr2[1];
-            if (f2 == f) {
-            }
-            ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
-            valueAnimatorArr2[0] = ofFloat2;
-            final h16 h16Var2 = this.h;
-            ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: ev7
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                    float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                    float f6 = f;
-                    float f7 = f2;
-                    float z2 = sh4.z(f6, f7, floatValue, f7);
-                    float[] fArr22 = fArr2;
-                    fArr22[0] = z2;
-                    float f8 = f4;
-                    float f9 = f3;
-                    fArr22[1] = sh4.z(f8, f9, floatValue, f9);
-                    h16Var2.a0(z2);
-                    LinearLayout linearLayout2 = linearLayout;
-                    linearLayout2.getLayoutParams().height = Math.round(fArr22[1]);
-                    linearLayout2.requestLayout();
-                }
-            });
-            valueAnimatorArr2[0].setDuration(250L);
-            valueAnimatorArr2[0].setInterpolator(new i63(0.2d, 0.0d, 0.0d, 1.0d));
-            valueAnimatorArr2[0].start();
+        whf whfVar = (whf) view;
+        int size = this.d.size();
+        ArrayList arrayList = this.d;
+        if (i < size) {
+            whfVar.f((iv7) arrayList.get(i), (CharSequence) this.e.get(i), i != this.d.size() - 1);
+            whfVar.setAddButtonVisible(false);
+        } else {
+            int l = os2.l(1, i, arrayList);
+            ArrayList arrayList2 = this.h.e;
+            whfVar.e((TLObject) arrayList2.get(l), null, rf6.M0(2131747424, "NotificationsOn"), l != arrayList2.size() - 1);
+            whfVar.setAddButtonVisible(true);
         }
+    }
+
+    @Override // vb9
+    public final rc9 x(ViewGroup viewGroup, int i) {
+        View whfVar;
+        if (i != 0) {
+            whfVar = new qa5(this.c, null);
+            whfVar.setBackgroundColor(0);
+            whfVar.setTag(-33024);
+        } else {
+            whfVar = new whf(4, 0, null, this.c, false, true);
+        }
+        return new bb9(whfVar);
     }
 }

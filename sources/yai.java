@@ -1,28 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class yai implements k48 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tc4[] b;
-
-    public /* synthetic */ yai(tc4[] tc4VarArr, byte b) {
-        this.a = b;
-        this.b = tc4VarArr;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public abstract class yai {
+    public static String a(String str) {
+        if (d(str)) {
+            return null;
+        }
+        return "American Express".equalsIgnoreCase(str) ? "American Express" : "MasterCard".equalsIgnoreCase(str) ? "MasterCard" : "Diners Club".equalsIgnoreCase(str) ? "Diners Club" : "Discover".equalsIgnoreCase(str) ? "Discover" : "JCB".equalsIgnoreCase(str) ? "JCB" : "Visa".equalsIgnoreCase(str) ? "Visa" : "Unknown";
     }
 
-    @Override // k48
-    public final tc4[] a() {
-        byte b = this.a;
-        tc4[] tc4VarArr = this.b;
-        switch (b) {
-            case 0:
-                tc4[] tc4VarArr2 = l48.a;
-                break;
-            default:
-                tc4[] tc4VarArr3 = l48.a;
-                break;
+    public static String b(String str) {
+        if (d(str)) {
+            return null;
         }
-        return tc4VarArr;
+        return "credit".equalsIgnoreCase(str) ? "credit" : "debit".equalsIgnoreCase(str) ? "debit" : "prepaid".equalsIgnoreCase(str) ? "prepaid" : "unknown";
+    }
+
+    public static boolean c(String str, String... strArr) {
+        if (str != null) {
+            for (String str2 : strArr) {
+                if (str.startsWith(str2)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public static boolean d(String str) {
+        return str == null || str.trim().length() == 0;
+    }
+
+    public static String e(String str) {
+        if (d(str)) {
+            return null;
+        }
+        return str;
     }
 }

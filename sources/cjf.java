@@ -1,141 +1,105 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
+import android.content.SharedPreferences;
+import android.os.SystemClock;
+import java.lang.ref.WeakReference;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.regex.Pattern;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class cjf extends qjf {
-    public boolean c0;
-    private final Path d0;
-    public final /* synthetic */ djf e0;
+public abstract class cjf {
+    public static final HashMap a = new HashMap();
+    public static final HashMap b = new HashMap();
+    public static WeakReference c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cjf(djf djfVar, Context context) {
-        super(context, null);
-        this.e0 = djfVar;
-        this.d0 = new Path();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.c0) {
-            this.d0.rewind();
-            float O = nm.O(24.0f);
-            RectF rectF = nm.P;
-            rectF.set(0.0f, nm.m, getWidth(), getHeight());
-            this.d0.addRoundRect(rectF, O, O, Path.Direction.CW);
-            canvas.save();
-            canvas.clipPath(this.d0);
-        }
-        super.dispatchDraw(canvas);
-        if (this.c0) {
-            canvas.restore();
+    public static void a(int i, String str) {
+        String d = d(i, str);
+        g().edit().remove(d.concat("_date")).remove(d.concat("_bot")).remove(d.concat("_accepted")).apply();
+        Runnable runnable = (Runnable) a.remove(d);
+        if (runnable != null) {
+            pm.r(runnable);
         }
     }
 
-    @Override // qjf
-    public final boolean f(MotionEvent motionEvent) {
-        Object k0 = ((yq6) this.e0).k0();
-        if (k0 instanceof xq6) {
-            return ((xq6) k0).e0(motionEvent, false);
+    public static void b(int i, String str, long j) {
+        String d = d(i, str);
+        HashMap hashMap = b;
+        Long l = (Long) hashMap.get(d);
+        if (l == null || SystemClock.elapsedRealtime() >= l.longValue()) {
+            gg7 w1 = gg7.w1(i);
+            s8d b2 = w1.b2(Long.valueOf(j));
+            byte b3 = 1;
+            if (b2 == null) {
+                b2 = wi7.c0(i).l0(j);
+                w1.n4(b2, true, false);
+            }
+            s8d s8dVar = b2;
+            if (s8dVar == null) {
+                a(i, str);
+                return;
+            }
+            String r = iif.r(s8dVar);
+            hashMap.put(d, Long.MAX_VALUE);
+            ii iiVar = new ii(d, i, str, r, j);
+            Pattern pattern = bjf.a;
+            n6e n6eVar = new n6e();
+            n6eVar.username = str;
+            n6eVar.peer = gg7.r1(s8dVar);
+            ConnectionsManager.getInstance(i).sendRequest(n6eVar, new h65(iiVar, b3), 1024);
         }
-        return false;
     }
 
-    @Override // qjf
-    public float getAvailableTranslationX() {
-        return getMeasuredWidth();
+    public static boolean c(int i, String str) {
+        String d = d(i, str);
+        int i2 = g().getInt(d.concat("_date"), 0);
+        return i2 != 0 && ConnectionsManager.getInstance(i).getCurrentTime() - i2 < (g().getBoolean(d.concat("_accepted"), false) ? 86400 : 900);
     }
 
-    @Override // qjf
-    public long getManualScrollDuration() {
-        return 320L;
+    public static String d(int i, String str) {
+        return zhf.h(i).e() + "_" + str.toLowerCase(Locale.ROOT);
     }
 
-    @Override // qjf
-    public final boolean h(MotionEvent motionEvent) {
-        Object k0 = ((yq6) this.e0).k0();
-        if (k0 instanceof xq6) {
-            return ((xq6) k0).e0(motionEvent, true);
+    public static long e(int i, String str) {
+        if (c(i, str)) {
+            return g().getLong(d(i, str).concat("_bot"), 0L);
         }
-        return false;
+        return 0L;
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-    }
-
-    @Override // android.view.View
-    public void setLayoutParams(ViewGroup.LayoutParams layoutParams) {
-        super.setLayoutParams(layoutParams);
-    }
-
-    public void setTabletLayout(boolean z) {
-        if (this.c0 == z) {
+    public static void f(int i, long j, String str, int i2) {
+        String d = d(i, str);
+        HashMap hashMap = a;
+        Runnable runnable = (Runnable) hashMap.remove(d);
+        if (runnable != null) {
+            pm.r(runnable);
+        }
+        if (i2 >= 48) {
             return;
         }
-        this.c0 = z;
-        invalidate();
+        o01 o01Var = new o01((Object) d, i, (Object) str, (Object) r4, i2, (byte) 11);
+        Runnable[] runnableArr = {o01Var};
+        hashMap.put(d, o01Var);
+        pm.i3(runnableArr[0], j);
     }
 
-    @Override // qjf
-    public final void t(View view, View view2, int i, int i2) {
-        this.e0.h0();
+    public static SharedPreferences g() {
+        return a.b.getSharedPreferences("username_bot_payments", 0);
     }
 
-    @Override // qjf
-    public final void u() {
-        an3 an3Var;
-        djf djfVar = this.e0;
-        yq6 yq6Var = (yq6) djfVar;
-        if (yq6Var.M != null) {
-            yq6Var.C0(yq6Var.c.getCurrentPosition(), true);
-            yq6Var.D0(false, 0.0f);
+    public static void h(int i, String str, long j) {
+        String d = d(i, str);
+        g().edit().putLong(d.concat("_bot"), j).apply();
+        if (j != 0) {
+            f(i, 5000L, str, 0);
+            return;
         }
-        yq6Var.l0();
-        cjf cjfVar = yq6Var.c;
-        if (cjfVar != null) {
-            int currentPosition = cjfVar.getCurrentPosition();
-            yq6Var.q0(true);
-            if (currentPosition != 3) {
-                yq6Var.j0(3);
-            }
-            Integer num = yq6Var.P;
-            if (num != null && currentPosition == yq6Var.w && (an3Var = yq6Var.Q) != null) {
-                an3Var.Y4(num.intValue());
-                yq6Var.P = null;
-            }
+        Runnable runnable = (Runnable) a.remove(d);
+        if (runnable != null) {
+            pm.r(runnable);
         }
-        if (yq6Var.y) {
-            yq6Var.y = false;
-            nm.h3(new tq6(yq6Var, (byte) 7));
-        }
-        djfVar.h0();
-    }
-
-    @Override // qjf
-    public final void w(boolean z) {
-        djf djfVar = this.e0;
-        yq6 yq6Var = (yq6) djfVar;
-        boolean z2 = !z;
-        if (yq6Var.M != null) {
-            float positionAnimated = yq6Var.c.getPositionAnimated();
-            yq6Var.D0(z2, positionAnimated);
-            if (!z) {
-                yq6Var.C0(Math.round(positionAnimated), true);
-            }
-        }
-        yq6Var.r0();
-        yq6Var.l0();
-        yq6Var.b.invalidate();
-        djfVar.h0();
-        djfVar.checkSystemBarColors();
     }
 }

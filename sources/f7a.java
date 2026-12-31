@@ -1,16 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class f7a extends re3 {
-    public final /* synthetic */ im3 F;
+import android.content.Context;
+import android.view.View;
 
-    public f7a(im3 im3Var) {
-        this.F = im3Var;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class f7a extends rb9 implements z8b {
+    public final /* synthetic */ u7a i3;
+    public final /* synthetic */ u7a j3;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f7a(u7a u7aVar, Context context, j63 j63Var) {
+        super(context, j63Var);
+        this.j3 = u7aVar;
+        this.i3 = u7aVar;
     }
 
-    @Override // re3
-    public final void P(ci9 ci9Var) {
-        this.F.invalidate();
+    @Override // z8b
+    public final void b(int[] iArr) {
+        iArr[0] = pm.M(this.i3.e);
+        iArr[1] = getMeasuredHeight();
+    }
+
+    @Override // rb9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        this.j3.n = View.MeasureSpec.getSize(i2);
+        super.onMeasure(i, i2);
     }
 }

@@ -4,9 +4,9 @@ import j$.util.Spliterator;
 import j$.util.function.IntConsumer$-CC;
 import java.util.function.IntConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class p0 extends s0 implements l5 {
+public final class p0 extends s0 implements n5 {
     public final IntConsumer b;
 
     public p0(IntConsumer intConsumer, boolean z) {
@@ -14,13 +14,13 @@ public final class p0 extends s0 implements l5 {
         this.b = intConsumer;
     }
 
-    @Override // j$.util.stream.h8
+    @Override // j$.util.stream.l8
     public final Object a(a aVar, Spliterator spliterator) {
         aVar.Q(spliterator, this);
         return null;
     }
 
-    @Override // j$.util.stream.s0, j$.util.stream.n5
+    @Override // j$.util.stream.s0, j$.util.stream.p5
     public final void accept(int i) {
         this.b.accept(i);
     }
@@ -29,7 +29,7 @@ public final class p0 extends s0 implements l5 {
         return IntConsumer$-CC.$default$andThen(this, intConsumer);
     }
 
-    @Override // j$.util.stream.h8
+    @Override // j$.util.stream.l8
     public final /* bridge */ /* synthetic */ Object b(a aVar, Spliterator spliterator) {
         d(aVar, spliterator);
         return null;
@@ -40,9 +40,9 @@ public final class p0 extends s0 implements l5 {
         return null;
     }
 
-    @Override // j$.util.stream.l5
+    @Override // j$.util.stream.n5
     public final /* synthetic */ void o(Integer num) {
-        w3.g(this, num);
+        x3.g(this, num);
     }
 
     @Override // java.util.function.Consumer

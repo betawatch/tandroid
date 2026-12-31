@@ -1,17 +1,17 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import java.nio.channels.WritableByteChannel;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
 public interface vz0 {
-    Context getContext();
+    void getBox(WritableByteChannel writableByteChannel);
 
-    RectF getRect();
+    zv2 getParent();
 
-    void setDrawingFromOverlay(boolean z);
+    long getSize();
 
-    float y(Canvas canvas, RectF rectF, float f, RectF rectF2, float f2);
+    String getType();
+
+    void setParent(zv2 zv2Var);
 }

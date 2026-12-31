@@ -1,71 +1,31 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class rb implements RequestDelegate {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class rb implements yjf {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ dc b;
-    public final /* synthetic */ ze c;
+    public final /* synthetic */ fc b;
 
-    public /* synthetic */ rb(dc dcVar, ze zeVar, byte b) {
+    public /* synthetic */ rb(fc fcVar, byte b) {
         this.a = b;
-        this.b = dcVar;
-        this.c = zeVar;
+        this.b = fcVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        switch (this.a) {
+    @Override // yjf
+    public final void a(Object obj) {
+        byte b = this.a;
+        fc fcVar = this.b;
+        switch (b) {
             case 0:
-                final dc dcVar = this.b;
-                dcVar.getClass();
-                final byte b = 1;
-                final ze zeVar = this.c;
-                nm.h3(new Runnable() { // from class: sb
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b2 = b;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        TLObject tLObject2 = tLObject;
-                        ze zeVar2 = zeVar;
-                        dc dcVar2 = dcVar;
-                        switch (b2) {
-                            case 0:
-                                dcVar2.N0(zeVar2, tLObject2, tL_error2);
-                                break;
-                            default:
-                                dcVar2.Q0(zeVar2, tLObject2, tL_error2);
-                                break;
-                        }
-                    }
-                });
+                pm.h3(new cf2(fcVar, (t8d) obj, (byte) 22));
+                break;
+            case 1:
+                fcVar.e0.commission_permille = ((Integer) obj).intValue();
+                fcVar.T0();
                 break;
             default:
-                final byte b2 = 0;
-                final dc dcVar2 = this.b;
-                final ze zeVar2 = this.c;
-                nm.h3(new Runnable() { // from class: sb
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b22 = b2;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        TLObject tLObject2 = tLObject;
-                        ze zeVar22 = zeVar2;
-                        dc dcVar22 = dcVar2;
-                        switch (b22) {
-                            case 0:
-                                dcVar22.N0(zeVar22, tLObject2, tL_error2);
-                                break;
-                            default:
-                                dcVar22.Q0(zeVar22, tLObject2, tL_error2);
-                                break;
-                        }
-                    }
-                });
+                fcVar.e0.duration_months = ((Integer) fcVar.g0.get(((Integer) obj).intValue())).intValue();
+                fcVar.T0();
                 break;
         }
     }

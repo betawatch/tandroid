@@ -1,46 +1,43 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class vtg extends ssg {
-    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
+public final class vtg extends xkg {
+    public final transient Object[] e;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // ssg
-    public final void b(vog vogVar, vog vogVar2, long j) {
-        ArrayList arrayList;
-        List list = (List) s5h.l(j, vogVar2);
-        int size = list.size();
-        List list2 = (List) s5h.l(j, vogVar);
-        if (list2.isEmpty()) {
-            list2 = list2 instanceof osg ? new dsg(size) : new ArrayList(size);
-            s5h.d(j, vogVar, list2);
-        } else {
-            if (c.isAssignableFrom(list2.getClass())) {
-                ArrayList arrayList2 = new ArrayList(list2.size() + size);
-                arrayList2.addAll(list2);
-                arrayList = arrayList2;
-            } else if (list2 instanceof c5h) {
-                c5h c5hVar = (c5h) list2;
-                dsg dsgVar = new dsg(c5hVar.a.size() + size);
-                dsgVar.addAll(c5hVar);
-                arrayList = dsgVar;
+    public vtg(Object[] objArr) {
+        super((byte) 2);
+        this.e = objArr;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:7:0x001b A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x001c A[RETURN] */
+    @Override // xkg, java.util.Map
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object get(Object obj) {
+        Object obj2;
+        if (obj != null) {
+            Object[] objArr = this.e;
+            Object obj3 = objArr[0];
+            obj3.getClass();
+            if (obj3.equals(obj)) {
+                obj2 = objArr[1];
+                obj2.getClass();
+                if (obj2 != null) {
+                    return null;
+                }
+                return obj2;
             }
-            s5h.d(j, vogVar, arrayList);
-            list2 = arrayList;
         }
-        int size2 = list2.size();
-        int size3 = list.size();
-        if (size2 > 0 && size3 > 0) {
-            list2.addAll(list);
+        obj2 = null;
+        if (obj2 != null) {
         }
-        if (size2 > 0) {
-            list = list2;
-        }
-        s5h.d(j, vogVar, list);
+    }
+
+    @Override // java.util.Map
+    public final int size() {
+        return 1;
     }
 }

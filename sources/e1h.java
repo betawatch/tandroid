@@ -1,62 +1,69 @@
 // default package
 
-import java.util.Arrays;
+import android.content.Context;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
 
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class e1h {
-    public static final Class a;
-    public static final h4h b;
-    public static final h4h c;
-    public static final h4h d;
+public final class e1h extends w45 {
+    public final zoa F;
+    public final zoa G;
+    public final zoa H;
 
-    static {
-        Class<?> cls;
-        try {
-            cls = Class.forName("com.google.protobuf.GeneratedMessage");
-        } catch (Throwable unused) {
-            cls = null;
-        }
-        a = cls;
-        b = b(false);
-        c = b(true);
-        d = new h4h();
+    public e1h(xf4 xf4Var, c55 c55Var, d55 d55Var, Context context, Looper looper) {
+        super(23, xf4Var, c55Var, d55Var, context, looper);
+        this.F = new zoa(0);
+        this.G = new zoa(0);
+        this.H = new zoa(0);
     }
 
-    public static void a(h4h h4hVar, vog vogVar, vog vogVar2) {
-        h4hVar.getClass();
-        b4h b4hVar = vogVar.zzjp;
-        b4h b4hVar2 = vogVar2.zzjp;
-        if (!b4hVar2.equals(b4h.e)) {
-            int i = b4hVar.a + b4hVar2.a;
-            int[] copyOf = Arrays.copyOf(b4hVar.b, i);
-            System.arraycopy(b4hVar2.b, 0, copyOf, b4hVar.a, b4hVar2.a);
-            Object[] copyOf2 = Arrays.copyOf(b4hVar.c, i);
-            System.arraycopy(b4hVar2.c, 0, copyOf2, b4hVar.a, b4hVar2.a);
-            b4hVar = new b4h(i, copyOf, copyOf2, true);
+    @Override // bi0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        vogVar.zzjp = b4hVar;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.location.internal.IGoogleLocationManagerService");
+        return queryLocalInterface instanceof hgi ? (hgi) queryLocalInterface : new hgi(iBinder, "com.google.android.gms.location.internal.IGoogleLocationManagerService", (byte) 5);
     }
 
-    public static h4h b(boolean z) {
-        Class<?> cls;
-        try {
-            cls = Class.forName("com.google.protobuf.UnknownFieldSetSchema");
-        } catch (Throwable unused) {
-            cls = null;
-        }
-        if (cls != null) {
-            try {
-                return (h4h) cls.getConstructor(Boolean.TYPE).newInstance(Boolean.valueOf(z));
-            } catch (Throwable unused2) {
-            }
-        }
-        return null;
+    @Override // bi0
+    public final sa4[] f() {
+        return wyg.a;
     }
 
-    public static boolean c(Object obj, Object obj2) {
-        if (obj != obj2) {
-            return obj != null && obj.equals(obj2);
+    @Override // bi0
+    public final int i() {
+        return 11717000;
+    }
+
+    @Override // bi0
+    public final String l() {
+        return "com.google.android.gms.location.internal.IGoogleLocationManagerService";
+    }
+
+    @Override // bi0
+    public final String n() {
+        return "com.google.android.location.internal.GoogleLocationManagerService.START";
+    }
+
+    @Override // bi0
+    public final void t(int i) {
+        super.t(i);
+        synchronized (this.F) {
+            this.F.clear();
         }
+        synchronized (this.G) {
+            this.G.clear();
+        }
+        synchronized (this.H) {
+            this.H.clear();
+        }
+    }
+
+    @Override // bi0
+    public final boolean x() {
         return true;
     }
 }

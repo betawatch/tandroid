@@ -1,189 +1,207 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.text.SpannableStringBuilder;
+import android.view.ViewGroup;
+import android.widget.TextView;
 import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class np2 extends e implements ax7 {
-    public a75 a;
-    public long b;
-    public bxb c;
-    public k2d d;
-    public FrameLayout e;
-    public l8f f;
+public final class np2 {
+    public final Context a;
+    public final wue b;
+    public final j41 c;
+    public final int d;
+    public final long e;
+    public final iqb f;
     public mp2 h;
-    public ArrayList n;
-    public zia r;
+    public lp2 i;
+    public String k;
+    public int l;
+    public boolean m;
+    public boolean n;
+    public long o;
+    public int p;
+    public bf q;
+    public int r;
+    public final bm6 g = new bm6();
+    public final ArrayList j = new ArrayList();
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.actionBar.setAddToContainer(false);
-        this.actionBar.setAllowOverlayTitle(false);
-        this.actionBar.setBackButtonDrawable(new ff0(false));
-        this.actionBar.setAllowOverlayTitle(true);
-        this.actionBar.setActionBarMenuOnItemClick(new gi2(this, (byte) 1));
-        a75 a75Var = new a75();
-        a75Var.a(getThemedColor(yle.X5));
-        this.a = a75Var;
-        kn0 kn0Var = new kn0(a75Var, a75Var, a75Var);
-        this.actionBar.setBackground(null);
-        this.actionBar.U(kn0Var, awg.p(this.resourceProvider), false);
-        this.actionBar.U0 = true;
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.e = frameLayout;
-        ane.h(yle.U6, null, frameLayout);
-        mp2 mp2Var = new mp2(context, this.resourceProvider);
-        this.h = mp2Var;
-        mp2Var.setTitle(fj6.M0(2131751770, null));
-        this.h.setSubtitle(fj6.M0(this.d != null ? 2131751856 : qe2.V(this.c) ? 2131751855 : 2131751854, null));
-        this.h.setTag(-33024);
-        k2d k2dVar = this.d;
-        if (k2dVar != null) {
-            this.h.a.g(k2dVar, new sd0(0, this.d));
-        } else {
-            bxb bxbVar = this.c;
-            if (bxbVar != null) {
-                this.h.a.g(bxbVar, new sd0(this.c));
-            }
-        }
-        l8f l8fVar = new l8f(this, new ip2(this, (byte) 0), new jp2(this), new kp2(this, (byte) 0));
-        this.f = l8fVar;
-        l8fVar.setClipToPadding(false);
-        l8f l8fVar2 = this.f;
-        f8f f8fVar = l8fVar2.j3;
-        f8fVar.r = false;
-        f8fVar.s = true;
-        l8fVar2.z1();
-        this.e.addView(this.f, euh.c(-1.0f, -1));
-        this.e.addView(this.actionBar, euh.e(-1, -2, 48));
-        FrameLayout frameLayout2 = this.e;
-        this.fragmentView = frameLayout2;
-        return frameLayout2;
+    public np2(Context context, wue wueVar, j41 j41Var, int i, long j) {
+        this.a = context;
+        this.b = wueVar;
+        this.c = j41Var;
+        this.d = i;
+        this.e = j;
+        this.f = gg7.w1(i).O0(Long.valueOf(j));
+        this.o = gg7.w1(i).d4.getLong(zo6.n(j, "community_requests_last_view_time_"), 0L);
     }
 
-    @Override // ax7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ex7.V) {
-            dxb dxbVar = (dxb) objArr[0];
-            long j = dxbVar.id;
-            View K1 = this.f.K1((int) (j ^ (j >>> 32)));
-            if (!(K1 instanceof l59)) {
-                this.f.j3.O(false);
-                return;
+    public final void a() {
+        this.p = 0;
+        ArrayList arrayList = this.j;
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            if (!this.g.d(nth.n(((fub) arrayList.get(i)).peer))) {
+                if (r3.date <= this.o) {
+                    return;
+                } else {
+                    this.p++;
+                }
             }
-            l59 l59Var = (l59) K1;
-            ArrayList<uzb> arrayList = dxbVar.linked_peers;
-            l59Var.setSubLabel(fj6.G(arrayList != null ? arrayList.size() : 0, "Chats", new Object[0]));
         }
     }
 
-    public final void h0(String str, boolean z) {
-        if (!qe2.T(this.c) && this.d == null) {
-            ze zeVar = new ze(3, null, getParentActivity());
-            zeVar.r(250L);
-            getMessagesController().R(getParentActivity(), -this.b, this, new rh(this, zeVar, str, z, (byte) 2), null);
+    public final void b(pgf pgfVar) {
+        if (this.m || this.n || pgfVar.i3.M0() + 10 <= pgfVar.j3.H.size()) {
             return;
         }
-        mk7 messagesController = getMessagesController();
-        long j = this.b;
-        ip2 ip2Var = new ip2(this, (byte) 1);
-        messagesController.getClass();
-        lvd lvdVar = new lvd();
-        lvdVar.title = str;
-        lvdVar.peer = messagesController.n1(j);
-        lvdVar.hidden = z;
-        messagesController.getConnectionsManager().sendRequestTypedAndProcessUpdates(lvdVar, new lc((byte) 0), new jz4(ip2Var, (byte) 20));
+        d();
     }
 
-    public final void i0(long j, boolean z) {
-        if (qe2.T(this.c) || this.d != null) {
-            int i = this.currentAccount;
-            long j2 = -this.b;
-            mk7.w1(i).b3(-j2, j, false, z, new j00(this, j2, (byte) 1));
-        } else {
-            ze zeVar = new ze(3, null, getParentActivity());
-            zeVar.r(250L);
-            getMessagesController().R(getParentActivity(), -this.b, this, new lp2(this, zeVar, j, z, (byte) 0), null);
+    public final void c(ArrayList arrayList) {
+        ArrayList arrayList2 = this.j;
+        if (arrayList2.isEmpty()) {
+            return;
         }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    public final void j0(v6f v6fVar) {
-        np2 np2Var;
-        if (v6fVar.d == 1) {
-            np2Var = this;
-            qk.O(getParentActivity(), np2Var, fj6.M0(2131751829, null), null, fj6.M0(2131751830, null), null, ConnectionsManager.DEFAULT_DATACENTER_ID, fj6.M0(2131751676, null), this.resourceProvider, new jp2(this));
-        } else {
-            np2Var = this;
-        }
-        Object obj = v6fVar.H;
-        if (obj instanceof bxb) {
-            bxb bxbVar = (bxb) obj;
-            np2Var.getMessagesController().O0(Long.valueOf(-np2Var.b));
-            np2Var.showDialog(new gp2(np2Var.getParentActivity(), bxbVar, np2Var.b, new ox1(np2Var, bxbVar, (byte) 9)));
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        this.b = this.arguments.getLong("dialog_id", 0L);
-        this.c = getMessagesController().O0(Long.valueOf(-this.b));
-        this.d = getMessagesController().b2(Long.valueOf(this.b));
-        this.n = getMessagesController().O4;
-        mk7 messagesController = getMessagesController();
-        ng2 ng2Var = new ng2(this, (byte) 26);
-        int i = this.classGuid;
-        messagesController.getClass();
-        messagesController.getConnectionsManager().bindRequestToGuid(messagesController.getConnectionsManager().sendRequestTyped(new cnd((byte) 20), new lc((byte) 0), new fh7(messagesController, ng2Var, (byte) 1)), i);
-        ex7 notificationCenter = getNotificationCenter();
-        notificationCenter.getClass();
-        zia ziaVar = new zia(notificationCenter, this);
-        ziaVar.b(ex7.V);
-        this.r = ziaVar;
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        zia ziaVar = this.r;
-        if (ziaVar != null) {
-            ziaVar.a();
-            this.r = null;
-        }
-        super.onFragmentDestroy();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onInsets(int i, int i2, int i3, int i4) {
-        super.onInsets(i, i2, i3, i4);
-        this.f.setPadding(0, i2, 0, i4);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onThemeColorsChanged() {
-        super.onThemeColorsChanged();
-        try {
-            a75 a75Var = this.a;
-            if (a75Var != null) {
-                a75Var.a(getThemedColor(yle.X5));
+        if (!arrayList2.isEmpty()) {
+            int size = arrayList2.size();
+            int i = 0;
+            while (i < size) {
+                fub fubVar = (fub) arrayList2.get(i);
+                long n = nth.n(fubVar.peer);
+                if (!this.g.d(n)) {
+                    s8d b2 = gg7.w1(this.d).b2(Long.valueOf(fubVar.requested_by));
+                    boolean z = !fubVar.visible;
+                    boolean z2 = i < size + (-1);
+                    int i2 = mo2.b;
+                    aff M = aff.M(mo2.class);
+                    M.H = new lo2(n, b2, z);
+                    M.I = this;
+                    M.j = !z2;
+                    arrayList.add(M);
+                }
+                i++;
             }
-            a aVar = this.actionBar;
-            if (aVar != null) {
-                aVar.invalidate();
-            }
-        } catch (Exception e) {
-            ug4.g(e, true);
         }
+        if (this.n) {
+            return;
+        }
+        arrayList.add(aff.p(29));
+    }
+
+    public final void d() {
+        if (this.m || this.n || !gd2.y(27, this.f)) {
+            return;
+        }
+        this.m = true;
+        gg7 w1 = gg7.w1(this.d);
+        String str = this.k;
+        kp2 kp2Var = new kp2(this, (byte) 1);
+        p4e p4eVar = new p4e();
+        p4eVar.community = w1.j1(this.e);
+        p4eVar.offset = str;
+        p4eVar.limit = 100;
+        w1.getConnectionsManager().sendRequestTyped(p4eVar, new mc((byte) 0), new cd7(w1, kp2Var, (byte) 2));
+    }
+
+    public final void e() {
+        int i = this.d;
+        long currentTime = ConnectionsManager.getInstance(i).getCurrentTime();
+        this.o = currentTime;
+        gg7.w1(i).d4.edit().putLong("community_requests_last_view_time_" + this.e, currentTime).apply();
+        a();
+    }
+
+    public final void f(boolean z, boolean z2) {
+        TextView textView;
+        if (this.q == null && this.r == 0) {
+            byte b = 0;
+            if (z2) {
+                bf M = sk.M(this.a, this.b, rf6.M0(z ? 2131751906 : 2131751858, null), pm.X2(rf6.G(this.l, z ? "CommunityAddAllChatsMessage" : "CommunityDeclineAllMessage", new Object[0])), rf6.M0(z ? 2131754479 : 2131751527, null), new yhf(this, z, (byte) 13));
+                M.show();
+                if (z || (textView = (TextView) M.d(-1)) == null) {
+                    return;
+                }
+                bwe.X(textView, ave.k7, null);
+                return;
+            }
+            lp2 lp2Var = this.i;
+            if (lp2Var != null) {
+                lp2Var.run();
+            }
+            this.i = null;
+            bf bfVar = new bf(3, this.b, this.a);
+            this.q = bfVar;
+            bfVar.setOnCancelListener(new kt0(this, (byte) 8));
+            this.q.r(500L);
+            gg7 w1 = gg7.w1(this.d);
+            kp2 kp2Var = new kp2(this, b);
+            q4e q4eVar = new q4e();
+            long j = this.e;
+            q4eVar.community = w1.j1(j);
+            q4eVar.reject = !z;
+            this.r = w1.getConnectionsManager().sendRequestTyped(q4eVar, new mc(b), new ly4((Object) w1, j, (Object) kp2Var, (byte) 2));
+        }
+    }
+
+    public final void g(long j, boolean z) {
+        int i;
+        this.g.k(j, null);
+        this.l--;
+        a();
+        mp2 mp2Var = this.h;
+        if (mp2Var != null) {
+            mp2Var.D0();
+        }
+        int i2 = z ? 2131751803 : 2131751802;
+        int i3 = this.d;
+        SpannableStringBuilder X2 = pm.X2(rf6.a0(null, null, i2, nth.r(i3, j)));
+        lp2 lp2Var = this.i;
+        if (lp2Var != null) {
+            lp2Var.run();
+        }
+        this.i = new lp2((Object) this, j, z, (byte) 0);
+        wue wueVar = this.b;
+        Context context = this.a;
+        b41 b41Var = new b41(wueVar, context, false);
+        TLObject f2 = gg7.w1(i3).f2(j);
+        de0 de0Var = b41Var.a;
+        if (f2 != null) {
+            de0Var.setCount(1);
+            de0Var.b(0, zhf.w0, f2);
+            i = 1;
+        } else {
+            i = 0;
+        }
+        de0Var.setTranslationX(pm.M(7.0f));
+        de0Var.setScaleX(1.333f);
+        de0Var.setScaleY(1.333f);
+        de0Var.a(false);
+        aa6 aa6Var = b41Var.b;
+        aa6Var.setSingleLine(false);
+        aa6Var.setMaxLines(2);
+        aa6Var.setTextSize(1, 14.0f);
+        aa6Var.setText(X2);
+        if (aa6Var.getLayoutParams() instanceof ViewGroup.MarginLayoutParams) {
+            int M = pm.M(74 - ((3 - i) * 12));
+            if (rf6.a0) {
+                ((ViewGroup.MarginLayoutParams) aa6Var.getLayoutParams()).rightMargin = M;
+            } else {
+                ((ViewGroup.MarginLayoutParams) aa6Var.getLayoutParams()).leftMargin = M;
+            }
+        }
+        if (rf6.a0) {
+            de0Var.setTranslationX(pm.M(32 - ((i - 1) * 12)));
+        }
+        a41 a41Var = new a41(wueVar, context, true, true);
+        a41Var.e(rf6.M0(2131743298, null));
+        a41Var.b = new uu(this, j, (byte) 11);
+        a41Var.c = this.i;
+        b41Var.setButton(a41Var);
+        this.c.b(b41Var, 5000).j();
     }
 }

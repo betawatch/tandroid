@@ -1,19 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class f4h implements s08 {
-    public static final f4h a = new f4h();
+import java.nio.ByteBuffer;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
 
-    static {
-        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)));
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public abstract class f4h {
+    public static ByteBuffer a(ByteBuffer... byteBufferArr) {
+        int i = 0;
+        for (ByteBuffer byteBuffer : byteBufferArr) {
+            i += byteBuffer.remaining();
+        }
+        ByteBuffer allocate = ByteBuffer.allocate(i);
+        for (ByteBuffer byteBuffer2 : byteBufferArr) {
+            allocate.put(byteBuffer2);
+        }
+        allocate.flip();
+        return allocate;
     }
 
-    @Override // s64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static ByteBuffer b(String str, List list) {
+        int i = 8;
+        for (int i2 = 0; i2 < list.size(); i2++) {
+            i += ((ByteBuffer) list.get(i2)).remaining();
         }
-        throw null;
+        ByteBuffer allocate = ByteBuffer.allocate(i);
+        allocate.putInt(i);
+        allocate.put(str.getBytes(StandardCharsets.UTF_8), 0, 4);
+        for (int i3 = 0; i3 < list.size(); i3++) {
+            allocate.put((ByteBuffer) list.get(i3));
+        }
+        allocate.flip();
+        return allocate;
+    }
+
+    public static ByteBuffer c(String str, ByteBuffer byteBuffer) {
+        return d(str.getBytes(StandardCharsets.UTF_8), byteBuffer);
+    }
+
+    public static ByteBuffer d(byte[] bArr, ByteBuffer byteBuffer) {
+        ByteBuffer allocate = ByteBuffer.allocate(byteBuffer.remaining() + 8);
+        allocate.putInt(byteBuffer.remaining() + 8);
+        allocate.put(bArr, 0, 4);
+        allocate.put(byteBuffer);
+        allocate.flip();
+        return allocate;
     }
 }

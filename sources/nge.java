@@ -1,56 +1,30 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class nge {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public float[] f;
-    public boolean g;
+public final class nge extends TLMethod {
+    public h7c purpose;
+    public nub receipt;
 
-    public final int a(int i) {
-        if (i <= 0) {
-            return ConnectionsManager.DEFAULT_DATACENTER_ID;
-        }
-        int i2 = 0;
-        for (float f : this.f) {
-            i2 = f <= i ? i2 + 1 : i2 + ((int) Math.ceil((r3 * 1.12f) / r4));
-        }
-        return Math.max(1, i2);
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return g8d.a(inputSerializedData, i, z);
     }
 
-    public final int b(int i) {
-        int i2;
-        int i3;
-        if (!this.g && i > 1 && this.f != null) {
-            int i4 = this.d;
-            int i5 = this.e;
-            if (i4 < i5) {
-                if (a(i5) > i) {
-                    i2 = this.c;
-                    i3 = this.e;
-                    return i2 + i3;
-                }
-                int i6 = this.d;
-                int i7 = this.e;
-                while (i6 < i7) {
-                    int i8 = (i6 + i7) >>> 1;
-                    if (a(i8) <= i) {
-                        i7 = i8;
-                    } else {
-                        i6 = i8 + 1;
-                    }
-                }
-                return this.c + i6;
-            }
-        }
-        i2 = this.c;
-        i3 = this.e;
-        return i2 + i3;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.assignPlayMarketTransaction";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-537046829);
+        this.receipt.serializeToStream(outputSerializedData);
+        this.purpose.serializeToStream(outputSerializedData);
     }
 }

@@ -1,41 +1,36 @@
 // default package
 
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yi4 implements re {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ EditTextBoldCursor b;
+public final class yi4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ v32 b;
 
-    public /* synthetic */ yi4(EditTextBoldCursor editTextBoldCursor, byte b) {
-        this.a = b;
-        this.b = editTextBoldCursor;
+    public yi4(v32 v32Var) {
+        this.b = v32Var;
     }
 
-    @Override // re
-    public final void u(ze zeVar, int i) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.b;
+        v32 v32Var = this.b;
         switch (b) {
             case 0:
-                nm.x1(editTextBoldCursor);
-                break;
-            case 1:
-                nm.x1(editTextBoldCursor);
-                break;
-            case 2:
-                nm.x1(editTextBoldCursor);
-                break;
-            case 3:
-                nm.x1(editTextBoldCursor);
-                break;
-            case 4:
-                nm.x1(editTextBoldCursor);
+                ((hj4) v32Var.d).p0.e();
                 break;
             default:
-                nm.x1(editTextBoldCursor);
+                zm4 zm4Var = v32Var.b;
+                zm4Var.setAlpha(1.0f);
+                cc9.w0(zm4Var);
+                ((hj4) v32Var.d).b.removeView(zm4Var);
                 break;
         }
+    }
+
+    public yi4(v32 v32Var, cc9 cc9Var) {
+        this.b = v32Var;
     }
 }

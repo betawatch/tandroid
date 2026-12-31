@@ -1,39 +1,27 @@
 // default package
 
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnum;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public enum foc implements TLEnum {
-    a(-1376497949),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(-1685456582),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(-170010905),
-    b(-606798099),
-    c(177124030),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF8(-1041980751),
-    d(-1631091139),
-    e(777640226),
-    f(1490799288),
-    h(505595789);
+public abstract class foc extends TLObject {
+    public int flags;
+    public ArrayList<String> library_versions = new ArrayList<>();
+    public int max_layer;
+    public int min_layer;
+    public boolean udp_p2p;
+    public boolean udp_reflector;
 
-    private final int constructor;
-
-    foc(int i) {
-        this.constructor = i;
-    }
-
-    @Override // org.telegram.tgnet.TLEnum
-    public final /* synthetic */ boolean is(TLObject tLObject) {
-        return mob.d(this, tLObject);
-    }
-
-    @Override // org.telegram.tgnet.TLEnum
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(this.constructor);
+    public static foc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        goc hocVar;
+        if (i != -1564789301) {
+            hocVar = i != -58224696 ? null : new goc();
+        } else {
+            hocVar = new hoc();
+            hocVar.library_versions = new ArrayList<>();
+        }
+        return (foc) TLObject.TLdeserialize("PhoneCallProtocol", hocVar, inputSerializedData, i, z);
     }
 }

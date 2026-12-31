@@ -1,69 +1,29 @@
 // default package
 
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.net.Socket;
-import java.net.SocketException;
-import java.net.SocketTimeoutException;
-import java.util.List;
-import java.util.logging.Level;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class is7 implements Runnable {
-    public final InputStream a;
-    public final Socket b;
-    public final /* synthetic */ os7 c;
+public final class is7 extends e4 {
+    public static final Parcelable.Creator<is7> CREATOR = new cti((byte) 9);
+    public final String a;
+    public final int b;
+    public final String c;
 
-    public is7(os7 os7Var, InputStream inputStream, Socket socket) {
-        this.c = os7Var;
-        this.a = inputStream;
-        this.b = socket;
+    public is7(String str, int i, String str2) {
+        this.a = str;
+        this.b = i;
+        this.c = str2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        OutputStream outputStream;
-        InputStream inputStream = this.a;
-        os7 os7Var = this.c;
-        Socket socket = this.b;
-        OutputStream outputStream2 = null;
-        try {
-            try {
-                outputStream = socket.getOutputStream();
-            } catch (Throwable th) {
-                th = th;
-            }
-        } catch (Exception e) {
-            e = e;
-        }
-        try {
-            u02 u02Var = new u02(os7Var, new ze4((byte) 1), this.a, outputStream, socket.getInetAddress());
-            while (!socket.isClosed()) {
-                u02Var.d();
-            }
-            os7.c(outputStream);
-        } catch (Exception e2) {
-            e = e2;
-            outputStream2 = outputStream;
-            if ((!(e instanceof SocketException) || !"NanoHttpd Shutdown".equals(e.getMessage())) && !(e instanceof SocketTimeoutException)) {
-                os7.d.log(Level.SEVERE, "Communication with the client broken, or an bug in the handler code", (Throwable) e);
-            }
-            os7.c(outputStream2);
-            os7.c(inputStream);
-            os7.c(socket);
-            ((List) os7Var.c.c).remove(this);
-        } catch (Throwable th2) {
-            th = th2;
-            outputStream2 = outputStream;
-            os7.c(outputStream2);
-            os7.c(inputStream);
-            os7.c(socket);
-            ((List) os7Var.c.c).remove(this);
-            throw th;
-        }
-        os7.c(inputStream);
-        os7.c(socket);
-        ((List) os7Var.c.c).remove(this);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.l(parcel, 2, this.a);
+        o8i.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        o8i.l(parcel, 4, this.c);
+        o8i.s(parcel, r);
     }
 }

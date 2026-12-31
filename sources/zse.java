@@ -1,14 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public enum zse extends wue {
-    public zse() {
-        super("ScriptDataEscapedEndTagName", 26);
-    }
+import java.util.ArrayList;
 
-    @Override // wue
-    public final void c(gse gseVar, yl1 yl1Var) {
-        wue.b(gseVar, yl1Var, wue.O);
-    }
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public interface zse extends hte {
+    void f(ArrayList arrayList);
 }

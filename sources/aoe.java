@@ -1,37 +1,45 @@
 // default package
 
-import android.graphics.Point;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class aoe extends uug {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ax7 b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class aoe extends TLMethod {
+    private int flags;
+    public boolean force;
+    public ArrayList<w7c> id = new ArrayList<>();
+    public ArrayList<String> addresses = new ArrayList<>();
 
-    public /* synthetic */ aoe(ax7 ax7Var, byte b) {
-        this.a = b;
-        this.b = ax7Var;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        ivd ivdVar;
+        if (-1836156075 != i) {
+            ivdVar = null;
+        } else {
+            ivdVar = new ivd();
+            ivdVar.addresses = new ArrayList<>();
+            ivdVar.users = new ArrayList<>();
+        }
+        return (ivd) TLObject.TLdeserialize("wallet.userAddresses", ivdVar, inputSerializedData, i, z);
     }
 
-    @Override // uug
-    public final void a() {
-        switch (this.a) {
-            case 1:
-                ((jlf) this.b).w.invalidate();
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "wallet.getUserAddresses";
     }
 
-    @Override // uug
-    public final void b(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                Point point = nm.q;
-                if ((point.x <= point.y) == (i <= i2)) {
-                    ((ooe) this.b).C0.invalidate();
-                    break;
-                }
-                break;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1383456733);
+        int flag = TLObject.setFlag(this.flags, 1, this.force);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        Vector.serialize(outputSerializedData, this.id);
+        Vector.serializeString(outputSerializedData, this.addresses);
     }
 }

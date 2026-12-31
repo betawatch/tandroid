@@ -1,20 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
 public final class nr9 {
-    public final /* synthetic */ fs9 a;
+    public final long a;
+    public long b = 0;
+    public final boolean c;
+    public final xad d;
 
-    public nr9(fs9 fs9Var) {
-        this.a = fs9Var;
-    }
-
-    public final void a() {
-        fs9 fs9Var = this.a;
-        uq9 uq9Var = fs9Var.U3;
-        if (uq9Var != null) {
-            uq9Var.g();
-        }
-        fs9Var.s3.onContentChanged();
+    public nr9(long j, boolean z, xad xadVar) {
+        this.a = j;
+        this.c = z;
+        this.d = xadVar;
     }
 }

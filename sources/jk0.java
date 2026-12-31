@@ -1,32 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class jk0 {
-    public final long a;
-    public final long b;
-    public final long c;
-    public long d = 0;
-    public long e;
-    public long f;
-    public long g;
-    public long h;
+public final class jk0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ CharSequence c;
+    public final /* synthetic */ tk0 d;
 
-    public jk0(long j, long j2, long j3, long j4, long j5, long j6) {
-        this.a = j;
-        this.b = j2;
-        this.e = j3;
-        this.f = j4;
-        this.g = j5;
-        this.c = j6;
-        this.h = a(j2, 0L, j3, j4, j5, j6);
+    public /* synthetic */ jk0(tk0 tk0Var, int i, CharSequence charSequence, byte b) {
+        this.a = b;
+        this.d = tk0Var;
+        this.b = i;
+        this.c = charSequence;
     }
 
-    public static long a(long j, long j2, long j3, long j4, long j5, long j6) {
-        if (j4 + 1 >= j5 || j2 + 1 >= j3) {
-            return j4;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        CharSequence charSequence = this.c;
+        int i = this.b;
+        tk0 tk0Var = this.d;
+        switch (b) {
+            case 0:
+                el0 el0Var = tk0Var.p0;
+                i3h i3hVar = el0Var.c;
+                if (i3hVar == null) {
+                    i3hVar = new bl0();
+                    el0Var.c = i3hVar;
+                }
+                i3hVar.a(i, charSequence);
+                break;
+            default:
+                tk0Var.U(i, charSequence);
+                break;
         }
-        long j7 = (long) ((j - j2) * ((j5 - j4) / (j3 - j2)));
-        return lbf.k(((j7 + j4) - j6) - (j7 / 20), j4, j5 - 1);
     }
 }

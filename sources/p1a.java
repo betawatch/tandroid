@@ -1,197 +1,159 @@
 // default package
 
-import android.net.Uri;
-import android.os.Handler;
-import android.os.HandlerThread;
-import android.os.SystemClock;
-import java.util.ArrayDeque;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
+import android.util.SparseArray;
+import java.math.BigInteger;
+import java.util.regex.Pattern;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class p1a implements e11 {
-    public final HandlerThread a;
-    public final Handler b;
-    public final b21 c;
-    public final j1a d;
-    public final p11 e;
-    public fa4 f;
-    public o1a g;
-    public boolean h;
-    public boolean l;
-    public float i = 1.0f;
-    public final ArrayDeque j = new ArrayDeque();
-    public long k = -1;
-    public int m = -1;
-    public final k0a n = new k0a(this, 2);
-    public boolean o = true;
-    public long p = -1;
-    public long q = -1;
+public final /* synthetic */ class p1a implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t1a b;
+    public final /* synthetic */ TLRPC.EncryptedChat c;
 
-    public p1a(int i, y6c y6cVar, int i2, j1a j1aVar) {
-        this.d = j1aVar;
-        HandlerThread handlerThread = new HandlerThread("RtmpStreamPlayer");
-        this.a = handlerThread;
-        handlerThread.start();
-        this.b = new Handler(handlerThread.getLooper());
-        this.c = new b21(i, y6cVar, i2, true, new jg2(this, (byte) 5), new o79((Object) this, (byte) 22));
-        this.e = new p11(this, false);
+    public /* synthetic */ p1a(t1a t1aVar, TLRPC.EncryptedChat encryptedChat, byte b) {
+        this.a = b;
+        this.b = t1aVar;
+        this.c = encryptedChat;
     }
 
-    @Override // e11
-    public final void a(String str) {
-        if (z21.a) {
-            ug4.b("[RtmpStream] ".concat(str));
-        }
-    }
-
-    @Override // e11
-    public final void b(float f) {
-        fa4 fa4Var = this.f;
-        if (fa4Var != null) {
-            fa4Var.c(new rp8(f));
-        }
-    }
-
-    @Override // e11
-    public final void c(l11 l11Var) {
-        int i;
-        boolean z;
-        p07 p07Var;
-        fv3 j;
-        ArrayDeque arrayDeque = this.j;
-        if (this.f != null) {
-            byte[] bArr = l11Var.c;
-            int i2 = l11Var.b;
-            long j2 = l11Var.a;
-            qe0 a = qe0.a(l11Var.d, bArr);
-            if (a == null || (i = a.c) <= 0) {
-                a("bad part " + j2);
-                return;
-            }
-            byte[] bArr2 = l11Var.c;
-            int i3 = a.b;
-            y61 y61Var = new y61(Arrays.copyOfRange(bArr2, i3, i + i3));
-            c18 c18Var = new c18(new yu9((byte) 8), (byte) 29);
-            Object obj = new Object();
-            d8i d8iVar = new d8i((byte) 18);
-            Uri parse = Uri.parse("tgstream://part/" + j2);
-            u07 u07Var = u07.g;
-            i07 i07Var = new i07();
-            l07 l07Var = new l07();
-            List list = Collections.EMPTY_LIST;
-            yr4 yr4Var = fv5.b;
-            gj9 gj9Var = gj9.e;
-            n07 n07Var = new n07();
-            q07 q07Var = q07.d;
-            wyh.q(l07Var.b == null || l07Var.a != null);
-            if (parse != null) {
-                m07 m07Var = l07Var.a != null ? new m07(l07Var) : null;
-                z = false;
-                p07Var = new p07(parse, null, m07Var, null, list, null, gj9Var, -9223372036854775807L);
-            } else {
-                z = false;
-                p07Var = null;
-            }
-            u07 u07Var2 = new u07("", new k07(i07Var), p07Var, new o07(n07Var), c17.M, q07Var);
-            u07Var2.b.getClass();
-            boolean z2 = z;
-            u07Var2.b.getClass();
-            m07 m07Var2 = u07Var2.b.c;
-            if (m07Var2 == null) {
-                j = fv3.u;
-            } else {
-                synchronized (obj) {
-                    j = m07Var2.equals(null) ? null : cl2.j(m07Var2);
-                    j.getClass();
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, jxb jxbVar) {
+        byte[] bArr;
+        byte b = this.a;
+        TLRPC.EncryptedChat encryptedChat = this.c;
+        t1a t1aVar = this.b;
+        byte b2 = 1;
+        switch (b) {
+            case 0:
+                SparseArray sparseArray = t1aVar.e;
+                if (jxbVar != null) {
+                    sparseArray.remove(encryptedChat.id);
+                    break;
+                } else {
+                    bmd bmdVar = (bmd) tLObject;
+                    if (tLObject instanceof cmd) {
+                        byte[] bArr2 = bmdVar.p;
+                        int i = bmdVar.g;
+                        Pattern pattern = Utilities.a;
+                        if (!ConnectionsManager.native_isGoodPrime(bArr2, i)) {
+                            sparseArray.remove(encryptedChat.id);
+                            t1aVar.f(encryptedChat.id, false);
+                            break;
+                        } else {
+                            wi7 messagesStorage = t1aVar.getMessagesStorage();
+                            byte[] bArr3 = bmdVar.p;
+                            messagesStorage.K();
+                            messagesStorage.y = bArr3;
+                            wi7 messagesStorage2 = t1aVar.getMessagesStorage();
+                            int i2 = bmdVar.g;
+                            messagesStorage2.K();
+                            messagesStorage2.H = i2;
+                            wi7 messagesStorage3 = t1aVar.getMessagesStorage();
+                            int i3 = bmdVar.version;
+                            messagesStorage3.K();
+                            messagesStorage3.x = i3;
+                            wi7 messagesStorage4 = t1aVar.getMessagesStorage();
+                            wi7 messagesStorage5 = t1aVar.getMessagesStorage();
+                            messagesStorage5.K();
+                            int i4 = messagesStorage5.x;
+                            wi7 messagesStorage6 = t1aVar.getMessagesStorage();
+                            messagesStorage6.K();
+                            int i5 = messagesStorage6.H;
+                            wi7 messagesStorage7 = t1aVar.getMessagesStorage();
+                            messagesStorage7.K();
+                            messagesStorage4.a.b(new rq1((Object) messagesStorage4, i4, i5, (Object) messagesStorage7.y, (byte) 10));
+                        }
+                    }
+                    byte[] bArr4 = new byte[256];
+                    for (int i6 = 0; i6 < 256; i6++) {
+                        bArr4[i6] = (byte) (((byte) (Utilities.b.nextDouble() * 256.0d)) ^ bmdVar.random[i6]);
+                    }
+                    encryptedChat.a_or_b = bArr4;
+                    encryptedChat.seq_in = -1;
+                    encryptedChat.seq_out = 0;
+                    wi7 messagesStorage8 = t1aVar.getMessagesStorage();
+                    messagesStorage8.K();
+                    BigInteger bigInteger = new BigInteger(1, messagesStorage8.y);
+                    t1aVar.getMessagesStorage().K();
+                    BigInteger modPow = BigInteger.valueOf(r5.H).modPow(new BigInteger(1, bArr4), bigInteger);
+                    BigInteger bigInteger2 = new BigInteger(1, encryptedChat.g_a);
+                    if (!Utilities.x(bigInteger2, bigInteger)) {
+                        sparseArray.remove(encryptedChat.id);
+                        t1aVar.f(encryptedChat.id, false);
+                        break;
+                    } else {
+                        byte[] byteArray = modPow.toByteArray();
+                        if (byteArray.length > 256) {
+                            byte[] bArr5 = new byte[256];
+                            System.arraycopy(byteArray, 1, bArr5, 0, 256);
+                            byteArray = bArr5;
+                        }
+                        byte[] byteArray2 = bigInteger2.modPow(new BigInteger(1, bArr4), bigInteger).toByteArray();
+                        if (byteArray2.length <= 256) {
+                            if (byteArray2.length < 256) {
+                                bArr = new byte[256];
+                                System.arraycopy(byteArray2, 0, bArr, 256 - byteArray2.length, byteArray2.length);
+                                for (int i7 = 0; i7 < 256 - byteArray2.length; i7++) {
+                                    bArr[i7] = 0;
+                                }
+                            }
+                            byte[] n = Utilities.n(byteArray2);
+                            byte[] bArr6 = new byte[8];
+                            System.arraycopy(n, n.length - 8, bArr6, 0, 8);
+                            encryptedChat.auth_key = byteArray2;
+                            encryptedChat.key_create_date = t1aVar.getConnectionsManager().getCurrentTime();
+                            h7e h7eVar = new h7e();
+                            h7eVar.g_b = byteArray;
+                            e1c e1cVar = new e1c();
+                            h7eVar.peer = e1cVar;
+                            e1cVar.chat_id = encryptedChat.id;
+                            e1cVar.access_hash = encryptedChat.access_hash;
+                            h7eVar.key_fingerprint = Utilities.g(bArr6);
+                            t1aVar.getConnectionsManager().sendRequest(h7eVar, new p1a(t1aVar, encryptedChat, b2), 64);
+                            break;
+                        } else {
+                            bArr = new byte[256];
+                            System.arraycopy(byteArray2, byteArray2.length - 256, bArr, 0, 256);
+                        }
+                        byteArray2 = bArr;
+                        byte[] n2 = Utilities.n(byteArray2);
+                        byte[] bArr62 = new byte[8];
+                        System.arraycopy(n2, n2.length - 8, bArr62, 0, 8);
+                        encryptedChat.auth_key = byteArray2;
+                        encryptedChat.key_create_date = t1aVar.getConnectionsManager().getCurrentTime();
+                        h7e h7eVar2 = new h7e();
+                        h7eVar2.g_b = byteArray;
+                        e1c e1cVar2 = new e1c();
+                        h7eVar2.peer = e1cVar2;
+                        e1cVar2.chat_id = encryptedChat.id;
+                        e1cVar2.access_hash = encryptedChat.access_hash;
+                        h7eVar2.key_fingerprint = Utilities.g(bArr62);
+                        t1aVar.getConnectionsManager().sendRequest(h7eVar2, new p1a(t1aVar, encryptedChat, b2), 64);
+                    }
                 }
-            }
-            n69 n69Var = new n69(u07Var2, y61Var, c18Var, j, d8iVar, TLObject.FLAG_20, null);
-            if (i2 != this.m) {
-                StringBuilder sb = new StringBuilder("quality ");
-                eu2.w(sb, this.m, " -> ", i2, " at ");
-                sb.append(j2);
-                a(sb.toString());
-                this.m = i2;
-            }
-            boolean isEmpty = arrayDeque.isEmpty();
-            fa4 fa4Var = this.f;
-            fa4Var.B1();
-            List singletonList = Collections.singletonList(n69Var);
-            fa4Var.B1();
-            fa4Var.Q0(fa4Var.p.size(), singletonList);
-            arrayDeque.addLast(Long.valueOf(j2));
-            if (!isEmpty) {
-                if (this.l) {
-                    this.l = z2;
-                    this.f.k1(arrayDeque.size() - 1, 0L, z2);
-                    return;
+            default:
+                t1aVar.e.remove(encryptedChat.id);
+                if (jxbVar == null) {
+                    TLRPC.EncryptedChat encryptedChat2 = (TLRPC.EncryptedChat) tLObject;
+                    encryptedChat2.auth_key = encryptedChat.auth_key;
+                    encryptedChat2.user_id = encryptedChat.user_id;
+                    encryptedChat2.seq_in = encryptedChat.seq_in;
+                    encryptedChat2.seq_out = encryptedChat.seq_out;
+                    encryptedChat2.key_create_date = encryptedChat.key_create_date;
+                    encryptedChat2.key_use_count_in = encryptedChat.key_use_count_in;
+                    encryptedChat2.key_use_count_out = encryptedChat.key_use_count_out;
+                    t1aVar.getMessagesStorage().c2(encryptedChat2);
+                    t1aVar.getMessagesController().k4(encryptedChat2, false);
+                    pm.h3(new n1a(t1aVar, encryptedChat2, (byte) 1));
+                    break;
                 }
-                return;
-            }
-            long j3 = this.k;
-            long max = j3 >= 0 ? Math.max(0L, j3 - j2) : 0L;
-            this.k = -1L;
-            this.f.k1(z2 ? 1 : 0, max, z2);
-            this.f.a();
+                break;
         }
-    }
-
-    @Override // e11
-    public final void d(long j) {
-        if (this.f == null) {
-            return;
-        }
-        this.j.clear();
-        this.f.t();
-        this.k = j;
-    }
-
-    @Override // e11
-    public final void e(v01 v01Var) {
-        this.c.b(v01Var);
-    }
-
-    @Override // e11
-    public final void f() {
-        j1a j1aVar = this.d;
-        if (j1aVar != null) {
-            j1aVar.onRejoinRequested();
-        }
-    }
-
-    @Override // e11
-    public final long h() {
-        return SystemClock.elapsedRealtime();
-    }
-
-    @Override // e11
-    public final oi i(i11 i11Var, h11 h11Var) {
-        return this.c.a(i11Var, h11Var);
-    }
-
-    @Override // e11
-    public final d11 j(Runnable runnable, long j) {
-        i1a i1aVar = new i1a(this, runnable, (byte) 0);
-        this.b.postDelayed(i1aVar, Math.max(0L, j));
-        return new hv9((Object) this, (Object) i1aVar, (byte) 2);
-    }
-
-    public final void k(boolean z) {
-        this.b.post(new f18((Object) this, z, (byte) 10));
-    }
-
-    public final void l(o1a o1aVar, Runnable runnable) {
-        if (this.b.post(new e49(this, o1aVar, runnable, (byte) 19)) || runnable == null) {
-            return;
-        }
-        runnable.run();
-    }
-
-    @Override // e11
-    public final void g(long j, int i, long j2) {
     }
 }

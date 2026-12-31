@@ -3,23 +3,23 @@ package j$.util.stream;
 import j$.util.Objects;
 import java.util.function.LongConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class g1 extends i5 {
+public final class g1 extends k5 {
     public boolean b;
     public final j$.util.m0 c;
     public final /* synthetic */ h1 d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g1(h1 h1Var, n5 n5Var) {
-        super(n5Var);
+    public g1(h1 h1Var, p5 p5Var) {
+        super(p5Var);
         this.d = h1Var;
-        n5 n5Var2 = this.a;
-        Objects.requireNonNull(n5Var2);
-        this.c = new j$.util.m0(n5Var2, (byte) 1);
+        p5 p5Var2 = this.a;
+        Objects.requireNonNull(p5Var2);
+        this.c = new j$.util.m0(p5Var2, (byte) 1);
     }
 
-    @Override // j$.util.stream.m5, j$.util.stream.n5
+    @Override // j$.util.stream.o5, j$.util.stream.p5
     public final void accept(long j) {
         LongStream longStream = (LongStream) ((j$.time.v) this.d.m).apply(j);
         if (longStream != null) {
@@ -27,7 +27,7 @@ public final class g1 extends i5 {
                 boolean z = this.b;
                 j$.util.m0 m0Var = this.c;
                 if (z) {
-                    j$.util.a1 spliterator = longStream.sequential().spliterator();
+                    j$.util.z0 spliterator = longStream.sequential().spliterator();
                     while (!this.a.q() && spliterator.tryAdvance((LongConsumer) m0Var)) {
                     }
                 } else {
@@ -47,12 +47,12 @@ public final class g1 extends i5 {
         }
     }
 
-    @Override // j$.util.stream.i5, j$.util.stream.n5
+    @Override // j$.util.stream.k5, j$.util.stream.p5
     public final void n(long j) {
         this.a.n(-1L);
     }
 
-    @Override // j$.util.stream.i5, j$.util.stream.n5
+    @Override // j$.util.stream.k5, j$.util.stream.p5
     public final boolean q() {
         this.b = true;
         return this.a.q();

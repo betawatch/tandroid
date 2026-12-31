@@ -1,30 +1,39 @@
 package j$.util.stream;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import java.util.function.Consumer;
+import java.util.function.LongConsumer;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class c8 {
-    public static final c8 MAYBE_MORE;
-    public static final c8 NO_MORE;
-    public static final c8 UNLIMITED;
-    public static final /* synthetic */ c8[] a;
+public final class c8 extends d8 implements j$.util.z0, LongConsumer {
+    public long e;
 
-    static {
-        c8 c8Var = new c8("NO_MORE", 0);
-        NO_MORE = c8Var;
-        c8 c8Var2 = new c8("MAYBE_MORE", 1);
-        MAYBE_MORE = c8Var2;
-        c8 c8Var3 = new c8("UNLIMITED", 2);
-        UNLIMITED = c8Var3;
-        a = new c8[]{c8Var, c8Var2, c8Var3};
+    @Override // java.util.function.LongConsumer
+    public final void accept(long j) {
+        this.e = j;
     }
 
-    public static c8 valueOf(String str) {
-        return (c8) Enum.valueOf(c8.class, str);
+    public final /* synthetic */ LongConsumer andThen(LongConsumer longConsumer) {
+        return j$.time.a.c(this, longConsumer);
     }
 
-    public static c8[] values() {
-        return (c8[]) a.clone();
+    @Override // j$.util.stream.d8
+    public final void d(Object obj) {
+        ((LongConsumer) obj).accept(this.e);
+    }
+
+    @Override // j$.util.Spliterator
+    public final /* synthetic */ void forEachRemaining(Consumer consumer) {
+        j$.time.a.j(this, consumer);
+    }
+
+    @Override // j$.util.Spliterator
+    public final /* synthetic */ boolean tryAdvance(Consumer consumer) {
+        return j$.time.a.A(this, consumer);
+    }
+
+    @Override // j$.util.stream.d8, j$.util.stream.g8, j$.util.c1, j$.util.Spliterator
+    public final /* bridge */ /* synthetic */ j$.util.z0 trySplit() {
+        return (j$.util.z0) trySplit();
     }
 }

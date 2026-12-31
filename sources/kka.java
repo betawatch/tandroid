@@ -1,38 +1,24 @@
 // default package
 
-import android.media.session.MediaSession;
+import android.content.Context;
 import android.os.Bundle;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class kka {
-    public static final String b;
-    public static final String c;
-    public final lka a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class kka extends ev1 {
+    public final /* synthetic */ tla f;
 
-    static {
-        v07.a("media3.session");
-        String str = lbf.a;
-        b = "0";
-        c = "1";
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kka(tla tlaVar, Context context, fo5 fo5Var, Bundle bundle) {
+        super(context, fo5Var, bundle);
+        this.f = tlaVar;
     }
 
-    public kka(int i, String str, f77 f77Var, Bundle bundle, MediaSession.Token token) {
-        this.a = new lka(i, str, f77Var, bundle, token);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof kka) {
-            return this.a.equals(((kka) obj).a);
+    @Override // ev1
+    public final void b(boolean z) {
+        t7 t7Var = this.f.e0;
+        if (t7Var != null) {
+            t7Var.setShowSearchProgress(z);
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
     }
 }

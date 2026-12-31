@@ -1,24 +1,31 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public abstract class brh {
-    public static Object a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() != 0) {
-            return creator.createFromParcel(parcel);
-        }
-        return null;
-    }
+    public static lma a;
 
-    public static void b(Parcel parcel, Parcelable parcelable, int i) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
-        } else {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, i);
+    public static final void a() {
+        try {
+            lma lmaVar = a;
+            if (lmaVar == null) {
+                lmaVar = (lma) ((e63) ((rl4) rk4.c().b(rl4.class))).o.get();
+                lmaVar.getClass();
+                a = lmaVar;
+            }
+            if (lmaVar == null) {
+                lv5.f("sharedSessionRepository");
+                throw null;
+            }
+            if (lmaVar.i) {
+                if (lmaVar != null) {
+                    lmaVar.a();
+                } else {
+                    lv5.f("sharedSessionRepository");
+                    throw null;
+                }
+            }
+        } catch (Exception unused) {
         }
     }
 }

@@ -1,77 +1,33 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.HorizontalScrollView;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class pd4 extends HorizontalScrollView {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class pd4 implements Runnable {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ wd4 b;
+    public final /* synthetic */ vd4 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ pd4(Context context, byte b) {
-        super(context);
+    public /* synthetic */ pd4(wd4 wd4Var, vd4 vd4Var, byte b) {
         this.a = b;
+        this.b = wd4Var;
+        this.c = vd4Var;
     }
 
-    @Override // android.widget.HorizontalScrollView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        vd4 vd4Var = this.c;
+        wd4 wd4Var = this.b;
+        switch (b) {
             case 0:
-                return (canScrollHorizontally(1) || canScrollHorizontally(-1)) && super.onInterceptTouchEvent(motionEvent);
-            default:
-                return super.onInterceptTouchEvent(motionEvent);
-        }
-    }
-
-    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 1:
-                int mode = View.MeasureSpec.getMode(i);
-                int size = View.MeasureSpec.getSize(i);
-                if (mode != 1073741824) {
-                    super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 0), i2);
-                    int measuredWidth = getMeasuredWidth();
-                    if (mode == Integer.MIN_VALUE) {
-                        measuredWidth = Math.min(measuredWidth, size);
-                    }
-                    setMeasuredDimension(measuredWidth, getMeasuredHeight());
-                    break;
-                } else {
-                    super.onMeasure(i, i2);
-                    break;
-                }
-            case 2:
-                int mode2 = View.MeasureSpec.getMode(i);
-                int size2 = View.MeasureSpec.getSize(i);
-                if (mode2 != 1073741824) {
-                    super.onMeasure(View.MeasureSpec.makeMeasureSpec(size2, 0), i2);
-                    int measuredWidth2 = getMeasuredWidth();
-                    if (mode2 == Integer.MIN_VALUE) {
-                        measuredWidth2 = Math.min(measuredWidth2, size2);
-                    }
-                    setMeasuredDimension(measuredWidth2, getMeasuredHeight());
-                    break;
-                } else {
-                    super.onMeasure(i, i2);
-                    break;
-                }
-            default:
-                super.onMeasure(i, i2);
+                wd4Var.n(vd4Var, null);
+                vd4Var.f.freeResources();
                 break;
-        }
-    }
-
-    @Override // android.widget.HorizontalScrollView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                return (canScrollHorizontally(1) || canScrollHorizontally(-1)) && super.onTouchEvent(motionEvent);
             default:
-                return super.onTouchEvent(motionEvent);
+                vd4Var.m = null;
+                wd4Var.E0.remove(vd4Var);
+                vd4Var.l = true;
+                break;
         }
     }
 }

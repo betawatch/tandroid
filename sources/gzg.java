@@ -1,25 +1,16 @@
 // default package
 
-import java.util.concurrent.CancellationException;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class gzg {
-    public static final gzg b;
-    public static final gzg c;
-    public final CancellationException a;
-
-    static {
-        if (tai.d) {
-            c = null;
-            b = null;
+public abstract class gzg {
+    public static void a(int i, int i2, int i3) {
+        if (i < 0 || i2 > i3) {
+            qf6.h(i3, os2.p("fromIndex: ", i, ", toIndex: ", i2, ", size: "));
         } else {
-            c = new gzg(null);
-            b = new gzg(null);
+            if (i <= i2) {
+                return;
+            }
+            qf6.j(c50.h(i, i2, "fromIndex: ", " > toIndex: "));
         }
-    }
-
-    public gzg(CancellationException cancellationException) {
-        this.a = cancellationException;
     }
 }

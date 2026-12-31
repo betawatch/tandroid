@@ -1,48 +1,19 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class o37 {
-    public ArrayList a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public interface o37 {
+    void O(int i, k37 k37Var, ud6 ud6Var, ax6 ax6Var, int i2);
 
-    public o37(ArrayList arrayList) {
-        this.a = arrayList;
-    }
+    void b(int i, k37 k37Var, ax6 ax6Var);
 
-    public final void a(ArrayList arrayList) {
-        if (arrayList.isEmpty()) {
-            return;
-        }
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            String str = (String) obj;
-            if (str == null) {
-                ej6.j("category must not be null");
-                return;
-            }
-            ArrayList arrayList2 = this.a;
-            if (arrayList2 == null) {
-                arrayList2 = new ArrayList();
-                this.a = arrayList2;
-            }
-            if (!arrayList2.contains(str)) {
-                this.a.add(str);
-            }
-        }
-    }
+    void c(int i, k37 k37Var, ax6 ax6Var);
 
-    public final p37 b() {
-        if (this.a == null) {
-            return p37.c;
-        }
-        Bundle bundle = new Bundle();
-        bundle.putStringArrayList("controlCategories", this.a);
-        return new p37(bundle, this.a);
-    }
+    void s(int i, k37 k37Var, ud6 ud6Var, ax6 ax6Var);
+
+    void u(int i, k37 k37Var, ud6 ud6Var, ax6 ax6Var);
+
+    void w(int i, k37 k37Var, ud6 ud6Var, ax6 ax6Var, IOException iOException, boolean z);
 }

@@ -1,48 +1,45 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class hr8 extends dr8 {
-    public final bw6 b;
-    public final nha c;
+public final class hr8 extends qb9 {
+    public final /* synthetic */ aq8 c;
 
-    public hr8(nha nhaVar) {
-        au5 au5Var;
-        this.c = nhaVar;
-        bw6 bw6Var = nhaVar.y;
-        this.b = bw6Var;
-        this.a.o0(nm.M(7.0f));
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.m0(0, 0, true);
-        String str = bw6Var.g;
-        int i = bw6Var.C;
-        if (str != null) {
-            au5Var = au5.g(str);
-        } else {
-            String str2 = bw6Var.c;
-            if (str2 != null) {
-                au5Var = au5.g(str2);
-            } else if (bw6Var.I == null) {
-                imageReceiver.f();
-                au5Var = null;
-            } else if (!bw6Var.b || bw6Var.d()) {
-                StringBuilder m = mob.m(i, "thumb://", ":");
-                m.append(bw6Var.I);
-                au5Var = au5.g(m.toString());
-                imageReceiver.m0(bw6Var.J, bw6Var.K, true);
-            } else {
-                StringBuilder m2 = mob.m(i, "vthumb://", ":");
-                m2.append(bw6Var.I);
-                au5Var = au5.g(m2.toString());
-            }
+    public hr8(aq8 aq8Var) {
+        this.c = aq8Var;
+    }
+
+    @Override // qb9
+    public final boolean D(rc9 rc9Var) {
+        return false;
+    }
+
+    @Override // vb9
+    public final int b() {
+        return ConnectionsManager.DEFAULT_DATACENTER_ID;
+    }
+
+    @Override // vb9
+    public final void t(rc9 rc9Var, int i) {
+        ArrayList arrayList = this.c.i3;
+        if (arrayList.isEmpty()) {
+            return;
         }
-        au5 au5Var2 = au5Var;
-        if (au5Var2 != null) {
-            imageReceiver.b0(au5Var2, null, null, null, null, 0);
-        } else {
-            imageReceiver.f();
-        }
+        jr8 jr8Var = (jr8) rc9Var.a;
+        jr8Var.r = (TLRPC.Document) arrayList.get(i % arrayList.size());
+        jr8Var.s = true;
+        jr8Var.a(!r2.n3, false, false);
+    }
+
+    @Override // vb9
+    public final rc9 x(ViewGroup viewGroup, int i) {
+        jr8 jr8Var = new jr8(this.c, viewGroup.getContext());
+        jr8Var.setLayoutParams(new dc9(-1, -2));
+        return new bb9(jr8Var);
     }
 }

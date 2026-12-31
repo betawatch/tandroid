@@ -1,40 +1,36 @@
 // default package
 
-import android.text.Layout;
-import android.view.View;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class lu9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int[] b;
+    public final /* synthetic */ Runnable c;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class lu9 implements kq7 {
-    public final mu9 a;
-    public final wge b;
-
-    public lu9(mu9 mu9Var, wge wgeVar) {
-        this.a = mu9Var;
-        this.b = wgeVar;
+    public /* synthetic */ lu9(int[] iArr, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = iArr;
+        this.c = runnable;
     }
 
-    @Override // kq7
-    public final Layout a() {
-        vge vgeVar = this.b.b;
-        if (vgeVar == null) {
-            return null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 1;
+        Runnable runnable = this.c;
+        int[] iArr = this.b;
+        switch (b) {
+            case 0:
+                pm.h3(new lu9(iArr, runnable, b2));
+                break;
+            default:
+                int i = iArr[0] - 1;
+                iArr[0] = i;
+                if (i == 0 && runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
         }
-        return vgeVar.a();
-    }
-
-    @Override // kq7
-    public final boolean e() {
-        return this.a.Q;
-    }
-
-    @Override // kq7
-    public final View f() {
-        return null;
-    }
-
-    @Override // kq7
-    public final String g() {
-        return this.a.P;
     }
 }

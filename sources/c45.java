@@ -1,42 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class c45 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ x45 b;
-    public final /* synthetic */ ubf c;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Matrix;
+import android.graphics.Shader;
+import android.os.Build;
 
-    public /* synthetic */ c45(x45 x45Var, ubf ubfVar, byte b) {
-        this.a = b;
-        this.b = x45Var;
-        this.c = ubfVar;
-    }
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class c45 extends BitmapShader {
+    public final Bitmap a;
+    public final d45 b;
+    public final Matrix c;
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ubf ubfVar = this.c;
-        x45 x45Var = this.b;
-        switch (b) {
-            case 0:
-                if (ubfVar != null) {
-                    ubfVar.a(Boolean.FALSE);
-                }
-                x45Var.dismiss();
-                break;
-            case 1:
-                if (ubfVar != null) {
-                    ubfVar.a(Boolean.FALSE);
-                }
-                x45Var.dismiss();
-                break;
-            default:
-                if (ubfVar != null) {
-                    ubfVar.a(Boolean.FALSE);
-                }
-                x45Var.dismiss();
-                break;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public c45(Bitmap bitmap) {
+        super(bitmap, r0, r0);
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        this.b = new d45();
+        this.c = new Matrix();
+        this.a = bitmap;
+        if (Build.VERSION.SDK_INT >= 33) {
+            setFilterMode(2);
         }
     }
 }

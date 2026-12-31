@@ -1,38 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class v1b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ v4b b;
-    public final /* synthetic */ g35 c;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.view.View;
+import android.widget.ImageView;
 
-    public /* synthetic */ v1b(v4b v4bVar, g35 g35Var, byte b) {
-        this.a = b;
-        this.b = v4bVar;
-        this.c = g35Var;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class v1b extends zef {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        zef.h(new v1b());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        g35 g35Var = this.c;
-        v4b v4bVar = this.b;
-        switch (b) {
-            case 0:
-                if (g35Var != null) {
-                    g35Var.dismiss();
-                    v4bVar.P0 = true;
-                }
-                v4bVar.dismiss();
-                break;
-            default:
-                if (g35Var != null) {
-                    g35Var.dismiss();
-                    v4bVar.P0 = true;
-                }
-                v4bVar.dismiss();
-                break;
+    @Override // zef
+    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
+        w1b w1bVar = (w1b) view;
+        ImageView imageView = w1bVar.b;
+        xo xoVar = w1bVar.a;
+        int i = w1bVar.c;
+        int i2 = affVar.d;
+        boolean z2 = i == i2;
+        w1bVar.c = i2;
+        xoVar.c(affVar.m, z2, true);
+        ave.t0(affVar.r ? ave.i6 : ave.A6);
+        bwe.U(xoVar, affVar.r ? ave.i6 : ave.A6, null);
+        bwe.s(imageView, affVar.r ? ave.i6 : ave.A6, null, PorterDuff.Mode.SRC_IN);
+        if (z2) {
+            imageView.animate().rotation(affVar.f ? 0.0f : 180.0f).setDuration(340L).setInterpolator(t43.h);
+        } else {
+            imageView.setRotation(affVar.f ? 0.0f : 180.0f);
         }
+        w1bVar.d = z;
+        w1bVar.setWillNotDraw(!z);
+    }
+
+    @Override // zef
+    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
+        return new w1b(context);
     }
 }

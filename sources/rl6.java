@@ -1,25 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public enum rl6 implements e08 {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    b(3);
+import org.telegram.ui.Components.RadialProgressView;
 
-    public final byte a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class rl6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b93 b;
+    public final /* synthetic */ il6 c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    rl6(int i) {
-        this.a = i;
+    public /* synthetic */ rl6(byte b, b93 b93Var, il6 il6Var) {
+        this.a = b;
+        this.b = b93Var;
+        this.c = il6Var;
     }
 
-    @Override // e08
-    public final int a() {
-        return this.a;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        il6 il6Var = this.c;
+        b93 b93Var = this.b;
+        switch (b) {
+            case 0:
+                int i = il6.J;
+                il6Var.a();
+                pm.i3(new rl6((byte) 1, b93Var, il6Var), 150L);
+                break;
+            default:
+                sl6 sl6Var = (sl6) b93Var.a;
+                sl6Var.h(null);
+                RadialProgressView radialProgressView = sl6Var.n0.R.d;
+                RadialProgressView radialProgressView2 = il6Var.h.d;
+                radialProgressView.getClass();
+                radialProgressView.a = radialProgressView2.a;
+                radialProgressView.b = radialProgressView2.b;
+                radialProgressView.L = radialProgressView2.L;
+                radialProgressView.M = radialProgressView2.M;
+                radialProgressView.N = radialProgressView2.N;
+                radialProgressView.c = radialProgressView2.c;
+                radialProgressView.n = radialProgressView2.n;
+                radialProgressView.e = radialProgressView2.e;
+                radialProgressView.H = radialProgressView2.H;
+                radialProgressView.J = radialProgressView2.J;
+                radialProgressView.K = radialProgressView2.K;
+                radialProgressView.d = radialProgressView2.d;
+                radialProgressView.I = radialProgressView2.I;
+                radialProgressView.b(85L);
+                break;
+        }
     }
 }

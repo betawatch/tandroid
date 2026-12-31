@@ -1,65 +1,53 @@
 // default package
 
-import java.util.Locale;
-import java.util.concurrent.TimeUnit;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class gjg {
-    public final pgg a;
-    public boolean b;
-    public long c;
-    public long d;
+public final class gjg extends xcg {
+    public final /* synthetic */ byte b;
+    public final TaskCompletionSource c;
 
-    public gjg(pgg pggVar) {
-        if (pggVar != null) {
-            this.a = pggVar;
-        } else {
-            i3g.j("ticker");
-            throw null;
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ gjg(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 14);
+        this.b = b;
+        this.c = taskCompletionSource;
     }
 
-    public final void a() {
-        if (this.b) {
-            rfe.b("This stopwatch is already running.");
-        } else {
-            this.b = true;
-            this.d = this.a.a();
-        }
-    }
-
-    public final String toString() {
-        String str;
-        long a = this.b ? (this.a.a() - this.d) + this.c : this.c;
-        TimeUnit timeUnit = a / 86400000000000L > 0 ? TimeUnit.DAYS : a / 3600000000000L > 0 ? TimeUnit.HOURS : a / 60000000000L > 0 ? TimeUnit.MINUTES : a / 1000000000 > 0 ? TimeUnit.SECONDS : a / 1000000 > 0 ? TimeUnit.MILLISECONDS : a / 1000 > 0 ? TimeUnit.MICROSECONDS : TimeUnit.NANOSECONDS;
-        String format = String.format(Locale.ROOT, "%.4g", Double.valueOf(a / r2.convert(1L, timeUnit)));
-        switch (bjg.a[timeUnit.ordinal()]) {
+    @Override // xcg
+    public final void Q(Status status, boolean z) {
+        switch (this.b) {
             case 1:
-                str = "ns";
+                jci.a(status, Boolean.valueOf(z), this.c);
                 break;
-            case 2:
-                str = "μs";
-                break;
-            case 3:
-                str = "ms";
-                break;
-            case 4:
-                str = "s";
-                break;
-            case 5:
-                str = "min";
-                break;
-            case 6:
-                str = "h";
-                break;
-            case 7:
-                str = "d";
-                break;
-            default:
-                wa5.i();
-                return null;
         }
-        return zt6.o(format, " ", str);
+    }
+
+    @Override // xcg
+    public final void R(Status status, p78 p78Var) {
+        switch (this.b) {
+            case 0:
+                int i = k90.b;
+                boolean b = status.b();
+                TaskCompletionSource taskCompletionSource = this.c;
+                if (!b) {
+                    taskCompletionSource.setException(j0h.a(status));
+                    break;
+                } else {
+                    taskCompletionSource.setResult(p78Var);
+                    break;
+                }
+        }
+    }
+
+    @Override // xcg
+    public final void S(int i, boolean z) {
+        switch (this.b) {
+            case 1:
+                jci.a(new Status(i, null, null, null), Boolean.valueOf(z), this.c);
+                break;
+        }
     }
 }

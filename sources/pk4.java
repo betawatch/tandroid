@@ -1,56 +1,36 @@
 // default package
 
-import android.graphics.PointF;
-import java.nio.ByteBuffer;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public interface pk4 {
-    ByteBuffer M();
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class pk4 implements hf0 {
+    public static final AtomicReference a = new AtomicReference();
 
-    boolean Z0();
-
-    float getBlurAngle();
-
-    float getBlurExcludeBlurSize();
-
-    PointF getBlurExcludePoint();
-
-    float getBlurExcludeSize();
-
-    int getBlurType();
-
-    float getContrastValue();
-
-    float getEnhanceValue();
-
-    float getExposureValue();
-
-    float getFadeValue();
-
-    float getGrainValue();
-
-    float getHighlightsValue();
-
-    float getSaturationValue();
-
-    float getShadowsValue();
-
-    float getSharpenValue();
-
-    float getSoftenSkinValue();
-
-    int getTintHighlightsColor();
-
-    float getTintHighlightsIntensityValue();
-
-    int getTintShadowsColor();
-
-    float getTintShadowsIntensityValue();
-
-    float getVignetteValue();
-
-    float getWarmthValue();
-
-    boolean h1();
+    @Override // hf0
+    public final void a(boolean z) {
+        synchronized (rk4.k) {
+            ArrayList arrayList = new ArrayList(rk4.l.values());
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                rk4 rk4Var = (rk4) obj;
+                if (rk4Var.e.get()) {
+                    Log.d("FirebaseApp", "Notifying background state change listeners.");
+                    Iterator it = rk4Var.i.iterator();
+                    while (it.hasNext()) {
+                        rk4 rk4Var2 = ((ok4) it.next()).a;
+                        if (!z) {
+                            ((jc3) rk4Var2.h.get()).c();
+                        }
+                    }
+                }
+            }
+        }
+    }
 }

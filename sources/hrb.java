@@ -1,147 +1,154 @@
 // default package
 
-import android.media.MediaCodec;
-import android.media.MediaFormat;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Handler;
-import android.view.Surface;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class hrb implements lu6 {
-    public final MediaCodec a;
-    public final yp6 b;
-
-    public hrb(MediaCodec mediaCodec, yp6 yp6Var) {
-        this.a = mediaCodec;
-        this.b = yp6Var;
-        if (Build.VERSION.SDK_INT < 35 || yp6Var == null) {
-            return;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class hrb extends mqb {
+    @Override // mqb, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.can_view_participants = TLObject.hasFlag(readInt32, 8);
+        this.can_set_username = TLObject.hasFlag(this.flags, 64);
+        this.can_set_stickers = TLObject.hasFlag(this.flags, 128);
+        this.hidden_prehistory = TLObject.hasFlag(this.flags, 1024);
+        this.can_set_location = TLObject.hasFlag(this.flags, 65536);
+        this.has_scheduled = TLObject.hasFlag(this.flags, TLObject.FLAG_19);
+        this.can_view_stats = TLObject.hasFlag(this.flags, TLObject.FLAG_20);
+        this.blocked = TLObject.hasFlag(this.flags, TLObject.FLAG_22);
+        int readInt322 = inputSerializedData.readInt32(z) & (-33554433);
+        this.flags2 = readInt322;
+        this.can_delete_channel = TLObject.hasFlag(readInt322, 1);
+        this.antispam = TLObject.hasFlag(this.flags2, 2);
+        this.participants_hidden = TLObject.hasFlag(this.flags2, 4);
+        this.translations_disabled = TLObject.hasFlag(this.flags2, 8);
+        this.stories_pinned_available = TLObject.hasFlag(this.flags2, 32);
+        this.view_forum_as_messages = TLObject.hasFlag(this.flags2, 64);
+        this.restricted_sponsored = TLObject.hasFlag(this.flags2, 2048);
+        this.can_view_revenue = TLObject.hasFlag(this.flags2, TLObject.FLAG_12);
+        this.paid_media_allowed = TLObject.hasFlag(this.flags2, TLObject.FLAG_14);
+        this.can_view_stars_revenue = TLObject.hasFlag(this.flags2, 32768);
+        this.paid_reactions_available = TLObject.hasFlag(this.flags2, 65536);
+        this.stargifts_available = TLObject.hasFlag(this.flags2, TLObject.FLAG_19);
+        this.paid_messages_available = TLObject.hasFlag(this.flags2, TLObject.FLAG_20);
+        this.has_welcome_messages = TLObject.hasFlag(this.flags2, 16777216);
+        this.id = inputSerializedData.readInt64(z);
+        this.about = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.participants_count = inputSerializedData.readInt32(z);
         }
-        yp6Var.a(mediaCodec);
-    }
-
-    @Override // lu6
-    public final void d(int i, e63 e63Var, long j, int i2) {
-        this.a.queueSecureInputBuffer(i, 0, e63Var.i, j, i2);
-    }
-
-    @Override // lu6
-    public final void e(int i, int i2, int i3, long j) {
-        this.a.queueInputBuffer(i, 0, i2, j, i3);
-    }
-
-    @Override // lu6
-    public final void f(int i) {
-        this.a.releaseOutputBuffer(i, false);
-    }
-
-    @Override // lu6
-    public final void flush() {
-        this.a.flush();
-    }
-
-    @Override // lu6
-    public final void g() {
-        this.a.detachOutputSurface();
-    }
-
-    @Override // lu6
-    public final ByteBuffer getInputBuffer(int i) {
-        return this.a.getInputBuffer(i);
-    }
-
-    @Override // lu6
-    public final ByteBuffer getOutputBuffer(int i) {
-        return this.a.getOutputBuffer(i);
-    }
-
-    @Override // lu6
-    public final MediaFormat getOutputFormat() {
-        return this.a.getOutputFormat();
-    }
-
-    @Override // lu6
-    public final boolean h(be3 be3Var) {
-        return false;
-    }
-
-    @Override // lu6
-    public final void i(int i, long j) {
-        this.a.releaseOutputBuffer(i, j);
-    }
-
-    @Override // lu6
-    public final int j() {
-        return this.a.dequeueInputBuffer(0L);
-    }
-
-    @Override // lu6
-    public final int k(MediaCodec.BufferInfo bufferInfo) {
-        int dequeueOutputBuffer;
-        do {
-            dequeueOutputBuffer = this.a.dequeueOutputBuffer(bufferInfo, 0L);
-        } while (dequeueOutputBuffer == -3);
-        return dequeueOutputBuffer;
-    }
-
-    @Override // lu6
-    public final void l(ipe ipeVar) {
-        ipeVar.run();
-    }
-
-    @Override // lu6
-    public final void m(int i) {
-        this.a.setVideoScalingMode(i);
-    }
-
-    @Override // lu6
-    public final void n(Surface surface) {
-        this.a.setOutputSurface(surface);
-    }
-
-    @Override // lu6
-    public final void o(ArrayList arrayList) {
-        this.a.subscribeToVendorParameters(arrayList);
-    }
-
-    @Override // lu6
-    public final void p(cv6 cv6Var, Handler handler) {
-        this.a.setOnFrameRenderedListener(new az(this, cv6Var, (byte) 1), handler);
-    }
-
-    @Override // lu6
-    public final void q(ArrayList arrayList) {
-        this.a.unsubscribeFromVendorParameters(arrayList);
-    }
-
-    @Override // lu6
-    public final void release() {
-        yp6 yp6Var = this.b;
-        MediaCodec mediaCodec = this.a;
-        try {
-            int i = Build.VERSION.SDK_INT;
-            if (i >= 30 && i < 33) {
-                mediaCodec.stop();
-            }
-            if (i >= 35 && yp6Var != null) {
-                yp6Var.c(mediaCodec);
-            }
-            mediaCodec.release();
-        } catch (Throwable th) {
-            if (Build.VERSION.SDK_INT >= 35 && yp6Var != null) {
-                yp6Var.c(mediaCodec);
-            }
-            mediaCodec.release();
-            throw th;
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.admins_count = inputSerializedData.readInt32(z);
         }
-    }
-
-    @Override // lu6
-    public final void setParameters(Bundle bundle) {
-        this.a.setParameters(bundle);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.kicked_count = inputSerializedData.readInt32(z);
+            this.banned_count = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_13)) {
+            this.online_count = inputSerializedData.readInt32(z);
+        }
+        this.read_inbox_max_id = inputSerializedData.readInt32(z);
+        this.read_outbox_max_id = inputSerializedData.readInt32(z);
+        this.unread_count = inputSerializedData.readInt32(z);
+        this.chat_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.notify_settings = knc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_23)) {
+            this.exported_invite = kxb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.bot_info = Vector.deserialize(inputSerializedData, new une((byte) 3), z);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.migrated_from_chat_id = inputSerializedData.readInt64(z);
+            this.migrated_from_max_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.pinned_msg_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 256)) {
+            this.stickerset = rzc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 512)) {
+            this.available_min_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2048)) {
+            this.folder_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_14)) {
+            this.linked_chat_id = inputSerializedData.readInt64(z);
+        }
+        if (TLObject.hasFlag(this.flags, 32768)) {
+            this.location = xpb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 131072)) {
+            this.slowmode_seconds = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 262144)) {
+            this.slowmode_next_send_date = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_12)) {
+            this.stats_dc = inputSerializedData.readInt32(z);
+        }
+        this.pts = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_21)) {
+            this.call = c2c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 16777216)) {
+            this.ttl_period = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 33554432)) {
+            this.pending_suggestions = Vector.deserializeString(inputSerializedData, z);
+        }
+        if (TLObject.hasFlag(this.flags, 67108864)) {
+            this.groupcall_default_join_as = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_27)) {
+            this.theme_emoticon = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_28)) {
+            this.requests_pending = inputSerializedData.readInt32(z);
+            this.recent_requesters = Vector.deserializeLong(inputSerializedData, z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_29)) {
+            this.default_send_as = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_30)) {
+            this.available_reactions = zsb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags2, TLObject.FLAG_13)) {
+            this.reactions_limit = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags2, 16)) {
+            this.stories = qnc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags2, 128)) {
+            this.wallpaper = ibd.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags2, 256)) {
+            this.boosts_applied = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags2, 512)) {
+            this.boosts_unrestrict = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags2, 1024)) {
+            this.emojiset = rzc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags2, 131072)) {
+            this.bot_verification = ymb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags2, 262144)) {
+            this.stargifts_count = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags2, TLObject.FLAG_21)) {
+            this.send_paid_messages_stars = inputSerializedData.readInt64(z);
+        }
+        if (TLObject.hasFlag(this.flags2, TLObject.FLAG_22)) {
+            this.main_tab = lqc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags2, TLObject.FLAG_23)) {
+            this.guard_bot_id = inputSerializedData.readInt64(z);
+        }
     }
 }

@@ -1,43 +1,59 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.text.TextUtils;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class il5 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kl5 b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class il5 implements gj7 {
+    public final String a;
+    public final String b;
+    public final List c;
 
-    public /* synthetic */ il5(kl5 kl5Var, byte b) {
-        this.a = b;
-        this.b = kl5Var;
+    public il5(String str, String str2, List list) {
+        this.a = str;
+        this.b = str2;
+        this.c = DesugarCollections.unmodifiableList(new ArrayList(list));
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        wh1 wh1Var;
-        ov ovVar;
-        byte b = this.a;
-        kl5 kl5Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                kl5Var.x = floatValue;
-                kl5Var.e.setTranslationY(floatValue * nm.M(48.0f));
-                kl5Var.e.setPadding(0, 0, 0, (int) (kl5Var.x * nm.M(48.0f)));
-                break;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                kl5Var.I = floatValue2;
-                kl5Var.n.setScaleX(nm.V1(0.95f, 1.0f, floatValue2));
-                kl5Var.n.setScaleY(nm.V1(0.95f, 1.0f, kl5Var.I));
-                ps1 ps1Var = kl5Var.f;
-                if (ps1Var != null && (wh1Var = ps1Var.a) != null && (ovVar = wh1Var.e4) != null) {
-                    ovVar.setScaleX(nm.V1(1.0f, 0.95f, kl5Var.I));
-                    kl5Var.f.a.e4.setScaleY(nm.V1(1.0f, 0.95f, kl5Var.I));
-                }
-                kl5Var.h.setAlpha(kl5Var.I);
-                break;
+    @Override // gj7
+    public final qq4 a() {
+        return null;
+    }
+
+    @Override // gj7
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && il5.class == obj.getClass()) {
+            il5 il5Var = (il5) obj;
+            if (TextUtils.equals(this.a, il5Var.a) && TextUtils.equals(this.b, il5Var.b) && this.c.equals(il5Var.c)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        String str = this.a;
+        int hashCode = (str != null ? str.hashCode() : 0) * 31;
+        String str2 = this.b;
+        return this.c.hashCode() + ((hashCode + (str2 != null ? str2.hashCode() : 0)) * 31);
+    }
+
+    public final String toString() {
+        String str = this.a;
+        return "HlsTrackMetadataEntry".concat(str != null ? c50.k(qp8.p(" [", str, ", "), this.b, "]") : "");
+    }
+
+    @Override // gj7
+    public final void b(cx6 cx6Var) {
     }
 }

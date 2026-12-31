@@ -1,9 +1,13 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public interface g3b {
-    void a(TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, boolean z);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class g3b {
+    public static final HashSet a = new HashSet();
+
+    public g3b() {
+        a.add(this);
+    }
 }

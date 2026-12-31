@@ -1,30 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class m15 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ o15 b;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-    public /* synthetic */ m15(o15 o15Var, byte b) {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class m15 implements yjf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e b;
+
+    public /* synthetic */ m15(e eVar, byte b) {
         this.a = b;
-        this.b = o15Var;
+        this.b = eVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // yjf
+    public final void a(Object obj) {
         byte b = this.a;
-        o15 o15Var = this.b;
+        e eVar = this.b;
         switch (b) {
             case 0:
-                o15Var.E();
+                uh0 uh0Var = new uh0();
+                uh0Var.a = true;
+                eVar.showAsSheet((e) obj, uh0Var);
+                break;
+            case 1:
+                Long l = (Long) obj;
+                if (!eVar.isFinished) {
+                    if (l != null && l.longValue() != Long.MAX_VALUE) {
+                        eVar.presentFragment(ProfileActivity.m3(l.longValue()), true);
+                        break;
+                    } else {
+                        pm.h3(new uj6((byte) 19));
+                        break;
+                    }
+                }
                 break;
             default:
-                String str = "https://t.me/giftcode/" + o15Var.h;
-                an3 an3Var = new an3(sh4.k(3, "onlySelect", "dialogsType", true));
-                an3Var.H2 = new jx3(o15Var, str, (byte) 7);
-                o15Var.e.presentFragment(an3Var);
-                ((p15) o15Var).r.dismiss();
+                if (((Integer) obj).intValue() == 1) {
+                    aoa.l0(eVar, new ud((byte) 10));
+                    break;
+                }
                 break;
         }
     }

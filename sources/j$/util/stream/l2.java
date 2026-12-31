@@ -7,7 +7,7 @@ import java.util.Iterator;
 import java.util.function.Consumer;
 import java.util.function.IntFunction;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
 public final class l2 implements h2 {
     public final Collection a;
@@ -28,7 +28,7 @@ public final class l2 implements h2 {
 
     @Override // j$.util.stream.h2
     public final /* synthetic */ h2 e(long j, long j2, IntFunction intFunction) {
-        return w3.w(this, j, j2, intFunction);
+        return x3.w(this, j, j2, intFunction);
     }
 
     @Override // j$.util.stream.h2

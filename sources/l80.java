@@ -1,22 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class l80 implements s08 {
+public final class l80 implements lw7 {
     public static final l80 a = new l80();
-    public static final lf4 b = lf4.c("processName");
-    public static final lf4 c = lf4.c("pid");
-    public static final lf4 d = lf4.c("importance");
-    public static final lf4 e = lf4.c("defaultProcess");
+    public static final hd4 b = hd4.c("rolloutId");
+    public static final hd4 c = hd4.c("variantId");
 
-    @Override // s64
+    @Override // u44
     public final void a(Object obj, Object obj2) {
-        n13 n13Var = (n13) obj;
-        t08 t08Var = (t08) obj2;
-        t08Var.a(b, ((fb0) n13Var).a);
-        fb0 fb0Var = (fb0) n13Var;
-        t08Var.e(c, fb0Var.b);
-        t08Var.e(d, fb0Var.c);
-        t08Var.d(e, fb0Var.d);
+        c03 c03Var = (c03) obj;
+        mw7 mw7Var = (mw7) obj2;
+        mw7Var.a(b, ((gb0) c03Var).a);
+        mw7Var.a(c, ((gb0) c03Var).b);
     }
 }

@@ -1,38 +1,12 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.view.View;
+import android.graphics.ImageDecoder;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class nu7 extends View implements f16 {
-    public final Paint a;
-    public int b;
-    public int c;
-    public final /* synthetic */ xu7 d;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nu7(xu7 xu7Var, Context context) {
-        super(context);
-        this.d = xu7Var;
-        this.a = new Paint();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int themedColor = this.d.getThemedColor(yle.X5);
-        Paint paint = this.a;
-        if (paint.getShader() == null || this.b != themedColor || this.c != getHeight()) {
-            this.b = themedColor;
-            this.c = getHeight();
-            int alpha = Color.alpha(themedColor);
-            paint.setShader(new LinearGradient(0.0f, h50.d(60.0f, getHeight(), 0), 0.0f, getHeight(), new int[]{so2.p(themedColor, (alpha * ex7.I3) / ex7.H4), so2.p(themedColor, (alpha * ex7.F2) / ex7.H4), so2.p(themedColor, (alpha * 96) / ex7.H4), so2.p(themedColor, 0)}, (float[]) null, Shader.TileMode.CLAMP));
-        }
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class nu7 implements ImageDecoder.OnHeaderDecodedListener {
+    @Override // android.graphics.ImageDecoder.OnHeaderDecodedListener
+    public final void onHeaderDecoded(ImageDecoder imageDecoder, ImageDecoder.ImageInfo imageInfo, ImageDecoder.Source source) {
+        imageDecoder.setPostProcessor(new qu7());
     }
 }

@@ -1,27 +1,13 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public final class vk {
-    public static final vk a;
-    public static final vk b;
-    public static final /* synthetic */ vk[] c;
+    public final byte[] a;
+    public final int b;
 
-    static {
-        vk vkVar = new vk("STARS", 0);
-        a = vkVar;
-        vk vkVar2 = new vk("TON", 1);
-        b = vkVar2;
-        c = new vk[]{vkVar, vkVar2};
-    }
-
-    public static vk valueOf(String str) {
-        return (vk) Enum.valueOf(vk.class, str);
-    }
-
-    public static vk[] values() {
-        return (vk[]) c.clone();
+    public vk(int i, byte[] bArr) {
+        this.a = bArr;
+        this.b = i;
     }
 }

@@ -1,47 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class pxa implements mn7 {
-    public final float a;
-    public final short b;
+public final class pxa extends g61 {
+    public final wue T;
+    public String U;
+    public int V;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public pxa(float f, int i) {
-        this.a = f;
-        this.b = i;
+    public pxa(Context context, wue wueVar) {
+        super(context);
+        this.T = wueVar;
+        bwe.X(this, ave.A6, wueVar);
+        setTextSize(1, 14.0f);
+        setPadding(0, pm.M(4.0f), 0, pm.M(4.0f));
     }
 
-    @Override // mn7
-    public final et4 a() {
-        return null;
-    }
-
-    @Override // mn7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void f(String str, int i, ava avaVar) {
+        if (str == this.U && this.V == i) {
+            return;
         }
-        if (obj == null || pxa.class != obj.getClass()) {
-            return false;
-        }
-        pxa pxaVar = (pxa) obj;
-        return this.a == pxaVar.a && this.b == pxaVar.b;
-    }
-
-    public final int hashCode() {
-        return ((Float.valueOf(this.a).hashCode() + 527) * 31) + this.b;
-    }
-
-    public final String toString() {
-        return "smta: captureFrameRate=" + this.a + ", svcTemporalLayerCount=" + ((int) this.b);
-    }
-
-    @Override // mn7
-    public final void b(a17 a17Var) {
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(wx3.m(str, getPaint().getFontMetricsInt(), false, null, 0));
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) h61.b(fc.R0(i), avaVar != null ? new lw8(this, avaVar, i, (byte) 16) : null, this.T, null));
+        setText(spannableStringBuilder);
+        this.U = str;
+        this.V = i;
     }
 }

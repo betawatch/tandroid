@@ -1,19 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class zug implements s08 {
-    public static final zug a = new zug();
+public final class zug extends mvg {
+    public final transient mvg r;
 
-    static {
-        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)));
+    public zug(mvg mvgVar) {
+        super((byte) 4);
+        this.r = mvgVar;
     }
 
-    @Override // s64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // mvg, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return this.r.contains(obj);
+    }
+
+    @Override // java.util.List
+    public final Object get(int i) {
+        mvg mvgVar = this.r;
+        rgi.a(i, mvgVar.size());
+        return mvgVar.get((mvgVar.size() - 1) - i);
+    }
+
+    @Override // mvg, java.util.List
+    public final int indexOf(Object obj) {
+        int lastIndexOf = this.r.lastIndexOf(obj);
+        if (lastIndexOf >= 0) {
+            return (r1.size() - 1) - lastIndexOf;
         }
-        throw null;
+        return -1;
+    }
+
+    @Override // mvg, java.util.List
+    public final int lastIndexOf(Object obj) {
+        int indexOf = this.r.indexOf(obj);
+        if (indexOf >= 0) {
+            return (r1.size() - 1) - indexOf;
+        }
+        return -1;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.r.size();
+    }
+
+    @Override // mvg
+    public final mvg y() {
+        return this.r;
+    }
+
+    @Override // mvg, java.util.List
+    /* renamed from: z */
+    public final mvg subList(int i, int i2) {
+        mvg mvgVar = this.r;
+        rgi.b(i, i2, mvgVar.size());
+        return mvgVar.subList(mvgVar.size() - i2, mvgVar.size() - i).y();
     }
 }

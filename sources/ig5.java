@@ -1,65 +1,125 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.LaunchActivity;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class ig5 extends ug5 {
-    public final /* synthetic */ byte h = 0;
-    public final /* synthetic */ bh9 n;
+public final /* synthetic */ class ig5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kg5 b;
+    public final /* synthetic */ String c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ig5(ni5 ni5Var, Context context) {
-        super(context, true);
-        this.n = ni5Var;
+    public /* synthetic */ ig5(kg5 kg5Var, String str, byte b) {
+        this.a = b;
+        this.b = kg5Var;
+        this.c = str;
     }
 
-    @Override // ug5, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        byte b = this.h;
-        bh9 bh9Var = this.n;
-        switch (b) {
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r15v1, types: [rf6] */
+    /* JADX WARN: Type inference failed for: r3v0 */
+    /* JADX WARN: Type inference failed for: r3v2, types: [boolean, int] */
+    /* JADX WARN: Type inference failed for: r3v4 */
+    /* JADX WARN: Type inference failed for: r9v1 */
+    /* JADX WARN: Type inference failed for: r9v2 */
+    /* JADX WARN: Type inference failed for: r9v5 */
+    /* JADX WARN: Type inference failed for: r9v7 */
+    @Override // java.lang.Runnable
+    public final void run() {
+        String K;
+        String str;
+        ?? r3 = 0;
+        byte b = 1;
+        switch (this.a) {
             case 0:
-                super.onAttachedToWindow();
-                og5 og5Var = ((jg5) bh9Var).Q;
-                if (og5Var.I1.getVisibility() == 0 && og5Var.E4) {
-                    og5Var.A0(this, true);
-                    break;
-                }
+                kg5 kg5Var = this.b;
+                String str2 = this.c;
+                kg5Var.getClass();
+                pm.h3(new ig5(kg5Var, str2, b));
+                break;
+            case 1:
+                kg5 kg5Var2 = this.b;
+                String str3 = this.c;
+                sz9 sz9Var = kg5Var2.f;
+                mg5 mg5Var = kg5Var2.M;
+                sz9Var.g(str3, true, mg5Var.S || mg5Var.T, true, false, 0L, false, 0, 0);
+                tq3 tq3Var = Utilities.g;
+                ig5 ig5Var = new ig5(kg5Var2, str3, (byte) 2);
+                kg5Var2.h = ig5Var;
+                tq3Var.b(ig5Var);
                 break;
             default:
-                super.onAttachedToWindow();
-                ni5 ni5Var = (ni5) bh9Var;
-                if (ni5Var.r && getParticipant() != null) {
-                    ni5Var.E(this, true);
+                kg5 kg5Var3 = this.b;
+                String str4 = this.c;
+                ArrayList arrayList = kg5Var3.r;
+                String lowerCase = str4.trim().toLowerCase();
+                if (!lowerCase.isEmpty()) {
+                    String S0 = rf6.D0().S0(lowerCase, true, false);
+                    if (lowerCase.equals(S0) || S0.isEmpty()) {
+                        S0 = null;
+                    }
+                    int i = (S0 != null ? 1 : 0) + 1;
+                    String[] strArr = new String[i];
+                    strArr[0] = lowerCase;
+                    if (S0 != null) {
+                        strArr[1] = S0;
+                    }
+                    ArrayList arrayList2 = new ArrayList();
+                    ArrayList arrayList3 = new ArrayList();
+                    int i2 = 0;
+                    while (i2 < arrayList.size()) {
+                        TLObject tLObject = (TLObject) arrayList.get(i2);
+                        boolean z = tLObject instanceof s8d;
+                        if (z) {
+                            s8d s8dVar = (s8d) tLObject;
+                            str = uv2.m(r3, s8dVar.first_name, s8dVar.last_name).toLowerCase();
+                            K = iif.p(s8dVar);
+                        } else if (tLObject instanceof iqb) {
+                            iqb iqbVar = (iqb) tLObject;
+                            String str5 = iqbVar.title;
+                            K = gd2.K(r3, iqbVar);
+                            str = str5;
+                        } else {
+                            i2++;
+                            r3 = 0;
+                        }
+                        String S02 = rf6.D0().S0(str, true, r3);
+                        if (str.equals(S02)) {
+                            S02 = null;
+                        }
+                        boolean z2 = r3;
+                        int i3 = r3;
+                        while (true) {
+                            if (i3 < i) {
+                                String str6 = strArr[i3];
+                                ?? r9 = (str.startsWith(str6) || dd8.t(" ", str6, str) || (S02 != null && (S02.startsWith(str6) || dd8.t(" ", str6, S02)))) ? 1 : (K == null || !K.startsWith(str6)) ? z2 : 2;
+                                if (r9 != 0) {
+                                    if (r9 != 1) {
+                                        arrayList3.add(pm.s0(c50.i("@", K), null, "@" + str6));
+                                    } else if (z) {
+                                        s8d s8dVar2 = (s8d) tLObject;
+                                        arrayList3.add(pm.s0(s8dVar2.first_name, s8dVar2.last_name, str6));
+                                    } else if (tLObject instanceof iqb) {
+                                        arrayList3.add(pm.s0(((iqb) tLObject).title, null, str6));
+                                    }
+                                    arrayList2.add(tLObject);
+                                } else {
+                                    z2 = r9;
+                                    i3++;
+                                }
+                            }
+                        }
+                        i2++;
+                        r3 = 0;
+                    }
+                    pm.h3(new ih4(kg5Var3, arrayList2, arrayList3, (byte) 24));
+                    break;
+                } else {
+                    pm.h3(new ih4(kg5Var3, new ArrayList(), new ArrayList(), (byte) 24));
                     break;
                 }
-                break;
         }
-    }
-
-    @Override // ug5, android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        byte b = this.h;
-        bh9 bh9Var = this.n;
-        switch (b) {
-            case 0:
-                super.onDetachedFromWindow();
-                og5 og5Var = ((jg5) bh9Var).Q;
-                og5 og5Var2 = og5.r5;
-                og5Var.A0(this, false);
-                break;
-            default:
-                super.onDetachedFromWindow();
-                ((ni5) bh9Var).E(this, false);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ig5(jg5 jg5Var, LaunchActivity launchActivity) {
-        super(launchActivity, false);
-        this.n = jg5Var;
     }
 }

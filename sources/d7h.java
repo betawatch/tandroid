@@ -1,22 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import java.util.List;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public enum d7h implements wth {
-    b(0),
-    c(1),
-    d(2),
-    e(3);
-
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    d7h(int i) {
-        this.a = i;
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "<" + d7h.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+public abstract class d7h {
+    public static String a(String str) {
+        List list = null;
+        if (str != null) {
+            return rpg.a(new rpg(str, list));
+        }
+        qf6.j("applicationId cannot be null");
+        return null;
     }
 }

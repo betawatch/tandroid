@@ -1,44 +1,137 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import sun.misc.Unsafe;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class ndi {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = qdi.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    ej6.j(mob.j(i2, "negative size: "));
-                    return;
+public final class ndi extends dhf {
+    public final /* synthetic */ byte b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ndi(Unsafe unsafe, byte b) {
+        super(unsafe);
+        this.b = b;
+    }
+
+    @Override // dhf
+    public final byte j(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                if (!rdi.g) {
+                    break;
+                } else {
+                    break;
                 }
-                a = qdi.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-            }
-            throw new IndexOutOfBoundsException(a);
+            default:
+                if (!rdi.g) {
+                    break;
+                } else {
+                    break;
+                }
+        }
+        return rdi.o(j, obj);
+    }
+
+    @Override // dhf
+    public final void l(long j, Object obj, byte b) {
+        switch (this.b) {
+            case 0:
+                if (!rdi.g) {
+                    rdi.j(obj, j, b);
+                    break;
+                } else {
+                    rdi.h(j, obj, b);
+                    break;
+                }
+            default:
+                if (!rdi.g) {
+                    rdi.j(obj, j, b);
+                    break;
+                } else {
+                    rdi.h(j, obj, b);
+                    break;
+                }
         }
     }
 
-    public static void b(int i, int i2) {
-        if (i < 0 || i > i2) {
-            bs3.d(d(i, i2, "index"));
+    @Override // dhf
+    public final void m(Object obj, long j, double d) {
+        switch (this.b) {
+            case 0:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                break;
+            default:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                break;
         }
     }
 
-    public static void c(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? d(i, i3, "start index") : (i2 < 0 || i2 > i3) ? d(i2, i3, "end index") : qdi.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+    @Override // dhf
+    public final void n(Object obj, long j, float f) {
+        switch (this.b) {
+            case 0:
+                this.a.putInt(obj, j, Float.floatToIntBits(f));
+                break;
+            default:
+                this.a.putInt(obj, j, Float.floatToIntBits(f));
+                break;
         }
     }
 
-    public static String d(int i, int i2, String str) {
-        if (i < 0) {
-            return qdi.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+    @Override // dhf
+    public final void o(Object obj, long j, boolean z) {
+        switch (this.b) {
+            case 0:
+                if (!rdi.g) {
+                    rdi.j(obj, j, z ? (byte) 1 : (byte) 0);
+                    break;
+                } else {
+                    rdi.h(j, obj, z ? (byte) 1 : (byte) 0);
+                    break;
+                }
+            default:
+                if (!rdi.g) {
+                    rdi.j(obj, j, z ? (byte) 1 : (byte) 0);
+                    break;
+                } else {
+                    rdi.h(j, obj, z ? (byte) 1 : (byte) 0);
+                    break;
+                }
         }
-        if (i2 >= 0) {
-            return qdi.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+    }
+
+    @Override // dhf
+    public final boolean q(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                if (rdi.g) {
+                    if (rdi.n(j, obj) == 0) {
+                    }
+                } else if (rdi.o(j, obj) == 0) {
+                }
+                break;
+            default:
+                if (rdi.g) {
+                    if (rdi.n(j, obj) == 0) {
+                    }
+                } else if (rdi.o(j, obj) == 0) {
+                }
+                break;
         }
-        ej6.j(mob.j(i2, "negative size: "));
-        return null;
+        return true;
+    }
+
+    @Override // dhf
+    public final float r(long j, Object obj) {
+        switch (this.b) {
+        }
+        return Float.intBitsToFloat(this.a.getInt(obj, j));
+    }
+
+    @Override // dhf
+    public final double t(long j, Object obj) {
+        switch (this.b) {
+        }
+        return Double.longBitsToDouble(this.a.getLong(obj, j));
     }
 }

@@ -1,92 +1,46 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nne implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ooe b;
+public final class nne extends TLMethod {
+    public long hash;
+    public w7c id;
+    public int limit;
+    public int offset;
 
-    public /* synthetic */ nne(ooe ooeVar, byte b) {
-        this.a = b;
-        this.b = ooeVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        jud judVar;
+        if (i == -477656412) {
+            judVar = new jud();
+        } else if (i != 883094167) {
+            judVar = null;
+        } else {
+            iud iudVar = new iud();
+            iudVar.documents = new ArrayList<>();
+            judVar = iudVar;
+        }
+        return (hud) TLObject.TLdeserialize("users.SavedMusic", judVar, inputSerializedData, i, z);
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final ooe ooeVar = this.b;
-        switch (b) {
-            case 0:
-                ooeVar.getClass();
-                final byte b2 = 1;
-                nm.h3(new Runnable() { // from class: mne
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        ooe ooeVar2 = ooeVar;
-                        switch (b3) {
-                            case 0:
-                                ooeVar2.i1(tLObject2);
-                                break;
-                            default:
-                                ooeVar2.getClass();
-                                if (tLObject2 instanceof q4d) {
-                                    q4d q4dVar = (q4d) tLObject2;
-                                    if (q4dVar.pattern) {
-                                        ooeVar2.b1 = q4dVar;
-                                        ooeVar2.o1(false);
-                                        ooeVar2.x1();
-                                        ooeVar2.Z0.add(0, ooeVar2.b1);
-                                        moe moeVar = ooeVar2.V0;
-                                        if (moeVar != null) {
-                                            moeVar.f();
-                                            break;
-                                        }
-                                    }
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            default:
-                final byte b3 = 0;
-                nm.h3(new Runnable() { // from class: mne
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        ooe ooeVar2 = ooeVar;
-                        switch (b32) {
-                            case 0:
-                                ooeVar2.i1(tLObject2);
-                                break;
-                            default:
-                                ooeVar2.getClass();
-                                if (tLObject2 instanceof q4d) {
-                                    q4d q4dVar = (q4d) tLObject2;
-                                    if (q4dVar.pattern) {
-                                        ooeVar2.b1 = q4dVar;
-                                        ooeVar2.o1(false);
-                                        ooeVar2.x1();
-                                        ooeVar2.Z0.add(0, ooeVar2.b1);
-                                        moe moeVar = ooeVar2.V0;
-                                        if (moeVar != null) {
-                                            moeVar.f();
-                                            break;
-                                        }
-                                    }
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "users.getSavedMusic";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2022539235);
+        this.id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.offset);
+        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

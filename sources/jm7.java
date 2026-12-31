@@ -1,381 +1,63 @@
 // default package
 
-import android.os.Bundle;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.Locale;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.os.ParcelFileDescriptor;
+import androidx.datastore.core.NativeSharedCounter;
+import java.io.File;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final /* synthetic */ class jm7 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Cloneable h;
-    public final /* synthetic */ Object n;
-    public final /* synthetic */ Object r;
-    public final /* synthetic */ Object s;
+public final class jm7 extends n26 implements fu4 {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ mm7 c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ jm7(cn7 cn7Var, int i, ArrayList arrayList, int i2, sp6 sp6Var, sp6 sp6Var2, ArrayList arrayList2, ArrayList arrayList3, CountDownLatch countDownLatch) {
-        this.d = cn7Var;
-        this.c = i;
-        this.e = arrayList;
-        this.b = i2;
-        this.n = sp6Var;
-        this.r = sp6Var2;
-        this.f = arrayList2;
-        this.h = arrayList3;
-        this.s = countDownLatch;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ jm7(mm7 mm7Var, byte b) {
+        super(0);
+        this.b = b;
+        this.c = mm7Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:55:0x02c7  */
-    /* JADX WARN: Removed duplicated region for block: B:61:0x02d1  */
-    /* JADX WARN: Type inference failed for: r1v2, types: [cn7, ph0] */
-    /* JADX WARN: Type inference failed for: r2v0 */
-    /* JADX WARN: Type inference failed for: r2v1 */
-    /* JADX WARN: Type inference failed for: r2v2, types: [boolean] */
-    /* JADX WARN: Type inference failed for: r2v21 */
-    /* JADX WARN: Type inference failed for: r2v22 */
-    /* JADX WARN: Type inference failed for: r2v7, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r2v9 */
-    /* JADX WARN: Type inference failed for: r4v15 */
-    /* JADX WARN: Type inference failed for: r4v18 */
-    /* JADX WARN: Type inference failed for: r4v19 */
-    /* JADX WARN: Type inference failed for: r4v3, types: [org.telegram.SQLite.SQLiteCursor] */
-    /* JADX WARN: Type inference failed for: r4v4 */
-    /* JADX WARN: Type inference failed for: r4v5 */
-    /* JADX WARN: Type inference failed for: r4v6 */
-    /* JADX WARN: Type inference failed for: r4v8 */
-    /* JADX WARN: Type inference failed for: r4v9, types: [org.telegram.SQLite.SQLiteCursor] */
-    /* JADX WARN: Type inference failed for: r6v18, types: [java.lang.Object, org.telegram.tgnet.TLRPC$Message] */
-    /* JADX WARN: Type inference failed for: r7v2, types: [org.telegram.tgnet.InputSerializedData, org.telegram.tgnet.NativeByteBuffer] */
-    /* JADX WARN: Type inference failed for: r8v1, types: [sp6] */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        CountDownLatch countDownLatch;
-        ?? r2;
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        SQLiteCursor sQLiteCursor;
-        ?? queryFinalized;
-        boolean z;
-        byte b = this.a;
-        ?? r22 = 0;
-        int i = 1;
-        SQLiteCursor sQLiteCursor2 = null;
-        Object obj = this.s;
-        int i2 = this.c;
-        Object obj2 = this.r;
-        boolean z2 = this.b;
-        Object obj3 = this.n;
-        Cloneable cloneable = this.h;
-        Object obj4 = this.f;
-        Object obj5 = this.e;
-        Object obj6 = this.d;
+    @Override // fu4
+    public final Object invoke() {
+        ParcelFileDescriptor parcelFileDescriptor;
+        byte b = this.b;
+        mm7 mm7Var = this.c;
         switch (b) {
             case 0:
-                ?? r1 = (cn7) obj6;
-                ArrayList arrayList3 = (ArrayList) obj5;
-                sp6 sp6Var = (sp6) obj3;
-                ?? r8 = (sp6) obj2;
-                ArrayList arrayList4 = (ArrayList) obj4;
-                ArrayList arrayList5 = (ArrayList) cloneable;
-                CountDownLatch countDownLatch2 = (CountDownLatch) obj;
+                System.loadLibrary("datastore_shared_counter");
+                File file = new File(mm7Var.b.getAbsolutePath() + mm7Var.e);
+                mm7.f(file);
                 try {
-                    arrayList = new ArrayList();
-                    arrayList2 = new ArrayList();
+                    parcelFileDescriptor = ParcelFileDescriptor.open(file, 939524096);
                     try {
-                        SQLiteDatabase sQLiteDatabase = r1.b;
-                        Locale locale = Locale.US;
-                        queryFinalized = sQLiteDatabase.queryFinalized("SELECT did FROM shortcut_widget WHERE id = " + i2 + " ORDER BY ord ASC", new Object[0]);
-                        while (queryFinalized.next()) {
-                            try {
-                                countDownLatch = countDownLatch2;
-                                try {
-                                    try {
-                                        long longValue = queryFinalized.longValue(0);
-                                        if (longValue != -1) {
-                                            arrayList3.add(Long.valueOf(longValue));
-                                            if (gj3.D(longValue)) {
-                                                arrayList.add(Long.valueOf(longValue));
-                                            } else {
-                                                arrayList2.add(Long.valueOf(-longValue));
-                                            }
-                                        }
-                                        countDownLatch2 = countDownLatch;
-                                    } catch (Exception e) {
-                                        e = e;
-                                        r2 = i;
-                                        sQLiteCursor2 = queryFinalized;
-                                        try {
-                                            r1.p(e, r2);
-                                            if (sQLiteCursor2 != null) {
-                                                sQLiteCursor2.dispose();
-                                            }
-                                            countDownLatch.countDown();
-                                            return;
-                                        } catch (Throwable th) {
-                                            th = th;
-                                            if (sQLiteCursor2 != null) {
-                                            }
-                                            countDownLatch.countDown();
-                                            throw th;
-                                        }
-                                    }
-                                } catch (Throwable th2) {
-                                    th = th2;
-                                    sQLiteCursor2 = queryFinalized;
-                                    if (sQLiteCursor2 != null) {
-                                        sQLiteCursor2.dispose();
-                                    }
-                                    countDownLatch.countDown();
-                                    throw th;
-                                }
-                            } catch (Exception e2) {
-                                e = e2;
-                                countDownLatch = countDownLatch2;
-                            } catch (Throwable th3) {
-                                th = th3;
-                                countDownLatch = countDownLatch2;
-                            }
+                        int fd = parcelFileDescriptor.getFd();
+                        NativeSharedCounter nativeSharedCounter = pia.b;
+                        if (nativeSharedCounter.nativeTruncateFile(fd) != 0) {
+                            throw new IOException("Failed to truncate counter file");
                         }
-                        countDownLatch = countDownLatch2;
-                        try {
-                            queryFinalized.dispose();
-                        } catch (Exception e3) {
-                            e = e3;
-                            sQLiteCursor2 = queryFinalized;
-                            r2 = 1;
-                            r1.p(e, r2);
-                            if (sQLiteCursor2 != null) {
-                            }
-                            countDownLatch.countDown();
-                            return;
+                        long nativeCreateSharedCounter = nativeSharedCounter.nativeCreateSharedCounter(fd);
+                        if (nativeCreateSharedCounter < 0) {
+                            throw new IOException("Failed to mmap counter file");
                         }
-                    } catch (Exception e4) {
-                        e = e4;
-                        countDownLatch = countDownLatch2;
-                    } catch (Throwable th4) {
-                        th = th4;
-                        countDownLatch = countDownLatch2;
+                        pia piaVar = new pia(nativeCreateSharedCounter);
+                        parcelFileDescriptor.close();
+                        return piaVar;
+                    } catch (Throwable th) {
+                        th = th;
+                        if (parcelFileDescriptor != null) {
+                            parcelFileDescriptor.close();
+                        }
+                        throw th;
                     }
-                } catch (Exception e5) {
-                    e = e5;
-                    countDownLatch = countDownLatch2;
-                } catch (Throwable th5) {
-                    th = th5;
-                    countDownLatch = countDownLatch2;
+                } catch (Throwable th2) {
+                    th = th2;
+                    parcelFileDescriptor = null;
                 }
-                try {
-                    if (arrayList3.isEmpty() && z2) {
-                        try {
-                            SQLiteCursor queryFinalized2 = r1.getMessagesStorage().b.queryFinalized("SELECT did FROM chat_hints WHERE type = 0 ORDER BY rating DESC LIMIT 4", new Object[0]);
-                            while (queryFinalized2.next()) {
-                                long longValue2 = queryFinalized2.longValue(0);
-                                arrayList3.add(Long.valueOf(longValue2));
-                                if (gj3.D(longValue2)) {
-                                    arrayList.add(Long.valueOf(longValue2));
-                                } else {
-                                    arrayList2.add(Long.valueOf(-longValue2));
-                                }
-                            }
-                            queryFinalized2.dispose();
-                        } catch (Exception e6) {
-                            e = e6;
-                            r2 = 1;
-                            sQLiteCursor2 = null;
-                            r1.p(e, r2);
-                            if (sQLiteCursor2 != null) {
-                            }
-                            countDownLatch.countDown();
-                            return;
-                        } catch (Throwable th6) {
-                            th = th6;
-                            sQLiteCursor2 = null;
-                            if (sQLiteCursor2 != null) {
-                            }
-                            countDownLatch.countDown();
-                            throw th;
-                        }
-                    }
-                    boolean isEmpty = arrayList3.isEmpty();
-                    SQLiteDatabase sQLiteDatabase2 = r1.b;
-                    if (isEmpty) {
-                        queryFinalized = sQLiteDatabase2.queryFinalized("SELECT d.did, d.last_mid, d.unread_count, d.date, m.data, m.read_state, m.mid, m.send_state, m.date FROM dialogs as d LEFT JOIN messages_v2 as m ON d.last_mid = m.mid AND d.did = m.uid WHERE d.folder_id = 0 ORDER BY d.pinned DESC, d.date DESC LIMIT 0,10", new Object[0]);
-                        z = true;
-                    } else {
-                        Locale locale2 = Locale.US;
-                        queryFinalized = sQLiteDatabase2.queryFinalized("SELECT d.did, d.last_mid, d.unread_count, d.date, m.data, m.read_state, m.mid, m.send_state, m.date FROM dialogs as d LEFT JOIN messages_v2 as m ON d.last_mid = m.mid AND d.did = m.uid WHERE d.did IN(" + TextUtils.join(",", arrayList3) + ")", new Object[0]);
-                        z = false;
-                    }
-                    while (queryFinalized.next()) {
-                        long longValue3 = queryFinalized.longValue(r22);
-                        if (!gj3.C(longValue3)) {
-                            if (z) {
-                                arrayList3.add(Long.valueOf(longValue3));
-                            }
-                            q0c q0cVar = new q0c();
-                            q0cVar.id = longValue3;
-                            q0cVar.top_message = queryFinalized.intValue(i);
-                            q0cVar.unread_count = queryFinalized.intValue(2);
-                            q0cVar.last_message_date = queryFinalized.intValue(3);
-                            sp6Var.k(q0cVar.id, q0cVar);
-                            ?? byteBufferValue = queryFinalized.byteBufferValue(4);
-                            if (byteBufferValue != 0) {
-                                ?? TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(r22), r22);
-                                TLdeserialize.readAttachPath(byteBufferValue, r1.getUserConfig().n);
-                                byteBufferValue.reuse();
-                                dc7.c6(queryFinalized.intValue(5), TLdeserialize);
-                                TLdeserialize.id = queryFinalized.intValue(6);
-                                TLdeserialize.send_state = queryFinalized.intValue(7);
-                                int intValue = queryFinalized.intValue(8);
-                                if (intValue != 0) {
-                                    q0cVar.last_message_date = intValue;
-                                }
-                                long j = q0cVar.id;
-                                TLdeserialize.dialog_id = j;
-                                r8.k(j, TLdeserialize);
-                                cn7.d(TLdeserialize, arrayList, arrayList2, null);
-                            }
-                        }
-                        r22 = 0;
-                        i = 1;
-                    }
-                    sQLiteCursor = null;
-                    queryFinalized.dispose();
-                    if (!z) {
-                        try {
-                            if (arrayList3.size() > sp6Var.m()) {
-                                int size = arrayList3.size();
-                                for (int i3 = 0; i3 < size; i3++) {
-                                    Long l = (Long) arrayList3.get(i3);
-                                    long longValue4 = l.longValue();
-                                    if (sp6Var.f(((Long) arrayList3.get(i3)).longValue()) == null) {
-                                        q0c q0cVar2 = new q0c();
-                                        q0cVar2.id = longValue4;
-                                        sp6Var.k(longValue4, q0cVar2);
-                                        if (gj3.y(longValue4)) {
-                                            long j2 = -longValue4;
-                                            if (arrayList2.contains(Long.valueOf(j2))) {
-                                                arrayList2.add(Long.valueOf(j2));
-                                            }
-                                        } else if (arrayList.contains(l)) {
-                                            arrayList.add(l);
-                                        }
-                                    }
-                                }
-                            }
-                        } catch (Exception e7) {
-                            e = e7;
-                            sQLiteCursor2 = sQLiteCursor;
-                            r2 = 1;
-                            r1.p(e, r2);
-                            if (sQLiteCursor2 != null) {
-                            }
-                            countDownLatch.countDown();
-                            return;
-                        } catch (Throwable th7) {
-                            th = th7;
-                            sQLiteCursor2 = sQLiteCursor;
-                            if (sQLiteCursor2 != null) {
-                            }
-                            countDownLatch.countDown();
-                            throw th;
-                        }
-                    }
-                    if (!arrayList2.isEmpty()) {
-                        r1.T(TextUtils.join(",", arrayList2), arrayList4);
-                    }
-                    if (!arrayList.isEmpty()) {
-                        r1.o0(arrayList, arrayList5, false);
-                    }
-                } catch (Exception e8) {
-                    e = e8;
-                    sQLiteCursor = null;
-                    sQLiteCursor2 = sQLiteCursor;
-                    r2 = 1;
-                    r1.p(e, r2);
-                    if (sQLiteCursor2 != null) {
-                    }
-                    countDownLatch.countDown();
-                    return;
-                } catch (Throwable th8) {
-                    th = th8;
-                    sQLiteCursor = null;
-                    sQLiteCursor2 = sQLiteCursor;
-                    if (sQLiteCursor2 != null) {
-                    }
-                    countDownLatch.countDown();
-                    throw th;
-                }
-                countDownLatch.countDown();
-                return;
             default:
-                TLObject tLObject = (TLObject) obj5;
-                k2d k2dVar = (k2d) obj4;
-                Bundle bundle = (Bundle) cloneable;
-                e eVar = (e) obj3;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                nod nodVar = (nod) obj;
-                ((Runnable) obj6).run();
-                if (!(tLObject instanceof y8d)) {
-                    if (tL_error != null) {
-                        if ("SIM_BIND_NOT_IN_SCOPE".equals(tL_error.text) || "SIM_BIND_MOBILE_REQUIRED".equals(tL_error.text)) {
-                            qk.r0(eVar, fj6.M0(2131744820, null), fj6.M0(2131744835, null), null);
-                            return;
-                        } else if ("SIM_BIND_STRONG_PRIMARY_EXISTS".equals(tL_error.text)) {
-                            qk.r0(eVar, fj6.M0(2131744829, null), fj6.M0(2131744825, null), null);
-                            return;
-                        } else {
-                            qk.c0(i2, tL_error, eVar, nodVar, new Object[0]);
-                            return;
-                        }
-                    }
-                    return;
-                }
-                kp6 kp6Var = new kp6();
-                kp6Var.K = k2dVar.phone;
-                kp6Var.L = bundle;
-                kp6Var.M = (y8d) tLObject;
-                kp6Var.J = (byte) 4;
-                lr5 parentLayout = eVar.getParentLayout();
-                if (!z2 || parentLayout == null) {
-                    eVar.presentFragment(kp6Var);
-                    return;
-                }
-                eVar.removeSelfFromStack(true);
-                e lastFragment = parentLayout.getLastFragment();
-                if (lastFragment != null) {
-                    lastFragment.presentFragment(kp6Var);
-                    return;
-                }
-                return;
+                File file2 = new File(mm7Var.b.getAbsolutePath() + mm7Var.d);
+                mm7.f(file2);
+                return file2;
         }
-    }
-
-    public /* synthetic */ jm7(Runnable runnable, TLObject tLObject, k2d k2dVar, Bundle bundle, e eVar, boolean z, TLRPC.TL_error tL_error, int i, nod nodVar) {
-        this.d = runnable;
-        this.e = tLObject;
-        this.f = k2dVar;
-        this.h = bundle;
-        this.n = eVar;
-        this.b = z;
-        this.r = tL_error;
-        this.c = i;
-        this.s = nodVar;
     }
 }

@@ -1,70 +1,61 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public abstract class gwe extends View {
-    public final hwe a;
-    public ubf b;
-    public final xia c;
-    public View d;
+public final class gwe {
+    public final String a;
+    public final String b;
 
-    public gwe(int i, ule uleVar, Context context) {
-        super(context);
-        xia xiaVar = new xia(uleVar);
-        this.c = xiaVar;
-        hwe hweVar = new hwe(i, this, uleVar, xiaVar, false);
-        this.a = hweVar;
-        hweVar.t = new vib(this, (byte) 29);
+    public gwe(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        yle.H1(this, this.d, this.c);
-        this.a.c(canvas, getWidth(), 0.0f, 0.0f, 0.75f, 1.0f, true);
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.a();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.b();
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(33.0f), TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public boolean onTouchEvent(MotionEvent motionEvent) {
-        return this.a.d(motionEvent, false) || super.onTouchEvent(motionEvent);
-    }
-
-    public void set(dc7 dc7Var) {
-        hwe hweVar = this.a;
-        hweVar.e(dc7Var);
-        if (isAttachedToWindow()) {
-            hweVar.a();
+    public static boolean a(gwe gweVar, gwe gweVar2) {
+        if (gweVar == gweVar2) {
+            return true;
         }
+        if (gweVar == null || gweVar2 == null) {
+            return false;
+        }
+        return gweVar.equals(gweVar2);
     }
 
-    public void setOnTopicClickListener(ubf ubfVar) {
-        this.b = ubfVar;
+    public static gwe c(dtb dtbVar) {
+        if (dtbVar instanceof etb) {
+            return new gwe(((etb) dtbVar).emoticon, null);
+        }
+        if (dtbVar instanceof ftb) {
+            return new gwe(null, ((ftb) dtbVar).gift.slug);
+        }
+        return null;
     }
 
-    public void setServiceBackground(View view) {
-        this.d = view;
+    public static gwe d(String str) {
+        return new gwe(str, null);
+    }
+
+    public final boolean b() {
+        return TextUtils.isEmpty(this.a) && TextUtils.isEmpty(this.b);
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof gwe)) {
+            return false;
+        }
+        gwe gweVar = (gwe) obj;
+        String str = this.a;
+        String replace = str == null ? null : str.replace("️", "");
+        String str2 = gweVar.a;
+        return TextUtils.equals(replace, str2 != null ? str2.replace("️", "") : null) && TextUtils.equals(this.b, gweVar.b);
+    }
+
+    public final int hashCode() {
+        String str = this.a;
+        int hashCode = str != null ? str.replace("️", "").hashCode() : 0;
+        String str2 = this.b;
+        return hashCode ^ (str2 != null ? str2.hashCode() : 0);
     }
 }

@@ -1,35 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class uf4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zf4 b;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ uf4(zf4 zf4Var, byte b) {
-        this.a = b;
-        this.b = zf4Var;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class uf4 extends ix2 {
+    public vf4 a;
+    public Object b;
+    public Object c;
+    public gg4 d;
+    public /* synthetic */ Object e;
+    public final /* synthetic */ vf4 f;
+    public int h;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uf4(vf4 vf4Var, ix2 ix2Var) {
+        super(ix2Var);
+        this.f = vf4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        zf4 zf4Var = this.b;
-        switch (b) {
-            case 0:
-                Runnable runnable = zf4Var.m;
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
-            default:
-                Runnable runnable2 = zf4Var.m;
-                if (runnable2 != null) {
-                    runnable2.run();
-                    break;
-                }
-                break;
-        }
+    @Override // ih0
+    public final Object invokeSuspend(Object obj) {
+        this.e = obj;
+        this.h |= TLObject.FLAG_31;
+        return this.f.b(null, this);
     }
 }

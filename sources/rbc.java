@@ -4,34 +4,45 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class rbc extends TLObject {
-    public byte[] body;
-    public byte[] challenge_answer;
-    public s4d proof;
-    public long session_id;
+public final class rbc extends gac {
+    public long stars;
+    public String transaction_id;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "inputTonConnectOauthSession";
+        return "messageActionGiftStars";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.session_id = inputSerializedData.readInt64(z);
-        this.challenge_answer = inputSerializedData.readByteArray(z);
-        this.body = inputSerializedData.readByteArray(z);
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.proof = (s4d) TLObject.TLdeserialize("walletOwnershipProof", 1622985485 != readInt32 ? null : new s4d(), inputSerializedData, readInt32, z);
+        this.flags = inputSerializedData.readInt32(z);
+        this.currency = inputSerializedData.readString(z);
+        this.amount = inputSerializedData.readInt64(z);
+        this.stars = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.cryptoCurrency = inputSerializedData.readString(z);
+            this.cryptoAmount = inputSerializedData.readInt64(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.transaction_id = inputSerializedData.readString(z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1654613710);
-        outputSerializedData.writeInt64(this.session_id);
-        outputSerializedData.writeByteArray(this.challenge_answer);
-        outputSerializedData.writeByteArray(this.body);
-        this.proof.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1171632161);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeString(this.currency);
+        outputSerializedData.writeInt64(this.amount);
+        outputSerializedData.writeInt64(this.stars);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.cryptoCurrency);
+            outputSerializedData.writeInt64(this.cryptoAmount);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.transaction_id);
+        }
     }
 }

@@ -1,157 +1,241 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import java.nio.ByteBuffer;
+import java.nio.ShortBuffer;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import java.util.Arrays;
+import java.util.BitSet;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class jra extends bh9 {
-    public final Context c;
-    public final q5a e;
-    public ira f;
-    public final bxb n;
-    public final /* synthetic */ nsa s;
-    public ArrayList d = new ArrayList();
-    public int h = 0;
-    public int r = 0;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class jra implements ira {
+    public int a;
+    public int b;
+    public int c;
+    public Object d;
+    public Object e;
+    public Object f;
+    public Object g;
+    public final Object h;
 
-    public jra(nsa nsaVar, Context context) {
-        this.s = nsaVar;
-        this.c = context;
-        q5a q5aVar = new q5a(true);
-        this.e = q5aVar;
-        q5aVar.a = new hra(this);
-        this.n = nsaVar.s1.e();
+    public jra(Canvas canvas) {
+        this.e = new BitSet();
+        this.f = new Matrix();
+        this.g = new ArrayList();
+        this.h = new ArrayList();
+        this.d = canvas;
     }
 
-    @Override // gh9
-    public final void A(ci9 ci9Var) {
-        View view = ci9Var.a;
-        if (view instanceof fr6) {
-            ((fr6) view).a();
+    @Override // ira
+    public final void a(int i, ByteBuffer byteBuffer) {
+        ShortBuffer asShortBuffer = byteBuffer.asShortBuffer();
+        short[] sArr = (short[]) this.e;
+        kra kraVar = (kra) this.h;
+        asShortBuffer.get(sArr, kraVar.j * kraVar.b, i / 2);
+        byteBuffer.position(byteBuffer.position() + i);
+    }
+
+    @Override // ira
+    public final Object b() {
+        return (short[]) this.e;
+    }
+
+    @Override // ira
+    public final void c(int i, ByteBuffer byteBuffer) {
+        ShortBuffer asShortBuffer = byteBuffer.asShortBuffer();
+        short[] sArr = (short[]) this.f;
+        int i2 = ((kra) this.h).b;
+        asShortBuffer.put(sArr, 0, i * i2);
+        byteBuffer.position(((i << 1) * i2) + byteBuffer.position());
+    }
+
+    @Override // ira
+    public final void d(int i, int i2) {
+        for (int i3 = 0; i3 < ((kra) this.h).b * i2; i3++) {
+            ((short[]) this.e)[i + i3] = 0;
         }
     }
 
-    @Override // bh9
-    public final boolean D(ci9 ci9Var) {
-        return true;
+    @Override // ira
+    public final void e(int i, int i2) {
+        short[] sArr = (short[]) this.e;
+        kra kraVar = (kra) this.h;
+        int i3 = kraVar.h / i2;
+        int i4 = kraVar.b;
+        int i5 = i2 * i4;
+        int i6 = i * i4;
+        for (int i7 = 0; i7 < i3; i7++) {
+            int i8 = 0;
+            for (int i9 = 0; i9 < i5; i9++) {
+                i8 += sArr[(i7 * i5) + i6 + i9];
+            }
+            ((short[]) this.d)[i7] = (short) (i8 / i5);
+        }
     }
 
-    public final TLObject E(int i) {
-        q5a q5aVar = this.e;
-        int size = q5aVar.g.size();
-        if (i < 0 || i >= size) {
-            return null;
-        }
-        return (TLObject) q5aVar.g.get(i);
+    @Override // ira
+    public final int f(int i, int i2, int i3) {
+        return s((short[]) this.e, i, i2, i3);
     }
 
-    public final void F(String str, boolean z) {
-        if (this.f != null) {
-            Utilities.g.a(this.f);
-            this.f = null;
-        }
-        this.d.clear();
-        this.e.f(null, null);
-        this.e.g(null, true, false, true, false, qe2.T(this.n) ? this.n.id : 0L, false, 2, 0);
-        f();
-        byte b = 0;
-        int i = 0;
+    @Override // ira
+    public final void flush() {
+        this.c = 0;
+        this.a = 0;
+        this.b = 0;
+    }
+
+    @Override // ira
+    public final void g() {
+        this.c = this.a;
+    }
+
+    @Override // ira
+    public final Object h() {
+        return (short[]) this.f;
+    }
+
+    @Override // ira
+    public final void i(int i) {
+        this.f = r((short[]) this.f, ((kra) this.h).k, i);
+    }
+
+    @Override // ira
+    public final boolean j() {
+        int i = this.a;
+        return i != 0 && ((kra) this.h).p != 0 && this.b <= i * 3 && (i << 1) > this.c * 3;
+    }
+
+    @Override // ira
+    public final void k(long j, int i, long j2) {
+        int i2 = 0;
         while (true) {
-            lra[] lraVarArr = this.s.b0;
-            if (i >= lraVarArr.length) {
-                break;
+            kra kraVar = (kra) this.h;
+            int i3 = kraVar.b;
+            if (i2 >= i3) {
+                return;
             }
-            if (lraVarArr[i].y == 7 && !TextUtils.isEmpty(str)) {
-                this.s.b0[i].r.e(true, z);
-            }
-            i++;
+            short[] sArr = (short[]) this.f;
+            int i4 = (kraVar.k * i3) + i2;
+            short[] sArr2 = (short[]) this.g;
+            int i5 = (i * i3) + i2;
+            short s = sArr2[i5];
+            short s2 = sArr2[i5 + i3];
+            long j3 = kraVar.n * j;
+            long j4 = (r1 + 1) * j2;
+            long j5 = j4 - j3;
+            long j6 = j4 - (kraVar.m * j2);
+            sArr[i4] = (short) ((((j6 - j5) * s2) + (s * j5)) / j6);
+            i2++;
         }
-        if (TextUtils.isEmpty(str)) {
-            return;
-        }
-        js3 js3Var = Utilities.g;
-        ira iraVar = new ira(this, str, b);
-        this.f = iraVar;
-        js3Var.c(iraVar, 300L);
     }
 
-    @Override // gh9
-    public final int b() {
-        return this.h;
+    @Override // ira
+    public final Object l() {
+        return (short[]) this.g;
     }
 
-    @Override // gh9
-    public final int d(int i) {
-        return 22;
-    }
-
-    @Override // gh9
-    public final void f() {
-        int size = this.e.g.size();
-        this.h = size;
-        if (size > 0) {
-            nsa nsaVar = this.s;
-            if (nsaVar.M0) {
-                lra lraVar = nsaVar.b0[0];
-                if (lraVar.y == 7 && lraVar.h.getAdapter() != this) {
-                    nsaVar.E1(false);
-                }
+    @Override // ira
+    public final void m(int i, int i2, int i3, int i4, int i5) {
+        short[] sArr = (short[]) this.f;
+        short[] sArr2 = (short[]) this.e;
+        for (int i6 = 0; i6 < i2; i6++) {
+            int i7 = (i3 * i2) + i6;
+            int i8 = (i5 * i2) + i6;
+            int i9 = (i4 * i2) + i6;
+            for (int i10 = 0; i10 < i; i10++) {
+                sArr[i7] = (short) (((sArr2[i8] * i10) + ((i - i10) * sArr2[i9])) / i);
+                i7 += i2;
+                i9 += i2;
+                i8 += i2;
             }
         }
-        super.f();
     }
 
-    @Override // gh9
-    public final void t(ci9 ci9Var, int i) {
-        k2d b2;
-        SpannableStringBuilder spannableStringBuilder;
-        nsa nsaVar = this.s;
-        e eVar = nsaVar.k1;
-        TLObject E = E(i);
-        if (E instanceof TLRPC.ChannelParticipant) {
-            b2 = eVar.getMessagesController().b2(Long.valueOf(dc7.G1(((TLRPC.ChannelParticipant) E).peer)));
-        } else if (!(E instanceof TLRPC.ChatParticipant)) {
-            return;
-        } else {
-            b2 = eVar.getMessagesController().b2(Long.valueOf(((TLRPC.ChatParticipant) E).user_id));
-        }
-        faf.p(b2);
-        q5a q5aVar = this.e;
-        q5aVar.g.size();
-        String str = q5aVar.n;
-        if (str != null) {
-            String r = faf.r(b2);
-            spannableStringBuilder = new SpannableStringBuilder(r);
-            int C1 = nm.C1(r, str);
-            if (C1 != -1) {
-                spannableStringBuilder.setSpan(new bt4(yle.k6, nsaVar.u1), C1, str.length() + C1, 33);
+    @Override // ira
+    public final void n(int i) {
+        this.g = r((short[]) this.g, ((kra) this.h).l, i);
+    }
+
+    @Override // ira
+    public final int o() {
+        return 2;
+    }
+
+    @Override // ira
+    public final void p(int i) {
+        this.e = r((short[]) this.e, ((kra) this.h).j, i);
+    }
+
+    @Override // ira
+    public final int q(int i, int i2) {
+        return s((short[]) this.d, 0, i, i2);
+    }
+
+    public final short[] r(short[] sArr, int i, int i2) {
+        int length = sArr.length;
+        int i3 = ((kra) this.h).b;
+        int i4 = length / i3;
+        return i + i2 <= i4 ? sArr : Arrays.copyOf(sArr, (((i4 * 3) / 2) + i2) * i3);
+    }
+
+    public final int s(short[] sArr, int i, int i2, int i3) {
+        int i4 = i * ((kra) this.h).b;
+        int i5 = ws7.d4;
+        int i6 = 1;
+        int i7 = 0;
+        int i8 = 0;
+        while (i2 <= i3) {
+            int i9 = 0;
+            for (int i10 = 0; i10 < i2; i10++) {
+                i9 += Math.abs(sArr[i4 + i10] - sArr[(i4 + i2) + i10]);
             }
-        } else {
-            spannableStringBuilder = null;
+            if (i9 * i7 < i6 * i2) {
+                i7 = i2;
+                i6 = i9;
+            }
+            if (i9 * i5 > i8 * i2) {
+                i5 = i2;
+                i8 = i9;
+            }
+            i2++;
         }
-        View view = ci9Var.a;
-        if (view instanceof fr6) {
-            fr6 fr6Var = (fr6) view;
-            fr6Var.setTag(Integer.valueOf(i));
-            fr6Var.c(b2, spannableStringBuilder, null, false);
-        }
+        this.a = i6 / i7;
+        this.b = i8 / i5;
+        return i7;
     }
 
-    @Override // gh9
-    public final ci9 x(ViewGroup viewGroup, int i) {
-        nsa nsaVar = this.s;
-        fr6 fr6Var = new fr6(9, 5, nsaVar.u1, this.c, true);
-        ane.h(yle.X5, nsaVar.u1, fr6Var);
-        fr6Var.setDelegate(new hra(this));
-        return new mg9(fr6Var);
+    public final void t() {
+        ((Canvas) this.d).restore();
+        Matrix matrix = (Matrix) this.f;
+        ArrayList arrayList = (ArrayList) this.g;
+        matrix.set((Matrix) of4.o(1, arrayList));
+        if (((BitSet) this.e).get(arrayList.size())) {
+            this.c--;
+        }
+        this.a--;
+    }
+
+    public final void u(boolean z) {
+        BitSet bitSet = (BitSet) this.e;
+        ArrayList arrayList = (ArrayList) this.g;
+        bitSet.set(arrayList.size(), z);
+        if (z) {
+            this.c++;
+        }
+        arrayList.add(new Matrix((Matrix) this.f));
+        this.a++;
+    }
+
+    public jra(kra kraVar) {
+        this.h = kraVar;
+        int i = kraVar.h;
+        this.d = new short[i];
+        int i2 = i * kraVar.b;
+        this.e = new short[i2];
+        this.f = new short[i2];
+        this.g = new short[i2];
     }
 }

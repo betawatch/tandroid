@@ -1,36 +1,63 @@
 // default package
 
-import android.widget.Toast;
 import java.util.ArrayList;
-import org.telegram.tgnet.ResultCallback;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class fg2 implements ResultCallback {
-    public final /* synthetic */ tg2 a;
-    public final /* synthetic */ ig2 b;
+public final /* synthetic */ class fg2 implements mn6, rz9 {
+    public final /* synthetic */ hg2 a;
 
-    public fg2(ig2 ig2Var, tg2 tg2Var) {
-        this.b = ig2Var;
-        this.a = tg2Var;
+    public /* synthetic */ fg2(hg2 hg2Var) {
+        this.a = hg2Var;
     }
 
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onComplete(Object obj) {
-        tg2 tg2Var = this.a;
-        ArrayList d = tg2Var.d((tg2Var.f.c ? 2 : 0) | 5);
-        ig2 ig2Var = this.b;
-        ex7.f(ig2Var.a).d(new ac2(this, d, (byte) 10));
-        ig2Var.T1 = false;
+    @Override // rz9
+    public final bm6 V() {
+        return null;
     }
 
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(TLRPC.TL_error tL_error) {
-        Toast.makeText(this.b.getContext(), tL_error.text, 0).show();
+    @Override // mn6
+    public final boolean b(nn6 nn6Var, boolean z) {
+        int intValue = ((Integer) nn6Var.getTag()).intValue();
+        hg2 hg2Var = this.a;
+        TLObject E = hg2Var.E(intValue);
+        if (!(E instanceof TLRPC.ChannelParticipant)) {
+            return false;
+        }
+        return hg2Var.H.p0((TLRPC.ChannelParticipant) E, !z, nn6Var);
     }
 
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(Throwable th) {
+    @Override // rz9
+    public final boolean k1(int i) {
+        return true;
+    }
+
+    @Override // rz9
+    public final bm6 o0() {
+        return null;
+    }
+
+    @Override // rz9
+    public final void r(int i) {
+        hg2 hg2Var = this.a;
+        ig2 ig2Var = hg2Var.H;
+        if (hg2Var.h.e()) {
+            return;
+        }
+        int i2 = hg2Var.r;
+        hg2Var.f();
+        if (hg2Var.r > i2) {
+            ig2Var.K0(i2);
+        }
+        if (hg2Var.s || hg2Var.r != 0 || i == 0) {
+            return;
+        }
+        ig2Var.b.e(false, true);
+    }
+
+    @Override // rz9
+    public final void p1(ArrayList arrayList) {
     }
 }

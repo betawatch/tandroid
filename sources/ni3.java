@@ -1,57 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.graphics.RectF;
-import android.os.Bundle;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.ProfileActivity;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class ni3 extends veb {
-    public final /* synthetic */ c57 M;
+public final /* synthetic */ class ni3 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jl3 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ni3(Context context, long j, c57 c57Var) {
-        super(context);
-        this.M = c57Var;
-        this.a = new RectF();
-        this.f = 0.0f;
-        uo uoVar = new uo(false, true, true);
-        this.r = uoVar;
-        uo uoVar2 = new uo(false, true, false);
-        this.s = uoVar2;
-        uoVar.setCallback(this);
-        uoVar2.setCallback(this);
-        this.n = Long.valueOf(j);
-        sd0 sd0Var = new sd0((ule) null);
-        sd0Var.p = 1.5f;
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.h = imageReceiver;
-        imageReceiver.n0(this);
-        if (j == Long.MAX_VALUE) {
-            this.w = fj6.M0(2131752590, null);
-            sd0Var.f(14);
-            imageReceiver.S(null, sd0Var, null);
-        } else {
-            String G = gj3.G(imageReceiver, sd0Var, mk7.w1(t9f.w0).f2(j));
-            this.w = G;
-            this.w = oz3.m(G, null, false, null, 0);
-        }
+    public /* synthetic */ ni3(jl3 jl3Var, byte b) {
+        this.a = b;
+        this.b = jl3Var;
     }
 
-    @Override // veb
-    public final void b() {
-        c57 c57Var = this.M;
-        t81 t81Var = (t81) c57Var.c;
-        t81Var.d0.dismiss();
-        Bundle bundle = new Bundle();
-        long j = ((m81) c57Var.b).a;
-        if (j > 0) {
-            bundle.putLong("user_id", j);
-        } else {
-            bundle.putLong("chat_id", -j);
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        jl3 jl3Var = this.b;
+        switch (b) {
+            case 0:
+                jl3Var.f4();
+                break;
+            case 1:
+                if (jl3Var.b4 != null) {
+                    jl3Var.getMessagesController().A4(0L, jl3Var.b4);
+                    jl3Var.b4 = null;
+                    jl3Var.p5();
+                    break;
+                }
+                break;
+            case 2:
+                jl3Var.H3(true);
+                break;
+            default:
+                jl3Var.H3(true);
+                break;
         }
-        t81Var.presentFragment(new ProfileActivity(bundle, null));
     }
 }

@@ -1,32 +1,19 @@
 // default package
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class t7i {
-    public static boolean a(gla glaVar, Collection collection) {
-        collection.getClass();
-        if (collection instanceof ljg) {
-            collection = ((ljg) collection).zza();
+public final class t7i implements lw7 {
+    public static final t7i a = new t7i();
+
+    static {
+        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)), 3)), 4)));
+    }
+
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        boolean z = false;
-        if (!(collection instanceof Set) || collection.size() <= glaVar.size()) {
-            Iterator it = collection.iterator();
-            while (it.hasNext()) {
-                z |= glaVar.remove(it.next());
-            }
-            return z;
-        }
-        Iterator<E> it2 = glaVar.iterator();
-        while (it2.hasNext()) {
-            if (collection.contains(it2.next())) {
-                it2.remove();
-                z = true;
-            }
-        }
-        return z;
+        throw null;
     }
 }

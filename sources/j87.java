@@ -1,52 +1,36 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class j87 implements RequestDelegate {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class j87 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s87 b;
+    public final /* synthetic */ Context c;
 
-    public /* synthetic */ j87(q87 q87Var, boolean z, i87 i87Var, String str, boolean z2) {
-        this.d = q87Var;
-        this.b = z;
-        this.e = i87Var;
-        this.f = str;
-        this.c = z2;
+    public /* synthetic */ j87(s87 s87Var, Context context, byte b) {
+        this.a = b;
+        this.b = s87Var;
+        this.c = context;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
+        Context context = this.c;
+        s87 s87Var = this.b;
         switch (b) {
             case 0:
-                q87 q87Var = (q87) obj3;
-                q87Var.getClass();
-                nm.h3(new ry6(q87Var, this.b, (i87) obj2, (String) obj, tL_error, tLObject, this.c));
+                s87Var.g0.a(false);
+                pm.h3(new j87(s87Var, context, (byte) 1));
                 break;
             default:
-                v4b v4bVar = (v4b) obj3;
-                v4bVar.getClass();
-                nm.h3(new ry6(v4bVar, tLObject, this.b, (TLRPC.Document) obj2, this.c, tL_error, (s9e) obj));
+                if (pm.G1(context)) {
+                    new gq8(43, s87Var.g0.J, context).show();
+                    break;
+                }
                 break;
         }
-    }
-
-    public /* synthetic */ j87(v4b v4bVar, boolean z, TLRPC.Document document, boolean z2, s9e s9eVar) {
-        this.d = v4bVar;
-        this.b = z;
-        this.e = document;
-        this.c = z2;
-        this.f = s9eVar;
     }
 }

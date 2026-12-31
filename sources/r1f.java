@@ -1,34 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class r1f extends re3 {
-    public final /* synthetic */ h2f F;
-
-    public r1f(h2f h2fVar) {
-        this.F = h2fVar;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public enum r1f extends s3f {
+    public r1f() {
+        super("ScriptDataEscapedDash", 22);
     }
 
-    @Override // re3
-    public final void O() {
-        this.F.b.invalidate();
-    }
-
-    @Override // re3
-    public final void P(ci9 ci9Var) {
-        this.F.b.invalidate();
-    }
-
-    @Override // re3, zva
-    public final boolean q(ci9 ci9Var, ci9 ci9Var2, ua9 ua9Var, int i, int i2, int i3, int i4) {
-        h2f h2fVar = this.F;
-        sn8 sn8Var = h2fVar.x1;
-        zmb zmbVar = h2fVar.Q1;
-        if (zmbVar == null || ci9Var == ci9Var2 || ci9Var2.a != sn8Var || zmbVar.getParent() != sn8Var || h2fVar.Q1.getVisibility() != 0) {
-            return super.q(ci9Var, ci9Var2, ua9Var, i, i2, i3, i4);
+    @Override // s3f
+    public final void c(c1f c1fVar, fl1 fl1Var) {
+        if (fl1Var.j()) {
+            c1fVar.l(this);
+            c1fVar.c = s3f.a;
+            return;
         }
-        d(ci9Var);
-        d(ci9Var2);
-        return false;
+        char d = fl1Var.d();
+        q1f q1fVar = s3f.O;
+        if (d == 0) {
+            c1fVar.m(this);
+            c1fVar.f((char) 65533);
+            c1fVar.c = q1fVar;
+        } else if (d == '-') {
+            c1fVar.f(d);
+            c1fVar.c = s3f.Q;
+        } else if (d == '<') {
+            c1fVar.c = s3f.R;
+        } else {
+            c1fVar.f(d);
+            c1fVar.c = q1fVar;
+        }
     }
 }

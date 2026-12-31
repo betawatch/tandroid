@@ -1,185 +1,28 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.TableRow;
-import android.widget.TextView;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class lge extends FrameLayout {
-    public final TableRow H;
-    public final TextView a;
-    public final TextView b;
-    public final TextView c;
-    public final TextView d;
-    public final TextView e;
-    public final cg0 f;
-    public final cg0 h;
-    public final ule n;
-    public final Paint r;
-    private final Path s;
-    public final RectF w;
-    public final FrameLayout x;
-    public final FrameLayout y;
+public final class lge extends TLMethod {
+    public int offer_msg_id;
 
-    public lge(Context context, ule uleVar) {
-        super(context);
-        float f;
-        int i;
-        float f2;
-        int i2;
-        boolean z;
-        Paint paint = new Paint();
-        this.r = paint;
-        this.s = new Path();
-        this.w = new RectF();
-        paint.setStyle(Paint.Style.STROKE);
-        this.n = uleVar;
-        TextView b = b(fj6.M0(2131753478, null), false);
-        TextView b2 = b(fj6.M0(2131753134, null), false);
-        TextView b3 = b(fj6.M0(2131753456, null), false);
-        TextView b4 = b(fj6.M0(2131753277, null), false);
-        TextView b5 = b(fj6.M0(2131753495, null), false);
-        TextView b6 = b(null, true);
-        this.a = b6;
-        TextView b7 = b(null, true);
-        this.b = b7;
-        TextView b8 = b(null, false);
-        this.c = b8;
-        TextView b9 = b(null, true);
-        this.d = b9;
-        TextView b10 = b(null, false);
-        this.e = b10;
-        cg0 cg0Var = new cg0(context);
-        this.f = cg0Var;
-        cg0Var.setRoundRadius(nm.M(12.0f));
-        cg0 cg0Var2 = new cg0(context);
-        this.h = cg0Var2;
-        cg0Var2.setRoundRadius(nm.M(12.0f));
-        TableRow tableRow = new TableRow(context);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.x = frameLayout;
-        boolean z2 = fj6.a0;
-        if (z2) {
-            i = 5;
-            f = 0.0f;
-        } else {
-            f = 12.0f;
-            i = 3;
-        }
-        frameLayout.addView(cg0Var, euh.d(24, 24.0f, i, f, 0.0f, z2 ? 12.0f : 0.0f, 0.0f));
-        boolean z3 = fj6.a0;
-        frameLayout.addView(b6, euh.d(-2, -2.0f, (z3 ? 5 : 3) | 16, z3 ? 0.0f : 29.0f, 0.0f, z3 ? 29.0f : 0.0f, 0.0f));
-        TableRow.LayoutParams layoutParams = new TableRow.LayoutParams(-2, -2, fj6.a0 ? 1.0f : 0.0f);
-        layoutParams.gravity = 16;
-        if (fj6.a0) {
-            tableRow.addView(frameLayout, layoutParams);
-            tableRow.addView(b, new TableRow.LayoutParams(-2, -2));
-        } else {
-            tableRow.addView(b, new TableRow.LayoutParams(-2, -2));
-            tableRow.addView(frameLayout, layoutParams);
-        }
-        frameLayout.setPadding(0, nm.M(6.0f), 0, nm.M(6.0f));
-        TableRow tableRow2 = new TableRow(context);
-        FrameLayout frameLayout2 = new FrameLayout(context);
-        this.y = frameLayout2;
-        boolean z4 = fj6.a0;
-        if (z4) {
-            i2 = 5;
-            f2 = 0.0f;
-        } else {
-            f2 = 12.0f;
-            i2 = 3;
-        }
-        frameLayout2.addView(cg0Var2, euh.d(24, 24.0f, i2, f2, 0.0f, z4 ? 12.0f : 0.0f, 0.0f));
-        boolean z5 = fj6.a0;
-        frameLayout2.addView(b7, euh.d(-2, -2.0f, (z5 ? 5 : 3) | 16, z5 ? 0.0f : 29.0f, 0.0f, z5 ? 29.0f : 0.0f, 0.0f));
-        TableRow.LayoutParams layoutParams2 = new TableRow.LayoutParams(-2, -2, fj6.a0 ? 1.0f : 0.0f);
-        layoutParams2.gravity = 16;
-        if (fj6.a0) {
-            tableRow2.addView(frameLayout2, layoutParams2);
-            tableRow2.addView(b2, new TableRow.LayoutParams(-2, -2));
-        } else {
-            tableRow2.addView(b2, new TableRow.LayoutParams(-2, -2));
-            tableRow2.addView(frameLayout2, layoutParams2);
-        }
-        frameLayout2.setPadding(0, nm.M(6.0f), 0, nm.M(6.0f));
-        TableRow tableRow3 = new TableRow(context);
-        if (fj6.a0) {
-            tableRow3.addView(b8, new TableRow.LayoutParams(-2, -2, 1.0f));
-            tableRow3.addView(b3, new TableRow.LayoutParams(-2, -2));
-        } else {
-            tableRow3.addView(b3, new TableRow.LayoutParams(-2, -2));
-            tableRow3.addView(b8, new TableRow.LayoutParams(-2, -2));
-        }
-        TableRow tableRow4 = new TableRow(context);
-        this.H = tableRow4;
-        if (fj6.a0) {
-            tableRow4.addView(b9, new TableRow.LayoutParams(-2, -2, 1.0f));
-            tableRow4.addView(b4, new TableRow.LayoutParams(-2, -2));
-        } else {
-            tableRow4.addView(b4, new TableRow.LayoutParams(-2, -2));
-            tableRow4.addView(b9, new TableRow.LayoutParams(-2, -2));
-        }
-        TableRow tableRow5 = new TableRow(context);
-        if (fj6.a0) {
-            tableRow5.addView(b10, new TableRow.LayoutParams(-2, -2, 1.0f));
-            tableRow5.addView(b5, new TableRow.LayoutParams(-2, -2));
-        } else {
-            tableRow5.addView(b5, new TableRow.LayoutParams(-2, -2));
-            tableRow5.addView(b10, new TableRow.LayoutParams(-2, -2));
-        }
-        jge jgeVar = new jge(this, context, uleVar);
-        jgeVar.addView(tableRow);
-        jgeVar.addView(tableRow2);
-        jgeVar.addView(tableRow3);
-        jgeVar.addView(tableRow4);
-        jgeVar.addView(tableRow5);
-        if (fj6.a0) {
-            z = true;
-            jgeVar.setColumnShrinkable(0, true);
-        } else {
-            z = true;
-            jgeVar.setColumnShrinkable(1, true);
-        }
-        addView(jgeVar, euh.c(-2.0f, -1));
-        jgeVar.setOutlineProvider(new hk((byte) 19));
-        jgeVar.setClipToOutline(z);
-        setPaddingRelative(nm.M(14.0f), nm.M(18.0f), nm.M(14.0f), 0);
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return erd.a(inputSerializedData, i, z);
     }
 
-    public final TextView b(String str, boolean z) {
-        TextView textView;
-        int i;
-        ule uleVar = this.n;
-        if (z) {
-            textView = new od6(getContext(), uleVar);
-            ane.G(textView, yle.D6, uleVar);
-            i = yle.g5;
-        } else {
-            textView = new TextView(getContext());
-            i = yle.d5;
-        }
-        ane.X(textView, i, uleVar);
-        textView.setTextSize(1, 14.0f);
-        if (!z) {
-            textView.setGravity(fj6.a0 ? 5 : 3);
-        }
-        if (str == null) {
-            textView.setSingleLine(true);
-            textView.setEllipsize(TextUtils.TruncateAt.END);
-            textView.setPadding(nm.M(14.0f), 0, nm.M(14.0f), 0);
-            return textView;
-        }
-        textView.setTypeface(nm.o());
-        textView.setText(str);
-        ane.h(yle.Y6, uleVar, textView);
-        textView.setPadding(nm.M(fj6.a0 ? 32.0f : 12.0f), nm.M(11.0f), nm.M(fj6.a0 ? 12.0f : 32.0f), nm.M(11.0f));
-        return textView;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.acceptStarGiftOnchainOffer";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-71655714);
+        outputSerializedData.writeInt32(this.offer_msg_id);
     }
 }

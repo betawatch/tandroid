@@ -1,22 +1,30 @@
 // default package
 
-import java.util.Date;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class c4i {
-    public static cc7 a(String str) {
-        JSONObject jSONObject = new JSONObject(str);
-        String a = t1i.a(jSONObject.getString("id"));
-        long j = jSONObject.getLong("created");
-        jSONObject.getBoolean("livemode");
-        String str2 = "card".equals(t1i.a(jSONObject.getString(TeXSymbolParser.TYPE_ATTR))) ? "card" : null;
-        Boolean valueOf = Boolean.valueOf(jSONObject.getBoolean("used"));
-        JSONObject jSONObject2 = jSONObject.getJSONObject("card");
-        qe1 qe1Var = new qe1(null, Integer.valueOf(jSONObject2.getInt("exp_month")), Integer.valueOf(jSONObject2.getInt("exp_year")), null, t1i.a(jSONObject2.optString("name")), t1i.a(jSONObject2.optString("address_line1")), t1i.a(jSONObject2.optString("address_line2")), t1i.a(jSONObject2.optString("address_city")), t1i.a(jSONObject2.optString("address_state")), t1i.a(jSONObject2.optString("address_zip")), t1i.a(jSONObject2.optString("address_country")), v1i.a(t1i.a(jSONObject2.optString("brand"))), t1i.a(jSONObject2.optString("last4")), t1i.a(jSONObject2.optString("fingerprint")), v1i.b(t1i.a(jSONObject2.optString("funding"))), t1i.a(jSONObject2.optString("country")), t1i.a(jSONObject2.optString("currency")));
-        new Date(j * 1000);
-        return new cc7(a, valueOf, qe1Var, str2);
+public final class c4i {
+    public final s3i a;
+    public final Integer b;
+
+    public /* synthetic */ c4i(rpg rpgVar) {
+        this.a = (s3i) rpgVar.b;
+        this.b = (Integer) rpgVar.c;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof c4i)) {
+            return false;
+        }
+        c4i c4iVar = (c4i) obj;
+        return t5i.a(this.a, c4iVar.a) && t5i.a(this.b, c4iVar.b) && t5i.a(null, null) && t5i.a(null, null);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
     }
 }

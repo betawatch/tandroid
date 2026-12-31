@@ -1,39 +1,39 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
+import android.content.Context;
+import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class sj3 extends bn {
-    public final /* synthetic */ byte e;
+public final class sj3 extends FragmentContextView {
+    public final /* synthetic */ byte a1;
+    public final /* synthetic */ jl3 b1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ sj3(Drawable drawable, int i, int i2, byte b) {
-        super(i, i2, drawable);
-        this.e = b;
-    }
-
-    @Override // bn, android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        switch (this.e) {
-            case 0:
-                canvas.save();
-                canvas.translate(nm.M(-2.0f), nm.M(1.0f));
-                super.draw(canvas);
-                canvas.restore();
-                break;
+    public sj3(jl3 jl3Var, Context context, jl3 jl3Var2, byte b) {
+        super(context, jl3Var2, true);
+        this.a1 = b;
+        switch (b) {
             case 1:
-                canvas.save();
-                canvas.translate(nm.M(-2.0f), nm.M(1.0f));
-                super.draw(canvas);
-                canvas.restore();
+                this.b1 = jl3Var;
+                super(context, jl3Var2, false);
                 break;
             default:
-                canvas.save();
-                canvas.translate(0.0f, nm.M(1.0f));
-                super.draw(canvas);
-                canvas.restore();
+                this.b1 = jl3Var;
+                break;
+        }
+    }
+
+    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
+    public final void setVisibility(int i) {
+        byte b = this.a1;
+        jl3 jl3Var = this.b1;
+        switch (b) {
+            case 0:
+                jl3Var.O1.j(jl3Var.L1, i == 0, true);
+                break;
+            default:
+                jl3Var.O1.j(jl3Var.N1, i == 0, true);
                 break;
         }
     }

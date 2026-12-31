@@ -1,125 +1,82 @@
 // default package
 
+import android.graphics.Rect;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mq1 implements Runnable {
+public final class mq1 implements View.OnTouchListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ yv1 b;
+    public final int[] b;
+    public final /* synthetic */ Rect c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ mq1(yv1 yv1Var, byte b) {
-        this.a = b;
-        this.b = yv1Var;
+    public mq1(rd5 rd5Var, Rect rect) {
+        this.a = (byte) 1;
+        this.d = rd5Var;
+        this.c = rect;
+        this.b = new int[2];
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        ts1 ts1Var;
-        pd2 pd2Var;
-        dc7 primaryMessageObject;
-        TLRPC.Message message;
+    @Override // android.view.View.OnTouchListener
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        yc5 yc5Var;
         byte b = this.a;
-        byte b2 = 5;
-        pd2 pd2Var2 = null;
-        yv1 yv1Var = this.b;
+        Object obj = this.d;
+        int[] iArr = this.b;
+        Rect rect = this.c;
         switch (b) {
             case 0:
-                yv1Var.i6 = null;
-                if (yv1Var.getParentActivity() != null) {
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, yv1Var.Na, yv1Var.getParentActivity());
-                    boolean T = qe2.T(yv1Var.e);
-                    ze zeVar = alertDialog$Builder.a;
-                    if (!T || yv1Var.e.megagroup) {
-                        zeVar.X = fj6.M0(2131748725, null);
-                        zeVar.V = fj6.M0(2131748724, null);
-                    } else {
-                        zeVar.X = fj6.M0(2131748727, null);
-                        zeVar.V = fj6.M0(2131748726, null);
+                wu1 wu1Var = (wu1) obj;
+                if (motionEvent.getActionMasked() != 0) {
+                    if (motionEvent.getActionMasked() == 4) {
+                        wu1Var.T5(true);
+                        break;
                     }
-                    alertDialog$Builder.j(fj6.M0(2131748723, null), new rm1(yv1Var, b2));
-                    alertDialog$Builder.g(fj6.M0(2131752532, null), new rm1(yv1Var, (byte) 6));
-                    yv1Var.showDialog(zeVar);
-                    break;
-                }
-                break;
-            case 1:
-                yv1Var.r5();
-                break;
-            case 2:
-                yv1Var.d5();
-                break;
-            case 3:
-                if (!e.hasSheets(yv1Var) && (ts1Var = yv1Var.e0) != null) {
-                    ts1Var.setFieldFocused(true);
-                    yv1Var.e0.u1();
-                    break;
-                }
-                break;
-            case 4:
-                yv1Var.Yd();
-                yv1Var.W7();
-                nm.e0(yv1Var.E0, new sm1(yv1Var, b2));
-                yv1Var.N5();
-                ks1 ks1Var = yv1Var.q3;
-                if (ks1Var != null) {
-                    ks1Var.setTranslationX(yv1Var.x7() / 2.0f);
-                }
-                js1 js1Var = yv1Var.r3;
-                if (js1Var != null) {
-                    js1Var.setTranslationX(yv1Var.x7() / 2.0f);
-                }
-                FrameLayout frameLayout = yv1Var.j1;
-                if (frameLayout != null) {
-                    frameLayout.setTranslationX(yv1Var.x7() / 2.0f);
-                }
-                yv1Var.l5();
-                yv1Var.M5();
-                break;
-            case 5:
-                cwe n0 = cwe.n0(-yv1Var.q6, 0L);
-                n0.H = yv1Var;
-                yv1Var.presentFragment(n0);
-                break;
-            case 6:
-                FrameLayout.LayoutParams e = euh.e(-1, -2, 87);
-                e.bottomMargin = yv1Var.e0.getMeasuredHeight();
-                yv1Var.q1.addView(yv1Var.R1, e);
-                yv1Var.R1.setTranslationY(-nm.n);
-                yv1Var.R1.q(0.0f, yv1Var.e0.getEmojiButton().getX() + nm.M(22.0f));
-                yv1Var.R1.y();
-                break;
-            case 7:
-                int i = yv1.Yd;
-                yv1Var.s5();
-                break;
-            case 8:
-                int i2 = yv1.Yd;
-                if (yv1Var.S1 == null) {
-                    for (int childCount = yv1Var.E0.getChildCount() - 1; childCount >= 0; childCount--) {
-                        View childAt = yv1Var.E0.getChildAt(childCount);
-                        if ((childAt instanceof pd2) && (primaryMessageObject = (pd2Var = (pd2) childAt).getPrimaryMessageObject()) != null && (message = primaryMessageObject.k) != null && message.via_business_bot_id != 0) {
-                            pd2Var2 = pd2Var;
+                } else {
+                    o8 o8Var = wu1Var.p9;
+                    if (o8Var != null && o8Var.isShowing()) {
+                        View contentView = wu1Var.p9.getContentView();
+                        contentView.getLocationInWindow(iArr);
+                        int i = iArr[0];
+                        rect.set(i, iArr[1], contentView.getMeasuredWidth() + i, contentView.getMeasuredHeight() + iArr[1]);
+                        if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                            wu1Var.T5(true);
+                            break;
                         }
                     }
-                    yv1Var.mc(pd2Var2);
-                    break;
                 }
                 break;
-            case 9:
-                int i3 = yv1.Yd;
-                yv1Var.sb();
-                break;
             default:
-                if (yv1Var.getParentLayout() != null) {
-                    xxe.U0(yv1Var);
-                    break;
+                rd5 rd5Var = (rd5) obj;
+                if (motionEvent.getActionMasked() != 0) {
+                    if (motionEvent.getActionMasked() == 4 && (yc5Var = rd5Var.T4) != null && yc5Var.isShowing()) {
+                        rd5Var.T4.dismiss();
+                        break;
+                    }
+                } else {
+                    yc5 yc5Var2 = rd5Var.T4;
+                    if (yc5Var2 != null && yc5Var2.isShowing()) {
+                        View contentView2 = rd5Var.T4.getContentView();
+                        contentView2.getLocationInWindow(iArr);
+                        int i2 = iArr[0];
+                        rect.set(i2, iArr[1], contentView2.getMeasuredWidth() + i2, contentView2.getMeasuredHeight() + iArr[1]);
+                        if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                            rd5Var.T4.dismiss();
+                            break;
+                        }
+                    }
                 }
                 break;
         }
+        return false;
+    }
+
+    public mq1(wu1 wu1Var, Rect rect) {
+        this.a = (byte) 0;
+        this.d = wu1Var;
+        this.c = rect;
+        this.b = new int[2];
     }
 }

@@ -1,19 +1,32 @@
 // default package
 
-import java.io.IOException;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ns7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ws7 b;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class ns7 extends Exception {
-    public final int a;
-
-    public ns7(String str) {
-        super(str);
-        this.a = 13;
+    public /* synthetic */ ns7(ws7 ws7Var, byte b) {
+        this.a = b;
+        this.b = ws7Var;
     }
 
-    public ns7(String str, IOException iOException) {
-        super(str, iOException);
-        this.a = 29;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ws7 ws7Var = this.b;
+        switch (b) {
+            case 0:
+            case 2:
+                ws7Var.c();
+                break;
+            case 1:
+                ws7Var.getClass();
+                ws7Var.i = new ns7(ws7Var, (byte) 2);
+                break;
+            default:
+                ws7Var.o();
+                break;
+        }
     }
 }

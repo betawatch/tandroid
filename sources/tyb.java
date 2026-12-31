@@ -1,44 +1,59 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public abstract class tyb extends TLObject {
-    public long admin_id;
-    public long chat_id;
-    public ArrayList<TLRPC.ChatParticipant> participants = new ArrayList<>();
-    public TLRPC.ChatParticipant self_participant;
+    public long access_hash;
+    public boolean can_change_join_muted;
+    public boolean can_change_messages_enabled;
+    public boolean can_start_video;
+    public boolean creator;
+    public bnc default_send_as;
+    public int flags;
+    public long id;
+    public String invite_link;
+    public boolean join_date_asc;
+    public boolean join_muted;
+    public boolean messages_enabled;
+    public int participants_count;
+    public int record_start_date;
+    public boolean record_video_active;
+    public boolean rtmp_stream;
+    public int schedule_date;
+    public boolean schedule_start_subscribed;
+    public long send_paid_messages_stars;
+    public int stream_dc_id;
+    public String title;
+    public int unmuted_video_count;
+    public int unmuted_video_limit;
     public int version;
 
     public static tyb TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject vybVar;
+        TLObject tL_groupCall_layer201;
         switch (i) {
-            case vyb.constructor /* -2023500831 */:
-                vybVar = new vyb();
+            case TLRPC.TL_groupCall_layer201.constructor /* -839330845 */:
+                tL_groupCall_layer201 = new TLRPC.TL_groupCall_layer201();
                 break;
-            case -57668565:
-                vybVar = new wyb();
+            case TLRPC.TL_groupCall_layer201_2.constructor /* -711498484 */:
+                tL_groupCall_layer201 = new TLRPC.TL_groupCall_layer201_2();
                 break;
-            case TLRPC.TL_chatParticipantsForbidden_old.constructor /* 265468810 */:
-                vybVar = new TLRPC.TL_chatParticipantsForbidden_old();
+            case dzb.constructor /* -273500649 */:
+                tL_groupCall_layer201 = new dzb();
                 break;
-            case uyb.constructor /* 1018991608 */:
-                vybVar = new uyb();
+            case 1429932961:
+                tL_groupCall_layer201 = new fzb();
                 break;
-            case 1061556205:
-                vybVar = new xyb();
-                break;
-            case TLRPC.TL_chatParticipants_old.constructor /* 2017571861 */:
-                vybVar = new TLRPC.TL_chatParticipants_old();
+            case 2004925620:
+                tL_groupCall_layer201 = new ezb();
                 break;
             default:
-                vybVar = null;
+                tL_groupCall_layer201 = null;
                 break;
         }
-        return (tyb) TLObject.TLdeserialize("ChatParticipants", vybVar, inputSerializedData, i, z);
+        return (tyb) TLObject.TLdeserialize("GroupCall", tL_groupCall_layer201, inputSerializedData, i, z);
     }
 }

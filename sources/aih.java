@@ -1,13 +1,25 @@
 // default package
 
-import java.util.logging.Logger;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class aih {
-    public static final /* synthetic */ int a = 0;
+public final class aih implements lw7 {
+    public static final aih a = new aih();
+    public static final hd4 b = new hd4("maxMs", c50.o(emg.j(yxg.class, new rwg(1))));
+    public static final hd4 c = new hd4("minMs", c50.o(emg.j(yxg.class, new rwg(2))));
+    public static final hd4 d = new hd4("avgMs", c50.o(emg.j(yxg.class, new rwg(3))));
+    public static final hd4 e = new hd4("firstQuartileMs", c50.o(emg.j(yxg.class, new rwg(4))));
+    public static final hd4 f = new hd4("medianMs", c50.o(emg.j(yxg.class, new rwg(5))));
+    public static final hd4 g = new hd4("thirdQuartileMs", c50.o(emg.j(yxg.class, new rwg(6))));
 
-    static {
-        Logger.getLogger(aih.class.getName());
+    @Override // u44
+    public final void a(Object obj, Object obj2) {
+        d3i d3iVar = (d3i) obj;
+        mw7 mw7Var = (mw7) obj2;
+        mw7Var.a(b, d3iVar.a);
+        mw7Var.a(c, d3iVar.b);
+        mw7Var.a(d, d3iVar.c);
+        mw7Var.a(e, d3iVar.d);
+        mw7Var.a(f, d3iVar.e);
+        mw7Var.a(g, d3iVar.f);
     }
 }

@@ -1,29 +1,52 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class a0d extends rvc {
-    public long channel_id;
-    public int max_id;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class a0d extends yzc {
+    public final /* synthetic */ byte a;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "updateReadChannelOutbox";
+    public a0d(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                break;
+            default:
+                this.count = 0;
+                this.hash = 0;
+                break;
+        }
     }
 
-    @Override // org.telegram.tgnet.TLObject
+    @Override // yzc, org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.channel_id = inputSerializedData.readInt64(z);
-        this.max_id = inputSerializedData.readInt32(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1218471511);
-        outputSerializedData.writeInt64(this.channel_id);
-        outputSerializedData.writeInt32(this.max_id);
+        switch (this.a) {
+            case 0:
+                this.id = inputSerializedData.readInt64(z);
+                this.access_hash = inputSerializedData.readInt64(z);
+                this.title = inputSerializedData.readString(z);
+                this.short_name = inputSerializedData.readString(z);
+                soe.a(this);
+                break;
+            default:
+                int readInt32 = inputSerializedData.readInt32(z) & (-3985);
+                this.flags = readInt32;
+                this.archived = TLObject.hasFlag(readInt32, 2);
+                this.official = TLObject.hasFlag(this.flags, 4);
+                this.masks = TLObject.hasFlag(this.flags, 8);
+                if (TLObject.hasFlag(this.flags, 1)) {
+                    this.installed_date = inputSerializedData.readInt32(z);
+                }
+                this.id = inputSerializedData.readInt64(z);
+                this.access_hash = inputSerializedData.readInt64(z);
+                this.title = inputSerializedData.readString(z);
+                this.short_name = inputSerializedData.readString(z);
+                this.count = inputSerializedData.readInt32(z);
+                this.hash = inputSerializedData.readInt32(z);
+                soe.a(this);
+                break;
+        }
     }
 }

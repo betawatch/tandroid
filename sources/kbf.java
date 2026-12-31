@@ -1,54 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class kbf {
-    public static final ibf a;
+import org.telegram.tgnet.TLRPC;
 
-    static {
-        a = (a9f.e && a9f.d && !dl.a()) ? new ibf((byte) 1) : new ibf((byte) 0);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class kbf implements rjf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ecf b;
+    public final /* synthetic */ vjf c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ String f;
+    public final /* synthetic */ long g;
+
+    public /* synthetic */ kbf(ecf ecfVar, vjf vjfVar, boolean z, int i, String str, long j, byte b) {
+        this.a = b;
+        this.b = ecfVar;
+        this.c = vjfVar;
+        this.d = z;
+        this.e = i;
+        this.f = str;
+        this.g = j;
     }
 
-    public static int a(String str) {
-        int length = str.length();
-        int i = 0;
-        while (i < length && str.charAt(i) < 128) {
-            i++;
-        }
-        int i2 = length;
-        while (true) {
-            if (i >= length) {
-                break;
-            }
-            char charAt = str.charAt(i);
-            if (charAt < 2048) {
-                i2 += (127 - charAt) >>> 31;
-                i++;
-            } else {
-                int length2 = str.length();
-                int i3 = 0;
-                while (i < length2) {
-                    char charAt2 = str.charAt(i);
-                    if (charAt2 < 2048) {
-                        i3 += (127 - charAt2) >>> 31;
-                    } else {
-                        i3 += 2;
-                        if (55296 <= charAt2 && charAt2 <= 57343) {
-                            if (Character.codePointAt(str, i) < 65536) {
-                                throw new jbf(i, length2);
-                            }
-                            i++;
-                        }
-                    }
-                    i++;
+    @Override // rjf
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        long j = this.g;
+        String str = this.f;
+        int i = this.e;
+        boolean z = this.d;
+        vjf vjfVar = this.c;
+        ecf ecfVar = this.b;
+        switch (b) {
+            case 0:
+                String str2 = (String) obj;
+                Boolean bool = (Boolean) obj2;
+                if (str2 == null) {
+                    ecfVar.U(j, false);
+                    ws7.e().k(ws7.Y4, 1, rf6.M0(bool.booleanValue() ? 2131743360 : 2131743359, null));
+                    break;
+                } else {
+                    TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+                    tL_textWithEntities.text = str2;
+                    vjfVar.a(Boolean.valueOf(z), Integer.valueOf(i), tL_textWithEntities, str);
+                    break;
                 }
-                i2 += i3;
-            }
+            default:
+                String str3 = (String) obj;
+                Boolean bool2 = (Boolean) obj2;
+                if (str3 == null) {
+                    ecfVar.U(j, false);
+                    ws7.e().k(ws7.Y4, 1, rf6.M0(bool2.booleanValue() ? 2131743360 : 2131743359, null));
+                    break;
+                } else {
+                    TLRPC.TL_textWithEntities tL_textWithEntities2 = new TLRPC.TL_textWithEntities();
+                    tL_textWithEntities2.text = str3;
+                    vjfVar.a(Boolean.valueOf(z), Integer.valueOf(i), tL_textWithEntities2, str);
+                    break;
+                }
         }
-        if (i2 >= length) {
-            return i2;
-        }
-        i3g.i(i2 + 4294967296L);
-        return 0;
     }
 }

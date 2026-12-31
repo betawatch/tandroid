@@ -1,55 +1,49 @@
 // default package
 
-import android.content.Intent;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class iq9 implements s42 {
-    public final /* synthetic */ w22 a;
-    public final /* synthetic */ qq9 b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class iq9 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jq9 b;
 
-    public iq9(qq9 qq9Var, w22 w22Var) {
-        this.b = qq9Var;
-        this.a = w22Var;
+    public /* synthetic */ iq9(jq9 jq9Var, byte b) {
+        this.a = b;
+        this.b = jq9Var;
     }
 
-    @Override // s42
-    public final void E() {
-        try {
-            Intent intent = new Intent("android.intent.action.GET_CONTENT");
-            intent.setType("*/*");
-            this.b.startActivityForResult(intent, 21);
-        } catch (Exception e) {
-            ug4.g(e, true);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        jq9 jq9Var = this.b;
+        switch (b) {
+            case 0:
+                if (jq9Var.h != null) {
+                    jq9Var.h = null;
+                    jq9Var.e = 0.0f;
+                    jq9Var.g();
+                    jq9Var.n.e();
+                    lk3 lk3Var = jq9Var.a;
+                    if (lk3Var != null) {
+                        lk3Var.onPause();
+                        jq9Var.a.onFragmentDestroy();
+                        jq9Var.removeAllViews();
+                        jq9Var.a = null;
+                        ws7.e().k(ws7.A4, new Object[0]);
+                    }
+                    jq9Var.d(false);
+                    break;
+                }
+                break;
+            default:
+                if (jq9Var.h != null) {
+                    jq9Var.h = null;
+                    jq9Var.d(true);
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // s42
-    public final void m(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
-        boolean isEmpty = arrayList.isEmpty();
-        qq9 qq9Var = this.b;
-        if (!isEmpty) {
-            qq9Var.T.g2((String) arrayList.get(0));
-        } else if (!arrayList3.isEmpty()) {
-            fs9 fs9Var = qq9Var.T;
-            dc7 dc7Var = (dc7) arrayList3.get(0);
-            fs9Var.getClass();
-            if (dc7Var != null && dc7Var.I0() != null) {
-                TLRPC.Document I0 = dc7Var.I0();
-                TLRPC.Message message = dc7Var.k;
-                fs9Var.h2(I0, message != null ? message.attachPath : null);
-            }
-        }
-        this.a.W(true);
-    }
-
-    @Override // s42
-    public final void a0() {
-    }
-
-    @Override // s42
-    public final void o(ArrayList arrayList, boolean z, int i, long j) {
     }
 }

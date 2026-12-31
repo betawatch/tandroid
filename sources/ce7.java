@@ -1,95 +1,154 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class ce7 implements e4a {
-    public final c05 a;
-    public final o8f b;
-    public final ob4 c;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.tgnet.NativeByteBuffer;
 
-    public ce7(o8f o8fVar, ob4 ob4Var, c05 c05Var) {
-        this.b = o8fVar;
-        ob4Var.getClass();
-        this.c = ob4Var;
-        this.a = c05Var;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ce7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gg7 b;
+    public final /* synthetic */ long c;
+
+    public /* synthetic */ ce7(gg7 gg7Var, long j, byte b) {
+        this.a = b;
+        this.b = gg7Var;
+        this.c = j;
     }
 
-    @Override // e4a
-    public final c05 a() {
-        c05 c05Var = this.a;
-        return nu8.B(c05Var) ? c05Var.i() : ((a05) c05Var.c(5)).b();
-    }
-
-    @Override // e4a
-    public final void b(Object obj, Object obj2) {
-        h4a.k(this.b, obj, obj2);
-    }
-
-    @Override // e4a
-    public final void c(Object obj) {
-        this.b.getClass();
-        n8f n8fVar = ((c05) obj).unknownFields;
-        if (n8fVar.e) {
-            n8fVar.e = false;
+    /* JADX WARN: Code restructure failed: missing block: B:48:0x00cc, code lost:
+    
+        if (r6 == null) goto L40;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:53:0x00df  */
+    /* JADX WARN: Removed duplicated region for block: B:55:? A[SYNTHETIC] */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        Throwable th;
+        SQLiteCursor sQLiteCursor;
+        NativeByteBuffer byteBufferValue;
+        byte b = this.a;
+        byte b2 = 1;
+        long j = this.c;
+        gg7 gg7Var = this.b;
+        switch (b) {
+            case 0:
+                ws7.f(gg7Var.currentAccount).k(ws7.N5, Long.valueOf(j));
+                return;
+            case 1:
+                ws7.f(gg7Var.currentAccount).k(ws7.N5, Long.valueOf(j));
+                return;
+            case 2:
+                ws7.f(gg7Var.currentAccount).k(ws7.N5, Long.valueOf(j));
+                return;
+            case 3:
+                ws7.f(gg7Var.currentAccount).k(ws7.N5, Long.valueOf(j));
+                return;
+            case 4:
+                ws7.f(gg7Var.currentAccount).k(ws7.N5, Long.valueOf(j));
+                return;
+            case 5:
+                ws7.f(gg7Var.currentAccount).k(ws7.N5, Long.valueOf(j));
+                return;
+            case 6:
+                gg7Var.h3(0, j, true);
+                return;
+            case 7:
+                long j2 = -j;
+                gg7Var.U0.delete(j2);
+                gg7Var.v0.delete(j2);
+                gg7Var.w0.e(j2);
+                gg7Var.x0.delete(j2);
+                gg7Var.y0.e(j2);
+                return;
+            case 8:
+                gg7Var.getNotificationCenter().k(82, Long.valueOf(j));
+                return;
+            case 9:
+                long j3 = this.c;
+                gg7 gg7Var2 = this.b;
+                SQLiteCursor sQLiteCursor2 = null;
+                r1 = null;
+                r1 = null;
+                r1 = null;
+                rod rodVar = null;
+                try {
+                    sQLiteCursor = gg7Var2.getMessagesStorage().b.queryFinalized("SELECT data FROM saved_reaction_tags WHERE topic_id = ?", Long.valueOf(j3));
+                    try {
+                        try {
+                            if (sQLiteCursor.next() && (byteBufferValue = sQLiteCursor.byteBufferValue(0)) != null) {
+                                rodVar = rod.a(byteBufferValue, byteBufferValue.readInt32(true), true);
+                            }
+                        } catch (Exception e) {
+                            e = e;
+                            qe4.g(e, true);
+                            break;
+                        }
+                    } catch (Throwable th2) {
+                        th = th2;
+                        sQLiteCursor2 = sQLiteCursor;
+                        if (sQLiteCursor2 != null) {
+                            throw th;
+                        }
+                        sQLiteCursor2.dispose();
+                        throw th;
+                    }
+                } catch (Exception e2) {
+                    e = e2;
+                    sQLiteCursor = null;
+                } catch (Throwable th3) {
+                    th = th3;
+                    if (sQLiteCursor2 != null) {
+                    }
+                }
+                sQLiteCursor.dispose();
+                pm.h3(new ag6((Object) gg7Var2, (Object) rodVar, j3, (byte) 5));
+                return;
+            case 10:
+                gg7Var.n.remove(Long.valueOf(j));
+                return;
+            case 11:
+                gg7Var.getNotificationCenter().k(28, Long.valueOf(j));
+                return;
+            case 12:
+                gg7Var.getNotificationCenter().k(256, Long.valueOf(j));
+                return;
+            case 13:
+                gg7Var.h3(0, j, true);
+                return;
+            case 14:
+                gg7Var.h3(0, j, true);
+                return;
+            case 15:
+                pm.h3(new ce7(gg7Var, j, (byte) 23));
+                return;
+            case 16:
+                gg7Var.h3(0, j, true);
+                return;
+            case 17:
+                gg7Var.getNotificationCenter().k(ws7.g5, Long.valueOf(j), 0L);
+                return;
+            case 18:
+                pm.h3(new ce7(gg7Var, j, b2));
+                return;
+            case 19:
+                gg7Var.h3(0, j, true);
+                return;
+            case 20:
+                gg7Var.h3(0, j, true);
+                return;
+            case 21:
+                gg7Var.h3(0, j, true);
+                return;
+            case 22:
+                gg7Var.h3(0, j, true);
+                return;
+            default:
+                gg7Var.getNotificationsController().Q(j);
+                return;
         }
-        this.c.getClass();
-        eu2.u(obj);
-        throw null;
-    }
-
-    @Override // e4a
-    public final boolean d(Object obj) {
-        this.c.getClass();
-        eu2.u(obj);
-        throw null;
-    }
-
-    @Override // e4a
-    public final boolean e(c05 c05Var, c05 c05Var2) {
-        this.b.getClass();
-        return c05Var.unknownFields.equals(c05Var2.unknownFields);
-    }
-
-    @Override // e4a
-    public final int f(c05 c05Var) {
-        this.b.getClass();
-        return c05Var.unknownFields.hashCode();
-    }
-
-    @Override // e4a
-    public final void g(Object obj, oag oagVar) {
-        this.c.getClass();
-        eu2.u(obj);
-        throw null;
-    }
-
-    @Override // e4a
-    public final int h(c05 c05Var) {
-        this.b.getClass();
-        n8f n8fVar = c05Var.unknownFields;
-        int i = n8fVar.d;
-        if (i != -1) {
-            return i;
-        }
-        int i2 = 0;
-        for (int i3 = 0; i3 < n8fVar.a; i3++) {
-            int i4 = n8fVar.b[i3] >>> 3;
-            h71 h71Var = (h71) n8fVar.c[i3];
-            int h = sm2.h(i4) + sm2.g(2) + (sm2.g(1) << 1);
-            int g = sm2.g(3);
-            int size = h71Var.size();
-            i2 += sm2.h(size) + size + g + h;
-        }
-        n8fVar.d = i2;
-        return i2;
-    }
-
-    @Override // e4a
-    public final void i(Object obj, bh0 bh0Var, nb4 nb4Var) {
-        this.b.getClass();
-        o8f.a(obj);
-        this.c.getClass();
-        obj.getClass();
-        throw new ClassCastException();
     }
 }

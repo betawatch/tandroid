@@ -1,38 +1,17 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class syc extends rvc {
-    public long channel_id;
-    public boolean exception;
-    private int flags;
-    public ukc saved_peer_id;
-
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class syc extends lyc {
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateMonoForumNoPaidException";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.exception = TLObject.hasFlag(readInt32, 1);
-        this.channel_id = inputSerializedData.readInt64(z);
-        this.saved_peer_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        return "starsTransactionPeerPremiumBot";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1618924792);
-        int flag = TLObject.setFlag(this.flags, 1, this.exception);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt64(this.channel_id);
-        this.saved_peer_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(621656824);
     }
 }

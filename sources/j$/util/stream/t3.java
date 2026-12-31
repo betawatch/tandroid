@@ -3,23 +3,23 @@ package j$.util.stream;
 import j$.util.Spliterator;
 import java.util.function.IntFunction;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class t3 extends y6 implements h2, z1 {
+public final class t3 extends b7 implements h2, z1 {
     @Override // j$.util.stream.h2
     public final h2 a(int i) {
         throw new IndexOutOfBoundsException();
     }
 
-    @Override // j$.util.stream.n5, j$.util.stream.k5, java.util.function.DoubleConsumer
+    @Override // j$.util.stream.p5
     public final /* synthetic */ void accept(double d) {
-        w3.d();
+        x3.d();
         throw null;
     }
 
     @Override // j$.util.stream.h2
     public final /* synthetic */ h2 e(long j, long j2, IntFunction intFunction) {
-        return w3.w(this, j, j2, intFunction);
+        return x3.w(this, j, j2, intFunction);
     }
 
     @Override // j$.util.stream.h2
@@ -61,31 +61,31 @@ public final class t3 extends y6 implements h2, z1 {
         return 0;
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final void n(long j) {
         clear();
         i(j);
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final boolean q() {
         return false;
     }
 
-    @Override // j$.util.stream.y6, java.lang.Iterable, j$.util.stream.h2
+    @Override // j$.util.stream.b7, java.lang.Iterable
     public final Spliterator spliterator() {
         return super.spliterator();
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final /* synthetic */ void accept(int i) {
-        w3.k();
+        x3.k();
         throw null;
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final /* synthetic */ void accept(long j) {
-        w3.l();
+        x3.l();
         throw null;
     }
 
@@ -94,7 +94,7 @@ public final class t3 extends y6 implements h2, z1 {
         return this;
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final void end() {
     }
 }

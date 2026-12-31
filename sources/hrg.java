@@ -1,19 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class hrg implements s08 {
-    public static final hrg a = new hrg();
+public abstract class hrg {
+    public static final xt2 a = new xt2("NO_THREAD_ELEMENTS", (byte) 4);
+    public static final gn2 b = new gn2(6);
+    public static final gn2 c = new gn2(7);
+    public static final gn2 d = new gn2(8);
 
-    static {
-        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)), 4)));
+    public static final void a(ux2 ux2Var, Object obj) {
+        if (obj != a) {
+            if (!(obj instanceof aye)) {
+                ux2Var.fold(null, c).getClass();
+                v8f.e();
+                return;
+            }
+            qx2[] qx2VarArr = ((aye) obj).b;
+            int length = qx2VarArr.length - 1;
+            if (length < 0) {
+                return;
+            }
+            qx2 qx2Var = qx2VarArr[length];
+            throw null;
+        }
     }
 
-    @Override // s64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static final Object b(ux2 ux2Var) {
+        Object fold = ux2Var.fold(0, b);
+        fold.getClass();
+        return fold;
+    }
+
+    public static final Object c(ux2 ux2Var, Object obj) {
+        if (obj == null) {
+            obj = b(ux2Var);
         }
-        throw null;
+        if (obj == 0) {
+            return a;
+        }
+        if (obj instanceof Integer) {
+            return ux2Var.fold(new aye(((Number) obj).intValue(), ux2Var), d);
+        }
+        v8f.e();
+        return null;
     }
 }

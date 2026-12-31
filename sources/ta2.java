@@ -1,88 +1,47 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ta2 implements re, wm7, tm7, hk6 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bb2 b;
+public final class ta2 extends LinearLayout implements ss7 {
+    public wf0 a;
+    public ke6 b;
+    public int c;
 
-    public /* synthetic */ ta2(bb2 bb2Var, byte b) {
-        this.a = b;
-        this.b = bb2Var;
-    }
-
-    @Override // hk6
-    public final void c(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        rwb rwbVar = new rwb();
-        rwbVar.address = messageMedia.address;
-        rwbVar.geo_point = messageMedia.geo;
-        bb2 bb2Var = this.b;
-        dxb dxbVar = bb2Var.C0;
-        dxbVar.location = rwbVar;
-        dxbVar.flags |= 32768;
-        bb2Var.C0(false, true);
-        bb2Var.getMessagesController().h3(0, bb2Var.A0, true);
-    }
-
-    @Override // tm7
-    public final void n(boolean z) {
-        boolean S1 = nm.S1();
-        int i = ex7.s;
-        bb2 bb2Var = this.b;
-        if (S1) {
-            bb2Var.getNotificationCenter().k(i, Long.valueOf(-bb2Var.A0));
+    public final void a() {
+        wf0 wf0Var = this.a;
+        int i = this.c;
+        dpd r0 = cw6.e0(i).r0("tg_placeholders_android");
+        if (r0 == null) {
+            r0 = cw6.e0(i).p0("tg_placeholders_android");
+        }
+        dpd dpdVar = r0;
+        if (dpdVar != null && dpdVar.documents.size() >= 3) {
+            wf0Var.o(tq5.c(dpdVar.documents.get(2)), "104_104", "tgs", this.b, dpdVar);
         } else {
-            bb2Var.getNotificationCenter().k(i, new Object[0]);
-        }
-        bb2Var.finishFragment();
-        bb2Var.getNotificationCenter().k(ex7.L2, Long.valueOf(-bb2Var.B0.id), null, bb2Var.B0, Boolean.valueOf(z));
-    }
-
-    @Override // wm7
-    public final void run(long j) {
-        byte b = this.a;
-        bb2 bb2Var = this.b;
-        switch (b) {
-            case 4:
-                bb2Var.G0(Long.valueOf(j));
-                break;
-            default:
-                if (j != 0) {
-                    bb2Var.A0 = j;
-                    bb2Var.B0 = bb2Var.getMessagesController().O0(Long.valueOf(j));
-                    bb2Var.S0 = false;
-                    dxb dxbVar = bb2Var.C0;
-                    if (dxbVar != null) {
-                        dxbVar.hidden_prehistory = true;
-                    }
-                    bb2Var.w0();
-                    break;
-                } else {
-                    bb2Var.S0 = false;
-                    break;
-                }
+            cw6.e0(i).f1("tg_placeholders_android", false, dpdVar == null);
+            wf0Var.setImageDrawable(this.b);
         }
     }
 
-    @Override // re
-    public final void u(ze zeVar, int i) {
-        byte b = this.a;
-        bb2 bb2Var = this.b;
-        switch (b) {
-            case 0:
-                bb2Var.w0();
-                break;
-            case 1:
-                bb2Var.finishFragment();
-                break;
-            case 2:
-                bb2Var.w0();
-                break;
-            default:
-                bb2Var.finishFragment();
-                break;
+    @Override // ss7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == ws7.A0 && "tg_placeholders_android".equals((String) objArr[0])) {
+            a();
         }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a();
+        ws7.f(this.c).b(this, ws7.A0);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ws7.f(this.c).n(this, ws7.A0);
     }
 }

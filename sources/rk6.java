@@ -1,46 +1,33 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class rk6 implements RequestDelegate {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class rk6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zk6 b;
+    public final /* synthetic */ yk6 b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ rk6(zk6 zk6Var, byte b) {
+    public /* synthetic */ rk6(yk6 yk6Var, int i, byte b) {
         this.a = b;
-        this.b = zk6Var;
+        this.b = yk6Var;
+        this.c = i;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        zk6 zk6Var = this.b;
+        int i = this.c;
+        yk6 yk6Var = this.b;
         switch (b) {
             case 0:
-                if (tL_error == null) {
-                    zk6Var.getMessagesController().d4((y1d) tLObject, false);
-                    break;
-                }
+                pm.h3(new rk6(yk6Var, i, (byte) 1));
                 break;
             case 1:
-                if (tL_error == null) {
-                    zk6Var.getMessagesController().d4((y1d) tLObject, false);
-                    break;
-                }
+                yk6Var.z(i);
                 break;
             default:
-                if (!(tLObject instanceof rcd)) {
-                    zk6Var.getClass();
-                    break;
-                } else {
-                    rcd rcdVar = (rcd) tLObject;
-                    zk6Var.getMessagesController().b4(rcdVar.pts, -1, rcdVar.pts_count);
-                    break;
-                }
+                yk6Var.f.f[i].E(1.0f);
+                break;
         }
     }
 }

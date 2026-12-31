@@ -1,66 +1,44 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class kuf extends LinearLayout implements rle {
-    public final ule a;
-    public final TextView b;
-    public final TextView c;
-    public final ImageView d;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class kuf implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ int c;
 
-    public kuf(Context context, ule uleVar) {
-        super(context);
-        setOrientation(0);
-        this.a = uleVar;
-        setPadding(nm.M(20.0f), 0, nm.M(13.0f), 0);
-        LinearLayout j = y69.j(context, 1);
-        j.setPadding(0, nm.M(10.0f), 0, nm.M(10.0f));
-        addView(j, euh.q(0, -2, 1.0f, 19, 0, 0, 0, 0));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(nm.r1("fonts/rmono.ttf"));
-        TextView l = y69.l(j, textView, euh.t(-1, -2, 55, 0, 0, 0, 2), context);
-        this.c = l;
-        l.setTextSize(1, 14.0f);
-        j.addView(l, euh.t(-1, -2, 55, 0, 0, 0, 0));
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(R.drawable.attach_arrow_right);
-        addView(imageView, euh.t(21, 21, 21, 9, 0, 0, 0));
-        updateColors();
+    public /* synthetic */ kuf(VoIPService voIPService, int i, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = i;
     }
 
-    @Override // rle
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(yle.A6));
-        hashSet.add(Integer.valueOf(yle.t6));
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-    }
-
-    @Override // rle
-    public final void updateColors() {
-        int i = yle.A6;
-        ule uleVar = this.a;
-        this.b.setTextColor(yle.u0(i, uleVar));
-        int i2 = yle.t6;
-        this.c.setTextColor(yle.u0(i2, uleVar));
-        this.d.setColorFilter(new PorterDuffColorFilter(yle.u0(i2, uleVar), PorterDuff.Mode.SRC_IN));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$onSignalBarCountChanged$119(i);
+                break;
+            case 1:
+                voIPService.lambda$onConnectionStateChanged$116(i);
+                break;
+            case 2:
+                voIPService.lambda$startConferenceGroupCall$39(i);
+                break;
+            case 3:
+                voIPService.lambda$startScreenCapture$60(i);
+                break;
+            case 4:
+                voIPService.lambda$startGroupCall$28(i);
+                break;
+            default:
+                voIPService.lambda$updateConnectionState$78(i);
+                break;
+        }
     }
 }

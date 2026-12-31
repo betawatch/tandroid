@@ -1,18 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class hwa extends lqb implements lx4 {
-    @Override // oh0
-    public final wy2 create(Object obj, wy2 wy2Var) {
-        return new hwa(2, wy2Var);
+public final class hwa extends ClickableSpan {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ zxa b;
+
+    public hwa(zxa zxaVar, long j) {
+        this.b = zxaVar;
+        this.a = j;
     }
 
-    @Override // lx4
-    public final Object invoke(Object obj, Object obj2) {
-        hwa hwaVar = (hwa) create((gr4) obj, (wy2) obj2);
-        a8f a8fVar = a8f.a;
-        hwaVar.invokeSuspend(a8fVar);
-        return a8fVar;
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        this.b.Z1(this.a);
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(textPaint.linkColor);
     }
 }

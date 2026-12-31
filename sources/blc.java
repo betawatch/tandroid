@@ -1,32 +1,24 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class blc extends alc {
-    @Override // alc, org.telegram.tgnet.TLObject
+public final class blc extends wjc {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "pageBlockHeading6";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z) & (-1985);
-        this.flags = readInt32;
-        if (TLObject.hasFlag(readInt32, 1)) {
-            this.show_previews = inputSerializedData.readBool(z);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.silent = inputSerializedData.readBool(z);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.mute_until = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.ios_sound = hjc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.android_sound = hjc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.other_sound = hjc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
+        this.text = urc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1747599785);
+        this.text.serializeToStream(outputSerializedData);
     }
 }

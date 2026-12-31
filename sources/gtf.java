@@ -1,39 +1,23 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.WalletEngine2;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class gtf implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ WalletEngine2 b;
-    public final /* synthetic */ nbf c;
-    public final /* synthetic */ TL_wallet.walletTransaction d;
-    public final /* synthetic */ String e;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class gtf implements RendererCommon.RendererEvents {
+    public final /* synthetic */ mtf a;
 
-    public /* synthetic */ gtf(WalletEngine2 walletEngine2, nbf nbfVar, TL_wallet.walletTransaction wallettransaction, String str, byte b) {
-        this.a = b;
-        this.b = walletEngine2;
-        this.c = nbfVar;
-        this.d = wallettransaction;
-        this.e = str;
+    public gtf(mtf mtfVar) {
+        this.a = mtfVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.e;
-        TL_wallet.walletTransaction wallettransaction = this.d;
-        nbf nbfVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$emulateRotateKey$32(nbfVar, wallettransaction, str);
-                break;
-            default:
-                walletEngine2.lambda$previewTonConnect$1(nbfVar, wallettransaction, str);
-                break;
-        }
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFirstFrameRendered() {
+        pm.h3(new tof(this, (byte) 5));
+    }
+
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+        pm.h3(new doa((byte) 16));
     }
 }

@@ -1,44 +1,162 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import java.io.EOFException;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class vhb extends u6f {
-    public static final /* synthetic */ int c = 0;
-    public us2 b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class vhb implements m8f {
+    public final m8f a;
+    public final shb b;
+    public uhb g;
+    public qq4 h;
+    public boolean i;
+    public int d = 0;
+    public int e = 0;
+    public byte[] f = pjf.b;
+    public final h48 c = new h48();
 
-    static {
-        u6f.h(new vhb());
+    public vhb(m8f m8fVar, shb shbVar) {
+        this.a = m8fVar;
+        this.b = shbVar;
     }
 
-    @Override // u6f
-    public final void a(ch9 ch9Var, View view, v6f v6fVar) {
-        ((qsa) view).l(v6fVar != null && v6fVar.h, false);
-    }
-
-    @Override // u6f
-    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
-        qsa qsaVar = (qsa) view;
-        qsaVar.k(v6fVar.w, (dc7) v6fVar.H, false);
-        qsaVar.j(v6fVar.e, false);
-        qsaVar.l(v6fVar.h, false);
-    }
-
-    @Override // u6f
-    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
-        if (this.b == null) {
-            this.b = new us2(context, uleVar);
+    /* JADX WARN: Removed duplicated region for block: B:17:0x004f  */
+    /* JADX WARN: Removed duplicated region for block: B:19:? A[RETURN, SYNTHETIC] */
+    @Override // m8f
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(long j, int i, int i2, int i3, l8f l8fVar) {
+        vhb vhbVar;
+        int i4;
+        int i5;
+        int i6;
+        uhb uhbVar;
+        byte[] bArr;
+        thb thbVar;
+        eh ehVar;
+        if (this.g == null) {
+            this.a.a(j, i, i2, i3, l8fVar);
+            return;
         }
-        qsa qsaVar = new qsa(context, this.b, i);
-        qsaVar.A0 = true;
-        qsaVar.h0 = true;
-        return qsaVar;
+        a7i.e("DRM on subtitles is not supported", l8fVar == null);
+        int i7 = (this.e - i3) - i2;
+        try {
+            uhbVar = this.g;
+            bArr = this.f;
+            thbVar = thb.c;
+            ehVar = new eh((Object) this, j, i, (byte) 7);
+            vhbVar = this;
+            i4 = i2;
+            i5 = i7;
+        } catch (RuntimeException e) {
+            e = e;
+            vhbVar = this;
+            i4 = i2;
+            i5 = i7;
+        }
+        try {
+            uhbVar.O0(bArr, i5, i4, thbVar, ehVar);
+        } catch (RuntimeException e2) {
+            e = e2;
+            RuntimeException runtimeException = e;
+            if (!vhbVar.i) {
+                throw runtimeException;
+            }
+            log.h("SubtitleTranscodingTO", "Parsing subtitles failed, ignoring sample.", runtimeException);
+            i6 = i5 + i4;
+            vhbVar.d = i6;
+            if (i6 != vhbVar.e) {
+            }
+        }
+        i6 = i5 + i4;
+        vhbVar.d = i6;
+        if (i6 != vhbVar.e) {
+            vhbVar.d = 0;
+            vhbVar.e = 0;
+        }
     }
 
-    @Override // u6f
-    public final boolean e(v6f v6fVar, v6f v6fVar2) {
-        return v6fVar.r == v6fVar2.r && v6fVar.e == v6fVar2.e && v6fVar.C == v6fVar2.C;
+    @Override // m8f
+    public final void b(h48 h48Var, int i, int i2) {
+        if (this.g == null) {
+            this.a.b(h48Var, i, i2);
+            return;
+        }
+        h(i);
+        h48Var.k(this.e, i, this.f);
+        this.e += i;
+    }
+
+    @Override // m8f
+    public final int c(l73 l73Var, int i, boolean z) {
+        if (this.g == null) {
+            return this.a.c(l73Var, i, z);
+        }
+        h(i);
+        int read = l73Var.read(this.f, this.e, i);
+        if (read != -1) {
+            this.e += read;
+            return read;
+        }
+        if (z) {
+            return -1;
+        }
+        throw new EOFException();
+    }
+
+    @Override // m8f
+    public final /* synthetic */ void e(int i, h48 h48Var) {
+        loa.f(this, h48Var, i);
+    }
+
+    @Override // m8f
+    public final int f(l73 l73Var, int i, boolean z) {
+        return c(l73Var, i, z);
+    }
+
+    @Override // m8f
+    public final void g(qq4 qq4Var) {
+        qq4Var.t.getClass();
+        String str = qq4Var.t;
+        a7i.f(rj7.h(str) == 3);
+        boolean equals = qq4Var.equals(this.h);
+        shb shbVar = this.b;
+        if (!equals) {
+            this.h = qq4Var;
+            this.g = shbVar.l(qq4Var) ? shbVar.v(qq4Var) : null;
+        }
+        uhb uhbVar = this.g;
+        m8f m8fVar = this.a;
+        if (uhbVar == null) {
+            m8fVar.g(qq4Var);
+            return;
+        }
+        pq4 a = qq4Var.a();
+        a.s = rj7.n("application/x-media3-cues");
+        a.k = str;
+        a.x = Long.MAX_VALUE;
+        a.T = shbVar.C(qq4Var);
+        loa.t(a, m8fVar);
+    }
+
+    public final void h(int i) {
+        int length = this.f.length;
+        int i2 = this.e;
+        if (length - i2 >= i) {
+            return;
+        }
+        int i3 = i2 - this.d;
+        int max = Math.max(i3 << 1, i + i3);
+        byte[] bArr = this.f;
+        byte[] bArr2 = max <= bArr.length ? bArr : new byte[max];
+        System.arraycopy(bArr, this.d, bArr2, 0, i3);
+        this.d = 0;
+        this.e = i3;
+        this.f = bArr2;
+    }
+
+    @Override // m8f
+    public final void d(long j) {
     }
 }

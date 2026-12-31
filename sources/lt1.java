@@ -1,170 +1,183 @@
 // default package
 
-import android.graphics.Canvas;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
 import android.graphics.RectF;
-import android.util.SparseArray;
+import android.util.Property;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.view.ViewTreeObserver;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.Components.s;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class lt1 implements me9 {
-    public final /* synthetic */ yv1 a;
+public final class lt1 implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hc2 b;
+    public final /* synthetic */ nt1 c;
 
-    public lt1(yv1 yv1Var) {
-        this.a = yv1Var;
+    public /* synthetic */ lt1(nt1 nt1Var, hc2 hc2Var, byte b) {
+        this.a = b;
+        this.c = nt1Var;
+        this.b = hc2Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x0088, code lost:
-    
-        if (r4 == null) goto L24;
-     */
-    @Override // me9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void B(View view, af9 af9Var, boolean z, boolean z2) {
-        TLRPC.Document e;
-        HashSet hashSet;
-        int i;
-        int i2;
-        dc7 dc7Var;
-        TLRPC.Message message;
-        yv1 yv1Var = this.a;
-        kt1 kt1Var = yv1Var.fc;
-        SparseArray[] sparseArrayArr = yv1Var.t6;
-        if (kt1Var != null) {
-            if (yv1Var.a() == yv1Var.getUserConfig().e() && !yv1Var.getUserConfig().p()) {
-                new dv8((e) yv1Var, 24, true).show();
-                yv1Var.S5(false);
-                return;
-            }
-            boolean contains = yv1Var.fc.getSelectedReactions().contains(af9Var);
-            HashSet hashSet2 = new HashSet();
-            int i3 = 0;
-            boolean z3 = false;
-            boolean z4 = false;
-            int i4 = 0;
-            while (i3 < sparseArrayArr.length) {
-                boolean z5 = z3;
-                boolean z6 = z4;
-                int i5 = i4;
-                int i6 = 0;
-                while (i6 < sparseArrayArr[i3].size()) {
-                    dc7 dc7Var2 = (dc7) sparseArrayArr[i3].valueAt(i6);
-                    if (dc7Var2.L2()) {
-                        xb7 D7 = yv1Var.D7(dc7Var2);
-                        if (D7 != null && !hashSet2.contains(Long.valueOf(D7.a))) {
-                            hashSet2.add(Long.valueOf(D7.a));
-                            dc7Var2 = D7.c();
-                        }
-                        hashSet = hashSet2;
-                        i = i3;
-                        i2 = i6;
-                        i6 = i2 + 1;
-                        i3 = i;
-                        hashSet2 = hashSet;
-                    }
-                    if (dc7Var2.G2(af9Var) == contains) {
-                        int i7 = i3;
-                        dc7Var = dc7Var2;
-                        i2 = i6;
-                        i = i7;
-                        hashSet = hashSet2;
-                        yv1Var.Hb(yv1Var.U6(dc7Var2.j1(), false), dc7Var, null, null, 0.0f, 0.0f, af9Var, false, false, false, true);
-                        if (!contains) {
-                            i5++;
-                        }
-                    } else {
-                        hashSet = hashSet2;
-                        i = i3;
-                        i2 = i6;
-                        dc7Var = dc7Var2;
-                    }
-                    if (dc7Var.k != null) {
-                        boolean z7 = yv1Var.H0.R;
-                        if (z7) {
-                            dc7 dc7Var3 = (dc7) yv1Var.L6[0].get(dc7Var.j1());
-                            if (dc7Var3 != null && (message = dc7Var3.k) != null) {
-                                message.reactions = dc7Var.k.reactions;
-                            }
-                        } else if (!z7 && yv1Var.J3 != null) {
-                            z5 = true;
-                        }
-                    }
-                    if (yv1Var.H0.R && !dc7Var.G2(yv1Var.J3)) {
-                        xb7 D72 = yv1Var.D7(dc7Var);
-                        if (D72 != null) {
-                            ArrayList arrayList = D72.d;
-                            for (int i8 = 0; i8 < arrayList.size(); i8++) {
-                                yv1Var.getMediaDataController().R1(((dc7) arrayList.get(i8)).j1());
-                            }
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        byte b = this.a;
+        hc2 hc2Var = this.b;
+        nt1 nt1Var = this.c;
+        switch (b) {
+            case 0:
+                MediaController.x().n0(false);
+                hc2Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                ImageReceiver photoImage = hc2Var.getPhotoImage();
+                float f = photoImage.Q0;
+                wu1 wu1Var = nt1Var.U;
+                RectF cameraRect = wu1Var.u3.getCameraRect();
+                final float width = f / cameraRect.width();
+                hc2Var.getTransitionParams().y0 = true;
+                hc2Var.setAlpha(0.0f);
+                hc2Var.setTimeAlpha(0.0f);
+                int[] iArr = {(int) ((photoImage.O0 - hc2Var.getAnimationOffsetX()) + r12), (int) (((photoImage.P0 + hc2Var.getPaddingTop()) - hc2Var.getTranslationY()) + r12)};
+                hc2Var.getLocationOnScreen(iArr);
+                float f2 = iArr[0];
+                float f3 = iArr[1];
+                final qu5 cameraContainer = wu1Var.u3.getCameraContainer();
+                cameraContainer.getLocationOnScreen(new int[2]);
+                cameraContainer.setPivotX(cameraRect.left - r12[0]);
+                cameraContainer.setPivotY(cameraRect.top - r12[1]);
+                cameraContainer.setImageReceiver(photoImage);
+                AnimatorSet animatorSet = new AnimatorSet();
+                float centerX = cameraRect.centerX();
+                float centerY = cameraRect.centerY();
+                float f4 = (f / 2.0f) + iArr[0];
+                float f5 = (photoImage.R0 / 2.0f) + iArr[1];
+                float translationX = cameraContainer.getTranslationX() + (centerX - r12[0]);
+                float translationY = cameraContainer.getTranslationY() + (centerY - r12[1]);
+                cameraContainer.setOutlineProvider(new kt1(translationX, cameraRect.width() / 2.0f, translationY));
+                AnimatorSet animatorSet2 = new AnimatorSet();
+                View buttonsLayout = wu1Var.u3.getButtonsLayout();
+                Property property = View.ALPHA;
+                animatorSet2.playTogether(ObjectAnimator.ofFloat(buttonsLayout, (Property<View, Float>) property, 0.0f), ObjectAnimator.ofInt(wu1Var.u3.getPaint(), hp.b, 0), ObjectAnimator.ofFloat(wu1Var.u3.getMuteImageView(), (Property<View, Float>) property, 0.0f));
+                animatorSet2.setDuration(200L);
+                animatorSet2.setInterpolator(t43.h);
+                final float f6 = f4 - centerX;
+                final float f7 = f5 - centerY;
+                cameraContainer.setPivotX(translationX);
+                cameraContainer.setPivotY(translationY);
+                final float translationX2 = cameraContainer.getTranslationX();
+                final float translationY2 = cameraContainer.getTranslationY();
+                float max = Math.max(1.0f, (float) Math.hypot(f6, f7));
+                final float f8 = 0.35f * f6;
+                final float min = Math.min(0.0f, f7) - (0.14f * max);
+                final float f9 = max / 0.3f;
+                final float translationZ = cameraContainer.getTranslationZ();
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                ofFloat.setDuration(640L);
+                ofFloat.setInterpolator(new LinearInterpolator());
+                final float[] fArr = {-1.0f, 0.0f, 0.0f};
+                ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: jnf
+                    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+                    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                        float f10;
+                        float f11;
+                        float animatedFraction = (valueAnimator.getAnimatedFraction() * 640.0f) / 1000.0f;
+                        float d = valueAnimator.getAnimatedFraction() >= 1.0f ? 1.0f : knf.d(animatedFraction, 0.5f, 0.74f);
+                        float f12 = 2.0f * d * (1.0f - d);
+                        float f13 = d * d;
+                        float f14 = (f6 * f13) + (f8 * f12);
+                        float f15 = (f13 * f7) + (f12 * min);
+                        float[] fArr2 = fArr;
+                        float f16 = fArr2[0];
+                        if (f16 < 0.0f || animatedFraction <= f16) {
+                            f10 = 0.0f;
+                            f11 = 0.0f;
                         } else {
-                            yv1Var.getMediaDataController().R1(dc7Var.j1());
+                            float f17 = animatedFraction - f16;
+                            f10 = (f14 - fArr2[1]) / f17;
+                            f11 = (f15 - fArr2[2]) / f17;
                         }
-                        qk7 qk7Var = yv1Var.f4;
-                        if (qk7Var != null) {
-                            qk7Var.f();
+                        fArr2[0] = animatedFraction;
+                        fArr2[1] = f14;
+                        fArr2[2] = f15;
+                        double d2 = f10;
+                        double d3 = f11;
+                        float hypot = (float) Math.hypot(d2, d3);
+                        float f18 = f9;
+                        float min2 = Math.min(hypot / f18, 1.0f);
+                        float A = of4.A(width, 1.0f, d, 1.0f);
+                        float f19 = (min2 * 0.1f) + 1.0f;
+                        double atan2 = (float) Math.atan2(d3, d2);
+                        float cos = (float) (Math.cos(atan2) * Math.cos(atan2));
+                        float f20 = 1.0f - cos;
+                        float f21 = (f20 / f19) + (f19 * cos);
+                        float f22 = (cos / f19) + (f20 * f19);
+                        float max2 = Math.max(-1.0f, Math.min(1.0f, f10 / f18)) * 0.12f;
+                        float f23 = translationX2 + f14;
+                        qu5 qu5Var = cameraContainer;
+                        qu5Var.setTranslationX(f23);
+                        qu5Var.setTranslationY(translationY2 + f15);
+                        if (hypot <= 0.0f) {
+                            f21 = 1.0f;
                         }
-                        z5 = true;
-                        z6 = true;
+                        qu5Var.setScaleX(f21 * A);
+                        if (hypot <= 0.0f) {
+                            f22 = 1.0f;
+                        }
+                        qu5Var.setScaleY(A * f22);
+                        qu5Var.setRotation((float) Math.toDegrees(max2));
+                        qu5Var.setTranslationZ((pm.M(14.0f) * ((float) Math.sin(Math.max(0.0f, Math.min(1.0f, d)) * 3.141592653589793d))) + translationZ);
                     }
-                    i6 = i2 + 1;
-                    i3 = i;
-                    hashSet2 = hashSet;
+                });
+                animatorSet.playTogether(ofFloat, animatorSet2);
+                s sVar = wu1Var.u3;
+                if (sVar != null) {
+                    sVar.setIsMessageTransition(true);
                 }
-                i3++;
-                z3 = z5;
-                z4 = z6;
-                i4 = i5;
-            }
-            if (z3) {
-                yv1Var.md(z4);
-            }
-            yv1Var.S5(true);
-            if (i4 > 0) {
-                long j = af9Var.g;
-                int i9 = t9f.w0;
-                if (j == 0) {
-                    lsb lsbVar = (lsb) zz6.e0(i9).r.get(af9Var.f);
-                    if (lsbVar == null) {
-                        return;
-                    } else {
-                        e = lsbVar.activate_animation;
+                animatorSet.addListener(new w5(this, cameraContainer, (byte) 9));
+                animatorSet.start();
+                break;
+            default:
+                wu1 wu1Var2 = nt1Var.U;
+                hc2Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                v77 v77Var = hc2Var.getMessageObject().N1;
+                if (v77Var != null) {
+                    wu1Var2.K6.add(hc2Var);
+                    ImageReceiver photoImage2 = hc2Var.getPhotoImage();
+                    float f10 = v77Var.h ? 1.0f : v77Var.c / photoImage2.Q0;
+                    int[] iArr2 = new int[2];
+                    hc2Var.getTransitionParams().y0 = true;
+                    hc2Var.getLocationInWindow(iArr2);
+                    iArr2[1] = (int) (iArr2[1] - hc2Var.getTranslationY());
+                    if (wu1Var2.e0.h1()) {
+                        iArr2[1] = pm.M(48.0f) + iArr2[1];
                     }
-                } else {
-                    e = cn.e(i9, j);
+                    AnimatorSet animatorSet3 = new AnimatorSet();
+                    eo eoVar = new eo("p1", (byte) 8);
+                    mt1 mt1Var = new mt1(this, (byte) 0);
+                    AnimatorSet animatorSet4 = new AnimatorSet();
+                    animatorSet4.playTogether(ObjectAnimator.ofFloat(v77Var, eoVar, f10, 1.0f), ObjectAnimator.ofFloat(v77Var, new mt1(this, (byte) 1), 0.0f, 1.0f));
+                    animatorSet3.playTogether(ObjectAnimator.ofFloat(v77Var, mt1Var, v77Var.a, iArr2[0] + (v77Var.h ? 0.0f : photoImage2.q())), animatorSet4);
+                    animatorSet3.setInterpolator(t43.h);
+                    animatorSet3.setDuration(460L);
+                    animatorSet3.addListener(new hz0(this, (byte) 11));
+                    animatorSet3.start();
+                    mt1 mt1Var2 = new mt1(this, (byte) 2);
+                    AnimatorSet animatorSet5 = new AnimatorSet();
+                    animatorSet5.playTogether(ObjectAnimator.ofFloat(v77Var, mt1Var2, 0.0f, 1.0f));
+                    animatorSet5.setDuration(100L);
+                    animatorSet5.setStartDelay(150L);
+                    animatorSet5.setInterpolator(new DecelerateInterpolator());
+                    animatorSet5.start();
+                    break;
                 }
-                if (e != null) {
-                    v41.b0(yv1Var).y(i4, e, null).k(true);
-                }
-            }
+                break;
         }
-    }
-
-    @Override // me9
-    public final boolean J() {
         return true;
-    }
-
-    @Override // me9
-    public final boolean L() {
-        return false;
-    }
-
-    @Override // me9
-    public final boolean n0() {
-        return false;
-    }
-
-    @Override // me9
-    public final void b0() {
-    }
-
-    @Override // me9
-    public final void a0(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

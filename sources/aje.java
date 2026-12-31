@@ -1,139 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public class aje extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final ImageView c;
-    public boolean d;
-    public boolean e;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class aje extends TLMethod {
+    public y5c stargift;
+    public h4c to_id;
 
-    public aje(Context context) {
-        super(context);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        ane.X(textView, yle.A6, null);
-        nu8.x(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setGravity((fj6.a0 ? 5 : 3) | 16);
-        addView(textView, euh.d(-2, -2.0f, (fj6.a0 ? 5 : 3) | 48, 21.0f, 10.0f, 21.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        ane.X(textView2, yle.t6, null);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setGravity(fj6.a0 ? 5 : 3);
-        textView2.setLines(1);
-        textView2.setMaxLines(1);
-        textView2.setSingleLine(true);
-        textView2.setPadding(0, 0, 0, 0);
-        addView(textView2, euh.d(-2, -2.0f, (fj6.a0 ? 5 : 3) | 48, 21.0f, 35.0f, 21.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        ane.s(imageView, yle.g6, null, PorterDuff.Mode.MULTIPLY);
-        imageView.setVisibility(8);
-        addView(imageView, euh.d(52, 52.0f, (fj6.a0 ? 5 : 3) | 48, 8.0f, 6.0f, 8.0f, 0.0f));
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return g8d.a(inputSerializedData, i, z);
     }
 
-    public final void a(String str, String str2, boolean z) {
-        this.a.setText(str);
-        this.b.setText(str2);
-        this.d = z;
-        this.c.setVisibility(8);
-        setWillNotDraw(!z);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.transferStarGift";
     }
 
-    public final void b(int i, String str, String str2, boolean z) {
-        TextView textView = this.a;
-        textView.setText(str);
-        TextView textView2 = this.b;
-        textView2.setText(str2);
-        ImageView imageView = this.c;
-        imageView.setImageResource(i);
-        imageView.setVisibility(0);
-        textView.setPadding(fj6.a0 ? 0 : nm.M(50.0f), 0, fj6.a0 ? nm.M(50.0f) : 0, 0);
-        textView2.setPadding(fj6.a0 ? 0 : nm.M(50.0f), 0, fj6.a0 ? nm.M(50.0f) : 0, this.e ? nm.M(12.0f) : 0);
-        this.d = z;
-        setWillNotDraw(!z);
-    }
-
-    public TextView getTextView() {
-        return this.a;
-    }
-
-    public TextView getValueTextView() {
-        return this.b;
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        this.a.invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        if (!this.d || yle.h0 == null) {
-            return;
-        }
-        boolean z = fj6.a0;
-        ImageView imageView = this.c;
-        if (z) {
-            M = 0.0f;
-        } else {
-            M = nm.M(imageView.getVisibility() == 0 ? 71.0f : 20.0f);
-        }
-        float f = M;
-        float measuredHeight = getMeasuredHeight() - 1;
-        int measuredWidth = getMeasuredWidth();
-        if (fj6.a0) {
-            i = nm.M(imageView.getVisibility() == 0 ? 71.0f : 20.0f);
-        } else {
-            i = 0;
-        }
-        canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, yle.h0);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (this.e) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), 0);
-        } else {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(64.0f) + (this.d ? 1 : 0), TLObject.FLAG_30));
-        }
-    }
-
-    public void setMultilineDetail(boolean z) {
-        this.e = z;
-        TextView textView = this.b;
-        if (z) {
-            textView.setLines(0);
-            textView.setMaxLines(0);
-            textView.setSingleLine(false);
-            textView.setPadding(0, 0, 0, nm.M(12.0f));
-            return;
-        }
-        textView.setLines(1);
-        textView.setMaxLines(1);
-        textView.setSingleLine(true);
-        textView.setPadding(0, 0, 0, 0);
-    }
-
-    public void setValue(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2132285290);
+        this.stargift.serializeToStream(outputSerializedData);
+        this.to_id.serializeToStream(outputSerializedData);
     }
 }

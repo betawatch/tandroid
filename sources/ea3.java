@@ -1,26 +1,82 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class ea3 extends xy2 {
-    public pa3 a;
-    public tr7 b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ pa3 d;
+public final class ea3 extends lh0 {
+    public static final Logger m = Logger.getLogger(ea3.class.getName());
+    public int d;
     public int e;
+    public int f;
+    public int g;
+    public long h;
+    public long i;
+    public w50 j;
+    public ArrayList k;
+    public byte[] l;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ea3(pa3 pa3Var, xy2 xy2Var) {
-        super(xy2Var);
-        this.d = pa3Var;
+    @Override // lh0
+    public final void b(ByteBuffer byteBuffer) {
+        this.d = i1i.a(byteBuffer.get());
+        int a = i1i.a(byteBuffer.get());
+        this.e = a >>> 2;
+        this.f = (a >> 1) & 1;
+        this.g = i1i.a(byteBuffer.get()) + (i1i.f(byteBuffer) << 8);
+        this.h = i1i.g(byteBuffer);
+        this.i = i1i.g(byteBuffer);
+        int remaining = byteBuffer.remaining();
+        Logger logger = m;
+        if (remaining > 2) {
+            int position = byteBuffer.position();
+            lh0 a2 = kw7.a(this.d, byteBuffer);
+            int position2 = byteBuffer.position() - position;
+            logger.finer(a2 + " - DecoderConfigDescr1 read: " + position2 + ", size: " + Integer.valueOf(a2.a()));
+            int a3 = a2.a();
+            if (position2 < a3) {
+                byte[] bArr = new byte[a3 - position2];
+                this.l = bArr;
+                byteBuffer.get(bArr);
+            }
+            if (a2 instanceof w50) {
+                this.j = (w50) a2;
+            }
+        }
+        while (byteBuffer.remaining() > 2) {
+            long position3 = byteBuffer.position();
+            lh0 a4 = kw7.a(this.d, byteBuffer);
+            logger.finer(a4 + " - DecoderConfigDescr2 read: " + (byteBuffer.position() - position3) + ", size: " + Integer.valueOf(a4.a()));
+        }
     }
 
-    @Override // oh0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return this.d.e(this);
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("DecoderConfigDescriptor{objectTypeIndication=");
+        sb.append(this.d);
+        sb.append(", streamType=");
+        sb.append(this.e);
+        sb.append(", upStream=");
+        sb.append(this.f);
+        sb.append(", bufferSizeDB=");
+        sb.append(this.g);
+        sb.append(", maxBitRate=");
+        sb.append(this.h);
+        sb.append(", avgBitRate=");
+        sb.append(this.i);
+        sb.append(", decoderSpecificInfo=null, audioSpecificInfo=");
+        sb.append(this.j);
+        sb.append(", configDescriptorDeadBytes=");
+        byte[] bArr = this.l;
+        if (bArr == null) {
+            bArr = new byte[0];
+        }
+        sb.append(dog.a(0, bArr));
+        sb.append(", profileLevelIndicationDescriptors=");
+        ArrayList arrayList = this.k;
+        sb.append(arrayList == null ? "null" : Arrays.asList(arrayList).toString());
+        sb.append('}');
+        return sb.toString();
     }
 }

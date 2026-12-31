@@ -1,30 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class wc9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fq0 b;
-    public final /* synthetic */ lc9 c;
+import android.view.View;
+import android.view.ViewParent;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ wc9(fq0 fq0Var, lc9 lc9Var, byte b) {
-        this.a = b;
-        this.b = fq0Var;
-        this.c = lc9Var;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class wc9 extends FrameLayout {
+    public View a;
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        View view = this.a;
+        if (view == null) {
+            ViewParent parent = getParent();
+            while (true) {
+                if (!(parent instanceof View)) {
+                    view = null;
+                    break;
+                } else {
+                    if (parent instanceof RecyclerView) {
+                        view = (RecyclerView) parent;
+                        break;
+                    }
+                    parent = parent.getParent();
+                }
+            }
+        }
+        int max = view != null ? Math.max(0, (view.getMeasuredHeight() - view.getPaddingTop()) - view.getPaddingBottom()) : 0;
+        if (max > 0) {
+            i2 = View.MeasureSpec.makeMeasureSpec(max, TLObject.FLAG_30);
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        lc9 lc9Var = this.c;
-        fq0 fq0Var = this.b;
-        switch (b) {
-            case 0:
-                nm.h3(new wc9(fq0Var, lc9Var, (byte) 1));
-                break;
-            default:
-                fq0Var.removeView(lc9Var);
-                break;
+    public void setViewportView(View view) {
+        if (this.a == view) {
+            return;
         }
+        this.a = view;
+        requestLayout();
     }
 }

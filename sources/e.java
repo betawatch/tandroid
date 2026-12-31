@@ -15,24 +15,24 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PasskeysActivity;
 import org.telegram.ui.PrivacySettingsActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class e implements nbf {
+public final /* synthetic */ class e implements rjf {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
     public final /* synthetic */ int d;
     public final /* synthetic */ Object e;
 
-    public /* synthetic */ e(int i, org.telegram.ui.ActionBar.e eVar, e21 e21Var, ze zeVar) {
+    public /* synthetic */ e(int i, org.telegram.ui.ActionBar.e eVar, t11 t11Var, bf bfVar) {
         this.a = (byte) 6;
         this.d = i;
         this.b = eVar;
-        this.c = e21Var;
-        this.e = zeVar;
+        this.c = t11Var;
+        this.e = bfVar;
     }
 
-    @Override // nbf
+    @Override // rjf
     public final void a(Object obj, Object obj2) {
         byte b;
         byte b2 = this.a;
@@ -45,52 +45,52 @@ public final /* synthetic */ class e implements nbf {
         switch (b2) {
             case 0:
                 a1 a1Var = (a1) obj5;
-                bwa bwaVar = (bwa) obj4;
-                syd sydVar = (syd) obj3;
-                sdd sddVar = (sdd) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                kpa kpaVar = (kpa) obj4;
+                t7e t7eVar = (t7e) obj3;
+                zld zldVar = (zld) obj;
+                jxb jxbVar = (jxb) obj2;
                 FrameLayout frameLayout = a1Var.C2;
                 a1Var.V2 = -1;
                 a1Var.W2 = false;
-                if (tL_error != null) {
-                    if (!"SUMMARY_FLOOD_PREMIUM".equalsIgnoreCase(tL_error.text) && !"AICOMPOSE_FLOOD_PREMIUM".equalsIgnoreCase(tL_error.text)) {
-                        nu8.v(frameLayout, a1Var.K0, tL_error, false);
-                        bwaVar.i(null);
+                if (jxbVar != null) {
+                    if (!"SUMMARY_FLOOD_PREMIUM".equalsIgnoreCase(jxbVar.text) && !"AICOMPOSE_FLOOD_PREMIUM".equalsIgnoreCase(jxbVar.text)) {
+                        qp8.v(frameLayout, a1Var.K0, jxbVar, false);
+                        kpaVar.i(null);
                         a1Var.F2 = true;
                         a1Var.G2 = false;
                         a1Var.p1(true);
                         break;
                     } else {
-                        new v41(frameLayout, a1Var.K0).I(R.raw.star_premium_2, fj6.M0(2131754986, null), nm.X2(fj6.M0(2131754987, null))).j();
+                        new j41(frameLayout, a1Var.K0).I(R.raw.star_premium_2, rf6.M0(2131754986, null), pm.X2(rf6.M0(2131754987, null))).j();
                         a1Var.G2 = true;
                         a1Var.p1(true);
                         break;
                     }
-                } else if (sddVar == null) {
-                    bwaVar.i(null);
+                } else if (zldVar == null) {
+                    kpaVar.i(null);
                     a1Var.F2 = true;
                     a1Var.G2 = false;
                     a1Var.p1(true);
                     break;
                 } else {
-                    bwaVar.i(null);
+                    kpaVar.i(null);
                     a1Var.G2 = false;
                     a1Var.p1(true);
-                    a1Var.X2[i] = sydVar;
+                    a1Var.X2[i] = t7eVar;
                     if (i == 0) {
                         a1Var.T1 = false;
-                        a1Var.U1 = dc7.i0(sddVar.result_text, false);
+                        a1Var.U1 = z77.i0(zldVar.result_text, false);
                     } else if (i == 1) {
                         a1Var.W1 = false;
-                        a1Var.X1 = dc7.i0(sddVar.result_text, false);
+                        a1Var.X1 = z77.i0(zldVar.result_text, false);
                     } else if (i == 2) {
                         a1Var.Z1 = false;
-                        TLRPC.TL_textWithEntities tL_textWithEntities = sddVar.diff_text;
+                        TLRPC.TL_textWithEntities tL_textWithEntities = zldVar.diff_text;
                         if (tL_textWithEntities != null) {
-                            a1Var.a2 = dc7.i0(tL_textWithEntities, false);
-                            a1Var.c2 = dc7.i0(sddVar.result_text, false);
+                            a1Var.a2 = z77.i0(tL_textWithEntities, false);
+                            a1Var.c2 = z77.i0(zldVar.result_text, false);
                         } else {
-                            CharSequence i0 = dc7.i0(sddVar.result_text, false);
+                            CharSequence i0 = z77.i0(zldVar.result_text, false);
                             a1Var.c2 = i0;
                             a1Var.a2 = i0;
                         }
@@ -101,70 +101,70 @@ public final /* synthetic */ class e implements nbf {
                 break;
             case 1:
                 a1 a1Var2 = (a1) obj5;
-                bwa bwaVar2 = (bwa) obj4;
-                tyd tydVar = (tyd) obj3;
-                tdd tddVar = (tdd) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                kpa kpaVar2 = (kpa) obj4;
+                u7e u7eVar = (u7e) obj3;
+                amd amdVar = (amd) obj;
+                jxb jxbVar2 = (jxb) obj2;
                 FrameLayout frameLayout2 = a1Var2.C2;
                 a1Var2.V2 = -1;
                 a1Var2.W2 = false;
-                if (tL_error2 != null) {
-                    if (!"SUMMARY_FLOOD_PREMIUM".equalsIgnoreCase(tL_error2.text) && !"AICOMPOSE_FLOOD_PREMIUM".equalsIgnoreCase(tL_error2.text)) {
-                        nu8.v(frameLayout2, a1Var2.K0, tL_error2, false);
-                        bwaVar2.i(null);
+                if (jxbVar2 != null) {
+                    if (!"SUMMARY_FLOOD_PREMIUM".equalsIgnoreCase(jxbVar2.text) && !"AICOMPOSE_FLOOD_PREMIUM".equalsIgnoreCase(jxbVar2.text)) {
+                        qp8.v(frameLayout2, a1Var2.K0, jxbVar2, false);
+                        kpaVar2.i(null);
                         a1Var2.F2 = true;
                         a1Var2.G2 = false;
                         a1Var2.p1(true);
                         break;
                     } else {
-                        new v41(frameLayout2, a1Var2.K0).I(R.raw.star_premium_2, fj6.M0(2131754986, null), nm.X2(fj6.M0(2131754987, null))).j();
+                        new j41(frameLayout2, a1Var2.K0).I(R.raw.star_premium_2, rf6.M0(2131754986, null), pm.X2(rf6.M0(2131754987, null))).j();
                         a1Var2.G2 = true;
                         a1Var2.p1(true);
                         break;
                     }
-                } else if (tddVar == null) {
-                    bwaVar2.i(null);
+                } else if (amdVar == null) {
+                    kpaVar2.i(null);
                     a1Var2.F2 = true;
                     a1Var2.G2 = false;
                     a1Var2.p1(true);
                     break;
                 } else {
-                    bwaVar2.i(null);
+                    kpaVar2.i(null);
                     a1Var2.G2 = false;
                     a1Var2.p1(true);
-                    a1Var2.Y2[i] = tydVar;
+                    a1Var2.Y2[i] = u7eVar;
                     if (i == 0) {
                         a1Var2.T1 = false;
-                        a1Var2.V1 = tddVar.result;
+                        a1Var2.V1 = amdVar.result;
                     } else if (i == 1) {
                         a1Var2.W1 = false;
-                        a1Var2.Y1 = tddVar.result;
+                        a1Var2.Y1 = amdVar.result;
                     } else if (i == 2) {
                         a1Var2.Z1 = false;
-                        a1Var2.b2 = tddVar.result;
+                        a1Var2.b2 = amdVar.result;
                     }
                     a1Var2.P2.O(true);
                     break;
                 }
                 break;
             case 2:
-                nv nvVar = (nv) obj5;
-                xtd xtdVar = (xtd) obj4;
-                bxb bxbVar = (bxb) obj3;
-                ldd lddVar = (ldd) obj;
-                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
+                ov ovVar = (ov) obj5;
+                z2e z2eVar = (z2e) obj4;
+                iqb iqbVar = (iqb) obj3;
+                sld sldVar = (sld) obj;
+                jxb jxbVar3 = (jxb) obj2;
                 int i2 = this.d;
-                if (tL_error3 != null) {
-                    nm.h3(new ww6((Object) nvVar, i2, (Object) tL_error3, (Object) xtdVar, (byte) 3));
+                if (jxbVar3 != null) {
+                    pm.h3(new jt6((Object) ovVar, i2, (Object) jxbVar3, (Object) z2eVar, (byte) 3));
                     break;
                 } else {
-                    if (lddVar instanceof mdd) {
-                        y1d y1dVar = ((mdd) lddVar).updates;
+                    if (sldVar instanceof tld) {
+                        g8d g8dVar = ((tld) sldVar).updates;
                         int i3 = 0;
                         while (true) {
-                            if (i3 < y1dVar.updates.size()) {
-                                rvc rvcVar = y1dVar.updates.get(i3);
-                                if ((rvcVar instanceof wyc) && (((wyc) rvcVar).message.action instanceof jec)) {
+                            if (i3 < g8dVar.updates.size()) {
+                                a2d a2dVar = g8dVar.updates.get(i3);
+                                if ((a2dVar instanceof e5d) && (((e5d) a2dVar).message.action instanceof rac)) {
                                     b = 1;
                                 } else {
                                     i3++;
@@ -173,157 +173,157 @@ public final /* synthetic */ class e implements nbf {
                                 b = 0;
                             }
                         }
-                        mk7.w1(i2).d4(y1dVar, false);
+                        gg7.w1(i2).d4(g8dVar, false);
                         b4 = b;
-                    } else if (lddVar instanceof ndd) {
-                        nm.h3(new qm7(i2, lddVar, (Object) bxbVar, (byte) 4));
+                    } else if (sldVar instanceof uld) {
+                        pm.h3(new rg7(i2, sldVar, (Object) iqbVar, (byte) 4));
                         b4 = 1;
                     }
                     if (b4 == 0) {
-                        mk7.w1(i2).C0(bxbVar.id, true);
+                        gg7.w1(i2).C0(iqbVar.id, true);
                     }
-                    nm.h3(new b1(nvVar, (byte) 22));
-                    nm.i3(new xe(i2, (Object) bxbVar, (byte) 3), 1000L);
-                    cn7 c0 = cn7.c0(i2);
-                    long j = bxbVar.id;
+                    pm.h3(new b1(ovVar, (byte) 22));
+                    pm.i3(new ze(i2, (Object) iqbVar, (byte) 3), 1000L);
+                    wi7 c0 = wi7.c0(i2);
+                    long j = iqbVar.id;
                     c0.Y1(-j, j, new ArrayList(), null);
                     break;
                 }
                 break;
             case 3:
-                ut0 ut0Var = (ut0) obj4;
-                ax7[] ax7VarArr = (ax7[]) obj3;
+                jt0 jt0Var = (jt0) obj4;
+                ss7[] ss7VarArr = (ss7[]) obj3;
                 ((int[]) obj5)[0] = -1;
-                TLRPC.MessageMedia messageMedia = ((fhd) obj).media;
-                if (!(messageMedia instanceof TLRPC.TL_messageMediaEmpty)) {
-                    d5d d5dVar = messageMedia.webpage;
-                    if (!(d5dVar instanceof f5d)) {
-                        if (messageMedia instanceof TLRPC.TL_messageMediaWebPage) {
-                            if (d5dVar instanceof j5d) {
-                                long j2 = d5dVar.id;
+                mfc mfcVar = ((tpd) obj).media;
+                if (!(mfcVar instanceof vfc)) {
+                    tcd tcdVar = mfcVar.webpage;
+                    if (!(tcdVar instanceof fdd)) {
+                        if (mfcVar instanceof ogc) {
+                            if (tcdVar instanceof jdd) {
+                                long j2 = tcdVar.id;
                                 int i4 = this.d;
-                                yt0 yt0Var = new yt0(j2, ax7VarArr, i4, ut0Var);
-                                ax7VarArr[0] = yt0Var;
-                                ex7.f(i4).a(yt0Var, 62);
+                                nt0 nt0Var = new nt0(j2, ss7VarArr, i4, jt0Var);
+                                ss7VarArr[0] = nt0Var;
+                                ws7.f(i4).a(nt0Var, 62);
                                 break;
                             } else {
-                                ut0Var.a(d5dVar instanceof e5d ? d5dVar : null);
+                                jt0Var.a(tcdVar instanceof edd ? tcdVar : null);
                                 break;
                             }
                         } else {
-                            ut0Var.a(null);
+                            jt0Var.a(null);
                             break;
                         }
                     }
                 }
-                ut0Var.a(null);
+                jt0Var.a(null);
                 break;
             case 4:
-                v81 v81Var = (v81) obj5;
+                j81 j81Var = (j81) obj5;
                 Pair pair = (Pair) obj4;
                 Long l = (Long) obj;
-                if (v81Var.i(pair)) {
+                if (j81Var.i(pair)) {
                     Object obj6 = this.e;
-                    if (obj2 != null && v81Var.b(obj6)) {
-                        v81Var.a(pair, obj2);
-                        di diVar = new di((Object) v81Var, (Object) pair, obj2, false, (byte) 2);
-                        v81Var = v81Var;
+                    if (obj2 != null && j81Var.b(obj6)) {
+                        j81Var.a(pair, obj2);
+                        gi giVar = new gi((Object) j81Var, (Object) pair, obj2, false, (byte) 2);
+                        j81Var = j81Var;
                         pair = pair;
-                        nm.h3(diVar);
+                        pm.h3(giVar);
                     }
                     long longValue = l.longValue();
                     int i5 = this.d;
-                    v81Var.f(i5, obj6, longValue, new u81(v81Var, pair, obj2, i5, obj6));
+                    j81Var.f(i5, obj6, longValue, new i81(j81Var, pair, obj2, i5, obj6));
                     break;
                 } else {
-                    v81Var.a(pair, obj2);
-                    nm.h3(new di((Object) v81Var, (Object) pair, obj2, true, (byte) 2));
+                    j81Var.a(pair, obj2);
+                    pm.h3(new gi((Object) j81Var, (Object) pair, obj2, true, (byte) 2));
                     break;
                 }
                 break;
             case 5:
-                ze[] zeVarArr = (ze[]) obj5;
+                bf[] bfVarArr = (bf[]) obj5;
                 org.telegram.ui.ActionBar.e eVar = (org.telegram.ui.ActionBar.e) obj4;
-                bxb bxbVar2 = (bxb) obj3;
+                iqb iqbVar2 = (iqb) obj3;
                 ArrayList arrayList = (ArrayList) obj;
-                TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj2;
-                ze zeVar = zeVarArr[0];
-                if (zeVar != null) {
-                    zeVar.dismiss();
-                    zeVarArr[0] = null;
+                jxb jxbVar4 = (jxb) obj2;
+                bf bfVar = bfVarArr[0];
+                if (bfVar != null) {
+                    bfVar.dismiss();
+                    bfVarArr[0] = null;
                 }
-                if (tL_error4 != null) {
-                    v41.b0(eVar).g0(tL_error4, false);
+                if (jxbVar4 != null) {
+                    j41.b0(eVar).f0(jxbVar4, false);
                     break;
                 } else if (arrayList != null) {
                     if (arrayList.isEmpty()) {
-                        eu2.v(null, 2131751828, v41.b0(eVar), R.raw.info, 36);
+                        os2.v(null, 2131751828, j41.b0(eVar), R.raw.info, 36);
                         break;
                     } else if (arrayList.isEmpty()) {
-                        v41.b0(eVar).Q(R.raw.info, 36, "").j();
+                        j41.b0(eVar).Q(R.raw.info, 36, "").j();
                         break;
                     } else {
-                        eVar.showDialog(new uq2(eVar, 0L, arrayList, new b81(eVar, bxbVar2, i, b3)));
+                        eVar.showDialog(new fp2(eVar, 0L, arrayList, new p71(eVar, iqbVar2, i, b3)));
                         break;
                     }
                 }
                 break;
             case 6:
                 org.telegram.ui.ActionBar.e eVar2 = (org.telegram.ui.ActionBar.e) obj5;
-                e21 e21Var = (e21) obj4;
-                ze zeVar2 = (ze) obj3;
-                y1d y1dVar2 = (y1d) obj;
-                TLRPC.TL_error tL_error5 = (TLRPC.TL_error) obj2;
-                if (y1dVar2 != null && tL_error5 == null) {
-                    mk7.w1(i).d4(y1dVar2, false);
+                t11 t11Var = (t11) obj4;
+                bf bfVar2 = (bf) obj3;
+                g8d g8dVar2 = (g8d) obj;
+                jxb jxbVar5 = (jxb) obj2;
+                if (g8dVar2 != null && jxbVar5 == null) {
+                    gg7.w1(i).d4(g8dVar2, false);
                 }
-                nm.h3(new qp1(eVar2, tL_error5, e21Var, zeVar2, false, (byte) 21));
+                pm.h3(new wo1(eVar2, jxbVar5, t11Var, bfVar2));
                 break;
             case 7:
-                ((xu7) obj5).h1(i, (tu7) obj4, (Context) obj3, (ArrayList) obj);
+                ((rq7) obj5).h1(i, (nq7) obj4, (Context) obj3, (ArrayList) obj);
                 break;
             case 8:
                 Context context = (Context) obj4;
-                dz0 dz0Var = (dz0) obj3;
-                mkc mkcVar = (mkc) obj;
+                sy0 sy0Var = (sy0) obj3;
+                tmc tmcVar = (tmc) obj;
                 String str = (String) obj2;
-                ((w61) obj5).setLoading(false);
+                ((k61) obj5).setLoading(false);
                 if (!"CANCELLED".equalsIgnoreCase(str)) {
                     if ("EMPTY".equalsIgnoreCase(str)) {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
-                        String M0 = fj6.M0(2131747164, null);
-                        ze zeVar3 = alertDialog$Builder.a;
-                        zeVar3.V = M0;
-                        zeVar3.X = fj6.M0(2131747165, null);
-                        alertDialog$Builder.j(fj6.M0(2131747363, null), null);
-                        zeVar3.setOnDismissListener(new n1(dz0Var, (byte) 28));
+                        String M0 = rf6.M0(2131747164, null);
+                        bf bfVar3 = alertDialog$Builder.a;
+                        bfVar3.V = M0;
+                        bfVar3.X = rf6.M0(2131747165, null);
+                        alertDialog$Builder.j(rf6.M0(2131747363, null), null);
+                        bfVar3.setOnDismissListener(new n1(sy0Var, (byte) 28));
                         alertDialog$Builder.o();
                         break;
                     } else {
                         org.telegram.ui.ActionBar.e T = LaunchActivity.T();
                         if (T != null) {
                             if (str != null) {
-                                new v41(dz0Var.H, dz0Var.K0).f0(str, false);
+                                new j41(sy0Var.H, sy0Var.K0).g0(str, false);
                                 break;
-                            } else if (mkcVar != null) {
-                                mk7.w1(i).A4(0L, "SETUP_PASSKEY");
+                            } else if (tmcVar != null) {
+                                gg7.w1(i).A4(0L, "SETUP_PASSKEY");
                                 if (T instanceof PasskeysActivity) {
-                                    dz0Var.dismiss();
-                                    ((PasskeysActivity) T).h0(mkcVar);
+                                    sy0Var.dismiss();
+                                    ((PasskeysActivity) T).e0(tmcVar);
                                     break;
                                 } else if (T instanceof PrivacySettingsActivity) {
-                                    dz0Var.dismiss();
+                                    sy0Var.dismiss();
                                     PrivacySettingsActivity privacySettingsActivity = (PrivacySettingsActivity) T;
                                     ArrayList arrayList2 = privacySettingsActivity.e;
                                     if (arrayList2 == null) {
                                         arrayList2 = new ArrayList();
                                     }
-                                    arrayList2.add(mkcVar);
+                                    arrayList2.add(tmcVar);
                                     privacySettingsActivity.N0(true);
                                     T.presentFragment(new PasskeysActivity(arrayList2));
                                     break;
                                 } else {
-                                    ConnectionsManager.getInstance(i).sendRequestTyped(new cnd((byte) 8), new lc(b4), new p((Object) dz0Var, (Object) mkcVar, (Object) str, (byte) 26));
+                                    ConnectionsManager.getInstance(i).sendRequestTyped(new ewd((byte) 8), new mc(b4), new p((Object) sy0Var, (Object) tmcVar, (Object) str, (byte) 26));
                                     break;
                                 }
                             }
@@ -334,12 +334,12 @@ public final /* synthetic */ class e implements nbf {
             case 9:
                 boolean[] zArr = (boolean[]) obj5;
                 Context context2 = (Context) obj4;
-                ule uleVar = (ule) obj3;
+                wue wueVar = (wue) obj3;
                 Long l2 = (Long) obj;
                 String str2 = (String) obj2;
                 if (l2 != null && l2.longValue() != 0) {
                     int i6 = this.d;
-                    h15.c(i6).j(l2.longValue(), new l86((byte) 1, i6, zArr, context2, uleVar, str2));
+                    ry4.c(i6).j(l2.longValue(), new b56((byte) 1, i6, zArr, context2, wueVar, str2));
                     break;
                 } else {
                     zArr[0] = false;
@@ -349,7 +349,7 @@ public final /* synthetic */ class e implements nbf {
             case 10:
                 boolean[] zArr2 = (boolean[]) obj5;
                 ArrayList arrayList3 = (ArrayList) obj4;
-                nbf nbfVar = (nbf) obj3;
+                rjf rjfVar = (rjf) obj3;
                 String str3 = (String) obj;
                 Boolean bool = (Boolean) obj2;
                 if (!zArr2[0]) {
@@ -361,24 +361,24 @@ public final /* synthetic */ class e implements nbf {
                             }
                         }
                         zArr2[0] = true;
-                        nbfVar.a(TextUtils.join("", arrayList3), Boolean.FALSE);
+                        rjfVar.a(TextUtils.join("", arrayList3), Boolean.FALSE);
                         break;
                     } else {
                         zArr2[0] = true;
-                        nbfVar.a(null, bool);
+                        rjfVar.a(null, bool);
                         break;
                     }
                 }
                 break;
             default:
-                ule uleVar2 = (ule) obj3;
+                wue wueVar2 = (wue) obj3;
                 TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
                 ((Runnable[]) obj5)[0] = null;
                 TextView textView = ((TextView[]) obj4)[0];
                 if (textView != null && wallettransaction != null) {
                     long j3 = wallettransaction.fee;
                     if (j3 > 0) {
-                        textView.setText(wrf.x0(i, j3, uleVar2));
+                        textView.setText(wzf.w0(i, j3, wueVar2));
                         break;
                     }
                 }

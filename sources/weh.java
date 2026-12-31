@@ -1,53 +1,22 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class weh extends c4 {
-    public static final Parcelable.Creator<weh> CREATOR = new o4h((byte) 13);
-    public final String a;
-    public final String b;
-    public final int c;
-    public final boolean d;
+public enum weh implements k1i {
+    b(0),
+    c(1),
+    d(2),
+    e(3);
 
-    public weh(int i, String str, String str2, boolean z) {
-        this.a = str;
-        this.b = str2;
-        this.c = i;
-        this.d = z;
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    weh(int i) {
+        this.a = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof weh) {
-            return ((weh) obj).a.equals(this.a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
+    @Override // java.lang.Enum
     public final String toString() {
-        StringBuilder n = mob.n("Node{", this.b, ", id=", this.a, ", hops=");
-        n.append(this.c);
-        n.append(", isNearby=");
-        n.append(this.d);
-        n.append("}");
-        return n.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.l(parcel, 2, this.a);
-        n0i.l(parcel, 3, this.b);
-        n0i.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        n0i.q(parcel, 5, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        n0i.s(parcel, r);
+        return "<" + weh.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

@@ -1,61 +1,19 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class sbh extends oah {
-    public final transient idg s;
-    public final transient Object[] w;
-    public final transient int x;
+public final class sbh implements lw7 {
+    public static final sbh a = new sbh();
 
-    public sbh(idg idgVar, Object[] objArr, int i) {
-        super((byte) 5);
-        this.s = idgVar;
-        this.w = objArr;
-        this.x = i;
+    static {
+        emg.o(emg.j(yxg.class, new rwg(1)));
     }
 
-    public final s9h A() {
-        return new mbh(this);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.s.get(key))) {
-                return true;
-            }
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return false;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        s9h s9hVar = this.n;
-        if (s9hVar == null) {
-            s9hVar = A();
-            this.n = s9hVar;
-        }
-        return s9hVar.listIterator(0);
-    }
-
-    @Override // o5g
-    public final int p(Object[] objArr) {
-        s9h s9hVar = this.n;
-        if (s9hVar == null) {
-            s9hVar = A();
-            this.n = s9hVar;
-        }
-        return s9hVar.p(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.x;
+        throw null;
     }
 }

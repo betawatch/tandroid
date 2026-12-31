@@ -1,92 +1,77 @@
 // default package
 
-import java.util.List;
+import android.view.View;
+import android.view.animation.Interpolator;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class zn0 implements xb4 {
-    public final /* synthetic */ byte a;
-    public final jwa b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class zn0 implements ka4 {
+    public final int a;
+    public final ka4 b;
+    public Interpolator c;
+    public long d;
+    public float e;
+    public boolean f;
+    public la4 h;
 
-    public zn0(byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = new jwa(35152, 2, "image/png");
-                break;
-            default:
-                this.b = new jwa(16973, 2, "image/bmp");
-                break;
+    public zn0(int i, ka4 ka4Var, Interpolator interpolator, long j, boolean z) {
+        this.a = i;
+        this.b = ka4Var;
+        this.c = interpolator;
+        this.d = j;
+        this.f = z;
+        this.e = z ? 1.0f : 0.0f;
+    }
+
+    @Override // ka4
+    public final void G0(float f, int i) {
+        this.b.G0(f, this.a);
+    }
+
+    @Override // ka4
+    public final void Q(int i, float f, float f2, la4 la4Var) {
+        if (this.e != f) {
+            this.e = f;
+            this.b.Q(this.a, f, -1.0f, null);
         }
     }
 
-    @Override // xb4
-    public final xb4 a() {
-        byte b = this.a;
-        return this;
-    }
-
-    @Override // xb4
-    public final int b(yb4 yb4Var, p31 p31Var) {
-        byte b = this.a;
-        jwa jwaVar = this.b;
-        switch (b) {
+    public final void a(boolean z, boolean z2) {
+        if (this.f == z && z2) {
+            return;
         }
-        return jwaVar.b(yb4Var, p31Var);
-    }
-
-    @Override // xb4
-    public final boolean c(yb4 yb4Var) {
-        byte b = this.a;
-        jwa jwaVar = this.b;
-        switch (b) {
+        this.f = z;
+        float f = z ? 1.0f : 0.0f;
+        la4 la4Var = this.h;
+        if (z2) {
+            if (la4Var == null) {
+                la4 la4Var2 = new la4(0, this, this.c, this.d, this.e);
+                this.h = la4Var2;
+                la4Var = la4Var2;
+            }
+            la4Var.a(f);
+            return;
         }
-        return jwaVar.c(yb4Var);
-    }
-
-    @Override // xb4
-    public final void d(long j, long j2) {
-        byte b = this.a;
-        jwa jwaVar = this.b;
-        switch (b) {
-            case 0:
-                jwaVar.d(j, j2);
-                break;
-            default:
-                jwaVar.d(j, j2);
-                break;
+        if (la4Var != null) {
+            la4Var.c(f);
+        }
+        float f2 = this.e;
+        if (f2 != f) {
+            int i = this.a;
+            ka4 ka4Var = this.b;
+            if (f2 != f) {
+                this.e = f;
+                ka4Var.Q(i, f, -1.0f, null);
+            }
+            ka4Var.G0(f, i);
         }
     }
 
-    @Override // xb4
-    public final List e() {
-        byte b = this.a;
-        yr4 yr4Var = fv5.b;
-        return gj9.e;
+    public zn0(int i, ka4 ka4Var, t43 t43Var, long j) {
+        this(i, ka4Var, t43Var, j, false);
     }
 
-    @Override // xb4
-    public final void f(zb4 zb4Var) {
-        byte b = this.a;
-        jwa jwaVar = this.b;
-        switch (b) {
-            case 0:
-                jwaVar.f(zb4Var);
-                break;
-            default:
-                jwaVar.f(zb4Var);
-                break;
-        }
-    }
-
-    @Override // xb4
-    public final void release() {
-        byte b = this.a;
-    }
-
-    private final void g() {
-    }
-
-    private final void h() {
+    public zn0(long j, View view, Interpolator interpolator) {
+        this(0, new yn0(view), interpolator, j, false);
     }
 }

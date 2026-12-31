@@ -1,40 +1,55 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class q12 extends zm8 {
-    public final /* synthetic */ bw6 a;
-    public final /* synthetic */ w22 b;
+public final class q12 extends View {
+    public final p35 a;
+    public final p12 b;
 
-    public q12(w22 w22Var, bw6 bw6Var) {
-        this.b = w22Var;
-        this.a = bw6Var;
+    public q12(Context context, s12 s12Var, p12 p12Var) {
+        super(context);
+        this.b = p12Var;
+        p35 a = xh0.a(s12Var.e, s12Var.L4, s12Var.M4, this);
+        this.a = a;
+        a.setCallback(this);
+        a.setAlpha(0);
+        s12Var.j1.add(a);
+        setVisibility(4);
     }
 
-    @Override // zm8, fn8
-    public final void L(int i, ydf ydfVar, final boolean z, final int i2, int i3, final boolean z2) {
-        w22 w22Var = this.b;
-        w22Var.x4 = true;
-        if (w22Var.g3 == null) {
-            return;
+    @Override // android.view.View
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int min = Math.min(getHeight(), (int) Math.ceil(this.b.get() + pm.M(5.33f)));
+        p35 p35Var = this.a;
+        Rect bounds = p35Var.getBounds();
+        if (bounds.right != getWidth() || bounds.bottom != min || bounds.left != 0 || bounds.top != 0) {
+            p35Var.setBounds(0, 0, getWidth(), min);
         }
-        final bw6 bw6Var = this.a;
-        bw6Var.s = ydfVar;
-        qk.X(w22Var.Q2, 0L, w22Var.f0() + 1, new ubf() { // from class: p12
-            @Override // ubf
-            public final void a(Object obj) {
-                ArrayList arrayList = ChatAttachAlertPhotoLayout.W1;
-                arrayList.clear();
-                HashMap hashMap = ChatAttachAlertPhotoLayout.V1;
-                hashMap.clear();
-                arrayList.add(0);
-                hashMap.put(0, bw6Var);
-                q12.this.b.g3.r1(7, true, z, i2, 0, 0L, false, z2, ((Long) obj).longValue());
-            }
-        });
+        p35Var.draw(canvas);
+    }
+
+    public void setFadeAlpha(float f) {
+        int i = (int) (f * 255.0f);
+        p35 p35Var = this.a;
+        if (p35Var.c != i) {
+            p35Var.setAlpha(i);
+        }
+        setVisibility(i > 0 ? 0 : 4);
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.a || super.verifyDrawable(drawable);
     }
 }

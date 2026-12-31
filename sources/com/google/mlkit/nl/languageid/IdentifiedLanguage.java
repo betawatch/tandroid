@@ -2,7 +2,7 @@ package com.google.mlkit.nl.languageid;
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public final class IdentifiedLanguage {
     public final String a;
@@ -37,19 +37,19 @@ public final class IdentifiedLanguage {
     }
 
     public final String toString() {
-        sbg sbgVar = new sbg("IdentifiedLanguage", (byte) 16);
-        byte b = 10;
-        sbg sbgVar2 = new sbg(b);
-        ((sbg) sbgVar.d).d = sbgVar2;
-        sbgVar.d = sbgVar2;
-        sbgVar2.b = this.a;
-        sbgVar2.c = "languageTag";
+        qqf qqfVar = new qqf("IdentifiedLanguage", (byte) 21);
+        byte b = 15;
+        qqf qqfVar2 = new qqf(b);
+        ((qqf) qqfVar.d).d = qqfVar2;
+        qqfVar.d = qqfVar2;
+        qqfVar2.c = this.a;
+        qqfVar2.b = "languageTag";
         String valueOf = String.valueOf(this.b);
-        umg umgVar = new umg(b);
-        ((sbg) sbgVar.d).d = umgVar;
-        sbgVar.d = umgVar;
-        umgVar.b = valueOf;
-        umgVar.c = "confidence";
-        return sbgVar.toString();
+        jug jugVar = new jug(b);
+        ((qqf) qqfVar.d).d = jugVar;
+        qqfVar.d = jugVar;
+        jugVar.c = valueOf;
+        jugVar.b = "confidence";
+        return qqfVar.toString();
     }
 }

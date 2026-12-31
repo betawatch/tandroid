@@ -1,57 +1,27 @@
 // default package
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.TimeUnit;
-import java.util.logging.Level;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class uu5 implements we6 {
-    public static final uu5 b = new uu5(null);
-    public static final i96 c = new i96(uu5.class, (byte) 0);
-    public final Object a;
+public final class uu5 extends e4 {
+    public static final Parcelable.Creator<uu5> CREATOR = new kdi(8);
+    public String a;
+    public String b;
+    public int c;
 
-    public uu5(Object obj) {
-        this.a = obj;
-    }
-
-    @Override // we6
-    public final void b(Runnable runnable, Executor executor) {
-        wyh.l(executor, "Executor was null.");
-        try {
-            executor.execute(runnable);
-        } catch (Exception e) {
-            c.a().log(Level.SEVERE, "RuntimeException while executing runnable " + runnable + " with executor " + executor, (Throwable) e);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.l(parcel, 2, this.a);
+        o8i.l(parcel, 3, this.b);
+        int i2 = this.c;
+        if (i2 != 1 && i2 != 2 && i2 != 3) {
+            i2 = 0;
         }
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean cancel(boolean z) {
-        return false;
-    }
-
-    @Override // java.util.concurrent.Future
-    public final Object get(long j, TimeUnit timeUnit) {
-        timeUnit.getClass();
-        return this.a;
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean isCancelled() {
-        return false;
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean isDone() {
-        return true;
-    }
-
-    public final String toString() {
-        return super.toString() + "[status=SUCCESS, result=[" + this.a + "]]";
-    }
-
-    @Override // java.util.concurrent.Future
-    public final Object get() {
-        return this.a;
+        o8i.q(parcel, 4, 4);
+        parcel.writeInt(i2);
+        o8i.s(parcel, r);
     }
 }

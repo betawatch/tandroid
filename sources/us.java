@@ -1,282 +1,1346 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import java.util.LinkedHashMap;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
+import android.content.SharedPreferences;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+import java.util.concurrent.TimeUnit;
+import java.util.function.IntSupplier;
+import java.util.function.LongSupplier;
+import org.telegram.messenger.a;
+import org.telegram.messenger.voip.CallAudioDevice;
+import org.telegram.messenger.voip.GroupCallEngine;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class us implements qg9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ax7 b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+public final class us {
+    public static final String[] Y3 = {"stories_stealth_future_period", "stories_stealth_past_period", "stories_stealth_cooldown_period", "authorization_autoconfirm_period", "android_mtproto_engine"};
+    public final qs2 A;
+    public final qs2 A0;
+    public final qs2 A1;
+    public final qs2 A2;
+    public final ys2 A3;
+    public final hs2 B;
+    public final hs2 B0;
+    public final qs2 B1;
+    public final qs2 B2;
+    public final qs2 B3;
+    public final hs2 C;
+    public final vs2 C0;
+    public final qs2 C1;
+    public final qs2 C2;
+    public final hs2 C3;
+    public final hs2 D;
+    public final hs2 D0;
+    public final qs2 D1;
+    public final qs2 D2;
+    public final qs2 D3;
+    public final vs2 E;
+    public final hs2 E0;
+    public final qs2 E1;
+    public final qs2 E2;
+    public final qs2 E3;
+    public final qs2 F;
+    public final ts2 F0;
+    public final qs2 F1;
+    public final hs2 F2;
+    public final qs2 F3;
+    public final qs2 G;
+    public final vs2 G0;
+    public final qs2 G1;
+    public final vs2 G2;
+    public final qs2 G3;
+    public final qs2 H;
+    public final hs2 H0;
+    public final qs2 H1;
+    public final qs2 H2;
+    public final ks2 H3;
+    public final ys2 I;
+    public final vs2 I0;
+    public final qs2 I1;
+    public final ts2 I2;
+    public final ks2 I3;
+    public final ys2 J;
+    public final hs2 J0;
+    public final qs2 J1;
+    public final ts2 J2;
+    public final ks2 J3;
+    public final qs2 K;
+    public final qs2 K0;
+    public final qs2 K1;
+    public final qs2 K2;
+    public final ks2 K3;
+    public final qs2 L;
+    public final hs2 L0;
+    public final qs2 L1;
+    public final vs2 L2;
+    public final qs2 L3;
+    public final qs2 M;
+    public final hs2 M0;
+    public final qs2 M1;
+    public final vs2 M2;
+    public final qs2 M3;
+    public final hs2 N;
+    public final hs2 N0;
+    public final qs2 N1;
+    public final hs2 N2;
+    public final ys2 N3;
+    public final vs2 O;
+    public final ts2 O0;
+    public final qs2 O1;
+    public final hs2 O2;
+    public final qs2 O3;
+    public final vs2 P;
+    public final ts2 P0;
+    public final qs2 P1;
+    public final hs2 P2;
+    public final qs2 P3;
+    public final qs2 Q;
+    public final ts2 Q0;
+    public final qs2 Q1;
+    public final ts2 Q2;
+    public final hs2 Q3;
+    public final hs2 R;
+    public final ts2 R0;
+    public final qs2 R1;
+    public final ts2 R2;
+    public final hs2 R3;
+    public final hs2 S;
+    public final ts2 S0;
+    public final qs2 S1;
+    public final hs2 S2;
+    public final vs2 S3;
+    public final hs2 T;
+    public final hs2 T0;
+    public final qs2 T1;
+    public final hs2 T2;
+    public final vs2 T3;
+    public final hs2 U;
+    public final hs2 U0;
+    public final qs2 U1;
+    public final hs2 U2;
+    public final vs2 U3;
+    public final ys2 V;
+    public final hs2 V0;
+    public final qs2 V1;
+    public final qs2 V2;
+    public final vs2 V3;
+    public final ys2 W;
+    public final vs2 W0;
+    public final qs2 W1;
+    public final qs2 W2;
+    public final vs2 W3;
+    public final vs2 X;
+    public final qs2 X0;
+    public final hs2 X1;
+    public final qs2 X2;
+    public final vs2 X3;
+    public final qs2 Y;
+    public final vs2 Y0;
+    public final vs2 Y1;
+    public final hs2 Y2;
+    public final qs2 Z;
+    public final hs2 Z0;
+    public final ts2 Z1;
+    public final qs2 Z2;
+    public final oh2 a;
+    public final qs2 a0;
+    public final vs2 a1;
+    public final qs2 a2;
+    public final qs2 a3;
+    public final int b;
+    public final qs2 b0;
+    public final hs2 b1;
+    public final qs2 b2;
+    public final vs2 b3;
+    public final qs2 c;
+    public final ys2 c0;
+    public final hs2 c1;
+    public final hs2 c2;
+    public final vs2 c3;
+    public final qs2 d;
+    public final qs2 d0;
+    public final hs2 d1;
+    public final hs2 d2;
+    public final qs2 d3;
+    public final qs2 e;
+    public final qs2 e0;
+    public final qs2 e1;
+    public final vs2 e2;
+    public final ts2 e3;
+    public final qs2 f;
+    public final qs2 f0;
+    public final qs2 f1;
+    public final qs2 f2;
+    public final ts2 f3;
+    public final qs2 g;
+    public final vs2 g0;
+    public final qs2 g1;
+    public final hs2 g2;
+    public final hs2 g3;
+    public final ys2 h;
+    public final qs2 h0;
+    public final qs2 h1;
+    public final qs2 h2;
+    public final vs2 h3;
+    public final ys2 i;
+    public final qs2 i0;
+    public final hs2 i1;
+    public final qs2 i2;
+    public final vs2 i3;
+    public final ys2 j;
+    public final qs2 j0;
+    public final qs2 j1;
+    public final qs2 j2;
+    public final hs2 j3;
+    public final ks2 k;
+    public final qs2 k0;
+    public final qs2 k1;
+    public final qs2 k2;
+    public final hs2 k3;
+    public final hs2 l;
+    public final qs2 l0;
+    public final qs2 l1;
+    public final qs2 l2;
+    public final hs2 l3;
+    public final qs2 m;
+    public final hs2 m0;
+    public final qs2 m1;
+    public final qs2 m2;
+    public final hs2 m3;
+    public final qs2 n;
+    public final qs2 n0;
+    public final qs2 n1;
+    public final qs2 n2;
+    public final hs2 n3;
+    public final qs2 o;
+    public final qs2 o0;
+    public final qs2 o1;
+    public final qs2 o2;
+    public final qs2 o3;
+    public final qs2 p;
+    public final qs2 p0;
+    public final qs2 p1;
+    public final qs2 p2;
+    public final ts2 p3;
+    public final ts2 q;
+    public final qs2 q0;
+    public final qs2 q1;
+    public final qs2 q2;
+    public final ts2 q3;
+    public final ts2 r;
+    public final qs2 r0;
+    public final qs2 r1;
+    public final qs2 r2;
+    public final vs2 r3;
+    public final hs2 s;
+    public final vs2 s0;
+    public final qs2 s1;
+    public final qs2 s2;
+    public final hs2 s3;
+    public final hs2 t;
+    public final vs2 t0;
+    public final qs2 t1;
+    public final qs2 t2;
+    public final ns2 t3;
+    public final vs2 u;
+    public final vs2 u0;
+    public final qs2 u1;
+    public final qs2 u2;
+    public final ts2 u3;
+    public final vs2 v;
+    public final hs2 v0;
+    public final qs2 v1;
+    public final qs2 v2;
+    public final ys2 v3;
+    public final hs2 w;
+    public final hs2 w0;
+    public final qs2 w1;
+    public final qs2 w2;
+    public final ys2 w3;
+    public final qs2 x;
+    public final qs2 x0;
+    public final qs2 x1;
+    public final qs2 x2;
+    public final qs2 x3;
+    public final hs2 y;
+    public final qs2 y0;
+    public final qs2 y1;
+    public final qs2 y2;
+    public final qs2 y3;
+    public final hs2 z;
+    public final qs2 z0;
+    public final qs2 z1;
+    public final qs2 z2;
+    public final qs2 z3;
 
-    public /* synthetic */ us(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = (ax7) obj;
-        this.c = obj2;
-        this.d = obj3;
+    /* JADX WARN: Type inference failed for: r3v158, types: [ts] */
+    public us(int i) {
+        oh2 oh2Var = new oh2((byte) 3);
+        this.a = oh2Var;
+        this.c = qp8.k(10, 0, ConnectionsManager.DEFAULT_DATACENTER_ID, oh2Var, "stars_paid_messages_channel_amount_default");
+        this.d = qp8.k(850, 0, 1000, oh2Var, "stars_suggested_post_commission_permille");
+        this.e = qp8.k(5, 0, ConnectionsManager.DEFAULT_DATACENTER_ID, oh2Var, "stars_suggested_post_amount_min");
+        this.f = qp8.k(100000, 0, ConnectionsManager.DEFAULT_DATACENTER_ID, oh2Var, "stars_suggested_post_amount_max");
+        this.g = qp8.k(850, 0, 1000, oh2Var, "ton_suggested_post_commission_permille");
+        xs2 e = os2.e();
+        e.o("stars_suggested_post_age_min");
+        TimeUnit timeUnit = TimeUnit.SECONDS;
+        e.f = timeUnit;
+        e.v(86400L);
+        this.h = e.u(oh2Var);
+        xs2 e2 = os2.e();
+        e2.o("stars_suggested_post_future_min");
+        e2.f = timeUnit;
+        e2.v(300L);
+        this.i = e2.u(oh2Var);
+        xs2 e3 = os2.e();
+        e3.o("stars_suggested_post_future_max");
+        e3.f = timeUnit;
+        e3.v(2678400L);
+        this.j = e3.u(oh2Var);
+        js2 c = vp1.c();
+        c.o("ton_usd_rate");
+        c.d = 3.0d;
+        c.w();
+        this.k = c.u(oh2Var);
+        us2 f = os2.f();
+        f.o("stars_rating_learnmore_url");
+        f.d = "https://telegram.org/blog/telegram-stars";
+        f.w(oh2Var);
+        gs2 b = vp1.b();
+        b.o("need_age_video_verification");
+        this.l = b.u(oh2Var);
+        this.m = qp8.k(800, 0, 1000, oh2Var, "stars_stargift_resale_commission_permille");
+        this.n = qp8.k(800, 0, 1000, oh2Var, "ton_stargift_resale_commission_permille");
+        this.o = qp8.k(ws7.I1, 0, ConnectionsManager.DEFAULT_DATACENTER_ID, oh2Var, "stars_stargift_resale_amount_min");
+        this.p = qp8.k(35000, 0, ConnectionsManager.DEFAULT_DATACENTER_ID, oh2Var, "stars_stargift_resale_amount_max");
+        ss2 c2 = os2.c();
+        c2.o("ton_stargift_resale_amount_min");
+        c2.d = 10000000L;
+        c2.v();
+        this.q = c2.u(oh2Var);
+        ss2 c3 = os2.c();
+        c3.o("ton_stargift_resale_amount_max");
+        c3.d = 10000000000000L;
+        c3.v();
+        this.r = c3.u(oh2Var);
+        gs2 b2 = vp1.b();
+        b2.o("stargifts_fragment_resale_enabled");
+        b2.n();
+        this.s = b2.u(oh2Var);
+        gs2 b3 = vp1.b();
+        b3.o("stargifts_fixed_sale_enabled");
+        b3.n();
+        this.t = b3.u(oh2Var);
+        us2 f2 = os2.f();
+        f2.o("stargifts_stars_resale");
+        f2.d = "default";
+        f2.n();
+        this.u = f2.w(oh2Var);
+        us2 f3 = os2.f();
+        f3.o("stargifts_ton_resale");
+        f3.d = "default";
+        f3.n();
+        this.v = f3.w(oh2Var);
+        gs2 b4 = vp1.b();
+        b4.o("stargifts_merged_resale_enabled");
+        b4.n();
+        this.w = b4.u(oh2Var);
+        final byte b5 = 1;
+        this.x = qp8.k(5, 1, ConnectionsManager.DEFAULT_DATACENTER_ID, oh2Var, "stargifts_merged_resale_collections_limit");
+        gs2 b6 = vp1.b();
+        b6.o("stars_resale_ton_topup_enabled");
+        b6.n();
+        this.y = b6.u(oh2Var);
+        gs2 b7 = vp1.b();
+        b7.o("stargifts_craft_minted_first_source");
+        this.z = b7.u(oh2Var);
+        ps2 b8 = os2.b();
+        b8.o("map_version");
+        b8.w(0);
+        b8.x(0, ConnectionsManager.DEFAULT_DATACENTER_ID);
+        b8.n();
+        this.A = b8.v(oh2Var);
+        gs2 b9 = vp1.b();
+        b9.o("sim_bind_diagnostics");
+        b9.n();
+        this.B = b9.u(oh2Var);
+        gs2 b10 = vp1.b();
+        b10.o("sim_bind_enabled");
+        b10.n();
+        this.C = b10.u(oh2Var);
+        gs2 b11 = vp1.b();
+        b11.o("sim_bind_native");
+        b11.n();
+        this.D = b11.u(oh2Var);
+        us2 g = os2.g();
+        g.o("sim_bind_phone_prefixes");
+        g.n();
+        this.E = g.v(oh2Var);
+        ps2 b12 = os2.b();
+        b12.o("sim_bind_prompt_interval");
+        b12.w(86400);
+        b12.x(0, ConnectionsManager.DEFAULT_DATACENTER_ID);
+        b12.n();
+        this.F = b12.v(oh2Var);
+        this.G = qp8.k(100, 1, ConnectionsManager.DEFAULT_DATACENTER_ID, oh2Var, "stargifts_collections_limit");
+        ps2 b13 = os2.b();
+        b13.o("stargifts_collection_gifts_limit");
+        b13.w(100);
+        b13.x(1, ConnectionsManager.DEFAULT_DATACENTER_ID);
+        b13.v(oh2Var);
+        ps2 b14 = os2.b();
+        b14.o("stories_albums_limit");
+        b14.w(100);
+        b14.x(1, ConnectionsManager.DEFAULT_DATACENTER_ID);
+        this.H = b14.v(oh2Var);
+        ps2 b15 = os2.b();
+        b15.o("stories_album_stories_limit");
+        b15.w(100);
+        b15.x(1, ConnectionsManager.DEFAULT_DATACENTER_ID);
+        b15.v(oh2Var);
+        xs2 e4 = os2.e();
+        e4.o("message_typing_draft_ttl");
+        e4.f = timeUnit;
+        e4.v(30L);
+        this.I = e4.u(oh2Var);
+        xs2 e5 = os2.e();
+        e5.o("group_call_message_ttl");
+        e5.f = timeUnit;
+        e5.v(10L);
+        this.J = e5.u(oh2Var);
+        this.K = qp8.k(128, 1, ConnectionsManager.DEFAULT_DATACENTER_ID, oh2Var, "group_call_message_length_limit");
+        this.L = qp8.k(128, 1, ConnectionsManager.DEFAULT_DATACENTER_ID, oh2Var, "contact_note_length_limit");
+        this.M = qp8.k(5, 1, ConnectionsManager.DEFAULT_DATACENTER_ID, oh2Var, "passkeys_account_passkeys_max");
+        gs2 b16 = vp1.b();
+        b16.o("settings_display_passkeys");
+        boolean z = n21.a;
+        b16.d = true;
+        this.N = b16.u(oh2Var);
+        us2 f4 = os2.f();
+        f4.o("android_call_audio_device");
+        f4.d = CallAudioDevice.NAME_JAVA;
+        this.O = f4.w(oh2Var);
+        us2 f5 = os2.f();
+        f5.o("android_group_call_engine");
+        f5.d = GroupCallEngine.NAME_REFERENCE;
+        this.P = f5.w(oh2Var);
+        ps2 b17 = os2.b();
+        b17.o("group_call_dred_loss");
+        b17.w(25);
+        b17.x(0, 100);
+        b17.u();
+        b17.n();
+        this.Q = b17.v(oh2Var);
+        gs2 b18 = vp1.b();
+        b18.o("android_killswitch_disable_group_call_dred_receive");
+        b18.n();
+        this.R = b18.u(oh2Var);
+        gs2 b19 = vp1.b();
+        b19.o("android_killswitch_disable_call_dred");
+        b19.n();
+        this.S = b19.u(oh2Var);
+        gs2 b20 = vp1.b();
+        b20.o("android_disable_blur_in_light_theme");
+        this.T = b20.u(oh2Var);
+        gs2 b21 = vp1.b();
+        b21.o("android_disable_blur_in_dark_theme");
+        this.U = b21.u(oh2Var);
+        xs2 e6 = os2.e();
+        e6.o("no_forwards_request_expire_period");
+        e6.f = timeUnit;
+        e6.v(86400L);
+        this.V = e6.u(oh2Var);
+        xs2 e7 = os2.e();
+        e7.o("poll_close_period_max");
+        e7.f = timeUnit;
+        e7.v(2592000L);
+        this.W = e7.u(oh2Var);
+        us2 f6 = os2.f();
+        f6.o("music_search_username");
+        this.X = f6.w(oh2Var);
+        this.Y = qp8.k(12, 1, ConnectionsManager.DEFAULT_DATACENTER_ID, oh2Var, "poll_answers_max");
+        this.Z = qp8.k(12, 1, ConnectionsManager.DEFAULT_DATACENTER_ID, oh2Var, "poll_countries_max");
+        this.a0 = qp8.k(100, 1, ConnectionsManager.DEFAULT_DATACENTER_ID, oh2Var, "poll_answer_length_max");
+        ps2 b22 = os2.b();
+        b22.o("poll_question_length_max");
+        b22.w(ws7.d4);
+        b22.x(1, ConnectionsManager.DEFAULT_DATACENTER_ID);
+        b22.v(oh2Var);
+        ps2 b23 = os2.b();
+        b23.o("poll_solution_length_max");
+        b23.w(ws7.d3);
+        b23.x(1, ConnectionsManager.DEFAULT_DATACENTER_ID);
+        b23.v(oh2Var);
+        ps2 b24 = os2.b();
+        b24.o("poll_caption_length_max");
+        b24.w(ws7.W4);
+        b24.x(1, ConnectionsManager.DEFAULT_DATACENTER_ID);
+        this.b0 = b24.v(oh2Var);
+        xs2 e8 = os2.e();
+        e8.o("poll_answer_delete_period");
+        e8.f = timeUnit;
+        e8.v(300L);
+        this.c0 = e8.u(oh2Var);
+        this.d0 = qp8.k(20, 1, ConnectionsManager.DEFAULT_DATACENTER_ID, oh2Var, "bots_create_limit_default");
+        this.e0 = qp8.k(40, 1, ConnectionsManager.DEFAULT_DATACENTER_ID, oh2Var, "bots_create_limit_premium");
+        this.f0 = qp8.k(2, 0, ConnectionsManager.DEFAULT_DATACENTER_ID, oh2Var, "bot_additional_usernames_limit");
+        us2 f7 = os2.f();
+        f7.o("phone_country_iso2");
+        f7.d = "en";
+        this.g0 = f7.w(oh2Var);
+        this.h0 = qp8.k(3, 1, 10, oh2Var, "aicompose_tone_examples_num");
+        this.i0 = qp8.k(12, 1, ConnectionsManager.DEFAULT_DATACENTER_ID, oh2Var, "aicompose_tone_title_length_max");
+        this.j0 = qp8.k(1024, 1, ConnectionsManager.DEFAULT_DATACENTER_ID, oh2Var, "aicompose_tone_prompt_length_max");
+        this.k0 = qp8.k(5, 1, ConnectionsManager.DEFAULT_DATACENTER_ID, oh2Var, "aicompose_tone_saved_limit_default");
+        this.l0 = qp8.k(20, 1, ConnectionsManager.DEFAULT_DATACENTER_ID, oh2Var, "aicompose_tone_saved_limit_premium");
+        gs2 b25 = vp1.b();
+        b25.o("message_primary_edited_date");
+        this.m0 = b25.u(oh2Var);
+        this.n0 = qp8.k(32768, 1, ConnectionsManager.DEFAULT_DATACENTER_ID, oh2Var, "rich_message_length_limit");
+        this.o0 = qp8.k(500, 1, ConnectionsManager.DEFAULT_DATACENTER_ID, oh2Var, "rich_message_max_blocks");
+        this.p0 = qp8.k(16, 1, ConnectionsManager.DEFAULT_DATACENTER_ID, oh2Var, "rich_message_max_depth");
+        this.q0 = qp8.k(50, 1, ConnectionsManager.DEFAULT_DATACENTER_ID, oh2Var, "rich_message_max_media");
+        this.r0 = qp8.k(20, 1, ConnectionsManager.DEFAULT_DATACENTER_ID, oh2Var, "rich_message_max_table_cols");
+        us2 f8 = os2.f();
+        f8.o("rich_message_posting");
+        f8.d = "premium";
+        this.s0 = f8.w(oh2Var);
+        us2 f9 = os2.f();
+        f9.o("speech_to_text");
+        f9.d = "enabled";
+        this.t0 = f9.w(oh2Var);
+        us2 f10 = os2.f();
+        f10.o("news_feed");
+        f10.d = "premium";
+        this.u0 = f10.w(oh2Var);
+        gs2 b26 = vp1.b();
+        b26.o("feed_translations_mode_nopremium");
+        b26.n();
+        this.v0 = b26.u(oh2Var);
+        gs2 b27 = vp1.b();
+        b27.o("feed_translations_neighbors_nopremium");
+        b27.n();
+        this.w0 = b27.u(oh2Var);
+        ps2 b28 = os2.b();
+        b28.o("community_peers_limit");
+        b28.w(100);
+        b28.x(1, ConnectionsManager.DEFAULT_DATACENTER_ID);
+        b28.v(oh2Var);
+        ps2 b29 = os2.b();
+        b29.o("community_bot_peers_limit");
+        b29.w(100);
+        b29.x(1, ConnectionsManager.DEFAULT_DATACENTER_ID);
+        b29.v(oh2Var);
+        ps2 b30 = os2.b();
+        b30.o("message_length_limit_default");
+        b30.w(TLObject.FLAG_12);
+        b30.x(1, ConnectionsManager.DEFAULT_DATACENTER_ID);
+        this.x0 = b30.v(oh2Var);
+        this.y0 = qp8.k(TLObject.FLAG_13, 1, ConnectionsManager.DEFAULT_DATACENTER_ID, oh2Var, "message_length_limit_premium");
+        this.z0 = qp8.k(20, 1, ConnectionsManager.DEFAULT_DATACENTER_ID, oh2Var, "quick_reply_messages_limit");
+        this.A0 = qp8.k(5, 1, ConnectionsManager.DEFAULT_DATACENTER_ID, oh2Var, "ephemeral_welcome_messages_max");
+        gs2 b31 = vp1.b();
+        b31.o("stars_spend_topup_invoice_disabled");
+        this.B0 = b31.u(oh2Var);
+        us2 g2 = os2.g();
+        g2.o("bot_allowed_suffixes");
+        g2.d = Collections.singleton("bot");
+        this.C0 = g2.v(oh2Var);
+        gs2 b32 = vp1.b();
+        b32.o("wallet_available");
+        b32.d = true;
+        b32.n();
+        this.D0 = b32.u(oh2Var);
+        gs2 b33 = vp1.b();
+        b33.o("wallet_paid_message_recipient_message_amount_check");
+        b33.d = true;
+        this.E0 = b33.u(oh2Var);
+        ss2 c4 = os2.c();
+        c4.o("wallet_transfer_min_nanos");
+        c4.d = 100000000L;
+        c4.v();
+        this.F0 = c4.u(oh2Var);
+        ss2 c5 = os2.c();
+        c5.o("wallet_gasless_min_nanos");
+        c5.d = 100000000L;
+        c5.v();
+        c5.u(oh2Var);
+        us2 g3 = os2.g();
+        g3.o("wallet_card_bg_gifts");
+        this.G0 = g3.v(oh2Var);
+        gs2 b34 = vp1.b();
+        b34.o("wallet_staking");
+        b34.n();
+        this.H0 = b34.u(oh2Var);
+        us2 d = os2.d();
+        d.o("agent_bot_ids");
+        this.I0 = d.u(oh2Var);
+        gs2 b35 = vp1.b();
+        b35.o("widgets_disabled");
+        this.J0 = b35.u(oh2Var);
+        this.K0 = qp8.k(6, 1, 8, oh2Var, "widgets_processes");
+        gs2 b36 = vp1.b();
+        b36.o("android_download_improvement_killswitch");
+        b36.n();
+        this.L0 = b36.u(oh2Var);
+        gs2 b37 = vp1.b();
+        b37.o("pkpass_preview_disabled");
+        this.M0 = b37.u(oh2Var);
+        gs2 b38 = vp1.b();
+        b38.o("round_video_effects_enabled");
+        b38.n();
+        this.N0 = b38.u(oh2Var);
+        ss2 c6 = os2.c();
+        c6.o("boosts_per_sent_gift");
+        c6.d = 3L;
+        this.O0 = c6.u(oh2Var);
+        ss2 c7 = os2.c();
+        c7.o("giveaway_boosts_per_premium");
+        c7.d = 4L;
+        this.P0 = c7.u(oh2Var);
+        ss2 c8 = os2.c();
+        c8.o("giveaway_period_max");
+        c8.d = 7L;
+        this.Q0 = c8.u(oh2Var);
+        ss2 c9 = os2.c();
+        c9.o("giveaway_add_peers_max");
+        c9.d = 10L;
+        this.R0 = c9.u(oh2Var);
+        ss2 c10 = os2.c();
+        c10.o("giveaway_countries_max");
+        c10.d = 10L;
+        this.S0 = c10.u(oh2Var);
+        gs2 b39 = vp1.b();
+        b39.o("premium_gift_text_field_icon");
+        b39.t("giftTextFieldIcon");
+        this.T0 = b39.u(oh2Var);
+        gs2 b40 = vp1.b();
+        b40.o("premium_gift_attach_menu_icon");
+        b40.t("giftAttachMenuIcon");
+        this.U0 = b40.u(oh2Var);
+        gs2 b41 = vp1.b();
+        b41.o("upload_markup_video");
+        b41.t("uploadMarkupVideo");
+        b41.d = true;
+        this.V0 = b41.u(oh2Var);
+        us2 f11 = os2.f();
+        f11.o("premium_bot_username");
+        f11.t("premiumBotUsername");
+        this.W0 = f11.w(oh2Var);
+        this.X0 = qp8.l("verify_age_min", "verifyAgeMin", 18, oh2Var);
+        us2 f12 = os2.f();
+        f12.o("premium_invoice_slug");
+        f12.t("premiumInvoiceSlug");
+        this.Y0 = f12.w(oh2Var);
+        gs2 b42 = vp1.b();
+        b42.o("dialog_filters_enabled");
+        b42.t("filtersEnabled");
+        this.Z0 = b42.u(oh2Var);
+        us2 f13 = os2.f();
+        f13.o("youtube_pip");
+        f13.t("youtubePipType");
+        f13.d = "disabled";
+        this.a1 = f13.w(oh2Var);
+        gs2 b43 = vp1.b();
+        b43.o("qr_login_camera");
+        b43.t("qrLoginCamera");
+        b43.d = true;
+        this.b1 = b43.u(oh2Var);
+        gs2 b44 = vp1.b();
+        b44.o("save_gifs_with_stickers");
+        b44.t("saveGifsWithStickers");
+        this.c1 = b44.u(oh2Var);
+        gs2 b45 = vp1.b();
+        b45.o("autoarchive_setting_available");
+        b45.t("autoarchiveAvailable");
+        this.d1 = b45.u(oh2Var);
+        this.e1 = qp8.l("groupcall_video_participants_max", "groipCallVideoMaxParticipants", 30, oh2Var);
+        this.f1 = qp8.l("chat_read_mark_size_threshold", "chatReadMarkSizeThreshold", 100, oh2Var);
+        this.g1 = qp8.l("chat_read_mark_expire_period", "chatReadMarkExpirePeriod", 604800, oh2Var);
+        this.h1 = qp8.l("pm_read_date_expire_period", "pmReadDateExpirePeriod", 604800, oh2Var);
+        gs2 b46 = vp1.b();
+        b46.o("stickers_emoji_suggest_only_api");
+        b46.t("suggestStickersApiOnly");
+        this.i1 = b46.u(oh2Var);
+        this.j1 = qp8.l("ringtone_size_max", "ringtoneSizeMax", 102400, oh2Var);
+        this.k1 = qp8.l("ringtone_duration_max", "ringtoneDurationMax", 5, oh2Var);
+        this.l1 = qp8.l("saved_gifs_limit_default", "savedGifsLimitDefault", ws7.d3, oh2Var);
+        this.m1 = qp8.l("saved_gifs_limit_premium", "savedGifsLimitPremium", 400, oh2Var);
+        this.n1 = qp8.l("stickers_faved_limit_default", "stickersFavedLimitDefault", 5, oh2Var);
+        this.o1 = qp8.l("stickers_faved_limit_premium", "stickersFavedLimitPremium", ws7.d3, oh2Var);
+        this.p1 = qp8.l("pinned_dialogs_count_max_default", "maxPinnedDialogsCountDefault", 5, oh2Var);
+        this.q1 = qp8.l("pinned_dialogs_count_max_premium", "maxPinnedDialogsCountPremium", 5, oh2Var);
+        this.r1 = qp8.l("dialog_filters_limit_default", "dialogFiltersLimitDefault", 10, oh2Var);
+        this.s1 = qp8.l("dialog_filters_limit_premium", "dialogFiltersLimitPremium", 20, oh2Var);
+        this.t1 = qp8.l("dialog_filters_chats_limit_default", "dialogFiltersChatsLimitDefault", 100, oh2Var);
+        this.u1 = qp8.l("dialog_filters_chats_limit_premium", "dialogFiltersChatsLimitPremium", ws7.d3, oh2Var);
+        this.v1 = qp8.l("dialog_filters_pinned_limit_default", "dialogFiltersPinnedLimitDefault", 5, oh2Var);
+        this.w1 = qp8.l("dialog_filters_pinned_limit_premium", "dialogFiltersPinnedLimitPremium", 10, oh2Var);
+        this.x1 = qp8.l("channels_public_limit_premium", "publicLinksLimitPremium", 20, oh2Var);
+        this.y1 = qp8.l("caption_length_limit_default", "captionLengthLimitDefault", 1024, oh2Var);
+        this.z1 = qp8.l("caption_length_limit_premium", "captionLengthLimitPremium", TLObject.FLAG_12, oh2Var);
+        this.A1 = qp8.l("story_caption_length_limit_default", "storyCaptionLengthLimit", ws7.d3, oh2Var);
+        this.B1 = qp8.l("story_caption_length_limit_premium", "storyCaptionLengthLimitPremium", 2048, oh2Var);
+        this.C1 = qp8.l("about_length_limit_default", "aboutLengthLimitDefault", 70, oh2Var);
+        this.D1 = qp8.l("about_length_limit_premium", "aboutLengthLimitPremium", ws7.V1, oh2Var);
+        this.E1 = qp8.l("reactions_user_max_default", "reactionsUserMaxDefault", 1, oh2Var);
+        this.F1 = qp8.l("reactions_user_max_premium", "reactionsUserMaxPremium", 3, oh2Var);
+        ps2 b47 = os2.b();
+        b47.o("reactions_in_chat_max");
+        b47.t("reactionsInChatMax");
+        b47.w(3);
+        b47.v(oh2Var);
+        ps2 b48 = os2.b();
+        b48.o("forum_upgrade_participants_min");
+        b48.t("forumUpgradeParticipantsMin");
+        b48.w(ws7.d3);
+        this.G1 = b48.v(oh2Var);
+        this.H1 = qp8.l("topics_pinned_limit", "topicsPinnedLimit", 3, oh2Var);
+        this.I1 = qp8.l("telegram_antispam_group_size_min", "telegramAntispamGroupSizeMin", 100, oh2Var);
+        this.J1 = qp8.l("hidden_members_group_size_min", "hiddenMembersGroupSizeMin", 100, oh2Var);
+        this.K1 = qp8.l("chatlist_update_period", "chatlistUpdatePeriod", 3600, oh2Var);
+        ps2 b49 = os2.b();
+        b49.o("android_check_reset_langpack");
+        b49.t("checkResetLangpack");
+        this.L1 = b49.v(oh2Var);
+        this.M1 = qp8.l("chatlist_invites_limit_default", "chatlistInvitesLimitDefault", 3, oh2Var);
+        this.N1 = qp8.l("story_expiring_limit_default", "storyExpiringLimitDefault", 50, oh2Var);
+        this.O1 = qp8.l("story_expiring_limit_premium", "storyExpiringLimitPremium", 100, oh2Var);
+        this.P1 = qp8.l("stories_suggested_reactions_limit_default", "storiesSuggestedReactionsLimitDefault", 1, oh2Var);
+        this.Q1 = qp8.l("stories_suggested_reactions_limit_premium", "storiesSuggestedReactionsLimitPremium", 5, oh2Var);
+        this.R1 = qp8.l("stories_sent_weekly_limit_default", "storiesSentWeeklyLimitDefault", 7, oh2Var);
+        this.S1 = qp8.l("stories_sent_weekly_limit_premium", "storiesSentWeeklyLimitPremium", 70, oh2Var);
+        this.T1 = qp8.l("stories_sent_monthly_limit_default", "storiesSentMonthlyLimitDefault", 30, oh2Var);
+        this.U1 = qp8.l("stories_sent_monthly_limit_premium", "storiesSentMonthlyLimitPremium", ws7.W4, oh2Var);
+        this.V1 = qp8.l("chatlists_joined_limit_default", "chatlistJoinedLimitDefault", 2, oh2Var);
+        this.W1 = qp8.l("stargifts_message_length_max", "stargiftsMessageLengthMax", ws7.d4, oh2Var);
+        gs2 b50 = vp1.b();
+        b50.o("bot_fullscreen_blur_disable");
+        b50.t("disableBotFullscreenBlur");
+        this.X1 = b50.u(oh2Var);
+        us2 f14 = os2.f();
+        f14.o("ton_blockchain_explorer_url");
+        f14.t("tonBlockchainExplorerUrl");
+        f14.d = "https://tonviewer.com/";
+        this.Y1 = f14.w(oh2Var);
+        ss2 c11 = os2.c();
+        c11.o("stars_paid_message_amount_max");
+        c11.t("starsPaidMessageAmountMax");
+        c11.d = 10000L;
+        this.Z1 = c11.u(oh2Var);
+        this.a2 = qp8.l("stars_paid_message_commission_permille", "starsPaidMessageCommissionPermille", 850, oh2Var);
+        this.b2 = qp8.l("stargifts_pinned_to_top_limit", "stargiftsPinnedToTopLimit", 6, oh2Var);
+        gs2 b51 = vp1.b();
+        b51.o("stars_paid_messages_available");
+        b51.t("starsPaidMessagesAvailable");
+        b51.d = true;
+        this.c2 = b51.u(oh2Var);
+        gs2 b52 = vp1.b();
+        b52.o("enable_gifts_in_profile");
+        b52.t("enableGiftsInProfile");
+        b52.d = true;
+        this.d2 = b52.u(oh2Var);
+        us2 f15 = os2.f();
+        f15.o("stories_entities");
+        f15.t("storiesEntities");
+        f15.d = "premium";
+        this.e2 = f15.w(oh2Var);
+        gs2 b53 = vp1.b();
+        b53.o("stories_export_nopublic_link");
+        b53.t("storiesExportNopublicLink");
+        b53.u(oh2Var);
+        ps2 b54 = os2.b();
+        b54.o("quote_length_max");
+        b54.t("quoteLengthMax");
+        b54.w(1024);
+        this.f2 = b54.v(oh2Var);
+        gs2 b55 = vp1.b();
+        b55.o("giveaway_gifts_purchase_available");
+        b55.t("giveawayGiftsPurchaseAvailable");
+        this.g2 = b55.u(oh2Var);
+        this.h2 = qp8.l("transcribe_audio_trial_duration_max", "transcribeAudioTrialDurationMax", ws7.W4, oh2Var);
+        this.i2 = qp8.l("recommended_channels_limit_default", "recommendedChannelsLimitDefault", 10, oh2Var);
+        this.j2 = qp8.l("recommended_channels_limit_premium", "recommendedChannelsLimitPremium", 100, oh2Var);
+        this.k2 = qp8.l("boosts_channel_level_max", "boostsChannelLevelMax", 100, oh2Var);
+        this.l2 = qp8.l("channel_restrict_sponsored_level_min", "channelRestrictSponsoredLevelMin", 30, oh2Var);
+        this.m2 = qp8.l("channel_autotranslation_level_min", "channelAutotranslationLevelMin", 3, oh2Var);
+        this.n2 = qp8.l("channel_bg_icon_level_min", "channelBgIconLevelMin", 1, oh2Var);
+        this.o2 = qp8.l("channel_profile_bg_icon_level_min", "channelProfileIconLevelMin", 1, oh2Var);
+        this.p2 = qp8.l("channel_emoji_status_level_min", "channelEmojiStatusLevelMin", 1, oh2Var);
+        this.q2 = qp8.l("group_custom_wallpaper_level_min", "groupCustomWallpaperLevelMin", 1, oh2Var);
+        this.r2 = qp8.l("group_transcribe_level_min", "groupTranscribeLevelMin", 1, oh2Var);
+        this.s2 = qp8.l("quick_replies_limit", "quickRepliesLimit", 10, oh2Var);
+        this.t2 = qp8.l("group_wallpaper_level_min", "groupWallpaperLevelMin", 1, oh2Var);
+        this.u2 = qp8.l("group_emoji_status_level_min", "groupEmojiStatusLevelMin", 1, oh2Var);
+        this.v2 = qp8.l("group_emoji_stickers_level_min", "groupEmojiStickersLevelMin", 1, oh2Var);
+        this.w2 = qp8.l("group_profile_bg_icon_level_min", "groupProfileBgIconLevelMin", 1, oh2Var);
+        this.x2 = qp8.l("channel_wallpaper_level_min", "channelWallpaperLevelMin", 1, oh2Var);
+        this.y2 = qp8.l("channel_custom_wallpaper_level_min", "channelCustomWallpaperLevelMin", 1, oh2Var);
+        this.z2 = qp8.l("saved_dialogs_pinned_limit_default", "savedDialogsPinnedLimitDefault", 4, oh2Var);
+        this.A2 = qp8.l("saved_dialogs_pinned_limit_premium", "savedDialogsPinnedLimitPremium", 6, oh2Var);
+        this.B2 = qp8.l("upload_premium_speedup_notify_period", "uploadPremiumSpeedupNotifyPeriod2", 3600, oh2Var);
+        this.C2 = qp8.l("intro_title_length_limit", "introTitleLengthLimit", 32, oh2Var);
+        this.D2 = qp8.l("intro_description_length_limit", "introDescriptionLengthLimit", 72, oh2Var);
+        this.E2 = qp8.l("business_chat_links_limit", "businessChatLinksLimit", 100, oh2Var);
+        gs2 b56 = vp1.b();
+        b56.o("new_noncontact_peers_require_premium_without_ownpremium");
+        b56.t("newNoncontactPeersRequirePremiumWithoutOwnpremium");
+        this.F2 = b56.u(oh2Var);
+        us2 f16 = os2.f();
+        f16.o("premium_manage_subscription_url");
+        f16.t("premiumManageSubscriptionUrl");
+        a.t();
+        f16.d = "https://play.google.com/store/account/subscriptions?sku=telegram_premium&package=org.telegram.messenger";
+        this.G2 = f16.w(oh2Var);
+        this.H2 = qp8.l("stories_pinned_to_top_count_max", "storiesPinnedToTopCountMax", 3, oh2Var);
+        ss2 c12 = os2.c();
+        c12.o("stars_revenue_withdrawal_min");
+        c12.t("starsRevenueWithdrawalMin");
+        c12.d = 1000L;
+        this.I2 = c12.u(oh2Var);
+        ss2 c13 = os2.c();
+        c13.o("stars_paid_post_amount_max");
+        c13.t("starsPaidPostAmountMax");
+        c13.d = 10000L;
+        this.J2 = c13.u(oh2Var);
+        this.K2 = qp8.l("bot_preview_medias_max", "botPreviewMediasMax", 10, oh2Var);
+        us2 f17 = os2.f();
+        f17.o("ton_proxy_address");
+        f17.t("tonProxyAddress");
+        f17.d = "magic.org";
+        this.L2 = f17.w(oh2Var);
+        us2 f18 = os2.f();
+        f18.o("weather_search_username");
+        f18.t("weatherSearchUsername");
+        f18.d = "izweatherbot";
+        this.M2 = f18.w(oh2Var);
+        gs2 b57 = vp1.b();
+        b57.o("story_weather_preload");
+        b57.t("storyWeatherPreload");
+        b57.d = true;
+        this.N2 = b57.u(oh2Var);
+        gs2 b58 = vp1.b();
+        b58.o("stars_gifts_enabled");
+        b58.t("starsGiftsEnabled");
+        b58.d = true;
+        this.O2 = b58.u(oh2Var);
+        gs2 b59 = vp1.b();
+        b59.o("stargifts_blocked");
+        b59.t("stargiftsBlocked");
+        b59.d = true;
+        this.P2 = b59.u(oh2Var);
+        ss2 c14 = os2.c();
+        c14.o("stars_paid_reaction_amount_max");
+        c14.t("starsPaidReactionAmountMax");
+        c14.d = 10000L;
+        this.Q2 = c14.u(oh2Var);
+        ss2 c15 = os2.c();
+        c15.o("stars_subscription_amount_max");
+        c15.t("starsSubscriptionAmountMax");
+        c15.d = 2500L;
+        this.R2 = c15.u(oh2Var);
+        gs2 b60 = vp1.b();
+        b60.o("sponsored_links_inapp_allow");
+        b60.t("sponsoredLinksInappAllow");
+        this.S2 = b60.u(oh2Var);
+        gs2 b61 = vp1.b();
+        b61.o("starref_program_allowed");
+        b61.t("starrefProgramAllowed");
+        this.T2 = b61.u(oh2Var);
+        gs2 b62 = vp1.b();
+        b62.o("starref_connect_allowed");
+        b62.t("starrefConnectAllowed");
+        this.U2 = b62.u(oh2Var);
+        this.V2 = qp8.l("starref_min_commission_permille", "starrefMinCommissionPermille", 1, oh2Var);
+        this.W2 = qp8.l("starref_max_commission_permille", "starrefMaxCommissionPermille", 400, oh2Var);
+        this.X2 = qp8.l("bot_verification_description_length_limit", "botVerificationDescriptionLengthLimit", 70, oh2Var);
+        gs2 b63 = vp1.b();
+        b63.o("call_requests_disabled");
+        b63.t("callRequestsDisabled");
+        this.Y2 = b63.u(oh2Var);
+        this.Z2 = qp8.l("todo_title_length_max", "todoTitleLengthMax", 32, oh2Var);
+        this.a3 = qp8.l("todo_item_length_max", "todoItemLengthMax", 64, oh2Var);
+        us2 f19 = os2.f();
+        f19.o("translations_manual_enabled");
+        f19.t("translationsManualEnabled");
+        f19.d = "enabled";
+        this.b3 = f19.w(oh2Var);
+        us2 f20 = os2.f();
+        f20.o("translations_auto_enabled");
+        f20.t("translationsAutoEnabled");
+        f20.d = "enabled";
+        this.c3 = f20.w(oh2Var);
+        this.d3 = qp8.l("stars_groupcall_message_amount_max", "starsGroupcallMessageAmountMax", 10000, oh2Var);
+        ss2 c16 = os2.c();
+        c16.o("ton_stakedice_stake_amount_min");
+        c16.t("tonStakeddiceStakeAmountMin");
+        c16.d = 100000000L;
+        this.e3 = c16.u(oh2Var);
+        ss2 c17 = os2.c();
+        c17.o("ton_stakedice_stake_amount_max");
+        c17.t("tonStakeddiceStakeAmountMax");
+        c17.d = 50000000000L;
+        this.f3 = c17.u(oh2Var);
+        gs2 b64 = vp1.b();
+        b64.o("stars_purchase_blocked");
+        b64.t("starsLocked");
+        b64.d = true;
+        b64.n();
+        this.g3 = b64.u(oh2Var);
+        us2 f21 = os2.f();
+        f21.o("verify_age_bot_username");
+        f21.t("verifyAgeBotUsername");
+        f21.n();
+        this.h3 = f21.w(oh2Var);
+        us2 f22 = os2.f();
+        f22.o("verify_age_country");
+        f22.t("verifyAgeCountry");
+        f22.d = "GB";
+        f22.n();
+        this.i3 = f22.w(oh2Var);
+        gs2 b65 = vp1.b();
+        b65.o("getfile_experimental_params");
+        b65.t("getfileExperimentalParams");
+        b65.n();
+        this.j3 = b65.u(oh2Var);
+        gs2 b66 = vp1.b();
+        b66.o("smsjobs_sticky_notification_enabled");
+        b66.t("smsjobsStickyNotificationEnabled");
+        b66.n();
+        b66.u(oh2Var);
+        gs2 b67 = vp1.b();
+        b67.o("video_ignore_alt_documents");
+        b67.t("videoIgnoreAltDocuments");
+        b67.n();
+        this.k3 = b67.u(oh2Var);
+        gs2 b68 = vp1.b();
+        b68.o("channel_revenue_withdrawal_enabled");
+        b68.t("channelRevenueWithdrawalEnabled");
+        b68.n();
+        this.l3 = b68.u(oh2Var);
+        gs2 b69 = vp1.b();
+        b69.o("show_annual_per_month");
+        b69.t("showAnnualPerMonth");
+        b69.n();
+        this.m3 = b69.u(oh2Var);
+        gs2 b70 = vp1.b();
+        b70.o("can_edit_factcheck");
+        b70.t("canEditFactcheck");
+        b70.n();
+        this.n3 = b70.u(oh2Var);
+        ps2 b71 = os2.b();
+        b71.o("factcheck_length_limit");
+        b71.t("factcheckLengthLimit");
+        b71.w(1024);
+        b71.n();
+        this.o3 = b71.v(oh2Var);
+        ss2 c18 = os2.c();
+        c18.o("freeze_since_date");
+        c18.t("freezeSinceDate");
+        c18.n();
+        this.p3 = c18.u(oh2Var);
+        ss2 c19 = os2.c();
+        c19.o("freeze_until_date");
+        c19.t("freezeUntilDate");
+        c19.n();
+        this.q3 = c19.u(oh2Var);
+        us2 f23 = os2.f();
+        f23.o("freeze_appeal_url");
+        f23.t("freezeAppealUrl");
+        f23.d = "t.me/spambot";
+        f23.n();
+        this.r3 = f23.w(oh2Var);
+        gs2 b72 = vp1.b();
+        b72.o("premium_purchase_blocked");
+        b72.t("premiumLocked");
+        this.s3 = b72.u(oh2Var);
+        ms2 d2 = vp1.d();
+        d2.o("emojies_animated_zoom");
+        d2.t("animatedEmojisZoom");
+        d2.d = 0.625f;
+        this.t3 = d2.u(oh2Var);
+        ss2 c20 = os2.c();
+        c20.o("stories_changelog_user_id");
+        c20.d = 777000L;
+        this.u3 = c20.u(oh2Var);
+        xs2 e9 = os2.e();
+        e9.o("stories_stealth_future_period");
+        e9.t("storiesStealthFuturePeriodSec");
+        e9.f = timeUnit;
+        e9.v(1500L);
+        this.v3 = e9.u(oh2Var);
+        xs2 e10 = os2.e();
+        e10.o("stories_stealth_past_period");
+        e10.t("storiesStealthPastPeriodSec");
+        e10.f = timeUnit;
+        e10.v(300L);
+        e10.u(oh2Var);
+        xs2 e11 = os2.e();
+        e11.o("stories_stealth_cooldown_period");
+        e11.t("storiesStealthCooldownPeriodSec");
+        e11.f = timeUnit;
+        e11.v(3600L);
+        this.w3 = e11.u(oh2Var);
+        this.x3 = qp8.l("large_queue_max_active_operations_count", "largeQueueMaxActiveOperations", 2, oh2Var);
+        this.y3 = qp8.l("small_queue_max_active_operations_count", "smallQueueMaxActiveOperations", 5, oh2Var);
+        ps2 b73 = os2.b();
+        b73.o("channels_public_limit_default");
+        b73.w(10);
+        this.z3 = b73.v(oh2Var);
+        xs2 e12 = os2.e();
+        e12.o("authorization_autoconfirm_period");
+        e12.t("authorizationAutoconfirmPeriodSec");
+        e12.f = timeUnit;
+        e12.v(604800L);
+        this.A3 = e12.u(oh2Var);
+        ps2 b74 = os2.b();
+        b74.o("reactions_uniq_max");
+        b74.w(11);
+        this.B3 = b74.v(oh2Var);
+        gs2 b75 = vp1.b();
+        b75.o("android_collect_device_stats");
+        b75.n();
+        this.C3 = b75.u(oh2Var);
+        this.D3 = qp8.l("channels_limit_default", "channelsLimitDefault", 500, oh2Var);
+        ps2 b76 = os2.b();
+        b76.o("channels_limit_premium");
+        b76.t("channelsLimitPremium");
+        final byte b77 = 0;
+        b76.e = new IntSupplier(this) { // from class: ss
+            public final /* synthetic */ us b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.util.function.IntSupplier
+            public final int getAsInt() {
+                int f24;
+                byte b78 = b77;
+                us usVar = this.b;
+                switch (b78) {
+                    case 0:
+                        f24 = usVar.D3.f();
+                        break;
+                    case 1:
+                        f24 = usVar.F3.f();
+                        break;
+                    case 2:
+                        return ConnectionsManager.getInstance(usVar.b).isTestBackend() ? 5 : 20;
+                    case 3:
+                        return ConnectionsManager.getInstance(usVar.b).isTestBackend() ? 5 : 20;
+                    case 4:
+                        return !ConnectionsManager.getInstance(usVar.b).isTestBackend() ? 100 : 5;
+                    default:
+                        return ConnectionsManager.getInstance(usVar.b).isTestBackend() ? 10 : 30;
+                }
+                return f24 << 1;
+            }
+        };
+        this.E3 = b76.v(oh2Var);
+        this.F3 = qp8.l("upload_max_fileparts_default", "uploadMaxFileParts", 4000, oh2Var);
+        ps2 b78 = os2.b();
+        b78.o("upload_max_fileparts_premium");
+        b78.t("uploadMaxFilePartsPremium");
+        b78.e = new IntSupplier(this) { // from class: ss
+            public final /* synthetic */ us b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.util.function.IntSupplier
+            public final int getAsInt() {
+                int f24;
+                byte b782 = b5;
+                us usVar = this.b;
+                switch (b782) {
+                    case 0:
+                        f24 = usVar.D3.f();
+                        break;
+                    case 1:
+                        f24 = usVar.F3.f();
+                        break;
+                    case 2:
+                        return ConnectionsManager.getInstance(usVar.b).isTestBackend() ? 5 : 20;
+                    case 3:
+                        return ConnectionsManager.getInstance(usVar.b).isTestBackend() ? 5 : 20;
+                    case 4:
+                        return !ConnectionsManager.getInstance(usVar.b).isTestBackend() ? 100 : 5;
+                    default:
+                        return ConnectionsManager.getInstance(usVar.b).isTestBackend() ? 10 : 30;
+                }
+                return f24 << 1;
+            }
+        };
+        this.G3 = b78.v(oh2Var);
+        js2 c21 = vp1.c();
+        c21.o("upload_premium_speedup_upload");
+        c21.d = 10.0d;
+        c21.v(0.01d);
+        this.H3 = c21.u(oh2Var);
+        js2 c22 = vp1.c();
+        c22.o("upload_premium_speedup_download");
+        c22.d = 10.0d;
+        c22.v(0.01d);
+        this.I3 = c22.u(oh2Var);
+        js2 c23 = vp1.c();
+        c23.o("stars_usd_sell_rate_x1000");
+        c23.d = 2000.0d;
+        c23.v(0.001d);
+        this.J3 = c23.u(oh2Var);
+        js2 c24 = vp1.c();
+        c24.o("stars_usd_withdraw_rate_x1000");
+        c24.d = 1200.0d;
+        c24.v(0.001d);
+        this.K3 = c24.u(oh2Var);
+        ps2 b79 = os2.b();
+        b79.o("chatlist_invites_limit_premium");
+        b79.t("chatlistInvitesLimitPremium");
+        final byte b80 = 2;
+        b79.e = new IntSupplier(this) { // from class: ss
+            public final /* synthetic */ us b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.util.function.IntSupplier
+            public final int getAsInt() {
+                int f24;
+                byte b782 = b80;
+                us usVar = this.b;
+                switch (b782) {
+                    case 0:
+                        f24 = usVar.D3.f();
+                        break;
+                    case 1:
+                        f24 = usVar.F3.f();
+                        break;
+                    case 2:
+                        return ConnectionsManager.getInstance(usVar.b).isTestBackend() ? 5 : 20;
+                    case 3:
+                        return ConnectionsManager.getInstance(usVar.b).isTestBackend() ? 5 : 20;
+                    case 4:
+                        return !ConnectionsManager.getInstance(usVar.b).isTestBackend() ? 100 : 5;
+                    default:
+                        return ConnectionsManager.getInstance(usVar.b).isTestBackend() ? 10 : 30;
+                }
+                return f24 << 1;
+            }
+        };
+        this.L3 = b79.v(oh2Var);
+        ps2 b81 = os2.b();
+        b81.o("chatlists_joined_limit_premium");
+        b81.t("chatlistJoinedLimitPremium");
+        final byte b82 = 3;
+        b81.e = new IntSupplier(this) { // from class: ss
+            public final /* synthetic */ us b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.util.function.IntSupplier
+            public final int getAsInt() {
+                int f24;
+                byte b782 = b82;
+                us usVar = this.b;
+                switch (b782) {
+                    case 0:
+                        f24 = usVar.D3.f();
+                        break;
+                    case 1:
+                        f24 = usVar.F3.f();
+                        break;
+                    case 2:
+                        return ConnectionsManager.getInstance(usVar.b).isTestBackend() ? 5 : 20;
+                    case 3:
+                        return ConnectionsManager.getInstance(usVar.b).isTestBackend() ? 5 : 20;
+                    case 4:
+                        return !ConnectionsManager.getInstance(usVar.b).isTestBackend() ? 100 : 5;
+                    default:
+                        return ConnectionsManager.getInstance(usVar.b).isTestBackend() ? 10 : 30;
+                }
+                return f24 << 1;
+            }
+        };
+        this.M3 = b81.v(oh2Var);
+        xs2 e13 = os2.e();
+        e13.o("stargifts_convert_period_max");
+        e13.f = timeUnit;
+        e13.e = new LongSupplier() { // from class: ts
+            @Override // java.util.function.LongSupplier
+            public final long getAsLong() {
+                return ConnectionsManager.getInstance(us.this.b).isTestBackend() ? 300L : 7776000L;
+            }
+        };
+        this.N3 = e13.u(oh2Var);
+        ps2 b83 = os2.b();
+        b83.o("conference_call_size_limit");
+        b83.t("conferenceCallSizeLimit");
+        final byte b84 = 4;
+        b83.e = new IntSupplier(this) { // from class: ss
+            public final /* synthetic */ us b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.util.function.IntSupplier
+            public final int getAsInt() {
+                int f24;
+                byte b782 = b84;
+                us usVar = this.b;
+                switch (b782) {
+                    case 0:
+                        f24 = usVar.D3.f();
+                        break;
+                    case 1:
+                        f24 = usVar.F3.f();
+                        break;
+                    case 2:
+                        return ConnectionsManager.getInstance(usVar.b).isTestBackend() ? 5 : 20;
+                    case 3:
+                        return ConnectionsManager.getInstance(usVar.b).isTestBackend() ? 5 : 20;
+                    case 4:
+                        return !ConnectionsManager.getInstance(usVar.b).isTestBackend() ? 100 : 5;
+                    default:
+                        return ConnectionsManager.getInstance(usVar.b).isTestBackend() ? 10 : 30;
+                }
+                return f24 << 1;
+            }
+        };
+        this.O3 = b83.v(oh2Var);
+        ps2 b85 = os2.b();
+        b85.o("todo_items_max");
+        b85.t("todoItemsMax");
+        final byte b86 = 5;
+        b85.e = new IntSupplier(this) { // from class: ss
+            public final /* synthetic */ us b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.util.function.IntSupplier
+            public final int getAsInt() {
+                int f24;
+                byte b782 = b86;
+                us usVar = this.b;
+                switch (b782) {
+                    case 0:
+                        f24 = usVar.D3.f();
+                        break;
+                    case 1:
+                        f24 = usVar.F3.f();
+                        break;
+                    case 2:
+                        return ConnectionsManager.getInstance(usVar.b).isTestBackend() ? 5 : 20;
+                    case 3:
+                        return ConnectionsManager.getInstance(usVar.b).isTestBackend() ? 5 : 20;
+                    case 4:
+                        return !ConnectionsManager.getInstance(usVar.b).isTestBackend() ? 100 : 5;
+                    default:
+                        return ConnectionsManager.getInstance(usVar.b).isTestBackend() ? 10 : 30;
+                }
+                return f24 << 1;
+            }
+        };
+        this.P3 = b85.v(oh2Var);
+        gs2 b87 = vp1.b();
+        b87.o("keep_alive_service");
+        b87.t("keepAliveService");
+        this.Q3 = b87.u(oh2Var);
+        gs2 b88 = vp1.b();
+        b88.o("background_connection");
+        b88.t("backgroundConnection");
+        this.R3 = b88.u(oh2Var);
+        us2 g4 = os2.g();
+        g4.o("premium_playmarket_direct_currency_list");
+        g4.t("directPaymentsCurrency");
+        this.S3 = g4.v(oh2Var);
+        us2 g5 = os2.g();
+        g5.o("url_auth_domains");
+        g5.t("authDomains");
+        this.T3 = g5.v(oh2Var);
+        us2 g6 = os2.g();
+        g6.o("autologin_domains");
+        g6.t("autologinDomains");
+        this.U3 = g6.v(oh2Var);
+        us2 g7 = os2.g();
+        g7.o("export_regex");
+        g7.t("exportUri2");
+        g7.d = new HashSet(Arrays.asList("content://(\\d+@)?com\\.whatsapp\\.provider\\.media/export_chat/", "content://(\\d+@)?com\\.whatsapp\\.w4b\\.provider\\.media/export_chat/", "content://jp\\.naver\\.line\\.android\\.line\\.common\\.FileProvider/export-chat/", ".*WhatsApp.*\\.txt$", ".*WhatsApp.*\\.zip$"));
+        this.V3 = g7.v(oh2Var);
+        us2 g8 = os2.g();
+        g8.o("export_group_urls");
+        g8.t("exportGroupUri");
+        g8.d = Collections.singleton("@g.us/");
+        this.W3 = g8.v(oh2Var);
+        us2 g9 = os2.g();
+        g9.o("export_private_urls");
+        g9.t("exportPrivateUri");
+        g9.d = Collections.singleton("@s.whatsapp.net/");
+        this.X3 = g9.v(oh2Var);
+        this.b = i;
     }
 
-    @Override // qg9
-    public final void f(int i, View view) {
-        bda bdaVar;
-        k2d user;
-        d5d d5dVar;
-        byte b = this.a;
-        byte b2 = 20;
-        byte b3 = 2;
-        Object obj = this.c;
-        Object obj2 = this.d;
-        ax7 ax7Var = this.b;
-        boolean z = false;
-        z = false;
-        byte b4 = 1;
-        switch (b) {
-            case 0:
-                at atVar = (at) ax7Var;
-                e eVar = (e) obj;
-                Context context = (Context) obj2;
-                zs zsVar = (zs) view;
-                f96 f96Var = (f96) atVar.i3.get(i);
-                if (!f96Var.e || t9f.n()) {
-                    if (!duh.a(f96Var)) {
-                        xs xsVar = new xs(context);
-                        xsVar.a = i;
-                        atVar.j3.v0(xsVar);
-                        duh.b(f96Var);
-                        int i2 = zs.h;
-                        zsVar.b(true, true);
-                        for (int i3 = 0; i3 < atVar.getChildCount(); i3++) {
-                            zs zsVar2 = (zs) atVar.getChildAt(i3);
-                            if (zsVar2 != zsVar) {
-                                zsVar2.b(false, true);
-                            }
-                        }
-                        ex7.e().k(ex7.Y4, 5, f96Var);
-                        break;
-                    }
-                } else {
-                    eVar.showDialog(new dv8(eVar, 10, true));
-                    break;
+    public static String c(vs2 vs2Var) {
+        String str = (String) vs2Var.g;
+        return ("visible".equals(str) || "hidden".equals(str)) ? str : "default";
+    }
+
+    public final boolean a(SharedPreferences.Editor editor, z8c z8cVar) {
+        oh2 oh2Var = this.a;
+        HashMap hashMap = (HashMap) oh2Var.b;
+        ArrayList arrayList = new ArrayList();
+        HashSet hashSet = new HashSet();
+        int size = z8cVar.value.size();
+        for (int i = 0; i < size; i++) {
+            t8c t8cVar = z8cVar.value.get(i);
+            ls2 ls2Var = (ls2) hashMap.get(t8cVar.key);
+            if (ls2Var != null && t8cVar.value != null) {
+                hashSet.add(ls2Var);
+                if (ls2Var.b(editor, t8cVar.value) && !arrayList.contains(ls2Var)) {
+                    arrayList.add(ls2Var);
                 }
-                break;
-            case 1:
-                a45 a45Var = (a45) ax7Var;
-                LinkedHashMap linkedHashMap = a45Var.Y1;
-                y35 y35Var = (y35) obj;
-                cl2 cl2Var = (cl2) obj2;
-                uy0 uy0Var = a45Var.c;
-                v6f G = a45Var.h2.G(i - 1);
-                if (G != null) {
-                    if (G.d != 1 || G.a != 3) {
-                        if (y35Var != null) {
-                            if (G.J(x35.class)) {
-                                a45Var.e1(G.d);
-                                break;
-                            } else {
-                                Object obj3 = G.H;
-                                if (obj3 instanceof k2d) {
-                                    a45Var.e1(((k2d) obj3).id);
-                                    break;
-                                } else if (obj3 instanceof bxb) {
-                                    a45Var.e1(-((bxb) obj3).id);
-                                    break;
-                                }
-                            }
-                        } else {
-                            Object obj4 = G.H;
-                            if (obj4 instanceof k2d) {
-                                if (cl2Var != null) {
-                                    k2d k2dVar = (k2d) obj4;
-                                    ch9 ch9Var = a45Var.m1;
-                                    if (linkedHashMap.remove(Long.valueOf(k2dVar.id)) == null) {
-                                        int size = linkedHashMap.size();
-                                        a45Var.T1.getClass();
-                                        if (size >= 10) {
-                                            new v41(uy0Var, a45Var.K0).Q(R.raw.chats_infotip, 36, fj6.G(10, "BotMultiContactsSelectorLimit", new Object[0])).k(true);
-                                            try {
-                                                uy0Var.performHapticFeedback(3, 2);
-                                                break;
-                                            } catch (Exception unused) {
-                                                return;
-                                            }
-                                        } else {
-                                            linkedHashMap.put(Long.valueOf(k2dVar.id), k2dVar);
-                                        }
-                                    }
-                                    boolean containsKey = linkedHashMap.containsKey(Long.valueOf(k2dVar.id));
-                                    for (int i4 = 0; i4 < a45Var.h2.H.size(); i4++) {
-                                        v6f G2 = a45Var.h2.G(i4);
-                                        if (G2 != null && (G2.H instanceof k2d) && G2.y == k2dVar.id) {
-                                            G2.e = containsKey;
-                                        }
-                                    }
-                                    for (int i5 = 0; i5 < ch9Var.getChildCount(); i5++) {
-                                        View childAt = ch9Var.getChildAt(i5);
-                                        if ((childAt instanceof bda) && (user = (bdaVar = (bda) childAt).getUser()) != null && user.id == k2dVar.id) {
-                                            bdaVar.c(containsKey, true);
-                                        }
-                                    }
-                                    w61 w61Var = a45Var.Z1;
-                                    if (w61Var != null) {
-                                        w61Var.c(linkedHashMap.size(), true);
-                                        w61Var.setEnabled(!linkedHashMap.isEmpty());
-                                        break;
-                                    }
-                                } else {
-                                    k2d k2dVar2 = (k2d) obj4;
-                                    nm.x1(a45Var.o2);
-                                    if (a45Var.R1) {
-                                        w8b w8bVar = new w8b(a45Var.getContext(), a45Var.K0, k2dVar2, new q35(a45Var, b3));
-                                        if (!nm.S1()) {
-                                            w8bVar.U(a45Var.i1);
-                                        }
-                                        w8bVar.show();
-                                        break;
-                                    } else if (faf.b(k2dVar2.id)) {
-                                        h50.w(fj6.a0(null, null, 2131743157, gj3.s(k2dVar2.id)), new v41(uy0Var, a45Var.K0), R.raw.error, 36);
-                                        break;
-                                    } else {
-                                        x45 x45Var = new x45(a45Var.getContext(), a45Var.a, k2dVar2.id, mp0.d(mp0.c(1, a45Var.g2)), new r35(a45Var, b3));
-                                        long j = k2dVar2.id;
-                                        zzf zzfVar = a45Var.S1;
-                                        if (zzfVar != null && zzfVar.e(j)) {
-                                            z = true;
-                                        }
-                                        x45Var.W0(z);
-                                        x45Var.show();
-                                        break;
-                                    }
-                                }
-                            }
-                        }
-                    } else {
-                        qk.l(a45Var.getContext(), fj6.M0(2131751161, null), fj6.M0(2131751166, null), null, new r35(a45Var, false ? (byte) 1 : (byte) 0), new q35(a45Var, b4), false, false, a45Var.K0).P();
-                        break;
-                    }
-                }
-                break;
-            case 2:
-                if8 if8Var = (if8) ax7Var;
-                hg6 hg6Var = (hg6) view;
-                mg6 mg6Var = hg6Var.O;
-                h16 I = h16.I((amb) obj, new y73(), view);
-                I.p(15, -1, fj6.a0(null, null, 2131748444, fj6.x(mg6Var.d, true)));
-                I.k();
-                I.b(R.drawable.msg_openprofile, fj6.M0(2131747318, null), new m66((lmb) obj2, mg6Var, (byte) 19), false);
-                I.l(R.drawable.msg_copy, fj6.M0(2131751690, null), new m66(if8Var, hg6Var, (byte) 20), !mg6Var.e);
-                I.l(R.drawable.msg_delete, fj6.M0(2131751521, null), new m66(if8Var, mg6Var, (byte) 21), if8Var.Q == t9f.h(if8Var.R).e() || if8Var.e());
-                I.c0();
-                break;
-            case 3:
-                ((j59) ax7Var).w0((Context) obj2, (String) obj, view, i);
-                break;
-            case 4:
-                uba ubaVar = (uba) ax7Var;
-                ubf ubfVar = (ubf) obj;
-                y73 y73Var = (y73) obj2;
-                if (view instanceof yoa) {
-                    dc7 message = ((yoa) view).getMessage();
-                    if (message != null) {
-                        bu3.q(ubaVar.a).v(ubaVar);
-                        if (ubaVar.a2 != null) {
-                            pg4.I(ubaVar.a).g(ubaVar.a2.I0());
-                            ubaVar.a2 = null;
-                        }
-                        if (!message.y0 && !message.z0) {
-                            String W0 = message.W0();
-                            if (!TextUtils.isEmpty(W0)) {
-                                ubaVar.a2 = message;
-                                bu3.q(ubaVar.a).a(W0, message, ubaVar);
-                                pg4.I(ubaVar.a).a0(message.I0(), message, 1, 0);
-                                break;
-                            }
-                        } else {
-                            ubaVar.Z1.a(message);
-                            uba ubaVar2 = ubaVar.U1;
-                            if (ubaVar2 != null) {
-                                ubaVar2.dismiss();
-                            }
-                            ubaVar.dismiss();
-                            break;
-                        }
-                    }
-                } else {
-                    v6f G3 = ubaVar.i2.G(i - 1);
-                    if (G3 != null) {
-                        int i6 = G3.d;
-                        if (i6 == 1) {
-                            new uba(ubaVar.getContext(), true, ubaVar, ubfVar, y73Var).show();
-                            break;
-                        } else if (i6 == 2) {
-                            ubaVar.Y1.b();
-                            break;
-                        } else if (i6 == 3) {
-                            ubaVar.Y0();
-                            break;
-                        } else if (i6 == 4) {
-                            ubaVar.X0();
-                            break;
-                        }
-                    }
-                }
-                break;
-            default:
-                uib uibVar = (uib) ax7Var;
-                Context context2 = (Context) obj2;
-                hlb hlbVar = (hlb) obj;
-                qx3 qx3Var = uibVar.T1;
-                qx3 qx3Var2 = uibVar.S1;
-                v6f G4 = uibVar.R1.G(i - 1);
-                if (G4 != null) {
-                    if (G4.J(sib.class) && (d5dVar = uibVar.a2) != null && !uib.X0(d5dVar)) {
-                        oib oibVar = new oib(context2, uibVar.a);
-                        fd6 fd6Var = new fd6();
-                        fd6Var.c = qx3Var2.d.getText().toString();
-                        fd6Var.b = uibVar.g2 ? qx3Var.d.getText().toString() : null;
-                        d5d d5dVar2 = uibVar.a2;
-                        fd6Var.d = d5dVar2;
-                        fd6Var.e = uibVar.i2;
-                        fd6Var.f = uibVar.h2;
-                        fq9 fq9Var = new fq9(uibVar, b2);
-                        oibVar.K = fd6Var;
-                        int i7 = (d5dVar2 == null || (d5dVar2.photo == null && !dc7.Y4(d5dVar2.document))) ? 8 : 0;
-                        bd7 bd7Var = oibVar.y;
-                        bd7Var.setVisibility(i7);
-                        oibVar.f.b(oibVar.a, fd6Var, false);
-                        oibVar.x.a(!fd6Var.f, false);
-                        bd7Var.a(!fd6Var.e, false);
-                        oibVar.L = fq9Var;
-                        oibVar.e.setImageDrawable(new zm5(hlbVar, (byte) 7));
-                        oibVar.show();
-                        break;
-                    } else if (G4.d == 2 && (view instanceof tie)) {
-                        boolean z2 = !uibVar.g2;
-                        uibVar.g2 = z2;
-                        ((tie) view).setChecked(z2);
-                        uibVar.R1.O(true);
-                        if (uibVar.g2) {
-                            qx3Var.requestFocus();
-                            break;
-                        } else {
-                            qx3Var2.requestFocus();
-                            break;
-                        }
-                    }
-                }
-                break;
+            }
         }
+        for (ls2 ls2Var2 : hashMap.values()) {
+            if (!hashSet.contains(ls2Var2) && ls2Var2.c(editor)) {
+                arrayList.add(ls2Var2);
+            }
+        }
+        ((ArrayList) oh2Var.d).addAll(arrayList);
+        return !arrayList.isEmpty();
     }
 
-    public /* synthetic */ us(ax7 ax7Var, Context context, Object obj, byte b) {
-        this.a = b;
-        this.b = ax7Var;
-        this.d = context;
-        this.c = obj;
+    public final void b() {
+        oh2 oh2Var = this.a;
+        oh2Var.getClass();
+        LinkedHashSet linkedHashSet = new LinkedHashSet();
+        ArrayList arrayList = (ArrayList) oh2Var.d;
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            linkedHashSet.addAll(((ls2) arrayList.get(i)).c);
+        }
+        arrayList.clear();
+        Iterator it = linkedHashSet.iterator();
+        while (it.hasNext()) {
+            try {
+                ((Runnable) it.next()).run();
+            } catch (Exception e) {
+                qe4.g(e, true);
+            }
+        }
     }
 }

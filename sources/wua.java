@@ -1,54 +1,73 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class wua implements ubf {
-    public final /* synthetic */ yua a;
-    public final /* synthetic */ ubf b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ boolean d;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-    public /* synthetic */ wua(yua yuaVar, ubf ubfVar, long j, boolean z) {
-        this.a = yuaVar;
-        this.b = ubfVar;
-        this.c = j;
-        this.d = z;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class wua implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ zxa b;
+    public final /* synthetic */ TLObject c;
+    public final /* synthetic */ TwoStepVerificationActivity d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ jxb f;
+
+    public /* synthetic */ wua(zxa zxaVar, jxb jxbVar, TwoStepVerificationActivity twoStepVerificationActivity, TLObject tLObject, boolean z) {
+        this.b = zxaVar;
+        this.f = jxbVar;
+        this.d = twoStepVerificationActivity;
+        this.c = tLObject;
+        this.e = z;
     }
 
-    @Override // ubf
-    public final void a(Object obj) {
-        rrc rrcVar;
-        yua yuaVar = this.a;
-        ubf ubfVar = this.b;
-        long j = this.c;
-        boolean z = this.d;
-        int i = 2;
-        if (!((Boolean) obj).booleanValue()) {
-            yuaVar.l(2, ubfVar);
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        jxb jxbVar = this.f;
+        boolean z = this.e;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
+        TLObject tLObject = this.c;
+        zxa zxaVar = this.b;
+        switch (b) {
+            case 0:
+                if (jxbVar == null && twoStepVerificationActivity != null) {
+                    led ledVar = (led) tLObject;
+                    twoStepVerificationActivity.H = ledVar;
+                    TwoStepVerificationActivity.m0(ledVar);
+                    t0c l0 = twoStepVerificationActivity.l0();
+                    bxd bxdVar = new bxd();
+                    bxdVar.password = l0;
+                    bxdVar.period = 600;
+                    ConnectionsManager.getInstance(zxaVar.a).sendRequest(bxdVar, new oua(zxaVar, twoStepVerificationActivity, z, (byte) 1));
+                    break;
+                } else {
+                    if (twoStepVerificationActivity != null) {
+                        twoStepVerificationActivity.A0();
+                    }
+                    j41.d0(jxbVar != null ? jxbVar.text : "NULL_ERROR");
+                    break;
+                }
+            default:
+                if (!(tLObject instanceof lfd)) {
+                    zxaVar.Q1(jxbVar, twoStepVerificationActivity, z);
+                    break;
+                } else {
+                    lfd lfdVar = (lfd) tLObject;
+                    zhf.h(zxaVar.a).y = lfdVar;
+                    zhf.h(zxaVar.a).u(false);
+                    zxaVar.D1(lfdVar.tmp_password, twoStepVerificationActivity, z, null);
+                    break;
+                }
         }
-        f7d f7dVar = yuaVar.c;
-        if (!yuaVar.a && !yuaVar.p() && (f7dVar == null || ((rrcVar = f7dVar.prompt) != rrc.a && rrcVar != rrc.b))) {
-            yuaVar.l(0, ubfVar);
-            return;
-        }
-        boolean z2 = true;
-        if (f7dVar != null && f7dVar.last_seq >= j) {
-            i = 1;
-        } else if (!z) {
-            StringBuilder o = nu8.o(j, "verify: report ", " not taken, last_seq ");
-            o.append(f7dVar != null ? f7dVar.last_seq : 0L);
-            yuaVar.v(o.toString());
-            long d = yuaVar.d("recovery", true);
-            if (d == 0) {
-                yuaVar.l(2, ubfVar);
-                return;
-            } else {
-                yuaVar.K = d;
-                yuaVar.L = new wua(yuaVar, ubfVar, d, z2);
-                return;
-            }
-        }
-        yuaVar.l(i, ubfVar);
+    }
+
+    public /* synthetic */ wua(zxa zxaVar, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, jxb jxbVar) {
+        this.b = zxaVar;
+        this.c = tLObject;
+        this.d = twoStepVerificationActivity;
+        this.e = z;
+        this.f = jxbVar;
     }
 }

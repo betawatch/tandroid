@@ -1,456 +1,124 @@
 // default package
 
-import android.app.PendingIntent;
-import android.app.PictureInPictureParams;
-import android.app.PictureInPictureUiState;
-import android.app.RemoteAction;
-import android.content.Intent;
-import android.content.IntentFilter;
-import android.graphics.Bitmap;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.SurfaceTexture;
-import android.graphics.drawable.Icon;
-import android.os.Build;
-import android.provider.Settings;
-import android.util.Rational;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class lrb {
-    public final xe3 a;
-    public LaunchActivity b;
-    public orb c;
-    public d96 d;
-    public po8 e;
-    public po8 f;
-    public qo8 g;
-    public View h;
-    public boolean i;
-    public boolean j;
-    public l47 k;
-    public String n;
-    public boolean o;
-    public boolean q;
-    public String r;
-    public boolean u;
-    public final RectF l = new RectF();
-    public final int[] m = new int[2];
-    public final Rect p = new Rect();
-    public final StringBuilder s = new StringBuilder();
-    public final ArrayList t = new ArrayList();
-    public final gl v = new gl(this, 13);
-
-    public lrb(xe3 xe3Var) {
-        this.a = xe3Var;
+public class lrb extends lqb {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "chatFull";
     }
 
-    public final void a(po8 po8Var) {
-        PictureInPictureParams b = b(po8Var);
-        String str = this.r;
-        if (str == null || !str.equals(this.n)) {
-            this.n = this.r;
-            nm.v3(this.b, b);
+    @Override // org.telegram.tgnet.TLObject
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.can_set_username = TLObject.hasFlag(readInt32, 128);
+        this.has_scheduled = TLObject.hasFlag(this.flags, 256);
+        this.translations_disabled = TLObject.hasFlag(this.flags, TLObject.FLAG_19);
+        this.has_welcome_messages = TLObject.hasFlag(this.flags, TLObject.FLAG_21);
+        this.id = inputSerializedData.readInt64(z);
+        this.about = inputSerializedData.readString(z);
+        this.participants = rsb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.chat_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-    }
-
-    public final PictureInPictureParams b(po8 po8Var) {
-        PictureInPictureParams.Builder c = ml.c();
-        StringBuilder sb = this.s;
-        boolean z = false;
-        sb.setLength(0);
-        int L = po8Var.a.L();
-        mo8 mo8Var = po8Var.a;
-        int a0 = mo8Var.a0();
-        if (L > 0 && a0 > 0) {
-            float f = L / a0;
-            Rational rational = f < 0.45f ? new Rational(45, 100) : f > 2.35f ? new Rational(ex7.K3, 100) : new Rational(L, a0);
-            c.setAspectRatio(rational);
-            sb.append(rational);
+        this.notify_settings = knc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_13)) {
+            this.exported_invite = kxb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        byte b = po8Var.c;
-        Rect rect = this.p;
-        if (b != 2) {
-            this.q = e(po8Var, rect);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.bot_info = Vector.deserialize(inputSerializedData, new une((byte) 3), z);
         }
-        if (this.q) {
-            c.setSourceRectHint(rect);
-            sb.append('|');
-            sb.append(rect.toShortString());
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.pinned_msg_id = inputSerializedData.readInt32(z);
         }
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = this.t;
-        arrayList2.clear();
-        mo8Var.g0(this.b.getMaxNumPictureInPictureActions(), arrayList2);
-        for (int i = 0; i < arrayList2.size(); i++) {
-            lo8 lo8Var = (lo8) arrayList2.get(i);
-            Intent intent = new Intent("org.telegram.utils.pip.ACTION");
-            intent.setPackage(this.b.getPackageName());
-            intent.putExtra("action_id", (int) lo8Var.a);
-            PendingIntent broadcast = PendingIntent.getBroadcast(this.b, lo8Var.a, intent, 201326592);
-            Icon createWithResource = Icon.createWithResource(this.b, lo8Var.b);
-            String str = lo8Var.c;
-            RemoteAction remoteAction = new RemoteAction(createWithResource, str, str, broadcast);
-            remoteAction.setEnabled(lo8Var.d);
-            arrayList.add(remoteAction);
+        if (TLObject.hasFlag(this.flags, 2048)) {
+            this.folder_id = inputSerializedData.readInt32(z);
         }
-        arrayList2.clear();
-        if (!arrayList.isEmpty() && !this.u) {
-            this.u = true;
-            IntentFilter intentFilter = new IntentFilter("org.telegram.utils.pip.ACTION");
-            int i2 = Build.VERSION.SDK_INT;
-            LaunchActivity launchActivity = this.b;
-            gl glVar = this.v;
-            if (i2 >= 33) {
-                launchActivity.registerReceiver(glVar, intentFilter, 4);
-            } else {
-                launchActivity.registerReceiver(glVar, intentFilter);
-            }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_12)) {
+            this.call = c2c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        c.setActions(arrayList);
-        for (int i3 = 0; i3 < arrayList.size(); i3++) {
-            RemoteAction remoteAction2 = (RemoteAction) arrayList.get(i3);
-            sb.append('|');
-            sb.append(remoteAction2.getTitle());
-            sb.append(remoteAction2.isEnabled());
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_14)) {
+            this.ttl_period = inputSerializedData.readInt32(z);
         }
-        int i4 = Build.VERSION.SDK_INT;
-        if (i4 >= 31) {
-            if (i4 >= 31 && po8Var.c != 2) {
-                z = true;
-            }
-            c.setAutoEnterEnabled(z);
-            sb.append('|');
-            sb.append(z);
+        if (TLObject.hasFlag(this.flags, 32768)) {
+            this.groupcall_default_join_as = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        this.r = sb.toString();
-        return c.build();
-    }
-
-    public final void c() {
-        LaunchActivity launchActivity;
-        h();
-        if (this.u && (launchActivity = this.b) != null) {
-            this.u = false;
-            try {
-                launchActivity.unregisterReceiver(this.v);
-            } catch (Exception e) {
-                ug4.g(e, true);
-            }
+        if (TLObject.hasFlag(this.flags, 65536)) {
+            this.theme_emoticon = inputSerializedData.readString(z);
         }
-        orb orbVar = this.c;
-        if (orbVar != null) {
-            nm.F2(orbVar);
-            this.c = null;
+        if (TLObject.hasFlag(this.flags, 131072)) {
+            this.requests_pending = inputSerializedData.readInt32(z);
+            this.recent_requesters = Vector.deserializeLong(inputSerializedData, z);
         }
-        d96 d96Var = this.d;
-        if (d96Var != null) {
-            d96Var.a();
-            this.d = null;
+        if (TLObject.hasFlag(this.flags, 262144)) {
+            this.available_reactions = zsb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        this.b = null;
-        this.e = null;
-        this.f = null;
-        this.g = null;
-        this.j = false;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0036  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x003d  */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x0044  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void d() {
-        Bitmap bitmap;
-        d96 d96Var;
-        orb orbVar;
-        pq4 pq4Var;
-        po8 po8Var = this.f;
-        qo8 qo8Var = this.g;
-        View view = this.h;
-        xe3.e("system: exit to app");
-        if (po8Var != null && view == null && qo8Var != null && po8Var.d != 1 && qo8Var.isAvailable()) {
-            try {
-                bitmap = qo8Var.getBitmap();
-            } catch (Throwable th) {
-                ug4.g(th, true);
-            }
-            this.f = null;
-            this.g = null;
-            this.h = null;
-            this.i = false;
-            this.o = false;
-            d96Var = this.d;
-            if (d96Var != null) {
-                d96Var.b(false);
-            }
-            orbVar = this.c;
-            if (orbVar != null) {
-                orbVar.a(null, null);
-            }
-            xe3 xe3Var = this.a;
-            if (po8Var != null) {
-                mo8 mo8Var = po8Var.a;
-                if (view != null) {
-                    po8Var.c = po8Var.d;
-                    mo8Var.l(view);
-                    mo8Var.D(view);
-                    xe3Var.d();
-                    return;
-                }
-                if (qo8Var != null) {
-                    if (po8Var.d != 1 || (pq4Var = po8Var.e) == null) {
-                        po8Var.c = (byte) 0;
-                        SurfaceTexture surfaceTexture = qo8Var.a;
-                        qo8Var.a = null;
-                        if (surfaceTexture == null && Build.VERSION.SDK_INT >= 26) {
-                            surfaceTexture = ml.d();
-                        }
-                        if (surfaceTexture != null) {
-                            mo8Var.r(surfaceTexture, bitmap);
-                        }
-                    } else {
-                        po8Var.c = (byte) 1;
-                        pq4Var.m = qo8Var;
-                        nm.F2(qo8Var);
-                        pq4Var.l.addView(qo8Var, 0, euh.c(-1.0f, -1));
-                        pq4Var.a();
-                        pq4Var.l();
-                    }
-                    xe3Var.d();
-                    return;
-                }
-            }
-            xe3Var.d();
-        }
-        bitmap = null;
-        this.f = null;
-        this.g = null;
-        this.h = null;
-        this.i = false;
-        this.o = false;
-        d96Var = this.d;
-        if (d96Var != null) {
-        }
-        orbVar = this.c;
-        if (orbVar != null) {
-        }
-        xe3 xe3Var2 = this.a;
-        if (po8Var != null) {
-        }
-        xe3Var2.d();
-    }
-
-    public final boolean e(po8 po8Var, Rect rect) {
-        if (this.b != null) {
-            if (po8Var.g()) {
-                pq4 pq4Var = po8Var.e;
-                RectF rectF = this.l;
-                pq4Var.g(rectF);
-                rectF.round(rect);
-            } else {
-                po8Var.a.B(rect);
-            }
-            if (!rect.isEmpty()) {
-                View decorView = this.b.getWindow().getDecorView();
-                int[] iArr = this.m;
-                decorView.getLocationOnScreen(iArr);
-                rect.offset(-iArr[0], -iArr[1]);
-                float width = rect.width() / rect.height();
-                if (rect.intersect(0, 0, decorView.getWidth(), decorView.getHeight()) && Math.abs(((rect.width() / rect.height()) / width) - 1.0f) < 0.02f) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    public final void f(Object obj) {
-        po8 po8Var;
-        if (Build.VERSION.SDK_INT >= 35 && nu8.B(obj) && ((PictureInPictureUiState) obj).isTransitioningToPip() && this.f == null && (po8Var = this.e) != null) {
-            i(po8Var);
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_20)) {
+            this.reactions_limit = inputSerializedData.readInt32(z);
         }
     }
 
-    public final void g() {
-        int i;
-        if (this.b == null || (i = Build.VERSION.SDK_INT) < 26 || i >= 31 || this.f != null) {
-            return;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(640893467);
+        int flag = TLObject.setFlag(this.flags, 128, this.can_set_username);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 256, this.has_scheduled);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, TLObject.FLAG_19, this.translations_disabled);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, TLObject.FLAG_21, this.has_welcome_messages);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 65536, this.theme_emoticon != null);
+        this.flags = flag5;
+        outputSerializedData.writeInt32(flag5);
+        outputSerializedData.writeInt64(this.id);
+        outputSerializedData.writeString(this.about);
+        this.participants.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.chat_photo.serializeToStream(outputSerializedData);
         }
-        j();
-        po8 po8Var = this.e;
-        if (po8Var != null) {
-            PictureInPictureParams b = b(po8Var);
-            i(this.e);
-            try {
-                if (this.b.enterPictureInPictureMode(b)) {
-                    return;
-                }
-                d();
-            } catch (Exception e) {
-                ug4.g(e, true);
-                d();
-            }
+        this.notify_settings.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_13)) {
+            this.exported_invite.serializeToStream(outputSerializedData);
         }
-    }
-
-    public final void h() {
-        l47 l47Var = this.k;
-        if (l47Var != null) {
-            try {
-                synchronized (l47.c) {
-                    l47.d.remove(l47Var.a.i);
-                }
-                l47Var.a.p();
-            } catch (Exception unused) {
-            }
-            this.k = null;
+        if (TLObject.hasFlag(this.flags, 8)) {
+            Vector.serialize(outputSerializedData, this.bot_info);
         }
-    }
-
-    public final void i(po8 po8Var) {
-        pq4 pq4Var;
-        if (this.c == null || this.b == null) {
-            return;
+        if (TLObject.hasFlag(this.flags, 64)) {
+            outputSerializedData.writeInt32(this.pinned_msg_id);
         }
-        StringBuilder sb = new StringBuilder("system: start enter, from state ");
-        byte b = po8Var.c;
-        mo8 mo8Var = po8Var.a;
-        sb.append((int) b);
-        xe3.e(sb.toString());
-        Rect rect = new Rect();
-        if (!e(po8Var, rect)) {
-            rect.setEmpty();
+        if (TLObject.hasFlag(this.flags, 2048)) {
+            outputSerializedData.writeInt32(this.folder_id);
         }
-        this.f = po8Var;
-        qo8 qo8Var = null;
-        this.e = null;
-        this.o = true;
-        po8Var.d = po8Var.c;
-        View C = po8Var.e == null ? mo8Var.C(this.b) : null;
-        boolean z = C != null && rect.isEmpty();
-        d96 d96Var = this.d;
-        if (d96Var != null && !z) {
-            d96Var.b(true);
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_12)) {
+            this.call.serializeToStream(outputSerializedData);
         }
-        if (C != null) {
-            if (z) {
-                C.setVisibility(4);
-            }
-            this.c.a(C, rect);
-            mo8Var.X(C);
-        } else if (po8Var.c != 1 || (pq4Var = po8Var.e) == null) {
-            qo8Var = new qo8(this.b);
-            this.c.a(qo8Var, rect);
-            mo8Var.I(qo8Var);
-        } else {
-            qo8 qo8Var2 = pq4Var.m;
-            pq4Var.m = null;
-            pq4Var.d();
-            pq4Var.m();
-            if (qo8Var2 != null) {
-                nm.F2(qo8Var2);
-            }
-            this.c.a(qo8Var2, rect);
-            qo8Var = qo8Var2;
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_14)) {
+            outputSerializedData.writeInt32(this.ttl_period);
         }
-        this.c.bringToFront();
-        this.g = qo8Var;
-        this.h = C;
-        po8Var.c = (byte) 2;
-        k(po8Var);
-    }
-
-    public final void j() {
-        po8 po8Var;
-        pq4 pq4Var;
-        LaunchActivity launchActivity = this.b;
-        if (launchActivity == null || Build.VERSION.SDK_INT < 26) {
-            return;
+        if (TLObject.hasFlag(this.flags, 32768)) {
+            this.groupcall_default_join_as.serializeToStream(outputSerializedData);
         }
-        po8 po8Var2 = this.f;
-        if (po8Var2 != null) {
-            if (!this.o) {
-                a(po8Var2);
-            }
-            k(this.f);
-            return;
+        if (TLObject.hasFlag(this.flags, 65536)) {
+            outputSerializedData.writeString(this.theme_emoticon);
         }
-        if (!jyh.a(launchActivity) || Settings.canDrawOverlays(this.b)) {
-            po8Var = null;
-        } else {
-            ArrayList arrayList = (ArrayList) this.a.c;
-            int size = arrayList.size() - 1;
-            while (true) {
-                if (size >= 0) {
-                    po8Var = (po8) arrayList.get(size);
-                    boolean z = po8Var.a.J() != 1;
-                    mo8 mo8Var = po8Var.a;
-                    if (z && po8Var.c == 0 && mo8Var.G() == null && mo8Var.H() && mo8Var.P()) {
-                        break;
-                    } else {
-                        size--;
-                    }
-                } else {
-                    po8Var = null;
-                    for (int size2 = arrayList.size() - 1; size2 >= 0; size2--) {
-                        po8 po8Var3 = (po8) arrayList.get(size2);
-                        boolean z2 = po8Var3.a.J() != 1;
-                        mo8 mo8Var2 = po8Var3.a;
-                        if (z2 && po8Var3.c == 1 && mo8Var2.P() && ((pq4Var = po8Var3.e) == null ? !(!po8Var3.g || po8Var3.h) : !(pq4Var.h || pq4Var.n != null)) && (po8Var == null || mo8Var2.q() > po8Var.a.q())) {
-                            po8Var = po8Var3;
-                        }
-                    }
-                    if (po8Var == null) {
-                        for (int size3 = arrayList.size() - 1; size3 >= 0; size3--) {
-                            po8 po8Var4 = (po8) arrayList.get(size3);
-                            boolean z3 = po8Var4.a.J() != 1;
-                            mo8 mo8Var3 = po8Var4.a;
-                            if (z3 && po8Var4.c == 0 && mo8Var3.T() && mo8Var3.P() && (po8Var == null || mo8Var3.q() > po8Var.a.q())) {
-                                po8Var = po8Var4;
-                            }
-                        }
-                    }
-                }
-            }
+        if (TLObject.hasFlag(this.flags, 131072)) {
+            outputSerializedData.writeInt32(this.requests_pending);
+            Vector.serializeLong(outputSerializedData, this.recent_requesters);
         }
-        this.e = po8Var;
-        if (po8Var != null) {
-            this.j = true;
-            a(po8Var);
-        } else if (this.j) {
-            this.j = false;
-            this.n = null;
-            nm.c3(this.b);
+        if (TLObject.hasFlag(this.flags, 262144)) {
+            this.available_reactions.serializeToStream(outputSerializedData);
         }
-        h();
-    }
-
-    public final void k(po8 po8Var) {
-        hq8 S = po8Var != null ? po8Var.a.S() : null;
-        if (S == null) {
-            h();
-            return;
-        }
-        l47 l47Var = this.k;
-        if (l47Var != null) {
-            l57 l57Var = l47Var.a;
-            l57Var.t();
-            if (l57Var.t.a == S) {
-                return;
-            }
-        }
-        h();
-        try {
-            f47 f47Var = new f47(this.b, S);
-            f47Var.c = "utils-pip-media-session";
-            this.k = f47Var.a();
-        } catch (Exception e) {
-            ug4.g(e, true);
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_20)) {
+            outputSerializedData.writeInt32(this.reactions_limit);
         }
     }
 }

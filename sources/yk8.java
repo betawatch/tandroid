@@ -1,27 +1,105 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class yk8 implements ubf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hl8 b;
+import android.media.session.PlaybackState;
+import android.os.Bundle;
+import java.util.List;
 
-    public /* synthetic */ yk8(hl8 hl8Var, byte b) {
-        this.a = b;
-        this.b = hl8Var;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public abstract class yk8 {
+    public static void a(PlaybackState.Builder builder, PlaybackState.CustomAction customAction) {
+        builder.addCustomAction(customAction);
     }
 
-    @Override // ubf
-    public final void a(Object obj) {
-        byte b = this.a;
-        hl8 hl8Var = this.b;
-        switch (b) {
-            case 0:
-                new v41(hl8Var.b.i0, null).m(u41.r, 1, -115203550, -1, null).j();
-                break;
-            default:
-                new v41(hl8Var.b.i0, null).m(u41.r, 1, -115203550, -1, null).j();
-                break;
-        }
+    public static PlaybackState.CustomAction b(PlaybackState.CustomAction.Builder builder) {
+        return builder.build();
+    }
+
+    public static PlaybackState c(PlaybackState.Builder builder) {
+        return builder.build();
+    }
+
+    public static PlaybackState.Builder d() {
+        return new PlaybackState.Builder();
+    }
+
+    public static PlaybackState.CustomAction.Builder e(String str, CharSequence charSequence, int i) {
+        return new PlaybackState.CustomAction.Builder(str, charSequence, i);
+    }
+
+    public static String f(PlaybackState.CustomAction customAction) {
+        return customAction.getAction();
+    }
+
+    public static long g(PlaybackState playbackState) {
+        return playbackState.getActions();
+    }
+
+    public static long h(PlaybackState playbackState) {
+        return playbackState.getActiveQueueItemId();
+    }
+
+    public static long i(PlaybackState playbackState) {
+        return playbackState.getBufferedPosition();
+    }
+
+    public static List<PlaybackState.CustomAction> j(PlaybackState playbackState) {
+        return playbackState.getCustomActions();
+    }
+
+    public static CharSequence k(PlaybackState playbackState) {
+        return playbackState.getErrorMessage();
+    }
+
+    public static Bundle l(PlaybackState.CustomAction customAction) {
+        return customAction.getExtras();
+    }
+
+    public static int m(PlaybackState.CustomAction customAction) {
+        return customAction.getIcon();
+    }
+
+    public static long n(PlaybackState playbackState) {
+        return playbackState.getLastPositionUpdateTime();
+    }
+
+    public static CharSequence o(PlaybackState.CustomAction customAction) {
+        return customAction.getName();
+    }
+
+    public static float p(PlaybackState playbackState) {
+        return playbackState.getPlaybackSpeed();
+    }
+
+    public static long q(PlaybackState playbackState) {
+        return playbackState.getPosition();
+    }
+
+    public static int r(PlaybackState playbackState) {
+        return playbackState.getState();
+    }
+
+    public static void s(PlaybackState.Builder builder, long j) {
+        builder.setActions(j);
+    }
+
+    public static void t(PlaybackState.Builder builder, long j) {
+        builder.setActiveQueueItemId(j);
+    }
+
+    public static void u(PlaybackState.Builder builder, long j) {
+        builder.setBufferedPosition(j);
+    }
+
+    public static void v(PlaybackState.Builder builder, CharSequence charSequence) {
+        builder.setErrorMessage(charSequence);
+    }
+
+    public static void w(PlaybackState.CustomAction.Builder builder, Bundle bundle) {
+        builder.setExtras(bundle);
+    }
+
+    public static void x(PlaybackState.Builder builder, int i, long j, float f, long j2) {
+        builder.setState(i, j, f, j2);
     }
 }

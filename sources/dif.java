@@ -1,41 +1,50 @@
 // default package
 
-import android.R;
 import android.content.Context;
-import android.os.Build;
-import android.util.Log;
-import android.util.TypedValue;
-import android.view.ViewConfiguration;
-import java.lang.reflect.Method;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class dif {
-    public static final Method a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class dif extends zef {
+    public static final /* synthetic */ int b = 0;
 
     static {
-        if (Build.VERSION.SDK_INT == 25) {
-            try {
-                a = ViewConfiguration.class.getDeclaredMethod("getScaledScrollFactor", null);
-            } catch (Exception unused) {
-                Log.i("ViewConfigCompat", "Could not find method getScaledScrollFactor() on ViewConfiguration");
-            }
-        }
+        zef.h(new dif());
     }
 
-    public static float a(ViewConfiguration viewConfiguration, Context context) {
-        Method method;
-        if (Build.VERSION.SDK_INT >= 25 && (method = a) != null) {
-            try {
-                return ((Integer) method.invoke(viewConfiguration, null)).intValue();
-            } catch (Exception unused) {
-                Log.i("ViewConfigCompat", "Could not find method getScaledScrollFactor() on ViewConfiguration");
-            }
+    @Override // zef
+    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
+        eif eifVar = (eif) view;
+        int i = affVar.k;
+        CharSequence charSequence = affVar.m;
+        CharSequence charSequence2 = affVar.n;
+        boolean z2 = affVar.r;
+        boolean z3 = affVar.s;
+        int i2 = affVar.A;
+        TextView textView = eifVar.e;
+        eifVar.h = z2;
+        eifVar.n = z3;
+        eifVar.b.setImageResource(i);
+        ImageView imageView = eifVar.f;
+        if (i2 != 0) {
+            imageView.setVisibility(0);
+            imageView.setImageResource(i2);
+        } else {
+            imageView.setVisibility(8);
         }
-        TypedValue typedValue = new TypedValue();
-        if (context.getTheme().resolveAttribute(R.attr.listPreferredItemHeight, typedValue, true)) {
-            return typedValue.getDimension(context.getResources().getDisplayMetrics());
-        }
-        return 0.0f;
+        eifVar.d.setText(charSequence);
+        textView.setText(charSequence2);
+        textView.setVisibility(TextUtils.isEmpty(charSequence2) ? 8 : 0);
+        int M = pm.M(TextUtils.isEmpty(charSequence2) ? 15.0f : 10.0f);
+        eifVar.c.setPadding(0, M, 0, M);
+        eifVar.updateColors();
+    }
+
+    @Override // zef
+    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
+        return new eif(context, wueVar);
     }
 }

@@ -1,62 +1,36 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class zvf implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ewf b;
+    public final /* synthetic */ int c;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class zvf extends Drawable {
-    public final Paint a = new Paint(1);
-    public final boolean b;
-    public final int c;
-
-    public zvf(int i, boolean z) {
-        this.b = z;
+    public /* synthetic */ zvf(ewf ewfVar, int i, byte b) {
+        this.a = b;
+        this.b = ewfVar;
         this.c = i;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        float exactCenterX = bounds.exactCenterX();
-        float exactCenterY = bounds.exactCenterY();
-        float min = Math.min(bounds.width(), bounds.height()) / 2.0f;
-        Paint paint = this.a;
-        paint.setColor(-1);
-        canvas.drawCircle(exactCenterX, exactCenterY, min, paint);
-        paint.setColor(this.c);
-        float f = 0.5927778f * min;
-        float f2 = min * 0.14833334f;
-        canvas.drawRoundRect(exactCenterX - f, exactCenterY - f2, exactCenterX + f, exactCenterY + f2, f2, f2, paint);
-        if (this.b) {
-            canvas.drawRoundRect(exactCenterX - f2, exactCenterY - f, exactCenterX + f2, exactCenterY + f, f2, f2, paint);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        ewf ewfVar = this.b;
+        switch (b) {
+            case 0:
+                pm.h3(new zvf(ewfVar, i, (byte) 2));
+                break;
+            case 1:
+                pm.h3(new zvf(ewfVar, i, (byte) 3));
+                break;
+            case 2:
+                ewfVar.c(i);
+                break;
+            default:
+                ewfVar.a(i);
+                break;
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return nm.M(18.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return nm.M(18.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,16 +1,22 @@
 // default package
 
-import android.media.MediaDescription;
-import android.net.Uri;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class b07 {
-    public static Uri a(MediaDescription mediaDescription) {
-        return mediaDescription.getMediaUri();
-    }
+public final class b07 {
+    public final byte a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final Bundle e;
 
-    public static void b(MediaDescription.Builder builder, Uri uri) {
-        builder.setMediaUri(uri);
+    public b07(a07 a07Var) {
+        this.a = a07Var.a;
+        this.b = a07Var.b;
+        this.c = a07Var.c;
+        this.d = a07Var.d;
+        Bundle bundle = a07Var.e;
+        this.e = bundle == null ? Bundle.EMPTY : new Bundle(bundle);
     }
 }

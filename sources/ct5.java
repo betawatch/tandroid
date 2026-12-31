@@ -1,19 +1,7 @@
 // default package
 
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class ct5 extends io7 implements bt5 {
-    public final tc4 f;
-
-    public ct5(jq6 jq6Var, Executor executor, tc4 tc4Var) {
-        super(jq6Var, executor);
-        this.f = tc4Var;
-    }
-
-    @Override // k48
-    public final tc4[] a() {
-        return new tc4[]{this.f};
-    }
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public interface ct5 {
+    bt5 d(oj3 oj3Var);
 }

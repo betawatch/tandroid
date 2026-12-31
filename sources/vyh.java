@@ -1,31 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class vyh {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final mni e;
-    public final String f;
-    public final Boolean g;
-    public final Boolean h;
-    public final Boolean i;
-    public final Integer j;
-    public final Integer k;
+public abstract class vyh {
+    public static int a(int i) {
+        return (int) (Integer.rotateLeft((int) (i * (-862048943)), 15) * 461845907);
+    }
 
-    public /* synthetic */ vyh(odf odfVar) {
-        this.a = odfVar.a;
-        this.b = (String) odfVar.b;
-        this.c = (String) odfVar.c;
-        this.d = (String) odfVar.d;
-        this.e = (mni) odfVar.e;
-        this.f = (String) odfVar.f;
-        this.g = (Boolean) odfVar.g;
-        this.h = (Boolean) odfVar.h;
-        this.i = (Boolean) odfVar.i;
-        this.j = (Integer) odfVar.j;
-        this.k = (Integer) odfVar.k;
+    public static int b(Object obj) {
+        return a(obj == null ? 0 : obj.hashCode());
     }
 }

@@ -1,76 +1,33 @@
 // default package
 
-import android.os.SystemClock;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.play.core.integrity.IntegrityTokenResponse;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.Dictation.DictationAsr;
+import java.text.Collator;
+import java.util.Comparator;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final /* synthetic */ class fv2 implements OnSuccessListener, OnFailureListener {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
+public final /* synthetic */ class fv2 implements Comparator {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Collator b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ fv2(int i, long j, String str, int i2) {
-        this.a = i;
-        this.b = j;
-        this.c = i2;
-        this.d = str;
+    public /* synthetic */ fv2(Object obj, Collator collator, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = collator;
     }
 
-    public final void a(mhb mhbVar, boolean z) {
-        String str;
-        uhb uhbVar = (uhb) this.d;
-        String[] strArr = new String[1];
-        boolean[] zArr = new boolean[1];
-        int i = this.a;
-        cl2 cl2Var = null;
-        if (!z && mhbVar != null && mhbVar.a != null) {
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            try {
-                cl2Var = DictationAsr.C(mhbVar.a, strArr, zArr);
-            } catch (Throwable th) {
-                ug4.e("Dictation: captions: can't hear the video", th);
-            }
-            StringBuilder m = mob.m(i, "Dictation: captions: chunk ", " heard in ");
-            m.append(SystemClock.elapsedRealtime() - elapsedRealtime);
-            m.append(" ms (decoded in ");
-            m.append(elapsedRealtime - this.b);
-            m.append(" ms): ");
-            if (cl2Var != null) {
-                StringBuilder sb = new StringBuilder();
-                sb.append(cl2Var);
-                sb.append(zArr[0] ? "" : ", unsure");
-                str = sb.toString();
-            } else {
-                str = strArr[0];
-                if (str == null) {
-                    str = "no verdict";
-                }
-            }
-            y69.r(str, m);
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        byte b = this.a;
+        Collator collator = this.b;
+        Object obj3 = this.c;
+        switch (b) {
+            case 0:
+                uv2 uv2Var = (uv2) obj3;
+                return collator.compare(iif.k(uv2Var.getMessagesController().b2(Long.valueOf(((jub) obj).user_id)), true), iif.k(uv2Var.getMessagesController().b2(Long.valueOf(((jub) obj2).user_id)), true));
+            default:
+                bm6 bm6Var = (bm6) obj3;
+                return collator.compare(iif.k((s8d) bm6Var.f(((jub) obj).user_id), true), iif.k((s8d) bm6Var.f(((jub) obj2).user_id), true));
         }
-        nm.h3(new pm7(uhbVar, i, z, this.c, cl2Var, zArr, mhbVar, strArr));
-    }
-
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        ConnectionsManager.lambda$onIntegrityCheckClassic$23(this.a, this.b, this.c, (String) this.d, exc);
-    }
-
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        ConnectionsManager.lambda$onIntegrityCheckClassic$22(this.a, this.b, this.c, (String) this.d, (IntegrityTokenResponse) obj);
-    }
-
-    public /* synthetic */ fv2(uhb uhbVar, int i, long j, int i2) {
-        this.d = uhbVar;
-        this.a = i;
-        this.b = j;
-        this.c = i2;
     }
 }

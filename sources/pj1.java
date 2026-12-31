@@ -1,49 +1,40 @@
 // default package
 
-import android.view.View;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pj1 implements View.OnClickListener {
+public final /* synthetic */ class pj1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ vj1 b;
+    public final /* synthetic */ gk1 b;
+    public final /* synthetic */ t4b c;
+    public final /* synthetic */ TwoStepVerificationActivity d;
 
-    public /* synthetic */ pj1(vj1 vj1Var, byte b) {
+    public /* synthetic */ pj1(gk1 gk1Var, t4b t4bVar, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
         this.a = b;
-        this.b = vj1Var;
+        this.b = gk1Var;
+        this.c = t4bVar;
+        this.d = twoStepVerificationActivity;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        byte b2 = 0;
-        vj1 vj1Var = this.b;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
+        t4b t4bVar = this.c;
+        gk1 gk1Var = this.b;
         switch (b) {
             case 0:
-                vj1Var.n0(view);
+                gk1Var.D0.setLoading(false);
+                t4bVar.presentFragment(twoStepVerificationActivity);
                 break;
             case 1:
-                vj1Var.w.n(vj1Var.y != null, new mj1(vj1Var, b2), new n1(vj1Var, (byte) 11), 0);
-                vj1Var.N.I(0);
-                vj1Var.N.L(43);
-                vj1Var.h.d();
-                break;
-            case 2:
-                if (!vj1Var.n0) {
-                    vj1Var.s0();
-                    break;
-                } else if (vj1Var.e0) {
-                    vj1Var.e0 = false;
-                    vj1Var.u0();
-                    break;
-                }
+                gk1Var.J0.setLoading(false);
+                t4bVar.presentFragment(twoStepVerificationActivity);
                 break;
             default:
-                if (!vj1Var.e0) {
-                    vj1Var.e0 = true;
-                    vj1Var.u0();
-                    break;
-                }
+                gk1Var.J0.setLoading(false);
+                t4bVar.presentFragment(twoStepVerificationActivity);
                 break;
         }
     }

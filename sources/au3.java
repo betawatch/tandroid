@@ -1,182 +1,674 @@
 // default package
 
-import org.telegram.messenger.Utilities;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.graphics.Matrix;
+import android.graphics.PointF;
+import android.graphics.SurfaceTexture;
+import android.hardware.Camera;
+import android.os.Build;
+import android.view.MotionEvent;
+import android.view.ViewConfiguration;
+import org.telegram.messenger.a;
+import org.telegram.messenger.camera.CameraSessionWrapper;
+import org.telegram.messenger.camera.CameraView;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class au3 {
-    public final int[] a;
-    public final long[] b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
+public abstract class au3 extends CameraView {
+    public static final int[] e0 = {1893745684, -215458996, -862041025, -1258375037, -1320049076, -215749424, 1901578030, -215451421, 1908491424, -1321491332, -1155551678, 1908524435, 976847578, -1489198134, 1910814392, -713271737, -2010722764, 1407170066, -821405251, -1394190955, -1394190055, 1407170066, 1407159934, 1407172057, 1231389747, -2076538925, 41497626, 846150482, -1198092731, -251277614, -2073158771, 1273004781};
+    public final Matrix H;
+    public boolean I;
+    public boolean J;
+    public boolean K;
+    public boolean L;
+    public float M;
+    public float N;
+    public long O;
+    public final Matrix P;
+    public zt3 Q;
+    public zt3 R;
+    public final float[] S;
+    public float T;
+    public float U;
+    public float V;
+    public float W;
+    public boolean a;
+    public float a0;
+    public final PointF b;
+    public final float[] b0;
+    public final PointF c;
+    public float[] c0;
+    public float d;
+    public float[] d0;
+    public double e;
     public boolean f;
-    public boolean g;
-    public int h;
+    public boolean h;
+    public final Matrix n;
+    public final Matrix r;
+    public boolean s;
+    public float w;
+    public boolean x;
+    public final Matrix y;
 
-    public au3(String str, String str2) {
-        String[] split;
-        int[] iArr = new int[4];
-        this.a = iArr;
-        long[] jArr = new long[4];
-        this.b = jArr;
-        String[] split2 = str.split("_");
-        if (split2.length >= 11) {
-            iArr[0] = Utilities.A(split2[0]).intValue();
-            iArr[1] = Utilities.A(split2[1]).intValue();
-            iArr[2] = Utilities.A(split2[2]).intValue();
-            iArr[3] = Utilities.A(split2[3]).intValue();
-            jArr[0] = Utilities.A(split2[4]).intValue();
-            jArr[1] = Utilities.A(split2[5]).intValue();
-            jArr[2] = Utilities.A(split2[6]).intValue();
-            jArr[3] = Utilities.A(split2[7]).intValue();
-            this.c = Utilities.A(split2[8]).intValue() == 1;
-            this.d = Utilities.A(split2[9]).intValue() == 1;
-            this.g = Utilities.A(split2[10]).intValue() == 1;
-            if (split2.length >= 12) {
-                this.f = Utilities.A(split2[11]).intValue() == 1;
-                split = null;
-            } else {
-                split = str2.split("_");
-                this.f = Utilities.A(split[11]).intValue() == 1;
-            }
-            if (split2.length >= 13) {
-                this.h = Utilities.A(split2[12]).intValue();
-            } else {
-                split = split == null ? str2.split("_") : split;
-                this.h = Utilities.A(split[12]).intValue();
-            }
-            if (split2.length >= 14) {
-                this.e = Utilities.A(split2[13]).intValue() == 1;
-            } else {
-                this.e = Utilities.A((split == null ? str2.split("_") : split)[13]).intValue() == 1;
-            }
-        }
+    public au3(Context context, boolean z) {
+        super(context, z, false);
+        this.b = new PointF();
+        this.c = new PointF();
+        this.n = new Matrix();
+        this.r = new Matrix();
+        this.y = new Matrix();
+        this.H = new Matrix();
+        this.I = true;
+        this.P = new Matrix();
+        this.S = new float[2];
+        this.b0 = new float[2];
+        this.a = g0(context);
     }
 
-    public final boolean a(au3 au3Var) {
-        int[] iArr = this.a;
-        int i = iArr[0];
-        int[] iArr2 = au3Var.a;
-        if (i == iArr2[0] && iArr[1] == iArr2[1] && iArr[2] == iArr2[2] && iArr[3] == iArr2[3]) {
-            long[] jArr = this.b;
-            long j = jArr[0];
-            long[] jArr2 = au3Var.b;
-            if (j == jArr2[0] && jArr[1] == jArr2[1] && jArr[2] == jArr2[2] && jArr[3] == jArr2[3] && this.c == au3Var.c && this.d == au3Var.d && this.h == au3Var.h && this.e == au3Var.e) {
+    public static boolean f0(Context context, boolean z) {
+        int i = 0;
+        boolean z2 = true;
+        boolean z3 = oia.o() >= 1 && Camera.getNumberOfCameras() > 1 && oia.b();
+        if (!z3) {
+            return z3;
+        }
+        boolean z4 = context != null && context.getPackageManager().hasSystemFeature("android.hardware.camera.concurrent");
+        if (z4 || !z) {
+            return z4;
+        }
+        int hashCode = (Build.MANUFACTURER + " " + Build.DEVICE).toUpperCase().hashCode();
+        while (true) {
+            if (i >= 32) {
+                z2 = z4;
+                break;
+            }
+            if (e0[i] == hashCode) {
+                break;
+            }
+            i++;
+        }
+        if (!z2) {
+            (Build.MANUFACTURER + Build.MODEL).toUpperCase().getClass();
+        }
+        return z2;
+    }
+
+    public static boolean g0(Context context) {
+        return gg7.g1().getBoolean("dual_available", f0(context, true));
+    }
+
+    private Matrix getSavedDualMatrix() {
+        String string = gg7.g1().getString("dualmatrix", null);
+        if (string != null) {
+            String[] split = string.split(";");
+            if (split.length == 9) {
+                float[] fArr = new float[9];
+                for (int i = 0; i < split.length; i++) {
+                    try {
+                        fArr[i] = Float.parseFloat(split[i]);
+                    } catch (Exception e) {
+                        qe4.g(e, true);
+                        return null;
+                    }
+                }
+                Matrix matrix = new Matrix();
+                matrix.setValues(fArr);
+                return matrix;
+            }
+        }
+        return null;
+    }
+
+    public static void j0(boolean z) {
+        boolean f0 = f0(a.b, false);
+        if (gg7.w1(zhf.w0).r4.C3.f) {
+            try {
+                b7e b7eVar = new b7e();
+                qzb qzbVar = new qzb();
+                qzbVar.time = ConnectionsManager.getInstance(zhf.w0).getCurrentTime();
+                qzbVar.type = "android_dual_camera";
+                z8c z8cVar = new z8c();
+                t8c t8cVar = new t8c();
+                t8cVar.key = "device";
+                a9c a9cVar = new a9c();
+                a9cVar.value = "" + Build.MANUFACTURER + Build.MODEL;
+                t8cVar.value = a9cVar;
+                z8cVar.value.add(t8cVar);
+                qzbVar.data = z8cVar;
+                qzbVar.peer = (z ? 1 : 0) | (f0 ? 2 : 0);
+                b7eVar.events.add(qzbVar);
+                ConnectionsManager.getInstance(zhf.w0).sendRequest(b7eVar, new mf1((byte) 2));
+            } catch (Exception unused) {
+            }
+        }
+        a.a.getClass();
+    }
+
+    @Override // org.telegram.messenger.camera.CameraView
+    public final void destroy(boolean z, Runnable runnable) {
+        l0();
+        super.destroy(z, runnable);
+    }
+
+    public final void h0(Matrix matrix) {
+        float[] fArr = this.S;
+        fArr[0] = 0.0f;
+        fArr[1] = 0.0f;
+        matrix.mapPoints(fArr);
+        this.T = fArr[0];
+        this.U = fArr[1];
+        fArr[0] = 1.0f;
+        fArr[1] = 0.0f;
+        matrix.mapPoints(fArr);
+        this.V = (float) Math.toDegrees(Math.atan2(fArr[1] - this.U, fArr[0] - this.T));
+        this.W = n3i.a(this.T, this.U, fArr[0], fArr[1]) * 2.0f;
+        fArr[0] = 0.0f;
+        fArr[1] = 1.0f;
+        matrix.mapPoints(fArr);
+        this.a0 = n3i.a(this.T, this.U, fArr[0], fArr[1]) * 2.0f;
+    }
+
+    public final boolean i0(float f, float f2) {
+        if (!isDual()) {
+            return false;
+        }
+        float[] fArr = this.b0;
+        fArr[0] = f;
+        fArr[1] = f2;
+        this.H.mapPoints(fArr);
+        Matrix dualPosition = getDualPosition();
+        Matrix matrix = this.P;
+        dualPosition.invert(matrix);
+        matrix.mapPoints(fArr);
+        int dualShape = getDualShape() % 3;
+        float f3 = (dualShape == 0 || dualShape == 1 || dualShape == 3) ? 0.5625f : 1.0f;
+        float f4 = fArr[0];
+        if (f4 >= -1.0f && f4 <= 1.0f) {
+            float f5 = fArr[1];
+            if (f5 >= (-f3) && f5 <= f3) {
                 return true;
             }
         }
         return false;
     }
 
-    public final boolean b() {
-        int i = 0;
-        while (true) {
-            int[] iArr = this.a;
-            if (i >= iArr.length) {
-                return false;
+    public abstract void k0(boolean z);
+
+    public final void l0() {
+        SharedPreferences.Editor edit = gg7.g1().edit();
+        edit.putBoolean("dualcam", isDual());
+        if (isDual()) {
+            float[] fArr = new float[9];
+            getDualPosition().getValues(fArr);
+            StringBuilder sb = new StringBuilder(ws7.s1);
+            sb.append(fArr[0]);
+            for (int i = 1; i < 9; i++) {
+                sb.append(";");
+                sb.append(fArr[i]);
             }
-            if (iArr[i] != 0) {
-                return true;
+            edit.putString("dualmatrix", sb.toString());
+        } else {
+            edit.remove("dualmatrix");
+        }
+        edit.apply();
+    }
+
+    public final void m0() {
+        Matrix dualPosition = getDualPosition();
+        dualPosition.reset();
+        Matrix savedDualMatrix = getSavedDualMatrix();
+        if (savedDualMatrix != null) {
+            dualPosition.set(savedDualMatrix);
+        } else {
+            dualPosition.postConcat(this.y);
+            float measuredWidth = getMeasuredWidth() * 0.43f;
+            float min = Math.min(getMeasuredWidth(), getMeasuredWidth()) * 0.025f;
+            dualPosition.postScale(measuredWidth / getMeasuredWidth(), (getMeasuredHeight() * 0.43f) / getMeasuredHeight());
+            dualPosition.postTranslate((getMeasuredWidth() - min) - measuredWidth, min);
+            dualPosition.postConcat(this.H);
+        }
+        updateDualPosition();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:11:0x00b6  */
+    /* JADX WARN: Removed duplicated region for block: B:139:0x02ed  */
+    /* JADX WARN: Removed duplicated region for block: B:146:0x051a  */
+    /* JADX WARN: Removed duplicated region for block: B:37:0x02eb  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean n0(MotionEvent motionEvent) {
+        boolean z;
+        double d;
+        float f;
+        boolean z2;
+        float f2;
+        Matrix matrix;
+        float f3;
+        float f4;
+        float width;
+        float f5;
+        zt3 zt3Var;
+        float f6;
+        float f7;
+        if (motionEvent.getAction() == 0) {
+            this.O = System.currentTimeMillis();
+            this.M = motionEvent.getX();
+            this.N = motionEvent.getY();
+            this.R = null;
+            zt3 zt3Var2 = this.Q;
+            if (zt3Var2 != null) {
+                pm.r(zt3Var2);
+                this.Q = null;
             }
-            i++;
+            if (i0(this.M, this.N)) {
+                zt3 zt3Var3 = new zt3(this, (byte) 0);
+                this.Q = zt3Var3;
+                pm.i3(zt3Var3, ViewConfiguration.getLongPressTimeout());
+                z = true;
+                if (isDual()) {
+                    return z;
+                }
+                Matrix dualPosition = getDualPosition();
+                boolean z3 = motionEvent.getPointerCount() > 1;
+                PointF pointF = this.c;
+                if (z3) {
+                    pointF.x = (motionEvent.getX(1) + motionEvent.getX(0)) / 2.0f;
+                    pointF.y = (motionEvent.getY(1) + motionEvent.getY(0)) / 2.0f;
+                    f = n3i.a(motionEvent.getX(0), motionEvent.getY(0), motionEvent.getX(1), motionEvent.getY(1));
+                    d = Math.atan2(motionEvent.getY(1) - motionEvent.getY(0), motionEvent.getX(1) - motionEvent.getX(0));
+                } else {
+                    pointF.x = motionEvent.getX(0);
+                    pointF.y = motionEvent.getY(0);
+                    d = 0.0d;
+                    f = 0.0f;
+                }
+                boolean z4 = this.f;
+                PointF pointF2 = this.b;
+                if (z4 != z3) {
+                    pointF2.x = pointF.x;
+                    pointF2.y = pointF.y;
+                    this.d = f;
+                    this.e = d;
+                    this.f = z3;
+                }
+                float f8 = pointF.x;
+                float f9 = pointF.y;
+                float f10 = pointF2.x;
+                float f11 = pointF2.y;
+                int action = motionEvent.getAction();
+                Matrix matrix2 = this.n;
+                if (action == 0) {
+                    matrix2.set(dualPosition);
+                    matrix2.postConcat(this.y);
+                    this.w = 0.0f;
+                    this.x = false;
+                    float f12 = pointF.x;
+                    f2 = 0.0f;
+                    float f13 = pointF.y;
+                    if (this.c0 == null) {
+                        z2 = z;
+                        this.c0 = new float[8];
+                    } else {
+                        z2 = z;
+                    }
+                    if (this.d0 == null) {
+                        this.d0 = new float[8];
+                    }
+                    int dualShape = getDualShape() % 3;
+                    if (dualShape != 0) {
+                        f6 = 1.0f;
+                        if (dualShape != 1 && dualShape != 3) {
+                            f7 = 1.0f;
+                            float[] fArr = this.c0;
+                            fArr[0] = -1.0f;
+                            float f14 = -f7;
+                            fArr[1] = f14;
+                            fArr[2] = f6;
+                            fArr[3] = f14;
+                            fArr[4] = f6;
+                            fArr[5] = f7;
+                            fArr[6] = -1.0f;
+                            fArr[7] = f7;
+                            matrix2.mapPoints(this.d0, fArr);
+                            float[] fArr2 = this.d0;
+                            float f15 = fArr2[0] - fArr2[2];
+                            float f16 = fArr2[1] - fArr2[3];
+                            double sqrt = Math.sqrt((f16 * f16) + (f15 * f15));
+                            float[] fArr3 = this.d0;
+                            float f17 = fArr3[2] - fArr3[4];
+                            float f18 = fArr3[3] - fArr3[5];
+                            double sqrt2 = Math.sqrt((f18 * f18) + (f17 * f17));
+                            float[] fArr4 = this.d0;
+                            float f19 = fArr4[4] - fArr4[6];
+                            float f20 = fArr4[5] - fArr4[7];
+                            double sqrt3 = Math.sqrt((f20 * f20) + (f19 * f19));
+                            float[] fArr5 = this.d0;
+                            float f21 = fArr5[6] - fArr5[0];
+                            float f22 = fArr5[7] - fArr5[1];
+                            double sqrt4 = Math.sqrt((f22 * f22) + (f21 * f21));
+                            float[] fArr6 = this.d0;
+                            float f23 = fArr6[0] - f12;
+                            float f24 = fArr6[1] - f13;
+                            double sqrt5 = Math.sqrt((f24 * f24) + (f23 * f23));
+                            float[] fArr7 = this.d0;
+                            float f25 = fArr7[2] - f12;
+                            float f26 = fArr7[3] - f13;
+                            double sqrt6 = Math.sqrt((f26 * f26) + (f25 * f25));
+                            float[] fArr8 = this.d0;
+                            float f27 = fArr8[4] - f12;
+                            float f28 = fArr8[5] - f13;
+                            double sqrt7 = Math.sqrt((f28 * f28) + (f27 * f27));
+                            float[] fArr9 = this.d0;
+                            float f29 = fArr9[6] - f12;
+                            float f30 = fArr9[7] - f13;
+                            double sqrt8 = Math.sqrt((f30 * f30) + (f29 * f29));
+                            double d2 = ((sqrt + sqrt5) + sqrt6) / 2.0d;
+                            double d3 = ((sqrt2 + sqrt6) + sqrt7) / 2.0d;
+                            double d4 = ((sqrt3 + sqrt7) + sqrt8) / 2.0d;
+                            double d5 = ((sqrt4 + sqrt8) + sqrt5) / 2.0d;
+                            this.s = (Math.sqrt((d5 - sqrt5) * ((d5 - sqrt8) * ((d5 - sqrt4) * d5))) + (Math.sqrt((d4 - sqrt8) * ((d4 - sqrt7) * ((d4 - sqrt3) * d4))) + (Math.sqrt((d3 - sqrt7) * ((d3 - sqrt6) * ((d3 - sqrt2) * d3))) + Math.sqrt((d2 - sqrt6) * ((d2 - sqrt5) * ((d2 - sqrt) * d2)))))) - (sqrt * sqrt2) >= 1.0d;
+                        }
+                    } else {
+                        f6 = 1.0f;
+                    }
+                    f7 = 0.5625f;
+                    float[] fArr10 = this.c0;
+                    fArr10[0] = -1.0f;
+                    float f142 = -f7;
+                    fArr10[1] = f142;
+                    fArr10[2] = f6;
+                    fArr10[3] = f142;
+                    fArr10[4] = f6;
+                    fArr10[5] = f7;
+                    fArr10[6] = -1.0f;
+                    fArr10[7] = f7;
+                    matrix2.mapPoints(this.d0, fArr10);
+                    float[] fArr22 = this.d0;
+                    float f152 = fArr22[0] - fArr22[2];
+                    float f162 = fArr22[1] - fArr22[3];
+                    double sqrt9 = Math.sqrt((f162 * f162) + (f152 * f152));
+                    float[] fArr32 = this.d0;
+                    float f172 = fArr32[2] - fArr32[4];
+                    float f182 = fArr32[3] - fArr32[5];
+                    double sqrt22 = Math.sqrt((f182 * f182) + (f172 * f172));
+                    float[] fArr42 = this.d0;
+                    float f192 = fArr42[4] - fArr42[6];
+                    float f202 = fArr42[5] - fArr42[7];
+                    double sqrt32 = Math.sqrt((f202 * f202) + (f192 * f192));
+                    float[] fArr52 = this.d0;
+                    float f212 = fArr52[6] - fArr52[0];
+                    float f222 = fArr52[7] - fArr52[1];
+                    double sqrt42 = Math.sqrt((f222 * f222) + (f212 * f212));
+                    float[] fArr62 = this.d0;
+                    float f232 = fArr62[0] - f12;
+                    float f242 = fArr62[1] - f13;
+                    double sqrt52 = Math.sqrt((f242 * f242) + (f232 * f232));
+                    float[] fArr72 = this.d0;
+                    float f252 = fArr72[2] - f12;
+                    float f262 = fArr72[3] - f13;
+                    double sqrt62 = Math.sqrt((f262 * f262) + (f252 * f252));
+                    float[] fArr82 = this.d0;
+                    float f272 = fArr82[4] - f12;
+                    float f282 = fArr82[5] - f13;
+                    double sqrt72 = Math.sqrt((f282 * f282) + (f272 * f272));
+                    float[] fArr92 = this.d0;
+                    float f292 = fArr92[6] - f12;
+                    float f302 = fArr92[7] - f13;
+                    double sqrt82 = Math.sqrt((f302 * f302) + (f292 * f292));
+                    double d22 = ((sqrt9 + sqrt52) + sqrt62) / 2.0d;
+                    double d32 = ((sqrt22 + sqrt62) + sqrt72) / 2.0d;
+                    double d42 = ((sqrt32 + sqrt72) + sqrt82) / 2.0d;
+                    double d52 = ((sqrt42 + sqrt82) + sqrt52) / 2.0d;
+                    this.s = (Math.sqrt((d52 - sqrt52) * ((d52 - sqrt82) * ((d52 - sqrt42) * d52))) + (Math.sqrt((d42 - sqrt82) * ((d42 - sqrt72) * ((d42 - sqrt32) * d42))) + (Math.sqrt((d32 - sqrt72) * ((d32 - sqrt62) * ((d32 - sqrt22) * d32))) + Math.sqrt((d22 - sqrt62) * ((d22 - sqrt52) * ((d22 - sqrt9) * d22)))))) - (sqrt9 * sqrt22) >= 1.0d;
+                } else {
+                    z2 = z;
+                    f2 = 0.0f;
+                }
+                if (motionEvent.getAction() == 2 && this.s) {
+                    if (n3i.a(f8, f9, f10, f11) > pm.M(2.0f) && (zt3Var = this.Q) != null) {
+                        pm.r(zt3Var);
+                        this.Q = null;
+                    }
+                    if (motionEvent.getPointerCount() > 1) {
+                        if (this.d != f2) {
+                            h0(matrix2);
+                            float f31 = f / this.d;
+                            if (this.W * f31 > getWidth() * 0.7f) {
+                                width = getWidth() * 0.7f;
+                                f5 = this.W;
+                            } else {
+                                if (this.W * f31 < getWidth() * 0.2f) {
+                                    width = getWidth() * 0.2f;
+                                    f5 = this.W;
+                                }
+                                matrix2.postScale(f31, f31, f8, f9);
+                            }
+                            f31 = width / f5;
+                            matrix2.postScale(f31, f31, f8, f9);
+                        }
+                        matrix = matrix2;
+                        float degrees = (float) Math.toDegrees(d - this.e);
+                        float f32 = this.w + degrees;
+                        this.w = f32;
+                        if (this.h) {
+                            f3 = 90.0f;
+                        } else {
+                            boolean z5 = Math.abs(f32) > 20.0f;
+                            this.h = z5;
+                            if (z5) {
+                                f3 = 90.0f;
+                            } else {
+                                h0(matrix);
+                                f3 = 90.0f;
+                                this.h = (((float) Math.round(this.V / 90.0f)) * 90.0f) - this.V > 20.0f;
+                            }
+                            if (!this.x) {
+                                pm.c4(this);
+                                this.x = true;
+                            }
+                        }
+                        if (this.h) {
+                            matrix.postRotate(degrees, f8, f9);
+                        }
+                    } else {
+                        matrix = matrix2;
+                        f3 = 90.0f;
+                    }
+                    matrix.postTranslate(f8 - f10, f9 - f11);
+                    Matrix matrix3 = this.r;
+                    matrix3.set(matrix);
+                    h0(matrix3);
+                    float round = (Math.round(this.V / f3) * f3) - this.V;
+                    if (this.h) {
+                        if (Math.abs(round) < 5.0f) {
+                            matrix3.postRotate(round, this.T, this.U);
+                            if (!this.x) {
+                                pm.c4(this);
+                                this.x = true;
+                            }
+                        } else {
+                            this.x = false;
+                        }
+                    }
+                    float f33 = this.T;
+                    if (f33 < f2) {
+                        f4 = f2;
+                        matrix3.postTranslate(-f33, f4);
+                    } else {
+                        f4 = f2;
+                        if (f33 > getWidth()) {
+                            matrix3.postTranslate(getWidth() - this.T, f4);
+                        }
+                    }
+                    float f34 = this.U;
+                    if (f34 < f4) {
+                        matrix3.postTranslate(f4, -f34);
+                    } else if (f34 > getHeight() - pm.M(150.0f)) {
+                        matrix3.postTranslate(0.0f, (getHeight() - pm.M(150.0f)) - this.U);
+                    }
+                    matrix3.postConcat(this.H);
+                    dualPosition.set(matrix3);
+                    updateDualPosition();
+                    float f35 = this.U;
+                    boolean z6 = Math.min(f35, f35 - (this.a0 / 2.0f)) < ((float) pm.M(66.0f));
+                    float f36 = this.U;
+                    boolean z7 = Math.max(f36, (this.a0 / 2.0f) + f36) > ((float) (getHeight() - pm.M(66.0f)));
+                    if (this.J != z6) {
+                        this.J = z6;
+                        neb nebVar = ((tdb) this).f0;
+                        nebVar.s1.a(true, z6, nebVar.m0);
+                    }
+                    if (this.K != z7) {
+                        this.K = z7;
+                        k0(z7);
+                    }
+                }
+                if (motionEvent.getAction() == 1) {
+                    this.h = false;
+                    this.w = 0.0f;
+                    this.x = false;
+                    invalidate();
+                    this.s = false;
+                    if (this.J) {
+                        this.J = false;
+                        neb nebVar2 = ((tdb) this).f0;
+                        nebVar2.s1.a(true, false, nebVar2.m0);
+                    }
+                    if (this.K) {
+                        this.K = false;
+                        k0(false);
+                    }
+                } else if (motionEvent.getAction() == 3) {
+                    this.s = false;
+                    if (this.J) {
+                        this.J = false;
+                        neb nebVar3 = ((tdb) this).f0;
+                        nebVar3.s1.a(true, false, nebVar3.m0);
+                    }
+                    if (this.K) {
+                        this.K = false;
+                        k0(false);
+                    }
+                }
+                pointF2.x = pointF.x;
+                pointF2.y = pointF.y;
+                this.d = f;
+                this.e = d;
+                return this.s || z2;
+            }
+        } else if (motionEvent.getAction() == 1) {
+            if (System.currentTimeMillis() - this.O <= ViewConfiguration.getTapTimeout() && n3i.a(this.M, this.N, motionEvent.getX(), motionEvent.getY()) < pm.M(10.0f)) {
+                if (i0(this.M, this.N)) {
+                    switchCamera();
+                    this.R = null;
+                } else {
+                    this.R = new zt3(this, (byte) 1);
+                }
+            }
+            this.O = -1L;
+            zt3 zt3Var4 = this.Q;
+            if (zt3Var4 != null) {
+                pm.r(zt3Var4);
+                this.Q = null;
+            }
+        } else if (motionEvent.getAction() == 3) {
+            this.O = -1L;
+            this.R = null;
+            zt3 zt3Var5 = this.Q;
+            if (zt3Var5 != null) {
+                pm.r(zt3Var5);
+                this.Q = null;
+            }
+        }
+        z = false;
+        if (isDual()) {
         }
     }
 
-    public final void c(au3 au3Var) {
-        int[] iArr = au3Var.a;
-        int[] iArr2 = this.a;
-        System.arraycopy(iArr, 0, iArr2, 0, iArr2.length);
-        long[] jArr = au3Var.b;
-        long[] jArr2 = this.b;
-        System.arraycopy(jArr, 0, jArr2, 0, jArr2.length);
-        this.c = au3Var.c;
-        this.d = au3Var.d;
-        this.f = au3Var.f;
-        this.h = au3Var.h;
-        this.e = au3Var.e;
-    }
-
-    public final void d(jsb jsbVar) {
-        this.d = jsbVar.audio_preload_next;
-        this.c = jsbVar.video_preload_large;
-        this.f = jsbVar.phonecalls_less_data;
-        this.h = jsbVar.video_upload_maxbitrate;
-        long max = Math.max(512000, jsbVar.photo_size_max);
-        long[] jArr = this.b;
-        int i = 0;
-        jArr[0] = max;
-        jArr[1] = Math.max(512000L, jsbVar.video_size_max);
-        jArr[2] = Math.max(512000L, jsbVar.file_size_max);
-        while (true) {
-            int[] iArr = this.a;
-            if (i >= iArr.length) {
-                this.e = true;
-                return;
+    @Override // org.telegram.messenger.camera.CameraView
+    public final void onDualCameraSuccess() {
+        l0();
+        if (this.L) {
+            tdb tdbVar = (tdb) this;
+            if (gg7.g1().getInt("storysvddualhint", 0) < 2) {
+                pm.i3(new ocb(tdbVar, (byte) 3), 340L);
             }
-            if (jsbVar.photo_size_max == 0 || jsbVar.disabled) {
-                iArr[i] = iArr[i] & (-2);
-            } else {
-                iArr[i] = iArr[i] | 1;
-            }
-            if (jsbVar.video_size_max == 0 || jsbVar.disabled) {
-                iArr[i] = iArr[i] & (-5);
-            } else {
-                iArr[i] = iArr[i] | 4;
-            }
-            if (jsbVar.file_size_max == 0 || jsbVar.disabled) {
-                iArr[i] = iArr[i] & (-9);
-            } else {
-                iArr[i] = iArr[i] | 8;
-            }
-            i++;
+            neb nebVar = tdbVar.f0;
+            nebVar.J0.setValue(tdbVar.isDual());
+            nebVar.J0.setContentDescription(rf6.M0(tdbVar.isDual() ? 2131754882 : 2131754883, null));
         }
+        j0(true);
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        int[] iArr = this.a;
-        sb.append(iArr[0]);
-        sb.append("_");
-        sb.append(iArr[1]);
-        sb.append("_");
-        sb.append(iArr[2]);
-        sb.append("_");
-        sb.append(iArr[3]);
-        sb.append("_");
-        long[] jArr = this.b;
-        sb.append(jArr[0]);
-        sb.append("_");
-        sb.append(jArr[1]);
-        sb.append("_");
-        sb.append(jArr[2]);
-        sb.append("_");
-        sb.append(jArr[3]);
-        sb.append("_");
-        sb.append(this.c ? 1 : 0);
-        sb.append("_");
-        sb.append(this.d ? 1 : 0);
-        sb.append("_");
-        sb.append(this.g ? 1 : 0);
-        sb.append("_");
-        sb.append(this.f ? 1 : 0);
-        sb.append("_");
-        sb.append(this.h);
-        sb.append("_");
-        sb.append(this.e ? 1 : 0);
-        return sb.toString();
+    @Override // org.telegram.messenger.camera.CameraView, org.telegram.messenger.camera.CameraController.ErrorCallback
+    public final void onError(int i, Camera camera, CameraSessionWrapper cameraSessionWrapper) {
+        if (isDual()) {
+            if (!f0(getContext(), false)) {
+                SharedPreferences.Editor edit = gg7.g1().edit();
+                this.a = false;
+                edit.putBoolean("dual_available", false).apply();
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
+                String M0 = rf6.M0(2131751263, null);
+                bf bfVar = alertDialog$Builder.a;
+                bfVar.V = M0;
+                bfVar.X = rf6.M0(2131751264, null);
+                c50.v(null, 2131747363, alertDialog$Builder, null);
+            }
+            j0(false);
+            toggleDual();
+        }
+        if (getCameraSession(0) != null && getCameraSession(0).equals(cameraSessionWrapper)) {
+            resetCamera();
+        }
+        gg7.g1().edit().putBoolean("dualcam", false).remove("dualmatrix").apply();
     }
 
-    public au3(int[] iArr, long j, long j2, long j3, boolean z, boolean z2, boolean z3, boolean z4, int i, boolean z5) {
-        int[] iArr2 = new int[4];
-        this.a = iArr2;
-        this.b = new long[]{j, j2, j3, 524288};
-        System.arraycopy(iArr, 0, iArr2, 0, Math.max(iArr.length, 4));
-        this.c = z;
-        this.d = z2;
-        this.f = z4;
-        this.h = i;
-        this.g = z3;
-        this.e = z5;
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return (motionEvent.getAction() == 0 && i0(motionEvent.getX(), motionEvent.getY())) ? n0(motionEvent) : super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // org.telegram.messenger.camera.CameraView, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        Matrix matrix = this.y;
+        matrix.reset();
+        matrix.postTranslate(1.0f, -1.0f);
+        matrix.postScale(getMeasuredWidth() / 2.0f, (-getMeasuredHeight()) / 2.0f);
+        matrix.invert(this.H);
+    }
+
+    @Override // org.telegram.messenger.camera.CameraView, android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        if (this.I) {
+            if (g0(getContext()) && gg7.g1().getBoolean("dualcam", f0(a.b, false))) {
+                this.L = true;
+                m0();
+                this.dual = true;
+            }
+            this.I = false;
+        }
+        super.onSurfaceTextureAvailable(surfaceTexture, i, i2);
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return super.onTouchEvent(motionEvent) || n0(motionEvent);
+    }
+
+    @Override // org.telegram.messenger.camera.CameraView
+    public void toggleDual() {
+        if (isDual() || this.a) {
+            if (isDual()) {
+                gg7.g1().edit().putBoolean("dualcam", false).remove("dualmatrix").apply();
+            } else {
+                m0();
+            }
+            super.toggleDual();
+        }
     }
 }

@@ -1,26 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class yo0 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ bp0 b;
+    public final /* synthetic */ iqb b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ yjf e;
 
-    public /* synthetic */ yo0(bp0 bp0Var, byte b) {
+    public /* synthetic */ yo0(iqb iqbVar, int i, ArrayList arrayList, yjf yjfVar, byte b) {
         this.a = b;
-        this.b = bp0Var;
+        this.b = iqbVar;
+        this.c = i;
+        this.d = arrayList;
+        this.e = yjfVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        bp0 bp0Var = this.b;
+        yjf yjfVar = this.e;
+        ArrayList arrayList = this.d;
+        int i = this.c;
+        iqb iqbVar = this.b;
         switch (b) {
             case 0:
-                bp0Var.dismiss();
+                if (iqbVar == null) {
+                    fp0.o(i, arrayList);
+                }
+                yjfVar.a(arrayList);
                 break;
             default:
-                bp0Var.onBackPressed();
+                if (iqbVar == null) {
+                    fp0.o(i, arrayList);
+                }
+                yjfVar.a(arrayList);
                 break;
         }
     }

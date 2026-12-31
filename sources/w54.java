@@ -1,28 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Locale;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class w54 implements zv5 {
-    public final boolean a;
+public enum w54 implements Parcelable {
+    b(9),
+    c(11),
+    d(18),
+    e(19),
+    f(20),
+    h(23),
+    n(27),
+    r(28),
+    s(29),
+    w(30),
+    x(35),
+    y(36);
 
-    public w54(boolean z) {
-        this.a = z;
+    public static final Parcelable.Creator<w54> CREATOR = new cti(7);
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    w54(int i) {
+        this.a = i;
     }
 
-    @Override // zv5
-    public final kw7 b() {
-        return null;
+    public static w54 a(int i) {
+        for (w54 w54Var : values()) {
+            if (i == w54Var.a) {
+                return w54Var;
+            }
+        }
+        Locale locale = Locale.US;
+        throw new v54(of4.q(i, "Error code ", " is not supported"));
     }
 
-    @Override // zv5
-    public final boolean isActive() {
-        return this.a;
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Empty{");
-        sb.append(this.a ? "Active" : "New");
-        sb.append('}');
-        return sb.toString();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a);
     }
 }

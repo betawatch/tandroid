@@ -1,52 +1,40 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class fud extends TLMethod {
-    public long allow_paid_stars;
-    public int flags;
-    public String hashtag;
-    public int limit;
-    public int offset_id;
-    public g8c offset_peer;
-    public int offset_rate;
-    public String query;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class fud extends dud {
+    public int dc_id;
+    public byte[] encryption_iv;
+    public byte[] encryption_key;
+    public ArrayList<cyb> file_hashes;
+    public byte[] file_token;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ifd.TLdeserialize(inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "upload.fileCdnRedirect";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "channels.searchPosts";
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.dc_id = inputSerializedData.readInt32(z);
+        this.file_token = inputSerializedData.readByteArray(z);
+        this.encryption_key = inputSerializedData.readByteArray(z);
+        this.encryption_iv = inputSerializedData.readByteArray(z);
+        this.file_hashes = Vector.deserialize(inputSerializedData, new ctd((byte) 6), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-221973939);
-        int flag = TLObject.setFlag(this.flags, 1, this.hashtag != null);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.query != null);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.hashtag);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeString(this.query);
-        }
-        outputSerializedData.writeInt32(this.offset_rate);
-        this.offset_peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.offset_id);
-        outputSerializedData.writeInt32(this.limit);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeInt64(this.allow_paid_stars);
-        }
+        outputSerializedData.writeInt32(-242427324);
+        outputSerializedData.writeInt32(this.dc_id);
+        outputSerializedData.writeByteArray(this.file_token);
+        outputSerializedData.writeByteArray(this.encryption_key);
+        outputSerializedData.writeByteArray(this.encryption_iv);
+        Vector.serialize(outputSerializedData, this.file_hashes);
     }
 }

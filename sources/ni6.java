@@ -1,131 +1,32 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.os.Bundle;
-import android.os.SystemClock;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.TimeUnit;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
-import org.webrtc.JniCommon;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ni6 implements Runnable {
+public final /* synthetic */ class ni6 implements te {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
+    public final /* synthetic */ tl6 b;
 
-    public /* synthetic */ ni6(byte b, long j) {
+    public /* synthetic */ ni6(tl6 tl6Var, byte b) {
         this.a = b;
-        this.b = j;
+        this.b = tl6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // te
+    public final void q(bf bfVar, int i) {
+        byte b = this.a;
+        tl6 tl6Var = this.b;
+        switch (b) {
             case 0:
-                long j = this.b;
-                ConcurrentHashMap concurrentHashMap = new ConcurrentHashMap();
-                ConcurrentHashMap concurrentHashMap2 = new ConcurrentHashMap();
-                boolean[] zArr = {true};
-                try {
-                    ArrayList arrayList = new ArrayList();
-                    arrayList.add("core");
-                    String[] strArr = qi6.a;
-                    for (int i = 0; i < 82; i++) {
-                        String str = strArr[i];
-                        String[] strArr2 = {str, str + "_in", str + "_out"};
-                        for (int i2 = 0; i2 < 3; i2++) {
-                            String str2 = strArr2[i2];
-                            if (qi6.i(str2)) {
-                                arrayList.add(str2);
-                            }
-                        }
-                    }
-                    ExecutorService newFixedThreadPool = Executors.newFixedThreadPool(4);
-                    int size = arrayList.size();
-                    for (int i3 = 0; i3 < size; i3++) {
-                        newFixedThreadPool.execute(new me5((String) arrayList.get(i3), (Serializable) concurrentHashMap, (Serializable) concurrentHashMap2, (Object) zArr, (byte) 13));
-                    }
-                    newFixedThreadPool.shutdown();
-                    if (!newFixedThreadPool.awaitTermination(1L, TimeUnit.MINUTES)) {
-                        newFixedThreadPool.shutdownNow();
-                        zArr[0] = false;
-                    }
-                    SharedPreferences.Editor edit = mk7.g1().edit();
-                    for (Map.Entry entry : concurrentHashMap.entrySet()) {
-                        edit.putLong("ltr_size_" + ((String) entry.getKey()), ((Long) entry.getValue()).longValue());
-                    }
-                    if (zArr[0]) {
-                        edit.putLong("ltr_sizes_checked", j);
-                    }
-                    edit.apply();
-                    qi6.h = zArr[0] ? 0L : SystemClock.elapsedRealtime();
-                    synchronized (qi6.class) {
-                        qi6.g = false;
-                    }
-                } catch (Throwable th) {
-                    try {
-                        ug4.g(th, true);
-                        synchronized (qi6.class) {
-                            qi6.g = false;
-                        }
-                    } catch (Throwable th2) {
-                        synchronized (qi6.class) {
-                            qi6.g = false;
-                            throw th2;
-                        }
-                    }
-                }
-                nm.h3(new yy5(new HashMap(concurrentHashMap2), (byte) 17));
-                qi6.n();
-                return;
-            case 1:
-                JniCommon.nativeReleaseRef(this.b);
-                return;
-            case 2:
-                long j2 = this.b;
-                e T = LaunchActivity.T();
-                if (T != null) {
-                    T.presentFragment(yv1.ra(j2));
-                    return;
-                }
-                return;
-            case 3:
-                long j3 = this.b;
-                e T2 = LaunchActivity.T();
-                if (T2 != null) {
-                    T2.presentFragment(yv1.ra(j3));
-                    return;
-                }
-                return;
-            case 4:
-                long j4 = this.b;
-                e T3 = LaunchActivity.T();
-                if (T3 != null) {
-                    Bundle bundle = new Bundle();
-                    bundle.putLong("user_id", j4);
-                    bundle.putBoolean("my_profile", true);
-                    bundle.putBoolean("open_gifts", true);
-                    T3.presentFragment(new ProfileActivity(bundle, null));
-                    return;
-                }
-                return;
+                tl6Var.b[tl6Var.a].d();
+                tl6Var.O1(true, true);
+                break;
             default:
-                long j5 = this.b;
-                e T4 = LaunchActivity.T();
-                if (T4 != null) {
-                    T4.presentFragment(yv1.ra(j5));
-                    return;
+                tl6Var.r0 = true;
+                if (tl6Var.a != 0) {
+                    tl6Var.a2(0, true, null, true);
+                    break;
                 }
-                return;
+                break;
         }
     }
 }

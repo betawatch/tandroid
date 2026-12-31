@@ -1,155 +1,174 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
+import android.R;
+import android.app.Activity;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.util.Property;
+import android.graphics.Point;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class rsa extends FrameLayout implements rle {
-    public osa[] a;
-    public dc7[] b;
-    public int[] c;
-    public psa d;
-    public int e;
-    public boolean f;
-    public boolean h;
-    public Paint n;
-    public boolean r;
-    public int s;
+public final class rsa {
+    public static HashMap n;
+    public final double a;
+    public final double b;
+    public final boolean c;
+    public final yi8 d;
+    public final iu5 e;
+    public qsa f;
+    public final int g;
+    public final int h;
+    public boolean i;
+    public final ArrayList j = new ArrayList();
+    public final HashMap k = new HashMap();
+    public int l = 0;
+    public final psa m = new psa(this, 0);
 
-    public static int a(int i) {
-        if (nm.S1()) {
-            return (nm.M(490.0f) - (nm.M(2.0f) * (i - 1))) / i;
+    /* JADX WARN: Multi-variable type inference failed */
+    public rsa(int i, yi8 yi8Var, int i2, int i3) {
+        double d = 1.0d / ((int) pm.r);
+        this.a = d;
+        this.b = d * 4.0d;
+        this.c = i;
+        this.g = i2;
+        this.h = i3;
+        this.d = yi8Var;
+        iu5 iu5Var = new iu5((byte) 2, yi8Var.getContext(), this);
+        this.e = iu5Var;
+        iu5Var.setSurfaceTextureListener(new nv5(this, (byte) 4));
+        iu5Var.setOpaque(false);
+        yi8Var.addView(iu5Var);
+    }
+
+    public static rsa d(int i, View view, ViewGroup viewGroup) {
+        int min;
+        if (view == null) {
+            return null;
         }
-        return (nm.q.x - (nm.M(2.0f) * (i - 1))) / i;
-    }
-
-    public final void b(int i, boolean z, boolean z2) {
-        osa osaVar = this.a[i];
-        FrameLayout frameLayout = osaVar.f;
-        ki2 ki2Var = osaVar.e;
-        if (ki2Var.getVisibility() != 0) {
-            ki2Var.setVisibility(0);
+        HashMap hashMap = n;
+        if (hashMap == null) {
+            hashMap = new HashMap();
+            n = hashMap;
         }
-        ki2Var.a(z, true);
-        AnimatorSet animatorSet = osaVar.h;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            osaVar.h = null;
-        }
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        osaVar.h = animatorSet2;
-        animatorSet2.playTogether(ObjectAnimator.ofFloat(frameLayout, (Property<FrameLayout, Float>) View.SCALE_X, z ? 0.81f : 1.0f), ObjectAnimator.ofFloat(frameLayout, (Property<FrameLayout, Float>) View.SCALE_Y, z ? 0.81f : 1.0f));
-        osaVar.h.setDuration(200L);
-        osaVar.h.addListener(new by8(osaVar, (byte) 27));
-        osaVar.h.start();
-    }
-
-    public final void c(int i, int i2, dc7 dc7Var) {
-        dc7[] dc7VarArr = this.b;
-        dc7VarArr[i] = dc7Var;
-        this.c[i] = i2;
-        osa[] osaVarArr = this.a;
-        if (dc7Var != null) {
-            osaVarArr[i].setVisibility(0);
-            osaVarArr[i].setMessageObject(dc7Var);
-        } else {
-            osaVarArr[i].clearAnimation();
-            osaVarArr[i].setVisibility(4);
-            dc7VarArr[i] = null;
-        }
-    }
-
-    public psa getDelegate() {
-        return this.d;
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        for (int i = 0; i < 6; i++) {
-            this.a[i].invalidate();
-        }
-        super.invalidate();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        View[] viewArr = this.a;
-        int size = this.r ? (View.MeasureSpec.getSize(i) - (nm.M(2.0f) * (this.e - 1))) / this.e : a(this.e);
-        this.h = true;
-        for (int i3 = 0; i3 < this.e; i3++) {
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) viewArr[i3].getLayoutParams();
-            layoutParams.topMargin = this.f ? 0 : nm.M(2.0f);
-            layoutParams.leftMargin = (nm.M(2.0f) + size) * i3;
-            if (i3 != this.e - 1) {
-                layoutParams.width = size;
-            } else if (nm.S1()) {
-                layoutParams.width = nm.M(490.0f) - ((nm.M(2.0f) + size) * (this.e - 1));
+        rsa rsaVar = (rsa) hashMap.get(Integer.valueOf(i));
+        if (rsaVar == null) {
+            int o = oia.o();
+            if (o == 1) {
+                Point point = pm.q;
+                min = Math.min(900, (int) (((point.x + point.y) / 2.0f) * 0.8f));
+            } else if (o != 2) {
+                Point point2 = pm.q;
+                min = Math.min(720, (int) (((point2.x + point2.y) / 2.0f) * 0.7f));
             } else {
-                layoutParams.width = nm.q.x - ((nm.M(2.0f) + size) * (this.e - 1));
+                Point point3 = pm.q;
+                min = Math.min(1280, (int) (((point3.x + point3.y) / 2.0f) * 1.0f));
             }
-            layoutParams.height = size;
-            layoutParams.gravity = 51;
-            viewArr[i3].setLayoutParams(layoutParams);
+            if (viewGroup == null) {
+                return null;
+            }
+            HashMap hashMap2 = n;
+            Integer valueOf = Integer.valueOf(i);
+            yi8 yi8Var = new yi8(viewGroup.getContext(), (byte) 15);
+            viewGroup.addView(yi8Var);
+            rsa rsaVar2 = new rsa(i, yi8Var, min, min);
+            hashMap2.put(valueOf, rsaVar2);
+            rsaVar = rsaVar2;
         }
-        this.h = false;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((this.f ? 0 : nm.M(2.0f)) + size, TLObject.FLAG_30));
+        rsaVar.a(view);
+        return rsaVar;
     }
 
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.h) {
+    public static rsa e(View view) {
+        Activity X = pm.X(view.getContext());
+        ViewGroup viewGroup = null;
+        if (X != null) {
+            View rootView = X.findViewById(R.id.content).getRootView();
+            if (rootView instanceof ViewGroup) {
+                viewGroup = (ViewGroup) rootView;
+            }
+        }
+        return d(0, view, viewGroup);
+    }
+
+    public static void f(boolean z) {
+        qsa qsaVar;
+        HashMap hashMap = n;
+        if (hashMap != null) {
+            for (rsa rsaVar : hashMap.values()) {
+                if (!rsaVar.c && (qsaVar = rsaVar.f) != null) {
+                    qsaVar.b = z;
+                }
+            }
+        }
+    }
+
+    public final void a(View view) {
+        if (this.i) {
             return;
         }
-        super.requestLayout();
-    }
-
-    public void setDelegate(psa psaVar) {
-        this.d = psaVar;
-    }
-
-    public void setIsFirst(boolean z) {
-        this.f = z;
-    }
-
-    public void setItemsCount(int i) {
-        osa[] osaVarArr = this.a;
-        int i2 = 0;
-        while (i2 < osaVarArr.length) {
-            osaVarArr[i2].clearAnimation();
-            osaVarArr[i2].setVisibility(i2 < i ? 0 : 4);
-            i2++;
+        ArrayList arrayList = this.j;
+        if (arrayList.contains(view)) {
+            return;
         }
-        this.e = i;
+        arrayList.add(view);
+        int i = this.l;
+        this.l = i + 1;
+        this.k.put(view, Integer.valueOf(i));
     }
 
-    @Override // rle
-    public final void updateColors() {
-        try {
-            this.n.setColor(yle.v0(null, yle.ui, false));
-            invalidate();
-        } catch (Exception e) {
-            ug4.g(e, true);
+    public final void b(View view) {
+        this.j.remove(view);
+        this.k.remove(view);
+        if (this.i) {
+            return;
         }
+        psa psaVar = this.m;
+        pm.r(psaVar);
+        pm.i3(psaVar, 30L);
     }
 
-    @Override // rle
-    public final void addColorKeys(HashSet hashSet) {
+    public final void c(Canvas canvas, View view, int i, int i2, float f, boolean z) {
+        if (canvas == null || view == null) {
+            return;
+        }
+        canvas.save();
+        Integer num = (Integer) this.k.get(view);
+        if (num == null) {
+            num = 0;
+        }
+        int i3 = this.g;
+        int i4 = this.h;
+        if (i > i3 || i2 > i4) {
+            float max = Math.max(i / i3, i2 / i4);
+            canvas.scale(max, max);
+        }
+        if (num.intValue() % 4 == 1) {
+            canvas.rotate(180.0f, i3 / 2.0f, i4 / 2.0f);
+        }
+        if (num.intValue() % 4 == 2) {
+            canvas.scale(-1.0f, 1.0f, i3 / 2.0f, i4 / 2.0f);
+        }
+        if (num.intValue() % 4 == 3) {
+            canvas.scale(1.0f, -1.0f, i3 / 2.0f, i4 / 2.0f);
+        }
+        iu5 iu5Var = this.e;
+        if (z) {
+            Bitmap bitmap = iu5Var.getBitmap();
+            if (bitmap != null) {
+                Paint paint = new Paint(7);
+                paint.setColor(-1);
+                canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
+                bitmap.recycle();
+            }
+        } else {
+            iu5Var.setAlpha(f);
+            iu5Var.draw(canvas);
+        }
+        canvas.restore();
     }
 }

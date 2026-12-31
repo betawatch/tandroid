@@ -2,14 +2,13 @@ package j$.util;
 
 import java.util.Comparator;
 import java.util.function.Consumer;
-import java.util.function.LongConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class n1 extends j$.time.a implements a1 {
+public final class n1 extends j$.time.a implements Spliterator {
     @Override // j$.util.Spliterator
-    public final /* synthetic */ void forEachRemaining(Consumer consumer) {
-        j$.time.a.j(this, consumer);
+    public final void forEachRemaining(Consumer consumer) {
+        Objects.requireNonNull(consumer);
     }
 
     @Override // j$.util.Spliterator
@@ -28,28 +27,8 @@ public final class n1 extends j$.time.a implements a1 {
     }
 
     @Override // j$.util.Spliterator
-    public final /* synthetic */ boolean tryAdvance(Consumer consumer) {
-        return j$.time.a.A(this, consumer);
-    }
-
-    @Override // j$.time.a, j$.util.d1, j$.util.Spliterator
-    public final /* bridge */ /* synthetic */ a1 trySplit() {
-        return null;
-    }
-
-    @Override // j$.time.a, j$.util.d1, j$.util.Spliterator
-    public final /* bridge */ /* synthetic */ d1 trySplit() {
-        return null;
-    }
-
-    @Override // j$.util.a1
-    public final void forEachRemaining(LongConsumer longConsumer) {
-        Objects.requireNonNull(longConsumer);
-    }
-
-    @Override // j$.util.a1
-    public final boolean tryAdvance(LongConsumer longConsumer) {
-        Objects.requireNonNull(longConsumer);
+    public final boolean tryAdvance(Consumer consumer) {
+        Objects.requireNonNull(consumer);
         return false;
     }
 }

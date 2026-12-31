@@ -1,28 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dk3 implements ubf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ an3 b;
+public final class dk3 extends l86 {
+    public final /* synthetic */ il3 I;
+    public final /* synthetic */ ek3 J;
 
-    public /* synthetic */ dk3(an3 an3Var, byte b) {
-        this.a = b;
-        this.b = an3Var;
+    public dk3(ek3 ek3Var, il3 il3Var) {
+        this.J = ek3Var;
+        this.I = il3Var;
     }
 
-    @Override // ubf
-    public final void a(Object obj) {
-        byte b = this.a;
-        an3 an3Var = this.b;
-        switch (b) {
-            case 0:
-                an3Var.T1 = (Long) obj;
-                an3Var.y5();
-                break;
-            default:
-                an3Var.y4((osb) obj);
-                break;
-        }
+    @Override // l86
+    public final int Q0() {
+        il3 il3Var = this.I;
+        return (il3Var.s == 0 && this.J.d0.F3() && il3Var.w == 2) ? 1 : 0;
     }
 }

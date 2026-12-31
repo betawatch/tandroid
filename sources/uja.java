@@ -1,32 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class uja {
-    public final aka a;
-    public final dt b;
+import android.content.Context;
+import android.graphics.Rect;
 
-    public uja(aka akaVar, dt dtVar) {
-        this.a = akaVar;
-        this.b = dtVar;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class uja extends j09 {
+    public final /* synthetic */ tla y;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uja(tla tlaVar, Context context, h8b h8bVar, sca scaVar, wue wueVar) {
+        super(context, h8bVar, scaVar, wueVar);
+        this.y = tlaVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // j09
+    public final void c() {
+        yja yjaVar;
+        int measuredWidth = getMeasuredWidth();
+        int visualHeight = (int) getVisualHeight();
+        Rect rect = this.w;
+        rect.set(0, 0, measuredWidth, visualHeight);
+        setClipBounds(rect);
+        invalidate();
+        tla tlaVar = this.y;
+        wka[] wkaVarArr = tlaVar.b0;
+        if (wkaVarArr != null) {
+            for (wka wkaVar : wkaVarArr) {
+                if (wkaVar != null && (yjaVar = wkaVar.h) != null) {
+                    int paddingTop = yjaVar.getPaddingTop();
+                    yja yjaVar2 = wkaVar.h;
+                    int paddingLeft = yjaVar2.getPaddingLeft();
+                    int V = tlaVar.V(wkaVar.y);
+                    int paddingRight = wkaVar.h.getPaddingRight();
+                    yja yjaVar3 = wkaVar.h;
+                    int U = tlaVar.U(tlaVar.z0());
+                    yjaVar3.l3 = U;
+                    yjaVar2.setPadding(paddingLeft, V, paddingRight, U);
+                    int paddingTop2 = paddingTop - wkaVar.h.getPaddingTop();
+                    if (paddingTop2 != 0) {
+                        pm.K(wkaVar.h, new zia(wkaVar, paddingTop2, (byte) 2));
+                    }
+                }
+                if (wkaVar != null && wkaVar.n != null) {
+                    tlaVar.O1(wkaVar);
+                }
+            }
         }
-        if (!(obj instanceof uja)) {
-            return false;
+        ml3 ml3Var = tlaVar.G0;
+        if (ml3Var != null) {
+            ml3Var.setTranslationY(tlaVar.B1);
         }
-        uja ujaVar = (uja) obj;
-        return this.a.equals(ujaVar.a) && this.b.equals(ujaVar.b);
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + ((this.a.hashCode() + (q84.b.hashCode() * 31)) * 31);
-    }
-
-    public final String toString() {
-        return "SessionEvent(eventType=" + q84.b + ", sessionData=" + this.a + ", applicationInfo=" + this.b + ')';
     }
 }

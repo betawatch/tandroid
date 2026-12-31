@@ -1,26 +1,35 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class k1d extends rvc {
-    public long user_id;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "updateUser";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class k1d extends g1d {
+    @Override // g1d, org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.user_id = inputSerializedData.readInt64(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(542282808);
-        outputSerializedData.writeInt64(this.user_id);
+        int readInt32 = inputSerializedData.readInt32(z) & (-65);
+        this.flags = readInt32;
+        this.creator = TLObject.hasFlag(readInt32, 1);
+        this.isDefault = TLObject.hasFlag(this.flags, 2);
+        this.for_chat = TLObject.hasFlag(this.flags, 32);
+        this.id = inputSerializedData.readInt64(z);
+        this.access_hash = inputSerializedData.readInt64(z);
+        this.slug = inputSerializedData.readString(z);
+        this.title = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            d1d TLdeserialize = d1d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            ArrayList<d1d> arrayList = new ArrayList<>();
+            arrayList.add(TLdeserialize);
+            this.settings = arrayList;
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.installs_count = inputSerializedData.readInt32(z);
+        }
     }
 }

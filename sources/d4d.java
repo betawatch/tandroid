@@ -1,30 +1,58 @@
 // default package
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnum;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public enum d4d implements TLEnum {
-    a(-350921608),
-    b(-613324265),
-    c(1065266307),
-    d(-405400550);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class d4d extends a2d {
+    public long chat_instance;
+    public byte[] data;
+    private int flags;
+    public fxb message;
+    public int msg_id;
+    public bnc peer;
+    public long query_id;
+    public long user_id;
 
-    private final int constructor;
-
-    d4d(int i) {
-        this.constructor = i;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateEphemeralBotCallbackQuery";
     }
 
-    @Override // org.telegram.tgnet.TLEnum
-    public final /* synthetic */ boolean is(TLObject tLObject) {
-        return mob.d(this, tLObject);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.query_id = inputSerializedData.readInt64(z);
+        this.user_id = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.peer = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.msg_id = inputSerializedData.readInt32(z);
+        this.data = inputSerializedData.readByteArray(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.chat_instance = inputSerializedData.readInt64(z);
+        }
+        this.message = fxb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
-    @Override // org.telegram.tgnet.TLEnum
+    @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(this.constructor);
+        outputSerializedData.writeInt32(2081454550);
+        int flag = TLObject.setFlag(this.flags, 1, this.peer != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt64(this.query_id);
+        outputSerializedData.writeInt64(this.user_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.peer.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeInt32(this.msg_id);
+        outputSerializedData.writeByteArray(this.data);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt64(this.chat_instance);
+        }
+        this.message.serializeToStream(outputSerializedData);
     }
 }

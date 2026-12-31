@@ -15,7 +15,7 @@ import java.util.function.ObjLongConsumer;
 import java.util.function.Supplier;
 import java.util.function.ToLongFunction;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
 public final /* synthetic */ class d1 implements ObjLongConsumer, BiConsumer, IntFunction, LongFunction, Supplier, LongBinaryOperator, ToLongFunction, Consumer, BinaryOperator {
     public final /* synthetic */ byte a;
@@ -129,11 +129,11 @@ public final /* synthetic */ class d1 implements ObjLongConsumer, BiConsumer, In
             case 3:
                 return Long.valueOf(j);
             case 13:
-                return w3.F(j);
+                return x3.D(j);
             case 15:
-                return w3.O(j);
+                return x3.L(j);
             default:
-                return w3.P(j);
+                return x3.M(j);
         }
     }
 

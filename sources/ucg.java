@@ -1,158 +1,297 @@
 // default package
 
-import j$.util.List;
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-import java.util.function.UnaryOperator;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class ucg extends o5g implements List, RandomAccess, j$.util.List {
-    public static final gcg n = new gcg(eeg.w, 0);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class ucg extends View {
+    public int H;
+    public float I;
+    public boolean J;
+    public boolean K;
+    public float L;
+    public float M;
+    public float N;
+    public AnimatorSet O;
+    public tcg P;
+    public boolean Q;
+    public final r30 R;
+    public final Drawable a;
+    public final Drawable b;
+    public final Drawable c;
+    public final Drawable d;
+    public final Drawable e;
+    public final Drawable f;
+    public int h;
+    public int n;
+    public int r;
+    public int s;
+    public int w;
+    public int x;
+    public int y;
 
-    @Override // java.util.List
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
+    public ucg(Context context) {
+        super(context);
+        this.Q = true;
+        this.R = new r30(this);
+        this.a = context.getResources().getDrawable(R.drawable.zoom_minus);
+        this.b = context.getResources().getDrawable(R.drawable.zoom_plus);
+        this.c = context.getResources().getDrawable(R.drawable.zoom_slide);
+        this.d = context.getResources().getDrawable(R.drawable.zoom_slide_a);
+        this.e = context.getResources().getDrawable(R.drawable.zoom_round);
+        this.f = context.getResources().getDrawable(R.drawable.zoom_round_b);
     }
 
-    @Override // java.util.List
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return indexOf(obj) >= 0;
-    }
-
-    @Override // java.util.Collection, java.util.List
-    public final boolean equals(Object obj) {
-        Object next;
-        Object next2;
-        int i;
-        if (obj == this) {
-            return true;
+    public final boolean a(float f) {
+        if (f < 0.0f || f > 1.0f) {
+            return false;
         }
-        if (obj instanceof List) {
-            List list = (List) obj;
-            int size = size();
-            if (size == list.size()) {
-                if (list instanceof RandomAccess) {
-                    for (0; i < size; i + 1) {
-                        Object obj2 = get(i);
-                        Object obj3 = list.get(i);
-                        i = (obj2 == obj3 || (obj2 != null && obj2.equals(obj3))) ? i + 1 : 0;
-                    }
-                    return true;
-                }
-                gcg listIterator = listIterator(0);
-                Iterator it = list.iterator();
-                while (true) {
-                    if (listIterator.hasNext()) {
-                        if (!it.hasNext() || ((next = listIterator.next()) != (next2 = it.next()) && (next == null || !next.equals(next2)))) {
-                            break;
+        AnimatorSet animatorSet = this.O;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+        }
+        this.N = f;
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.O = animatorSet2;
+        animatorSet2.playTogether(ObjectAnimator.ofFloat(this, this.R, f));
+        this.O.setDuration(180L);
+        this.O.addListener(new jsf(this, (byte) 17));
+        this.O.start();
+        return true;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:8:0x0010, code lost:
+    
+        if (r4 > 1.0f) goto L9;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(boolean z, float f) {
+        tcg tcgVar;
+        if (f == this.I) {
+            return;
+        }
+        float f2 = f >= 0.0f ? 1.0f : 0.0f;
+        f = f2;
+        this.I = f;
+        if (z && (tcgVar = this.P) != null) {
+            tcgVar.b(f);
+        }
+        invalidate();
+    }
+
+    public float getZoom() {
+        return this.O != null ? this.N : this.I;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int measuredWidth = getMeasuredWidth() / 2;
+        int measuredHeight = getMeasuredHeight() / 2;
+        boolean z = getMeasuredWidth() > getMeasuredHeight();
+        if (z) {
+            this.h = pm.M(41.0f);
+            this.n = measuredHeight;
+            this.r = getMeasuredWidth() - pm.M(41.0f);
+            this.s = measuredHeight;
+            this.w = pm.M(18.0f) + this.h;
+            this.x = measuredHeight;
+            this.y = this.r - pm.M(18.0f);
+            this.H = measuredHeight;
+        } else {
+            this.h = measuredWidth;
+            this.n = pm.M(41.0f);
+            this.r = measuredWidth;
+            this.s = getMeasuredHeight() - pm.M(41.0f);
+            this.w = measuredWidth;
+            this.x = pm.M(18.0f) + this.n;
+            this.y = measuredWidth;
+            this.H = this.s - pm.M(18.0f);
+        }
+        int M = this.h - pm.M(7.0f);
+        int M2 = this.n - pm.M(7.0f);
+        int M3 = pm.M(7.0f) + this.h;
+        int M4 = pm.M(7.0f) + this.n;
+        Drawable drawable = this.a;
+        drawable.setBounds(M, M2, M3, M4);
+        drawable.draw(canvas);
+        int M5 = this.r - pm.M(7.0f);
+        int M6 = this.s - pm.M(7.0f);
+        int M7 = pm.M(7.0f) + this.r;
+        int M8 = pm.M(7.0f) + this.s;
+        Drawable drawable2 = this.b;
+        drawable2.setBounds(M5, M6, M7, M8);
+        drawable2.draw(canvas);
+        int i = this.y;
+        int i2 = this.w;
+        int i3 = this.H;
+        int i4 = this.x;
+        float f = this.I;
+        int i5 = (int) (((i - i2) * f) + i2);
+        int i6 = (int) (((i3 - i4) * f) + i4);
+        Drawable drawable3 = this.c;
+        Drawable drawable4 = this.d;
+        if (z) {
+            drawable3.setBounds(i2, i4 - pm.M(3.0f), this.y, pm.M(3.0f) + this.x);
+            drawable4.setBounds(this.w, this.x - pm.M(3.0f), i5, pm.M(3.0f) + this.x);
+        } else {
+            drawable3.setBounds(i4, 0, i3, pm.M(6.0f));
+            drawable4.setBounds(this.x, 0, i6, pm.M(6.0f));
+            canvas.save();
+            canvas.rotate(90.0f);
+            canvas.translate(0.0f, (-this.w) - pm.M(3.0f));
+        }
+        drawable3.draw(canvas);
+        drawable4.draw(canvas);
+        if (!z) {
+            canvas.restore();
+        }
+        Drawable drawable5 = this.K ? this.f : this.e;
+        int intrinsicWidth = drawable5.getIntrinsicWidth() / 2;
+        drawable5.setBounds(i5 - intrinsicWidth, i6 - intrinsicWidth, i5 + intrinsicWidth, i6 + intrinsicWidth);
+        drawable5.draw(canvas);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:23:0x006a  */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x01d0  */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        float f;
+        tcg tcgVar;
+        if (!this.Q) {
+            return false;
+        }
+        float x = motionEvent.getX();
+        float y = motionEvent.getY();
+        int action = motionEvent.getAction();
+        boolean z2 = getMeasuredWidth() > getMeasuredHeight();
+        int i = this.w;
+        float f2 = i;
+        float f3 = this.y - i;
+        float f4 = this.I;
+        int i2 = (int) ((f3 * f4) + f2);
+        int i3 = this.x;
+        float f5 = i3;
+        float f6 = this.H - i3;
+        int i4 = (int) ((f4 * f6) + f5);
+        if (action == 1 || action == 0) {
+            if (x < i2 - pm.M(20.0f) || x > pm.M(20.0f) + i2 || y < i4 - pm.M(25.0f) || y > pm.M(25.0f) + i4) {
+                try {
+                    if (x >= this.h - pm.M(16.0f)) {
+                        if (x <= pm.M(16.0f) + this.h && y >= this.n - pm.M(16.0f)) {
+                            if (y <= pm.M(16.0f) + this.n) {
+                                if (action == 1 && a((((float) Math.floor(getZoom() / 0.25f)) * 0.25f) - 0.25f)) {
+                                    performHapticFeedback(3);
+                                } else {
+                                    this.J = true;
+                                }
+                            }
                         }
-                    } else if (!it.hasNext()) {
-                        return true;
                     }
+                    if (x >= this.r - pm.M(16.0f)) {
+                        if (x <= pm.M(16.0f) + this.r && y >= this.s - pm.M(16.0f)) {
+                            if (y <= pm.M(16.0f) + this.s) {
+                                if (action == 1 && a((((float) Math.floor(getZoom() / 0.25f)) * 0.25f) + 0.25f)) {
+                                    performHapticFeedback(3);
+                                } else {
+                                    this.J = true;
+                                }
+                            }
+                        }
+                    }
+                    if (z2) {
+                        if (x >= this.w && x <= this.y) {
+                            if (action == 0) {
+                                this.L = x;
+                                this.J = true;
+                            } else if (Math.abs(this.L - x) <= pm.M(10.0f)) {
+                                float f7 = (x - this.w) / (this.y - r2);
+                                this.I = f7;
+                                tcg tcgVar2 = this.P;
+                                if (tcgVar2 != null) {
+                                    tcgVar2.b(f7);
+                                }
+                                invalidate();
+                            }
+                        }
+                    } else if (y >= this.x && y <= this.H) {
+                        if (action == 1) {
+                            this.M = y;
+                            this.J = true;
+                        } else if (Math.abs(this.M - y) <= pm.M(10.0f)) {
+                            float f8 = (y - this.x) / (this.H - r0);
+                            this.I = f8;
+                            tcg tcgVar3 = this.P;
+                            if (tcgVar3 != null) {
+                                tcgVar3.b(f8);
+                            }
+                            invalidate();
+                        }
+                    }
+                } catch (Exception unused) {
                 }
+            } else if (action == 0) {
+                this.K = true;
+                this.L = x - i2;
+                this.M = y - i4;
+                invalidate();
             }
-        }
-        return false;
-    }
-
-    @Override // java.util.Collection, java.util.List
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    @Override // java.util.List
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
+            z = true;
+            if (action == 1) {
+                this.J = false;
+                this.K = false;
+                invalidate();
             }
+            return !z || this.J || this.K || super.onTouchEvent(motionEvent);
         }
-        return -1;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final /* synthetic */ Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override // java.util.List
-    public final int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
+        if (action == 2 && this.K) {
+            if (z2) {
+                f = ((x + this.L) - f2) / f3;
+                this.I = f;
+            } else {
+                f = ((y + this.M) - f5) / f6;
+                this.I = f;
             }
+            float f9 = 0.0f;
+            if (f < 0.0f) {
+                this.I = 0.0f;
+            } else {
+                f9 = 1.0f;
+                if (f > 1.0f) {
+                    this.I = 1.0f;
+                }
+                tcgVar = this.P;
+                if (tcgVar != null) {
+                    tcgVar.b(f);
+                }
+                invalidate();
+            }
+            f = f9;
+            tcgVar = this.P;
+            if (tcgVar != null) {
+            }
+            invalidate();
         }
-        return -1;
-    }
-
-    @Override // java.util.List
-    public final /* synthetic */ ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override // o5g
-    public int p(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
+        z = false;
+        if (action == 1) {
         }
-        return size;
+        if (z) {
+        }
     }
 
-    @Override // java.util.List
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List, j$.util.List
-    public final /* synthetic */ void replaceAll(UnaryOperator unaryOperator) {
-        List.-CC.$default$replaceAll(this, unaryOperator);
-    }
-
-    @Override // java.util.List
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List, j$.util.List
-    public final /* synthetic */ void sort(Comparator comparator) {
-        List.-CC.$default$sort(this, comparator);
-    }
-
-    @Override // java.util.List
-    /* renamed from: y */
-    public ucg subList(int i, int i2) {
-        ndi.c(i, i2, size());
-        int i3 = i2 - i;
-        return i3 == size() ? this : i3 == 0 ? eeg.w : new mcg(this, i, i3);
-    }
-
-    @Override // java.util.List
-    /* renamed from: z, reason: merged with bridge method [inline-methods] */
-    public final gcg listIterator(int i) {
-        ndi.b(i, size());
-        return isEmpty() ? n : new gcg(this, i);
+    public void setDelegate(tcg tcgVar) {
+        this.P = tcgVar;
     }
 }

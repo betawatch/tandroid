@@ -4,7 +4,7 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final class f extends AnimatorListenerAdapter {
     public final /* synthetic */ ChatActivityEnterView a;
@@ -16,22 +16,22 @@ public final class f extends AnimatorListenerAdapter {
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
         ChatActivityEnterView chatActivityEnterView = this.a;
-        xf9 xf9Var = chatActivityEnterView.l1;
-        if (xf9Var != null && xf9Var.V0 != null) {
-            chatActivityEnterView.D5 = new bz1(this, animator, (byte) 3);
+        ma9 ma9Var = chatActivityEnterView.l1;
+        if (ma9Var != null && ma9Var.V0 != null) {
+            chatActivityEnterView.D5 = new ay1(this, animator, (byte) 3);
             return;
         }
-        gy1 gy1Var = chatActivityEnterView.j1;
-        if (gy1Var != null) {
-            gy1Var.setVisibility(8);
+        fx1 fx1Var = chatActivityEnterView.j1;
+        if (fx1Var != null) {
+            fx1Var.setVisibility(8);
         }
-        xf9 xf9Var2 = chatActivityEnterView.l1;
-        if (xf9Var2 != null) {
-            xf9Var2.setVisibility(8);
+        ma9 ma9Var2 = chatActivityEnterView.l1;
+        if (ma9Var2 != null) {
+            ma9Var2.setVisibility(8);
         }
         chatActivityEnterView.g5 = 0.0f;
-        chatActivityEnterView.d1();
-        chatActivityEnterView.T0();
+        chatActivityEnterView.e1();
+        chatActivityEnterView.U0();
         ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.F2;
         if (recordCircle != null) {
             recordCircle.i();

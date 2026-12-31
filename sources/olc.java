@@ -2,59 +2,29 @@
 
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public abstract class olc extends TLObject {
-    public long access_hash;
-    public long admin_id;
-    public boolean conference_supported;
-    public ArrayList<dmc> connections = new ArrayList<>();
-    public d0c custom_parameters;
-    public int date;
-    public byte[] g_a_hash;
-    public byte[] g_a_or_b;
-    public byte[] g_b;
-    public long id;
-    public long key_fingerprint;
-    public boolean need_debug;
-    public boolean need_rating;
-    public boolean p2p_allowed;
-    public long participant_id;
-    public ulc protocol;
-    public plc reason;
-    public int receive_date;
-    public boolean video;
+public class olc extends wjc {
+    public ArrayList<wjc> items = new ArrayList<>();
 
-    public static olc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject cmcVar;
-        switch (i) {
-            case -1770029977:
-                cmcVar = new cmc();
-                break;
-            case -987599081:
-                cmcVar = new bmc();
-                break;
-            case 347139340:
-                cmcVar = new amc();
-                break;
-            case 810769141:
-                cmcVar = new wlc();
-                break;
-            case 912311057:
-                cmcVar = new xlc();
-                break;
-            case 1355435489:
-                cmcVar = new ylc();
-                break;
-            case 1399245077:
-                cmcVar = new zlc();
-                break;
-            default:
-                cmcVar = null;
-                break;
-        }
-        return (olc) TLObject.TLdeserialize("PhoneCall", cmcVar, inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "pageBlockSlideshow";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.items = Vector.deserialize(inputSerializedData, new une((byte) 14), z);
+        this.caption = ylc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(52401552);
+        Vector.serialize(outputSerializedData, this.items);
+        this.caption.serializeToStream(outputSerializedData);
     }
 }

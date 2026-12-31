@@ -2,7 +2,7 @@ package j$.util.stream;
 
 import java.util.function.IntConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
 public final class w0 extends b1 {
     public final /* synthetic */ byte l;
@@ -16,18 +16,18 @@ public final class w0 extends b1 {
     }
 
     @Override // j$.util.stream.a
-    public final n5 M(int i, n5 n5Var) {
+    public final p5 M(int i, p5 p5Var) {
         switch (this.l) {
             case 0:
-                return new v0(this, n5Var, (byte) 1);
+                return new v0(this, p5Var, (byte) 1);
             case 1:
-                return new v0(this, n5Var, (byte) 2);
+                return new v0(this, p5Var, (byte) 2);
             case 2:
-                return new y0(this, n5Var);
+                return new y0(this, p5Var);
             case 3:
-                return new a5(this, n5Var, (byte) 3);
+                return new b5(this, p5Var, (byte) 3);
             default:
-                return new z4(this, n5Var);
+                return new d5(this, p5Var);
         }
     }
 

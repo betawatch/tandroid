@@ -1,507 +1,281 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.text.SpannableString;
-import android.text.TextUtils;
-import android.util.LongSparseArray;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import android.hardware.Sensor;
+import android.hardware.SensorManager;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public abstract class ft0 extends FrameLayout implements rle, ax7 {
-    public static LongSparseArray I;
-    public static LongSparseArray J;
-    public static final int[] K = {2, 3, 4, 5, 6};
-    public int H;
-    public final e a;
-    public final int b;
-    public final ule c;
-    public final long d;
-    public final jfb e;
-    public final ArrayList f;
-    public final ArrayList h;
-    public final qs0 n;
-    public final pjf r;
-    public Boolean s;
-    public int w;
-    public float x;
-    public ValueAnimator y;
+public final class ft0 {
+    public final SensorManager a;
+    public Sensor b;
+    public long c;
+    public Sensor d;
+    public long e;
+    public Sensor f;
+    public Sensor g;
+    public long h;
+    public Sensor i;
+    public long j;
+    public sw0 k;
+    public boolean l;
+    public mz m;
+    public ct0 o;
+    public ct0 q;
+    public ct0 s;
+    public final bt0 n = new bt0(this, (byte) 0);
+    public final bt0 p = new bt0(this, (byte) 1);
+    public final dt0 r = new dt0(this);
+    public final et0 t = new et0(this);
 
-    public ft0(Context context, e eVar, long j) {
-        super(context);
-        this.f = new ArrayList();
-        this.h = new ArrayList();
-        this.s = null;
-        this.w = nm.q.y;
-        this.H = Utilities.j(apa.q1, 6, 2);
-        this.a = eVar;
-        int currentAccount = eVar.getCurrentAccount();
-        this.b = currentAccount;
-        ule resourceProvider = eVar.getResourceProvider();
-        this.c = resourceProvider;
-        this.d = j;
-        setBackgroundColor(yle.s(yle.u0(yle.X5, resourceProvider), yle.q1(0.04f, yle.u0(yle.A6, resourceProvider))));
-        LongSparseArray longSparseArray = J;
-        if (longSparseArray == null) {
-            longSparseArray = new LongSparseArray();
-            J = longSparseArray;
-        }
-        long j2 = currentAccount;
-        LongSparseArray longSparseArray2 = (LongSparseArray) longSparseArray.get(j2);
-        if (longSparseArray2 == null) {
-            LongSparseArray longSparseArray3 = J;
-            LongSparseArray longSparseArray4 = new LongSparseArray();
-            longSparseArray3.put(j2, longSparseArray4);
-            longSparseArray2 = longSparseArray4;
-        }
-        jfb jfbVar = (jfb) longSparseArray2.get(j);
-        if (jfbVar == null) {
-            jfb jfbVar2 = new jfb(currentAccount, j, "", null);
-            longSparseArray2.put(j, jfbVar2);
-            jfbVar = jfbVar2;
-        }
-        this.e = jfbVar;
-        dqa dqaVar = (dqa) this;
-        qs0 qs0Var = new qs0(dqaVar, context);
-        this.n = qs0Var;
-        qs0Var.setAllowDisallowInterceptTouch(true);
-        qs0Var.setAdapter(new ap0((byte) 1, context, dqaVar));
-        addView(qs0Var, euh.e(-1, -1, ex7.D1));
-        pjf l = qs0Var.l(9, true);
-        this.r = l;
-        l.r = 12;
-        l.setPreTabClick(new ag0(dqaVar, (byte) 12));
-        addView(l, euh.e(-1, 42, 48));
-        i(false);
+    public ft0(Context context) {
+        this.a = (SensorManager) context.getSystemService("sensor");
     }
 
-    public final void a(String str) {
-        e eVar = this.a;
-        if (eVar == null || eVar.getParentActivity() == null) {
+    public static int a(long j) {
+        if (j >= 160) {
+            return 3;
+        }
+        return j >= 60 ? 2 : 1;
+    }
+
+    public final void b() {
+        if (this.l) {
             return;
         }
-        w22 w22Var = new w22(eVar.getParentActivity(), eVar, false, false, false, this.c);
-        w22Var.X0(1, false);
-        w22Var.f2 = true;
-        w22Var.e2 = false;
-        w22Var.y2.setText(fj6.M0(2131752044, null));
-        w22Var.s1.getClass();
-        ChatAttachAlertPhotoLayout.D0();
-        w22Var.g3 = new d57((Object) this, (Object) w22Var, (Object) str, (byte) 11);
-        w22Var.v0();
-        w22Var.show();
+        this.l = true;
+        SensorManager sensorManager = this.a;
+        if (sensorManager != null) {
+            Sensor sensor = this.b;
+            if (sensor != null) {
+                sensorManager.unregisterListener(this.n, sensor);
+            }
+            mz mzVar = this.m;
+            if (mzVar != null) {
+                pm.r(mzVar);
+                this.m = null;
+            }
+            Sensor sensor2 = this.d;
+            if (sensor2 != null) {
+                sensorManager.unregisterListener(this.p, sensor2);
+            }
+            ct0 ct0Var = this.o;
+            if (ct0Var != null) {
+                pm.r(ct0Var);
+                this.o = null;
+            }
+            Sensor sensor3 = this.g;
+            dt0 dt0Var = this.r;
+            if (sensor3 != null) {
+                sensorManager.unregisterListener(dt0Var, sensor3);
+            }
+            Sensor sensor4 = this.f;
+            if (sensor4 != null) {
+                sensorManager.unregisterListener(dt0Var, sensor4);
+            }
+            ct0 ct0Var2 = this.q;
+            if (ct0Var2 != null) {
+                pm.r(ct0Var2);
+                this.q = null;
+            }
+            Sensor sensor5 = this.i;
+            if (sensor5 != null) {
+                sensorManager.unregisterListener(this.t, sensor5);
+            }
+            ct0 ct0Var3 = this.s;
+            if (ct0Var3 != null) {
+                pm.r(ct0Var3);
+                this.s = null;
+            }
+        }
     }
 
-    public final void b(String str) {
-        jfb jfbVar;
-        TLRPC.MessageMedia messageMedia;
-        if (TextUtils.isEmpty(str)) {
-            return;
+    public final boolean c(long j) {
+        SensorManager sensorManager = this.a;
+        if (sensorManager == null) {
+            return false;
         }
-        this.e.G.remove(str);
-        this.h.remove(str);
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.f;
-            if (i >= arrayList.size()) {
-                jfbVar = null;
-                break;
-            }
-            jfbVar = (jfb) arrayList.get(i);
-            if (jfbVar != null && TextUtils.equals(jfbVar.E, str)) {
-                break;
-            } else {
-                i++;
-            }
-        }
-        if (jfbVar != null) {
-            ArrayList arrayList2 = jfbVar.i;
-            dsd dsdVar = new dsd();
-            int i2 = this.b;
-            dsdVar.bot = mk7.w1(i2).s1(this.d);
-            dsdVar.lang_code = str;
-            for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                TL_stories.StoryItem storyItem = ((dc7) arrayList2.get(i3)).l;
-                if (storyItem != null && (messageMedia = storyItem.media) != null) {
-                    dsdVar.media.add(mk7.s5(messageMedia));
-                }
-            }
-            ConnectionsManager.getInstance(i2).sendRequest(dsdVar, null);
-        }
-        i(true);
-        this.r.f(-1, 0);
-    }
-
-    public abstract boolean c(dc7 dc7Var);
-
-    public final boolean d() {
-        jfb jfbVar;
-        View currentView = this.n.getCurrentView();
-        if (!(currentView instanceof bt0) || (jfbVar = ((bt0) currentView).a) == null) {
-            return true;
-        }
-        ArrayList arrayList = jfbVar.i;
-        for (int i = 0; i < arrayList.size(); i++) {
-            if (!c((dc7) arrayList.get(i))) {
+        if (this.b == null) {
+            Sensor defaultSensor = sensorManager.getDefaultSensor(1);
+            this.b = defaultSensor;
+            if (defaultSensor == null) {
                 return false;
+            }
+            this.c = j;
+            if (!this.l) {
+                sensorManager.registerListener(this.n, defaultSensor, a(j));
             }
         }
         return true;
     }
 
-    @Override // ax7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = ex7.G5;
-        qs0 qs0Var = this.n;
-        int i4 = 0;
-        if (i != i3) {
-            if (i == ex7.E5) {
-                i(true);
-                View[] viewPages = qs0Var.getViewPages();
-                int length = viewPages.length;
-                while (i4 < length) {
-                    View view = viewPages[i4];
-                    if (view instanceof bt0) {
-                        ((bt0) view).n.f();
-                    }
-                    i4++;
-                }
-                return;
-            }
-            return;
+    public final boolean d(long j) {
+        SensorManager sensorManager = this.a;
+        if (sensorManager == null) {
+            return false;
         }
-        Object obj = objArr[0];
-        jfb jfbVar = this.e;
-        if (obj == jfbVar) {
-            i(true);
-            View[] viewPages2 = qs0Var.getViewPages();
-            int length2 = viewPages2.length;
-            while (i4 < length2) {
-                View view2 = viewPages2[i4];
-                if (view2 instanceof bt0) {
-                    bt0 bt0Var = (bt0) view2;
-                    if (bt0Var.a == jfbVar) {
-                        bt0Var.n.f();
-                    }
-                }
-                i4++;
+        if (this.d == null) {
+            Sensor defaultSensor = sensorManager.getDefaultSensor(4);
+            this.d = defaultSensor;
+            if (defaultSensor == null) {
+                return false;
             }
-            return;
-        }
-        if (this.f.indexOf(obj) >= 0) {
-            for (View view3 : qs0Var.getViewPages()) {
-                if (view3 instanceof bt0) {
-                    bt0 bt0Var2 = (bt0) view3;
-                    if (bt0Var2.a == objArr[0]) {
-                        bt0Var2.n.f();
-                    }
-                }
+            this.e = j;
+            if (!this.l) {
+                sensorManager.registerListener(this.p, defaultSensor, a(j));
             }
         }
+        return true;
     }
 
-    public abstract boolean e(dc7 dc7Var);
-
-    public final void f() {
-        jfb jfbVar;
-        View currentView = this.n.getCurrentView();
-        if (!(currentView instanceof bt0) || (jfbVar = ((bt0) currentView).a) == null) {
-            return;
+    public final boolean e(long j, boolean z) {
+        Sensor sensor;
+        SensorManager sensorManager = this.a;
+        if (sensorManager == null) {
+            return false;
         }
-        ArrayList arrayList = jfbVar.i;
-        for (int i = 0; i < arrayList.size(); i++) {
-            if (!c((dc7) arrayList.get(i))) {
-                e((dc7) arrayList.get(i));
+        et0 et0Var = this.t;
+        dt0 dt0Var = this.r;
+        if (z) {
+            if (this.i != null) {
+                ct0 ct0Var = this.s;
+                if (ct0Var != null) {
+                    pm.r(ct0Var);
+                    this.s = null;
+                }
+                if (!this.l && (sensor = this.i) != null) {
+                    sensorManager.unregisterListener(et0Var, sensor);
+                }
+                this.i = null;
             }
-        }
-    }
-
-    public abstract boolean g(dc7 dc7Var);
-
-    public String getBotPreviewsSubtitle() {
-        int i;
-        int i2;
-        TLRPC.MessageMedia messageMedia;
-        StringBuilder sb = new StringBuilder();
-        View currentView = this.n.getCurrentView();
-        if (currentView instanceof bt0) {
-            jfb jfbVar = ((bt0) currentView).a;
-            if (jfbVar != null) {
-                ArrayList arrayList = jfbVar.i;
-                i = 0;
-                i2 = 0;
-                for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    dc7 dc7Var = (dc7) arrayList.get(i3);
-                    TL_stories.StoryItem storyItem = dc7Var.l;
-                    if (storyItem != null && (messageMedia = storyItem.media) != null) {
-                        if (dc7.Y4(messageMedia.document)) {
-                            i2++;
-                        } else if (dc7Var.l.media.photo != null) {
-                            i++;
-                        }
+            if (this.f == null || this.g == null) {
+                this.g = sensorManager.getDefaultSensor(1);
+                Sensor defaultSensor = sensorManager.getDefaultSensor(2);
+                this.f = defaultSensor;
+                Sensor sensor2 = this.g;
+                if (sensor2 == null || defaultSensor == null) {
+                    return false;
+                }
+                this.h = j;
+                if (!this.l) {
+                    sensorManager.registerListener(dt0Var, sensor2, a(j));
+                    sensorManager.registerListener(dt0Var, this.f, a(j));
+                    return true;
+                }
+            }
+        } else {
+            if (this.f != null || this.g != null) {
+                ct0 ct0Var2 = this.q;
+                if (ct0Var2 != null) {
+                    pm.r(ct0Var2);
+                    this.q = null;
+                }
+                if (!this.l) {
+                    Sensor sensor3 = this.g;
+                    if (sensor3 != null) {
+                        sensorManager.unregisterListener(dt0Var, sensor3);
+                    }
+                    Sensor sensor4 = this.f;
+                    if (sensor4 != null) {
+                        sensorManager.unregisterListener(dt0Var, sensor4);
                     }
                 }
-            } else {
-                i = 0;
-                i2 = 0;
+                this.g = null;
+                this.f = null;
             }
-            if (i == 0 && i2 == 0) {
-                return fj6.M0(2131752960, null);
-            }
-            if (i > 0) {
-                sb.append(fj6.G(i, "Images", new Object[0]));
-            }
-            if (i2 > 0) {
-                if (sb.length() > 0) {
-                    sb.append(", ");
+            if (this.i == null) {
+                Sensor defaultSensor2 = sensorManager.getDefaultSensor(15);
+                this.i = defaultSensor2;
+                if (defaultSensor2 == null) {
+                    return false;
                 }
-                sb.append(fj6.G(i2, "Videos", new Object[0]));
-            }
-        }
-        return sb.toString();
-    }
-
-    public String getCurrentLang() {
-        View view;
-        jfb jfbVar;
-        qs0 qs0Var = this.n;
-        View[] viewPages = qs0Var.getViewPages();
-        if (Math.abs(qs0Var.getCurrentPosition() - qs0Var.getPositionAnimated()) >= 0.5f || (view = viewPages[1]) == null) {
-            view = viewPages[0];
-        }
-        if (!(view instanceof bt0) || (jfbVar = ((bt0) view).a) == null) {
-            return null;
-        }
-        return jfbVar.E;
-    }
-
-    public jfb getCurrentList() {
-        jfb jfbVar;
-        View currentView = this.n.getCurrentView();
-        if (!(currentView instanceof bt0) || (jfbVar = ((bt0) currentView).a) == null) {
-            return null;
-        }
-        return jfbVar;
-    }
-
-    public ch9 getCurrentListView() {
-        View currentView = this.n.getCurrentView();
-        if (currentView instanceof bt0) {
-            return ((bt0) currentView).c;
-        }
-        return null;
-    }
-
-    public int getItemsCount() {
-        jfb jfbVar;
-        View currentView = this.n.getCurrentView();
-        if (!(currentView instanceof bt0) || (jfbVar = ((bt0) currentView).a) == null) {
-            return 0;
-        }
-        return jfbVar.i.size();
-    }
-
-    public int getStartedTrackingX() {
-        return 0;
-    }
-
-    public final void h() {
-        jfb jfbVar;
-        View currentView = this.n.getCurrentView();
-        if (!(currentView instanceof bt0) || (jfbVar = ((bt0) currentView).a) == null) {
-            return;
-        }
-        ArrayList arrayList = jfbVar.i;
-        for (int i = 0; i < arrayList.size(); i++) {
-            if (c((dc7) arrayList.get(i))) {
-                g((dc7) arrayList.get(i));
-            }
-        }
-    }
-
-    public final void i(boolean z) {
-        jfb jfbVar;
-        fib fibVar;
-        ArrayList arrayList = new ArrayList(this.e.G);
-        ArrayList arrayList2 = this.h;
-        int size = arrayList2.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList2.get(i);
-            i++;
-            String str = (String) obj;
-            if (!arrayList.contains(str)) {
-                arrayList.add(str);
-            }
-        }
-        xfb S1 = mk7.w1(this.b).S1();
-        long j = this.d;
-        ArrayList E = S1.E(j);
-        if (E != null) {
-            int size2 = E.size();
-            int i2 = 0;
-            while (i2 < size2) {
-                Object obj2 = E.get(i2);
-                i2++;
-                wfb wfbVar = (wfb) obj2;
-                if (wfbVar != null && (fibVar = wfbVar.c) != null && fibVar.J0 == j && !TextUtils.isEmpty(fibVar.K0) && !arrayList.contains(fibVar.K0)) {
-                    arrayList.add(fibVar.K0);
+                this.j = j;
+                if (!this.l) {
+                    sensorManager.registerListener(et0Var, defaultSensor2, a(j));
                 }
             }
         }
-        ArrayList arrayList3 = this.f;
-        ArrayList arrayList4 = new ArrayList(arrayList3);
-        arrayList3.clear();
-        int size3 = arrayList.size();
-        int i3 = 0;
-        while (i3 < size3) {
-            Object obj3 = arrayList.get(i3);
-            i3++;
-            String str2 = (String) obj3;
-            int i4 = 0;
-            while (true) {
-                if (i4 >= arrayList4.size()) {
-                    jfbVar = null;
-                    break;
-                } else {
-                    if (TextUtils.equals(((jfb) arrayList4.get(i4)).E, str2)) {
-                        jfbVar = (jfb) arrayList4.get(i4);
-                        break;
-                    }
-                    i4++;
-                }
-            }
-            if (jfbVar == null) {
-                jfb jfbVar2 = new jfb(this.b, this.d, str2, null);
-                jfbVar2.H(null);
-                jfbVar = jfbVar2;
-            }
-            arrayList3.add(jfbVar);
-        }
-        qs0 qs0Var = this.n;
-        qs0Var.n(true);
-        SpannableString spannableString = new SpannableString("+ ".concat(fj6.M0(2131746242, null)));
-        to2 to2Var = new to2(R.drawable.msg_filled_plus, 0);
-        to2Var.L = 0.9f;
-        to2Var.M = 0.9f;
-        to2Var.K = 0.85f;
-        spannableString.setSpan(to2Var, 0, 1, 33);
-        pjf pjfVar = this.r;
-        pjfVar.a(-1, spannableString);
-        pjfVar.b();
-        boolean z2 = arrayList3.size() + 1 > 1;
-        Boolean bool = this.s;
-        if (bool == null || bool.booleanValue() != z2) {
-            ValueAnimator valueAnimator = this.y;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            this.s = Boolean.valueOf(z2);
-            if (!z) {
-                this.x = z2 ? 1.0f : 0.0f;
-                pjfVar.setTranslationY(nm.M(z2 ? 0.0f : -42.0f));
-                qs0Var.setTranslationY(nm.M(z2 ? 42.0f : 0.0f));
-                return;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.x, z2 ? 1.0f : 0.0f);
-            this.y = ofFloat;
-            ofFloat.addUpdateListener(new f0(this, (byte) 19));
-            this.y.addListener(new y7((Object) this, z2, (byte) 6));
-            this.y.setDuration(320L);
-            this.y.setInterpolator(i63.h);
-            this.y.start();
-        }
+        return true;
     }
 
-    public final void j() {
-        View currentView = this.n.getCurrentView();
-        if (currentView instanceof bt0) {
-            bt0 bt0Var = (bt0) currentView;
-            us0 us0Var = bt0Var.c;
-            for (int i = 0; i < us0Var.getChildCount(); i++) {
-                View childAt = us0Var.getChildAt(i);
-                if (childAt instanceof qsa) {
-                    qsa qsaVar = (qsa) childAt;
-                    qsaVar.j(bt0Var.J.c(qsaVar.getMessageObject()), true);
-                }
+    public final boolean f() {
+        SensorManager sensorManager = this.a;
+        if (sensorManager == null) {
+            return false;
+        }
+        Sensor sensor = this.b;
+        if (sensor == null) {
+            return true;
+        }
+        if (!this.l) {
+            sensorManager.unregisterListener(this.n, sensor);
+        }
+        mz mzVar = this.m;
+        if (mzVar != null) {
+            pm.r(mzVar);
+            this.m = null;
+        }
+        this.b = null;
+        return true;
+    }
+
+    public final boolean g() {
+        SensorManager sensorManager = this.a;
+        if (sensorManager == null) {
+            return false;
+        }
+        Sensor sensor = this.d;
+        if (sensor == null) {
+            return true;
+        }
+        if (!this.l) {
+            sensorManager.unregisterListener(this.p, sensor);
+        }
+        ct0 ct0Var = this.o;
+        if (ct0Var != null) {
+            pm.r(ct0Var);
+            this.o = null;
+        }
+        this.d = null;
+        return true;
+    }
+
+    public final boolean h() {
+        SensorManager sensorManager = this.a;
+        if (sensorManager == null) {
+            return false;
+        }
+        Sensor sensor = this.g;
+        if (sensor == null && this.f == null && this.i == null) {
+            return true;
+        }
+        if (!this.l) {
+            dt0 dt0Var = this.r;
+            if (sensor != null) {
+                sensorManager.unregisterListener(dt0Var, sensor);
+            }
+            Sensor sensor2 = this.f;
+            if (sensor2 != null) {
+                sensorManager.unregisterListener(dt0Var, sensor2);
+            }
+            Sensor sensor3 = this.i;
+            if (sensor3 != null) {
+                sensorManager.unregisterListener(this.t, sensor3);
             }
         }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        LongSparseArray longSparseArray = I;
-        if (longSparseArray == null) {
-            longSparseArray = new LongSparseArray();
-            I = longSparseArray;
+        ct0 ct0Var = this.q;
+        if (ct0Var != null) {
+            pm.r(ct0Var);
+            this.q = null;
         }
-        int i = this.b;
-        long j = i;
-        LongSparseArray longSparseArray2 = (LongSparseArray) longSparseArray.get(j);
-        if (longSparseArray2 == null) {
-            LongSparseArray longSparseArray3 = I;
-            LongSparseArray longSparseArray4 = new LongSparseArray();
-            longSparseArray3.put(j, longSparseArray4);
-            longSparseArray2 = longSparseArray4;
+        ct0 ct0Var2 = this.s;
+        if (ct0Var2 != null) {
+            pm.r(ct0Var2);
+            this.s = null;
         }
-        longSparseArray2.put(this.d, this);
-        ex7.f(i).b(this, ex7.G5);
-        ex7.f(i).b(this, ex7.E5);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        LongSparseArray longSparseArray = I;
-        if (longSparseArray == null) {
-            longSparseArray = new LongSparseArray();
-            I = longSparseArray;
-        }
-        int i = this.b;
-        LongSparseArray longSparseArray2 = (LongSparseArray) longSparseArray.get(i);
-        if (longSparseArray2 != null) {
-            longSparseArray2.remove(this.d);
-        }
-        ex7.f(i).n(this, ex7.G5);
-        ex7.f(i).n(this, ex7.E5);
-    }
-
-    public void setVisibleHeight(int i) {
-        this.w = i;
-        View[] viewPages = this.n.getViewPages();
-        if (viewPages != null) {
-            for (View view : viewPages) {
-                if (view instanceof bt0) {
-                    ((bt0) view).setVisibleHeight(i);
-                }
-            }
-        }
-    }
-
-    @Override // rle
-    public final void updateColors() {
-        ule uleVar = this.c;
-        try {
-            setBackgroundColor(yle.s(yle.u0(yle.X5, uleVar), yle.q1(0.04f, yle.u0(yle.A6, uleVar))));
-            invalidate();
-        } catch (Exception e) {
-            ug4.g(e, true);
-        }
-    }
-
-    @Override // rle
-    public final void addColorKeys(HashSet hashSet) {
+        this.g = null;
+        this.f = null;
+        this.i = null;
+        return true;
     }
 }

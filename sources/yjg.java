@@ -1,36 +1,139 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import android.content.ContentResolver;
+import android.content.Context;
+import android.net.Uri;
+import android.os.Binder;
+import android.os.Build;
+import android.os.Process;
+import android.util.Log;
+import j$.util.concurrent.ConcurrentHashMap;
+
 /* loaded from: classes.dex */
-public final class yjg extends pjg {
-    public final f89 a;
+public abstract class yjg {
+    public static final Object f = new Object();
+    public static Context g;
+    public static volatile Boolean h;
+    public final qqf a;
+    public final String b;
+    public final String c;
+    public final Object d;
+    public volatile kjg e = null;
 
-    public yjg(f89 f89Var) {
-        this.a = f89Var;
-    }
-
-    @Override // pjg
-    public final Object a() {
-        return this.a;
-    }
-
-    @Override // pjg
-    public final boolean b() {
-        return true;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof yjg) {
-            return this.a.equals(((yjg) obj).a);
+    public yjg(qqf qqfVar, String str, Object obj) {
+        if (((Uri) qqfVar.b) == null) {
+            qf6.j("Must pass a valid SharedPreferences file name or ContentProvider URI");
+            throw null;
         }
-        return false;
+        this.a = qqfVar;
+        String valueOf = String.valueOf((String) qqfVar.c);
+        this.c = str.length() != 0 ? valueOf.concat(str) : new String(valueOf);
+        String valueOf2 = String.valueOf((String) qqfVar.d);
+        this.b = str.length() != 0 ? valueOf2.concat(str) : new String(valueOf2);
+        this.d = obj;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode() + 1502476572;
+    public static void b(Context context) {
+        Context applicationContext;
+        if (g == null) {
+            synchronized (f) {
+                if ((Build.VERSION.SDK_INT < 24 || !context.isDeviceProtectedStorage()) && (applicationContext = context.getApplicationContext()) != null) {
+                    context = applicationContext;
+                }
+                if (g != context) {
+                    h = null;
+                }
+                g = context;
+            }
+        }
     }
 
-    public final String toString() {
-        return zt6.o("Optional.of(", this.a.toString(), ")");
+    public static Object c(ylg ylgVar) {
+        try {
+            return ylgVar.zzp();
+        } catch (SecurityException unused) {
+            long clearCallingIdentity = Binder.clearCallingIdentity();
+            try {
+                return ylgVar.zzp();
+            } finally {
+                Binder.restoreCallingIdentity(clearCallingIdentity);
+            }
+        }
     }
+
+    public static boolean e() {
+        if (h == null) {
+            Context context = g;
+            if (context == null) {
+                return false;
+            }
+            h = Boolean.valueOf(k6i.a(context, "com.google.android.providers.gsf.permission.READ_GSERVICES", Binder.getCallingPid(), Binder.getCallingUid(), Binder.getCallingPid() == Process.myPid() ? context.getPackageName() : null) == 0);
+        }
+        return h.booleanValue();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:22:0x0091 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0092  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object a() {
+        Object obj;
+        String b;
+        Object obj2 = null;
+        if (g == null) {
+            une.b("Must call PhenotypeFlag.init() first");
+            return null;
+        }
+        if (e() ? ((Boolean) c(new ud3("gms:phenotype:phenotype_flag:debug_bypass_phenotype"))).booleanValue() : false) {
+            String str = this.b;
+            Log.w("PhenotypeFlag", str.length() != 0 ? "Bypass reading Phenotype values for flag: ".concat(str) : new String("Bypass reading Phenotype values for flag: "));
+        } else if (((Uri) this.a.b) != null) {
+            if (this.e == null) {
+                ContentResolver contentResolver = g.getContentResolver();
+                Uri uri = (Uri) this.a.b;
+                ConcurrentHashMap concurrentHashMap = kjg.h;
+                kjg kjgVar = (kjg) concurrentHashMap.get(uri);
+                if (kjgVar == null) {
+                    kjgVar = new kjg(contentResolver, uri);
+                    kjg kjgVar2 = (kjg) concurrentHashMap.putIfAbsent(uri, kjgVar);
+                    if (kjgVar2 == null) {
+                        kjgVar.a.registerContentObserver(kjgVar.b, false, kjgVar.c);
+                    } else {
+                        kjgVar = kjgVar2;
+                    }
+                }
+                this.e = kjgVar;
+            }
+            String str2 = (String) c(new xc9(this, this.e, (byte) 27));
+            if (str2 != null) {
+                obj = d(str2);
+                if (obj == null) {
+                    return obj;
+                }
+                String str3 = this.c;
+                if (e()) {
+                    try {
+                        b = vui.b(g.getContentResolver(), str3);
+                    } catch (SecurityException unused) {
+                        long clearCallingIdentity = Binder.clearCallingIdentity();
+                        try {
+                            b = vui.b(g.getContentResolver(), str3);
+                        } finally {
+                            Binder.restoreCallingIdentity(clearCallingIdentity);
+                        }
+                    }
+                    if (b != null) {
+                        obj2 = d(b);
+                    }
+                }
+                return obj2 != null ? obj2 : this.d;
+            }
+        }
+        obj = null;
+        if (obj == null) {
+        }
+    }
+
+    public abstract Object d(String str);
 }

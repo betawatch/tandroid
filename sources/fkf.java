@@ -1,178 +1,62 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import android.view.TextureView;
-import android.view.WindowManager;
-import java.security.SecureRandom;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.voip.OrientationHelper;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import org.json.JSONArray;
+import org.json.JSONException;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class fkf extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class fkf extends e4 {
+    public static final Parcelable.Creator<fkf> CREATOR = new bng((byte) 22);
+    public final ArrayList a;
 
-    public /* synthetic */ fkf(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public fkf(ArrayList arrayList) {
+        this.a = arrayList;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        switch (this.a) {
-            case 0:
-                gkf gkfVar = (gkf) this.b;
-                gkfVar.i = false;
-                gkfVar.l.setAlpha(35);
-                gkfVar.k.setAlpha(ex7.m1);
-                gkfVar.j.setAlpha(35);
-                gkfVar.c();
-                break;
-            case 1:
-                skf skfVar = ((qkf) this.b).c;
-                skfVar.S = false;
-                skfVar.requestLayout();
-                break;
-            case 2:
-                enf enfVar = (enf) this.b;
-                enfVar.R = 0.0f;
-                enfVar.S = 0.0f;
-                dnf dnfVar = enfVar.d;
-                dnfVar.setScaleX(enfVar.a0);
-                dnfVar.setScaleY(enfVar.a0);
-                TextureView textureView = enfVar.e;
-                if (textureView != null) {
-                    textureView.setScaleX(enfVar.b0);
-                    textureView.setScaleY(enfVar.b0);
+    public final JSONArray b() {
+        try {
+            JSONArray jSONArray = new JSONArray();
+            ArrayList arrayList = this.a;
+            if (arrayList != null) {
+                for (int i = 0; i < arrayList.size(); i++) {
+                    gkf gkfVar = (gkf) arrayList.get(i);
+                    JSONArray jSONArray2 = new JSONArray();
+                    jSONArray2.put((int) gkfVar.c);
+                    jSONArray2.put((int) gkfVar.b);
+                    jSONArray2.put((int) gkfVar.c);
+                    jSONArray.put(i, jSONArray2);
                 }
-                enfVar.setTranslationY(0.0f);
-                enfVar.setTranslationX(0.0f);
-                enfVar.d0 = enfVar.c0;
-                enfVar.f0 = null;
-                break;
-            case 3:
-                hnf hnfVar = (hnf) this.b;
-                hnfVar.U = hnfVar.T ? 1.0f : 0.0f;
-                hnfVar.a(hnfVar.V, hnfVar.W);
-                break;
-            case 4:
-                ((nnf) this.b).c.e();
-                nm.P3(((nnf) this.b).a);
-                if (((nnf) this.b).getParent() != null) {
-                    WindowManager windowManager = (WindowManager) ((nnf) this.b).a.getSystemService("window");
-                    ((nnf) this.b).setVisibility(8);
-                    try {
-                        windowManager.removeView((nnf) this.b);
-                    } catch (Exception unused) {
-                    }
-                    OrientationHelper.cameraRotationDisabled = false;
-                    break;
-                }
-                break;
-            case 5:
-                tnf tnfVar = (tnf) this.b;
-                AnimatorSet animatorSet = tnfVar.U;
-                tnfVar.N = false;
-                tnfVar.a0.e = false;
-                if (tnfVar.b0 && animatorSet != null) {
-                    animatorSet.cancel();
-                    animatorSet.start();
-                }
-                tnfVar.c();
-                break;
-            case 6:
-                ((bof) this.b).e.setVisibility(8);
-                break;
-            case 7:
-            default:
-                super.onAnimationEnd(animator);
-                break;
-            case 8:
-                ((aqf) this.b).o();
-                break;
-            case 9:
-                wrf wrfVar = (wrf) this.b;
-                if (wrfVar.V0 == animator) {
-                    wrfVar.V0 = null;
-                    break;
-                }
-                break;
-            case 10:
-                urf urfVar = (urf) this.b;
-                urfVar.n = false;
-                urfVar.r = null;
-                urfVar.c.setLayerType(0, null);
-                break;
-            case 11:
-                csf csfVar = (csf) this.b;
-                csfVar.R = 0.0f;
-                csfVar.S = 0.0f;
-                csfVar.f0 = null;
-                break;
-            case 12:
-                btf btfVar = (btf) this.b;
-                btfVar.M = null;
-                btfVar.m0 = 1.0f;
-                btfVar.l0 = 0.0f;
-                btfVar.k0 = 0.0f;
-                btfVar.b();
-                break;
-            case 13:
-                quf qufVar = (quf) this.b;
-                EditTextBoldCursor editTextBoldCursor = qufVar.b;
-                if (qufVar.s == animator) {
-                    qufVar.s = null;
-                    qufVar.a.setVisibility(qufVar.H ? 4 : 0);
-                    editTextBoldCursor.setVisibility(qufVar.H ? 0 : 4);
-                    if (qufVar.H && !qufVar.I) {
-                        editTextBoldCursor.requestFocus();
-                        nm.J3(editTextBoldCursor);
-                        break;
-                    }
-                }
-                break;
-            case 14:
-                fvf fvfVar = (fvf) this.b;
-                fvfVar.n = null;
-                fvfVar.d.setVisibility(fvfVar.x ? 4 : 0);
-                fvfVar.f.setVisibility(fvfVar.y ? 0 : 4);
-                break;
-            case 15:
-                ((vzf) this.b).i0 = null;
-                break;
-            case 16:
-                ((w0g) ((bw) this.b).b).c.setVisibility(4);
-                break;
-            case 17:
-                ((e5g) this.b).O = null;
-                break;
+            }
+            return jSONArray;
+        } catch (JSONException e) {
+            v8f.h("Error encoding UvmEntries to JSON object", e);
+            return null;
         }
     }
 
-    @Override // android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator, boolean z) {
-        switch (this.a) {
-            case 7:
-                epf epfVar = (epf) this.b;
-                epfVar.e = epfVar.c;
-                epfVar.f = epfVar.d;
-                SecureRandom secureRandom = Utilities.b;
-                epfVar.c = nm.M(12.0f) + secureRandom.nextInt(nm.M(16.0f));
-                epfVar.d = nm.M(12.0f) + secureRandom.nextInt(nm.M(16.0f));
-                ValueAnimator valueAnimator = epfVar.b;
-                if (valueAnimator != null) {
-                    valueAnimator.start();
-                    break;
-                }
-                break;
-            default:
-                super.onAnimationEnd(animator, z);
-                break;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof fkf)) {
+            return false;
         }
+        ArrayList arrayList = ((fkf) obj).a;
+        ArrayList arrayList2 = this.a;
+        return arrayList2 == null ? arrayList == null : arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2);
+    }
+
+    public final int hashCode() {
+        ArrayList arrayList = this.a;
+        return Arrays.hashCode(new Object[]{arrayList == null ? null : new HashSet(arrayList)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.p(parcel, 1, this.a);
+        o8i.s(parcel, r);
     }
 }

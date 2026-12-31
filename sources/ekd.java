@@ -1,81 +1,31 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnum;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLParseException;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public enum ekd implements TLEnum {
-    a(-891180321),
-    b(8322574),
-    c(1258941372),
-    d(1384777335),
-    e(-1278304028),
-    f(1086091090),
-    h(-1373745011),
-    n(172975040),
-    r(-1432995067),
-    s(276907596);
+public final class ekd extends dkd {
+    public ArrayList<zjd> colors;
+    public int hash;
 
-    private final int constructor;
-
-    ekd(int i) {
-        this.constructor = i;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "help.peerColors";
     }
 
-    public static ekd a(InputSerializedData inputSerializedData, int i, boolean z) {
-        ekd ekdVar;
-        switch (i) {
-            case -1432995067:
-                ekdVar = r;
-                break;
-            case -1373745011:
-                ekdVar = h;
-                break;
-            case -1278304028:
-                ekdVar = e;
-                break;
-            case -891180321:
-                ekdVar = a;
-                break;
-            case 8322574:
-                ekdVar = b;
-                break;
-            case 172975040:
-                ekdVar = n;
-                break;
-            case 276907596:
-                ekdVar = s;
-                break;
-            case 1086091090:
-                ekdVar = f;
-                break;
-            case 1258941372:
-                ekdVar = c;
-                break;
-            case 1384777335:
-                ekdVar = d;
-                break;
-            default:
-                ekdVar = null;
-                break;
-        }
-        if (ekdVar == null) {
-            TLParseException.doThrowOrLog(inputSerializedData, "storage.FileType", i, z);
-        }
-        return ekdVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readInt32(z);
+        this.colors = Vector.deserialize(inputSerializedData, new mid((byte) 6), z);
     }
 
-    @Override // org.telegram.tgnet.TLEnum
-    public final /* synthetic */ boolean is(TLObject tLObject) {
-        return mob.d(this, tLObject);
-    }
-
-    @Override // org.telegram.tgnet.TLEnum
+    @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(this.constructor);
+        outputSerializedData.writeInt32(16313608);
+        outputSerializedData.writeInt32(this.hash);
+        Vector.serialize(outputSerializedData, this.colors);
     }
 }

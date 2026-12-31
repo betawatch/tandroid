@@ -1,67 +1,78 @@
 // default package
 
-import android.view.animation.DecelerateInterpolator;
-import android.view.inputmethod.InputMethodManager;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nz implements Runnable {
+public final class nz extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ xz b;
+    public final /* synthetic */ s12 b;
 
-    public /* synthetic */ nz(xz xzVar, byte b) {
+    public /* synthetic */ nz(s12 s12Var, byte b) {
         this.a = b;
-        this.b = xzVar;
+        this.b = s12Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
         byte b = this.a;
-        xz xzVar = this.b;
+        s12 s12Var = this.b;
         switch (b) {
             case 0:
-                xzVar.b.invalidate();
-                g22 g22Var = xzVar.d;
-                if (g22Var != null) {
-                    g22Var.invalidate();
+                AnimatorSet animatorSet = s12Var.y;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    s12Var.y = null;
+                    s12Var.H = (byte) 0;
                     break;
                 }
                 break;
             case 1:
-                xzVar.q();
+            default:
+                super.onAnimationCancel(animator);
                 break;
             case 2:
-                xzVar.X = false;
-                if (!xzVar.Q) {
-                    xzVar.q();
+                AnimatorSet animatorSet2 = s12Var.y;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    s12Var.y = null;
+                    s12Var.H = (byte) 0;
                     break;
                 }
                 break;
-            case 3:
-                if (!xzVar.Q) {
-                    if (xzVar.e0 >= 0 && xzVar.W.g > 0) {
-                        xzVar.t();
-                        break;
-                    } else {
-                        xzVar.f();
-                        break;
-                    }
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        ata ataVar;
+        byte b = this.a;
+        s12 s12Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = s12Var.y;
+                byte b2 = 1;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    s12Var.y = null;
+                    s12Var.H = (byte) 0;
+                    pm.h3(new mz(this, b2));
+                }
+                ws7.e().k(ws7.m1, 512);
+                break;
+            case 1:
+                if (s12Var.D3 == animator) {
+                    s12Var.D3 = null;
+                    break;
                 }
                 break;
             default:
-                DecelerateInterpolator decelerateInterpolator = xz.t0;
-                uz uzVar = xzVar.b;
-                if (xzVar.e0 >= 0 && uzVar.getWindowToken() != null) {
-                    try {
-                        InputMethodManager inputMethodManager = (InputMethodManager) uzVar.getContext().getSystemService("input_method");
-                        if (inputMethodManager != null && !inputMethodManager.hideSoftInputFromWindow(uzVar.getWindowToken(), 0, new sz(xzVar, xzVar.f0)) && !xzVar.g0) {
-                            nz nzVar = xzVar.h0;
-                            nm.r(nzVar);
-                            nm.i3(nzVar, 2500L);
-                            break;
-                        }
-                    } catch (Exception e) {
-                        ug4.g(e, true);
+                AnimatorSet animatorSet2 = s12Var.y;
+                if (animatorSet2 != null && animatorSet2.equals(animator) && (ataVar = s12Var.U3) != null && !ataVar.f) {
+                    qo1 qo1Var = s12Var.W3;
+                    s12Var.W3 = null;
+                    if (qo1Var != null) {
+                        qo1Var.run();
+                        break;
                     }
                 }
                 break;

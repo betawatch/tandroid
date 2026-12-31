@@ -1,43 +1,38 @@
 // default package
 
-import android.util.Log;
-import j$.util.Objects;
-import java.util.regex.Pattern;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.ThemeEditorView;
+import org.telegram.ui.Components.t;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class ewe {
-    public static final Pattern d = Pattern.compile("[a-zA-Z0-9-_.~%]{1,900}");
-    public final String a;
-    public final String b;
-    public final String c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class ewe extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ThemeEditorView b;
 
-    public ewe(String str, String str2) {
-        String str3;
-        if (str2 == null || !str2.startsWith("/topics/")) {
-            str3 = str2;
-        } else {
-            Log.w("FirebaseMessaging", "Format /topics/topic-name is deprecated. Only 'topic-name' should be used in " + str + ".");
-            str3 = str2.substring(8);
-        }
-        if (str3 == null || !d.matcher(str3).matches()) {
-            ej6.j(zt6.o("Invalid topic name: ", str3, " does not match the allowed format [a-zA-Z0-9-_.~%]{1,900}."));
-            throw null;
-        }
-        this.a = str3;
-        this.b = str;
-        this.c = sh4.r(str, "!", str2);
+    public /* synthetic */ ewe(ThemeEditorView themeEditorView, byte b) {
+        this.a = b;
+        this.b = themeEditorView;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof ewe)) {
-            return false;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ThemeEditorView themeEditorView = this.b;
+        switch (b) {
+            case 0:
+                t tVar = themeEditorView.c;
+                if (tVar != null) {
+                    tVar.setBackground(null);
+                    themeEditorView.j.removeView(themeEditorView.c);
+                    break;
+                }
+                break;
+            default:
+                ave.w1(themeEditorView.o, true, false, false);
+                themeEditorView.a();
+                break;
         }
-        ewe eweVar = (ewe) obj;
-        return this.a.equals(eweVar.a) && this.b.equals(eweVar.b);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.b, this.a);
     }
 }

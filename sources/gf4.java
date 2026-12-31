@@ -1,16 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class gf4 extends im0 {
-    public char g;
-    public int h;
-    public int i;
-    public String j;
-    public String k;
+import java.util.ArrayList;
 
-    @Override // rq6
-    public final void a(xrg xrgVar) {
-        xrgVar.f(this);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class gf4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nf4 b;
+    public final /* synthetic */ y5e c;
+    public final /* synthetic */ Object[] d;
+
+    public /* synthetic */ gf4(nf4 nf4Var, y5e y5eVar, Object[] objArr, byte b) {
+        this.a = b;
+        this.b = nf4Var;
+        this.c = y5eVar;
+        this.d = objArr;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object[] objArr = this.d;
+        nf4 nf4Var = this.b;
+        switch (b) {
+            case 0:
+                nf4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (waa) objArr[4], ((Boolean) objArr[5]).booleanValue());
+                break;
+            default:
+                nf4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (waa) objArr[4], ((Boolean) objArr[5]).booleanValue());
+                break;
+        }
     }
 }

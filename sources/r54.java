@@ -1,31 +1,72 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class r54 extends cg0 {
-    public final /* synthetic */ s54 K;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class r54 extends z2 implements q54, Serializable {
+    public final Enum[] a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r54(s54 s54Var, Context context) {
-        super(context);
-        this.K = s54Var;
+    public r54(Enum[] enumArr) {
+        enumArr.getClass();
+        this.a = enumArr;
     }
 
-    @Override // cg0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        s54 s54Var = this.K;
-        u54 u54Var = s54Var.d;
-        boolean z = s54Var.c;
-        if (z) {
-            return;
+    @Override // z2
+    public final int c() {
+        return this.a.length;
+    }
+
+    @Override // z2, java.util.List, java.util.Collection
+    public final boolean contains(Object obj) {
+        if (!(obj instanceof Enum)) {
+            return false;
         }
-        if (!zz6.e0(u54Var.g1).y0[z ? 1 : 0].contains(Long.valueOf(((juc) getTag()).set.id)) || u54Var.w1 == null) {
-            return;
+        Enum r3 = (Enum) obj;
+        int ordinal = r3.ordinal();
+        Enum[] enumArr = this.a;
+        enumArr.getClass();
+        return ((ordinal < 0 || ordinal >= enumArr.length) ? null : enumArr[ordinal]) == r3;
+    }
+
+    @Override // java.util.List
+    public final Object get(int i) {
+        Enum[] enumArr = this.a;
+        int length = enumArr.length;
+        if (i >= 0 && i < length) {
+            return enumArr[i];
         }
-        canvas.drawCircle(canvas.getWidth() - nm.M(8.0f), nm.M(14.0f), nm.M(3.0f), u54Var.w1);
+        lq3.d(c50.h(i, length, "index: ", ", size: "));
+        return null;
+    }
+
+    @Override // z2, java.util.List
+    public final int indexOf(Object obj) {
+        if (!(obj instanceof Enum)) {
+            return -1;
+        }
+        Enum r4 = (Enum) obj;
+        int ordinal = r4.ordinal();
+        Enum[] enumArr = this.a;
+        enumArr.getClass();
+        if (((ordinal < 0 || ordinal >= enumArr.length) ? null : enumArr[ordinal]) == r4) {
+            return ordinal;
+        }
+        return -1;
+    }
+
+    @Override // z2, java.util.List
+    public final int lastIndexOf(Object obj) {
+        if (!(obj instanceof Enum)) {
+            return -1;
+        }
+        Enum r4 = (Enum) obj;
+        int ordinal = r4.ordinal();
+        Enum[] enumArr = this.a;
+        enumArr.getClass();
+        if (((ordinal < 0 || ordinal >= enumArr.length) ? null : enumArr[ordinal]) == r4) {
+            return ordinal;
+        }
+        return -1;
     }
 }

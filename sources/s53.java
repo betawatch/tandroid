@@ -1,69 +1,177 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.view.View;
+import android.view.ViewConfiguration;
+import android.view.ViewGroup;
+import android.widget.EditText;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class s53 {
-    public boolean a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public boolean h;
-    public int i;
-    public float j;
-    public float k;
-    public float l;
-    public float m;
+public final class s53 extends ViewGroup {
+    public final q53 a;
+    public EditText b;
+    public final View[] c;
+    public View d;
+    public boolean e;
+    public boolean f;
+    public final p53 h;
+    public boolean n;
+    public final p53 r;
+    public int s;
+    public int w;
 
-    /* renamed from: a, reason: merged with bridge method [inline-methods] */
-    public final s53 clone() {
-        s53 s53Var = new s53();
-        s53Var.a = this.a;
-        s53Var.b = this.b;
-        s53Var.c = this.c;
-        s53Var.d = this.d;
-        s53Var.e = this.e;
-        s53Var.f = this.f;
-        s53Var.g = this.g;
-        s53Var.h = this.h;
-        s53Var.i = this.i;
-        s53Var.j = this.j;
-        s53Var.k = this.k;
-        s53Var.l = this.l;
-        s53Var.m = this.m;
-        return s53Var;
-    }
-
-    public final void b(boolean z, float f, float f2, float f3, int i, float f4, float f5, float f6, float f7, float f8, float f9, float f10, boolean z2) {
-        this.a = z;
-        this.b = f;
-        this.c = f2;
-        this.f = f4;
-        this.g = f3;
-        this.i = i;
-        while (true) {
-            int i2 = this.i;
-            if (i2 >= 0) {
-                break;
-            } else {
-                this.i = i2 + 360;
+    /* JADX WARN: Multi-variable type inference failed */
+    public s53(Context context) {
+        super(context);
+        String str;
+        this.c = new View[12];
+        int i = 0;
+        Object[] objArr = 0;
+        this.h = new p53(this, (byte) 0);
+        byte b = 1;
+        this.r = new p53(this, (byte) 1);
+        int i2 = 0;
+        while (i2 < 11) {
+            if (i2 != 9) {
+                switch (i2) {
+                    case 1:
+                        str = "ABC";
+                        break;
+                    case 2:
+                        str = "DEF";
+                        break;
+                    case 3:
+                        str = "GHI";
+                        break;
+                    case 4:
+                        str = "JKL";
+                        break;
+                    case 5:
+                        str = "MNO";
+                        break;
+                    case 6:
+                        str = "PQRS";
+                        break;
+                    case 7:
+                        str = "TUV";
+                        break;
+                    case 8:
+                        str = "WXYZ";
+                        break;
+                    case 9:
+                    default:
+                        str = "";
+                        break;
+                    case 10:
+                        str = "+";
+                        break;
+                }
+                String valueOf = String.valueOf(i2 != 10 ? i2 + 1 : 0);
+                this.c[i2] = new r53(context, valueOf, str);
+                this.c[i2].setOnClickListener(new sc1((Object) this, (Object) valueOf, (byte) 27));
+                addView(this.c[i2]);
             }
+            i2++;
         }
+        q53 q53Var = new q53(this, context, new lh3(context, new j22(this, ViewConfiguration.get(context).getScaledTouchSlop(), b)), objArr == true ? 1 : 0);
+        this.a = q53Var;
+        q53Var.setImageResource(R.drawable.msg_clear_input);
+        bwe.s(q53Var, ave.A6, null, PorterDuff.Mode.SRC_ATOP);
+        int M = pm.M(11.0f);
+        q53Var.setPadding(M, M, M, M);
+        q53Var.setOnClickListener(new u20(b));
+        this.c[11] = q53Var;
+        addView(q53Var);
         while (true) {
-            int i3 = this.i;
-            if (i3 < 360) {
-                this.j = f7;
-                this.k = f8;
-                this.d = f9;
-                this.e = f10;
-                this.l = f5;
-                this.m = f6;
-                this.h = z2;
+            View[] viewArr = this.c;
+            if (i >= viewArr.length) {
                 return;
             }
-            this.i = i3 - 360;
+            View view = viewArr[i];
+            if (view != null) {
+                u8i.b(view, 0.02f, 1.2f);
+                a(i, view);
+            }
+            i++;
         }
+    }
+
+    public static void a(int i, View view) {
+        boolean z = i < 3;
+        int i2 = i % 3;
+        boolean z2 = i2 == 0;
+        boolean z3 = i2 == 2;
+        boolean z4 = i > 8;
+        int i3 = ave.c6;
+        int v0 = ave.v0(null, i3, false);
+        int p = en2.p(ave.v0(null, i3, false), 30);
+        float f = 12.0f;
+        int M = pm.M((z2 && z) ? 24.0f : 12.0f);
+        int M2 = pm.M((z3 && z) ? 24.0f : 12.0f);
+        int M3 = pm.M((z3 && z4) ? 24.0f : 12.0f);
+        if (z2 && z4) {
+            f = 24.0f;
+        }
+        rq9 h0 = ave.h0(M, M2, M3, pm.M(f), v0, p, p);
+        xve M4 = bwe.M(i3);
+        xve g = bwe.g(i3, 30);
+        view.setBackground(h0);
+        bwe.j(view, h0, M4, g, null);
+    }
+
+    @Override // android.view.View
+    public final boolean canScrollHorizontally(int i) {
+        return true;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int E = qp8.E(32.0f, getWidth(), 3);
+        int E2 = qp8.E(42.0f, getHeight(), 4);
+        int i5 = 0;
+        while (true) {
+            View[] viewArr = this.c;
+            if (i5 >= viewArr.length) {
+                return;
+            }
+            int M = pm.M(6.0f) + E;
+            int M2 = pm.M(10.0f) + (M * (i5 % 3));
+            int M3 = pm.M(6.0f) + E2;
+            int M4 = pm.M(10.0f) + (M3 * (i5 / 3));
+            View view = viewArr[i5];
+            if (view != null) {
+                view.layout(M2, M4, M2 + E, M4 + E2);
+            }
+            i5++;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
+        int E = qp8.E(32.0f, getWidth(), 3);
+        int E2 = qp8.E(42.0f, getHeight(), 4);
+        for (View view : this.c) {
+            if (view != null) {
+                view.measure(View.MeasureSpec.makeMeasureSpec(E, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(E2, TLObject.FLAG_30));
+            }
+        }
+    }
+
+    public void setDispatchBackWhenEmpty(boolean z) {
+        this.e = z;
+    }
+
+    public void setEditText(EditText editText) {
+        this.b = editText;
+        this.e = false;
+    }
+
+    public void setViewToFindFocus(View view) {
+        this.d = view;
     }
 }

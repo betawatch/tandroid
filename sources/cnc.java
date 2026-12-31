@@ -1,59 +1,31 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public abstract class cnc extends TLObject {
-    public static cnc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        switch (i) {
-            case -1955338397:
-                tLObject = new knc();
-                break;
-            case -1198497870:
-                tLObject = new jnc();
-                break;
-            case -463335103:
-                tLObject = new onc();
-                break;
-            case -320241333:
-                tLObject = new inc();
-                break;
-            case -156895185:
-                tLObject = new lnc();
-                break;
-            case -135735141:
-                tLObject = new gnc();
-                break;
-            case -125240806:
-                tLObject = new nnc();
-                break;
-            case -123988:
-                tLObject = new hnc();
-                break;
-            case 558242653:
-                tLObject = new enc();
-                break;
-            case 1103656293:
-                mnc mncVar = new mnc();
-                mncVar.chats = new ArrayList<>();
-                tLObject = mncVar;
-                break;
-            case 1698855810:
-                tLObject = new dnc();
-                break;
-            case 1796427406:
-                fnc fncVar = new fnc();
-                fncVar.chats = new ArrayList<>();
-                tLObject = fncVar;
-                break;
-            default:
-                tLObject = null;
-                break;
-        }
-        return (cnc) TLObject.TLdeserialize("PrivacyRule", tLObject, inputSerializedData, i, z);
+public final class cnc extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public int date;
+    public bnc peer_id;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "peerBlocked";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.peer_id = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.date = inputSerializedData.readInt32(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-386039788);
+        this.peer_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.date);
     }
 }

@@ -1,63 +1,63 @@
 // default package
 
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import org.telegram.messenger.beta.R;
+import androidx.car.app.g;
+import androidx.car.app.media.OpenMicrophoneResponse;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class qd1 {
-    public final int a;
-    public final Drawable b;
-    public final m61 c;
-    public final sn d;
-    public final sn e;
-    public final RectF f;
-    public String g;
-    public mie h;
-    public mie i;
-    public float j;
-    public boolean k;
-    public final /* synthetic */ rd1 l;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public abstract class qd1 {
+    public static final int AUDIO_CONTENT_BUFFER_SIZE = 512;
+    public static final String AUDIO_CONTENT_MIME = "audio/l16";
+    public static final int AUDIO_CONTENT_SAMPLING_RATE = 16000;
+    private static final int RECORDSTATE_RECORDING = 1;
+    private static final int RECORDSTATE_REMOTE_CLOSED = 2;
+    private static final int RECORDSTATE_STOPPED = 0;
+    private final g mCarContext;
+    private OpenMicrophoneResponse mOpenMicrophoneResponse;
+    private int mRecordingState = 0;
+    private final Object mRecordingStateLock = new Object();
 
-    public qd1(rd1 rd1Var, int i) {
-        this.l = rd1Var;
-        this.c = new m61(rd1Var);
-        i63 i63Var = i63.h;
-        this.d = new sn(rd1Var, 0L, 260L, i63Var);
-        this.e = new sn(rd1Var, 0L, 260L, i63Var);
-        this.f = new RectF();
-        this.a = i;
-        this.b = rd1Var.getContext().getResources().getDrawable(i < 0 ? R.drawable.caption_arrow_up : R.drawable.caption_arrow_down).mutate();
+    public static qd1 create(g gVar) {
+        throw null;
     }
 
-    public final float a() {
-        float M = nm.M(30.0f);
-        int i = this.a;
-        rd1 rd1Var = this.l;
-        if (i < 0) {
-            float f = M / 2.0f;
-            return Math.max(nm.M(8.0f) + f, (rd1Var.h - nm.M(8.0f)) - f);
+    public int read(byte[] bArr, int i, int i2) {
+        synchronized (this.mRecordingStateLock) {
+            int i3 = this.mRecordingState;
+            if (i3 == 0) {
+                throw new IllegalStateException("Called read before calling startRecording or after calling stopRecording");
+            }
+            if (i3 != 2) {
+                return readInternal(bArr, i, i2);
+            }
+            return -1;
         }
-        return (M / 2.0f) + rd1Var.n + nm.M(8.0f);
     }
 
-    public final void b(String str) {
-        mie mieVar;
-        if (TextUtils.equals(str, this.g)) {
-            return;
+    public abstract int readInternal(byte[] bArr, int i, int i2);
+
+    public void startRecording() {
+        synchronized (this.mRecordingStateLock) {
+            if (this.mRecordingState == 0) {
+                throw null;
+            }
+            throw new IllegalStateException("Cannot start recording if it has started and not been stopped");
         }
-        this.g = str;
-        rd1 rd1Var = this.l;
-        if (str == null) {
-            mieVar = null;
-        } else {
-            mie mieVar2 = new mie(str, 14.0f, nm.o());
-            mieVar2.p = h50.d(110.0f, rd1Var.getWidth(), nm.M(40.0f));
-            mieVar = mieVar2;
-        }
-        this.h = mieVar;
-        rd1Var.invalidate();
     }
+
+    public void stopRecording() {
+        synchronized (this.mRecordingStateLock) {
+            OpenMicrophoneResponse openMicrophoneResponse = this.mOpenMicrophoneResponse;
+            if (openMicrophoneResponse != null) {
+                if (this.mRecordingState != 2) {
+                    openMicrophoneResponse.getCarAudioCallback().onStopRecording();
+                }
+                this.mOpenMicrophoneResponse = null;
+            }
+            stopRecordingInternal();
+            this.mRecordingState = 0;
+        }
+    }
+
+    public abstract void stopRecordingInternal();
 }

@@ -1,16 +1,19 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class eci {
-    public static /* synthetic */ boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, tai taiVar, Object obj, Object obj2) {
-        while (!atomicReferenceFieldUpdater.compareAndSet(taiVar, obj, obj2)) {
-            if (atomicReferenceFieldUpdater.get(taiVar) != obj && atomicReferenceFieldUpdater.get(taiVar) != obj) {
-                return false;
-            }
+public final class eci implements lw7 {
+    public static final eci a = new eci();
+
+    static {
+        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)), 3)));
+    }
+
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return true;
+        throw null;
     }
 }

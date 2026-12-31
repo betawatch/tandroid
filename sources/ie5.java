@@ -1,51 +1,50 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
+import android.view.View;
+import java.util.List;
+import org.telegram.messenger.beta.R;
+import org.telegram.messenger.voip.GroupCallMessage;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ie5 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class ie5 extends ad3 {
+    public final /* synthetic */ ke5 F;
 
-    public /* synthetic */ ie5(fj6 fj6Var, boolean z, int i) {
-        this.a = (byte) 1;
-        this.d = fj6Var;
-        this.b = z;
-        this.c = i;
+    public ie5(ke5 ke5Var) {
+        this.F = ke5Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                nm.h3(new tt1(obj, (Object) tLObject, this.c, this.b, (byte) 5));
-                break;
-            case 1:
-                fj6 fj6Var = (fj6) obj;
-                if (tLObject instanceof Vector) {
-                    nm.h3(new tt1((Object) fj6Var, tLObject, this.b, this.c, (byte) 7));
-                    break;
-                }
-                break;
-            default:
-                ((VoIPService) obj).lambda$startGroupCall$32(this.c, this.b, tLObject, tL_error);
-                break;
+    @Override // ad3
+    public final float A(View view) {
+        return 0.6f;
+    }
+
+    @Override // ipa
+    public final void w(rc9 rc9Var) {
+        p99 p99Var;
+        je5 je5Var;
+        ke5 ke5Var = this.F;
+        he5 he5Var = ke5Var.W0;
+        int b = rc9Var.b();
+        List list = he5Var.c;
+        GroupCallMessage groupCallMessage = null;
+        if (list != null && b >= 0 && b < list.size()) {
+            groupCallMessage = (GroupCallMessage) he5Var.c.get(b);
         }
-    }
-
-    public /* synthetic */ ie5(ax7 ax7Var, int i, boolean z, byte b) {
-        this.a = b;
-        this.d = ax7Var;
-        this.c = i;
-        this.b = z;
+        if (groupCallMessage == null || (p99Var = groupCallMessage.visibleReaction) == null) {
+            return;
+        }
+        View view = rc9Var.a;
+        if (!(view instanceof ce5) || (je5Var = ke5Var.b1) == null) {
+            return;
+        }
+        rd5 rd5Var = ((ic5) je5Var).a;
+        l99 l99Var = new l99(rd5Var.getContext(), null, rd5Var.C1, (ce5) view, null, 0.0f, 0.0f, p99Var, rd5Var.a, 1, false);
+        l99.B = l99Var;
+        i99 i99Var = l99Var.i;
+        i99Var.setTag(R.id.parent_tag, 1);
+        rd5Var.c.addView(i99Var);
+        l99Var.s = true;
+        l99Var.y = System.currentTimeMillis();
     }
 }

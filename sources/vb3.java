@@ -1,6 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import android.content.pm.PackageManager;
+import android.content.pm.Signature;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class vb3 extends Exception {
+public final class vb3 extends ojh {
+    @Override // ojh
+    public final Signature[] g(PackageManager packageManager, String str) {
+        return packageManager.getPackageInfo(str, 64).signatures;
+    }
 }

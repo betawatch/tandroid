@@ -1,49 +1,46 @@
 // default package
 
-import android.util.Log;
-import com.google.firebase.components.ComponentRegistrar;
-import java.lang.reflect.InvocationTargetException;
+import java.util.function.IntSupplier;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ps2 implements f79 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class ps2 extends is2 {
+    public int d;
+    public IntSupplier e;
+    public int f;
+    public int g;
+    public Integer h;
 
-    public /* synthetic */ ps2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public final void u() {
+        this.h = 25;
     }
 
-    @Override // f79
-    public final Object get() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                String str = (String) obj;
-                try {
-                    Class<?> cls = Class.forName(str);
-                    if (ComponentRegistrar.class.isAssignableFrom(cls)) {
-                        return (ComponentRegistrar) cls.getDeclaredConstructor(null).newInstance(null);
-                    }
-                    throw new fz5("Class " + str + " is not an instance of com.google.firebase.components.ComponentRegistrar");
-                } catch (ClassNotFoundException unused) {
-                    Log.w("ComponentDiscovery", "Class " + str + " is not an found.");
-                    return null;
-                } catch (IllegalAccessException e) {
-                    throw new fz5(zt6.o("Could not instantiate ", str, "."), e);
-                } catch (InstantiationException e2) {
-                    throw new fz5(zt6.o("Could not instantiate ", str, "."), e2);
-                } catch (NoSuchMethodException e3) {
-                    throw new fz5(h50.i("Could not instantiate ", str), e3);
-                } catch (InvocationTargetException e4) {
-                    throw new fz5(h50.i("Could not instantiate ", str), e4);
-                }
-            case 1:
-                return (ComponentRegistrar) obj;
-            default:
-                return new ss5((en4) obj);
+    public final qs2 v(oh2 oh2Var) {
+        IntSupplier tu9Var;
+        IntSupplier intSupplier = this.e;
+        if (intSupplier != null) {
+            tu9Var = intSupplier;
+        } else {
+            int i = this.d;
+            r(i >= this.f && i <= this.g, Integer.valueOf(i));
+            tu9Var = new tu9(this.d);
+        }
+        qs2 qs2Var = new qs2(s(), tu9Var, this.f, this.g, this.h, this.a);
+        q(oh2Var, qs2Var);
+        return qs2Var;
+    }
+
+    public final void w(int i) {
+        this.d = i;
+        this.e = null;
+    }
+
+    public final void x(int i, int i2) {
+        if (i > i2) {
+            qf6.j(c50.h(i, i2, "range ", ".."));
+        } else {
+            this.f = i;
+            this.g = i2;
         }
     }
 }

@@ -1,54 +1,32 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLObject;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class jvf implements re, wo3 {
-    public final /* synthetic */ pvf a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class jvf implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kvf b;
 
-    public /* synthetic */ jvf(pvf pvfVar) {
-        this.a = pvfVar;
+    public /* synthetic */ jvf(kvf kvfVar, byte b) {
+        this.a = b;
+        this.b = kvfVar;
     }
 
-    @Override // wo3
-    public final void a(sp6 sp6Var, ArrayList arrayList) {
-        pvf pvfVar = this.a;
-        ArrayList arrayList2 = pvfVar.s;
-        if (pvfVar.r) {
-            return;
-        }
-        arrayList2.clear();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            xo3 xo3Var = (xo3) obj;
-            TLObject tLObject = xo3Var.a;
-            if ((tLObject instanceof k2d) && pvf.m0((k2d) tLObject)) {
-                arrayList2.add((k2d) xo3Var.a);
-            }
-        }
-        xa xaVar = pvfVar.a;
-        if (xaVar != null) {
-            xaVar.j3.O(true);
-        }
-    }
-
-    @Override // re
-    public final void u(ze zeVar, int i) {
-        pvf pvfVar = this.a;
-        try {
-            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-            pvfVar.getParentActivity().startActivity(intent);
-        } catch (Exception e) {
-            ug4.g(e, true);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        kvf kvfVar = this.b;
+        switch (b) {
+            case 0:
+                kvfVar.getClass();
+                kvfVar.U = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                kvfVar.a(kvfVar.V, kvfVar.W);
+                break;
+            default:
+                kvfVar.d0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                kvfVar.invalidate();
+                break;
         }
     }
 }

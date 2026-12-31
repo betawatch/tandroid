@@ -1,216 +1,98 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class vh1 extends ClickableSpan {
-    public final /* synthetic */ byte a = 1;
-    public final int b;
-    public final Object c;
-    public final Object d;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class vh1 {
+    public boolean a;
+    public boolean b;
+    public long c;
+    public boolean d;
+    public boolean e;
+    public int f;
+    public int g;
+    public psd h;
+    public int i = 0;
+    public long j;
+    public iqb k;
+    public boolean l;
+    public boolean m;
 
-    public vh1(bi1 bi1Var, int i, zu0 zu0Var) {
-        this.d = bi1Var;
-        this.b = i;
-        this.c = zu0Var;
-    }
-
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        byte b = this.a;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                final zu0 zu0Var = (zu0) this.c;
-                h16 K = h16.K((bi1) obj, view);
-                final byte b2 = 0;
-                char c = 1;
-                int i = this.b;
-                K.h(new Runnable() { // from class: uh1
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        zu0 zu0Var2 = zu0Var;
-                        switch (b3) {
-                            case 0:
-                                if (zu0Var2.g != 3) {
-                                    zu0Var2.g = 3;
-                                    zu0Var2.c = 0;
-                                    zu0Var2.d = false;
-                                    zu0Var2.i = false;
-                                    zu0Var2.f = 0L;
-                                    zu0Var2.j = null;
-                                    zu0Var2.h = false;
-                                    zu0Var2.a();
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                if (zu0Var2.g != 2) {
-                                    zu0Var2.g = 2;
-                                    zu0Var2.c = 0;
-                                    zu0Var2.d = false;
-                                    zu0Var2.i = false;
-                                    zu0Var2.f = 0L;
-                                    zu0Var2.j = null;
-                                    zu0Var2.h = false;
-                                    zu0Var2.a();
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (zu0Var2.g != 1) {
-                                    zu0Var2.g = 1;
-                                    zu0Var2.c = 0;
-                                    zu0Var2.d = false;
-                                    zu0Var2.i = false;
-                                    zu0Var2.f = 0L;
-                                    zu0Var2.j = null;
-                                    zu0Var2.h = false;
-                                    zu0Var2.a();
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                }, fj6.M0(2131752415, null), i == 3);
-                final byte b3 = 2;
-                boolean z = i == 2;
-                String M0 = fj6.M0(2131752413, null);
-                final char c2 = c == true ? 1 : 0;
-                K.h(new Runnable() { // from class: uh1
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = c2;
-                        zu0 zu0Var2 = zu0Var;
-                        switch (b32) {
-                            case 0:
-                                if (zu0Var2.g != 3) {
-                                    zu0Var2.g = 3;
-                                    zu0Var2.c = 0;
-                                    zu0Var2.d = false;
-                                    zu0Var2.i = false;
-                                    zu0Var2.f = 0L;
-                                    zu0Var2.j = null;
-                                    zu0Var2.h = false;
-                                    zu0Var2.a();
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                if (zu0Var2.g != 2) {
-                                    zu0Var2.g = 2;
-                                    zu0Var2.c = 0;
-                                    zu0Var2.d = false;
-                                    zu0Var2.i = false;
-                                    zu0Var2.f = 0L;
-                                    zu0Var2.j = null;
-                                    zu0Var2.h = false;
-                                    zu0Var2.a();
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (zu0Var2.g != 1) {
-                                    zu0Var2.g = 1;
-                                    zu0Var2.c = 0;
-                                    zu0Var2.d = false;
-                                    zu0Var2.i = false;
-                                    zu0Var2.f = 0L;
-                                    zu0Var2.j = null;
-                                    zu0Var2.h = false;
-                                    zu0Var2.a();
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                }, M0, z);
-                K.h(new Runnable() { // from class: uh1
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        zu0 zu0Var2 = zu0Var;
-                        switch (b32) {
-                            case 0:
-                                if (zu0Var2.g != 3) {
-                                    zu0Var2.g = 3;
-                                    zu0Var2.c = 0;
-                                    zu0Var2.d = false;
-                                    zu0Var2.i = false;
-                                    zu0Var2.f = 0L;
-                                    zu0Var2.j = null;
-                                    zu0Var2.h = false;
-                                    zu0Var2.a();
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                if (zu0Var2.g != 2) {
-                                    zu0Var2.g = 2;
-                                    zu0Var2.c = 0;
-                                    zu0Var2.d = false;
-                                    zu0Var2.i = false;
-                                    zu0Var2.f = 0L;
-                                    zu0Var2.j = null;
-                                    zu0Var2.h = false;
-                                    zu0Var2.a();
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (zu0Var2.g != 1) {
-                                    zu0Var2.g = 1;
-                                    zu0Var2.c = 0;
-                                    zu0Var2.d = false;
-                                    zu0Var2.i = false;
-                                    zu0Var2.f = 0L;
-                                    zu0Var2.j = null;
-                                    zu0Var2.h = false;
-                                    zu0Var2.a();
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                }, fj6.M0(2131752414, null), i == 1);
-                K.Y(5);
-                K.t = false;
-                K.s = (short) 0;
-                K.d0(nm.M(24.0f), -nm.M(24.0f));
-                K.c0();
+    public final void a(psd psdVar) {
+        this.h = psdVar;
+        this.i = 0;
+        this.g = 0;
+        this.d = false;
+        this.a = false;
+        this.e = false;
+        this.c = 0L;
+        if (psdVar.my_boosts.isEmpty()) {
+            this.b = true;
+        }
+        ArrayList<djc> arrayList = psdVar.my_boosts;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            djc djcVar = arrayList.get(i);
+            i++;
+            if (this.j == nth.n(djcVar.peer)) {
+                this.i++;
+            }
+        }
+        if (this.i > 0) {
+            this.d = true;
+        }
+        ArrayList<djc> arrayList2 = psdVar.my_boosts;
+        int size2 = arrayList2.size();
+        int i2 = 0;
+        while (true) {
+            if (i2 >= size2) {
                 break;
-            default:
-                Runnable runnable = (Runnable) obj;
-                if (runnable != null) {
-                    runnable.run();
-                    break;
+            }
+            djc djcVar2 = arrayList2.get(i2);
+            i2++;
+            djc djcVar3 = djcVar2;
+            if (djcVar3.peer == null) {
+                this.g = djcVar3.slot;
+                break;
+            }
+        }
+        if (this.g == 0) {
+            ArrayList arrayList3 = new ArrayList();
+            ArrayList<djc> arrayList4 = psdVar.my_boosts;
+            int size3 = arrayList4.size();
+            int i3 = 0;
+            while (i3 < size3) {
+                djc djcVar4 = arrayList4.get(i3);
+                i3++;
+                djc djcVar5 = djcVar4;
+                bnc bncVar = djcVar5.peer;
+                if (bncVar != null && nth.n(bncVar) != (-this.k.id)) {
+                    arrayList3.add(djcVar5);
                 }
-                break;
+            }
+            if (arrayList3.size() == 1 && ((djc) arrayList3.get(0)).cooldown_until_date == 0) {
+                djc djcVar6 = (djc) arrayList3.get(0);
+                this.c = nth.n(djcVar6.peer);
+                this.g = djcVar6.slot;
+                this.a = true;
+            } else if (arrayList3.size() >= 1) {
+                this.e = true;
+                if (!fp0.k()) {
+                    djc djcVar7 = (djc) arrayList3.get(0);
+                    this.c = nth.n(djcVar7.peer);
+                    this.g = djcVar7.slot;
+                }
+                this.a = true;
+            } else {
+                this.a = false;
+            }
+        } else {
+            this.a = true;
         }
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
-            case 0:
-                textPaint.setUnderlineText(false);
-                textPaint.setColor(textPaint.linkColor);
-                break;
-            default:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                textPaint.setColor(yle.u0(this.b, (ule) this.c));
-                break;
+        if (this.m) {
+            this.a = false;
         }
-    }
-
-    public vh1(int i, ule uleVar, Runnable runnable) {
-        this.b = i;
-        this.c = uleVar;
-        this.d = runnable;
     }
 }

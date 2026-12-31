@@ -2,30 +2,24 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class wld extends TLObject {
-    public static final /* synthetic */ int a = 0;
-    public int dc;
-    public byte[] public_key;
-
+public final class wld extends vld {
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "wallet.holderDc";
+        return "messages.chats";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.dc = inputSerializedData.readInt32(z);
-        this.public_key = inputSerializedData.readByteArray(z);
+        this.chats = Vector.deserialize(inputSerializedData, new zgc((byte) 27), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-103410961);
-        outputSerializedData.writeInt32(this.dc);
-        outputSerializedData.writeByteArray(this.public_key);
+        outputSerializedData.writeInt32(1694474197);
+        Vector.serialize(outputSerializedData, this.chats);
     }
 }

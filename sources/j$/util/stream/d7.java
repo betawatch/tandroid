@@ -1,143 +1,36 @@
 package j$.util.stream;
 
-import j$.util.Objects;
-import j$.util.Spliterator;
-import java.util.Comparator;
-import java.util.function.BooleanSupplier;
-import java.util.function.Supplier;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public abstract class d7 implements Spliterator {
-    public final boolean a;
-    public final a b;
-    public Supplier c;
-    public Spliterator d;
-    public n5 e;
-    public BooleanSupplier f;
-    public long g;
-    public c h;
-    public boolean i;
+public final class d7 {
+    public static final d7 OP;
+    public static final d7 SPLITERATOR;
+    public static final d7 STREAM;
+    public static final d7 TERMINAL_OP;
+    public static final d7 UPSTREAM_TERMINAL_OP;
+    public static final /* synthetic */ d7[] a;
 
-    public d7(a aVar, Supplier supplier, boolean z) {
-        this.b = aVar;
-        this.c = supplier;
-        this.d = null;
-        this.a = z;
+    static {
+        d7 d7Var = new d7("SPLITERATOR", 0);
+        SPLITERATOR = d7Var;
+        d7 d7Var2 = new d7("STREAM", 1);
+        STREAM = d7Var2;
+        d7 d7Var3 = new d7("OP", 2);
+        OP = d7Var3;
+        d7 d7Var4 = new d7("TERMINAL_OP", 3);
+        TERMINAL_OP = d7Var4;
+        d7 d7Var5 = new d7("UPSTREAM_TERMINAL_OP", 4);
+        UPSTREAM_TERMINAL_OP = d7Var5;
+        a = new d7[]{d7Var, d7Var2, d7Var3, d7Var4, d7Var5};
     }
 
-    public final boolean a() {
-        c cVar = this.h;
-        if (cVar == null) {
-            if (this.i) {
-                return false;
-            }
-            c();
-            d();
-            this.g = 0L;
-            this.e.n(this.d.getExactSizeIfKnown());
-            return b();
-        }
-        long j = this.g + 1;
-        this.g = j;
-        boolean z = j < cVar.count();
-        if (z) {
-            return z;
-        }
-        this.g = 0L;
-        this.h.clear();
-        return b();
+    public static d7 valueOf(String str) {
+        return (d7) Enum.valueOf(d7.class, str);
     }
 
-    public final boolean b() {
-        while (this.h.count() == 0) {
-            if (this.e.q() || !this.f.getAsBoolean()) {
-                if (this.i) {
-                    return false;
-                }
-                this.e.end();
-                this.i = true;
-            }
-        }
-        return true;
-    }
-
-    public final void c() {
-        if (this.d == null) {
-            this.d = (Spliterator) this.c.get();
-            this.c = null;
-        }
-    }
-
-    @Override // j$.util.Spliterator
-    public final int characteristics() {
-        c();
-        int i = this.b.f;
-        int i2 = ((~i) >> 1) & b7.j & i & b7.f;
-        return (i2 & 64) != 0 ? (i2 & (-16449)) | (this.d.characteristics() & 16448) : i2;
-    }
-
-    public void d() {
-        r6 r6Var = new r6();
-        this.h = r6Var;
-        Objects.requireNonNull(r6Var);
-        this.e = this.b.R(new l7(r6Var, (byte) 1));
-        this.f = new j$.time.v((byte) 9, this);
-    }
-
-    public d7 e(Spliterator spliterator) {
-        return new m7(this.b, spliterator, this.a);
-    }
-
-    @Override // j$.util.Spliterator
-    public final long estimateSize() {
-        c();
-        return this.d.estimateSize();
-    }
-
-    @Override // j$.util.Spliterator
-    public final Comparator getComparator() {
-        if (j$.time.a.o(this, 4)) {
-            return null;
-        }
-        throw new IllegalStateException();
-    }
-
-    @Override // j$.util.Spliterator
-    public final long getExactSizeIfKnown() {
-        c();
-        if (b7.SIZED.n(this.b.f)) {
-            return this.d.getExactSizeIfKnown();
-        }
-        return -1L;
-    }
-
-    @Override // j$.util.Spliterator
-    public final /* synthetic */ boolean hasCharacteristics(int i) {
-        return j$.time.a.o(this, i);
-    }
-
-    public final String toString() {
-        return String.format("%s[%s]", getClass().getName(), this.d);
-    }
-
-    @Override // j$.util.Spliterator
-    public Spliterator trySplit() {
-        if (!this.a || this.h != null || this.i) {
-            return null;
-        }
-        c();
-        Spliterator trySplit = this.d.trySplit();
-        if (trySplit != null) {
-            return e(trySplit);
-        }
-        return null;
-    }
-
-    public d7(a aVar, Spliterator spliterator, boolean z) {
-        this.b = aVar;
-        this.c = null;
-        this.d = spliterator;
-        this.a = z;
+    public static d7[] values() {
+        return (d7[]) a.clone();
     }
 }

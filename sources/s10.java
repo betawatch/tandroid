@@ -1,27 +1,35 @@
 // default package
 
-import android.content.ContentResolver;
-import android.database.ContentObserver;
-import android.net.Uri;
-import android.os.Handler;
+import android.content.Context;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class s10 extends ContentObserver {
-    public final ContentResolver a;
-    public final Uri b;
-    public final /* synthetic */ t10 c;
+public final /* synthetic */ class s10 implements nib {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Context b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public s10(t10 t10Var, Handler handler, ContentResolver contentResolver, Uri uri) {
-        super(handler);
-        this.c = t10Var;
-        this.a = contentResolver;
-        this.b = uri;
+    public /* synthetic */ s10(Context context, byte b) {
+        this.a = b;
+        this.b = context;
     }
 
-    @Override // android.database.ContentObserver
-    public final void onChange(boolean z) {
-        this.c.q();
+    @Override // nib
+    public final Object get() {
+        byte b = this.a;
+        Context context = this.b;
+        switch (b) {
+            case 0:
+                return f20.e(context);
+            case 1:
+                return new kd3(context, new fc3());
+            case 2:
+                return new qd3(context);
+            case 3:
+                return new kd3(context, new fc3());
+            case 4:
+                return new qe3(context);
+            default:
+                return fb3.d(context);
+        }
     }
 }

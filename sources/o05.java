@@ -1,9 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class o05 extends r05 {
-    public o05(CharSequence charSequence) {
-        super(charSequence, "android.credentials.GetCredentialException.TYPE_USER_CANCELED");
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class o05 extends bz1 {
+    @Override // bz1
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // bz1
+    public final boolean f() {
+        return true;
+    }
+
+    @Override // bz1
+    public final boolean j() {
+        return true;
     }
 }

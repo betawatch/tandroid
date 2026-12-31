@@ -1,63 +1,70 @@
 // default package
 
-import java.util.concurrent.Delayed;
-import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class jii extends bai implements ScheduledFuture, we6, Future {
-    public final phi b;
-    public final ScheduledFuture c;
+public final class jii extends e4 {
+    public static final Parcelable.Creator<jii> CREATOR = new kdi((byte) 14);
+    public final String a;
+    public final String b;
+    public final izh c;
+    public final String d;
+    public final String e;
+    public final Float f;
+    public final cqi h;
 
-    public jii(phi phiVar, ScheduledFuture scheduledFuture) {
-        this.b = phiVar;
-        this.c = scheduledFuture;
+    public jii(String str, String str2, izh izhVar, String str3, String str4, Float f, cqi cqiVar) {
+        this.a = str;
+        this.b = str2;
+        this.c = izhVar;
+        this.d = str3;
+        this.e = str4;
+        this.f = f;
+        this.h = cqiVar;
     }
 
-    @Override // we6
-    public final void b(Runnable runnable, Executor executor) {
-        this.b.b(runnable, executor);
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean cancel(boolean z) {
-        boolean cancel = this.b.cancel(z);
-        if (cancel) {
-            this.c.cancel(z);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return cancel;
+        if (obj != null && jii.class == obj.getClass()) {
+            jii jiiVar = (jii) obj;
+            if (xli.a(this.a, jiiVar.a) && xli.a(this.b, jiiVar.b) && xli.a(this.c, jiiVar.c) && xli.a(this.d, jiiVar.d) && xli.a(this.e, jiiVar.e) && xli.a(this.f, jiiVar.f) && xli.a(this.h, jiiVar.h)) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // java.lang.Comparable
-    public final /* bridge */ /* synthetic */ int compareTo(Delayed delayed) {
-        return this.c.compareTo(delayed);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e, this.f, this.h});
     }
 
-    @Override // java.util.concurrent.Future
-    public final Object get() {
-        return this.b.get();
+    public final String toString() {
+        String valueOf = String.valueOf(this.h);
+        String valueOf2 = String.valueOf(this.c);
+        StringBuilder o = loa.o("AppParcelable{title='", this.b, "', developerName='", this.d, "', formattedPrice='");
+        o.append(this.e);
+        o.append("', starRating=");
+        o.append(this.f);
+        o.append(", wearDetails=");
+        dd8.r(o, valueOf, ", deepLinkUri='", this.a, "', icon=");
+        return c50.k(o, valueOf2, "}");
     }
 
-    @Override // java.util.concurrent.Delayed
-    public final long getDelay(TimeUnit timeUnit) {
-        return this.c.getDelay(timeUnit);
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean isCancelled() {
-        return this.b.a instanceof hhi;
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean isDone() {
-        return this.b.isDone();
-    }
-
-    @Override // java.util.concurrent.Future
-    public final Object get(long j, TimeUnit timeUnit) {
-        return this.b.get(j, timeUnit);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.l(parcel, 1, this.a);
+        o8i.l(parcel, 2, this.b);
+        o8i.k(parcel, 3, this.c, i);
+        o8i.l(parcel, 4, this.d);
+        o8i.l(parcel, 5, this.e);
+        o8i.e(parcel, 6, this.f);
+        o8i.k(parcel, 7, this.h, i);
+        o8i.s(parcel, r);
     }
 }

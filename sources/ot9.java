@@ -1,38 +1,81 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class ot9 {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public final float[] h = new float[4];
+    public float i;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class ot9 extends u6f {
-    public static final /* synthetic */ int b = 0;
-
-    static {
-        u6f.h(new ot9());
+    public final void a(float f, float f2, float[] fArr) {
+        float f3 = this.a;
+        float f4 = f3 * f;
+        float f5 = this.b;
+        float f6 = f5 * f2;
+        float f7 = this.c;
+        float f8 = f * f7;
+        float f9 = this.d;
+        float f10 = f2 * f9;
+        if (f3 > 0.0f) {
+            f4 += 2.0f;
+        }
+        if (f5 > 0.0f) {
+            f6 += 2.0f;
+        }
+        if (f7 < 1.0f) {
+            f8 -= 2.0f;
+        }
+        if (f9 < 1.0f) {
+            f10 -= 2.0f;
+        }
+        float z = loa.z(f10, f6, f8 - f4, 0.001f);
+        fArr[0] = ((f4 + f8) - z) / 2.0f;
+        fArr[1] = ((f6 + f10) - z) / 2.0f;
+        fArr[2] = z;
     }
 
-    @Override // u6f
-    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
-        pt9 pt9Var = (pt9) view;
-        pt9Var.set((qoc) v6fVar.H);
-        pt9Var.setTranslationLoading(v6fVar.e);
+    public final boolean b(ot9 ot9Var) {
+        if (this.a == ot9Var.a && this.b == ot9Var.b && this.c == ot9Var.c && this.d == ot9Var.d && this.e == ot9Var.e && this.f == ot9Var.f && this.g == ot9Var.g && this.i == ot9Var.i) {
+            int i = 0;
+            while (true) {
+                float[] fArr = this.h;
+                if (i >= fArr.length) {
+                    return true;
+                }
+                if (fArr[i] != ot9Var.h[i]) {
+                    break;
+                }
+                i++;
+            }
+        }
+        return false;
     }
 
-    @Override // u6f
-    public final boolean c(v6f v6fVar, v6f v6fVar2) {
-        return v6fVar.d == v6fVar2.d && v6fVar.H == v6fVar2.H && v6fVar.e == v6fVar2.e;
+    public final void c(ot9 ot9Var) {
+        this.a = ot9Var.a;
+        this.b = ot9Var.b;
+        this.c = ot9Var.c;
+        this.d = ot9Var.d;
+        this.e = ot9Var.e;
+        this.f = ot9Var.f;
+        this.g = ot9Var.g;
+        float[] fArr = ot9Var.h;
+        float[] fArr2 = this.h;
+        System.arraycopy(fArr, 0, fArr2, 0, fArr2.length);
+        this.i = ot9Var.i;
     }
 
-    @Override // u6f
-    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
-        pt9 pt9Var = new pt9(i, uleVar, context);
-        pt9Var.setPadding(nm.M(20.0f), 0, nm.M(20.0f), nm.M(16.0f));
-        return pt9Var;
-    }
-
-    @Override // u6f
-    public final boolean e(v6f v6fVar, v6f v6fVar2) {
-        return v6fVar.d == v6fVar2.d;
+    public final void d(float f, float[] fArr) {
+        int i = 0;
+        while (i < 4) {
+            this.h[i] = (fArr[i] * f) + (i == 0 ? 1.0f - f : 0.0f);
+            i++;
+        }
     }
 }

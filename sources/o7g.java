@@ -1,74 +1,61 @@
 // default package
 
-import android.os.Looper;
-import android.os.Message;
-import android.util.Log;
-import java.util.concurrent.locks.ReentrantLock;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class o7g extends yi9 {
+public final /* synthetic */ class o7g implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ r7g b;
+    public final /* synthetic */ q7g c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ o7g(Object obj, Looper looper, byte b) {
-        super(looper, (byte) 1);
+    public /* synthetic */ o7g(r7g r7gVar, q7g q7gVar, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = r7gVar;
+        this.c = q7gVar;
     }
 
-    @Override // android.os.Handler
-    public final void handleMessage(Message message) {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        q7g q7gVar = this.c;
+        r7g r7gVar = this.b;
+        switch (b) {
             case 0:
-                q7g q7gVar = (q7g) this.b;
-                int i = message.what;
-                if (i == 1) {
-                    ReentrantLock reentrantLock = q7gVar.b;
-                    reentrantLock.lock();
-                    try {
-                        if (q7gVar.e()) {
-                            q7gVar.j();
-                        }
-                        return;
-                    } finally {
-                        reentrantLock.unlock();
+                if (((q7g) r7gVar.b) == q7gVar) {
+                    r7gVar.c = null;
+                    r7gVar.q(q7gVar);
+                    break;
+                }
+                break;
+            case 1:
+                if (((q7g) r7gVar.b) == q7gVar) {
+                    o7g o7gVar = (o7g) r7gVar.c;
+                    if (o7gVar != null) {
+                        pm.r(o7gVar);
+                        r7gVar.c = null;
+                    }
+                    int i = q7gVar.d;
+                    if (i != 0) {
+                        o7g o7gVar2 = new o7g(r7gVar, q7gVar, (byte) 2);
+                        r7gVar.d = o7gVar2;
+                        pm.i3(o7gVar2, 20000L);
+                        mm2 mm2Var = q7gVar.a;
+                        ((ConnectionsManager) mm2Var.b).checkWebProxyInternal(q7gVar.b, i, new p7g(r7gVar, q7gVar));
+                        break;
+                    } else {
+                        r7gVar.q(q7gVar);
+                        break;
                     }
                 }
-                if (i == 2) {
-                    q7gVar.g();
-                    return;
-                }
-                StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 20);
-                sb.append("Unknown message id: ");
-                sb.append(i);
-                Log.w("GoogleApiClientImpl", sb.toString());
-                return;
+                break;
             default:
-                int i2 = message.what;
-                if (i2 != 1) {
-                    if (i2 == 2) {
-                        throw ((RuntimeException) message.obj);
-                    }
-                    StringBuilder sb2 = new StringBuilder(String.valueOf(i2).length() + 20);
-                    sb2.append("Unknown message id: ");
-                    sb2.append(i2);
-                    Log.w("GACStateManager", sb2.toString());
-                    return;
+                if (((q7g) r7gVar.b) == q7gVar) {
+                    r7gVar.d = null;
+                    r7gVar.q(q7gVar);
+                    break;
                 }
-                u7g u7gVar = (u7g) message.obj;
-                v7g v7gVar = (v7g) this.b;
-                u7gVar.getClass();
-                v7gVar.a.lock();
-                try {
-                    if (v7gVar.m == u7gVar.a) {
-                        u7gVar.a();
-                    }
-                    return;
-                } finally {
-                    v7gVar.a.unlock();
-                }
+                break;
         }
     }
 }

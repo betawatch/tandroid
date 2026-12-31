@@ -1,26 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class gr1 implements kt8 {
-    public boolean a = true;
-    public final /* synthetic */ ne9 b;
+import android.graphics.RectF;
+import android.view.View;
 
-    public gr1(ne9 ne9Var) {
-        this.b = ne9Var;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class gr1 implements q7, jj1 {
+    public final /* synthetic */ wu1 a;
+
+    public /* synthetic */ gr1(wu1 wu1Var) {
+        this.a = wu1Var;
     }
 
-    @Override // kt8
-    public final void a(float f, float f2) {
-        ne9 ne9Var = this.b;
-        if (f == 0.0f && !this.a) {
-            ne9Var.p(false);
-            this.a = true;
-        } else if (f == 1.0f && this.a) {
-            ne9Var.setAlpha(1.0f - f2);
-            if (f2 == 1.0f) {
-                this.a = false;
-            }
-        }
+    @Override // jj1
+    public final void K0(boolean z) {
+        ma2 ma2Var = this.a.Y;
+        ma2Var.e = !z;
+        ma2Var.invalidate();
+    }
+
+    @Override // q7
+    public final void V() {
+        ny9.d(new im1(this.a, (byte) 0));
+    }
+
+    @Override // jj1
+    public final View b2() {
+        return this.a.Y;
+    }
+
+    @Override // jj1
+    public final void v1(RectF rectF) {
+        rectF.set(this.a.Y.r.V.m);
+    }
+
+    @Override // q7
+    public final void x() {
     }
 }

@@ -1,53 +1,30 @@
 // default package
 
-import android.view.Choreographer;
+import android.graphics.Typeface;
+import java.lang.reflect.Array;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class uef extends tef implements Choreographer.FrameCallback {
+public final class uef extends tef {
     @Override // tef
-    public final void a() {
-        long j;
-        this.b.registerDisplayListener(this, lbf.r(null));
-        this.a.removeFrameCallback(this);
-        this.a.postFrameCallback(this);
-        if (this.b.getDisplay(0) != null) {
-            j = (long) (1.0E9d / r0.getRefreshRate());
-        } else {
-            tgg.g("VideoFrameReleaseHelper", "Unable to query display refresh rate");
-            j = -9223372036854775807L;
+    public final Typeface i(Object obj) {
+        try {
+            Object newInstance = Array.newInstance((Class<?>) this.f, 1);
+            Array.set(newInstance, 0, obj);
+            return (Typeface) this.l.invoke(null, newInstance, "sans-serif", -1, -1);
+        } catch (IllegalAccessException | InvocationTargetException e) {
+            une.c(e);
+            return null;
         }
-        this.d = j;
     }
 
     @Override // tef
-    public final void b() {
-        this.b.unregisterDisplayListener(this);
-        this.a.removeFrameCallback(this);
-        this.c = -9223372036854775807L;
-        this.d = -9223372036854775807L;
-    }
-
-    @Override // android.view.Choreographer.FrameCallback
-    public final void doFrame(long j) {
-        this.c = j;
-        this.a.removeFrameCallback(this);
-        this.a.postFrameCallbackDelayed(this, 500L);
-    }
-
-    @Override // android.hardware.display.DisplayManager.DisplayListener
-    public final void onDisplayChanged(int i) {
-        long j;
-        if (i == 0) {
-            this.a.removeFrameCallback(this);
-            this.a.postFrameCallback(this);
-            if (this.b.getDisplay(0) != null) {
-                j = (long) (1.0E9d / r5.getRefreshRate());
-            } else {
-                tgg.g("VideoFrameReleaseHelper", "Unable to query display refresh rate");
-                j = -9223372036854775807L;
-            }
-            this.d = j;
-        }
+    public final Method l(Class cls) {
+        Class cls2 = Integer.TYPE;
+        Method declaredMethod = Typeface.class.getDeclaredMethod("createFromFamiliesWithDefault", Array.newInstance((Class<?>) cls, 1).getClass(), String.class, cls2, cls2);
+        declaredMethod.setAccessible(true);
+        return declaredMethod;
     }
 }

@@ -1,59 +1,60 @@
 package j$.util;
 
+import j$.util.Spliterator;
 import java.util.Comparator;
 import java.util.Spliterator;
 import java.util.function.Consumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final /* synthetic */ class b1 implements d1 {
-    public final /* synthetic */ Spliterator.OfPrimitive a;
+public final /* synthetic */ class b1 implements Spliterator.OfPrimitive {
+    public final /* synthetic */ c1 a;
 
-    public /* synthetic */ b1(Spliterator.OfPrimitive ofPrimitive) {
-        this.a = ofPrimitive;
+    public /* synthetic */ b1(c1 c1Var) {
+        this.a = c1Var;
     }
 
-    public static /* synthetic */ d1 a(Spliterator.OfPrimitive ofPrimitive) {
-        if (ofPrimitive == null) {
+    public static /* synthetic */ Spliterator.OfPrimitive a(c1 c1Var) {
+        if (c1Var == null) {
             return null;
         }
-        return ofPrimitive instanceof c1 ? ((c1) ofPrimitive).a : ofPrimitive instanceof Spliterator.OfDouble ? s0.a((Spliterator.OfDouble) ofPrimitive) : ofPrimitive instanceof Spliterator.OfInt ? v0.a((Spliterator.OfInt) ofPrimitive) : ofPrimitive instanceof Spliterator.OfLong ? y0.a((Spliterator.OfLong) ofPrimitive) : new b1(ofPrimitive);
+        return c1Var instanceof a1 ? ((a1) c1Var).a : c1Var instanceof u0 ? t0.a((u0) c1Var) : c1Var instanceof Spliterator.OfInt ? w0.a((Spliterator.OfInt) c1Var) : c1Var instanceof z0 ? y0.a((z0) c1Var) : new b1(c1Var);
     }
 
-    @Override // j$.util.Spliterator
+    @Override // java.util.Spliterator
     public final /* synthetic */ int characteristics() {
         return this.a.characteristics();
     }
 
     public final /* synthetic */ boolean equals(Object obj) {
-        Spliterator.OfPrimitive ofPrimitive = this.a;
+        c1 c1Var = this.a;
         if (obj instanceof b1) {
             obj = ((b1) obj).a;
         }
-        return ofPrimitive.equals(obj);
+        return c1Var.equals(obj);
     }
 
-    @Override // j$.util.Spliterator
+    @Override // java.util.Spliterator
     public final /* synthetic */ long estimateSize() {
         return this.a.estimateSize();
     }
 
-    @Override // j$.util.d1
+    @Override // java.util.Spliterator.OfPrimitive
     public final /* synthetic */ void forEachRemaining(Object obj) {
-        this.a.forEachRemaining((Spliterator.OfPrimitive) obj);
+        this.a.forEachRemaining(obj);
     }
 
-    @Override // j$.util.Spliterator
+    @Override // java.util.Spliterator
     public final /* synthetic */ Comparator getComparator() {
         return this.a.getComparator();
     }
 
-    @Override // j$.util.Spliterator
+    @Override // java.util.Spliterator
     public final /* synthetic */ long getExactSizeIfKnown() {
         return this.a.getExactSizeIfKnown();
     }
 
-    @Override // j$.util.Spliterator
+    @Override // java.util.Spliterator
     public final /* synthetic */ boolean hasCharacteristics(int i) {
         return this.a.hasCharacteristics(i);
     }
@@ -62,28 +63,28 @@ public final /* synthetic */ class b1 implements d1 {
         return this.a.hashCode();
     }
 
-    @Override // j$.util.d1
+    @Override // java.util.Spliterator.OfPrimitive
     public final /* synthetic */ boolean tryAdvance(Object obj) {
-        return this.a.tryAdvance((Spliterator.OfPrimitive) obj);
+        return this.a.tryAdvance(obj);
     }
 
-    @Override // j$.util.d1, j$.util.Spliterator
-    public final /* synthetic */ d1 trySplit() {
+    @Override // java.util.Spliterator.OfPrimitive, java.util.Spliterator
+    public final /* synthetic */ Spliterator.OfPrimitive trySplit() {
         return a(this.a.trySplit());
     }
 
-    @Override // j$.util.Spliterator
+    @Override // java.util.Spliterator
     public final /* synthetic */ void forEachRemaining(Consumer consumer) {
         this.a.forEachRemaining(consumer);
     }
 
-    @Override // j$.util.Spliterator
+    @Override // java.util.Spliterator
     public final /* synthetic */ boolean tryAdvance(Consumer consumer) {
         return this.a.tryAdvance(consumer);
     }
 
-    @Override // j$.util.Spliterator
-    public final /* synthetic */ Spliterator trySplit() {
-        return e1.a(this.a.trySplit());
+    @Override // java.util.Spliterator.OfPrimitive, java.util.Spliterator
+    public final /* synthetic */ java.util.Spliterator trySplit() {
+        return Spliterator.Wrapper.convert(this.a.trySplit());
     }
 }

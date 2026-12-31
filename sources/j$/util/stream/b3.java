@@ -4,7 +4,7 @@ import j$.util.function.Consumer$-CC;
 import java.util.Arrays;
 import java.util.function.Consumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
 public final class b3 extends k2 implements z1 {
     @Override // java.util.function.Consumer
@@ -35,7 +35,7 @@ public final class b3 extends k2 implements z1 {
         return null;
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final void end() {
         int i = this.b;
         Object[] objArr = this.a;
@@ -45,7 +45,7 @@ public final class b3 extends k2 implements z1 {
         j$.time.g.h("End size %d is less than fixed size %d", new Object[]{Integer.valueOf(i), Integer.valueOf(objArr.length)});
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final void n(long j) {
         Object[] objArr = this.a;
         if (j == objArr.length) {
@@ -55,7 +55,7 @@ public final class b3 extends k2 implements z1 {
         }
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final boolean q() {
         return false;
     }
@@ -66,21 +66,21 @@ public final class b3 extends k2 implements z1 {
         return String.format("FixedNodeBuilder[%d][%s]", Integer.valueOf(objArr.length - this.b), Arrays.toString(objArr));
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final /* synthetic */ void accept(int i) {
-        w3.k();
+        x3.k();
         throw null;
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final /* synthetic */ void accept(long j) {
-        w3.l();
+        x3.l();
         throw null;
     }
 
-    @Override // j$.util.stream.n5, j$.util.stream.k5, java.util.function.DoubleConsumer
+    @Override // j$.util.stream.p5
     public final /* synthetic */ void accept(double d) {
-        w3.d();
+        x3.d();
         throw null;
     }
 }

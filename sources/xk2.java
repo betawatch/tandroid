@@ -1,117 +1,66 @@
 // default package
 
-import android.R;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.util.StateSet;
-import android.view.MotionEvent;
+import android.media.MediaFormat;
+import j$.util.DesugarCollections;
+import java.nio.ByteBuffer;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class xk2 extends vo {
-    public final Rect s;
-    public Drawable w;
-    public boolean x;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class xk2 {
+    public static final xk2 b = new xk2(new HashMap());
+    public final Map a;
 
-    public xk2(Context context) {
-        super(context, false, false, false);
-        this.s = new Rect();
+    public xk2(HashMap hashMap) {
+        this.a = DesugarCollections.unmodifiableMap(hashMap);
     }
 
-    public Rect getClickBounds() {
-        return this.s;
-    }
-
-    @Override // vo, android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.w != null) {
-            Rect bounds = getDrawable().getBounds();
-            Rect rect = this.s;
-            rect.set(bounds);
-            int ceil = (int) Math.ceil(getDrawable().c());
-            if (getDrawable().b == 3) {
-                rect.right = rect.left + ceil;
-            } else if (getDrawable().b == 5) {
-                rect.left = rect.right - ceil;
-            } else if (getDrawable().b == 17) {
-                int i = (rect.left + rect.right) / 2;
-                int i2 = ceil / 2;
-                rect.left = i - i2;
-                rect.right = i + i2;
-            }
-            rect.left -= getPaddingLeft();
-            rect.top -= getPaddingTop();
-            rect.right = getPaddingRight() + rect.right;
-            rect.bottom = getPaddingBottom() + rect.bottom;
-            this.w.setBounds(rect);
-            this.w.draw(canvas);
-        }
-        super.onDraw(canvas);
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean contains = getClickBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY());
-        if (motionEvent.getAction() == 0 && contains) {
-            this.x = true;
-            Drawable drawable = this.w;
-            if (drawable != null) {
-                drawable.setHotspot(motionEvent.getX(), motionEvent.getY());
-                this.w.setState(new int[]{R.attr.state_pressed, R.attr.state_enabled});
-            }
-            invalidate();
-            return contains;
-        }
-        if (motionEvent.getAction() == 1) {
-            if (this.x && contains) {
-                callOnClick();
-            }
-            this.x = false;
-            Drawable drawable2 = this.w;
-            if (drawable2 != null) {
-                drawable2.setState(StateSet.NOTHING);
-                return contains;
-            }
-        } else if (motionEvent.getAction() == 3) {
-            this.x = false;
-            Drawable drawable3 = this.w;
-            if (drawable3 != null) {
-                drawable3.setState(StateSet.NOTHING);
+    public static jt2 a(MediaFormat mediaFormat, Set set) {
+        jt2 jt2Var = new jt2((byte) 25);
+        HashMap hashMap = (HashMap) jt2Var.b;
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            String str = (String) it.next();
+            if (mediaFormat.containsKey(str)) {
+                int valueTypeForKey = mediaFormat.getValueTypeForKey(str);
+                if (valueTypeForKey == 1) {
+                    hashMap.put(str, Integer.valueOf(mediaFormat.getInteger(str)));
+                } else if (valueTypeForKey == 2) {
+                    hashMap.put(str, Long.valueOf(mediaFormat.getLong(str)));
+                } else if (valueTypeForKey == 3) {
+                    hashMap.put(str, Float.valueOf(mediaFormat.getFloat(str)));
+                } else if (valueTypeForKey == 4) {
+                    hashMap.put(str, mediaFormat.getString(str));
+                } else if (valueTypeForKey == 5) {
+                    ByteBuffer byteBuffer = mediaFormat.getByteBuffer(str);
+                    if (byteBuffer == null) {
+                        hashMap.put(str, null);
+                    } else {
+                        ByteBuffer allocate = ByteBuffer.allocate(byteBuffer.remaining());
+                        allocate.put(byteBuffer.duplicate());
+                        allocate.flip();
+                        hashMap.put(str, allocate);
+                    }
+                }
             }
         }
-        return contains;
+        return jt2Var;
     }
 
-    @Override // android.view.View
-    public void setBackground(Drawable drawable) {
-        Drawable drawable2 = this.w;
-        if (drawable2 != null) {
-            drawable2.setCallback(null);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        this.w = drawable;
-        if (drawable != null) {
-            drawable.setCallback(this);
+        if (obj instanceof xk2) {
+            return this.a.equals(((xk2) obj).a);
         }
-        invalidate();
+        return false;
     }
 
-    @Override // android.view.View
-    public void setBackgroundDrawable(Drawable drawable) {
-        Drawable drawable2 = this.w;
-        if (drawable2 != null) {
-            drawable2.setCallback(null);
-        }
-        this.w = drawable;
-        if (drawable != null) {
-            drawable.setCallback(this);
-        }
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.w || super.verifyDrawable(drawable);
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

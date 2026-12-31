@@ -5,48 +5,33 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
 public final class tyd extends TLMethod {
-    public boolean emojify;
-    private int flags;
-    public boolean proofread;
-    public u9c text;
-    public i4c tone;
-    public String translate_to_lang;
+    public boolean delete;
+    public int flags;
+    public boolean open_external_browser;
+    public String url;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (tdd) TLObject.TLdeserialize("messages.composedRichMessageWithAI", 1279604680 != i ? null : new tdd(), inputSerializedData, i, z);
+        return g8d.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.composeRichMessageWithAI";
+        return "account.toggleWebBrowserSettingsException";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1921325393);
-        int flag = TLObject.setFlag(this.flags, 1, this.proofread);
+        outputSerializedData.writeInt32(1626161705);
+        int flag = TLObject.setFlag(this.flags, 2, this.delete);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 8, this.emojify);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 16, this.text != null);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 2, this.translate_to_lang != null);
-        this.flags = flag4;
-        int flag5 = TLObject.setFlag(flag4, 4, this.tone != null);
-        this.flags = flag5;
-        outputSerializedData.writeInt32(flag5);
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.text.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeBool(this.open_external_browser);
         }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeString(this.translate_to_lang);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.tone.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeString(this.url);
     }
 }

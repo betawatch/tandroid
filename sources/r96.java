@@ -1,152 +1,64 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
+import android.text.TextUtils;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class r96 extends Drawable {
-    public static final Paint k = new Paint();
-    public static TextPaint l;
-    public static TextPaint m;
-    public static TextPaint n;
-    public StaticLayout b;
-    public float c;
-    public float d;
-    public float e;
-    public final boolean g;
-    public final TextPaint h;
-    public final ule j;
-    public final RectF a = new RectF();
-    public final StringBuilder f = new StringBuilder(5);
-    public float i = 1.0f;
+public final class r96 extends TLObject {
+    public static final /* synthetic */ int j = 0;
+    public int a;
+    public String b;
+    public String c;
+    public tcd d;
+    public boolean e;
+    public boolean f = true;
+    public int i;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public r96(int i, ule uleVar) {
-        this.g = i;
-        this.j = uleVar;
-        if (i == 0) {
-            TextPaint textPaint = l;
-            if (textPaint == null) {
-                textPaint = new TextPaint(1);
-                l = textPaint;
-            }
-            textPaint.setTextSize(nm.M(28.0f));
-            k.setColor(yle.u0(yle.si, uleVar));
-            l.setColor(yle.u0(yle.ti, uleVar));
-            this.h = l;
-            return;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.a = readInt32;
+        this.e = (readInt32 & 8) != 0;
+        this.f = (readInt32 & 16) != 0;
+        this.c = inputSerializedData.readString(z);
+        if ((this.a & 1) != 0) {
+            this.d = tcd.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        if (i == 1) {
-            TextPaint textPaint2 = m;
-            if (textPaint2 == null) {
-                textPaint2 = new TextPaint(1);
-                m = textPaint2;
-            }
-            textPaint2.setColor(-1);
-            m.setTextSize(nm.M(13.0f));
-            m.setTypeface(Typeface.create(Typeface.DEFAULT, 1));
-            this.h = m;
-            return;
+        if ((this.a & 2) != 0) {
+            this.b = inputSerializedData.readString(z);
         }
-        TextPaint textPaint3 = n;
-        if (textPaint3 == null) {
-            textPaint3 = new TextPaint(1);
-            n = textPaint3;
-        }
-        textPaint3.setColor(-1);
-        n.setTextSize(yle.X2.getTextSize() * 0.75f);
-        n.setTypeface(Typeface.create(Typeface.DEFAULT, 1));
-        this.h = n;
-    }
-
-    public final void a(String str) {
-        StringBuilder sb = this.f;
-        sb.setLength(0);
-        if (str != null && str.length() > 0) {
-            sb.append(str.substring(0, 1));
-        }
-        if (sb.length() <= 0) {
-            this.b = null;
-            return;
-        }
-        try {
-            StaticLayout staticLayout = new StaticLayout(sb.toString().toUpperCase(), this.h, nm.M(100.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            this.b = staticLayout;
-            if (staticLayout.getLineCount() > 0) {
-                this.e = this.b.getLineLeft(0);
-                this.c = this.b.getLineWidth(0);
-                this.d = this.b.getLineBottom(0);
-            }
-        } catch (Exception e) {
-            ug4.g(e, true);
+        if ((this.a & 4) != 0) {
+            this.i = inputSerializedData.readInt32(z);
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        if (bounds == null) {
-            return;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-625858389);
+        tcd tcdVar = this.d;
+        int i = this.a;
+        this.a = tcdVar != null ? i | 1 : i & (-2);
+        boolean isEmpty = TextUtils.isEmpty(this.b);
+        int i2 = this.a;
+        int i3 = !isEmpty ? i2 | 2 : i2 & (-3);
+        this.a = i3;
+        int i4 = this.e ? i3 | 8 : i3 & (-9);
+        this.a = i4;
+        int i5 = this.f ? i4 | 16 : i4 & (-17);
+        this.a = i5;
+        outputSerializedData.writeInt32(i5);
+        outputSerializedData.writeString(this.c);
+        if ((this.a & 1) != 0) {
+            this.d.serializeToStream(outputSerializedData);
         }
-        if (!this.g) {
-            int i = yle.si;
-            ule uleVar = this.j;
-            int u0 = yle.u0(i, uleVar);
-            Paint paint = k;
-            paint.setColor(u0);
-            this.h.setColor(yle.u0(yle.ti, uleVar));
-            float f = bounds.left;
-            float f2 = bounds.top;
-            float f3 = bounds.right;
-            float f4 = bounds.bottom;
-            RectF rectF = this.a;
-            rectF.set(f, f2, f3, f4);
-            canvas.drawRoundRect(rectF, nm.M(8.0f), nm.M(8.0f), paint);
+        if ((this.a & 2) != 0) {
+            outputSerializedData.writeString(this.b);
         }
-        canvas.save();
-        float f5 = this.i;
-        if (f5 != 1.0f) {
-            canvas.scale(f5, f5, bounds.centerX(), bounds.centerY());
+        if ((this.a & 4) != 0) {
+            outputSerializedData.writeInt32(this.i);
         }
-        if (this.b != null) {
-            float width = bounds.width();
-            canvas.translate(oq1.x(width, this.c, 2.0f, bounds.left) - this.e, oq1.x(width, this.d, 2.0f, bounds.top));
-            this.b.draw(canvas);
-        }
-        canvas.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.h.setAlpha(i);
-        k.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

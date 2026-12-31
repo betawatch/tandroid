@@ -1,45 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public final class pc0 {
-    public final long a;
+    public final String a;
     public final long b;
-    public final long c;
+    public final int c;
 
-    public pc0(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
+    public pc0(String str, long j, int i) {
+        this.a = str;
+        this.b = j;
+        this.c = i;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof pc0) {
-            pc0 pc0Var = (pc0) obj;
-            if (this.a == pc0Var.a && this.b == pc0Var.b && this.c == pc0Var.c) {
-                return true;
-            }
+        if (!(obj instanceof pc0)) {
+            return false;
         }
-        return false;
+        pc0 pc0Var = (pc0) obj;
+        String str = pc0Var.a;
+        String str2 = this.a;
+        if (str2 == null) {
+            if (str != null) {
+                return false;
+            }
+        } else if (!str2.equals(str)) {
+            return false;
+        }
+        if (this.b != pc0Var.b) {
+            return false;
+        }
+        int i = pc0Var.c;
+        int i2 = this.c;
+        return i2 == 0 ? i == 0 : qp8.c(i2, i);
     }
 
     public final int hashCode() {
-        long j = this.a;
-        long j2 = this.b;
-        int i = (((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003;
-        long j3 = this.c;
-        return i ^ ((int) ((j3 >>> 32) ^ j3));
+        String str = this.a;
+        int hashCode = str == null ? 0 : str.hashCode();
+        long j = this.b;
+        int i = (((hashCode ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003;
+        int i2 = this.c;
+        return i ^ (i2 != 0 ? qp8.F(i2) : 0);
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("StartupTime{epochMillis=");
+        StringBuilder sb = new StringBuilder("TokenResult{token=");
         sb.append(this.a);
-        sb.append(", elapsedRealtime=");
+        sb.append(", tokenExpirationTimestamp=");
         sb.append(this.b);
-        sb.append(", uptimeMillis=");
-        return zt6.r(sb, this.c, "}");
+        sb.append(", responseCode=");
+        int i = this.c;
+        sb.append(i != 1 ? i != 2 ? i != 3 ? "null" : "AUTH_ERROR" : "BAD_CONFIG" : "OK");
+        sb.append("}");
+        return sb.toString();
     }
 }

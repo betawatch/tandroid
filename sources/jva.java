@@ -1,252 +1,377 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import android.animation.ValueAnimator;
+import android.graphics.LinearGradient;
+import android.graphics.Shader;
+import android.opengl.Matrix;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class jva extends View implements lc4 {
-    public final fo0 H;
-    public int I;
-    public int J;
-    public int K;
-    public final gva a;
-    public final int b;
-    public final iva c;
-    public final hva d;
-    public final Drawable e;
-    public final yj2 f;
-    public final TextPaint h;
-    public final Paint n;
-    public final RectF r;
-    public CharSequence s;
-    public float w;
-    public final fo0 x;
-    public final fo0 y;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class jva implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public jva(Context context, gva gvaVar, int i, String str, iva ivaVar, hva hvaVar) {
-        super(context);
-        TextPaint textPaint = new TextPaint(1);
-        this.h = textPaint;
-        this.n = new Paint(1);
-        this.r = new RectF();
-        i63 i63Var = i63.h;
-        this.x = new fo0(0, this, i63Var, 380L, true);
-        this.y = new fo0(1, this, i63Var, 250L, false);
-        this.H = new fo0(2, this, i63Var, 380L, true);
-        this.a = gvaVar;
-        this.b = i;
-        this.c = ivaVar;
-        this.d = hvaVar;
-        this.s = str;
-        this.e = context.getDrawable(R.drawable.ic_ab_done).mutate();
-        yj2 yj2Var = new yj2(nm.M(18.0f), nm.M(2.0f), -1);
-        this.f = yj2Var;
-        yj2Var.setCallback(this);
-        textPaint.setTypeface(nm.o());
-        textPaint.setTextSize(nm.M(15.0f));
-        d();
-        CharSequence charSequence = this.s;
-        this.w = charSequence != null ? textPaint.measureText(charSequence, 0, charSequence.length()) : 0.0f;
-        setContentDescription(str);
-        setOnClickListener(new yka(this, (byte) 6));
+    public /* synthetic */ jva(xy3 xy3Var, int i) {
+        this.a = (byte) 15;
+        this.b = xy3Var;
     }
 
-    @Override // lc4
-    public final void G(int i, float f, float f2, mc4 mc4Var) {
-        if (i == 0 || i == 2) {
-            this.a.t();
+    /* JADX WARN: Removed duplicated region for block: B:139:0x0385  */
+    /* JADX WARN: Removed duplicated region for block: B:141:0x038a A[ADDED_TO_REGION, LOOP:1: B:141:0x038a->B:142:0x038c, LOOP_START, PHI: r9
+      0x038a: PHI (r9v1 int) = (r9v0 int), (r9v2 int) binds: [B:140:0x0388, B:142:0x038c] A[DONT_GENERATE, DONT_INLINE]] */
+    /* JADX WARN: Removed duplicated region for block: B:147:0x03ba  */
+    /* JADX WARN: Removed duplicated region for block: B:150:0x0387  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        byte b;
+        boolean z;
+        char c;
+        boolean z2;
+        char c2;
+        boolean z3;
+        int i;
+        byte b2 = this.a;
+        boolean z4 = true;
+        Object obj = this.b;
+        switch (b2) {
+            case 0:
+                qqf qqfVar = (qqf) obj;
+                y1g y1gVar = ((wzf) qqfVar.d).s0;
+                if (y1gVar != null) {
+                    wud wudVar = (wud) qqfVar.c;
+                    if (y1gVar.B()) {
+                        y1gVar.e0(y1gVar.w(wudVar));
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                k49 k49Var = (k49) obj;
+                y1g y1gVar2 = ((wzf) k49Var.c).s0;
+                if (y1gVar2 != null) {
+                    y1gVar2.d0((wud) k49Var.b);
+                    break;
+                }
+                break;
+            case 2:
+                axa axaVar = (axa) obj;
+                axaVar.m0 = false;
+                axaVar.o0 = false;
+                axaVar.b(axaVar.d0, axaVar.e0, axaVar.f0, axaVar.g0);
+                break;
+            case 3:
+                ((rwa) obj).invalidateSelf();
+                break;
+            case 4:
+                uwa uwaVar = (uwa) obj;
+                twa twaVar = uwaVar.L;
+                if (twaVar == null) {
+                    char c3 = 2;
+                    boolean z5 = true;
+                    b = 9;
+                    if (Math.abs(uwaVar.d) <= 1.0E-4f && Math.abs(uwaVar.e) <= 1.0E-4f) {
+                        z = false;
+                        z2 = z5;
+                        c = c3;
+                        if (uwaVar.K == null ? z2 : z) {
+                            for (int i2 = 0; i2 < 6; i2++) {
+                                Matrix.multiplyMV(uwaVar.n, 0, uwaVar.c, 0, uwaVar.h[i2], 0);
+                                uwaVar.r[i2] = uwaVar.n[c];
+                            }
+                            Arrays.sort(uwaVar.s, new q01(uwaVar, b));
+                            uwaVar.invalidate();
+                        }
+                        if (!uwaVar.isAttachedToWindow()) {
+                            pm.i3(uwaVar.M, 16L);
+                            break;
+                        }
+                    } else {
+                        uwaVar.a();
+                        z3 = z5;
+                        c2 = c3;
+                    }
+                } else {
+                    float[] fArr = twaVar.h;
+                    uwa uwaVar2 = twaVar.a;
+                    if (!twaVar.e && (i = twaVar.c) != 0) {
+                        if (twaVar.l) {
+                            uwaVar2.a();
+                        } else {
+                            int F = qp8.F(((swa) twaVar.b.get(i - 1)).a);
+                            if (F == 1 || F == 2) {
+                                char c4 = 2;
+                                boolean z6 = true;
+                                b = 9;
+                                uwaVar2.a();
+                                int i3 = twaVar.f - 1;
+                                twaVar.f = i3;
+                                z3 = z6;
+                                c2 = c4;
+                                if (i3 <= 0) {
+                                    twaVar.b();
+                                    z3 = z6;
+                                    c2 = c4;
+                                }
+                            } else if (F == 3) {
+                                char c5 = 2;
+                                boolean z7 = true;
+                                boolean z8 = 4;
+                                b = 9;
+                                float pow = 1.0f - ((float) Math.pow(1.0f - (1.0f - (twaVar.f / twaVar.g)), 3.0d));
+                                float f = 1.0f - pow;
+                                if (Math.abs(twaVar.j * f) > 1.0E-4f || Math.abs(twaVar.k * f) > 1.0E-4f) {
+                                    float[] fArr2 = new float[16];
+                                    float f2 = twaVar.j * f;
+                                    Objects.requireNonNull(uwaVar2);
+                                    uwa.b(1.0f, 0.0f, f2 * 0.96f, fArr2);
+                                    uwa.d(fArr2, fArr, fArr);
+                                    uwa.b(0.0f, 1.0f, twaVar.k * f * 0.96f, fArr2);
+                                    uwa.d(fArr2, fArr, fArr);
+                                }
+                                float[] fArr3 = twaVar.i;
+                                float[] fArr4 = uwaVar2.c;
+                                int i4 = 0;
+                                while (i4 < 16) {
+                                    float f3 = fArr[i4];
+                                    fArr4[i4] = of4.A(fArr3[i4], f3, pow, f3);
+                                    i4++;
+                                    z8 = z8;
+                                }
+                                boolean z9 = z8;
+                                float[] fArr5 = {fArr4[0], fArr4[1], fArr4[2]};
+                                float[] fArr6 = {fArr4[z9 ? 1 : 0], fArr4[5], fArr4[6]};
+                                float[] fArr7 = new float[3];
+                                uwa.e(fArr5);
+                                uwa.c(fArr5, fArr6, fArr7);
+                                uwa.e(fArr7);
+                                uwa.c(fArr7, fArr5, fArr6);
+                                fArr4[0] = fArr5[0];
+                                fArr4[1] = fArr5[1];
+                                fArr4[2] = fArr5[2];
+                                fArr4[z9 ? 1 : 0] = fArr6[0];
+                                fArr4[5] = fArr6[1];
+                                fArr4[6] = fArr6[2];
+                                fArr4[8] = fArr7[0];
+                                fArr4[9] = fArr7[1];
+                                fArr4[10] = fArr7[2];
+                                int i5 = twaVar.f - 1;
+                                twaVar.f = i5;
+                                z3 = z7;
+                                c2 = c5;
+                                if (i5 <= 0) {
+                                    System.arraycopy(twaVar.i, 0, uwaVar2.c, 0, 16);
+                                    uwaVar2.d = 0.0f;
+                                    uwaVar2.e = 0.0f;
+                                    twaVar.b();
+                                    z3 = z7;
+                                    c2 = c5;
+                                }
+                            }
+                        }
+                    }
+                    c2 = 2;
+                    z3 = true;
+                    b = 9;
+                }
+                z = z3;
+                z2 = z3;
+                c = c2;
+                if (uwaVar.K == null ? z2 : z) {
+                }
+                if (!uwaVar.isAttachedToWindow()) {
+                }
+                break;
+            case 5:
+                ((vwa) obj).invalidate();
+                break;
+            case 6:
+                ((zwa) obj).invalidateSelf();
+                break;
+            case 7:
+                vxa vxaVar = (vxa) obj;
+                jva jvaVar = vxaVar.t0;
+                wf0[] wf0VarArr = vxaVar.d;
+                if (!wf0VarArr[2 - vxaVar.C0].getImageReceiver().B()) {
+                    pm.r(jvaVar);
+                    pm.i3(jvaVar, 150L);
+                    break;
+                } else {
+                    cxa cxaVar = vxaVar.f0;
+                    if (cxaVar != null && cxaVar.b == 1 && vxaVar.isAttachedToWindow()) {
+                        pm.r(jvaVar);
+                        ValueAnimator valueAnimator = vxaVar.s0;
+                        if (valueAnimator != null) {
+                            valueAnimator.cancel();
+                            vxaVar.s0 = null;
+                        }
+                        int i6 = 1 - vxaVar.C0;
+                        vxaVar.C0 = i6;
+                        a79 x = wf0VarArr[2 - i6].getImageReceiver().x();
+                        a79 x2 = wf0VarArr[vxaVar.C0 + 1].getImageReceiver().x();
+                        if (x2 != null && x != null) {
+                            x2.P(false, x.p());
+                        }
+                        vxaVar.h0.e();
+                        int i7 = vxaVar.C0 + 1;
+                        twc[] twcVarArr = vxaVar.g0;
+                        twc twcVar = (twc) vxaVar.j0.e();
+                        twcVarArr[i7] = twcVar;
+                        vxaVar.e(i7, twcVar);
+                        vxaVar.g(1, (zwc) vxaVar.i0.e(), true);
+                        vxaVar.a();
+                        float f4 = vxaVar.C0;
+                        ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f - f4, f4);
+                        vxaVar.s0 = ofFloat;
+                        ofFloat.addUpdateListener(new sxa(vxaVar, (byte) 2));
+                        vxaVar.s0.addListener(new uxa(vxaVar));
+                        vxaVar.s0.setDuration(320L);
+                        vxaVar.s0.setInterpolator(t43.h);
+                        vxaVar.s0.start();
+                        break;
+                    }
+                }
+                break;
+            case 8:
+                n2b n2bVar = (n2b) obj;
+                if (n2bVar.Y != null && n2bVar.e0 != -1) {
+                    n2bVar.w1("POSTED_ALIGN");
+                    n2bVar.Y.a();
+                    break;
+                }
+                break;
+            case 9:
+                ((vv4) obj).setPaused(true);
+                break;
+            case 10:
+                ((c8a[]) obj)[0].dismiss();
+                break;
+            case 11:
+                j4h.u(((c2b) obj).getContext(), rf6.M0(2131744384, null));
+                break;
+            case 12:
+                j4h.u(((d2b) obj).getContext(), rf6.M0(2131744384, null));
+                break;
+            case 13:
+                t4b t4bVar = (t4b) obj;
+                t4bVar.q0.a(t4bVar.n0.i0, t4bVar.o0.isAttachedToWindow());
+                break;
+            case 14:
+                z4b z4bVar = (z4b) obj;
+                if (z4bVar.isShowing()) {
+                    z4bVar.z0(true);
+                    break;
+                }
+                break;
+            case 15:
+                ((xy3) obj).q0(0);
+                break;
+            case 16:
+                i5b i5bVar = (i5b) obj;
+                if (!i5bVar.x) {
+                    i5bVar.H = 0.0f;
+                    break;
+                }
+                break;
+            case 17:
+                cw6.e0(zhf.w0).d(2, null, ((c6b) obj).f.document, (int) (System.currentTimeMillis() / 1000), false);
+                break;
+            case 18:
+                ((s7b) obj).b();
+                break;
+            case 19:
+                at3 at3Var = (at3) obj;
+                at3Var.c(at3Var.b);
+                at3Var.c = false;
+                break;
+            case 20:
+                ((ecb) obj).run();
+                break;
+            case 21:
+                zi9 zi9Var = (zi9) obj;
+                zi9Var.c();
+                zi9Var.a(true);
+                break;
+            case 22:
+                ((z7b) obj).a(null);
+                break;
+            case 23:
+                ((o5b) obj).J();
+                break;
+            case 24:
+                l9b l9bVar = (l9b) obj;
+                ArrayList arrayList = l9bVar.c;
+                if (arrayList != null) {
+                    l9bVar.a.d1 = arrayList;
+                }
+                xb8 xb8Var = l9bVar.a;
+                long j = l9bVar.b;
+                if (xb8Var.f1 != j || xb8Var.d1 != null) {
+                    xb8Var.f1 = j;
+                    xb8Var.b1();
+                    xb8Var.Z0();
+                    xb8Var.W0(true);
+                    qnc qncVar = xb8Var.n0.T0;
+                    t8b t8bVar = xb8Var.w1;
+                    if (qncVar != null) {
+                        t8bVar.U(qncVar, true);
+                        break;
+                    } else {
+                        qnc x3 = t8bVar.x(j);
+                        if (x3 == null) {
+                            x3 = t8bVar.y(j);
+                        } else {
+                            z4 = false;
+                        }
+                        t8bVar.U(x3, z4);
+                        break;
+                    }
+                }
+                break;
+            case 25:
+                ((x96) obj).e(true);
+                break;
+            case 26:
+                ((tab) obj).requestLayout();
+                break;
+            case 27:
+                tbb tbbVar = (tbb) obj;
+                wj5 wj5Var = tbbVar.c;
+                if (wj5Var != null) {
+                    wj5Var.f(true);
+                    tbbVar.c = null;
+                }
+                tbbVar.b(false);
+                break;
+            case 28:
+                rbb rbbVar = (rbb) obj;
+                if (rbbVar.w) {
+                    rbbVar.I = true;
+                    rbbVar.J = System.currentTimeMillis();
+                    Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                    rbbVar.e = new LinearGradient(0.0f, 0.0f, 40.0f, 0.0f, new int[]{16777215, 771751935, 771751935, 16777215}, new float[]{0.0f, 0.4f, 0.6f, 1.0f}, tileMode);
+                    rbbVar.f = new LinearGradient(0.0f, 0.0f, 40.0f, 0.0f, new int[]{16777215, 553648127, 553648127, 16777215}, new float[]{0.0f, 0.4f, 0.6f, 1.0f}, tileMode);
+                    rbbVar.invalidate();
+                    break;
+                }
+                break;
+            default:
+                k61 k61Var = (k61) obj;
+                if (k61Var != null) {
+                    k61Var.setLoading(false);
+                    break;
+                }
+                break;
         }
-        invalidate();
     }
 
-    public final void a(boolean z, boolean z2) {
-        mc4 mc4Var;
-        fo0 fo0Var = this.x;
-        if (fo0Var.f == z && (z2 || (mc4Var = fo0Var.h) == null || !mc4Var.h)) {
-            return;
-        }
-        gva gvaVar = this.a;
-        fo0Var.a(z, z2 && gvaVar.O());
-        G(0, fo0Var.e, 0.0f, null);
-        gvaVar.requestLayout();
-    }
-
-    public final void b(boolean z) {
-        this.y.a(z, this.a.O());
-        invalidate();
-    }
-
-    public final void c(boolean z, boolean z2) {
-        mc4 mc4Var;
-        fo0 fo0Var = this.H;
-        if (fo0Var.f == z && (z2 || (mc4Var = fo0Var.h) == null || !mc4Var.h)) {
-            return;
-        }
-        gva gvaVar = this.a;
-        fo0Var.a(z, z2 && gvaVar.O());
-        G(2, fo0Var.e, 0.0f, null);
-        gvaVar.requestLayout();
-    }
-
-    public final void d() {
-        gva gvaVar = this.a;
-        ule uleVar = gvaVar.a;
-        this.I = yle.u0(yle.xi, uleVar);
-        this.J = so2.f(0.5f, yle.u0(yle.U6, uleVar), this.I);
-        int u0 = yle.u0(yle.Bi, uleVar);
-        this.K = u0;
-        int i = gvaVar.u0;
-        iva ivaVar = this.c;
-        iva ivaVar2 = iva.b;
-        if (ivaVar != ivaVar2) {
-            u0 = i;
-        }
-        this.e.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
-        this.f.b(u0);
-        this.h.setColor(u0);
-        setBackground(yle.W(ivaVar == ivaVar2 ? yle.q1(0.2f, this.K) : gvaVar.w0, nm.M(23.0f), nm.M(23.0f)));
-        invalidate();
-    }
-
-    public int getButtonId() {
-        return this.b;
-    }
-
-    public int getButtonWidth() {
-        if (this.d == hva.a || TextUtils.isEmpty(this.s)) {
-            return nm.M(46.0f);
-        }
-        return zt6.e(32.0f, (int) Math.ceil(this.w), nm.M(46.0f));
-    }
-
-    public hva getShape() {
-        return this.d;
-    }
-
-    public float getShownFactor() {
-        return this.H.e;
-    }
-
-    public iva getStyle() {
-        return this.c;
-    }
-
-    public float getTargetVisibleFactor() {
-        if (this.H.f) {
-            return (this.c == iva.b || this.x.f) ? 1.0f : 0.0f;
-        }
-        return 0.0f;
-    }
-
-    public float getVisibleFactor() {
-        return this.H.e * (this.c == iva.b ? 1.0f : this.x.e);
-    }
-
-    @Override // android.view.View
-    public final boolean isShown() {
-        return this.H.f;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float width = getWidth();
-        float height = getHeight();
-        if (this.c == iva.b) {
-            int f2 = so2.f(this.x.e, this.J, this.I);
-            Paint paint = this.n;
-            paint.setColor(f2);
-            RectF rectF = this.r;
-            rectF.set(0.0f, 0.0f, width, height);
-            float f3 = height / 2.0f;
-            canvas.drawRoundRect(rectF, f3, f3, paint);
-        }
-        float f4 = this.y.e;
-        if (f4 < 1.0f) {
-            float V1 = nm.V1(1.0f, 0.6f, f4);
-            canvas.save();
-            canvas.scale(V1, V1, width / 2.0f, height / 2.0f);
-            float f5 = 1.0f - f4;
-            int i = (int) (f5 * 255.0f);
-            if (this.d == hva.a || TextUtils.isEmpty(this.s)) {
-                f = 0.0f;
-                Drawable drawable = this.e;
-                float intrinsicWidth = drawable.getIntrinsicWidth();
-                float intrinsicHeight = drawable.getIntrinsicHeight();
-                drawable.setBounds((int) ((width - intrinsicWidth) / 2.0f), (int) ((height - intrinsicHeight) / 2.0f), (int) ((intrinsicWidth + width) / 2.0f), (int) ((intrinsicHeight + height) / 2.0f));
-                drawable.setAlpha(i);
-                drawable.draw(canvas);
-            } else {
-                TextPaint textPaint = this.h;
-                int alpha = textPaint.getAlpha();
-                textPaint.setAlpha((int) (alpha * f5));
-                float descent = ((height - textPaint.descent()) - textPaint.ascent()) / 2.0f;
-                CharSequence charSequence = this.s;
-                f = 0.0f;
-                canvas.drawText(charSequence, 0, charSequence.length(), (width - this.w) / 2.0f, descent, textPaint);
-                textPaint.setAlpha(alpha);
-            }
-            canvas.restore();
-        } else {
-            f = 0.0f;
-        }
-        if (f4 > f) {
-            float V12 = nm.V1(0.6f, 1.0f, f4);
-            canvas.save();
-            canvas.scale(V12, V12, width / 2.0f, height / 2.0f);
-            yj2 yj2Var = this.f;
-            yj2Var.setBounds(0, 0, (int) width, (int) height);
-            yj2Var.setAlpha((int) (f4 * 255.0f));
-            yj2Var.draw(canvas);
-            canvas.restore();
-        }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(getButtonWidth(), nm.M(46.0f));
-    }
-
-    public void setText(CharSequence charSequence) {
-        float f;
-        if (TextUtils.equals(this.s, charSequence)) {
-            return;
-        }
-        this.s = charSequence;
-        setContentDescription(charSequence);
-        CharSequence charSequence2 = this.s;
-        if (charSequence2 != null) {
-            f = this.h.measureText(charSequence2, 0, charSequence2.length());
-        } else {
-            f = 0.0f;
-        }
-        this.w = f;
-        requestLayout();
-        this.a.requestLayout();
-    }
-
-    @Override // android.view.View
-    public void setTranslationX(float f) {
-        super.setTranslationX(f);
-        this.a.invalidate();
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.f || super.verifyDrawable(drawable);
-    }
-
-    @Override // lc4
-    public final void V(float f, int i) {
+    public /* synthetic */ jva(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

@@ -1,50 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
+import android.os.Bundle;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class g53 extends z53 {
-    public final /* synthetic */ byte T;
-    public final /* synthetic */ FrameLayout U;
-
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public class g53 extends m23 {
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ g53(FrameLayout frameLayout, Context context, byte b) {
-        super(context);
-        this.T = b;
-        this.U = frameLayout;
-    }
-
-    @Override // z53
-    public final int getCurrentHeight() {
-        int currentHeight;
-        int currentHeight2;
-        byte b = this.T;
-        FrameLayout frameLayout = this.U;
+    public g53(String str, Bundle bundle, byte b) {
+        super(str, bundle);
         switch (b) {
-            case 0:
-                currentHeight = ((j53) frameLayout).getCurrentHeight();
-                return currentHeight;
+            case 2:
+                super("android.credentials.TYPE_PASSWORD_CREDENTIAL", bundle);
+                if (str.length() > 0) {
+                    return;
+                }
+                qf6.j("password should not be empty");
+                throw null;
+            case 3:
+                super("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", bundle);
+                if (str.length() != 0) {
+                    try {
+                        new JSONObject(str);
+                        return;
+                    } catch (Exception unused) {
+                    }
+                }
+                qf6.j("authenticationResponseJson must not be empty, and must be a valid JSON");
+                throw null;
             default:
-                currentHeight2 = ((o53) frameLayout).getCurrentHeight();
-                return currentHeight2;
-        }
-    }
-
-    @Override // z53
-    public final int getCurrentWidth() {
-        int currentWidth;
-        int currentWidth2;
-        byte b = this.T;
-        FrameLayout frameLayout = this.U;
-        switch (b) {
-            case 0:
-                currentWidth = ((j53) frameLayout).getCurrentWidth();
-                return currentWidth;
-            default:
-                currentWidth2 = ((o53) frameLayout).getCurrentWidth();
-                return currentWidth2;
+                bundle.getClass();
+                if (str.length() > 0) {
+                    return;
+                }
+                qf6.j("type should not be empty");
+                throw null;
         }
     }
 }

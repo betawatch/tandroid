@@ -1,38 +1,50 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.math.RoundingMode;
-import java.util.ArrayList;
-import java.util.List;
+import android.view.View;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class tl9 {
-    public final et4 a;
-    public final fv5 b;
-    public final long c;
-    public final List d;
-    public final vc9 e;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class tl9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ om9 b;
+    public final /* synthetic */ hm0 c;
 
-    public tl9(et4 et4Var, fv5 fv5Var, q9a q9aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
-        wyh.f(!fv5Var.isEmpty());
-        this.a = et4Var;
-        this.b = fv5.q(fv5Var);
-        this.d = DesugarCollections.unmodifiableList(arrayList);
-        this.e = q9aVar.b(this);
-        long j = q9aVar.c;
-        long j2 = q9aVar.b;
-        String str = lbf.a;
-        this.c = lbf.g0(j, 1000000L, j2, RoundingMode.DOWN);
+    public /* synthetic */ tl9(om9 om9Var, hm0 hm0Var, byte b) {
+        this.a = b;
+        this.b = om9Var;
+        this.c = hm0Var;
     }
 
-    public String a() {
-        return null;
-    }
-
-    public abstract k83 c();
-
-    public vc9 d() {
-        return null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        hm0 hm0Var = this.c;
+        om9 om9Var = this.b;
+        switch (b) {
+            case 0:
+                View L1 = om9Var.L1(hm0Var);
+                if (L1 instanceof cq9) {
+                    cq9 cq9Var = (cq9) L1;
+                    cq9Var.A();
+                    cq9Var.getEditText().setSelection(0);
+                    break;
+                }
+                break;
+            case 1:
+                om9Var.i3(hm0Var);
+                break;
+            case 2:
+                om9Var.i3(hm0Var);
+                break;
+            case 3:
+                om9Var.j3(hm0Var);
+                break;
+            case 4:
+                om9Var.i3(hm0Var);
+                break;
+            default:
+                om9Var.i3(hm0Var);
+                break;
+        }
     }
 }

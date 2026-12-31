@@ -1,19 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class ich implements s08 {
-    public static final ich a = new ich();
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-    static {
-        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)));
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class ich extends e4 {
+    public static final Parcelable.Creator<ich> CREATOR = new cch((byte) 12);
+    public final znh a;
+    public final znh b;
+
+    public ich(znh znhVar, znh znhVar2) {
+        this.a = znhVar;
+        this.b = znhVar2;
     }
 
-    @Override // s64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof ich)) {
+            return false;
         }
-        throw null;
+        ich ichVar = (ich) obj;
+        return t5i.a(this.a, ichVar.a) && t5i.a(this.b, ichVar.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        znh znhVar = this.a;
+        o8i.c(parcel, 1, znhVar == null ? null : znhVar.p());
+        znh znhVar2 = this.b;
+        o8i.c(parcel, 2, znhVar2 != null ? znhVar2.p() : null);
+        o8i.s(parcel, r);
     }
 }

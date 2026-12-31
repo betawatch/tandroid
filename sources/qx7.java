@@ -1,27 +1,17 @@
 // default package
 
-import android.media.AudioAttributes;
+import android.window.OnBackInvokedCallback;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class qx7 {
-    public static AudioAttributes a(AudioAttributes.Builder builder) {
-        return builder.build();
-    }
+public final class qx7 {
+    public static final qx7 a = new qx7();
 
-    public static AudioAttributes.Builder b() {
-        return new AudioAttributes.Builder();
-    }
-
-    public static AudioAttributes.Builder c(AudioAttributes.Builder builder, int i) {
-        return builder.setContentType(i);
-    }
-
-    public static AudioAttributes.Builder d(AudioAttributes.Builder builder, int i) {
-        return builder.setLegacyStreamType(i);
-    }
-
-    public static AudioAttributes.Builder e(AudioAttributes.Builder builder, int i) {
-        return builder.setUsage(i);
+    public final OnBackInvokedCallback a(hu4 hu4Var, hu4 hu4Var2, fu4 fu4Var, fu4 fu4Var2) {
+        hu4Var.getClass();
+        hu4Var2.getClass();
+        fu4Var.getClass();
+        fu4Var2.getClass();
+        return new px7(hu4Var, hu4Var2, fu4Var, fu4Var2);
     }
 }

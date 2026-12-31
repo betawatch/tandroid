@@ -1,16 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class tsh {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+import java.util.Calendar;
+import java.util.Locale;
 
-    public /* synthetic */ tsh(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    private final void a(int i) {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public abstract class tsh {
+    public static int a(int i) {
+        if (i >= 100 || i < 0) {
+            return i;
+        }
+        if (bj5.I == null) {
+            bj5.I = new bj5((byte) 16);
+        }
+        return Integer.parseInt(String.format(Locale.US, "%s%02d", os2.n(2, 0, String.valueOf(Calendar.getInstance().get(1))), Integer.valueOf(i)));
     }
 }

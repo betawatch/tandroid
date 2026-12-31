@@ -1,37 +1,150 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
+import android.graphics.Bitmap;
+import android.view.Surface;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.concurrent.atomic.AtomicLong;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class s44 implements View.OnClickListener {
-    public final /* synthetic */ boolean[] a;
-    public final /* synthetic */ j75 b;
-    public final /* synthetic */ g6 c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class s44 extends vw9 implements pa5 {
+    public static final ByteBuffer q = ByteBuffer.allocateDirect(0).order(ByteOrder.nativeOrder());
+    public final qq4 e;
+    public final long f;
+    public final AtomicLong g;
+    public final ConcurrentLinkedQueue h;
+    public final ConcurrentLinkedQueue i;
+    public volatile boolean j;
+    public long k;
+    public boolean l;
+    public boolean m;
+    public long n;
+    public ia3 o;
+    public boolean p;
 
-    public s44(g6 g6Var, boolean[] zArr, j75 j75Var) {
-        this.c = g6Var;
-        this.a = zArr;
-        this.b = j75Var;
+    public s44(qq4 qq4Var, n9f n9fVar, tn7 tn7Var, hm2 hm2Var, long j) {
+        super(qq4Var, tn7Var);
+        this.e = qq4Var;
+        this.f = j;
+        this.g = new AtomicLong();
+        this.h = new ConcurrentLinkedQueue();
+        this.i = new ConcurrentLinkedQueue();
+        hm2Var.H(n9fVar);
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        v44 v44Var = (v44) this.c.b;
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
+    @Override // sw9
+    public final Surface a() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // sw9
+    public final ia3 b() {
+        if (this.o == null) {
+            ia3 ia3Var = (ia3) this.h.poll();
+            this.o = ia3Var;
+            if (!this.m) {
+                if (ia3Var == null) {
+                    ia3 ia3Var2 = new ia3(2, 0);
+                    this.o = ia3Var2;
+                    ia3Var2.c = q;
+                } else {
+                    long j = this.n;
+                    ia3Var.c.getClass();
+                    this.n = j - r0.capacity();
+                }
+            }
         }
-        zArr[0] = true;
-        ze[] zeVarArr = {new ze(3, null, v44Var.J.getContext())};
-        e1e e1eVar = new e1e();
-        u54 u54Var = v44Var.J;
-        String str = v44Var.x;
-        if (str == null) {
-            str = u54Var.a1[0];
+        return this.o;
+    }
+
+    @Override // dy7
+    public final void c(tw3 tw3Var, long j, qq4 qq4Var, boolean z) {
+        AtomicLong atomicLong = this.g;
+        this.k = atomicLong.get();
+        this.l = z;
+        atomicLong.addAndGet(j);
+        this.p = false;
+    }
+
+    @Override // sw9
+    public final int d() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // sw9
+    public final int e(Bitmap bitmap, vt2 vt2Var) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // sw9
+    public final void f() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // sw9
+    public final boolean g() {
+        ia3 ia3Var = this.o;
+        ia3Var.getClass();
+        this.o = null;
+        if (ia3Var.isEndOfStream()) {
+            this.j = true;
+        } else {
+            long j = this.k + this.f + ia3Var.e;
+            ia3Var.e = j;
+            if (!this.l && j >= this.g.get() + this.f) {
+                this.p = true;
+            }
+            if (this.p) {
+                ia3Var.clear();
+                ia3Var.e = 0L;
+                this.h.add(ia3Var);
+            } else {
+                this.i.add(ia3Var);
+            }
         }
-        e1eVar.lang_code = str;
-        nm.i3(new qm7((Object) this, (Object) zeVarArr, ConnectionsManager.getInstance(u54Var.g1).sendRequest(e1eVar, new dp0((Object) this, (Object) zeVarArr, (Object) this.b, (byte) 23)), (byte) 24), 1000L);
+        if (!this.m) {
+            int size = this.i.size() + this.h.size();
+            long j2 = this.n;
+            ia3Var.c.getClass();
+            long capacity = j2 + r0.capacity();
+            this.n = capacity;
+            this.m = size >= 10 && (size >= 200 || capacity >= 2097152);
+        }
+        return true;
+    }
+
+    @Override // sw9
+    public final boolean h(long j) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // vw9
+    public final ia3 k() {
+        return (ia3) this.i.peek();
+    }
+
+    @Override // vw9
+    public final qq4 l() {
+        return this.e;
+    }
+
+    @Override // vw9
+    public final boolean m() {
+        return this.j && this.i.isEmpty();
+    }
+
+    @Override // vw9
+    public final void p() {
+        ia3 ia3Var = (ia3) this.i.remove();
+        ia3Var.clear();
+        ia3Var.e = 0L;
+        this.h.add(ia3Var);
+    }
+
+    @Override // vw9
+    public final pa5 j(tw3 tw3Var, qq4 qq4Var, int i) {
+        return this;
     }
 }

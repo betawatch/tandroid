@@ -1,41 +1,47 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wn1 implements View.OnClickListener {
+public final /* synthetic */ class wn1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ yv1 b;
-    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ wu1 b;
+    public final /* synthetic */ ny9 c;
+    public final /* synthetic */ String d;
 
-    public /* synthetic */ wn1(yv1 yv1Var, ArrayList arrayList, byte b) {
+    public /* synthetic */ wn1(wu1 wu1Var, ny9 ny9Var, String str, byte b) {
         this.a = b;
-        this.b = yv1Var;
-        this.c = arrayList;
+        this.b = wu1Var;
+        this.c = ny9Var;
+        this.d = str;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.d;
+        ny9 ny9Var = this.c;
+        wu1 wu1Var = this.b;
+        switch (b) {
             case 0:
-                yv1 yv1Var = this.b;
-                if (yv1Var.getParentActivity() != null && yv1Var.getParentActivity() != null) {
-                    new f24(yv1Var, yv1Var.getParentActivity(), yv1Var.Na, this.c).show();
-                    yv1Var.T5(true);
-                    break;
-                }
+                ny9Var.dismiss();
+                pm.g(str);
+                j41.b0(wu1Var).i(rf6.M0(2131745866, null)).j();
+                break;
+            case 1:
+                wu1Var.getClass();
+                ny9Var.dismiss();
+                pm.g(str);
+                j41.b0(wu1Var).i(rf6.M0(2131742608, null)).j();
+                break;
+            case 2:
+                ny9Var.dismiss();
+                pm.g(str);
+                j41.b0(wu1Var).i(rf6.M0(2131752496, null)).j();
                 break;
             default:
-                yv1 yv1Var2 = this.b;
-                br1 br1Var = new br1(yv1Var2, yv1Var2, yv1Var2.getParentActivity(), yv1Var2.Na, this.c, (byte) 1);
-                boolean g8 = yv1Var2.g8();
-                br1Var.j0 = g8;
-                br1Var.h = g8;
-                br1Var.q0 = false;
-                yv1Var2.T5(false);
-                yv1Var2.showDialog(br1Var);
+                ny9Var.dismiss();
+                pm.g("@".concat(str));
+                j41.b0(wu1Var).i(rf6.M0(2131743078, null)).j();
                 break;
         }
     }

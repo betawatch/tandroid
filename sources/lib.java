@@ -1,46 +1,128 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
+import android.graphics.RenderEffect;
+import android.graphics.RuntimeShader;
+import android.view.RoundedCorner;
+import android.view.View;
+import android.view.WindowInsets;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class lib extends FrameLayout {
-    private final Path a;
-    public final RectF b;
-    public final /* synthetic */ oib c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class lib extends m23 {
+    public final ArrayList b;
+    public final RuntimeShader c;
+    public RenderEffect d;
+    public int e;
+    public int f;
+    public int g;
+    public float h;
+    public final float[] i;
+    public final float[] j;
+    public final float[] k;
+    public final float[] l;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lib(oib oibVar, Context context) {
-        super(context);
-        this.c = oibVar;
-        this.a = new Path();
-        this.b = new RectF();
+    public lib(View view) {
+        super(view);
+        this.b = new ArrayList();
+        this.i = new float[7];
+        this.j = new float[7];
+        this.k = new float[7];
+        this.l = new float[7];
+        RuntimeShader e = gd.e(pm.z2(null, R.raw.superripple_effect));
+        this.c = e;
+        h(true);
+        this.d = RenderEffect.createRuntimeShaderEffect(e, "img");
     }
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.a);
-        super.draw(canvas);
-        canvas.restore();
+    public final void h(boolean z) {
+        RoundedCorner roundedCorner;
+        RoundedCorner roundedCorner2;
+        RoundedCorner roundedCorner3;
+        RoundedCorner roundedCorner4;
+        View view = (View) this.a;
+        if (z || this.f != view.getWidth() || this.g != view.getHeight() || Math.abs(this.h - pm.p) > 0.01f) {
+            RuntimeShader runtimeShader = this.c;
+            int width = view.getWidth();
+            this.f = width;
+            int height = view.getHeight();
+            this.g = height;
+            runtimeShader.setFloatUniform("size", width, height);
+            RuntimeShader runtimeShader2 = this.c;
+            float f = pm.p;
+            this.h = f;
+            runtimeShader2.setFloatUniform("density", f);
+            WindowInsets rootWindowInsets = view.getRootWindowInsets();
+            if (rootWindowInsets == null) {
+                roundedCorner4 = null;
+                roundedCorner = null;
+                roundedCorner2 = null;
+                roundedCorner3 = null;
+            } else {
+                roundedCorner = rootWindowInsets.getRoundedCorner(0);
+                roundedCorner2 = rootWindowInsets.getRoundedCorner(1);
+                roundedCorner3 = rootWindowInsets.getRoundedCorner(3);
+                roundedCorner4 = rootWindowInsets.getRoundedCorner(2);
+            }
+            this.c.setFloatUniform("radius", (roundedCorner4 == null || (view != view.getRootView() && pm.n > 0)) ? 0.0f : roundedCorner4.getRadius(), roundedCorner2 == null ? 0.0f : roundedCorner2.getRadius(), (roundedCorner3 == null || (view != view.getRootView() && pm.n > 0)) ? 0.0f : roundedCorner3.getRadius(), roundedCorner != null ? roundedCorner.getRadius() : 0.0f);
+        }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.a.rewind();
-        float measuredWidth = getMeasuredWidth();
-        float measuredHeight = getMeasuredHeight();
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
-        this.a.addRoundRect(rectF, nm.M(10.0f), nm.M(10.0f), Path.Direction.CW);
-        mib mibVar = this.c.f;
-        if (mibVar != null) {
-            mibVar.setMaxWidth(getMeasuredWidth() - nm.M(32.0f));
+    public final void i() {
+        float[] fArr;
+        float[] fArr2;
+        float[] fArr3;
+        float[] fArr4;
+        View view = (View) this.a;
+        ArrayList arrayList = this.b;
+        boolean z = false;
+        if (!arrayList.isEmpty()) {
+            boolean z2 = true;
+            boolean z3 = this.e != Math.min(7, arrayList.size());
+            this.e = Math.min(7, arrayList.size());
+            int i = 0;
+            while (true) {
+                int i2 = this.e;
+                fArr = this.l;
+                fArr2 = this.k;
+                fArr3 = this.j;
+                fArr4 = this.i;
+                if (i >= i2) {
+                    break;
+                }
+                kib kibVar = (kib) arrayList.get(i);
+                boolean z4 = z3 || Math.abs(fArr4[i] - kibVar.d) > 0.001f;
+                float f = kibVar.d;
+                float f2 = kibVar.c;
+                float f3 = kibVar.b;
+                float f4 = kibVar.a;
+                fArr4[i] = f;
+                boolean z5 = z4 || Math.abs(fArr3[i] - f4) > 0.001f;
+                fArr3[i] = f4;
+                boolean z6 = z5 || Math.abs(fArr2[i] - f3) > 0.001f;
+                fArr2[i] = f3;
+                z3 = z6 || Math.abs(fArr[i] - f2) > 0.001f;
+                fArr[i] = f2;
+                i++;
+            }
+            if (!z3 && this.f == view.getWidth() && this.g == view.getHeight() && Math.abs(this.h - pm.p) <= 0.01f) {
+                z2 = false;
+            }
+            if (z2) {
+                this.c.setIntUniform("count", this.e);
+                this.c.setFloatUniform("t", fArr4);
+                this.c.setFloatUniform("centerX", fArr3);
+                this.c.setFloatUniform("centerY", fArr2);
+                this.c.setFloatUniform("intensity", fArr);
+                h(false);
+                this.d = RenderEffect.createRuntimeShaderEffect(this.c, "img");
+            }
+            z = z2;
+        }
+        view.setRenderEffect(arrayList.isEmpty() ? null : this.d);
+        if (z) {
+            view.invalidate();
         }
     }
 }

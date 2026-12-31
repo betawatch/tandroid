@@ -1,61 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ap6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jp6 b;
+import android.content.Context;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.util.Log;
 
-    public /* synthetic */ ap6(jp6 jp6Var, byte b) {
-        this.a = b;
-        this.b = jp6Var;
-    }
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public abstract class ap6 {
+    public static boolean a = false;
+    public static int b = 1;
+    public static final rfi c = new rfi();
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        jp6 jp6Var = this.b;
-        switch (b) {
-            case 0:
-                hp6 hp6Var = jp6Var.a;
-                kp6 kp6Var = jp6Var.m0;
-                hp6 hp6Var2 = jp6Var.b;
-                if (hp6Var2 != null) {
-                    if (kp6Var.g0) {
-                        hp6Var.clearFocus();
-                        hp6Var2.clearFocus();
-                    } else if (hp6Var.length() != 0) {
-                        hp6Var2.requestFocus();
-                        if (!jp6Var.c0) {
-                            hp6Var2.setSelection(hp6Var2.length());
-                        }
-                        kp6Var.d2(hp6Var2);
-                    } else {
-                        hp6Var.requestFocus();
-                        kp6Var.d2(hp6Var);
+    public static synchronized int a(Context context) {
+        synchronized (ap6.class) {
+            z6i.i(context, "Context is null");
+            Log.d("ap6", "preferredRenderer: null");
+            if (a) {
+                return 0;
+            }
+            try {
+                v6h a2 = shi.a(context);
+                try {
+                    zog Z = a2.Z();
+                    z6i.h(Z);
+                    u5h.a = Z;
+                    yuh b0 = a2.b0();
+                    if (n3h.a == null) {
+                        z6i.i(b0, "delegate must not be null");
+                        n3h.a = b0;
                     }
+                    a = true;
+                    try {
+                        Parcel Q = a2.Q(a2.R(), 9);
+                        int readInt = Q.readInt();
+                        Q.recycle();
+                        if (readInt == 2) {
+                            b = 2;
+                        }
+                        nw7 nw7Var = new nw7(context);
+                        Parcel R = a2.R();
+                        hug.c(R, nw7Var);
+                        R.writeInt(0);
+                        a2.V(R, 10);
+                    } catch (RemoteException e) {
+                        Log.e("ap6", "Failed to retrieve renderer type or log initialization.", e);
+                    }
+                    int i = b;
+                    Log.d("ap6", "loadedRenderer: ".concat(i != 1 ? i != 2 ? "null" : "LATEST" : "LEGACY"));
+                    return 0;
+                } catch (RemoteException e2) {
+                    throw new gq2(e2);
                 }
-                if (kp6Var.J == 0) {
-                    jp6Var.t();
-                    break;
-                }
-                break;
-            case 1:
-                jp6Var.postDelayed(new ap6(jp6Var, (byte) 2), 200L);
-                break;
-            case 2:
-                jp6Var.h(null);
-                break;
-            case 3:
-                jp6Var.m0.d2(jp6Var.b);
-                break;
-            case 4:
-                jp6Var.R = true;
-                jp6Var.h(null);
-                break;
-            default:
-                jp6Var.u(true);
-                break;
+            } catch (t55 e3) {
+                return e3.a;
+            }
         }
     }
 }

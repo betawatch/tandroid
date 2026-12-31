@@ -1,12 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public abstract class vwh {
-    public static void a() {
-        for (int i = 0; i < 4; i++) {
-            mk7.w1(i).d4.edit().remove("news_src_archive_answered").remove("news_src_folders_answered").remove("news_tr_answered").remove("news_pinch_done").apply();
-            nm.h3(new wx0(i, (byte) 6));
-        }
+import java.io.IOException;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class vwh extends IOException {
+    public vwh(String str, IndexOutOfBoundsException indexOutOfBoundsException) {
+        super(str.length() != 0 ? "CodedOutputStream was writing to a flat byte array and ran out of space.: ".concat(str) : new String("CodedOutputStream was writing to a flat byte array and ran out of space.: "), indexOutOfBoundsException);
+    }
+
+    public vwh(IndexOutOfBoundsException indexOutOfBoundsException) {
+        super("CodedOutputStream was writing to a flat byte array and ran out of space.", indexOutOfBoundsException);
     }
 }

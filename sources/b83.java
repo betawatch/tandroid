@@ -1,27 +1,25 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class b83 {
-    public final et4 a;
-    public final fv5 b;
-    public final q9a c;
-    public final String d;
-    public final ArrayList e;
-    public final ArrayList f;
-    public final ArrayList g;
-    public final ArrayList h;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class b83 extends ix2 {
+    public r7g a;
+    public /* synthetic */ Object b;
+    public final /* synthetic */ r7g c;
+    public int d;
 
-    public b83(et4 et4Var, ArrayList arrayList, q9a q9aVar, String str, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5) {
-        this.a = et4Var;
-        this.b = fv5.q(arrayList);
-        this.c = q9aVar;
-        this.d = str;
-        this.e = arrayList2;
-        this.f = arrayList3;
-        this.g = arrayList4;
-        this.h = arrayList5;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public b83(r7g r7gVar, ix2 ix2Var) {
+        super(ix2Var);
+        this.c = r7gVar;
+    }
+
+    @Override // ih0
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.d |= TLObject.FLAG_31;
+        return this.c.m(this);
     }
 }

@@ -1,27 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gba implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hba b;
+import android.net.Uri;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ gba(hba hbaVar, byte b) {
-        this.a = b;
-        this.b = hbaVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        hba hbaVar = this.b;
-        switch (b) {
-            case 0:
-                hbaVar.dismiss();
-                break;
-            default:
-                hbaVar.b();
-                break;
-        }
-    }
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class gba {
+    public long A;
+    public int B;
+    public Uri a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public TLRPC.Photo g;
+    public int h;
+    public ArrayList i;
+    public ArrayList j;
+    public bmf k;
+    public hs6 l;
+    public pmb m;
+    public HashMap n;
+    public boolean o;
+    public boolean p;
+    public boolean q;
+    public boolean r;
+    public boolean s;
+    public boolean t;
+    public boolean u;
+    public dbd v;
+    public long w;
+    public boolean x;
+    public ds6 y;
+    public long z;
 }

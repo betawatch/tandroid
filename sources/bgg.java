@@ -1,51 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class bgg extends dgg {
-    public final transient int h;
-    public final transient int n;
-    public final /* synthetic */ dgg r;
+public final class bgg {
+    public final lb6 a;
+    public final sa4[] b;
+    public final boolean c;
+    public final short d;
+    public final /* synthetic */ td9 e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bgg(dgg dggVar, int i, int i2) {
-        super((byte) 0);
-        this.r = dggVar;
-        this.h = i;
-        this.n = i2;
-    }
-
-    @Override // afg
-    public final int g() {
-        return this.r.h() + this.h + this.n;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        bci.a(i, this.n);
-        return this.r.get(i + this.h);
-    }
-
-    @Override // afg
-    public final int h() {
-        return this.r.h() + this.h;
-    }
-
-    @Override // afg
-    public final Object[] k() {
-        return this.r.k();
-    }
-
-    @Override // dgg, java.util.List
-    /* renamed from: l, reason: merged with bridge method [inline-methods] */
-    public final dgg subList(int i, int i2) {
-        bci.b(i, i2, this.n);
-        int i3 = this.h;
-        return this.r.subList(i + i3, i2 + i3);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    /* JADX WARN: Multi-variable type inference failed */
+    public bgg(td9 td9Var, lb6 lb6Var, sa4[] sa4VarArr, boolean z, int i) {
+        this.e = td9Var;
+        this.a = lb6Var;
+        this.b = sa4VarArr;
+        this.c = z;
+        this.d = i;
     }
 }

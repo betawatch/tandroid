@@ -1,30 +1,43 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class eud extends TLMethod {
-    public y4c channel;
-    public boolean restricted;
+public final class eud extends dud {
+    public NativeByteBuffer bytes;
+    public int mtime;
+    public xsd type;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final void freeResources() {
+        NativeByteBuffer nativeByteBuffer;
+        if (this.disableFree || (nativeByteBuffer = this.bytes) == null) {
+            return;
+        }
+        nativeByteBuffer.reuse();
+        this.bytes = null;
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "channels.restrictSponsoredMessages";
+        return "upload.file";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.type = xsd.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.mtime = inputSerializedData.readInt32(z);
+        this.bytes = inputSerializedData.readByteBuffer(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1696000743);
-        this.channel.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.restricted);
+        outputSerializedData.writeInt32(157948117);
+        this.type.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.mtime);
+        outputSerializedData.writeByteBuffer(this.bytes);
     }
 }

@@ -1,21 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public abstract class ih9 {
-    public abstract void a();
+public final class ih9 {
+    public final long a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final ArrayList d;
 
-    public void c(int i, int i2, Object obj) {
-        b(i, i2);
-    }
-
-    public abstract void d(int i, int i2);
-
-    public abstract void f(int i, int i2);
-
-    public void b(int i, int i2) {
-    }
-
-    public void e(int i, int i2) {
+    public ih9(ArrayList arrayList, long j) {
+        this.a = j;
+        this.b = l0b.j(arrayList, vwc.class);
+        this.c = l0b.j(arrayList, twc.class);
+        this.d = l0b.j(arrayList, zwc.class);
     }
 }

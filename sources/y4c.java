@@ -1,36 +1,40 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnum;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public abstract class y4c extends TLObject {
-    public long access_hash;
-    public long channel_id;
+public enum y4c implements TLEnum {
+    a(941870144),
+    b(-786326563),
+    c(-698740276),
+    d(-1107622874),
+    e(-1529000952),
+    f(-1111124044),
+    h(-88417185),
+    n(55761658),
+    r(-610373422),
+    s(1461304012),
+    w(1304334886),
+    x(-512548031),
+    y(1335282456),
+    H(-1360618136);
 
-    public static y4c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject d5cVar;
-        switch (i) {
-            case -1343524562:
-                d5cVar = new d5c();
-                break;
-            case -292807034:
-                d5cVar = new a5c();
-                break;
-            case -212145112:
-                d5cVar = new z4c();
-                break;
-            case 707290417:
-                d5cVar = new c5c();
-                break;
-            case 1536380829:
-                d5cVar = new b5c();
-                break;
-            default:
-                d5cVar = null;
-                break;
-        }
-        return (y4c) TLObject.TLdeserialize("InputChannel", d5cVar, inputSerializedData, i, z);
+    private final int constructor;
+
+    y4c(int i) {
+        this.constructor = i;
+    }
+
+    @Override // org.telegram.tgnet.TLEnum
+    public final /* synthetic */ boolean is(TLObject tLObject) {
+        return loa.d(this, tLObject);
+    }
+
+    @Override // org.telegram.tgnet.TLEnum
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(this.constructor);
     }
 }

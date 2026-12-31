@@ -5,14 +5,14 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final class WidgetConformanceActivity extends Activity {
     @Override // android.app.Activity
     public final void onCreate(Bundle bundle) {
         org.telegram.messenger.a.v();
         super.onCreate(bundle);
-        boolean z = z21.a;
+        boolean z = n21.a;
         finish();
     }
 
@@ -26,9 +26,9 @@ public final class WidgetConformanceActivity extends Activity {
         super.onNewIntent(intent);
         if (intent.getBooleanExtra("clearHeights", false)) {
             for (int i = 0; i < 4; i++) {
-                if (t9f.h(i).o()) {
-                    cn7 c0 = cn7.c0(i);
-                    c0.a.b(new rk7(c0, (byte) 0));
+                if (zhf.h(i).o()) {
+                    wi7 c0 = wi7.c0(i);
+                    c0.a.b(new sg7(c0, (byte) 3));
                 }
             }
             Log.i("WidgetConformance", "widget heights cleared");
@@ -40,8 +40,8 @@ public final class WidgetConformanceActivity extends Activity {
         long longExtra = intent.getLongExtra("bot", 0L);
         String stringExtra = intent.getStringExtra("botUsername");
         if (longExtra == 0 && stringExtra != null) {
-            mk7.w1(t9f.w0).g2(stringExtra);
+            gg7.w1(zhf.w0).g2(stringExtra);
         }
-        boolean z = z21.a;
+        boolean z = n21.a;
     }
 }

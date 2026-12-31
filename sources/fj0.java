@@ -1,50 +1,57 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import j$.util.Objects;
-import java.util.Arrays;
+import android.util.Log;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class fj0 extends c4 {
-    public static final Parcelable.Creator<fj0> CREATOR = new f7g((byte) 21);
-    public final boolean a;
-    public final byte[] b;
-    public final String c;
+public final class fj0 {
+    public int a;
+    public String b;
+    public String c;
 
-    public fj0(boolean z, byte[] bArr, String str) {
-        if (z) {
-            ryh.h(bArr);
-            ryh.h(str);
+    public fj0(String str, String... strArr) {
+        String sb;
+        if (strArr.length == 0) {
+            sb = "";
+        } else {
+            StringBuilder sb2 = new StringBuilder();
+            sb2.append('[');
+            for (String str2 : strArr) {
+                if (sb2.length() > 1) {
+                    sb2.append(",");
+                }
+                sb2.append(str2);
+            }
+            sb2.append("] ");
+            sb = sb2.toString();
         }
-        this.a = z;
-        this.b = bArr;
-        this.c = str;
+        this.c = sb;
+        this.b = str;
+        int i = 2;
+        z6i.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
+        while (i <= 7 && !Log.isLoggable(this.b, i)) {
+            i++;
+        }
+        this.a = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void a(String str, Object... objArr) {
+        if (this.a <= 3) {
+            Log.d(this.b, b(str, objArr));
         }
-        if (!(obj instanceof fj0)) {
-            return false;
-        }
-        fj0 fj0Var = (fj0) obj;
-        return this.a == fj0Var.a && Arrays.equals(this.b, fj0Var.b) && Objects.equals(this.c, fj0Var.c);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(this.b) + (Objects.hash(Boolean.valueOf(this.a), this.c) * 31);
+    public final String b(String str, Object... objArr) {
+        if (objArr.length > 0) {
+            str = String.format(Locale.US, str, objArr);
+        }
+        return this.c.concat(str);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        n0i.c(parcel, 2, this.b);
-        n0i.l(parcel, 3, this.c);
-        n0i.s(parcel, r);
+    public fj0(String str, int i, String str2) {
+        this.b = str;
+        this.a = i;
+        this.c = str2;
     }
 }

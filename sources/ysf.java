@@ -1,32 +1,85 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ysf implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ btf b;
+import android.view.View;
+import android.view.WindowInsets;
+import android.widget.FrameLayout;
+import org.telegram.messenger.voip.VoIPService;
 
-    public /* synthetic */ ysf(btf btfVar, byte b) {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ysf implements te, vsf, lx7, cwf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mtf b;
+
+    public /* synthetic */ ysf(mtf mtfVar, byte b) {
         this.a = b;
-        this.b = btfVar;
+        this.b = mtfVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // lx7
+    public final qbg V0(View view, qbg qbgVar) {
+        WindowInsets g = qbgVar.g();
+        mtf mtfVar = this.b;
+        mtfVar.u0 = g;
+        ((FrameLayout.LayoutParams) mtfVar.m0.getLayoutParams()).bottomMargin = mtfVar.u0.getSystemWindowInsetBottom();
+        ((FrameLayout.LayoutParams) mtfVar.i0.getLayoutParams()).bottomMargin = mtfVar.u0.getSystemWindowInsetBottom();
+        ((FrameLayout.LayoutParams) mtfVar.L.getLayoutParams()).topMargin = mtfVar.u0.getSystemWindowInsetTop();
+        ((FrameLayout.LayoutParams) mtfVar.M.getLayoutParams()).topMargin = mtfVar.u0.getSystemWindowInsetTop();
+        ((FrameLayout.LayoutParams) mtfVar.O.getLayoutParams()).topMargin = mtfVar.u0.getSystemWindowInsetTop() + pm.M(56.0f);
+        ((FrameLayout.LayoutParams) mtfVar.b0.getLayoutParams()).topMargin = mtfVar.u0.getSystemWindowInsetTop() + pm.M(135.0f);
+        ((FrameLayout.LayoutParams) mtfVar.R.getLayoutParams()).topMargin = mtfVar.u0.getSystemWindowInsetTop() + pm.M(17.0f);
+        ((FrameLayout.LayoutParams) mtfVar.H.getLayoutParams()).topMargin = mtfVar.u0.getSystemWindowInsetTop() + pm.M(93.0f);
+        ((FrameLayout.LayoutParams) mtfVar.S.getLayoutParams()).topMargin = mtfVar.u0.getSystemWindowInsetTop();
+        ((FrameLayout.LayoutParams) mtfVar.V.getLayoutParams()).topMargin = mtfVar.u0.getSystemWindowInsetTop() + pm.M(118.0f);
+        ((FrameLayout.LayoutParams) mtfVar.U.getLayoutParams()).topMargin = mtfVar.u0.getSystemWindowInsetTop() + pm.M(380.0f);
+        ((FrameLayout.LayoutParams) mtfVar.d0.getLayoutParams()).bottomMargin = mtfVar.u0.getSystemWindowInsetBottom();
+        ((FrameLayout.LayoutParams) mtfVar.P0.getLayoutParams()).bottomMargin = mtfVar.u0.getSystemWindowInsetBottom();
+        mtfVar.c0.setInsets(mtfVar.u0);
+        mtfVar.d0.setInsets(mtfVar.u0);
+        mtfVar.s.requestLayout();
+        itf itfVar = mtfVar.r0;
+        if (itfVar != null) {
+            itfVar.setBottomPadding(mtfVar.u0.getSystemWindowInsetBottom());
+        }
+        return qbg.b;
+    }
+
+    @Override // cwf
+    public final void b(dwf dwfVar) {
         byte b = this.a;
-        btf btfVar = this.b;
+        mtf mtfVar = this.b;
         switch (b) {
-            case 0:
-                btfVar.i();
-                break;
-            default:
-                Runnable runnable = btfVar.g0;
-                btfVar.g0 = null;
-                if (runnable != null) {
-                    runnable.run();
+            case 4:
+                VoIPService sharedInstance = VoIPService.getSharedInstance();
+                if (sharedInstance != null) {
+                    pm.r(mtfVar.V0);
+                    mtfVar.U0 = false;
+                    boolean isMicMute = sharedInstance.isMicMute();
+                    boolean z = !isMicMute;
+                    if (mtfVar.z0.isTouchExplorationEnabled()) {
+                        dwfVar.announceForAccessibility(rf6.M0(!isMicMute ? 2131754724 : 2131754723, null));
+                    }
+                    sharedInstance.setMicMute(z, false, true);
+                    mtfVar.t0 = mtfVar.s0;
+                    mtfVar.y();
                     break;
                 }
                 break;
+            default:
+                pm.r(mtfVar.V0);
+                mtfVar.U0 = false;
+                if (mtfVar.b.checkSelfPermission("android.permission.CAMERA") == 0) {
+                    mtfVar.t();
+                    break;
+                } else {
+                    mtfVar.b.requestPermissions(new String[]{"android.permission.CAMERA"}, ws7.m1);
+                    break;
+                }
         }
+    }
+
+    @Override // te
+    public final void q(bf bfVar, int i) {
+        this.b.x0.b();
     }
 }

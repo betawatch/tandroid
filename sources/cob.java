@@ -1,48 +1,29 @@
 // default package
 
-import android.os.SystemClock;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class cob {
-    public final int a;
-    public int b;
-    public boolean c;
-    public long d;
-    public final /* synthetic */ sb0 e;
+public final class cob extends tnb {
+    public xpb new_value;
+    public xpb prev_value;
 
-    public cob(sb0 sb0Var, int i) {
-        this.e = sb0Var;
-        this.a = i;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channelAdminLogEventActionChangeLocation";
     }
 
-    public final void a() {
-        sb0 sb0Var = this.e;
-        krb krbVar = (krb) sb0Var.f;
-        fa4 fa4Var = (fa4) sb0Var.a;
-        int v0 = fa4Var.v0();
-        if (!fa4Var.s() || fa4Var.h() == 1 || fa4Var.h() == 4 || v0 == 0 || v0 == 1) {
-            if (this.c) {
-                krbVar.i(4);
-            }
-            this.c = false;
-            return;
-        }
-        ((irb) sb0Var.d).getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        boolean z = this.c;
-        int i = this.a;
-        if (z && this.b == v0) {
-            if (elapsedRealtime - this.d >= i) {
-                ((z94) sb0Var.c).a.w1(new o94(2, new dob(4, i), 1003));
-                return;
-            }
-            return;
-        }
-        this.c = true;
-        this.d = elapsedRealtime;
-        this.b = v0;
-        krbVar.i(4);
-        krbVar.k(4, i);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.prev_value = xpb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.new_value = xpb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(241923758);
+        this.prev_value.serializeToStream(outputSerializedData);
+        this.new_value.serializeToStream(outputSerializedData);
     }
 }

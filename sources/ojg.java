@@ -1,47 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class ojg {
-    public static final mv2 a = new mv2("NO_THREAD_ELEMENTS", (byte) 3);
-    public static final uo2 b = new uo2(6);
-    public static final uo2 c = new uo2(7);
-    public static final uo2 d = new uo2(8);
+public final class ojg extends qp2 {
+    public final /* synthetic */ byte f;
+    public final /* synthetic */ sp2 h;
 
-    public static final void a(jz2 jz2Var, Object obj) {
-        if (obj != a) {
-            if (!(obj instanceof epe)) {
-                jz2Var.fold(null, c).getClass();
-                cze.e();
-                return;
-            }
-            fz2[] fz2VarArr = ((epe) obj).b;
-            int length = fz2VarArr.length - 1;
-            if (length < 0) {
-                return;
-            }
-            fz2 fz2Var = fz2VarArr[length];
-            throw null;
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ojg(sp2 sp2Var, byte b) {
+        super(sp2Var, (byte) 0);
+        this.f = b;
+        this.h = sp2Var;
     }
 
-    public static final Object b(jz2 jz2Var) {
-        Object fold = jz2Var.fold(0, b);
-        fold.getClass();
-        return fold;
-    }
-
-    public static final Object c(jz2 jz2Var, Object obj) {
-        if (obj == null) {
-            obj = b(jz2Var);
+    @Override // qp2
+    public final Object b(int i) {
+        byte b = this.f;
+        sp2 sp2Var = this.h;
+        switch (b) {
+            case 0:
+                Object[] objArr = sp2Var.d;
+                objArr.getClass();
+                return objArr[i];
+            case 1:
+                return new clg(sp2Var, i);
+            default:
+                Object[] objArr2 = sp2Var.e;
+                objArr2.getClass();
+                return objArr2[i];
         }
-        if (obj == 0) {
-            return a;
-        }
-        if (obj instanceof Integer) {
-            return jz2Var.fold(new epe(((Number) obj).intValue(), jz2Var), d);
-        }
-        cze.e();
-        return null;
     }
 }

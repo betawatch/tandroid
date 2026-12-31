@@ -1,19 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class n3h implements s08 {
-    public static final n3h a = new n3h();
+import android.graphics.Bitmap;
+import android.os.Parcel;
+import android.os.RemoteException;
 
-    static {
-        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)), 4)));
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public abstract class n3h {
+    public static yuh a;
+
+    public static tm6 a(Bitmap bitmap) {
+        try {
+            yuh yuhVar = a;
+            z6i.i(yuhVar, "IBitmapDescriptorFactory is not initialized");
+            jjh jjhVar = (jjh) yuhVar;
+            Parcel R = jjhVar.R();
+            hug.b(R, bitmap);
+            Parcel Q = jjhVar.Q(R, 6);
+            jo5 T = nw7.T(Q.readStrongBinder());
+            Q.recycle();
+            return new tm6(T);
+        } catch (RemoteException e) {
+            scg.j(e);
+            return null;
+        }
     }
 
-    @Override // s64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static tm6 b(int i) {
+        try {
+            yuh yuhVar = a;
+            z6i.i(yuhVar, "IBitmapDescriptorFactory is not initialized");
+            jjh jjhVar = (jjh) yuhVar;
+            Parcel R = jjhVar.R();
+            R.writeInt(i);
+            Parcel Q = jjhVar.Q(R, 1);
+            jo5 T = nw7.T(Q.readStrongBinder());
+            Q.recycle();
+            return new tm6(T);
+        } catch (RemoteException e) {
+            scg.j(e);
+            return null;
         }
-        throw null;
     }
 }

@@ -1,61 +1,121 @@
 // default package
 
-import android.view.View;
-import android.widget.Toast;
+import android.util.SparseArray;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kla implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ula b;
+public final class kla {
+    public boolean g;
+    public boolean h;
+    public int k;
+    public int m;
+    public int n;
+    public boolean o;
+    public int p;
+    public boolean r;
+    public boolean s;
+    public final ArrayList a = new ArrayList();
+    public final SparseArray[] b = {new SparseArray(), new SparseArray()};
+    public final ArrayList c = new ArrayList();
+    public final HashMap d = new HashMap();
+    public final ArrayList e = new ArrayList();
+    public final int[] f = {0, 0};
+    public final boolean[] i = {false, true};
+    public final int[] j = {0, 0};
+    public boolean l = true;
+    public byte q = 0;
+    public final jc9 t = new jc9();
 
-    public /* synthetic */ kla(ula ulaVar, byte b) {
-        this.a = b;
-        this.b = ulaVar;
+    public final boolean a(z77 z77Var, int i, boolean z, boolean z2) {
+        SparseArray[] sparseArrayArr = this.b;
+        SparseArray sparseArray = sparseArrayArr[i];
+        int j1 = z77Var.j1();
+        String str = z77Var.Y;
+        if (sparseArray.indexOfKey(j1) >= 0) {
+            return false;
+        }
+        HashMap hashMap = this.d;
+        ArrayList arrayList = (ArrayList) hashMap.get(str);
+        if (arrayList == null) {
+            arrayList = new ArrayList();
+            hashMap.put(str, arrayList);
+            ArrayList arrayList2 = this.c;
+            if (z) {
+                arrayList2.add(0, str);
+            } else {
+                arrayList2.add(str);
+            }
+        }
+        ArrayList arrayList3 = this.a;
+        if (z) {
+            arrayList.add(0, z77Var);
+            arrayList3.add(0, z77Var);
+        } else {
+            arrayList.add(z77Var);
+            arrayList3.add(z77Var);
+        }
+        sparseArrayArr[i].put(z77Var.j1(), z77Var);
+        int[] iArr = this.j;
+        if (z2) {
+            iArr[i] = Math.max(z77Var.j1(), iArr[i]);
+            this.k = Math.min(z77Var.j1(), this.k);
+        } else if (z77Var.j1() > 0) {
+            iArr[i] = Math.min(z77Var.j1(), iArr[i]);
+            this.k = Math.max(z77Var.j1(), this.k);
+        }
+        if (!this.r && z77.Z4(z77Var.k)) {
+            this.r = true;
+        }
+        if (!this.s && z77.f4(z77Var.k)) {
+            this.s = true;
+        }
+        return true;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        ula ulaVar = this.b;
-        switch (b) {
-            case 0:
-                f21.u(ulaVar.getParentActivity(), (String) ulaVar.getMessagesController().r4.G2.g);
-                ulaVar.getMessagesController().A4(0L, "PREMIUM_GRACE");
-                break;
-            case 1:
-                ulaVar.getClass();
-                ulaVar.presentFragment(new v8(3));
-                break;
-            case 2:
-                ulaVar.getMessagesController().A4(0L, "VALIDATE_PHONE_NUMBER");
-                break;
-            case 3:
-                ulaVar.getClass();
-                ulaVar.presentFragment(new i6f(8, null));
-                break;
-            case 4:
-                ulaVar.getMessagesController().A4(0L, "VALIDATE_PASSWORD");
-                break;
-            case 5:
-                ulaVar.l0();
-                break;
-            default:
-                int i = ulaVar.U + 1;
-                ulaVar.U = i;
-                if (i >= 2) {
-                    ulaVar.presentFragment(new lb3());
-                    break;
-                } else {
-                    boolean z = z21.a;
-                    try {
-                        Toast.makeText(ulaVar.getParentActivity(), fj6.M0(2131751548, null), 0).show();
-                        break;
-                    } catch (Exception e) {
-                        ug4.g(e, true);
-                        return;
-                    }
-                }
+    public final z77 b(int i, int i2) {
+        SparseArray[] sparseArrayArr = this.b;
+        z77 z77Var = (z77) sparseArrayArr[i2].get(i);
+        if (z77Var == null) {
+            return null;
+        }
+        String str = z77Var.Y;
+        HashMap hashMap = this.d;
+        ArrayList arrayList = (ArrayList) hashMap.get(str);
+        if (arrayList == null) {
+            return null;
+        }
+        arrayList.remove(z77Var);
+        this.a.remove(z77Var);
+        sparseArrayArr[i2].remove(z77Var.j1());
+        if (arrayList.isEmpty()) {
+            hashMap.remove(str);
+            this.c.remove(str);
+        }
+        int[] iArr = this.f;
+        int i3 = iArr[i2] - 1;
+        iArr[i2] = i3;
+        if (i3 < 0) {
+            iArr[i2] = 0;
+        }
+        return z77Var;
+    }
+
+    public final int c() {
+        int[] iArr = this.f;
+        return iArr[0] + iArr[1];
+    }
+
+    public final void d(int i, int i2, int i3) {
+        SparseArray[] sparseArrayArr = this.b;
+        z77 z77Var = (z77) sparseArrayArr[i].get(i2);
+        if (z77Var != null) {
+            sparseArrayArr[i].remove(i2);
+            sparseArrayArr[i].put(i3, z77Var);
+            z77Var.k.id = i3;
+            int[] iArr = this.j;
+            iArr[i] = Math.min(i3, iArr[i]);
         }
     }
 }

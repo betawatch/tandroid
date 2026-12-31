@@ -1,23 +1,19 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.util.logging.Logger;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class m8f extends rh0 {
-    public ByteBuffer d;
+public interface m8f {
+    void a(long j, int i, int i2, int i3, l8f l8fVar);
 
-    static {
-        Logger.getLogger(m8f.class.getName());
-    }
+    void b(h48 h48Var, int i, int i2);
 
-    @Override // rh0
-    public final void b(ByteBuffer byteBuffer) {
-        this.d = (ByteBuffer) byteBuffer.slice().limit(this.b);
-    }
+    int c(l73 l73Var, int i, boolean z);
 
-    public final String toString() {
-        return "UnknownDescriptor{tag=" + this.a + ", sizeOfInstance=" + this.b + ", data=" + this.d + '}';
-    }
+    void d(long j);
+
+    void e(int i, h48 h48Var);
+
+    int f(l73 l73Var, int i, boolean z);
+
+    void g(qq4 qq4Var);
 }

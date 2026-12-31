@@ -1,30 +1,31 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class vvb extends mub {
-    public TLRPC.ChannelParticipant new_participant;
-    public TLRPC.ChannelParticipant prev_participant;
+public final class vvb extends uvb {
+    public final /* synthetic */ byte a;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "channelAdminLogEventActionParticipantSubExtend";
+    public /* synthetic */ vvb(byte b) {
+        this.a = b;
     }
 
-    @Override // org.telegram.tgnet.TLObject
+    @Override // uvb, org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.prev_participant = TLRPC.ChannelParticipant.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.new_participant = TLRPC.ChannelParticipant.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        switch (this.a) {
+            case 0:
+                int readInt32 = inputSerializedData.readInt32(z) & (-3);
+                this.flags = readInt32;
+                if (TLObject.hasFlag(readInt32, 1)) {
+                    this.date = inputSerializedData.readInt32(z);
+                    break;
+                }
+                break;
+        }
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1684286899);
-        this.prev_participant.serializeToStream(outputSerializedData);
-        this.new_participant.serializeToStream(outputSerializedData);
+    private final void a(InputSerializedData inputSerializedData, boolean z) {
     }
 }

@@ -10,9 +10,9 @@ import android.view.animation.AccelerateInterpolator;
 import android.view.animation.DecelerateInterpolator;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public class RadialProgressView extends View implements rle {
+public class RadialProgressView extends View implements tue {
     public float H;
     public float I;
     public int J;
@@ -20,7 +20,7 @@ public class RadialProgressView extends View implements rle {
     public boolean L;
     public float M;
     public boolean N;
-    public final ule O;
+    public final wue O;
     public int P;
     public int Q;
     public long a;
@@ -37,22 +37,22 @@ public class RadialProgressView extends View implements rle {
     public final Paint x;
     public int y;
 
-    public RadialProgressView(Context context, ule uleVar) {
+    public RadialProgressView(Context context, wue wueVar) {
         super(context);
         this.f = new RectF();
         this.N = true;
-        int i = yle.b6;
+        int i = ave.b6;
         this.P = i;
-        this.O = uleVar;
-        this.y = nm.M(40.0f);
-        this.r = yle.u0(i, uleVar);
+        this.O = wueVar;
+        this.y = pm.M(40.0f);
+        this.r = ave.u0(i, wueVar);
         this.s = new DecelerateInterpolator();
         this.w = new AccelerateInterpolator();
         Paint paint = new Paint(1);
         this.x = paint;
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(nm.M(3.0f));
+        paint.setStrokeWidth(pm.M(3.0f));
         paint.setColor(this.r);
         this.Q = this.r;
     }
@@ -74,7 +74,7 @@ public class RadialProgressView extends View implements rle {
         b(j);
     }
 
-    @Override // rle
+    @Override // tue
     public final void addColorKeys(HashSet hashSet) {
         hashSet.add(Integer.valueOf(this.P));
     }
@@ -158,7 +158,7 @@ public class RadialProgressView extends View implements rle {
                     this.K = f8;
                     this.J = 0;
                 } else {
-                    this.K = (nm.F.getInterpolation(f11 / 200.0f) * f10) + f9;
+                    this.K = (pm.F.getInterpolation(f11 / 200.0f) * f10) + f9;
                 }
             }
             this.c = Math.max(4.0f, this.K * 360.0f);
@@ -221,7 +221,7 @@ public class RadialProgressView extends View implements rle {
 
     public void setProgressColorKey(int i) {
         this.P = i;
-        setProgressColor(yle.u0(i, this.O));
+        setProgressColor(ave.u0(i, this.O));
         this.Q = this.r;
     }
 
@@ -231,20 +231,20 @@ public class RadialProgressView extends View implements rle {
     }
 
     public void setStrokeWidth(float f) {
-        this.x.setStrokeWidth(nm.M(f));
+        this.x.setStrokeWidth(pm.M(f));
     }
 
     public void setUseSelfAlpha(boolean z) {
         this.h = z;
     }
 
-    @Override // rle
+    @Override // tue
     public final void updateColors() {
         Paint paint = this.x;
         if (paint != null) {
             try {
                 if (this.r == this.Q) {
-                    int u0 = yle.u0(this.P, this.O);
+                    int u0 = ave.u0(this.P, this.O);
                     this.Q = u0;
                     if (u0 != this.r) {
                         int alpha = paint.getAlpha();
@@ -257,7 +257,7 @@ public class RadialProgressView extends View implements rle {
                     }
                 }
             } catch (Exception e) {
-                ug4.g(e, true);
+                qe4.g(e, true);
             }
         }
     }

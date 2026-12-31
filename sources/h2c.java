@@ -1,17 +1,26 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public abstract class h2c extends TLObject {
-    public byte[] bytes;
-    public int chat_id;
-    public int date;
-    public d2c file;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class h2c extends g2c {
+    public String hash;
 
-    public static h2c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (h2c) TLObject.TLdeserialize("EncryptedMessage", i != -317144808 ? i != 594758406 ? null : new j2c() : new i2c(), inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "inputInvoiceChatInviteSubscription";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readString(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(887591921);
+        outputSerializedData.writeString(this.hash);
     }
 }

@@ -1,29 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public final class lc0 {
-    public final Integer a;
+    public final mc0 a;
+    public final oc0 b;
+    public final nc0 c;
 
-    public lc0(Integer num) {
-        this.a = num;
+    public lc0(mc0 mc0Var, oc0 oc0Var, nc0 nc0Var) {
+        this.a = mc0Var;
+        this.b = oc0Var;
+        this.c = nc0Var;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof lc0) {
-            return this.a.equals(((lc0) obj).a);
+        if (!(obj instanceof lc0)) {
+            return false;
         }
-        return false;
+        lc0 lc0Var = (lc0) obj;
+        return this.a.equals(lc0Var.a) && this.b.equals(lc0Var.b) && this.c.equals(lc0Var.c);
     }
 
     public final int hashCode() {
-        return 1000003 ^ this.a.hashCode();
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
     }
 
     public final String toString() {
-        return "ProductData{productId=" + this.a + "}";
+        return "StaticSessionData{appData=" + this.a + ", osData=" + this.b + ", deviceData=" + this.c + "}";
     }
 }

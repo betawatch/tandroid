@@ -1,75 +1,34 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.view.View;
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class h8g {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ us2 b;
+public final class h8g extends rp {
+    public final /* synthetic */ byte e;
 
-    public h8g(us2 us2Var, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                Objects.requireNonNull(us2Var);
-                this.b = us2Var;
-                break;
-            default:
-                Objects.requireNonNull(us2Var);
-                this.b = us2Var;
-                break;
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ h8g(String str, String str2, byte b) {
+        super(str, str2, (byte) 2);
+        this.e = b;
     }
 
-    public final int a() {
-        switch (this.a) {
+    @Override // sp
+    public final boolean b() {
+        switch (this.e) {
             case 0:
-                return 1;
-            default:
-                return 5;
-        }
-    }
-
-    public final void b() {
-        byte b = this.a;
-        us2 us2Var = this.b;
-        switch (b) {
-            case 0:
-                sbg sbgVar = (sbg) us2Var.a;
-                p8a p8aVar = (p8a) sbgVar.b;
-                e2i e2iVar = (e2i) sbgVar.c;
-                try {
-                    Bundle bundle = new Bundle();
-                    Parcel R = e2iVar.R();
-                    smg.b(R, bundle);
-                    e2iVar.V(R, 2);
-                    ong.b(bundle, null);
-                    Parcel Q = e2iVar.Q(e2iVar.R(), 8);
-                    pr5 T = u08.T(Q.readStrongBinder());
-                    Q.recycle();
-                    sbgVar.d = (View) u08.U(T);
-                    p8aVar.removeAllViews();
-                    p8aVar.addView((View) sbgVar.d);
-                    break;
-                } catch (RemoteException e) {
-                    i3g.k(e);
-                    return;
+                if (!super.b() || !i8g.a("MULTI_PROCESS")) {
+                    return false;
                 }
-            default:
-                sbg sbgVar2 = (sbg) us2Var.a;
-                sbgVar2.getClass();
-                try {
-                    e2i e2iVar2 = (e2i) sbgVar2.c;
-                    e2iVar2.V(e2iVar2.R(), 3);
-                    break;
-                } catch (RemoteException e2) {
-                    i3g.k(e2);
+                boolean z = f8g.a;
+                if (i8g.b.b()) {
+                    return j8g.a.getStatics().isMultiProcessEnabled();
                 }
+                w7g.c("This method is not supported by the current version of the framework and the current WebView APK");
+                return false;
+            default:
+                if (i8g.a("MULTI_PROFILE")) {
+                    return super.b();
+                }
+                return false;
         }
     }
 }

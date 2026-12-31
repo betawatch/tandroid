@@ -1,41 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.widget.TextView;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class drf extends TextView {
-    public final zff a;
-    public final /* synthetic */ bb5 b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class drf extends w1 {
+    public static final Parcelable.Creator<drf> CREATOR = new v1((byte) 4);
+    public int c;
+    public Parcelable d;
+    public final ClassLoader e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public drf(Context context, bb5 bb5Var) {
-        super(context);
-        this.b = bb5Var;
-        this.a = new zff(this, (byte) 21);
+    public drf(Parcel parcel, ClassLoader classLoader) {
+        super(parcel, classLoader);
+        classLoader = classLoader == null ? drf.class.getClassLoader() : classLoader;
+        this.c = parcel.readInt();
+        this.d = parcel.readParcelable(classLoader);
+        this.e = classLoader;
     }
 
-    public final void a() {
-        zff zffVar = this.a;
-        removeCallbacks(zffVar);
-        int o = this.b.o();
-        setText(o > 0 ? fj6.a0(null, null, 2131742344, bb5.c(o)) : fj6.M0(2131742343, null));
-        if (o <= 0 || !isAttachedToWindow()) {
-            return;
-        }
-        postDelayed(zffVar, 1000L);
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("FragmentPager.SavedState{");
+        sb.append(Integer.toHexString(System.identityHashCode(this)));
+        sb.append(" position=");
+        return loa.l(sb, this.c, "}");
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        removeCallbacks(this.a);
-        super.onDetachedFromWindow();
+    @Override // w1, android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeInt(this.c);
+        parcel.writeParcelable(this.d, i);
     }
 }

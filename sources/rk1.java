@@ -1,20 +1,37 @@
 // default package
 
-import android.app.Activity;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class rk1 extends eh9 {
-    public final /* synthetic */ vk1 g0;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class rk1 extends fp5 {
+    public final String b;
+    public final boolean c;
+    public final boolean d;
+    public final String[] e;
+    public final fp5[] f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rk1(vk1 vk1Var, Activity activity, ule uleVar, zk1 zk1Var) {
-        super(activity, uleVar, zk1Var);
-        this.g0 = vk1Var;
+    public rk1(String str, boolean z, boolean z2, String[] strArr, fp5[] fp5VarArr) {
+        super("CTOC");
+        this.b = str;
+        this.c = z;
+        this.d = z2;
+        this.e = strArr;
+        this.f = fp5VarArr;
     }
 
-    @Override // qjf, android.view.View
-    public final boolean canScrollHorizontally(int i) {
-        return this.g0.y.T0 && super.canScrollHorizontally(i);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || rk1.class != obj.getClass()) {
+            return false;
+        }
+        rk1 rk1Var = (rk1) obj;
+        return this.c == rk1Var.c && this.d == rk1Var.d && this.b.equals(rk1Var.b) && Arrays.equals(this.e, rk1Var.e) && Arrays.equals(this.f, rk1Var.f);
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + ((((527 + (this.c ? 1 : 0)) * 31) + (this.d ? 1 : 0)) * 31);
     }
 }

@@ -1,118 +1,96 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.database.sqlite.SQLiteDatabase;
-import android.database.sqlite.SQLiteOpenHelper;
-import java.util.Arrays;
-import java.util.List;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class g4a extends SQLiteOpenHelper {
-    public static final String c = "INSERT INTO global_log_event_state VALUES (" + System.currentTimeMillis() + ")";
-    public static final byte d = 7;
-    public static final List e = Arrays.asList(new f4a((byte) 0), new f4a((byte) 1), new f4a((byte) 2), new f4a((byte) 3), new f4a((byte) 4), new f4a((byte) 5), new f4a((byte) 6));
-    public final int a;
-    public boolean b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class g4a implements ib9 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ wue c;
+    public final /* synthetic */ Integer d;
+    public final /* synthetic */ q5a e;
 
-    public g4a(int i, Context context, String str) {
-        super(context, str, (SQLiteDatabase.CursorFactory) null, i);
-        this.b = false;
+    public g4a(q5a q5aVar, int i, Context context, wue wueVar, Integer num) {
+        this.e = q5aVar;
         this.a = i;
+        this.b = context;
+        this.c = wueVar;
+        this.d = num;
     }
 
-    public static void a(SQLiteDatabase sQLiteDatabase, int i, int i2) {
-        List list = e;
-        if (i2 > list.size()) {
-            StringBuilder p = eu2.p("Migration from ", i, " to ", i2, " was requested, but cannot be performed. Only ");
-            p.append(list.size());
-            p.append(" migrations are provided");
-            throw new IllegalArgumentException(p.toString());
-        }
-        while (i < i2) {
-            switch (((f4a) list.get(i)).a) {
-                case 0:
-                    sQLiteDatabase.execSQL("CREATE TABLE events (_id INTEGER PRIMARY KEY, context_id INTEGER NOT NULL, transport_name TEXT NOT NULL, timestamp_ms INTEGER NOT NULL, uptime_ms INTEGER NOT NULL, payload BLOB NOT NULL, code INTEGER, num_attempts INTEGER NOT NULL,FOREIGN KEY (context_id) REFERENCES transport_contexts(_id) ON DELETE CASCADE)");
-                    sQLiteDatabase.execSQL("CREATE TABLE event_metadata (_id INTEGER PRIMARY KEY, event_id INTEGER NOT NULL, name TEXT NOT NULL, value TEXT NOT NULL,FOREIGN KEY (event_id) REFERENCES events(_id) ON DELETE CASCADE)");
-                    sQLiteDatabase.execSQL("CREATE TABLE transport_contexts (_id INTEGER PRIMARY KEY, backend_name TEXT NOT NULL, priority INTEGER NOT NULL, next_request_ms INTEGER NOT NULL)");
-                    sQLiteDatabase.execSQL("CREATE INDEX events_backend_id on events(context_id)");
-                    sQLiteDatabase.execSQL("CREATE UNIQUE INDEX contexts_backend_priority on transport_contexts(backend_name, priority)");
-                    break;
-                case 1:
-                    sQLiteDatabase.execSQL("ALTER TABLE transport_contexts ADD COLUMN extras BLOB");
-                    sQLiteDatabase.execSQL("CREATE UNIQUE INDEX contexts_backend_priority_extras on transport_contexts(backend_name, priority, extras)");
-                    sQLiteDatabase.execSQL("DROP INDEX contexts_backend_priority");
-                    break;
-                case 2:
-                    sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN payload_encoding TEXT");
-                    break;
-                case 3:
-                    sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN inline BOOLEAN NOT NULL DEFAULT 1");
-                    sQLiteDatabase.execSQL("DROP TABLE IF EXISTS event_payloads");
-                    sQLiteDatabase.execSQL("CREATE TABLE event_payloads (sequence_num INTEGER NOT NULL, event_id INTEGER NOT NULL, bytes BLOB NOT NULL,FOREIGN KEY (event_id) REFERENCES events(_id) ON DELETE CASCADE,PRIMARY KEY (sequence_num, event_id))");
-                    break;
-                case 4:
-                    sQLiteDatabase.execSQL("DROP TABLE IF EXISTS log_event_dropped");
-                    sQLiteDatabase.execSQL("DROP TABLE IF EXISTS global_log_event_state");
-                    sQLiteDatabase.execSQL("CREATE TABLE log_event_dropped (log_source VARCHAR(45) NOT NULL,reason INTEGER NOT NULL,events_dropped_count BIGINT NOT NULL,PRIMARY KEY(log_source, reason))");
-                    sQLiteDatabase.execSQL("CREATE TABLE global_log_event_state (last_metrics_upload_ms BIGINT PRIMARY KEY)");
-                    sQLiteDatabase.execSQL(c);
-                    break;
-                case 5:
-                    sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN product_id INTEGER");
-                    break;
-                default:
-                    sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN pseudonymous_id TEXT");
-                    sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN experiment_ids_clear_blob BLOB");
-                    sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN experiment_ids_encrypted_blob BLOB");
-                    break;
+    @Override // ib9
+    public final boolean e(float f, float f2, int i, View view) {
+        q5a q5aVar = this.e;
+        int i2 = q5aVar.c0;
+        int i3 = this.a;
+        if (i3 != 11 && i3 != 13 && q5aVar.l1 && (view instanceof z4a)) {
+            if (i3 == 1 || i3 == 8) {
+                q5aVar.j();
+                try {
+                    q5aVar.performHapticFeedback(0);
+                } catch (Exception unused) {
+                }
+                z4a z4aVar = (z4a) view;
+                if (!z4aVar.r && !zhf.h(i2).p()) {
+                    pn pnVar = z4aVar.e;
+                    TLRPC.Document document = pnVar.document;
+                    if (document == null) {
+                        document = en.e(i2, pnVar.documentId);
+                    }
+                    q5aVar.n(z4aVar, Long.valueOf(z4aVar.e.documentId), document, z4aVar.s, null);
+                    return true;
+                }
+                q5aVar.W0 = z4aVar;
+                q5aVar.Y0 = 0.0f;
+                q5aVar.X0 = false;
+                if (z4aVar.r) {
+                    q5aVar.setBigReactionAnimatedEmoji(null);
+                    blb blbVar = (blb) cw6.e0(i2).r.get(q5aVar.W0.x.f);
+                    if (blbVar != null) {
+                        q5aVar.Z0.X(tq5.c(blbVar.select_animation), "60_60_pcache", null, null, null, 0L, "tgs", q5aVar.W0.x, 0);
+                    }
+                } else {
+                    q5aVar.setBigReactionAnimatedEmoji(new en(4, i2, q5aVar.W0.e.documentId));
+                }
+                q5aVar.l0.invalidate();
+                q5aVar.k();
+                return true;
             }
-            i++;
+            z4a z4aVar2 = (z4a) view;
+            if (z4aVar2.e != null && (i3 == 0 || i3 == 12 || i3 == 9 || i3 == 10)) {
+                nxc nxcVar = z4aVar2.s;
+                f4a f4aVar = new f4a(this, this.b, q5aVar.Y1, q5aVar, z4aVar2, this.c, view, nxcVar);
+                q5aVar.b1 = f4aVar;
+                f4aVar.show();
+                try {
+                    view.performHapticFeedback(0, 1);
+                } catch (Exception unused2) {
+                }
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // ib9
+    public final void g() {
+        q5a q5aVar = this.e;
+        if (q5aVar.W0 != null) {
+            q5aVar.X0 = true;
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(q5aVar.Y0, 0.0f);
+            ofFloat.addUpdateListener(new f2a(this, (byte) 1));
+            ofFloat.addListener(new bt8((Object) this, (byte) 19));
+            ofFloat.setDuration(150L);
+            ofFloat.setInterpolator(t43.f);
+            ofFloat.start();
         }
     }
 
-    @Override // android.database.sqlite.SQLiteOpenHelper
-    public final void onConfigure(SQLiteDatabase sQLiteDatabase) {
-        this.b = true;
-        sQLiteDatabase.rawQuery("PRAGMA busy_timeout=0;", new String[0]).close();
-        sQLiteDatabase.setForeignKeyConstraintsEnabled(true);
-    }
-
-    @Override // android.database.sqlite.SQLiteOpenHelper
-    public final void onCreate(SQLiteDatabase sQLiteDatabase) {
-        if (!this.b) {
-            onConfigure(sQLiteDatabase);
-        }
-        a(sQLiteDatabase, 0, this.a);
-    }
-
-    @Override // android.database.sqlite.SQLiteOpenHelper
-    public final void onDowngrade(SQLiteDatabase sQLiteDatabase, int i, int i2) {
-        sQLiteDatabase.execSQL("DROP TABLE events");
-        sQLiteDatabase.execSQL("DROP TABLE event_metadata");
-        sQLiteDatabase.execSQL("DROP TABLE transport_contexts");
-        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS event_payloads");
-        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS log_event_dropped");
-        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS global_log_event_state");
-        if (!this.b) {
-            onConfigure(sQLiteDatabase);
-        }
-        a(sQLiteDatabase, 0, i2);
-    }
-
-    @Override // android.database.sqlite.SQLiteOpenHelper
-    public final void onOpen(SQLiteDatabase sQLiteDatabase) {
-        if (this.b) {
-            return;
-        }
-        onConfigure(sQLiteDatabase);
-    }
-
-    @Override // android.database.sqlite.SQLiteOpenHelper
-    public final void onUpgrade(SQLiteDatabase sQLiteDatabase, int i, int i2) {
-        if (!this.b) {
-            onConfigure(sQLiteDatabase);
-        }
-        a(sQLiteDatabase, i, i2);
+    @Override // ib9
+    public final void h(float f) {
     }
 }

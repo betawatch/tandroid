@@ -1,28 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class tah extends s8f {
-    public boolean b;
-    public final /* synthetic */ Object c;
+public final class tah implements lw7 {
+    public static final tah a = new tah();
 
-    public tah(Object obj) {
-        super((byte) 12);
-        this.c = obj;
+    static {
+        emg.o(loa.q(ykg.class, emg.k(loa.q(ykg.class, new xjg(1)), 2)));
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return !this.b;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        if (this.b) {
-            wa5.o();
-            return null;
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        this.b = true;
-        return this.c;
+        throw null;
     }
 }

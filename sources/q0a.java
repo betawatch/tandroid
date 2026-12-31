@@ -1,29 +1,62 @@
 // default package
 
-import android.content.DialogInterface;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class q0a implements DialogInterface.OnDismissListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d1a b;
+public final class q0a implements TextWatcher {
+    public final n30 a;
+    public final n7 b;
+    public String c;
+    public boolean d;
+    public boolean e;
 
-    public /* synthetic */ q0a(d1a d1aVar, byte b) {
-        this.a = b;
-        this.b = d1aVar;
+    public q0a(n7 n7Var, n30 n30Var) {
+        this.a = n30Var;
+        this.b = n7Var;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        d1a d1aVar = this.b;
-        switch (b) {
-            case 0:
-                d1aVar.dismiss();
-                break;
-            default:
-                d1aVar.N0 = null;
-                break;
+    public final void a() {
+        this.e = true;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        String obj = editable.toString();
+        boolean isEmpty = TextUtils.isEmpty(this.c);
+        boolean isEmpty2 = TextUtils.isEmpty(obj);
+        if (isEmpty && !isEmpty2) {
+            b(true);
         }
+        this.c = obj;
+        this.a.l(this.b);
+        if (isEmpty || !isEmpty2 || this.e) {
+            return;
+        }
+        b(false);
+    }
+
+    public final void b(boolean z) {
+        if (this.d != z) {
+            n30 n30Var = this.a;
+            if (n30Var.c()) {
+                if (z) {
+                    n30Var.i();
+                } else {
+                    n30Var.h();
+                }
+                this.d = z;
+            }
+        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

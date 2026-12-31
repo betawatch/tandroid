@@ -1,299 +1,98 @@
 // default package
 
-import android.content.res.Resources;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.graphics.Region;
-import android.graphics.drawable.Drawable;
-import android.view.View;
+import android.os.Handler;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class or2 extends Drawable {
-    public final /* synthetic */ byte a;
-    public Object b;
+public abstract class or2 extends li0 {
+    public final HashMap i = new HashMap();
+    public Handler j;
 
-    public or2(View view) {
-        this.a = (byte) 0;
-        this.b = new Paint(1);
-        if (view != null) {
-            view.addOnAttachStateChangeListener(new ge(this, (byte) 7));
-            if (view.isAttachedToWindow()) {
-                view.post(new wa2(this, (byte) 12));
+    @Override // li0
+    public final void e() {
+        for (nr2 nr2Var : this.i.values()) {
+            nr2Var.a.d(nr2Var.b);
+        }
+    }
+
+    @Override // li0
+    public final void g() {
+        for (nr2 nr2Var : this.i.values()) {
+            nr2Var.a.f(nr2Var.b);
+        }
+    }
+
+    @Override // li0
+    public void k() {
+        Iterator it = this.i.values().iterator();
+        while (it.hasNext()) {
+            ((nr2) it.next()).a.k();
+        }
+    }
+
+    @Override // li0
+    public void q() {
+        HashMap hashMap = this.i;
+        for (nr2 nr2Var : hashMap.values()) {
+            li0 li0Var = nr2Var.a;
+            mr2 mr2Var = nr2Var.c;
+            li0Var.p(nr2Var.b);
+            li0Var.s(mr2Var);
+            li0Var.r(mr2Var);
+        }
+        hashMap.clear();
+    }
+
+    public abstract k37 u(Integer num, k37 k37Var);
+
+    public abstract void x(Integer num, li0 li0Var, zye zyeVar);
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r1v2, types: [l37, lr2] */
+    public final void y(final Integer num, li0 li0Var) {
+        HashMap hashMap = this.i;
+        a7i.f(!hashMap.containsKey(num));
+        ?? r1 = new l37() { // from class: lr2
+            @Override // l37
+            public final void a(li0 li0Var2, zye zyeVar) {
+                or2.this.x(num, li0Var2, zyeVar);
             }
+        };
+        mr2 mr2Var = new mr2(this, num);
+        hashMap.put(num, new nr2(li0Var, r1, mr2Var));
+        Handler handler = this.j;
+        handler.getClass();
+        li0Var.getClass();
+        CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) li0Var.c.d;
+        n37 n37Var = new n37();
+        n37Var.a = handler;
+        n37Var.b = mr2Var;
+        copyOnWriteArrayList.add(n37Var);
+        Handler handler2 = this.j;
+        handler2.getClass();
+        CopyOnWriteArrayList copyOnWriteArrayList2 = li0Var.d.c;
+        lt3 lt3Var = new lt3();
+        lt3Var.a = handler2;
+        lt3Var.b = mr2Var;
+        copyOnWriteArrayList2.add(lt3Var);
+        sl8 sl8Var = this.g;
+        sl8Var.getClass();
+        fb3 fb3Var = this.h;
+        fb3Var.getClass();
+        li0Var.l(r1, sl8Var, fb3Var);
+        if (this.b.isEmpty()) {
+            li0Var.d(r1);
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public void applyTheme(Resources.Theme theme) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable != null) {
-                    drawable.applyTheme(theme);
-                    break;
-                }
-                break;
-            default:
-                super.applyTheme(theme);
-                break;
-        }
+    public long v(long j, Integer num) {
+        return j;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void clearColorFilter() {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    super.clearColorFilter();
-                    break;
-                } else {
-                    drawable.clearColorFilter();
-                    break;
-                }
-            default:
-                super.clearColorFilter();
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final Drawable getCurrent() {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return super.getCurrent();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getMinimumHeight() {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return super.getMinimumHeight();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getMinimumWidth() {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return super.getMinimumWidth();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final boolean getPadding(Rect rect) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return super.getPadding(rect);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int[] getState() {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return super.getState();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final Region getTransparentRegion() {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return super.getTransparentRegion();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void jumpToCurrentState() {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable != null) {
-                    drawable.jumpToCurrentState();
-                    break;
-                }
-                break;
-            default:
-                super.jumpToCurrentState();
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public boolean onLevelChange(int i) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return super.onLevelChange(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public void setAlpha(int i) {
-        ((Paint) this.b).setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setChangingConfigurations(int i) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    super.setChangingConfigurations(i);
-                    break;
-                } else {
-                    drawable.setChangingConfigurations(i);
-                    break;
-                }
-            default:
-                super.setChangingConfigurations(i);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(int i, PorterDuff.Mode mode) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    super.setColorFilter(i, mode);
-                    break;
-                } else {
-                    drawable.setColorFilter(i, mode);
-                    break;
-                }
-            default:
-                super.setColorFilter(i, mode);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setFilterBitmap(boolean z) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable != null) {
-                    drawable.setFilterBitmap(z);
-                    break;
-                }
-                break;
-            default:
-                super.setFilterBitmap(z);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setHotspot(float f, float f2) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable != null) {
-                    drawable.setHotspot(f, f2);
-                    break;
-                }
-                break;
-            default:
-                super.setHotspot(f, f2);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setHotspotBounds(int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable != null) {
-                    drawable.setHotspotBounds(i, i2, i3, i4);
-                    break;
-                }
-                break;
-            default:
-                super.setHotspotBounds(i, i2, i3, i4);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final boolean setState(int[] iArr) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return super.setState(iArr);
-    }
-
-    public void a() {
-    }
-
-    public void b() {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public void setColorFilter(ColorFilter colorFilter) {
-        ((Paint) this.b).setColorFilter(colorFilter);
-    }
-
-    public /* synthetic */ or2() {
-        this.a = (byte) 1;
+    public int w(int i, Integer num) {
+        return i;
     }
 }

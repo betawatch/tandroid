@@ -1,12 +1,36 @@
 // default package
 
-import android.text.util.Linkify;
+import android.app.Notification;
+import android.app.PictureInPictureParams;
+import android.content.Context;
+import android.graphics.SurfaceTexture;
+import org.telegram.messenger.FilesMigrationService;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ol implements Linkify.MatchFilter {
-    @Override // android.text.util.Linkify.MatchFilter
-    public final boolean acceptMatch(CharSequence charSequence, int i, int i2) {
-        return i == 0 || charSequence.charAt(i - 1) != '@';
+public abstract /* synthetic */ class ol {
+    public static /* synthetic */ Notification.Builder a(Context context, String str) {
+        return new Notification.Builder(context, str);
+    }
+
+    public static /* synthetic */ Notification.Builder b(FilesMigrationService filesMigrationService, String str) {
+        return new Notification.Builder(filesMigrationService, str);
+    }
+
+    public static /* synthetic */ PictureInPictureParams.Builder c() {
+        return new PictureInPictureParams.Builder();
+    }
+
+    public static /* synthetic */ SurfaceTexture d() {
+        return new SurfaceTexture(false);
+    }
+
+    public static /* synthetic */ void e() {
+    }
+
+    public static /* synthetic */ void f() {
+    }
+
+    public static /* synthetic */ void g() {
     }
 }

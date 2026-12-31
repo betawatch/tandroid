@@ -1,62 +1,24 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
+import android.content.Context;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class p6a implements TextWatcher {
-    public final s30 a;
-    public final l7 b;
-    public String c;
-    public boolean d;
-    public boolean e;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class p6a extends y6a {
+    public final /* synthetic */ q6a O;
 
-    public p6a(l7 l7Var, s30 s30Var) {
-        this.a = s30Var;
-        this.b = l7Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public p6a(q6a q6aVar, Context context, wue wueVar) {
+        super(context, wueVar);
+        this.O = q6aVar;
     }
 
-    public final void a() {
-        this.e = true;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        String obj = editable.toString();
-        boolean isEmpty = TextUtils.isEmpty(this.c);
-        boolean isEmpty2 = TextUtils.isEmpty(obj);
-        if (isEmpty && !isEmpty2) {
-            b(true);
-        }
-        this.c = obj;
-        this.a.l(this.b);
-        if (isEmpty || !isEmpty2 || this.e) {
-            return;
-        }
-        b(false);
-    }
-
-    public final void b(boolean z) {
-        if (this.d != z) {
-            s30 s30Var = this.a;
-            if (s30Var.c()) {
-                if (z) {
-                    s30Var.i();
-                } else {
-                    s30Var.h();
-                }
-                this.d = z;
-            }
-        }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        int M = pm.M(78.0f) + getMeasuredHeight();
+        q6a q6aVar = this.O;
+        q6aVar.j2 = M;
+        q6aVar.i2.G();
     }
 }

@@ -1,20 +1,17 @@
 // default package
 
-import android.system.Os;
-import java.io.FileDescriptor;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class g94 {
-    public static void a(FileDescriptor fileDescriptor) {
-        Os.close(fileDescriptor);
-    }
+public final class g94 extends BitmapDrawable {
+    public final int a;
+    public final int b;
 
-    public static FileDescriptor b(FileDescriptor fileDescriptor) {
-        return Os.dup(fileDescriptor);
-    }
-
-    public static long c(FileDescriptor fileDescriptor, long j, int i) {
-        return Os.lseek(fileDescriptor, j, i);
+    public g94(Bitmap bitmap, int i, int i2) {
+        super(bitmap);
+        this.a = i2;
+        this.b = i;
     }
 }

@@ -1,6 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class q3h extends i5g {
+public abstract class q3h {
+    public static final k3h a;
+    public static final k3h b;
+
+    static {
+        k3h k3hVar = null;
+        try {
+            k3hVar = (k3h) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
+        }
+        a = k3hVar;
+        b = new k3h();
+    }
 }

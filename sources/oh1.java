@@ -1,127 +1,203 @@
 // default package
 
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
-import android.text.SpannableStringBuilder;
-import java.util.ArrayList;
+import android.text.TextUtils;
+import android.view.KeyEvent;
+import android.view.View;
+import org.telegram.messenger.a;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class oh1 implements ubf {
+public final /* synthetic */ class oh1 implements fb9 {
     public final /* synthetic */ byte a = 0;
     public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ int d;
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ KeyEvent.Callback d;
     public final /* synthetic */ Object e;
     public final /* synthetic */ Object f;
-    public final /* synthetic */ Object g;
 
-    public /* synthetic */ oh1(int i, long j, dz0 dz0Var, yzb yzbVar, ule uleVar, Context context) {
-        this.d = i;
-        this.f = yzbVar;
-        this.g = dz0Var;
+    public /* synthetic */ oh1(sh1 sh1Var, Context context, long j, wue wueVar, t4b t4bVar) {
+        this.d = sh1Var;
         this.c = context;
         this.b = j;
-        this.e = uleVar;
+        this.e = wueVar;
+        this.f = t4bVar;
     }
 
-    @Override // ubf
-    public final void a(Object obj) {
-        int i;
-        SpannableStringBuilder X2;
-        byte b = this.a;
-        long j = this.b;
-        Object obj2 = this.e;
-        Object obj3 = this.c;
-        Object obj4 = this.g;
-        Object obj5 = this.f;
-        switch (b) {
+    /* JADX WARN: Code restructure failed: missing block: B:106:0x01dc, code lost:
+    
+        if (r15.user_id < 0) goto L77;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:51:0x010d  */
+    /* JADX WARN: Removed duplicated region for block: B:85:0x0281  */
+    /* JADX WARN: Removed duplicated region for block: B:88:0x0288  */
+    /* JADX WARN: Removed duplicated region for block: B:91:0x029f  */
+    @Override // fb9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void f(int i, View view) {
+        wue wueVar;
+        long j;
+        String str;
+        kxb kxbVar;
+        byte b = 2;
+        TLObject tLObject = null;
+        switch (this.a) {
             case 0:
-                yzb yzbVar = (yzb) obj5;
-                dz0 dz0Var = (dz0) obj4;
-                Context context = (Context) obj3;
-                ule uleVar = (ule) obj2;
-                yzb yzbVar2 = (yzb) obj;
-                int i2 = this.d;
+                sh1 sh1Var = (sh1) this.d;
+                Context context = this.c;
                 long j2 = this.b;
-                if (yzbVar2 != null) {
-                    dz0Var.dismiss();
-                    bi1.S0(context, i2, yzbVar2, j2, uleVar);
-                    break;
-                } else {
-                    k2d b2 = mk7.w1(i2).b2(Long.valueOf(yzbVar.bot_id));
-                    if (b2 != null) {
-                        mk7.w1(i2).i3(b2, 0, true, new mh1(dz0Var, context, i2, j2, uleVar, (byte) 1));
-                        break;
+                wue wueVar2 = (wue) this.e;
+                t4b t4bVar = (t4b) this.f;
+                if (view instanceof e25) {
+                    e25 e25Var = (e25) view;
+                    glb boost = e25Var.getBoost();
+                    boolean z = boost.giveaway;
+                    if (!z || boost.stars <= 0) {
+                        wueVar = wueVar2;
+                        boolean z2 = boost.gift;
+                        if (z2 || z) {
+                            j = -1;
+                            break;
+                        } else {
+                            j = -1;
+                        }
+                        if (!boost.unclaimed) {
+                            if (z && boost.user_id == j) {
+                                j31 j31Var = new j31(t4bVar.getParentActivity(), t4bVar.getResourceProvider());
+                                j31Var.g(R.raw.chats_infotip, 36, 36, new String[0]);
+                                j31Var.b.setText(rf6.M0(2131753258, null));
+                                j31Var.b.setSingleLine(false);
+                                j31Var.b.setMaxLines(2);
+                                c41.g(t4bVar, j31Var, 2750).j();
+                            } else if (!z2 && !z) {
+                                t4bVar.presentFragment(ProfileActivity.m3(e25Var.getDialogId()));
+                            }
+                            if (view instanceof rre) {
+                                uo0.y0(t4bVar, wueVar, j2, null);
+                            }
+                            if (view instanceof g25) {
+                                uo0.y0(t4bVar, wueVar, j2, ((g25) view).getPrepaidGiveaway());
+                            }
+                            if (((rh1) sh1Var.y.get(i)).a == 9) {
+                                sh1Var.c(Boolean.valueOf(sh1Var.H == 1));
+                                break;
+                            }
+                        }
+                        bqd bqdVar = new bqd();
+                        bqdVar.giveaway_msg_id = boost.giveaway_msg_id;
+                        bqdVar.to_id = boost.user_id;
+                        bqdVar.from_id = gg7.w1(zhf.w0).C1(-sh1Var.M.id);
+                        int i2 = boost.date;
+                        bqdVar.date = i2;
+                        bqdVar.via_giveaway = boost.giveaway;
+                        int i3 = boost.expires - i2;
+                        bqdVar.days = i3 / 86400;
+                        bqdVar.months = (i3 / 30) / 86400;
+                        if (boost.unclaimed) {
+                            bqdVar.to_id = j;
+                            bqdVar.flags = -1;
+                        } else {
+                            bqdVar.boost = boost;
+                        }
+                        new az4(t4bVar, bqdVar, boost.used_gift_slug).show();
+                        if (view instanceof rre) {
+                        }
+                        if (view instanceof g25) {
+                        }
+                        if (((rh1) sh1Var.y.get(i)).a == 9) {
+                        }
+                    } else {
+                        n2b.q1(context, sh1Var.b, j2, boost, wueVar2);
                     }
                 }
-                break;
-            case 1:
-                s28 s28Var = (s28) obj5;
-                Context context2 = (Context) obj3;
-                ule uleVar2 = (ule) obj2;
-                v41 v41Var = (v41) obj4;
-                String str = (String) obj;
-                if (str != null) {
-                    d38.g(j);
-                    s28Var.run();
-                    v38.v(context2, this.d, uleVar2, v41Var, str, null);
-                    break;
+                wueVar = wueVar2;
+                if (view instanceof rre) {
+                }
+                if (view instanceof g25) {
+                }
+                if (((rh1) sh1Var.y.get(i)).a == 9) {
                 }
                 break;
-            case 2:
-                v4b v4bVar = (v4b) obj5;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
-                wy6 wy6Var = (wy6) obj2;
-                Boolean bool = (Boolean) obj;
-                ((wq2) obj4).a(bool);
-                if (!bool.booleanValue()) {
-                    v41 U0 = v4bVar.U0();
-                    StringBuilder sb = new StringBuilder();
-                    sb.append(tL_starGiftUnique.title);
-                    sb.append(" #");
-                    U0.Q(R.raw.error, 36, fj6.a0(null, null, 2131749484, zt6.m(tL_starGiftUnique.num, ',', sb))).j();
-                    wy6Var.a(Boolean.FALSE);
-                    break;
-                } else {
-                    int i3 = this.d;
-                    h7b.v(i3, false).M(j);
-                    v38.z(i3, tL_starGiftUnique.slug, false, new wq2(v4bVar, wy6Var, i3, tL_starGiftUnique, (byte) 7));
-                    break;
-                }
             default:
-                efd efdVar = (efd) obj4;
-                int[] iArr = (int[]) obj3;
-                ArrayList arrayList = (ArrayList) obj2;
-                efd efdVar2 = (efd) obj;
-                xxe xxeVar = ((jxe) obj5).b;
-                if (efdVar2 != null) {
-                    efdVar.missing_invitees.addAll(efdVar2.missing_invitees);
-                }
-                int i4 = iArr[0] + 1;
-                iArr[0] = i4;
-                if (i4 == this.d) {
-                    if (!efdVar.missing_invitees.isEmpty()) {
-                        bxb O0 = xxeVar.getMessagesController().O0(Long.valueOf(j));
-                        i = ((e) xxeVar).currentAccount;
-                        qk.f(i, O0, efdVar);
-                        break;
-                    } else {
-                        v41 b0 = v41.b0(xxeVar);
-                        bxb O02 = xxeVar.getMessagesController().O0(Long.valueOf(j));
-                        b0.getClass();
-                        if (arrayList.size() == 0) {
-                            X2 = null;
-                        } else if (arrayList.size() != 1) {
-                            X2 = qe2.V(O02) ? nm.X2(fj6.G(arrayList.size(), "AddedMembersToChannel", new Object[0])) : nm.X2(fj6.G(arrayList.size(), "AddedSubscribersToChannel", new Object[0]));
-                        } else if (qe2.V(O02)) {
-                            X2 = nm.X2(fj6.a0("HasBeenAddedToChannel", null, 2131749006, "**" + faf.k((k2d) arrayList.get(0), true) + "**"));
-                        } else {
-                            X2 = nm.X2(fj6.a0("HasBeenAddedToGroup", null, 2131749005, "**" + faf.k((k2d) arrayList.get(0), true) + "**"));
+                zw5 zw5Var = (zw5) this.d;
+                long j3 = this.b;
+                e eVar = (e) this.e;
+                bm6 bm6Var = (bm6) this.f;
+                Context context2 = this.c;
+                vb9 adapter = zw5Var.m1.getAdapter();
+                b32 b32Var = zw5Var.P1;
+                if (adapter == b32Var) {
+                    int size = b32Var.d.size();
+                    int size2 = ((sz9) zw5Var.P1.h).e.size();
+                    int size3 = ((sz9) zw5Var.P1.h).d.size();
+                    int i4 = i - 1;
+                    if (i4 >= 0 && i4 < size) {
+                        tLObject = (TLObject) zw5Var.P1.d.get(i4);
+                    } else if (i4 >= size && i4 < size3 + size) {
+                        tLObject = (TLObject) ((sz9) zw5Var.P1.h).d.get(i4 - size);
+                    } else if (i4 > size + size3 && i4 <= size2 + size + size3) {
+                        tLObject = (TLObject) ((sz9) zw5Var.P1.h).e.get(((i4 - size) - size3) - 1);
+                    }
+                    if (zw5Var.f2 != null) {
+                        pm.x1(zw5Var.u1.O);
+                    }
+                } else if (i == zw5Var.Q1) {
+                    iqb O0 = gg7.w1(zw5Var.a).O0(Long.valueOf(j3));
+                    lqb P0 = gg7.w1(zw5Var.a).P0(j3);
+                    if (O0 != null) {
+                        String K = gd2.K(false, O0);
+                        if (!TextUtils.isEmpty(K)) {
+                            str = zo6.q(gg7.w1(zw5Var.a).S2, "/", K, new StringBuilder("https://"));
+                            if (str == null) {
+                                ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", str));
+                                zw5Var.dismiss();
+                                j41.j(eVar).j();
+                            }
                         }
-                        b0.V(arrayList, X2, null, null).j();
+                    }
+                    if (P0 == null || (kxbVar = P0.exported_invite) == null) {
+                        if (!zw5Var.r2) {
+                            zw5Var.r2 = true;
+                            a9e a9eVar = new a9e();
+                            a9eVar.legacy_revoke_permanent = true;
+                            a9eVar.peer = gg7.w1(zw5Var.a).n1(-zw5Var.o2);
+                            ConnectionsManager.getInstance(zw5Var.a).sendRequest(a9eVar, new zg5(zw5Var, b));
+                        }
+                        str = null;
+                    } else {
+                        str = kxbVar.link;
+                    }
+                    if (str == null) {
+                    }
+                } else if (i >= zw5Var.R1 && i < zw5Var.S1) {
+                    tLObject = ((uw5) zw5Var.o1).E(i);
+                }
+                if (tLObject != null) {
+                    long j4 = tLObject instanceof s8d ? ((s8d) tLObject).id : tLObject instanceof iqb ? -((iqb) tLObject).id : 0L;
+                    if (bm6Var == null || bm6Var.h(j4) < 0) {
+                        if (j4 != 0) {
+                            if (zw5Var.Y1.h(j4) >= 0) {
+                                sg5 sg5Var = (sg5) zw5Var.Y1.f(j4);
+                                zw5Var.Y1.l(j4);
+                                zw5Var.N1.b(sg5Var);
+                            } else {
+                                sg5 sg5Var2 = new sg5(context2, tLObject);
+                                sg5Var2.setOnClickListener(zw5Var.k2);
+                                zw5Var.Y1.k(j4, sg5Var2);
+                                zw5Var.N1.a(sg5Var2, true);
+                            }
+                        }
+                        zw5Var.J0(true);
+                        pm.a4(zw5Var.m1);
                         break;
                     }
                 }
@@ -129,30 +205,11 @@ public final /* synthetic */ class oh1 implements ubf {
         }
     }
 
-    public /* synthetic */ oh1(long j, s28 s28Var, Context context, int i, ule uleVar, v41 v41Var) {
+    public /* synthetic */ oh1(zw5 zw5Var, long j, e eVar, bm6 bm6Var, Context context) {
+        this.d = zw5Var;
         this.b = j;
-        this.f = s28Var;
+        this.e = eVar;
+        this.f = bm6Var;
         this.c = context;
-        this.d = i;
-        this.e = uleVar;
-        this.g = v41Var;
-    }
-
-    public /* synthetic */ oh1(v4b v4bVar, wq2 wq2Var, TL_stars.TL_starGiftUnique tL_starGiftUnique, wy6 wy6Var, int i, long j) {
-        this.f = v4bVar;
-        this.g = wq2Var;
-        this.c = tL_starGiftUnique;
-        this.e = wy6Var;
-        this.d = i;
-        this.b = j;
-    }
-
-    public /* synthetic */ oh1(jxe jxeVar, efd efdVar, int[] iArr, int i, ArrayList arrayList, long j) {
-        this.f = jxeVar;
-        this.g = efdVar;
-        this.c = iArr;
-        this.d = i;
-        this.e = arrayList;
-        this.b = j;
     }
 }

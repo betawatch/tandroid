@@ -1,470 +1,280 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.content.SharedPreferences;
-import android.graphics.Path;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.e;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class ie2 {
-    public final a8 a;
-    public final a8 b;
-    public final a8 c;
-    public final a8 d;
-    public final a8 e;
-    public final ge2 f;
-    public final int g;
-    public m8 h;
-    public final he2 i;
-    public long j;
-    public int k;
-    public int l;
-    public final FrameLayout m;
-    public final TextView n;
-    public boolean o;
+public final class ie2 extends FrameLayout {
+    public final int[] H;
+    public final wu1 a;
+    public he2 b;
+    public List c;
+    public boolean d;
+    public z77 e;
+    public final byte f;
+    public final byte h;
+    public float n;
+    public float r;
+    public float s;
+    public long w;
+    public boolean x;
+    public boolean y;
 
-    public ie2(Context context, int i, lt8 lt8Var, boolean z, final he2 he2Var, ule uleVar) {
-        final byte b = 1;
-        this.g = i;
-        this.i = he2Var;
-        final byte b2 = 0;
-        ge2 ge2Var = new ge2(z ? R.drawable.popup_fixed_alert : 0, 0, uleVar, context);
-        ge2Var.a0 = new Path();
-        this.f = ge2Var;
-        ge2Var.setFitItems(true);
-        if (lt8Var != null) {
-            a8 c = r7.c(false, false, ge2Var, R.drawable.msg_arrow_back, fj6.M0(2131753710, null), false, uleVar);
-            this.a = c;
-            c.setOnClickListener(new z80(lt8Var, (byte) 1));
-        }
-        a8 c2 = r7.c(false, false, ge2Var, R.drawable.msg_tone_on, fj6.M0(2131744769, null), false, uleVar);
-        this.b = c2;
-        c2.setOnClickListener(new View.OnClickListener(this) { // from class: ee2
-            public final /* synthetic */ ie2 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b2;
-                he2 he2Var2 = he2Var;
-                ie2 ie2Var = this.b;
-                switch (b3) {
-                    case 0:
-                        ie2Var.a();
-                        he2Var2.w();
-                        break;
-                    case 1:
-                        ie2Var.a();
-                        he2Var2.z(ie2Var.l);
-                        break;
-                    case 2:
-                        ie2Var.a();
-                        he2Var2.z(ie2Var.k);
-                        break;
-                    case 3:
-                        ie2Var.a();
-                        he2Var2.r();
-                        break;
-                    case 4:
-                        ie2Var.a();
-                        nm.h3(new wa2(he2Var2, (byte) 2));
-                        break;
-                    default:
-                        he2Var2.n();
-                        ie2Var.a();
-                        break;
-                }
-            }
-        });
-        a8 c3 = r7.c(false, false, ge2Var, R.drawable.msg_mute_1h, fj6.M0(2131747912, null), false, uleVar);
-        this.d = c3;
-        c3.setOnClickListener(new View.OnClickListener(this) { // from class: ee2
-            public final /* synthetic */ ie2 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b;
-                he2 he2Var2 = he2Var;
-                ie2 ie2Var = this.b;
-                switch (b3) {
-                    case 0:
-                        ie2Var.a();
-                        he2Var2.w();
-                        break;
-                    case 1:
-                        ie2Var.a();
-                        he2Var2.z(ie2Var.l);
-                        break;
-                    case 2:
-                        ie2Var.a();
-                        he2Var2.z(ie2Var.k);
-                        break;
-                    case 3:
-                        ie2Var.a();
-                        he2Var2.r();
-                        break;
-                    case 4:
-                        ie2Var.a();
-                        nm.h3(new wa2(he2Var2, (byte) 2));
-                        break;
-                    default:
-                        he2Var2.n();
-                        ie2Var.a();
-                        break;
-                }
-            }
-        });
-        a8 c4 = r7.c(false, false, ge2Var, R.drawable.msg_mute_1h, fj6.M0(2131747912, null), false, uleVar);
-        this.e = c4;
-        final byte b3 = 2;
-        c4.setOnClickListener(new View.OnClickListener(this) { // from class: ee2
-            public final /* synthetic */ ie2 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b32 = b3;
-                he2 he2Var2 = he2Var;
-                ie2 ie2Var = this.b;
-                switch (b32) {
-                    case 0:
-                        ie2Var.a();
-                        he2Var2.w();
-                        break;
-                    case 1:
-                        ie2Var.a();
-                        he2Var2.z(ie2Var.l);
-                        break;
-                    case 2:
-                        ie2Var.a();
-                        he2Var2.z(ie2Var.k);
-                        break;
-                    case 3:
-                        ie2Var.a();
-                        he2Var2.r();
-                        break;
-                    case 4:
-                        ie2Var.a();
-                        nm.h3(new wa2(he2Var2, (byte) 2));
-                        break;
-                    default:
-                        he2Var2.n();
-                        ie2Var.a();
-                        break;
-                }
-            }
-        });
-        r7.c(false, false, ge2Var, R.drawable.msg_mute_period, fj6.M0(2131747909, null), false, uleVar).setOnClickListener(new fe2(this, context, uleVar, i, he2Var, (byte) 0));
-        final byte b4 = 3;
-        r7.c(false, false, ge2Var, R.drawable.msg_customize, fj6.M0(2131747449, null), false, uleVar).setOnClickListener(new View.OnClickListener(this) { // from class: ee2
-            public final /* synthetic */ ie2 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b32 = b4;
-                he2 he2Var2 = he2Var;
-                ie2 ie2Var = this.b;
-                switch (b32) {
-                    case 0:
-                        ie2Var.a();
-                        he2Var2.w();
-                        break;
-                    case 1:
-                        ie2Var.a();
-                        he2Var2.z(ie2Var.l);
-                        break;
-                    case 2:
-                        ie2Var.a();
-                        he2Var2.z(ie2Var.k);
-                        break;
-                    case 3:
-                        ie2Var.a();
-                        he2Var2.r();
-                        break;
-                    case 4:
-                        ie2Var.a();
-                        nm.h3(new wa2(he2Var2, (byte) 2));
-                        break;
-                    default:
-                        he2Var2.n();
-                        ie2Var.a();
-                        break;
-                }
-            }
-        });
-        a8 c5 = r7.c(false, false, ge2Var, 0, "", false, uleVar);
-        this.c = c5;
-        final byte b5 = 4;
-        c5.setOnClickListener(new View.OnClickListener(this) { // from class: ee2
-            public final /* synthetic */ ie2 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b32 = b5;
-                he2 he2Var2 = he2Var;
-                ie2 ie2Var = this.b;
-                switch (b32) {
-                    case 0:
-                        ie2Var.a();
-                        he2Var2.w();
-                        break;
-                    case 1:
-                        ie2Var.a();
-                        he2Var2.z(ie2Var.l);
-                        break;
-                    case 2:
-                        ie2Var.a();
-                        he2Var2.z(ie2Var.k);
-                        break;
-                    case 3:
-                        ie2Var.a();
-                        he2Var2.r();
-                        break;
-                    case 4:
-                        ie2Var.a();
-                        nm.h3(new wa2(he2Var2, (byte) 2));
-                        break;
-                    default:
-                        he2Var2.n();
-                        ie2Var.a();
-                        break;
-                }
-            }
-        });
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.m = frameLayout;
-        ane.h(yle.B8, uleVar, frameLayout);
-        ge2Var.a(frameLayout, euh.o(-1, 8));
-        TextView textView = new TextView(context);
-        this.n = textView;
-        textView.setPadding(nm.M(13.0f), nm.M(8.0f), nm.M(13.0f), nm.M(8.0f));
-        textView.setTextSize(1, 13.0f);
-        ane.X(textView, yle.y8, uleVar);
-        frameLayout.setTag(R.id.fit_width_tag, 1);
-        textView.setTag(R.id.fit_width_tag, 1);
-        ge2Var.a(textView, euh.o(-2, -2));
-        int i2 = yle.C5;
-        qw9 W = yle.W(yle.u0(i2, uleVar), 0, 6);
-        wme M = ane.M(i2);
-        textView.setBackground(W);
-        ane.j(textView, W, null, M, uleVar);
-        final byte b6 = 5;
-        textView.setOnClickListener(new View.OnClickListener(this) { // from class: ee2
-            public final /* synthetic */ ie2 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b32 = b6;
-                he2 he2Var2 = he2Var;
-                ie2 ie2Var = this.b;
-                switch (b32) {
-                    case 0:
-                        ie2Var.a();
-                        he2Var2.w();
-                        break;
-                    case 1:
-                        ie2Var.a();
-                        he2Var2.z(ie2Var.l);
-                        break;
-                    case 2:
-                        ie2Var.a();
-                        he2Var2.z(ie2Var.k);
-                        break;
-                    case 3:
-                        ie2Var.a();
-                        he2Var2.r();
-                        break;
-                    case 4:
-                        ie2Var.a();
-                        nm.h3(new wa2(he2Var2, (byte) 2));
-                        break;
-                    default:
-                        he2Var2.n();
-                        ie2Var.a();
-                        break;
-                }
-            }
-        });
+    public ie2(wu1 wu1Var, Context context) {
+        super(context);
+        this.c = Collections.EMPTY_LIST;
+        this.f = (byte) 22;
+        this.h = (byte) 24;
+        this.H = new int[2];
+        setVisibility(8);
+        this.a = wu1Var;
+        setClipToPadding(false);
+        setClipChildren(false);
+        wu1Var.E0.l(new x(this, (byte) 27));
     }
 
-    public static String b(int i) {
-        StringBuilder sb = new StringBuilder();
-        int i2 = i / 86400;
-        int i3 = i - (86400 * i2);
-        int i4 = i3 / 3600;
-        int i5 = (i3 - (i4 * 3600)) / 60;
-        if (i2 != 0) {
-            sb.append(i2);
-            sb.append(fj6.M0(2131745221, null));
-        }
-        if (i4 != 0) {
-            if (sb.length() > 0) {
-                sb.append(" ");
-            }
-            sb.append(i4);
-            sb.append(fj6.M0(2131745220, null));
-        }
-        if (i5 != 0) {
-            if (sb.length() > 0) {
-                sb.append(" ");
-            }
-            sb.append(i5);
-            sb.append(fj6.M0(2131745219, null));
-        }
-        return fj6.a0("MuteForButton", null, 2131747910, sb.toString());
-    }
-
-    public static void c(a8 a8Var, int i) {
-        int v0 = yle.v0(null, i, false);
-        a8Var.c(i, i);
-        a8Var.i(0.1f, i);
-        if (a8Var.getTextView() == null || a8Var.getTextView().getCurrentTextColor() != v0) {
-            a8Var.d(v0, v0);
-            a8Var.setSelectorColor(yle.q1(0.1f, v0));
-        }
-    }
-
-    public final void a() {
-        m8 m8Var = this.h;
-        if (m8Var != null) {
-            m8Var.d(true);
-            this.h.d(true);
-        }
-        this.i.dismiss();
-        this.j = System.currentTimeMillis();
-    }
-
-    public final void d(e eVar, View view, float f, float f2, boolean z) {
-        float measuredWidth;
-        float measuredHeight;
-        if (eVar.getFragmentView() != null) {
-            ge2 ge2Var = this.f;
-            m8 m8Var = new m8(ge2Var, -2, -2);
-            this.h = m8Var;
-            m8Var.e = true;
-            m8Var.c = (short) 220;
-            m8Var.setOutsideTouchable(true);
-            this.h.setClippingEnabled(true);
-            this.h.setAnimationStyle(R.style.PopupContextAnimation);
-            this.h.setFocusable(true);
-            ge2Var.measure(View.MeasureSpec.makeMeasureSpec(nm.M(1000.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(nm.M(1000.0f), TLObject.FLAG_31));
-            this.h.setInputMethodMode(2);
-            this.h.getContentView().setFocusableInTouchMode(true);
-            while (view != eVar.getFragmentView()) {
-                if (view.getParent() == null) {
-                    return;
-                }
-                f += view.getX();
-                f2 += view.getY();
-                view = (View) view.getParent();
-            }
-            if (z) {
-                measuredWidth = f - nm.O(8.0f);
-                measuredHeight = nm.O(16.0f);
-            } else {
-                measuredWidth = f - (ge2Var.getMeasuredWidth() / 2.0f);
-                measuredHeight = ge2Var.getMeasuredHeight() / 2.0f;
-            }
-            this.h.showAtLocation(eVar.getFragmentView(), 0, (int) measuredWidth, (int) (f2 - measuredHeight));
-            this.h.b();
-        }
-    }
-
-    public final void e(long j, long j2, HashSet hashSet) {
-        int i;
-        int i2;
-        int i3;
-        if (System.currentTimeMillis() - this.j < 200) {
-            nm.h3(new p50((Object) this, j, j2, (Object) hashSet, (byte) 1));
+    public final void a(boolean z) {
+        if (z) {
+            setVisibility(0);
+            post(new ge2(this, (byte) 1));
             return;
         }
-        int i4 = this.g;
-        boolean t2 = mk7.w1(i4).t2(j, j2, null);
-        a8 a8Var = this.c;
-        a8 a8Var2 = this.b;
-        if (t2) {
-            a8Var.k(fj6.M0(2131743263, null), R.drawable.msg_unmute, null);
-            i = yle.r6;
-            a8Var2.setVisibility(8);
-        } else {
-            a8Var.k(fj6.M0(2131747907, null), R.drawable.msg_mute, null);
-            int i5 = yle.k7;
-            a8Var2.setVisibility(0);
-            if (mk7.w1(i4).u2(j, j2)) {
-                a8Var2.k(fj6.M0(2131744771, null), R.drawable.msg_tone_off, null);
-            } else {
-                a8Var2.k(fj6.M0(2131744769, null), R.drawable.msg_tone_on, null);
+        this.y = false;
+        ValueAnimator duration = ValueAnimator.ofFloat(1.0f, 0.0f).setDuration(150L);
+        duration.addUpdateListener(new ls1(this, (byte) 13));
+        duration.addListener(new hz0(this, (byte) 27));
+        duration.start();
+    }
+
+    public final z77 b() {
+        u77 d7;
+        ygc ygcVar;
+        ArrayList<rqc> arrayList;
+        if (!this.d || this.c.isEmpty()) {
+            return null;
+        }
+        int i = 0;
+        z77 z77Var = (z77) this.c.get(0);
+        if (z77Var.h1() != 0 && (d7 = this.a.d7(z77Var.h1())) != null) {
+            ArrayList arrayList2 = d7.d;
+            int size = arrayList2.size();
+            while (i < size) {
+                Object obj = arrayList2.get(i);
+                i++;
+                z77 z77Var2 = (z77) obj;
+                fac facVar = z77Var2.k;
+                if (facVar != null && (ygcVar = facVar.reactions) != null && (arrayList = ygcVar.results) != null && !arrayList.isEmpty()) {
+                    return z77Var2;
+                }
             }
-            i = i5;
         }
-        if (this.o) {
-            this.a.setVisibility(8);
+        return z77Var;
+    }
+
+    public final void c(boolean z) {
+        int height;
+        boolean z2;
+        boolean z3;
+        if (!this.d || this.e == null || this.b == null) {
+            return;
         }
-        if (t2 || this.o) {
-            i2 = 0;
-            i3 = 0;
-        } else {
-            SharedPreferences sharedPreferences = mk7.w1(i4).c4;
-            i3 = sharedPreferences.getInt("last_selected_mute_until_time", 0);
-            i2 = sharedPreferences.getInt("last_selected_mute_until_time2", 0);
+        long min = Math.min(16L, System.currentTimeMillis() - this.w);
+        this.w = System.currentTimeMillis();
+        float f = this.n;
+        float f2 = this.r;
+        byte b = 0;
+        if (f != f2) {
+            float f3 = min / 220.0f;
+            if (f2 > f) {
+                this.n = Math.min(f + f3, f2);
+            } else if (f2 < f) {
+                this.n = Math.max(f - f3, f2);
+            }
+            pm.h3(new ge2(this, b));
         }
-        a8 a8Var3 = this.d;
-        if (i3 != 0) {
-            this.l = i3;
-            a8Var3.setVisibility(0);
-            a8Var3.getImageView().setImageDrawable(yqe.a(i3));
-            a8Var3.setText(b(i3));
-        } else {
-            a8Var3.setVisibility(8);
+        wu1 wu1Var = this.a;
+        jr1 jr1Var = wu1Var.E0;
+        int[] iArr = this.H;
+        jr1Var.getLocationInWindow(iArr);
+        byte b2 = 1;
+        float f4 = iArr[1];
+        getLocationInWindow(iArr);
+        float f5 = (f4 - iArr[1]) - wu1Var.wa;
+        for (int i = 0; i < jr1Var.getChildCount(); i++) {
+            View childAt = jr1Var.getChildAt(i);
+            if (childAt instanceof hc2) {
+                hc2 hc2Var = (hc2) childAt;
+                z77 messageObject = hc2Var.getMessageObject();
+                if (messageObject.j1() == this.e.j1()) {
+                    boolean c4 = messageObject.c4();
+                    he2 he2Var = this.b;
+                    if (he2Var != null) {
+                        he2Var.setMirrorX(c4);
+                        he2 he2Var2 = this.b;
+                        int M = pm.M(4.0f);
+                        boolean z4 = rf6.a0;
+                        byte b3 = this.h;
+                        int i2 = M + ((z4 || c4) ? (byte) 0 : b3);
+                        float f6 = this.f;
+                        int M2 = pm.M(f6);
+                        int M3 = pm.M(4.0f);
+                        if (!rf6.a0 && !c4) {
+                            b3 = 0;
+                        }
+                        he2Var2.setPadding(i2, M2, M3 + b3, pm.M(f6));
+                    }
+                    int height2 = getHeight() != 0 ? getHeight() : jr1Var.getHeight();
+                    if (hc2Var.getCurrentMessagesGroup() != null) {
+                        t77 t77Var = hc2Var.getCurrentMessagesGroup().m;
+                        height = t77Var.d - t77Var.b;
+                    } else {
+                        height = hc2Var.getHeight();
+                    }
+                    float y = (hc2Var.getY() + f5) - pm.M(74.0f);
+                    float M4 = pm.M(14.0f);
+                    float M5 = height2 - pm.M(218.0f);
+                    sr1 sr1Var = wu1Var.q2;
+                    if (sr1Var != null && sr1Var.getVisibility() == 0) {
+                        M4 += sr1Var.getHeight();
+                    }
+                    float f7 = height;
+                    if (y <= M4 - (f7 / 2.0f) || y >= M5) {
+                        if (y < (M4 - f7) - pm.M(92.0f) || y > M5) {
+                            z2 = false;
+                        } else {
+                            this.s = pm.M(56.0f) + height;
+                            this.r = 1.0f;
+                            z2 = true;
+                        }
+                        z3 = z2;
+                    } else {
+                        this.r = 0.0f;
+                        z3 = true;
+                        z2 = false;
+                    }
+                    if (!z) {
+                        this.n = this.r;
+                    }
+                    float interpolation = (t43.f.getInterpolation(this.n) * this.s) + y;
+                    he2 he2Var3 = this.b;
+                    if (he2Var3 != null) {
+                        if (z2 != he2Var3.R) {
+                            he2Var3.setFlippedVertically(z2);
+                            pm.h3(new ge2(this, b));
+                        }
+                        if (z3 != this.b.isEnabled()) {
+                            this.b.setEnabled(z3);
+                            this.b.invalidate();
+                            if (z3) {
+                                this.b.setVisibility(0);
+                                if (!this.y) {
+                                    this.y = true;
+                                    this.b.m(this.e, wu1Var.y8, true);
+                                }
+                            }
+                        }
+                        this.b.setTranslationY(o3i.a(interpolation, M4, M5));
+                        this.b.setTranslationX(hc2Var.a2(true));
+                        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.b.getLayoutParams();
+                        int d = c50.d(32.0f, hc2Var.getBackgroundDrawableLeft(), 0);
+                        int d2 = c50.d(32.0f, hc2Var.getWidth() - hc2Var.getBackgroundDrawableRight(), (int) hc2Var.a2(true));
+                        int M6 = pm.M(40.0f) << 3;
+                        if ((getWidth() - d2) - d < M6) {
+                            if (c4) {
+                                d = Math.min(d, getWidth() - M6);
+                                d2 = 0;
+                            } else {
+                                d2 = Math.min(d2, getWidth() - M6);
+                                d = 0;
+                            }
+                        }
+                        int i3 = c4 ? 5 : 3;
+                        if (i3 != layoutParams.gravity) {
+                            layoutParams.gravity = i3;
+                            b = 1;
+                        }
+                        if (d != layoutParams.leftMargin) {
+                            layoutParams.leftMargin = d;
+                            b = 1;
+                        }
+                        if (d2 != layoutParams.rightMargin) {
+                            layoutParams.rightMargin = d2;
+                        } else {
+                            b2 = b;
+                        }
+                        if (b2 != 0) {
+                            this.b.requestLayout();
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+            }
         }
-        a8 a8Var4 = this.e;
-        if (i2 != 0) {
-            this.k = i2;
-            a8Var4.setVisibility(0);
-            a8Var4.getImageView().setImageDrawable(yqe.a(i2));
-            a8Var4.setText(b(i2));
-        } else {
-            a8Var4.setVisibility(8);
+        he2 he2Var4 = this.b;
+        if (he2Var4 == null || !he2Var4.isEnabled()) {
+            return;
         }
-        c(a8Var, i);
-        FrameLayout frameLayout = this.m;
-        TextView textView = this.n;
-        if (hashSet == null || hashSet.isEmpty()) {
-            frameLayout.setVisibility(8);
-            textView.setVisibility(8);
-        } else {
-            frameLayout.setVisibility(0);
-            textView.setVisibility(0);
-            textView.setText(nm.S2(fj6.G(hashSet.size(), "TopicNotificationsExceptions", new Object[0]), yle.h6, 1, null, null));
+        this.b.setEnabled(false);
+    }
+
+    public final boolean d() {
+        return this.d && !this.x;
+    }
+
+    public void setHiddenByScroll(boolean z) {
+        this.x = z;
+        if (z) {
+            a(false);
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:59:0x0097  */
+    /* JADX WARN: Removed duplicated region for block: B:62:0x009f  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public void setSelectedMessages(List<z77> list) {
+        lqb lqbVar;
+        fac facVar;
+        this.c = list;
+        wu1 wu1Var = this.a;
+        int i = wu1Var.k4;
+        boolean z = true;
+        if (i != 1 && i != 5 && i != 6 && !wu1Var.m8() && !wu1Var.B() && (((lqbVar = wu1Var.y8) == null || !(lqbVar.available_reactions instanceof btb)) && !list.isEmpty())) {
+            long j = 0;
+            boolean z2 = false;
+            for (z77 z77Var : list) {
+                if ((z77Var != null && (facVar = z77Var.k) != null && facVar.rich_message != null) || (z77Var != null && !z77Var.C5() && ((z77.f4(z77Var.k) && z77.s1(z77Var.k).webpage == null) || (z77Var.I0() != null && (z77.Y4(z77Var.I0()) || z77.G3(z77Var.I0(), false)))))) {
+                    if (!z2) {
+                        j = z77Var.h1();
+                        z2 = true;
+                    } else if (j == z77Var.h1() && j != 0) {
+                    }
+                }
+            }
+            if (z == this.d) {
+                this.d = z;
+                this.x = false;
+                a(z);
+                return;
+            } else {
+                if (z) {
+                    this.e = b();
+                    return;
+                }
+                return;
+            }
+        }
+        z = false;
+        if (z == this.d) {
         }
     }
 }

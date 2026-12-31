@@ -1,161 +1,111 @@
 // default package
 
-import android.app.Activity;
-import android.app.Application;
-import android.app.Fragment;
-import android.os.Build;
-import android.os.Bundle;
+import android.text.Editable;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public class pl9 extends Fragment {
-    public static final /* synthetic */ int b = 0;
-    public nk4 a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class pl9 implements qp9, ek9 {
+    public final /* synthetic */ om9 a;
 
-    /* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-    public static final class a implements Application.ActivityLifecycleCallbacks {
-        public static final ol9 Companion = new ol9();
-
-        public static final void registerIn(Activity activity) {
-            Companion.getClass();
-            ol9.a(activity);
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityCreated(Activity activity, Bundle bundle) {
-            activity.getClass();
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityDestroyed(Activity activity) {
-            activity.getClass();
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPaused(Activity activity) {
-            activity.getClass();
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPostCreated(Activity activity, Bundle bundle) {
-            activity.getClass();
-            int i = pl9.b;
-            nl9.a(activity, x96.ON_CREATE);
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPostResumed(Activity activity) {
-            activity.getClass();
-            int i = pl9.b;
-            nl9.a(activity, x96.ON_RESUME);
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPostStarted(Activity activity) {
-            activity.getClass();
-            int i = pl9.b;
-            nl9.a(activity, x96.ON_START);
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPreDestroyed(Activity activity) {
-            activity.getClass();
-            int i = pl9.b;
-            nl9.a(activity, x96.ON_DESTROY);
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPrePaused(Activity activity) {
-            activity.getClass();
-            int i = pl9.b;
-            nl9.a(activity, x96.ON_PAUSE);
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPreStopped(Activity activity) {
-            activity.getClass();
-            int i = pl9.b;
-            nl9.a(activity, x96.ON_STOP);
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityResumed(Activity activity) {
-            activity.getClass();
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
-            activity.getClass();
-            bundle.getClass();
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityStarted(Activity activity) {
-            activity.getClass();
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityStopped(Activity activity) {
-            activity.getClass();
-        }
+    public /* synthetic */ pl9(om9 om9Var) {
+        this.a = om9Var;
     }
 
-    public final void a(x96 x96Var) {
-        if (Build.VERSION.SDK_INT < 29) {
-            Activity activity = getActivity();
-            activity.getClass();
-            nl9.a(activity, x96Var);
+    /* JADX WARN: Removed duplicated region for block: B:19:0x0046  */
+    /* JADX WARN: Removed duplicated region for block: B:22:0x004f  */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x0056  */
+    /* JADX WARN: Removed duplicated region for block: B:28:0x005d  */
+    /* JADX WARN: Removed duplicated region for block: B:46:0x005f  */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x0058  */
+    /* JADX WARN: Removed duplicated region for block: B:48:0x0051  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(gk9 gk9Var, cn9 cn9Var, boolean z) {
+        int spanEnd;
+        int i;
+        char c;
+        Editable text;
+        om9 om9Var = this.a;
+        mm9 mm9Var = om9Var.s3;
+        Editable text2 = gk9Var.getText();
+        if (text2 == null) {
+            i = -1;
+            spanEnd = -1;
+        } else {
+            int spanStart = text2.getSpanStart(cn9Var);
+            spanEnd = text2.getSpanEnd(cn9Var);
+            i = spanStart;
         }
-    }
-
-    @Override // android.app.Fragment
-    public final void onActivityCreated(Bundle bundle) {
-        super.onActivityCreated(bundle);
-        a(x96.ON_CREATE);
-    }
-
-    @Override // android.app.Fragment
-    public final void onDestroy() {
-        super.onDestroy();
-        a(x96.ON_DESTROY);
-        this.a = null;
-    }
-
-    @Override // android.app.Fragment
-    public final void onPause() {
-        super.onPause();
-        a(x96.ON_PAUSE);
-    }
-
-    @Override // android.app.Fragment
-    public final void onResume() {
-        super.onResume();
-        nk4 nk4Var = this.a;
-        if (nk4Var != null) {
-            ((ty8) nk4Var.a).a();
+        if (i < 0 || spanEnd <= i) {
+            return;
         }
-        a(x96.ON_RESUME);
-    }
-
-    @Override // android.app.Fragment
-    public final void onStart() {
-        super.onStart();
-        nk4 nk4Var = this.a;
-        if (nk4Var != null) {
-            ty8 ty8Var = (ty8) nk4Var.a;
-            int i = ty8Var.a + 1;
-            ty8Var.a = i;
-            if (i == 1 && ty8Var.d) {
-                ty8Var.f.e(x96.ON_START);
-                ty8Var.d = false;
+        if (z) {
+            om9Var.t3(false);
+            mm9Var.R(new nm9(om9Var, gk9Var, i, spanEnd, cn9Var), gk9Var);
+            return;
+        }
+        TL_iv.textButton textbutton = cn9Var.a;
+        if (textbutton != null) {
+            dl9 dl9Var = om9Var.U3;
+            if (dl9Var != null) {
+                dl9Var.d();
+            }
+            src srcVar = textbutton.style;
+            if (srcVar != null) {
+                if (srcVar.bg_primary) {
+                    c = 2;
+                } else if (srcVar.bg_danger) {
+                    c = 3;
+                } else if (srcVar.bg_success) {
+                    c = 0;
+                }
+                if (srcVar == null) {
+                    srcVar = new src();
+                }
+                srcVar.flags = 0;
+                srcVar.bg_primary = c != 1;
+                srcVar.bg_danger = c != 2;
+                srcVar.bg_success = c != 3;
+                srcVar.link = false;
+                textbutton.style = srcVar;
+                text = gk9Var.getText();
+                if (text != null || text.getSpanStart(cn9Var) < 0) {
+                }
+                eo9 eo9Var = cn9Var.b;
+                if (eo9Var != null && cn9Var.c == gk9Var) {
+                    eo9Var.h = null;
+                    eo9Var.a.a.h(gk9Var);
+                    cn9Var.c = null;
+                }
+                text.removeSpan(cn9Var);
+                cn9 cn9Var2 = new cn9(textbutton);
+                cn9Var2.a(om9Var.q3, om9Var.r3, gk9Var);
+                text.setSpan(cn9Var2, i, spanEnd, 33);
+                vv3 vv3Var = gk9Var.X1;
+                if (vv3Var != null) {
+                    vv3Var.l();
+                }
+                gk9Var.z2 = true;
+                gk9Var.invalidate();
+                gk9Var.requestLayout();
+                gk9Var.f();
+                mm9Var.onContentChanged();
+                return;
+            }
+            c = 1;
+            if (srcVar == null) {
+            }
+            srcVar.flags = 0;
+            srcVar.bg_primary = c != 1;
+            srcVar.bg_danger = c != 2;
+            srcVar.bg_success = c != 3;
+            srcVar.link = false;
+            textbutton.style = srcVar;
+            text = gk9Var.getText();
+            if (text != null) {
             }
         }
-        a(x96.ON_START);
-    }
-
-    @Override // android.app.Fragment
-    public final void onStop() {
-        super.onStop();
-        a(x96.ON_STOP);
     }
 }

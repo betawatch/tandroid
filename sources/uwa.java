@@ -1,387 +1,381 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+import android.graphics.Matrix;
+import android.graphics.RectF;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import java.util.ArrayList;
+import java.lang.reflect.Array;
+import java.util.HashMap;
 import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public class uwa extends FrameLayout implements rle {
-    public static final /* synthetic */ int W = 0;
-    public float H;
-    public int I;
-    public boolean J;
-    public final lr5 K;
-    public ib L;
-    public int M;
-    public boolean N;
-    public txa O;
-    public rwa P;
-    public swa Q;
-    public rwa R;
-    public boolean S;
-    public float T;
-    public final ap7 U;
-    public final qwa V;
-    public final Rect a;
-    public Drawable b;
-    public boolean c;
-    public Drawable d;
-    public boolean e;
-    public int f;
-    public int h;
-    public twa n;
-    public final ArrayList r;
-    public boolean s;
-    public dxf w;
-    public float x;
-    public float y;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class uwa extends FrameLayout {
+    public static final /* synthetic */ int N = 0;
+    public final float[] H;
+    public float I;
+    public int J;
+    public ValueAnimator K;
+    public twa L;
+    public final jva M;
+    public final View[] a;
+    public final Matrix b;
+    public final float[] c;
+    public float d;
+    public float e;
+    public boolean f;
+    public final float[][] h;
+    public final float[] n;
+    public final float[] r;
+    public final Integer[] s;
+    public final HashSet w;
+    public final HashMap x;
+    public final HashMap y;
 
-    public uwa(Context context, lr5 lr5Var) {
+    public uwa(Context context, View[] viewArr) {
         super(context);
-        this.a = new Rect();
-        this.r = new ArrayList();
-        this.s = true;
-        this.H = 1.0f;
-        this.J = true;
-        this.T = 1.0f;
-        this.U = new ap7();
-        this.V = new qwa((Object) this, (byte) 0);
-        setWillNotDraw(false);
-        this.K = lr5Var;
-        this.L = null;
-    }
-
-    public static void N(View view, int i, int i2) {
-        ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
-        if (layoutParams.width == i && layoutParams.height == i2 && view.getWidth() == i && view.getHeight() == i2) {
-            return;
+        this.b = new Matrix();
+        float[] fArr = new float[16];
+        this.c = fArr;
+        this.d = 0.0f;
+        this.e = 0.0f;
+        this.f = true;
+        this.h = new float[][]{new float[]{-1.0f, 0.0f, 0.0f, 0.0f}, new float[]{1.0f, 0.0f, 0.0f, 0.0f}, new float[]{0.0f, 1.0f, 0.0f, 0.0f}, new float[]{0.0f, -1.0f, 0.0f, 0.0f}, new float[]{0.0f, 0.0f, -1.0f, 0.0f}, new float[]{0.0f, 0.0f, 1.0f, 0.0f}};
+        this.n = new float[4];
+        this.r = new float[6];
+        this.s = new Integer[]{0, 1, 2, 3, 4, 5};
+        this.w = new HashSet();
+        this.x = new HashMap();
+        this.y = new HashMap();
+        this.H = new float[6];
+        this.J = -1;
+        this.M = new jva((Object) this, (byte) 4);
+        setClipToOutline(false);
+        setClipToPadding(false);
+        android.opengl.Matrix.setIdentityM(fArr, 0);
+        this.a = viewArr;
+        for (View view : viewArr) {
+            addView(view, g2i.e(ws7.s1, ws7.s1, 17));
         }
-        layoutParams.width = i;
-        layoutParams.height = i2;
-        view.requestLayout();
-        view.measure(View.MeasureSpec.makeMeasureSpec(i, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(i2, TLObject.FLAG_30));
-        view.layout(view.getLeft(), view.getTop(), view.getLeft() + i, view.getTop() + i2);
     }
 
-    public final void E() {
-        if (this.P != null) {
-            Drawable drawable = this.b;
-            int i = ((drawable instanceof bp7) && ((bp7) drawable).l() && this.w == null && this.d == null && this.O == null) ? 2 : 0;
-            if (this.P.getLayerType() != i) {
-                this.P.setLayerType(i, null);
+    public static void b(float f, float f2, float f3, float[] fArr) {
+        double d = f3;
+        float cos = (float) Math.cos(d);
+        float sin = (float) Math.sin(d);
+        float f4 = 1.0f - cos;
+        float f5 = f4 * f;
+        fArr[0] = (f5 * f) + cos;
+        float f6 = f5 * f2;
+        float f7 = sin * 0.0f;
+        fArr[4] = f6 - f7;
+        float f8 = f5 * 0.0f;
+        float f9 = sin * f2;
+        fArr[8] = f8 + f9;
+        fArr[12] = 0.0f;
+        fArr[1] = f6 + f7;
+        float f10 = f4 * f2;
+        fArr[5] = (f2 * f10) + cos;
+        float f11 = f10 * 0.0f;
+        float f12 = sin * f;
+        fArr[9] = f11 - f12;
+        fArr[13] = 0.0f;
+        fArr[2] = f8 - f9;
+        fArr[6] = f11 + f12;
+        fArr[10] = c50.y(f4, 0.0f, 0.0f, cos);
+        fArr[14] = 0.0f;
+        fArr[3] = 0.0f;
+        fArr[7] = 0.0f;
+        fArr[11] = 0.0f;
+        fArr[15] = 1.0f;
+    }
+
+    public static void c(float[] fArr, float[] fArr2, float[] fArr3) {
+        float f = fArr[1];
+        float f2 = fArr2[2];
+        float f3 = fArr[2];
+        fArr3[0] = (f * f2) - (fArr2[1] * f3);
+        float f4 = fArr2[0];
+        float f5 = fArr[0];
+        fArr3[1] = (f3 * f4) - (f2 * f5);
+        fArr3[2] = (f5 * fArr2[1]) - (fArr[1] * f4);
+    }
+
+    public static void d(float[] fArr, float[] fArr2, float[] fArr3) {
+        float[] fArr4 = new float[16];
+        android.opengl.Matrix.multiplyMM(fArr4, 0, fArr, 0, fArr2, 0);
+        System.arraycopy(fArr4, 0, fArr3, 0, 16);
+    }
+
+    public static void e(float[] fArr) {
+        float f = fArr[0];
+        float f2 = fArr[1];
+        float f3 = fArr[2];
+        float f4 = f3 * f3;
+        float sqrt = (float) Math.sqrt(f4 + (f2 * f2) + (f * f));
+        if (sqrt > 0.0f) {
+            fArr[0] = fArr[0] / sqrt;
+            fArr[1] = fArr[1] / sqrt;
+            fArr[2] = fArr[2] / sqrt;
+        }
+    }
+
+    public final void a() {
+        if (Math.abs(this.d) > 1.0E-4f || Math.abs(this.e) > 1.0E-4f) {
+            float[] fArr = new float[16];
+            b(1.0f, 0.0f, this.d, fArr);
+            float[] fArr2 = this.c;
+            d(fArr, fArr2, fArr2);
+            b(0.0f, 1.0f, this.e, fArr);
+            d(fArr, fArr2, fArr2);
+            if (this.f) {
+                this.d *= 0.96f;
+                this.e *= 0.96f;
             }
         }
     }
 
-    public final void F() {
-        if (this.e || this.c) {
-            if (this.w == null) {
-                dxf dxfVar = new dxf(getContext());
-                this.w = dxfVar;
-                dxfVar.n = new w6a(this, (byte) 11);
-                if (getMeasuredWidth() != 0 && getMeasuredHeight() != 0) {
-                    dxf dxfVar2 = this.w;
-                    int measuredWidth = getMeasuredWidth();
-                    int measuredHeight = getMeasuredHeight();
-                    dxfVar2.getClass();
-                    this.H = dxf.a(measuredWidth, measuredHeight);
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        RectF rectF;
+        boolean z;
+        boolean z2;
+        float f;
+        char c;
+        float f2;
+        int i;
+        int i2;
+        int indexOfChild = indexOfChild(view);
+        if (indexOfChild >= 6) {
+            z = this.J == indexOfChild;
+            rectF = (RectF) this.y.get(Integer.valueOf(indexOfChild));
+            Integer num = (Integer) this.x.get(Integer.valueOf(indexOfChild));
+            if (num != null) {
+                indexOfChild = num.intValue();
+            }
+            if (view instanceof ywa) {
+                ywa ywaVar = (ywa) view;
+                float f3 = 1.0f - (z ? this.I : 1.0f);
+                ywaVar.d.setAlpha(f3);
+                ywaVar.e.setAlpha(f3);
+                if (!z || this.I >= 1.0f) {
+                    this.a[indexOfChild].setVisibility(8);
                 }
             }
-            if (!this.J) {
-                this.w.b(true);
+            z2 = true;
+        } else {
+            rectF = null;
+            z = false;
+            z2 = false;
+        }
+        float[][] fArr = this.h;
+        android.opengl.Matrix.multiplyMV(this.n, 0, this.c, 0, fArr[indexOfChild], 0);
+        float f4 = this.n[2];
+        if (f4 < 0.001f) {
+            return false;
+        }
+        view.setAlpha(Math.min(1.0f, f4 / 0.3f));
+        float width = view.getWidth() / 2.0f;
+        if (z2 && (view instanceof ywa)) {
+            f = 1.0f;
+            c = 6;
+            f2 = ((z ? this.I : 1.0f) * pm.M(2.0f)) + pm.M(-6.0f);
+        } else {
+            f = 1.0f;
+            c = 6;
+            f2 = 0.0f;
+        }
+        float M = pm.M(108.0f) / 2.0f;
+        float width2 = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float[] fArr2 = new float[4];
+        float[] fArr3 = new float[4];
+        float[] fArr4 = new float[4];
+        System.arraycopy(fArr[indexOfChild], 0, fArr2, 0, 4);
+        if (indexOfChild == 0) {
+            i = 3;
+            fArr3[0] = 0.0f;
+            fArr3[1] = 0.0f;
+            fArr3[2] = f;
+            fArr4[0] = 0.0f;
+            fArr4[1] = -1.0f;
+            fArr4[2] = 0.0f;
+        } else if (indexOfChild != 1) {
+            i = 3;
+            if (indexOfChild == 2) {
+                fArr3[0] = f;
+                fArr3[1] = 0.0f;
+                fArr3[2] = 0.0f;
+                fArr4[0] = 0.0f;
+                fArr4[1] = 0.0f;
+                fArr4[2] = f;
+            } else if (indexOfChild == 3) {
+                fArr3[0] = f;
+                fArr3[1] = 0.0f;
+                fArr3[2] = 0.0f;
+                fArr4[0] = 0.0f;
+                fArr4[1] = 0.0f;
+                fArr4[2] = -1.0f;
+            } else if (indexOfChild == 4) {
+                fArr3[0] = -1.0f;
+                fArr3[1] = 0.0f;
+                fArr3[2] = 0.0f;
+                fArr4[0] = 0.0f;
+                fArr4[1] = -1.0f;
+                fArr4[2] = 0.0f;
+            } else if (indexOfChild == 5) {
+                fArr3[0] = f;
+                fArr3[1] = 0.0f;
+                fArr3[2] = 0.0f;
+                fArr4[0] = 0.0f;
+                fArr4[1] = -1.0f;
+                fArr4[2] = 0.0f;
             }
         } else {
-            dxf dxfVar3 = this.w;
-            if (dxfVar3 != null) {
-                dxfVar3.b(false);
-                this.w = null;
-                this.H = 1.0f;
-                this.x = 0.0f;
-                this.y = 0.0f;
+            i = 3;
+            fArr3[0] = 0.0f;
+            fArr3[1] = 0.0f;
+            fArr3[2] = -1.0f;
+            fArr4[0] = 0.0f;
+            fArr4[1] = -1.0f;
+            fArr4[2] = 0.0f;
+        }
+        fArr3[i] = 0.0f;
+        fArr4[i] = 0.0f;
+        float f5 = this.H[indexOfChild];
+        if (f5 != 0.0f) {
+            double radians = (float) Math.toRadians(f5);
+            float cos = (float) Math.cos(radians);
+            float sin = (float) Math.sin(radians);
+            float f6 = fArr3[0];
+            float f7 = fArr4[0];
+            float f8 = fArr3[1];
+            float f9 = fArr4[1];
+            float f10 = fArr3[2];
+            float f11 = fArr4[2];
+            fArr3[0] = (f7 * sin) + (f6 * cos);
+            fArr3[1] = (f9 * sin) + (f8 * cos);
+            fArr3[2] = (f11 * sin) + (f10 * cos);
+            fArr4[0] = (f7 * cos) + ((-f6) * sin);
+            fArr4[1] = (f9 * cos) + ((-f8) * sin);
+            fArr4[2] = (f11 * cos) + ((-f10) * sin);
+            i2 = 4;
+        } else {
+            i2 = 4;
+        }
+        float[] fArr5 = new float[i2];
+        float[] fArr6 = new float[i2];
+        float[] fArr7 = new float[i2];
+        android.opengl.Matrix.multiplyMV(fArr5, 0, this.c, 0, fArr2, 0);
+        float[] fArr8 = fArr5;
+        android.opengl.Matrix.multiplyMV(fArr6, 0, this.c, 0, fArr3, 0);
+        float[] fArr9 = fArr6;
+        android.opengl.Matrix.multiplyMV(fArr7, 0, this.c, 0, fArr4, 0);
+        float f12 = 64.0f * M;
+        int i3 = 2;
+        int i4 = 1;
+        float[][] fArr10 = (float[][]) Array.newInstance((Class<?>) Float.TYPE, 4, i);
+        int i5 = 0;
+        for (int i6 = 4; i5 < i6; i6 = 4) {
+            float f13 = (i5 == i4 || i5 == i3) ? f : -1.0f;
+            float f14 = (i5 == 0 || i5 == i4) ? f : -1.0f;
+            float[] fArr11 = fArr10[i5];
+            float[] fArr12 = fArr8;
+            float[] fArr13 = fArr9;
+            fArr11[0] = loa.A(fArr7[0], f14, (fArr9[0] * f13) + fArr8[0], M);
+            fArr11[1] = loa.A(fArr7[1], f14, (fArr13[1] * f13) + fArr12[1], M);
+            fArr11[2] = loa.A(fArr7[2], f14, (fArr13[2] * f13) + fArr12[2], M);
+            i5++;
+            fArr9 = fArr13;
+            fArr8 = fArr12;
+            i3 = 2;
+            i4 = 1;
+        }
+        int i7 = i3;
+        float[] fArr14 = new float[8];
+        int i8 = 0;
+        while (i8 < 4) {
+            float[] fArr15 = fArr10[i8];
+            float f15 = f12 / (f12 - fArr15[i7]);
+            int i9 = i8 << 1;
+            fArr14[i9] = (fArr15[0] * f15) + width2;
+            fArr14[i9 + 1] = (fArr15[1] * f15) + height;
+            i8++;
+            i7 = 2;
+        }
+        float f16 = (width2 - width) - f2;
+        float f17 = (height - width) - f2;
+        float f18 = width2 + width + f2;
+        float f19 = height + width + f2;
+        float[] fArr16 = new float[8];
+        fArr16[0] = f16;
+        fArr16[1] = f17;
+        fArr16[2] = f18;
+        fArr16[i] = f17;
+        fArr16[4] = f18;
+        fArr16[5] = f19;
+        fArr16[c] = f16;
+        fArr16[7] = f19;
+        if (z && rectF != null) {
+            float f20 = rectF.left;
+            float f21 = rectF.top;
+            float f22 = rectF.right;
+            float f23 = rectF.bottom;
+            float[] fArr17 = new float[8];
+            fArr17[0] = f20;
+            fArr17[1] = f21;
+            fArr17[2] = f22;
+            fArr17[i] = f21;
+            fArr17[4] = f22;
+            fArr17[5] = f23;
+            fArr17[c] = f20;
+            fArr17[7] = f23;
+            pm.c2(fArr17, fArr14, this.I, fArr14);
+        }
+        Matrix matrix = this.b;
+        matrix.reset();
+        matrix.setPolyToPoly(fArr16, 0, fArr14, 0, 4);
+        canvas.save();
+        canvas.concat(matrix);
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
+    }
+
+    public final void f(int i, FrameLayout frameLayout) {
+        if (i == -1) {
+            i = 5;
+        }
+        pm.F2(frameLayout);
+        int childCount = getChildCount();
+        addView(frameLayout, g2i.e(64, 64, 17));
+        this.w.add(Integer.valueOf(i));
+        this.x.put(Integer.valueOf(childCount), Integer.valueOf(i));
+    }
+
+    @Override // android.view.ViewGroup
+    public final int getChildDrawingOrder(int i, int i2) {
+        if (i2 < 6) {
+            Integer[] numArr = this.s;
+            if (i2 < numArr.length) {
+                return numArr[i2].intValue();
             }
         }
-        nm.h3(this.V);
-    }
-
-    public final void G(Canvas canvas) {
-        if (this.P != null && yle.E1 && tuh.e(32)) {
-            if (this.O == null) {
-                txa txaVar = new txa(1);
-                this.O = txaVar;
-                txaVar.g = -1;
-                txaVar.c();
-            }
-            this.O.b(canvas, this.P);
-        }
-    }
-
-    public boolean H() {
-        return !(this instanceof ch1);
-    }
-
-    public boolean I() {
-        return !(this instanceof ch1);
-    }
-
-    public int J() {
-        View rootView = getRootView();
-        Rect rect = this.a;
-        getWindowVisibleDisplayFrame(rect);
-        if (rect.bottom == 0 && rect.top == 0) {
-            return 0;
-        }
-        int max = Math.max(0, ((rootView.getHeight() - (rect.top != 0 ? nm.m : 0)) - nm.s1(rootView)) - (rect.bottom - rect.top));
-        this.f = max;
-        return max;
-    }
-
-    public void K() {
-        if (this.w != null) {
-            this.H = dxf.a(getMeasuredWidth(), getMeasuredHeight());
-        }
-        if (this.n == null && this.r.isEmpty()) {
-            return;
-        }
-        this.f = J();
-        Point point = nm.q;
-        post(new f18((Object) this, point.x > point.y, (byte) 13));
-    }
-
-    public final void O(Drawable drawable) {
-        if (this.b == drawable) {
-            return;
-        }
-        if (this.P == null) {
-            rwa rwaVar = new rwa(this, getContext(), (byte) 0);
-            this.P = rwaVar;
-            addView(rwaVar, 0, euh.c(-1.0f, -1));
-            swa swaVar = new swa(this, getContext());
-            this.Q = swaVar;
-            addView(swaVar, 1, new FrameLayout.LayoutParams(0, 0, 51));
-            this.R = this.Q.a;
-            E();
-        }
-        Drawable drawable2 = this.b;
-        if (drawable2 instanceof bp7) {
-            ((bp7) drawable2).s(null);
-            ((bp7) this.b).r(null);
-        }
-        if (drawable instanceof bp7) {
-            bp7 bp7Var = (bp7) drawable;
-            bp7Var.t(this.P);
-            bp7Var.s(this.V);
-            bp7Var.r(this.R);
-        }
-        if (this.S) {
-            Drawable drawable3 = this.b;
-            if (drawable3 instanceof w92) {
-                ((w92) drawable3).g(this.P);
-            }
-        }
-        this.b = drawable;
-        if (this.S && (drawable instanceof w92)) {
-            ((w92) drawable).f(this.P);
-        }
-        if (this.S) {
-            Drawable drawable4 = this.b;
-            if (drawable4 instanceof bp7) {
-                ((bp7) drawable4).n();
-            }
-        }
-        if (this.S) {
-            Drawable drawable5 = this.b;
-            if (drawable5 instanceof bp7) {
-                ((bp7) drawable5).m();
-            }
-        }
-        M(this.b);
-        F();
-        this.P.invalidate();
-        E();
-    }
-
-    public boolean P() {
-        return !(this instanceof rea);
-    }
-
-    public Drawable getBackgroundImage() {
-        return this.b;
-    }
-
-    public int getBackgroundSizeY() {
-        return getMeasuredHeight() - (this.b instanceof w92 ? this.I : 0);
-    }
-
-    public int getBackgroundTranslationY() {
-        Drawable drawable = this.b;
-        if (drawable instanceof bp7) {
-            return this.I;
-        }
-        if (drawable instanceof w92) {
-            return this.I;
-        }
-        return 0;
-    }
-
-    public int getBottomPadding() {
-        return 0;
-    }
-
-    public int getHeightWithKeyboard() {
-        return getMeasuredHeight() + this.f;
-    }
-
-    public int getIndexAboveBackground() {
-        View childAt;
-        int i = 0;
-        while (i < getChildCount() && (childAt = getChildAt(i)) != null && (childAt == this.P || childAt == this.Q)) {
-            i++;
-        }
-        return i;
-    }
-
-    public int getKeyboardHeight() {
-        return this.f;
-    }
-
-    public Drawable getNewDrawable() {
-        return yle.r0();
-    }
-
-    public boolean getNewDrawableMotion() {
-        return yle.f0;
+        return i2;
     }
 
     @Override // android.view.ViewGroup, android.view.View
-    public void onAttachedToWindow() {
+    public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        this.S = true;
-        Drawable drawable = this.b;
-        if (drawable instanceof bp7) {
-            ((bp7) drawable).s(this.V);
-            E();
-        }
-        Drawable drawable2 = this.b;
-        if (drawable2 instanceof w92) {
-            ((w92) drawable2).f(this.P);
-        }
-        Drawable drawable3 = this.b;
-        if (drawable3 instanceof bp7) {
-            ((bp7) drawable3).m();
-        }
-        Drawable drawable4 = this.d;
-        if (drawable4 instanceof w92) {
-            ((w92) drawable4).f(this.P);
-        }
-        Drawable drawable5 = this.d;
-        if (drawable5 instanceof bp7) {
-            ((bp7) drawable5).m();
-        }
+        pm.i3(this.M, 16L);
     }
 
     @Override // android.view.ViewGroup, android.view.View
-    public void onDetachedFromWindow() {
+    public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        this.S = false;
-        Drawable drawable = this.b;
-        if (drawable instanceof bp7) {
-            ((bp7) drawable).s(null);
-        }
-        Drawable drawable2 = this.b;
-        if (drawable2 instanceof w92) {
-            ((w92) drawable2).g(this.P);
-        }
-        Drawable drawable3 = this.d;
-        if (drawable3 instanceof w92) {
-            ((w92) drawable3).g(this.P);
-        }
-        Drawable drawable4 = this.b;
-        if (drawable4 instanceof bp7) {
-            ((bp7) drawable4).n();
-        }
-        Drawable drawable5 = this.d;
-        if (drawable5 instanceof bp7) {
-            ((bp7) drawable5).n();
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        K();
-    }
-
-    public void setBackgroundTranslation(int i) {
-        if (i != this.I) {
-            this.I = i;
-            rwa rwaVar = this.P;
-            if (rwaVar != null) {
-                rwaVar.invalidate();
-            }
-        }
-    }
-
-    public void setBottomClip(int i) {
-        if (i != this.h) {
-            this.h = i;
-            rwa rwaVar = this.P;
-            if (rwaVar != null) {
-                rwaVar.invalidate();
-            }
-        }
-    }
-
-    public void setDelegate(twa twaVar) {
-        this.n = twaVar;
-    }
-
-    public void setEmojiKeyboardHeight(int i) {
-        if (this.M != i) {
-            this.M = i;
-            rwa rwaVar = this.P;
-            if (rwaVar != null) {
-                rwaVar.invalidate();
-            }
-        }
-    }
-
-    public void setOccupyStatusBar(boolean z) {
-        this.s = z;
-    }
-
-    public void setSkipBackgroundDrawing(boolean z) {
-        if (this.N != z) {
-            this.N = z;
-            rwa rwaVar = this.P;
-            if (rwaVar != null) {
-                rwaVar.invalidate();
-            }
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == getBackgroundImage() || super.verifyDrawable(drawable);
-    }
-
-    public void L() {
-    }
-
-    public void updateColors() {
-    }
-
-    public void M(Drawable drawable) {
-    }
-
-    public void addColorKeys(HashSet hashSet) {
+        pm.r(this.M);
     }
 }

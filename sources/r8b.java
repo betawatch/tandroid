@@ -1,94 +1,53 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import java.io.File;
+import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes3.dex */
-public final class r8b extends c5b {
-    public Paint[] r;
-    public final /* synthetic */ short s;
-    public final /* synthetic */ byte w;
+public final /* synthetic */ class r8b implements yjf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s8b b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public r8b(Context context, int i, int i2) {
-        super(context);
-        this.s = i;
-        this.w = i2;
-        c();
+    public /* synthetic */ r8b(s8b s8bVar, byte b) {
+        this.a = b;
+        this.b = s8bVar;
     }
 
-    @Override // c5b
-    public final void a() {
-        int f;
-        float f2;
-        int i;
-        int i2;
-        b5b b5bVar = new b5b(this.s);
-        this.a = b5bVar;
-        b5bVar.N = ex7.p1;
-        int i3 = 0;
-        b5bVar.L = false;
-        b5bVar.G = false;
-        b5bVar.J = true;
-        b5bVar.H = true;
-        b5bVar.I = false;
-        b5bVar.m = true;
-        b5bVar.h = true;
-        byte b = this.w;
-        if (b == 1) {
-            b5bVar.k = nm.M(24.0f);
-        }
-        this.r = new Paint[b == 2 ? 40 : 20];
-        while (true) {
-            Paint[] paintArr = this.r;
-            if (i3 >= paintArr.length) {
+    @Override // yjf
+    public final void a(Object obj) {
+        byte b = this.a;
+        s8b s8bVar = this.b;
+        switch (b) {
+            case 0:
+                bbb bbbVar = s8bVar.c;
+                bbbVar.c0 = (TLRPC.Document) obj;
+                v1c v1cVar = new v1c();
+                TLRPC.Document document = bbbVar.c0;
+                int i = gg7.A5;
+                d1c d1cVar = new d1c((byte) 0);
+                d1cVar.id = document.id;
+                d1cVar.access_hash = document.access_hash;
+                d1cVar.file_reference = document.file_reference;
+                v1cVar.doc = d1cVar;
+                s8bVar.c(v1cVar);
                 break;
-            }
-            paintArr[i3] = new Paint(1);
-            if (b == 2) {
-                if (i3 >= 20) {
-                    f2 = (i3 - 20) / 19.0f;
-                    i = -1005568;
-                    i2 = -2062336;
-                } else if (i3 % 5 == 0) {
-                    f = -2340;
+            default:
+                bmf bmfVar = (bmf) obj;
+                s8bVar.J = bmfVar;
+                s8bVar.I.r0 = bmfVar;
+                s8bVar.H = bmfVar.r / 1000;
+                if (!bmfVar.b()) {
+                    if (new File(s8bVar.I.r0.o).renameTo(new File(s8bVar.e))) {
+                        le4.I(s8bVar.Q.a).k0(false, 33554432, s8bVar.e, false);
+                        break;
+                    }
                 } else {
-                    f2 = i3 / 19.0f;
-                    i = -10645;
-                    i2 = -20165;
+                    MediaController.x().e0(s8bVar.I, false, false, false);
+                    break;
                 }
-                f = so2.f(f2, i, i2);
-            } else {
-                f = so2.f(i3 / (this.r.length - 1), -371690, -14281);
-            }
-            this.r[i3].setColorFilter(new PorterDuffColorFilter(f, PorterDuff.Mode.SRC_IN));
-            i3++;
+                break;
         }
-        b5b b5bVar2 = this.a;
-        b5bVar2.l = new y22(this, (byte) 10);
-        b5bVar2.r = (byte) 17;
-        b5bVar2.s = (byte) 18;
-        b5bVar2.t = (byte) 19;
-        if (b == 2) {
-            b5bVar2.M = true;
-            b5bVar2.r = (byte) 9;
-            b5bVar2.s = (byte) 11;
-            b5bVar2.t = (byte) 13;
-            b5bVar2.o = 1.6f;
-            b5bVar2.x = (short) 1400;
-            b5bVar2.y = (short) 1600;
-            b5bVar2.K = true;
-        }
-        b5bVar2.P = yle.A6;
-        b5bVar2.c();
-    }
-
-    @Override // c5b
-    public final int getStarsRectWidth() {
-        return getMeasuredWidth();
     }
 }

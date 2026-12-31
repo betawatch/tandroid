@@ -1,158 +1,44 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-import android.view.View;
-import android.view.animation.LinearInterpolator;
-import java.util.ArrayList;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class gkf {
-    public final qq a;
-    public final qq b;
-    public qq c;
-    public qq d;
-    public boolean e;
-    public int f;
-    public int g;
-    public int h;
-    public boolean i;
-    public final Paint j;
-    public final Paint k;
-    public final Paint l;
-    public final ArrayList m;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class gkf extends e4 {
+    public static final Parcelable.Creator<gkf> CREATOR = new bng((byte) 23);
+    public final int a;
+    public final short b;
+    public final short c;
 
-    public gkf() {
-        qq qqVar = new qq(80, 80);
-        this.a = qqVar;
-        qq qqVar2 = new qq(80, 80);
-        this.b = qqVar2;
-        this.f = 0;
-        this.g = 0;
-        Paint paint = new Paint(1);
-        this.j = paint;
-        Paint paint2 = new Paint(1);
-        this.k = paint2;
-        Paint paint3 = new Paint(1);
-        this.l = paint3;
-        this.m = new ArrayList();
-        qqVar2.l(0.0f, 0.0f, 80.0f, 80.0f);
-        qqVar.l(0.0f, 0.0f, 80.0f, 80.0f);
-        paint.setColor(-1);
-        paint.setAlpha(35);
-        paint2.setColor(-16777216);
-        paint2.setAlpha(ex7.m1);
-        paint3.setColor(-16777216);
-        paint3.setAlpha(35);
-        ((Paint) qqVar2.a).setAlpha(ex7.J2);
+    public gkf(int i, short s, short s2) {
+        this.a = i;
+        this.b = s;
+        this.c = s2;
     }
 
-    public final void a(View view) {
-        this.m.add(view);
-    }
-
-    public final Paint b() {
-        return this.i ? this.k : (Paint) this.b.a;
-    }
-
-    public final void c() {
-        ArrayList arrayList = this.m;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((View) obj).invalidate();
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof gkf)) {
+            return false;
         }
+        gkf gkfVar = (gkf) obj;
+        return this.a == gkfVar.a && this.b == gkfVar.b && this.c == gkfVar.c;
     }
 
-    public final void d(float f, float f2) {
-        float f3 = this.g * 1.12f;
-        float f4 = -f;
-        float f5 = -f2;
-        this.b.n(f4 - ((f3 - this.f) / 2.0f), f5 - ((f3 - this.g) / 2.0f), f3 / ((Bitmap) r1.c).getHeight(), this.h);
-        this.d.l(f4, f5, this.f - f, this.g - f2);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Short.valueOf(this.b), Short.valueOf(this.c)});
     }
 
-    public final void e(boolean z) {
-        if (!this.i || z) {
-            this.i = z;
-        } else {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, 0.0f);
-            final byte b = 0;
-            ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: ekf
-                public final /* synthetic */ gkf b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                    byte b2 = b;
-                    gkf gkfVar = this.b;
-                    gkfVar.getClass();
-                    switch (b2) {
-                        case 0:
-                            float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                            int i = (int) (35.0f * floatValue);
-                            gkfVar.l.setAlpha(i);
-                            gkfVar.k.setAlpha((int) (floatValue * 102.0f));
-                            gkfVar.j.setAlpha(i);
-                            gkfVar.c();
-                            break;
-                        default:
-                            float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                            ((Paint) gkfVar.b.a).setAlpha((int) (180.0f * floatValue2));
-                            ((Paint) gkfVar.a.a).setAlpha((int) (floatValue2 * 255.0f));
-                            gkfVar.c();
-                            break;
-                    }
-                }
-            });
-            ofFloat.setInterpolator(new LinearInterpolator());
-            ofFloat.setDuration(80L);
-            ofFloat.addListener(new fkf(this, b));
-            ofFloat.start();
-            ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
-            final byte b2 = 1;
-            ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: ekf
-                public final /* synthetic */ gkf b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                    byte b22 = b2;
-                    gkf gkfVar = this.b;
-                    gkfVar.getClass();
-                    switch (b22) {
-                        case 0:
-                            float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                            int i = (int) (35.0f * floatValue);
-                            gkfVar.l.setAlpha(i);
-                            gkfVar.k.setAlpha((int) (floatValue * 102.0f));
-                            gkfVar.j.setAlpha(i);
-                            gkfVar.c();
-                            break;
-                        default:
-                            float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                            ((Paint) gkfVar.b.a).setAlpha((int) (180.0f * floatValue2));
-                            ((Paint) gkfVar.a.a).setAlpha((int) (floatValue2 * 255.0f));
-                            gkfVar.c();
-                            break;
-                    }
-                }
-            });
-            ofFloat2.setInterpolator(new LinearInterpolator());
-            ofFloat2.setStartDelay(80L);
-            ofFloat2.setDuration(80L);
-            ofFloat2.start();
-        }
-        c();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        o8i.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        o8i.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        o8i.s(parcel, r);
     }
 }

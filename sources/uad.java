@@ -4,28 +4,25 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
 public final class uad extends TLObject {
-    public static final /* synthetic */ int a = 0;
-    public int hidden_at;
-    public ukc peer;
+    public hrc rect;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "feed.hiddenChannel";
+        return "videoMessageMappedTrack";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.hidden_at = inputSerializedData.readInt32(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.rect = (hrc) TLObject.TLdeserialize("rect", 767576119 != readInt32 ? null : new hrc(), inputSerializedData, readInt32, z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1310347068);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.hidden_at);
+        outputSerializedData.writeInt32(-973837270);
+        this.rect.serializeToStream(outputSerializedData);
     }
 }

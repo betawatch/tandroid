@@ -4,40 +4,54 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class d0d extends rvc {
-    public int filter_id;
-    private int flags;
-    public c3c max_position;
-    public int unread_count;
-    public int unread_muted_count;
+public final class d0d extends TLObject {
+    public int flags;
+    public bnc from;
+    public String from_name;
+    public boolean modified;
+    public int story_id;
+
+    public static d0d a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (d0d) TLObject.TLdeserialize("storyFwdHeader", -1205411504 != i ? null : new d0d(), inputSerializedData, i, z);
+    }
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateReadFeed";
+        return "storyFwdHeader";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.filter_id = inputSerializedData.readInt32(z);
-        this.max_position = c3c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.modified = TLObject.hasFlag(readInt32, 8);
         if (TLObject.hasFlag(this.flags, 1)) {
-            this.unread_count = inputSerializedData.readInt32(z);
-            this.unread_muted_count = inputSerializedData.readInt32(z);
+            this.from = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.from_name = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.story_id = inputSerializedData.readInt32(z);
         }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1951948721);
-        outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeInt32(this.filter_id);
-        this.max_position.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1205411504);
+        int flag = TLObject.setFlag(this.flags, 8, this.modified);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
         if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.unread_count);
-            outputSerializedData.writeInt32(this.unread_muted_count);
+            this.from.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.from_name);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeInt32(this.story_id);
         }
     }
 }

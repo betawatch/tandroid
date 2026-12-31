@@ -1,25 +1,41 @@
 // default package
 
-import android.os.Parcel;
-import android.os.RemoteException;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class z0i {
-    public static void a(vq5 vq5Var) {
-        if (vq5Var != null) {
-            try {
-                uq5 uq5Var = (uq5) vq5Var;
-                Parcel obtain = Parcel.obtain();
-                try {
-                    obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-                    obtain.writeInt(0);
-                    uq5Var.a.transact(3006, obtain, null, 1);
-                } finally {
-                    obtain.recycle();
+public final class z0i implements m7i {
+    public static final z0i b = new z0i(0);
+    public final /* synthetic */ byte a;
+
+    public /* synthetic */ z0i(byte b2) {
+        this.a = b2;
+    }
+
+    @Override // m7i
+    public final boolean zza(Class cls) {
+        switch (this.a) {
+            case 0:
+                return w0i.class.isAssignableFrom(cls);
+            default:
+                return false;
+        }
+    }
+
+    @Override // m7i
+    public final bai zzb(Class cls) {
+        switch (this.a) {
+            case 0:
+                if (!w0i.class.isAssignableFrom(cls)) {
+                    String name = cls.getName();
+                    throw new IllegalArgumentException(name.length() != 0 ? "Unsupported message type: ".concat(name) : new String("Unsupported message type: "));
                 }
-            } catch (RemoteException unused) {
-            }
+                try {
+                    return (bai) w0i.f(cls.asSubclass(w0i.class)).d(3);
+                } catch (Exception e) {
+                    String name2 = cls.getName();
+                    throw new RuntimeException(name2.length() != 0 ? "Unable to get message info for ".concat(name2) : new String("Unable to get message info for "), e);
+                }
+            default:
+                throw new IllegalStateException("This should never be called.");
         }
     }
 }

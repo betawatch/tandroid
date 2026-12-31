@@ -1,164 +1,159 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
+import android.media.MediaCodec;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Process;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class br9 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ fs9 b;
-    public final /* synthetic */ nm0 c;
+    public final /* synthetic */ lr9 b;
 
-    public /* synthetic */ br9(fs9 fs9Var, nm0 nm0Var, byte b) {
+    public /* synthetic */ br9(lr9 lr9Var, byte b) {
         this.a = b;
-        this.b = fs9Var;
-        this.c = nm0Var;
+        this.b = lr9Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        nm0 nm0Var = this.c;
-        fs9 fs9Var = this.b;
-        switch (b) {
+        lr9 lr9Var;
+        long j;
+        int dequeueInputBuffer;
+        boolean z = false;
+        switch (this.a) {
             case 0:
-                fs9Var.i3(nm0Var);
-                break;
+                MediaCodec mediaCodec = this.b.o;
+                if (mediaCodec != null) {
+                    try {
+                        Bundle bundle = new Bundle();
+                        bundle.putInt("request-sync", 0);
+                        mediaCodec.setParameters(bundle);
+                        return;
+                    } catch (IllegalStateException unused) {
+                        return;
+                    }
+                }
+                return;
             case 1:
-                View L1 = fs9Var.L1(nm0Var);
-                if (L1 instanceof bw9) {
-                    bw9 bw9Var = (bw9) L1;
-                    bw9Var.A();
-                    bw9Var.getEditText().setSelection(0);
-                    break;
-                }
-                break;
-            case 2:
-                fs9Var.i3(nm0Var);
-                break;
-            case 3:
-                fs9Var.h3(nm0Var, true);
-                break;
-            case 4:
-                fs9Var.h3(nm0Var, false);
-                break;
-            case 5:
-                fs9Var.h3(nm0Var, true);
-                break;
-            case 6:
-                fs9Var.i3(nm0Var);
-                break;
-            case 7:
-                fs9Var.g3(nm0Var, false);
-                break;
-            case 8:
-                fs9Var.g3(nm0Var, true);
-                break;
-            case 9:
-                fs9Var.g3(nm0Var, true);
-                break;
-            case 10:
-                fs9Var.i3(nm0Var);
-                break;
-            case 11:
-                fs9Var.h3(nm0Var, false);
-                break;
-            case 12:
-                fs9Var.g3(nm0Var, true);
-                break;
-            case 13:
-                KeyEvent.Callback L12 = fs9Var.L1(nm0Var);
-                if (L12 instanceof xje) {
-                    fs9Var.y3.a0(0, 0, (xje) L12);
-                    break;
-                }
-                break;
-            case 14:
-                KeyEvent.Callback L13 = fs9Var.L1(nm0Var);
-                if (L13 instanceof xje) {
-                    fs9Var.y3.a0(0, L13 instanceof bw9 ? ((bw9) L13).getEditText().length() : 0, (xje) L13);
-                    break;
-                }
-                break;
-            case 15:
-                fs9Var.k3(nm0Var);
-                break;
-            case 16:
-                fs9Var.i3(nm0Var);
-                break;
-            case 17:
-                View L14 = fs9Var.L1(nm0Var);
-                if (!(L14 instanceof bw9)) {
-                    if (L14 instanceof ov9) {
-                        ov9 ov9Var = (ov9) L14;
-                        if (ov9Var.getGrid().getChildCount() > 0) {
-                            View childAt = ov9Var.getGrid().getChildAt(0);
-                            if (childAt instanceof rv9) {
-                                ((rv9) childAt).a.P();
-                                break;
-                            }
+                lr9Var = this.b;
+                lr9Var.getClass();
+                MediaCodec.BufferInfo bufferInfo = new MediaCodec.BufferInfo();
+                boolean z2 = false;
+                while (!z2) {
+                    try {
+                        try {
+                        } finally {
+                        }
+                    } catch (RuntimeException e) {
+                        if (lr9Var.w) {
+                            lr9Var.g.a("video drain failed while stopping", e);
+                        } else {
+                            lr9Var.q(e);
                         }
                     }
-                } else {
-                    bw9 bw9Var2 = (bw9) L14;
-                    bw9Var2.A();
-                    bw9Var2.getEditText().setSelection(bw9Var2.getEditText().length());
-                    break;
+                    if (lr9Var.x) {
+                        return;
+                    }
+                    int dequeueOutputBuffer = lr9Var.o.dequeueOutputBuffer(bufferInfo, 10000L);
+                    if (dequeueOutputBuffer == -2) {
+                        lr9Var.u(lr9Var.o.getOutputFormat(), true);
+                    } else if (dequeueOutputBuffer >= 0) {
+                        if (bufferInfo.size > 0 && (bufferInfo.flags & 2) == 0) {
+                            if (bufferInfo.presentationTimeUs < lr9Var.C) {
+                                lr9Var.J++;
+                                lr9Var.H += bufferInfo.size;
+                                lr9Var.o(true, bufferInfo);
+                                lr9Var.n(bufferInfo.presentationTimeUs);
+                                lr9Var.x(true, lr9Var.o.getOutputBuffer(dequeueOutputBuffer), bufferInfo);
+                            } else {
+                                lr9Var.c0++;
+                            }
+                        }
+                        z2 = (bufferInfo.flags & 4) != 0;
+                        lr9Var.o.releaseOutputBuffer(dequeueOutputBuffer, false);
+                    }
                 }
-                break;
-            case 18:
-                fs9Var.j3(nm0Var);
-                break;
-            case 19:
-                View L15 = fs9Var.L1(nm0Var);
-                if (L15 instanceof kp9) {
-                    ((kp9) L15).d.P();
-                    break;
-                }
-                break;
-            case 20:
-                fs9Var.j3(nm0Var);
-                break;
-            case 21:
-                View L16 = fs9Var.L1(nm0Var);
-                if (L16 instanceof bw9) {
-                    bw9 bw9Var3 = (bw9) L16;
-                    bw9Var3.A();
-                    bw9Var3.getEditText().setSelection(0);
-                    break;
-                }
-                break;
-            case 22:
-                fs9Var.m5(nm0Var, "");
-                break;
-            case 23:
-                fs9Var.j3(nm0Var);
-                break;
-            case 24:
-                View L17 = fs9Var.L1(nm0Var);
-                if (L17 instanceof bw9) {
-                    bw9 bw9Var4 = (bw9) L17;
-                    bw9Var4.A();
-                    bw9Var4.getEditText().setSelection(0);
-                    break;
-                }
-                break;
-            case 25:
-                fs9Var.i3(nm0Var);
-                break;
-            case 26:
-                fs9Var.i3(nm0Var);
-                break;
-            case 27:
-                fs9Var.i3(nm0Var);
-                break;
-            case 28:
-                fs9Var.i3(nm0Var);
-                break;
+                return;
             default:
-                fs9Var.i3(nm0Var);
-                break;
+                lr9Var = this.b;
+                lr9Var.getClass();
+                Process.setThreadPriority(-16);
+                MediaCodec.BufferInfo bufferInfo2 = new MediaCodec.BufferInfo();
+                long j2 = Long.MIN_VALUE;
+                boolean z3 = false;
+                long j3 = Long.MIN_VALUE;
+                long j4 = 0;
+                while (!z) {
+                    try {
+                        try {
+                            if (!lr9Var.x) {
+                                z = lr9Var.d(bufferInfo2, z3 ? 10000L : 0L);
+                                if (!z) {
+                                    if (!z3 && (dequeueInputBuffer = lr9Var.p.dequeueInputBuffer(10000L)) >= 0) {
+                                        if (lr9Var.w) {
+                                            lr9Var.p.queueInputBuffer(dequeueInputBuffer, 0, 0, j3 == j2 ? 0L : j3 + ((1000000 * j4) / 48000), 4);
+                                            z3 = true;
+                                        } else {
+                                            ByteBuffer inputBuffer = lr9Var.p.getInputBuffer(dequeueInputBuffer);
+                                            if (inputBuffer == null) {
+                                                lr9Var.p.queueInputBuffer(dequeueInputBuffer, 0, 0, 0L, 0);
+                                            } else {
+                                                inputBuffer.clear();
+                                                j = j2;
+                                                int read = lr9Var.q.read(inputBuffer, Math.min(inputBuffer.remaining(), 2048));
+                                                if (read <= 0) {
+                                                    if (read < 0) {
+                                                        int i = lr9Var.Y + 1;
+                                                        lr9Var.Y = i;
+                                                        if (read == -6 || i >= 3) {
+                                                            throw new IllegalStateException("AudioRecord read failed: " + read);
+                                                        }
+                                                    } else {
+                                                        lr9Var.Z++;
+                                                    }
+                                                    lr9Var.p.queueInputBuffer(dequeueInputBuffer, 0, 0, j3 == j ? 0L : j3 + ((1000000 * j4) / 48000), 0);
+                                                } else {
+                                                    int i2 = read / 2;
+                                                    if (j3 == j) {
+                                                        long t = lr9Var.t(i2);
+                                                        mr9 mr9Var = lr9Var.g;
+                                                        StringBuilder sb = new StringBuilder();
+                                                        sb.append("first audio input: basePtsUs=");
+                                                        sb.append(t);
+                                                        sb.append(", frames=");
+                                                        sb.append(i2);
+                                                        sb.append(", timestampSource=");
+                                                        sb.append(Build.VERSION.SDK_INT >= 24 ? "AudioTimestamp" : "read completion");
+                                                        mr9Var.b(sb.toString());
+                                                        j3 = t;
+                                                    }
+                                                    lr9Var.p.queueInputBuffer(dequeueInputBuffer, 0, i2 << 1, j3 + ((1000000 * j4) / 48000), 0);
+                                                    j4 += i2;
+                                                    lr9Var.i();
+                                                }
+                                                j2 = j;
+                                            }
+                                        }
+                                    }
+                                    j = j2;
+                                    j2 = j;
+                                }
+                            }
+                        } catch (RuntimeException e2) {
+                            if (lr9Var.w) {
+                                lr9Var.g.a("audio capture failed while stopping", e2);
+                            } else {
+                                lr9Var.q(e2);
+                            }
+                        }
+                        return;
+                    } finally {
+                    }
+                }
+                return;
         }
     }
 }

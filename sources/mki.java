@@ -1,72 +1,149 @@
 // default package
 
-import android.content.Context;
-import android.os.SystemClock;
-import com.google.android.gms.tasks.Task;
-import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class mki {
-    public static sjg k;
-    public static final lkg l;
-    public final String a;
-    public final String b;
-    public final hki c;
-    public final ssa d;
-    public final Task e;
-    public final Task f;
-    public final String g;
-    public final int h;
-    public final HashMap i = new HashMap();
-    public final HashMap j = new HashMap();
+public abstract class mki extends pmg implements List, RandomAccess {
+    public static final cgi f = new cgi(psi.r, 0);
 
-    static {
-        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
-        objArr[0].getClass();
-        objArr[1].getClass();
-        l = new lkg(objArr);
+    @Override // java.util.List
+    public final void add(int i, Object obj) {
+        throw new UnsupportedOperationException();
     }
 
-    public mki(Context context, ssa ssaVar, hki hkiVar) {
-        this.a = context.getPackageName();
-        this.b = ep2.a(context);
-        this.d = ssaVar;
-        this.c = hkiVar;
-        wki.A2();
-        this.g = "subject-segmentation";
-        kq6.w();
-        this.e = kq6.F(new mo7(this, (byte) 9));
-        kq6.w();
-        ssaVar.getClass();
-        this.f = kq6.F(new d3i(ssaVar, (byte) 4));
-        lkg lkgVar = l;
-        this.h = lkgVar.containsKey("subject-segmentation") ? lw3.d(context, (String) lkgVar.get("subject-segmentation"), false) : -1;
+    @Override // java.util.List
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
     }
 
-    public static long a(ArrayList arrayList, double d) {
-        return ((Long) arrayList.get(Math.max(((int) Math.ceil((d / 100.0d) * arrayList.size())) - 1, 0))).longValue();
-    }
-
-    public final void b(kki kkiVar, kbi kbiVar) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (d(kbiVar, elapsedRealtime)) {
-            this.i.put(kbiVar, Long.valueOf(elapsedRealtime));
-            zkg.a(1, new ue1(this, kkiVar.zza(), kbiVar, c(), (byte) 5));
+    @Override // pmg
+    public int c(Object[] objArr) {
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            objArr[i] = get(i);
         }
+        return size;
     }
 
-    public final String c() {
-        Task task = this.e;
-        if (task.isSuccessful()) {
-            return (String) task.getResult();
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return indexOf(obj) >= 0;
+    }
+
+    @Override // java.util.Collection, java.util.List
+    public final boolean equals(Object obj) {
+        Object next;
+        Object next2;
+        int i;
+        if (obj == this) {
+            return true;
         }
-        return u96.c.a(this.g);
+        if (obj instanceof List) {
+            List list = (List) obj;
+            int size = size();
+            if (size == list.size()) {
+                if (list instanceof RandomAccess) {
+                    for (0; i < size; i + 1) {
+                        Object obj2 = get(i);
+                        Object obj3 = list.get(i);
+                        i = (obj2 == obj3 || (obj2 != null && obj2.equals(obj3))) ? i + 1 : 0;
+                    }
+                    return true;
+                }
+                cgi listIterator = listIterator(0);
+                Iterator it = list.iterator();
+                while (true) {
+                    if (listIterator.hasNext()) {
+                        if (!it.hasNext() || ((next = listIterator.next()) != (next2 = it.next()) && (next == null || !next.equals(next2)))) {
+                            break;
+                        }
+                    } else if (!it.hasNext()) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
     }
 
-    public final boolean d(kbi kbiVar, long j) {
-        HashMap hashMap = this.i;
-        return hashMap.get(kbiVar) == null || j - ((Long) hashMap.get(kbiVar)).longValue() > 30000;
+    @Override // java.util.Collection, java.util.List
+    public final int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    @Override // java.util.List
+    public final int indexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            if (obj.equals(get(i))) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+    public final /* synthetic */ Iterator iterator() {
+        return listIterator(0);
+    }
+
+    @Override // java.util.List
+    /* renamed from: l */
+    public mki subList(int i, int i2) {
+        xji.b(i, i2, size());
+        int i3 = i2 - i;
+        return i3 == size() ? this : i3 == 0 ? psi.r : new fii(this, i, i3);
+    }
+
+    @Override // java.util.List
+    public final int lastIndexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        for (int size = size() - 1; size >= 0; size--) {
+            if (obj.equals(get(size))) {
+                return size;
+            }
+        }
+        return -1;
+    }
+
+    @Override // java.util.List
+    public final /* synthetic */ ListIterator listIterator() {
+        return listIterator(0);
+    }
+
+    @Override // java.util.List
+    /* renamed from: m, reason: merged with bridge method [inline-methods] */
+    public final cgi listIterator(int i) {
+        int size = size();
+        if (i >= 0 && i <= size) {
+            return isEmpty() ? f : new cgi(this, i);
+        }
+        lq3.d(xji.c(i, size, "index"));
+        return null;
+    }
+
+    @Override // java.util.List
+    public final Object remove(int i) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.List
+    public final Object set(int i, Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

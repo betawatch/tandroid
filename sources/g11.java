@@ -1,28 +1,33 @@
 // default package
 
-import java.util.HashMap;
+import android.media.MediaDataSource;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class g11 {
-    public final byte a;
-    public final byte[] b;
-    public final int c;
-    public final long d;
-    public final int e;
-    public final HashMap f;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class g11 extends MediaDataSource {
+    public final byte[] a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public g11(int i, byte[] bArr, int i2, long j, int i3, HashMap hashMap) {
-        this.a = i;
-        this.b = bArr;
-        this.c = i2;
-        this.d = j;
-        this.e = i3;
-        this.f = hashMap;
+    public g11(byte[] bArr) {
+        this.a = bArr;
     }
 
-    public g11(long j, byte[] bArr, int i, int i2) {
-        this(i, bArr, i2, j, 0, null);
+    @Override // android.media.MediaDataSource
+    public final long getSize() {
+        return this.a.length;
+    }
+
+    @Override // android.media.MediaDataSource
+    public final int readAt(long j, byte[] bArr, int i, int i2) {
+        byte[] bArr2 = this.a;
+        if (j >= bArr2.length) {
+            return -1;
+        }
+        int min = (int) Math.min(i2, bArr2.length - j);
+        System.arraycopy(bArr2, (int) j, bArr, i, min);
+        return min;
+    }
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
     }
 }

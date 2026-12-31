@@ -1,122 +1,19 @@
 // default package
 
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class ukh extends z8f {
-    public final /* synthetic */ byte b;
+public final class ukh implements lw7 {
+    public static final ukh a = new ukh();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ukh(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    static {
+        emg.o(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, new rwg(1)), 2)), 3)));
     }
 
-    @Override // z8f
-    public final double k(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return Double.longBitsToDouble(unsafe.getLong(obj, j));
-    }
-
-    @Override // z8f
-    public final float p(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-        }
-        return Float.intBitsToFloat(unsafe.getInt(obj, j));
-    }
-
-    @Override // z8f
-    public final void s(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (!ilh.g) {
-                    ilh.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    ilh.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-            default:
-                if (!ilh.g) {
-                    ilh.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    ilh.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-        }
-    }
-
-    @Override // z8f
-    public final void u(Object obj, long j, byte b) {
-        switch (this.b) {
-            case 0:
-                if (!ilh.g) {
-                    ilh.d(obj, j, b);
-                    break;
-                } else {
-                    ilh.c(obj, j, b);
-                    break;
-                }
-            default:
-                if (!ilh.g) {
-                    ilh.d(obj, j, b);
-                    break;
-                } else {
-                    ilh.c(obj, j, b);
-                    break;
-                }
-        }
-    }
-
-    @Override // z8f
-    public final void v(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-        }
-    }
-
-    @Override // z8f
-    public final void w(Object obj, long j, float f) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-            default:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-        }
-    }
-
-    @Override // z8f
-    public final boolean x(Object obj, long j) {
-        switch (this.b) {
-            case 0:
-                if (!ilh.g) {
-                    break;
-                } else {
-                    break;
-                }
-            default:
-                if (!ilh.g) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return ilh.k(obj, j);
+        throw null;
     }
 }

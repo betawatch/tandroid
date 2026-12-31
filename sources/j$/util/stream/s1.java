@@ -3,15 +3,15 @@ package j$.util.stream;
 import java.util.function.DoubleConsumer;
 import java.util.function.DoublePredicate;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class s1 extends t1 implements k5 {
-    @Override // j$.util.stream.k5
+public final class s1 extends t1 implements m5 {
+    @Override // j$.util.stream.m5
     public final /* synthetic */ void C(Double d) {
-        w3.e(this, d);
+        x3.e(this, d);
     }
 
-    @Override // j$.util.stream.t1, j$.util.stream.n5, j$.util.stream.k5, java.util.function.DoubleConsumer
+    @Override // j$.util.stream.t1, j$.util.stream.p5
     public final void accept(double d) {
         if (this.a) {
             return;

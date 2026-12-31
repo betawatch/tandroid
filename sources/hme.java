@@ -1,42 +1,30 @@
 // default package
 
-import android.content.Intent;
-import org.telegram.ui.ThemeActivity;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hme implements ng9, re {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ThemeActivity b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class hme extends TLMethod {
+    public ArrayList<h4c> id;
 
-    public /* synthetic */ hme(ThemeActivity themeActivity, byte b) {
-        this.a = b;
-        this.b = themeActivity;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return Vector.TLDeserialize(inputSerializedData, i, z, new ctd((byte) 28));
     }
 
-    @Override // ng9
-    public final int run() {
-        return this.b.I0();
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "stories.getPeerMaxIDs";
     }
 
-    @Override // re
-    public final void u(ze zeVar, int i) {
-        byte b = this.a;
-        ThemeActivity themeActivity = this.b;
-        switch (b) {
-            case 1:
-                qk.T(themeActivity, 0, null, null);
-                break;
-            default:
-                if (themeActivity.getParentActivity() != null) {
-                    try {
-                        themeActivity.getParentActivity().startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
-                        break;
-                    } catch (Exception unused) {
-                        return;
-                    }
-                }
-                break;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2018087280);
+        Vector.serialize(outputSerializedData, this.id);
     }
 }

@@ -1,108 +1,64 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ij7 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ u81 b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class ij7 {
+    public final gj7[] a;
+    public final long b;
 
-    public /* synthetic */ ij7(u81 u81Var, byte b) {
-        this.a = b;
-        this.b = u81Var;
+    public ij7(List list) {
+        this((gj7[]) list.toArray(new gj7[0]));
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        int i;
-        int i2;
-        byte b = this.a;
-        boolean z = true;
-        String str = "";
-        u81 u81Var = this.b;
-        switch (b) {
-            case 0:
-                if (!(tLObject instanceof gbd)) {
-                    if (!(tLObject instanceof fbd)) {
-                        if (tL_error != null) {
-                            str = tL_error.code + " " + tL_error.text;
-                        }
-                        ug4.d("getting appconfig error ".concat(str));
-                        Boolean bool = Boolean.FALSE;
-                        if (tL_error != null && ((i = tL_error.code) == -2000 || i == -2001)) {
-                            z = false;
-                        }
-                        u81Var.a(bool, null, 0L, Boolean.valueOf(z));
-                        break;
-                    } else {
-                        u81Var.a(Boolean.FALSE, (fbd) tLObject, Long.valueOf(r11.hash), Boolean.TRUE);
-                        break;
-                    }
-                } else {
-                    Boolean bool2 = Boolean.TRUE;
-                    u81Var.a(bool2, null, 0L, bool2);
-                    break;
-                }
-                break;
-            case 1:
-                if (!(tLObject instanceof ycd)) {
-                    if (!(tLObject instanceof xcd)) {
-                        if (tL_error != null) {
-                            str = tL_error.code + " " + tL_error.text;
-                        }
-                        ug4.d("getting available effects error ".concat(str));
-                        Boolean bool3 = Boolean.FALSE;
-                        if (tL_error != null && ((i2 = tL_error.code) == -2000 || i2 == -2001)) {
-                            z = false;
-                        }
-                        u81Var.a(bool3, null, 0L, Boolean.valueOf(z));
-                        break;
-                    } else {
-                        u81Var.a(Boolean.FALSE, (xcd) tLObject, Long.valueOf(r11.hash), Boolean.TRUE);
-                        break;
-                    }
-                } else {
-                    Boolean bool4 = Boolean.TRUE;
-                    u81Var.a(bool4, null, 0L, bool4);
-                    break;
-                }
-                break;
-            case 2:
-                if (!(tLObject instanceof jed)) {
-                    boolean z2 = tLObject instanceof ied;
-                    Boolean bool5 = Boolean.FALSE;
-                    if (!z2) {
-                        u81Var.a(bool5, null, 0L, Boolean.TRUE);
-                        break;
-                    } else {
-                        u81Var.a(bool5, (ied) tLObject, Long.valueOf(r11.hash), Boolean.TRUE);
-                        break;
-                    }
-                } else {
-                    Boolean bool6 = Boolean.TRUE;
-                    u81Var.a(bool6, null, 0L, bool6);
-                    break;
-                }
-            default:
-                if (!(tLObject instanceof b2c)) {
-                    boolean z3 = tLObject instanceof a2c;
-                    Boolean bool7 = Boolean.FALSE;
-                    if (!z3) {
-                        u81Var.a(bool7, null, 0L, Boolean.TRUE);
-                        break;
-                    } else {
-                        a2c a2cVar = (a2c) tLObject;
-                        u81Var.a(bool7, a2cVar, Long.valueOf(a2cVar.hash), Boolean.TRUE);
-                        break;
-                    }
-                } else {
-                    Boolean bool8 = Boolean.TRUE;
-                    u81Var.a(bool8, null, 0L, bool8);
-                    break;
-                }
+    public final ij7 a(gj7... gj7VarArr) {
+        if (gj7VarArr.length == 0) {
+            return this;
         }
+        String str = pjf.a;
+        gj7[] gj7VarArr2 = this.a;
+        Object[] copyOf = Arrays.copyOf(gj7VarArr2, gj7VarArr2.length + gj7VarArr.length);
+        System.arraycopy(gj7VarArr, 0, copyOf, gj7VarArr2.length, gj7VarArr.length);
+        return new ij7(this.b, (gj7[]) copyOf);
+    }
+
+    public final ij7 b(ij7 ij7Var) {
+        return ij7Var == null ? this : a(ij7Var.a);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && ij7.class == obj.getClass()) {
+            ij7 ij7Var = (ij7) obj;
+            if (Arrays.equals(this.a, ij7Var.a) && this.b == ij7Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return of4.h(this.b) + (Arrays.hashCode(this.a) * 31);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("entries=");
+        sb.append(Arrays.toString(this.a));
+        long j = this.b;
+        sb.append(j == -9223372036854775807L ? "" : zo6.n(j, ", presentationTimeUs="));
+        return sb.toString();
+    }
+
+    public ij7(long j, gj7... gj7VarArr) {
+        this.b = j;
+        this.a = gj7VarArr;
+    }
+
+    public ij7(gj7... gj7VarArr) {
+        this(-9223372036854775807L, gj7VarArr);
     }
 }

@@ -1,78 +1,85 @@
 // default package
 
-import java.util.List;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RadialGradient;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cs4 implements ubf {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ ox1 b;
-    public final /* synthetic */ lr5 c;
+public final class cs4 {
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public RadialGradient g;
+    public final int i;
+    public int j;
+    public int k;
+    public int l;
+    public float a = -1.0f;
+    public float b = -1.0f;
+    public final Matrix h = new Matrix();
+    public final int m = ave.Gh;
+    public final int n = ave.Hh;
+    public final int o = ave.Ih;
+    public final int p = ave.Jh;
+    public final int q = ave.Rh;
+    public final int r = ave.Sh;
+    public final int s = ave.Th;
 
-    public /* synthetic */ cs4(ox1 ox1Var, lr5 lr5Var) {
-        this.b = ox1Var;
-        this.c = lr5Var;
+    public cs4(int i) {
+        this.i = i;
+        a();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0043  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0050  */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0063  */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x0049  */
-    @Override // ubf
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(Object obj) {
-        boolean z;
-        byte b = this.a;
-        lr5 lr5Var = this.c;
-        switch (b) {
-            case 0:
-                Integer num = (Integer) obj;
-                List fragmentStack = lr5Var.getFragmentStack();
-                boolean z2 = true;
-                e eVar = null;
-                for (int size = fragmentStack.size() - 1; size >= 0; size--) {
-                    eVar = (e) fragmentStack.get(size);
-                    if (!(eVar instanceof an3) && !(eVar instanceof yq6)) {
-                        if (z2) {
-                            eVar.finishFragment();
-                            z2 = false;
-                        } else {
-                            eVar.removeSelfFromStack();
-                        }
-                    }
-                    e eVar2 = eVar;
-                    e eVar3 = !(eVar2 instanceof yq6) ? ((yq6) eVar2).Q : eVar2;
-                    z = eVar3 instanceof an3;
-                    ox1 ox1Var = this.b;
-                    if (z) {
-                        ox1Var.a(eVar2);
-                        break;
-                    } else {
-                        an3 an3Var = (an3) eVar3;
-                        an3Var.n3();
-                        nm.i3(new qp1(an3Var, num, ox1Var, eVar2, (byte) 19), 80L);
-                        break;
-                    }
-                }
-                e eVar22 = eVar;
-                if (!(eVar22 instanceof yq6)) {
-                }
-                z = eVar3 instanceof an3;
-                ox1 ox1Var2 = this.b;
-                if (z) {
-                }
-                break;
-            default:
-                this.b.a(lr5Var.getLastFragment());
-                break;
+    public final void a() {
+        int i = this.i;
+        if (i == 0) {
+            int v0 = ave.v0(null, this.m, false);
+            this.j = v0;
+            int v02 = ave.v0(null, this.n, false);
+            this.k = v02;
+            this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{v0, v02}, (float[]) null, Shader.TileMode.CLAMP);
+            return;
+        }
+        if (i == 1) {
+            int v03 = ave.v0(null, this.o, false);
+            this.j = v03;
+            int v04 = ave.v0(null, this.p, false);
+            this.k = v04;
+            this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{v03, v04}, (float[]) null, Shader.TileMode.CLAMP);
+            return;
+        }
+        if (i == 3) {
+            int v05 = ave.v0(null, this.q, false);
+            this.j = v05;
+            int v06 = ave.v0(null, this.s, false);
+            this.l = v06;
+            int v07 = ave.v0(null, this.r, false);
+            this.k = v07;
+            this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{v05, v06, v07}, new float[]{0.0f, 0.6f, 1.0f}, Shader.TileMode.CLAMP);
         }
     }
 
-    public /* synthetic */ cs4(lr5 lr5Var, ox1 ox1Var) {
-        this.c = lr5Var;
-        this.b = ox1Var;
+    public final void b(Paint paint) {
+        int i = this.i;
+        if (i != 0 && i != 1 && i != 3) {
+            paint.setShader(null);
+            paint.setColor(ave.v0(null, ave.Kh, false));
+        } else {
+            if (a3i.e(512)) {
+                paint.setShader(this.g);
+                return;
+            }
+            paint.setShader(null);
+            int i2 = this.j;
+            int i3 = this.k;
+            if (i == 3) {
+                paint.setColor(en2.f(0.5f, en2.f(0.5f, i2, i3), this.l));
+            } else {
+                paint.setColor(en2.f(0.5f, i2, i3));
+            }
+        }
     }
 }

@@ -1,92 +1,52 @@
 // default package
 
-import j$.util.Objects;
-import java.util.ArrayDeque;
-import java.util.LinkedHashMap;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class lie extends ws2 {
-    public fs6 d;
-    public zq7 e;
-    public kw4 f;
-    public final g55 h;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class lie extends TLMethod {
+    public boolean ascending;
+    private int flags;
+    public boolean inbound;
+    public int limit;
+    public String offset;
+    public boolean outbound;
+    public h4c peer;
+    public String subscription_id;
+    public boolean ton;
 
-    public lie(g55 g55Var, mef mefVar) {
-        super(mefVar);
-        this.h = g55Var;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return trd.a(inputSerializedData, i, z);
     }
 
-    @Override // k55
-    public final void C() {
-        this.d.getClass();
-        mef mefVar = (mef) this.a;
-        fs6 fs6Var = this.d;
-        Objects.requireNonNull(fs6Var);
-        mefVar.f(new sg3(fs6Var, (byte) 2), true);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.getStarsTransactions";
     }
 
-    @Override // ws2, k55
-    public final void I(n55 n55Var) {
-        ((mef) this.a).f(new wf1(this, n55Var, (byte) 5), true);
-    }
-
-    @Override // ws2
-    public final synchronized void e() {
-        fs6 fs6Var = this.d;
-        fs6Var.getClass();
-        fs6Var.F0();
-        super.e();
-    }
-
-    @Override // ws2
-    public final int g() {
-        int size;
-        fs6 fs6Var = this.d;
-        fs6Var.getClass();
-        synchronized (fs6Var) {
-            size = ((ArrayDeque) fs6Var.f).size();
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1775912279);
+        int flag = TLObject.setFlag(this.flags, 1, this.inbound);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.outbound);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.ascending);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 16, this.ton);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 8, this.subscription_id != null);
+        this.flags = flag5;
+        outputSerializedData.writeInt32(flag5);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeString(this.subscription_id);
         }
-        return size;
-    }
-
-    @Override // ws2
-    public final void j(final int i, final long j) {
-        final kw4 kw4Var = this.f;
-        kw4Var.getClass();
-        this.e.getClass();
-        ((mef) this.a).f(new lef() { // from class: kie
-            @Override // lef
-            public final void run() {
-                lie lieVar = lie.this;
-                int i2 = i;
-                kw4 kw4Var2 = kw4Var;
-                long j2 = j;
-                et4 et4Var = kw4Var2.a;
-                n55 n55Var = new n55(i2, -1, et4Var.A, et4Var.B);
-                fs6 fs6Var = lieVar.d;
-                fs6Var.getClass();
-                fs6Var.w(n55Var, j2);
-                int i3 = kw4Var2.a.A;
-                LinkedHashMap linkedHashMap = nb3.a;
-                synchronized (nb3.class) {
-                }
-            }
-        }, true);
-    }
-
-    @Override // ws2
-    public final void n(kw4 kw4Var, boolean z) {
-        this.f = kw4Var;
-    }
-
-    @Override // ws2
-    public final void p(zq7 zq7Var) {
-        this.e = zq7Var;
-    }
-
-    @Override // ws2
-    public final void q(nf3 nf3Var) {
-        this.d = new fs6(this.h, nf3Var, (mef) this.a);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.offset);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

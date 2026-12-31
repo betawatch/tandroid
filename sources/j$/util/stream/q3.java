@@ -3,9 +3,9 @@ package j$.util.stream;
 import j$.util.Spliterator;
 import java.util.function.LongConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class q3 extends s3 implements m5 {
+public final class q3 extends s3 implements o5 {
     public final long[] h;
 
     public q3(q3 q3Var, Spliterator spliterator, long j, long j2) {
@@ -18,7 +18,7 @@ public final class q3 extends s3 implements m5 {
         return new q3(this, spliterator, j, j2);
     }
 
-    @Override // j$.util.stream.s3, j$.util.stream.n5
+    @Override // j$.util.stream.s3, j$.util.stream.p5
     public final void accept(long j) {
         int i = this.f;
         if (i >= this.g) {
@@ -33,9 +33,9 @@ public final class q3 extends s3 implements m5 {
         return j$.time.a.c(this, longConsumer);
     }
 
-    @Override // j$.util.stream.m5
+    @Override // j$.util.stream.o5
     public final /* synthetic */ void x(Long l) {
-        w3.i(this, l);
+        x3.i(this, l);
     }
 
     public q3(Spliterator spliterator, a aVar, long[] jArr) {

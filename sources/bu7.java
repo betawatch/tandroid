@@ -1,36 +1,81 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.app.AppOpsManager;
+import android.app.Notification;
+import android.app.NotificationManager;
+import android.content.Context;
+import android.content.pm.ApplicationInfo;
+import android.os.Build;
+import android.os.Bundle;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class bu7 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xu7 b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class bu7 {
+    public static String d;
+    public static au7 g;
+    public final Context a;
+    public final NotificationManager b;
+    public static final Object c = new Object();
+    public static HashSet e = new HashSet();
+    public static final Object f = new Object();
 
-    public /* synthetic */ bu7(xu7 xu7Var, byte b) {
-        this.a = b;
-        this.b = xu7Var;
+    public bu7(Context context) {
+        this.a = context;
+        this.b = (NotificationManager) context.getSystemService("notification");
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        xu7 xu7Var = this.b;
-        switch (b) {
-            case 0:
-                nm.h3(new fk7(xu7Var, tLObject, (byte) 24));
-                break;
-            default:
-                if (!(tLObject instanceof y1d)) {
-                    xu7Var.getClass();
-                    break;
-                } else {
-                    xu7Var.getMessagesController().d4((y1d) tLObject, false);
-                    break;
-                }
+    public static bu7 c(Context context) {
+        return new bu7(context);
+    }
+
+    public final boolean a() {
+        Method method;
+        Integer num;
+        if (Build.VERSION.SDK_INT >= 24) {
+            return ej0.a(this.b);
         }
+        Context context = this.a;
+        AppOpsManager appOpsManager = (AppOpsManager) context.getSystemService("appops");
+        ApplicationInfo applicationInfo = context.getApplicationInfo();
+        String packageName = context.getApplicationContext().getPackageName();
+        int i = applicationInfo.uid;
+        try {
+            Class<?> cls = Class.forName(AppOpsManager.class.getName());
+            Class<?> cls2 = Integer.TYPE;
+            method = cls.getMethod("checkOpNoThrow", cls2, cls2, String.class);
+            num = (Integer) cls.getDeclaredField("OP_POST_NOTIFICATION").get(Integer.class);
+            num.getClass();
+        } catch (ClassNotFoundException | IllegalAccessException | NoSuchFieldException | NoSuchMethodException | RuntimeException | InvocationTargetException unused) {
+        }
+        return ((Integer) method.invoke(appOpsManager, num, Integer.valueOf(i), packageName)).intValue() == 0;
+    }
+
+    public final void b(int i, String str) {
+        this.b.cancel(str, i);
+    }
+
+    public final void d(int i, Notification notification) {
+        e(null, i, notification);
+    }
+
+    public final void e(String str, int i, Notification notification) {
+        Bundle bundle = notification.extras;
+        if (bundle == null || !bundle.getBoolean("android.support.useSideChannel")) {
+            this.b.notify(str, i, notification);
+            return;
+        }
+        xt7 xt7Var = new xt7(this.a.getPackageName(), i, str, notification);
+        synchronized (f) {
+            au7 au7Var = g;
+            if (au7Var == null) {
+                au7Var = new au7(this.a.getApplicationContext());
+                g = au7Var;
+            }
+            au7Var.b.obtainMessage(0, xt7Var).sendToTarget();
+        }
+        this.b.cancel(str, i);
     }
 }

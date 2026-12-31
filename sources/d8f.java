@@ -1,23 +1,38 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class d8f extends View {
-    public int a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class d8f {
+    public final int a;
+    public final qq4 b;
+    public boolean i;
+    public byte[] j;
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public final ArrayList e = new ArrayList();
+    public final ArrayDeque f = new ArrayDeque();
+    public final ArrayDeque g = new ArrayDeque();
+    public final HashMap h = new HashMap();
+    public long k = -9223372036854775807L;
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30));
+    public d8f(int i, qq4 qq4Var) {
+        this.a = i;
+        this.b = qq4Var;
     }
 
-    public void setHeight(int i) {
-        if (this.a == i) {
-            return;
+    public final int a() {
+        qq4 qq4Var = this.b;
+        if (!rj7.i(qq4Var.t)) {
+            return 90000;
         }
-        this.a = i;
-        requestLayout();
+        int i = qq4Var.P;
+        if (i != -1) {
+            return i;
+        }
+        return 48000;
     }
 }

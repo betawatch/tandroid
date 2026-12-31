@@ -1,32 +1,37 @@
 // default package
 
-import j$.util.Objects;
+import android.content.Intent;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class ueg extends ucg {
-    public final transient Object[] r;
-    public final transient boolean s;
-    public final transient int w;
+public final class ueg extends e4 implements qi9 {
+    public static final Parcelable.Creator<ueg> CREATOR = new veg((byte) 2);
+    public final int a;
+    public final int b;
+    public final Intent c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ueg(int i, int i2, Object[] objArr) {
-        super((byte) 2);
-        this.r = objArr;
-        this.s = i;
-        this.w = i2;
+    public ueg(int i, int i2, Intent intent) {
+        this.a = i;
+        this.b = i2;
+        this.c = intent;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        ndi.a(i, this.w);
-        Object obj = this.r[(i << 1) + (this.s ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        return obj;
+    @Override // qi9
+    public final Status a() {
+        return this.b == 0 ? Status.e : Status.r;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.w;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        o8i.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        o8i.k(parcel, 3, this.c, i);
+        o8i.s(parcel, r);
     }
 }

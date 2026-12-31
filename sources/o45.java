@@ -1,36 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class o45 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q45 b;
-    public final /* synthetic */ boolean c;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 
-    public /* synthetic */ o45(q45 q45Var, boolean z, byte b) {
-        this.a = b;
-        this.b = q45Var;
-        this.c = z;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public abstract class o45 extends FrameLayout {
+    public final LinearLayout a;
+    public float b;
+    public final Rect c;
+    public final Rect d;
+    public final Paint e;
+
+    public o45(Context context) {
+        super(context);
+        this.c = new Rect();
+        this.d = new Rect();
+        this.e = new Paint(1);
+        setPadding(pm.M(8.0f), pm.M(8.0f), pm.M(8.0f), pm.M(8.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.a = linearLayout;
+        linearLayout.setOrientation(0);
+        addView(linearLayout, g2i.c(-1.0f, -1));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        q45 q45Var = this.b;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    q45Var.K.setVisibility(8);
-                    break;
-                }
-                break;
-            default:
-                if (!z) {
-                    q45Var.w.setVisibility(8);
-                    break;
-                }
-                break;
-        }
+    public void setLensVisibility(float f) {
+        this.b = f;
+        int M = pm.M(f * 7.0f);
+        Rect rect = this.c;
+        Rect rect2 = this.d;
+        rect2.set(rect);
+        int i = -M;
+        rect2.inset(i, i);
     }
 }

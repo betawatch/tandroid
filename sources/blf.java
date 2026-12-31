@@ -1,88 +1,155 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class blf extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jlf b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class blf {
+    public clf a;
+    public long b;
+    public int c;
+    public int[] d;
+    public int[] e;
+    public ArrayList f;
 
-    public /* synthetic */ blf(jlf jlfVar, byte b) {
-        this.a = b;
-        this.b = jlfVar;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        tm tmVar;
-        tm tmVar2;
-        byte b = this.a;
-        jlf jlfVar = this.b;
-        switch (b) {
-            case 0:
-                jlfVar.l1 = null;
-                jlfVar.i1 = 1.0f;
-                jlfVar.b1 = 0.0f;
-                jlfVar.c1 = 0.0f;
-                jlfVar.s.invalidate();
-                break;
-            case 1:
-                amf.d().a.setAlpha(1.0f);
-                nm.i3(new zff(this, (byte) 9), 200L);
-                break;
-            case 2:
-                jlfVar.O0.e();
-                jlfVar.c0.setCornerRadius(-1.0f);
-                jlfVar.H0 = false;
-                jlfVar.c0.f0 = false;
-                jlfVar.t0 = jlfVar.s0;
-                jlfVar.y();
-                break;
-            case 3:
-                for (cg0 cg0Var : jlfVar.Z) {
-                    cn cnVar = cg0Var.e;
-                    if (cnVar != null && (tmVar = cnVar.k) != null) {
-                        tmVar.x0 = true;
-                        tmVar.u0(false);
-                    }
-                }
-                break;
-            case 4:
-                jlfVar.s();
-                for (cg0 cg0Var2 : jlfVar.Z) {
-                    cn cnVar2 = cg0Var2.e;
-                    if (cnVar2 != null && (tmVar2 = cnVar2.k) != null) {
-                        tmVar2.x0 = false;
-                        tmVar2.v0();
-                    }
-                }
-                jlfVar.V.setVisibility(8);
-                break;
-            case 5:
-                jlfVar.I.setText(fj6.M0(2131742900, null));
-                jlfVar.I.animate().alpha(1.0f).setDuration(70L).setListener(null).start();
-                break;
-            case 6:
-                if (jlfVar.d0.getTag() == null) {
-                    jlfVar.d0.setVisibility(8);
+    public final ArrayList a() {
+        ArrayList arrayList = new ArrayList();
+        if (this.e != null) {
+            float[] fArr = null;
+            int i = 0;
+            int i2 = 0;
+            int i3 = 0;
+            int i4 = 0;
+            while (true) {
+                int[] iArr = this.e;
+                if (i >= iArr.length) {
                     break;
                 }
-                break;
-            case 7:
-                jlfVar.c0.setTranslationX(0.0f);
-                jlfVar.c0.setTranslationY(0.0f);
-                jlfVar.c0.setScaleY(1.0f);
-                jlfVar.c0.setScaleX(1.0f);
-                jlfVar.c0.setVisibility(8);
-                break;
-            case 8:
-                jlfVar.H.setVisibility(8);
-                break;
-            default:
-                jlfVar.i0.setVisibility(8);
-                break;
+                int i5 = i + 1;
+                int i6 = iArr[i];
+                int i7 = i6 & 7;
+                int i8 = i6 >>> 3;
+                if (i7 == 1) {
+                    for (int i9 = 0; i9 < i8; i9++) {
+                        int i10 = i5 + 1;
+                        int[] iArr2 = this.e;
+                        if (i10 < iArr2.length) {
+                            int i11 = iArr2[i5];
+                            i3 += (i11 >>> 1) ^ (-(i11 & 1));
+                            i5 += 2;
+                            int i12 = iArr2[i10];
+                            i4 += (i12 >>> 1) ^ (-(i12 & 1));
+                            if (this.c == 1) {
+                                arrayList.add(new float[]{i3, i4});
+                            } else {
+                                if (fArr != null && i2 > 0) {
+                                    if (fArr.length != i2) {
+                                        float[] fArr2 = new float[i2];
+                                        System.arraycopy(fArr, 0, fArr2, 0, i2);
+                                        fArr = fArr2;
+                                    }
+                                    arrayList.add(fArr);
+                                }
+                                fArr = new float[16];
+                                fArr[0] = i3;
+                                fArr[1] = i4;
+                                i2 = 2;
+                            }
+                        }
+                    }
+                } else if (i7 != 2) {
+                    if (i7 != 7) {
+                        break;
+                    }
+                    if (fArr != null && i2 >= 2) {
+                        int i13 = i2 + 2;
+                        if (i13 > fArr.length) {
+                            float[] fArr3 = new float[fArr.length + 2];
+                            System.arraycopy(fArr, 0, fArr3, 0, i2);
+                            fArr = fArr3;
+                        }
+                        fArr[i2] = fArr[0];
+                        fArr[i2 + 1] = fArr[1];
+                        i2 = i13;
+                    }
+                } else {
+                    for (int i14 = 0; i14 < i8; i14++) {
+                        int i15 = i5 + 1;
+                        int[] iArr3 = this.e;
+                        if (i15 < iArr3.length) {
+                            int i16 = iArr3[i5];
+                            i3 += (i16 >>> 1) ^ (-(i16 & 1));
+                            i5 += 2;
+                            int i17 = iArr3[i15];
+                            i4 += (i17 >>> 1) ^ (-(i17 & 1));
+                            if (fArr != null) {
+                                int i18 = i2 + 2;
+                                if (i18 > fArr.length) {
+                                    float[] fArr4 = new float[fArr.length << 1];
+                                    System.arraycopy(fArr, 0, fArr4, 0, i2);
+                                    fArr = fArr4;
+                                }
+                                fArr[i2] = i3;
+                                fArr[i2 + 1] = i4;
+                                i2 = i18;
+                            }
+                        }
+                    }
+                }
+                i = i5;
+            }
+            if (fArr != null && i2 > 0) {
+                if (fArr.length != i2) {
+                    float[] fArr5 = new float[i2];
+                    System.arraycopy(fArr, 0, fArr5, 0, i2);
+                    fArr = fArr5;
+                }
+                arrayList.add(fArr);
+            }
+        }
+        return arrayList;
+    }
+
+    public final synchronized ArrayList b() {
+        ArrayList arrayList;
+        arrayList = this.f;
+        if (arrayList == null) {
+            arrayList = a();
+            this.f = arrayList;
+        }
+        return arrayList;
+    }
+
+    public final Object c(String str) {
+        clf clfVar = this.a;
+        ArrayList arrayList = clfVar.c;
+        int i = 0;
+        if (clfVar.f == null) {
+            clfVar.f = new HashMap(arrayList.size() << 1);
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                clfVar.f.put((String) arrayList.get(i2), Integer.valueOf(i2));
+            }
+        }
+        Integer num = (Integer) clfVar.f.get(str);
+        int intValue = num == null ? -1 : num.intValue();
+        if (intValue < 0 || this.d == null) {
+            return null;
+        }
+        while (true) {
+            int i3 = i + 1;
+            int[] iArr = this.d;
+            if (i3 >= iArr.length) {
+                return null;
+            }
+            if (iArr[i] == intValue) {
+                int i4 = iArr[i3];
+                if (i4 < 0 || i4 >= this.a.d.size()) {
+                    return null;
+                }
+                return this.a.d.get(i4);
+            }
+            i += 2;
         }
     }
 }

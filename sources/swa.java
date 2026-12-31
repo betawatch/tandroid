@@ -1,43 +1,26 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class swa {
+    public final int a;
+    public final float b;
+    public final float c;
+    public final byte d;
+    public final int e;
+    public final float f;
+    public final ywa g;
+    public final lw8 h;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class swa extends FrameLayout {
-    public final rwa a;
-    public float b;
-    public float c;
-    public boolean d;
-    public final /* synthetic */ uwa e;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public swa(uwa uwaVar, Context context) {
-        super(context);
-        this.e = uwaVar;
-        setVisibility(4);
-        rwa rwaVar = new rwa(uwaVar, context, (byte) 1);
-        this.a = rwaVar;
-        addView(rwaVar, new FrameLayout.LayoutParams(0, 0, 51));
-    }
-
-    public final void a() {
-        if (this.e.P == null) {
-            return;
-        }
-        setTranslationX((r1.getLeft() + this.b) - ((getWidth() / 2.0f) + getLeft()));
-        setTranslationY((r0.P.getTop() + this.c) - ((getHeight() / 2.0f) + getTop()));
-    }
-
-    public final void b() {
-        rwa rwaVar;
-        setVisibility(((!this.d || (rwaVar = this.e.P) == null) ? 4 : rwaVar.getVisibility()) == 0 ? 0 : 4);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        a();
+    /* JADX WARN: Multi-variable type inference failed */
+    public swa(int i, float f, float f2, int i2, int i3, float f3, ywa ywaVar, lw8 lw8Var) {
+        this.a = i;
+        this.b = f;
+        this.c = f2;
+        this.d = i2;
+        this.e = i3;
+        this.f = f3;
+        this.g = ywaVar;
+        this.h = lw8Var;
     }
 }

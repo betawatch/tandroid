@@ -1,31 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class vw7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ex7 b;
+    public final /* synthetic */ yw7 b;
 
-    public /* synthetic */ vw7(ex7 ex7Var, byte b) {
+    public /* synthetic */ vw7(yw7 yw7Var, byte b) {
         this.a = b;
-        this.b = ex7Var;
+        this.b = yw7Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        ex7 ex7Var = this.b;
+        yw7 yw7Var = this.b;
         switch (b) {
             case 0:
-            case 2:
-                ex7Var.c();
-                break;
-            case 1:
-                ex7Var.getClass();
-                ex7Var.i = new vw7(ex7Var, (byte) 2);
+                yw7Var.j0();
                 break;
             default:
-                ex7Var.o();
+                yw7Var.i0();
                 break;
         }
     }

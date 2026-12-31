@@ -1,34 +1,25 @@
 // default package
 
-import java.util.ArrayList;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.text.style.ImageSpan;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class lh4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rh4 b;
-    public final /* synthetic */ wwd c;
-    public final /* synthetic */ Object[] d;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class lh4 extends ImageSpan {
+    public int a;
 
-    public /* synthetic */ lh4(rh4 rh4Var, wwd wwdVar, Object[] objArr, byte b) {
-        this.a = b;
-        this.b = rh4Var;
-        this.c = wwdVar;
-        this.d = objArr;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object[] objArr = this.d;
-        rh4 rh4Var = this.b;
-        switch (b) {
-            case 0:
-                rh4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (aha) objArr[4], ((Boolean) objArr[5]).booleanValue());
-                break;
-            default:
-                rh4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (aha) objArr[4], ((Boolean) objArr[5]).booleanValue());
-                break;
+    @Override // android.text.style.DynamicDrawableSpan, android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        if (paint.getColor() != this.a && getDrawable() != null) {
+            Drawable drawable = getDrawable();
+            int color = paint.getColor();
+            this.a = color;
+            drawable.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.MULTIPLY));
         }
+        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
     }
 }

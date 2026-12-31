@@ -1,84 +1,96 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.ConnectionsManager;
+import android.graphics.drawable.Drawable;
+import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class ge7 extends dbb {
-    public final /* synthetic */ he7 w;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ge7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ge7(he7 he7Var, Context context, int i, mh0 mh0Var, ule uleVar) {
-        super(context, i, mh0Var, uleVar);
-        this.w = he7Var;
+    public /* synthetic */ ge7(gg7 gg7Var, jxb jxbVar, e eVar, g2e g2eVar, boolean z, boolean z2) {
+        this.a = (byte) 0;
+        this.e = gg7Var;
+        this.f = jxbVar;
+        this.d = eVar;
+        this.h = g2eVar;
+        this.b = z;
+        this.c = z2;
     }
 
-    @Override // dbb
-    public final void c() {
-        int i;
-        int i2;
-        int i3;
-        je7 je7Var = this.w.d;
-        if (this.r.c <= 0) {
-            performClick();
-            nh0 nh0Var = this.b;
-            if (nh0Var.x0.K) {
-                long selectedDate = nh0Var.getSelectedDate();
-                fbb fbbVar = this.r;
-                if (this.s == 4) {
-                    fbbVar.e = new f0b(fbbVar.d, selectedDate);
-                    g(false);
-                    return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        boolean z2 = this.b;
+        Object obj = this.h;
+        Object obj2 = this.d;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        switch (b) {
+            case 0:
+                sk.c0(((gg7) obj4).currentAccount, (jxb) obj3, (e) obj2, (g2e) obj, Boolean.valueOf(z2), Boolean.valueOf(z));
+                break;
+            case 1:
+                ActionBarLayout actionBarLayout = (ActionBarLayout) obj4;
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) obj3;
+                e eVar = (e) obj2;
+                e eVar2 = (e) obj;
+                Drawable drawable = ActionBarLayout.z1;
+                if (z2) {
+                    actionBarLayout.h = true;
+                    actionBarLayout.N = actionBarPopupWindow$ActionBarPopupWindowLayout;
+                    actionBarLayout.e0 = false;
+                    actionBarLayout.s.setScaleX(1.0f);
+                    actionBarLayout.s.setScaleY(1.0f);
+                } else {
+                    actionBarLayout.V(eVar, z);
+                    actionBarLayout.s.setTranslationX(0.0f);
                 }
-                if (fbbVar.g == null) {
-                    return;
+                if (eVar != null) {
+                    eVar.onTransitionAnimationEnd(false, false);
                 }
-                f();
-                String str = this.r.g + "_" + selectedDate;
-                em1 em1Var = (em1) je7Var.w.j(str);
-                if (em1Var != null) {
-                    this.r.e = em1Var;
-                    g(false);
-                    return;
-                }
-                mce mceVar = new mce();
-                mceVar.token = this.r.g;
-                if (selectedDate != 0) {
-                    mceVar.x = selectedDate;
-                    mceVar.flags |= 1;
-                }
-                uy uyVar = new uy();
-                je7Var.x = uyVar;
-                je7Var.f.getClass();
-                uyVar.a = RecyclerView.U(this);
-                nh0Var.x0.d(true, false);
-                i = ((e) je7Var).currentAccount;
-                int sendRequest = ConnectionsManager.getInstance(i).sendRequest(mceVar, new oe5(this, str, uyVar, (byte) 18), null, null, 0, je7Var.a.stats_dc, 1, true);
-                i2 = ((e) je7Var).currentAccount;
-                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i2);
-                i3 = ((e) je7Var).classGuid;
-                connectionsManager.bindRequestToGuid(sendRequest, i3);
-            }
+                eVar2.onTransitionAnimationEnd(true, false);
+                eVar2.onBecomeFullyVisible();
+                break;
+            case 2:
+                ((vu7) obj4).G((ArrayList) obj3, (ArrayList) obj2, this.b, this.c, (CountDownLatch) obj);
+                break;
+            default:
+                ((TwoStepVerificationActivity) obj4).s0((jxb) obj3, (TLObject) obj2, this.b, this.c, (Runnable) obj);
+                break;
         }
     }
 
-    @Override // dbb
-    public final void f() {
-        je7 je7Var = this.w.d;
-        uy uyVar = je7Var.x;
-        if (uyVar != null) {
-            uyVar.b = true;
-        }
-        int childCount = je7Var.f.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = je7Var.f.getChildAt(i);
-            if (childAt instanceof dbb) {
-                ((dbb) childAt).b.x0.d(false, true);
-            }
-        }
+    public /* synthetic */ ge7(ss7 ss7Var, Object obj, Object obj2, boolean z, boolean z2, Object obj3, byte b) {
+        this.a = b;
+        this.e = ss7Var;
+        this.f = obj;
+        this.d = obj2;
+        this.b = z;
+        this.c = z2;
+        this.h = obj3;
+    }
+
+    public /* synthetic */ ge7(ActionBarLayout actionBarLayout, boolean z, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, boolean z2, e eVar, e eVar2) {
+        this.a = (byte) 1;
+        this.e = actionBarLayout;
+        this.b = z;
+        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.c = z2;
+        this.d = eVar;
+        this.h = eVar2;
     }
 }

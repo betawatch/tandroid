@@ -1,20 +1,21 @@
 package j$.util;
 
+import j$.util.Spliterator;
 import java.util.Comparator;
 import java.util.Spliterator;
 import java.util.function.Consumer;
 import java.util.function.IntConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final /* synthetic */ class v0 implements x0 {
+public final /* synthetic */ class v0 implements Spliterator.OfInt {
     public final /* synthetic */ Spliterator.OfInt a;
 
     public /* synthetic */ v0(Spliterator.OfInt ofInt) {
         this.a = ofInt;
     }
 
-    public static /* synthetic */ x0 a(Spliterator.OfInt ofInt) {
+    public static /* synthetic */ Spliterator.OfInt a(Spliterator.OfInt ofInt) {
         if (ofInt == null) {
             return null;
         }
@@ -39,7 +40,7 @@ public final /* synthetic */ class v0 implements x0 {
         return this.a.estimateSize();
     }
 
-    @Override // j$.util.d1
+    @Override // j$.util.c1
     public final /* synthetic */ void forEachRemaining(Object obj) {
         this.a.forEachRemaining((Spliterator.OfInt) obj);
     }
@@ -63,13 +64,13 @@ public final /* synthetic */ class v0 implements x0 {
         return this.a.hashCode();
     }
 
-    @Override // j$.util.d1
+    @Override // j$.util.c1
     public final /* synthetic */ boolean tryAdvance(Object obj) {
         return this.a.tryAdvance((Spliterator.OfInt) obj);
     }
 
-    @Override // j$.util.x0, j$.util.d1, j$.util.Spliterator
-    public final /* synthetic */ x0 trySplit() {
+    @Override // j$.util.Spliterator.OfInt, j$.util.c1, j$.util.Spliterator
+    public final /* synthetic */ Spliterator.OfInt trySplit() {
         return a(this.a.trySplit());
     }
 
@@ -78,7 +79,7 @@ public final /* synthetic */ class v0 implements x0 {
         this.a.forEachRemaining((Consumer<? super Integer>) consumer);
     }
 
-    @Override // j$.util.x0
+    @Override // j$.util.Spliterator.OfInt
     public final /* synthetic */ void forEachRemaining(IntConsumer intConsumer) {
         this.a.forEachRemaining(intConsumer);
     }
@@ -88,18 +89,18 @@ public final /* synthetic */ class v0 implements x0 {
         return this.a.tryAdvance((Consumer<? super Integer>) consumer);
     }
 
-    @Override // j$.util.x0
+    @Override // j$.util.Spliterator.OfInt
     public final /* synthetic */ boolean tryAdvance(IntConsumer intConsumer) {
         return this.a.tryAdvance(intConsumer);
     }
 
-    @Override // j$.util.d1, j$.util.Spliterator
-    public final /* synthetic */ d1 trySplit() {
-        return b1.a(this.a.trySplit());
+    @Override // j$.util.c1, j$.util.Spliterator
+    public final /* synthetic */ c1 trySplit() {
+        return a1.a(this.a.trySplit());
     }
 
     @Override // j$.util.Spliterator
     public final /* synthetic */ Spliterator trySplit() {
-        return e1.a(this.a.trySplit());
+        return d1.a(this.a.trySplit());
     }
 }

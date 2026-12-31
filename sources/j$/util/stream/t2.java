@@ -8,7 +8,7 @@ import java.util.function.Consumer;
 import java.util.function.DoubleConsumer;
 import java.util.function.IntFunction;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
 public class t2 implements b2 {
     public final double[] a;
@@ -57,22 +57,22 @@ public class t2 implements b2 {
 
     @Override // j$.util.stream.h2
     public final /* synthetic */ h2 e(long j, long j2, IntFunction intFunction) {
-        return w3.t(this, j, j2);
+        return x3.t(this, j, j2);
     }
 
     @Override // j$.util.stream.h2
     public final /* synthetic */ void f(Object[] objArr, int i) {
-        w3.n(this, (Double[]) objArr, i);
+        x3.n(this, (Double[]) objArr, i);
     }
 
     @Override // j$.util.stream.h2
     public final /* synthetic */ void forEach(Consumer consumer) {
-        w3.q(this, consumer);
+        x3.q(this, consumer);
     }
 
     @Override // j$.util.stream.h2
     public final /* synthetic */ Object[] g(IntFunction intFunction) {
-        return w3.m(this, intFunction);
+        return x3.m(this, intFunction);
     }
 
     @Override // j$.util.stream.h2
@@ -81,11 +81,11 @@ public class t2 implements b2 {
     }
 
     @Override // j$.util.stream.g2, j$.util.stream.h2
-    public final j$.util.d1 spliterator() {
+    public final j$.util.c1 spliterator() {
         int i = this.b;
         double[] dArr = this.a;
         Spliterators.a(((double[]) Objects.requireNonNull(dArr)).length, 0, i);
-        return new j$.util.k1(dArr, 0, i, 1040);
+        return new j$.util.j1(dArr, 0, i, 1040);
     }
 
     public String toString() {
@@ -103,7 +103,7 @@ public class t2 implements b2 {
         int i = this.b;
         double[] dArr = this.a;
         Spliterators.a(((double[]) Objects.requireNonNull(dArr)).length, 0, i);
-        return new j$.util.k1(dArr, 0, i, 1040);
+        return new j$.util.j1(dArr, 0, i, 1040);
     }
 
     public t2(double[] dArr) {

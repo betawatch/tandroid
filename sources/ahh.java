@@ -1,94 +1,51 @@
 // default package
 
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class ahh extends vog {
-    private static volatile zyg zzbg;
-    private static final ahh zzbiv;
-    private int zzbb;
-    private String zzbis = "";
-    private long zzbit;
-    private long zzbiu;
-    private int zzya;
+public final class ahh extends ghh {
+    public final transient int r;
+    public final transient int s;
+    public final /* synthetic */ ghh w;
 
-    static {
-        ahh ahhVar = new ahh();
-        zzbiv = ahhVar;
-        vog.c(ahh.class, ahhVar);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ahh(ghh ghhVar, int i, int i2) {
+        super((byte) 5);
+        this.w = ghhVar;
+        this.r = i;
+        this.s = i2;
     }
 
-    public static zgh j() {
-        return (zgh) ((tog) zzbiv.a(5));
+    @Override // java.util.List
+    public final Object get(int i) {
+        vji.a(i, this.s);
+        return this.w.get(i + this.r);
     }
 
-    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, zyg] */
-    @Override // vog
-    public final Object a(int i) {
-        zyg zygVar;
-        switch (lhh.a[i - 1]) {
-            case 1:
-                return new ahh();
-            case 2:
-                return new zgh(zzbiv);
-            case 3:
-                return new d0h(zzbiv, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0005\u0000\u0000\u0000\u0001\u0004\u0000\u0002\b\u0001\u0003\u0002\u0002\u0004\u0002\u0003", new Object[]{"zzbb", "zzya", "zzbis", "zzbit", "zzbiu"});
-            case 4:
-                return zzbiv;
-            case 5:
-                zyg zygVar2 = zzbg;
-                if (zygVar2 != null) {
-                    return zygVar2;
-                }
-                synchronized (ahh.class) {
-                    zyg zygVar3 = zzbg;
-                    zygVar = zygVar3;
-                    if (zygVar3 == null) {
-                        ?? uogVar = new uog();
-                        zzbg = uogVar;
-                        zygVar = uogVar;
-                    }
-                }
-                return zygVar;
-            case 6:
-                return (byte) 1;
-            default:
-                i3g.b();
-            case 7:
-                return null;
-        }
+    @Override // edg
+    public final int q() {
+        return this.w.s() + this.r + this.s;
     }
 
-    public final int e() {
-        return this.zzya;
+    @Override // edg
+    public final int s() {
+        return this.w.s() + this.r;
     }
 
-    public final boolean f() {
-        return (this.zzbb & 1) == 1;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
     }
 
-    public final String g() {
-        return this.zzbis;
+    @Override // edg
+    public final Object[] x() {
+        return this.w.x();
     }
 
-    public final long h() {
-        return this.zzbit;
-    }
-
-    public final long i() {
-        return this.zzbiu;
-    }
-
-    public final void k(String str) {
-        this.zzbb |= 2;
-        this.zzbis = str;
-    }
-
-    public final void l(long j) {
-        this.zzbb |= 4;
-        this.zzbit = j;
-    }
-
-    public final void m(long j) {
-        this.zzbb |= 8;
-        this.zzbiu = j;
+    @Override // ghh, java.util.List
+    /* renamed from: y, reason: merged with bridge method [inline-methods] */
+    public final ghh subList(int i, int i2) {
+        vji.c(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

@@ -1,39 +1,46 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final class g9e extends TLMethod {
-    public long amount;
-    public int flags;
-    public n5c password;
-    public g8c peer;
-    public boolean ton;
+    public boolean emojis;
+    private int flags;
+    public int limit;
+    public boolean masks;
+    public long offset_id;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (zid) TLObject.TLdeserialize("payments.starsRevenueWithdrawalUrl", 497778871 != i ? null : new zid(), inputSerializedData, i, z);
+        bld bldVar;
+        if (1338747336 != i) {
+            bldVar = null;
+        } else {
+            bldVar = new bld();
+            bldVar.sets = new ArrayList<>();
+        }
+        return (bld) TLObject.TLdeserialize("messages.archivedStickers", bldVar, inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "payments.getStarsRevenueWithdrawalUrl";
+        return "messages.getArchivedStickers";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(607378578);
-        int flag = TLObject.setFlag(this.flags, 1, this.ton);
+        outputSerializedData.writeInt32(1475442322);
+        int flag = TLObject.setFlag(this.flags, 1, this.masks);
         this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt64(this.amount);
-        }
-        this.password.serializeToStream(outputSerializedData);
+        int flag2 = TLObject.setFlag(flag, 2, this.emojis);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt64(this.offset_id);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

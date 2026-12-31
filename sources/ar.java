@@ -1,225 +1,192 @@
 // default package
 
+import android.R;
 import android.content.Context;
 import android.content.res.ColorStateList;
+import android.content.res.TypedArray;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
-import android.text.InputFilter;
+import android.text.method.KeyListener;
+import android.text.method.NumberKeyListener;
 import android.util.AttributeSet;
-import android.widget.RadioButton;
-import org.telegram.messenger.beta.R;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+import android.widget.MultiAutoCompleteTextView;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class ar extends RadioButton implements gre {
-    public final aq a;
-    public final tz4 b;
-    public final bs c;
-    public uq d;
+public final class ar extends MultiAutoCompleteTextView implements c0f {
+    public static final int[] d = {R.attr.popupBackground};
+    public final dx4 a;
+    public final ds b;
+    public final uh2 c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public ar(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet, R.attr.radioButtonStyle);
-        ere.a(context);
-        bpe.a(getContext(), this);
-        aq aqVar = new aq(this);
-        this.a = aqVar;
-        aqVar.e(attributeSet, R.attr.radioButtonStyle);
-        tz4 tz4Var = new tz4(this);
-        this.b = tz4Var;
-        tz4Var.h(attributeSet, R.attr.radioButtonStyle);
-        bs bsVar = new bs(this);
-        this.c = bsVar;
-        bsVar.f(attributeSet, R.attr.radioButtonStyle);
-        getEmojiTextViewHelper().a(attributeSet, R.attr.radioButtonStyle);
-    }
-
-    private uq getEmojiTextViewHelper() {
-        uq uqVar = this.d;
-        if (uqVar != null) {
-            return uqVar;
+        super(context, attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
+        a0f.a(context);
+        xxe.a(getContext(), this);
+        c27 I = c27.I(getContext(), attributeSet, d, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
+        if (((TypedArray) I.c).hasValue(0)) {
+            setDropDownBackgroundDrawable(I.B(0));
         }
-        uq uqVar2 = new uq(this);
-        this.d = uqVar2;
-        return uqVar2;
+        I.N();
+        dx4 dx4Var = new dx4(this);
+        this.a = dx4Var;
+        dx4Var.h(attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
+        ds dsVar = new ds(this);
+        this.b = dsVar;
+        dsVar.f(attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
+        dsVar.b();
+        uh2 uh2Var = new uh2(this);
+        this.c = uh2Var;
+        uh2Var.e0(attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
+        KeyListener keyListener = getKeyListener();
+        if (keyListener instanceof NumberKeyListener) {
+            return;
+        }
+        boolean isFocusable = isFocusable();
+        boolean isClickable = isClickable();
+        boolean isLongClickable = isLongClickable();
+        int inputType = getInputType();
+        KeyListener b0 = uh2Var.b0(keyListener);
+        if (b0 != keyListener) {
+            super.setKeyListener(b0);
+            setRawInputType(inputType);
+            setFocusable(isFocusable);
+            setClickable(isClickable);
+            setLongClickable(isLongClickable);
+        }
     }
 
-    @Override // android.widget.CompoundButton, android.widget.TextView, android.view.View
+    @Override // android.widget.TextView, android.view.View
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        tz4 tz4Var = this.b;
-        if (tz4Var != null) {
-            tz4Var.b();
+        dx4 dx4Var = this.a;
+        if (dx4Var != null) {
+            dx4Var.b();
         }
-        bs bsVar = this.c;
-        if (bsVar != null) {
-            bsVar.b();
+        ds dsVar = this.b;
+        if (dsVar != null) {
+            dsVar.b();
         }
-    }
-
-    @Override // android.widget.CompoundButton, android.widget.TextView
-    public int getCompoundPaddingLeft() {
-        int compoundPaddingLeft = super.getCompoundPaddingLeft();
-        aq aqVar = this.a;
-        if (aqVar != null) {
-            aqVar.getClass();
-        }
-        return compoundPaddingLeft;
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        tz4 tz4Var = this.b;
-        if (tz4Var != null) {
-            return tz4Var.f();
+        dx4 dx4Var = this.a;
+        if (dx4Var != null) {
+            return dx4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        tz4 tz4Var = this.b;
-        if (tz4Var != null) {
-            return tz4Var.g();
-        }
-        return null;
-    }
-
-    public ColorStateList getSupportButtonTintList() {
-        aq aqVar = this.a;
-        if (aqVar != null) {
-            return (ColorStateList) aqVar.a;
-        }
-        return null;
-    }
-
-    public PorterDuff.Mode getSupportButtonTintMode() {
-        aq aqVar = this.a;
-        if (aqVar != null) {
-            return (PorterDuff.Mode) aqVar.b;
+        dx4 dx4Var = this.a;
+        if (dx4Var != null) {
+            return dx4Var.g();
         }
         return null;
     }
 
     public ColorStateList getSupportCompoundDrawablesTintList() {
-        return this.c.d();
+        return this.b.d();
     }
 
     public PorterDuff.Mode getSupportCompoundDrawablesTintMode() {
-        return this.c.e();
+        return this.b.e();
     }
 
-    @Override // android.widget.TextView
-    public void setAllCaps(boolean z) {
-        super.setAllCaps(z);
-        getEmojiTextViewHelper().b(z);
+    @Override // android.widget.TextView, android.view.View
+    public final InputConnection onCreateInputConnection(EditorInfo editorInfo) {
+        InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
+        k0h.a(editorInfo, onCreateInputConnection, this);
+        return this.c.h0(onCreateInputConnection, editorInfo);
     }
 
     @Override // android.view.View
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        tz4 tz4Var = this.b;
-        if (tz4Var != null) {
-            tz4Var.i();
+        dx4 dx4Var = this.a;
+        if (dx4Var != null) {
+            dx4Var.i();
         }
     }
 
     @Override // android.view.View
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        tz4 tz4Var = this.b;
-        if (tz4Var != null) {
-            tz4Var.j(i);
-        }
-    }
-
-    @Override // android.widget.CompoundButton
-    public void setButtonDrawable(Drawable drawable) {
-        super.setButtonDrawable(drawable);
-        aq aqVar = this.a;
-        if (aqVar != null) {
-            if (aqVar.e) {
-                aqVar.e = false;
-            } else {
-                aqVar.e = true;
-                aqVar.a();
-            }
+        dx4 dx4Var = this.a;
+        if (dx4Var != null) {
+            dx4Var.j(i);
         }
     }
 
     @Override // android.widget.TextView
     public final void setCompoundDrawables(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
         super.setCompoundDrawables(drawable, drawable2, drawable3, drawable4);
-        bs bsVar = this.c;
-        if (bsVar != null) {
-            bsVar.b();
+        ds dsVar = this.b;
+        if (dsVar != null) {
+            dsVar.b();
         }
     }
 
     @Override // android.widget.TextView
     public final void setCompoundDrawablesRelative(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
         super.setCompoundDrawablesRelative(drawable, drawable2, drawable3, drawable4);
-        bs bsVar = this.c;
-        if (bsVar != null) {
-            bsVar.b();
+        ds dsVar = this.b;
+        if (dsVar != null) {
+            dsVar.b();
         }
     }
 
+    @Override // android.widget.AutoCompleteTextView
+    public void setDropDownBackgroundResource(int i) {
+        setDropDownBackgroundDrawable(h1h.a(getContext(), i));
+    }
+
     public void setEmojiCompatEnabled(boolean z) {
-        getEmojiTextViewHelper().c(z);
+        this.c.o0(z);
     }
 
     @Override // android.widget.TextView
-    public void setFilters(InputFilter[] inputFilterArr) {
-        super.setFilters(((rmh) getEmojiTextViewHelper().b.b).a(inputFilterArr));
+    public void setKeyListener(KeyListener keyListener) {
+        super.setKeyListener(this.c.b0(keyListener));
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        tz4 tz4Var = this.b;
-        if (tz4Var != null) {
-            tz4Var.p(colorStateList);
+        dx4 dx4Var = this.a;
+        if (dx4Var != null) {
+            dx4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        tz4 tz4Var = this.b;
-        if (tz4Var != null) {
-            tz4Var.q(mode);
+        dx4 dx4Var = this.a;
+        if (dx4Var != null) {
+            dx4Var.q(mode);
         }
     }
 
-    public void setSupportButtonTintList(ColorStateList colorStateList) {
-        aq aqVar = this.a;
-        if (aqVar != null) {
-            aqVar.a = colorStateList;
-            aqVar.c = true;
-            aqVar.a();
-        }
-    }
-
-    public void setSupportButtonTintMode(PorterDuff.Mode mode) {
-        aq aqVar = this.a;
-        if (aqVar != null) {
-            aqVar.b = mode;
-            aqVar.d = true;
-            aqVar.a();
-        }
-    }
-
-    @Override // gre
+    @Override // c0f
     public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
-        bs bsVar = this.c;
-        bsVar.l(colorStateList);
-        bsVar.b();
+        ds dsVar = this.b;
+        dsVar.l(colorStateList);
+        dsVar.b();
     }
 
-    @Override // gre
+    @Override // c0f
     public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
-        bs bsVar = this.c;
-        bsVar.m(mode);
-        bsVar.b();
+        ds dsVar = this.b;
+        dsVar.m(mode);
+        dsVar.b();
     }
 
-    @Override // android.widget.CompoundButton
-    public void setButtonDrawable(int i) {
-        setButtonDrawable(wsg.a(getContext(), i));
+    @Override // android.widget.TextView
+    public final void setTextAppearance(Context context, int i) {
+        super.setTextAppearance(context, i);
+        ds dsVar = this.b;
+        if (dsVar != null) {
+            dsVar.g(context, i);
+        }
     }
 }

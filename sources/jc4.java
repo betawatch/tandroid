@@ -1,188 +1,255 @@
 // default package
 
-import android.app.Activity;
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.content.DialogInterface;
-import android.text.SpannableStringBuilder;
+import android.os.SystemClock;
 import android.text.TextUtils;
-import android.util.LongSparseArray;
 import android.view.View;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class jc4 {
-    public static volatile jc4[] g = new jc4[4];
-    public static final Object[] h = new Object[4];
-    public static ze i;
-    public final int a;
-    public final LongSparseArray b = new LongSparseArray();
-    public final LongSparseArray c = new LongSparseArray();
-    public final ArrayList d = new ArrayList();
-    public final xy3 e = new xy3((Object) this, (byte) 19);
-    public boolean f;
-
+public final class jc4 extends zef {
     static {
-        for (int i2 = 0; i2 < 4; i2++) {
-            h[i2] = new Object();
-        }
+        zef.h(new jc4());
     }
 
-    public jc4(int i2) {
-        this.a = i2;
-    }
-
-    public static jc4 b(int i2) {
-        jc4 jc4Var;
-        jc4 jc4Var2 = g[i2];
-        if (jc4Var2 != null) {
-            return jc4Var2;
+    public static aff i(kc4 kc4Var) {
+        aff M = aff.M(jc4.class);
+        M.H = kc4Var;
+        StringBuilder sb = new StringBuilder(kc4Var.b);
+        sb.append('|');
+        sb.append(kc4Var.d);
+        sb.append('|');
+        sb.append((CharSequence) kc4Var.c);
+        sb.append("|null|");
+        sb.append(kc4Var.g);
+        sb.append('|');
+        sb.append(kc4Var.h != null);
+        ArrayList arrayList = kc4Var.i;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ic4 ic4Var = (ic4) obj;
+            sb.append('|');
+            sb.append(ic4Var.a);
+            sb.append(kc4Var.j.contains(ic4Var.a) ? '+' : '-');
         }
-        synchronized (h[i2]) {
-            jc4Var = g[i2];
-            if (jc4Var == null) {
-                jc4[] jc4VarArr = g;
-                jc4 jc4Var3 = new jc4(i2);
-                jc4VarArr[i2] = jc4Var3;
-                jc4Var = jc4Var3;
-            }
+        ArrayList arrayList2 = kc4Var.l;
+        int size2 = arrayList2.size();
+        int i2 = 0;
+        while (i2 < size2) {
+            Object obj2 = arrayList2.get(i2);
+            i2++;
+            sb.append('|');
+            sb.append((CharSequence) ((gc4) obj2).a);
+            sb.append(true);
         }
-        return jc4Var;
+        sb.append('|');
+        sb.append(kc4Var.m != null);
+        M.I = sb.toString();
+        return M;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public final void a(dc7 dc7Var, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z) {
-        vzd vzdVar;
-        if (!TextUtils.isEmpty(tL_textWithEntities.text)) {
-            vzd vzdVar2 = new vzd();
-            vzdVar2.peer = mk7.w1(this.a).n1(dc7.E0(dc7Var.k));
-            vzdVar2.msg_id = dc7Var.j1();
-            vzdVar2.text = tL_textWithEntities;
-            vzdVar = vzdVar2;
-        } else {
-            if (z) {
-                return;
+    /* JADX WARN: Type inference failed for: r13v0, types: [java.util.ArrayList] */
+    /* JADX WARN: Type inference failed for: r3v0, types: [byte] */
+    /* JADX WARN: Type inference failed for: r3v1, types: [int] */
+    /* JADX WARN: Type inference failed for: r3v5, types: [int] */
+    @Override // zef
+    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
+        Boolean bool;
+        mc4 mc4Var = (mc4) view;
+        kc4 kc4Var = (kc4) affVar.H;
+        View view2 = mc4.S;
+        kc4 kc4Var2 = mc4Var.O;
+        ?? r3 = 0;
+        boolean z2 = kc4Var2 != null && kc4Var2.a.equals(kc4Var.a);
+        boolean z3 = z2 && !TextUtils.equals(mc4Var.P, kc4Var.b);
+        if (!z2 || (kc4Var.m == null && (mc4Var.J < 1.0f || mc4Var.M != null))) {
+            ValueAnimator valueAnimator = mc4Var.M;
+            if (valueAnimator != null) {
+                valueAnimator.removeAllListeners();
+                mc4Var.M.cancel();
+                mc4Var.M = null;
             }
-            azd azdVar = new azd();
-            azdVar.peer = mk7.w1(this.a).n1(dc7.E0(dc7Var.k));
-            azdVar.msg_id = dc7Var.j1();
-            vzdVar = azdVar;
+            if (mc4Var.J < 1.0f) {
+                mc4Var.J = 1.0f;
+                for (int i = 0; i < mc4Var.getChildCount(); i++) {
+                    mc4Var.getChildAt(i).setAlpha(1.0f);
+                }
+                mc4Var.requestLayout();
+            }
+            ValueAnimator valueAnimator2 = mc4Var.N;
+            if (valueAnimator2 != null) {
+                valueAnimator2.end();
+            }
+            for (int i2 = 0; i2 < mc4Var.getChildCount(); i2++) {
+                mc4Var.getChildAt(i2).setAlpha(1.0f);
+                mc4Var.getChildAt(i2).setTranslationY(0.0f);
+            }
         }
-        Context context = LaunchActivity.N1;
-        if (context == null) {
-            context = a.b;
+        mc4Var.O = kc4Var;
+        byte b = 17;
+        byte b2 = 2;
+        if (z3) {
+            mc4Var.P = kc4Var.b;
+            xx3 xx3Var = new xx3(mc4Var, b);
+            if (!mc4Var.isAttachedToWindow() || mc4Var.getHeight() == 0) {
+                ValueAnimator valueAnimator3 = mc4Var.N;
+                if (valueAnimator3 != null) {
+                    valueAnimator3.cancel();
+                }
+                xx3Var.run();
+            } else {
+                ValueAnimator valueAnimator4 = mc4Var.N;
+                if (valueAnimator4 != null) {
+                    valueAnimator4.removeAllListeners();
+                    mc4Var.N.cancel();
+                }
+                int height = mc4Var.getHeight();
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, 0.0f);
+                mc4Var.N = ofFloat;
+                ofFloat.addUpdateListener(new nb4(mc4Var, b2));
+                ofFloat.addListener(new fc4(mc4Var, height, xx3Var, r3));
+                ofFloat.setDuration(130L);
+                ofFloat.setInterpolator(t43.g);
+                ofFloat.start();
+            }
+        } else if (!z2 || mc4Var.P == null) {
+            mc4Var.P = kc4Var.b;
+            mc4Var.a(kc4Var);
+        } else {
+            TextView textView = mc4Var.c;
+            ArrayList arrayList = mc4Var.e;
+            ArrayList arrayList2 = kc4Var.i;
+            ArrayList arrayList3 = kc4Var.l;
+            int size = arrayList2.size();
+            ?? r13 = mc4Var.d;
+            int i3 = 0;
+            boolean z4 = size == r13.size() && arrayList3.size() == arrayList.size();
+            while (true) {
+                if (!z4) {
+                    HashSet hashSet = new HashSet();
+                    int size2 = r13.size();
+                    int i4 = 0;
+                    while (i4 < size2) {
+                        Object obj = r13.get(i4);
+                        i4++;
+                        hc4 hc4Var = (hc4) obj;
+                        if (hc4Var.getTag() instanceof String) {
+                            hashSet.add((String) hc4Var.getTag());
+                        }
+                    }
+                    int height2 = mc4Var.getHeight();
+                    mc4Var.a(kc4Var);
+                    if (mc4Var.isAttachedToWindow() && height2 > 0 && mc4Var.M == null) {
+                        int size3 = r13.size();
+                        while (r3 < size3) {
+                            Object obj2 = r13.get(r3);
+                            r3++;
+                            hc4 hc4Var2 = (hc4) obj2;
+                            if (!hashSet.contains(hc4Var2.getTag())) {
+                                hc4Var2.setAlpha(0.0f);
+                            }
+                        }
+                        ValueAnimator valueAnimator5 = mc4Var.N;
+                        if (valueAnimator5 != null) {
+                            valueAnimator5.cancel();
+                        }
+                        mc4Var.K = height2;
+                        mc4Var.L = 0.0f;
+                        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
+                        mc4Var.N = ofFloat2;
+                        ofFloat2.addUpdateListener(new tl(mc4Var, hashSet, (byte) 16));
+                        ofFloat2.addListener(new qf2((Object) mc4Var, (byte) 29));
+                        ofFloat2.setDuration(320L);
+                        ofFloat2.setInterpolator(t43.h);
+                        ofFloat2.start();
+                    }
+                } else if (i3 < r13.size()) {
+                    boolean z5 = TextUtils.equals((String) ((hc4) r13.get(i3)).getTag(), ((ic4) arrayList2.get(i3)).a) && TextUtils.equals(((hc4) r13.get(i3)).getText().toString(), ((ic4) arrayList2.get(i3)).b.toString());
+                    i3++;
+                    z4 = z5;
+                } else {
+                    if (!TextUtils.equals(textView.getText(), kc4Var.c)) {
+                        String str = kc4Var.c;
+                        textView.animate().cancel();
+                        textView.animate().alpha(0.0f).setDuration(125L).withEndAction(new ly3(mc4Var, str, (byte) 17)).start();
+                    }
+                    View view3 = mc4Var.h;
+                    if ((view3 instanceof yb4) && (bool = kc4Var.f) != null) {
+                        yb4 yb4Var = (yb4) view3;
+                        boolean booleanValue = bool.booleanValue();
+                        if (booleanValue != yb4Var.a) {
+                            long uptimeMillis = SystemClock.uptimeMillis();
+                            if (yb4Var.isAttachedToWindow()) {
+                                yb4Var.b = yb4Var.a;
+                                yb4Var.c = yb4Var.s;
+                                yb4Var.d = uptimeMillis;
+                            } else {
+                                yb4Var.d = -1L;
+                            }
+                            yb4Var.a = booleanValue;
+                            yb4Var.s = uptimeMillis;
+                            yb4Var.invalidate();
+                        }
+                    }
+                    mc4Var.setSubtitle(null);
+                    mc4Var.setClose(kc4Var.h);
+                    for (int i5 = 0; i5 < r13.size(); i5++) {
+                        ((hc4) r13.get(i5)).a(kc4Var.j.contains(((ic4) arrayList2.get(i5)).a), true);
+                    }
+                    for (int i6 = 0; i6 < arrayList.size(); i6++) {
+                        lc4 lc4Var = (lc4) arrayList.get(i6);
+                        gc4 gc4Var = (gc4) arrayList3.get(i6);
+                        if (!TextUtils.equals(lc4Var.getText(), gc4Var.a)) {
+                            lc4Var.setText(gc4Var.a);
+                        }
+                        lc4Var.setEnabled(true);
+                    }
+                }
+            }
         }
-        ze zeVar = new ze(3, null, context);
-        zeVar.r(320L);
-        ConnectionsManager.getInstance(this.a).sendRequest(vzdVar, new jk1((Object) this, (Object) tL_textWithEntities, z, (Object) zeVar, (byte) 6));
+        Runnable runnable = kc4Var.m;
+        if (runnable == null || mc4Var.M != null) {
+            return;
+        }
+        if (!mc4Var.isAttachedToWindow() || mc4Var.getHeight() == 0) {
+            runnable.run();
+            return;
+        }
+        ly3 ly3Var = new ly3(new boolean[1], runnable, (byte) 18);
+        ValueAnimator ofFloat3 = ValueAnimator.ofFloat(1.0f, 0.0f);
+        mc4Var.M = ofFloat3;
+        ofFloat3.addUpdateListener(new tl(mc4Var, ly3Var, (byte) 17));
+        mc4Var.M.addListener(new qf2((Object) ly3Var, (byte) 27));
+        mc4Var.M.setDuration(380L);
+        mc4Var.M.setInterpolator(t43.h);
+        mc4Var.M.start();
     }
 
-    public final void c(Activity activity, ule uleVar, dc7 dc7Var) {
-        TLRPC.TL_textWithEntities tL_textWithEntities;
-        TLRPC.Message message;
-        e R = LaunchActivity.R();
-        Activity X = nm.X(activity);
-        View currentFocus = X != null ? X.getCurrentFocus() : null;
-        final byte b = 1;
-        final byte b2 = 0;
-        boolean z = R != null && (R.getFragmentView() instanceof uwa) && ((uwa) R.getFragmentView()).J() > nm.M(20.0f);
-        ze[] zeVarArr = new ze[1];
-        AlertDialog$Builder efVar = z ? new ef(0, uleVar, activity) : new AlertDialog$Builder(0, uleVar, activity);
-        TextView[] textViewArr = new TextView[1];
-        boolean z2 = dc7Var == null || (message = dc7Var.k) == null || message.factcheck == null;
-        String M0 = fj6.M0(2131750775, null);
-        ze zeVar = efVar.a;
-        zeVar.V = M0;
-        int i2 = this.a;
-        int f = mk7.w1(i2).r4.o3.f();
-        final fc4 fc4Var = new fc4(activity, uleVar, f, uleVar);
-        fc4Var.v0 = true;
-        boolean z3 = z2;
-        fc4Var.setOnEditorActionListener(new gc4(this, fc4Var, f, dc7Var, z3, zeVarArr, currentFocus));
-        zz6.e0(i2).P(nm.H0(), true);
-        fc4Var.setTextSize(1, 18.0f);
-        ane.X(fc4Var, yle.d5, uleVar);
-        ane.l(fc4Var, 34, yle.Gi, uleVar);
-        fc4Var.setHintText(fj6.M0(2131750772, null));
-        fc4Var.setFocusable(true);
-        fc4Var.setInputType(147457);
-        ane.F(fc4Var, yle.e6, yle.f6, yle.j7, uleVar);
-        fc4Var.setImeOptions(6);
-        fc4Var.setBackgroundDrawable(null);
-        fc4Var.setPadding(0, nm.M(6.0f), 0, nm.M(6.0f));
-        x2c V0 = dc7Var.V0();
-        if (V0 != null && (tL_textWithEntities = V0.text) != null) {
-            SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(tL_textWithEntities.text);
-            dc7.b(valueOf, V0.text.entities, false, true, false, false, 0);
-            fc4Var.setText(valueOf);
-        }
-        fc4Var.addTextChangedListener(new hc4(f, fc4Var, textViewArr, V0));
-        LinearLayout linearLayout = new LinearLayout(activity);
-        linearLayout.setOrientation(1);
-        linearLayout.addView(fc4Var, euh.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
-        efVar.b();
-        efVar.n(linearLayout);
-        zeVar.a = nm.M(292.0f);
-        efVar.j(fj6.M0(2131751277, null), new uv1(this, fc4Var, f, dc7Var, z3));
-        efVar.g(fj6.M0(2131752532, "Cancel"), new bs3((byte) 24));
-        if (z) {
-            i = zeVar;
-            zeVarArr[0] = zeVar;
-            zeVar.setOnDismissListener(new a61(currentFocus, b));
-            i.setOnShowListener(new DialogInterface.OnShowListener() { // from class: ec4
-                @Override // android.content.DialogInterface.OnShowListener
-                public final void onShow(DialogInterface dialogInterface) {
-                    byte b3 = b;
-                    fc4 fc4Var2 = fc4Var;
-                    switch (b3) {
-                        case 0:
-                            fc4Var2.requestFocus();
-                            nm.J3(fc4Var2);
-                            break;
-                        default:
-                            fc4Var2.requestFocus();
-                            nm.J3(fc4Var2);
-                            break;
-                    }
-                }
-            });
-            i.r(250L);
-        } else {
-            zeVarArr[0] = zeVar;
-            zeVar.setOnDismissListener(new n1(fc4Var, (byte) 21));
-            zeVarArr[0].setOnShowListener(new DialogInterface.OnShowListener() { // from class: ec4
-                @Override // android.content.DialogInterface.OnShowListener
-                public final void onShow(DialogInterface dialogInterface) {
-                    byte b3 = b2;
-                    fc4 fc4Var2 = fc4Var;
-                    switch (b3) {
-                        case 0:
-                            fc4Var2.requestFocus();
-                            nm.J3(fc4Var2);
-                            break;
-                        default:
-                            fc4Var2.requestFocus();
-                            nm.J3(fc4Var2);
-                            break;
-                    }
-                }
-            });
-            zeVarArr[0].show();
-        }
-        ze zeVar2 = zeVarArr[0];
-        zeVar2.n0 = false;
-        View d = zeVar2.d(-1);
-        if (d instanceof TextView) {
-            textViewArr[0] = (TextView) d;
-        }
-        fc4Var.setSelection(fc4Var.getText().length());
+    @Override // zef
+    public final boolean c(aff affVar, aff affVar2) {
+        return TextUtils.equals((String) affVar.I, (String) affVar2.I);
+    }
+
+    @Override // zef
+    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
+        return new mc4(i, wueVar, context);
+    }
+
+    @Override // zef
+    public final boolean e(aff affVar, aff affVar2) {
+        return ((kc4) affVar.H).a.equals(((kc4) affVar2.H).a);
+    }
+
+    @Override // zef
+    public final boolean f() {
+        return false;
     }
 }

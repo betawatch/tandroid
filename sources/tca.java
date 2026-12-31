@@ -1,110 +1,130 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import android.os.Parcel;
+import android.os.RemoteException;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public class tca extends FrameLayout implements rle {
-    public int a;
-    public final ule b;
-    public final ImageView c;
-    public final TextView d;
-    public Runnable e;
-    public final ff0 f;
-    public final Paint h;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public abstract class tca {
+    public static final ii6 b = new ii6("Session", null);
+    public final yng a;
 
-    public tca(Context context, ule uleVar) {
-        super(context);
-        this.h = new Paint(1);
-        this.b = uleVar;
-        TextView textView = new TextView(context);
-        this.d = textView;
-        nu8.w(textView, 1, 20.0f);
-        textView.setGravity(fj6.a0 ? 5 : 3);
-        int i = yle.d5;
-        ane.X(textView, i, uleVar);
-        boolean z = fj6.a0;
-        addView(textView, euh.d(-1, -2.0f, 23, z ? 16.0f : 53.0f, 0.0f, z ? 53.0f : 16.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        ff0 ff0Var = new ff0(false);
-        this.f = ff0Var;
-        imageView.setImageDrawable(ff0Var);
-        int u0 = yle.u0(i, uleVar);
-        this.a = u0;
-        ff0Var.a(u0);
-        ff0Var.b(yle.u0(i, uleVar));
-        ff0Var.k = 220.0f;
-        addView(imageView, euh.d(24, 24.0f, (fj6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 16.0f, 0.0f));
-        imageView.setOnClickListener(new xs8(this, (byte) 28));
+    public tca(Context context, String str, String str2) {
+        yng yngVar;
+        try {
+            yngVar = lkg.b(context).b0(str, str2, new mjg(this));
+        } catch (RemoteException | mk7 e) {
+            lkg.a.a(e, "Unable to call %s on %s.", "newSessionImpl", glg.class.getSimpleName());
+            yngVar = null;
+        }
+        this.a = yngVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        int u0 = yle.u0(yle.X6, this.b);
-        Paint paint = this.h;
-        paint.setColor(u0);
-        canvas.drawRect(0.0f, getHeight() - nm.i1(), getWidth(), getHeight(), paint);
-    }
-
-    public int getHeaderHeight() {
-        return nm.M(56.0f);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getHeaderHeight(), TLObject.FLAG_30));
-    }
-
-    public void setBackImage(int i) {
-        this.c.setImageResource(i);
-    }
-
-    public void setCloseImageVisible(boolean z) {
-        this.c.setVisibility(z ? 0 : 8);
-        boolean z2 = fj6.a0;
-        this.d.setLayoutParams(euh.d(-1, -2.0f, 23, (z2 || !z) ? 22.0f : 53.0f, 0.0f, (z2 && z) ? 53.0f : 22.0f, 0.0f));
-    }
-
-    public void setOnCloseClickListener(Runnable runnable) {
-        this.e = runnable;
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.d.setText(charSequence);
-    }
-
-    @Override // rle
-    public final void updateColors() {
-        ff0 ff0Var = this.f;
-        if (ff0Var != null) {
+    public final String a() {
+        z6i.e("Must be called from the main thread.");
+        yng yngVar = this.a;
+        if (yngVar != null) {
             try {
-                int u0 = yle.u0(yle.d5, this.b);
-                if (u0 != this.a) {
-                    this.a = u0;
-                    ff0Var.a(u0);
-                    ff0Var.b(u0);
-                    ImageView imageView = this.c;
-                    if (imageView != null) {
-                        imageView.invalidate();
-                    }
-                }
-            } catch (Exception e) {
-                ug4.g(e, true);
+                lng lngVar = (lng) yngVar;
+                Parcel T = lngVar.T(lngVar.R(), 3);
+                String readString = T.readString();
+                T.recycle();
+                return readString;
+            } catch (RemoteException e) {
+                b.a(e, "Unable to call %s on %s.", "getSessionId", yng.class.getSimpleName());
             }
+        }
+        return null;
+    }
+
+    public final boolean b() {
+        z6i.e("Must be called from the main thread.");
+        yng yngVar = this.a;
+        if (yngVar != null) {
+            try {
+                lng lngVar = (lng) yngVar;
+                Parcel T = lngVar.T(lngVar.R(), 5);
+                int i = ytg.a;
+                boolean z = T.readInt() != 0;
+                T.recycle();
+                return z;
+            } catch (RemoteException e) {
+                b.a(e, "Unable to call %s on %s.", "isConnected", yng.class.getSimpleName());
+            }
+        }
+        return false;
+    }
+
+    public final boolean c() {
+        z6i.e("Must be called from the main thread.");
+        yng yngVar = this.a;
+        if (yngVar != null) {
+            try {
+                lng lngVar = (lng) yngVar;
+                Parcel T = lngVar.T(lngVar.R(), 6);
+                int i = ytg.a;
+                boolean z = T.readInt() != 0;
+                T.recycle();
+                return z;
+            } catch (RemoteException e) {
+                b.a(e, "Unable to call %s on %s.", "isConnecting", yng.class.getSimpleName());
+            }
+        }
+        return false;
+    }
+
+    public final void d(int i) {
+        yng yngVar = this.a;
+        if (yngVar == null) {
+            return;
+        }
+        try {
+            lng lngVar = (lng) yngVar;
+            Parcel R = lngVar.R();
+            R.writeInt(i);
+            lngVar.V(R, 13);
+        } catch (RemoteException e) {
+            b.a(e, "Unable to call %s on %s.", "notifySessionEnded", yng.class.getSimpleName());
         }
     }
 
-    @Override // rle
-    public final void addColorKeys(HashSet hashSet) {
+    public final int e() {
+        z6i.e("Must be called from the main thread.");
+        yng yngVar = this.a;
+        if (yngVar != null) {
+            try {
+                lng lngVar = (lng) yngVar;
+                Parcel T = lngVar.T(lngVar.R(), 17);
+                int readInt = T.readInt();
+                T.recycle();
+                if (readInt >= 211100000) {
+                    lng lngVar2 = (lng) yngVar;
+                    Parcel T2 = lngVar2.T(lngVar2.R(), 18);
+                    int readInt2 = T2.readInt();
+                    T2.recycle();
+                    return readInt2;
+                }
+            } catch (RemoteException e) {
+                b.a(e, "Unable to call %s on %s.", "getSessionStartType", yng.class.getSimpleName());
+            }
+        }
+        return 0;
+    }
+
+    public final jo5 f() {
+        yng yngVar = this.a;
+        if (yngVar != null) {
+            try {
+                lng lngVar = (lng) yngVar;
+                Parcel T = lngVar.T(lngVar.R(), 1);
+                jo5 T2 = nw7.T(T.readStrongBinder());
+                T.recycle();
+                return T2;
+            } catch (RemoteException e) {
+                b.a(e, "Unable to call %s on %s.", "getWrappedObject", yng.class.getSimpleName());
+            }
+        }
+        return null;
     }
 }

@@ -1,33 +1,85 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class gr7 extends u6f {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gr7 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ yjf c;
 
-    static {
-        u6f.h(new gr7());
+    public /* synthetic */ gr7(int i, yjf yjfVar, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = yjfVar;
     }
 
-    @Override // u6f
-    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
-        hr7 hr7Var = (hr7) view;
-        hr7Var.a(v6fVar.d, v6fVar.A, (fib) v6fVar.H);
-        hr7Var.b(v6fVar.e, false);
-        boolean z2 = v6fVar.f;
-        if (hr7Var.h != z2) {
-            hr7Var.h = z2;
-            hr7Var.J.a(z2);
-            hr7Var.invalidate();
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, jxb jxbVar) {
+        byte b = this.a;
+        final yjf yjfVar = this.c;
+        final int i = this.b;
+        switch (b) {
+            case 0:
+                final byte b2 = 0;
+                pm.h3(new Runnable() { // from class: hr7
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        yjf yjfVar2 = yjfVar;
+                        int i2 = i;
+                        TLObject tLObject2 = tLObject;
+                        switch (b3) {
+                            case 0:
+                                ayb p = tLObject2 instanceof tid ? ir7.p((tid) tLObject2) : null;
+                                ir7.a(i2, p);
+                                yjfVar2.a(Boolean.valueOf(p != null));
+                                break;
+                            default:
+                                boolean z = tLObject2 instanceof ayb;
+                                if (z) {
+                                    ir7.a(i2, (ayb) tLObject2);
+                                }
+                                if (yjfVar2 != null) {
+                                    yjfVar2.a(Boolean.valueOf(z));
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
+            default:
+                final byte b3 = 1;
+                pm.h3(new Runnable() { // from class: hr7
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        yjf yjfVar2 = yjfVar;
+                        int i2 = i;
+                        TLObject tLObject2 = tLObject;
+                        switch (b32) {
+                            case 0:
+                                ayb p = tLObject2 instanceof tid ? ir7.p((tid) tLObject2) : null;
+                                ir7.a(i2, p);
+                                yjfVar2.a(Boolean.valueOf(p != null));
+                                break;
+                            default:
+                                boolean z = tLObject2 instanceof ayb;
+                                if (z) {
+                                    ir7.a(i2, (ayb) tLObject2);
+                                }
+                                if (yjfVar2 != null) {
+                                    yjfVar2.a(Boolean.valueOf(z));
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
         }
-        hr7Var.setOnCheckboxClick(v6fVar.E);
-    }
-
-    @Override // u6f
-    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
-        return new hr7(context, uleVar);
     }
 }

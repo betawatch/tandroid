@@ -1,19 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class tzg implements s08 {
-    public static final tzg a = new tzg();
+import android.os.Parcel;
+import com.google.android.gms.location.LocationResult;
 
-    static {
-        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)), 4)), 5)), 6)));
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class tzg extends xcg implements goi {
+    public static final /* synthetic */ int c = 0;
+    public final yy b;
+
+    public tzg(yy yyVar) {
+        super("com.google.android.gms.location.ILocationCallback", (byte) 8);
+        this.b = yyVar;
     }
 
-    @Override // s64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final void T() {
+        this.b.k().a(new ina((Object) this, (byte) 20));
+    }
+
+    public final void U(lb6 lb6Var) {
+        yy yyVar = this.b;
+        synchronized (yyVar) {
+            lb6 lb6Var2 = (lb6) yyVar.c;
+            if (lb6Var2 != lb6Var) {
+                lb6Var2.b = null;
+                yyVar.c = lb6Var;
+            }
         }
-        throw null;
+    }
+
+    @Override // xcg
+    public final boolean e(Parcel parcel, int i) {
+        byte b = 2;
+        yy yyVar = this.b;
+        if (i == 1) {
+            LocationResult locationResult = (LocationResult) gug.a(parcel, LocationResult.CREATOR);
+            gug.b(parcel);
+            yyVar.k().a(new kig(locationResult, b));
+            return true;
+        }
+        byte b2 = 3;
+        if (i != 2) {
+            if (i != 3) {
+                return false;
+            }
+            T();
+            return true;
+        }
+        gug.b(parcel);
+        yyVar.k().a(new rhf(b2));
+        return true;
     }
 }

@@ -1,19 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class dhi {
-    public final w9i a;
-    public final l9i b;
-    public final iii c;
-    public final sjg d;
-    public final sjg e;
+public final class dhi extends asi {
+    private static final dhi zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private boolean zzh;
+    private int zzi;
 
-    public /* synthetic */ dhi(vn2 vn2Var) {
-        this.a = (w9i) vn2Var.b;
-        this.b = (l9i) vn2Var.c;
-        this.c = (iii) vn2Var.d;
-        this.d = (sjg) vn2Var.e;
-        this.e = (sjg) vn2Var.f;
+    static {
+        dhi dhiVar = new dhi();
+        zzb = dhiVar;
+        asi.e(dhi.class, dhiVar);
+    }
+
+    @Override // asi
+    public final Object h(int i, asi asiVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new xti(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003᠌\u0002\u0004ဇ\u0003\u0005င\u0004", new Object[]{"zzd", "zze", ojh.w, "zzf", bj5.w, "zzg", fk7.w, "zzh", "zzi"});
+        }
+        if (i2 == 3) {
+            return new dhi();
+        }
+        if (i2 == 4) {
+            return new fmh(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

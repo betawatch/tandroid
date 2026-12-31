@@ -1,25 +1,60 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.database.ContentObserver;
+import android.database.Cursor;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class c53 extends c4 {
-    public static final Parcelable.Creator<c53> CREATOR = new y41((byte) 14);
-    public final Bundle a;
+public final class c53 extends ContentObserver {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public c53(Bundle bundle) {
-        bundle.getClass();
-        this.a = bundle;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c53(hib hibVar) {
+        super(new Handler());
+        this.a = (byte) 0;
+        this.b = hibVar;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = n0i.r(parcel, 20293);
-        n0i.b(parcel, 1, this.a);
-        n0i.s(parcel, r);
+    @Override // android.database.ContentObserver
+    public final boolean deliverSelfNotifications() {
+        switch (this.a) {
+            case 0:
+                return true;
+            default:
+                return super.deliverSelfNotifications();
+        }
+    }
+
+    @Override // android.database.ContentObserver
+    public final void onChange(boolean z) {
+        Cursor cursor;
+        switch (this.a) {
+            case 0:
+                hib hibVar = (hib) this.b;
+                if (!hibVar.b || (cursor = hibVar.c) == null || cursor.isClosed()) {
+                    return;
+                }
+                hibVar.a = hibVar.c.requery();
+                return;
+            case 1:
+                pm.h3(new lj4(this, (byte) 18));
+                return;
+            default:
+                kjg kjgVar = (kjg) this.b;
+                synchronized (kjgVar.d) {
+                    kjgVar.e = null;
+                }
+                ((kjg) this.b).b();
+                return;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ c53(Object obj, byte b) {
+        super(null);
+        this.a = b;
+        this.b = obj;
     }
 }

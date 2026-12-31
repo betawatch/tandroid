@@ -1,36 +1,143 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import org.telegram.tgnet.TLRPC;
+import android.os.SystemClock;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ad2 implements cp4, du5 {
-    public final /* synthetic */ pd2 a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ad2 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ed2 b;
 
-    public /* synthetic */ ad2(pd2 pd2Var) {
-        this.a = pd2Var;
+    public /* synthetic */ ad2(ed2 ed2Var, byte b) {
+        this.a = b;
+        this.b = ed2Var;
     }
 
-    @Override // du5
-    public final void g(Canvas canvas, Bitmap bitmap, BitmapShader bitmapShader, int i, float f, int i2, int i3) {
-        this.a.g3(canvas, bitmap, bitmapShader, i, f, i2, i3);
-    }
-
-    @Override // cp4
-    public final boolean run() {
-        TLRPC.Message message;
-        xj5 xj5Var;
-        pd2 pd2Var = this.a;
-        dc7 dc7Var = pd2Var.W5;
-        if (dc7Var == null || (message = dc7Var.k) == null) {
-            return false;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, jxb jxbVar) {
+        byte b = this.a;
+        final byte b2 = 0;
+        final ed2 ed2Var = this.b;
+        switch (b) {
+            case 0:
+                ed2Var.getClass();
+                if (tLObject != null) {
+                    gg7.w1(ed2Var.C.a).d4((g8d) tLObject, false);
+                    break;
+                }
+                break;
+            case 1:
+                ed2Var.getClass();
+                if (tLObject != null) {
+                    gg7.w1(ed2Var.C.a).d4((g8d) tLObject, false);
+                    break;
+                }
+                break;
+            case 2:
+                ed2Var.getClass();
+                final byte b3 = 1;
+                pm.h3(new Runnable() { // from class: bd2
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b4 = b3;
+                        TLObject tLObject2 = tLObject;
+                        switch (b4) {
+                            case 0:
+                                long elapsedRealtime = SystemClock.elapsedRealtime();
+                                ed2 ed2Var2 = ed2Var;
+                                ed2Var2.N = elapsedRealtime;
+                                ed2Var2.O = false;
+                                if (tLObject2 != null) {
+                                    gsd gsdVar = (gsd) tLObject2;
+                                    gg7.w1(ed2Var2.C.a).o4(gsdVar.users, false);
+                                    gg7.w1(ed2Var2.C.a).h4(gsdVar.chats, false);
+                                    tyb tybVar = ed2Var2.b;
+                                    int i = tybVar.participants_count;
+                                    int i2 = gsdVar.count;
+                                    if (i != i2) {
+                                        tybVar.participants_count = i2;
+                                        if (n21.a) {
+                                            c50.q(ed2Var2.b.participants_count, new StringBuilder("new participants reload count "));
+                                        }
+                                        ws7.f(ed2Var2.C.a).k(ws7.x2, Long.valueOf(ed2Var2.c), Long.valueOf(ed2Var2.b.id), Boolean.FALSE);
+                                        break;
+                                    }
+                                }
+                                break;
+                            default:
+                                boolean z = tLObject2 instanceof csd;
+                                ed2 ed2Var3 = ed2Var;
+                                if (!z) {
+                                    ed2Var3.getClass();
+                                    break;
+                                } else {
+                                    csd csdVar = (csd) tLObject2;
+                                    ed2Var3.b = csdVar.call;
+                                    gg7.w1(ed2Var3.C.a).o4(csdVar.users, false);
+                                    gg7.w1(ed2Var3.C.a).h4(csdVar.chats, false);
+                                    ArrayList<xyb> arrayList = csdVar.participants;
+                                    String str = csdVar.participants_next_offset;
+                                    tyb tybVar2 = csdVar.call;
+                                    ed2Var3.n(arrayList, true, "", str, tybVar2.version, tybVar2.participants_count);
+                                    break;
+                                }
+                        }
+                    }
+                });
+                break;
+            default:
+                pm.h3(new Runnable() { // from class: bd2
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b4 = b2;
+                        TLObject tLObject2 = tLObject;
+                        switch (b4) {
+                            case 0:
+                                long elapsedRealtime = SystemClock.elapsedRealtime();
+                                ed2 ed2Var2 = ed2Var;
+                                ed2Var2.N = elapsedRealtime;
+                                ed2Var2.O = false;
+                                if (tLObject2 != null) {
+                                    gsd gsdVar = (gsd) tLObject2;
+                                    gg7.w1(ed2Var2.C.a).o4(gsdVar.users, false);
+                                    gg7.w1(ed2Var2.C.a).h4(gsdVar.chats, false);
+                                    tyb tybVar = ed2Var2.b;
+                                    int i = tybVar.participants_count;
+                                    int i2 = gsdVar.count;
+                                    if (i != i2) {
+                                        tybVar.participants_count = i2;
+                                        if (n21.a) {
+                                            c50.q(ed2Var2.b.participants_count, new StringBuilder("new participants reload count "));
+                                        }
+                                        ws7.f(ed2Var2.C.a).k(ws7.x2, Long.valueOf(ed2Var2.c), Long.valueOf(ed2Var2.b.id), Boolean.FALSE);
+                                        break;
+                                    }
+                                }
+                                break;
+                            default:
+                                boolean z = tLObject2 instanceof csd;
+                                ed2 ed2Var3 = ed2Var;
+                                if (!z) {
+                                    ed2Var3.getClass();
+                                    break;
+                                } else {
+                                    csd csdVar = (csd) tLObject2;
+                                    ed2Var3.b = csdVar.call;
+                                    gg7.w1(ed2Var3.C.a).o4(csdVar.users, false);
+                                    gg7.w1(ed2Var3.C.a).h4(csdVar.chats, false);
+                                    ArrayList<xyb> arrayList = csdVar.participants;
+                                    String str = csdVar.participants_next_offset;
+                                    tyb tybVar2 = csdVar.call;
+                                    ed2Var3.n(arrayList, true, "", str, tybVar2.version, tybVar2.participants_count);
+                                    break;
+                                }
+                        }
+                    }
+                });
+                break;
         }
-        if (dc7Var.D != 29 || ((xj5Var = pd2Var.d6) != null && xj5Var.i)) {
-            return (message.noforwards && !dc7.q3(message)) || pd2Var.W5.g5() || pd2Var.W5.J2();
-        }
-        return true;
     }
 }

@@ -1,53 +1,96 @@
 // default package
 
-import android.content.Context;
+import android.media.VolumeProvider;
+import android.os.Build;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class o04 extends mcb {
-    public final /* synthetic */ boolean K3;
-    public final /* synthetic */ p04 L3;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class o04 {
+    public byte a;
+    public int b;
+    public int c;
+    public final Object d;
+    public Object e;
+    public Object f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o04(p04 p04Var, Context context, int i, ule uleVar, boolean z) {
-        super(i, uleVar, context);
-        this.L3 = p04Var;
-        this.K3 = z;
+    /* JADX WARN: Multi-variable type inference failed */
+    public o04(int i, int i2, int i3, oh2 oh2Var, String str) {
+        this.f = oh2Var;
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = str;
     }
 
-    @Override // mcb
-    public final jcb[] N1(jcb[] jcbVarArr) {
-        if (jcbVarArr != null && this.K3) {
-            int i = 0;
-            while (true) {
-                if (i >= jcbVarArr.length) {
-                    i = -1;
-                    break;
+    public final int a(int i) {
+        oj7 oj7Var = (oj7) ((oj7) this.e).a.get(i);
+        int i2 = 1;
+        int i3 = 2;
+        if (this.a == 2) {
+            if (oj7Var != null) {
+                this.e = oj7Var;
+                this.c++;
+            } else if (i == 65038) {
+                c();
+            } else if (i != 65039) {
+                oj7 oj7Var2 = (oj7) this.e;
+                if (oj7Var2.b != null) {
+                    i3 = 3;
+                    if (this.c != 1) {
+                        this.f = oj7Var2;
+                        c();
+                    } else if (d()) {
+                        this.f = (oj7) this.e;
+                        c();
+                    } else {
+                        c();
+                    }
+                } else {
+                    c();
                 }
-                jcb jcbVar = jcbVarArr[i];
-                if (jcbVar != null && jcbVar.b) {
-                    break;
-                }
-                i++;
             }
-            if (i >= 0) {
-                int length = jcbVarArr.length;
-                jcb[] jcbVarArr2 = new jcb[length];
-                jcbVarArr2[0] = jcbVarArr[i];
-                int i2 = 1;
-                while (i2 < length) {
-                    jcbVarArr2[i2] = jcbVarArr[i2 <= i ? i2 - 1 : i2];
-                    i2++;
-                }
-                return jcbVarArr2;
-            }
+            i2 = i3;
+        } else if (oj7Var == null) {
+            c();
+        } else {
+            this.a = (byte) 2;
+            this.e = oj7Var;
+            this.c = 1;
+            i2 = i3;
         }
-        return jcbVarArr;
+        this.b = i;
+        return i2;
     }
 
-    @Override // mcb
-    public final void Q1(int i) {
-        super.Q1(i);
-        this.L3.d(false);
+    public final VolumeProvider b() {
+        o04 o04Var;
+        if (((VolumeProvider) this.e) != null) {
+            o04Var = this;
+        } else if (Build.VERSION.SDK_INT >= 30) {
+            o04Var = this;
+            o04Var.e = new ixf(o04Var, this.a, this.b, this.c, (String) this.d);
+        } else {
+            o04Var = this;
+            o04Var.e = new jxf(o04Var, o04Var.a, o04Var.b, o04Var.c);
+        }
+        return (VolumeProvider) o04Var.e;
+    }
+
+    public final void c() {
+        this.a = (byte) 1;
+        this.e = (oj7) this.d;
+        this.c = 0;
+    }
+
+    public final boolean d() {
+        lj7 b = ((oj7) this.e).b.b();
+        int a = b.a(6);
+        return !(a == 0 || b.b.get(a + b.a) == 0) || this.b == 65039;
+    }
+
+    public o04(oj7 oj7Var) {
+        this.a = (byte) 1;
+        this.d = oj7Var;
+        this.e = oj7Var;
     }
 }

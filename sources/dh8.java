@@ -1,55 +1,133 @@
 // default package
 
-import android.app.Activity;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.widget.ImageView;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class dh8 implements ubf {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class dh8 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ String[] b;
-    public final /* synthetic */ Activity c;
-    public final /* synthetic */ ubf d;
+    public final /* synthetic */ PhotoViewer b;
 
-    public /* synthetic */ dh8(String[] strArr, Activity activity, ubf ubfVar, byte b) {
+    public /* synthetic */ dh8(PhotoViewer photoViewer, byte b) {
         this.a = b;
-        this.b = strArr;
-        this.c = activity;
-        this.d = ubfVar;
+        this.b = photoViewer;
     }
 
-    @Override // ubf
-    public final void a(Object obj) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        s12 s12Var;
         byte b = this.a;
-        boolean z = false;
-        ubf ubfVar = this.d;
-        Activity activity = this.c;
-        String[] strArr = this.b;
+        PhotoViewer photoViewer = this.b;
         switch (b) {
             case 0:
-                int length = strArr.length;
-                int i = 0;
-                while (true) {
-                    if (i < length) {
-                        if (activity.checkSelfPermission(strArr[i]) == 0) {
-                            z = true;
-                        } else {
-                            i++;
+                photoViewer.r6 = null;
+                pd8 pd8Var = photoViewer.G1;
+                if (pd8Var != null) {
+                    boolean j = pd8Var.b.j();
+                    ImageView imageView = photoViewer.e1;
+                    if (j) {
+                        bwe.s(imageView, ave.ig, photoViewer.z2, PorterDuff.Mode.MULTIPLY);
+                    } else {
+                        imageView.setColorFilter((ColorFilter) null);
+                    }
+                    photoViewer.i6 = 0.0f;
+                    photoViewer.i0.invalidate();
+                    break;
+                }
+                break;
+            case 1:
+                photoViewer.w3 = null;
+                break;
+            case 2:
+                Drawable[] drawableArr = PhotoViewer.m9;
+                photoViewer.r2();
+                break;
+            case 3:
+                photoViewer.P1.i0(false);
+                oh8 oh8Var = photoViewer.P1;
+                oh8Var.Y0.setTypeface(jc8.e(oh8Var.u1).j);
+                oh8Var.D0.setVisibility(0);
+                oh8Var.A0.setVisibility(0);
+                oh8Var.B0.setVisibility(0);
+                t38 t38Var = photoViewer.A4;
+                t38Var.f = true;
+                int childCount = t38Var.getChildCount();
+                for (int i = 0; i < childCount; i++) {
+                    t38Var.getChildAt(i).setVisibility(4);
+                }
+                photoViewer.r6 = null;
+                photoViewer.w4 = (byte) 3;
+                photoViewer.c0().P.b(photoViewer.w4 != 0);
+                d16 d16Var = photoViewer.O1;
+                if (d16Var != null) {
+                    d16Var.b(photoViewer.w4 != 3);
+                }
+                photoViewer.q6 = -1;
+                float A1 = photoViewer.A1(false);
+                photoViewer.c6 = A1;
+                photoViewer.g6 = A1;
+                photoViewer.e6 = 0.0f;
+                photoViewer.f6 = 0.0f;
+                photoViewer.K2(A1);
+                photoViewer.x2 = true;
+                photoViewer.i0.invalidate();
+                ki8 ki8Var = photoViewer.d;
+                if (ki8Var == null || !ki8Var.P()) {
+                    photoViewer.X0();
+                    break;
+                }
+                break;
+            case 4:
+                AnimatorSet animatorSet = photoViewer.F1;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    photoViewer.s1.setVisibility(8);
+                    photoViewer.F1 = null;
+                    break;
+                }
+                break;
+            case 5:
+                pm.h3(new ke8(this, (byte) 9));
+                break;
+            case 6:
+                photoViewer.o6 = 1.0f;
+                Runnable runnable = photoViewer.r4;
+                if (runnable != null) {
+                    wu1 wu1Var = photoViewer.n4;
+                    if (wu1Var == null && (s12Var = photoViewer.e2) != null) {
+                        e eVar = s12Var.n1;
+                        if (eVar instanceof wu1) {
+                            wu1Var = (wu1) eVar;
                         }
                     }
-                }
-                ubfVar.a(Boolean.valueOf(z));
-                break;
-            default:
-                int length2 = strArr.length;
-                int i2 = 0;
-                while (true) {
-                    if (i2 >= length2) {
-                        z = true;
-                    } else if (activity.checkSelfPermission(strArr[i2]) == 0) {
-                        i2++;
+                    if (wu1Var != null) {
+                        y78 y78Var = new y78(this, runnable, (byte) 19);
+                        wu1Var.G6(y78Var);
+                        pm.i3(y78Var, 1000L);
+                        break;
+                    } else {
+                        runnable.run();
+                        photoViewer.r4 = null;
+                        break;
                     }
                 }
-                ubfVar.a(Boolean.valueOf(z));
+                break;
+            case 7:
+                photoViewer.r6 = null;
+                photoViewer.i0.invalidate();
+                break;
+            case 8:
+                photoViewer.B3[0].setTag(null);
+                break;
+            default:
+                photoViewer.B3[0].setTag(null);
                 break;
         }
     }

@@ -1,26 +1,67 @@
 // default package
 
-import java.io.OutputStream;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class b71 extends OutputStream {
+public final class b71 implements Parcelable {
+    public static final Parcelable.Creator<b71> CREATOR = new kdi((byte) 15);
+    public final tk a;
+
+    public b71(tk tkVar) {
+        this.a = tkVar;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static b71 a(int i) {
+        e79 e79Var;
+        if (i == -262) {
+            e79Var = e79.b;
+        } else {
+            e79[] values = e79.values();
+            int length = values.length;
+            int i2 = 0;
+            while (true) {
+                if (i2 >= length) {
+                    for (wu3 wu3Var : wu3.values()) {
+                        if (wu3Var.a == i) {
+                            e79Var = wu3Var;
+                        }
+                    }
+                    throw new a71(of4.q(i, "Algorithm with COSE value ", " not supported"));
+                }
+                e79 e79Var2 = values[i2];
+                if (e79Var2.a == i) {
+                    e79Var = e79Var2;
+                    break;
+                }
+                i2++;
+            }
+        }
+        return new b71(e79Var);
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        return (obj instanceof b71) && this.a.a() == ((b71) obj).a.a();
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
     public final String toString() {
-        return "ByteStreams.nullOutputStream()";
+        return zo6.o("COSEAlgorithmIdentifier{algorithm=", String.valueOf(this.a), "}");
     }
 
-    @Override // java.io.OutputStream
-    public final void write(byte[] bArr, int i, int i2) {
-        bArr.getClass();
-        wyh.n(i, i2 + i, bArr.length);
-    }
-
-    @Override // java.io.OutputStream
-    public final void write(byte[] bArr) {
-        bArr.getClass();
-    }
-
-    @Override // java.io.OutputStream
-    public final void write(int i) {
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a.a());
     }
 }

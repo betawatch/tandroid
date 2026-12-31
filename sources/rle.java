@@ -1,11 +1,59 @@
 // default package
 
-import java.util.HashSet;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public interface rle {
-    void addColorKeys(HashSet hashSet);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class rle extends TLMethod {
+    public boolean emojis;
+    private int flags;
+    public boolean masks;
+    public String short_name;
+    public String software;
+    public ArrayList<r6c> stickers = new ArrayList<>();
+    public boolean text_color;
+    public c1c thumb;
+    public String title;
+    public w7c user_id;
 
-    void updateColors();
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return dpd.a(inputSerializedData, i, z);
+    }
+
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "stickers.createStickerSet";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1876841625);
+        int flag = TLObject.setFlag(this.flags, 1, this.masks);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 32, this.emojis);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 64, this.text_color);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 4, this.thumb != null);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 8, this.software != null);
+        this.flags = flag5;
+        outputSerializedData.writeInt32(flag5);
+        this.user_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.title);
+        outputSerializedData.writeString(this.short_name);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.thumb.serializeToStream(outputSerializedData);
+        }
+        Vector.serialize(outputSerializedData, this.stickers);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeString(this.software);
+        }
+    }
 }

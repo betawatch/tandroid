@@ -1,62 +1,47 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.util.Property;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import androidx.recyclerview.widget.RecyclerView;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class xqa implements gj7 {
+    public final float a;
+    public final short b;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class xqa implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ KeyEvent.Callback c;
-
-    public /* synthetic */ xqa(KeyEvent.Callback callback, int i, byte b) {
-        this.a = b;
-        this.c = callback;
+    /* JADX WARN: Multi-variable type inference failed */
+    public xqa(float f, int i) {
+        this.a = f;
         this.b = i;
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        byte b = this.a;
-        int i = this.b;
-        KeyEvent.Callback callback = this.c;
-        switch (b) {
-            case 0:
-                nsa nsaVar = (nsa) callback;
-                nsaVar.b0[i].getViewTreeObserver().removeOnPreDrawListener(this);
-                nsaVar.O(i);
-                break;
-            default:
-                cbf cbfVar = (cbf) callback;
-                le8 le8Var = cbfVar.m1;
-                le8Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                int childCount = le8Var.getChildCount();
-                AnimatorSet animatorSet = new AnimatorSet();
-                for (int i2 = 0; i2 < childCount; i2++) {
-                    View childAt = le8Var.getChildAt(i2);
-                    le8Var.getClass();
-                    int U = RecyclerView.U(childAt);
-                    if (U >= i) {
-                        if (U == 1 && le8Var.getAdapter() == cbfVar.n1 && (childAt instanceof kd5)) {
-                            childAt = ((kd5) childAt).getTextView();
-                        }
-                        childAt.setAlpha(0.0f);
-                        int min = (int) ((Math.min(le8Var.getMeasuredHeight(), Math.max(0, childAt.getTop())) / le8Var.getMeasuredHeight()) * 100.0f);
-                        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.ALPHA, 0.0f, 1.0f);
-                        ofFloat.setStartDelay(min);
-                        ofFloat.setDuration(200L);
-                        animatorSet.playTogether(ofFloat);
-                    }
-                }
-                animatorSet.start();
-                break;
+    @Override // gj7
+    public final qq4 a() {
+        return null;
+    }
+
+    @Override // gj7
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return true;
+        if (obj == null || xqa.class != obj.getClass()) {
+            return false;
+        }
+        xqa xqaVar = (xqa) obj;
+        return this.a == xqaVar.a && this.b == xqaVar.b;
+    }
+
+    public final int hashCode() {
+        return ((Float.floatToIntBits(this.a) + 527) * 31) + this.b;
+    }
+
+    public final String toString() {
+        return "smta: captureFrameRate=" + this.a + ", svcTemporalLayerCount=" + ((int) this.b);
+    }
+
+    @Override // gj7
+    public final void b(cx6 cx6Var) {
     }
 }

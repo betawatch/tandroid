@@ -1,51 +1,52 @@
 // default package
 
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ggb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ igb b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ int d;
-
-    public /* synthetic */ ggb(igb igbVar, long j, int i, byte b) {
-        this.a = b;
-        this.b = igbVar;
-        this.c = j;
-        this.d = i;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.d;
-        long j = this.c;
-        igb igbVar = this.b;
-        switch (b) {
-            case 0:
-                cn7 cn7Var = igbVar.b;
-                SQLiteDatabase sQLiteDatabase = cn7Var.b;
-                try {
-                    Locale locale = Locale.US;
-                    sQLiteDatabase.executeFast("DELETE FROM stories WHERE dialog_id = " + j + " AND story_id = " + i).stepThis().dispose();
-                    break;
-                } catch (Throwable th) {
-                    cn7Var.p(th, true);
-                    return;
-                }
-            default:
-                cn7 cn7Var2 = igbVar.b;
-                SQLiteDatabase sQLiteDatabase2 = cn7Var2.b;
-                try {
-                    Locale locale2 = Locale.US;
-                    sQLiteDatabase2.executeFast("REPLACE INTO stories_counter VALUES(" + j + ", 0, " + i + ")").stepThis().dispose();
-                    break;
-                } catch (Throwable th2) {
-                    cn7Var2.p(th2, true);
-                }
+public abstract class ggb extends fgb {
+    public static Integer b(String str) {
+        boolean z;
+        int i;
+        int i2;
+        str.getClass();
+        int length = str.length();
+        if (length == 0) {
+            return null;
         }
+        int i3 = 0;
+        char charAt = str.charAt(0);
+        int i4 = -2147483647;
+        if (lv5.d(charAt, 48) < 0) {
+            i = 1;
+            if (length == 1) {
+                return null;
+            }
+            if (charAt == '+') {
+                z = false;
+            } else {
+                if (charAt != '-') {
+                    return null;
+                }
+                i4 = TLObject.FLAG_31;
+                z = true;
+            }
+        } else {
+            z = false;
+            i = 0;
+        }
+        int i5 = -59652323;
+        while (i < length) {
+            int digit = Character.digit((int) str.charAt(i), 10);
+            if (digit < 0) {
+                return null;
+            }
+            if ((i3 < i5 && (i5 != -59652323 || i3 < (i5 = i4 / 10))) || (i2 = i3 * 10) < i4 + digit) {
+                return null;
+            }
+            i3 = i2 - digit;
+            i++;
+        }
+        return z ? Integer.valueOf(i3) : Integer.valueOf(-i3);
     }
 }

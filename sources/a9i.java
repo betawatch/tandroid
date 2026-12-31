@@ -1,26 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import android.os.Parcel;
+import android.os.RemoteException;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public abstract class a9i {
-    public static String a(String str) {
-        int length = str.length();
-        int i = 0;
-        while (i < length) {
-            char charAt = str.charAt(i);
-            if (charAt >= 'a' && charAt <= 'z') {
-                char[] charArray = str.toCharArray();
-                while (i < length) {
-                    char c = charArray[i];
-                    if (c >= 'a' && c <= 'z') {
-                        charArray[i] = (char) (c ^ ' ');
-                    }
-                    i++;
+    public static void a(pn5 pn5Var) {
+        if (pn5Var != null) {
+            try {
+                on5 on5Var = (on5) pn5Var;
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+                    obtain.writeInt(0);
+                    on5Var.a.transact(3006, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
                 }
-                return String.valueOf(charArray);
+            } catch (RemoteException unused) {
             }
-            i++;
         }
-        return str;
     }
 }

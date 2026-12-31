@@ -1,17 +1,30 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class yz5 extends FrameLayout {
-    public TextView a;
+public final /* synthetic */ class yz5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ a06 b;
+    public final /* synthetic */ boolean c;
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(84.0f), TLObject.FLAG_30));
+    public /* synthetic */ yz5(a06 a06Var, boolean z, byte b) {
+        this.a = b;
+        this.b = a06Var;
+        this.c = z;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        a06 a06Var = this.b;
+        switch (b) {
+            case 0:
+                pm.h3(new yz5(a06Var, z, (byte) 1));
+                break;
+            default:
+                a06Var.setJoinRequest(z);
+                break;
+        }
     }
 }

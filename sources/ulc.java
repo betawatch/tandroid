@@ -1,21 +1,24 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class ulc extends TLObject {
-    public int flags;
-    public ArrayList<String> library_versions = new ArrayList<>();
-    public int max_layer;
-    public int min_layer;
-    public boolean udp_p2p;
-    public boolean udp_reflector;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class ulc extends wjc {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "pageBlockTitle";
+    }
 
-    public static ulc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (ulc) TLObject.TLdeserialize("PhoneCallProtocol", i != -1564789301 ? i != -58224696 ? null : new vlc() : new TL_phone.TL_phoneCallProtocol_layer110(), inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.text = urc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1890305021);
+        this.text.serializeToStream(outputSerializedData);
     }
 }

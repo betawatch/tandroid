@@ -1,31 +1,13 @@
 // default package
 
-import android.view.View;
+import java.io.FileInputStream;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lca implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qca b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public interface lca {
+    Object g();
 
-    public /* synthetic */ lca(qca qcaVar, byte b) {
-        this.a = b;
-        this.b = qcaVar;
-    }
+    void h(Object obj, nff nffVar);
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        qca qcaVar = this.b;
-        switch (b) {
-            case 0:
-                qcaVar.Y1.clear();
-                qcaVar.S1.d.b(true);
-                qcaVar.e1(true, false);
-                break;
-            default:
-                qcaVar.Z0(false);
-                break;
-        }
-    }
+    Object l0(FileInputStream fileInputStream);
 }

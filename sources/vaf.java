@@ -1,64 +1,34 @@
 // default package
 
 import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class vaf extends u6f {
-    static {
-        u6f.h(new vaf());
+public final class vaf extends ysa {
+    public final oh2 b0;
+    public final /* synthetic */ yaf c0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vaf(yaf yafVar, Context context) {
+        super(context);
+        this.c0 = yafVar;
+        this.b0 = new oh2((byte) 20);
     }
 
-    public static v6f i(TLObject tLObject, String str, CharSequence charSequence, boolean z) {
-        v6f M = v6f.M(vaf.class);
-        M.H = tLObject;
-        M.y = tLObject instanceof k2d ? ((k2d) tLObject).id : tLObject instanceof bxb ? -((bxb) tLObject).id : 0L;
-        M.m = str;
-        if (z) {
-            charSequence = fj6.M0(2131750413, null);
-        }
-        M.n = charSequence;
-        M.e = z;
-        return M;
-    }
-
-    @Override // u6f
-    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
-        uaf uafVar = (uaf) view;
-        uafVar.getClass();
-        int i = yle.s6;
-        ule uleVar = uafVar.f0;
-        int u0 = yle.u0(i, uleVar);
-        int u02 = yle.u0(yle.Rl, uleVar);
-        if (v6fVar.e) {
-            u0 = u02;
-        }
-        uafVar.e0 = true;
-        uafVar.U = u0;
-        uafVar.V = u02;
-        boolean z2 = v6fVar.H == null;
-        uafVar.h0 = z2;
-        if (z2 && uafVar.g0 == null) {
-            uafVar.g0 = yaf.m(uafVar.getContext(), uleVar);
-        }
-        uafVar.e(v6fVar.H, v6fVar.m, v6fVar.n, z);
-    }
-
-    @Override // u6f
-    public final boolean c(v6f v6fVar, v6f v6fVar2) {
-        return v6fVar.y == v6fVar2.y && v6fVar.e == v6fVar2.e && TextUtils.equals(v6fVar.n, v6fVar2.n);
-    }
-
-    @Override // u6f
-    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
-        return new uaf(context, uleVar);
-    }
-
-    @Override // u6f
-    public final boolean e(v6f v6fVar, v6f v6fVar2) {
-        return v6fVar.y == v6fVar2.y;
+    @Override // ysa, android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        int M = pm.M(8.0f) + this.c0.d.getWidth();
+        canvas.saveLayerAlpha(getScrollX(), 0.0f, (getWidth() + getScrollX()) - M, getHeight(), ws7.d4, 31);
+        super.onDraw(canvas);
+        canvas.save();
+        canvas.translate(getPaddingLeft(), getPaddingTop());
+        cta.a(canvas, getLayout());
+        canvas.restore();
+        RectF rectF = pm.P;
+        rectF.set((getWidth() - M) - pm.M(24.0f), 0.0f, getWidth() - M, getHeight());
+        this.b0.l(canvas, rectF, 2, 1.0f);
+        canvas.restore();
     }
 }

@@ -1,284 +1,131 @@
 // default package
 
 import android.text.TextUtils;
-import java.lang.Character;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
+import java.util.Arrays;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class fw7 {
-    public final int a;
-    public final yt7 b;
-    public final HashMap c = new HashMap();
-    public final HashMap d = new HashMap();
-    public final HashSet e = new HashSet();
-    public final HashSet f = new HashSet();
-    public final ArrayList g = new ArrayList();
-    public final HashSet h = new HashSet();
-    public final ArrayList i = new ArrayList();
-    public kv7 j;
-    public int k;
-    public boolean l;
+public final /* synthetic */ class fw7 implements Runnable {
+    public final /* synthetic */ wue H;
+    public final /* synthetic */ boolean I;
+    public final /* synthetic */ String J;
+    public final /* synthetic */ ww0 K;
+    public final /* synthetic */ k61 a;
+    public final /* synthetic */ k61 b;
+    public final /* synthetic */ r8d c;
+    public final /* synthetic */ v7c[] d;
+    public final /* synthetic */ fee e;
+    public final /* synthetic */ String[] f;
+    public final /* synthetic */ vre h;
+    public final /* synthetic */ boolean[] n;
+    public final /* synthetic */ boolean[] r;
+    public final /* synthetic */ int[] s;
+    public final /* synthetic */ boolean[] w;
+    public final /* synthetic */ sy0 x;
+    public final /* synthetic */ String y;
 
-    public fw7(int i, yt7 yt7Var) {
-        this.a = i;
-        this.b = yt7Var;
-        dw7.b(i).c(null);
+    public /* synthetic */ fw7(k61 k61Var, k61 k61Var2, r8d r8dVar, v7c[] v7cVarArr, fee feeVar, String[] strArr, vre vreVar, boolean[] zArr, boolean[] zArr2, int[] iArr, boolean[] zArr3, sy0 sy0Var, String str, wue wueVar, boolean z, String str2, ww0 ww0Var) {
+        this.a = k61Var;
+        this.b = k61Var2;
+        this.c = r8dVar;
+        this.d = v7cVarArr;
+        this.e = feeVar;
+        this.f = strArr;
+        this.h = vreVar;
+        this.n = zArr;
+        this.r = zArr2;
+        this.s = iArr;
+        this.w = zArr3;
+        this.x = sy0Var;
+        this.y = str;
+        this.H = wueVar;
+        this.I = z;
+        this.J = str2;
+        this.K = ww0Var;
     }
 
-    public static String a(TLRPC.Message message, String str) {
-        return g(message) + "_" + message.edit_date + ">" + str;
-    }
-
-    public static boolean d(TLRPC.Message message) {
-        return (message == null || message.id <= 0 || TextUtils.isEmpty(message.message)) ? false : true;
-    }
-
-    public static boolean f(int i) {
-        return rv7.e(i).d && mk7.w1(i).J3();
-    }
-
-    public static String g(TLRPC.Message message) {
-        return dc7.E0(message) + "_" + message.id;
-    }
-
-    public static String i(String str) {
-        if (str == null) {
-            return "";
-        }
-        String lowerCase = str.toLowerCase();
-        int indexOf = lowerCase.indexOf(45);
-        if (indexOf < 0) {
-            indexOf = lowerCase.indexOf(95);
-        }
-        return indexOf > 0 ? lowerCase.substring(0, indexOf) : lowerCase;
-    }
-
-    public static String l(int i) {
-        String str = rv7.e(i).e;
-        if (!TextUtils.isEmpty(str)) {
-            return i(str);
-        }
-        String l = x3f.l();
-        return l == null ? "en" : i(l);
-    }
-
-    public final void b(TLRPC.Message message, Runnable runnable) {
-        String g = g(message);
-        HashMap hashMap = this.c;
-        if (hashMap.containsKey(g)) {
-            runnable.run();
+    @Override // java.lang.Runnable
+    public final void run() {
+        final k61 k61Var = this.a;
+        if (k61Var.U || this.b.U) {
             return;
         }
-        HashMap hashMap2 = this.d;
-        ArrayList arrayList = (ArrayList) hashMap2.get(g);
-        if (arrayList != null) {
-            arrayList.add(runnable);
+        final r8d r8dVar = this.c;
+        boolean z = r8dVar.request_wallet;
+        v7c[] v7cVarArr = this.d;
+        byte b = 0;
+        if (z && v7cVarArr[0] == null) {
             return;
         }
-        String str = message.originalLanguage;
+        k61Var.setLoading(true);
+        final i7e i7eVar = new i7e();
+        final fee feeVar = this.e;
+        if (TLObject.hasFlag(feeVar.flags, 2)) {
+            i7eVar.flags |= 2;
+            i7eVar.peer = feeVar.peer;
+            i7eVar.msg_id = feeVar.msg_id;
+            i7eVar.button_id = feeVar.button_id;
+        }
+        if (TLObject.hasFlag(feeVar.flags, 4)) {
+            i7eVar.flags |= 4;
+            i7eVar.url = feeVar.url;
+        }
+        String str = this.f[0];
         if (str != null) {
-            hashMap.put(g, i(str));
-            runnable.run();
+            i7eVar.match_code = str;
+        }
+        vre vreVar = this.h;
+        i7eVar.write_allowed = vreVar != null && vreVar.e.h;
+        i7eVar.share_phone_number = this.n[0];
+        v7c v7cVar = v7cVarArr[0];
+        i7eVar.tonconnect_session = v7cVar;
+        v7cVarArr[0] = null;
+        if (this.r[0]) {
+            if (v7cVar != null) {
+                Arrays.fill(v7cVar.challenge_answer, (byte) 0);
+                return;
+            }
             return;
         }
-        bw0 bw0Var = new bw0((Object) this, (Object) message, (Object) l(this.a), (Object) g, (byte) 13);
-        ArrayList arrayList2 = new ArrayList();
-        arrayList2.add(runnable);
-        hashMap2.put(g, arrayList2);
-        try {
-            e66.b(message.message, new zv7(bw0Var), new zv7(bw0Var), false);
-        } catch (Exception unused) {
-            bw0Var.a("");
-        }
-    }
-
-    public final void c() {
-        fw7 fw7Var = this;
-        fw7Var.j = null;
-        int i = 0;
-        fw7Var.k = 0;
-        int i2 = fw7Var.a;
-        String l = l(i2);
-        ArrayList arrayList = fw7Var.i;
-        ArrayList arrayList2 = new ArrayList(arrayList);
-        arrayList.clear();
-        ArrayList arrayList3 = new ArrayList();
-        ArrayList arrayList4 = new ArrayList();
-        int size = arrayList2.size();
-        int i3 = 0;
-        int i4 = 0;
-        while (i4 < size) {
-            Object obj = arrayList2.get(i4);
-            i4++;
-            TLRPC.Message message = (TLRPC.Message) obj;
-            String str = message.message;
-            int length = str == null ? 0 : str.length();
-            if (!arrayList4.isEmpty() && (arrayList4.size() >= 20 || i3 + length > 32000)) {
-                arrayList3.add(arrayList4);
-                arrayList4 = new ArrayList();
-                i3 = 0;
-            }
-            arrayList4.add(message);
-            i3 += length;
-        }
-        if (!arrayList4.isEmpty()) {
-            arrayList3.add(arrayList4);
-        }
-        int size2 = arrayList3.size();
-        int i5 = 0;
-        while (i5 < size2) {
-            int i6 = i5 + 1;
-            ArrayList arrayList5 = (ArrayList) arrayList3.get(i5);
-            bw7 bw7Var = new bw7(l, arrayList5);
-            jxd jxdVar = new jxd();
-            jxdVar.posts = new ArrayList<>();
-            int size3 = arrayList5.size();
-            int i7 = i;
-            while (i7 < size3) {
-                Object obj2 = arrayList5.get(i7);
-                i7++;
-                TLRPC.Message message2 = (TLRPC.Message) obj2;
-                fw7Var.e.add(a(message2, l));
-                f6c f6cVar = new f6c();
-                f6cVar.peer = mk7.w1(i2).n1(dc7.E0(message2));
-                f6cVar.msg_id = message2.id;
-                jxdVar.posts.add(f6cVar);
-                i2 = i2;
-            }
-            jxdVar.to_lang = l;
-            fw7Var.g.add(bw7Var);
-            bw7Var.d = ConnectionsManager.getInstance(i2).sendRequest(jxdVar, new rv0((Object) fw7Var, (Object) bw7Var, (Object) arrayList5, l, (byte) 12));
-            i = 0;
-            fw7Var = this;
-            i5 = i6;
-        }
-    }
-
-    public final boolean e(TLRPC.Message message, String str) {
-        if (message.translatedText == null || !str.equals(message.translatedToLanguage) || TextUtils.isEmpty(message.translatedText.text)) {
-            dw7 b = dw7.b(this.a);
-            ew7 ew7Var = (ew7) b.b.get(a(message, str));
-            if (ew7Var == null) {
-                return false;
-            }
-            message.translatedText = ew7Var.b;
-            message.translatedToLanguage = str;
-            if (!TextUtils.isEmpty(ew7Var.a)) {
-                String g = g(message);
-                HashMap hashMap = this.c;
-                if (hashMap.get(g) == null) {
-                    hashMap.put(g(message), ew7Var.a);
+        final int[] iArr = this.s;
+        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(iArr[0]);
+        mc mcVar = new mc(b);
+        final boolean[] zArr = this.w;
+        final sy0 sy0Var = this.x;
+        final String str2 = this.y;
+        final wue wueVar = this.H;
+        final boolean z2 = this.I;
+        final String str3 = this.J;
+        final ww0 ww0Var = this.K;
+        connectionsManager.sendRequestTyped(i7eVar, mcVar, new rjf() { // from class: cw7
+            @Override // rjf
+            public final void a(Object obj, Object obj2) {
+                o8d o8dVar = (o8d) obj;
+                jxb jxbVar = (jxb) obj2;
+                k61.this.setLoading(false);
+                i7e i7eVar2 = i7eVar;
+                v7c v7cVar2 = i7eVar2.tonconnect_session;
+                if (v7cVar2 != null) {
+                    Arrays.fill(v7cVar2.challenge_answer, (byte) 0);
                 }
-            }
-        }
-        return true;
-    }
-
-    public final void h(TLRPC.Message message, String str, String str2, String str3) {
-        Character.UnicodeScript unicodeScript;
-        String i = i(str3);
-        int i2 = 0;
-        if (i.isEmpty() || "und".equals(i)) {
-            String str4 = message.message;
-            int i3 = 0;
-            int i4 = 0;
-            for (int i5 = 0; i5 < str4.length(); i5++) {
-                char charAt = str4.charAt(i5);
-                if (Character.isLetter(charAt)) {
-                    if (Character.UnicodeScript.of(charAt) == Character.UnicodeScript.LATIN) {
-                        i4++;
-                    } else {
-                        i3++;
-                    }
+                zArr[0] = true;
+                sy0Var.dismiss();
+                if (jxbVar == null) {
+                    gw7.b(z2, iArr[0], feeVar, o8dVar, str3, r8dVar, null, i7eVar2.share_phone_number, ww0Var);
+                    return;
                 }
-            }
-            boolean z = ("ru".equals(str) || "uk".equals(str) || "ar".equals(str) || "fa".equals(str) || "zh".equals(str) || "ja".equals(str) || "ko".equals(str)) ? false : true;
-            int i6 = i4 + i3;
-            if (i6 >= 8 && (!z ? i4 > i6 * 0.5f : i3 > i6 * 0.5f)) {
-                String str5 = message.message;
-                int i7 = 0;
-                int i8 = 0;
-                int i9 = 0;
-                for (int i10 = 0; i10 < str5.length(); i10++) {
-                    char charAt2 = str5.charAt(i10);
-                    if (Character.isLetter(charAt2)) {
-                        Character.UnicodeScript of = Character.UnicodeScript.of(charAt2);
-                        if (of == Character.UnicodeScript.CYRILLIC) {
-                            i7++;
-                        } else if (of == Character.UnicodeScript.ARABIC) {
-                            i8++;
-                        } else {
-                            unicodeScript = Character.UnicodeScript.HAN;
-                            if (of == unicodeScript) {
-                                i9++;
-                            }
-                        }
-                    }
+                if (!"URL_EXPIRED".equalsIgnoreCase(jxbVar.text)) {
+                    gw7.a().f0(jxbVar, false);
+                    return;
                 }
-                int max = Math.max(i7, Math.max(i8, i9));
-                i = max == 0 ? "?" : max == i7 ? "ru" : max == i8 ? "ar" : "zh";
+                j41 a = gw7.a();
+                String M0 = rf6.M0(2131753083, null);
+                String str4 = str2;
+                a.I(R.raw.error, M0, TextUtils.isEmpty(str4) ? rf6.M0(2131753084, null) : pm.Q2(ave.u0(ave.pj, wueVar), rf6.a0(null, null, 2131753085, str4))).j();
             }
-        }
-        this.c.put(str2, i);
-        ArrayList arrayList = (ArrayList) this.d.remove(str2);
-        if (arrayList != null) {
-            int size = arrayList.size();
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                ((Runnable) obj).run();
-            }
-        }
-    }
-
-    public final String j(TLRPC.Message message) {
-        String str;
-        if (message != null) {
-            String str2 = (String) this.c.get(g(message));
-            if (TextUtils.isEmpty(str2) && (str = message.originalLanguage) != null) {
-                str2 = i(str);
-            }
-            if (!TextUtils.isEmpty(str2)) {
-                return str2;
-            }
-        }
-        return null;
-    }
-
-    public final int k(TLRPC.Message message) {
-        HashSet g;
-        if (!d(message)) {
-            return 0;
-        }
-        int i = this.a;
-        if (!f(i)) {
-            return 0;
-        }
-        String l = l(i);
-        String g2 = g(message);
-        boolean e = e(message, l);
-        HashMap hashMap = this.c;
-        String str = (String) hashMap.get(g2);
-        if (!TextUtils.isEmpty(str) && (g = rv7.g(i)) != null && g.contains(str)) {
-            return 0;
-        }
-        if (e) {
-            return this.h.contains(g2) ? 3 : 2;
-        }
-        String str2 = (String) hashMap.get(g2);
-        return (str2 == null || !m(str2, l) || this.f.contains(a(message, l)) || this.l) ? 0 : 1;
-    }
-
-    public final boolean m(String str, String str2) {
-        if (str == null || str.isEmpty() || "und".equals(str) || str.equals(str2)) {
-            return false;
-        }
-        HashSet g = rv7.g(this.a);
-        return g == null || !g.contains(str);
+        });
     }
 }

@@ -1,86 +1,28 @@
 package j$.util.stream;
 
 import j$.util.Spliterator;
+import java.util.function.Consumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public abstract class w7 {
-    public final long a;
-    public final long b;
-    public Spliterator c;
-    public long d;
-    public long e;
-
-    public w7(Spliterator spliterator, long j, long j2, long j3, long j4) {
-        this.c = spliterator;
-        this.a = j;
-        this.b = j2;
-        this.d = j3;
-        this.e = j4;
+public final class w7 extends x7 implements j$.util.z0 {
+    @Override // j$.util.stream.z7
+    public final Spliterator a(Spliterator spliterator, long j, long j2, long j3, long j4) {
+        return new w7((j$.util.z0) spliterator, j, j2, j3, j4);
     }
 
-    public Spliterator a(Spliterator spliterator, long j, long j2, long j3, long j4) {
-        return new r7((j$.util.u0) spliterator, j, j2, j3, j4);
+    @Override // j$.util.stream.x7
+    public final Object b() {
+        return new e2((byte) 1);
     }
 
-    public final int characteristics() {
-        return this.c.characteristics();
+    @Override // j$.util.Spliterator
+    public final /* synthetic */ void forEachRemaining(Consumer consumer) {
+        j$.time.a.j(this, consumer);
     }
 
-    public final long estimateSize() {
-        long j = this.e;
-        long j2 = this.a;
-        if (j2 < j) {
-            return j - Math.max(j2, this.d);
-        }
-        return 0L;
-    }
-
-    public final Spliterator trySplit() {
-        long j = this.e;
-        if (this.a >= j || this.d >= j) {
-            return null;
-        }
-        while (true) {
-            Spliterator trySplit = this.c.trySplit();
-            if (trySplit == null) {
-                return null;
-            }
-            long estimateSize = trySplit.estimateSize() + this.d;
-            long min = Math.min(estimateSize, this.b);
-            long j2 = this.a;
-            if (j2 >= min) {
-                this.d = min;
-            } else {
-                long j3 = this.b;
-                if (min < j3) {
-                    long j4 = this.d;
-                    if (j4 < j2 || estimateSize > j3) {
-                        this.d = min;
-                        return a(trySplit, j2, j3, j4, min);
-                    }
-                    this.d = min;
-                    return trySplit;
-                }
-                this.c = trySplit;
-                this.e = min;
-            }
-        }
-    }
-
-    public final /* bridge */ /* synthetic */ j$.util.d1 trySplit() {
-        return (j$.util.d1) trySplit();
-    }
-
-    public final /* bridge */ /* synthetic */ j$.util.x0 trySplit() {
-        return (j$.util.x0) trySplit();
-    }
-
-    public final /* bridge */ /* synthetic */ j$.util.a1 trySplit() {
-        return (j$.util.a1) trySplit();
-    }
-
-    public final /* bridge */ /* synthetic */ j$.util.u0 trySplit() {
-        return (j$.util.u0) trySplit();
+    @Override // j$.util.Spliterator
+    public final /* synthetic */ boolean tryAdvance(Consumer consumer) {
+        return j$.time.a.A(this, consumer);
     }
 }

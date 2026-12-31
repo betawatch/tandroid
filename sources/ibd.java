@@ -1,68 +1,48 @@
 // default package
 
-import java.util.ArrayList;
+import android.graphics.Bitmap;
+import android.graphics.drawable.Drawable;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class ibd extends hbd {
-    public boolean can_not_skip;
+public abstract class ibd extends TLObject {
+    public long access_hash;
+    public boolean creator;
+    public boolean dark;
     public TLRPC.Document document;
-    public ArrayList<TLRPC.MessageEntity> entities;
-    private int flags;
-    public int id;
-    public TLRPC.Document sticker;
-    public String text;
-    public String url;
-    public String version;
+    public int flags;
+    public long id;
+    public boolean isDefault;
+    public boolean pattern;
+    public jbd settings;
+    public String slug;
+    public Bitmap stripedThumb;
+    public Drawable thumbDrawable;
+    public String uploadingImage;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "help.appUpdate";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.can_not_skip = TLObject.hasFlag(readInt32, 1);
-        this.id = inputSerializedData.readInt32(z);
-        this.version = inputSerializedData.readString(z);
-        this.text = inputSerializedData.readString(z);
-        this.entities = Vector.deserialize(inputSerializedData, new r67((byte) 28), z);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    public static ibd TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        ibd obdVar;
+        switch (i) {
+            case -1963717851:
+                obdVar = new obd();
+                obdVar.id = 0L;
+                break;
+            case mbd.constructor /* -1539849235 */:
+                obdVar = new mbd();
+                break;
+            case -528465642:
+                obdVar = new nbd();
+                break;
+            case TLRPC.TL_wallPaper_layer94.constructor /* -263220756 */:
+                obdVar = new TLRPC.TL_wallPaper_layer94();
+                break;
+            default:
+                obdVar = null;
+                break;
         }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.url = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.sticker = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-860107216);
-        int flag = TLObject.setFlag(this.flags, 1, this.can_not_skip);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt32(this.id);
-        outputSerializedData.writeString(this.version);
-        outputSerializedData.writeString(this.text);
-        Vector.serialize(outputSerializedData, this.entities);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.document.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeString(this.url);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.sticker.serializeToStream(outputSerializedData);
-        }
+        return (ibd) TLObject.TLdeserialize("WallPaper", obdVar, inputSerializedData, i, z);
     }
 }

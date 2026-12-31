@@ -1,30 +1,18 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.os.Handler;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class cye extends la {
-    public final TLRPC.TL_forumTopic c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public abstract class cye {
+    public static final Handler a = new Handler(Looper.getMainLooper());
 
-    public cye(int i, TLRPC.TL_forumTopic tL_forumTopic) {
-        super(i, false);
-        this.c = tL_forumTopic;
-    }
-
-    public final boolean equals(Object obj) {
-        TLRPC.TL_forumTopic tL_forumTopic;
-        if (this == obj) {
-            return true;
+    public static void a(Runnable runnable) {
+        if (Looper.getMainLooper() == Looper.myLooper()) {
+            runnable.run();
+        } else {
+            a.post(runnable);
         }
-        if (obj == null || cye.class != obj.getClass()) {
-            return false;
-        }
-        cye cyeVar = (cye) obj;
-        if (this.a != cyeVar.a) {
-            return false;
-        }
-        TLRPC.TL_forumTopic tL_forumTopic2 = this.c;
-        return tL_forumTopic2 == null || (tL_forumTopic = cyeVar.c) == null || tL_forumTopic2.id == tL_forumTopic.id;
     }
 }

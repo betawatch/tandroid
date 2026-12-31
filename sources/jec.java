@@ -2,26 +2,40 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.json.TLJsonBuilder;
+import org.telegram.tgnet.json.TLJsonParser;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public class jec extends aec {
-    public static final int constructor = 365886720;
-
-    @Override // org.telegram.tgnet.TLObject
-    public String getName() {
-        return "messageActionChatAddUser";
+public final class jec extends fec {
+    @Override // org.telegram.tgnet.json.TLJsonParser.Deserializable
+    public final void deserializeFromJson(TLJsonParser tLJsonParser) {
+        this.offset = tLJsonParser.readInt32("offset", 0);
+        this.length = tLJsonParser.readInt32("length", 0);
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.users = Vector.deserializeLong(inputSerializedData, z);
+    public final String getName() {
+        return "messageEntityBold";
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(constructor);
-        Vector.serializeLong(outputSerializedData, this.users);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.offset = inputSerializedData.readInt32(z);
+        this.length = inputSerializedData.readInt32(z);
+    }
+
+    @Override // org.telegram.tgnet.json.TLJsonBuilder.Serializable
+    public final void serializeToJson(TLJsonBuilder tLJsonBuilder) {
+        tLJsonBuilder.writeString("_", "messageEntityBold");
+        tLJsonBuilder.writeInt32("offset", this.offset);
+        tLJsonBuilder.writeInt32("length", this.length);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1117713463);
+        outputSerializedData.writeInt32(this.offset);
+        outputSerializedData.writeInt32(this.length);
     }
 }

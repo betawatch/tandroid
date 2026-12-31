@@ -1,142 +1,71 @@
 // default package
 
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.lang.reflect.Constructor;
-import java.util.Set;
-import org.scilab.forge.jlatexmath.XMLResourceParseException;
+import android.util.Base64OutputStream;
+import java.io.ByteArrayOutputStream;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.concurrent.Callable;
+import java.util.zip.GZIPOutputStream;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ic3 implements af6, qs2, re, yme, xme {
+public final /* synthetic */ class ic3 implements Callable {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ jc3 b;
 
-    public static /* synthetic */ void d(String str, String str2, String str3, String str4) {
-        throw new XMLResourceParseException(str, str2, str3, str4);
+    public /* synthetic */ ic3(jc3 jc3Var, byte b) {
+        this.a = b;
+        this.b = jc3Var;
     }
 
-    @Override // yme
-    public final void a(int i, View view) {
-        Drawable background = view.getBackground();
-        if (background instanceof wo2) {
-            Drawable drawable = ((wo2) background).a;
-            if (drawable instanceof ColorDrawable) {
-                ((ColorDrawable) drawable).setColor(i);
-                view.invalidate();
+    private final Object a() {
+        String byteArrayOutputStream;
+        jc3 jc3Var = this.b;
+        synchronized (jc3Var) {
+            fj5 fj5Var = (fj5) jc3Var.a.get();
+            ArrayList b = fj5Var.b();
+            fj5Var.a();
+            JSONArray jSONArray = new JSONArray();
+            for (int i = 0; i < b.size(); i++) {
+                tb0 tb0Var = (tb0) b.get(i);
+                JSONObject jSONObject = new JSONObject();
+                jSONObject.put("agent", tb0Var.a);
+                jSONObject.put("dates", new JSONArray((Collection) tb0Var.b));
+                jSONArray.put(jSONObject);
+            }
+            JSONObject jSONObject2 = new JSONObject();
+            jSONObject2.put("heartbeats", jSONArray);
+            jSONObject2.put("version", "2");
+            ByteArrayOutputStream byteArrayOutputStream2 = new ByteArrayOutputStream();
+            Base64OutputStream base64OutputStream = new Base64OutputStream(byteArrayOutputStream2, 11);
+            try {
+                GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(base64OutputStream);
+                try {
+                    gZIPOutputStream.write(jSONObject2.toString().getBytes("UTF-8"));
+                    gZIPOutputStream.close();
+                    base64OutputStream.close();
+                    byteArrayOutputStream = byteArrayOutputStream2.toString("UTF-8");
+                } finally {
+                }
+            } finally {
             }
         }
+        return byteArrayOutputStream;
     }
 
-    @Override // xme
-    public final int b(View view) {
-        Drawable background = view.getBackground();
-        if (!(background instanceof wo2)) {
-            return 0;
-        }
-        Drawable drawable = ((wo2) background).a;
-        if (drawable instanceof ColorDrawable) {
-            return ((ColorDrawable) drawable).getColor();
-        }
-        return 0;
-    }
-
-    public final Constructor c() {
-        switch (this.a) {
-            case 17:
-                if (Boolean.TRUE.equals(Class.forName("androidx.media3.decoder.flac.FlacLibrary").getMethod("isAvailable", null).invoke(null, null))) {
-                    return Class.forName("androidx.media3.decoder.flac.FlacExtractor").asSubclass(xb4.class).getConstructor(Integer.TYPE);
-                }
-                return null;
-            default:
-                return Class.forName("androidx.media3.decoder.midi.MidiExtractor").asSubclass(xb4.class).getConstructor(null);
-        }
-    }
-
-    @Override // af6
-    public final void invoke(Object obj) {
-        bl blVar = (bl) obj;
+    @Override // java.util.concurrent.Callable
+    public final Object call() {
         switch (this.a) {
             case 0:
-                blVar.getClass();
-                break;
-            case 1:
-                blVar.getClass();
-                break;
-            case 2:
-                blVar.getClass();
-                break;
-            case 3:
-                blVar.getClass();
-                break;
-            case 4:
-                blVar.getClass();
-                break;
-            case 5:
-                blVar.getClass();
-                break;
-            case 6:
-                blVar.getClass();
-                break;
-            case 7:
-                blVar.getClass();
-                break;
-            case 8:
-                blVar.getClass();
-                break;
-            case 9:
-                blVar.getClass();
-                break;
-            case 10:
-                blVar.getClass();
-                break;
-            case 11:
-                blVar.getClass();
-                break;
-            case 12:
-                blVar.getClass();
-                break;
-            case 13:
-                blVar.getClass();
-                break;
-            case 14:
-                blVar.getClass();
-                break;
+                return a();
             default:
-                blVar.getClass();
-                break;
-        }
-    }
-
-    @Override // qs2
-    public final Object q0(vn2 vn2Var) {
-        Set K = vn2Var.K(cc0.class);
-        j75 j75Var = j75.c;
-        if (j75Var == null) {
-            synchronized (j75.class) {
-                j75Var = j75.c;
-                if (j75Var == null) {
-                    j75Var = new j75((byte) 0);
-                    j75.c = j75Var;
+                jc3 jc3Var = this.b;
+                synchronized (jc3Var) {
+                    ((fj5) jc3Var.a.get()).i(System.currentTimeMillis(), ((re3) jc3Var.c.get()).a());
                 }
-            }
+                return null;
         }
-        return new ig3(K, j75Var);
-    }
-
-    @Override // re
-    public final void u(ze zeVar, int i) {
-        switch (this.a) {
-            case 22:
-                mk7.h1().edit().putBoolean("askedAboutMiuiLockscreen", true).commit();
-                break;
-            default:
-                mk7.h1().edit().putBoolean("askedAboutFSILockscreen", true).commit();
-                break;
-        }
-    }
-
-    public /* synthetic */ ic3(byte b) {
-        this.a = b;
     }
 }

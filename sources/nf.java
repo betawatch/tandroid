@@ -1,69 +1,104 @@
 // default package
 
-import android.app.ApplicationExitInfo;
-import android.system.OsConstants;
-import j$.util.function.Predicate$-CC;
-import java.util.function.Predicate;
+import android.view.View;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nf implements Predicate {
+public final /* synthetic */ class nf implements View.OnClickListener {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean[] b;
 
-    public /* synthetic */ nf(byte b) {
+    public /* synthetic */ nf(boolean[] zArr, byte b) {
         this.a = b;
+        this.b = zArr;
     }
 
-    public final /* synthetic */ Predicate and(Predicate predicate) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        return Predicate$-CC.$default$and(this, predicate);
-    }
-
-    public final /* synthetic */ Predicate negate() {
-        byte b = this.a;
-        return Predicate$-CC.$default$negate(this);
-    }
-
-    public final /* synthetic */ Predicate or(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$-CC.$default$or(this, predicate);
-    }
-
-    @Override // java.util.function.Predicate
-    public final boolean test(Object obj) {
-        switch (this.a) {
+        boolean[] zArr = this.b;
+        switch (b) {
             case 0:
+                boolean z = !zArr[0];
+                zArr[0] = z;
+                ((bh2) view).c(z, true);
                 break;
             case 1:
+                boolean z2 = !zArr[0];
+                zArr[0] = z2;
+                ((bh2) view).c(z2, true);
                 break;
             case 2:
-                if (((String) obj) != null) {
-                    break;
-                }
+                boolean z3 = !zArr[0];
+                zArr[0] = z3;
+                ((bh2) view).c(z3, true);
                 break;
             case 3:
-                if (((Integer) obj).intValue() != 0) {
+                boolean z4 = !zArr[0];
+                zArr[0] = z4;
+                ((bh2) view).c(z4, true);
+                break;
+            case 4:
+                boolean z5 = !zArr[0];
+                zArr[0] = z5;
+                ((bh2) view).c(z5, true);
+                break;
+            case 5:
+                boolean z6 = !zArr[0];
+                zArr[0] = z6;
+                ((bh2) view).c(z6, true);
+                break;
+            case 6:
+                boolean z7 = !zArr[0];
+                zArr[0] = z7;
+                ((bh2) view).c(z7, true);
+                break;
+            case 7:
+                boolean z8 = !zArr[1];
+                zArr[1] = z8;
+                ((bh2) view).c(z8, true);
+                break;
+            case 8:
+                boolean z9 = !zArr[0];
+                zArr[0] = z9;
+                ((bh2) view).c(z9, true);
+                break;
+            case 9:
+                boolean z10 = !zArr[0];
+                zArr[0] = z10;
+                ((bh2) view).c(z10, true);
+                break;
+            case 10:
+                boolean z11 = !zArr[0];
+                zArr[0] = z11;
+                ((bh2) view).c(z11, true);
+                break;
+            case 11:
+                if (view.isEnabled()) {
+                    boolean z12 = !zArr[0];
+                    zArr[0] = z12;
+                    ((bh2) view).c(z12, true);
                     break;
                 }
                 break;
-            case 4:
+            case 12:
+                boolean z13 = !zArr[0];
+                zArr[0] = z13;
+                ((bh2) view).c(z13, true);
                 break;
-            case 5:
-                break;
-            case 6:
-                if (((ApplicationExitInfo) obj).getReason() == 6) {
+            case 13:
+                if (view.isEnabled()) {
+                    boolean z14 = !zArr[0];
+                    zArr[0] = z14;
+                    ((bh2) view).c(z14, true);
                     break;
                 }
                 break;
             default:
-                ApplicationExitInfo applicationExitInfo = (ApplicationExitInfo) obj;
-                boolean z = applicationExitInfo.getReason() == 3 && applicationExitInfo.getDescription() != null && applicationExitInfo.getDescription().contains("OOM");
-                boolean z2 = applicationExitInfo.getReason() == 2 && applicationExitInfo.getStatus() == OsConstants.SIGKILL;
-                if (z || z2) {
-                    break;
-                }
+                boolean z15 = !zArr[0];
+                zArr[0] = z15;
+                ((bh2) view).c(z15, true);
                 break;
         }
-        return true;
     }
 }

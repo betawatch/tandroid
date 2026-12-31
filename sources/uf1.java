@@ -1,179 +1,248 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class uf1 extends Drawable {
-    public final /* synthetic */ byte a;
-    public float b;
-    public final Drawable c;
-    public final Object d;
+public abstract class uf1 extends FrameLayout implements tue {
+    public final un H;
+    public boolean I;
+    public float J;
+    public ValueAnimator K;
+    public boolean L;
+    public boolean M;
+    public final un N;
+    public boolean a;
+    public final wue b;
+    public final kpa c;
+    public final ImageView d;
+    public final mi2 e;
+    public final xo f;
+    public final Drawable[] h;
+    public float n;
+    public boolean r;
+    public ValueAnimator s;
+    public sad w;
+    public boolean x;
+    public long y;
 
-    public uf1(Context context, int i) {
-        this.a = (byte) 2;
-        this.b = 0.75f;
-        this.c = h50.e(context, R.drawable.filled_stream_crown);
-        mie mieVar = new mie(String.valueOf(i), 8.0f, nm.r1("fonts/num.otf"));
-        this.d = mieVar;
-        mieVar.a.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    public uf1(Context context, wue wueVar) {
+        super(context);
+        this.a = false;
+        this.H = new un(300L, this, t43.f);
+        this.I = true;
+        this.N = new un(400L, this, t43.h);
+        this.b = wueVar;
+        bwe.h(ave.X5, wueVar, this);
+        kpa kpaVar = new kpa(getContext());
+        this.c = kpaVar;
+        kpaVar.setTextSize(16);
+        bwe.W(kpaVar, ave.A6, wueVar);
+        kpaVar.setEllipsizeByGradient(true);
+        addView(kpaVar, g2i.d(-1, -2.0f, 48, 70.0f, 9.0f, 0.0f, 50.0f));
+        ImageView imageView = new ImageView(getContext());
+        this.d = imageView;
+        mi2 mi2Var = new mi2(pm.M(7.0f), pm.M(1.35f), ave.u0(ave.h6, wueVar));
+        this.e = mi2Var;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageDrawable(mi2Var);
+        imageView.setAlpha(0.0f);
+        imageView.setVisibility(0);
+        mi2Var.setBounds(0, 0, pm.M(14.0f), pm.M(14.0f));
+        addView(imageView, g2i.d(14, 14.0f, 48, 70.0f, 35.0f, 0.0f, 0.0f));
+        xo xoVar = new xo(getContext(), false, true, true);
+        this.f = xoVar;
+        xoVar.setTextColor(ave.u0(ave.t6, wueVar));
+        xoVar.b(0.4f, 120L, t43.g);
+        xoVar.setTextSize(pm.M(13.0f));
+        addView(xoVar, g2i.d(-1, -2.0f, 48, 70.0f, 23.0f, 0.0f, 0.0f));
+        Drawable[] drawableArr = {context.getDrawable(R.drawable.msg_link_1).mutate(), context.getDrawable(R.drawable.msg_link_2).mutate()};
+        this.h = drawableArr;
+        Drawable drawable = drawableArr[0];
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        drawable.setColorFilter(new PorterDuffColorFilter(-1, mode));
+        drawableArr[1].setColorFilter(new PorterDuffColorFilter(-1, mode));
+        yf1.L.setColor(ave.u0(ave.xi, wueVar));
+        yf1.M.setColor(ave.u0(ave.P8, wueVar));
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        Drawable drawable = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                vf1 vf1Var = (vf1) obj;
-                int i = vf1Var.e;
-                Matrix matrix = vf1Var.i;
-                vf1Var.f = getBounds().width();
-                RectF rectF = nm.P;
-                rectF.set(getBounds());
-                vf1Var.a(this.b, canvas, rectF, null);
-                tqb tqbVar = (tqb) drawable;
-                if (tqbVar != null) {
-                    tqbVar.c = vf1Var.a;
-                    int i2 = vf1Var.f;
-                    float f = (((i << 1) + i2) * vf1Var.g) - i;
-                    int i3 = (int) (i2 * 0.5f);
-                    int width = getBounds().width();
-                    float f2 = width / tqbVar.d;
-                    float height = getBounds().height() / tqbVar.e;
-                    float max = tqbVar.r ? Math.max(f2, height) : Math.min(f2, height);
-                    matrix.reset();
-                    matrix.setScale(1.0f / max, 0.0f, i / 2.0f, 0.0f);
-                    matrix.setTranslate((f - tqbVar.getBounds().left) - (i / max), 0.0f);
-                    vf1Var.b.setLocalMatrix(matrix);
-                    int i4 = i3 / 2;
-                    tqbVar.setBounds(getBounds().centerX() - i4, getBounds().centerY() - i4, getBounds().centerX() + i4, getBounds().centerY() + i4);
-                    tqbVar.draw(canvas);
-                }
-                vf1Var.o.invalidate();
-                break;
-            case 1:
-                float f3 = getBounds().left;
-                float f4 = getBounds().top;
-                float f5 = getBounds().right;
-                float f6 = getBounds().bottom;
-                float f7 = this.b;
-                canvas.drawRoundRect(f3, f4, f5, f6, f7, f7, (Paint) obj);
-                su3.e(this.c, getBounds().exactCenterX(), getBounds().exactCenterY(), nm.M(36.0f), nm.M(36.0f), 17);
-                drawable.draw(canvas);
-                break;
-            default:
-                Rect bounds = getBounds();
-                canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, ex7.d4, 31);
-                drawable.setBounds(bounds);
-                drawable.draw(canvas);
-                ((mie) obj).c(bounds.centerX() - (((mie) obj).c / 2.0f), nm.M(0.15f) + bounds.centerY(), drawable.getAlpha() / 255.0f, -1, canvas);
-                canvas.restore();
-                break;
+    public final void a(sad sadVar, boolean z, boolean z2, long j) {
+        this.w = sadVar;
+        this.x = z;
+        this.y = j;
+        invalidate();
+        if (this.w == null) {
+            this.L = false;
+            this.M = false;
+            return;
+        }
+        this.L = sadVar.active;
+        byte b = 1;
+        this.M = j == 0 && sadVar.editable;
+        b(sadVar.username);
+        boolean z3 = this.a;
+        boolean z4 = this.M;
+        xo xoVar = this.f;
+        if (z3) {
+            xoVar.c(rf6.M0(z4 ? 2131743059 : this.L ? 2131743060 : 2131743058, null), z2, !this.L);
+        } else {
+            xoVar.c(rf6.M0(z4 ? 2131743063 : this.L ? 2131743064 : 2131743062, null), z2, !this.L);
+        }
+        boolean z5 = this.L || this.M;
+        ValueAnimator valueAnimator = this.K;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.K = null;
+        }
+        if (z2) {
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.J, z5 ? 1.0f : 0.0f);
+            this.K = ofFloat;
+            ofFloat.addUpdateListener(new tf1(this, b));
+            this.K.setDuration(120L);
+            this.K.setInterpolator(t43.g);
+            this.K.start();
+            return;
+        }
+        this.J = z5 ? 1.0f : 0.0f;
+        int i = ave.t6;
+        wue wueVar = this.b;
+        int f = en2.f(this.J, ave.u0(i, wueVar), ave.u0(ave.h6, wueVar));
+        this.e.b(f);
+        xoVar.setTextColor(f);
+    }
+
+    @Override // tue
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(ave.xi));
+        hashSet.add(Integer.valueOf(ave.P8));
+        hashSet.add(Integer.valueOf(ave.t6));
+        hashSet.add(Integer.valueOf(ave.h6));
+    }
+
+    public final void b(String str) {
+        if (this.M) {
+            str = getUsernameEditable();
+        }
+        boolean isEmpty = TextUtils.isEmpty(str);
+        kpa kpaVar = this.c;
+        if (!isEmpty) {
+            kpaVar.l("@" + str, false);
+        } else {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("@");
+            SpannableString spannableString = new SpannableString(rf6.M0(2131743061, null));
+            spannableString.setSpan(new nq4(ave.B6, this.b), 0, spannableString.length(), 33);
+            spannableStringBuilder.append((CharSequence) spannableString);
+            kpaVar.l(spannableStringBuilder, false);
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getAlpha() {
-        switch (this.a) {
-            case 2:
-                return this.c.getAlpha();
-            default:
-                return super.getAlpha();
+    public String getUsernameEditable() {
+        return null;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float f2;
+        super.onDraw(canvas);
+        float f3 = this.N.f(false, this.L ? 1.0f : 0.0f);
+        Drawable[] drawableArr = this.h;
+        if (f3 < 1.0f) {
+            f2 = 0.0f;
+            canvas.drawCircle(pm.M(35.0f), pm.M(29.0f), pm.M(16.0f), yf1.M);
+            drawableArr[1].setAlpha((int) ((1.0f - f3) * 255.0f));
+            f = 255.0f;
+            drawableArr[1].setBounds(vp1.z(2, pm.M(35.0f), drawableArr[1]), vp1.y(2, pm.M(29.0f), drawableArr[1]), vp1.w(2, pm.M(35.0f), drawableArr[1]), vp1.j(2, pm.M(29.0f), drawableArr[1]));
+            drawableArr[1].draw(canvas);
+        } else {
+            f = 255.0f;
+            f2 = 0.0f;
+        }
+        if (f3 > f2) {
+            Paint paint = yf1.L;
+            int i = (int) (f3 * f);
+            paint.setAlpha(i);
+            canvas.drawCircle(pm.M(35.0f), pm.M(29.0f), pm.M(16.0f) * f3, paint);
+            drawableArr[0].setAlpha(i);
+            drawableArr[0].setBounds(vp1.z(2, pm.M(35.0f), drawableArr[0]), vp1.y(2, pm.M(29.0f), drawableArr[0]), vp1.w(2, pm.M(35.0f), drawableArr[0]), vp1.j(2, pm.M(29.0f), drawableArr[0]));
+            drawableArr[0].draw(canvas);
+        }
+        float f4 = this.H.f(false, this.x ? 1.0f : f2);
+        if (f4 > f2) {
+            int alpha = ave.h0.getAlpha();
+            ave.h0.setAlpha((int) (alpha * f4));
+            canvas.drawRect(pm.M(70.0f), getHeight() - 1, getWidth(), getHeight(), ave.h0);
+            ave.h0.setAlpha(alpha);
+        }
+        if (this.I) {
+            Paint paint2 = yf1.N;
+            paint2.setColor(ave.v0(null, ave.Di, false));
+            paint2.setAlpha((int) (paint2.getAlpha() * f3));
+            RectF rectF = pm.P;
+            rectF.set(getWidth() - pm.M(37.0f), pm.M(25.0f), getWidth() - pm.M(21.0f), pm.M(27.0f));
+            canvas.drawRoundRect(rectF, pm.M(0.3f), pm.M(0.3f), paint2);
+            rectF.set(getWidth() - pm.M(37.0f), pm.M(31.0f), getWidth() - pm.M(21.0f), pm.M(33.0f));
+            canvas.drawRoundRect(rectF, pm.M(0.3f), pm.M(0.3f), paint2);
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 2:
-                return (int) (this.c.getIntrinsicHeight() * this.b);
-            default:
-                return super.getIntrinsicHeight();
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(58.0f), TLObject.FLAG_30));
+    }
+
+    public void setLoading(boolean z) {
+        if (this.r != z) {
+            this.r = z;
+            ValueAnimator valueAnimator = this.s;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            byte b = 0;
+            this.d.setVisibility(0);
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.n, z ? 1.0f : 0.0f);
+            this.s = ofFloat;
+            ofFloat.addUpdateListener(new tf1(this, b));
+            this.s.addListener(new a8(this, z, (byte) 11));
+            this.s.setInterpolator(t43.g);
+            this.s.setDuration(200L);
+            this.s.start();
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 2:
-                return (int) (this.c.getIntrinsicWidth() * this.b);
-            default:
-                return super.getIntrinsicWidth();
+    @Override // tue
+    public final void updateColors() {
+        mi2 mi2Var;
+        xo xoVar;
+        wue wueVar = this.b;
+        try {
+            yf1.L.setColor(ave.u0(ave.xi, wueVar));
+            yf1.M.setColor(ave.u0(ave.P8, wueVar));
+            ValueAnimator valueAnimator = this.K;
+            if ((valueAnimator == null || !valueAnimator.isRunning()) && (mi2Var = this.e) != null && (xoVar = this.f) != null) {
+                int f = en2.f(this.J, ave.u0(ave.t6, wueVar), ave.u0(ave.h6, wueVar));
+                mi2Var.b(f);
+                xoVar.setTextColor(f);
+            }
+            invalidate();
+        } catch (Exception e) {
+            qe4.g(e, true);
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-            case 1:
-                return -3;
-            default:
-                return -2;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                vf1 vf1Var = (vf1) this.d;
-                vf1Var.a.setAlpha(i);
-                vf1Var.c.setAlpha(i);
-                break;
-            case 1:
-                break;
-            default:
-                this.c.setAlpha(i);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        switch (this.a) {
-            case 0:
-            case 1:
-                break;
-            default:
-                this.c.setColorFilter(colorFilter);
-                break;
-        }
-    }
-
-    private final void a(int i) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    private final void c(ColorFilter colorFilter) {
-    }
-
-    public uf1(vf1 vf1Var, tqb tqbVar) {
-        this.a = (byte) 0;
-        this.d = vf1Var;
-        this.c = tqbVar;
-    }
-
-    public uf1(Context context, float f) {
-        this.a = (byte) 1;
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.c = context.getResources().getDrawable(R.drawable.msg_filled_menu_groups);
-        paint.setColor(yle.q1(0.1552f, -16777216));
-        this.b = f;
     }
 }

@@ -1,33 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class mve extends yjf {
-    public boolean a = false;
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ nve c;
+import android.content.Context;
+import java.util.HashSet;
+import org.telegram.ui.c0;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public mve(nve nveVar, int i) {
-        this.c = nveVar;
-        this.b = i;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class mve extends j01 implements tue {
+    public int e;
+    public final /* synthetic */ c0 f;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mve(c0 c0Var, Context context) {
+        super(context);
+        this.f = c0Var;
     }
 
-    @Override // yjf, xjf
-    public final void a() {
-        this.a = true;
+    @Override // tue
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(ave.Ej));
     }
 
-    @Override // yjf, xjf
-    public final void b() {
-        this.c.a.setVisibility(0);
-    }
-
-    @Override // xjf
-    public final void c() {
-        if (this.a) {
-            return;
+    @Override // tue
+    public final void updateColors() {
+        i01 i01Var = this.d;
+        if (i01Var != null) {
+            try {
+                int v0 = ave.v0(null, ave.Ej, false);
+                if (v0 != this.e) {
+                    this.e = v0;
+                    i01Var.setOuterColor(v0);
+                    i01Var.invalidate();
+                }
+            } catch (Exception e) {
+                qe4.g(e, true);
+            }
         }
-        this.c.a.setVisibility(this.b);
     }
 }

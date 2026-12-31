@@ -1,57 +1,39 @@
 // default package
 
-import android.util.Log;
-import java.util.Locale;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public final class lj0 {
-    public int a;
-    public String b;
-    public String c;
+    public static final byte[] e = new byte[1792];
+    public final CharSequence a;
+    public final int b;
+    public int c;
+    public char d;
 
-    public lj0(String str, String... strArr) {
-        String sb;
-        if (strArr.length == 0) {
-            sb = "";
-        } else {
-            StringBuilder sb2 = new StringBuilder();
-            sb2.append('[');
-            for (String str2 : strArr) {
-                if (sb2.length() > 1) {
-                    sb2.append(",");
-                }
-                sb2.append(str2);
-            }
-            sb2.append("] ");
-            sb = sb2.toString();
-        }
-        this.c = sb;
-        this.b = str;
-        int i = 2;
-        ryh.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
-        while (i <= 7 && !Log.isLoggable(this.b, i)) {
-            i++;
-        }
-        this.a = i;
-    }
-
-    public final void a(String str, Object... objArr) {
-        if (this.a <= 3) {
-            Log.d(this.b, b(str, objArr));
+    static {
+        for (int i = 0; i < 1792; i++) {
+            e[i] = Character.getDirectionality(i);
         }
     }
 
-    public final String b(String str, Object... objArr) {
-        if (objArr.length > 0) {
-            str = String.format(Locale.US, str, objArr);
-        }
-        return this.c.concat(str);
+    public lj0(CharSequence charSequence) {
+        this.a = charSequence;
+        this.b = charSequence.length();
     }
 
-    public lj0(String str, int i, String str2) {
-        this.b = str;
-        this.a = i;
-        this.c = str2;
+    public final byte a() {
+        int i = this.c - 1;
+        CharSequence charSequence = this.a;
+        char charAt = charSequence.charAt(i);
+        this.d = charAt;
+        boolean isLowSurrogate = Character.isLowSurrogate(charAt);
+        int i2 = this.c;
+        if (isLowSurrogate) {
+            int codePointBefore = Character.codePointBefore(charSequence, i2);
+            this.c -= Character.charCount(codePointBefore);
+            return Character.getDirectionality(codePointBefore);
+        }
+        this.c = i2 - 1;
+        char c = this.d;
+        return c < 1792 ? e[c] : Character.getDirectionality(c);
     }
 }

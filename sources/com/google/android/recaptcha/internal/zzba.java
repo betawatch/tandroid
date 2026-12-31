@@ -4,14 +4,14 @@ import android.app.Application;
 import com.google.android.play.core.integrity.StandardIntegrityException;
 import java.nio.charset.StandardCharsets;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public final class zzba implements zzar {
     private final zzbo zza;
     private final zzda zzb;
     private boolean zzc;
     private String zzd;
-    private final g96 zze;
+    private final v56 zze;
 
     public zzba(zzbo zzboVar, zzda zzdaVar) {
         this.zza = zzboVar;
@@ -19,7 +19,7 @@ public final class zzba implements zzar {
         this.zzc = true;
         this.zzd = "";
         int i = zzby.zza;
-        this.zze = huh.b(zzaz.zza);
+        this.zze = h2i.b(zzaz.zza);
     }
 
     public static final /* synthetic */ Application zzb(zzba zzbaVar) {
@@ -43,29 +43,29 @@ public final class zzba implements zzar {
     }
 
     @Override // com.google.android.recaptcha.internal.zzar
-    public final /* synthetic */ Object zzc(String str, wy2 wy2Var) {
-        return zzam.zza(this, str, wy2Var);
+    public final /* synthetic */ Object zzc(String str, hx2 hx2Var) {
+        return zzam.zza(this, str, hx2Var);
     }
 
     @Override // com.google.android.recaptcha.internal.zzar
-    public final /* synthetic */ Object zzd(zzxp zzxpVar, wy2 wy2Var) {
+    public final /* synthetic */ Object zzd(zzxp zzxpVar, hx2 hx2Var) {
         Object zzd;
-        zzd = zzhj.zzd(36, zza(), new zzap(this, zzxpVar, null), wy2Var);
+        zzd = zzhj.zzd(36, zza(), new zzap(this, zzxpVar, null), hx2Var);
         return zzd;
     }
 
     @Override // com.google.android.recaptcha.internal.zzar
-    public final Object zze(String str, wy2 wy2Var) {
+    public final Object zze(String str, hx2 hx2Var) {
         return new zzhg(new zzax(this, null));
     }
 
     @Override // com.google.android.recaptcha.internal.zzar
-    public final Object zzf(zzxp zzxpVar, wy2 wy2Var) {
+    public final Object zzf(zzxp zzxpVar, hx2 hx2Var) {
         return new zzhg(new zzay(this, zzxpVar, null));
     }
 
     @Override // com.google.android.recaptcha.internal.zzar
-    public final Object zzg(Exception exc, wy2 wy2Var) {
+    public final Object zzg(Exception exc, hx2 hx2Var) {
         int i;
         Throwable cause = exc.getCause();
         if (cause != null) {
@@ -153,7 +153,7 @@ public final class zzba implements zzar {
         this(null, null, 3, null);
     }
 
-    public zzba(zzbo zzboVar, zzda zzdaVar, int i, wc3 wc3Var) {
-        this(new zzbo(28800000L), new zzcz(w75.b));
+    public zzba(zzbo zzboVar, zzda zzdaVar, int i, hb3 hb3Var) {
+        this(new zzbo(28800000L), new zzcz(b55.b));
     }
 }

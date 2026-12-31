@@ -1,45 +1,60 @@
 // default package
 
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class ia2 extends ib {
-    public final /* synthetic */ p8a x;
+public final class ia2 extends TextView {
+    public fya a;
+    private final Path b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ia2(p8a p8aVar, p8a p8aVar2) {
-        super(p8aVar2);
-        this.x = p8aVar;
+    public ia2(Context context) {
+        super(context);
+        this.b = new Path();
     }
 
-    @Override // ib
-    public final boolean b() {
-        boolean z;
-        boolean z2;
-        ma2 ma2Var = (ma2) this.x.c;
-        lr5 parentLayout = ma2Var.getParentLayout();
-        z = ((e) ma2Var).inPreviewMode;
-        if (z || nm.S1()) {
-            return false;
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.a != null) {
+            canvas.save();
+            canvas.clipPath(this.b);
+            this.a.d(canvas);
+            canvas.restore();
+            invalidate();
         }
-        z2 = ((e) ma2Var).inBubbleMode;
-        return (z2 || nm.E || parentLayout == null) ? false : true;
+        super.onDraw(canvas);
     }
 
-    @Override // ib
-    public final void e(float f, float f2, boolean z) {
-        ma2 ma2Var = (ma2) this.x.c;
-        if (ma2Var.getParentLayout() != null) {
-            boolean z2 = ((ActionBarLayout) ma2Var.getParentLayout()).n;
-        }
-    }
-
-    @Override // ib
-    public final void g(boolean z) {
-        ma2 ma2Var = (ma2) this.x.c;
-        ma2Var.w.setVisibility(0);
-        ma2Var.w.animate().alpha(!z ? 1.0f : 0.0f).withEndAction(new s9f(this, z, (byte) 10)).start();
+    @Override // android.widget.TextView, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        fya fyaVar = new fya(10);
+        this.a = fyaVar;
+        fyaVar.N = 100;
+        fyaVar.I = false;
+        fyaVar.L = true;
+        fyaVar.G = false;
+        fyaVar.J = true;
+        fyaVar.H = true;
+        fyaVar.r = (byte) 1;
+        fyaVar.w = 0.98f;
+        fyaVar.v = 0.98f;
+        fyaVar.u = 0.98f;
+        fyaVar.g = false;
+        fyaVar.o = 0.0f;
+        fyaVar.x = (short) 750;
+        fyaVar.y = (short) 750;
+        fyaVar.c();
+        RectF rectF = pm.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        this.a.a.set(rectF);
+        this.a.b.set(rectF);
+        this.a.f();
+        this.b.reset();
+        this.b.addRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, Path.Direction.CW);
     }
 }

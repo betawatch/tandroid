@@ -1,174 +1,172 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.text.SpannableStringBuilder;
 import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewConfiguration;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class wo9 extends View {
-    public final ut9 a;
-    public final int b;
-    public boolean c;
-    public boolean d;
-    public final yl7 e;
-    public final /* synthetic */ zo9 f;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class wo9 extends vo9 {
+    public oh2 i0;
+    public a61 j0;
+    public boolean k0;
+    public boolean l0;
+    public boolean m0;
+    public boolean n0;
+    public float o0;
+    public int p0;
+    public final Drawable q0;
+    public int r0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wo9(zo9 zo9Var, Context context, TL_keyboard.PageButton pageButton, int i) {
-        super(context);
-        this.f = zo9Var;
-        this.b = i;
-        int i2 = zo9Var.n;
-        int d = h50.d(32.0f, nm.q.x, nm.M(240.0f));
-        ule uleVar = zo9Var.r;
-        um9 um9Var = new um9(this, (byte) 3);
-        xu9 xu9Var = new xu9(i2, d, uleVar);
-        SpannableStringBuilder l = xu9Var.l(pageButton.text, xu9.Q(16, 13));
-        TL_keyboard.InlineButtonType inlineButtonType = pageButton.type;
-        ut9 ut9Var = new ut9(xu9Var, d, l, pageButton, inlineButtonType, pageButton.style, inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeDisabled, false, false, false, false, Boolean.FALSE, um9Var);
-        this.a = ut9Var;
-        this.e = new yl7(this, i, (byte) 18);
-        ut9Var.e = ut9Var.h();
-        setContentDescription(dw9.l(pageButton.text));
-        setClickable(true);
-        setLongClickable(true);
+    public wo9(fp9 fp9Var, Rect rect, int i, dkc dkcVar, SpannableStringBuilder spannableStringBuilder) {
+        super(fp9Var, rect, i, spannableStringBuilder);
+        this.q0 = c50.e(a.b, R.drawable.arrow_more);
+        boolean z = dkcVar.collapsed;
+        this.m0 = z;
+        this.n0 = z;
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.a.k(this);
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        nm.r(this.e);
-        this.a.a.h(this);
-        super.onDetachedFromWindow();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.save();
-        int height = getHeight();
-        ut9 ut9Var = this.a;
-        canvas.translate(0.0f, (height - ut9Var.c()) / 2.0f);
-        ut9Var.a(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        ut9 ut9Var = this.a;
-        setMeasuredDimension(ut9Var.e, nm.M(8.0f) + ut9Var.c());
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:51:0x00b7  */
-    /* JADX WARN: Removed duplicated region for block: B:54:0x00c0  */
-    /* JADX WARN: Removed duplicated region for block: B:57:0x00c7  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x00ce  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x00d0  */
-    /* JADX WARN: Removed duplicated region for block: B:63:0x00c9  */
-    /* JADX WARN: Removed duplicated region for block: B:64:0x00c2  */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        zo9 zo9Var;
-        xo9 xo9Var;
-        nm0 nm0Var;
-        char c;
-        int actionMasked = motionEvent.getActionMasked();
-        yl7 yl7Var = this.e;
-        ut9 ut9Var = this.a;
-        if (actionMasked == 0) {
-            this.c = true;
-            this.d = false;
-            ut9Var.m(true);
-            nm.i3(yl7Var, ViewConfiguration.getLongPressTimeout());
-            return true;
+    @Override // bo9
+    public final float A() {
+        a61 a61Var = this.j0;
+        if (a61Var != null) {
+            return a61Var.a(0.01f);
         }
-        if (actionMasked == 1) {
-            boolean z = this.c && !this.d;
-            this.c = false;
-            ut9Var.m(false);
-            nm.r(yl7Var);
-            if (z && (xo9Var = (zo9Var = this.f).I) != null && (nm0Var = zo9Var.a) != null) {
-                fs9 fs9Var = ((xr9) xo9Var).a;
-                TL_iv.PageBlock pageBlock = nm0Var.b;
-                if (pageBlock instanceof TL_iv.pageBlockButtonRow) {
-                    TL_iv.pageBlockButtonRow pageblockbuttonrow = (TL_iv.pageBlockButtonRow) pageBlock;
-                    int i = this.b;
-                    if (i >= 0 && i < pageblockbuttonrow.buttons.size()) {
-                        uq9 uq9Var = fs9Var.U3;
-                        if (uq9Var != null) {
-                            uq9Var.d();
-                        }
-                        TL_keyboard.PageButton pageButton = pageblockbuttonrow.buttons.get(i);
-                        if (pageButton != null) {
-                            poc pocVar = pageButton.style;
-                            if (pocVar != null) {
-                                if (pocVar.bg_primary) {
-                                    c = 2;
-                                } else if (pocVar.bg_danger) {
-                                    c = 3;
-                                } else if (pocVar.bg_success) {
-                                    c = 0;
-                                }
-                                if (pocVar == null) {
-                                    pocVar = new poc();
-                                }
-                                pocVar.flags = 0;
-                                pocVar.bg_primary = c != 1;
-                                pocVar.bg_danger = c != 2;
-                                pocVar.bg_success = c != 3;
-                                pocVar.link = false;
-                                pageButton.style = pocVar;
-                            }
-                            c = 1;
-                            if (pocVar == null) {
-                            }
-                            pocVar.flags = 0;
-                            pocVar.bg_primary = c != 1;
-                            pocVar.bg_danger = c != 2;
-                            pocVar.bg_success = c != 3;
-                            pocVar.link = false;
-                            pageButton.style = pocVar;
-                        }
-                        fs9Var.j3.O(false);
-                        uq9 uq9Var2 = fs9Var.U3;
-                        if (uq9Var2 != null) {
-                            uq9Var2.h();
-                        }
-                        fs9Var.s3.onContentChanged();
-                    }
+        return 1.0f;
+    }
+
+    @Override // vo9, bo9
+    public final int J() {
+        if (!this.m0) {
+            return super.J();
+        }
+        Rect rect = this.b;
+        return (int) Math.min((this.c0.b.getPaint().getTextSize() * 1.4f * 3.0f) + rect.top + this.f0 + rect.bottom, super.J());
+    }
+
+    @Override // vo9, bo9
+    public final void X(Canvas canvas) {
+        a61 a61Var = this.j0;
+        float a = a61Var != null ? a61Var.a(0.01f) : 1.0f;
+        int i = this.c;
+        if (a != 1.0f) {
+            canvas.save();
+            canvas.scale(a, a, i / 2.0f, J() / 2.0f);
+        }
+        boolean z = this.o0 > 0.0f;
+        int i2 = (this.p0 - this.b.bottom) - this.g0;
+        canvas.save();
+        canvas.clipRect(0, 0, i, i2);
+        if (z) {
+            canvas.saveLayer(0.0f, 0.0f, i, i2, null);
+        }
+        super.X(canvas);
+        if (z) {
+            if (this.i0 == null) {
+                this.i0 = new oh2((byte) 20);
+            }
+            RectF rectF = pm.P;
+            rectF.set(0.0f, i2 - pm.M(24.0f), i, i2 + 1);
+            this.i0.l(canvas, rectF, 3, this.o0);
+            canvas.restore();
+        }
+        canvas.restore();
+        fp9 fp9Var = this.a;
+        int h = fp9Var.y.h();
+        int i3 = this.r0;
+        Drawable drawable = this.q0;
+        if (h != i3) {
+            int h2 = fp9Var.y.h();
+            this.r0 = h2;
+            drawable.setColorFilter(new PorterDuffColorFilter(h2, PorterDuff.Mode.SRC_IN));
+        }
+        ct3.e(this.q0, fp9Var.C - pm.M(24.0f), pm.M(8.0f) + ((i2 - pm.M(16.0f)) - pm.M(2.0f)), pm.M(16.0f), pm.M(16.0f), 17);
+        canvas.save();
+        canvas.rotate(pm.Y1(this.o0, ws7.J2, 0), drawable.getBounds().exactCenterX(), drawable.getBounds().exactCenterY());
+        drawable.draw(canvas);
+        canvas.restore();
+        if (a != 1.0f) {
+            canvas.restore();
+        }
+    }
+
+    @Override // vo9, bo9
+    public final boolean Z(MotionEvent motionEvent) {
+        View view;
+        int actionMasked = motionEvent.getActionMasked();
+        if (this.l0) {
+            if (actionMasked == 1 || actionMasked == 3) {
+                this.l0 = false;
+            }
+            return super.Z(motionEvent);
+        }
+        fp9 fp9Var = this.a;
+        if (actionMasked == 0) {
+            boolean Z = super.Z(motionEvent);
+            this.l0 = Z;
+            if (!Z) {
+                this.k0 = true;
+                a61 a61Var = this.j0;
+                if (a61Var == null && (view = fp9Var.Q) != null) {
+                    a61Var = new a61(view);
+                    this.j0 = a61Var;
+                }
+                if (a61Var != null) {
+                    a61Var.c(true);
+                    return true;
                 }
             }
         } else {
-            if (actionMasked != 2) {
-                if (actionMasked != 3) {
-                    return super.onTouchEvent(motionEvent);
+            if (actionMasked != 1) {
+                if (actionMasked == 3) {
+                    this.k0 = false;
+                    a61 a61Var2 = this.j0;
+                    if (a61Var2 != null) {
+                        a61Var2.c(false);
+                    }
                 }
-                this.c = false;
-                ut9Var.m(false);
-                nm.r(yl7Var);
-                return true;
+                return this.k0;
             }
-            if (motionEvent.getX() < 0.0f || motionEvent.getY() < 0.0f || motionEvent.getX() > getWidth() || motionEvent.getY() > getHeight()) {
-                this.c = false;
-                ut9Var.m(false);
-                nm.r(yl7Var);
-                return true;
+            if (!this.k0) {
+                return false;
+            }
+            this.k0 = false;
+            a61 a61Var3 = this.j0;
+            if (a61Var3 != null) {
+                a61Var3.c(false);
+            }
+            View view2 = fp9Var.Q;
+            if (view2 != null) {
+                view2.playSoundEffect(0);
+            }
+            fp9Var.W();
+            this.m0 = !this.m0;
+            fp9Var.u = true;
+            fp9Var.P();
+            View view3 = fp9Var.Q;
+            if (view3 != null) {
+                view3.invalidate();
+            }
+            hc2 hc2Var = fp9Var.E;
+            ac2 ac2Var = fp9Var.F;
+            if (hc2Var != null && ac2Var != null) {
+                ac2Var.r1(hc2Var, true, true);
             }
         }
         return true;
+    }
+
+    @Override // bo9
+    public final void e0() {
+        super.e0();
+        this.n0 = this.m0;
     }
 }

@@ -1,27 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class prf implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qrf b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class prf extends ad3 {
+    public final /* synthetic */ trf F;
 
-    public /* synthetic */ prf(qrf qrfVar, byte b) {
-        this.a = b;
-        this.b = qrfVar;
+    public prf(trf trfVar) {
+        this.F = trfVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        qrf qrfVar = this.b;
-        switch (b) {
-            case 0:
-                nm.h3(new prf(qrfVar, (byte) 1));
-                break;
-            default:
-                qrfVar.a();
-                break;
-        }
+    @Override // ad3
+    public final void P(rc9 rc9Var) {
+        this.F.invalidate();
     }
 }

@@ -1,63 +1,154 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.view.MotionEvent;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class x87 implements Comparator {
-    public final /* synthetic */ ArrayList a;
-    public final /* synthetic */ ArrayList b;
+public final class x87 extends View implements tue {
+    public final wo a;
+    public final wue b;
+    public final t87 c;
+    public boolean d;
+    public boolean e;
+    public final String f;
+    public final String h;
+    public final int n;
 
-    public x87(ArrayList arrayList, ArrayList arrayList2) {
-        this.a = arrayList;
-        this.b = arrayList2;
+    public x87(Context context, int i, String str, int i2, String str2, wue wueVar) {
+        super(context);
+        this.d = true;
+        this.f = str;
+        this.h = str2;
+        this.b = wueVar;
+        int i3 = ave.c6;
+        rq9 d0 = ave.d0(ave.u0(i3, wueVar), 2, -1);
+        xve M = bwe.M(i3);
+        setBackground(d0);
+        bwe.j(this, d0, null, M, wueVar);
+        wo woVar = new wo(true, true, true);
+        this.a = woVar;
+        woVar.n(0.35f, 300L, t43.h);
+        woVar.w(pm.M(16.0f));
+        woVar.u(ave.u0(ave.y8, wueVar));
+        woVar.setCallback(this);
+        woVar.q(!rf6.a0);
+        if (rf6.a0) {
+            woVar.b = 5;
+        }
+        float M2 = pm.M(77.0f);
+        TextPaint textPaint = woVar.a;
+        int max = (int) (Math.max(textPaint.measureText(str), textPaint.measureText(str2)) + M2);
+        this.n = max;
+        woVar.N = max;
+        t87 t87Var = new t87((byte) 0);
+        a79 a79Var = new a79(i, pm.M(24.0f), pm.M(24.0f));
+        t87Var.c = a79Var;
+        a79Var.N(this);
+        a79Var.F(true);
+        a79Var.h = true;
+        a79Var.G(0);
+        a79 a79Var2 = new a79(i2, pm.M(24.0f), pm.M(24.0f));
+        t87Var.d = a79Var2;
+        a79Var2.N(this);
+        a79Var2.F(true);
+        a79Var2.h = true;
+        a79Var2.G(0);
+        t87Var.e = a79Var;
+        this.c = t87Var;
+        bwe.x(this, t87Var, ave.z8, wueVar, PorterDuff.Mode.SRC_IN);
     }
 
-    public final int a(c97 c97Var) {
-        TLRPC.Document document = c97Var.a;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.a;
-            if (i2 >= arrayList.size()) {
-                while (true) {
-                    ArrayList arrayList2 = this.b;
-                    if (i >= Math.min(20, arrayList2.size())) {
-                        return -1;
-                    }
-                    if (((TLRPC.Document) arrayList2.get(i)).id == document.id) {
-                        return (arrayList2.size() - i) + 1000000;
-                    }
-                    i++;
-                }
+    public final void a(boolean z, boolean z2) {
+        if (this.d || z != this.e) {
+            this.e = z;
+            String str = z ? this.f : this.h;
+            boolean z3 = z2 && !rf6.a0;
+            wo woVar = this.a;
+            woVar.t(str, z3, true);
+            t87 t87Var = this.c;
+            a79 a79Var = (a79) t87Var.d;
+            a79 a79Var2 = (a79) t87Var.c;
+            t87Var.b = z;
+            if (z2) {
+                t87Var.e = z ? a79Var2 : a79Var;
+                a79Var2.I(0);
+                a79Var.I(0);
+                ((a79) t87Var.e).start();
             } else {
-                if (((TLRPC.Document) arrayList.get(i2)).id == document.id) {
-                    return i2 + 2000000;
+                if (z) {
+                    a79Var = a79Var2;
                 }
-                i2++;
+                t87Var.e = a79Var;
+                a79Var.I(a79Var.e[0] - 1);
             }
+            this.d = false;
+            setContentDescription(woVar.i);
         }
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        c97 c97Var = (c97) obj;
-        c97 c97Var2 = (c97) obj2;
-        boolean W2 = dc7.W2(c97Var.a, true);
-        if (W2 == dc7.W2(c97Var2.a, true)) {
-            int a = a(c97Var);
-            int a2 = a(c97Var2);
-            if (a > a2) {
-                return -1;
-            }
-            if (a >= a2) {
-                return 0;
-            }
-        } else if (W2) {
-            return -1;
+    @Override // tue
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(ave.y8));
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        boolean z = rf6.a0;
+        wo woVar = this.a;
+        t87 t87Var = this.c;
+        if (z) {
+            t87Var.setBounds(getMeasuredWidth() - pm.M(41.0f), qp8.E(24.0f, getMeasuredHeight(), 2), getMeasuredWidth() - pm.M(17.0f), (pm.M(24.0f) + getMeasuredHeight()) / 2);
+            woVar.setBounds(0, 0, getMeasuredWidth() - pm.M(59.0f), getMeasuredHeight());
+        } else {
+            t87Var.setBounds(pm.M(17.0f), qp8.E(24.0f, getMeasuredHeight(), 2), pm.M(41.0f), (pm.M(24.0f) + getMeasuredHeight()) / 2);
+            woVar.setBounds(pm.M(59.0f), 0, getMeasuredWidth(), getMeasuredHeight());
         }
-        return 1;
+        woVar.draw(canvas);
+        t87Var.draw(canvas);
+    }
+
+    public boolean getState() {
+        return this.e;
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int mode = View.MeasureSpec.getMode(i);
+        int i3 = this.n;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(mode == 1073741824 ? Math.max(View.MeasureSpec.getSize(i), i3) : Math.min(View.MeasureSpec.getSize(i), i3), mode), View.MeasureSpec.makeMeasureSpec(pm.M(48.0f), TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (getVisibility() != 0 || getAlpha() < 0.5f) {
+            return false;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // tue
+    public final void updateColors() {
+        try {
+            wo woVar = this.a;
+            if (woVar != null) {
+                woVar.u(ave.u0(ave.y8, this.b));
+                invalidate();
+            }
+        } catch (Exception e) {
+            qe4.g(e, true);
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.a || super.verifyDrawable(drawable);
     }
 }

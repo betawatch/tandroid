@@ -1,127 +1,92 @@
 // default package
 
-import j$.util.Objects;
-import java.util.AbstractSet;
-import java.util.Iterator;
-import java.util.Map;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class fr2 extends AbstractSet {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ir2 b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class fr2 extends Drawable {
+    public final Drawable a;
+    public final Drawable b;
+    public int d;
+    public int e;
+    public final ArrayList c = new ArrayList();
+    public boolean f = false;
+    public final un g = new un(new p92(this, 16), 420, t43.h);
+    public int h = ws7.d4;
 
-    public /* synthetic */ fr2(ir2 ir2Var, byte b) {
-        this.a = b;
-        this.b = ir2Var;
+    public fr2(Drawable drawable, Drawable drawable2) {
+        this.a = drawable;
+        this.b = drawable2;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final void clear() {
-        byte b = this.a;
-        ir2 ir2Var = this.b;
-        switch (b) {
-            case 0:
-                ir2Var.clear();
-                break;
-            default:
-                ir2Var.clear();
-                break;
+    public final void a(int i, int i2) {
+        this.d = i;
+        this.e = i2;
+    }
+
+    public final void b(boolean z) {
+        if (this.f == z) {
+            return;
+        }
+        this.f = z;
+        ArrayList arrayList = this.c;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((View) obj).invalidate();
+        }
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        float e = this.g.e(this.f);
+        int i = this.h;
+        Drawable drawable = this.a;
+        drawable.setAlpha(i);
+        drawable.setBounds(getBounds());
+        drawable.draw(canvas);
+        if (e > 0.0f) {
+            Drawable drawable2 = this.b;
+            drawable2.setAlpha((int) (this.h * e));
+            drawable2.setBounds(getBounds().left + this.d, getBounds().top + this.e, drawable2.getIntrinsicWidth() + getBounds().left + this.d, drawable2.getIntrinsicHeight() + getBounds().top + this.e);
+            float V1 = pm.V1(0.5f, 1.0f, e);
+            canvas.save();
+            canvas.scale(V1, V1, drawable2.getBounds().centerX(), drawable2.getBounds().centerY());
+            drawable2.draw(canvas);
+            canvas.restore();
         }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        byte b = this.a;
-        ir2 ir2Var = this.b;
-        switch (b) {
-            case 0:
-                Map d = ir2Var.d();
-                if (d != null) {
-                    return d.entrySet().contains(obj);
-                }
-                if (obj instanceof Map.Entry) {
-                    Map.Entry entry = (Map.Entry) obj;
-                    int f = ir2Var.f(entry.getKey());
-                    if (f != -1 && jxh.a(ir2Var.l(f), entry.getValue())) {
-                        return true;
-                    }
-                }
-                return false;
-            default:
-                return ir2Var.containsKey(obj);
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return this.a.getIntrinsicHeight();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        byte b = this.a;
-        ir2 ir2Var = this.b;
-        switch (b) {
-            case 0:
-                Map d = ir2Var.d();
-                return d != null ? d.entrySet().iterator() : new er2(ir2Var, (byte) 1);
-            default:
-                Map d2 = ir2Var.d();
-                return d2 != null ? d2.keySet().iterator() : new er2(ir2Var, (byte) 0);
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return this.a.getIntrinsicWidth();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean remove(Object obj) {
-        byte b = this.a;
-        ir2 ir2Var = this.b;
-        switch (b) {
-            case 0:
-                Map d = ir2Var.d();
-                if (d == null) {
-                    if (obj instanceof Map.Entry) {
-                        Map.Entry entry = (Map.Entry) obj;
-                        if (!ir2Var.i()) {
-                            int e = ir2Var.e();
-                            Object key = entry.getKey();
-                            Object value = entry.getValue();
-                            Object obj2 = ir2Var.b;
-                            Objects.requireNonNull(obj2);
-                            int[] iArr = ir2Var.c;
-                            Objects.requireNonNull(iArr);
-                            Object[] objArr = ir2Var.d;
-                            Objects.requireNonNull(objArr);
-                            Object[] objArr2 = ir2Var.e;
-                            Objects.requireNonNull(objArr2);
-                            int c = vfh.c(key, value, e, obj2, iArr, objArr, objArr2);
-                            if (c != -1) {
-                                ir2Var.h(c, e);
-                                ir2Var.h--;
-                                ir2Var.f += 32;
-                                break;
-                            }
-                        }
-                    }
-                } else {
-                    break;
-                }
-                break;
-            default:
-                Map d2 = ir2Var.d();
-                if (d2 == null) {
-                    if (ir2Var.j(obj) != ir2.w) {
-                        break;
-                    }
-                } else {
-                    break;
-                }
-                break;
-        }
-        return true;
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        byte b = this.a;
-        ir2 ir2Var = this.b;
-        switch (b) {
-        }
-        return ir2Var.size();
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.h = i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+        this.b.setColorFilter(colorFilter);
     }
 }

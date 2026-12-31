@@ -1,54 +1,61 @@
 // default package
 
-import android.view.Surface;
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArrayList;
-import org.telegram.messenger.voip.VideoCapturerDevice;
-import org.telegram.messenger.voip.VoIPService;
-import org.webrtc.EglBase;
-import org.webrtc.SurfaceTextureHelper;
-import org.webrtc.VideoSink;
+import android.app.Activity;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class q1a implements o1a {
-    public final CopyOnWriteArrayList a = new CopyOnWriteArrayList();
-    public SurfaceTextureHelper b;
-    public Surface c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class q1a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t1a b;
+    public final /* synthetic */ Activity c;
+    public final /* synthetic */ bf d;
 
-    public q1a() {
-        EglBase eglBase = VideoCapturerDevice.getEglBase();
-        SurfaceTextureHelper create = SurfaceTextureHelper.create("RtmpStreamTexture", eglBase != null ? eglBase.getEglBaseContext() : null);
-        this.b = create;
-        if (create != null) {
-            this.c = new Surface(this.b.getSurfaceTexture());
-            this.b.startListening(new u11(this, (byte) 1));
-        }
+    public /* synthetic */ q1a(t1a t1aVar, Activity activity, bf bfVar, byte b) {
+        this.a = b;
+        this.b = t1aVar;
+        this.c = activity;
+        this.d = bfVar;
     }
 
-    @Override // o1a
-    public final void a(int i, int i2) {
-        SurfaceTextureHelper surfaceTextureHelper = this.b;
-        if (surfaceTextureHelper != null) {
-            surfaceTextureHelper.setTextureSize(i, i2);
-            this.b.setFrameRotation(0);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        bf bfVar = this.d;
+        Activity activity = this.c;
+        t1a t1aVar = this.b;
+        switch (b) {
+            case 0:
+                t1aVar.n = false;
+                if (!activity.isFinishing()) {
+                    try {
+                        bfVar.dismiss();
+                        break;
+                    } catch (Exception e) {
+                        qe4.g(e, true);
+                        return;
+                    }
+                }
+                break;
+            default:
+                if (!activity.isFinishing()) {
+                    t1aVar.n = false;
+                    try {
+                        bfVar.dismiss();
+                    } catch (Exception e2) {
+                        qe4.g(e2, true);
+                    }
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
+                    String M0 = rf6.M0(R.string.AppName, null);
+                    bf bfVar2 = alertDialog$Builder.a;
+                    bfVar2.V = M0;
+                    bfVar2.X = rf6.M0(2131751673, null);
+                    alertDialog$Builder.j(rf6.M0(2131747363, null), null);
+                    alertDialog$Builder.o().setCanceledOnTouchOutside(true);
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // o1a
-    public final boolean b() {
-        Iterator it = this.a.iterator();
-        while (it.hasNext()) {
-            VideoSink videoSink = (VideoSink) it.next();
-            if (!(videoSink instanceof VoIPService.ProxyVideoSink) || !((VoIPService.ProxyVideoSink) videoSink).isUnused()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // o1a
-    public final Surface getSurface() {
-        return this.c;
     }
 }

@@ -1,55 +1,54 @@
 package j$.util;
 
 import java.util.Comparator;
+import java.util.Iterator;
 import java.util.function.Consumer;
-import java.util.function.IntConsumer;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class p1 implements x0 {
-    public final int[] a;
-    public int b;
+public class p1 implements Spliterator {
+    public final java.util.Collection a;
+    public Iterator b = null;
     public final int c;
-    public final int d;
+    public long d;
+    public int e;
 
-    public p1(int[] iArr, int i, int i2, int i3) {
-        this.a = iArr;
-        this.b = i;
-        this.c = i2;
-        this.d = i3 | 16448;
+    public p1(java.util.Collection collection, int i) {
+        this.a = collection;
+        this.c = (i & TLObject.FLAG_12) == 0 ? i | 16448 : i;
     }
 
     @Override // j$.util.Spliterator
     public final int characteristics() {
-        return this.d;
+        return this.c;
     }
 
     @Override // j$.util.Spliterator
     public final long estimateSize() {
-        return this.c - this.b;
-    }
-
-    @Override // j$.util.d1
-    public final void forEachRemaining(IntConsumer intConsumer) {
-        int i;
-        intConsumer.getClass();
-        int[] iArr = this.a;
-        int length = iArr.length;
-        int i2 = this.c;
-        if (length < i2 || (i = this.b) < 0) {
-            return;
+        if (this.b != null) {
+            return this.d;
         }
-        this.b = i2;
-        if (i < i2) {
-            do {
-                intConsumer.accept(iArr[i]);
-                i++;
-            } while (i < i2);
-        }
+        this.b = this.a.iterator();
+        long size = this.a.size();
+        this.d = size;
+        return size;
     }
 
     @Override // j$.util.Spliterator
-    public final Comparator getComparator() {
+    public final void forEachRemaining(Consumer consumer) {
+        consumer.getClass();
+        Iterator it = this.b;
+        if (it == null) {
+            it = this.a.iterator();
+            this.b = it;
+            this.d = this.a.size();
+        }
+        j$.time.a.L(it, consumer);
+    }
+
+    @Override // j$.util.Spliterator
+    public Comparator getComparator() {
         if (j$.time.a.o(this, 4)) {
             return null;
         }
@@ -66,36 +65,56 @@ public final class p1 implements x0 {
         return j$.time.a.o(this, i);
     }
 
-    @Override // j$.util.d1
-    public final boolean tryAdvance(IntConsumer intConsumer) {
-        intConsumer.getClass();
-        int i = this.b;
-        if (i < 0 || i >= this.c) {
+    @Override // j$.util.Spliterator
+    public final boolean tryAdvance(Consumer consumer) {
+        consumer.getClass();
+        if (this.b == null) {
+            this.b = this.a.iterator();
+            this.d = this.a.size();
+        }
+        if (!this.b.hasNext()) {
             return false;
         }
-        this.b = i + 1;
-        intConsumer.accept(this.a[i]);
+        consumer.accept(this.b.next());
         return true;
     }
 
-    @Override // j$.util.d1, j$.util.Spliterator
-    public final x0 trySplit() {
-        int i = this.b;
-        int i2 = (this.c + i) >>> 1;
-        if (i >= i2) {
+    @Override // j$.util.Spliterator
+    public final Spliterator trySplit() {
+        long j;
+        Iterator it = this.b;
+        if (it == null) {
+            it = this.a.iterator();
+            this.b = it;
+            j = this.a.size();
+            this.d = j;
+        } else {
+            j = this.d;
+        }
+        if (j <= 1 || !it.hasNext()) {
             return null;
         }
-        this.b = i2;
-        return new p1(this.a, i, i2, this.d);
-    }
-
-    @Override // j$.util.Spliterator
-    public final /* synthetic */ boolean tryAdvance(Consumer consumer) {
-        return j$.time.a.z(this, consumer);
-    }
-
-    @Override // j$.util.Spliterator
-    public final /* synthetic */ void forEachRemaining(Consumer consumer) {
-        j$.time.a.i(this, consumer);
+        int i = this.e + 1024;
+        if (i > j) {
+            i = (int) j;
+        }
+        if (i > 33554432) {
+            i = 33554432;
+        }
+        Object[] objArr = new Object[i];
+        int i2 = 0;
+        do {
+            objArr[i2] = it.next();
+            i2++;
+            if (i2 >= i) {
+                break;
+            }
+        } while (it.hasNext());
+        this.e = i2;
+        long j2 = this.d;
+        if (j2 != Long.MAX_VALUE) {
+            this.d = j2 - i2;
+        }
+        return new i1(objArr, 0, i2, this.c);
     }
 }

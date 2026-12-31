@@ -1,27 +1,24 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public abstract class usc extends TLObject {
-    public static usc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        usc uscVar;
-        if (i == -1758614593) {
-            uscVar = new wsc();
-        } else if (i == -30197422) {
-            uscVar = new xsc();
-        } else if (i != 1998212710) {
-            uscVar = null;
-        } else {
-            vsc vscVar = new vsc();
-            vscVar.bid_levels = new ArrayList<>();
-            vscVar.top_bidders = new ArrayList<>();
-            vscVar.rounds = new ArrayList<>();
-            uscVar = vscVar;
-        }
-        return (usc) TLObject.TLdeserialize("StarGiftAuctionState", uscVar, inputSerializedData, i, z);
+public final class usc extends urc {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "textStrike";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.text = urc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1678197867);
+        this.text.serializeToStream(outputSerializedData);
     }
 }

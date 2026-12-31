@@ -1,76 +1,31 @@
 // default package
 
+import android.animation.ValueAnimator;
 import org.telegram.ui.l;
-import org.telegram.ui.web.HttpGetFileTask;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class su implements Runnable {
+public final /* synthetic */ class su implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ l b;
 
-    public /* synthetic */ su(Object obj, float f, byte b) {
+    public /* synthetic */ su(l lVar, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = f;
+        this.b = lVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        float f = this.b;
-        Object obj = this.c;
+        l lVar = this.b;
         switch (b) {
             case 0:
-                ((l) obj).l0.Q.c(true, f);
-                break;
-            case 1:
-                f31 f31Var = (f31) obj;
-                if (f31Var.a.getTranslationX() == f) {
-                    f31Var.H.b();
-                    break;
-                }
-                break;
-            case 2:
-                ((HttpGetFileTask) obj).lambda$doInBackground$0(f);
-                break;
-            case 3:
-                ((cr7) ((nk4) obj).a).d.k(f);
-                break;
-            case 4:
-                fy8 fy8Var = (fy8) obj;
-                flf flfVar = fy8Var.c;
-                int i = flfVar.x;
-                if (f > 0.0f) {
-                    if (i < 2) {
-                        flfVar.c(i + 1, true);
-                    }
-                } else if (i > 0) {
-                    flfVar.c(i - 1, true);
-                }
-                fy8Var.b = false;
-                break;
-            case 5:
-                d1a d1aVar = ((v0a) obj).a;
-                if (d1aVar.w0 != f) {
-                    d1aVar.w0 = f;
-                    d1aVar.r();
-                    d1aVar.f.requestLayout();
-                    break;
-                }
-                break;
-            case 6:
-                p1a p1aVar = (p1a) obj;
-                p1aVar.i = f;
-                fa4 fa4Var = p1aVar.f;
-                if (fa4Var != null) {
-                    fa4Var.R(f);
-                    break;
-                }
+                lVar.V(((Integer) valueAnimator.getAnimatedValue()).intValue());
                 break;
             default:
-                ((dwa) ((ui2) obj).c).d.k(f);
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                lVar.d1 = floatValue;
+                lVar.u0.setTranslationY(((1.0f - floatValue) * pm.M(51.0f)) + lVar.t0);
                 break;
         }
     }

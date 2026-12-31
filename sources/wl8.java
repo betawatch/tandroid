@@ -1,36 +1,36 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-import org.telegram.ui.PhotoViewer;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class wl8 extends ViewOutlineProvider {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class wl8 {
+    public final vl8 a;
+    public final o84 b;
+    public byte c;
+    public Object d;
+    public final Looper e;
+    public boolean f;
 
-    public /* synthetic */ wl8(Object obj, float f, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = f;
+    public wl8(o84 o84Var, vl8 vl8Var, zye zyeVar, int i, Looper looper) {
+        this.b = o84Var;
+        this.a = vl8Var;
+        this.e = looper;
     }
 
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        byte b = this.a;
-        float f = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), (1.0f / f) * nm.M(10.0f) * ((Float) ((ValueAnimator) obj).getAnimatedValue()).floatValue());
-                break;
-            default:
-                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), (1.0f / f) * nm.M(10.0f) * (1.0f - ((PhotoViewer) obj).a0));
-                break;
+    public final synchronized void a(boolean z) {
+        notifyAll();
+    }
+
+    public final void b() {
+        a7i.q(!this.f);
+        this.f = true;
+        o84 o84Var = this.b;
+        if (!o84Var.d0 && o84Var.r.getThread().isAlive()) {
+            o84Var.h.c(14, this).b();
+        } else {
+            log.g("ExoPlayerImplInternal", "Ignoring messages sent after release.");
+            a(false);
         }
     }
 }

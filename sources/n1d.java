@@ -3,27 +3,26 @@
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class n1d extends rvc {
-    public String phone;
-    public long user_id;
-
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public class n1d extends m1d {
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateUserPhone";
+        return "todoCompletion";
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.user_id = inputSerializedData.readInt64(z);
-        this.phone = inputSerializedData.readString(z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.id = inputSerializedData.readInt32(z);
+        this.completed_by = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.date = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(88680979);
-        outputSerializedData.writeInt64(this.user_id);
-        outputSerializedData.writeString(this.phone);
+        outputSerializedData.writeInt32(572241380);
+        outputSerializedData.writeInt32(this.id);
+        this.completed_by.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.date);
     }
 }

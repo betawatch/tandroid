@@ -1,37 +1,45 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.DialogInterface;
+import android.view.View;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class o51 implements Runnable {
+public final /* synthetic */ class o51 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ p51 b;
+    public final /* synthetic */ View b;
 
-    public /* synthetic */ o51(p51 p51Var, byte b) {
+    public /* synthetic */ o51(View view, byte b) {
         this.a = b;
-        this.b = p51Var;
+        this.b = view;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        p51 p51Var = this.b;
+        View view = this.b;
         switch (b) {
             case 0:
-                p51Var.b();
+                t51.f = null;
+                if (view != null) {
+                    view.requestFocus();
+                    break;
+                }
                 break;
             case 1:
-                dnd dndVar = new dnd();
-                int i = p51Var.a;
-                dndVar.peer = mk7.w1(i).n1(p51Var.s);
-                ConnectionsManager.getInstance(i).sendRequest(dndVar, null);
-                mk7.w1(i).c4.edit().remove("dialog_botid" + p51Var.s).remove("dialog_boturl" + p51Var.s).remove("dialog_botflags" + p51Var.s).apply();
-                ex7.f(i).k(82, Long.valueOf(p51Var.s));
-                q51.a(i).f = false;
+                ia4.i = null;
+                view.requestFocus();
+                break;
+            case 2:
+                y59.f = null;
+                if (view != null) {
+                    view.requestFocus();
+                    break;
+                }
                 break;
             default:
-                f21.u(p51Var.getContext(), p51Var.y);
+                n0a.L = null;
+                view.requestFocus();
                 break;
         }
     }

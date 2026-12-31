@@ -1,27 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class x90 implements s08 {
-    public static final x90 a = new x90();
-    public static final lf4 b = lf4.c("sessionId");
-    public static final lf4 c = lf4.c("firstSessionId");
-    public static final lf4 d = lf4.c("sessionIndex");
-    public static final lf4 e = lf4.c("eventTimestampUs");
-    public static final lf4 f = lf4.c("dataCollectionStatus");
-    public static final lf4 g = lf4.c("firebaseInstallationId");
-    public static final lf4 h = lf4.c("firebaseAuthenticationToken");
+public final class x90 extends iq2 {
+    public final sb0 a;
 
-    @Override // s64
-    public final void a(Object obj, Object obj2) {
-        aka akaVar = (aka) obj;
-        t08 t08Var = (t08) obj2;
-        t08Var.a(b, akaVar.a);
-        t08Var.a(c, akaVar.b);
-        t08Var.e(d, akaVar.c);
-        t08Var.g(e, akaVar.d);
-        t08Var.a(f, akaVar.e);
-        t08Var.a(g, akaVar.f);
-        t08Var.a(h, akaVar.g);
+    public x90(sb0 sb0Var) {
+        hq2 hq2Var = hq2.a;
+        this.a = sb0Var;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof iq2)) {
+            return false;
+        }
+        if (!this.a.equals(((x90) ((iq2) obj)).a)) {
+            return false;
+        }
+        Object obj2 = hq2.a;
+        return obj2.equals(obj2);
+    }
+
+    public final int hashCode() {
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ hq2.a.hashCode();
+    }
+
+    public final String toString() {
+        return "ComplianceData{privacyContext=" + this.a + ", productIdOrigin=" + hq2.a + "}";
     }
 }

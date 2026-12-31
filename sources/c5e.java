@@ -5,48 +5,31 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
 public final class c5e extends TLMethod {
-    public sbc bot;
-    public boolean compact;
     private int flags;
-    public boolean fullscreen;
-    public g8c peer;
-    public String platform;
-    public String start_param;
-    public d0c theme_params;
+    public int limit;
+    public boolean my_stories_from;
+    public int offset;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return m5d.a(inputSerializedData, i, z);
+        return (yhd) TLObject.TLdeserialize("contacts.Blocked", i != -513392236 ? i != 182326673 ? null : new zhd() : new aid(), inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.requestMainWebView";
+        return "contacts.getBlocked";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-908059013);
-        int flag = TLObject.setFlag(this.flags, 128, this.compact);
+        outputSerializedData.writeInt32(-1702457472);
+        int flag = TLObject.setFlag(this.flags, 1, this.my_stories_from);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 256, this.fullscreen);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 2, this.start_param != null);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 1, this.theme_params != null);
-        this.flags = flag4;
-        outputSerializedData.writeInt32(flag4);
-        this.peer.serializeToStream(outputSerializedData);
-        this.bot.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeString(this.start_param);
-        }
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.theme_params.serializeToStream(outputSerializedData);
-        }
-        outputSerializedData.writeString(this.platform);
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(this.offset);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

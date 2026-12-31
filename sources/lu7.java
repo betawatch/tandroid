@@ -1,29 +1,72 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.content.Intent;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+import org.telegram.ui.PopupNotificationActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class lu7 extends cl4 {
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        getParent().requestDisallowInterceptTouchEvent(true);
-        return super.onInterceptTouchEvent(motionEvent);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class lu7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vu7 b;
+    public final /* synthetic */ ArrayList c;
+
+    public /* synthetic */ lu7(vu7 vu7Var, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = vu7Var;
+        this.c = arrayList;
     }
 
-    @Override // cl4, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int paddingRight = getPaddingRight() + getPaddingLeft() + (nm.M(11.5f) << 1);
-        int i3 = 0;
-        int i4 = 0;
-        while (i3 < getTabsCount()) {
-            i4 = y69.v(24.0f, ((i3 < 0 || i3 >= getTabsCount()) ? null : (xk4) this.h.get(i3)).a(false), i4);
-            i3++;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                vu7 vu7Var = this.b;
+                vu7Var.x = this.c;
+                Intent intent = new Intent(a.b, (Class<?>) PopupNotificationActivity.class);
+                intent.putExtra("force", true);
+                intent.putExtra("currentAccount", vu7Var.currentAccount);
+                intent.setFlags(268763140);
+                a.b.startActivity(intent);
+                a.b.sendBroadcast(new Intent("android.intent.action.CLOSE_SYSTEM_DIALOGS"));
+                break;
+            case 1:
+                vu7 vu7Var2 = this.b;
+                ArrayList arrayList = this.c;
+                int size = arrayList.size();
+                for (int i = 0; i < size; i++) {
+                    vu7Var2.w.remove(arrayList.get(i));
+                }
+                ws7.e().k(ws7.m4, new Object[0]);
+                break;
+            case 2:
+                vu7 vu7Var3 = this.b;
+                ArrayList arrayList2 = this.c;
+                int size2 = arrayList2.size();
+                for (int i2 = 0; i2 < size2; i2++) {
+                    vu7Var3.w.remove(arrayList2.get(i2));
+                }
+                ws7.e().k(ws7.m4, new Object[0]);
+                break;
+            case 3:
+                vu7 vu7Var4 = this.b;
+                ArrayList arrayList3 = this.c;
+                int size3 = arrayList3.size();
+                for (int i3 = 0; i3 < size3; i3++) {
+                    vu7Var4.w.remove(arrayList3.get(i3));
+                }
+                ws7.e().k(ws7.m4, new Object[0]);
+                break;
+            default:
+                vu7 vu7Var5 = this.b;
+                ArrayList arrayList4 = this.c;
+                int size4 = arrayList4.size();
+                for (int i4 = 0; i4 < size4; i4++) {
+                    vu7Var5.w.remove(arrayList4.get(i4));
+                }
+                ws7.e().k(ws7.m4, new Object[0]);
+                break;
         }
-        int round = getTabsCount() > 0 ? Math.round((i4 * 0.25f) / getTabsCount()) : 0;
-        setExtraTabWidth(round);
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((getTabsCount() * round) + i4 + paddingRight, TLObject.FLAG_30), i2);
     }
 }

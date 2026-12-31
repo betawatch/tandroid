@@ -1,34 +1,19 @@
 // default package
 
-import android.hardware.biometrics.BiometricPrompt;
-import java.security.Signature;
-import javax.crypto.Cipher;
-import javax.crypto.Mac;
+import java.io.Closeable;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class g63 {
-    public static BiometricPrompt.CryptoObject a(Signature signature) {
-        return new BiometricPrompt.CryptoObject(signature);
-    }
+public final class g63 implements Closeable {
+    public w19 a;
+    public xt5 b;
+    public w19 c;
+    public j23 d;
+    public w19 e;
+    public w19 f;
 
-    public static BiometricPrompt.CryptoObject b(Cipher cipher) {
-        return new BiometricPrompt.CryptoObject(cipher);
-    }
-
-    public static BiometricPrompt.CryptoObject c(Mac mac) {
-        return new BiometricPrompt.CryptoObject(mac);
-    }
-
-    public static Cipher d(BiometricPrompt.CryptoObject cryptoObject) {
-        return cryptoObject.getCipher();
-    }
-
-    public static Mac e(BiometricPrompt.CryptoObject cryptoObject) {
-        return cryptoObject.getMac();
-    }
-
-    public static Signature f(BiometricPrompt.CryptoObject cryptoObject) {
-        return cryptoObject.getSignature();
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        ((cw9) this.e.get()).close();
     }
 }

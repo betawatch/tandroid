@@ -1,19 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class k3h implements s08 {
-    public static final k3h a = new k3h();
-
-    static {
-        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override // s64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public final class k3h {
+    public static x2h a(Object obj, Object obj2) {
+        x2h x2hVar = (x2h) obj;
+        x2h x2hVar2 = (x2h) obj2;
+        if (!x2hVar2.isEmpty()) {
+            if (!x2hVar.a) {
+                if (x2hVar.isEmpty()) {
+                    x2hVar = new x2h();
+                } else {
+                    x2h x2hVar3 = new x2h(x2hVar);
+                    x2hVar3.a = true;
+                    x2hVar = x2hVar3;
+                }
+            }
+            x2hVar.b();
+            if (!x2hVar2.isEmpty()) {
+                x2hVar.putAll(x2hVar2);
+            }
         }
-        throw null;
+        return x2hVar;
     }
 }

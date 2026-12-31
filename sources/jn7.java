@@ -1,34 +1,38 @@
 // default package
 
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-import org.telegram.ui.m;
+import android.animation.ValueAnimator;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class jn7 extends JSONObject {
-    public jn7(m mVar, byte b) {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class jn7 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kn7 b;
+
+    public /* synthetic */ jn7(kn7 kn7Var, byte b) {
+        this.a = b;
+        this.b = kn7Var;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        kn7 kn7Var = this.b;
         switch (b) {
-            case 4:
-                put(TeXSymbolParser.TYPE_ATTR, "PAYMENT_GATEWAY");
-                Object obj = mVar.Q0;
-                if (obj == null) {
-                    jn7 jn7Var = new jn7();
-                    jn7Var.put("gateway", "stripe");
-                    jn7Var.put("stripe:publishableKey", mVar.n0);
-                    jn7Var.put("stripe:version", "3.5.0");
-                    put("parameters", jn7Var);
-                    break;
-                } else {
-                    put("parameters", obj);
-                    break;
-                }
+            case 0:
+                kn7Var.d.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
             default:
-                put(TeXSymbolParser.TYPE_ATTR, "DIRECT");
-                jn7 jn7Var2 = new jn7();
-                jn7Var2.put("protocolVersion", "ECv2");
-                jn7Var2.put("publicKey", mVar.O0);
-                put("parameters", jn7Var2);
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                kn7Var.n = floatValue;
+                View view = kn7Var.b;
+                view.setAlpha(1.0f - floatValue);
+                view.setScaleX(1.0f - kn7Var.n);
+                view.setScaleY(1.0f - kn7Var.n);
+                kn7Var.c.setColorFilter(new PorterDuffColorFilter(en2.f(kn7Var.n, -1, -2960428), PorterDuff.Mode.SRC_IN));
+                kn7Var.a.invalidate();
                 break;
         }
     }

@@ -1,50 +1,86 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class vx3 extends u54 {
-    public int X2;
-    public boolean Y2;
-    public boolean Z2;
-    public final /* synthetic */ ay3 a3;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class vx3 extends sx3 {
+    public static final Paint e = new Paint(2);
+    public static final Rect f = new Rect();
+    public rx3 c;
+    public boolean d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vx3(ay3 ay3Var, e eVar, boolean z, Context context, boolean z2, boolean z3, ule uleVar, boolean z4) {
-        super(eVar, z, false, false, context, z2, null, null, z3, uleVar, false, z4);
-        this.a3 = ay3Var;
+    @Override // sx3
+    public final boolean a() {
+        Bitmap[][] bitmapArr = wx3.f;
+        rx3 rx3Var = this.c;
+        return bitmapArr[rx3Var.a][rx3Var.b] != null;
     }
 
-    @Override // u54, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        ay3 ay3Var = this.a3;
-        int i = ay3Var.O;
-        if (i == 2 || i == 3) {
-            ay3Var.h(canvas, this);
+    @Override // sx3
+    public final void b() {
+        if (a()) {
+            return;
         }
-        super.dispatchDraw(canvas);
+        rx3 rx3Var = this.c;
+        wx3.i(rx3Var.a, rx3Var.b);
     }
 
-    @Override // u54, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        super.onLayout(z, i, i2, i3, i4);
-        ay3 ay3Var = this.a3;
-        if (ay3Var.b()) {
-            int i6 = i4 - i2;
-            if (!this.Y2 && ay3Var.y) {
-                this.Z2 = true;
-            }
-            if (this.Z2 && (i5 = this.X2) > 0 && i6 > 0 && i6 != i5) {
-                setTranslationY(i6 - i5);
-                nu8.u(animate().translationY(0.0f), ib.w, 250L);
-                this.Z2 = false;
-            }
-            this.Y2 = ay3Var.y;
-            this.X2 = i6;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds;
+        boolean z = this.d;
+        rx3 rx3Var = this.c;
+        if (!a()) {
+            wx3.i(rx3Var.a, rx3Var.b);
+            Paint paint = wx3.d;
+            paint.setColor(this.b);
+            Rect bounds2 = getBounds();
+            canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), bounds2.width() * 0.4f, paint);
+            return;
         }
+        if (this.a) {
+            Rect bounds3 = getBounds();
+            int centerX = bounds3.centerX();
+            int centerY = bounds3.centerY();
+            boolean z2 = this.a;
+            int i = z2 ? wx3.c : wx3.b;
+            bounds = f;
+            bounds.left = centerX - (i / 2);
+            bounds.right = ((z2 ? wx3.c : wx3.b) / 2) + centerX;
+            bounds.top = centerY - ((z2 ? wx3.c : wx3.b) / 2);
+            bounds.bottom = ((z2 ? wx3.c : wx3.b) / 2) + centerY;
+        } else {
+            bounds = getBounds();
+        }
+        if (canvas.quickReject(bounds.left, bounds.top, bounds.right, bounds.bottom, Canvas.EdgeType.AA)) {
+            return;
+        }
+        if (z) {
+            canvas.save();
+            canvas.scale(-1.0f, 1.0f, bounds.centerX(), bounds.centerY());
+        }
+        canvas.drawBitmap(wx3.f[rx3Var.a][rx3Var.b], (Rect) null, bounds, e);
+        if (z) {
+            canvas.restore();
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        e.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,557 +1,702 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.app.ActivityManager;
-import android.graphics.Canvas;
-import android.graphics.Typeface;
-import android.os.SystemClock;
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.text.style.CharacterStyle;
-import android.text.style.RelativeSizeSpan;
-import android.view.MotionEvent;
+import android.net.Uri;
+import android.os.Trace;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.accessibility.AccessibilityManager;
+import androidx.recyclerview.widget.RecyclerView;
+import j$.util.DesugarCollections;
+import j$.util.Objects;
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
-import java.util.Locale;
-import java.util.Stack;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.Arrays;
+import java.util.WeakHashMap;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class xh2 extends aa2 {
-    public aqf H0;
-    public int I0;
-    public float J0;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class xh2 {
+    public int a;
+    public int b;
+    public final Object c;
+    public Object d;
+    public Object e;
+    public Object f;
+    public Object g;
+    public Object h;
 
-    @Override // aa2, pm1
-    public final void E(Canvas canvas) {
-        if (m0()) {
-            l0();
-            aqf aqfVar = this.H0;
-            float f = (this.M / 2.0f) + this.C0;
-            float paddingTop = this.D0 + getPaddingTop();
-            aqfVar.p = f;
-            aqfVar.q = paddingTop;
-        }
-        super.E(canvas);
+    public xh2(RecyclerView recyclerView) {
+        this.h = recyclerView;
+        ArrayList arrayList = new ArrayList();
+        this.c = arrayList;
+        this.d = null;
+        this.e = new ArrayList();
+        this.f = DesugarCollections.unmodifiableList(arrayList);
+        this.a = 2;
+        this.b = 2;
     }
 
-    @Override // pm1
-    public final CharSequence P(dc7 dc7Var) {
-        if (!m0()) {
-            return null;
+    public final void a(rc9 rc9Var, boolean z) {
+        RecyclerView.p(rc9Var);
+        if (rc9Var.e(TLObject.FLAG_14)) {
+            rc9Var.p(0, TLObject.FLAG_14);
+            fqf.l(rc9Var.a, null);
         }
-        CharSequence s = c.F(getCurrentAccount()).s(((mfc) dc7Var.k.action).amount, false);
-        if (TextUtils.isEmpty(s)) {
-            return null;
+        if (z) {
+            RecyclerView recyclerView = (RecyclerView) this.h;
+            vb9 vb9Var = recyclerView.x;
+            if (vb9Var != null) {
+                vb9Var.A(rc9Var);
+            }
+            if (recyclerView.y0 != null) {
+                recyclerView.f.R(rc9Var);
+            }
         }
-        return fj6.V(null, null, 2131742299, nn.cloneSpans(dc7Var.v), s);
-    }
-
-    @Override // aa2, pm1
-    public final int Z() {
-        return -1;
-    }
-
-    @Override // aa2, pm1
-    public final boolean a0(MotionEvent motionEvent, boolean z) {
-        if (!super.a0(motionEvent, z)) {
-            return false;
+        rc9Var.t = null;
+        jc9 jc9Var = (jc9) this.g;
+        if (jc9Var == null) {
+            jc9Var = new jc9();
+            this.g = jc9Var;
         }
-        if (this.H0.x == -1) {
-            return true;
-        }
-        m();
-        return true;
-    }
-
-    @Override // aa2, pm1, ax7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i != ex7.i4) {
-            super.didReceivedNotification(i, i2, objArr);
-        } else if (m0()) {
-            this.v0 = null;
-            this.y = 0;
-            requestLayout();
-            invalidate();
-        }
-    }
-
-    @Override // pm1
-    public final void e0(dc7 dc7Var, boolean z) {
-        if (dc7Var == null) {
+        int i = rc9Var.f;
+        ArrayList arrayList = jc9Var.b(i).a;
+        if (((ic9) jc9Var.a.get(i)).b <= arrayList.size()) {
             return;
         }
-        dc7 messageObject = getMessageObject();
-        if (messageObject != dc7Var && this.J0 != 0.0f) {
-            setWalletSlidingOffset(0.0f);
+        rc9Var.o();
+        arrayList.add(rc9Var);
+    }
+
+    public final int b(int i) {
+        RecyclerView recyclerView = (RecyclerView) this.h;
+        oc9 oc9Var = recyclerView.y0;
+        if (i >= 0 && i < oc9Var.b()) {
+            return !oc9Var.g ? i : recyclerView.d.f(i, 0);
         }
-        TLRPC.Message message = dc7Var.k;
-        boolean z2 = (message == null || !(message.action instanceof mfc) || this.I0 == message.send_state) ? false : true;
-        if (messageObject != null && messageObject != dc7Var && messageObject.m1 == dc7Var.m1 && m0()) {
-            dc7Var.k.premiumEffectWasPlayed |= messageObject.k.premiumEffectWasPlayed;
+        StringBuilder n = loa.n(i, "invalid position ", ". State item count is ");
+        n.append(oc9Var.b());
+        n.append(recyclerView.F());
+        throw new IndexOutOfBoundsException(n.toString());
+    }
+
+    public final xh2 c(o20 o20Var) {
+        return new xh2((qq4) this.c, (qq4) this.d, this.a, this.b, o20Var, (g40) this.f, (zye) this.g, this.h);
+    }
+
+    public final boolean d() {
+        return Objects.equals(((qq4) this.c).t, "audio/raw");
+    }
+
+    public final void e(vb9 vb9Var, vb9 vb9Var2) {
+        ((ArrayList) this.c).clear();
+        f();
+        jc9 jc9Var = (jc9) this.g;
+        if (jc9Var == null) {
+            jc9Var = new jc9();
+            this.g = jc9Var;
         }
-        super.e0(dc7Var, z || z2);
-    }
-
-    @Override // aa2, pm1
-    public ImageReceiver getAvatarImage() {
-        return null;
-    }
-
-    @Override // pm1
-    public int getCardExtraHeight() {
-        if (m0()) {
-            return nm.M(8.0f) + ((int) this.H0.getHeight());
+        if (vb9Var != null) {
+            jc9Var.b--;
         }
-        return 0;
+        if (jc9Var.b == 0) {
+            jc9Var.a();
+        }
+        if (vb9Var2 != null) {
+            jc9Var.b++;
+        }
     }
 
-    @Override // aa2, pm1, er5
-    public float getCheckBoxTranslation() {
-        return 0.0f;
+    public final void f() {
+        ArrayList arrayList = (ArrayList) this.e;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            g(size);
+        }
+        arrayList.clear();
+        int[] iArr = RecyclerView.U0;
+        ep epVar = ((RecyclerView) this.h).x0;
+        int[] iArr2 = epVar.b;
+        if (iArr2 != null) {
+            Arrays.fill(iArr2, -1);
+        }
+        epVar.e = 0;
     }
 
-    @Override // aa2, pm1
-    public ub7 getCurrentPosition() {
-        return null;
+    public final void g(int i) {
+        ArrayList arrayList = (ArrayList) this.e;
+        a((rc9) arrayList.get(i), true);
+        arrayList.remove(i);
     }
 
-    @Override // pm1
-    public vb2 getItemType() {
-        return vb2.L;
+    public final void h(View view) {
+        RecyclerView recyclerView = (RecyclerView) this.h;
+        rc9 X = RecyclerView.X(view);
+        if (X.l()) {
+            recyclerView.removeDetachedView(view, false);
+        }
+        if (X.k()) {
+            X.p.l(X);
+        } else if (X.s()) {
+            X.l &= -33;
+        }
+        i(X);
+        if (recyclerView.g0 == null || X.i()) {
+            return;
+        }
+        recyclerView.g0.f(X);
     }
 
-    @Override // aa2, pm1
-    public int getLayoutHeight() {
-        return getMeasuredHeight();
-    }
-
-    @Override // aa2, pm1, er5
-    public float getSlidingOffsetX() {
-        return 0.0f;
-    }
-
-    public float getWalletSlidingOffset() {
-        return this.J0;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:101:0x02bd  */
-    /* JADX WARN: Removed duplicated region for block: B:102:0x021b  */
-    /* JADX WARN: Removed duplicated region for block: B:103:0x01e9  */
-    /* JADX WARN: Removed duplicated region for block: B:104:0x01cc  */
-    /* JADX WARN: Removed duplicated region for block: B:108:0x01af  */
-    /* JADX WARN: Removed duplicated region for block: B:110:0x0198  */
-    /* JADX WARN: Removed duplicated region for block: B:114:0x0169  */
-    /* JADX WARN: Removed duplicated region for block: B:123:0x0140  */
-    /* JADX WARN: Removed duplicated region for block: B:124:0x0123  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x010a  */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x013b  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x0146  */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x018d  */
-    /* JADX WARN: Removed duplicated region for block: B:57:0x01a8  */
-    /* JADX WARN: Removed duplicated region for block: B:59:0x01c3  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x01e4  */
-    /* JADX WARN: Removed duplicated region for block: B:65:0x020d A[LOOP:0: B:64:0x020b->B:65:0x020d, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:68:0x0217  */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x022f  */
-    /* JADX WARN: Removed duplicated region for block: B:75:0x0263  */
-    /* JADX WARN: Removed duplicated region for block: B:82:0x02b9  */
-    /* JADX WARN: Removed duplicated region for block: B:85:0x0300  */
-    /* JADX WARN: Removed duplicated region for block: B:89:0x0304  */
-    @Override // aa2
+    /* JADX WARN: Code restructure failed: missing block: B:45:0x008d, code lost:
+    
+        r4 = r4 - 1;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x003d  */
+    /* JADX WARN: Removed duplicated region for block: B:66:0x00a3  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final o8 k0(dc7 dc7Var, boolean z) {
+    public final void i(rc9 rc9Var) {
+        boolean z;
         boolean z2;
-        boolean z3;
-        boolean z4;
-        int i;
-        int indexOf;
-        SpannableStringBuilder spannableStringBuilder;
-        int spanStart;
-        int spanEnd;
-        byte b = 0;
-        if (this.H0 == null) {
-            aqf aqfVar = new aqf(this, getResourcesProvider());
-            this.H0 = aqfVar;
-            aqfVar.s0 = new wh2(this, b);
-            aqfVar.u(this.x.j);
+        ArrayList arrayList = (ArrayList) this.e;
+        RecyclerView recyclerView = (RecyclerView) this.h;
+        ep epVar = recyclerView.x0;
+        boolean k = rc9Var.k();
+        View view = rc9Var.a;
+        boolean z3 = true;
+        if (k || view.getParent() != null) {
+            StringBuilder sb = new StringBuilder("Scrapped or attached views may not be recycled. isScrap:");
+            sb.append(rc9Var.k());
+            sb.append(" isAttached:");
+            sb.append(view.getParent() != null);
+            sb.append(recyclerView.F());
+            throw new IllegalArgumentException(sb.toString());
         }
-        mk7 w1 = mk7.w1(getCurrentAccount());
-        long n = gj3.n(dc7Var.k.peer_id);
-        String M0 = faf.C(n) ? fj6.M0(2131742296, null) : dc7Var.k.peer_id == null ? null : gj3.l(w1.f2(n));
-        aqf aqfVar2 = this.H0;
-        boolean c4 = dc7Var.c4();
-        TLRPC.Message message = dc7Var.k;
-        mfc mfcVar = (mfc) message.action;
-        int i2 = message.send_state;
-        boolean z5 = message.premiumEffectWasPlayed;
-        Stack stack = aqfVar2.d;
-        xh2 xh2Var = aqfVar2.a;
-        sn snVar = aqfVar2.K;
-        fm fmVar = aqfVar2.u0;
-        ArrayList arrayList = aqfVar2.c;
-        if (z) {
-            aqfVar2.o();
-            aqfVar2.M = false;
-            aqfVar2.N = 0L;
-            aqfVar2.h0 = false;
-            aqfVar2.s();
-            sza szaVar = aqfVar2.Z;
-            if (szaVar != null) {
-                szaVar.d();
-                aqfVar2.Z = null;
-            }
-            aqfVar2.a0 = 1.0f;
-            xh2Var.invalidate();
-            if (xh2Var.getParent() instanceof View) {
-                ((View) xh2Var.getParent()).invalidate();
-            }
-            aqfVar2.t();
-            aqfVar2.R = 0.0f;
-            aqfVar2.S = 0L;
-            aqfVar2.l.stop();
-            aqfVar2.H = false;
+        if (rc9Var.l()) {
+            throw new IllegalArgumentException("Tmp detached view should be removed from RecyclerView before it can be recycled: " + rc9Var + recyclerView.F());
         }
-        aqfVar2.g0 = c4;
-        aqfVar2.l0 = mfcVar;
-        boolean z6 = (c4 || z5) ? false : true;
-        aqfVar2.i0 = z6;
-        if (z6) {
-            snVar.f(true, 0.0f);
-            aqfVar2.M = false;
-            aqfVar2.N = 0L;
-        } else if (z) {
-            snVar.f(true, 1.0f);
-            z2 = false;
-            aqfVar2.M = false;
-            aqfVar2.N = 0L;
-            aqfVar2.m0 = z2;
-            boolean z7 = !c4 && i2 == 2;
-            z3 = !c4 && i2 == 1;
-            if (aqfVar2.h0 && c4 && i2 == 0) {
-                aqfVar2.l();
-                aqfVar2.p();
-                aqfVar2.t = 18.0f;
-                aqfVar2.u.f();
-                xh2Var.invalidate();
-            }
-            if (z3) {
-                z4 = z7;
-                if (z4) {
-                    snVar.f(true, 1.0f);
-                    aqfVar2.M = false;
-                    aqfVar2.N = 0L;
-                }
-            } else {
-                if (!aqfVar2.h0) {
-                    aqfVar2.P = SystemClock.elapsedRealtime();
-                }
-                snVar.f(true, 0.0f);
-                aqfVar2.M = false;
-                z4 = z7;
-                aqfVar2.N = 0L;
-            }
-            aqfVar2.w();
-            aqfVar2.h0 = z3;
-            aqfVar2.S = !z3 ? SystemClock.elapsedRealtime() : 0L;
-            if (z3) {
-                ypf ypfVar = aqfVar2.d0;
-                if (ypfVar != null && aqfVar2.e0 == 0 && !ypfVar.d() && !aqfVar2.d0.c()) {
-                    aqfVar2.d0.a();
-                    xh2Var.invalidate();
-                }
-            } else {
-                aqfVar2.n();
-                ypf ypfVar2 = aqfVar2.d0;
-                ypfVar2.v = 0L;
-                if (ypfVar2.d() || aqfVar2.d0.c()) {
-                    ypf ypfVar3 = aqfVar2.d0;
-                    ypfVar3.b = -1L;
-                    ypfVar3.c = -1L;
-                }
-                xh2Var.invalidate();
-            }
-            int u0 = !z4 ? yle.u0(yle.k7, aqfVar2.b) : c4 ? -15352320 : -11814402;
-            boolean z8 = z4;
-            aqfVar2.y0 = z8;
-            i = aqfVar2.U;
-            if (i != 0) {
-                aqfVar2.V = u0;
-                aqfVar2.U = u0;
-                aqfVar2.T = u0;
-            } else if (u0 != i) {
-                aqfVar2.T = aqfVar2.V;
-                aqfVar2.U = u0;
-                aqfVar2.J.f(true, 0.0f);
-                xh2Var.invalidate();
-            }
-            String M02 = !z8 ? fj6.M0(2131742304, null) : c4 ? fj6.M0(2131742302, null) : fj6.M0(2131742303, null);
-            xpf xpfVar = aqfVar2.I;
-            if (z3) {
-                xpfVar.i(10, M02);
-            } else {
-                xpfVar.h(10, M02, true);
-            }
-            SpannableStringBuilder w = c.w(c.u(Math.abs(mfcVar.amount), false), 0.75f);
-            for (RelativeSizeSpan relativeSizeSpan : (RelativeSizeSpan[]) w.getSpans(0, w.length(), RelativeSizeSpan.class)) {
-                w.removeSpan(relativeSizeSpan);
-            }
-            w.insert(0, (CharSequence) (!c4 ? "–" : "+"));
-            indexOf = w.toString().indexOf(46);
-            if (indexOf >= 0) {
-                w.setSpan(new RelativeSizeSpan(0.75f), indexOf, w.length(), 33);
-            }
-            Object obj = new Object();
-            w.setSpan(obj, 0, w.length(), 33);
-            spannableStringBuilder = new SpannableStringBuilder(c.r("Grams", w, 2131749149));
-            spanStart = spannableStringBuilder.getSpanStart(obj);
-            spanEnd = spannableStringBuilder.getSpanEnd(obj);
-            spannableStringBuilder.removeSpan(obj);
-            if (spanStart > 0) {
-                spannableStringBuilder.setSpan(CharacterStyle.wrap(fmVar), 0, spanStart, 33);
-            }
-            if (spanEnd >= 0 && spanEnd < spannableStringBuilder.length()) {
-                spannableStringBuilder.setSpan(CharacterStyle.wrap(fmVar), spanEnd, spannableStringBuilder.length(), 33);
-            }
-            aqfVar2.n0 = new mie(spannableStringBuilder, 16.0f, nm.o());
-            String str = mfcVar.peer_address;
-            Locale locale = Locale.US;
-            String f = isf.f(isf.d(str.toUpperCase(locale)));
-            mie mieVar = new mie("", 9.3f, nm.r1("fonts/rmono.ttf"));
-            mieVar.l(2);
-            aqfVar2.o0 = mieVar;
-            mieVar.p(f);
-            if (TextUtils.isEmpty(M0)) {
-                mie mieVar2 = new mie("", 10.0f, Typeface.create(nm.r1("fonts/rmono.ttf"), 1));
-                aqfVar2.p0 = mieVar2;
-                mieVar2.p(TextUtils.ellipsize(nm.O2(M0.toUpperCase(locale)), aqfVar2.p0.a, ((int) aqfVar2.getWidth()) - nm.M(24.0f), TextUtils.TruncateAt.END));
-            } else {
-                aqfVar2.p0 = null;
-            }
-            stack.addAll(arrayList);
-            arrayList.clear();
-            if (TextUtils.isEmpty(mfcVar.comment)) {
-                mie mieVar3 = new mie("", 12.0f, null);
-                mieVar3.l(ConnectionsManager.DEFAULT_DATACENTER_ID);
-                Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
-                mieVar3.a();
-                mieVar3.o(nm.M(184.0f));
-                aqfVar2.q0 = mieVar3;
-                if ((mfcVar.comment_encrypted || mfcVar.comment_encrypted_preparing) && !aqfVar2.m0) {
-                    StringBuilder sb = new StringBuilder(25);
-                    for (int i3 = 0; i3 < 25; i3++) {
-                        sb.append("a");
-                    }
-                    SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(sb.toString());
-                    oke okeVar = new oke();
-                    okeVar.a |= 256;
-                    spannableStringBuilder2.setSpan(new pke(okeVar, 0), 0, spannableStringBuilder2.length(), 33);
-                    aqfVar2.q0.p(spannableStringBuilder2);
-                    kza.c(xh2Var, aqfVar2.q0.b, stack, arrayList);
-                    aqfVar2.u(aqfVar2.e);
-                } else {
-                    mieVar3.p(oz3.m(mfcVar.comment, mieVar3.a.getFontMetricsInt(), false, null, 0));
-                }
-            } else {
-                aqfVar2.q0 = null;
-            }
-            this.I0 = dc7Var.k.send_state;
-            return this.H0;
+        if (rc9Var.r()) {
+            qf6.j("Trying to recycle an ignored view holder. You should first call stopIgnoringView(view) before calling recycle.".concat(recyclerView.F()));
+            return;
         }
-        z2 = false;
-        aqfVar2.m0 = z2;
-        if (c4) {
-        }
-        if (c4) {
-        }
-        if (aqfVar2.h0) {
-            aqfVar2.l();
-            aqfVar2.p();
-            aqfVar2.t = 18.0f;
-            aqfVar2.u.f();
-            xh2Var.invalidate();
-        }
-        if (z3) {
-        }
-        aqfVar2.w();
-        aqfVar2.h0 = z3;
-        aqfVar2.S = !z3 ? SystemClock.elapsedRealtime() : 0L;
-        if (z3) {
-        }
-        if (!z4) {
-        }
-        boolean z82 = z4;
-        aqfVar2.y0 = z82;
-        i = aqfVar2.U;
-        if (i != 0) {
-        }
-        if (!z82) {
-        }
-        xpf xpfVar2 = aqfVar2.I;
-        if (z3) {
-        }
-        SpannableStringBuilder w2 = c.w(c.u(Math.abs(mfcVar.amount), false), 0.75f);
-        while (r15 < r12) {
-        }
-        w2.insert(0, (CharSequence) (!c4 ? "–" : "+"));
-        indexOf = w2.toString().indexOf(46);
-        if (indexOf >= 0) {
-        }
-        Object obj2 = new Object();
-        w2.setSpan(obj2, 0, w2.length(), 33);
-        spannableStringBuilder = new SpannableStringBuilder(c.r("Grams", w2, 2131749149));
-        spanStart = spannableStringBuilder.getSpanStart(obj2);
-        spanEnd = spannableStringBuilder.getSpanEnd(obj2);
-        spannableStringBuilder.removeSpan(obj2);
-        if (spanStart > 0) {
-        }
-        if (spanEnd >= 0) {
-            spannableStringBuilder.setSpan(CharacterStyle.wrap(fmVar), spanEnd, spannableStringBuilder.length(), 33);
-        }
-        aqfVar2.n0 = new mie(spannableStringBuilder, 16.0f, nm.o());
-        String str2 = mfcVar.peer_address;
-        Locale locale2 = Locale.US;
-        String f2 = isf.f(isf.d(str2.toUpperCase(locale2)));
-        mie mieVar4 = new mie("", 9.3f, nm.r1("fonts/rmono.ttf"));
-        mieVar4.l(2);
-        aqfVar2.o0 = mieVar4;
-        mieVar4.p(f2);
-        if (TextUtils.isEmpty(M0)) {
-        }
-        stack.addAll(arrayList);
-        arrayList.clear();
-        if (TextUtils.isEmpty(mfcVar.comment)) {
-        }
-        this.I0 = dc7Var.k.send_state;
-        return this.H0;
-    }
-
-    public final boolean m0() {
-        o8 o8Var = this.B0;
-        return o8Var != null && o8Var == this.H0;
-    }
-
-    public final boolean n0(float f, float f2, so1 so1Var) {
-        dc7 messageObject = getMessageObject();
-        if (m0() && !messageObject.c4() && !messageObject.k.premiumEffectWasPlayed) {
-            float f3 = this.H0.f(getTextBottom()) + getY() + getPaddingTop();
-            if (f3 >= f && f3 + nm.M(140.0f) <= f2) {
-                aqf aqfVar = this.H0;
-                ic9 ic9Var = aqfVar.l;
-                if (aqfVar.i0 && aqfVar.j0 == null) {
-                    aqfVar.i0 = false;
-                    aqfVar.k0 = so1Var;
-                    aqfVar.K.f(true, 0.0f);
-                    aqfVar.M = false;
-                    aqfVar.N = 0L;
-                    aqfVar.l();
-                    aqfVar.p();
-                    aqfVar.t = 18.0f;
-                    aqfVar.u.f();
-                    ic9Var.P(true, 0.0f);
-                    ic9Var.start();
-                    aqfVar.H = true;
-                    float f4 = aqfVar.R;
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                    aqfVar.j0 = ofFloat;
-                    ofFloat.setDuration(2400L);
-                    aqfVar.j0.setInterpolator(i63.h);
-                    aqfVar.j0.addUpdateListener(new bo1(aqfVar, f4, (byte) 9));
-                    aqfVar.j0.addListener(new fkf(aqfVar, (byte) 8));
-                    aqfVar.j0.start();
-                    aqfVar.a.invalidate();
-                    messageObject.k.premiumEffectWasPlayed = true;
-                    cn7.c0(getCurrentAccount()).e2(dc7.E0(messageObject.k), messageObject.k);
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    @Override // aa2, pm1, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        ex7.f(getCurrentAccount()).b(this, ex7.i4);
-    }
-
-    @Override // aa2, pm1, android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ex7.f(getCurrentAccount()).n(this, ex7.i4);
-    }
-
-    @Override // pm1, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        aqf aqfVar = this.H0;
-        zpf zpfVar = aqfVar == null ? null : aqfVar.m;
-        if (zpfVar != null) {
-            zpfVar.layout(0, 0, nm.M(42.0f), nm.M(42.0f));
-        }
-    }
-
-    @Override // pm1, android.view.View
-    public final void onMeasure(int i, int i2) {
-        aqf aqfVar = this.H0;
-        zpf zpfVar = aqfVar == null ? null : aqfVar.m;
-        if (zpfVar != null) {
-            int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(nm.M(42.0f), TLObject.FLAG_30);
-            zpfVar.measure(makeMeasureSpec, makeMeasureSpec);
-        }
-        super.onMeasure(i, i2);
-    }
-
-    @Override // pm1
-    public void setSpoilersSuppressed(boolean z) {
-        super.setSpoilersSuppressed(z);
-        aqf aqfVar = this.H0;
-        if (aqfVar != null) {
-            aqfVar.u(z);
-        }
-    }
-
-    public void setWalletSlidingOffset(float f) {
-        setTranslationX((getTranslationX() - this.J0) + f);
-        this.J0 = f;
-    }
-
-    @Override // aa2, pm1
-    public final void u(dc7 dc7Var, boolean z, boolean z2) {
-        ActivityManager activityManager;
-        super.u(dc7Var, z, z2);
-        aqf aqfVar = this.H0;
-        if (aqfVar != null) {
-            xh2 xh2Var = aqfVar.a;
-            aqfVar.n = z;
-            boolean z3 = true;
-            if (z && aqfVar.m == null && !aqfVar.o && nu8.B(xh2Var) && apa.o() != 0 && (activityManager = (ActivityManager) xh2Var.getContext().getSystemService("activity")) != null && activityManager.getDeviceConfigurationInfo().reqGlEsVersion >= 196608) {
-                zpf zpfVar = new zpf(aqfVar, xh2Var.getContext(), new wpf(aqfVar, (byte) 1));
-                aqfVar.m = zpfVar;
-                xh2Var.addView(zpfVar, new ViewGroup.LayoutParams(nm.M(42.0f), nm.M(42.0f)));
-            }
-            zpf zpfVar2 = aqfVar.m;
-            if (zpfVar2 != null) {
-                zpfVar2.setVisibility((!z || aqfVar.o) ? 8 : 0);
-                zpf zpfVar3 = aqfVar.m;
-                if (z && !aqfVar.o) {
+        if ((rc9Var.l & 16) == 0) {
+            WeakHashMap weakHashMap = fqf.a;
+            if (view.hasTransientState()) {
+                z = true;
+                if (rc9Var.i()) {
                     z3 = false;
+                } else {
+                    if (this.b <= 0 || rc9Var.e(526)) {
+                        z2 = false;
+                    } else {
+                        int size = arrayList.size();
+                        if (size >= this.b && size > 0) {
+                            g(0);
+                            size--;
+                        }
+                        int[] iArr = RecyclerView.U0;
+                        if (size > 0) {
+                            int i = rc9Var.c;
+                            if (epVar.b != null) {
+                                int i2 = epVar.e << 1;
+                                for (int i3 = 0; i3 < i2; i3 += 2) {
+                                    if (epVar.b[i3] == i) {
+                                        break;
+                                    }
+                                }
+                            }
+                            int i4 = size - 1;
+                            loop1: while (i4 >= 0) {
+                                int i5 = ((rc9) arrayList.get(i4)).c;
+                                if (epVar.b == null) {
+                                    break;
+                                }
+                                int i6 = epVar.e << 1;
+                                for (int i7 = 0; i7 < i6; i7 += 2) {
+                                    if (epVar.b[i7] == i5) {
+                                        break;
+                                    }
+                                }
+                                break loop1;
+                            }
+                            size = i4 + 1;
+                        }
+                        arrayList.add(size, rc9Var);
+                        z2 = true;
+                    }
+                    if (z2) {
+                        z3 = false;
+                    } else {
+                        a(rc9Var, true);
+                    }
+                    r5 = z2;
                 }
-                zpfVar3.setPaused(z3);
-            }
-            if (z) {
+                recyclerView.f.R(rc9Var);
+                if (r5 && !z3 && z) {
+                    rc9Var.t = null;
+                    return;
+                }
                 return;
             }
-            aqfVar.o();
-            aqfVar.s();
         }
+        z = false;
+        if (rc9Var.i()) {
+        }
+        recyclerView.f.R(rc9Var);
+        if (r5) {
+        }
+    }
+
+    public final void j(View view) {
+        ac9 ac9Var;
+        RecyclerView recyclerView = (RecyclerView) this.h;
+        rc9 X = RecyclerView.X(view);
+        if (!X.e(12) && X.m() && (ac9Var = recyclerView.g0) != null && !ac9Var.c(X, X.d())) {
+            ArrayList arrayList = (ArrayList) this.d;
+            if (arrayList == null) {
+                arrayList = new ArrayList();
+                this.d = arrayList;
+            }
+            X.p = this;
+            X.q = true;
+            arrayList.add(X);
+            return;
+        }
+        if (X.h() && !X.j() && !recyclerView.x.b) {
+            qf6.j("Called scrap view with an invalid view. Invalid views cannot be reused from scrap, they should rebound from recycler pool.".concat(recyclerView.F()));
+            return;
+        }
+        X.p = this;
+        X.q = false;
+        ((ArrayList) this.c).add(X);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:223:0x04cf  */
+    /* JADX WARN: Removed duplicated region for block: B:226:0x04ef A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:231:0x04d9  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final rc9 k(int i, long j) {
+        rc9 rc9Var;
+        int i2;
+        int i3;
+        rc9 rc9Var2;
+        long j2;
+        boolean z;
+        int i4;
+        int i5;
+        ViewGroup.LayoutParams layoutParams;
+        dc9 dc9Var;
+        rc9 rc9Var3;
+        View view;
+        rc9 rc9Var4;
+        int i6;
+        int size;
+        int f;
+        ArrayList arrayList = (ArrayList) this.c;
+        ArrayList arrayList2 = (ArrayList) this.e;
+        RecyclerView recyclerView = (RecyclerView) this.h;
+        oc9 oc9Var = recyclerView.y0;
+        if (i < 0 || i >= oc9Var.b()) {
+            StringBuilder p = os2.p("Invalid item position ", i, "(", i, "). Item count:");
+            p.append(oc9Var.b());
+            p.append(recyclerView.F());
+            throw new IndexOutOfBoundsException(p.toString());
+        }
+        if (oc9Var.g) {
+            ArrayList arrayList3 = (ArrayList) this.d;
+            if (arrayList3 != null && (size = arrayList3.size()) != 0) {
+                int i7 = 0;
+                while (true) {
+                    if (i7 < size) {
+                        rc9Var2 = (rc9) ((ArrayList) this.d).get(i7);
+                        if (!rc9Var2.s() && rc9Var2.c() == i) {
+                            rc9Var2.a(32);
+                            rc9Var = null;
+                            i2 = 1;
+                            break;
+                        }
+                        i7++;
+                    } else if (recyclerView.x.b && (f = recyclerView.d.f(i, 0)) > 0 && f < recyclerView.x.b()) {
+                        long c = recyclerView.x.c(f);
+                        for (int i8 = 0; i8 < size; i8++) {
+                            rc9 rc9Var5 = (rc9) ((ArrayList) this.d).get(i8);
+                            if (!rc9Var5.s()) {
+                                rc9Var = null;
+                                i2 = 1;
+                                if (rc9Var5.e == c) {
+                                    rc9Var5.a(32);
+                                    rc9Var2 = rc9Var5;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            rc9Var = null;
+            i2 = 1;
+            rc9Var2 = null;
+            i3 = rc9Var2 != null ? i2 : 0;
+        } else {
+            rc9Var = null;
+            i2 = 1;
+            i3 = 0;
+            rc9Var2 = null;
+        }
+        if (rc9Var2 == null) {
+            int size2 = arrayList.size();
+            for (int i9 = 0; i9 < size2; i9++) {
+                rc9Var4 = (rc9) arrayList.get(i9);
+                if (!rc9Var4.s() && rc9Var4.c() == i && !rc9Var4.h() && (oc9Var.g || !rc9Var4.j())) {
+                    rc9Var4.a(32);
+                    break;
+                }
+            }
+            ArrayList arrayList4 = (ArrayList) recyclerView.e.d;
+            int size3 = arrayList4.size();
+            int i10 = 0;
+            while (true) {
+                if (i10 >= size3) {
+                    view = rc9Var;
+                    break;
+                }
+                view = (View) arrayList4.get(i10);
+                rc9 X = RecyclerView.X(view);
+                if (X.c() == i && !X.h() && !X.j()) {
+                    break;
+                }
+                i10++;
+            }
+            if (view == null) {
+                int size4 = arrayList2.size();
+                int i11 = 0;
+                while (true) {
+                    if (i11 >= size4) {
+                        rc9Var4 = rc9Var;
+                        break;
+                    }
+                    rc9Var4 = (rc9) arrayList2.get(i11);
+                    if (!rc9Var4.h() && rc9Var4.c() == i && !rc9Var4.f()) {
+                        arrayList2.remove(i11);
+                        break;
+                    }
+                    i11++;
+                }
+            } else {
+                rc9 X2 = RecyclerView.X(view);
+                f17 f17Var = recyclerView.e;
+                hh2 hh2Var = (hh2) f17Var.c;
+                int indexOfChild = ((RecyclerView) ((fx6) f17Var.b).b).indexOfChild(view);
+                if (indexOfChild < 0) {
+                    qf6.i(view, "view is not a child, cannot hide ");
+                    return rc9Var;
+                }
+                if (!hh2Var.E(indexOfChild)) {
+                    v8f.g(view, "trying to unhide a view that was not hidden");
+                    return rc9Var;
+                }
+                hh2Var.x(indexOfChild);
+                f17Var.y0(view);
+                f17 f17Var2 = recyclerView.e;
+                hh2 hh2Var2 = (hh2) f17Var2.c;
+                int indexOfChild2 = ((RecyclerView) ((fx6) f17Var2.b).b).indexOfChild(view);
+                int B = (indexOfChild2 == -1 || hh2Var2.E(indexOfChild2)) ? -1 : indexOfChild2 - hh2Var2.B(indexOfChild2);
+                if (B == -1) {
+                    StringBuilder sb = new StringBuilder("layout index should not be -1 after unhiding a view:");
+                    sb.append(X2);
+                    v8f.i(sb, recyclerView.F());
+                    return rc9Var;
+                }
+                recyclerView.e.t(B);
+                j(view);
+                X2.a(8224);
+                rc9Var4 = X2;
+            }
+            if (rc9Var4 != null) {
+                if (rc9Var4.j()) {
+                    i6 = oc9Var.g;
+                } else {
+                    int i12 = rc9Var4.c;
+                    if (i12 < 0 || i12 >= recyclerView.x.b()) {
+                        throw new IndexOutOfBoundsException("Inconsistency detected. Invalid view holder adapter position" + rc9Var4 + recyclerView.F());
+                    }
+                    if (oc9Var.g || recyclerView.x.d(rc9Var4.c) == rc9Var4.f) {
+                        vb9 vb9Var = recyclerView.x;
+                        if (!vb9Var.b || rc9Var4.e == vb9Var.c(rc9Var4.c)) {
+                            i6 = i2;
+                        }
+                    }
+                    i6 = 0;
+                }
+                if (i6 == 0) {
+                    rc9Var4.a(4);
+                    if (rc9Var4.k()) {
+                        recyclerView.removeDetachedView(rc9Var4.a, false);
+                        rc9Var4.p.l(rc9Var4);
+                    } else if (rc9Var4.s()) {
+                        rc9Var4.l &= -33;
+                    }
+                    i(rc9Var4);
+                    rc9Var2 = rc9Var;
+                } else {
+                    rc9Var2 = rc9Var4;
+                    i3 = i2;
+                }
+            } else {
+                rc9Var2 = rc9Var4;
+            }
+        }
+        if (rc9Var2 == null) {
+            int f2 = recyclerView.d.f(i, 0);
+            if (f2 < 0 || f2 >= recyclerView.x.b()) {
+                StringBuilder p2 = os2.p("Inconsistency detected. Invalid item position ", i, "(offset:", f2, ").state:");
+                p2.append(oc9Var.b());
+                p2.append(recyclerView.F());
+                throw new IndexOutOfBoundsException(p2.toString());
+            }
+            int d = recyclerView.x.d(f2);
+            j2 = 4;
+            vb9 vb9Var2 = recyclerView.x;
+            if (vb9Var2.b) {
+                long c2 = vb9Var2.c(f2);
+                int size5 = arrayList.size() - 1;
+                while (true) {
+                    if (size5 >= 0) {
+                        rc9 rc9Var6 = (rc9) arrayList.get(size5);
+                        long j3 = rc9Var6.e;
+                        View view2 = rc9Var6.a;
+                        if (j3 == c2 && !rc9Var6.s()) {
+                            if (d == rc9Var6.f) {
+                                rc9Var6.a(32);
+                                if (rc9Var6.j() && !oc9Var.g) {
+                                    rc9Var6.p(2, 14);
+                                }
+                                rc9Var2 = rc9Var6;
+                            } else {
+                                arrayList.remove(size5);
+                                recyclerView.removeDetachedView(view2, false);
+                                rc9 X3 = RecyclerView.X(view2);
+                                X3.p = null;
+                                X3.q = false;
+                                X3.l &= -33;
+                                i(X3);
+                            }
+                        }
+                        size5--;
+                    } else {
+                        int size6 = arrayList2.size() - 1;
+                        while (true) {
+                            if (size6 < 0) {
+                                break;
+                            }
+                            rc9 rc9Var7 = (rc9) arrayList2.get(size6);
+                            if (rc9Var7.e != c2 || rc9Var7.f()) {
+                                size6--;
+                            } else if (d == rc9Var7.f) {
+                                arrayList2.remove(size6);
+                                rc9Var2 = rc9Var7;
+                            } else {
+                                g(size6);
+                            }
+                        }
+                        rc9Var2 = null;
+                    }
+                }
+                if (rc9Var2 != null) {
+                    rc9Var2.c = f2;
+                    i3 = i2;
+                }
+            }
+            if (rc9Var2 == null) {
+                jc9 jc9Var = (jc9) this.g;
+                if (jc9Var == null) {
+                    jc9Var = new jc9();
+                    this.g = jc9Var;
+                }
+                ic9 ic9Var = (ic9) jc9Var.a.get(d);
+                if (ic9Var != null) {
+                    ArrayList arrayList5 = ic9Var.a;
+                    if (!arrayList5.isEmpty()) {
+                        for (int size7 = arrayList5.size() - 1; size7 >= 0; size7--) {
+                            if (!((rc9) arrayList5.get(size7)).f()) {
+                                rc9Var3 = (rc9) arrayList5.remove(size7);
+                                break;
+                            }
+                        }
+                    }
+                }
+                rc9Var3 = null;
+                if (rc9Var3 != null) {
+                    rc9Var3.o();
+                    int[] iArr = RecyclerView.U0;
+                }
+                rc9Var2 = rc9Var3;
+            }
+            if (rc9Var2 == null) {
+                long nanoTime = recyclerView.getNanoTime();
+                if (j != Long.MAX_VALUE) {
+                    long j4 = ((jc9) this.g).b(d).c;
+                    if (j4 != 0 && j4 + nanoTime >= j) {
+                        return null;
+                    }
+                }
+                rc9Var = null;
+                rc9Var2 = recyclerView.x.a(recyclerView, d);
+                int[] iArr2 = RecyclerView.U0;
+                RecyclerView M = RecyclerView.M(rc9Var2.a);
+                if (M != null) {
+                    rc9Var2.b = new WeakReference(M);
+                }
+                long nanoTime2 = recyclerView.getNanoTime() - nanoTime;
+                ic9 b = ((jc9) this.g).b(d);
+                long j5 = b.c;
+                if (j5 != 0) {
+                    nanoTime2 = (nanoTime2 / 4) + ((j5 / 4) * 3);
+                }
+                b.c = nanoTime2;
+            } else {
+                rc9Var = null;
+            }
+        } else {
+            j2 = 4;
+        }
+        View view3 = rc9Var2.a;
+        if (i3 != 0 && !oc9Var.g && rc9Var2.e(TLObject.FLAG_13)) {
+            rc9Var2.p(0, TLObject.FLAG_13);
+            if (oc9Var.j) {
+                recyclerView.t0(rc9Var2, recyclerView.g0.l(oc9Var, rc9Var2, ac9.b(rc9Var2) | TLObject.FLAG_12, rc9Var2.d()));
+            }
+        }
+        if (oc9Var.g && rc9Var2.g()) {
+            rc9Var2.g = i;
+        } else if (!rc9Var2.g() || (rc9Var2.l & 2) != 0 || rc9Var2.h()) {
+            z = false;
+            int f3 = recyclerView.d.f(i, 0);
+            rc9Var2.t = recyclerView;
+            int i13 = rc9Var2.f;
+            long nanoTime3 = recyclerView.getNanoTime();
+            if (j != Long.MAX_VALUE) {
+                long j6 = ((jc9) this.g).b(i13).d;
+                if (j6 != 0 && j6 + nanoTime3 >= j) {
+                    i5 = 0;
+                    i4 = i2;
+                    layoutParams = view3.getLayoutParams();
+                    if (layoutParams == null) {
+                        dc9Var = (dc9) recyclerView.generateDefaultLayoutParams();
+                        view3.setLayoutParams(dc9Var);
+                    } else if (recyclerView.checkLayoutParams(layoutParams)) {
+                        dc9Var = (dc9) layoutParams;
+                    } else {
+                        dc9Var = (dc9) recyclerView.generateLayoutParams(layoutParams);
+                        view3.setLayoutParams(dc9Var);
+                    }
+                    dc9Var.a = rc9Var2;
+                    dc9Var.d = (i3 != 0 || i5 == 0) ? z : i4;
+                    return rc9Var2;
+                }
+            }
+            vb9 vb9Var3 = recyclerView.x;
+            vb9Var3.getClass();
+            rc9Var2.c = f3;
+            if (vb9Var3.b) {
+                rc9Var2.e = vb9Var3.c(f3);
+            }
+            rc9Var2.p(i2, 519);
+            int i14 = b8f.a;
+            Trace.beginSection("RV OnBindView");
+            vb9Var3.w(rc9Var2, f3, rc9Var2.d());
+            ArrayList arrayList6 = rc9Var2.m;
+            if (arrayList6 != null) {
+                arrayList6.clear();
+            }
+            rc9Var2.l &= -1025;
+            ViewGroup.LayoutParams layoutParams2 = view3.getLayoutParams();
+            if (layoutParams2 instanceof dc9) {
+                ((dc9) layoutParams2).c = true;
+            }
+            Trace.endSection();
+            long nanoTime4 = recyclerView.getNanoTime() - nanoTime3;
+            ic9 b2 = ((jc9) this.g).b(rc9Var2.f);
+            long j7 = b2.d;
+            if (j7 != 0) {
+                nanoTime4 = (nanoTime4 / j2) + ((j7 / j2) * 3);
+            }
+            b2.d = nanoTime4;
+            AccessibilityManager accessibilityManager = recyclerView.S;
+            if (accessibilityManager == null || !accessibilityManager.isEnabled()) {
+                i4 = 1;
+            } else {
+                WeakHashMap weakHashMap = fqf.a;
+                i4 = 1;
+                if (view3.getImportantForAccessibility() == 0) {
+                    view3.setImportantForAccessibility(1);
+                }
+                View.AccessibilityDelegate e = fqf.e(view3);
+                Object t4Var = e == null ? rc9Var : e instanceof s4 ? ((s4) e).a : new t4(e);
+                if (t4Var == null || t4Var.getClass().equals(t4.class)) {
+                    rc9Var2.a(TLObject.FLAG_14);
+                    fqf.l(view3, recyclerView.F0.e);
+                }
+            }
+            if (oc9Var.g) {
+                rc9Var2.g = i;
+            }
+            i5 = i4;
+            layoutParams = view3.getLayoutParams();
+            if (layoutParams == null) {
+            }
+            dc9Var.a = rc9Var2;
+            dc9Var.d = (i3 != 0 || i5 == 0) ? z : i4;
+            return rc9Var2;
+        }
+        i4 = i2;
+        i5 = 0;
+        z = false;
+        layoutParams = view3.getLayoutParams();
+        if (layoutParams == null) {
+        }
+        dc9Var.a = rc9Var2;
+        dc9Var.d = (i3 != 0 || i5 == 0) ? z : i4;
+        return rc9Var2;
+    }
+
+    public final void l(rc9 rc9Var) {
+        if (rc9Var.q) {
+            ((ArrayList) this.d).remove(rc9Var);
+        } else {
+            ((ArrayList) this.c).remove(rc9Var);
+        }
+        rc9Var.p = null;
+        rc9Var.q = false;
+        rc9Var.l &= -33;
+    }
+
+    public final void m() {
+        ArrayList arrayList = (ArrayList) this.e;
+        cc9 cc9Var = ((RecyclerView) this.h).y;
+        this.b = this.a + (cc9Var != null ? cc9Var.i : 0);
+        for (int size = arrayList.size() - 1; size >= 0 && arrayList.size() > this.b; size--) {
+            g(size);
+        }
+    }
+
+    public xh2(qq4 qq4Var, qq4 qq4Var2, int i, int i2, o20 o20Var, g40 g40Var, zye zyeVar, Object obj) {
+        this.c = qq4Var;
+        this.d = qq4Var2;
+        this.a = i;
+        this.b = i2;
+        this.e = o20Var;
+        this.f = g40Var;
+        this.g = zyeVar;
+        this.h = obj;
+    }
+
+    public xh2(String str, Uri uri, String str2) {
+        this.c = str;
+        this.g = uri;
+        this.d = str2;
     }
 }

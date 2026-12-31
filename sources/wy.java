@@ -1,13 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import android.media.MediaCodec;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Message;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public interface wy {
-    int b(i50 i50Var);
+public final /* synthetic */ class wy implements MediaCodec.OnFrameRenderedListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fr6 b;
 
-    jv5 e();
+    public /* synthetic */ wy(oq6 oq6Var, fr6 fr6Var, byte b) {
+        this.a = b;
+        this.b = fr6Var;
+    }
 
-    void release();
-
-    void start();
+    @Override // android.media.MediaCodec.OnFrameRenderedListener
+    public final void onFrameRendered(MediaCodec mediaCodec, long j, long j2) {
+        byte b = this.a;
+        fr6 fr6Var = this.b;
+        switch (b) {
+            case 0:
+                Handler handler = fr6Var.a;
+                if (Build.VERSION.SDK_INT >= 30) {
+                    fr6Var.a(j);
+                    break;
+                } else {
+                    handler.sendMessageAtFrontOfQueue(Message.obtain(handler, 0, (int) (j >> 32), (int) j));
+                    break;
+                }
+            default:
+                Handler handler2 = fr6Var.a;
+                if (Build.VERSION.SDK_INT >= 30) {
+                    fr6Var.a(j);
+                    break;
+                } else {
+                    handler2.sendMessageAtFrontOfQueue(Message.obtain(handler2, 0, (int) (j >> 32), (int) j));
+                    break;
+                }
+        }
+    }
 }

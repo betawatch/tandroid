@@ -1,96 +1,50 @@
 // default package
 
-import android.content.Context;
+import android.os.Build;
 import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+import android.view.inputmethod.InputMethodManager;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class gra extends bh9 {
-    public final Context c;
-    public final /* synthetic */ nsa d;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class gra extends g88 {
+    public View c;
 
-    public gra(nsa nsaVar, Context context) {
-        this.d = nsaVar;
-        this.c = context;
-    }
-
-    @Override // bh9
-    public final boolean D(ci9 ci9Var) {
-        dsa[] dsaVarArr = this.d.i1;
-        return dsaVarArr[5].a.size() != 0 || dsaVarArr[5].g;
-    }
-
-    @Override // gh9
-    public final int b() {
-        dsa[] dsaVarArr = this.d.i1;
-        if (dsaVarArr[5].a.size() != 0 || dsaVarArr[5].g) {
-            return dsaVarArr[5].a.size();
+    @Override // g88
+    public final void B0() {
+        View view = this.c;
+        if (view != null && Build.VERSION.SDK_INT < 33) {
+            ((InputMethodManager) view.getContext().getSystemService("input_method")).isActive();
         }
-        return 1;
+        WindowInsetsController windowInsetsController = view != null ? view.getWindowInsetsController() : null;
+        if (windowInsetsController != null) {
+            windowInsetsController.show(WindowInsets.Type.ime());
+        }
+        super.B0();
     }
 
-    @Override // gh9
-    public final long c(int i) {
-        return i;
-    }
-
-    @Override // gh9
-    public final int d(int i) {
-        dsa[] dsaVarArr = this.d.i1;
-        return (dsaVarArr[5].a.size() != 0 || dsaVarArr[5].g) ? 12 : 11;
-    }
-
-    @Override // gh9
-    public final void t(ci9 ci9Var, int i) {
-        if (ci9Var.f == 12) {
-            nsa nsaVar = this.d;
-            dc7 dc7Var = (dc7) nsaVar.i1[5].a.get(i);
-            TLRPC.Document I0 = dc7Var.I0();
-            if (I0 != null) {
-                View view = ci9Var.a;
-                if (view instanceof sy2) {
-                    sy2 sy2Var = (sy2) view;
-                    sy2Var.d(dc7Var.k.date, dc7Var, I0);
-                    if (nsaVar.r1) {
-                        sy2Var.c(nsaVar.S0[(dc7.E0(dc7Var.k) > nsaVar.c1 ? 1 : (dc7.E0(dc7Var.k) == nsaVar.c1 ? 0 : -1)) == 0 ? (char) 0 : (char) 1].indexOfKey(dc7Var.j1()) >= 0, !nsaVar.U0);
-                    } else {
-                        sy2Var.c(false, !nsaVar.U0);
-                    }
-                }
+    @Override // g88
+    public final void z0() {
+        View view = this.c;
+        WindowInsetsController windowInsetsController = view != null ? view.getWindowInsetsController() : null;
+        if (windowInsetsController == null) {
+            super.z0();
+            return;
+        }
+        final AtomicBoolean atomicBoolean = new AtomicBoolean(false);
+        WindowInsetsController.OnControllableInsetsChangedListener onControllableInsetsChangedListener = new WindowInsetsController.OnControllableInsetsChangedListener() { // from class: fra
+            @Override // android.view.WindowInsetsController.OnControllableInsetsChangedListener
+            public final void onControllableInsetsChanged(WindowInsetsController windowInsetsController2, int i) {
+                atomicBoolean.set((i & 8) != 0);
             }
+        };
+        windowInsetsController.addOnControllableInsetsChangedListener(onControllableInsetsChangedListener);
+        if (!atomicBoolean.get() && view != null) {
+            ((InputMethodManager) view.getContext().getSystemService("input_method")).hideSoftInputFromWindow(view.getWindowToken(), 0);
         }
-    }
-
-    @Override // gh9
-    public final ci9 x(ViewGroup viewGroup, int i) {
-        nsa nsaVar = this.d;
-        ule uleVar = nsaVar.u1;
-        Context context = this.c;
-        if (i == 11) {
-            nj G = nsa.G(5, nsaVar.c1, uleVar, context);
-            G.setLayoutParams(new oh9(-1, -1));
-            return new mg9(G);
-        }
-        sy2 sy2Var = new sy2(uleVar, context, true);
-        sy2Var.setCanPreviewGif(true);
-        return new mg9(sy2Var);
-    }
-
-    @Override // gh9
-    public final void y(ci9 ci9Var) {
-        View view = ci9Var.a;
-        if (view instanceof sy2) {
-            ImageReceiver photoImage = ((sy2) view).getPhotoImage();
-            if (this.d.b0[0].y == 5) {
-                photoImage.x0 = true;
-                photoImage.u0(false);
-            } else {
-                photoImage.x0 = false;
-                photoImage.v0();
-            }
-        }
+        windowInsetsController.removeOnControllableInsetsChangedListener(onControllableInsetsChangedListener);
+        windowInsetsController.hide(WindowInsets.Type.ime());
     }
 }

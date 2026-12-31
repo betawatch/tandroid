@@ -26,19 +26,19 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.StickersActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public class StickersActivity extends org.telegram.ui.ActionBar.e implements ax7 {
-    public l8f a;
+public class StickersActivity extends org.telegram.ui.ActionBar.e implements ss7 {
+    public pgf a;
     private int archivedRow;
-    public jh2 b;
-    public o4f c;
+    public wf2 b;
+    public vcf c;
     public ArrayList d;
     private int dynamicPackOrder;
     public ArrayList e;
     public final ArrayList f;
     private int featuredRow;
-    public nva h;
+    public woa h;
     private int largeEmojiRow;
     public int n;
     public boolean r;
@@ -46,56 +46,36 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements ax7
     private int suggestRow;
     public ArrayList w;
     public final HashSet x;
-    public final sdb y;
+    public final r6b y;
 
     /* JADX WARN: Multi-variable type inference failed */
     public StickersActivity(int i, ArrayList arrayList) {
         super(null);
         this.f = new ArrayList();
         this.x = new HashSet();
-        this.y = new sdb(this, (byte) 0);
+        this.y = new r6b(this, (byte) 0);
         this.s = i;
         this.w = arrayList;
-    }
-
-    public final void A0(ArrayList arrayList) {
-        ArrayList arrayList2 = new ArrayList();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            Object obj2 = ((v6f) obj).H;
-            if (obj2 instanceof TLRPC.TL_messages_stickerSet) {
-                arrayList2.add((TLRPC.TL_messages_stickerSet) obj2);
-            }
-        }
-        this.d = arrayList2;
-        this.r = true;
-        Collections.sort(zz6.e0(this.currentAccount).u0(this.s), new b11(this, (byte) 10));
-        sdb sdbVar = this.y;
-        nm.r(sdbVar);
-        nm.i3(sdbVar, 1000L);
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final void addThemeColorKeys(HashSet hashSet) {
         super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(yle.Di));
-        hashSet.add(Integer.valueOf(yle.Ei));
-        hashSet.add(Integer.valueOf(yle.t6));
-        hashSet.add(Integer.valueOf(yle.A6));
-        hashSet.add(Integer.valueOf(yle.C6));
-        hashSet.add(Integer.valueOf(yle.D6));
-        hashSet.add(Integer.valueOf(yle.v6));
-        hashSet.add(Integer.valueOf(yle.X6));
-        hashSet.add(Integer.valueOf(yle.c6));
-        hashSet.add(Integer.valueOf(yle.t8));
-        hashSet.add(Integer.valueOf(yle.s8));
-        hashSet.add(Integer.valueOf(yle.n8));
-        hashSet.add(Integer.valueOf(yle.u8));
-        hashSet.add(Integer.valueOf(yle.p8));
-        hashSet.add(Integer.valueOf(yle.m8));
+        hashSet.add(Integer.valueOf(ave.Di));
+        hashSet.add(Integer.valueOf(ave.Ei));
+        hashSet.add(Integer.valueOf(ave.t6));
+        hashSet.add(Integer.valueOf(ave.A6));
+        hashSet.add(Integer.valueOf(ave.C6));
+        hashSet.add(Integer.valueOf(ave.D6));
+        hashSet.add(Integer.valueOf(ave.v6));
+        hashSet.add(Integer.valueOf(ave.X6));
+        hashSet.add(Integer.valueOf(ave.c6));
+        hashSet.add(Integer.valueOf(ave.t8));
+        hashSet.add(Integer.valueOf(ave.s8));
+        hashSet.add(Integer.valueOf(ave.n8));
+        hashSet.add(Integer.valueOf(ave.u8));
+        hashSet.add(Integer.valueOf(ave.p8));
+        hashSet.add(Integer.valueOf(ave.m8));
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -103,120 +83,120 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements ax7
     public final View createView(Context context) {
         ArrayList arrayList;
         setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonDrawable(new ff0(false));
+        this.simpleActionBar.setBackButtonDrawable(new ze0(false));
         byte b = this.s;
         if (b == 0) {
-            this.simpleActionBar.setTitle(fj6.M0(2131744277, null));
+            this.simpleActionBar.setTitle(rf6.M0(2131744275, null));
         } else if (b == 1) {
-            this.simpleActionBar.setTitle(fj6.M0(2131748285, null));
+            this.simpleActionBar.setTitle(rf6.M0(2131748285, null));
         } else if (b == 5) {
-            this.simpleActionBar.setTitle(fj6.M0(2131751119, null));
+            this.simpleActionBar.setTitle(rf6.M0(2131751119, null));
         }
-        this.simpleActionBar.setActionBarMenuOnItemClick(new sv8(this, (byte) 21));
-        mva B = this.simpleActionBar.B();
-        B.b(2, R.drawable.msg_share, null, null, nm.M(54.0f), null);
-        B.b(0, R.drawable.msg_archive, null, null, nm.M(54.0f), null);
-        this.h = B.b(1, R.drawable.msg_delete, null, null, nm.M(54.0f), null);
+        this.simpleActionBar.setActionBarMenuOnItemClick(new po8(this, (byte) 23));
+        voa B = this.simpleActionBar.B();
+        B.b(2, R.drawable.msg_share, null, null, pm.M(54.0f), null);
+        B.b(0, R.drawable.msg_archive, null, null, pm.M(54.0f), null);
+        this.h = B.b(1, R.drawable.msg_delete, null, null, pm.M(54.0f), null);
         if (b != 5 || (arrayList = this.w) == null) {
-            this.d = new ArrayList(mk7.w1(this.currentAccount).x0(zz6.e0(this.currentAccount).u0(b)));
+            this.d = new ArrayList(gg7.w1(this.currentAccount).y0(cw6.e0(this.currentAccount).u0(b)));
         } else {
             this.d = arrayList;
         }
-        this.e = o0();
+        this.e = n0();
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
         final byte b2 = 0;
-        l8f l8fVar = new l8f(this, new nbf(this) { // from class: udb
+        pgf pgfVar = new pgf(this, new rjf(this) { // from class: t6b
             public final /* synthetic */ StickersActivity b;
 
             {
                 this.b = this;
             }
 
-            @Override // nbf
+            @Override // rjf
             public final void a(Object obj, Object obj2) {
                 byte b3 = b2;
                 StickersActivity stickersActivity = this.b;
                 switch (b3) {
                     case 0:
-                        stickersActivity.n0((ArrayList) obj, (f8f) obj2);
+                        stickersActivity.m0((ArrayList) obj, (kgf) obj2);
                         break;
                     default:
                         ((Integer) obj).getClass();
-                        stickersActivity.A0((ArrayList) obj2);
+                        stickersActivity.z0((ArrayList) obj2);
                         break;
                 }
             }
-        }, new vdb(this), new vdb(this));
-        this.a = l8fVar;
-        l8fVar.z1();
+        }, new u6b(this), new u6b(this));
+        this.a = pgfVar;
+        pgfVar.z1();
         this.a.setFocusable(true);
         this.a.setSectionsDrawBackground(true);
         this.a.setTag(7);
         final byte b3 = 1;
-        this.a.N1(new nbf(this) { // from class: udb
+        this.a.N1(new rjf(this) { // from class: t6b
             public final /* synthetic */ StickersActivity b;
 
             {
                 this.b = this;
             }
 
-            @Override // nbf
+            @Override // rjf
             public final void a(Object obj, Object obj2) {
                 byte b32 = b3;
                 StickersActivity stickersActivity = this.b;
                 switch (b32) {
                     case 0:
-                        stickersActivity.n0((ArrayList) obj, (f8f) obj2);
+                        stickersActivity.m0((ArrayList) obj, (kgf) obj2);
                         break;
                     default:
                         ((Integer) obj).getClass();
-                        stickersActivity.A0((ArrayList) obj2);
+                        stickersActivity.z0((ArrayList) obj2);
                         break;
                 }
             }
         }, false);
-        jh2 jh2Var = new jh2(this, (byte) 6, null == true ? 1 : 0);
-        this.b = jh2Var;
-        jh2Var.i1(1);
+        wf2 wf2Var = new wf2(this, (byte) 6, null == true ? 1 : 0);
+        this.b = wf2Var;
+        wf2Var.i1(1);
         this.a.setLayoutManager(this.b);
-        frameLayout.addView(this.a, euh.c(-1.0f, -1));
+        frameLayout.addView(this.a, g2i.c(-1.0f, -1));
         return this.fragmentView;
     }
 
-    @Override // ax7
+    @Override // ss7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = ex7.z0;
+        int i3 = ws7.z0;
         byte b = this.s;
         if (i == i3) {
             if (((Integer) objArr[0]).intValue() == b) {
                 this.f.clear();
             }
             this.a.j3.O(true);
-        } else if (i == ex7.B0 || i == ex7.C0) {
+        } else if (i == ws7.B0 || i == ws7.C0) {
             this.a.j3.O(true);
-        } else if (i == ex7.b1 && ((Integer) objArr[0]).intValue() == b) {
+        } else if (i == ws7.b1 && ((Integer) objArr[0]).intValue() == b) {
             this.a.j3.O(true);
         }
     }
 
     @Override // org.telegram.ui.ActionBar.e
-    public final ch9 getListViewForSimpleGlass() {
+    public final rb9 getListViewForSimpleGlass() {
         return this.a;
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final ArrayList getThemeDescriptions() {
         ArrayList arrayList = new ArrayList();
-        int i = yle.X5;
-        arrayList.add(new cne(this.a, 16, new Class[]{kdb.class, nke.class, tie.class}, (Paint) null, (Drawable[]) null, (bne) null, i));
-        arrayList.add(new cne(this.a, 0, new Class[]{tie.class}, new String[]{"checkBox"}, (Drawable[]) null, (bne) null, yle.G6));
-        arrayList.add(new cne(this.a, 0, new Class[]{tie.class}, new String[]{"checkBox"}, (Drawable[]) null, (bne) null, yle.H6));
-        arrayList.add(new cne(this.a, TLObject.FLAG_13, new Class[]{kdb.class}, new String[]{"checkBox"}, (Drawable[]) null, (bne) null, i));
-        arrayList.add(new cne(this.a, TLObject.FLAG_14, new Class[]{kdb.class}, new String[]{"checkBox"}, (Drawable[]) null, (bne) null, yle.e7));
-        o4f o4fVar = this.c;
-        if (o4fVar != null) {
-            arrayList.addAll(o4fVar.O());
+        int i = ave.X5;
+        arrayList.add(new dwe(this.a, 16, new Class[]{j6b.class, pte.class, vre.class}, (Paint) null, (Drawable[]) null, (cwe) null, i));
+        arrayList.add(new dwe(this.a, 0, new Class[]{vre.class}, new String[]{"checkBox"}, (Drawable[]) null, (cwe) null, ave.G6));
+        arrayList.add(new dwe(this.a, 0, new Class[]{vre.class}, new String[]{"checkBox"}, (Drawable[]) null, (cwe) null, ave.H6));
+        arrayList.add(new dwe(this.a, TLObject.FLAG_13, new Class[]{j6b.class}, new String[]{"checkBox"}, (Drawable[]) null, (cwe) null, i));
+        arrayList.add(new dwe(this.a, TLObject.FLAG_14, new Class[]{j6b.class}, new String[]{"checkBox"}, (Drawable[]) null, (cwe) null, ave.e7));
+        vcf vcfVar = this.c;
+        if (vcfVar != null) {
+            arrayList.addAll(vcfVar.N());
         }
         return arrayList;
     }
@@ -226,30 +206,30 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements ax7
         return true;
     }
 
-    public final CharSequence k0(String str) {
+    public final CharSequence j0(String str) {
         int indexOf = str.indexOf("@stickers");
         if (indexOf != -1) {
             try {
                 SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
-                spannableStringBuilder.setSpan(new jj((Object) this, (byte) 4), indexOf, indexOf + 9, 18);
+                spannableStringBuilder.setSpan(new lj((Object) this, (byte) 5), indexOf, indexOf + 9, 18);
                 return spannableStringBuilder;
             } catch (Exception e) {
-                ug4.g(e, true);
+                qe4.g(e, true);
             }
         }
         return str;
     }
 
-    public final void l0() {
+    public final void k0() {
         HashSet hashSet = this.x;
         int size = hashSet.size();
-        boolean N = this.simpleActionBar.N();
+        boolean M = this.simpleActionBar.M();
         int i = 0;
         if (size <= 0) {
-            if (N) {
-                this.simpleActionBar.M();
+            if (M) {
+                this.simpleActionBar.L();
                 this.a.I1(false);
-                x0();
+                w0();
                 return;
             }
             return;
@@ -264,10 +244,10 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements ax7
                 }
                 Object obj = arrayList.get(i2);
                 i2++;
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
-                if (hashSet.contains(Long.valueOf(tL_messages_stickerSet.set.id))) {
-                    TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
-                    if (stickerSet.official && !stickerSet.emojis) {
+                dpd dpdVar = (dpd) obj;
+                if (hashSet.contains(Long.valueOf(dpdVar.set.id))) {
+                    rzc rzcVar = dpdVar.set;
+                    if (rzcVar.official && !rzcVar.emojis) {
                         i = 8;
                         break;
                     }
@@ -277,26 +257,26 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements ax7
                 this.h.setVisibility(i);
             }
         }
-        this.simpleActionBar.a0(size, N);
-        if (N) {
+        this.simpleActionBar.Z(size, M);
+        if (M) {
             return;
         }
-        this.simpleActionBar.h0();
+        this.simpleActionBar.g0();
         this.a.I1(true);
-        if (apa.P || this.s == 5) {
+        if (oia.P || this.s == 5) {
             return;
         }
-        apa.P = true;
-        SharedPreferences.Editor edit = mk7.g1().edit();
-        edit.putBoolean("stickersReorderingHintUsed", apa.P);
+        oia.P = true;
+        SharedPreferences.Editor edit = gg7.g1().edit();
+        edit.putBoolean("stickersReorderingHintUsed", oia.P);
         edit.apply();
-        o41.g(this, new sk9(getParentActivity(), fj6.M0(2131744270, null)), 3250).j();
+        c41.g(this, new if9(getParentActivity(), rf6.M0(2131744268, null)), 3250).j();
     }
 
-    public final void m0() {
+    public final void l0() {
         this.x.clear();
         this.a.j3.O(true);
-        l0();
+        k0();
     }
 
     /* JADX WARN: Removed duplicated region for block: B:35:0x0108  */
@@ -306,7 +286,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements ax7
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void n0(ArrayList arrayList, f8f f8fVar) {
+    public final void m0(ArrayList arrayList, kgf kgfVar) {
         ArrayList arrayList2;
         ArrayList arrayList3;
         final byte b;
@@ -315,19 +295,19 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements ax7
         int size;
         int i2;
         int i3;
-        zz6 e0 = zz6.e0(this.currentAccount);
-        l8f l8fVar = this.a;
+        cw6 e0 = cw6.e0(this.currentAccount);
+        pgf pgfVar = this.a;
         byte b2 = this.s;
-        if (l8fVar == null || (!l8fVar.n3 && !this.r && this.n <= 0)) {
+        if (pgfVar == null || (!pgfVar.n3 && !this.r && this.n <= 0)) {
             if (b2 == 5) {
-                ArrayList arrayList4 = new ArrayList(mk7.w1(this.currentAccount).x0(e0.u0(b2)));
+                ArrayList arrayList4 = new ArrayList(gg7.w1(this.currentAccount).y0(e0.u0(b2)));
                 this.w = arrayList4;
                 this.d = arrayList4;
             } else {
-                this.d = new ArrayList(mk7.w1(this.currentAccount).x0(e0.u0(b2)));
+                this.d = new ArrayList(gg7.w1(this.currentAccount).y0(e0.u0(b2)));
             }
         }
-        this.e = new ArrayList(o0());
+        this.e = new ArrayList(n0());
         int i4 = 0;
         while (true) {
             int size2 = this.e.size();
@@ -337,7 +317,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements ax7
             if (i4 >= size2) {
                 break;
             }
-            if (arrayList3.contains(Long.valueOf(((juc) arrayList2.get(i4)).set.id))) {
+            if (arrayList3.contains(Long.valueOf(((szc) arrayList2.get(i4)).set.id))) {
                 this.e.remove(i4);
                 i4--;
             }
@@ -349,85 +329,85 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements ax7
         final byte b3 = 2;
         if (b2 == 0) {
             this.featuredRow = arrayList.size();
-            arrayList.add(v6f.C(1, R.drawable.msg2_trending, fj6.M0(2131750756, null), size3 > 0 ? fj6.E(size3, ',') : ""));
+            arrayList.add(aff.C(1, R.drawable.msg2_trending, rf6.M0(2131750756, null), size3 > 0 ? rf6.E(size3, ',') : ""));
             if (i5 > 0) {
                 this.archivedRow = arrayList.size();
                 if (b2 == 0) {
-                    arrayList.add(v6f.C(2, R.drawable.msg2_archived_stickers, fj6.M0(2131754081, null), fj6.E(i5, ',')));
+                    arrayList.add(aff.C(2, R.drawable.msg2_archived_stickers, rf6.M0(2131754081, null), rf6.E(i5, ',')));
                 } else {
                     b2 = b2;
-                    arrayList.add(v6f.f(fj6.M0(b2 == 5 ? 2131754087 : 2131754086, null), fj6.E(i5, ','), 2));
+                    arrayList.add(aff.f(rf6.M0(b2 == 5 ? 2131754087 : 2131754086, null), rf6.E(i5, ','), 2));
                     arrayList.size();
-                    arrayList.add(v6f.C(3, R.drawable.msg2_smile_status, fj6.M0(2131751119, null), size4 > 0 ? fj6.E(size4, ',') : ""));
+                    arrayList.add(aff.C(3, R.drawable.msg2_smile_status, rf6.M0(2131751119, null), size4 > 0 ? rf6.E(size4, ',') : ""));
                 }
             }
             b2 = b2;
             arrayList.size();
-            arrayList.add(v6f.C(3, R.drawable.msg2_smile_status, fj6.M0(2131751119, null), size4 > 0 ? fj6.E(size4, ',') : ""));
+            arrayList.add(aff.C(3, R.drawable.msg2_smile_status, rf6.M0(2131751119, null), size4 > 0 ? rf6.E(size4, ',') : ""));
         } else if (i5 > 0) {
             this.archivedRow = arrayList.size();
             if (b2 == 0) {
-                arrayList.add(v6f.C(2, R.drawable.msg2_archived_stickers, fj6.M0(2131754081, null), fj6.E(i5, ',')));
+                arrayList.add(aff.C(2, R.drawable.msg2_archived_stickers, rf6.M0(2131754081, null), rf6.E(i5, ',')));
             } else {
-                arrayList.add(v6f.f(fj6.M0(b2 == 5 ? 2131754087 : 2131754086, null), fj6.E(i5, ','), 2));
+                arrayList.add(aff.f(rf6.M0(b2 == 5 ? 2131754087 : 2131754086, null), rf6.E(i5, ','), 2));
             }
             if (b2 == 1) {
-                arrayList.add(v6f.E(fj6.M0(2131754082, null)));
+                arrayList.add(aff.E(rf6.M0(2131754082, null)));
             }
         }
         if (b2 == 0) {
             arrayList.size();
-            String M0 = fj6.M0(2131751273, null);
-            v6f v6fVar = new v6f(43);
-            v6fVar.d = 4;
-            v6fVar.k = R.drawable.msg2_reactions2;
-            v6fVar.m = M0;
-            v6fVar.G = new fq9(this, (byte) 17);
-            arrayList.add(v6fVar);
-            arrayList.add(v6f.E(k0(fj6.M0(b2 == 5 ? 2131751108 : 2131744286, null))));
-            arrayList.add(v6f.v(fj6.M0(2131744267, null)));
+            String M0 = rf6.M0(2131751273, null);
+            aff affVar = new aff(43);
+            affVar.d = 4;
+            affVar.k = R.drawable.msg2_reactions2;
+            affVar.m = M0;
+            affVar.G = new pk9(this, (byte) 17);
+            arrayList.add(affVar);
+            arrayList.add(aff.E(j0(rf6.M0(b2 == 5 ? 2131751108 : 2131744284, null))));
+            arrayList.add(aff.v(rf6.M0(2131744265, null)));
             this.suggestRow = arrayList.size();
-            String M02 = fj6.M0(2131743817, null);
-            int i6 = apa.C;
-            String M03 = i6 != 0 ? i6 != 1 ? fj6.M0(2131743814, null) : fj6.M0(2131743815, null) : fj6.M0(2131743816, null);
-            v6f v6fVar2 = new v6f(43);
-            v6fVar2.d = 5;
-            v6fVar2.m = M02;
-            v6fVar2.n = M03;
-            arrayList.add(v6fVar2);
+            String M02 = rf6.M0(2131743815, null);
+            int i6 = oia.C;
+            String M03 = i6 != 0 ? i6 != 1 ? rf6.M0(2131743812, null) : rf6.M0(2131743813, null) : rf6.M0(2131743814, null);
+            aff affVar2 = new aff(43);
+            affVar2.d = 5;
+            affVar2.m = M02;
+            affVar2.n = M03;
+            arrayList.add(affVar2);
             this.largeEmojiRow = arrayList.size();
-            v6f i7 = v6f.i(6, fj6.M0(2131748670, null));
-            i7.N(apa.P0);
+            aff i7 = aff.i(6, rf6.M0(2131748670, null));
+            i7.N(oia.P0);
             arrayList.add(i7);
             this.dynamicPackOrder = arrayList.size();
-            v6f i8 = v6f.i(7, fj6.M0(2131751262, null));
-            i8.N(apa.V);
+            aff i8 = aff.i(7, rf6.M0(2131751262, null));
+            i8.N(oia.V);
             arrayList.add(i8);
-            arrayList.add(v6f.E(fj6.M0(2131751261, null)));
+            arrayList.add(aff.E(rf6.M0(2131751261, null)));
         }
         if (b2 == 5) {
-            v6f i9 = v6f.i(9, fj6.M0(2131743831, null));
-            i9.N(apa.D);
+            aff i9 = aff.i(9, rf6.M0(2131743829, null));
+            i9.N(oia.D);
             arrayList.add(i9);
-            arrayList.add(v6f.E(fj6.M0(2131743830, null)));
+            arrayList.add(aff.E(rf6.M0(2131743828, null)));
         }
         if (this.d.size() > 0) {
-            f8fVar.V();
+            kgfVar.V();
             if (b2 != 5) {
                 i3 = (!this.e.isEmpty() && b2 == 0) ? 2131752041 : 2131752042;
-                f8fVar.M();
+                kgfVar.M();
                 ArrayList arrayList5 = this.d;
                 size = arrayList5.size();
                 i2 = 0;
                 while (i2 < size) {
                     Object obj = arrayList5.get(i2);
                     i2++;
-                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
-                    int i10 = jdb.b;
-                    v6f M = v6f.M(jdb.class);
-                    M.H = tL_messages_stickerSet;
+                    dpd dpdVar = (dpd) obj;
+                    int i10 = i6b.b;
+                    aff M = aff.M(i6b.class);
+                    M.H = dpdVar;
                     final byte b4 = 0;
-                    M.E = new View.OnClickListener(this) { // from class: rdb
+                    M.E = new View.OnClickListener(this) { // from class: q6b
                         public final /* synthetic */ StickersActivity b;
 
                         {
@@ -441,186 +421,186 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements ax7
                             switch (b5) {
                                 case 0:
                                     stickersActivity.getClass();
-                                    if (view != null && (view.getParent() instanceof kdb)) {
-                                        kdb kdbVar = (kdb) view.getParent();
-                                        final TLRPC.TL_messages_stickerSet stickersSet = kdbVar.getStickersSet();
-                                        h16 K = h16.K(stickersActivity, kdbVar);
+                                    if (view != null && (view.getParent() instanceof j6b)) {
+                                        j6b j6bVar = (j6b) view.getParent();
+                                        final dpd stickersSet = j6bVar.getStickersSet();
+                                        wx5 K = wx5.K(stickersActivity, j6bVar);
                                         final byte b6 = 0;
-                                        K.b(R.drawable.msg_archive, fj6.M0(2131744278, null), new Runnable() { // from class: tdb
+                                        K.b(R.drawable.msg_archive, rf6.M0(2131744276, null), new Runnable() { // from class: s6b
                                             @Override // java.lang.Runnable
                                             public final void run() {
                                                 switch (b6) {
                                                     case 0:
-                                                        stickersActivity.r0(stickersSet);
+                                                        stickersActivity.q0(stickersSet);
                                                         break;
                                                     case 1:
                                                         StickersActivity stickersActivity2 = stickersActivity;
-                                                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = stickersSet;
+                                                        dpd dpdVar2 = stickersSet;
                                                         stickersActivity2.getClass();
                                                         try {
-                                                            ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", stickersActivity2.p0(tL_messages_stickerSet2)));
-                                                            v41.j(stickersActivity2).j();
+                                                            ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", stickersActivity2.o0(dpdVar2)));
+                                                            j41.j(stickersActivity2).j();
                                                             break;
                                                         } catch (Exception e) {
-                                                            ug4.g(e, true);
+                                                            qe4.g(e, true);
                                                             return;
                                                         }
                                                     case 2:
                                                         StickersActivity stickersActivity3 = stickersActivity;
-                                                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = stickersSet;
+                                                        dpd dpdVar3 = stickersSet;
                                                         stickersActivity3.getClass();
                                                         try {
                                                             Intent intent = new Intent("android.intent.action.SEND");
                                                             intent.setType("text/plain");
-                                                            intent.putExtra("android.intent.extra.TEXT", stickersActivity3.p0(tL_messages_stickerSet3));
-                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, fj6.M0(2131744266, null)), 500);
+                                                            intent.putExtra("android.intent.extra.TEXT", stickersActivity3.o0(dpdVar3));
+                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, rf6.M0(2131744264, null)), 500);
                                                             break;
                                                         } catch (Exception e2) {
-                                                            ug4.g(e2, true);
+                                                            qe4.g(e2, true);
                                                             return;
                                                         }
                                                     default:
-                                                        stickersActivity.q0(stickersSet);
+                                                        stickersActivity.p0(stickersSet);
                                                         break;
                                                 }
                                             }
                                         }, false);
                                         final byte b7 = 1;
-                                        K.l(R.drawable.msg_link, fj6.M0(2131744283, null), new Runnable() { // from class: tdb
+                                        K.l(R.drawable.msg_link, rf6.M0(2131744281, null), new Runnable() { // from class: s6b
                                             @Override // java.lang.Runnable
                                             public final void run() {
                                                 switch (b7) {
                                                     case 0:
-                                                        stickersActivity.r0(stickersSet);
+                                                        stickersActivity.q0(stickersSet);
                                                         break;
                                                     case 1:
                                                         StickersActivity stickersActivity2 = stickersActivity;
-                                                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = stickersSet;
+                                                        dpd dpdVar2 = stickersSet;
                                                         stickersActivity2.getClass();
                                                         try {
-                                                            ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", stickersActivity2.p0(tL_messages_stickerSet2)));
-                                                            v41.j(stickersActivity2).j();
+                                                            ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", stickersActivity2.o0(dpdVar2)));
+                                                            j41.j(stickersActivity2).j();
                                                             break;
                                                         } catch (Exception e) {
-                                                            ug4.g(e, true);
+                                                            qe4.g(e, true);
                                                             return;
                                                         }
                                                     case 2:
                                                         StickersActivity stickersActivity3 = stickersActivity;
-                                                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = stickersSet;
+                                                        dpd dpdVar3 = stickersSet;
                                                         stickersActivity3.getClass();
                                                         try {
                                                             Intent intent = new Intent("android.intent.action.SEND");
                                                             intent.setType("text/plain");
-                                                            intent.putExtra("android.intent.extra.TEXT", stickersActivity3.p0(tL_messages_stickerSet3));
-                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, fj6.M0(2131744266, null)), 500);
+                                                            intent.putExtra("android.intent.extra.TEXT", stickersActivity3.o0(dpdVar3));
+                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, rf6.M0(2131744264, null)), 500);
                                                             break;
                                                         } catch (Exception e2) {
-                                                            ug4.g(e2, true);
+                                                            qe4.g(e2, true);
                                                             return;
                                                         }
                                                     default:
-                                                        stickersActivity.q0(stickersSet);
+                                                        stickersActivity.p0(stickersSet);
                                                         break;
                                                 }
                                             }
                                         }, !stickersSet.set.official);
-                                        K.b(R.drawable.msg_reorder, fj6.M0(2131744271, null), new o1b(stickersActivity, kdbVar, (byte) 23), false);
+                                        K.b(R.drawable.msg_reorder, rf6.M0(2131744269, null), new jua(stickersActivity, j6bVar, (byte) 23), false);
                                         final byte b8 = 2;
-                                        K.l(R.drawable.msg_share, fj6.M0(2131744266, null), new Runnable() { // from class: tdb
+                                        K.l(R.drawable.msg_share, rf6.M0(2131744264, null), new Runnable() { // from class: s6b
                                             @Override // java.lang.Runnable
                                             public final void run() {
                                                 switch (b8) {
                                                     case 0:
-                                                        stickersActivity.r0(stickersSet);
+                                                        stickersActivity.q0(stickersSet);
                                                         break;
                                                     case 1:
                                                         StickersActivity stickersActivity2 = stickersActivity;
-                                                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = stickersSet;
+                                                        dpd dpdVar2 = stickersSet;
                                                         stickersActivity2.getClass();
                                                         try {
-                                                            ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", stickersActivity2.p0(tL_messages_stickerSet2)));
-                                                            v41.j(stickersActivity2).j();
+                                                            ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", stickersActivity2.o0(dpdVar2)));
+                                                            j41.j(stickersActivity2).j();
                                                             break;
                                                         } catch (Exception e) {
-                                                            ug4.g(e, true);
+                                                            qe4.g(e, true);
                                                             return;
                                                         }
                                                     case 2:
                                                         StickersActivity stickersActivity3 = stickersActivity;
-                                                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = stickersSet;
+                                                        dpd dpdVar3 = stickersSet;
                                                         stickersActivity3.getClass();
                                                         try {
                                                             Intent intent = new Intent("android.intent.action.SEND");
                                                             intent.setType("text/plain");
-                                                            intent.putExtra("android.intent.extra.TEXT", stickersActivity3.p0(tL_messages_stickerSet3));
-                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, fj6.M0(2131744266, null)), 500);
+                                                            intent.putExtra("android.intent.extra.TEXT", stickersActivity3.o0(dpdVar3));
+                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, rf6.M0(2131744264, null)), 500);
                                                             break;
                                                         } catch (Exception e2) {
-                                                            ug4.g(e2, true);
+                                                            qe4.g(e2, true);
                                                             return;
                                                         }
                                                     default:
-                                                        stickersActivity.q0(stickersSet);
+                                                        stickersActivity.p0(stickersSet);
                                                         break;
                                                 }
                                             }
                                         }, !stickersSet.set.official);
                                         final byte b9 = 3;
-                                        K.m(R.drawable.msg_delete, new Runnable() { // from class: tdb
+                                        K.m(R.drawable.msg_delete, new Runnable() { // from class: s6b
                                             @Override // java.lang.Runnable
                                             public final void run() {
                                                 switch (b9) {
                                                     case 0:
-                                                        stickersActivity.r0(stickersSet);
+                                                        stickersActivity.q0(stickersSet);
                                                         break;
                                                     case 1:
                                                         StickersActivity stickersActivity2 = stickersActivity;
-                                                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = stickersSet;
+                                                        dpd dpdVar2 = stickersSet;
                                                         stickersActivity2.getClass();
                                                         try {
-                                                            ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", stickersActivity2.p0(tL_messages_stickerSet2)));
-                                                            v41.j(stickersActivity2).j();
+                                                            ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", stickersActivity2.o0(dpdVar2)));
+                                                            j41.j(stickersActivity2).j();
                                                             break;
                                                         } catch (Exception e) {
-                                                            ug4.g(e, true);
+                                                            qe4.g(e, true);
                                                             return;
                                                         }
                                                     case 2:
                                                         StickersActivity stickersActivity3 = stickersActivity;
-                                                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = stickersSet;
+                                                        dpd dpdVar3 = stickersSet;
                                                         stickersActivity3.getClass();
                                                         try {
                                                             Intent intent = new Intent("android.intent.action.SEND");
                                                             intent.setType("text/plain");
-                                                            intent.putExtra("android.intent.extra.TEXT", stickersActivity3.p0(tL_messages_stickerSet3));
-                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, fj6.M0(2131744266, null)), 500);
+                                                            intent.putExtra("android.intent.extra.TEXT", stickersActivity3.o0(dpdVar3));
+                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, rf6.M0(2131744264, null)), 500);
                                                             break;
                                                         } catch (Exception e2) {
-                                                            ug4.g(e2, true);
+                                                            qe4.g(e2, true);
                                                             return;
                                                         }
                                                     default:
-                                                        stickersActivity.q0(stickersSet);
+                                                        stickersActivity.p0(stickersSet);
                                                         break;
                                                 }
                                             }
-                                        }, fj6.M0(2131744275, null), !stickersSet.set.official, true);
-                                        K.j0 = ex7.T2;
+                                        }, rf6.M0(2131744273, null), !stickersSet.set.official, true);
+                                        K.j0 = ws7.T2;
                                         K.c0();
                                         break;
                                     }
                                     break;
                                 case 1:
-                                    stickersActivity.v0(view);
+                                    stickersActivity.u0(view);
                                     break;
                                 default:
-                                    stickersActivity.u0(view);
+                                    stickersActivity.t0(view);
                                     break;
                             }
                         }
                     };
-                    M.F = new View.OnClickListener(this) { // from class: rdb
+                    M.F = new View.OnClickListener(this) { // from class: q6b
                         public final /* synthetic */ StickersActivity b;
 
                         {
@@ -634,205 +614,205 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements ax7
                             switch (b5) {
                                 case 0:
                                     stickersActivity.getClass();
-                                    if (view != null && (view.getParent() instanceof kdb)) {
-                                        kdb kdbVar = (kdb) view.getParent();
-                                        final TLRPC.TL_messages_stickerSet stickersSet = kdbVar.getStickersSet();
-                                        h16 K = h16.K(stickersActivity, kdbVar);
+                                    if (view != null && (view.getParent() instanceof j6b)) {
+                                        j6b j6bVar = (j6b) view.getParent();
+                                        final dpd stickersSet = j6bVar.getStickersSet();
+                                        wx5 K = wx5.K(stickersActivity, j6bVar);
                                         final byte b6 = 0;
-                                        K.b(R.drawable.msg_archive, fj6.M0(2131744278, null), new Runnable() { // from class: tdb
+                                        K.b(R.drawable.msg_archive, rf6.M0(2131744276, null), new Runnable() { // from class: s6b
                                             @Override // java.lang.Runnable
                                             public final void run() {
                                                 switch (b6) {
                                                     case 0:
-                                                        stickersActivity.r0(stickersSet);
+                                                        stickersActivity.q0(stickersSet);
                                                         break;
                                                     case 1:
                                                         StickersActivity stickersActivity2 = stickersActivity;
-                                                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = stickersSet;
+                                                        dpd dpdVar2 = stickersSet;
                                                         stickersActivity2.getClass();
                                                         try {
-                                                            ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", stickersActivity2.p0(tL_messages_stickerSet2)));
-                                                            v41.j(stickersActivity2).j();
+                                                            ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", stickersActivity2.o0(dpdVar2)));
+                                                            j41.j(stickersActivity2).j();
                                                             break;
                                                         } catch (Exception e) {
-                                                            ug4.g(e, true);
+                                                            qe4.g(e, true);
                                                             return;
                                                         }
                                                     case 2:
                                                         StickersActivity stickersActivity3 = stickersActivity;
-                                                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = stickersSet;
+                                                        dpd dpdVar3 = stickersSet;
                                                         stickersActivity3.getClass();
                                                         try {
                                                             Intent intent = new Intent("android.intent.action.SEND");
                                                             intent.setType("text/plain");
-                                                            intent.putExtra("android.intent.extra.TEXT", stickersActivity3.p0(tL_messages_stickerSet3));
-                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, fj6.M0(2131744266, null)), 500);
+                                                            intent.putExtra("android.intent.extra.TEXT", stickersActivity3.o0(dpdVar3));
+                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, rf6.M0(2131744264, null)), 500);
                                                             break;
                                                         } catch (Exception e2) {
-                                                            ug4.g(e2, true);
+                                                            qe4.g(e2, true);
                                                             return;
                                                         }
                                                     default:
-                                                        stickersActivity.q0(stickersSet);
+                                                        stickersActivity.p0(stickersSet);
                                                         break;
                                                 }
                                             }
                                         }, false);
                                         final byte b7 = 1;
-                                        K.l(R.drawable.msg_link, fj6.M0(2131744283, null), new Runnable() { // from class: tdb
+                                        K.l(R.drawable.msg_link, rf6.M0(2131744281, null), new Runnable() { // from class: s6b
                                             @Override // java.lang.Runnable
                                             public final void run() {
                                                 switch (b7) {
                                                     case 0:
-                                                        stickersActivity.r0(stickersSet);
+                                                        stickersActivity.q0(stickersSet);
                                                         break;
                                                     case 1:
                                                         StickersActivity stickersActivity2 = stickersActivity;
-                                                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = stickersSet;
+                                                        dpd dpdVar2 = stickersSet;
                                                         stickersActivity2.getClass();
                                                         try {
-                                                            ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", stickersActivity2.p0(tL_messages_stickerSet2)));
-                                                            v41.j(stickersActivity2).j();
+                                                            ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", stickersActivity2.o0(dpdVar2)));
+                                                            j41.j(stickersActivity2).j();
                                                             break;
                                                         } catch (Exception e) {
-                                                            ug4.g(e, true);
+                                                            qe4.g(e, true);
                                                             return;
                                                         }
                                                     case 2:
                                                         StickersActivity stickersActivity3 = stickersActivity;
-                                                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = stickersSet;
+                                                        dpd dpdVar3 = stickersSet;
                                                         stickersActivity3.getClass();
                                                         try {
                                                             Intent intent = new Intent("android.intent.action.SEND");
                                                             intent.setType("text/plain");
-                                                            intent.putExtra("android.intent.extra.TEXT", stickersActivity3.p0(tL_messages_stickerSet3));
-                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, fj6.M0(2131744266, null)), 500);
+                                                            intent.putExtra("android.intent.extra.TEXT", stickersActivity3.o0(dpdVar3));
+                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, rf6.M0(2131744264, null)), 500);
                                                             break;
                                                         } catch (Exception e2) {
-                                                            ug4.g(e2, true);
+                                                            qe4.g(e2, true);
                                                             return;
                                                         }
                                                     default:
-                                                        stickersActivity.q0(stickersSet);
+                                                        stickersActivity.p0(stickersSet);
                                                         break;
                                                 }
                                             }
                                         }, !stickersSet.set.official);
-                                        K.b(R.drawable.msg_reorder, fj6.M0(2131744271, null), new o1b(stickersActivity, kdbVar, (byte) 23), false);
+                                        K.b(R.drawable.msg_reorder, rf6.M0(2131744269, null), new jua(stickersActivity, j6bVar, (byte) 23), false);
                                         final byte b8 = 2;
-                                        K.l(R.drawable.msg_share, fj6.M0(2131744266, null), new Runnable() { // from class: tdb
+                                        K.l(R.drawable.msg_share, rf6.M0(2131744264, null), new Runnable() { // from class: s6b
                                             @Override // java.lang.Runnable
                                             public final void run() {
                                                 switch (b8) {
                                                     case 0:
-                                                        stickersActivity.r0(stickersSet);
+                                                        stickersActivity.q0(stickersSet);
                                                         break;
                                                     case 1:
                                                         StickersActivity stickersActivity2 = stickersActivity;
-                                                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = stickersSet;
+                                                        dpd dpdVar2 = stickersSet;
                                                         stickersActivity2.getClass();
                                                         try {
-                                                            ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", stickersActivity2.p0(tL_messages_stickerSet2)));
-                                                            v41.j(stickersActivity2).j();
+                                                            ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", stickersActivity2.o0(dpdVar2)));
+                                                            j41.j(stickersActivity2).j();
                                                             break;
                                                         } catch (Exception e) {
-                                                            ug4.g(e, true);
+                                                            qe4.g(e, true);
                                                             return;
                                                         }
                                                     case 2:
                                                         StickersActivity stickersActivity3 = stickersActivity;
-                                                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = stickersSet;
+                                                        dpd dpdVar3 = stickersSet;
                                                         stickersActivity3.getClass();
                                                         try {
                                                             Intent intent = new Intent("android.intent.action.SEND");
                                                             intent.setType("text/plain");
-                                                            intent.putExtra("android.intent.extra.TEXT", stickersActivity3.p0(tL_messages_stickerSet3));
-                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, fj6.M0(2131744266, null)), 500);
+                                                            intent.putExtra("android.intent.extra.TEXT", stickersActivity3.o0(dpdVar3));
+                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, rf6.M0(2131744264, null)), 500);
                                                             break;
                                                         } catch (Exception e2) {
-                                                            ug4.g(e2, true);
+                                                            qe4.g(e2, true);
                                                             return;
                                                         }
                                                     default:
-                                                        stickersActivity.q0(stickersSet);
+                                                        stickersActivity.p0(stickersSet);
                                                         break;
                                                 }
                                             }
                                         }, !stickersSet.set.official);
                                         final byte b9 = 3;
-                                        K.m(R.drawable.msg_delete, new Runnable() { // from class: tdb
+                                        K.m(R.drawable.msg_delete, new Runnable() { // from class: s6b
                                             @Override // java.lang.Runnable
                                             public final void run() {
                                                 switch (b9) {
                                                     case 0:
-                                                        stickersActivity.r0(stickersSet);
+                                                        stickersActivity.q0(stickersSet);
                                                         break;
                                                     case 1:
                                                         StickersActivity stickersActivity2 = stickersActivity;
-                                                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = stickersSet;
+                                                        dpd dpdVar2 = stickersSet;
                                                         stickersActivity2.getClass();
                                                         try {
-                                                            ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", stickersActivity2.p0(tL_messages_stickerSet2)));
-                                                            v41.j(stickersActivity2).j();
+                                                            ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", stickersActivity2.o0(dpdVar2)));
+                                                            j41.j(stickersActivity2).j();
                                                             break;
                                                         } catch (Exception e) {
-                                                            ug4.g(e, true);
+                                                            qe4.g(e, true);
                                                             return;
                                                         }
                                                     case 2:
                                                         StickersActivity stickersActivity3 = stickersActivity;
-                                                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = stickersSet;
+                                                        dpd dpdVar3 = stickersSet;
                                                         stickersActivity3.getClass();
                                                         try {
                                                             Intent intent = new Intent("android.intent.action.SEND");
                                                             intent.setType("text/plain");
-                                                            intent.putExtra("android.intent.extra.TEXT", stickersActivity3.p0(tL_messages_stickerSet3));
-                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, fj6.M0(2131744266, null)), 500);
+                                                            intent.putExtra("android.intent.extra.TEXT", stickersActivity3.o0(dpdVar3));
+                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, rf6.M0(2131744264, null)), 500);
                                                             break;
                                                         } catch (Exception e2) {
-                                                            ug4.g(e2, true);
+                                                            qe4.g(e2, true);
                                                             return;
                                                         }
                                                     default:
-                                                        stickersActivity.q0(stickersSet);
+                                                        stickersActivity.p0(stickersSet);
                                                         break;
                                                 }
                                             }
-                                        }, fj6.M0(2131744275, null), !stickersSet.set.official, true);
-                                        K.j0 = ex7.T2;
+                                        }, rf6.M0(2131744273, null), !stickersSet.set.official, true);
+                                        K.j0 = ws7.T2;
                                         K.c0();
                                         break;
                                     }
                                     break;
                                 case 1:
-                                    stickersActivity.v0(view);
+                                    stickersActivity.u0(view);
                                     break;
                                 default:
-                                    stickersActivity.u0(view);
+                                    stickersActivity.t0(view);
                                     break;
                             }
                         }
                     };
-                    M.N(this.x.contains(Long.valueOf(tL_messages_stickerSet.set.id)));
+                    M.N(this.x.contains(Long.valueOf(dpdVar.set.id)));
                     arrayList.add(M);
                 }
-                f8fVar.L();
-                f8fVar.U();
+                kgfVar.L();
+                kgfVar.U();
                 if (b2 != 1) {
-                    arrayList.add(v6f.E(fj6.M0(2131748279, null)));
+                    arrayList.add(aff.E(rf6.M0(2131748279, null)));
                 } else if (b2 != 5) {
-                    arrayList.add(v6f.E(null));
+                    arrayList.add(aff.E(null));
                 }
             }
-            arrayList.add(v6f.v(fj6.M0(i3, null)));
-            f8fVar.M();
+            arrayList.add(aff.v(rf6.M0(i3, null)));
+            kgfVar.M();
             ArrayList arrayList52 = this.d;
             size = arrayList52.size();
             i2 = 0;
             while (i2 < size) {
             }
-            f8fVar.L();
-            f8fVar.U();
+            kgfVar.L();
+            kgfVar.U();
             if (b2 != 1) {
             }
         }
@@ -848,19 +828,19 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements ax7
         if (b2 == 5) {
             if (!this.e.isEmpty()) {
                 if (this.d.size() > 0) {
-                    arrayList.add(v6f.E(null));
+                    arrayList.add(aff.E(null));
                 }
-                arrayList.add(v6f.v(fj6.M0(2131750758, null)));
+                arrayList.add(aff.v(rf6.M0(2131750758, null)));
                 ArrayList arrayList6 = this.e;
                 int size5 = arrayList6.size();
                 while (i < size5) {
                     Object obj2 = arrayList6.get(i);
                     i++;
-                    juc jucVar = (juc) obj2;
-                    int i11 = uc4.b;
-                    v6f M2 = v6f.M(uc4.class);
-                    M2.H = jucVar;
-                    M2.E = new View.OnClickListener(this) { // from class: rdb
+                    szc szcVar = (szc) obj2;
+                    int i11 = ta4.b;
+                    aff M2 = aff.M(ta4.class);
+                    M2.H = szcVar;
+                    M2.E = new View.OnClickListener(this) { // from class: q6b
                         public final /* synthetic */ StickersActivity b;
 
                         {
@@ -874,190 +854,190 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements ax7
                             switch (b52) {
                                 case 0:
                                     stickersActivity.getClass();
-                                    if (view != null && (view.getParent() instanceof kdb)) {
-                                        kdb kdbVar = (kdb) view.getParent();
-                                        final TLRPC.TL_messages_stickerSet stickersSet = kdbVar.getStickersSet();
-                                        h16 K = h16.K(stickersActivity, kdbVar);
+                                    if (view != null && (view.getParent() instanceof j6b)) {
+                                        j6b j6bVar = (j6b) view.getParent();
+                                        final dpd stickersSet = j6bVar.getStickersSet();
+                                        wx5 K = wx5.K(stickersActivity, j6bVar);
                                         final byte b6 = 0;
-                                        K.b(R.drawable.msg_archive, fj6.M0(2131744278, null), new Runnable() { // from class: tdb
+                                        K.b(R.drawable.msg_archive, rf6.M0(2131744276, null), new Runnable() { // from class: s6b
                                             @Override // java.lang.Runnable
                                             public final void run() {
                                                 switch (b6) {
                                                     case 0:
-                                                        stickersActivity.r0(stickersSet);
+                                                        stickersActivity.q0(stickersSet);
                                                         break;
                                                     case 1:
                                                         StickersActivity stickersActivity2 = stickersActivity;
-                                                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = stickersSet;
+                                                        dpd dpdVar2 = stickersSet;
                                                         stickersActivity2.getClass();
                                                         try {
-                                                            ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", stickersActivity2.p0(tL_messages_stickerSet2)));
-                                                            v41.j(stickersActivity2).j();
+                                                            ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", stickersActivity2.o0(dpdVar2)));
+                                                            j41.j(stickersActivity2).j();
                                                             break;
                                                         } catch (Exception e) {
-                                                            ug4.g(e, true);
+                                                            qe4.g(e, true);
                                                             return;
                                                         }
                                                     case 2:
                                                         StickersActivity stickersActivity3 = stickersActivity;
-                                                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = stickersSet;
+                                                        dpd dpdVar3 = stickersSet;
                                                         stickersActivity3.getClass();
                                                         try {
                                                             Intent intent = new Intent("android.intent.action.SEND");
                                                             intent.setType("text/plain");
-                                                            intent.putExtra("android.intent.extra.TEXT", stickersActivity3.p0(tL_messages_stickerSet3));
-                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, fj6.M0(2131744266, null)), 500);
+                                                            intent.putExtra("android.intent.extra.TEXT", stickersActivity3.o0(dpdVar3));
+                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, rf6.M0(2131744264, null)), 500);
                                                             break;
                                                         } catch (Exception e2) {
-                                                            ug4.g(e2, true);
+                                                            qe4.g(e2, true);
                                                             return;
                                                         }
                                                     default:
-                                                        stickersActivity.q0(stickersSet);
+                                                        stickersActivity.p0(stickersSet);
                                                         break;
                                                 }
                                             }
                                         }, false);
                                         final byte b7 = 1;
-                                        K.l(R.drawable.msg_link, fj6.M0(2131744283, null), new Runnable() { // from class: tdb
+                                        K.l(R.drawable.msg_link, rf6.M0(2131744281, null), new Runnable() { // from class: s6b
                                             @Override // java.lang.Runnable
                                             public final void run() {
                                                 switch (b7) {
                                                     case 0:
-                                                        stickersActivity.r0(stickersSet);
+                                                        stickersActivity.q0(stickersSet);
                                                         break;
                                                     case 1:
                                                         StickersActivity stickersActivity2 = stickersActivity;
-                                                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = stickersSet;
+                                                        dpd dpdVar2 = stickersSet;
                                                         stickersActivity2.getClass();
                                                         try {
-                                                            ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", stickersActivity2.p0(tL_messages_stickerSet2)));
-                                                            v41.j(stickersActivity2).j();
+                                                            ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", stickersActivity2.o0(dpdVar2)));
+                                                            j41.j(stickersActivity2).j();
                                                             break;
                                                         } catch (Exception e) {
-                                                            ug4.g(e, true);
+                                                            qe4.g(e, true);
                                                             return;
                                                         }
                                                     case 2:
                                                         StickersActivity stickersActivity3 = stickersActivity;
-                                                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = stickersSet;
+                                                        dpd dpdVar3 = stickersSet;
                                                         stickersActivity3.getClass();
                                                         try {
                                                             Intent intent = new Intent("android.intent.action.SEND");
                                                             intent.setType("text/plain");
-                                                            intent.putExtra("android.intent.extra.TEXT", stickersActivity3.p0(tL_messages_stickerSet3));
-                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, fj6.M0(2131744266, null)), 500);
+                                                            intent.putExtra("android.intent.extra.TEXT", stickersActivity3.o0(dpdVar3));
+                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, rf6.M0(2131744264, null)), 500);
                                                             break;
                                                         } catch (Exception e2) {
-                                                            ug4.g(e2, true);
+                                                            qe4.g(e2, true);
                                                             return;
                                                         }
                                                     default:
-                                                        stickersActivity.q0(stickersSet);
+                                                        stickersActivity.p0(stickersSet);
                                                         break;
                                                 }
                                             }
                                         }, !stickersSet.set.official);
-                                        K.b(R.drawable.msg_reorder, fj6.M0(2131744271, null), new o1b(stickersActivity, kdbVar, (byte) 23), false);
+                                        K.b(R.drawable.msg_reorder, rf6.M0(2131744269, null), new jua(stickersActivity, j6bVar, (byte) 23), false);
                                         final byte b8 = 2;
-                                        K.l(R.drawable.msg_share, fj6.M0(2131744266, null), new Runnable() { // from class: tdb
+                                        K.l(R.drawable.msg_share, rf6.M0(2131744264, null), new Runnable() { // from class: s6b
                                             @Override // java.lang.Runnable
                                             public final void run() {
                                                 switch (b8) {
                                                     case 0:
-                                                        stickersActivity.r0(stickersSet);
+                                                        stickersActivity.q0(stickersSet);
                                                         break;
                                                     case 1:
                                                         StickersActivity stickersActivity2 = stickersActivity;
-                                                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = stickersSet;
+                                                        dpd dpdVar2 = stickersSet;
                                                         stickersActivity2.getClass();
                                                         try {
-                                                            ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", stickersActivity2.p0(tL_messages_stickerSet2)));
-                                                            v41.j(stickersActivity2).j();
+                                                            ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", stickersActivity2.o0(dpdVar2)));
+                                                            j41.j(stickersActivity2).j();
                                                             break;
                                                         } catch (Exception e) {
-                                                            ug4.g(e, true);
+                                                            qe4.g(e, true);
                                                             return;
                                                         }
                                                     case 2:
                                                         StickersActivity stickersActivity3 = stickersActivity;
-                                                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = stickersSet;
+                                                        dpd dpdVar3 = stickersSet;
                                                         stickersActivity3.getClass();
                                                         try {
                                                             Intent intent = new Intent("android.intent.action.SEND");
                                                             intent.setType("text/plain");
-                                                            intent.putExtra("android.intent.extra.TEXT", stickersActivity3.p0(tL_messages_stickerSet3));
-                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, fj6.M0(2131744266, null)), 500);
+                                                            intent.putExtra("android.intent.extra.TEXT", stickersActivity3.o0(dpdVar3));
+                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, rf6.M0(2131744264, null)), 500);
                                                             break;
                                                         } catch (Exception e2) {
-                                                            ug4.g(e2, true);
+                                                            qe4.g(e2, true);
                                                             return;
                                                         }
                                                     default:
-                                                        stickersActivity.q0(stickersSet);
+                                                        stickersActivity.p0(stickersSet);
                                                         break;
                                                 }
                                             }
                                         }, !stickersSet.set.official);
                                         final byte b9 = 3;
-                                        K.m(R.drawable.msg_delete, new Runnable() { // from class: tdb
+                                        K.m(R.drawable.msg_delete, new Runnable() { // from class: s6b
                                             @Override // java.lang.Runnable
                                             public final void run() {
                                                 switch (b9) {
                                                     case 0:
-                                                        stickersActivity.r0(stickersSet);
+                                                        stickersActivity.q0(stickersSet);
                                                         break;
                                                     case 1:
                                                         StickersActivity stickersActivity2 = stickersActivity;
-                                                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = stickersSet;
+                                                        dpd dpdVar2 = stickersSet;
                                                         stickersActivity2.getClass();
                                                         try {
-                                                            ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", stickersActivity2.p0(tL_messages_stickerSet2)));
-                                                            v41.j(stickersActivity2).j();
+                                                            ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", stickersActivity2.o0(dpdVar2)));
+                                                            j41.j(stickersActivity2).j();
                                                             break;
                                                         } catch (Exception e) {
-                                                            ug4.g(e, true);
+                                                            qe4.g(e, true);
                                                             return;
                                                         }
                                                     case 2:
                                                         StickersActivity stickersActivity3 = stickersActivity;
-                                                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = stickersSet;
+                                                        dpd dpdVar3 = stickersSet;
                                                         stickersActivity3.getClass();
                                                         try {
                                                             Intent intent = new Intent("android.intent.action.SEND");
                                                             intent.setType("text/plain");
-                                                            intent.putExtra("android.intent.extra.TEXT", stickersActivity3.p0(tL_messages_stickerSet3));
-                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, fj6.M0(2131744266, null)), 500);
+                                                            intent.putExtra("android.intent.extra.TEXT", stickersActivity3.o0(dpdVar3));
+                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, rf6.M0(2131744264, null)), 500);
                                                             break;
                                                         } catch (Exception e2) {
-                                                            ug4.g(e2, true);
+                                                            qe4.g(e2, true);
                                                             return;
                                                         }
                                                     default:
-                                                        stickersActivity.q0(stickersSet);
+                                                        stickersActivity.p0(stickersSet);
                                                         break;
                                                 }
                                             }
-                                        }, fj6.M0(2131744275, null), !stickersSet.set.official, true);
-                                        K.j0 = ex7.T2;
+                                        }, rf6.M0(2131744273, null), !stickersSet.set.official, true);
+                                        K.j0 = ws7.T2;
                                         K.c0();
                                         break;
                                     }
                                     break;
                                 case 1:
-                                    stickersActivity.v0(view);
+                                    stickersActivity.u0(view);
                                     break;
                                 default:
-                                    stickersActivity.u0(view);
+                                    stickersActivity.t0(view);
                                     break;
                             }
                         }
                     };
-                    M2.u = arrayList3.contains(Long.valueOf(jucVar.set.id));
+                    M2.u = arrayList3.contains(Long.valueOf(szcVar.set.id));
                     arrayList.add(M2);
                 }
                 if (z) {
-                    v6f c = v6f.c(8, R.drawable.msg2_trending, fj6.M0(2131744861, null));
+                    aff c = aff.c(8, R.drawable.msg2_trending, rf6.M0(2131744861, null));
                     c.r = true;
                     arrayList.add(c);
                 }
@@ -1065,12 +1045,12 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements ax7
             b5 = 5;
         }
         if (b2 == b5) {
-            arrayList.add(v6f.E(k0(fj6.M0(b2 == b5 ? 2131751108 : 2131744286, null))));
+            arrayList.add(aff.E(j0(rf6.M0(b2 == b5 ? 2131751108 : 2131744284, null))));
         }
     }
 
-    public final ArrayList o0() {
-        zz6 e0 = zz6.e0(this.currentAccount);
+    public final ArrayList n0() {
+        cw6 e0 = cw6.e0(this.currentAccount);
         ArrayList[] arrayListArr = e0.w0;
         if (this.s != 5) {
             return arrayListArr[0];
@@ -1078,13 +1058,21 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements ax7
         ArrayList arrayList = new ArrayList(arrayListArr[1]);
         int i = 0;
         while (i < arrayList.size()) {
-            if (arrayList.get(i) == null || e0.E0(((juc) arrayList.get(i)).set.id, false)) {
+            if (arrayList.get(i) == null || e0.E0(((szc) arrayList.get(i)).set.id, false)) {
                 arrayList.remove(i);
                 i--;
             }
             i++;
         }
         return arrayList;
+    }
+
+    public final String o0(dpd dpdVar) {
+        Locale locale = Locale.US;
+        StringBuilder sb = new StringBuilder("https://");
+        sb.append(gg7.w1(this.currentAccount).S2);
+        sb.append("/");
+        return String.format(locale, c50.k(sb, dpdVar.set.emojis ? "addemoji" : "addstickers", "/%s"), dpdVar.set.short_name);
     }
 
     @Override // org.telegram.ui.ActionBar.e
@@ -1095,28 +1083,28 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements ax7
         if (!z) {
             return false;
         }
-        m0();
+        l0();
         return false;
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final boolean onFragmentCreate() {
         super.onFragmentCreate();
-        zz6 e0 = zz6.e0(this.currentAccount);
+        cw6 e0 = cw6.e0(this.currentAccount);
         byte b = this.s;
         e0.E(b);
         if (b == 0) {
-            zz6.e0(this.currentAccount).A();
-            zz6.e0(this.currentAccount).E(1);
-            zz6.e0(this.currentAccount).E(5);
+            cw6.e0(this.currentAccount).A();
+            cw6.e0(this.currentAccount).E(1);
+            cw6.e0(this.currentAccount).E(5);
         } else if (b == 6) {
-            zz6.e0(this.currentAccount).z();
-            ex7.f(this.currentAccount).b(this, ex7.C0);
+            cw6.e0(this.currentAccount).z();
+            ws7.f(this.currentAccount).b(this, ws7.C0);
         }
-        ex7.f(this.currentAccount).b(this, ex7.z0);
-        ex7.f(this.currentAccount).b(this, ex7.b1);
-        ex7.f(this.currentAccount).b(this, ex7.B0);
-        ex7.f(this.currentAccount).b(this, ex7.o5);
+        ws7.f(this.currentAccount).b(this, ws7.z0);
+        ws7.f(this.currentAccount).b(this, ws7.b1);
+        ws7.f(this.currentAccount).b(this, ws7.B0);
+        ws7.f(this.currentAccount).b(this, ws7.o5);
         return true;
     }
 
@@ -1124,66 +1112,58 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements ax7
     public final void onFragmentDestroy() {
         super.onFragmentDestroy();
         if (this.s == 6) {
-            ex7.f(this.currentAccount).n(this, ex7.C0);
+            ws7.f(this.currentAccount).n(this, ws7.C0);
         }
-        ex7.f(this.currentAccount).n(this, ex7.z0);
-        ex7.f(this.currentAccount).n(this, ex7.b1);
-        ex7.f(this.currentAccount).n(this, ex7.B0);
-        ex7.f(this.currentAccount).n(this, ex7.o5);
+        ws7.f(this.currentAccount).n(this, ws7.z0);
+        ws7.f(this.currentAccount).n(this, ws7.b1);
+        ws7.f(this.currentAccount).n(this, ws7.B0);
+        ws7.f(this.currentAccount).n(this, ws7.o5);
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final void onResume() {
         super.onResume();
-        l8f l8fVar = this.a;
-        if (l8fVar != null) {
-            l8fVar.j3.O(true);
+        pgf pgfVar = this.a;
+        if (pgfVar != null) {
+            pgfVar.j3.O(true);
         }
     }
 
-    public final String p0(TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
-        Locale locale = Locale.US;
-        StringBuilder sb = new StringBuilder("https://");
-        sb.append(mk7.w1(this.currentAccount).S2);
-        sb.append("/");
-        return String.format(locale, h50.k(sb, tL_messages_stickerSet.set.emojis ? "addemoji" : "addstickers", "/%s"), tL_messages_stickerSet.set.short_name);
+    public final /* synthetic */ void p0(dpd dpdVar) {
+        cw6.e0(this.currentAccount).j2(getParentActivity(), dpdVar, 0, this, true, true);
     }
 
-    public final /* synthetic */ void q0(TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
-        zz6.e0(this.currentAccount).j2(getParentActivity(), tL_messages_stickerSet, 0, this, true, true);
-    }
-
-    public final /* synthetic */ void r0(TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
-        zz6.e0(this.currentAccount).j2(getParentActivity(), tL_messages_stickerSet, !tL_messages_stickerSet.set.archived ? 1 : 2, this, true, true);
+    public final /* synthetic */ void q0(dpd dpdVar) {
+        cw6.e0(this.currentAccount).j2(getParentActivity(), dpdVar, !dpdVar.set.archived ? 1 : 2, this, true, true);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public final void s0(int i, ArrayList arrayList) {
+    public final void r0(int i, ArrayList arrayList) {
         final byte b;
         ArrayList[] arrayListArr;
         int i2;
         int i3;
-        m0();
-        final zz6 e0 = zz6.e0(this.currentAccount);
+        l0();
+        final cw6 e0 = cw6.e0(this.currentAccount);
         int i4 = 1;
         int i5 = i == 1 ? 0 : 1;
         long[] jArr = e0.b0;
         ArrayList[] arrayListArr2 = e0.K;
         int size = arrayList.size();
-        ArrayList<oac> arrayList2 = new ArrayList<>(size);
+        ArrayList<q6c> arrayList2 = new ArrayList<>(size);
         int i6 = 0;
         while (true) {
             b = this.s;
             if (i6 >= size) {
                 break;
             }
-            TLRPC.StickerSet stickerSet = (TLRPC.StickerSet) arrayList.get(i6);
-            wac wacVar = new wac();
-            wacVar.access_hash = stickerSet.access_hash;
-            wacVar.id = stickerSet.id;
-            arrayList2.add(wacVar);
+            rzc rzcVar = (rzc) arrayList.get(i6);
+            a7c a7cVar = new a7c();
+            a7cVar.access_hash = rzcVar.access_hash;
+            a7cVar.id = rzcVar.id;
+            arrayList2.add(a7cVar);
             if (i5 != 0) {
-                stickerSet.archived = i5 == i4 ? i4 : 0;
+                rzcVar.archived = i5 == i4 ? i4 : 0;
             }
             int size2 = arrayListArr2[b].size();
             int i7 = 0;
@@ -1194,16 +1174,16 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements ax7
                     i3 = i5;
                     break;
                 }
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) arrayListArr2[b].get(i7);
+                dpd dpdVar = (dpd) arrayListArr2[b].get(i7);
                 i2 = i4;
                 i3 = i5;
                 byte b2 = b;
                 arrayListArr = arrayListArr2;
-                if (tL_messages_stickerSet.set.id == wacVar.id) {
+                if (dpdVar.set.id == a7cVar.id) {
                     arrayListArr[b2].remove(i7);
-                    e0.M.l(tL_messages_stickerSet.set.id);
-                    e0.N.l(tL_messages_stickerSet.set.id);
-                    e0.R.remove(tL_messages_stickerSet.set.short_name);
+                    e0.M.l(dpdVar.set.id);
+                    e0.N.l(dpdVar.set.id);
+                    e0.R.remove(dpdVar.set.short_name);
                     break;
                 }
                 i7++;
@@ -1220,203 +1200,198 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements ax7
         ArrayList[] arrayListArr3 = arrayListArr2;
         boolean z = i4;
         final int i8 = i5;
-        long t = zz6.t(arrayListArr3[b]);
+        long t = cw6.t(arrayListArr3[b]);
         jArr[b] = t;
         e0.O1(b, e0.c0[b], t, arrayListArr3[b]);
-        ex7 notificationCenter = e0.getNotificationCenter();
+        ws7 notificationCenter = e0.getNotificationCenter();
         Object[] objArr = new Object[2];
         objArr[0] = Integer.valueOf(b);
         objArr[z ? 1 : 0] = Boolean.TRUE;
-        notificationCenter.k(ex7.z0, objArr);
-        u6e u6eVar = new u6e();
-        u6eVar.stickersets = new ArrayList<>();
-        u6eVar.stickersets = arrayList2;
+        notificationCenter.k(ws7.z0, objArr);
+        vfe vfeVar = new vfe();
+        vfeVar.stickersets = new ArrayList<>();
+        vfeVar.stickersets = arrayList2;
         if (i8 == 0) {
-            u6eVar.uninstall = z;
+            vfeVar.uninstall = z;
         } else if (i8 == z) {
-            u6eVar.archive = z;
+            vfeVar.archive = z;
         }
-        e0.getConnectionsManager().sendRequest(u6eVar, new RequestDelegate() { // from class: wx6
+        e0.getConnectionsManager().sendRequest(vfeVar, new RequestDelegate() { // from class: bu6
             @Override // org.telegram.tgnet.RequestDelegate
-            public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-                final zz6 zz6Var = zz6.this;
+            public final void run(final TLObject tLObject, jxb jxbVar) {
+                final cw6 cw6Var = cw6.this;
                 boolean z2 = i8;
                 final StickersActivity stickersActivity = this;
                 final byte b3 = b;
                 final int i9 = z2 ? 1 : 0;
-                nm.h3(new Runnable() { // from class: qy6
+                pm.h3(new Runnable() { // from class: tu6
                     @Override // java.lang.Runnable
                     public final void run() {
-                        zz6 zz6Var2 = zz6.this;
+                        cw6 cw6Var2 = cw6.this;
                         boolean z3 = i9;
                         byte b4 = b3;
                         if (!z3) {
-                            zz6Var2.d1(b4, false, true);
+                            cw6Var2.d1(b4, false, true);
                             return;
                         }
                         TLObject tLObject2 = tLObject;
-                        if (tLObject2 instanceof vgd) {
-                            zz6Var2.E1(stickersActivity, true, b4, (vgd) tLObject2);
+                        if (tLObject2 instanceof fpd) {
+                            cw6Var2.E1(stickersActivity, true, b4, (fpd) tLObject2);
                         }
-                        zz6Var2.e1(b4, false, false, true, null);
+                        cw6Var2.e1(b4, false, false, true, null);
                     }
                 });
             }
         });
     }
 
-    public final void t0(v6f v6fVar, View view) {
-        Object obj = v6fVar.H;
-        if (obj instanceof TLRPC.TL_messages_stickerSet) {
-            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
+    public final void s0(aff affVar, View view) {
+        Object obj = affVar.H;
+        if (obj instanceof dpd) {
+            dpd dpdVar = (dpd) obj;
             if (!this.x.isEmpty()) {
-                z0((kdb) view);
+                y0((j6b) view);
                 return;
             }
-            ArrayList<TLRPC.Document> arrayList = tL_messages_stickerSet.documents;
+            ArrayList<TLRPC.Document> arrayList = dpdVar.documents;
             if (arrayList == null || arrayList.isEmpty()) {
                 return;
             }
-            TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
-            if (stickerSet == null || !stickerSet.emojis) {
-                showDialog(new meb(getParentActivity(), this, null, tL_messages_stickerSet, null, null));
+            rzc rzcVar = dpdVar.set;
+            if (rzcVar == null || !rzcVar.emojis) {
+                showDialog(new l7b(getParentActivity(), this, null, dpdVar, null, null));
                 return;
             }
             ArrayList arrayList2 = new ArrayList();
-            wac wacVar = new wac();
-            TLRPC.StickerSet stickerSet2 = tL_messages_stickerSet.set;
-            wacVar.id = stickerSet2.id;
-            wacVar.access_hash = stickerSet2.access_hash;
-            arrayList2.add(wacVar);
-            showDialog(new f24(this, getParentActivity(), getResourceProvider(), arrayList2));
+            a7c a7cVar = new a7c();
+            rzc rzcVar2 = dpdVar.set;
+            a7cVar.id = rzcVar2.id;
+            a7cVar.access_hash = rzcVar2.access_hash;
+            arrayList2.add(a7cVar);
+            showDialog(new l04(this, getParentActivity(), getResourceProvider(), arrayList2));
         }
-        boolean z = obj instanceof juc;
+        boolean z = obj instanceof szc;
         byte b = this.s;
         if (z) {
-            wac wacVar2 = new wac();
-            TLRPC.StickerSet stickerSet3 = ((juc) obj).set;
-            wacVar2.id = stickerSet3.id;
-            wacVar2.access_hash = stickerSet3.access_hash;
+            a7c a7cVar2 = new a7c();
+            rzc rzcVar3 = ((szc) obj).set;
+            a7cVar2.id = rzcVar3.id;
+            a7cVar2.access_hash = rzcVar3.access_hash;
             if (b != 5) {
-                showDialog(new meb(getParentActivity(), this, wacVar2, null, null, null));
+                showDialog(new l7b(getParentActivity(), this, a7cVar2, null, null, null));
                 return;
             }
             ArrayList arrayList3 = new ArrayList(1);
-            arrayList3.add(wacVar2);
-            showDialog(new f24(this, getParentActivity(), getResourceProvider(), arrayList3));
+            arrayList3.add(a7cVar2);
+            showDialog(new l04(this, getParentActivity(), getResourceProvider(), arrayList3));
             return;
         }
-        switch (v6fVar.d) {
+        switch (affVar.d) {
             case 1:
             case 8:
                 if (b == 5) {
                     ArrayList arrayList4 = new ArrayList();
-                    ArrayList o0 = o0();
-                    if (o0 != null) {
-                        for (int i = 0; i < o0.size(); i++) {
-                            juc jucVar = (juc) o0.get(i);
-                            if (jucVar != null && jucVar.set != null) {
-                                wac wacVar3 = new wac();
-                                TLRPC.StickerSet stickerSet4 = jucVar.set;
-                                wacVar3.id = stickerSet4.id;
-                                wacVar3.access_hash = stickerSet4.access_hash;
-                                arrayList4.add(wacVar3);
+                    ArrayList n0 = n0();
+                    if (n0 != null) {
+                        for (int i = 0; i < n0.size(); i++) {
+                            szc szcVar = (szc) n0.get(i);
+                            if (szcVar != null && szcVar.set != null) {
+                                a7c a7cVar3 = new a7c();
+                                rzc rzcVar4 = szcVar.set;
+                                a7cVar3.id = rzcVar4.id;
+                                a7cVar3.access_hash = rzcVar4.access_hash;
+                                arrayList4.add(a7cVar3);
                             }
                         }
                     }
-                    zz6.e0(this.currentAccount).g1(true, true);
-                    showDialog(new f24(this, getParentActivity(), getResourceProvider(), arrayList4));
+                    cw6.e0(this.currentAccount).g1(true, true);
+                    showDialog(new l04(this, getParentActivity(), getResourceProvider(), arrayList4));
                     break;
                 } else {
-                    o4f o4fVar = new o4f(getParentActivity(), this, new y4f(getParentActivity(), new wdb(this), new juc[10], new LongSparseArray(), new LongSparseArray(), null, null), null);
-                    this.c = o4fVar;
-                    o4fVar.show();
+                    vcf vcfVar = new vcf(getParentActivity(), this, new edf(getParentActivity(), new v6b(this), new szc[10], new LongSparseArray(), new LongSparseArray(), null, null), null);
+                    this.c = vcfVar;
+                    vcfVar.show();
                     break;
                 }
             case 2:
-                presentFragment(new st(b));
+                presentFragment(new tt(b));
                 break;
             case 3:
                 presentFragment(new StickersActivity(5, null));
                 break;
             case 4:
-                presentFragment(new re9());
+                presentFragment(new g99());
                 break;
             case 5:
-                h16 K = h16.K(this, view);
-                K.h(new de(view, (byte) 7), fj6.M0(2131743816, null), apa.C == 0);
-                K.h(new de(view, (byte) 8), fj6.M0(2131743815, null), apa.C == 1);
-                K.h(new de(view, (byte) 9), fj6.M0(2131743814, null), apa.C == 2);
+                wx5 K = wx5.K(this, view);
+                K.h(new fe(view, (byte) 7), rf6.M0(2131743814, null), oia.C == 0);
+                K.h(new fe(view, (byte) 8), rf6.M0(2131743813, null), oia.C == 1);
+                K.h(new fe(view, (byte) 9), rf6.M0(2131743812, null), oia.C == 2);
                 K.c0();
                 break;
             case 6:
-                apa.P0 = !apa.P0;
-                SharedPreferences.Editor edit = mk7.g1().edit();
-                edit.putBoolean("allowBigEmoji", apa.P0);
+                oia.P0 = !oia.P0;
+                SharedPreferences.Editor edit = gg7.g1().edit();
+                edit.putBoolean("allowBigEmoji", oia.P0);
                 edit.apply();
-                ((tie) view).setChecked(apa.P0);
+                ((vre) view).setChecked(oia.P0);
                 break;
             case 7:
-                apa.P();
-                ((tie) view).setChecked(apa.V);
+                oia.P();
+                ((vre) view).setChecked(oia.V);
                 break;
             case 9:
-                apa.D = !apa.D;
-                SharedPreferences.Editor edit2 = mk7.g1().edit();
-                edit2.putBoolean("suggestAnimatedEmoji", apa.D);
+                oia.D = !oia.D;
+                SharedPreferences.Editor edit2 = gg7.g1().edit();
+                edit2.putBoolean("suggestAnimatedEmoji", oia.D);
                 edit2.apply();
-                ((tie) view).setChecked(apa.D);
+                ((vre) view).setChecked(oia.D);
                 break;
         }
     }
 
-    public final void u0(View view) {
-        vc4 vc4Var = (vc4) view.getParent();
-        juc stickerSet = vc4Var.getStickerSet();
+    public final void t0(View view) {
+        ua4 ua4Var = (ua4) view.getParent();
+        szc stickerSet = ua4Var.getStickerSet();
         Long valueOf = Long.valueOf(stickerSet.set.id);
         ArrayList arrayList = this.f;
         if (arrayList.contains(valueOf)) {
             return;
         }
         arrayList.add(Long.valueOf(stickerSet.set.id));
-        vc4Var.f.a(true, true);
-        boolean z = vc4Var.w;
+        ua4Var.f.a(true, true);
+        boolean z = ua4Var.w;
         int i = this.currentAccount;
         if (z) {
-            zz6.e0(i).j2(getParentActivity(), stickerSet, 0, this, false, false);
+            cw6.e0(i).j2(getParentActivity(), stickerSet, 0, this, false, false);
         } else {
-            zz6.e0(i).j2(getParentActivity(), stickerSet, 2, this, false, false);
+            cw6.e0(i).j2(getParentActivity(), stickerSet, 2, this, false, false);
         }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r12v5 */
-    /* JADX WARN: Type inference failed for: r12v6, types: [juc] */
+    /* JADX WARN: Type inference failed for: r12v6, types: [szc] */
     /* JADX WARN: Type inference failed for: r12v9 */
-    public final void v0(View view) {
-        kdb kdbVar;
-        TLRPC.TL_messages_stickerSet stickersSet;
+    public final void u0(View view) {
+        j6b j6bVar;
+        dpd stickersSet;
         ?? r12;
         if (view == null || !(view.getParent() instanceof ViewGroup)) {
             return;
         }
         ViewGroup viewGroup = (ViewGroup) view.getParent();
-        if (!(viewGroup.getParent() instanceof kdb) || (stickersSet = (kdbVar = (kdb) viewGroup.getParent()).getStickersSet()) == null || stickersSet.set == null) {
+        if (!(viewGroup.getParent() instanceof j6b) || (stickersSet = (j6bVar = (j6b) viewGroup.getParent()).getStickersSet()) == null || stickersSet.set == null) {
             return;
         }
         int i = 0;
-        if (kdbVar.H != view) {
-            if (kdbVar.I == view) {
-                zz6.e0(this.currentAccount).j2(getParentActivity(), stickersSet, 0, this, false, true);
+        if (j6bVar.H != view) {
+            if (j6bVar.I == view) {
+                cw6.e0(this.currentAccount).j2(getParentActivity(), stickersSet, 0, this, false, true);
                 return;
             } else {
-                if (kdbVar.J == view) {
-                    showDialog(new dv8((org.telegram.ui.ActionBar.e) this, 11, false));
+                if (j6bVar.J == view) {
+                    showDialog(new gq8((org.telegram.ui.ActionBar.e) this, 11, false));
                     return;
                 }
                 return;
@@ -1428,8 +1403,8 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements ax7
                 r12 = 0;
                 break;
             } else {
-                if (stickersSet.set.id == ((juc) arrayList.get(i)).set.id) {
-                    r12 = (juc) arrayList.get(i);
+                if (stickersSet.set.id == ((szc) arrayList.get(i)).set.id) {
+                    r12 = (szc) arrayList.get(i);
                     break;
                 }
                 i++;
@@ -1444,10 +1419,15 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements ax7
                 arrayList2.add(Long.valueOf(r12.set.id));
             }
         }
-        zz6.e0(this.currentAccount).j2(getParentActivity(), r12 == 0 ? stickersSet : r12, 2, this, false, false);
+        cw6.e0(this.currentAccount).j2(getParentActivity(), r12 == 0 ? stickersSet : r12, 2, this, false, false);
     }
 
-    public final void w0(int i) {
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
+    }
+
+    public final void v0(int i) {
         StickersActivity stickersActivity;
         String M0;
         TextView textView;
@@ -1456,27 +1436,27 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements ax7
             StringBuilder sb = new StringBuilder();
             int size = this.d.size();
             for (int i3 = 0; i3 < size; i3++) {
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) this.d.get(i3);
-                if (this.x.contains(Long.valueOf(tL_messages_stickerSet.set.id))) {
+                dpd dpdVar = (dpd) this.d.get(i3);
+                if (this.x.contains(Long.valueOf(dpdVar.set.id))) {
                     if (sb.length() != 0) {
                         sb.append("\n");
                     }
-                    sb.append(p0(tL_messages_stickerSet));
+                    sb.append(o0(dpdVar));
                 }
             }
             String sb2 = sb.toString();
-            noa C0 = noa.C0(this.fragmentView.getContext(), null, sb2, false, sb2);
-            C0.m2 = new q8b(this, (byte) 1);
-            C0.show();
+            bia B0 = bia.B0(this.fragmentView.getContext(), null, sb2, false, sb2);
+            B0.m2 = new w6b(this, (byte) 0);
+            B0.show();
             return;
         }
         if (i == 0 || i == 1) {
             ArrayList arrayList = new ArrayList(this.x.size());
             int size2 = this.d.size();
             for (int i4 = 0; i4 < size2; i4++) {
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) this.d.get(i4);
-                if (this.x.contains(Long.valueOf(tL_messages_stickerSet2.set.id))) {
-                    arrayList.add(tL_messages_stickerSet2.set);
+                dpd dpdVar2 = (dpd) this.d.get(i4);
+                if (this.x.contains(Long.valueOf(dpdVar2.set.id))) {
+                    arrayList.add(dpdVar2.set);
                 }
             }
             int size3 = arrayList.size();
@@ -1484,22 +1464,22 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements ax7
                 if (size3 != 1) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
                     if (i == 1) {
-                        alertDialog$Builder.a.V = fj6.a0(null, null, 2131751417, fj6.G(size3, "StickerSets", new Object[0]));
-                        alertDialog$Builder.a.X = fj6.a0(null, null, 2131751416, Integer.valueOf(size3));
-                        M0 = fj6.M0(2131751521, null);
+                        alertDialog$Builder.a.V = rf6.a0(null, null, 2131751417, rf6.G(size3, "StickerSets", new Object[0]));
+                        alertDialog$Builder.a.X = rf6.a0(null, null, 2131751416, Integer.valueOf(size3));
+                        M0 = rf6.M0(2131751521, null);
                     } else {
-                        alertDialog$Builder.a.V = fj6.a0(null, null, 2131754095, fj6.G(size3, "StickerSets", new Object[0]));
-                        alertDialog$Builder.a.X = fj6.a0(null, null, 2131754094, Integer.valueOf(size3));
-                        M0 = fj6.M0(2131754125, null);
+                        alertDialog$Builder.a.V = rf6.a0(null, null, 2131754095, rf6.G(size3, "StickerSets", new Object[0]));
+                        alertDialog$Builder.a.X = rf6.a0(null, null, 2131754094, Integer.valueOf(size3));
+                        M0 = rf6.M0(2131754125, null);
                     }
-                    alertDialog$Builder.j(M0, new tg(this, arrayList, i, (byte) 17));
-                    alertDialog$Builder.g(fj6.M0(2131752532, null), null);
-                    ze zeVar = alertDialog$Builder.a;
-                    showDialog(zeVar);
-                    if (i != 1 || (textView = (TextView) zeVar.d(-1)) == null) {
+                    alertDialog$Builder.j(M0, new ug(this, arrayList, i, (byte) 17));
+                    alertDialog$Builder.g(rf6.M0(2131752532, null), null);
+                    bf bfVar = alertDialog$Builder.a;
+                    showDialog(bfVar);
+                    if (i != 1 || (textView = (TextView) bfVar.d(-1)) == null) {
                         return;
                     }
-                    ane.X(textView, yle.k7, null);
+                    bwe.X(textView, ave.k7, null);
                     return;
                 }
                 int size4 = this.d.size();
@@ -1508,102 +1488,102 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements ax7
                         stickersActivity = this;
                         break;
                     }
-                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = (TLRPC.TL_messages_stickerSet) this.d.get(i2);
-                    if (!this.x.contains(Long.valueOf(tL_messages_stickerSet3.set.id))) {
+                    dpd dpdVar3 = (dpd) this.d.get(i2);
+                    if (!this.x.contains(Long.valueOf(dpdVar3.set.id))) {
                         i2++;
                     } else if (i == 0) {
                         stickersActivity = this;
-                        zz6.e0(this.currentAccount).j2(getParentActivity(), tL_messages_stickerSet3, !tL_messages_stickerSet3.set.archived ? 1 : 2, stickersActivity, true, true);
+                        cw6.e0(this.currentAccount).j2(getParentActivity(), dpdVar3, !dpdVar3.set.archived ? 1 : 2, stickersActivity, true, true);
                     } else {
                         stickersActivity = this;
                         if (i == 1) {
-                            zz6.e0(stickersActivity.currentAccount).j2(stickersActivity.getParentActivity(), tL_messages_stickerSet3, 0, stickersActivity, true, true);
+                            cw6.e0(stickersActivity.currentAccount).j2(stickersActivity.getParentActivity(), dpdVar3, 0, stickersActivity, true, true);
                         } else if (i == 2) {
                             try {
                                 Intent intent = new Intent("android.intent.action.SEND");
                                 intent.setType("text/plain");
-                                intent.putExtra("android.intent.extra.TEXT", stickersActivity.p0(tL_messages_stickerSet3));
-                                stickersActivity.getParentActivity().startActivityForResult(Intent.createChooser(intent, fj6.M0(2131744266, null)), 500);
+                                intent.putExtra("android.intent.extra.TEXT", stickersActivity.o0(dpdVar3));
+                                stickersActivity.getParentActivity().startActivityForResult(Intent.createChooser(intent, rf6.M0(2131744264, null)), 500);
                             } catch (Exception e) {
-                                ug4.g(e, true);
+                                qe4.g(e, true);
                             }
                         } else if (i == 3) {
                             try {
-                                ((ClipboardManager) org.telegram.messenger.a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", stickersActivity.p0(tL_messages_stickerSet3)));
-                                v41.j(stickersActivity).j();
+                                ((ClipboardManager) org.telegram.messenger.a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", stickersActivity.o0(dpdVar3)));
+                                j41.j(stickersActivity).j();
                             } catch (Exception e2) {
-                                ug4.g(e2, true);
+                                qe4.g(e2, true);
                             }
                         } else if (i == 4) {
                             HashSet hashSet = stickersActivity.x;
-                            boolean contains = hashSet.contains(Long.valueOf(tL_messages_stickerSet3.set.id));
-                            TLRPC.StickerSet stickerSet = tL_messages_stickerSet3.set;
+                            boolean contains = hashSet.contains(Long.valueOf(dpdVar3.set.id));
+                            rzc rzcVar = dpdVar3.set;
                             if (contains) {
-                                hashSet.remove(Long.valueOf(stickerSet.id));
+                                hashSet.remove(Long.valueOf(rzcVar.id));
                             } else {
-                                hashSet.add(Long.valueOf(stickerSet.id));
+                                hashSet.add(Long.valueOf(rzcVar.id));
                             }
                             stickersActivity.a.j3.O(true);
-                            stickersActivity.l0();
+                            stickersActivity.k0();
                         }
                     }
                 }
-                stickersActivity.m0();
+                stickersActivity.l0();
             }
         }
     }
 
-    public final void x0() {
+    public final void w0() {
         if (this.r) {
             this.r = false;
-            zz6 e0 = zz6.e0(this.currentAccount);
+            cw6 e0 = cw6.e0(this.currentAccount);
             long[] jArr = e0.b0;
             ArrayList[] arrayListArr = e0.K;
             byte b = this.s;
-            jArr[b] = zz6.t(arrayListArr[b]);
+            jArr[b] = cw6.t(arrayListArr[b]);
             this.n++;
-            o4e o4eVar = new o4e();
-            o4eVar.masks = b == 1;
-            o4eVar.emojis = b == 5;
+            pde pdeVar = new pde();
+            pdeVar.masks = b == 1;
+            pdeVar.emojis = b == 5;
             int i = 0;
             while (i < this.d.size()) {
-                i = zkg.f(i, 1, ((TLRPC.TL_messages_stickerSet) this.d.get(i)).set.id, o4eVar.order);
+                i = emg.f(i, 1, ((dpd) this.d.get(i)).set.id, pdeVar.order);
             }
-            ConnectionsManager.getInstance(this.currentAccount).sendRequest(o4eVar, new dra(this, (byte) 4));
-            ex7.f(this.currentAccount).k(ex7.z0, Integer.valueOf(b), Boolean.TRUE);
-            if (apa.V) {
-                apa.P();
-                v41.b0(this).I(R.raw.filter_reorder, fj6.M0(2131751260, null), fj6.M0(2131751259, null)).j();
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(pdeVar, new oka(this, (byte) 4));
+            ws7.f(this.currentAccount).k(ws7.z0, Integer.valueOf(b), Boolean.TRUE);
+            if (oia.V) {
+                oia.P();
+                j41.b0(this).I(R.raw.filter_reorder, rf6.M0(2131751260, null), rf6.M0(2131751259, null)).j();
                 this.a.j3.O(true);
             }
         }
     }
 
-    public final void y0(View view) {
-        if (view instanceof nke) {
-            nke nkeVar = (nke) view;
-            String T = zz6.e0(this.currentAccount).T();
+    public final void x0(View view) {
+        if (view instanceof pte) {
+            pte pteVar = (pte) view;
+            String T = cw6.e0(this.currentAccount).T();
             if (T != null) {
                 if (T.startsWith("animated_")) {
                     try {
-                        cn m = cn.m(this.currentAccount, Long.parseLong(T.substring(9)), null, 2);
-                        m.b(nkeVar.getValueBackupImageView());
-                        nkeVar.getValueBackupImageView().setImageDrawable(m);
+                        en m = en.m(this.currentAccount, Long.parseLong(T.substring(9)), null, 2);
+                        m.b(pteVar.getValueBackupImageView());
+                        pteVar.getValueBackupImageView().setImageDrawable(m);
                         return;
                     } catch (Exception unused) {
                         return;
                     }
                 }
-                lsb lsbVar = (lsb) zz6.e0(this.currentAccount).r.get(T);
-                if (lsbVar != null) {
-                    nkeVar.getValueBackupImageView().getImageReceiver().b0(au5.b(lsbVar.center_icon), "100_100_lastreactframe", bt3.d(lsbVar.static_icon.thumbs, yle.U6, 1.0f, false), "webp", lsbVar, 1);
+                blb blbVar = (blb) cw6.e0(this.currentAccount).r.get(T);
+                if (blbVar != null) {
+                    pteVar.getValueBackupImageView().getImageReceiver().b0(tq5.c(blbVar.center_icon), "100_100_lastreactframe", lr3.d(blbVar.static_icon.thumbs, ave.U6, 1.0f, false), "webp", blbVar, 1);
                 }
             }
         }
     }
 
-    public final void z0(kdb kdbVar) {
-        TLRPC.TL_messages_stickerSet stickersSet = kdbVar.getStickersSet();
+    public final void y0(j6b j6bVar) {
+        dpd stickersSet = j6bVar.getStickersSet();
         if (stickersSet == null) {
             return;
         }
@@ -1611,12 +1591,32 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements ax7
         HashSet hashSet = this.x;
         if (hashSet.contains(valueOf)) {
             hashSet.remove(Long.valueOf(stickersSet.set.id));
-            kdbVar.b(false, true);
+            j6bVar.b(false, true);
         } else {
             hashSet.add(Long.valueOf(stickersSet.set.id));
-            kdbVar.b(true, true);
+            j6bVar.b(true, true);
         }
         this.a.j3.O(true);
-        l0();
+        k0();
+    }
+
+    public final void z0(ArrayList arrayList) {
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            Object obj2 = ((aff) obj).H;
+            if (obj2 instanceof dpd) {
+                arrayList2.add((dpd) obj2);
+            }
+        }
+        this.d = arrayList2;
+        this.r = true;
+        Collections.sort(cw6.e0(this.currentAccount).u0(this.s), new q01(this, (byte) 10));
+        r6b r6bVar = this.y;
+        pm.r(r6bVar);
+        pm.i3(r6bVar, 1000L);
     }
 }

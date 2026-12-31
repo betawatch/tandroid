@@ -1,77 +1,63 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.util.function.LongSupplier;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes3.dex */
-public abstract class tp6 extends bu2 {
-    public final LongSupplier d;
-    public final long e;
-    public final long f;
-    public final int g;
-    public volatile boolean h;
-    public volatile long i;
+public final class tp6 extends ReplacementSpan {
+    public static final /* synthetic */ int h = 0;
+    public final String a;
+    public final Bitmap b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final Paint f;
 
-    public tp6(String str, LongSupplier longSupplier, long j, long j2, int i) {
-        super(str);
-        this.d = longSupplier;
-        this.e = j;
-        this.f = j2;
-        this.g = i;
+    public tp6(String str, Bitmap bitmap, int i, int i2, int i3, int i4) {
+        Paint paint = new Paint(3);
+        this.f = paint;
+        this.a = str;
+        this.b = bitmap;
+        this.c = i;
+        this.d = i2;
+        this.e = i4;
+        paint.setColor(i3);
     }
 
-    @Override // bu2
-    public final boolean b(SharedPreferences.Editor editor, pcc pccVar) {
-        if (!(pccVar instanceof tcc)) {
-            return false;
+    public static tp6 a(String str, int i, float f) {
+        g36 a;
+        if (str == null || str.isEmpty() || (a = g36.a(str, f, true)) == null) {
+            return null;
         }
-        double d = ((tcc) pccVar).value;
-        if (d != Math.rint(d) || d < -9.223372036854776E18d || d >= 9.223372036854776E18d) {
-            return false;
-        }
-        long max = Math.max(this.e, Math.min(this.f, (long) d));
-        if (max == f()) {
-            return false;
-        }
-        this.i = max;
-        this.h = true;
-        editor.putLong(e(), max);
-        return true;
+        return new tp6(str, a.a, a.b, a.c, i, a.d);
     }
 
-    @Override // bu2
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.g == 2 && this.h) {
-            long j = this.i;
-            this.h = false;
-            editor.remove(e());
-            if (j != f()) {
-                return true;
-            }
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        Bitmap bitmap = this.b;
+        if (bitmap == null) {
+            return;
         }
-        return false;
+        int color = paint.getColor();
+        Paint paint2 = this.f;
+        paint2.setColor(color);
+        canvas.drawBitmap(bitmap, f, i4 - (this.d - this.e), paint2);
     }
 
-    @Override // bu2
-    public final void d(SharedPreferences sharedPreferences) {
-        try {
-            if (!sharedPreferences.contains(e())) {
-                this.h = false;
-                return;
-            }
-            this.i = Math.max(this.e, Math.min(this.f, sharedPreferences.getLong(e(), 0L)));
-            this.h = true;
-        } catch (ClassCastException e) {
-            ug4.g(e, true);
-            this.h = false;
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt != null) {
+            int i3 = this.d;
+            int i4 = this.e;
+            int i5 = -(i3 - i4);
+            fontMetricsInt.ascent = i5;
+            fontMetricsInt.top = i5;
+            fontMetricsInt.descent = i4;
+            fontMetricsInt.bottom = i4;
         }
-    }
-
-    public final long f() {
-        if (this.h) {
-            return this.i;
-        }
-        return Math.max(this.e, Math.min(this.f, this.d.getAsLong()));
+        return this.c;
     }
 }

@@ -1,39 +1,28 @@
 // default package
 
-import android.util.SparseArray;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class vi9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wi9 b;
+public final class vi9 extends bz5 {
+    public final cz5 e;
 
-    public /* synthetic */ vi9(wi9 wi9Var, byte b) {
-        this.a = b;
-        this.b = wi9Var;
+    public vi9(cz5 cz5Var) {
+        this.e = cz5Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        wi9 wi9Var = this.b;
-        switch (b) {
-            case 0:
-                SparseArray sparseArray = wi9Var.n;
-                int size = sparseArray.size();
-                for (int i = 0; i < size; i++) {
-                    ((zi9) sparseArray.valueAt(i)).getClass();
-                    zi9.a(null, null);
-                }
-                sparseArray.clear();
-                break;
-            default:
-                cj9 cj9Var = wi9Var.r;
-                if (cj9Var.H == wi9Var) {
-                    cj9Var.p();
-                    break;
-                }
-                break;
+    @Override // bz5
+    public final boolean k() {
+        return false;
+    }
+
+    @Override // bz5
+    public final void l(Throwable th) {
+        Object v = j().v();
+        boolean z = v instanceof fq2;
+        cz5 cz5Var = this.e;
+        if (z) {
+            cz5Var.resumeWith(x7i.a(((fq2) v).a));
+        } else {
+            cz5Var.resumeWith(hog.a(v));
         }
     }
 }

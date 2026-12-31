@@ -1,14 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class dx5 {
-    public final ws2 a;
-    public nf3 b;
-    public f51 c;
-    public boolean d;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
 
-    public dx5(ws2 ws2Var) {
-        this.a = ws2Var;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class dx5 extends e4 {
+    public static final Parcelable.Creator<dx5> CREATOR = new kdi((byte) 16);
+    public ArrayList a;
+    public String b;
+    public String c;
+    public ArrayList d;
+    public boolean e;
+    public String f;
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.h(parcel, 2, this.a);
+        o8i.l(parcel, 4, this.b);
+        o8i.l(parcel, 5, this.c);
+        o8i.h(parcel, 6, this.d);
+        boolean z = this.e;
+        o8i.q(parcel, 7, 4);
+        parcel.writeInt(z ? 1 : 0);
+        o8i.l(parcel, 8, this.f);
+        o8i.s(parcel, r);
     }
 }

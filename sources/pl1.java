@@ -1,47 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class pl1 extends rl1 {
-    public static final pl1 c = new pl1("CharMatcher.any()", (byte) 0);
-    public static final pl1 d = new pl1("CharMatcher.ascii()", (byte) 1);
-    public static final pl1 e = new pl1("CharMatcher.javaIsoControl()", (byte) 2);
-    public static final pl1 f = new pl1("CharMatcher.none()", (byte) 3);
-    public final String a;
-    public final /* synthetic */ byte b;
+import android.animation.ValueAnimator;
 
-    public pl1(String str, byte b) {
-        this.b = b;
-        this.a = str;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class pl1 {
+    public final byte a;
+    public int b;
+    public float c;
+    public float d;
+    public ValueAnimator e;
+    public float f = 0.0f;
+    public final /* synthetic */ rl1 g;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public pl1(rl1 rl1Var, int i) {
+        this.g = rl1Var;
+        this.a = i;
     }
 
-    @Override // vl1
-    public final boolean b(char c2) {
-        switch (this.b) {
-            case 0:
-                return true;
-            case 1:
-                return c2 <= 127;
-            case 2:
-                return c2 <= 31 || (c2 >= 127 && c2 <= 159);
-            default:
-                return false;
-        }
-    }
-
-    @Override // rl1, vl1
-    public final vl1 c() {
-        switch (this.b) {
-            case 0:
-                return f;
-            case 3:
-                return c;
-            default:
-                return super.c();
-        }
-    }
-
-    public final String toString() {
-        return this.a;
+    public final void a() {
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.e = ofFloat;
+        ofFloat.setDuration(600L);
+        this.e.setInterpolator(hh0.G1);
+        this.e.addUpdateListener(new f0(this, (byte) 28));
+        this.e.start();
     }
 }

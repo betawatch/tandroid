@@ -1,45 +1,46 @@
 // default package
 
+import android.os.Bundle;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class r99 implements Runnable {
     public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ ubf c;
-    public final /* synthetic */ e d;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ e c;
 
-    public /* synthetic */ r99(String str, ubf ubfVar, e eVar) {
-        this.b = str;
-        this.c = ubfVar;
-        this.d = eVar;
+    public /* synthetic */ r99(long j, e eVar) {
+        this.b = j;
+        this.c = eVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        e eVar = this.d;
-        ubf ubfVar = this.c;
-        String str = this.b;
+        e eVar = this.c;
+        long j = this.b;
         switch (b) {
             case 0:
-                t99.p(eVar, 0, new r99(str, ubfVar, eVar));
+                eVar.presentFragment(t4b.l0(true, eVar.getMessagesController().O0(Long.valueOf(-j))));
                 break;
             default:
-                if (str == null) {
-                    v41.b0(eVar).N(fj6.M0(2131745390, null), fj6.M0(2131751028, null)).j();
-                    break;
+                Bundle bundle = new Bundle();
+                if (j >= 0) {
+                    bundle.putLong("user_id", j);
                 } else {
-                    ubfVar.a(str);
-                    break;
+                    bundle.putLong("chat_id", -j);
                 }
+                bundle.putBoolean("my_profile", true);
+                bundle.putBoolean("open_gifts", true);
+                eVar.presentFragment(new ProfileActivity(bundle, null));
+                break;
         }
     }
 
-    public /* synthetic */ r99(e eVar, String str, ubf ubfVar) {
-        this.d = eVar;
-        this.b = str;
-        this.c = ubfVar;
+    public /* synthetic */ r99(e eVar, long j) {
+        this.c = eVar;
+        this.b = j;
     }
 }

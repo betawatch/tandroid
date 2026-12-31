@@ -1,31 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public abstract class kg9 extends bh9 {
-    public boolean E(ch9 ch9Var) {
-        return true;
-    }
+import java.util.concurrent.ThreadFactory;
 
-    public String F(int i) {
-        return null;
-    }
-
-    public void G(ch9 ch9Var, float f, int[] iArr) {
-        iArr[0] = 0;
-        iArr[1] = 0;
-    }
-
-    public float H(ch9 ch9Var) {
-        return ch9Var.computeVerticalScrollOffset() / ((e() * ch9Var.getChildAt(0).getMeasuredHeight()) - ch9Var.getMeasuredHeight());
-    }
-
-    public void I() {
-    }
-
-    public void K() {
-    }
-
-    public void J(ch9 ch9Var) {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class kg9 implements ThreadFactory {
+    @Override // java.util.concurrent.ThreadFactory
+    public final Thread newThread(Runnable runnable) {
+        return new jg9(runnable);
     }
 }

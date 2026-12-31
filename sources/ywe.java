@@ -1,79 +1,72 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ywe implements d6, yj7, t02, t18, tg9 {
-    public final /* synthetic */ xxe a;
+public final class ywe extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kxe b;
 
-    public /* synthetic */ ywe(xxe xxeVar) {
-        this.a = xxeVar;
+    public /* synthetic */ ywe(kxe kxeVar, byte b) {
+        this.a = b;
+        this.b = kxeVar;
     }
 
-    @Override // yj7
-    public final boolean b(TLRPC.TL_error tL_error) {
-        return this.a.S0(tL_error);
-    }
-
-    @Override // t02
-    public final void c(boolean z, boolean z2) {
-        xxe xxeVar = this.a;
-        xxeVar.Y0.j(xxeVar.V0.f(), z, z2);
-    }
-
-    @Override // tg9
-    public final boolean e(float f, float f2, int i, View view) {
-        return this.a.R0(view, f);
-    }
-
-    @Override // d6
-    public final void l(Canvas canvas, float f, Rect rect, Paint paint) {
-        if (apa.f()) {
-            xxe xxeVar = this.a;
-            if (xxeVar.m1 != null) {
-                canvas.save();
-                canvas.translate(0.0f, -f);
-                xxeVar.m1.n(rect.left, rect.top + f, rect.right, rect.bottom + f, canvas);
-                canvas.restore();
-                int alpha = paint.getAlpha();
-                paint.setAlpha(ex7.H2);
-                canvas.drawRect(rect, paint);
-                paint.setAlpha(alpha);
-                return;
-            }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        kxe kxeVar = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                kxeVar.C0.invalidate();
+                kxeVar.B0[1].setVisibility(8);
+                kxeVar.h2 = null;
+                break;
+            case 1:
+                kxeVar.O0[kxeVar.b1 == null ? (char) 2 : (char) 0].setVisibility(4);
+                break;
+            case 2:
+                if (kxeVar.b1 == null) {
+                    kxeVar.O0[0].setVisibility(4);
+                    break;
+                }
+                break;
+            case 3:
+                kxeVar.G0 = null;
+                break;
+            case 4:
+                if (kxeVar.I0.getTag() == null) {
+                    kxeVar.I0.setVisibility(4);
+                }
+                kxeVar.M0 = null;
+                break;
+            case 5:
+                if (kxeVar.J0.getTag() == null) {
+                    kxeVar.J0.setVisibility(4);
+                }
+                kxeVar.N0 = null;
+                break;
+            case 6:
+                ei1 ei1Var = kxeVar.m2;
+                if (ei1Var != null) {
+                    if (ei1Var.getParent() != null) {
+                        ((ViewGroup) kxeVar.m2.getParent()).removeView(kxeVar.m2);
+                    }
+                    kxeVar.m2 = null;
+                }
+                kxeVar.o2 = null;
+                super.onAnimationEnd(animator);
+                break;
+            default:
+                if (!kxeVar.u1.a()) {
+                    kxeVar.W1.setVisibility(8);
+                    break;
+                }
+                break;
         }
-        canvas.drawRect(rect, paint);
-    }
-
-    @Override // t18
-    public final b4g w1(View view, b4g b4gVar) {
-        int i = b4gVar.a.f(519).d;
-        xxe xxeVar = this.a;
-        xxeVar.k1 = i;
-        txe txeVar = xxeVar.v0;
-        if (txeVar != null) {
-            txeVar.setPadding(0, 0, 0, i);
-        }
-        awe aweVar = xxeVar.n;
-        if (aweVar != null) {
-            ((TextView) aweVar.d).setTranslationY((-xxeVar.k1) - xxeVar.j1);
-        }
-        xxeVar.h.setTranslationY(((-xxeVar.b1) - xxeVar.k1) - xxeVar.j1);
-        xxeVar.K0();
-        return b4g.b;
-    }
-
-    @Override // tg9
-    public final void j() {
-    }
-
-    @Override // tg9
-    public final void p(float f) {
     }
 }

@@ -1,16 +1,43 @@
 // default package
 
-import java.util.Random;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class pc4 extends s3 {
-    public final oc4 b = new oc4((byte) 0);
+public final /* synthetic */ class pc4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int[] b;
+    public final /* synthetic */ int c;
 
-    @Override // s3
-    public final Random a() {
-        Object obj = this.b.get();
-        obj.getClass();
-        return (Random) obj;
+    public /* synthetic */ pc4(int[] iArr, int i) {
+        this.a = (byte) 0;
+        this.c = i;
+        this.b = iArr;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        int[] iArr = this.b;
+        switch (b) {
+            case 0:
+                sc4.k.e(i, iArr[0], 0, false);
+                break;
+            case 1:
+                pm.h3(new pc4((byte) 2, i, iArr));
+                break;
+            default:
+                int i2 = iArr[0];
+                if (i2 != 0) {
+                    sc4.a(sc4.k.e(i, i2, 0, false));
+                    break;
+                }
+                break;
+        }
+    }
+
+    public /* synthetic */ pc4(byte b, int i, int[] iArr) {
+        this.a = b;
+        this.b = iArr;
+        this.c = i;
     }
 }

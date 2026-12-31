@@ -1,37 +1,27 @@
 // default package
 
-import org.telegram.ui.LaunchActivity;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ro0 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ bxb b;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ uo0 b;
 
-    public /* synthetic */ ro0(v4b v4bVar, bxb bxbVar) {
-        this.b = bxbVar;
+    public /* synthetic */ ro0(uo0 uo0Var, byte b) {
+        this.a = b;
+        this.b = uo0Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        bxb bxbVar = this.b;
+        uo0 uo0Var = this.b;
         switch (b) {
             case 0:
-                if (bxbVar != null) {
-                    ai0 ai0Var = new ai0();
-                    ai0Var.a = true;
-                    LaunchActivity.R().showAsSheet(new hq0(-bxbVar.id), ai0Var);
-                    break;
-                }
+                uo0Var.dismiss();
                 break;
             default:
-                v4b.h2(sbb.m0(bxbVar, true));
+                uo0Var.onBackPressed();
                 break;
         }
-    }
-
-    public /* synthetic */ ro0(bxb bxbVar) {
-        this.b = bxbVar;
     }
 }

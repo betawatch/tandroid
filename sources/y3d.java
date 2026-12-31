@@ -1,78 +1,32 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class y3d extends s3d {
-    @Override // s3d, org.telegram.tgnet.TLObject
+public final class y3d extends a2d {
+    public fac message;
+    public int pts;
+    public int pts_count;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateEditMessage";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.self = TLObject.hasFlag(readInt32, 1024);
-        this.contact = TLObject.hasFlag(this.flags, 2048);
-        this.mutual_contact = TLObject.hasFlag(this.flags, TLObject.FLAG_12);
-        this.deleted = TLObject.hasFlag(this.flags, TLObject.FLAG_13);
-        this.bot = TLObject.hasFlag(this.flags, TLObject.FLAG_14);
-        this.bot_chat_history = TLObject.hasFlag(this.flags, 32768);
-        this.bot_nochats = TLObject.hasFlag(this.flags, 65536);
-        this.verified = TLObject.hasFlag(this.flags, 131072);
-        this.restricted = TLObject.hasFlag(this.flags, 262144);
-        this.min = TLObject.hasFlag(this.flags, TLObject.FLAG_20);
-        this.bot_inline_geo = TLObject.hasFlag(this.flags, TLObject.FLAG_21);
-        this.support = TLObject.hasFlag(this.flags, TLObject.FLAG_23);
-        this.scam = TLObject.hasFlag(this.flags, 16777216);
-        this.apply_min_photo = TLObject.hasFlag(this.flags, 33554432);
-        this.fake = TLObject.hasFlag(this.flags, 67108864);
-        this.bot_attach_menu = TLObject.hasFlag(this.flags, TLObject.FLAG_27);
-        this.premium = TLObject.hasFlag(this.flags, TLObject.FLAG_28);
-        this.attach_menu_enabled = TLObject.hasFlag(this.flags, TLObject.FLAG_29);
-        int readInt322 = inputSerializedData.readInt32(z) & (-8388413);
-        this.flags2 = readInt322;
-        this.bot_can_edit = TLObject.hasFlag(readInt322, 2);
-        this.id = inputSerializedData.readInt64(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.access_hash = inputSerializedData.readInt64(z);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.first_name = inputSerializedData.readString(z);
-        }
-        byte b = 4;
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.last_name = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.username = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.phone = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.photo = TLRPC.UserProfilePhoto.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 64)) {
-            this.status = h3d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, TLObject.FLAG_14)) {
-            this.bot_info_version = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 262144)) {
-            this.restriction_reason = Vector.deserialize(inputSerializedData, new nfe((byte) 3), z);
-        }
-        if (TLObject.hasFlag(this.flags, TLObject.FLAG_19)) {
-            this.bot_inline_placeholder = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, TLObject.FLAG_22)) {
-            this.lang_code = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, TLObject.FLAG_30)) {
-            this.emoji_status = TLRPC.EmojiStatus.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags2, 1)) {
-            this.usernames = Vector.deserialize(inputSerializedData, new nfe(b), z);
-        }
+        this.message = fac.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.pts = inputSerializedData.readInt32(z);
+        this.pts_count = inputSerializedData.readInt32(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-469536605);
+        this.message.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.pts);
+        outputSerializedData.writeInt32(this.pts_count);
     }
 }

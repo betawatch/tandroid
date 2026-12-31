@@ -1,190 +1,154 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.SurfaceTexture;
 import android.os.SystemClock;
-import android.text.style.CharacterStyle;
-import android.view.ViewConfiguration;
-import java.util.ArrayList;
+import android.view.Surface;
+import android.view.TextureView;
+import android.view.View;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class pd6 {
-    public static final ArrayList s = new ArrayList();
-    public int a;
-    public int b;
-    public Paint c;
-    public Paint d;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class pd6 extends TextureView implements pv9, TextureView.SurfaceTextureListener {
+    public final b93 a;
+    public volatile Surface b;
+    public volatile boolean c;
+    public int d;
     public int e;
-    public int f;
-    public final CharacterStyle i;
-    public final float j;
-    public final float k;
-    public Rect m;
-    public float n;
-    public final long q;
-    public final ArrayList g = new ArrayList();
-    public int h = 0;
-    private final Path l = new Path();
-    public long o = -1;
-    public long p = -1;
-    public final boolean r = !tuh.e(360928);
 
-    public pd6(CharacterStyle characterStyle, ule uleVar, float f, float f2, int i) {
-        this.i = characterStyle;
-        d(yle.u0(yle.we, uleVar));
-        this.j = f;
-        this.k = f2;
-        this.q = (long) Math.min(ViewConfiguration.getTapTimeout() * 1.8f, ViewConfiguration.getLongPressTimeout() * 0.8f);
+    public pd6(Context context, b93 b93Var) {
+        super(context);
+        this.a = b93Var;
+        setOpaque(false);
+        setSurfaceTextureListener(this);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final boolean a(Canvas canvas) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        float f;
-        boolean z4 = this.r;
-        int M = z4 ? 0 : nm.M(4.0f);
-        boolean z5 = this.a != M;
-        if (this.c == null) {
-            Paint paint = new Paint(1);
-            this.c = paint;
-            paint.setStyle(Paint.Style.FILL_AND_STROKE);
-            this.c.setColor(this.b);
-            this.e = Color.alpha(this.b);
-        }
-        if (this.d == null) {
-            Paint paint2 = new Paint(1);
-            this.d = paint2;
-            paint2.setStyle(Paint.Style.FILL_AND_STROKE);
-            this.d.setColor(this.b);
-            this.f = Color.alpha(this.b);
-        }
-        if (z5) {
-            this.a = M;
-            Paint paint3 = this.c;
-            if (M <= 0) {
-                paint3.setPathEffect(null);
-                this.d.setPathEffect(null);
-            } else {
-                paint3.setPathEffect(new CornerPathEffect(this.a));
-                this.d.setPathEffect(new CornerPathEffect(this.a));
-            }
-        }
-        Rect rect = this.m;
-        float f2 = this.k;
-        float f3 = this.j;
-        ArrayList arrayList = this.g;
-        if (rect != null || this.h <= 0) {
-            z = 0;
-            z2 = z4;
-            z3 = true;
-            f = f3;
-        } else {
-            ed6 ed6Var = (ed6) arrayList.get(0);
-            RectF rectF = nm.P;
-            ed6Var.computeBounds(rectF, false);
-            this.m = new Rect((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-            for (int i = 1; i < this.h; i++) {
-                ed6 ed6Var2 = (ed6) arrayList.get(i);
-                RectF rectF2 = nm.P;
-                ed6Var2.computeBounds(rectF2, false);
-                Rect rect2 = this.m;
-                rect2.left = Math.min(rect2.left, (int) rectF2.left);
-                Rect rect3 = this.m;
-                rect3.top = Math.min(rect3.top, (int) rectF2.top);
-                Rect rect4 = this.m;
-                rect4.right = Math.max(rect4.right, (int) rectF2.right);
-                Rect rect5 = this.m;
-                rect5.bottom = Math.max(rect5.bottom, (int) rectF2.bottom);
-            }
-            z = 0;
-            z2 = z4;
-            z3 = true;
-            f = f3;
-            this.n = (float) Math.sqrt(Math.max(Math.max(Math.pow(this.m.top - f2, 2.0d) + Math.pow(this.m.left - f3, 2.0d), Math.pow(this.m.top - f2, 2.0d) + Math.pow(this.m.right - f3, 2.0d)), Math.max(Math.pow(this.m.bottom - f2, 2.0d) + Math.pow(this.m.left - f3, 2.0d), Math.pow(this.m.bottom - f2, 2.0d) + Math.pow(this.m.right - f3, 2.0d))));
-        }
-        if (z2) {
-            for (int i2 = z; i2 < this.h; i2++) {
-                canvas.drawPath((Path) arrayList.get(i2), this.d);
-            }
-        } else {
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            long j = this.o;
-            if (j < 0) {
-                this.o = elapsedRealtime;
-                j = elapsedRealtime;
-            }
-            float interpolation = i63.f.getInterpolation(Math.min(1.0f, (elapsedRealtime - j) / this.q));
-            float min = 1.0f - (this.p < 0 ? 0.0f : Math.min(1.0f, Math.max(0.0f, ((elapsedRealtime - 75) - r11) / 100.0f)));
-            this.c.setAlpha((int) (Math.min(1.0f, interpolation * 5.0f) * this.e * 0.2f * min));
-            this.c.setStrokeWidth(Math.min(1.0f, 0.0f) * nm.M(5.0f));
-            for (int i3 = z; i3 < this.h; i3++) {
-                ((ed6) arrayList.get(i3)).a();
-                canvas.drawPath((Path) arrayList.get(i3), this.c);
-            }
-            this.d.setAlpha((int) (this.f * 0.8f * min));
-            this.d.setStrokeWidth(Math.min(1.0f, 0.0f) * nm.M(5.0f));
-            if (interpolation < 1.0f) {
-                float f4 = interpolation * this.n;
-                canvas.save();
-                this.l.reset();
-                this.l.addCircle(f, f2, f4, Path.Direction.CW);
-                canvas.clipPath(this.l);
-                for (int i4 = z; i4 < this.h; i4++) {
-                    canvas.drawPath((Path) arrayList.get(i4), this.d);
-                }
-                canvas.restore();
-            } else {
-                for (int i5 = z; i5 < this.h; i5++) {
-                    canvas.drawPath((Path) arrayList.get(i5), this.d);
-                }
-            }
-            if (interpolation < 1.0f || this.p >= 0) {
-                return z3;
-            }
-        }
-        return z;
+    @Override // pv9
+    public final void a(int i, int i2) {
+        pm.h3(new nu((Object) this, i, i2, (byte) 8));
     }
 
-    public final ed6 b() {
-        ArrayList arrayList = s;
-        ed6 ed6Var = !arrayList.isEmpty() ? (ed6) arrayList.remove(0) : new ed6(true);
-        ed6Var.c = !this.r;
-        ed6Var.reset();
-        ArrayList arrayList2 = this.g;
-        arrayList2.add(ed6Var);
-        this.h = arrayList2.size();
-        return ed6Var;
+    @Override // pv9
+    public final boolean b() {
+        return this.c;
     }
 
     public final void c() {
-        ArrayList arrayList = this.g;
-        if (arrayList.isEmpty()) {
-            return;
-        }
-        s.addAll(arrayList);
-        arrayList.clear();
-        this.h = 0;
+        this.c = isAttachedToWindow() && getWindowVisibility() == 0 && isShown();
     }
 
-    public final void d(int i) {
-        this.b = i;
-        Paint paint = this.c;
-        if (paint != null) {
-            paint.setColor(i);
-            this.e = Color.alpha(i);
+    @Override // pv9
+    public Surface getSurface() {
+        return this.b;
+    }
+
+    public int getVideoHeight() {
+        return this.e;
+    }
+
+    public int getVideoWidth() {
+        return this.d;
+    }
+
+    @Override // android.view.TextureView, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        c();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        c();
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int defaultSize = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i);
+        int defaultSize2 = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i2);
+        int i4 = this.d;
+        if (i4 <= 0 || (i3 = this.e) <= 0 || defaultSize <= 0 || defaultSize2 <= 0) {
+            setMeasuredDimension(defaultSize, defaultSize2);
+        } else {
+            float f = i4 / i3;
+            setMeasuredDimension(Math.min(defaultSize, Math.round(defaultSize2 * f)), Math.min(defaultSize2, Math.round(defaultSize / f)));
         }
-        Paint paint2 = this.d;
-        if (paint2 != null) {
-            paint2.setColor(i);
-            this.f = Color.alpha(i);
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        this.b = new Surface(surfaceTexture);
+        ou9.I(this, null);
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        Surface surface = this.b;
+        this.b = null;
+        ou9.I(this, new nd6(surface, surfaceTexture, (byte) 2));
+        return false;
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        int i;
+        jd6 jd6Var = (jd6) this.a.a;
+        if (!jd6Var.y) {
+            jd6Var.onFirstFrameRendered();
         }
+        pd6 pd6Var = jd6Var.e;
+        if (pd6Var != null && pd6Var.isAvailable() && a3i.e(512)) {
+            int videoWidth = jd6Var.e.getVideoWidth();
+            int videoHeight = jd6Var.e.getVideoHeight();
+            if (videoWidth <= 0 || videoHeight <= 0) {
+                return;
+            }
+            if (jd6Var.e.getMeasuredWidth() < jd6Var.getMeasuredWidth() || jd6Var.e.getMeasuredHeight() < jd6Var.getMeasuredHeight()) {
+                long elapsedRealtime = SystemClock.elapsedRealtime();
+                if (elapsedRealtime - jd6Var.n >= 100) {
+                    jd6Var.n = elapsedRealtime;
+                    int i2 = 48;
+                    if (videoWidth >= videoHeight) {
+                        i = loa.h(videoHeight * 48, videoWidth, 1);
+                    } else {
+                        i2 = loa.h(videoWidth * 48, videoHeight, 1);
+                        i = 48;
+                    }
+                    Bitmap bitmap = jd6Var.h;
+                    if (bitmap == null || bitmap.getWidth() != i2 || jd6Var.h.getHeight() != i) {
+                        jd6Var.h = Bitmap.createBitmap(i2, i, Bitmap.Config.ARGB_8888);
+                    }
+                    try {
+                        jd6Var.e.getBitmap(jd6Var.h);
+                        Utilities.stackBlurBitmap(jd6Var.h, 3);
+                        i91 i91Var = jd6Var.f;
+                        i91Var.c = jd6Var.h;
+                        i91Var.invalidate();
+                    } catch (Exception e) {
+                        qe4.g(e, true);
+                    }
+                }
+            }
+        }
+    }
+
+    @Override // android.view.TextureView, android.view.View
+    public final void onVisibilityChanged(View view, int i) {
+        super.onVisibilityChanged(view, i);
+        c();
+    }
+
+    @Override // android.view.View
+    public final void onWindowVisibilityChanged(int i) {
+        super.onWindowVisibilityChanged(i);
+        this.c = isAttachedToWindow() && i == 0 && isShown();
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
     }
 }

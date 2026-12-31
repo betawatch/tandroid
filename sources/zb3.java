@@ -1,19 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import android.media.MediaCodecInfo;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class zb3 extends p21 {
-    public boolean shouldBeSkipped;
-    public int skippedOutputBufferCount;
-    public long timeUs;
+public final class zb3 extends uh2 {
+    public final dmf r;
 
-    @Override // p21
-    public void clear() {
-        super.clear();
-        this.timeUs = 0L;
-        this.skippedOutputBufferCount = 0;
-        this.shouldBeSkipped = false;
+    public zb3(MediaCodecInfo mediaCodecInfo, qq4 qq4Var, dmf dmfVar) {
+        super(mediaCodecInfo, qq4Var, false, (byte) 26);
+        this.r = dmfVar;
     }
-
-    public abstract void release();
 }

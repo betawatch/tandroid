@@ -5,18 +5,18 @@ import java.util.function.DoubleToIntFunction;
 import java.util.function.DoubleToLongFunction;
 import java.util.function.DoubleUnaryOperator;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class t extends g5 {
+public final class t extends i5 {
     public final /* synthetic */ byte b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ t(a aVar, n5 n5Var, byte b) {
-        super(n5Var);
+    public /* synthetic */ t(a aVar, p5 p5Var, byte b) {
+        super(p5Var);
         this.b = b;
     }
 
-    @Override // j$.util.stream.k5, java.util.function.DoubleConsumer
+    @Override // j$.util.stream.m5, j$.util.stream.p5
     public final void accept(double d) {
         switch (this.b) {
             case 0:
@@ -42,7 +42,7 @@ public final class t extends g5 {
         }
     }
 
-    @Override // j$.util.stream.g5, j$.util.stream.n5
+    @Override // j$.util.stream.i5, j$.util.stream.p5
     public final void n(long j) {
         switch (this.b) {
             case 3:
@@ -57,7 +57,7 @@ public final class t extends g5 {
         }
     }
 
-    @Override // j$.util.stream.g5, j$.util.stream.n5
+    @Override // j$.util.stream.i5, j$.util.stream.p5
     public final boolean q() {
         switch (this.b) {
             case 4:

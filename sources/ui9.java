@@ -1,51 +1,32 @@
 // default package
 
+import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class ui9 extends c4 {
-    public static final Parcelable.Creator<ui9> CREATOR = new rli((byte) 10);
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public int f;
-    public final String h;
+public class ui9 implements Parcelable {
+    public static final Parcelable.Creator<ui9> CREATOR = new a17(18);
+    public lo5 a;
 
-    public ui9(String str, String str2, String str3, String str4, String str5) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = str5;
-        this.h = "fcm-25.1.3";
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.l(parcel, 1, this.a);
-        n0i.l(parcel, 2, this.b);
-        n0i.l(parcel, 3, this.c);
-        n0i.l(parcel, 4, this.d);
-        n0i.l(parcel, 5, this.e);
-        int i2 = this.f;
-        n0i.q(parcel, 6, 4);
-        parcel.writeInt(i2);
-        n0i.l(parcel, 7, this.h);
-        n0i.s(parcel, r);
+        synchronized (this) {
+            lo5 lo5Var = this.a;
+            if (lo5Var == null) {
+                lo5Var = new ti9(this);
+                this.a = lo5Var;
+            }
+            parcel.writeStrongBinder(lo5Var.asBinder());
+        }
     }
 
-    public ui9(String str, String str2, String str3, String str4, String str5, int i, String str6) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = str5;
-        this.f = i;
-        this.h = str6;
+    public void a(int i, Bundle bundle) {
     }
 }

@@ -1,24 +1,11 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class km9 implements dn9 {
+    public final /* synthetic */ om9 a;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class km9 extends u6f {
-    public static final /* synthetic */ int b = 0;
-
-    static {
-        u6f.h(new km9());
-    }
-
-    @Override // u6f
-    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
-        ((lm9) view).set(v6fVar.m);
-    }
-
-    @Override // u6f
-    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
-        return new lm9(context, uleVar);
+    public km9(om9 om9Var) {
+        this.a = om9Var;
     }
 }

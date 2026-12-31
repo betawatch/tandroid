@@ -1,32 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class s7f implements hz2, iz2 {
-    public static final s7f a = new s7f();
+import android.animation.ValueAnimator;
 
-    @Override // jz2
-    public final Object fold(Object obj, lx4 lx4Var) {
-        return lx4Var.invoke(obj, this);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class s7f implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ u7f b;
+
+    public /* synthetic */ s7f(u7f u7fVar, byte b) {
+        this.a = b;
+        this.b = u7fVar;
     }
 
-    @Override // jz2
-    public final hz2 get(iz2 iz2Var) {
-        return ghh.a(this, iz2Var);
-    }
-
-    @Override // jz2
-    public final jz2 minusKey(iz2 iz2Var) {
-        return ghh.b(this, iz2Var);
-    }
-
-    @Override // jz2
-    public final jz2 plus(jz2 jz2Var) {
-        return ghh.c(this, jz2Var);
-    }
-
-    @Override // hz2
-    public final iz2 getKey() {
-        return this;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        u7f u7fVar = this.b;
+        switch (b) {
+            case 0:
+                bd bdVar = u7fVar.f;
+                bdVar.setScaleX(Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                bdVar.setScaleY(Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                bdVar.invalidate();
+                break;
+            default:
+                u7fVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                u7fVar.h();
+                break;
+        }
     }
 }

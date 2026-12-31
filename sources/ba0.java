@@ -1,34 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import java.util.List;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class ba0 extends al2 {
-    public final y90 a;
+public final class ba0 {
+    public int a;
+    public String b;
+    public int c;
+    public int d;
+    public long e;
+    public long f;
+    public long g;
+    public String h;
+    public List i;
+    public byte j;
 
-    public ba0(y90 y90Var) {
-        this.a = y90Var;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final ca0 a() {
+        String str;
+        if (this.j == 63 && (str = this.b) != null) {
+            return new ca0(this.a, str, this.c, this.d, this.e, this.f, this.g, this.h, this.i);
         }
-        if (!(obj instanceof al2)) {
-            return false;
+        StringBuilder sb = new StringBuilder();
+        if ((this.j & 1) == 0) {
+            sb.append(" pid");
         }
-        al2 al2Var = (al2) obj;
-        Object obj2 = zk2.a;
-        if (obj2.equals(obj2)) {
-            return this.a.equals(((ba0) al2Var).a);
+        if (this.b == null) {
+            sb.append(" processName");
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((zk2.a.hashCode() ^ 1000003) * 1000003) ^ this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "ClientInfo{clientType=" + zk2.a + ", androidClientInfo=" + this.a + "}";
+        if ((this.j & 2) == 0) {
+            sb.append(" reasonCode");
+        }
+        if ((this.j & 4) == 0) {
+            sb.append(" importance");
+        }
+        if ((this.j & 8) == 0) {
+            sb.append(" pss");
+        }
+        if ((this.j & 16) == 0) {
+            sb.append(" rss");
+        }
+        if ((this.j & 32) == 0) {
+            sb.append(" timestamp");
+        }
+        une.b(os2.o("Missing required properties:", sb));
+        return null;
     }
 }

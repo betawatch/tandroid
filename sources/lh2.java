@@ -1,65 +1,41 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.view.ContextThemeWrapper;
+import android.view.View;
+import android.widget.LinearLayout;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class lh2 implements oh2 {
-    public final /* synthetic */ vh2 a;
+public final class lh2 {
+    public final ActionBarPopupWindow$ActionBarPopupWindowLayout a;
+    public final LinearLayout b;
+    public final lf8 c;
 
-    public lh2(vh2 vh2Var) {
-        this.a = vh2Var;
-    }
-
-    @Override // oh2
-    public final void c(long j, TLObject tLObject) {
-        vh2 vh2Var = this.a;
-        sp6 sp6Var = vh2Var.N;
-        ArrayList arrayList = vh2Var.I;
-        if (sp6Var.f(j) == null) {
-            ph2 I0 = vh2Var.I0();
-            arrayList.add(tLObject);
-            vh2Var.N.k(j, tLObject);
-            Collections.sort(arrayList, new bh2(vh2Var, vh2Var.getConnectionsManager().getCurrentTime(), (byte) 0));
-            vh2Var.L0(I0);
+    public lh2(ContextThemeWrapper contextThemeWrapper, no8 no8Var, lf8 lf8Var) {
+        this.c = lf8Var;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(0, 0, null, contextThemeWrapper);
+        this.a = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setFitItems(true);
+        c8 c = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_arrow_back, rf6.M0(2131753710, null), false, null);
+        c.setOnClickListener(new u80(no8Var, (byte) 2));
+        c.d(-328966, -328966);
+        c.setSelectorColor(268435455);
+        View c6Var = new c6(contextThemeWrapper, (byte) 9);
+        c6Var.setMinimumWidth(pm.M(196.0f));
+        c6Var.setBackgroundColor(-15198184);
+        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(c6Var);
+        LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) c6Var.getLayoutParams();
+        if (rf6.a0) {
+            layoutParams.gravity = 5;
         }
-    }
-
-    @Override // oh2
-    public final void d(long j) {
-        vh2 vh2Var = this.a;
-        sp6 sp6Var = vh2Var.N;
-        ArrayList arrayList = vh2Var.I;
-        if (sp6Var.f(j) == null) {
-            ph2 I0 = vh2Var.I0();
-            TLRPC.TL_channelParticipantBanned tL_channelParticipantBanned = new TLRPC.TL_channelParticipantBanned();
-            if (j > 0) {
-                llc llcVar = new llc();
-                tL_channelParticipantBanned.peer = llcVar;
-                llcVar.user_id = j;
-            } else {
-                hlc hlcVar = new hlc();
-                tL_channelParticipantBanned.peer = hlcVar;
-                hlcVar.channel_id = -j;
-            }
-            tL_channelParticipantBanned.date = vh2Var.getConnectionsManager().getCurrentTime();
-            tL_channelParticipantBanned.kicked_by = t9f.h(vh2Var.getAccountInstance().a).n;
-            vh2Var.r.kicked_count++;
-            arrayList.add(tL_channelParticipantBanned);
-            vh2Var.N.k(j, tL_channelParticipantBanned);
-            Collections.sort(arrayList, new bh2(vh2Var, vh2Var.getConnectionsManager().getCurrentTime(), (byte) 0));
-            vh2Var.L0(I0);
-        }
-    }
-
-    @Override // oh2
-    public final void a(k2d k2dVar) {
-    }
-
-    @Override // oh2
-    public final void b(long j) {
+        layoutParams.width = -1;
+        layoutParams.height = pm.M(8.0f);
+        c6Var.setLayoutParams(layoutParams);
+        LinearLayout linearLayout = new LinearLayout(contextThemeWrapper);
+        this.b = linearLayout;
+        linearLayout.setOrientation(1);
+        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(linearLayout);
     }
 }

@@ -1,56 +1,45 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.json.TLJsonBuilder;
+import org.telegram.tgnet.json.TLJsonParser;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class yec extends aec {
-    public boolean active;
-    public long call_id;
-    public boolean missed;
-    public ArrayList<ukc> other_participants;
+public final class yec extends fec {
+    @Override // org.telegram.tgnet.json.TLJsonParser.Deserializable
+    public final void deserializeFromJson(TLJsonParser tLJsonParser) {
+        this.offset = tLJsonParser.readInt32("offset", 0);
+        this.length = tLJsonParser.readInt32("length", 0);
+        this.language = tLJsonParser.readString("language", "");
+    }
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messageActionConferenceCall";
+        return "messageEntityPre";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.missed = TLObject.hasFlag(readInt32, 1);
-        this.active = TLObject.hasFlag(this.flags, 2);
-        this.video = TLObject.hasFlag(this.flags, 16);
-        this.call_id = inputSerializedData.readInt64(z);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.duration = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.other_participants = Vector.deserialize(inputSerializedData, new r67((byte) 26), z);
-        }
+        this.offset = inputSerializedData.readInt32(z);
+        this.length = inputSerializedData.readInt32(z);
+        this.language = inputSerializedData.readString(z);
+    }
+
+    @Override // org.telegram.tgnet.json.TLJsonBuilder.Serializable
+    public final void serializeToJson(TLJsonBuilder tLJsonBuilder) {
+        tLJsonBuilder.writeString("_", "messageEntityPre");
+        tLJsonBuilder.writeInt32("offset", this.offset);
+        tLJsonBuilder.writeInt32("length", this.length);
+        tLJsonBuilder.writeString("language", this.language);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(805187450);
-        int flag = TLObject.setFlag(this.flags, 1, this.missed);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.active);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 16, this.video);
-        this.flags = flag3;
-        outputSerializedData.writeInt32(flag3);
-        outputSerializedData.writeInt64(this.call_id);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeInt32(this.duration);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            Vector.serialize(outputSerializedData, this.other_participants);
-        }
+        outputSerializedData.writeInt32(1938967520);
+        outputSerializedData.writeInt32(this.offset);
+        outputSerializedData.writeInt32(this.length);
+        outputSerializedData.writeString(this.language);
     }
 }

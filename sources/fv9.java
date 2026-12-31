@@ -1,48 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_iv;
+import android.os.SystemClock;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class fv9 extends u6f {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class fv9 implements VideoSink {
+    public volatile tj8 a;
+    public volatile gvf b;
+    public volatile int c;
+    public volatile int d;
+    public volatile long e;
+    public final jj9 f = new jj9(this, 17);
+    public final /* synthetic */ iv9 h;
 
-    static {
-        u6f.h(new fv9());
+    public fv9(iv9 iv9Var) {
+        this.h = iv9Var;
     }
 
-    @Override // u6f
-    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
-        TL_iv.RichText richText;
-        gv9 gv9Var = (gv9) view;
-        nm0 nm0Var = (nm0) v6fVar.H;
-        ev9 ev9Var = (ev9) v6fVar.I;
-        wp9 wp9Var = gv9Var.r;
-        gv9Var.a = nm0Var;
-        gv9Var.s = ev9Var;
-        gv9Var.f(nm.M(16.0f), nm.M(1.0f), nm.M(16.0f), nm.M(8.0f));
-        gv9Var.c(nm0Var);
-        if (ev9Var != null) {
-            richText = (TL_iv.RichText) ((mr9) ev9Var).a.x3.get(Long.valueOf(nm0Var.t));
-        } else {
-            richText = null;
+    public final boolean a(long j) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        return this.e < j ? elapsedRealtime - j < 700 : elapsedRealtime - this.e < 5000;
+    }
+
+    @Override // org.webrtc.VideoSink
+    public final void onFrame(VideoFrame videoFrame) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        boolean z = elapsedRealtime - this.e > 5000;
+        this.e = elapsedRealtime;
+        int rotatedWidth = videoFrame.getRotatedWidth();
+        int rotatedHeight = videoFrame.getRotatedHeight();
+        if (rotatedWidth != this.c || rotatedHeight != this.d || z) {
+            this.c = rotatedWidth;
+            this.d = rotatedHeight;
+            pm.h3(this.f);
         }
-        if (String.valueOf(wp9Var.getText()).equals(dw9.l(richText))) {
-            return;
+        tj8 tj8Var = this.a;
+        gvf gvfVar = this.b;
+        if (tj8Var != null) {
+            tj8Var.onFrame(videoFrame);
         }
-        wp9Var.setTextSilently(oz3.m(dw9.r(richText, null, true), wp9Var.getPaint().getFontMetricsInt(), false, null, 0));
-        wp9Var.f();
-    }
-
-    @Override // u6f
-    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
-        return new gv9(context, uleVar);
-    }
-
-    @Override // u6f
-    public final boolean f() {
-        return false;
+        if (gvfVar != null) {
+            gvfVar.onFrame(videoFrame);
+        }
     }
 }

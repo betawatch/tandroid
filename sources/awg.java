@@ -1,277 +1,207 @@
 // default package
 
-import android.graphics.Color;
-import org.telegram.tgnet.TLObject;
+import android.app.Activity;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ResolveInfo;
+import android.content.pm.ServiceInfo;
+import j$.util.Objects;
+import java.util.List;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public abstract class awg {
-    public static nn0 a(ule uleVar) {
-        nn0 nn0Var = new nn0(uleVar);
-        nn0Var.e = new jz((byte) 28);
-        nn0Var.f(385875968, 402653183);
-        nn0Var.e(385875968, 402653183);
-        nn0Var.d(285212672, 83886079);
-        float O = nm.O(2.0f);
-        float O2 = nm.O(0.33333334f);
-        nn0Var.n = O;
-        nn0Var.r = O2;
-        float O3 = nm.O(0.4f);
-        float O4 = nm.O(0.4f);
-        nn0Var.f = O3;
-        nn0Var.h = O4;
-        return nn0Var;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class awg extends oj0 {
+    public final Context C;
+    public volatile byte D;
+    public volatile rng E;
+    public volatile pca F;
+    public volatile ScheduledExecutorService G;
+
+    public awg(wii wiiVar, Context context, bl blVar) {
+        super(wiiVar, context, blVar);
+        this.D = (byte) 0;
+        this.C = context;
     }
 
-    public static nn0 b(ule uleVar) {
-        nn0 nn0Var = new nn0(uleVar);
-        nn0Var.e = new on0(uleVar, (byte) 0);
-        nn0Var.f(-1, 687865855);
-        nn0Var.e(-1, 352321535);
-        nn0Var.d(TLObject.FLAG_29, 0);
-        float O = nm.O(0.5f);
-        float O2 = nm.O(0.5f);
-        nn0Var.f = O;
-        nn0Var.h = O2;
-        return nn0Var;
-    }
-
-    public static nn0 c(ule uleVar) {
-        nn0 nn0Var = new nn0(uleVar);
-        nn0Var.e = new jz((byte) 25);
-        float O = nm.O(0.5f);
-        float O2 = nm.O(0.5f);
-        nn0Var.f = O;
-        nn0Var.h = O2;
-        return nn0Var;
-    }
-
-    public static boolean d(int i, ule uleVar) {
-        boolean a = uleVar != null ? uleVar.a() : yle.I.o();
-        boolean f = apa.f();
-        if (f && !a && mk7.w1(i).r4.T.f) {
-            f = false;
+    /* JADX WARN: Multi-variable type inference failed */
+    public final l0h D(int i) {
+        if (!I()) {
+            mug.h("BillingClientTesting", "Billing Override Service is not ready.");
+            E(94, 28, exg.a(-1, "Billing Override Service connection is disconnected."));
+            return new b0h(0);
         }
-        if (f && a && mk7.w1(i).r4.U.f) {
-            return false;
+        ctg ctgVar = new ctg();
+        ctgVar.b = this;
+        ctgVar.a = i;
+        oki okiVar = new oki();
+        okiVar.c = new kti();
+        nri nriVar = new nri(okiVar);
+        okiVar.b = nriVar;
+        okiVar.a = ctg.class;
+        try {
+            ctgVar.a(okiVar);
+            okiVar.a = "billingOverrideService.getBillingOverride";
+            return nriVar;
+        } catch (Exception e) {
+            ljh ljhVar = new ljh(e);
+            cji cjiVar = gii.f;
+            zpi zpiVar = nriVar.b;
+            if (cjiVar.d(zpiVar, null, ljhVar)) {
+                gii.d(zpiVar);
+            }
+            return nriVar;
         }
-        return f;
     }
 
-    public static nn0 e(ule uleVar) {
-        nn0 nn0Var = new nn0(uleVar);
-        nn0Var.e = new jz((byte) 15);
-        nn0Var.f(-1, 687865855);
-        nn0Var.e(-1, 352321535);
-        nn0Var.d(TLObject.FLAG_30, 0);
-        float O = nm.O(3.6666667f);
-        float O2 = nm.O(0.6666667f);
-        nn0Var.n = O;
-        nn0Var.r = O2;
-        float O3 = nm.O(0.5f);
-        float O4 = nm.O(0.5f);
-        nn0Var.f = O3;
-        nn0Var.h = O4;
-        return nn0Var;
+    public final void E(int i, int i2, zj0 zj0Var) {
+        int i3 = nwg.a;
+        ouh b = nwg.b(i, i2, zj0Var, null, mxh.b);
+        Objects.requireNonNull(b, "ApiFailure should not be null");
+        this.h.b(b);
     }
 
-    public static nn0 f(ule uleVar) {
-        nn0 nn0Var = new nn0(uleVar);
-        nn0Var.e = new jz((byte) 17);
-        nn0Var.f(687865855, 687865855);
-        nn0Var.e(352321535, 352321535);
-        nn0Var.d(TLObject.FLAG_29, 0);
-        float O = nm.O(3.3333333f);
-        float O2 = nm.O(0.6666667f);
-        nn0Var.n = O;
-        nn0Var.r = O2;
-        float O3 = nm.O(1.0f);
-        float O4 = nm.O(0.6666667f);
-        nn0Var.f = O3;
-        nn0Var.h = O4;
-        return nn0Var;
-    }
-
-    public static nn0 g(ule uleVar) {
-        nn0 nn0Var = new nn0(uleVar);
-        nn0Var.e = new jz((byte) 27);
-        nn0Var.f(285212672, 117440511);
-        nn0Var.e(TLObject.FLAG_29, 301989887);
-        nn0Var.d(TLObject.FLAG_29, 83886079);
-        float O = nm.O(2.667f);
-        float O2 = nm.O(0.85f);
-        nn0Var.n = O;
-        nn0Var.r = O2;
-        float O3 = nm.O(0.4f);
-        float O4 = nm.O(0.4f);
-        nn0Var.f = O3;
-        nn0Var.h = O4;
-        return nn0Var;
-    }
-
-    public static nn0 h(ule uleVar) {
-        nn0 nn0Var = new nn0(uleVar);
-        nn0Var.e = new jz((byte) 16);
-        nn0Var.f(1157627903, 0);
-        nn0Var.e(587202559, 0);
-        nn0Var.d(939524096, 0);
-        nn0Var.n = nm.O(3.5f);
-        nn0Var.r = 0.0f;
-        float O = nm.O(0.6666667f);
-        float O2 = nm.O(0.6666667f);
-        nn0Var.f = O;
-        nn0Var.h = O2;
-        return nn0Var;
-    }
-
-    public static nn0 i(ule uleVar) {
-        nn0 nn0Var = new nn0(uleVar);
-        nn0Var.e = new jz((byte) 14);
-        nn0Var.f(687865855, 687865855);
-        nn0Var.e(352321535, 352321535);
-        float O = nm.O(0.6666667f);
-        float O2 = nm.O(0.6666667f);
-        nn0Var.f = O;
-        nn0Var.h = O2;
-        return nn0Var;
-    }
-
-    public static nn0 j(ule uleVar) {
-        nn0 nn0Var = new nn0(uleVar);
-        nn0Var.e = new jz((byte) 29);
-        nn0Var.f(-1, 553648127);
-        nn0Var.e(0, 553648127);
-        nn0Var.d(1207959552, 83886079);
-        nn0Var.n = nm.O(0.6666667f);
-        nn0Var.r = 0.0f;
-        float O = nm.O(0.67f);
-        float O2 = nm.O(0.67f);
-        nn0Var.f = O;
-        nn0Var.h = O2;
-        return nn0Var;
-    }
-
-    public static nn0 k(ule uleVar) {
-        nn0 nn0Var = new nn0(uleVar);
-        nn0Var.e = new jz((byte) 26);
-        nn0Var.f(1157627903, 0);
-        nn0Var.e(587202559, 0);
-        nn0Var.d(637534208, 0);
-        nn0Var.n = nm.O(4.0f);
-        nn0Var.r = 0.0f;
-        float O = nm.O(0.6666667f);
-        float O2 = nm.O(0.6666667f);
-        nn0Var.f = O;
-        nn0Var.h = O2;
-        return nn0Var;
-    }
-
-    public static nn0 l(int i, int i2, ule uleVar) {
-        nn0 nn0Var = new nn0(uleVar);
-        nn0Var.e = new xf(i, (byte) 2);
-        nn0Var.f(-1, 553648127);
-        nn0Var.e(-1, 352321535);
-        nn0Var.d(i2, 0);
-        float O = nm.O(8.0f);
-        float O2 = nm.O(2.3333333f);
-        nn0Var.n = O;
-        nn0Var.r = O2;
-        float O3 = nm.O(0.55f);
-        float O4 = nm.O(0.55f);
-        nn0Var.f = O3;
-        nn0Var.h = O4;
-        return nn0Var;
-    }
-
-    public static nn0 m(ule uleVar) {
-        return l(yle.U6, 372454195, uleVar);
-    }
-
-    public static int n(float f, int i, int i2) {
-        float a = mvh.a(f, 0.0f, 1.0f);
-        if (a <= 0.0f) {
-            return 0;
+    public final void F(int i, au2 au2Var, Runnable runnable) {
+        ScheduledExecutorService scheduledExecutorService;
+        l0h D = D(i);
+        TimeUnit timeUnit = TimeUnit.MILLISECONDS;
+        synchronized (this) {
+            if (this.G == null) {
+                this.G = Executors.newSingleThreadScheduledExecutor();
+            }
+            scheduledExecutorService = this.G;
         }
-        if (a >= 1.0f) {
-            return Color.argb(ex7.d4, Color.red(i2), Color.green(i2), Color.blue(i2));
+        if (!D.isDone()) {
+            f2h f2hVar = new f2h();
+            f2hVar.n = D;
+            cgg cggVar = new cgg();
+            cggVar.b = f2hVar;
+            f2hVar.r = scheduledExecutorService.schedule(cggVar, 28500L, timeUnit);
+            D.c(cggVar, oyg.a);
+            D = f2hVar;
         }
-        int red = Color.red(i);
-        int green = Color.green(i);
-        int blue = Color.blue(i);
-        float f2 = 1.0f - a;
-        return Color.argb(mvh.b(Math.round(a * 255.0f), 0, ex7.d4), mvh.b(Math.round((Color.red(i2) - (red * f2)) / a), 0, ex7.d4), mvh.b(Math.round((Color.green(i2) - (green * f2)) / a), 0, ex7.d4), mvh.b(Math.round((Color.blue(i2) - (blue * f2)) / a), 0, ex7.d4));
+        x38 x38Var = new x38(this, i, au2Var, runnable);
+        D.c(new hzg((Object) D, (Object) x38Var, (byte) 0), e());
     }
 
-    public static nn0 o(ule uleVar) {
-        nn0 nn0Var = new nn0(uleVar);
-        nn0Var.e = new jz((byte) 18);
-        nn0Var.f(285212672, 117440511);
-        nn0Var.e(TLObject.FLAG_29, 301989887);
-        nn0Var.d(TLObject.FLAG_29, 83886079);
-        float O = nm.O(2.667f);
-        float O2 = nm.O(0.85f);
-        nn0Var.n = O;
-        nn0Var.r = O2;
-        float O3 = nm.O(0.4f);
-        float O4 = nm.O(0.4f);
-        nn0Var.f = O3;
-        nn0Var.h = O4;
-        return nn0Var;
+    public final synchronized boolean I() {
+        if (this.D == 2 && this.E != null) {
+            if (this.F != null) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    public static qn0 p(ule uleVar) {
-        qn0 qn0Var = new qn0(uleVar, uleVar);
-        qn0Var.e = new on0(uleVar, (byte) 2);
-        qn0Var.f(-1, 553648127);
-        qn0Var.e(-1, 352321535);
-        qn0Var.d(TLObject.FLAG_29, 0);
-        float O = nm.O(0.55f);
-        float O2 = nm.O(0.55f);
-        qn0Var.f = O;
-        qn0Var.h = O2;
-        return qn0Var;
+    @Override // oj0
+    public final void a(xt2 xt2Var, yt2 yt2Var) {
+        F(4, new eq4(xt2Var, yt2Var), new ty1(this, xt2Var, yt2Var, false, (byte) 7));
     }
 
-    public static nn0 q(ule uleVar) {
-        nn0 nn0Var = new nn0(uleVar);
-        nn0Var.e = new pn0((byte) 0);
-        nn0Var.f(0, 0);
-        nn0Var.e(0, 0);
-        nn0Var.d(0, 0);
-        nn0Var.n = 0.0f;
-        nn0Var.r = 0.0f;
-        nn0Var.f = 0.0f;
-        nn0Var.h = 0.0f;
-        return nn0Var;
+    @Override // oj0
+    public final zj0 b(Activity activity, yj0 yj0Var) {
+        int i = 0;
+        try {
+            i = ((Integer) D(2).get(28500L, TimeUnit.MILLISECONDS)).intValue();
+        } catch (TimeoutException e) {
+            E(ws7.m1, 28, exg.p);
+            mug.i("BillingClientTesting", "Asynchronous call to Billing Override Service timed out.", e);
+        } catch (Exception e2) {
+            if (e2 instanceof InterruptedException) {
+                Thread.currentThread().interrupt();
+            }
+            E(95, 28, exg.p);
+            mug.i("BillingClientTesting", "An error occurred while retrieving billing override.", e2);
+        }
+        if (i > 0) {
+            zj0 a = exg.a(i, "Billing override value was set by a license tester.");
+            E(93, 2, a);
+            C(a);
+            return a;
+        }
+        try {
+            return super.b(activity, yj0Var);
+        } catch (Exception e3) {
+            zj0 zj0Var = exg.f;
+            E(ws7.n1, 2, zj0Var);
+            mug.i("BillingClientTesting", "An internal error occurred.", e3);
+            return zj0Var;
+        }
     }
 
-    public static nn0 r(ule uleVar) {
-        nn0 nn0Var = new nn0(uleVar);
-        nn0Var.e = new on0(uleVar, (byte) 1);
-        nn0Var.f(0, 0);
-        nn0Var.e(0, 0);
-        nn0Var.d(0, 0);
-        nn0Var.n = 0.0f;
-        nn0Var.r = 0.0f;
-        nn0Var.f = 0.0f;
-        nn0Var.h = 0.0f;
-        return nn0Var;
+    @Override // oj0
+    public final void c(m59 m59Var, uf0 uf0Var) {
+        F(7, new eq4((Object) uf0Var, (byte) 2), new ty1(this, m59Var, uf0Var, false, (byte) 6));
     }
 
-    public static nn0 s(ule uleVar) {
-        nn0 nn0Var = new nn0(uleVar);
-        nn0Var.e = new jz((byte) 19);
-        nn0Var.f(285212672, 117440511);
-        nn0Var.e(TLObject.FLAG_29, 301989887);
-        nn0Var.d(TLObject.FLAG_29, 83886079);
-        float O = nm.O(1.75f);
-        float O2 = nm.O(0.6f);
-        nn0Var.n = O;
-        nn0Var.r = O2;
-        float O3 = nm.O(0.4f);
-        float O4 = nm.O(0.4f);
-        nn0Var.f = O3;
-        nn0Var.h = O4;
-        return nn0Var;
+    @Override // oj0
+    public final void d(wj0 wj0Var) {
+        synchronized (this) {
+            if (I()) {
+                mug.g("BillingClientTesting", "Billing Override Service connection is valid. No need to re-initialize.");
+                int i = nwg.a;
+                ovh c = nwg.c(26, mxh.b);
+                Objects.requireNonNull(c, "ApiSuccess should not be null");
+                rpg rpgVar = this.h;
+                rpgVar.getClass();
+                try {
+                    rpgVar.j(c, (uyh) rpgVar.b);
+                } catch (Throwable th) {
+                    mug.i("BillingLogger", "Unable to log.", th);
+                }
+            } else {
+                int i2 = 1;
+                if (this.D == 1) {
+                    mug.h("BillingClientTesting", "Client is already in the process of connecting to Billing Override Service.");
+                } else if (this.D == 3) {
+                    mug.h("BillingClientTesting", "Billing Override Service Client was already closed and can't be reused. Please create another instance.");
+                    E(38, 26, exg.a(-1, "Billing Override Service connection is disconnected."));
+                } else {
+                    this.D = (byte) 1;
+                    mug.g("BillingClientTesting", "Starting Billing Override Service setup.");
+                    this.F = new pca(this, (byte) 2);
+                    Intent intent = new Intent("com.google.android.apps.play.billingtestcompanion.BillingOverrideService.BIND");
+                    intent.setPackage("com.google.android.apps.play.billingtestcompanion");
+                    Context context = this.C;
+                    List<ResolveInfo> queryIntentServices = context.getPackageManager().queryIntentServices(intent, 0);
+                    if (queryIntentServices == null || queryIntentServices.isEmpty()) {
+                        i2 = 41;
+                    } else {
+                        ServiceInfo serviceInfo = queryIntentServices.get(0).serviceInfo;
+                        if (serviceInfo != null) {
+                            String str = serviceInfo.packageName;
+                            String str2 = serviceInfo.name;
+                            if (!Objects.equals(str, "com.google.android.apps.play.billingtestcompanion") || str2 == null) {
+                                mug.h("BillingClientTesting", "The device doesn't have valid Play Billing Lab.");
+                            } else {
+                                ComponentName componentName = new ComponentName(str, str2);
+                                Intent intent2 = new Intent(intent);
+                                intent2.setComponent(componentName);
+                                if (context.bindService(intent2, this.F, 1)) {
+                                    mug.g("BillingClientTesting", "Billing Override Service was bonded successfully.");
+                                } else {
+                                    mug.h("BillingClientTesting", "Connection to Billing Override Service is blocked.");
+                                }
+                            }
+                            i2 = 39;
+                        }
+                    }
+                    this.D = (byte) 0;
+                    mug.g("BillingClientTesting", "Billing Override Service unavailable on device.");
+                    E(i2, 26, exg.a(2, "Billing Override Service unavailable on device."));
+                }
+            }
+        }
+        l(wj0Var);
+    }
+
+    public awg(wii wiiVar, Context context, wj0 wj0Var, bl blVar) {
+        super(wiiVar, context, wj0Var, blVar);
+        this.D = (byte) 0;
+        this.C = context;
     }
 }

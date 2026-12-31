@@ -1,14 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class yfb extends b95 {
-    public int n;
-    public int o;
+import java.util.regex.Pattern;
 
-    @Override // b95
-    public final void e() {
-        d(yle.v0(null, this.n, false), yle.v0(null, this.o, false), 0, 0);
-        super.e();
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public abstract class yfb {
+    public static final /* synthetic */ int a = 0;
+
+    static {
+        Pattern.compile("\\$\\{(.*?)\\}");
     }
 }

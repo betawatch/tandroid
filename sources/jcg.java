@@ -1,140 +1,121 @@
 // default package
 
-import android.content.ContentResolver;
 import android.content.Context;
-import android.net.Uri;
-import android.os.Binder;
 import android.os.Build;
 import android.os.Process;
+import android.os.WorkSource;
 import android.util.Log;
-import j$.util.concurrent.ConcurrentHashMap;
+import java.lang.reflect.Method;
 
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public abstract class jcg {
-    public static final Object f = new Object();
-    public static Context g;
-    public static volatile Boolean h;
-    public final sbg a;
-    public final String b;
-    public final String c;
-    public final Object d;
-    public volatile vbg e = null;
+    public static final Method a;
+    public static final Method b;
+    public static final Method c;
+    public static final Method d;
+    public static Boolean e;
 
-    public jcg(sbg sbgVar, String str, Object obj) {
-        if (((Uri) sbgVar.b) == null) {
-            ej6.j("Must pass a valid SharedPreferences file name or ContentProvider URI");
-            throw null;
-        }
-        this.a = sbgVar;
-        String valueOf = String.valueOf((String) sbgVar.c);
-        this.c = str.length() != 0 ? valueOf.concat(str) : new String(valueOf);
-        String valueOf2 = String.valueOf((String) sbgVar.d);
-        this.b = str.length() != 0 ? valueOf2.concat(str) : new String(valueOf2);
-        this.d = obj;
-    }
-
-    public static void b(Context context) {
-        Context applicationContext;
-        if (g == null) {
-            synchronized (f) {
-                if ((Build.VERSION.SDK_INT < 24 || !context.isDeviceProtectedStorage()) && (applicationContext = context.getApplicationContext()) != null) {
-                    context = applicationContext;
-                }
-                if (g != context) {
-                    h = null;
-                }
-                g = context;
-            }
-        }
-    }
-
-    public static Object c(jeg jegVar) {
+    static {
+        Method method;
+        Method method2;
+        Method method3;
+        Method method4;
+        Class<?> cls = Integer.TYPE;
+        Process.myUid();
         try {
-            return jegVar.zzp();
-        } catch (SecurityException unused) {
-            long clearCallingIdentity = Binder.clearCallingIdentity();
+            method = WorkSource.class.getMethod("add", cls);
+        } catch (Exception unused) {
+            method = null;
+        }
+        a = method;
+        try {
+            method2 = WorkSource.class.getMethod("add", cls, String.class);
+        } catch (Exception unused2) {
+            method2 = null;
+        }
+        b = method2;
+        try {
+            method3 = WorkSource.class.getMethod("size", null);
+        } catch (Exception unused3) {
+            method3 = null;
+        }
+        c = method3;
+        try {
+            WorkSource.class.getMethod("get", cls);
+        } catch (Exception unused4) {
+        }
+        try {
+            WorkSource.class.getMethod("getName", cls);
+        } catch (Exception unused5) {
+        }
+        if (Build.VERSION.SDK_INT >= 28) {
             try {
-                return jegVar.zzp();
-            } finally {
-                Binder.restoreCallingIdentity(clearCallingIdentity);
+                WorkSource.class.getMethod("createWorkChain", null);
+            } catch (Exception e2) {
+                Log.w("WorkSourceUtil", "Missing WorkChain API createWorkChain", e2);
+            }
+        }
+        if (Build.VERSION.SDK_INT >= 28) {
+            try {
+                Class.forName("android.os.WorkSource$WorkChain").getMethod("addNode", cls, String.class);
+            } catch (Exception e3) {
+                Log.w("WorkSourceUtil", "Missing WorkChain class", e3);
+            }
+        }
+        if (Build.VERSION.SDK_INT >= 28) {
+            try {
+                method4 = WorkSource.class.getMethod("isEmpty", null);
+                try {
+                    method4.setAccessible(true);
+                } catch (Exception unused6) {
+                }
+            } catch (Exception unused7) {
+            }
+            d = method4;
+            e = null;
+        }
+        method4 = null;
+        d = method4;
+        e = null;
+    }
+
+    public static void a(WorkSource workSource, int i, String str) {
+        Method method = b;
+        if (method != null) {
+            if (str == null) {
+                str = "";
+            }
+            try {
+                method.invoke(workSource, Integer.valueOf(i), str);
+                return;
+            } catch (Exception e2) {
+                Log.wtf("WorkSourceUtil", "Unable to assign blame through WorkSource", e2);
+                return;
+            }
+        }
+        Method method2 = a;
+        if (method2 != null) {
+            try {
+                method2.invoke(workSource, Integer.valueOf(i));
+            } catch (Exception e3) {
+                Log.wtf("WorkSourceUtil", "Unable to assign blame through WorkSource", e3);
             }
         }
     }
 
-    public static boolean e() {
-        if (h == null) {
-            Context context = g;
+    public static synchronized boolean b(Context context) {
+        synchronized (jcg.class) {
+            Boolean bool = e;
+            if (bool != null) {
+                return bool.booleanValue();
+            }
             if (context == null) {
                 return false;
             }
-            h = Boolean.valueOf(fyh.a(context, "com.google.android.providers.gsf.permission.READ_GSERVICES", Binder.getCallingPid(), Binder.getCallingUid(), Binder.getCallingPid() == Process.myPid() ? context.getPackageName() : null) == 0);
-        }
-        return h.booleanValue();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:22:0x0091 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0092  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object a() {
-        Object obj;
-        String b;
-        Object obj2 = null;
-        if (g == null) {
-            rfe.b("Must call PhenotypeFlag.init() first");
-            return null;
-        }
-        boolean z = false;
-        if (e() ? ((Boolean) c(new hx5("gms:phenotype:phenotype_flag:debug_bypass_phenotype", z))).booleanValue() : false) {
-            String str = this.b;
-            Log.w("PhenotypeFlag", str.length() != 0 ? "Bypass reading Phenotype values for flag: ".concat(str) : new String("Bypass reading Phenotype values for flag: "));
-        } else if (((Uri) this.a.b) != null) {
-            if (this.e == null) {
-                ContentResolver contentResolver = g.getContentResolver();
-                Uri uri = (Uri) this.a.b;
-                ConcurrentHashMap concurrentHashMap = vbg.h;
-                vbg vbgVar = (vbg) concurrentHashMap.get(uri);
-                if (vbgVar == null) {
-                    vbgVar = new vbg(contentResolver, uri);
-                    vbg vbgVar2 = (vbg) concurrentHashMap.putIfAbsent(uri, vbgVar);
-                    if (vbgVar2 == null) {
-                        vbgVar.a.registerContentObserver(vbgVar.b, false, vbgVar.c);
-                    } else {
-                        vbgVar = vbgVar2;
-                    }
-                }
-                this.e = vbgVar;
-            }
-            String str2 = (String) c(new ul9(this, this.e, z, (byte) 20));
-            if (str2 != null) {
-                obj = d(str2);
-                if (obj == null) {
-                    return obj;
-                }
-                String str3 = this.c;
-                if (e()) {
-                    try {
-                        b = kni.b(g.getContentResolver(), str3);
-                    } catch (SecurityException unused) {
-                        long clearCallingIdentity = Binder.clearCallingIdentity();
-                        try {
-                            b = kni.b(g.getContentResolver(), str3);
-                        } finally {
-                            Binder.restoreCallingIdentity(clearCallingIdentity);
-                        }
-                    }
-                    if (b != null) {
-                        obj2 = d(b);
-                    }
-                }
-                return obj2 != null ? obj2 : this.d;
-            }
-        }
-        obj = null;
-        if (obj == null) {
+            boolean z = re.b(context, "android.permission.UPDATE_DEVICE_STATS") == 0;
+            e = Boolean.valueOf(z);
+            return z;
         }
     }
-
-    public abstract Object d(String str);
 }

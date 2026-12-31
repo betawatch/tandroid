@@ -3,20 +3,25 @@ package j$.util.stream;
 import j$.util.Objects;
 import j$.util.function.Consumer$-CC;
 import java.util.function.Consumer;
-import java.util.function.LongConsumer;
+import java.util.function.DoubleConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
 public abstract class i5 implements m5 {
-    public final n5 a;
+    public final p5 a;
 
-    public i5(n5 n5Var) {
-        this.a = (n5) Objects.requireNonNull(n5Var);
+    public i5(p5 p5Var) {
+        this.a = (p5) Objects.requireNonNull(p5Var);
     }
 
-    @Override // j$.util.stream.n5, j$.util.stream.k5, java.util.function.DoubleConsumer
-    public final /* synthetic */ void accept(double d) {
-        w3.d();
+    @Override // j$.util.stream.m5
+    public final /* synthetic */ void C(Double d) {
+        x3.e(this, d);
+    }
+
+    @Override // j$.util.stream.p5
+    public final /* synthetic */ void accept(int i) {
+        x3.k();
         throw null;
     }
 
@@ -24,38 +29,33 @@ public abstract class i5 implements m5 {
         return Consumer$-CC.$default$andThen(this, consumer);
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public void end() {
         this.a.end();
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public void n(long j) {
         this.a.n(j);
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public boolean q() {
         return this.a.q();
     }
 
-    @Override // j$.util.stream.m5
-    public final /* synthetic */ void x(Long l) {
-        w3.i(this, l);
-    }
-
-    @Override // j$.util.stream.n5
-    public final /* synthetic */ void accept(int i) {
-        w3.k();
+    @Override // j$.util.stream.p5
+    public final /* synthetic */ void accept(long j) {
+        x3.l();
         throw null;
     }
 
-    public final /* synthetic */ LongConsumer andThen(LongConsumer longConsumer) {
-        return j$.time.a.c(this, longConsumer);
+    public final /* synthetic */ DoubleConsumer andThen(DoubleConsumer doubleConsumer) {
+        return j$.time.a.b(this, doubleConsumer);
     }
 
     @Override // java.util.function.Consumer
     public final /* bridge */ /* synthetic */ void accept(Object obj) {
-        x((Long) obj);
+        C((Double) obj);
     }
 }

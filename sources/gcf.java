@@ -1,42 +1,33 @@
 // default package
 
-import android.graphics.RectF;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gcf implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hcf b;
+    public final /* synthetic */ String c;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class gcf {
-    public final RectF e = new RectF();
-    public final fcf a = new fcf(0.0f);
-    public final fcf b = new fcf(0.0f);
-    public final fcf c = new fcf(0.0f);
-    public final fcf d = new fcf(0.0f);
-
-    public final boolean a(float f) {
-        return this.d.a(f) || (this.c.a(f) || (this.b.a(f) || this.a.a(f)));
+    public /* synthetic */ gcf(hcf hcfVar, String str, byte b) {
+        this.a = b;
+        this.b = hcfVar;
+        this.c = str;
     }
 
-    public final boolean b(float f, float f2, float f3, float f4) {
-        return this.a.b(f) || this.b.b(f2) || this.c.b(f3) || this.d.b(f4);
-    }
-
-    public final void c(boolean z) {
-        this.a.c(z);
-        this.b.c(z);
-        this.c.c(z);
-        this.d.c(z);
-    }
-
-    public final void d(float f, float f2, float f3, float f4) {
-        this.a.d(f);
-        this.b.d(f2);
-        this.c.d(f3);
-        this.d.d(f4);
-    }
-
-    public final void e(float f, float f2, float f3, float f4) {
-        this.a.c = f;
-        this.b.c = f2;
-        this.c.c = f3;
-        this.d.c = f4;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        hcf hcfVar = this.b;
+        switch (b) {
+            case 0:
+                hcfVar.k0(str);
+                break;
+            default:
+                if (str.equals(hcfVar.f) && !hcfVar.isFinishing()) {
+                    hcfVar.finishFragment();
+                    break;
+                }
+                break;
+        }
     }
 }

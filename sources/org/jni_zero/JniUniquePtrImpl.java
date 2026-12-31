@@ -3,7 +3,7 @@ package org.jni_zero;
 import org.jni_zero.JniPtrImplBase;
 import org.jni_zero.JniTypeToken;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 class JniUniquePtrImpl<T extends JniTypeToken> extends JniPtrImplBase<T> implements JniUniquePtr<T> {
     static final /* synthetic */ boolean $assertionsDisabled = false;
@@ -38,7 +38,7 @@ class JniUniquePtrImpl<T extends JniTypeToken> extends JniPtrImplBase<T> impleme
         if (j != 0) {
             return j;
         }
-        rfe.b("Safe JNI Pointer violation: Attempted to access a JniUniquePtr after it was destroyed.");
+        une.b("Safe JNI Pointer violation: Attempted to access a JniUniquePtr after it was destroyed.");
         return 0L;
     }
 

@@ -1,49 +1,47 @@
 package j$.util.stream;
 
+import j$.util.Objects;
+import j$.util.Spliterator;
 import java.util.Arrays;
+import java.util.Comparator;
+import java.util.function.IntFunction;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class l6 extends z5 {
-    public int[] c;
-    public int d;
+public final class l6 extends f5 {
+    public final boolean l;
+    public final Comparator m;
 
-    @Override // j$.util.stream.l5, j$.util.stream.n5
-    public final void accept(int i) {
-        int[] iArr = this.c;
-        int i2 = this.d;
-        this.d = i2 + 1;
-        iArr[i2] = i;
+    public l6(h5 h5Var, Comparator comparator) {
+        super(h5Var, e7.q | e7.p);
+        this.l = false;
+        this.m = (Comparator) Objects.requireNonNull(comparator);
     }
 
-    @Override // j$.util.stream.h5, j$.util.stream.n5
-    public final void end() {
-        int i = 0;
-        Arrays.sort(this.c, 0, this.d);
-        long j = this.d;
-        n5 n5Var = this.a;
-        n5Var.n(j);
-        if (this.b) {
-            while (i < this.d && !n5Var.q()) {
-                n5Var.accept(this.c[i]);
-                i++;
-            }
-        } else {
-            while (i < this.d) {
-                n5Var.accept(this.c[i]);
-                i++;
-            }
+    @Override // j$.util.stream.a
+    public final h2 J(a aVar, Spliterator spliterator, IntFunction intFunction) {
+        if (e7.SORTED.n(aVar.f) && this.l) {
+            return aVar.B(spliterator, false, intFunction);
         }
-        n5Var.end();
-        this.c = null;
+        Object[] g = aVar.B(spliterator, true, intFunction).g(intFunction);
+        Arrays.sort(g, this.m);
+        return new k2(g);
     }
 
-    @Override // j$.util.stream.h5, j$.util.stream.n5
-    public final void n(long j) {
-        if (j < 2147483639) {
-            this.c = new int[(int) j];
-        } else {
-            j$.time.g.c("Stream size exceeds max array size");
+    @Override // j$.util.stream.a
+    public final p5 M(int i, p5 p5Var) {
+        Objects.requireNonNull(p5Var);
+        if (e7.SORTED.n(i) && this.l) {
+            return p5Var;
         }
+        boolean n = e7.SIZED.n(i);
+        Comparator comparator = this.m;
+        return n ? new q6(p5Var, comparator) : new m6(p5Var, comparator);
+    }
+
+    public l6(h5 h5Var) {
+        super(h5Var, e7.q | e7.o);
+        this.l = true;
+        this.m = j$.util.f.INSTANCE;
     }
 }

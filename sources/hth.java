@@ -1,19 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import android.os.Build;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class hth implements s08 {
-    public static final hth a = new hth();
-
-    static {
-        zkg.l(zkg.h(gog.class, new bmg(1)));
-    }
-
-    @Override // s64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class hth {
+    public static boolean a(int i) {
+        if (i == 8 || i == 7) {
+            return true;
         }
-        throw null;
+        int i2 = Build.VERSION.SDK_INT;
+        if (i2 < 31 || !(i == 26 || i == 27)) {
+            return i2 >= 33 && i == 30;
+        }
+        return true;
     }
 }

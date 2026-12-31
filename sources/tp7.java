@@ -1,54 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class tp7 implements mn7 {
-    public final long a;
-    public final long b;
-    public final long c;
+import android.animation.ValueAnimator;
 
-    public tp7(long j, long j2) {
-        this.a = j;
-        this.b = j2;
-        this.c = -1L;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class tp7 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rq7 b;
+
+    public /* synthetic */ tp7(rq7 rq7Var, byte b) {
+        this.a = b;
+        this.b = rq7Var;
     }
 
-    @Override // mn7
-    public final et4 a() {
-        return null;
-    }
-
-    @Override // mn7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        rq7 rq7Var = this.b;
+        switch (b) {
+            case 0:
+                rq7Var.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rq7Var.m2();
+                break;
+            default:
+                rq7Var.v1();
+                break;
         }
-        if (!(obj instanceof tp7)) {
-            return false;
-        }
-        tp7 tp7Var = (tp7) obj;
-        return this.a == tp7Var.a && this.b == tp7Var.b && this.c == tp7Var.c;
-    }
-
-    public final int hashCode() {
-        return yuh.b(this.c) + ((yuh.b(this.b) + ((yuh.b(this.a) + 527) * 31)) * 31);
-    }
-
-    public final String toString() {
-        return "Mp4Timestamp: creation time=" + this.a + ", modification time=" + this.b + ", timescale=" + this.c;
-    }
-
-    public tp7(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-    }
-
-    @Override // mn7
-    public final void b(a17 a17Var) {
     }
 }

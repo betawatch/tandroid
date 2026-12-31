@@ -4,25 +4,25 @@ import android.content.Intent;
 import java.util.concurrent.CountDownLatch;
 import org.telegram.messenger.support.JobIntentService;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public class KeepAliveJob extends JobIntentService {
     public static volatile CountDownLatch a;
     public static volatile boolean b;
     public static final Object c = new Object();
-    public static final xq3 d = new xq3((byte) 16);
+    public static final hp3 d = new hp3((byte) 16);
 
     public static void a() {
         synchronized (c) {
             if (a != null) {
-                if (z21.a) {
-                    ug4.b("finish keep-alive job");
+                if (n21.a) {
+                    qe4.b("finish keep-alive job");
                 }
                 a.countDown();
             }
             if (b) {
-                if (z21.a) {
-                    ug4.b("finish queued keep-alive job");
+                if (n21.a) {
+                    qe4.b("finish queued keep-alive job");
                 }
                 b = false;
             }
@@ -34,8 +34,8 @@ public class KeepAliveJob extends JobIntentService {
         synchronized (c) {
             if (b) {
                 a = new CountDownLatch(1);
-                if (z21.a) {
-                    ug4.b("started keep-alive job");
+                if (n21.a) {
+                    qe4.b("started keep-alive job");
                 }
                 Utilities.e.c(d, 60000L);
                 try {
@@ -46,8 +46,8 @@ public class KeepAliveJob extends JobIntentService {
                 synchronized (c) {
                     a = null;
                 }
-                if (z21.a) {
-                    ug4.b("ended keep-alive job");
+                if (n21.a) {
+                    qe4.b("ended keep-alive job");
                 }
             }
         }

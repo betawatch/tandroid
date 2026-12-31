@@ -1,40 +1,17 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public abstract class vuc extends TLObject {
-    public int forwards_count;
-    public boolean has_viewers;
-    public int reactions_count;
-    public int views_count;
-    public ArrayList<TLRPC.ReactionCount> reactions = new ArrayList<>();
-    public ArrayList<lic> top_reactors = new ArrayList<>();
-    public ArrayList<Long> recent_viewers = new ArrayList<>();
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class vuc extends uuc {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "sendMessageCancelAction";
+    }
 
-    public static vuc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject yucVar;
-        switch (i) {
-            case -1923523370:
-                yucVar = new yuc();
-                break;
-            case -968094825:
-                yucVar = new xuc((byte) 1);
-                break;
-            case -748199729:
-                yucVar = new xuc((byte) 0);
-                break;
-            case 526971393:
-                yucVar = new wuc();
-                break;
-            default:
-                yucVar = null;
-                break;
-        }
-        return (vuc) TLObject.TLdeserialize("StoryViews", yucVar, inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-44119819);
     }
 }

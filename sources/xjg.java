@@ -1,90 +1,49 @@
 // default package
 
-import android.os.Looper;
-import j$.util.DesugarCollections;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class xjg {
-    public static final zl6 i = new zl6("SessionTransController", null);
-    public final cf1 a;
-    public bka f;
-    public kb1 g;
-    public hka h;
-    public final Set b = DesugarCollections.synchronizedSet(new HashSet());
-    public byte e = 0;
-    public final yi9 c = new yi9(Looper.getMainLooper(), (byte) 3);
-    public final ijg d = new ijg(this, 0);
+public final class xjg implements ykg {
+    public final byte a;
 
-    public xjg(cf1 cf1Var) {
-        this.a = cf1Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public xjg(int i) {
+        this.a = i;
     }
 
-    public final sj9 a() {
-        bka bkaVar = this.f;
-        zl6 zl6Var = i;
-        if (bkaVar == null) {
-            zl6Var.b("skip transferring as SessionManager is null", new Object[0]);
-            return null;
-        }
-        df1 c = bkaVar.c();
-        if (c == null) {
-            zl6Var.b("skip transferring as CastSession is null", new Object[0]);
-            return null;
-        }
-        ryh.e("Must be called from the main thread.");
-        return c.j;
+    @Override // java.lang.annotation.Annotation
+    public final Class annotationType() {
+        return ykg.class;
     }
 
-    public final void b(int i2) {
-        kb1 kb1Var = this.g;
-        if (kb1Var != null) {
-            kb1Var.d = true;
-            mb1 mb1Var = kb1Var.b;
-            if (mb1Var != null && mb1Var.b.cancel(true)) {
-                kb1Var.a = null;
-                kb1Var.b = null;
-                kb1Var.c = null;
-            }
+    @Override // java.lang.annotation.Annotation
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        i.b("notify failed transfer with type = %d, reason = %d", Integer.valueOf(this.e), Integer.valueOf(i2));
-        Iterator it = new HashSet(this.b).iterator();
-        while (it.hasNext()) {
-            tsh tshVar = (tsh) it.next();
-            byte b = this.e;
-            switch (tshVar.a) {
-                case 0:
-                    zxh.j.b("onTransferFailed with type = %d and reason = %d", Integer.valueOf(b), Integer.valueOf(i2));
-                    zxh zxhVar = (zxh) tshVar.b;
-                    zxhVar.c();
-                    s9i b2 = zxhVar.c.b(zxhVar.g);
-                    g9i m = h9i.m(b2.d());
-                    m.c();
-                    h9i.v((h9i) m.b, b);
-                    m.c();
-                    h9i.w((h9i) m.b, i2);
-                    b2.e((h9i) m.a());
-                    zxhVar.a.a((u9i) b2.a(), ex7.I3);
-                    zxhVar.i = false;
-                    break;
-                default:
-                    so8 so8Var = new so8(11);
-                    so8Var.b = Integer.valueOf(i2);
-                    vn2 vn2Var = (vn2) tshVar.b;
-                    so8Var.c = Boolean.valueOf(((scg) vn2Var.c).c == 2);
-                    vn2.O(vn2Var, new rni(so8Var));
-                    break;
-            }
+        if (!(obj instanceof ykg)) {
+            return false;
         }
-        c();
+        ykg ykgVar = (ykg) obj;
+        return this.a == ykgVar.zza() && qkg.a.equals(ykgVar.zzb());
     }
 
-    public final void c() {
-        this.c.removeCallbacks(this.d);
-        this.e = (byte) 0;
-        this.h = null;
+    @Override // java.lang.annotation.Annotation
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (qkg.a.hashCode() ^ 2041407134);
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + qkg.a + ')';
+    }
+
+    @Override // ykg
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override // ykg
+    public final qkg zzb() {
+        return qkg.a;
     }
 }

@@ -1,48 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class i1a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p1a b;
-    public final /* synthetic */ Runnable c;
+import org.telegram.ui.Components.NumberTextView;
 
-    public /* synthetic */ i1a(p1a p1aVar, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = p1aVar;
-        this.c = runnable;
-    }
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class i1a extends NumberTextView {
+    public static final /* synthetic */ int x = 0;
+    public int w;
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        p1a p1aVar = this.b;
-        switch (b) {
-            case 0:
-                if (!p1aVar.h) {
-                    runnable.run();
-                    break;
-                }
-                break;
-            default:
-                if (!p1aVar.h) {
-                    p1aVar.h = true;
-                    p1aVar.e.C();
-                    p1aVar.b.removeCallbacks(p1aVar.n);
-                    fa4 fa4Var = p1aVar.f;
-                    if (fa4Var != null) {
-                        fa4Var.h1();
-                        p1aVar.f = null;
-                    }
-                    p1aVar.g = null;
-                    p1aVar.a.quitSafely();
-                }
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
-        }
+    @Override // org.telegram.ui.Components.NumberTextView
+    public final void setTextColor(int i) {
+        super.setTextColor(i);
+        this.w = i;
     }
 }

@@ -1,67 +1,35 @@
 // default package
 
-import android.content.Context;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class i04 extends r24 {
-    public final /* synthetic */ l04 j0;
+public final /* synthetic */ class i04 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ j04 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i04(l04 l04Var, Context context, ule uleVar) {
-        super(context, uleVar, false, false, false, true, 0, null, yle.u0(yle.p6, uleVar), false);
-        this.j0 = l04Var;
+    public /* synthetic */ i04(j04 j04Var, byte b) {
+        this.a = b;
+        this.b = j04Var;
     }
 
-    @Override // r24
-    public final boolean h(int i) {
-        int i2;
-        int paddingTop;
-        o04 o04Var;
-        l04 l04Var = this.j0;
-        b04 b04Var = l04Var.b;
-        k04 k04Var = l04Var.c;
-        p04 p04Var = l04Var.f;
-        int i3 = 0;
-        if (this.d) {
-            return false;
-        }
-        if (p04Var != null && (o04Var = p04Var.h) != null) {
-            if (o04Var.getSelectedCategory() != null) {
-                int i4 = b04.r3;
-                b04Var.I1(0, 0);
-                p04Var.h.R1(null);
-            }
-            p04Var.h.P1();
-            p04Var.b();
-        }
-        if (k04Var != null) {
-            k04Var.D(null);
-        }
-        while (true) {
-            if (i3 >= k04Var.H.size()) {
-                i2 = -1;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        j04 j04Var = this.b;
+        switch (b) {
+            case 0:
+                j04Var.f.dismiss();
                 break;
-            }
-            i2 = k04Var.H.keyAt(i3);
-            if (k04Var.H.valueAt(i3) == i) {
+            default:
+                l04 l04Var = j04Var.f;
+                l04Var.dismiss();
+                e eVar = l04Var.l1;
+                if (eVar != null && eVar.getParentActivity() != null) {
+                    loa.v(null, 2131754428, j41.b0(eVar), null);
+                    break;
+                }
                 break;
-            }
-            i3++;
         }
-        if (i2 >= 0) {
-            float f = l04Var.n;
-            if (f >= 0.0f) {
-                paddingTop = b04Var.getPaddingTop();
-            } else {
-                f = l04Var.b();
-                l04Var.n = f;
-                paddingTop = b04Var.getPaddingTop();
-            }
-            int M = ((int) (f + paddingTop)) - nm.M(102.0f);
-            int i5 = b04.r3;
-            b04Var.I1(i2, M);
-        }
-        return true;
     }
 }

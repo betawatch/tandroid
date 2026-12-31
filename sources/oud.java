@@ -1,41 +1,21 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class oud extends TLMethod {
-    public boolean apply_to_invites;
-    public y4c channel;
-    public boolean enabled;
-    private int flags;
-    public sbc guard_bot;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public abstract class oud extends TLObject {
+    public String address;
+    public long balance;
+    public wud bg_nft_item;
+    public int flags;
+    public long monthly_profit;
+    public long staked_balance;
+    public ArrayList<pud> stickers = new ArrayList<>();
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
-    }
-
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "channels.toggleJoinRequest";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(248260120);
-        int flag = TLObject.setFlag(this.flags, 2, this.apply_to_invites);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 1, this.guard_bot != null);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        this.channel.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.enabled);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.guard_bot.serializeToStream(outputSerializedData);
-        }
+    public static oud a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (oud) TLObject.TLdeserialize("wallet.Card", i != -1898953807 ? i != 545746145 ? null : new qud() : new rud(), inputSerializedData, i, z);
     }
 }

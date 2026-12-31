@@ -1,19 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class ns3 implements Runnable {
-    public final boolean a;
-    public final ot5 b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class ns3 implements js3 {
+    public long a;
+    public long b;
+    public final String c;
+    public final /* synthetic */ os3 d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ns3(int i, ot5 ot5Var) {
-        this.a = i;
-        this.b = ot5Var;
+    public ns3(os3 os3Var, String str) {
+        this.d = os3Var;
+        this.c = str;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        this.b.run();
+    @Override // js3
+    public final int getObserverTag() {
+        return 0;
+    }
+
+    @Override // js3
+    public final void i(long j, long j2) {
+        this.b = j;
+        this.a = j2;
+        this.d.b();
+    }
+
+    @Override // js3
+    public final void G(boolean z) {
+    }
+
+    @Override // js3
+    public final void S(String str) {
+    }
+
+    @Override // js3
+    public final void m(long j, long j2) {
     }
 }

@@ -1,59 +1,38 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public abstract class r3c extends TLObject {
-    public long access_hash;
-    public boolean can_change_join_muted;
-    public boolean can_change_messages_enabled;
-    public boolean can_start_video;
-    public boolean creator;
-    public ukc default_send_as;
-    public int flags;
-    public long id;
-    public String invite_link;
-    public boolean join_date_asc;
-    public boolean join_muted;
-    public boolean messages_enabled;
-    public int participants_count;
-    public int record_start_date;
-    public boolean record_video_active;
-    public boolean rtmp_stream;
-    public int schedule_date;
-    public boolean schedule_start_subscribed;
-    public long send_paid_messages_stars;
-    public int stream_dc_id;
-    public String title;
-    public int unmuted_video_count;
-    public int unmuted_video_limit;
-    public int version;
+public final class r3c extends v2c {
+    public String chat_data;
+    public long widget_id;
 
-    public static r3c TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tL_groupCall_layer201;
-        switch (i) {
-            case TLRPC.TL_groupCall_layer201.constructor /* -839330845 */:
-                tL_groupCall_layer201 = new TLRPC.TL_groupCall_layer201();
-                break;
-            case TLRPC.TL_groupCall_layer201_2.constructor /* -711498484 */:
-                tL_groupCall_layer201 = new TLRPC.TL_groupCall_layer201_2();
-                break;
-            case a4c.constructor /* -273500649 */:
-                tL_groupCall_layer201 = new a4c();
-                break;
-            case 1429932961:
-                tL_groupCall_layer201 = new c4c();
-                break;
-            case 2004925620:
-                tL_groupCall_layer201 = new b4c();
-                break;
-            default:
-                tL_groupCall_layer201 = null;
-                break;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "inputMediaWidgetId";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.widget_id = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.chat_data = inputSerializedData.readString(z);
         }
-        return (r3c) TLObject.TLdeserialize("GroupCall", tL_groupCall_layer201, inputSerializedData, i, z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2089114805);
+        int flag = TLObject.setFlag(this.flags, 1, this.chat_data != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt64(this.widget_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.chat_data);
+        }
     }
 }

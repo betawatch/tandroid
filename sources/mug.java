@@ -1,36 +1,158 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.content.Intent;
+import android.os.Bundle;
+import android.util.Log;
+import com.android.billingclient.api.Purchase;
+import java.util.ArrayList;
+import org.json.JSONException;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public abstract class mug {
-    public static ByteBuffer a(x08 x08Var) {
-        ByteBuffer byteBuffer = x08Var.b;
-        ByteBuffer allocate = ByteBuffer.allocate(byteBuffer.remaining() + 9);
-        allocate.put((byte) ((x08Var.a << 3) | 2));
-        int remaining = byteBuffer.remaining();
-        wyh.f(remaining > 0);
-        int i = remaining;
-        int i2 = 0;
-        do {
-            i2++;
-            i >>= 7;
-        } while (i != 0);
-        ByteBuffer allocate2 = ByteBuffer.allocate(i2);
-        wyh.q(i2 < 8);
-        for (int i3 = 0; i3 < i2; i3++) {
-            int i4 = (byte) (remaining & ex7.K1);
-            remaining >>= 7;
-            if (remaining != 0) {
-                i4 |= 128;
-            }
-            allocate2.put((byte) i4);
+    public static final int a = Runtime.getRuntime().availableProcessors();
+
+    public static int a(String str, Bundle bundle) {
+        if (bundle == null) {
+            h(str, "Unexpected null bundle received!");
+            return 6;
         }
-        allocate2.flip();
-        allocate.put(allocate2);
-        allocate.put(byteBuffer.duplicate());
-        allocate.flip();
-        return allocate;
+        Object obj = bundle.get("RESPONSE_CODE");
+        if (obj == null) {
+            g(str, "getResponseCodeFromBundle() got null response code, assuming OK");
+            return 0;
+        }
+        if (obj instanceof Integer) {
+            return ((Integer) obj).intValue();
+        }
+        h(str, "Unexpected type for bundle response code: ".concat(obj.getClass().getName()));
+        return 6;
+    }
+
+    public static void b(Bundle bundle, String str, String str2, long j) {
+        bundle.putString("playBillingLibraryVersion", str);
+        if (str2 != null) {
+            bundle.putString("playBillingLibraryWrapperVersion", str2);
+        }
+        bundle.putLong("billingClientSessionId", j);
+    }
+
+    public static Bundle c(int i, zj0 zj0Var) {
+        Bundle bundle = new Bundle();
+        bundle.putInt("RESPONSE_CODE", zj0Var.a);
+        bundle.putString("DEBUG_MESSAGE", zj0Var.c);
+        bundle.putInt("LOG_REASON", emg.c(i));
+        return bundle;
+    }
+
+    public static Bundle d(String str, String str2, ArrayList arrayList, mqf mqfVar, long j) {
+        Bundle bundle = new Bundle();
+        b(bundle, str, str2, j);
+        bundle.putBoolean("enablePendingPurchases", true);
+        bundle.putString("SKU_DETAILS_RESPONSE_FORMAT", "PRODUCT_DETAILS");
+        hsg hsgVar = tsg.b;
+        Object[] objArr = {"subs", "inapp"};
+        ohi.a(2, objArr);
+        bundle.putStringArrayList("PRODUCT_TYPES_TO_RETURN_MULTIPLE_OFFERS", new ArrayList<>(tsg.o(2, objArr)));
+        Object[] objArr2 = {"inapp"};
+        ohi.a(1, objArr2);
+        bundle.putStringArrayList("PRODUCT_TYPES_TO_RETURN_RENT_OFFERS", new ArrayList<>(tsg.o(1, objArr2)));
+        bundle.putBoolean("SHOULD_RETURN_UNFETCHED_PRODUCTS", true);
+        ArrayList arrayList2 = new ArrayList();
+        ArrayList<String> arrayList3 = new ArrayList<>();
+        ArrayList arrayList4 = new ArrayList();
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            l59 l59Var = (l59) arrayList.get(i);
+            arrayList2.add(null);
+            arrayList4.add(null);
+            if (l59Var.b.equals("first_party")) {
+                scg.i("Serialized DocId is required for constructing ExtraParams to query ProductDetails for all first party products.");
+                return null;
+            }
+        }
+        if (!arrayList3.isEmpty()) {
+            bundle.putStringArrayList("SKU_SERIALIZED_DOCID_LIST", arrayList3);
+        }
+        return bundle;
+    }
+
+    public static zj0 e(String str, Intent intent) {
+        if (intent != null) {
+            g1 a2 = zj0.a();
+            a2.a = a(str, intent.getExtras());
+            a2.c = f(str, intent.getExtras());
+            return a2.a();
+        }
+        h("BillingHelper", "Got null intent!");
+        g1 a3 = zj0.a();
+        a3.a = 6;
+        a3.c = "An internal error occurred.";
+        return a3.a();
+    }
+
+    public static String f(String str, Bundle bundle) {
+        if (bundle == null) {
+            h(str, "Unexpected null bundle received!");
+            return "";
+        }
+        Object obj = bundle.get("DEBUG_MESSAGE");
+        if (obj == null) {
+            g(str, "getDebugMessageFromBundle() got null response code, assuming OK");
+            return "";
+        }
+        if (obj instanceof String) {
+            return (String) obj;
+        }
+        h(str, "Unexpected type for debug message: ".concat(obj.getClass().getName()));
+        return "";
+    }
+
+    public static void g(String str, String str2) {
+        if (Log.isLoggable(str, 2)) {
+            if (str2.isEmpty()) {
+                Log.v(str, str2);
+                return;
+            }
+            int i = 40000;
+            while (!str2.isEmpty() && i > 0) {
+                int min = Math.min(str2.length(), Math.min(4000, i));
+                Log.v(str, str2.substring(0, min));
+                str2 = str2.substring(min);
+                i -= min;
+            }
+        }
+    }
+
+    public static void h(String str, String str2) {
+        if (Log.isLoggable(str, 5)) {
+            Log.w(str, str2);
+        }
+    }
+
+    public static void i(String str, String str2, Throwable th) {
+        try {
+            if (Log.isLoggable(str, 5)) {
+                if (th == null) {
+                    Log.w(str, str2);
+                } else {
+                    Log.w(str, str2, th);
+                }
+            }
+        } catch (Throwable unused) {
+        }
+    }
+
+    public static Purchase j(String str, String str2) {
+        if (str == null || str2 == null) {
+            g("BillingHelper", "Received a null purchase data.");
+            return null;
+        }
+        try {
+            return new Purchase(str, str2);
+        } catch (JSONException e) {
+            h("BillingHelper", "Got JSONException while parsing purchase data: ".concat(e.toString()));
+            return null;
+        }
     }
 }

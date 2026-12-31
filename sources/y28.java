@@ -1,38 +1,17 @@
 // default package
 
-import android.content.DialogInterface;
+import android.content.Context;
+import android.graphics.PointF;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class y28 implements DialogInterface.OnDismissListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ long c;
+public final class y28 extends l77 {
+    public final /* synthetic */ g38 R0;
 
-    public /* synthetic */ y28(boolean[] zArr, long j, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = j;
-    }
-
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        long j = this.c;
-        boolean[] zArr = this.b;
-        switch (b) {
-            case 0:
-                if (!zArr[0]) {
-                    d38.g(j);
-                    break;
-                }
-                break;
-            default:
-                if (!zArr[0]) {
-                    d38.g(j);
-                    break;
-                }
-                break;
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public y28(g38 g38Var, Context context, PointF pointF, ArrayList arrayList, nn0 nn0Var, boolean z, k20 k20Var) {
+        super(context, pointF, arrayList, nn0Var, z, k20Var);
+        this.R0 = g38Var;
     }
 }

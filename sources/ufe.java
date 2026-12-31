@@ -1,63 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class ufe extends c5b {
-    public Paint[] r;
-    public final /* synthetic */ byte s;
-    public final /* synthetic */ boolean w;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class ufe extends TLMethod {
+    public boolean disabled;
+    private int flags;
+    public h4c peer;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public ufe(Context context, int i, int i2) {
-        super(context);
-        this.s = i;
-        this.w = i2;
-        c();
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
-    @Override // c5b
-    public final void a() {
-        b5b b5bVar = new b5b(this.s);
-        this.a = b5bVar;
-        b5bVar.N = ex7.q1;
-        int i = 0;
-        b5bVar.L = false;
-        b5bVar.G = false;
-        b5bVar.J = true;
-        b5bVar.H = true;
-        b5bVar.I = false;
-        b5bVar.m = true;
-        b5bVar.h = true;
-        if (this.w) {
-            b5bVar.k = nm.M(24.0f);
-        }
-        this.r = new Paint[20];
-        while (true) {
-            Paint[] paintArr = this.r;
-            if (i >= paintArr.length) {
-                b5b b5bVar2 = this.a;
-                b5bVar2.l = new y22(this, (byte) 11);
-                b5bVar2.r = (byte) 17;
-                b5bVar2.s = (byte) 18;
-                b5bVar2.t = (byte) 19;
-                b5bVar2.P = yle.A6;
-                b5bVar2.c();
-                return;
-            }
-            paintArr[i] = new Paint(1);
-            this.r[i].setColorFilter(new PorterDuffColorFilter(so2.f(i / (this.r.length - 1), -13729319, -14238726), PorterDuff.Mode.SRC_IN));
-            i++;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.togglePeerTranslations";
     }
 
-    @Override // c5b
-    public final int getStarsRectWidth() {
-        return getMeasuredWidth();
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-461589127);
+        int flag = TLObject.setFlag(this.flags, 1, this.disabled);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

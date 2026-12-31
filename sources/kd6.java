@@ -1,29 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
+import android.provider.Settings;
+import org.telegram.ui.LaunchActivity;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
 public final /* synthetic */ class kd6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ld6 b;
-    public final /* synthetic */ pd6 c;
+    public final /* synthetic */ md6 b;
 
-    public /* synthetic */ kd6(ld6 ld6Var, pd6 pd6Var, byte b) {
+    public /* synthetic */ kd6(md6 md6Var, byte b) {
         this.a = b;
-        this.b = ld6Var;
-        this.c = pd6Var;
+        this.b = md6Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
+        vj8 vj8Var;
+        LaunchActivity launchActivity;
         byte b = this.a;
-        pd6 pd6Var = this.c;
-        ld6 ld6Var = this.b;
+        md6 md6Var = this.b;
         switch (b) {
             case 0:
-                ld6Var.l(pd6Var, false);
+                vj8 vj8Var2 = md6Var.a;
+                if (vj8Var2 != null) {
+                    vj8Var2.e();
+                    break;
+                }
                 break;
             default:
-                ld6Var.l(pd6Var, false);
+                efb efbVar = md6Var.c;
+                if (efbVar != null && md6Var.P() && (vj8Var = md6Var.a) != null && vj8Var.c == 0 && (launchActivity = LaunchActivity.N1) != null && Settings.canDrawOverlays(launchActivity)) {
+                    efbVar.S();
+                    break;
+                }
                 break;
         }
     }

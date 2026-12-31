@@ -1,0 +1,10 @@
+// default package
+
+import android.os.Binder;
+import android.os.IInterface;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public abstract class no5 extends Binder implements oo5, IInterface {
+    public static final /* synthetic */ int a = 0;
+}

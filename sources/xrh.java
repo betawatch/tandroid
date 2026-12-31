@@ -1,48 +1,113 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import java.util.AbstractList;
+import java.util.Collection;
+import java.util.List;
+import java.util.RandomAccess;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class xrh {
-    public static void a(nie nieVar, nie nieVar2, int i) {
-        if (nieVar == null || nieVar2 == null || nieVar == nieVar2) {
-            return;
-        }
-        StringBuilder sb = new StringBuilder(i);
-        sb.append(nieVar.g);
-        rq6 rq6Var = (rq6) nieVar.f;
-        rq6 rq6Var2 = (rq6) nieVar2.f;
-        while (rq6Var != rq6Var2) {
-            sb.append(((nie) rq6Var).g);
-            rq6 rq6Var3 = (rq6) rq6Var.f;
-            rq6Var.g();
-            rq6Var = rq6Var3;
-        }
-        nieVar.g = sb.toString();
+public abstract class xrh extends AbstractList implements u2i {
+    public boolean a = true;
+
+    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public boolean add(Object obj) {
+        c();
+        return super.add(obj);
     }
 
-    public static void b(rq6 rq6Var, rq6 rq6Var2) {
-        nie nieVar = null;
-        nie nieVar2 = null;
-        int i = 0;
-        while (rq6Var != null) {
-            if (rq6Var instanceof nie) {
-                nieVar2 = (nie) rq6Var;
-                if (nieVar == null) {
-                    nieVar = nieVar2;
-                }
-                i = nieVar2.g.length() + i;
-            } else {
-                a(nieVar, nieVar2, i);
-                nieVar = null;
-                nieVar2 = null;
-                i = 0;
-            }
-            if (rq6Var == rq6Var2) {
-                break;
-            } else {
-                rq6Var = (rq6) rq6Var.f;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public boolean addAll(Collection collection) {
+        c();
+        return super.addAll(collection);
+    }
+
+    public final void c() {
+        if (this.a) {
+            return;
+        }
+        scg.a();
+    }
+
+    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public void clear() {
+        c();
+        super.clear();
+    }
+
+    @Override // java.util.AbstractList, java.util.Collection, java.util.List
+    public boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof List)) {
+            return false;
+        }
+        if (!(obj instanceof RandomAccess)) {
+            return super.equals(obj);
+        }
+        List list = (List) obj;
+        int size = size();
+        if (size != list.size()) {
+            return false;
+        }
+        for (int i = 0; i < size; i++) {
+            if (!get(i).equals(list.get(i))) {
+                return false;
             }
         }
-        a(nieVar, nieVar2, i);
+        return true;
+    }
+
+    @Override // java.util.AbstractList, java.util.Collection, java.util.List
+    public int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public abstract Object remove(int i);
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean remove(Object obj) {
+        c();
+        int indexOf = indexOf(obj);
+        if (indexOf == -1) {
+            return false;
+        }
+        remove(indexOf);
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean removeAll(Collection collection) {
+        c();
+        return super.removeAll(collection);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean retainAll(Collection collection) {
+        c();
+        return super.retainAll(collection);
+    }
+
+    @Override // u2i
+    public final boolean zza() {
+        return this.a;
+    }
+
+    @Override // u2i
+    public final void zzb() {
+        this.a = false;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public boolean addAll(int i, Collection collection) {
+        c();
+        return super.addAll(i, collection);
     }
 }

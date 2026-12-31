@@ -1,57 +1,59 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.ClickableSpan;
-import android.text.style.URLSpan;
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class f2f extends ClickableSpan {
-    public static final /* synthetic */ int c = 0;
-    public final CharacterStyle a;
-    public final /* synthetic */ h2f b;
-
-    public f2f(h2f h2fVar, CharacterStyle characterStyle) {
-        this.b = h2fVar;
-        this.a = characterStyle;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public enum f2f extends s3f {
+    public f2f() {
+        super("AfterAttributeName", 35);
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        String url;
-        CharacterStyle characterStyle = this.a;
-        boolean z = characterStyle instanceof y6f;
-        h2f h2fVar = this.b;
-        if (z) {
-            h2fVar.C0((y6f) characterStyle);
+    @Override // s3f
+    public final void c(c1f c1fVar, fl1 fl1Var) {
+        char d = fl1Var.d();
+        e2f e2fVar = s3f.b0;
+        if (d == 0) {
+            c1fVar.m(this);
+            c1fVar.i.u((char) 65533);
+            c1fVar.c = e2fVar;
             return;
         }
-        if (h2fVar.L1 == null || (!(characterStyle instanceof ht4) && ((url = ((URLSpan) characterStyle).getURL()) == null || !(url.startsWith("tel:") || url.startsWith("card:") || url.startsWith("tonaddress:"))))) {
-            h2fVar.K0((URLSpan) characterStyle, view);
-            return;
+        if (d != ' ') {
+            if (d != '\"' && d != '\'') {
+                if (d == '/') {
+                    c1fVar.c = s3f.i0;
+                    return;
+                }
+                n1f n1fVar = s3f.a;
+                if (d == 65535) {
+                    c1fVar.l(this);
+                    c1fVar.c = n1fVar;
+                    return;
+                }
+                if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
+                    return;
+                }
+                switch (d) {
+                    case ws7.w0 /* 60 */:
+                        break;
+                    case ws7.x0 /* 61 */:
+                        c1fVar.c = s3f.d0;
+                        break;
+                    case ws7.y0 /* 62 */:
+                        c1fVar.k();
+                        c1fVar.c = n1fVar;
+                        break;
+                    default:
+                        c1fVar.i.A();
+                        fl1Var.q();
+                        c1fVar.c = e2fVar;
+                        break;
+                }
+                return;
+            }
+            c1fVar.m(this);
+            c1fVar.i.A();
+            c1fVar.i.u(d);
+            c1fVar.c = e2fVar;
         }
-        v1f v1fVar = h2fVar.V1;
-        if (v1fVar == null) {
-            e eVar = h2fVar.L1;
-            v1fVar = new v1f(h2fVar, eVar, eVar.getResourceProvider(), new tlb(h2fVar, (byte) 15));
-            h2fVar.V1 = v1fVar;
-        }
-        v1fVar.i(h2fVar.y1, h2fVar.X1, h2fVar.Y1, characterStyle);
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        CharacterStyle characterStyle = this.a;
-        if (characterStyle instanceof y6f) {
-            return;
-        }
-        int min = Math.min(textPaint.getAlpha(), (textPaint.getColor() >> 24) & ex7.d4);
-        characterStyle.updateDrawState(textPaint);
-        textPaint.setUnderlineText(false);
-        textPaint.setColor(yle.u0(yle.Rc, this.b.K0));
-        textPaint.setAlpha(min);
     }
 }

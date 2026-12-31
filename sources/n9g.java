@@ -1,64 +1,114 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class n9g extends q75 {
-    public final eie F;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class n9g {
+    public long A;
+    public boolean B;
+    public boolean C;
+    public int D;
+    public int E;
+    public int F;
+    public int G;
+    public double H;
+    public double I;
+    public double J;
+    public long K;
+    public boolean L;
+    public int M;
+    public boolean N;
+    public final Runnable O;
+    public final String a;
+    public final int b;
+    public final long c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final byte[] g;
+    public final boolean h;
+    public final boolean i;
+    public final boolean j;
+    public final boolean k;
+    public final long l;
+    public final String m;
+    public final long n;
+    public final boolean o;
+    public at0 p;
+    public String q;
+    public String r;
+    public long s;
+    public qgc t;
+    public String u;
+    public w9g v;
+    public fq9 w;
+    public final ArrayList x;
+    public fq9 y;
+    public int z;
 
-    public n9g(Context context, Looper looper, bi4 bi4Var, eie eieVar, x75 x75Var, y75 y75Var) {
-        super(ex7.s4, bi4Var, x75Var, y75Var, context, looper);
-        this.F = eieVar;
-    }
-
-    @Override // hi0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public n9g(String str, int i, long j, int i2, long j2, qgc qgcVar, boolean z) {
+        this.x = new ArrayList();
+        this.O = new b5g(this, (byte) 7);
+        this.a = str;
+        this.b = i;
+        this.c = j;
+        this.d = i2;
+        this.n = j2;
+        this.e = Math.max(0, qgcVar.width);
+        this.f = Math.max(0, qgcVar.height);
+        this.g = qgcVar.payload;
+        this.k = z;
+        boolean z2 = !z && qgcVar.is_copy;
+        this.h = z2;
+        this.i = !z && qgcVar.can_query && i2 > 0;
+        this.j = !z && qgcVar.background_query && i2 > 0;
+        this.l = qgcVar.widget_id;
+        String str2 = null;
+        if (!z && !z2) {
+            if (nth.D(j)) {
+                str2 = "private";
+            } else {
+                iqb O0 = gg7.w1(i).O0(Long.valueOf(-j));
+                if (O0 != null) {
+                    str2 = !gd2.T(O0) ? "group" : O0.megagroup ? "supergroup" : "channel";
+                }
+            }
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientTelemetryService");
-        return queryLocalInterface instanceof e9g ? (e9g) queryLocalInterface : new e9g(iBinder, "com.google.android.gms.common.internal.service.IClientTelemetryService", (byte) 1);
+        this.m = str2;
+        this.t = qgcVar;
+        this.q = q9g.C(qgcVar.chat_data);
+        this.r = q9g.C(qgcVar.public_data);
+        this.s = qgcVar.public_data_hash;
+        this.o = false;
     }
 
-    @Override // hi0
-    public final tc4[] f() {
-        return dkg.c;
+    public final String a() {
+        long j = this.c;
+        return q9g.B(this.b, this.d, j);
     }
 
-    @Override // hi0
-    public final Bundle h() {
-        eie eieVar = this.F;
-        eieVar.getClass();
-        Bundle bundle = new Bundle();
-        String str = eieVar.a;
-        if (str != null) {
-            bundle.putString("api", str);
-        }
-        return bundle;
-    }
-
-    @Override // hi0
-    public final int i() {
-        return 203400000;
-    }
-
-    @Override // hi0
-    public final String l() {
-        return "com.google.android.gms.common.internal.service.IClientTelemetryService";
-    }
-
-    @Override // hi0
-    public final String n() {
-        return "com.google.android.gms.common.telemetry.service.START";
-    }
-
-    @Override // hi0
-    public final boolean p() {
-        return true;
+    public n9g(String str, int i, long j, xmb xmbVar) {
+        this.x = new ArrayList();
+        this.O = new b5g(this, (byte) 7);
+        this.a = str;
+        this.b = i;
+        this.c = j;
+        this.d = 0;
+        this.n = j;
+        this.e = 0;
+        this.f = 0;
+        this.g = xmbVar.payload;
+        this.k = false;
+        this.h = false;
+        this.i = xmbVar.can_query;
+        this.j = xmbVar.background_query;
+        this.l = 0L;
+        this.m = null;
+        this.t = null;
+        this.q = q9g.C(xmbVar.chat_data);
+        this.r = q9g.C(xmbVar.public_data);
+        this.s = xmbVar.public_data_hash;
+        this.o = true;
     }
 }

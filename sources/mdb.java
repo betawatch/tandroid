@@ -1,122 +1,44 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.camera.CameraController;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class mdb extends Drawable {
-    public final int a;
-    public final int b;
-    public final cn[] c;
-    public final boolean e;
-    public int d = ex7.d4;
-    public final RectF f = new RectF();
-    public boolean g = false;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class mdb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ odb b;
 
-    public mdb(int i, ArrayList arrayList, boolean z) {
-        this.e = z;
-        int max = (int) Math.max(1.0d, Math.sqrt(arrayList.size()));
-        this.a = max;
-        int min = Math.min(max * max, arrayList.size());
-        this.b = min;
-        this.c = new cn[min];
-        if (!arrayList.isEmpty()) {
-            dc7.T2((TLRPC.Document) arrayList.get(0));
-        }
-        int i2 = max < 2 ? 1 : 0;
-        for (int i3 = 0; i3 < this.b; i3++) {
-            this.c[i3] = cn.l(i, i2, (TLRPC.Document) arrayList.get(i3));
-        }
+    public /* synthetic */ mdb(odb odbVar, byte b) {
+        this.a = b;
+        this.b = odbVar;
     }
 
-    public final void a(pd2 pd2Var) {
-        for (int i = 0; i < this.b; i++) {
-            this.c[i].o(pd2Var);
-        }
-    }
-
-    public final boolean b(ArrayList arrayList) {
-        cn[] cnVarArr = this.c;
-        if (cnVarArr.length == arrayList.size()) {
-            for (int i = 0; i < cnVarArr.length; i++) {
-                TLRPC.Document document = cnVarArr[i].e;
-                if ((document == null ? 0L : document.id) == ((TLRPC.Document) arrayList.get(i)).id) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        odb odbVar = this.b;
+        switch (b) {
+            case 0:
+                neb nebVar = odbVar.a;
+                n39 n39Var = nebVar.G0;
+                if (n39Var != null) {
+                    n39Var.f(false);
                 }
-            }
-            return true;
-        }
-        return false;
-    }
-
-    public final void c() {
-        this.g = false;
-    }
-
-    public final void d() {
-        this.g = true;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        cn cnVar;
-        if (this.d <= 0) {
-            return;
-        }
-        Rect bounds = getBounds();
-        RectF rectF = this.f;
-        rectF.set(bounds);
-        float centerX = rectF.centerX() - (nm.M(48.0f) / 2.0f);
-        float centerY = rectF.centerY() - (nm.M(48.0f) / 2.0f);
-        int M = nm.M(48.0f);
-        int i = this.a;
-        float f = M / i;
-        float M2 = nm.M(48.0f) / i;
-        canvas.save();
-        canvas.clipRect(centerX, centerY, nm.M(48.0f) + centerX, nm.M(48.0f) + centerY);
-        for (int i2 = 0; i2 < i; i2++) {
-            for (int i3 = 0; i3 < i; i3++) {
-                int i4 = (i2 * i) + i3;
-                if (i4 >= 0) {
-                    cn[] cnVarArr = this.c;
-                    if (i4 < cnVarArr.length && (cnVar = cnVarArr[i4]) != null) {
-                        cnVar.setBounds((int) ((i3 * f) + centerX), (int) ((i2 * M2) + centerY), (int) (((i3 + 1) * f) + centerX), (int) (((i2 + 1) * M2) + centerY));
-                        cnVarArr[i4].setAlpha(this.d);
-                        cnVarArr[i4].setColorFilter(this.e ? yle.q3 : yle.p3);
-                        cnVarArr[i4].draw(canvas);
-                    }
+                if (nebVar.U1 && nebVar.V1 && nebVar.F0 != null) {
+                    nebVar.j0(false);
+                    CameraController.getInstance().stopVideoRecording(nebVar.F0.getCameraSessionRecording(), false, false);
+                    break;
                 }
-            }
+                break;
+            case 1:
+                odbVar.a.J(1, true);
+                break;
+            case 2:
+                odbVar.a.J(1, true);
+                break;
+            default:
+                odbVar.a.J(1, true);
+                break;
         }
-        canvas.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return nm.M(48.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return nm.M(48.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.d = i;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,83 +1,72 @@
 // default package
 
-import android.os.Bundle;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PrivacyControlActivity;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class bo0 implements t06 {
+    public static final bo0 a = new bo0();
+    public static final wr8 b = new wr8("kotlin.Boolean", vr8.b);
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class bo0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
-
-    public /* synthetic */ bo0(int i, long j, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = j;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        int i = this.b;
-        switch (b) {
-            case 0:
-                e T = LaunchActivity.T();
-                if (T != null) {
-                    T.presentFragment(yv1.qa(i, j));
-                    break;
-                }
-                break;
-            case 1:
-                oha.B(i).q0(mha.c("/privacy", this.c, null, null, null, false, null, null, null, true, 0, 0, null, false));
-                break;
-            case 2:
-                try {
-                    SQLitePreparedStatement executeFast = cn7.c0(i).b.executeFast("REPLACE INTO search_recent VALUES(?, ?)");
-                    executeFast.requery();
-                    executeFast.bindLong(1, j);
-                    executeFast.bindInteger(2, (int) (System.currentTimeMillis() / 1000));
-                    executeFast.step();
-                    executeFast.dispose();
-                    break;
-                } catch (Exception e) {
-                    ug4.g(e, true);
-                    return;
-                }
-            default:
-                e T2 = LaunchActivity.T();
-                if (T2 != null) {
-                    if (j < 0) {
-                        long j2 = -j;
-                        if (!qe2.V(mk7.w1(i).O0(Long.valueOf(j2)))) {
-                            Bundle bundle = new Bundle();
-                            bundle.putLong("chat_id", j2);
-                            bundle.putInt(TeXSymbolParser.TYPE_ATTR, 3);
-                            vh2 vh2Var = new vh2(bundle);
-                            vh2Var.J0(mk7.w1(i).P0(j2));
-                            T2.presentFragment(vh2Var);
-                            break;
-                        } else {
-                            T2.presentFragment(new nt8(j2));
-                            break;
-                        }
-                    } else {
-                        T2.presentFragment(new PrivacyControlActivity(10, false));
-                        break;
-                    }
-                }
-                break;
+    @Override // t06
+    public final void b(y40 y40Var, Object obj) {
+        boolean booleanValue = ((Boolean) obj).booleanValue();
+        if (y40Var.a) {
+            y40Var.k(String.valueOf(booleanValue));
+        } else {
+            ((tk1) ((t41) y40Var.b).c).c(String.valueOf(booleanValue));
         }
     }
 
-    public /* synthetic */ bo0(long j, int i, byte b) {
-        this.a = b;
-        this.c = j;
-        this.b = i;
+    @Override // t06
+    public final Object c(nti ntiVar) {
+        boolean z;
+        boolean z2;
+        mo6 mo6Var = (mo6) ntiVar.d;
+        int D = mo6Var.D();
+        String str = (String) mo6Var.f;
+        if (D == str.length()) {
+            mo6.o(mo6Var, "EOF", 0, 6);
+            throw null;
+        }
+        if (str.charAt(D) == '\"') {
+            D++;
+            z = true;
+        } else {
+            z = false;
+        }
+        int y = mo6Var.y(D);
+        if (y >= str.length() || y == -1) {
+            mo6.o(mo6Var, "EOF", 0, 6);
+            throw null;
+        }
+        int i = y + 1;
+        int charAt = str.charAt(y) | ' ';
+        if (charAt == 102) {
+            mo6Var.g(i, "alse");
+            z2 = false;
+        } else {
+            if (charAt != 116) {
+                mo6.o(mo6Var, "Expected valid boolean literal prefix, but had '" + mo6Var.l() + '\'', 0, 6);
+                throw null;
+            }
+            mo6Var.g(i, "rue");
+            z2 = true;
+        }
+        if (z) {
+            if (mo6Var.b == str.length()) {
+                mo6.o(mo6Var, "EOF", 0, 6);
+                throw null;
+            }
+            if (str.charAt(mo6Var.b) != '\"') {
+                mo6.o(mo6Var, "Expected closing quotation mark", 0, 6);
+                throw null;
+            }
+            mo6Var.b++;
+        }
+        return Boolean.valueOf(z2);
+    }
+
+    @Override // t06
+    public final hca d() {
+        return b;
     }
 }

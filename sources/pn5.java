@@ -1,14 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class pn5 extends sn5 {
-    public final boolean x;
-    public final boolean y;
+import android.os.IInterface;
 
-    public pn5(String str, rn5 rn5Var, long j, int i, long j2, xu3 xu3Var, String str2, String str3, long j3, long j4, boolean z, boolean z2, boolean z3) {
-        super(str, rn5Var, j, i, j2, xu3Var, str2, str3, j3, j4, z);
-        this.x = z2;
-        this.y = z3;
-    }
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public interface pn5 extends IInterface {
 }

@@ -2,19 +2,19 @@ package androidx.media;
 
 import android.media.AudioAttributes;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public class AudioAttributesImplApi21Parcelizer {
-    public static AudioAttributesImplApi21 read(gdf gdfVar) {
+    public static AudioAttributesImplApi21 read(jlf jlfVar) {
         AudioAttributesImplApi21 audioAttributesImplApi21 = new AudioAttributesImplApi21();
-        audioAttributesImplApi21.a = (AudioAttributes) gdfVar.g(audioAttributesImplApi21.a, 1);
-        audioAttributesImplApi21.b = gdfVar.f(audioAttributesImplApi21.b, 2);
+        audioAttributesImplApi21.a = (AudioAttributes) jlfVar.g(audioAttributesImplApi21.a, 1);
+        audioAttributesImplApi21.b = jlfVar.f(audioAttributesImplApi21.b, 2);
         return audioAttributesImplApi21;
     }
 
-    public static void write(AudioAttributesImplApi21 audioAttributesImplApi21, gdf gdfVar) {
-        gdfVar.getClass();
-        gdfVar.k(audioAttributesImplApi21.a, 1);
-        gdfVar.j(audioAttributesImplApi21.b, 2);
+    public static void write(AudioAttributesImplApi21 audioAttributesImplApi21, jlf jlfVar) {
+        jlfVar.getClass();
+        jlfVar.k(audioAttributesImplApi21.a, 1);
+        jlfVar.j(audioAttributesImplApi21.b, 2);
     }
 }

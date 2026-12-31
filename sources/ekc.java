@@ -1,37 +1,40 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class ekc extends TLObject {
-    public boolean checkbox;
-    public boolean checked;
-    public int flags;
-    public String num;
-    public int value;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public class ekc extends wjc {
+    public ArrayList<wjc> blocks = new ArrayList<>();
+    public urc caption_text;
+    public boolean collapsed;
+    int flags;
 
-    public static ekc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject fkcVar;
-        switch (i) {
-            case fkc.constructor /* -1879910928 */:
-                fkcVar = new fkc();
-                break;
-            case TL_iv.TL_pageListOrderedItemBlocks_layer226.constructor /* -1730311882 */:
-                fkcVar = new TL_iv.TL_pageListOrderedItemBlocks_layer226();
-                break;
-            case gkc.constructor /* 352522633 */:
-                fkcVar = new gkc();
-                break;
-            case TL_iv.TL_pageListOrderedItemText_layer226.constructor /* 1577484359 */:
-                fkcVar = new TL_iv.TL_pageListOrderedItemText_layer226();
-                break;
-            default:
-                fkcVar = null;
-                break;
-        }
-        return (ekc) TLObject.TLdeserialize("PageListOrderedItem", fkcVar, inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "pageBlockBlockquoteBlocks";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.collapsed = TLObject.hasFlag(readInt32, 1);
+        this.blocks = Vector.deserialize(inputSerializedData, new une((byte) 14), z);
+        this.caption_text = urc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(638843030);
+        int flag = TLObject.setFlag(this.flags, 1, this.collapsed);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        Vector.serialize(outputSerializedData, this.blocks);
+        this.caption_text.serializeToStream(outputSerializedData);
     }
 }

@@ -1,65 +1,82 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.TextView;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class qj0 extends View {
-    public Bitmap a;
-    public Bitmap b;
-    public Paint c;
-    public byte d;
-    public int e;
-    public pj0 f;
+public final /* synthetic */ class qj0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bf[] b;
 
-    public int getRating() {
-        return this.e;
+    public /* synthetic */ qj0(bf[] bfVarArr, byte b) {
+        this.a = b;
+        this.b = bfVarArr;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Paint paint = this.c;
-        int i = 0;
-        while (i < this.d) {
-            paint.setColor(yle.v0(null, i < this.e ? yle.g5 : yle.n5, false));
-            canvas.drawBitmap(i < this.e ? this.a : this.b, nm.M(48.0f) * i, 0.0f, paint);
-            i++;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        byte b = this.d;
-        setMeasuredDimension(y69.x(16.0f, b - 1, nm.M(32.0f) * b), nm.M(32.0f));
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int i;
-        float M = nm.M(-8.0f);
-        for (int i2 = 0; i2 < this.d; i2++) {
-            if (motionEvent.getX() > M && motionEvent.getX() < nm.M(48.0f) + M && this.e != (i = i2 + 1)) {
-                this.e = i;
-                pj0 pj0Var = this.f;
-                if (pj0Var != null) {
-                    View view = ((eo0) pj0Var).a;
-                    view.setEnabled(i > 0);
-                    ((TextView) view).setText(fj6.M0(i < 4 ? 2131747786 : 2131745163, null).toUpperCase());
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        bf[] bfVarArr = this.b;
+        switch (b) {
+            case 0:
+                bf bfVar = new bf(3, null, a.b);
+                bfVarArr[0] = bfVar;
+                bfVar.r(500L);
+                break;
+            case 1:
+                bf bfVar2 = bfVarArr[0];
+                if (bfVar2 != null) {
+                    bfVar2.dismiss();
+                    break;
                 }
-                invalidate();
-                return true;
-            }
-            M += nm.M(48.0f);
+                break;
+            case 2:
+                try {
+                    bfVarArr[0].dismiss();
+                } catch (Throwable unused) {
+                }
+                bfVarArr[0] = null;
+                break;
+            case 3:
+                try {
+                    bfVarArr[0].dismiss();
+                } catch (Throwable unused2) {
+                }
+                bfVarArr[0] = null;
+                break;
+            case 4:
+                pm.h3(new qj0(bfVarArr, (byte) 6));
+                break;
+            case 5:
+                pm.h3(new qj0(bfVarArr, (byte) 7));
+                break;
+            case 6:
+                bfVarArr[0].dismiss();
+                break;
+            case 7:
+                bfVarArr[0].dismiss();
+                break;
+            case 8:
+                bf bfVar3 = bfVarArr[0];
+                if (bfVar3 != null) {
+                    bfVar3.dismiss();
+                    break;
+                }
+                break;
+            case 9:
+                try {
+                    bfVarArr[0].dismiss();
+                } catch (Throwable unused3) {
+                }
+                bfVarArr[0] = null;
+                break;
+            default:
+                try {
+                    bfVarArr[0].dismiss();
+                } catch (Throwable unused4) {
+                }
+                bfVarArr[0] = null;
+                break;
         }
-        return true;
-    }
-
-    public void setOnRatingChangeListener(pj0 pj0Var) {
-        this.f = pj0Var;
     }
 }

@@ -1,68 +1,51 @@
 package j$.util.stream;
 
-import j$.util.Objects;
-import j$.util.Spliterator;
 import java.util.Arrays;
-import java.util.function.IntFunction;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class h6 extends j1 implements q8 {
-    public final /* synthetic */ byte l;
+public final class h6 extends d6 {
+    public y6 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ h6(a aVar, int i, byte b) {
-        super(aVar, i);
-        this.l = b;
+    @Override // j$.util.stream.o5, j$.util.stream.p5
+    public final void accept(long j) {
+        this.c.accept(j);
     }
 
-    @Override // j$.util.stream.a
-    public final h2 J(a aVar, Spliterator spliterator, IntFunction intFunction) {
-        switch (this.l) {
-            case 0:
-                if (b7.SORTED.n(aVar.f)) {
-                    return aVar.B(spliterator, false, intFunction);
+    @Override // j$.util.stream.k5, j$.util.stream.p5
+    public final void end() {
+        long[] jArr = (long[]) this.c.b();
+        Arrays.sort(jArr);
+        long length = jArr.length;
+        p5 p5Var = this.a;
+        p5Var.n(length);
+        int i = 0;
+        if (this.b) {
+            int length2 = jArr.length;
+            while (i < length2) {
+                long j = jArr[i];
+                if (p5Var.q()) {
+                    break;
                 }
-                long[] jArr = (long[]) ((f2) aVar.B(spliterator, true, intFunction)).b();
-                Arrays.sort(jArr);
-                return new l3(jArr);
-            case 1:
-                return (h2) new t8(this, aVar, spliterator, intFunction).invoke();
-            default:
-                return (h2) new s8(this, aVar, spliterator, intFunction).invoke();
+                p5Var.accept(j);
+                i++;
+            }
+        } else {
+            int length3 = jArr.length;
+            while (i < length3) {
+                p5Var.accept(jArr[i]);
+                i++;
+            }
         }
+        p5Var.end();
     }
 
-    @Override // j$.util.stream.a
-    public final Spliterator K(a aVar, Spliterator spliterator) {
-        switch (this.l) {
-            case 1:
-                return b7.ORDERED.n(aVar.f) ? J(aVar, spliterator, new d1((byte) 28)).spliterator() : new w8((j$.util.a1) aVar.S(spliterator), (byte) 1);
-            case 2:
-                return b7.ORDERED.n(aVar.f) ? J(aVar, spliterator, new d1((byte) 29)).spliterator() : new w8((j$.util.a1) aVar.S(spliterator), (byte) 0);
-            default:
-                return super.K(aVar, spliterator);
+    @Override // j$.util.stream.k5, j$.util.stream.p5
+    public final void n(long j) {
+        if (j < 2147483639) {
+            this.c = j > 0 ? new y6((int) j) : new y6();
+        } else {
+            j$.time.g.c("Stream size exceeds max array size");
         }
-    }
-
-    @Override // j$.util.stream.a
-    public final n5 M(int i, n5 n5Var) {
-        switch (this.l) {
-            case 0:
-                Objects.requireNonNull(n5Var);
-                if (b7.SORTED.n(i)) {
-                    return n5Var;
-                }
-                return b7.SIZED.n(i) ? new m6(n5Var) : new e6(n5Var);
-            case 1:
-                return new f1(this, n5Var, (byte) 5);
-            default:
-                return new n8(this, n5Var, false);
-        }
-    }
-
-    @Override // j$.util.stream.q8
-    public final r8 g(z1 z1Var, boolean z) {
-        return new n8(this, z1Var, z);
     }
 }

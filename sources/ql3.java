@@ -1,43 +1,74 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ql3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rl3 b;
-    public final /* synthetic */ View c;
+public final class ql3 extends hse {
+    public long H;
+    public int I;
+    public int J;
+    public final /* synthetic */ ul3 K;
+    public boolean x;
+    public float y;
 
-    public /* synthetic */ ql3(rl3 rl3Var, View view, byte b) {
-        this.a = b;
-        this.b = rl3Var;
-        this.c = view;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ql3(ul3 ul3Var, Context context) {
+        super(context);
+        this.K = ul3Var;
     }
 
-    public final void a(boolean z) {
-        byte b = this.a;
-        View view = this.c;
-        rl3 rl3Var = this.b;
-        switch (b) {
-            case 0:
-                if (view instanceof zj3) {
-                    rl3Var.S0.I0.i((zj3) view, false);
-                    if (z) {
-                        nm.i3(new sd((byte) 27), 500L);
-                        break;
-                    }
+    @Override // hse
+    public final void a() {
+        ul3 ul3Var = this.K;
+        Drawable drawable = ul3Var.S;
+        if (drawable != null) {
+            Rect bounds = drawable.getBounds();
+            Drawable drawable2 = ul3Var.S;
+            int i = this.I;
+            drawable2.setBounds(i, this.J, bounds.width() + i, bounds.height() + this.J);
+        }
+    }
+
+    @Override // hse
+    public final void b() {
+        ul3 ul3Var = this.K;
+        Drawable drawable = ul3Var.S;
+        if (drawable != null) {
+            Rect bounds = drawable.getBounds();
+            int M = (int) (this.y * pm.M(3.0f));
+            int i = bounds.left;
+            this.I = i;
+            int i2 = bounds.top;
+            this.J = i2;
+            ul3Var.S.setBounds(i + M, pm.M(1.0f) + i2, bounds.width() + this.I + M, bounds.height() + pm.M(1.0f) + this.J);
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            long j = elapsedRealtime - this.H;
+            if (j > 17) {
+                j = 17;
+            }
+            this.H = elapsedRealtime;
+            boolean z = this.x;
+            float f = this.y;
+            if (z) {
+                float f2 = f - (j / 664.0f);
+                this.y = f2;
+                if (f2 <= 0.0f) {
+                    this.x = false;
+                    this.y = 0.0f;
                 }
-                break;
-            default:
-                if (view instanceof zj3) {
-                    rl3Var.S0.I0.i((zj3) view, false);
-                    if (z) {
-                        nm.i3(new sd((byte) 27), 500L);
-                        break;
-                    }
+            } else {
+                float f3 = (j / 664.0f) + f;
+                this.y = f3;
+                if (f3 >= 1.0f) {
+                    this.x = true;
+                    this.y = 1.0f;
                 }
-                break;
+            }
+            getTextView().invalidate();
         }
     }
 }

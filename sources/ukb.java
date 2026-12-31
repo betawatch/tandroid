@@ -1,48 +1,34 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class ukb extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rlb b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class ukb extends skb {
+    public long hash;
+    public ArrayList<mkb> bots = new ArrayList<>();
+    public ArrayList<s8d> users = new ArrayList<>();
 
-    public /* synthetic */ ukb(rlb rlbVar, byte b) {
-        this.a = b;
-        this.b = rlbVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "attachMenuBots";
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        rlb rlbVar = this.b;
-        switch (b) {
-            case 0:
-                rlbVar.n2 = null;
-                rlbVar.r.setTranslationY(0.0f);
-                rlbVar.r.b(0.0f);
-                break;
-            case 1:
-                rlbVar.n.removeView(rlbVar.Q0);
-                rlbVar.Q0 = null;
-                rlbVar.r2 = null;
-                rlbVar.t2 = null;
-                rlbVar.g1.P.b(rlbVar.j0 != 1);
-                break;
-            default:
-                clb clbVar = rlbVar.H2;
-                if (clbVar != null) {
-                    if (clbVar.getParent() != null) {
-                        ((ViewGroup) rlbVar.H2.getParent()).removeView(rlbVar.H2);
-                    }
-                    rlbVar.H2 = null;
-                }
-                rlbVar.J2 = null;
-                super.onAnimationEnd(animator);
-                break;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readInt64(z);
+        this.bots = Vector.deserialize(inputSerializedData, new nkb((byte) 1), z);
+        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1011024320);
+        outputSerializedData.writeInt64(this.hash);
+        Vector.serialize(outputSerializedData, this.bots);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

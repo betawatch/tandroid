@@ -4,51 +4,52 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class m5d extends TLObject {
-    private int flags;
-    public boolean fullscreen;
-    public boolean fullsize;
-    public long query_id;
-    public boolean same_origin;
-    public String url;
-
-    public static m5d a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (m5d) TLObject.TLdeserialize("webViewResultUrl", 1294139288 != i ? null : new m5d(), inputSerializedData, i, z);
-    }
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class m5d extends a2d {
+    public knc notify_settings;
+    public kjc peer;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "webViewResultUrl";
+        return "updateNotifySettings";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        TLObject pjcVar;
         int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.fullsize = TLObject.hasFlag(readInt32, 2);
-        this.fullscreen = TLObject.hasFlag(this.flags, 4);
-        this.same_origin = TLObject.hasFlag(this.flags, 8);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.query_id = inputSerializedData.readInt64(z);
+        switch (readInt32) {
+            case -1613493288:
+                pjcVar = new pjc();
+                break;
+            case -1261946036:
+                pjcVar = new qjc();
+                break;
+            case -1103664743:
+                pjcVar = new njc();
+                break;
+            case -1073230141:
+                pjcVar = new mjc();
+                break;
+            case -703403793:
+                pjcVar = new ljc();
+                break;
+            case 577659656:
+                pjcVar = new ojc();
+                break;
+            default:
+                pjcVar = null;
+                break;
         }
-        this.url = inputSerializedData.readString(z);
+        this.peer = (kjc) TLObject.TLdeserialize("NotifyPeer", pjcVar, inputSerializedData, readInt32, z);
+        this.notify_settings = knc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1294139288);
-        int flag = TLObject.setFlag(this.flags, 2, this.fullsize);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 4, this.fullscreen);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 8, this.same_origin);
-        this.flags = flag3;
-        outputSerializedData.writeInt32(flag3);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt64(this.query_id);
-        }
-        outputSerializedData.writeString(this.url);
+        outputSerializedData.writeInt32(-1094555409);
+        this.peer.serializeToStream(outputSerializedData);
+        this.notify_settings.serializeToStream(outputSerializedData);
     }
 }

@@ -1,142 +1,95 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
-import java.util.WeakHashMap;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public class k2a implements Iterable {
-    public h2a a;
-    public h2a b;
-    public final WeakHashMap c = new WeakHashMap();
-    public int d = 0;
+public final class k2a implements ndf {
+    public final j2a a;
+    public final h48 b = new h48(32);
+    public int c;
+    public int d;
+    public boolean e;
+    public boolean f;
 
-    public h2a c(Object obj) {
-        h2a h2aVar = this.a;
-        while (h2aVar != null && !h2aVar.a.equals(obj)) {
-            h2aVar = h2aVar.c;
-        }
-        return h2aVar;
+    public k2a(j2a j2aVar) {
+        this.a = j2aVar;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:31:0x0047, code lost:
-    
-        if (r1.hasNext() != false) goto L28;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:33:0x004f, code lost:
-    
-        if (((g2a) r6).hasNext() != false) goto L28;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:34:0x0051, code lost:
-    
-        return true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:35:0x0052, code lost:
-    
-        return false;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof k2a)) {
-            return false;
-        }
-        k2a k2aVar = (k2a) obj;
-        if (this.d != k2aVar.d) {
-            return false;
-        }
-        Iterator it = iterator();
-        Iterator it2 = k2aVar.iterator();
-        while (true) {
-            g2a g2aVar = (g2a) it;
-            if (!g2aVar.hasNext()) {
-                break;
+    @Override // ndf
+    public final void a(int i, h48 h48Var) {
+        boolean z = (i & 1) != 0;
+        int A = z ? h48Var.b + h48Var.A() : -1;
+        if (this.f) {
+            if (!z) {
+                return;
             }
-            g2a g2aVar2 = (g2a) it2;
-            if (!g2aVar2.hasNext()) {
-                break;
-            }
-            Map.Entry entry = (Map.Entry) g2aVar.next();
-            Object next = g2aVar2.next();
-            if (entry == null) {
-                if (next != null) {
-                    break;
+            this.f = false;
+            h48Var.N(A);
+            this.d = 0;
+        }
+        while (h48Var.a() > 0) {
+            int i2 = this.d;
+            h48 h48Var2 = this.b;
+            if (i2 < 3) {
+                if (i2 == 0) {
+                    int A2 = h48Var.A();
+                    h48Var.N(h48Var.b - 1);
+                    if (A2 == 255) {
+                        this.f = true;
+                        return;
+                    }
                 }
-            } else if (!entry.equals(next)) {
-                break;
+                int min = Math.min(h48Var.a(), 3 - this.d);
+                h48Var.k(this.d, min, h48Var2.a);
+                int i3 = this.d + min;
+                this.d = i3;
+                if (i3 == 3) {
+                    h48Var2.N(0);
+                    h48Var2.M(3);
+                    h48Var2.O(1);
+                    int A3 = h48Var2.A();
+                    int A4 = h48Var2.A();
+                    this.e = (A3 & 128) != 0;
+                    int i4 = (((A3 & 15) << 8) | A4) + 3;
+                    this.c = i4;
+                    byte[] bArr = h48Var2.a;
+                    if (bArr.length < i4) {
+                        h48Var2.c(Math.min(4098, Math.max(i4, bArr.length << 1)));
+                    }
+                }
+            } else {
+                int min2 = Math.min(h48Var.a(), this.c - this.d);
+                h48Var.k(this.d, min2, h48Var2.a);
+                int i5 = this.d + min2;
+                this.d = i5;
+                int i6 = this.c;
+                if (i5 != i6) {
+                    continue;
+                } else {
+                    if (!this.e) {
+                        h48Var2.M(i6);
+                    } else {
+                        if (pjf.q(0, i6, -1, h48Var2.a) != 0) {
+                            this.f = true;
+                            return;
+                        }
+                        h48Var2.M(this.c - 4);
+                    }
+                    h48Var2.N(0);
+                    this.a.c(h48Var2);
+                    this.d = 0;
+                }
             }
-        }
-        return false;
-    }
-
-    public Object g(Object obj) {
-        h2a c = c(obj);
-        if (c == null) {
-            return null;
-        }
-        this.d--;
-        WeakHashMap weakHashMap = this.c;
-        if (!weakHashMap.isEmpty()) {
-            Iterator it = weakHashMap.keySet().iterator();
-            while (it.hasNext()) {
-                ((j2a) it.next()).a(c);
-            }
-        }
-        h2a h2aVar = c.d;
-        h2a h2aVar2 = c.c;
-        if (h2aVar != null) {
-            h2aVar.c = h2aVar2;
-        } else {
-            this.a = h2aVar2;
-        }
-        h2a h2aVar3 = c.c;
-        if (h2aVar3 != null) {
-            h2aVar3.d = h2aVar;
-        } else {
-            this.b = h2aVar;
-        }
-        c.c = null;
-        c.d = null;
-        return c.b;
-    }
-
-    public final int hashCode() {
-        Iterator it = iterator();
-        int i = 0;
-        while (true) {
-            g2a g2aVar = (g2a) it;
-            if (!g2aVar.hasNext()) {
-                return i;
-            }
-            i += ((Map.Entry) g2aVar.next()).hashCode();
         }
     }
 
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        g2a g2aVar = new g2a(this.a, this.b, (byte) 0);
-        this.c.put(g2aVar, Boolean.FALSE);
-        return g2aVar;
+    @Override // ndf
+    public final void d() {
+        this.f = true;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("[");
-        Iterator it = iterator();
-        while (true) {
-            g2a g2aVar = (g2a) it;
-            if (!g2aVar.hasNext()) {
-                sb.append("]");
-                return sb.toString();
-            }
-            sb.append(((Map.Entry) g2aVar.next()).toString());
-            if (g2aVar.hasNext()) {
-                sb.append(", ");
-            }
-        }
+    @Override // ndf
+    public final void e(yze yzeVar, y94 y94Var, mdf mdfVar) {
+        this.a.e(yzeVar, y94Var, mdfVar);
+        this.f = true;
     }
 }

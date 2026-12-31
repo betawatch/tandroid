@@ -1,28 +1,44 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class gsd extends TLMethod {
-    public sbc bot;
+public final class gsd extends TLObject {
+    public ArrayList<iqb> chats;
+    public int count;
+    public String next_offset;
+    public ArrayList<xyb> participants;
+    public ArrayList<s8d> users;
+    public int version;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (qld) TLObject.TLdeserialize("users.Users", i != 828000628 ? i != 1658259128 ? null : new rld() : new sld(), inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "phone.groupParticipants";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "bots.getBotRecommendations";
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.count = inputSerializedData.readInt32(z);
+        this.participants = Vector.deserialize(inputSerializedData, new zgc((byte) 22), z);
+        this.next_offset = inputSerializedData.readString(z);
+        this.chats = Vector.deserialize(inputSerializedData, new zgc((byte) 27), z);
+        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
+        this.version = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1581840363);
-        this.bot.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-193506890);
+        outputSerializedData.writeInt32(this.count);
+        Vector.serialize(outputSerializedData, this.participants);
+        outputSerializedData.writeString(this.next_offset);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
+        outputSerializedData.writeInt32(this.version);
     }
 }

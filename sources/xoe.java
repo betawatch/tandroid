@@ -1,42 +1,63 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class xoe extends View {
-    public final /* synthetic */ byte a;
+public final class xoe extends gya {
+    public Paint[] r;
+    public final /* synthetic */ byte s;
+    public final /* synthetic */ boolean w;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ xoe(Context context, byte b) {
+    /* JADX WARN: Multi-variable type inference failed */
+    public xoe(Context context, int i, int i2) {
         super(context);
-        this.a = b;
+        this.s = i;
+        this.w = i2;
+        c();
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                canvas.drawLine(fj6.a0 ? 0.0f : nm.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (fj6.a0 ? nm.M(20.0f) : 0), getMeasuredHeight() - 1, yle.h0);
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
+    @Override // gya
+    public final void a() {
+        fya fyaVar = new fya(this.s);
+        this.a = fyaVar;
+        fyaVar.N = ws7.q1;
+        int i = 0;
+        fyaVar.L = false;
+        fyaVar.G = false;
+        fyaVar.J = true;
+        fyaVar.H = true;
+        fyaVar.I = false;
+        fyaVar.m = true;
+        fyaVar.h = true;
+        if (this.w) {
+            fyaVar.k = pm.M(24.0f);
+        }
+        this.r = new Paint[20];
+        while (true) {
+            Paint[] paintArr = this.r;
+            if (i >= paintArr.length) {
+                fya fyaVar2 = this.a;
+                fyaVar2.l = new u12(this, (byte) 11);
+                fyaVar2.r = (byte) 17;
+                fyaVar2.s = (byte) 18;
+                fyaVar2.t = (byte) 19;
+                fyaVar2.P = ave.A6;
+                fyaVar2.c();
+                return;
+            }
+            paintArr[i] = new Paint(1);
+            this.r[i].setColorFilter(new PorterDuffColorFilter(en2.f(i / (this.r.length - 1), -13729319, -14238726), PorterDuff.Mode.SRC_IN));
+            i++;
         }
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 1:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) (nm.q.y * 0.4f), TLObject.FLAG_30));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
+    @Override // gya
+    public final int getStarsRectWidth() {
+        return getMeasuredWidth();
     }
 }

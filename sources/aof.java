@@ -1,272 +1,132 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.view.MotionEvent;
-import android.view.View;
+import android.net.Uri;
+import java.io.File;
+import java.net.URLEncoder;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class aof extends View {
-    public ValueAnimator H;
-    public final gkf I;
-    public ValueAnimator J;
-    public float K;
-    public float L;
-    public float M;
-    public ic9 a;
-    public ic9 b;
-    public ic9 c;
-    public final Paint d;
-    public final Paint e;
-    public final Paint f;
-    private final Path h;
-    public final int n;
-    public int r;
-    public int s;
-    public boolean w;
-    public int x;
-    public znf y;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class aof {
+    public int a;
+    public boolean b;
+    public long c;
+    public Uri d;
+    public long e;
+    public Uri f;
+    public TLRPC.Document g;
+    public TLRPC.Document h;
+    public int i;
+    public int j;
+    public long k;
+    public double l;
+    public String m;
 
-    public aof(Context context, gkf gkfVar) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.d = paint;
-        Paint paint2 = new Paint(1);
-        this.e = paint2;
-        Paint paint3 = new Paint(1);
-        this.f = paint3;
-        this.h = new Path();
-        int M = nm.M(26.0f);
-        this.n = M;
-        this.r = M;
-        this.s = 0;
-        this.w = false;
-        this.x = 0;
-        this.K = 1.0f;
-        this.I = gkfVar;
-        gkfVar.a(this);
-        setLayerType(1, null);
-        paint2.setColor(-1);
-        paint.setColor(-16777216);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        paint3.setColor(-16777216);
-        paint3.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.SRC_ATOP));
-        paint3.setAlpha(35);
+    public static Uri a(int i, int i2, TLRPC.Document document) {
+        StringBuilder n = loa.n(i, "?account=", "&id=");
+        n.append(document.id);
+        n.append("&hash=");
+        n.append(document.access_hash);
+        n.append("&dc=");
+        n.append(document.dc_id);
+        n.append("&size=");
+        n.append(document.size);
+        n.append("&mime=");
+        n.append(URLEncoder.encode(document.mime_type, "UTF-8"));
+        n.append("&rid=");
+        n.append(i2);
+        n.append("&name=");
+        n.append(URLEncoder.encode(le4.D(document), "UTF-8"));
+        n.append("&reference=");
+        byte[] bArr = document.file_reference;
+        if (bArr == null) {
+            bArr = new byte[0];
+        }
+        n.append(Utilities.f(bArr));
+        return Uri.parse("tg://" + le4.t(null, document) + n.toString());
     }
 
-    private void setPressedBtn(boolean z) {
-        ValueAnimator valueAnimator = this.J;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
+    public static aof d(int i, TLRPC.Document document, TLRPC.Document document2, int i2, boolean z) {
+        String str;
+        qvb qvbVar;
+        String str2;
+        aof aofVar = new aof();
+        int i3 = 0;
+        while (true) {
+            str = null;
+            if (i3 >= document.attributes.size()) {
+                qvbVar = null;
+                break;
+            }
+            jvb jvbVar = document.attributes.get(i3);
+            if (jvbVar instanceof qvb) {
+                qvbVar = (qvb) jvbVar;
+                break;
+            }
+            i3++;
         }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.K, z ? 0.8f : 1.0f);
-        this.J = ofFloat;
-        ofFloat.addUpdateListener(new xnf(this, (byte) 0));
-        this.J.setDuration(150L);
-        this.J.start();
+        if (qvbVar != null && (str2 = qvbVar.video_codec) != null) {
+            str = str2.toLowerCase();
+        }
+        aofVar.a = i;
+        aofVar.g = document;
+        aofVar.c = document.id;
+        aofVar.d = a(i, i2, document);
+        if (document2 != null) {
+            aofVar.h = document2;
+            aofVar.e = document2.id;
+            aofVar.f = a(i, i2, document2);
+        }
+        aofVar.m = str;
+        long j = document.size;
+        aofVar.k = j;
+        if (qvbVar != null) {
+            double d = qvbVar.duration;
+            aofVar.i = qvbVar.w;
+            aofVar.j = qvbVar.h;
+            aofVar.l = j / d;
+        }
+        return aofVar;
     }
 
-    public final void a(int i, boolean z, boolean z2) {
-        ValueAnimator valueAnimator = this.H;
-        if (valueAnimator != null && valueAnimator.isRunning()) {
-            this.H.removeAllUpdateListeners();
-            this.H.cancel();
-            z2 = false;
-        }
-        int i2 = this.n;
-        if (z2) {
-            ic9 ic9Var = this.c;
-            ValueAnimator valueAnimator2 = this.H;
-            if (ic9Var != null) {
-                if (valueAnimator2 != null) {
-                    valueAnimator2.removeAllUpdateListeners();
-                    this.H.cancel();
-                }
-                ValueAnimator ofInt = z ? ValueAnimator.ofInt(20, 100) : ValueAnimator.ofInt(100, 20);
-                this.H = ofInt;
-                ofInt.addUpdateListener(new xnf(this, (byte) 1));
-                this.H.setDuration(200L);
-                this.H.start();
-                if (i == 2) {
-                    this.c.J(0, false, false);
-                    this.c.start();
-                }
+    public final boolean b() {
+        Uri uri = this.d;
+        return uri != null && "file".equalsIgnoreCase(uri.getScheme());
+    }
+
+    public final boolean c() {
+        Uri uri = this.f;
+        return uri != null && "file".equalsIgnoreCase(uri.getScheme());
+    }
+
+    public final void e(boolean z) {
+        if (!b() && this.g != null) {
+            le4.I(this.a);
+            File M = le4.M(this.g, null, false, z);
+            if (ye4.e(M)) {
+                this.d = Uri.fromFile(M);
             } else {
-                if (valueAnimator2 != null) {
-                    valueAnimator2.removeAllUpdateListeners();
-                    this.H.cancel();
-                }
-                ValueAnimator ofInt2 = ValueAnimator.ofInt(0, i2);
-                this.H = ofInt2;
-                if (z) {
-                    this.r = i2;
-                    ofInt2.addUpdateListener(new xnf(this, (byte) 2));
-                    this.H.addListener(new ynf(this, (byte) 0));
-                    this.H.setDuration(200L);
-                    this.H.start();
-                    this.b.J(0, false, false);
-                    this.b.start();
-                } else {
-                    this.s = i2;
-                    ofInt2.addUpdateListener(new xnf(this, (byte) 3));
-                    this.H.setDuration(200L);
-                    this.H.addListener(new ynf(this, (byte) 1));
-                    this.H.start();
+                le4.I(this.a);
+                File M2 = le4.M(this.g, null, true, z);
+                if (ye4.e(M2)) {
+                    this.d = Uri.fromFile(M2);
                 }
             }
-        } else if (z) {
-            this.s = i2;
-            this.r = 0;
-            this.x = 100;
-            if (i == 3 || i == 1) {
-                ic9 ic9Var2 = this.b;
-                ic9Var2.J(ic9Var2.e[0] - 1, false, false);
-            }
-        } else {
-            this.s = 0;
-            this.r = i2;
-            this.x = 20;
         }
-        this.w = z;
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        float f = this.K;
-        canvas.scale(f, f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        float x = ((View) getParent()).getX() + getX();
-        float y = ((View) ((View) getParent()).getParent()).getY() + getY();
-        gkf gkfVar = this.I;
-        int i = gkfVar.g;
-        Paint paint = gkfVar.j;
-        qq qqVar = gkfVar.a;
-        float f2 = gkfVar.g;
-        float f3 = 1.12f * f2;
-        float f4 = (f3 - gkfVar.f) / 2.0f;
-        float f5 = (f3 - f2) / 2.0f;
-        float f6 = -x;
-        float f7 = f6 - f4;
-        float f8 = -y;
-        qqVar.n(f7, f8 - f5, (i * 1.12f) / ((Bitmap) qqVar.c).getHeight(), gkfVar.h);
-        gkfVar.c.l(f6, f8, gkfVar.f - x, gkfVar.g - y);
-        ic9 ic9Var = this.c;
-        Paint paint2 = this.e;
-        Paint paint3 = this.d;
-        int i2 = this.n;
-        if (ic9Var != null) {
-            if (this.x > 20) {
-                Paint paint4 = this.f;
-                paint4.setAlpha((int) ((r4 * 35) / 100.0f));
-                paint2.setAlpha((int) ((this.x * ex7.d4) / 100.0f));
-                canvas.drawCircle(width, height, i2, paint2);
-                this.c.m(canvas, paint3, 0L);
-                this.c.m(canvas, paint4, 0L);
-                return;
-            }
-            float f9 = i2;
-            if (!gkfVar.i) {
-                paint = (Paint) qqVar.a;
-            }
-            canvas.drawCircle(width, height, f9, paint);
-            if (gkfVar.e) {
-                canvas.drawCircle(width, height, f9, (Paint) gkfVar.c.a);
-            }
-            this.c.draw(canvas);
+        if (c() || this.h == null) {
             return;
         }
-        if (this.b == null || this.a == null) {
+        le4.I(this.a);
+        File M3 = le4.M(this.h, null, false, z);
+        if (ye4.e(M3)) {
+            this.f = Uri.fromFile(M3);
             return;
         }
-        int i3 = this.r;
-        boolean z = i3 == i2 && this.s == 0;
-        int i4 = this.s;
-        boolean z2 = i4 == i2 && i3 == 0;
-        if (i4 == i2 && i3 > 0 && i3 != i2) {
-            canvas.drawCircle(width, height, i4, paint2);
-            canvas.drawCircle(width, height, this.r, paint3);
-            this.b.setAlpha(ex7.d4);
-            this.b.m(canvas, paint3, 0L);
-            this.b.setAlpha(35);
-            this.b.draw(canvas);
-            this.h.reset();
-            this.h.addCircle(width, height, this.r, Path.Direction.CW);
-            canvas.clipPath(this.h);
-            canvas.drawCircle(width, height, this.r, paint3);
+        le4.I(this.a);
+        File M4 = le4.M(this.h, null, true, z);
+        if (ye4.e(M4)) {
+            this.f = Uri.fromFile(M4);
         }
-        if (z || this.r > 0) {
-            float f10 = this.r;
-            if (!gkfVar.i) {
-                paint = (Paint) qqVar.a;
-            }
-            canvas.drawCircle(width, height, f10, paint);
-            if (gkfVar.e) {
-                canvas.drawCircle(width, height, this.r, (Paint) gkfVar.c.a);
-            }
-            this.a.draw(canvas);
-        }
-        if (z2 || (this.s > 0 && this.r == i2)) {
-            this.h.reset();
-            this.h.addCircle(width, height, this.s, Path.Direction.CW);
-            canvas.clipPath(this.h);
-            canvas.drawCircle(width, height, this.s, paint2);
-            this.b.setAlpha(ex7.d4);
-            this.b.m(canvas, paint3, 0L);
-            this.b.setAlpha(35);
-            this.b.draw(canvas);
-        }
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        znf znfVar;
-        int action = motionEvent.getAction();
-        if (action == 0) {
-            setPressedBtn(true);
-            this.L = motionEvent.getX();
-            this.M = motionEvent.getY();
-            return true;
-        }
-        boolean z = false;
-        if (action == 1) {
-            setPressedBtn(false);
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            float f = this.L;
-            float f2 = this.M;
-            float abs = Math.abs(f - x);
-            float abs2 = Math.abs(f2 - y);
-            if (abs <= nm.M(48.0f) && abs2 <= nm.M(48.0f)) {
-                int i = this.r;
-                int i2 = this.n;
-                boolean z2 = i == i2 && this.s == 0;
-                if (this.s == i2 && i == 0) {
-                    z = true;
-                }
-                if ((z2 || z) && (znfVar = this.y) != null) {
-                    znfVar.b(this);
-                }
-            }
-        } else if (action == 3) {
-            setPressedBtn(false);
-            return true;
-        }
-        return true;
-    }
-
-    public void setOnBtnClickedListener(znf znfVar) {
-        this.y = znfVar;
     }
 }

@@ -1,59 +1,39 @@
 // default package
 
-import java.util.HashSet;
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class oni {
-    public final /* synthetic */ df1 a;
+public final class oni extends asi {
+    private static final oni zzb;
+    private int zzd;
+    private long zze;
+    private boolean zzf;
+    private long zzg;
+    private boolean zzh;
 
-    public oni(df1 df1Var) {
-        this.a = df1Var;
+    static {
+        oni oniVar = new oni();
+        zzb = oniVar;
+        asi.e(oni.class, oniVar);
     }
 
-    public final void a() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((oni) it.next()).a();
+    @Override // asi
+    public final Object h(int i, asi asiVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-    }
-
-    public final void b(int i) {
-        df1 df1Var = this.a;
-        df1.g(df1Var, i);
-        df1Var.d(i);
-        Iterator it = new HashSet(df1Var.d).iterator();
-        while (it.hasNext()) {
-            ((oni) it.next()).b(i);
+        if (i2 == 2) {
+            return new xti(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001ဂ\u0000\u0002ဇ\u0001\u0003ဂ\u0002\u0004ဇ\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh"});
         }
-    }
-
-    public final void c() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((oni) it.next()).c();
+        if (i2 == 3) {
+            return new oni();
         }
-    }
-
-    public final void d() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((oni) it.next()).d();
+        if (i2 == 4) {
+            return new bmi(zzb);
         }
-    }
-
-    public final void e() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((oni) it.next()).e();
+        if (i2 != 5) {
+            return null;
         }
-    }
-
-    public final void f() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((oni) it.next()).f();
-        }
+        return zzb;
     }
 }

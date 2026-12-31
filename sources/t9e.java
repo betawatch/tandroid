@@ -5,46 +5,24 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final class t9e extends TLMethod {
-    public c8c credentials;
-    public int flags;
-    public long form_id;
-    public c7c invoice;
-    public String requested_info_id;
-    public String shipping_option_id;
-    public long tip_amount;
+    public long hash;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return zhd.a(inputSerializedData, i, z);
+        return eod.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "payments.sendPaymentForm";
+        return "messages.getDefaultTagReactions";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(755192367);
-        int flag = TLObject.setFlag(this.flags, 1, this.requested_info_id != null);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.shipping_option_id != null);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        outputSerializedData.writeInt64(this.form_id);
-        this.invoice.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.requested_info_id);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeString(this.shipping_option_id);
-        }
-        this.credentials.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeInt64(this.tip_amount);
-        }
+        outputSerializedData.writeInt32(-1107741656);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

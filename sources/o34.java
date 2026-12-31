@@ -1,34 +1,35 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class o34 extends kq {
-    public final /* synthetic */ u54 c;
+public final class o34 extends p5b {
+    public final /* synthetic */ byte S;
 
-    public o34(u54 u54Var) {
-        this.c = u54Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ o34(Context context, boolean z, wue wueVar, byte b) {
+        super(wueVar, context, z);
+        this.S = b;
     }
 
-    @Override // kq
-    public final int i(int i) {
-        u54 u54Var = this.c;
-        p54 p54Var = u54Var.D0;
-        gh9 adapter = u54Var.H0.getAdapter();
-        m54 m54Var = u54Var.C0;
-        if (adapter != m54Var) {
-            if (i == p54Var.y || !(p54Var.r.get(i) == null || (p54Var.r.get(i) instanceof TLRPC.Document))) {
-                return m54Var.d;
-            }
-            return 1;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.S) {
+            case 0:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(82.0f), TLObject.FLAG_30));
+                break;
+            case 1:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(82.0f), TLObject.FLAG_30));
+                break;
+            case 2:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(82.0f), TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(82.0f), TLObject.FLAG_30));
+                break;
         }
-        if (i == 0) {
-            return m54Var.d;
-        }
-        if (i == m54Var.s || !(m54Var.h.get(i) == null || (m54Var.h.get(i) instanceof TLRPC.Document))) {
-            return m54Var.d;
-        }
-        return 1;
     }
 }

@@ -1,36 +1,120 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.graphics.Bitmap;
+import android.os.AsyncTask;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.HashMap;
+import java.util.Map;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class zl5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ float[] a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ am5 e;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class zl5 extends AsyncTask {
+    public final /* synthetic */ byte a = 0;
+    public final HashMap b = new HashMap();
+    public Exception c;
+    public final yjf d;
 
-    public zl5(am5 am5Var, float[] fArr, float f, float f2, boolean z) {
-        this.e = am5Var;
-        this.a = fArr;
-        this.b = f;
-        this.c = f2;
-        this.d = z;
+    public zl5(yjf yjfVar) {
+        this.d = yjfVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        float[] fArr = this.a;
-        float f = 1.0f - fArr[0];
-        fArr[0] = 1.0f;
-        this.e.a.b.l = nm.V1(this.b, this.c, 1.0f);
-        by4 by4Var = this.e.a.b;
-        by4Var.f = (f * 360.0f * (this.d ? 1 : -1)) + by4Var.f;
-        this.e.a.b.b();
-        am5 am5Var = this.e;
-        am5Var.a(am5Var.a.b.l);
-        this.e.a.j(750L);
+    @Override // android.os.AsyncTask
+    public final Object doInBackground(Object[] objArr) {
+        byte b = this.a;
+        HashMap hashMap = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(((String[]) objArr)[0]).openConnection();
+                    for (Map.Entry entry : hashMap.entrySet()) {
+                        if (entry.getKey() != null && entry.getValue() != null) {
+                            httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
+                        }
+                    }
+                    httpURLConnection.setRequestMethod("GET");
+                    httpURLConnection.setDoInput(true);
+                    int responseCode = httpURLConnection.getResponseCode();
+                    if (responseCode < 200 || responseCode >= 300) {
+                        httpURLConnection.disconnect();
+                        break;
+                    } else if (httpURLConnection.getContentType() == null || !httpURLConnection.getContentType().contains("svg")) {
+                        break;
+                    } else {
+                        break;
+                    }
+                } catch (Exception e) {
+                    this.c = e;
+                    return null;
+                }
+                break;
+            default:
+                try {
+                    HttpURLConnection httpURLConnection2 = (HttpURLConnection) new URL(((String[]) objArr)[0]).openConnection();
+                    for (Map.Entry entry2 : hashMap.entrySet()) {
+                        if (entry2.getKey() != null && entry2.getValue() != null) {
+                            httpURLConnection2.setRequestProperty((String) entry2.getKey(), (String) entry2.getValue());
+                        }
+                    }
+                    httpURLConnection2.setRequestMethod("GET");
+                    httpURLConnection2.setDoInput(true);
+                    int responseCode2 = httpURLConnection2.getResponseCode();
+                    BufferedReader bufferedReader = (responseCode2 < 200 || responseCode2 >= 300) ? new BufferedReader(new InputStreamReader(httpURLConnection2.getErrorStream())) : new BufferedReader(new InputStreamReader(httpURLConnection2.getInputStream()));
+                    StringBuilder sb = new StringBuilder();
+                    while (true) {
+                        String readLine = bufferedReader.readLine();
+                        if (readLine == null) {
+                            bufferedReader.close();
+                            break;
+                        } else {
+                            sb.append(readLine);
+                        }
+                    }
+                } catch (Exception e2) {
+                    this.c = e2;
+                    return null;
+                }
+                break;
+        }
+        return null;
+    }
+
+    @Override // android.os.AsyncTask
+    public final void onPostExecute(Object obj) {
+        byte b = this.a;
+        yjf yjfVar = this.d;
+        switch (b) {
+            case 0:
+                Bitmap bitmap = (Bitmap) obj;
+                b2g b2gVar = (b2g) yjfVar;
+                if (b2gVar != null) {
+                    if (this.c != null) {
+                        b2gVar.a(null);
+                        break;
+                    } else {
+                        b2gVar.a(bitmap);
+                        break;
+                    }
+                }
+                break;
+            default:
+                String str = (String) obj;
+                if (yjfVar != null) {
+                    if (this.c != null) {
+                        yjfVar.a(null);
+                        break;
+                    } else {
+                        yjfVar.a(str);
+                        break;
+                    }
+                }
+                break;
+        }
+    }
+
+    public zl5(b2g b2gVar) {
+        this.d = b2gVar;
     }
 }

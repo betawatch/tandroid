@@ -1,61 +1,29 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
+import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ejf implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qjf b;
+public final class ejf extends vs4 {
+    public final n7 O;
+    public final /* synthetic */ fjf P;
 
-    public /* synthetic */ ejf(qjf qjfVar, byte b) {
-        this.a = b;
-        this.b = qjfVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ejf(fjf fjfVar, Context context, wue wueVar) {
+        super(context, wueVar);
+        this.P = fjfVar;
+        n7 n7Var = this.r;
+        this.O = n7Var;
+        n7Var.setImeOptions(268435459);
+        n7Var.setHint(rf6.M0(2131742747, null));
+        n7Var.addTextChangedListener(new yhb(this, (byte) 6));
+        n7Var.setOnEditorActionListener(new lef(this, (byte) 1));
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        qjf qjfVar = this.b;
-        switch (b) {
-            case 0:
-                qjfVar.getClass();
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                View[] viewArr = qjfVar.e;
-                View view = viewArr[1];
-                if (view != null) {
-                    if (qjfVar.H) {
-                        qjfVar.F(view, (1.0f - floatValue) * viewArr[0].getMeasuredWidth());
-                        qjfVar.F(viewArr[0], (-r0.getMeasuredWidth()) * floatValue);
-                    } else {
-                        qjfVar.F(view, (1.0f - floatValue) * (-viewArr[0].getMeasuredWidth()));
-                        qjfVar.F(viewArr[0], r0.getMeasuredWidth() * floatValue);
-                    }
-                    qjfVar.c = floatValue;
-                    qjfVar.x(true);
-                    gjf gjfVar = qjfVar.Q;
-                    if (gjfVar != null) {
-                        gjfVar.w.invalidate();
-                        qjfVar.Q.w.n1();
-                        qjfVar.Q.invalidate();
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                qjfVar.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                break;
-            case 2:
-                qjfVar.R.onAnimationUpdate(valueAnimator);
-                qjfVar.Q.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qjfVar.Q.w.n1();
-                qjfVar.Q.invalidate();
-                break;
-            default:
-                qjfVar.getClass();
-                qjfVar.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                break;
-        }
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        this.P.z0(motionEvent, this.O);
+        return super.onInterceptTouchEvent(motionEvent);
     }
 }

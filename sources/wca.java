@@ -1,48 +1,33 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
 import android.view.View;
-import java.util.ArrayList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class wca extends AnimatorListenerAdapter {
+public final class wca implements View.OnLongClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ xca c;
+    public final /* synthetic */ ykb b;
+    public final /* synthetic */ jb1 c;
 
-    public /* synthetic */ wca(xca xcaVar, ArrayList arrayList, byte b) {
+    public /* synthetic */ wca(jb1 jb1Var, ykb ykbVar, byte b) {
         this.a = b;
-        this.c = xcaVar;
-        this.b = arrayList;
+        this.c = jb1Var;
+        this.b = ykbVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // android.view.View.OnLongClickListener
+    public final boolean onLongClick(View view) {
         byte b = this.a;
-        xca xcaVar = this.c;
-        ArrayList arrayList = this.b;
+        ykb ykbVar = this.b;
+        jb1 jb1Var = this.c;
         switch (b) {
             case 0:
-                for (int i = 0; i < arrayList.size(); i++) {
-                    xcaVar.removeView((View) arrayList.get(i));
-                }
-                xcaVar.getClass();
-                xcaVar.h.clear();
-                xcaVar.b = null;
-                xcaVar.c = false;
-                ((yca) xcaVar.n).b.setAllowDrawCursor(true);
+                jb1Var.y0(ykbVar.country);
                 break;
             default:
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    xcaVar.removeView((View) arrayList.get(i2));
-                }
-                xcaVar.h.clear();
-                xcaVar.b = null;
-                xcaVar.c = false;
-                ((yca) xcaVar.n).b.setAllowDrawCursor(true);
+                jb1Var.y0(ykbVar.country);
                 break;
         }
+        return true;
     }
 }

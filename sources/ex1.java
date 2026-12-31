@@ -1,91 +1,103 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.animation.AnimatorSet;
+import android.os.SystemClock;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ex1 implements pbf {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class ex1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+    public final /* synthetic */ ChatActivityEnterView b;
 
-    public /* synthetic */ ex1(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+    public /* synthetic */ ex1(ChatActivityEnterView chatActivityEnterView, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
+        this.b = chatActivityEnterView;
     }
 
-    @Override // pbf
-    public final void a(Object obj, Object obj2, Object obj3) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        long j;
+        long j2;
         byte b = this.a;
-        Object obj4 = this.e;
-        Object obj5 = this.d;
-        Object obj6 = this.c;
-        Object obj7 = this.b;
+        ChatActivityEnterView chatActivityEnterView = this.b;
         switch (b) {
             case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj7;
-                boolean[] zArr = (boolean[]) obj6;
-                jof jofVar = (jof) obj5;
-                String str = (String) obj4;
-                Boolean bool = (Boolean) obj;
-                Integer num = (Integer) obj2;
-                Integer num2 = (Integer) obj3;
-                float f = ChatActivityEnterView.s9;
-                lw1 lw1Var = chatActivityEnterView.r6;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    chatActivityEnterView.Q0 = System.currentTimeMillis();
-                    jofVar.run();
-                    long p3 = chatActivityEnterView.p3(str, new qp1(chatActivityEnterView, bool, num, num2, (byte) 4));
-                    chatActivityEnterView.q6 = num.intValue() == 0;
-                    nm.r(lw1Var);
-                    nm.i3(lw1Var, p3 + 500);
-                    break;
+                ex1 ex1Var = chatActivityEnterView.j4;
+                if ((chatActivityEnterView.N0() && chatActivityEnterView.B()) || e.hasSheets(chatActivityEnterView.H3) || chatActivityEnterView.Q2 || chatActivityEnterView.I0 == null || !chatActivityEnterView.c4 || chatActivityEnterView.r3 || pm.D || pm.E) {
+                    return;
                 }
-                break;
+                vy1 vy1Var = chatActivityEnterView.R3;
+                if (vy1Var != null) {
+                    vy1Var.B0();
+                }
+                chatActivityEnterView.I0.requestFocus();
+                pm.J3(chatActivityEnterView.I0);
+                pm.r(ex1Var);
+                pm.i3(ex1Var, 100L);
+                return;
             case 1:
-                c cVar = (c) obj7;
-                ubf ubfVar = (ubf) obj6;
-                byte[] bArr = (byte[]) obj5;
-                pa5 pa5Var = (pa5) obj4;
-                u4d u4dVar = (u4d) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                int i = cVar.a;
-                if (tL_error == null) {
-                    cVar.G0(u4dVar);
-                    new fb5(i, c.E(), cVar.A()).q(t9f.h(i).e(), bArr, pa5Var, ubfVar);
-                    cVar.f0();
-                    break;
-                } else if (!"WALLET_PROOF_EXPIRED".equalsIgnoreCase(tL_error.text)) {
-                    String str2 = tL_error.text;
-                    if (str2 == null) {
-                        str2 = "NULL_ERROR";
-                    }
-                    ubfVar.a(str2);
-                    break;
-                }
-                break;
-            default:
-                pvf pvfVar = (pvf) obj7;
-                c cVar2 = (c) obj6;
-                k2d k2dVar = (k2d) obj5;
-                String str3 = (String) obj4;
-                String str4 = (String) obj;
-                ubf ubfVar2 = (ubf) obj3;
-                if (!c.b(pvfVar.f, cVar2.A())) {
-                    ubfVar2.a("WALLET_CHANGED");
-                    break;
+                pp3 pp3Var = chatActivityEnterView.B6;
+                if (pp3Var == null || !pp3Var.d) {
+                    j = 0;
                 } else {
-                    cVar2.u0(k2dVar, str3, 0L, str4, null, pvfVar.e, null, new duf(pvfVar, ubfVar2, (byte) 2), null);
-                    break;
+                    long j3 = pp3Var.e;
+                    if (j3 == 0) {
+                        j2 = 0;
+                    } else {
+                        j2 = j3 + pp3Var.a + (pp3Var.C ? 180L : 0L);
+                    }
+                    j = j2 - SystemClock.uptimeMillis();
                 }
+                if (j > 0) {
+                    pm.i3(this, j + 16);
+                    return;
+                }
+                chatActivityEnterView.F6 = null;
+                chatActivityEnterView.D6 = false;
+                chatActivityEnterView.E6 = true;
+                chatActivityEnterView.G6 = SystemClock.uptimeMillis();
+                pp3 pp3Var2 = chatActivityEnterView.B6;
+                if (pp3Var2 != null) {
+                    pp3Var2.c();
+                }
+                try {
+                    chatActivityEnterView.L1();
+                    return;
+                } finally {
+                    chatActivityEnterView.E6 = false;
+                    pm.i3(new fw1(chatActivityEnterView, (byte) 28), 450L);
+                }
+            case 2:
+                cx1 cx1Var = chatActivityEnterView.N0;
+                if (chatActivityEnterView.Q2 || chatActivityEnterView.x3 || chatActivityEnterView.I0 == null || cx1Var == null) {
+                    return;
+                }
+                xo3 xo3Var = chatActivityEnterView.m1;
+                if (xo3Var == null || !xo3Var.s()) {
+                    if (chatActivityEnterView.I0.length() == 0) {
+                        return;
+                    }
+                    if (cx1Var.getVisibility() == 0 && cx1Var.getAlpha() >= 0.99f && chatActivityEnterView.s2.getVisibility() == 0 && chatActivityEnterView.j3 == null) {
+                        chatActivityEnterView.r1(cx1Var);
+                        return;
+                    }
+                }
+                int i = chatActivityEnterView.Y6 + 1;
+                chatActivityEnterView.Y6 = i;
+                if (i < 40) {
+                    pm.i3(this, 50L);
+                    return;
+                }
+                return;
+            default:
+                AnimatorSet animatorSet = chatActivityEnterView.Z0;
+                if (animatorSet == null || animatorSet.isRunning()) {
+                    return;
+                }
+                chatActivityEnterView.Z0.start();
+                return;
         }
     }
 }

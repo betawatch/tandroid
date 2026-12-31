@@ -1,24 +1,18 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class z09 extends noa {
-    public final /* synthetic */ ProfileActivity T2;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class z09 extends cr4 {
+    public final /* synthetic */ e19 b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z09(ProfileActivity profileActivity, Activity activity, String str, String str2) {
-        super(activity, null, str, false, str2, false, null);
-        this.T2 = profileActivity;
+    public z09(e19 e19Var, a3a a3aVar) {
+        super(a3aVar);
+        this.b = e19Var;
     }
 
-    @Override // noa
-    public final void H0(sp6 sp6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (z) {
-            nm.i3(new zw8(this, sp6Var, i, (byte) 19), 250L);
-        }
+    @Override // cr4, a3a
+    public final long h() {
+        return this.b.X;
     }
 }

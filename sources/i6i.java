@@ -1,40 +1,120 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import java.nio.charset.Charset;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class i6i {
-    public static int a(int i) {
-        if (i == 1) {
+public final class i6i extends LinkedHashMap {
+    public static final i6i b;
+    public boolean a = true;
+
+    static {
+        i6i i6iVar = new i6i();
+        b = i6iVar;
+        i6iVar.a = false;
+    }
+
+    public static int b(Object obj) {
+        if (!(obj instanceof byte[])) {
+            if (!(obj instanceof k1i)) {
+                return obj.hashCode();
+            }
+            scg.a();
             return 0;
         }
-        if (i == 2) {
+        byte[] bArr = (byte[]) obj;
+        int length = bArr.length;
+        Charset charset = p1i.a;
+        int i = length;
+        for (byte b2 : bArr) {
+            i = (i * 31) + b2;
+        }
+        if (i == 0) {
             return 1;
         }
-        if (i == 4) {
-            return 2;
+        return i;
+    }
+
+    public final void c() {
+        if (this.a) {
+            return;
         }
-        if (i == 8) {
-            return 3;
+        scg.a();
+    }
+
+    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final void clear() {
+        c();
+        super.clear();
+    }
+
+    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final Set entrySet() {
+        return isEmpty() ? Collections.EMPTY_SET : super.entrySet();
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof Map)) {
+            return false;
         }
-        if (i == 16) {
-            return 4;
+        Map map = (Map) obj;
+        if (this == map) {
+            return true;
         }
-        if (i == 32) {
-            return 5;
+        if (size() != map.size()) {
+            return false;
         }
-        if (i == 64) {
-            return 6;
+        for (Map.Entry entry : entrySet()) {
+            if (!map.containsKey(entry.getKey())) {
+                return false;
+            }
+            Object value = entry.getValue();
+            Object obj2 = map.get(entry.getKey());
+            if (!(((value instanceof byte[]) && (obj2 instanceof byte[])) ? Arrays.equals((byte[]) value, (byte[]) obj2) : value.equals(obj2))) {
+                return false;
+            }
         }
-        if (i == 128) {
-            return 7;
+        return true;
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final int hashCode() {
+        int i = 0;
+        for (Map.Entry entry : entrySet()) {
+            i += b(entry.getKey()) ^ b(entry.getValue());
         }
-        if (i == 256) {
-            return 8;
+        return i;
+    }
+
+    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final Object put(Object obj, Object obj2) {
+        c();
+        Charset charset = p1i.a;
+        obj.getClass();
+        obj2.getClass();
+        return super.put(obj, obj2);
+    }
+
+    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final void putAll(Map map) {
+        c();
+        for (Object obj : map.keySet()) {
+            Charset charset = p1i.a;
+            obj.getClass();
+            map.get(obj).getClass();
         }
-        if (i == 512) {
-            return 9;
-        }
-        ej6.j(mob.j(i, "type needs to be >= FIRST and <= LAST, type="));
-        return 0;
+        super.putAll(map);
+    }
+
+    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final Object remove(Object obj) {
+        c();
+        return super.remove(obj);
     }
 }

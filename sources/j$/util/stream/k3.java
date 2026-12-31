@@ -5,7 +5,7 @@ import java.util.ArrayDeque;
 import java.util.Comparator;
 import java.util.Deque;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
 public abstract class k3 implements Spliterator {
     public h2 a;
@@ -138,18 +138,18 @@ public abstract class k3 implements Spliterator {
     }
 
     @Override // j$.util.Spliterator
-    public final /* bridge */ /* synthetic */ j$.util.d1 trySplit() {
-        return (j$.util.d1) trySplit();
+    public final /* bridge */ /* synthetic */ j$.util.c1 trySplit() {
+        return (j$.util.c1) trySplit();
     }
 
     @Override // j$.util.Spliterator
-    public final /* bridge */ /* synthetic */ j$.util.x0 trySplit() {
-        return (j$.util.x0) trySplit();
+    public final /* bridge */ /* synthetic */ Spliterator.OfInt trySplit() {
+        return (Spliterator.OfInt) trySplit();
     }
 
     @Override // j$.util.Spliterator
-    public final /* bridge */ /* synthetic */ j$.util.a1 trySplit() {
-        return (j$.util.a1) trySplit();
+    public final /* bridge */ /* synthetic */ j$.util.z0 trySplit() {
+        return (j$.util.z0) trySplit();
     }
 
     @Override // j$.util.Spliterator

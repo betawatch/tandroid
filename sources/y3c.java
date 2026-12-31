@@ -1,45 +1,26 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class y3c extends x3c {
-    @Override // x3c, org.telegram.tgnet.TLObject
+public final class y3c extends u3c {
+    public h4c peer;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "inputNotifyPeer";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z) & (-65537);
-        this.flags = readInt32;
-        this.muted = TLObject.hasFlag(readInt32, 1);
-        this.left = TLObject.hasFlag(this.flags, 2);
-        this.can_self_unmute = TLObject.hasFlag(this.flags, 4);
-        this.just_joined = TLObject.hasFlag(this.flags, 16);
-        this.versioned = TLObject.hasFlag(this.flags, 32);
-        this.min = TLObject.hasFlag(this.flags, 256);
-        this.muted_by_you = TLObject.hasFlag(this.flags, 512);
-        this.volume_by_admin = TLObject.hasFlag(this.flags, 1024);
-        this.self = TLObject.hasFlag(this.flags, TLObject.FLAG_12);
-        this.video_joined = TLObject.hasFlag(this.flags, 32768);
-        this.peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.date = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.active_date = inputSerializedData.readInt32(z);
-        }
-        this.source = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 128)) {
-            this.volume = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 2048)) {
-            this.about = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, TLObject.FLAG_13)) {
-            this.raise_hand_rating = inputSerializedData.readInt64(z);
-        }
-        if (TLObject.hasFlag(this.flags, 64)) {
-            this.video = v3c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, TLObject.FLAG_14)) {
-            this.presentation = v3c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
+        this.peer = h4c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1195615476);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

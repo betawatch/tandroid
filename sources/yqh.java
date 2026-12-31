@@ -1,15 +1,21 @@
 // default package
 
-import android.content.SharedPreferences;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class yqh implements lw7 {
+    public static final yqh a = new yqh();
+    public static final hd4 b = new hd4("imageFormat", c50.o(emg.i(vvg.class, new qtg(1))));
+    public static final hd4 c = new hd4("originalImageSize", c50.o(emg.i(vvg.class, new qtg(2))));
+    public static final hd4 d = new hd4("compressedImageSize", c50.o(emg.i(vvg.class, new qtg(3))));
+    public static final hd4 e = new hd4("isOdmlImage", c50.o(emg.i(vvg.class, new qtg(4))));
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public abstract class yqh {
-    public static void a() {
-        SharedPreferences.Editor edit = mk7.g1().edit();
-        for (cn5 cn5Var : cn5.values()) {
-            edit.remove(cn5Var.a);
-        }
-        edit.apply();
+    @Override // u44
+    public final void a(Object obj, Object obj2) {
+        xgi xgiVar = (xgi) obj;
+        mw7 mw7Var = (mw7) obj2;
+        mw7Var.a(b, xgiVar.a);
+        mw7Var.a(c, xgiVar.b);
+        mw7Var.a(d, null);
+        mw7Var.a(e, null);
     }
 }

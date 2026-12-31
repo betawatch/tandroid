@@ -1,38 +1,24 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class x34 extends an6 {
+    public final /* synthetic */ byte g;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class x34 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ u54 c;
-
-    public /* synthetic */ x34(u54 u54Var, boolean z, byte b) {
-        this.a = b;
-        this.c = u54Var;
-        this.b = z;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        u54 u54Var = this.c;
-        boolean z = this.b;
-        switch (b) {
+    @Override // an6
+    public final void a(mzg mzgVar) {
+        switch (this.g) {
             case 0:
-                if (!z) {
-                    u54Var.y.setVisibility(4);
-                    break;
-                }
+                mzgVar.e(this);
+                break;
+            case 1:
+                mzgVar.r(this);
+                break;
+            case 2:
+                mzgVar.t(this);
                 break;
             default:
-                if (!z) {
-                    u54Var.H.setVisibility(4);
-                    break;
-                }
+                mzgVar.u(this);
                 break;
         }
     }

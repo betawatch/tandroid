@@ -1,77 +1,214 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Wallet.c;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLiteException;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class mi7 implements nbf {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class mi7 implements Runnable {
     public final /* synthetic */ byte a = 1;
     public final /* synthetic */ boolean b;
     public final /* synthetic */ long c;
-    public final /* synthetic */ ax7 d;
-    public final /* synthetic */ Object e;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ long e;
     public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object n;
+    public final /* synthetic */ Object r;
+    public final /* synthetic */ Object s;
 
-    public /* synthetic */ mi7(mk7 mk7Var, long j, e eVar, qzd qzdVar, boolean z) {
-        this.d = mk7Var;
+    public /* synthetic */ mi7(wi7 wi7Var, long j, boolean z, String str, long j2, int i, String str2, String str3, String str4) {
+        this.f = wi7Var;
         this.c = j;
-        this.e = eVar;
-        this.f = qzdVar;
         this.b = z;
+        this.h = str;
+        this.e = j2;
+        this.d = i;
+        this.n = str2;
+        this.r = str3;
+        this.s = str4;
     }
 
-    @Override // nbf
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        Object obj3 = this.f;
-        boolean z = this.b;
-        Object obj4 = this.e;
-        ax7 ax7Var = this.d;
-        switch (b) {
+    /* JADX WARN: Removed duplicated region for block: B:36:0x014a  */
+    /* JADX WARN: Removed duplicated region for block: B:38:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:42:0x0152  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        int intValue;
+        Throwable th;
+        switch (this.a) {
             case 0:
-                mk7 mk7Var = (mk7) ax7Var;
-                e eVar = (e) obj4;
-                qzd qzdVar = (qzd) obj3;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (tL_error != null) {
-                    qk.c0(mk7Var.currentAccount, tL_error, eVar, qzdVar, Boolean.valueOf(z));
-                    break;
-                } else {
-                    mk7Var.getClass();
-                    nm.i3(new ki7(mk7Var, this.c, (byte) 20), 1000L);
-                    break;
+                wi7 wi7Var = (wi7) this.f;
+                long j = this.c;
+                boolean z = this.b;
+                String str = (String) this.h;
+                long j2 = this.e;
+                int i = this.d;
+                String str2 = (String) this.n;
+                String str3 = (String) this.r;
+                String str4 = (String) this.s;
+                SQLitePreparedStatement sQLitePreparedStatement = null;
+                try {
+                    if (j == 0) {
+                        try {
+                            SQLiteDatabase sQLiteDatabase = wi7Var.b;
+                            Locale locale = Locale.ENGLISH;
+                            SQLitePreparedStatement executeFast = sQLiteDatabase.executeFast("UPDATE dialogs SET " + str3 + " = ? WHERE did = ?");
+                            try {
+                                executeFast.bindInteger(1, Math.max(i, 0));
+                                executeFast.bindLong(2, j2);
+                                executeFast.step();
+                                executeFast.dispose();
+                                if (i == 0) {
+                                    SQLitePreparedStatement executeFast2 = wi7Var.b.executeFast("UPDATE " + str4 + " SET state = 0 WHERE dialog_id = ?");
+                                    try {
+                                        executeFast2.bindLong(1, j2);
+                                        executeFast2.step();
+                                        executeFast2.dispose();
+                                    } catch (SQLiteException e) {
+                                        e = e;
+                                        sQLitePreparedStatement = executeFast2;
+                                        e.printStackTrace();
+                                        if (sQLitePreparedStatement != null) {
+                                            sQLitePreparedStatement.dispose();
+                                        }
+                                        return;
+                                    } catch (Throwable th2) {
+                                        th = th2;
+                                        sQLitePreparedStatement = executeFast2;
+                                        if (sQLitePreparedStatement != null) {
+                                            sQLitePreparedStatement.dispose();
+                                        }
+                                        throw th;
+                                    }
+                                }
+                            } catch (SQLiteException e2) {
+                                e = e2;
+                                sQLitePreparedStatement = executeFast;
+                            } catch (Throwable th3) {
+                                th = th3;
+                                sQLitePreparedStatement = executeFast;
+                            }
+                        } catch (SQLiteException e3) {
+                            e = e3;
+                        }
+                        return;
+                    }
+                    if (z) {
+                        try {
+                            try {
+                                SQLiteDatabase sQLiteDatabase2 = wi7Var.b;
+                                Locale locale2 = Locale.ENGLISH;
+                                SQLiteCursor queryFinalized = sQLiteDatabase2.queryFinalized("SELECT " + str + " FROM topics WHERE did = " + j2 + " AND topic_id = " + j, new Object[0]);
+                                intValue = queryFinalized.next() ? queryFinalized.intValue(0) : 0;
+                                queryFinalized.dispose();
+                            } catch (SQLiteException e4) {
+                                e = e4;
+                                e.printStackTrace();
+                                if (sQLitePreparedStatement == null) {
+                                    sQLitePreparedStatement.dispose();
+                                    return;
+                                }
+                                return;
+                            }
+                        } catch (Throwable th4) {
+                            th = th4;
+                            if (sQLitePreparedStatement != null) {
+                                sQLitePreparedStatement.dispose();
+                            }
+                            throw th;
+                        }
+                    } else {
+                        intValue = 0;
+                    }
+                    SQLiteDatabase sQLiteDatabase3 = wi7Var.b;
+                    Locale locale3 = Locale.ENGLISH;
+                    SQLitePreparedStatement executeFast3 = sQLiteDatabase3.executeFast("UPDATE topics SET " + str + " = ? WHERE did = ? AND topic_id = ?");
+                    try {
+                        executeFast3.bindInteger(1, Math.max(intValue + i, 0));
+                        executeFast3.bindLong(2, j2);
+                        executeFast3.bindLong(3, j);
+                        executeFast3.step();
+                        executeFast3.dispose();
+                        if (i != 0) {
+                            return;
+                        }
+                        SQLitePreparedStatement executeFast4 = wi7Var.b.executeFast("UPDATE " + str2 + " SET state = 0 WHERE dialog_id = ? AND topic_id = ? ");
+                        try {
+                            executeFast4.bindLong(1, j2);
+                            executeFast4.bindLong(2, j);
+                            executeFast4.step();
+                            executeFast4.dispose();
+                            return;
+                        } catch (SQLiteException e5) {
+                            e = e5;
+                            sQLitePreparedStatement = executeFast4;
+                            e.printStackTrace();
+                            if (sQLitePreparedStatement == null) {
+                            }
+                        } catch (Throwable th5) {
+                            th = th5;
+                            sQLitePreparedStatement = executeFast4;
+                            if (sQLitePreparedStatement != null) {
+                            }
+                            throw th;
+                        }
+                    } catch (SQLiteException e6) {
+                        e = e6;
+                        sQLitePreparedStatement = executeFast3;
+                    } catch (Throwable th6) {
+                        th = th6;
+                        sQLitePreparedStatement = executeFast3;
+                    }
+                } catch (Throwable th7) {
+                    th = th7;
                 }
             default:
-                gvf gvfVar = (gvf) ax7Var;
-                String str = (String) obj4;
-                c cVar = (c) obj3;
-                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
-                String str2 = (String) obj2;
-                if (str2 == null) {
-                    wallettransaction.peer = c.i(gvfVar.f, gvfVar.h, gvfVar.n);
-                    wallettransaction.comment = str;
-                    wallettransaction.comment_encrypted = z;
-                    wallettransaction.date = gvfVar.getConnectionsManager().getCurrentTime();
-                    nm.x1(gvfVar.L);
-                    wrf.V0(gvfVar.getParentActivity(), gvfVar.getCurrentAccount(), wallettransaction, new yuf(gvfVar, cVar, this.c, (byte) 1), new wuf(gvfVar, (byte) 4), gvfVar.v0(), null, gvfVar.getResourceProvider());
-                    nm.i3(new uuf(gvfVar, (byte) 3), 1000L);
-                    break;
+                l0b l0bVar = (l0b) this.f;
+                TLObject tLObject = (TLObject) this.h;
+                Runnable runnable = (Runnable) this.n;
+                jxb jxbVar = (jxb) this.r;
+                boolean z2 = this.b;
+                long j3 = this.c;
+                int i2 = this.d;
+                z77 z77Var = (z77) this.s;
+                long j4 = this.e;
+                if (tLObject instanceof g8d) {
+                    Utilities.d.b(new qza(l0bVar, tLObject, (byte) 4));
+                    runnable.run();
+                    return;
                 } else {
-                    gvfVar.h0.setLoading(false);
-                    v41.b0(gvfVar).f0(str2, false);
-                    break;
+                    if (jxbVar == null || !nf4.r(jxbVar.text) || z2) {
+                        runnable.run();
+                        return;
+                    }
+                    zbe zbeVar = new zbe();
+                    zbeVar.peer = gg7.w1(l0bVar.a).n1(j3);
+                    zbeVar.id.add(Integer.valueOf(i2));
+                    ConnectionsManager.getInstance(l0bVar.a).sendRequest(zbeVar, new lu0((Object) l0bVar, (Object) z77Var, j4, (Object) runnable, (byte) 7));
+                    return;
                 }
         }
     }
 
-    public /* synthetic */ mi7(gvf gvfVar, String str, boolean z, c cVar, long j) {
-        this.d = gvfVar;
-        this.e = str;
+    public /* synthetic */ mi7(l0b l0bVar, TLObject tLObject, Runnable runnable, jxb jxbVar, boolean z, long j, int i, z77 z77Var, long j2) {
+        this.f = l0bVar;
+        this.h = tLObject;
+        this.n = runnable;
+        this.r = jxbVar;
         this.b = z;
-        this.f = cVar;
         this.c = j;
+        this.d = i;
+        this.s = z77Var;
+        this.e = j2;
     }
 }

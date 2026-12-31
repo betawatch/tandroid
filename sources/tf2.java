@@ -1,57 +1,49 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tf2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ig2 b;
+public final class tf2 implements zd2 {
+    public final /* synthetic */ TLObject a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ ig2 d;
 
-    public /* synthetic */ tf2(ig2 ig2Var, byte b) {
-        this.a = b;
-        this.b = ig2Var;
+    public tf2(ig2 ig2Var, TLObject tLObject, long j, boolean z) {
+        this.d = ig2Var;
+        this.a = tLObject;
+        this.b = j;
+        this.c = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ig2 ig2Var = this.b;
-        switch (b) {
-            case 0:
-                ig2Var.p1.f();
-                break;
-            case 1:
-                ig2Var.A0(true);
-                break;
-            case 2:
-                yv1 yv1Var = ig2Var.t1;
-                e m0 = sbb.m0(yv1Var.getMessagesController().O0(Long.valueOf(-yv1Var.a())), true);
-                ai0 ai0Var = new ai0();
-                ai0Var.a = true;
-                m0.setResourceProvider(yv1Var.getResourceProvider());
-                ai0Var.c = new sd((byte) 23);
-                ai0Var.d = new tf2(ig2Var, (byte) 3);
-                ai0Var.b = new tf2(ig2Var, (byte) 4);
-                ai0Var.e = true;
-                ig2Var.P1 = m0;
-                yv1Var.showAsSheet(m0, ai0Var);
-                break;
-            case 3:
-                ig2Var.E0();
-                break;
-            case 4:
-                ig2Var.P1 = null;
-                break;
-            case 5:
-                ig2Var.E0();
-                break;
-            case 6:
-                ig2Var.P1 = null;
-                break;
-            default:
-                ig2Var.M1.c(ig2Var.y1);
-                break;
+    @Override // zd2
+    public final void a(s8d s8dVar) {
+        this.d.D0(s8dVar);
+    }
+
+    @Override // zd2
+    public final void b(int i, jqb jqbVar, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        TLObject tLObject = this.a;
+        if (tLObject instanceof TLRPC.ChannelParticipant) {
+            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
+            channelParticipant.admin_rights = jqbVar;
+            channelParticipant.banned_rights = tL_chatBannedRights;
+            channelParticipant.rank = str;
+        }
+        ig2 ig2Var = this.d;
+        bg2 bg2Var = ig2Var.p1;
+        if (bg2Var != null) {
+            long j = this.b;
+            if (i == 1) {
+                bg2Var.b(j);
+            } else {
+                bg2Var.c(j, tLObject);
+            }
+        }
+        if (this.c) {
+            ig2Var.removeSelfFromStack();
         }
     }
 }

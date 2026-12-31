@@ -1,35 +1,49 @@
 // default package
 
-import android.content.Context;
+import android.os.BadParcelableException;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final /* synthetic */ class yfg implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ugg b;
-
-    public /* synthetic */ yfg(ugg uggVar, byte b) {
-        this.a = b;
-        this.b = uggVar;
+public abstract class yfg {
+    static {
+        yfg.class.getClassLoader();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ugg uggVar = this.b;
-        switch (b) {
-            case 0:
-                ul9 ul9Var = uggVar.e;
-                x37 x37Var = (x37) ul9Var.c;
-                if (x37Var == null) {
-                    x37Var = x37.d((Context) ul9Var.b);
-                    ul9Var.c = x37Var;
-                }
-                x37Var.h(uggVar);
-                break;
-            default:
-                uggVar.n();
-                break;
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
         }
+        return (Parcelable) creator.createFromParcel(parcel);
+    }
+
+    public static void b(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+        } else {
+            parcel.writeInt(1);
+            parcelable.writeToParcel(parcel, 0);
+        }
+    }
+
+    public static void c(Parcel parcel, IInterface iInterface) {
+        if (iInterface == null) {
+            parcel.writeStrongBinder(null);
+        } else {
+            parcel.writeStrongBinder(iInterface.asBinder());
+        }
+    }
+
+    public static void d(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail <= 0) {
+            return;
+        }
+        StringBuilder sb = new StringBuilder(String.valueOf(dataAvail).length() + 45);
+        sb.append("Parcel data not fully consumed, unread size: ");
+        sb.append(dataAvail);
+        throw new BadParcelableException(sb.toString());
     }
 }

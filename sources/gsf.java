@@ -1,62 +1,95 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes3.dex */
-public final class gsf extends to2 {
-    public final /* synthetic */ isf P;
+public class gsf {
+    public static long g;
+    public final t8b a;
+    public final int b;
+    public final long c;
+    public int d;
+    public boolean e;
+    public final tof f = new tof(this, (byte) 2);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gsf(isf isfVar) {
-        super(R.drawable.wallet_gram_large, 0);
-        this.P = isfVar;
+    public gsf(int i, long j, t8b t8bVar) {
+        this.b = i;
+        this.a = t8bVar;
+        this.c = j;
     }
 
-    @Override // to2, android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        isf isfVar = this.P;
-        FrameLayout.LayoutParams layoutParams = isfVar.U;
-        if (isfVar.n0) {
+    public void a(ArrayList arrayList) {
+        qnc x = this.a.x(this.c);
+        if (x == null || x.stories == null) {
             return;
         }
-        this.x = 1.0f;
-        if (isfVar.a) {
-            float max = Math.max(0.0f, Math.min(1.0f, isfVar.b0));
-            if (max == 0.0f) {
-                float intrinsicWidth = this.c.getIntrinsicWidth() * isfVar.b;
-                float intrinsicHeight = this.c.getIntrinsicHeight();
-                float f2 = isfVar.b;
-                float f3 = intrinsicHeight * f2;
-                float f4 = (f2 * f) + layoutParams.leftMargin;
-                float height = ((isfVar.R.getHeight() / 2.0f) - (f3 / 2.0f)) + layoutParams.topMargin;
-                isfVar.f.set(f4, height, intrinsicWidth + f4, f3 + height);
-            }
-            if (max < 1.0f) {
-                if (isfVar.m0 == null) {
-                    isfVar.m0 = new rsf(this.c.getIntrinsicWidth(), this.c.getIntrinsicHeight());
-                    isfVar.n();
-                }
-                Drawable drawable = this.c;
-                isfVar.m0.setBounds(drawable.getBounds());
-                rsf rsfVar = isfVar.m0;
-                rsfVar.i = isfVar.k0.c;
-                this.c = rsfVar;
-                this.d = false;
-                this.x = 1.0f - max;
-                super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-                this.c = drawable;
-                this.d = true;
-            }
-            this.x = max;
-            if (max == 0.0f) {
+        int i = 0;
+        while (i < x.stories.size()) {
+            i = zo6.h(x.stories.get(i).id, i, 1, arrayList);
+        }
+    }
+
+    public final void b(boolean z) {
+        if (this.e == z) {
+            return;
+        }
+        if (z) {
+            this.e = true;
+            c();
+        } else {
+            this.e = false;
+            pm.r(this.f);
+            ConnectionsManager.getInstance(this.b).cancelRequest(this.d, false);
+            this.d = 0;
+        }
+    }
+
+    public final void c() {
+        if (this.e) {
+            long currentTimeMillis = 10000 - (System.currentTimeMillis() - g);
+            if (currentTimeMillis > 0) {
+                tof tofVar = this.f;
+                pm.r(tofVar);
+                pm.i3(tofVar, currentTimeMillis);
                 return;
             }
+            if (this.d == 0) {
+                mme mmeVar = new mme();
+                mmeVar.id = new ArrayList<>();
+                a(mmeVar.id);
+                if (!mmeVar.id.isEmpty()) {
+                    int i = this.b;
+                    mmeVar.peer = gg7.w1(i).n1(this.c);
+                    this.d = ConnectionsManager.getInstance(i).sendRequest(mmeVar, new boa(this, mmeVar, (byte) 28));
+                    return;
+                }
+            }
+            this.d = 0;
+            this.e = false;
         }
-        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
+    }
+
+    public boolean d(ArrayList arrayList, ktd ktdVar) {
+        byte b = 0;
+        if (ktdVar != null && ktdVar.views != null) {
+            long j = this.c;
+            t8b t8bVar = this.a;
+            qnc x = t8bVar.x(j);
+            if (x != null && !x.stories.isEmpty()) {
+                for (int i = 0; i < ktdVar.views.size(); i++) {
+                    for (int i2 = 0; i2 < x.stories.size(); i2++) {
+                        if (x.stories.get(i2).id == ((Integer) arrayList.get(i)).intValue()) {
+                            x.stories.get(i2).views = ktdVar.views.get(i);
+                        }
+                    }
+                }
+                e9b e9bVar = t8bVar.k;
+                e9bVar.b.a.b(new d9b(e9bVar, x, b));
+                return true;
+            }
+        }
+        return false;
     }
 }

@@ -1,49 +1,57 @@
 // default package
 
-import android.view.KeyEvent;
+import android.content.Context;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class i12 implements rbf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ KeyEvent.Callback b;
+public final class i12 extends j12 {
+    public byte b;
+    public final /* synthetic */ s12 c;
 
-    public /* synthetic */ i12(KeyEvent.Callback callback, byte b) {
-        this.a = b;
-        this.b = callback;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public i12(s12 s12Var, Context context) {
+        super(context);
+        this.c = s12Var;
+        setWillNotDraw(false);
+        setFocusable(true);
+        wue wueVar = s12Var.a;
+        n45 n45Var = new n45(context);
+        n45Var.d = wueVar;
+        n45Var.U = true;
+        n45Var.a0 = true;
+        TextView textView = n45Var.a;
+        textView.setTextSize(1, 11.0f);
+        textView.setPadding(pm.M(8.0f), 0, pm.M(8.0f), 0);
+        n45Var.b(false);
+        n45Var.b.setLayoutParams(g2i.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
+        n45Var.x = ave.u0(ave.Ll, wueVar);
+        n45Var.s = ave.u0(ave.Jl, wueVar);
+        n45Var.w = ave.u0(ave.Kl, wueVar);
+        n45Var.a();
+        this.a = n45Var;
+        addView(n45Var, g2i.c(-1.0f, -1));
     }
 
-    @Override // rbf
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
-        byte b = this.a;
-        KeyEvent.Callback callback = this.b;
-        switch (b) {
-            case 0:
-                w22 w22Var = (w22) callback;
-                CharSequence charSequence = (CharSequence) obj;
-                y12 y12Var = w22Var.b2;
-                y12Var.setText(charSequence);
-                y12Var.A(charSequence.length(), charSequence.length());
-                w22Var.H0();
-                break;
-            case 1:
-                w22 w22Var2 = (w22) callback;
-                CharSequence charSequence2 = (CharSequence) obj;
-                w12 w12Var = w22Var2.Q1;
-                w12Var.setText(charSequence2);
-                w12Var.A(charSequence2.length(), charSequence2.length());
-                w22Var2.H0();
-                break;
-            default:
-                jd1 jd1Var = (jd1) callback;
-                ad1 ad1Var = jd1Var.f;
-                ad1Var.setText((CharSequence) obj);
-                ad1Var.l();
-                ad1Var.m(true);
-                yc1 yc1Var = jd1Var.g0;
-                nm.r(yc1Var);
-                yc1Var.run();
-                break;
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void a(int i, String str, m45 m45Var) {
+        this.a.setText(str);
+        this.a.setTabAnimation(m45Var);
+        this.b = i;
+    }
+
+    public final void b(boolean z) {
+        this.a.f(((long) this.b) == this.c.i2, z);
+    }
+
+    @Override // android.view.View
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        b(false);
     }
 }

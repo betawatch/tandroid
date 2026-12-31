@@ -1,27 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lt7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qt7 b;
+import android.app.Notification;
 
-    public /* synthetic */ lt7(qt7 qt7Var, byte b) {
-        this.a = b;
-        this.b = qt7Var;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public abstract class lt7 {
+    public static Notification.MessagingStyle a(Notification.MessagingStyle messagingStyle, Notification.MessagingStyle.Message message) {
+        return messagingStyle.addMessage(message);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        qt7 qt7Var = this.b;
-        switch (b) {
-            case 0:
-                nm.x1(qt7Var.k1);
-                break;
-            default:
-                nm.J3(qt7Var.l1.getEditText());
-                break;
-        }
+    public static Notification.MessagingStyle b(CharSequence charSequence) {
+        return new Notification.MessagingStyle(charSequence);
+    }
+
+    public static Notification.MessagingStyle c(Notification.MessagingStyle messagingStyle, CharSequence charSequence) {
+        return messagingStyle.setConversationTitle(charSequence);
     }
 }

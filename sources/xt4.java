@@ -1,21 +1,45 @@
 // default package
 
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class xt4 {
-    public final /* synthetic */ au4 a;
+public enum xt4 {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7(0, "unknown delay"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF17(1, "input"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF27(2, "animation"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF37(3, "layout"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF47(4, "draw"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF57(5, "sync"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF67(6, "cmd issue"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF81(7, "swap buffers"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF96(31, "GPU_DURATION", "gpu"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF115(8, "total");
 
-    public xt4(au4 au4Var) {
-        this.a = au4Var;
+    public final byte a;
+    public final String b;
+    public final byte c;
+    public long d;
+    public double e;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    xt4(int i, String str, String str2) {
+        this.d = Long.MIN_VALUE;
+        this.e = 0.0d;
+        this.a = r4;
+        this.b = str2;
+        this.c = i;
     }
 
-    public final void a() {
-        au4 au4Var = this.a;
-        au4Var.k0.f();
-        xig.b(au4Var);
-        Bundle bundle = au4Var.b;
-        au4Var.k0.g(bundle != null ? bundle.getBundle("registryState") : null);
+    xt4(int i, String str) {
+        this(24, r7, str);
     }
 }

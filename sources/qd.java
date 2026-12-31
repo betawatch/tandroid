@@ -1,284 +1,195 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.Components.s;
+import android.text.TextUtils;
+import android.util.Base64;
+import android.util.LongSparseArray;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.SerializedData;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class qd extends Drawable {
-    public final /* synthetic */ byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+public abstract class qd {
+    public static final LongSparseArray a = new LongSparseArray();
+    public static final LongSparseArray b = new LongSparseArray();
 
-    public qd(int i, ule uleVar, Context context, boolean z) {
-        this.a = (byte) 4;
-        this.c = new mie(fj6.G(i, z ? "BoostLevelPlus" : "BoostLevel", new Object[0]), 12.0f, nm.o());
-        Drawable e = h50.e(context, R.drawable.mini_switch_lock);
-        this.b = e;
-        e.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        this.d = new gv8(yle.uk, yle.vk, -1, -1, uleVar);
-    }
-
-    public final void a() {
-        ((sn) this.d).f(true, 0.0f);
-        invalidateSelf();
-    }
-
-    public final void d(int i) {
-        Rect rect = (Rect) this.c;
-        if (rect.left == 0 && rect.top == 0 && rect.right == 0 && rect.bottom == i) {
-            return;
+    public static ikb a(int i, lzb lzbVar) {
+        if (lzbVar == null) {
+            return null;
         }
-        rect.set(0, 0, 0, i);
-        onBoundsChange(getBounds());
-        invalidateSelf();
+        ArrayList arrayList = gg7.w1(i).U1().b;
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            ikb ikbVar = (ikb) obj;
+            if ((lzbVar instanceof nzb) && (ikbVar instanceof kkb) && ((nzb) lzbVar).id == ((kkb) ikbVar).id) {
+                return ikbVar;
+            }
+            if ((lzbVar instanceof pzb) && (ikbVar instanceof kkb) && TextUtils.equals(((pzb) lzbVar).slug, ((kkb) ikbVar).slug)) {
+                return ikbVar;
+            }
+            if ((lzbVar instanceof mzb) && (ikbVar instanceof lkb) && TextUtils.equals(((mzb) lzbVar).tone, ((lkb) ikbVar).tone)) {
+                return ikbVar;
+            }
+        }
+        return null;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        Object obj3 = this.d;
-        switch (b) {
-            case 0:
-                Drawable drawable = (Drawable) obj2;
-                drawable.setBounds(getBounds());
-                drawable.draw(canvas);
-                float f = ((sn) obj3).f(false, 1.0f);
-                float width = (r0.width() * 0.352f) + r0.left;
-                float height = (r0.height() * 0.248f) + r0.top;
-                float width2 = r0.width() * 0.105f * ((float) (1.0d - Math.sin(nm.s(f, 0.0f, 2.0f, 1.5f) * 3.141592653589793d)));
-                float width3 = (r0.width() * 0.215f) + r0.left;
-                float height2 = (r0.height() * 0.43f) + r0.top;
-                float width4 = r0.width() * 0.09f * ((float) (1.0d - Math.sin(nm.s(f, 1.0f, 2.0f, 1.5f) * 3.141592653589793d)));
-                Drawable drawable2 = (Drawable) obj;
-                drawable2.setBounds((int) (width - width2), (int) (height - width2), (int) (width + width2), (int) (height + width2));
-                drawable2.draw(canvas);
-                drawable2.setBounds((int) (width3 - width4), (int) (height2 - width4), (int) (width3 + width4), (int) (height2 + width4));
-                drawable2.draw(canvas);
-                break;
-            case 1:
-                Paint paint = (Paint) obj2;
-                Rect rect = (Rect) obj3;
-                if (!rect.isEmpty() && paint.getAlpha() != 0 && !nm.n0) {
-                    canvas.drawRect(rect, paint);
-                    break;
-                }
-                break;
-            case 2:
-                Paint paint2 = (Paint) obj3;
-                pd2 pd2Var = (pd2) obj2;
-                int s = yle.s(yle.u0(yle.la, pd2Var.Dc), yle.q1(0.5f, yle.u0(yle.s6, pd2Var.Dc)));
-                int[] iArr = (int[]) obj;
-                if (s != iArr[0]) {
-                    int alpha = paint2.getAlpha();
-                    iArr[0] = s;
-                    paint2.setColor(s);
-                    paint2.setAlpha(alpha);
-                }
-                canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), getBounds().width() / 2.0f, paint2);
-                break;
-            case 3:
-                Rect rect2 = (Rect) obj;
-                s sVar = (s) obj3;
-                Paint paint3 = sVar.N2;
-                hp4 hp4Var = sVar.N;
-                if (sVar.D2 > 0.001f) {
-                    paint3.setColor(-419441142);
-                    ule uleVar = sVar.h;
-                    paint3.setAlpha((int) ((1.0f - ((uleVar == null || !uleVar.a()) ? sVar.P2.getAlpha() : 0.0f)) * sVar.D2 * 230.0f));
-                    canvas.drawCircle(hp4Var.getWidth() / 2.0f, hp4Var.getHeight() / 2.0f, nm.O(0.5f) + ((Math.min(hp4Var.getWidth(), hp4Var.getHeight()) / 2.0f) - nm.O(3.0f)), paint3);
-                    Drawable drawable3 = hp4Var.getDrawable();
-                    if (drawable3 != null) {
-                        int intrinsicWidth = drawable3.getIntrinsicWidth();
-                        int intrinsicHeight = drawable3.getIntrinsicHeight();
-                        rect2.set(drawable3.getBounds());
-                        drawable3.setBounds((hp4Var.getWidth() - intrinsicWidth) / 2, (hp4Var.getHeight() - intrinsicHeight) / 2, (hp4Var.getWidth() + intrinsicWidth) / 2, (hp4Var.getHeight() + intrinsicHeight) / 2);
-                        drawable3.setColorFilter((PorterDuffColorFilter) obj2);
-                        drawable3.setAlpha((int) (sVar.D2 * 255.0f));
-                        drawable3.draw(canvas);
-                        drawable3.setAlpha(ex7.d4);
-                        drawable3.setColorFilter(hp4Var.getColorFilter());
-                        drawable3.setBounds(rect2);
-                        break;
+    public static pd b(int i, long j) {
+        pd pdVar;
+        if (j == 0) {
+            return null;
+        }
+        if (!nth.B(j)) {
+            cw6 e0 = cw6.e0(i);
+            e0.l();
+            kzb kzbVar = (kzb) e0.u1.f(j);
+            if (kzbVar != null) {
+                pd pdVar2 = new pd();
+                pdVar2.c = TextUtils.isEmpty(kzbVar.to_lang) ? null : kzbVar.to_lang;
+                lzb d = d(kzbVar.tone);
+                pdVar2.d = d;
+                pdVar2.b = kzbVar.emojify;
+                pdVar2.f = pdVar2.c == null ? 1 : 0;
+                ikb a2 = a(i, d);
+                String str = (a2 == null || TextUtils.isEmpty(a2.title)) ? null : a2.title;
+                String str2 = pdVar2.c;
+                if (str2 != null) {
+                    String A0 = paf.A0(paf.H0(str2, null, null));
+                    if (str != null) {
+                        A0 = zo6.o(str, " ", A0);
                     }
+                    pdVar2.e = A0;
+                } else {
+                    if (str == null) {
+                        str = rf6.M0(2131754960, null);
+                    }
+                    pdVar2.e = str;
                 }
-                break;
-            default:
-                int i = getBounds().left;
-                int centerY = getBounds().centerY();
-                RectF rectF = nm.P;
-                float f2 = centerY;
-                rectF.set(i, f2 - (nm.M(18.33f) / 2.0f), getIntrinsicWidth() + i, (nm.M(18.33f) / 2.0f) + f2);
-                gv8 gv8Var = (gv8) obj3;
-                gv8Var.e(rectF);
-                canvas.drawRoundRect(rectF, nm.M(10.0f), nm.M(10.0f), gv8Var.f);
-                Drawable drawable4 = (Drawable) obj2;
-                drawable4.setBounds(nm.M(3.33f) + i, (int) (f2 - ((drawable4.getIntrinsicHeight() * 0.875f) / 2.0f)), (int) ((drawable4.getIntrinsicWidth() * 0.875f) + nm.M(3.33f) + i), (int) zt6.d(drawable4.getIntrinsicHeight(), 0.875f, 2.0f, f2));
-                drawable4.draw(canvas);
-                ((mie) obj).c(nm.M(3.66f) + i + (drawable4.getIntrinsicWidth() * 0.875f), f2, 1.0f, -1, canvas);
-                break;
+                if (pdVar2.b) {
+                    pdVar2.e = c50.k(new StringBuilder(), pdVar2.e, " + Emoji");
+                }
+                return pdVar2;
+            }
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getAlpha() {
-        switch (this.a) {
-            case 1:
-                return ((Paint) this.b).getAlpha();
-            default:
-                return super.getAlpha();
+        LongSparseArray longSparseArray = a;
+        long j2 = (j << 3) + i;
+        LongSparseArray longSparseArray2 = b;
+        if (longSparseArray2.get(j2) != null) {
+            pdVar = (pd) longSparseArray.get(j2);
+        } else {
+            String string = a.b.getSharedPreferences("anim_ai_always", 0).getString(c(i, j), null);
+            if (string != null) {
+                try {
+                    SerializedData serializedData = new SerializedData(Base64.decode(string, 2));
+                    pdVar = new pd();
+                    serializedData.readInt32(false);
+                    pdVar.f = serializedData.readInt32(false);
+                    pdVar.a = serializedData.readBool(false);
+                    pdVar.b = serializedData.readBool(false);
+                    pdVar.c = serializedData.readBool(false) ? serializedData.readString(false) : null;
+                    pdVar.e = serializedData.readString(false);
+                    if (serializedData.readBool(false)) {
+                        pdVar.d = lzb.a(serializedData, serializedData.readInt32(false), false);
+                    }
+                    serializedData.cleanup();
+                } catch (Throwable unused) {
+                }
+                longSparseArray.put(j2, pdVar);
+                longSparseArray2.put(j2, Boolean.TRUE);
+            }
+            pdVar = null;
+            longSparseArray.put(j2, pdVar);
+            longSparseArray2.put(j2, Boolean.TRUE);
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 0:
-                return ((Drawable) this.b).getIntrinsicHeight();
-            case 4:
-                return nm.M(18.33f);
-            default:
-                return super.getIntrinsicHeight();
+        if (pdVar == null) {
+            return null;
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 0:
-                return ((Drawable) this.b).getIntrinsicWidth();
-            case 4:
-                return (int) (((mie) this.c).j() + (((Drawable) this.b).getIntrinsicWidth() * 0.875f) + nm.M(9.66f));
-            default:
-                return super.getIntrinsicWidth();
+        if (pdVar.a || nth.B(j)) {
+            return pdVar;
         }
+        return null;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-            case 2:
-            default:
-                return -2;
-            case 1:
-                return 0;
-            case 3:
-                return -3;
+    public static String c(int i, long j) {
+        return i + "_" + j;
+    }
+
+    public static lzb d(lzb lzbVar) {
+        if (((lzbVar instanceof mzb) && TextUtils.isEmpty(((mzb) lzbVar).tone)) || (lzbVar instanceof ozb)) {
+            return null;
         }
+        return lzbVar;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        switch (this.a) {
-            case 1:
-                super.onBoundsChange(rect);
-                Rect rect2 = (Rect) this.d;
-                rect2.set(rect);
-                int i = rect2.left;
-                Rect rect3 = (Rect) this.c;
-                rect2.left = Math.max(0, rect3.left) + i;
-                rect2.top = Math.max(0, rect3.top) + rect2.top;
-                rect2.right -= Math.max(0, rect3.right);
-                rect2.bottom -= Math.max(0, rect3.bottom);
-                break;
-            default:
-                super.onBoundsChange(rect);
-                break;
+    public static void e(int i, long j, pd pdVar) {
+        kzb kzbVar;
+        if (j != 0) {
+            byte b2 = 0;
+            boolean z = pdVar != null && (pdVar.a || nth.B(j));
+            pd pdVar2 = z ? pdVar : null;
+            LongSparseArray longSparseArray = a;
+            LongSparseArray longSparseArray2 = b;
+            long j2 = (j << 3) + i;
+            if (pdVar2 != null || longSparseArray2.get(j2) == null || longSparseArray.get(j2) != null) {
+                longSparseArray.put(j2, pdVar2);
+                longSparseArray2.put(j2, Boolean.TRUE);
+                if (pdVar2 == null) {
+                    a.b.getSharedPreferences("anim_ai_always", 0).edit().remove(c(i, j)).apply();
+                } else {
+                    SerializedData serializedData = new SerializedData();
+                    serializedData.writeInt32(1);
+                    serializedData.writeInt32(pdVar2.f);
+                    serializedData.writeBool(pdVar2.a);
+                    serializedData.writeBool(pdVar2.b);
+                    serializedData.writeBool(pdVar2.c != null);
+                    String str = pdVar2.c;
+                    if (str != null) {
+                        serializedData.writeString(str);
+                    }
+                    String str2 = pdVar2.e;
+                    if (str2 == null) {
+                        str2 = "";
+                    }
+                    serializedData.writeString(str2);
+                    lzb d = d(pdVar2.d);
+                    serializedData.writeBool(d != null);
+                    if (d != null) {
+                        d.serializeToStream(serializedData);
+                    }
+                    a.b.getSharedPreferences("anim_ai_always", 0).edit().putString(c(i, j), Base64.encodeToString(serializedData.toByteArray(), 2)).apply();
+                    serializedData.cleanup();
+                }
+            }
+            if (nth.B(j)) {
+                return;
+            }
+            cw6 e0 = cw6.e0(i);
+            if (pdVar == null || z) {
+                kzbVar = null;
+            } else {
+                kzbVar = new kzb();
+                kzbVar.tone = d(pdVar.d);
+                kzbVar.to_lang = TextUtils.isEmpty(pdVar.c) ? null : pdVar.c;
+                kzbVar.emojify = pdVar.b;
+            }
+            if (nth.B(j)) {
+                return;
+            }
+            h4c n1 = e0.getMessagesController().n1(j);
+            e0.l();
+            kzb kzbVar2 = (kzb) e0.u1.f(j);
+            kzb kzbVar3 = cw6.B0(kzbVar) ? null : kzbVar;
+            if (cw6.k(kzbVar2, kzbVar3)) {
+                return;
+            }
+            e0.H1(j, kzbVar3);
+            e0e e0eVar = new e0e();
+            e0eVar.peer = n1;
+            e0eVar.style = kzbVar3;
+            e0.getConnectionsManager().sendRequestTyped(e0eVar, new mc(b2), new pn3(e0, j, kzbVar3, kzbVar2));
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                ((Drawable) obj).setAlpha(i);
-                ((Drawable) obj2).setAlpha(i);
-                break;
-            case 1:
-                ((Paint) obj).setAlpha(i);
-                invalidateSelf();
-                break;
-            case 2:
-                ((Paint) this.d).setAlpha(yle.q1(i / 255.0f, ((int[]) obj2)[0]));
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((Drawable) obj).setColorFilter(colorFilter);
-                ((Drawable) this.c).setColorFilter(colorFilter);
-                break;
-            case 1:
-                ((Paint) obj).setColorFilter(colorFilter);
-                break;
-            case 2:
-                ((Paint) this.d).setColorFilter(colorFilter);
-                break;
-        }
-    }
-
-    private final void b(int i) {
-    }
-
-    private final void c(int i) {
-    }
-
-    private final void e(ColorFilter colorFilter) {
-    }
-
-    private final void f(ColorFilter colorFilter) {
-    }
-
-    public qd() {
-        this.a = (byte) 1;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new Rect();
-        this.d = new Rect();
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC));
-        paint.setColor(-16777216);
-    }
-
-    public qd(pd2 pd2Var, int[] iArr, Paint paint) {
-        this.a = (byte) 2;
-        this.b = pd2Var;
-        this.c = iArr;
-        this.d = paint;
-    }
-
-    public qd(Context context) {
-        this.a = (byte) 0;
-        this.d = new sn(new pd(this, (byte) 0), 1200L, i63.h, 0);
-        this.b = h50.e(context, R.drawable.input_ai);
-        this.c = h50.e(context, R.drawable.input_ai_star);
-    }
-
-    public qd(s sVar) {
-        this.a = (byte) 3;
-        this.d = sVar;
-        this.b = new PorterDuffColorFilter(-14013910, PorterDuff.Mode.SRC_IN);
-        this.c = new Rect();
     }
 }

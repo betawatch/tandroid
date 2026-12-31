@@ -1,173 +1,182 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_iv;
+import android.os.SystemClock;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class ou9 extends nu9 {
-    public cl2 i0;
-    public m61 j0;
-    public boolean k0;
-    public boolean l0;
-    public boolean m0;
-    public boolean n0;
-    public float o0;
-    public int p0;
-    public final Drawable q0;
-    public int r0;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class ou9 extends id6 {
+    public static final ArrayList c0 = new ArrayList();
+    public static final ArrayList d0 = new ArrayList();
+    public qv9 R;
+    public boolean S;
+    public ku9 T;
+    public long U;
+    public long V;
+    public long W;
+    public pv9 X;
+    public nu9 Y;
+    public volatile int Z;
+    public volatile int a0;
+    public kd6 b0;
 
-    public ou9(xu9 xu9Var, Rect rect, int i, TL_iv.pageBlockBlockquote pageblockblockquote, SpannableStringBuilder spannableStringBuilder) {
-        super(xu9Var, rect, i, spannableStringBuilder);
-        this.q0 = h50.e(a.b, R.drawable.arrow_more);
-        boolean z = pageblockblockquote.collapsed;
-        this.m0 = z;
-        this.n0 = z;
-    }
-
-    @Override // tt9
-    public final float A() {
-        m61 m61Var = this.j0;
-        if (m61Var != null) {
-            return m61Var.a(0.01f);
-        }
-        return 1.0f;
-    }
-
-    @Override // nu9, tt9
-    public final int J() {
-        if (!this.m0) {
-            return super.J();
-        }
-        Rect rect = this.b;
-        return (int) Math.min((this.c0.b.getPaint().getTextSize() * 1.4f * 3.0f) + rect.top + this.f0 + rect.bottom, super.J());
-    }
-
-    @Override // nu9, tt9
-    public final void X(Canvas canvas) {
-        m61 m61Var = this.j0;
-        float a = m61Var != null ? m61Var.a(0.01f) : 1.0f;
-        int i = this.c;
-        if (a != 1.0f) {
-            canvas.save();
-            canvas.scale(a, a, i / 2.0f, J() / 2.0f);
-        }
-        boolean z = this.o0 > 0.0f;
-        int i2 = (this.p0 - this.b.bottom) - this.g0;
-        canvas.save();
-        canvas.clipRect(0, 0, i, i2);
-        if (z) {
-            canvas.saveLayer(0.0f, 0.0f, i, i2, null);
-        }
-        super.X(canvas);
-        if (z) {
-            if (this.i0 == null) {
-                this.i0 = new cl2((byte) 17);
+    /* JADX WARN: Multi-variable type inference failed */
+    public static void I(pv9 pv9Var, Runnable runnable) {
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        Object[] objArr = 0;
+        int i = 0;
+        while (true) {
+            ArrayList arrayList3 = c0;
+            if (i >= arrayList3.size()) {
+                break;
             }
-            RectF rectF = nm.P;
-            rectF.set(0.0f, i2 - nm.M(24.0f), i, i2 + 1);
-            this.i0.l(canvas, rectF, 3, this.o0);
-            canvas.restore();
+            ou9 ou9Var = (ou9) arrayList3.get(i);
+            if (ou9Var.X == pv9Var) {
+                ou9Var.Y = new nu9(ou9Var, pv9Var);
+            }
+            qv9 qv9Var = ou9Var.R;
+            if (qv9Var != null) {
+                arrayList.add(qv9Var);
+                arrayList2.add(ou9Var.Y);
+            }
+            i++;
         }
-        canvas.restore();
-        xu9 xu9Var = this.a;
-        int h = xu9Var.y.h();
-        int i3 = this.r0;
-        Drawable drawable = this.q0;
-        if (h != i3) {
-            int h2 = xu9Var.y.h();
-            this.r0 = h2;
-            drawable.setColorFilter(new PorterDuffColorFilter(h2, PorterDuff.Mode.SRC_IN));
+        ArrayList arrayList4 = new ArrayList(d0);
+        int size = arrayList4.size() + arrayList.size();
+        if (size == 0) {
+            if (runnable != null) {
+                runnable.run();
+                return;
+            }
+            return;
         }
-        su3.e(this.q0, xu9Var.C - nm.M(24.0f), nm.M(8.0f) + ((i2 - nm.M(16.0f)) - nm.M(2.0f)), nm.M(16.0f), nm.M(16.0f), 17);
-        canvas.save();
-        canvas.rotate(nm.Y1(this.o0, ex7.J2, 0), drawable.getBounds().exactCenterX(), drawable.getBounds().exactCenterY());
-        drawable.draw(canvas);
-        canvas.restore();
-        if (a != 1.0f) {
-            canvas.restore();
+        lu9 lu9Var = new lu9(new int[]{size}, runnable, objArr == true ? 1 : 0);
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            ((qv9) arrayList.get(i2)).l((pv9) arrayList2.get(i2), lu9Var);
+        }
+        for (int i3 = 0; i3 < arrayList4.size(); i3++) {
+            qv9 qv9Var2 = (qv9) arrayList4.get(i3);
+            qv9Var2.getClass();
+            if (!qv9Var2.b.post(new jv9(qv9Var2, lu9Var, (byte) 1))) {
+                lu9Var.run();
+            }
         }
     }
 
-    @Override // nu9, tt9
-    public final boolean Z(MotionEvent motionEvent) {
-        View view;
-        int actionMasked = motionEvent.getActionMasked();
-        if (this.l0) {
-            if (actionMasked == 1 || actionMasked == 3) {
-                this.l0 = false;
-            }
-            return super.Z(motionEvent);
+    public final void J() {
+        if (this.w) {
+            return;
         }
-        xu9 xu9Var = this.a;
-        if (actionMasked == 0) {
-            boolean Z = super.Z(motionEvent);
-            this.l0 = Z;
-            if (!Z) {
-                this.k0 = true;
-                m61 m61Var = this.j0;
-                if (m61Var == null && (view = xu9Var.Q) != null) {
-                    m61Var = new m61(view);
-                    this.j0 = m61Var;
-                }
-                if (m61Var != null) {
-                    m61Var.c(true);
-                    return true;
-                }
-            }
-        } else {
-            if (actionMasked != 1) {
-                if (actionMasked == 3) {
-                    this.k0 = false;
-                    m61 m61Var2 = this.j0;
-                    if (m61Var2 != null) {
-                        m61Var2.c(false);
-                    }
-                }
-                return this.k0;
-            }
-            if (!this.k0) {
-                return false;
-            }
-            this.k0 = false;
-            m61 m61Var3 = this.j0;
-            if (m61Var3 != null) {
-                m61Var3.c(false);
-            }
-            View view2 = xu9Var.Q;
-            if (view2 != null) {
-                view2.playSoundEffect(0);
-            }
-            xu9Var.W();
-            this.m0 = !this.m0;
-            xu9Var.u = true;
-            xu9Var.P();
-            View view3 = xu9Var.Q;
-            if (view3 != null) {
-                view3.invalidate();
-            }
-            pd2 pd2Var = xu9Var.E;
-            id2 id2Var = xu9Var.F;
-            if (pd2Var != null && id2Var != null) {
-                id2Var.y1(pd2Var, true, true);
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = this.U;
+        long min = j == 0 ? 4000L : Math.min(j << 1, 60000L);
+        this.U = min;
+        this.V = min + elapsedRealtime;
+        this.W = elapsedRealtime;
+        n();
+    }
+
+    public final void K() {
+        if (this.w) {
+            return;
+        }
+        this.S = true;
+        if (this.T != null || this.I) {
+            return;
+        }
+        long elapsedRealtime = this.V - SystemClock.elapsedRealtime();
+        if (elapsedRealtime <= 0) {
+            J();
+            return;
+        }
+        qe4.b("[LivePlayer] rejoin in " + elapsedRealtime + " ms");
+        ku9 ku9Var = new ku9(this, (byte) 0);
+        this.T = ku9Var;
+        pm.i3(ku9Var, elapsedRealtime);
+    }
+
+    public final void L(pv9 pv9Var) {
+        if (this.X != pv9Var) {
+            this.X = pv9Var;
+            nu9 nu9Var = pv9Var != null ? new nu9(this, pv9Var) : null;
+            this.Y = nu9Var;
+            qv9 qv9Var = this.R;
+            if (qv9Var != null) {
+                qv9Var.l(nu9Var, null);
             }
         }
+    }
+
+    @Override // id6
+    public final void a() {
+        qv9 qv9Var = this.R;
+        if (qv9Var != null) {
+            qv9Var.b.post(new tu(qv9Var, this.K, (byte) 6));
+        }
+    }
+
+    @Override // id6
+    public final void d() {
+        L(null);
+    }
+
+    @Override // id6
+    public final boolean q() {
         return true;
     }
 
-    @Override // tt9
-    public final void e0() {
-        super.e0();
-        this.n0 = this.m0;
+    @Override // id6
+    public final void t() {
+        ku9 ku9Var = this.T;
+        if (ku9Var != null) {
+            pm.r(ku9Var);
+            this.T = null;
+        }
+        byte b = 0;
+        this.S = false;
+        qv9 qv9Var = this.R;
+        if (qv9Var != null) {
+            this.R = null;
+            this.Y = null;
+            d0.add(qv9Var);
+            mu9 mu9Var = new mu9(qv9Var, b);
+            if (!qv9Var.b.post(new jv9(qv9Var, mu9Var, (byte) 1))) {
+                mu9Var.run();
+            }
+        }
+        c0.remove(this);
+    }
+
+    @Override // id6
+    public final void v() {
+        if (this.U == 0 || SystemClock.elapsedRealtime() - this.W < 60000) {
+            return;
+        }
+        this.U = 0L;
+        this.V = 0L;
+    }
+
+    @Override // id6
+    public final void w(jxb jxbVar) {
+        pm.h3(new cj9(this, jxbVar, (byte) 20));
+    }
+
+    @Override // id6
+    public final void x() {
+        K();
+    }
+
+    @Override // id6
+    public final void y(nub nubVar, boolean z) {
+        pm.h3(new ku9(this, (byte) 1));
+    }
+
+    @Override // id6
+    public final void z(boolean z) {
+        qv9 qv9Var = this.R;
+        if (qv9Var != null) {
+            qv9Var.k(z);
+        }
     }
 }

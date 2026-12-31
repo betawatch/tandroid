@@ -1,88 +1,51 @@
 // default package
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class aqg implements xsg {
-    public static final Object d = new Object();
-    public static final i96 e = new i96(rug.class, (byte) 3);
-    public static final boolean f;
-    public static final a8i h;
-    public volatile Object a;
-    public volatile mpg b;
-    public volatile upg c;
+public final class aqg extends dqg {
+    public final transient int h;
+    public final transient int n;
+    public final /* synthetic */ dqg r;
 
-    static {
-        boolean z;
-        a8i spgVar;
-        Throwable th;
-        Throwable th2;
-        try {
-            z = Boolean.parseBoolean(System.getProperty("guava.concurrent.generate_cancellation_cause", "false"));
-        } catch (SecurityException unused) {
-            z = false;
-        }
-        f = z;
-        String property = System.getProperty("java.runtime.name", "");
-        Throwable th3 = null;
-        if (property == null || property.contains("Android")) {
-            try {
-                spgVar = new tpg();
-            } catch (Error | Exception e2) {
-                try {
-                    spgVar = new rpg();
-                } catch (Error | Exception e3) {
-                    th3 = e3;
-                    spgVar = new spg();
-                }
-                th = th3;
-                th2 = e2;
-            }
-        } else {
-            try {
-                spgVar = new rpg();
-            } catch (NoClassDefFoundError unused2) {
-                spgVar = new spg();
-            }
-        }
-        th = null;
-        th2 = null;
-        h = spgVar;
-        if (th != null) {
-            i96 i96Var = e;
-            Logger c = i96Var.c();
-            Level level = Level.SEVERE;
-            c.logp(level, "com.google.common.util.concurrent.AbstractFutureState", "<clinit>", "UnsafeAtomicHelper is broken!", th2);
-            i96Var.c().logp(level, "com.google.common.util.concurrent.AbstractFutureState", "<clinit>", "AtomicReferenceFieldUpdaterAtomicHelper is broken!", th);
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public aqg(dqg dqgVar, int i, int i2) {
+        super((byte) 1);
+        this.r = dqgVar;
+        this.h = i;
+        this.n = i2;
     }
 
-    public final void a(upg upgVar) {
-        upgVar.a = null;
-        while (true) {
-            upg upgVar2 = this.c;
-            if (upgVar2 != upg.c) {
-                upg upgVar3 = null;
-                while (upgVar2 != null) {
-                    upg upgVar4 = upgVar2.b;
-                    if (upgVar2.a != null) {
-                        upgVar3 = upgVar2;
-                    } else if (upgVar3 != null) {
-                        upgVar3.b = upgVar4;
-                        if (upgVar3.a == null) {
-                            break;
-                        }
-                    } else if (h.g(this, upgVar2, upgVar4)) {
-                    }
-                    upgVar2 = upgVar4;
-                }
-                return;
-            }
-            return;
-        }
+    @Override // pmg
+    public final int g() {
+        return this.r.h() + this.h + this.n;
     }
 
-    public abstract Throwable d();
+    @Override // java.util.List
+    public final Object get(int i) {
+        hmi.a(i, this.n);
+        return this.r.get(i + this.h);
+    }
+
+    @Override // pmg
+    public final int h() {
+        return this.r.h() + this.h;
+    }
+
+    @Override // pmg
+    public final Object[] k() {
+        return this.r.k();
+    }
+
+    @Override // dqg, java.util.List
+    /* renamed from: l, reason: merged with bridge method [inline-methods] */
+    public final dqg subList(int i, int i2) {
+        hmi.b(i, i2, this.n);
+        int i3 = this.h;
+        return this.r.subList(i + i3, i2 + i3);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.n;
+    }
 }

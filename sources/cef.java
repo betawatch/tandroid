@@ -1,38 +1,20 @@
 // default package
 
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.VideoEncodingService;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class cef implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VideoEncodingService b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class cef extends nef {
+    public final /* synthetic */ TwoStepVerificationActivity k0;
 
-    public /* synthetic */ cef(VideoEncodingService videoEncodingService, byte b) {
-        this.a = b;
-        this.b = videoEncodingService;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cef(TwoStepVerificationActivity twoStepVerificationActivity, int i, led ledVar) {
+        super(i, 4, ledVar);
+        this.k0 = twoStepVerificationActivity;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        VideoEncodingService videoEncodingService = this.b;
-        switch (b) {
-            case 0:
-                VideoEncodingService videoEncodingService2 = VideoEncodingService.e;
-                videoEncodingService.b();
-                break;
-            default:
-                VideoEncodingService videoEncodingService3 = VideoEncodingService.e;
-                gw6 gw6Var = MediaController.x().e0;
-                if (gw6Var == null) {
-                    videoEncodingService.stopSelf();
-                    break;
-                } else {
-                    videoEncodingService.a(gw6Var);
-                    break;
-                }
-        }
+    @Override // nef
+    public final void J0() {
+        this.k0.M = true;
     }
 }

@@ -1,37 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class uh0 extends vh0 {
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public uh0(String str, String str2) {
-        super(new sh0(str, r3), (Character) '=');
-        char[] charArray = str2.toCharArray();
-        wyh.f(charArray.length == 64);
-    }
-
-    @Override // vh0
-    public final void b(StringBuilder sb, byte[] bArr, int i) {
-        int i2 = 0;
-        wyh.n(0, i, bArr.length);
-        for (int i3 = i; i3 >= 3; i3 -= 3) {
-            int i4 = i2 + 2;
-            int i5 = ((bArr[i2] & 255) << 16) | ((bArr[i2 + 1] & 255) << 8);
-            i2 += 3;
-            int i6 = i5 | (bArr[i4] & 255);
-            sh0 sh0Var = this.a;
-            char[] cArr = sh0Var.b;
-            char[] cArr2 = sh0Var.b;
-            sb.append(cArr[i6 >>> 18]);
-            sb.append(cArr2[(i6 >>> 12) & 63]);
-            sb.append(cArr2[(i6 >>> 6) & 63]);
-            sb.append(cArr2[i6 & 63]);
-        }
-        if (i2 < i) {
-            a(i2, i - i2, sb, bArr);
-        }
-    }
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class uh0 {
+    public boolean a;
+    public Runnable b;
+    public Runnable c;
+    public Runnable d;
+    public boolean e;
 }

@@ -1,6 +1,75 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import android.content.Context;
+import android.util.Log;
+import java.io.IOException;
+import java.io.InputStream;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class i13 {
+public final class i13 {
+    public final /* synthetic */ byte a;
+    public final String b;
+    public final String c;
+
+    public i13(e17 e17Var) {
+        this.a = (byte) 1;
+        Context context = (Context) e17Var.b;
+        int e = rn2.e(context, "com.google.firebase.crashlytics.unity_version", "string");
+        if (e != 0) {
+            this.b = "Unity";
+            String string = context.getResources().getString(e);
+            this.c = string;
+            String i = c50.i("Unity Editor version is: ", string);
+            if (Log.isLoggable("FirebaseCrashlytics", 2)) {
+                Log.v("FirebaseCrashlytics", i, null);
+                return;
+            }
+            return;
+        }
+        if (context.getAssets() != null) {
+            try {
+                InputStream open = context.getAssets().open("flutter_assets/NOTICES.Z");
+                if (open != null) {
+                    open.close();
+                }
+                this.b = "Flutter";
+                this.c = null;
+                if (Log.isLoggable("FirebaseCrashlytics", 2)) {
+                    Log.v("FirebaseCrashlytics", "Development platform is: Flutter", null);
+                    return;
+                }
+                return;
+            } catch (IOException unused) {
+            }
+        }
+        this.b = null;
+        this.c = null;
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 3:
+                return this.b + ", " + this.c;
+            default:
+                return super.toString();
+        }
+    }
+
+    public i13(String str, String str2) {
+        this.a = (byte) 0;
+        this.b = str;
+        this.c = str2;
+        if (str.length() > 0) {
+            return;
+        }
+        qf6.j("userId should not be empty");
+        throw null;
+    }
+
+    public /* synthetic */ i13(String str, String str2, byte b) {
+        this.a = b;
+        this.b = str;
+        this.c = str2;
+    }
 }

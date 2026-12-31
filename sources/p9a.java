@@ -1,19 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class p9a extends q9a {
-    public final long d;
-    public final long e;
+public final /* synthetic */ class p9a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hba b;
+    public final /* synthetic */ fac c;
+    public final /* synthetic */ boolean d;
 
-    public p9a(vc9 vc9Var, long j, long j2, long j3, long j4) {
-        super(vc9Var, j, j2);
-        this.d = j3;
-        this.e = j4;
+    public /* synthetic */ p9a(hba hbaVar, fac facVar, boolean z, byte b) {
+        this.a = b;
+        this.b = hbaVar;
+        this.c = facVar;
+        this.d = z;
     }
 
-    @Override // q9a
-    public final q9a a() {
-        return new p9a(this.a, this.b, 0L, this.d, this.e);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.d;
+        fac facVar = this.c;
+        hba hbaVar = this.b;
+        switch (b) {
+            case 0:
+                hbaVar.c0(facVar.id);
+                hbaVar.h0(facVar.id, z);
+                break;
+            case 1:
+                hbaVar.c0(facVar.id);
+                hbaVar.h0(facVar.id, z);
+                break;
+            default:
+                hbaVar.f0(facVar, z);
+                break;
+        }
     }
 }

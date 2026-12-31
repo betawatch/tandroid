@@ -1,259 +1,190 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.ShapeDrawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import android.util.Log;
+import java.util.Map;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class oda extends FrameLayout {
-    public final LinearLayout a;
-    public final Paint b;
-    public final TextView c;
-    public final TextView d;
-    public final RectF e;
-    public float f;
-    public float h;
-    public final RectF n;
-    public float r;
-    public boolean s;
-    public final xk9 w;
-    public ValueAnimator x;
-    public final /* synthetic */ wda y;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class oda extends ajb implements vu4 {
+    public wt5 a;
+    public qda b;
+    public nda c;
+    public rk4 d;
+    public kda e;
+    public rea f;
+    public byte h;
+    public final /* synthetic */ qda n;
+    public final /* synthetic */ kda r;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oda(wda wdaVar, Context context) {
-        super(context);
-        this.y = wdaVar;
-        final byte b = 1;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.e = new RectF();
-        this.n = new RectF();
-        this.r = 1.0f;
-        int i = yle.c6;
-        y73 y73Var = wdaVar.s;
-        paint.setColor(yle.u0(i, y73Var));
-        LinearLayout linearLayout = new LinearLayout(context);
-        final byte b2 = 0;
-        linearLayout.setOrientation(0);
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setText(fj6.M0(2131754239, null));
-        int i2 = yle.d5;
-        ane.X(textView, i2, y73Var);
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(nm.o());
-        textView.setPadding(nm.M(12.0f), nm.M(4.0f), nm.M(12.0f), nm.M(4.0f));
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setText(fj6.M0(2131751703, null));
-        ane.X(textView2, i2, y73Var);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setTypeface(nm.o());
-        textView2.setPadding(nm.M(12.0f), nm.M(4.0f), nm.M(12.0f), nm.M(4.0f));
-        linearLayout.setPadding(0, nm.M(6.0f), 0, nm.M(6.0f));
-        linearLayout.addView(textView, euh.t(-2, -2, 0, 13, 0, 0, 0));
-        linearLayout.addView(textView2, euh.t(-2, -2, 0, 0, 0, 0, 0));
-        LinearLayout linearLayout2 = new LinearLayout(getContext());
-        this.a = linearLayout2;
-        linearLayout2.setPadding(nm.M(6.0f), 0, nm.M(6.0f), 0);
-        ShapeDrawable Z = yle.Z(nm.M(26.0f), yle.u0(i, y73Var));
-        wme M = ane.M(i);
-        linearLayout2.setBackground(Z);
-        ane.j(linearLayout2, Z, M, null, y73Var);
-        linearLayout2.setOrientation(0);
-        xk9 xk9Var = new xk9(getContext());
-        this.w = xk9Var;
-        xk9Var.r = true;
-        xk9Var.a(R.drawable.menu_views_reactions3, false);
-        ImageView imageView = new ImageView(getContext());
-        imageView.setScaleType(ImageView.ScaleType.FIT_XY);
-        imageView.setImageDrawable(xk9Var);
-        imageView.setPadding(nm.M(1.0f), nm.M(1.0f), nm.M(1.0f), nm.M(1.0f));
-        linearLayout2.addView(imageView, euh.o(26, 26));
-        ImageView imageView2 = new ImageView(getContext());
-        imageView2.setImageResource(R.drawable.arrow_more);
-        linearLayout2.addView(imageView2, euh.o(16, 26));
-        addView(linearLayout, euh.c(-2.0f, -2));
-        addView(linearLayout2, euh.d(-2, -2.0f, 5, 13.0f, 6.0f, 13.0f, 6.0f));
-        textView.setOnClickListener(new View.OnClickListener(this) { // from class: lda
-            public final /* synthetic */ oda b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b2;
-                oda odaVar = this.b;
-                switch (b3) {
-                    case 0:
-                        wda wdaVar2 = odaVar.y;
-                        kda kdaVar = wdaVar2.S;
-                        if (kdaVar.b) {
-                            kdaVar.b = false;
-                            wdaVar2.g(true);
-                            wdaVar2.e();
-                            break;
-                        }
-                        break;
-                    case 1:
-                        wda wdaVar3 = odaVar.y;
-                        kda kdaVar2 = wdaVar3.S;
-                        if (!kdaVar2.b) {
-                            kdaVar2.b = true;
-                            wdaVar3.g(true);
-                            wdaVar3.e();
-                            break;
-                        }
-                        break;
-                    default:
-                        wda wdaVar4 = odaVar.y;
-                        nda ndaVar = new nda(odaVar, odaVar.getContext(), wdaVar4.s);
-                        wdaVar4.f = ndaVar;
-                        LinearLayout linearLayout3 = odaVar.a;
-                        int M2 = (-linearLayout3.getMeasuredHeight()) - nm.M(8.0f);
-                        ndaVar.a = true;
-                        ((m8) ndaVar.b).showAsDropDown(linearLayout3, 0, M2);
-                        break;
-                }
-            }
-        });
-        textView2.setOnClickListener(new View.OnClickListener(this) { // from class: lda
-            public final /* synthetic */ oda b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b;
-                oda odaVar = this.b;
-                switch (b3) {
-                    case 0:
-                        wda wdaVar2 = odaVar.y;
-                        kda kdaVar = wdaVar2.S;
-                        if (kdaVar.b) {
-                            kdaVar.b = false;
-                            wdaVar2.g(true);
-                            wdaVar2.e();
-                            break;
-                        }
-                        break;
-                    case 1:
-                        wda wdaVar3 = odaVar.y;
-                        kda kdaVar2 = wdaVar3.S;
-                        if (!kdaVar2.b) {
-                            kdaVar2.b = true;
-                            wdaVar3.g(true);
-                            wdaVar3.e();
-                            break;
-                        }
-                        break;
-                    default:
-                        wda wdaVar4 = odaVar.y;
-                        nda ndaVar = new nda(odaVar, odaVar.getContext(), wdaVar4.s);
-                        wdaVar4.f = ndaVar;
-                        LinearLayout linearLayout3 = odaVar.a;
-                        int M2 = (-linearLayout3.getMeasuredHeight()) - nm.M(8.0f);
-                        ndaVar.a = true;
-                        ((m8) ndaVar.b).showAsDropDown(linearLayout3, 0, M2);
-                        break;
-                }
-            }
-        });
-        final byte b3 = 2;
-        linearLayout2.setOnClickListener(new View.OnClickListener(this) { // from class: lda
-            public final /* synthetic */ oda b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b32 = b3;
-                oda odaVar = this.b;
-                switch (b32) {
-                    case 0:
-                        wda wdaVar2 = odaVar.y;
-                        kda kdaVar = wdaVar2.S;
-                        if (kdaVar.b) {
-                            kdaVar.b = false;
-                            wdaVar2.g(true);
-                            wdaVar2.e();
-                            break;
-                        }
-                        break;
-                    case 1:
-                        wda wdaVar3 = odaVar.y;
-                        kda kdaVar2 = wdaVar3.S;
-                        if (!kdaVar2.b) {
-                            kdaVar2.b = true;
-                            wdaVar3.g(true);
-                            wdaVar3.e();
-                            break;
-                        }
-                        break;
-                    default:
-                        wda wdaVar4 = odaVar.y;
-                        nda ndaVar = new nda(odaVar, odaVar.getContext(), wdaVar4.s);
-                        wdaVar4.f = ndaVar;
-                        LinearLayout linearLayout3 = odaVar.a;
-                        int M2 = (-linearLayout3.getMeasuredHeight()) - nm.M(8.0f);
-                        ndaVar.a = true;
-                        ((m8) ndaVar.b).showAsDropDown(linearLayout3, 0, M2);
-                        break;
-                }
-            }
-        });
+    public oda(qda qdaVar, kda kdaVar, hx2 hx2Var) {
+        super(2, hx2Var);
+        this.n = qdaVar;
+        this.r = kdaVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Rect rect;
-        float f;
-        if (this.y.a0) {
-            boolean z = this.s;
-            TextView textView = this.d;
-            float f2 = 0.5f;
-            TextView textView2 = this.c;
-            if (z) {
-                rect = nm.Q;
-                textView.getHitRect(rect);
-                f = 1.0f;
-            } else {
-                rect = nm.Q;
-                textView2.getHitRect(rect);
-                f = 0.5f;
-                f2 = 1.0f;
+    @Override // ih0
+    public final hx2 create(Object obj, hx2 hx2Var) {
+        return new oda(this.n, this.r, hx2Var);
+    }
+
+    @Override // vu4
+    public final Object invoke(Object obj, Object obj2) {
+        return ((oda) create((cy2) obj, (hx2) obj2)).invokeSuspend(fgf.a);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:40:0x0059, code lost:
+    
+        if (r1 != r6) goto L18;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:42:0x0045, code lost:
+    
+        if (r1 != r6) goto L14;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:12:0x00d0  */
+    /* JADX WARN: Removed duplicated region for block: B:22:0x00d3  */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x00b8  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x00b3  */
+    @Override // ih0
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object invokeSuspend(Object obj) {
+        Object a;
+        Object f;
+        wt5 wt5Var;
+        nda ndaVar;
+        rk4 rk4Var;
+        rea reaVar;
+        Object b;
+        kda kdaVar;
+        bz2 bz2Var;
+        String str;
+        e73 e73Var;
+        bz2 bz2Var2;
+        byte b2 = this.h;
+        qda qdaVar = this.n;
+        dy2 dy2Var = dy2.a;
+        if (b2 == 0) {
+            x7i.b(obj);
+            this.h = (byte) 1;
+            int i = qda.g;
+            a = qdaVar.a(this);
+        } else {
+            if (b2 != 1) {
+                if (b2 == 2) {
+                    x7i.b(obj);
+                    f = obj;
+                    wt5Var = (wt5) f;
+                    ndaVar = nda.a;
+                    rk4Var = qdaVar.a;
+                    reaVar = qdaVar.c;
+                    ul4 ul4Var = ul4.a;
+                    this.a = wt5Var;
+                    this.b = qdaVar;
+                    this.c = ndaVar;
+                    this.d = rk4Var;
+                    kda kdaVar2 = this.r;
+                    this.e = kdaVar2;
+                    this.f = reaVar;
+                    this.h = (byte) 3;
+                    b = ul4Var.b(this);
+                    if (b != dy2Var) {
+                        kdaVar = kdaVar2;
+                        Map map = (Map) b;
+                        String str2 = wt5Var.a;
+                        String str3 = wt5Var.b;
+                        ndaVar.getClass();
+                        rk4Var.getClass();
+                        kdaVar.getClass();
+                        reaVar.getClass();
+                        map.getClass();
+                        str3.getClass();
+                        String str4 = kdaVar.a;
+                        String str5 = kdaVar.b;
+                        int i2 = kdaVar.c;
+                        long j = kdaVar.d;
+                        bz2Var = (bz2) map.get(aea.b);
+                        e73 e73Var2 = e73.d;
+                        e73 e73Var3 = e73.c;
+                        e73 e73Var4 = e73.b;
+                        if (bz2Var != null) {
+                        }
+                        bz2Var2 = (bz2) map.get(aea.a);
+                        if (bz2Var2 != null) {
+                        }
+                        mda mdaVar = new mda(new sda(str4, str5, i2, j, new f73(e73Var, e73Var2, reaVar.a()), str2, str), nda.a(rk4Var));
+                        int i3 = qda.g;
+                        qdaVar.getClass();
+                        qdaVar.d.a(mdaVar);
+                        Log.d("FirebaseSessions", "Successfully logged Session Start event.");
+                        return fgf.a;
+                    }
+                    return dy2Var;
+                }
+                if (b2 != 3) {
+                    une.b("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                rea reaVar2 = this.f;
+                kdaVar = this.e;
+                rk4Var = this.d;
+                ndaVar = this.c;
+                qdaVar = this.b;
+                wt5 wt5Var2 = this.a;
+                x7i.b(obj);
+                reaVar = reaVar2;
+                wt5Var = wt5Var2;
+                b = obj;
+                Map map2 = (Map) b;
+                String str22 = wt5Var.a;
+                String str32 = wt5Var.b;
+                ndaVar.getClass();
+                rk4Var.getClass();
+                kdaVar.getClass();
+                reaVar.getClass();
+                map2.getClass();
+                str32.getClass();
+                String str42 = kdaVar.a;
+                String str52 = kdaVar.b;
+                int i22 = kdaVar.c;
+                long j2 = kdaVar.d;
+                bz2Var = (bz2) map2.get(aea.b);
+                e73 e73Var22 = e73.d;
+                e73 e73Var32 = e73.c;
+                e73 e73Var42 = e73.b;
+                if (bz2Var != null) {
+                    str = str32;
+                    e73Var = e73Var42;
+                } else {
+                    str = str32;
+                    e73Var = bz2Var.a.a() ? e73Var32 : e73Var22;
+                }
+                bz2Var2 = (bz2) map2.get(aea.a);
+                if (bz2Var2 != null) {
+                    e73Var22 = e73Var42;
+                } else if (bz2Var2.a.a()) {
+                    e73Var22 = e73Var32;
+                }
+                mda mdaVar2 = new mda(new sda(str42, str52, i22, j2, new f73(e73Var, e73Var22, reaVar.a()), str22, str), nda.a(rk4Var));
+                int i32 = qda.g;
+                qdaVar.getClass();
+                try {
+                    qdaVar.d.a(mdaVar2);
+                    Log.d("FirebaseSessions", "Successfully logged Session Start event.");
+                } catch (RuntimeException e) {
+                    Log.e("FirebaseSessions", "Error logging Session Start event to DataTransport: ", e);
+                }
+                return fgf.a;
             }
-            RectF rectF = this.n;
-            rectF.set(rect);
-            float f3 = this.r;
-            if (f3 != 1.0f) {
-                f2 = nm.V1(this.f, f2, f3);
-                f = nm.V1(this.h, f, this.r);
-                nm.Z1(this.r, this.e, rectF, rectF);
-            }
-            textView2.setAlpha(f2);
-            textView.setAlpha(f);
-            float height = rectF.height() / 2.0f;
-            canvas.drawRoundRect(rectF, height, height, this.b);
+            x7i.b(obj);
+            a = obj;
         }
-        super.dispatchDraw(canvas);
+        if (((Boolean) a).booleanValue()) {
+            al4 al4Var = qdaVar.b;
+            this.h = (byte) 2;
+            f = wt5.c.f(al4Var, this);
+        }
+        return fgf.a;
     }
 }

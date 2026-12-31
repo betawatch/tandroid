@@ -1,133 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class ruh {
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0077 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0076 A[RETURN] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static int a(int i, CharSequence charSequence) {
-        char charAt;
-        if (i >= charSequence.length()) {
-            return -1;
-        }
-        if (charSequence.charAt(i) == '<') {
-            while (true) {
-                i++;
-                if (i >= charSequence.length() || (charAt = charSequence.charAt(i)) == '\n' || charAt == '<') {
-                    break;
-                }
-                if (charAt == '>') {
-                    return i + 1;
-                }
-                if (charAt == '\\') {
-                    int i2 = i + 1;
-                    if (cyh.a(i2, charSequence)) {
-                        i = i2;
-                    }
-                }
-            }
-            return -1;
-        }
-        int i3 = 0;
-        int i4 = i;
-        while (i4 < charSequence.length()) {
-            char charAt2 = charSequence.charAt(i4);
-            if (charAt2 == 0 || charAt2 == ' ') {
-                if (i4 != i) {
-                    return i4;
-                }
-                return -1;
-            }
-            if (charAt2 == '\\') {
-                int i5 = i4 + 1;
-                if (cyh.a(i5, charSequence)) {
-                    i4 = i5;
-                }
-            } else if (charAt2 == '(') {
-                i3++;
-                if (i3 > 32) {
-                    return -1;
-                }
-            } else if (charAt2 != ')') {
-                if (Character.isISOControl(charAt2)) {
-                    if (i4 != i) {
-                    }
-                }
-            } else {
-                if (i3 == 0) {
-                    return i4;
-                }
-                i3--;
-            }
-            i4++;
-        }
-        return charSequence.length();
+public final class ruh implements lw7 {
+    public static final ruh a = new ruh();
+
+    static {
+        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)), 3)), 4)));
     }
 
-    public static int b(int i, CharSequence charSequence) {
-        while (i < charSequence.length()) {
-            switch (charSequence.charAt(i)) {
-                case ex7.b1 /* 91 */:
-                    return -1;
-                case ex7.c1 /* 92 */:
-                    int i2 = i + 1;
-                    if (!cyh.a(i2, charSequence)) {
-                        break;
-                    } else {
-                        i = i2;
-                        break;
-                    }
-                case ex7.d1 /* 93 */:
-                    return i;
-            }
-            i++;
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return charSequence.length();
-    }
-
-    public static int c(int i, CharSequence charSequence) {
-        if (i >= charSequence.length()) {
-            return -1;
-        }
-        char charAt = charSequence.charAt(i);
-        char c = '\"';
-        if (charAt != '\"') {
-            c = '\'';
-            if (charAt != '\'') {
-                if (charAt != '(') {
-                    return -1;
-                }
-                c = ')';
-            }
-        }
-        int d = d(charSequence, i + 1, c);
-        if (d != -1 && d < charSequence.length() && charSequence.charAt(d) == c) {
-            return d + 1;
-        }
-        return -1;
-    }
-
-    public static int d(CharSequence charSequence, int i, char c) {
-        while (i < charSequence.length()) {
-            char charAt = charSequence.charAt(i);
-            if (charAt == '\\') {
-                int i2 = i + 1;
-                if (cyh.a(i2, charSequence)) {
-                    i = i2;
-                    i++;
-                }
-            }
-            if (charAt == c) {
-                return i;
-            }
-            if (c == ')' && charAt == '(') {
-                return -1;
-            }
-            i++;
-        }
-        return charSequence.length();
+        throw null;
     }
 }

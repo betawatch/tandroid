@@ -1,90 +1,74 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import android.media.MediaCodec;
+import android.media.metrics.LogSessionId;
+import j$.util.Objects;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public abstract class h74 extends FrameLayout {
-    public boolean a;
-    public final g74 b;
-    public boolean c;
-    public float d;
-    public float e;
-    public boolean f;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class h74 extends i74 {
+    public final f17 Z;
+    public final LogSessionId a0;
+    public boolean b0;
 
-    public h74(Context context, g74 g74Var) {
-        super(context);
-        this.b = g74Var;
+    public h74(f17 f17Var, hh2 hh2Var, ry ryVar, LogSessionId logSessionId) {
+        super(1, hh2Var, ryVar);
+        this.Z = f17Var;
+        this.a0 = logSessionId;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (this.a && (view instanceof zd9)) {
-            return true;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override // android.view.ViewGroup
-    public final void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
-        if (!(view instanceof pje)) {
-            super.measureChildWithMargins(view, i, i2, i3, i4);
-            return;
-        }
-        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
-        view.measure(ViewGroup.getChildMeasureSpec(i, getPaddingRight() + getPaddingLeft() + marginLayoutParams.leftMargin + marginLayoutParams.rightMargin + i2, marginLayoutParams.width), 0);
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        g74 g74Var = this.b;
-        o74 h0 = g74Var.h0();
-        if (h0 == null) {
-            return false;
-        }
-        if (motionEvent.getPointerCount() != 1) {
-            h0.n = false;
-            h0.r = true;
-            this.c = false;
-            this.f = true;
-            invalidate();
-            return true;
-        }
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            this.c = false;
-            h0.n = false;
-            h0.r = false;
-            this.d = motionEvent.getX();
-            this.e = motionEvent.getY();
-            this.f = false;
-            return true;
-        }
-        if (!this.f && actionMasked == 2) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            if (this.c || lvh.a(x, y, this.d, this.e) > nm.e) {
-                this.c = true;
-                h0.n = true;
-                h0.e(x - this.d, y - this.e);
-                this.d = x;
-                this.e = y;
+    @Override // i74
+    public final boolean L() {
+        ia3 b = this.O.b();
+        if (b != null) {
+            if (!this.b0) {
+                if (this.P.e()) {
+                    ByteBuffer byteBuffer = b.c;
+                    byteBuffer.getClass();
+                    byteBuffer.limit(0);
+                    b.addFlag(4);
+                    this.Q = this.O.g();
+                    return false;
+                }
+                ByteBuffer d = this.P.d();
+                if (d != null) {
+                    b.b(d.limit());
+                    b.c.put(d).flip();
+                    gb3 gb3Var = this.P;
+                    MediaCodec.BufferInfo bufferInfo = gb3Var.g(false) ? gb3Var.a : null;
+                    bufferInfo.getClass();
+                    b.e = bufferInfo.presentationTimeUs;
+                    b.setFlags(bufferInfo.flags);
+                    this.P.j();
+                    this.b0 = true;
+                }
+            }
+            if (this.O.g()) {
+                this.b0 = false;
                 return true;
             }
-        } else if (actionMasked == 1 || actionMasked == 3) {
-            h0.n = false;
-            h0.r = true;
-            if (!this.c) {
-                g74Var.A();
-            }
-            invalidate();
-            return false;
         }
-        return true;
+        return false;
+    }
+
+    @Override // i74
+    public final void M(qq4 qq4Var) {
+        a7i.f(!U(qq4Var));
+        LogSessionId logSessionId = this.a0;
+        f17 f17Var = this.Z;
+        gb3 a = ((wk0) f17Var.b).a(re.d(qq4Var), qq4Var, null, false, logSessionId);
+        f17Var.c = a.c();
+        this.P = a;
+    }
+
+    @Override // i74
+    public final boolean U(qq4 qq4Var) {
+        return Objects.equals(qq4Var.t, "audio/raw") && pjf.P(qq4Var.Q);
+    }
+
+    @Override // oi0
+    public final String i() {
+        return "ExoAssetLoaderAudioRenderer";
     }
 }

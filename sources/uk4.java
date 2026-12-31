@@ -1,42 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.content.SharedPreferences;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class uk4 extends yb6 {
-    public final /* synthetic */ jh2 r;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class uk4 {
+    public final be1 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uk4(jh2 jh2Var, Context context) {
-        super(context);
-        this.r = jh2Var;
+    public uk4(be1 be1Var) {
+        this.a = be1Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0032, code lost:
-    
-        if ((nm.M(21.0f) + r6.getRight()) > ((cl4) r5.r.J).getMeasuredWidth()) goto L12;
-     */
-    @Override // yb6, yh9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void g(View view, xh9 xh9Var) {
-        int j = j(o(), view);
-        if (j > 0 || (j == 0 && view.getLeft() - nm.M(21.0f) < 0)) {
-            j += nm.M(60.0f);
-        } else {
-            if (j >= 0) {
-                if (j == 0) {
+    public final void a() {
+        be1 be1Var = this.a;
+        Boolean bool = Boolean.TRUE;
+        b73 b73Var = (b73) be1Var.b;
+        synchronized (b73Var) {
+            b73Var.f = false;
+            b73Var.g = bool;
+            SharedPreferences.Editor edit = b73Var.a.edit();
+            edit.putBoolean("firebase_crashlytics_collection_enabled", true);
+            edit.apply();
+            synchronized (b73Var.c) {
+                try {
+                    boolean a = b73Var.a();
+                    boolean z = b73Var.e;
+                    if (a) {
+                        if (!z) {
+                            b73Var.d.trySetResult(null);
+                            b73Var.e = true;
+                        }
+                    } else if (z) {
+                        b73Var.d = new TaskCompletionSource();
+                        b73Var.e = false;
+                    }
+                } finally {
                 }
             }
-            j -= nm.M(60.0f);
         }
-        int k = k(p(), view);
-        int max = Math.max(ex7.J2, m((int) Math.sqrt((k * k) + (j * j))));
-        if (max > 0) {
-            xh9Var.b(-j, -k, max, this.j);
-        }
+    }
+
+    public final void b(String str, String str2) {
+        be1 be1Var = this.a;
+        ((p03) ((f17) be1Var.n).b).a(new ov2(be1Var, str, str2, (byte) 1));
     }
 }

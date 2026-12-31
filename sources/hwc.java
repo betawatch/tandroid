@@ -1,75 +1,48 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class hwc extends rvc {
-    public long actor_id;
-    public long channel_id;
-    public int date;
-    private int flags;
-    public o2c invite;
-    public TLRPC.ChannelParticipant new_participant;
-    public TLRPC.ChannelParticipant prev_participant;
-    public int qts;
-    public long user_id;
-    public boolean via_chatlist;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public abstract class hwc extends TLObject {
+    public String name;
+    public nwc rarity;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "updateChannelParticipant";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.via_chatlist = TLObject.hasFlag(readInt32, 8);
-        this.channel_id = inputSerializedData.readInt64(z);
-        this.date = inputSerializedData.readInt32(z);
-        this.actor_id = inputSerializedData.readInt64(z);
-        this.user_id = inputSerializedData.readInt64(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.prev_participant = TLRPC.ChannelParticipant.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    public static hwc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject uwcVar;
+        switch (i) {
+            case -1809377438:
+                uwcVar = new uwc((byte) 0);
+                break;
+            case -1624963868:
+                uwcVar = new twc();
+                break;
+            case -1070837941:
+                uwcVar = new ywc();
+                break;
+            case -650279524:
+                uwcVar = new uwc((byte) 1);
+                break;
+            case -524291476:
+                uwcVar = new xwc();
+                break;
+            case 330104601:
+                uwcVar = new axc();
+                break;
+            case 970559507:
+                uwcVar = new wwc();
+                break;
+            case 1315997162:
+                uwcVar = new zwc();
+                break;
+            case 1448235490:
+                uwcVar = new vwc();
+                break;
+            default:
+                uwcVar = null;
+                break;
         }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.new_participant = TLRPC.ChannelParticipant.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.invite = o2c.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        this.qts = inputSerializedData.readInt32(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1738720581);
-        int flag = TLObject.setFlag(this.flags, 8, this.via_chatlist);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 1, this.prev_participant != null);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 2, this.new_participant != null);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 4, this.invite != null);
-        this.flags = flag4;
-        outputSerializedData.writeInt32(flag4);
-        outputSerializedData.writeInt64(this.channel_id);
-        outputSerializedData.writeInt32(this.date);
-        outputSerializedData.writeInt64(this.actor_id);
-        outputSerializedData.writeInt64(this.user_id);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.prev_participant.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.new_participant.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.invite.serializeToStream(outputSerializedData);
-        }
-        outputSerializedData.writeInt32(this.qts);
+        return (hwc) TLObject.TLdeserialize("StarGiftAttribute", uwcVar, inputSerializedData, i, z);
     }
 }

@@ -1,201 +1,237 @@
 // default package
 
 import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Point;
-import android.graphics.drawable.BitmapDrawable;
-import android.os.Bundle;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
+import java.lang.ref.WeakReference;
 import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.Components.RLottieNative;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class qqa implements tg9 {
-    public final /* synthetic */ hqa a;
-    public final /* synthetic */ nsa b;
+public final class qqa extends z69 {
+    public int d1;
+    public int e1;
+    public int f1;
+    public Bitmap g1;
+    public final RLottieNative[] h1;
+    public final int[] i1;
+    public final int[] j1;
+    public final RLottieNative[] k1;
+    public final int[] l1;
+    public final int[] m1;
+    public boolean n1;
 
-    public qqa(nsa nsaVar, hqa hqaVar) {
-        this.b = nsaVar;
-        this.a = hqaVar;
+    public qqa(String str, int i, int i2) {
+        super(str, i, i2);
+        this.h1 = new RLottieNative[5];
+        this.i1 = new int[5];
+        this.j1 = new int[5];
+        this.k1 = new RLottieNative[3];
+        this.l1 = new int[3];
+        this.m1 = new int[3];
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:89:0x01c3  */
-    /* JADX WARN: Removed duplicated region for block: B:91:0x0219  */
-    @Override // tg9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean e(float f, float f2, int i, View view) {
-        boolean z;
-        int i2;
-        View view2 = view;
-        nsa nsaVar = this.b;
-        cra craVar = nsaVar.Q;
-        int i3 = 0;
-        if (nsaVar.t0()) {
-            return false;
+    public static int T(int i) {
+        if (i == 0) {
+            return 1;
         }
-        hqa hqaVar = this.a;
-        if (hqaVar.h.getAdapter() == nsaVar.L) {
-            return false;
+        if (i != 1) {
+            return i != 2 ? 4 : 3;
         }
-        if (!nsaVar.r1 || hqaVar.y == 11) {
-            int i4 = hqaVar.y;
-            if (i4 == 7 && (view2 instanceof q9f)) {
-                if (craVar.e.isEmpty()) {
-                    i2 = i;
-                } else {
-                    if (i >= craVar.e.size()) {
-                        return false;
-                    }
-                    i2 = ((Integer) craVar.e.get(i)).intValue();
+        return 2;
+    }
+
+    public final void S(boolean z) {
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            RLottieNative[] rLottieNativeArr = this.h1;
+            if (i2 >= rLottieNativeArr.length) {
+                break;
+            }
+            RLottieNative rLottieNative = rLottieNativeArr[i2];
+            if (rLottieNative != null) {
+                if (z && rLottieNative == this.o0) {
+                    this.o0 = null;
                 }
-                if (i2 < 0 || i2 >= craVar.d.participants.participants.size()) {
-                    return false;
+                this.h1[i2].d();
+                this.h1[i2] = null;
+            }
+            i2++;
+        }
+        while (true) {
+            RLottieNative[] rLottieNativeArr2 = this.k1;
+            if (i >= rLottieNativeArr2.length) {
+                return;
+            }
+            RLottieNative rLottieNative2 = rLottieNativeArr2[i];
+            if (rLottieNative2 != null) {
+                if (z && rLottieNative2 == this.W0) {
+                    this.W0 = null;
                 }
-                TLRPC.ChatParticipant chatParticipant = craVar.d.participants.participants.get(i2);
-                ch9 ch9Var = (ch9) view2.getParent();
-                while (true) {
-                    if (i3 >= ch9Var.getChildCount()) {
-                        break;
-                    }
-                    View childAt = ch9Var.getChildAt(i3);
-                    if (RecyclerView.U(childAt) == i) {
-                        view2 = childAt;
-                        break;
-                    }
-                    i3++;
+                this.k1[i].d();
+                this.k1[i] = null;
+            }
+            i++;
+        }
+    }
+
+    @Override // z69, a79
+    public final int e() {
+        if (this.n0) {
+            return 3;
+        }
+        return (this.o0 == null || (this.N == 2 && this.W0 == null)) ? 2 : 1;
+    }
+
+    @Override // z69, a79
+    public final void l() {
+        if (this.Z) {
+            i();
+            if (this.T == null) {
+                S(false);
+            }
+        }
+        if (this.o0 == null && this.W0 == null) {
+            A();
+            return;
+        }
+        this.X = true;
+        if (!r()) {
+            stop();
+        }
+        E();
+    }
+
+    @Override // z69, a79
+    public final int x(Bitmap bitmap, boolean z) {
+        if (this.g1 == null) {
+            try {
+                this.g1 = Bitmap.createBitmap(this.b, this.c, Bitmap.Config.ARGB_8888);
+            } catch (Throwable th) {
+                qe4.g(th, true);
+                return 2;
+            }
+        }
+        int i = -1;
+        if (this.N == 1) {
+            int i2 = 0;
+            while (true) {
+                RLottieNative[] rLottieNativeArr = this.h1;
+                if (i2 >= rLottieNativeArr.length) {
+                    break;
                 }
-                return nsaVar.V0(chatParticipant, true, view2);
-            }
-            if (i4 == 1 && (view2 instanceof cpa)) {
-                return nsaVar.U0(((cpa) view2).getMessage(), view2, 0, true);
-            }
-            if (i4 == 3 && (view2 instanceof fpa)) {
-                return nsaVar.U0(((fpa) view2).getMessage(), view2, 0, true);
-            }
-            if ((i4 == 2 || i4 == 4) && (view2 instanceof yoa)) {
-                return nsaVar.U0(((yoa) view2).getMessage(), view2, 0, true);
-            }
-            if (i4 == 5 && (view2 instanceof sy2)) {
-                return nsaVar.U0((dc7) ((sy2) view2).getParentObject(), view2, 0, true);
-            }
-            if ((i4 == 0 || (nsa.n0(i4) && nsaVar.p())) && (view2 instanceof qsa)) {
-                dc7 messageObject = ((qsa) view2).getMessageObject();
-                if (messageObject != null) {
-                    return nsaVar.U0(messageObject, view2, hqaVar.y, true);
-                }
-                return false;
-            }
-            int i5 = hqaVar.y;
-            if (i5 != 10) {
-                if (i5 != 11) {
-                    return false;
-                }
-                nsaVar.K.E(view2);
-                return true;
-            }
-            bra braVar = nsaVar.J;
-            ArrayList arrayList = braVar.d;
-            nsa nsaVar2 = braVar.f;
-            if (i >= 0 && i < arrayList.size()) {
-                TLObject tLObject = (TLObject) arrayList.get(i);
-                Bundle bundle = new Bundle();
-                boolean z2 = tLObject instanceof bxb;
-                if (z2) {
-                    bundle.putLong("chat_id", ((bxb) tLObject).id);
-                } else if (tLObject instanceof k2d) {
-                    bundle.putLong("user_id", ((k2d) tLObject).id);
-                }
-                yv1 yv1Var = new yv1(bundle);
-                e eVar = nsaVar2.k1;
-                ule uleVar = nsaVar2.u1;
-                if (eVar instanceof ProfileActivity) {
-                    ProfileActivity profileActivity = (ProfileActivity) eVar;
-                    if (profileActivity.X != null) {
-                        int measuredWidth = (int) (profileActivity.fragmentView.getMeasuredWidth() / 6.0f);
-                        z = true;
-                        int measuredHeight = (int) (profileActivity.fragmentView.getMeasuredHeight() / 6.0f);
-                        Bitmap createBitmap = Bitmap.createBitmap(measuredWidth, measuredHeight, Bitmap.Config.ARGB_8888);
-                        Canvas canvas = new Canvas(createBitmap);
-                        canvas.scale(0.16666667f, 0.16666667f);
-                        profileActivity.fragmentView.draw(canvas);
-                        Utilities.stackBlurBitmap(createBitmap, Math.max(7, Math.max(measuredWidth, measuredHeight) / ex7.J2));
-                        profileActivity.X.setBackground(new BitmapDrawable(createBitmap));
-                        profileActivity.X.setAlpha(0.0f);
-                        profileActivity.X.setVisibility(0);
-                        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert, 2, uleVar, nsaVar2.getContext());
-                        ane.h(yle.A8, uleVar, actionBarPopupWindow$ActionBarPopupWindowLayout);
-                        if (z2) {
-                            if (!(tLObject instanceof k2d)) {
-                                return z;
-                            }
-                            eVar.presentFragmentAsPreview(yv1Var);
-                            return z;
+                i = rLottieNativeArr[i2].c(this.j1[i2], this.g1, i2 == 0);
+                if (i2 != 0) {
+                    int[] iArr = this.j1;
+                    int i3 = iArr[i2] + 1;
+                    if (i3 < this.i1[i2]) {
+                        iArr[i2] = i3;
+                    } else if (i2 != 4) {
+                        iArr[i2] = 0;
+                        this.R = false;
+                        if (this.W0 != null) {
+                            this.N = (byte) 2;
                         }
-                        a8 a8Var = new a8(nsaVar2.getContext(), false, false);
-                        a8Var.k(fj6.M0(2131747343, null), R.drawable.msg_channel, null);
-                        a8Var.setMinimumWidth(ex7.p2);
-                        a8Var.setOnClickListener(new yka(braVar, (byte) 2));
-                        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(a8Var);
-                        a8 a8Var2 = new a8(nsaVar2.getContext(), false, false);
-                        a8Var2.k(fj6.M0(2131746193, null), R.drawable.msg_addbot, null);
-                        a8Var2.setMinimumWidth(ex7.p2);
-                        a8Var2.setOnClickListener(new yf((Object) braVar, tLObject, i, (byte) 16));
-                        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(a8Var2);
-                        eVar.presentFragmentAsPreviewWithMenu(yv1Var, actionBarPopupWindow$ActionBarPopupWindowLayout);
-                        return z;
                     }
                 }
-                z = true;
-                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert, 2, uleVar, nsaVar2.getContext());
-                ane.h(yle.A8, uleVar, actionBarPopupWindow$ActionBarPopupWindowLayout2);
-                if (z2) {
-                }
+                i2++;
             }
         } else {
-            kqa kqaVar = hqaVar.h;
-            qg9 qg9Var = kqaVar.X0;
-            if (qg9Var != null) {
-                qg9Var.f(i, view2);
-                return true;
+            if (this.Z0) {
+                int i4 = 0;
+                while (true) {
+                    int[] iArr2 = this.m1;
+                    if (i4 >= iArr2.length) {
+                        break;
+                    }
+                    iArr2[i4] = this.l1[i4] - 1;
+                    i4++;
+                }
             }
-            rg9 rg9Var = kqaVar.Y0;
-            if (rg9Var != null) {
-                rg9Var.e(0.0f, 0.0f, i, view2);
-                return true;
+            if (this.n1) {
+                int[] iArr3 = this.j1;
+                int i5 = iArr3[0] + 1;
+                if (i5 < this.i1[0]) {
+                    iArr3[0] = i5;
+                } else {
+                    iArr3[0] = -1;
+                }
             }
+            this.h1[0].c(Math.max(this.j1[0], 0), this.g1, true);
+            int i6 = 0;
+            while (true) {
+                RLottieNative[] rLottieNativeArr2 = this.k1;
+                if (i6 >= rLottieNativeArr2.length) {
+                    break;
+                }
+                RLottieNative rLottieNative = rLottieNativeArr2[i6];
+                int i7 = this.m1[i6];
+                if (i7 < 0) {
+                    i7 = this.l1[i6] - 1;
+                }
+                rLottieNative.c(i7, this.g1, false);
+                if (!this.R) {
+                    int[] iArr4 = this.m1;
+                    int i8 = iArr4[i6] + 1;
+                    if (i8 < this.l1[i6]) {
+                        iArr4[i6] = i8;
+                    } else {
+                        iArr4[i6] = -1;
+                    }
+                }
+                i6++;
+            }
+            int c = this.h1[4].c(this.j1[4], this.g1, false);
+            int[] iArr5 = this.j1;
+            int i9 = iArr5[4] + 1;
+            if (i9 < this.i1[4]) {
+                iArr5[4] = i9;
+            }
+            int[] iArr6 = this.m1;
+            if (iArr6[0] == -1 && iArr6[1] == -1 && iArr6[2] == -1) {
+                this.R = true;
+                this.Q++;
+            }
+            int i10 = this.d1;
+            int i11 = this.f1;
+            if (i10 != i11 || i11 != this.e1) {
+                this.j1[0] = -1;
+            } else if (this.m1[0] == this.l1[0] - 100) {
+                this.n1 = true;
+                if (i10 == 5) {
+                    WeakReference weakReference = this.L;
+                    Runnable runnable = weakReference == null ? null : (Runnable) weakReference.get();
+                    if (runnable != null) {
+                        pm.h3(runnable);
+                    }
+                }
+            }
+            i = c;
         }
-        return true;
+        if (i < 0) {
+            return 2;
+        }
+        Utilities.copyBitmaps(this.g1, bitmap);
+        return 1;
     }
 
-    @Override // tg9
-    public final void j() {
-        e eVar = this.b.k1;
-        if (eVar != null) {
-            Point point = nm.q;
-            if (point.x > point.y) {
-                eVar.finishPreviewFragment();
-            }
+    @Override // z69, a79
+    public final void y(boolean z) {
+        this.m0 = false;
+        this.n0 = true;
+        i();
+        g();
+        if (this.a1 || this.X0) {
+            this.Y0 = true;
+        } else if (this.T != null) {
+            this.Z = true;
+        } else {
+            S(true);
+            A();
         }
     }
 
-    @Override // tg9
-    public final void p(float f) {
-        e eVar = this.b.k1;
-        if (eVar != null) {
-            Point point = nm.q;
-            if (point.x > point.y) {
-                eVar.movePreviewFragment(f);
-            }
-        }
+    @Override // z69, a79
+    public final void d() {
     }
 }

@@ -9,7 +9,7 @@ import java.util.Set;
 import java.util.SortedMap;
 import java.util.TreeMap;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 class zzuo extends AbstractMap {
     private Object[] zza;
@@ -85,7 +85,7 @@ class zzuo extends AbstractMap {
     /* JADX INFO: Access modifiers changed from: private */
     public final void zzo() {
         if (this.zzd) {
-            i3g.b();
+            scg.a();
         }
     }
 

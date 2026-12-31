@@ -1,59 +1,46 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class mtd extends TLMethod {
-    public ArrayList<sbc> admins = new ArrayList<>();
-    public y4c channel;
-    public pwb events_filter;
-    public int flags;
-    public int limit;
-    public long max_id;
-    public long min_id;
-    public String q;
-
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        d9d d9dVar;
-        if (-309659827 != i) {
-            d9dVar = null;
-        } else {
-            d9dVar = new d9d();
-            d9dVar.events = new ArrayList<>();
-            d9dVar.chats = new ArrayList<>();
-            d9dVar.users = new ArrayList<>();
-        }
-        return (d9d) TLObject.TLdeserialize("channels.adminLogResults", d9dVar, inputSerializedData, i, z);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public class mtd extends ltd {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "stories.storyViewsList";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "channels.getAdminLog";
+    @Override // org.telegram.tgnet.TLObject
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.count = inputSerializedData.readInt32(z);
+        this.views_count = inputSerializedData.readInt32(z);
+        this.forwards_count = inputSerializedData.readInt32(z);
+        this.reactions_count = inputSerializedData.readInt32(z);
+        this.views = Vector.deserialize(inputSerializedData, new ctd((byte) 4), z);
+        this.chats = Vector.deserialize(inputSerializedData, new zgc((byte) 27), z);
+        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.next_offset = inputSerializedData.readString(z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(870184064);
-        int flag = TLObject.setFlag(this.flags, 1, this.events_filter != null);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.channel.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.q);
+        outputSerializedData.writeInt32(1507299269);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeInt32(this.count);
+        outputSerializedData.writeInt32(this.views_count);
+        outputSerializedData.writeInt32(this.forwards_count);
+        outputSerializedData.writeInt32(this.reactions_count);
+        Vector.serialize(outputSerializedData, this.views);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
         if (TLObject.hasFlag(this.flags, 1)) {
-            this.events_filter.serializeToStream(outputSerializedData);
+            outputSerializedData.writeString(this.next_offset);
         }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            Vector.serialize(outputSerializedData, this.admins);
-        }
-        outputSerializedData.writeInt64(this.max_id);
-        outputSerializedData.writeInt64(this.min_id);
-        outputSerializedData.writeInt32(this.limit);
     }
 }

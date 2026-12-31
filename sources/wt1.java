@@ -1,18 +1,22 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class wt1 extends zm8 {
-    public final /* synthetic */ yv1 a;
+public abstract class wt1 extends rb9 implements z8b {
+    public final /* synthetic */ wu1 i3;
 
-    public wt1(yv1 yv1Var) {
-        this.a = yv1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wt1(wu1 wu1Var, Context context, uu1 uu1Var) {
+        super(context, uu1Var);
+        this.i3 = wu1Var;
     }
 
-    @Override // zm8, fn8
-    public final gn8 M(dc7 dc7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        return this.a.m7(dc7Var, fileLocation, i, z, false);
+    @Override // z8b
+    public final void b(int[] iArr) {
+        wu1 wu1Var = this.i3;
+        iArr[0] = ((int) wu1Var.Y9) - pm.M(4.0f);
+        iArr[1] = dd8.e(3.0f, wu1Var.E0.getPaddingBottom(), wu1Var.E0.getMeasuredHeight());
     }
 }

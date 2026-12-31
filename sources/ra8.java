@@ -1,82 +1,99 @@
 // default package
 
-import java.util.HashMap;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class ra8 extends zm8 {
-    public final /* synthetic */ mb8 a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class ra8 extends ad6 {
+    public final /* synthetic */ efb l0;
+    public final /* synthetic */ xb8 m0;
 
-    public ra8(mb8 mb8Var) {
-        this.a = mb8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ra8(xb8 xb8Var, Context context, efb efbVar, ueb uebVar, View view, FrameLayout frameLayout, efb efbVar2) {
+        super(context, efbVar, uebVar, view, frameLayout);
+        this.m0 = xb8Var;
+        this.l0 = efbVar2;
     }
 
-    @Override // zm8, fn8
-    public final void A(int i) {
-        mb8 mb8Var = this.a;
-        byte b = mb8Var.W0;
-        n8a n8aVar = b == 1 ? mb8Var.n1 : b == 4 ? (n8a) mb8Var.o1.get(i) : b == 2 ? mb8Var.p1 : b == 3 ? mb8Var.q1 : (n8a) mb8Var.m1.get(i);
-        kb8 kb8Var = (kb8) mb8Var.r1.remove(n8aVar);
-        if (kb8Var == null) {
+    @Override // ad6
+    public final void g(long j) {
+        e18 e18Var = this.m0.C1;
+        if (e18Var != null) {
+            ArrayList arrayList = e18Var.h;
+            for (int i = 0; i < arrayList.size(); i++) {
+                if (((d18) arrayList.get(i)).a == j) {
+                    ((d18) arrayList.get(i)).h = true;
+                }
+            }
+        }
+    }
+
+    @Override // ad6
+    public final bnc getDefaultSendAs() {
+        id6 id6Var = this.l0.E0;
+        if (id6Var != null) {
+            return id6Var.l();
+        }
+        return null;
+    }
+
+    @Override // ad6
+    public final void h(int i, int i2, long j) {
+        e18 e18Var = this.m0.C1;
+        if (e18Var == null) {
             return;
         }
-        String o1 = mb8.o1(n8aVar);
-        byte b2 = mb8Var.W0;
-        String str = null;
-        if (b2 == 1) {
-            mb8Var.n1 = null;
-            str = h50.i("selfie", o1);
-        } else if (b2 == 4) {
-            str = h50.i("translation", o1);
-        } else if (b2 == 2) {
-            mb8Var.p1 = null;
-            str = h50.i("front", o1);
-        } else if (b2 == 3) {
-            mb8Var.q1 = null;
-            str = h50.i("reverse", o1);
-        } else if (b2 == 0) {
-            str = h50.i("files", o1);
-        }
-        if (str != null) {
-            HashMap hashMap = mb8Var.B1;
-            if (hashMap != null) {
-                hashMap.remove(str);
-            }
-            HashMap hashMap2 = mb8Var.C1;
-            if (hashMap2 != null) {
-                hashMap2.remove(str);
-            }
-        }
-        mb8Var.e2(mb8Var.W0);
-        mb8Var.m0.removeView(kb8Var);
+        int i3 = e18Var.a;
+        ArrayList arrayList = e18Var.h;
+        arrayList.add(new d18(e18Var, e18Var, i3, j, i2, arrayList.size() < 5));
+        e18Var.invalidate();
     }
 
-    @Override // zm8, fn8
-    public final gn8 M(dc7 dc7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        if (i < 0) {
-            return null;
-        }
-        mb8 mb8Var = this.a;
-        if (i >= mb8Var.m0.getChildCount()) {
-            return null;
-        }
-        kb8 kb8Var = (kb8) mb8Var.m0.getChildAt(i);
-        int[] iArr = new int[2];
-        kb8Var.c.getLocationInWindow(iArr);
-        gn8 gn8Var = new gn8();
-        gn8Var.b = iArr[0];
-        gn8Var.c = iArr[1];
-        gn8Var.d = mb8Var.m0;
-        ImageReceiver imageReceiver = kb8Var.c.getImageReceiver();
-        gn8Var.a = imageReceiver;
-        gn8Var.e = imageReceiver.o();
-        return gn8Var;
+    @Override // ad6
+    public final void i() {
+        xb8 xb8Var = this.m0;
+        xb8Var.D1.setCount((int) getStarsCount());
+        xb8Var.D1.setFilled(this.d0 != null);
     }
 
-    @Override // zm8, fn8
-    public final String c0() {
-        return this.a.W0 == 1 ? fj6.a0("PassportDeleteSelfieAlert", null, 2131747113, new Object[0]) : fj6.a0("PassportDeleteScanAlert", null, 2131747115, new Object[0]);
+    @Override // ad6
+    public final void p(boolean z, boolean z2) {
+        if (!z2 || this.j0 != z) {
+            this.j0 = z;
+            ValueAnimator valueAnimator = this.i0;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.i0 = null;
+            }
+            pv pvVar = this.c;
+            pvVar.invalidate();
+            if (z2) {
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(pvVar.getAlpha(), z ? 0.0f : 1.0f);
+                this.i0 = ofFloat;
+                ofFloat.addUpdateListener(new c76(this, (byte) 2));
+                this.i0.addListener(new ij4(this, z, (byte) 10));
+                this.i0.setDuration(420L);
+                this.i0.setInterpolator(t43.h);
+                this.i0.start();
+            } else {
+                this.a.setAlpha(z ? 0.0f : 0.5f);
+                pvVar.setAlpha(z ? 0.0f : 1.0f);
+            }
+            invalidate();
+        }
+        ln2 ln2Var = this.m0.B1;
+        if (ln2Var != null) {
+            ln2Var.a(z, z2);
+        }
+    }
+
+    @Override // android.view.View
+    public final void setVisibility(int i) {
+        super.setVisibility(i);
+        this.m0.q0.setVisibility(i);
     }
 }

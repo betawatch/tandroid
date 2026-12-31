@@ -1,194 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.os.Build;
-import android.util.DisplayMetrics;
-import android.widget.FrameLayout;
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public class s49 extends FrameLayout {
-    public final Paint a;
-    private final Path b;
-    public final r49 c;
-    public float d;
-    public float e;
-    public float f;
-    public boolean h;
-    public ow7 n;
+public final class s49 extends ViewOutlineProvider {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t49 b;
 
-    public s49(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Path();
-        paint.setColor(-16777216);
-        if (Build.VERSION.SDK_INT < 31 || apa.o() < 1) {
-            this.c = new p49(this);
-        } else {
-            this.c = new q49(this, apa.o() == 2 ? 1.0f : 1.5f);
+    public /* synthetic */ s49(t49 t49Var, byte b) {
+        this.a = b;
+        this.b = t49Var;
+    }
+
+    @Override // android.view.ViewOutlineProvider
+    public final void getOutline(View view, Outline outline) {
+        byte b = this.a;
+        t49 t49Var = this.b;
+        switch (b) {
+            case 0:
+                float translationY = view.getTranslationY() + view.getTop();
+                float translationX = view.getTranslationX() + view.getLeft();
+                outline.setRoundRect(Math.round(t49Var.n - translationX), Math.round(t49Var.r - translationY), Math.round(t49Var.s - translationX), Math.round(t49Var.w - translationY), t49Var.x);
+                break;
+            default:
+                int height = view.getHeight();
+                outline.setRoundRect(t49Var.e0, t49Var.f0, view.getWidth() - t49Var.e0, view.getHeight() - t49Var.g0, ((height - r3) - t49Var.g0) / 2.0f);
+                break;
         }
-        setIntensity(15.0f);
-        setBlurIntensity(0.0f);
-        setWillNotDraw(false);
-    }
-
-    public final /* synthetic */ void b(Canvas canvas) {
-        canvas.save();
-        canvas.translate(0.0f, nm.M(32.0f));
-        super.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        if (!this.h) {
-            super.draw(canvas);
-        } else {
-            this.c.a(new c18(this, (byte) 27), canvas);
-        }
-    }
-
-    public float getAvatarEndScale() {
-        float min;
-        int M;
-        ow7 ow7Var = this.n;
-        if (ow7Var == null) {
-            return 0.8f;
-        }
-        boolean z = ow7Var.c;
-        RectF rectF = ow7Var.e;
-        if (z) {
-            min = rectF.width() - nm.M(2.0f);
-            M = nm.M(100.0f);
-        } else {
-            min = Math.min(rectF.width(), this.n.e.height());
-            M = nm.M(100.0f);
-        }
-        return Math.min(0.8f, min / M);
-    }
-
-    public float getHiddenAvatarSizeDp() {
-        ow7 ow7Var = this.n;
-        if (ow7Var == null || !ow7Var.c) {
-            return 24.0f;
-        }
-        return (ow7Var.e.width() * 0.5f) / nm.p;
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        ow7 ow7Var;
-        float f;
-        byte b;
-        super.onSizeChanged(i, i2, i3, i4);
-        Context context = getContext();
-        if (Build.VERSION.SDK_INT >= 28) {
-            ow7Var = new ow7();
-            int identifier = context.getResources().getIdentifier("config_mainBuiltInDisplayCutout", "string", "android");
-            if (identifier != 0) {
-                String string = context.getString(identifier);
-                if (!string.isEmpty()) {
-                    String trim = string.trim();
-                    DisplayMetrics displayMetrics = context.getResources().getDisplayMetrics();
-                    int i5 = displayMetrics.widthPixels;
-                    float f2 = displayMetrics.density;
-                    if (trim.endsWith("@right")) {
-                        f = i5;
-                        trim = trim.substring(0, trim.length() - 6).trim();
-                        b = 5;
-                    } else if (trim.endsWith("@left")) {
-                        trim = trim.substring(0, trim.length() - 5).trim();
-                        f = 0.0f;
-                        b = 3;
-                    } else {
-                        f = i5 / 2.0f;
-                        b = 17;
-                    }
-                    boolean endsWith = trim.endsWith("@dp");
-                    if (endsWith) {
-                        trim = eu2.n(3, 0, trim);
-                    }
-                    if (trim.contains("@bottom")) {
-                        trim = trim.split("@bottom", 2)[0].trim();
-                    }
-                    try {
-                        bc8[] c = dyh.c(trim);
-                        Path path = new Path();
-                        dyh.f(c, path);
-                        Matrix matrix = new Matrix();
-                        if (endsWith) {
-                            matrix.postScale(f2, f2);
-                        }
-                        matrix.postTranslate(f, 0.0f);
-                        path.transform(matrix);
-                        ow7Var.d = path;
-                        RectF rectF = new RectF();
-                        path.computeBounds(rectF, true);
-                        ow7Var.e = rectF;
-                        DisplayMetrics displayMetrics2 = context.getResources().getDisplayMetrics();
-                        if (b != 17 && Math.abs(rectF.centerX() - (displayMetrics2.widthPixels / 2.0f)) <= nm.M(2.0f)) {
-                            b = 17;
-                        }
-                        byte b2 = (b != 17 || rectF.left >= ((float) displayMetrics2.widthPixels) / 4.0f) ? b : (byte) 3;
-                        ow7Var.a = (b2 != 17 || rectF.right <= (((float) displayMetrics2.widthPixels) / 4.0f) * 3.0f) ? b2 : (byte) 5;
-                        ow7Var.b = trim.contains("C") || trim.contains("S") || trim.contains("Q");
-                        ow7Var.c = rectF.width() <= ((float) nm.M(32.0f)) || rectF.width() <= rectF.height();
-                    } catch (Throwable th) {
-                        ug4.e("Failed to parse notch info", th);
-                    }
-                    this.n = ow7Var;
-                    if ((ow7Var != null && ow7Var.a != 17) || getWidth() > getHeight()) {
-                        this.n = null;
-                    }
-                    this.c.d(i, i2);
-                }
-            }
-        }
-        ow7Var = null;
-        this.n = ow7Var;
-        if (ow7Var != null) {
-            this.n = null;
-            this.c.d(i, i2);
-        }
-        this.n = null;
-        this.c.d(i, i2);
-    }
-
-    public void setBlurIntensity(float f) {
-        this.f = f;
-        this.c.c(f);
-        invalidate();
-    }
-
-    public void setGooeyEnabled(boolean z) {
-        if (this.h == z) {
-            return;
-        }
-        this.h = z;
-        invalidate();
-    }
-
-    public void setHideProgress(float f) {
-        setPullProgress(f);
-        setBlurIntensity(Math.min((mvh.a(f, 0.2f, 0.7f) - 0.2f) / 0.5f, 0.75f));
-        setGooeyEnabled(f > 0.0f && f < 1.0f);
-        setVisibility(f >= 1.0f ? 8 : 0);
-    }
-
-    public void setIntensity(float f) {
-        this.d = f;
-        this.c.b(f);
-        invalidate();
-    }
-
-    public void setPullProgress(float f) {
-        this.e = f;
-        invalidate();
     }
 }

@@ -2,32 +2,49 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class kqd extends TLMethod {
-    public g6c file;
-    public String file_name;
-    public String mime_type;
+public final class kqd extends hqd {
+    private int flags;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Document.TLdeserialize(inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.paymentFormStars";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "account.uploadRingtone";
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.form_id = inputSerializedData.readInt64(z);
+        this.bot_id = inputSerializedData.readInt64(z);
+        this.title = inputSerializedData.readString(z);
+        this.description = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.photo = ocd.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.invoice = p8c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2095414366);
-        this.file.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.file_name);
-        outputSerializedData.writeString(this.mime_type);
+        outputSerializedData.writeInt32(2079764828);
+        int flag = TLObject.setFlag(this.flags, 4, this.can_save_credentials);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 8, this.password_missing);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt64(this.form_id);
+        outputSerializedData.writeInt64(this.bot_id);
+        outputSerializedData.writeString(this.title);
+        outputSerializedData.writeString(this.description);
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.photo.serializeToStream(outputSerializedData);
+        }
+        this.invoice.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

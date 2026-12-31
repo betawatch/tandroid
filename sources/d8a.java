@@ -1,32 +1,13 @@
 // default package
 
-import android.view.View;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class d8a extends hv4 implements vu4 {
+    public static final d8a a = new d8a(2, g8a.class, "createSegment", "createSegment(JLkotlinx/coroutines/sync/SemaphoreSegment;)Lkotlinx/coroutines/sync/SemaphoreSegment;", 1);
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class d8a implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ i8a b;
-
-    public /* synthetic */ d8a(i8a i8aVar, byte b) {
-        this.a = b;
-        this.b = i8aVar;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        i8a i8aVar = this.b;
-        switch (b) {
-            case 0:
-                if (i8aVar.d0 == null) {
-                    i8aVar.dismiss();
-                    break;
-                }
-                break;
-            default:
-                i8aVar.dismiss();
-                break;
-        }
+    @Override // vu4
+    public final Object invoke(Object obj, Object obj2) {
+        int i = g8a.a;
+        return new h8a(((Number) obj).longValue(), (h8a) obj2, 0);
     }
 }

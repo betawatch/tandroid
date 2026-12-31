@@ -1,36 +1,40 @@
 // default package
 
-import java.util.Arrays;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.hardware.biometrics.BiometricPrompt;
+import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
+import android.os.CancellationSignal;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class ok0 {
-    public final int a;
-    public final CharSequence b;
-
-    public ok0(int i, CharSequence charSequence) {
-        this.a = i;
-        this.b = charSequence;
+public abstract class ok0 {
+    public static void a(BiometricPrompt biometricPrompt, BiometricPrompt.CryptoObject cryptoObject, CancellationSignal cancellationSignal, Executor executor, BiometricPrompt$AuthenticationCallback biometricPrompt$AuthenticationCallback) {
+        biometricPrompt.authenticate(cryptoObject, cancellationSignal, executor, biometricPrompt$AuthenticationCallback);
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof ok0)) {
-            return false;
-        }
-        ok0 ok0Var = (ok0) obj;
-        if (this.a != ok0Var.a) {
-            return false;
-        }
-        CharSequence charSequence = ok0Var.b;
-        CharSequence charSequence2 = this.b;
-        String charSequence3 = charSequence2 != null ? charSequence2.toString() : null;
-        String charSequence4 = charSequence != null ? charSequence.toString() : null;
-        return charSequence3 == null ? charSequence4 == null : charSequence3.equals(charSequence4);
+    public static void b(BiometricPrompt biometricPrompt, CancellationSignal cancellationSignal, Executor executor, BiometricPrompt$AuthenticationCallback biometricPrompt$AuthenticationCallback) {
+        biometricPrompt.authenticate(cancellationSignal, executor, biometricPrompt$AuthenticationCallback);
     }
 
-    public final int hashCode() {
-        Integer valueOf = Integer.valueOf(this.a);
-        CharSequence charSequence = this.b;
-        return Arrays.hashCode(new Object[]{valueOf, charSequence != null ? charSequence.toString() : null});
+    public static BiometricPrompt c(BiometricPrompt.Builder builder) {
+        return builder.build();
+    }
+
+    public static BiometricPrompt.Builder d(Context context) {
+        return new BiometricPrompt.Builder(context);
+    }
+
+    public static void e(BiometricPrompt.Builder builder, CharSequence charSequence) {
+        builder.setDescription(charSequence);
+    }
+
+    public static void f(BiometricPrompt.Builder builder, CharSequence charSequence, Executor executor, DialogInterface.OnClickListener onClickListener) {
+        builder.setNegativeButton(charSequence, executor, onClickListener);
+    }
+
+    public static void g(BiometricPrompt.Builder builder, CharSequence charSequence) {
+        builder.setTitle(charSequence);
     }
 }

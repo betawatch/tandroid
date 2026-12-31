@@ -1,53 +1,65 @@
 // default package
 
+import android.app.Dialog;
+import android.content.Context;
 import android.os.Build;
-import java.util.Locale;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import java.util.WeakHashMap;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class w21 {
-    public static final /* synthetic */ int a = 0;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class w21 extends Dialog {
+    public final v21 a;
+    public final WindowManager.LayoutParams b;
 
-    static {
-        if (Build.VERSION.SDK_INT >= 30) {
-            tta.g(30);
-            tta.g(31);
-            tta.g(33);
-            tta.g(1000000);
+    public w21(Context context, k00 k00Var) {
+        super(context);
+        pm.T(getWindow());
+        v21 v21Var = new v21(this, context);
+        this.a = v21Var;
+        setContentView(v21Var, new ViewGroup.LayoutParams(-1, -1));
+        uf0 uf0Var = new uf0(this, (byte) 20);
+        WeakHashMap weakHashMap = fqf.a;
+        xpf.i(v21Var, uf0Var);
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 30) {
+            v21Var.setSystemUiVisibility(1792);
+        } else {
+            v21Var.setSystemUiVisibility(1280);
+        }
+        v21Var.setTag(R.id.bulletin_delegate_tag, new pz(k00Var, (byte) 4));
+        try {
+            Window window = getWindow();
+            window.setWindowAnimations(R.style.DialogNoAnimation);
+            window.setBackgroundDrawable(null);
+            WindowManager.LayoutParams attributes = window.getAttributes();
+            this.b = attributes;
+            attributes.width = -1;
+            attributes.height = -1;
+            attributes.gravity = 51;
+            attributes.dimAmount = 0.0f;
+            attributes.format = -3;
+            attributes.flags = ((attributes.flags & (-3)) | (-1946091240)) & (-1025);
+            if (i >= 28) {
+                attributes.layoutInDisplayCutoutMode = 1;
+            }
+            window.setAttributes(attributes);
+            pm.n3(this, pm.B(ave.v0(null, ave.U6, false)) > 0.721f);
+        } catch (Exception unused) {
         }
     }
 
-    public static final boolean a() {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 33) {
-            return true;
+    public static v21 a(Context context) {
+        return new w21(context, null).a;
+    }
+
+    @Override // android.app.Dialog
+    public final void show() {
+        if (pm.O1(getContext())) {
+            super.show();
         }
-        if (i >= 32) {
-            String str = Build.VERSION.CODENAME;
-            str.getClass();
-            if (!"REL".equals(str)) {
-                Locale locale = Locale.ROOT;
-                String upperCase = str.toUpperCase(locale);
-                upperCase.getClass();
-                Integer num = upperCase.equals("BAKLAVA") ? r1 : null;
-                String upperCase2 = "Tiramisu".toUpperCase(locale);
-                upperCase2.getClass();
-                r1 = upperCase2.equals("BAKLAVA") ? 0 : null;
-                if (num != null) {
-                    if (r1 == null || num.intValue() >= r1.intValue()) {
-                        return true;
-                    }
-                } else if (r1 == null) {
-                    String upperCase3 = str.toUpperCase(locale);
-                    upperCase3.getClass();
-                    String upperCase4 = "Tiramisu".toUpperCase(locale);
-                    upperCase4.getClass();
-                    if (upperCase3.compareTo(upperCase4) >= 0) {
-                        return true;
-                    }
-                }
-            }
-        }
-        return false;
     }
 }

@@ -5,9 +5,9 @@ import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-final class zzk extends lqb implements lx4 {
+final class zzk extends ajb implements vu4 {
     int zza;
     final /* synthetic */ zzq zzb;
     final /* synthetic */ String zzc;
@@ -16,45 +16,45 @@ final class zzk extends lqb implements lx4 {
     private /* synthetic */ Object zzf;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzk(zzq zzqVar, String str, zzgr zzgrVar, long j, wy2 wy2Var) {
-        super(2, wy2Var);
+    public zzk(zzq zzqVar, String str, zzgr zzgrVar, long j, hx2 hx2Var) {
+        super(2, hx2Var);
         this.zzb = zzqVar;
         this.zzc = str;
         this.zzd = zzgrVar;
         this.zze = j;
     }
 
-    @Override // oh0
-    public final wy2 create(Object obj, wy2 wy2Var) {
-        zzk zzkVar = new zzk(this.zzb, this.zzc, this.zzd, this.zze, wy2Var);
+    @Override // ih0
+    public final hx2 create(Object obj, hx2 hx2Var) {
+        zzk zzkVar = new zzk(this.zzb, this.zzc, this.zzd, this.zze, hx2Var);
         zzkVar.zzf = obj;
         return zzkVar;
     }
 
-    @Override // lx4
+    @Override // vu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzk) create((rz2) obj, (wy2) obj2)).invokeSuspend(a8f.a);
+        return ((zzk) create((cy2) obj, (hx2) obj2)).invokeSuspend(fgf.a);
     }
 
-    @Override // oh0
+    @Override // ih0
     public final Object invokeSuspend(Object obj) {
         int i = this.zza;
-        wzh.b(obj);
+        x7i.b(obj);
         if (i == 0) {
-            rz2 rz2Var = (rz2) this.zzf;
+            cy2 cy2Var = (cy2) this.zzf;
             ArrayList arrayList = new ArrayList();
             for (zzg zzgVar : this.zzb.zzd()) {
                 if (zzgVar.zzi()) {
-                    arrayList.add(uwg.a(rz2Var, new zzj(this.zzd, zzgVar, this.zzc, this.zze, null)));
+                    arrayList.add(w4h.a(cy2Var, new zzj(this.zzd, zzgVar, this.zzc, this.zze, null)));
                 }
             }
-            dh3[] dh3VarArr = (dh3[]) arrayList.toArray(new dh3[0]);
-            dh3[] dh3VarArr2 = (dh3[]) Arrays.copyOf(dh3VarArr, dh3VarArr.length);
+            mf3[] mf3VarArr = (mf3[]) arrayList.toArray(new mf3[0]);
+            mf3[] mf3VarArr2 = (mf3[]) Arrays.copyOf(mf3VarArr, mf3VarArr.length);
             this.zza = 1;
-            obj = qug.a(dh3VarArr2, this);
-            sz2 sz2Var = sz2.a;
-            if (obj == sz2Var) {
-                return sz2Var;
+            obj = i2h.a(mf3VarArr2, this);
+            dy2 dy2Var = dy2.a;
+            if (obj == dy2Var) {
+                return dy2Var;
             }
         }
         String str = this.zzc;
@@ -62,8 +62,8 @@ final class zzk extends lqb implements lx4 {
         zzf.zze(str);
         Iterator it = ((List) obj).iterator();
         while (it.hasNext()) {
-            Object obj2 = ((co9) it.next()).a;
-            if (!(obj2 instanceof bo9)) {
+            Object obj2 = ((pi9) it.next()).a;
+            if (!(obj2 instanceof oi9)) {
                 zzf.zzh((zzxx) obj2);
             }
         }

@@ -1,236 +1,76 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.StaticLayout;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class td2 {
-    public final pd2 a;
-    public int b;
-    public dl2 c;
-    public String d;
-    public wyf e;
-    public Drawable f;
-    public int g = -1;
+public final /* synthetic */ class td2 implements te, sf7, qi7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ce2 b;
 
-    public td2(pd2 pd2Var) {
-        this.a = pd2Var;
+    public /* synthetic */ td2(ce2 ce2Var, byte b) {
+        this.a = b;
+        this.b = ce2Var;
     }
 
-    public final void a(Canvas canvas) {
-        pd2 pd2Var = this.a;
-        dd2 dd2Var = pd2Var.X0;
-        d57 d57Var = pd2Var.Fc;
-        Drawable drawable = (Drawable) d57Var.d;
-        if (drawable == null) {
-            drawable = h50.e((Context) d57Var.b, R.drawable.map_pin);
-            d57Var.d = drawable;
-        }
-        int intrinsicWidth = (int) (drawable.getIntrinsicWidth() * 0.8f);
-        int intrinsicHeight = (int) (drawable.getIntrinsicHeight() * 0.8f);
-        int x = (int) oq1.x(dd2Var.Q0, intrinsicWidth, 2.0f, dd2Var.O0);
-        int interpolation = (int) ((((dd2Var.R0 / 2.0f) - intrinsicHeight) + dd2Var.P0) - ((1.0f - i63.k.getInterpolation(dd2Var.l1)) * nm.M(16.0f)));
-        drawable.setAlpha((int) (Math.min(1.0f, dd2Var.l1 * 5.0f) * 255.0f));
-        drawable.setBounds(x, interpolation, intrinsicWidth + x, intrinsicHeight + interpolation);
-        drawable.draw(canvas);
-        if (dd2Var.l1 < 1.0f) {
-            pd2Var.invalidate();
+    @Override // sf7
+    public final boolean i(jxb jxbVar) {
+        byte b = this.a;
+        ce2 ce2Var = this.b;
+        switch (b) {
+            case 2:
+                ce2Var.x0(false);
+                return true;
+            case 3:
+                ce2Var.x0(false);
+                return true;
+            default:
+                return ce2Var.u0(jxbVar);
         }
     }
 
-    public final void b(Canvas canvas) {
-        float f;
-        float f2;
-        String C;
-        float abs;
-        float f3;
-        float f4;
-        RectF rectF;
-        float f5;
-        pd2 pd2Var;
-        ImageReceiver imageReceiver;
-        wd2 wd2Var;
-        float f6;
-        pd2 pd2Var2 = this.a;
-        int i = pd2Var2.g6;
-        ImageReceiver imageReceiver2 = pd2Var2.N7;
-        wd2 wd2Var2 = pd2Var2.Vb;
-        RectF rectF2 = pd2Var2.i4;
-        dd2 dd2Var = pd2Var2.X0;
-        if (pd2Var2.k3 != null) {
-            if (pd2Var2.W5.c4()) {
-                yle.B2.setColor(yle.u0(yle.Qc, pd2Var2.Dc));
-                yle.C2.setColor(yle.u0(pd2Var2.M2() ? yle.wc : yle.vc, pd2Var2.Dc));
-            } else {
-                yle.B2.setColor(yle.u0(yle.Pc, pd2Var2.Dc));
-                yle.C2.setColor(yle.u0(pd2Var2.M2() ? yle.ue : yle.te, pd2Var2.Dc));
-            }
-            if (!(dc7.s1(pd2Var2.W5.k) instanceof TLRPC.TL_messageMediaGeoLive)) {
-                canvas.save();
-                canvas.translate(dd2Var.O0 + nm.M(6.0f), dd2Var.w() + nm.M(8.0f));
-                pd2Var2.k3.draw(canvas);
-                if (pd2Var2.D3 != null) {
-                    canvas.translate(0.0f, nm.M(21.0f));
-                    pd2Var2.D3.draw(canvas);
-                }
-                canvas.restore();
-                return;
-            }
-            int w = (int) (dd2Var.w() + nm.M(30.0f));
-            if (!pd2Var2.n3 || wd2Var2.j) {
-                pd2Var2.oa = true;
-                StaticLayout staticLayout = pd2Var2.k3;
-                StaticLayout staticLayout2 = pd2Var2.D3;
-                boolean z = false;
-                if (wd2Var2.j) {
-                    float f7 = wd2Var2.m;
-                    String str = wd2Var2.l;
-                    staticLayout = wd2Var2.n;
-                    staticLayout2 = wd2Var2.o;
-                    f = 255.0f;
-                    abs = f7;
-                    f3 = 1.0f - wd2Var2.N1;
-                    C = str;
-                    f2 = 2.0f;
+    @Override // te
+    public final void q(bf bfVar, int i) {
+        byte b = this.a;
+        byte b2 = 0;
+        ce2 ce2Var = this.b;
+        switch (b) {
+            case 0:
+                ce2Var.v0(true);
+                break;
+            case 1:
+                ce2 ce2Var2 = this.b;
+                ce2Var2.x0(true);
+                vd2 vd2Var = new vd2(ce2Var2, b2);
+                if (!ce2Var2.O && !ce2Var2.P) {
+                    ce2Var2.getMessagesController().k(ce2Var2.x.id, ce2Var2.w, ce2Var2.c1, ce2Var2, true, vd2Var, new td2(ce2Var2, (byte) 3));
+                    break;
                 } else {
-                    f = 255.0f;
-                    if (dc7.s1(pd2Var2.W5.k).period == Integer.MAX_VALUE) {
-                        C = "";
-                        f3 = 1.0f;
-                        abs = 1.0f;
-                        f2 = 2.0f;
-                        z = true;
-                    } else {
-                        f2 = 2.0f;
-                        C = fj6.C(Math.abs(dc7.s1(pd2Var2.W5.k).period - (ConnectionsManager.getInstance(i).getCurrentTime() - pd2Var2.W5.k.date)));
-                        abs = 1.0f - (Math.abs(ConnectionsManager.getInstance(i).getCurrentTime() - pd2Var2.W5.k.date) / dc7.s1(pd2Var2.W5.k).period);
-                        f3 = 1.0f;
-                    }
+                    ce2Var2.getMessagesController().i5(ce2Var2.x.id, ce2Var2.w, ce2Var2.O ? ce2Var2.Q : ce2.l0(false), ce2Var2.W, false, ce2Var2, ce2Var2.d1, ce2Var2.O, ce2Var2.c1, vd2Var, new td2(ce2Var2, (byte) 2));
+                    break;
                 }
-                f4 = 1.0f;
-                float f8 = f3;
-                rectF2.set(dd2Var.v() - nm.M(43.0f), w - nm.M(15.0f), dd2Var.v() - nm.M(13.0f), nm.M(15.0f) + w);
-                if (pd2Var2.W5.c4()) {
-                    Paint paint = yle.f2;
-                    int i2 = yle.Gb;
-                    paint.setColor(yle.u0(i2, pd2Var2.Dc));
-                    yle.z2.setColor(yle.u0(i2, pd2Var2.Dc));
-                } else {
-                    Paint paint2 = yle.f2;
-                    int i3 = yle.od;
-                    paint2.setColor(yle.u0(i3, pd2Var2.Dc));
-                    yle.z2.setColor(yle.u0(i3, pd2Var2.Dc));
-                }
-                int alpha = yle.B2.getAlpha();
-                int alpha2 = yle.C2.getAlpha();
-                int alpha3 = yle.z2.getAlpha();
-                if (f8 != 1.0f) {
-                    f5 = 50.0f;
-                    rectF = rectF2;
-                    yle.B2.setAlpha((int) (alpha * f8));
-                    yle.C2.setAlpha((int) (alpha2 * f8));
-                    yle.z2.setAlpha((int) (alpha3 * f8));
-                    canvas.save();
-                    canvas.translate(0.0f, (-nm.M(50.0f)) * wd2Var2.N1);
-                } else {
-                    rectF = rectF2;
-                    f5 = 50.0f;
-                }
-                yle.f2.setAlpha((int) (f8 * f5));
-                StaticLayout staticLayout3 = staticLayout;
-                canvas.drawCircle(rectF.centerX(), rectF.centerY(), nm.M(15.0f), yle.f2);
-                yle.f2.setAlpha((int) (f8 * f));
-                StaticLayout staticLayout4 = staticLayout2;
-                pd2Var = pd2Var2;
-                imageReceiver = imageReceiver2;
-                RectF rectF3 = rectF;
-                canvas.drawArc(rectF3, -90.0f, abs * (-360.0f), false, yle.f2);
-                if (z) {
-                    if (this.f == null) {
-                        this.f = pd2Var.getContext().getResources().getDrawable(R.drawable.filled_location_forever).mutate();
-                    }
-                    if (yle.z2.getColor() != this.g) {
-                        Drawable drawable = this.f;
-                        int color = yle.z2.getColor();
-                        this.g = color;
-                        drawable.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
-                    }
-                    wd2Var = wd2Var2;
-                    f6 = abs;
-                    this.f.setBounds(oq1.z(2, (int) rectF3.centerX(), this.f), oq1.y(2, (int) rectF3.centerY(), this.f), oq1.w(2, (int) rectF3.centerX(), this.f), oq1.j(2, (int) rectF3.centerY(), this.f));
-                    this.f.draw(canvas);
-                } else {
-                    wd2Var = wd2Var2;
-                    f6 = abs;
-                    float measureText = yle.z2.measureText(C);
-                    int length = C.length();
-                    float f9 = length > 4 ? 0.75f : length > 3 ? 0.85f : 1.0f;
-                    canvas.save();
-                    canvas.scale(f9, f9, rectF3.centerX(), rectF3.centerY());
-                    canvas.drawText(C, rectF3.centerX() - (measureText / f2), nm.M(4.0f) + w, yle.z2);
-                    canvas.restore();
-                }
-                if (staticLayout3 != null && staticLayout4 != null) {
-                    canvas.save();
-                    canvas.translate(dd2Var.O0 + nm.M(10.0f), dd2Var.w() + nm.M(10.0f));
-                    staticLayout3.draw(canvas);
-                    canvas.translate(0.0f, nm.M(23.0f));
-                    staticLayout4.draw(canvas);
-                    canvas.restore();
-                }
-                if (f8 != 1.0f) {
-                    yle.B2.setAlpha(alpha);
-                    yle.C2.setAlpha(alpha2);
-                    yle.z2.setAlpha(alpha3);
-                    canvas.restore();
-                }
-                wd2 wd2Var3 = wd2Var;
-                wd2Var3.m = f6;
-                wd2Var3.l = C;
-                wd2Var3.n = staticLayout3;
-                wd2Var3.o = staticLayout4;
-            } else {
-                wd2Var2.l = null;
-                wd2Var2.n = null;
-                wd2Var2.o = null;
-                pd2Var = pd2Var2;
-                imageReceiver = imageReceiver2;
-                f4 = 1.0f;
-                f2 = 2.0f;
-                f = 255.0f;
-            }
-            float f10 = dd2Var.F() ? f4 : dd2Var.l1;
-            if (f10 > 0.0f) {
-                if (dd2Var.D() || dd2Var.F()) {
-                    int M = (int) (((dd2Var.Q0 / f2) + dd2Var.O0) - nm.M(31.0f));
-                    int M2 = (int) ((((dd2Var.R0 / f2) + dd2Var.P0) - nm.M(38.0f)) - ((f4 - i63.k.getInterpolation(f10)) * nm.M(16.0f)));
-                    d57 d57Var = pd2Var.Fc;
-                    Drawable drawable2 = (Drawable) d57Var.c;
-                    if (drawable2 == null) {
-                        drawable2 = h50.e((Context) d57Var.b, R.drawable.livepin);
-                        d57Var.c = drawable2;
-                    }
-                    hh0.r(M, M2, drawable2);
-                    float f11 = f10 * 5.0f;
-                    drawable2.setAlpha((int) (Math.min(f4, f11) * f));
-                    drawable2.draw(canvas);
-                    ImageReceiver imageReceiver3 = imageReceiver;
-                    imageReceiver3.g0(nm.M(5.0f) + M, nm.M(5.0f) + M2, nm.M(52.0f), nm.M(52.0f));
-                    imageReceiver3.setAlpha(Math.min(1.0f, f11));
-                    imageReceiver3.g(canvas);
-                }
-            }
+            case 2:
+            case 3:
+            default:
+                ce2Var.getClass();
+                ce2Var.presentFragment(new nef(6, null));
+                break;
+            case 4:
+                ce2Var.finishFragment();
+                break;
+            case 5:
+                ce2Var.getClass();
+                TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
+                y72 y72Var = new y72(ce2Var, twoStepVerificationActivity, (byte) 5);
+                twoStepVerificationActivity.c0 = (byte) 0;
+                twoStepVerificationActivity.e0 = y72Var;
+                ce2Var.presentFragment(twoStepVerificationActivity);
+                break;
         }
+    }
+
+    @Override // qi7
+    public final void run(long j) {
+        this.b.t0(j);
     }
 }

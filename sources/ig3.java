@@ -1,47 +1,22 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public final class ig3 {
-    public final String a;
-    public final j75 b;
+    public final pre a;
+    public final char b;
+    public final boolean c;
+    public final boolean d;
+    public ig3 e;
+    public ig3 f;
+    public int g = 1;
+    public int h = 1;
 
-    public ig3(Set set, j75 j75Var) {
-        this.a = b(set);
-        this.b = j75Var;
-    }
-
-    public static String b(Set set) {
-        StringBuilder sb = new StringBuilder();
-        Iterator it = set.iterator();
-        while (it.hasNext()) {
-            cc0 cc0Var = (cc0) it.next();
-            sb.append(cc0Var.a);
-            sb.append('/');
-            sb.append(cc0Var.b);
-            if (it.hasNext()) {
-                sb.append(' ');
-            }
-        }
-        return sb.toString();
-    }
-
-    public final String a() {
-        Set unmodifiableSet;
-        j75 j75Var = this.b;
-        synchronized (((HashSet) j75Var.b)) {
-            unmodifiableSet = DesugarCollections.unmodifiableSet((HashSet) j75Var.b);
-        }
-        boolean isEmpty = unmodifiableSet.isEmpty();
-        String str = this.a;
-        if (isEmpty) {
-            return str;
-        }
-        return str + ' ' + b(j75Var.B());
+    public ig3(pre preVar, char c, boolean z, boolean z2, ig3 ig3Var) {
+        this.a = preVar;
+        this.b = c;
+        this.c = z;
+        this.d = z2;
+        this.e = ig3Var;
     }
 }

@@ -1,30 +1,83 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class j36 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l36 b;
-    public final /* synthetic */ boolean c;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.LaunchActivity;
 
-    public /* synthetic */ j36(l36 l36Var, boolean z, byte b) {
-        this.a = b;
-        this.b = l36Var;
-        this.c = z;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class j36 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ LaunchActivity b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ b36 d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object g;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object i;
+
+    public /* synthetic */ j36(LaunchActivity launchActivity, b36 b36Var, int i, tdd tddVar, iwd iwdVar, String str, String str2, String str3) {
+        this.a = (byte) 0;
+        this.b = launchActivity;
+        this.d = b36Var;
+        this.c = i;
+        this.i = tddVar;
+        this.e = iwdVar;
+        this.f = str;
+        this.g = str2;
+        this.h = str3;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, jxb jxbVar) {
         byte b = this.a;
-        boolean z = this.c;
-        l36 l36Var = this.b;
+        Object obj = this.h;
+        Object obj2 = this.g;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        Object obj5 = this.i;
         switch (b) {
             case 0:
-                nm.h3(new j36(l36Var, z, (byte) 1));
+                String str = LaunchActivity.I1;
+                pm.h3(new ey1(this.b, this.d, tLObject, this.c, (tdd) obj5, (iwd) obj4, (String) obj3, (String) obj2, (String) obj, (byte) 3));
                 break;
+            case 1:
+                int[] iArr = (int[]) obj5;
+                iwd iwdVar = (iwd) obj4;
+                String str2 = (String) obj3;
+                String str3 = (String) obj2;
+                String str4 = (String) obj;
+                String str5 = LaunchActivity.I1;
+                tdd tddVar = (tdd) tLObject;
+                LaunchActivity launchActivity = this.b;
+                b36 b36Var = this.d;
+                if (tddVar == null) {
+                    pm.h3(new vv5(launchActivity, b36Var, jxbVar, (byte) 6));
+                    break;
+                } else {
+                    twd twdVar = new twd();
+                    int i = this.c;
+                    iArr[0] = ConnectionsManager.getInstance(i).sendRequest(twdVar, new j36(launchActivity, b36Var, i, tddVar, iwdVar, str2, str3, str4));
+                    break;
+                }
             default:
-                l36Var.setJoinRequest(z);
+                String str6 = LaunchActivity.I1;
+                pm.h3(new ey1(this.b, tLObject, (int[]) obj5, this.c, this.d, (Integer) obj4, (Integer) obj3, (Long) obj2, (Integer) obj, (byte) 2));
                 break;
         }
+    }
+
+    public /* synthetic */ j36(LaunchActivity launchActivity, int[] iArr, int i, b36 b36Var, Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.b = launchActivity;
+        this.i = iArr;
+        this.c = i;
+        this.d = b36Var;
+        this.e = obj;
+        this.f = obj2;
+        this.g = obj3;
+        this.h = obj4;
     }
 }

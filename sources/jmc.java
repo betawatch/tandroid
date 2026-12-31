@@ -1,49 +1,69 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class jmc extends TLObject {
-    public boolean can_view_stats;
-    public int flags;
-    public boolean has_unread_votes;
-    public boolean min;
-    public String solution;
-    public TLRPC.MessageMedia solution_media;
-    public int total_voters;
-    public ArrayList<hmc> results = new ArrayList<>();
-    public ArrayList<ukc> recent_voters = new ArrayList<>();
-    public ArrayList<TLRPC.MessageEntity> solution_entities = new ArrayList<>();
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class jmc extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public String author;
+    public String description;
+    private int flags;
+    public long photo_id;
+    public int published_date;
+    public String title;
+    public String url;
+    public long webpage_id;
 
-    public static jmc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject kmcVar;
-        switch (i) {
-            case kmc.constructor /* -1166298786 */:
-                kmcVar = new kmc();
-                break;
-            case TLRPC.TL_pollResults_layer131.constructor /* -1159937629 */:
-                kmcVar = new TLRPC.TL_pollResults_layer131();
-                break;
-            case TLRPC.TL_pollResults_layer111.constructor /* -932174686 */:
-                kmcVar = new TLRPC.TL_pollResults_layer111();
-                break;
-            case TLRPC.TL_pollResults_layer158.constructor /* -591909213 */:
-                kmcVar = new TLRPC.TL_pollResults_layer158();
-                break;
-            case 1465219162:
-                kmcVar = new lmc();
-                break;
-            case 2061444128:
-                kmcVar = new mmc();
-                break;
-            default:
-                kmcVar = null;
-                break;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "pageRelatedArticle";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.url = inputSerializedData.readString(z);
+        this.webpage_id = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.title = inputSerializedData.readString(z);
         }
-        return (jmc) TLObject.TLdeserialize("PollResults", kmcVar, inputSerializedData, i, z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.description = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.photo_id = inputSerializedData.readInt64(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.author = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.published_date = inputSerializedData.readInt32(z);
+        }
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1282352120);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeString(this.url);
+        outputSerializedData.writeInt64(this.webpage_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.title);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.description);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeInt64(this.photo_id);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeString(this.author);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            outputSerializedData.writeInt32(this.published_date);
+        }
     }
 }

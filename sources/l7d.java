@@ -1,31 +1,26 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class l7d extends k7d {
-    public long hash;
-    public ArrayList<m4d> wallpapers;
+public final class l7d extends a2d {
+    public b0d stealth_mode;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "account.wallPapers";
+        return "updateStoriesStealthMode";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.hash = inputSerializedData.readInt64(z);
-        this.wallpapers = Vector.deserialize(inputSerializedData, new wxc((byte) 17), z);
+        this.stealth_mode = b0d.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-842824308);
-        outputSerializedData.writeInt64(this.hash);
-        Vector.serialize(outputSerializedData, this.wallpapers);
+        outputSerializedData.writeInt32(738741697);
+        this.stealth_mode.serializeToStream(outputSerializedData);
     }
 }

@@ -5,10 +5,10 @@ import java.util.Arrays;
 import java.util.function.Consumer;
 import java.util.function.LongConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
 public final class m3 extends l3 implements y1 {
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final void accept(long j) {
         int i = this.b;
         long[] jArr = this.a;
@@ -35,7 +35,7 @@ public final class m3 extends l3 implements y1 {
         return null;
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final void end() {
         int i = this.b;
         long[] jArr = this.a;
@@ -45,7 +45,7 @@ public final class m3 extends l3 implements y1 {
         j$.time.g.h("End size %d is less than fixed size %d", new Object[]{Integer.valueOf(i), Integer.valueOf(jArr.length)});
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final void n(long j) {
         long[] jArr = this.a;
         if (j == jArr.length) {
@@ -55,7 +55,7 @@ public final class m3 extends l3 implements y1 {
         }
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final boolean q() {
         return false;
     }
@@ -66,18 +66,18 @@ public final class m3 extends l3 implements y1 {
         return String.format("LongFixedNodeBuilder[%d][%s]", Integer.valueOf(jArr.length - this.b), Arrays.toString(jArr));
     }
 
-    @Override // j$.util.stream.m5
+    @Override // j$.util.stream.o5
     public final /* synthetic */ void x(Long l) {
-        w3.i(this, l);
+        x3.i(this, l);
     }
 
     public final /* synthetic */ LongConsumer andThen(LongConsumer longConsumer) {
         return j$.time.a.c(this, longConsumer);
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final /* synthetic */ void accept(int i) {
-        w3.k();
+        x3.k();
         throw null;
     }
 
@@ -87,9 +87,9 @@ public final class m3 extends l3 implements y1 {
         x((Long) obj);
     }
 
-    @Override // j$.util.stream.n5, j$.util.stream.k5, java.util.function.DoubleConsumer
+    @Override // j$.util.stream.p5
     public final /* synthetic */ void accept(double d) {
-        w3.d();
+        x3.d();
         throw null;
     }
 

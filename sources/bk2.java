@@ -1,17 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public abstract class bk2 extends i58 {
-    public abstract int j();
+import java.util.NoSuchElementException;
 
-    public final int k(int i) {
-        int size = ((i39) this).c.size();
-        int j = j();
-        if (i < j) {
-            return ((size - (j << 1)) - ((j - i) - 1)) - 1;
-        }
-        int i2 = size - j;
-        return i >= i2 ? i - i2 : i - j;
-    }
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class bk2 extends NoSuchElementException {
 }

@@ -1,48 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gv7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ov7 b;
-    public final /* synthetic */ l4a c;
-    public final /* synthetic */ String d;
+import android.view.View;
+import org.telegram.ui.NotificationsSettingsActivity;
 
-    public /* synthetic */ gv7(ov7 ov7Var, l4a l4aVar, String str, byte b) {
-        this.a = b;
-        this.b = ov7Var;
-        this.c = l4aVar;
-        this.d = str;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gv7 implements gb9, te {
+    public final /* synthetic */ NotificationsSettingsActivity a;
+
+    public /* synthetic */ gv7(NotificationsSettingsActivity notificationsSettingsActivity) {
+        this.a = notificationsSettingsActivity;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        l4a l4aVar = this.c;
-        ov7 ov7Var = this.b;
-        switch (b) {
-            case 0:
-                l4aVar.dismiss();
-                nm.g(str);
-                ov7Var.c().i(fj6.M0(2131752496, null)).j();
-                break;
-            case 1:
-                l4aVar.dismiss();
-                nm.g(str);
-                ov7Var.c().i(fj6.M0(2131745866, null)).j();
-                break;
-            case 2:
-                l4aVar.dismiss();
-                nm.g(str);
-                ov7Var.c().i(fj6.M0(2131742610, null)).j();
-                break;
-            default:
-                ov7Var.getClass();
-                l4aVar.dismiss();
-                nm.g("@".concat(str));
-                ov7Var.c().i(fj6.M0(2131743080, null)).j();
-                break;
-        }
+    @Override // gb9
+    public final void e(float f, float f2, int i, View view) {
+        this.a.H0(f, i, view);
+    }
+
+    @Override // te
+    public final void q(bf bfVar, int i) {
+        this.a.J0();
+    }
+
+    @Override // gb9
+    public final boolean u(View view) {
+        return false;
+    }
+
+    @Override // gb9
+    public final void o(View view, float f, float f2) {
     }
 }

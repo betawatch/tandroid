@@ -1,61 +1,57 @@
 // default package
 
-import android.graphics.Rect;
-import android.text.Layout;
-import org.telegram.tgnet.tl.TL_iv;
+import java.util.ArrayList;
+import java.util.IdentityHashMap;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class ip9 implements ike {
-    public final /* synthetic */ Layout a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ kp9 d;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class ip9 {
+    public final fp9 a;
+    public final ArrayList b;
+    public final int c;
+    public final int d;
+    public final jp9 e;
+    public int f;
+    public int g;
+    public jp9 h;
 
-    public ip9(kp9 kp9Var, Layout layout, int i, int i2) {
-        this.d = kp9Var;
-        this.a = layout;
-        this.b = i;
-        this.c = i2;
+    public ip9(fp9 fp9Var, ArrayList arrayList, int i, int i2, jp9 jp9Var, int i3, int i4, jp9 jp9Var2) {
+        this.a = fp9Var;
+        this.b = arrayList;
+        this.c = i;
+        this.d = i2;
+        this.e = jp9Var;
+        this.f = i3;
+        this.g = i4;
+        this.h = jp9Var2;
     }
 
-    @Override // ike
-    public final Layout a() {
-        return this.a;
+    public final urc a(int i) {
+        int i2 = i == this.c ? this.d : 0;
+        int i3 = i == this.f ? this.g : Integer.MAX_VALUE;
+        return (i2 == 0 && i3 == Integer.MAX_VALUE) ? (urc) this.b.get(i) : b(i).b(i2, i3);
     }
 
-    @Override // ike
-    public final Rect c() {
-        return null;
-    }
-
-    @Override // ike
-    public final CharSequence getPrefix() {
-        return null;
-    }
-
-    @Override // ike
-    public final int getRow() {
-        return 0;
-    }
-
-    @Override // ike
-    public final CharSequence getText() {
-        nm0 nm0Var = this.d.f;
-        if (nm0Var == null) {
-            return "";
+    public final jp9 b(int i) {
+        if (i == this.c) {
+            return this.e;
         }
-        TL_iv.PageBlock pageBlock = nm0Var.b;
-        return pageBlock instanceof TL_iv.pageBlockDetails ? dw9.r(((TL_iv.pageBlockDetails) pageBlock).title, null, true) : "";
-    }
-
-    @Override // ike
-    public final int getX() {
-        return this.b;
-    }
-
-    @Override // ike
-    public final int getY() {
-        return this.c;
+        int i2 = this.f;
+        ArrayList arrayList = this.b;
+        fp9 fp9Var = this.a;
+        if (i != i2) {
+            urc urcVar = (urc) arrayList.get(i);
+            IdentityHashMap identityHashMap = new IdentityHashMap();
+            return new jp9(urcVar, identityHashMap, fp9Var.o(urcVar, 0, identityHashMap).length(), 0);
+        }
+        jp9 jp9Var = this.h;
+        if (jp9Var != null) {
+            return jp9Var;
+        }
+        urc urcVar2 = (urc) arrayList.get(i);
+        IdentityHashMap identityHashMap2 = new IdentityHashMap();
+        jp9 jp9Var2 = new jp9(urcVar2, identityHashMap2, fp9Var.o(urcVar2, 0, identityHashMap2).length(), 0);
+        this.h = jp9Var2;
+        return jp9Var2;
     }
 }

@@ -1,57 +1,30 @@
 // default package
 
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.RandomAccess;
+import android.graphics.drawable.ColorDrawable;
+import android.view.View;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class fz4 extends AbstractList implements RandomAccess {
-    public final py4[] a;
-    public final nk4 b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class fz4 extends ad3 {
+    public final ColorDrawable F;
 
-    public fz4(py4[] py4VarArr, nk4 nk4Var) {
-        this.a = py4VarArr;
-        this.b = nk4Var;
+    public fz4(nz4 nz4Var) {
+        this.F = new ColorDrawable(nz4Var.z1);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return indexOf(obj) >= 0;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object get(int i) {
-        return this.b.I1(this.a[i]);
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final int indexOf(Object obj) {
-        py4 a2 = obj instanceof bw6 ? this.b.a2((bw6) obj) : null;
-        if (a2 == null) {
-            return -1;
+    @Override // ad3, ipa
+    public final boolean r(rc9 rc9Var, n59 n59Var, int i, int i2, int i3, int i4) {
+        View view = rc9Var.a;
+        if (view instanceof lz4) {
+            view.setBackground(this.F);
+            view.setTranslationZ(Math.abs(i4 - i2) / pm.M(44.0f));
         }
-        b23 b23Var = py4.k;
-        py4[] py4VarArr = this.a;
-        int binarySearch = Arrays.binarySearch(py4VarArr, a2, b23Var);
-        if (binarySearch >= 0 && py4VarArr[binarySearch] == a2) {
-            return binarySearch;
-        }
-        for (int i = 0; i < py4VarArr.length; i++) {
-            if (py4VarArr[i].a == a2.a) {
-                return i;
-            }
-        }
-        return -1;
+        return super.r(rc9Var, n59Var, i, i2, i3, i4);
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final int lastIndexOf(Object obj) {
-        return indexOf(obj);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.a.length;
+    @Override // ipa
+    public final void x(rc9 rc9Var) {
+        rc9Var.a.setTranslationZ(0.0f);
+        rc9Var.a.setBackground(null);
     }
 }

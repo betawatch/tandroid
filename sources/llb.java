@@ -1,65 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class llb extends nlb {
-    public final /* synthetic */ byte g;
-    public final /* synthetic */ Object h;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ llb(Object obj, byte b) {
-        this.g = b;
-        this.h = obj;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class llb extends jlb {
+    public String description;
+    public TLRPC.Document document;
+    private int flags;
+    public long hash;
+    public TLRPC.Photo photo;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "botApp";
     }
 
-    @Override // nlb
-    public final void e() {
-        byte b = this.g;
-        Object obj = this.h;
-        switch (b) {
-            case 0:
-                p09 p09Var = (p09) obj;
-                p09Var.U = false;
-                p09Var.invalidate();
-                break;
-            case 1:
-                tg8 x = ((lmb) obj).x();
-                if (x != null) {
-                    x.W(true);
-                    break;
-                }
-                break;
-            default:
-                cg0 cg0Var = (cg0) obj;
-                cg0Var.post(new vib(cg0Var, (byte) 7));
-                break;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.id = inputSerializedData.readInt64(z);
+        this.access_hash = inputSerializedData.readInt64(z);
+        this.short_name = inputSerializedData.readString(z);
+        this.title = inputSerializedData.readString(z);
+        this.description = inputSerializedData.readString(z);
+        this.photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
+        this.hash = inputSerializedData.readInt64(z);
     }
 
-    @Override // nlb
-    public final void f(boolean z) {
-        byte b = this.g;
-        Object obj = this.h;
-        switch (b) {
-            case 0:
-                p09 p09Var = (p09) obj;
-                p09Var.U = true;
-                p09Var.invalidate();
-                break;
-            case 1:
-                tg8 x = ((lmb) obj).x();
-                if (x != null) {
-                    x.W(false);
-                }
-                ag8 ag8Var = this.f;
-                if (ag8Var != null) {
-                    ag8Var.setTranslationX(0.0f);
-                    this.f.setTranslationY(0.0f);
-                    break;
-                }
-                break;
-            default:
-                ((cg0) obj).setVisibility(0);
-                break;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1778593322);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeInt64(this.id);
+        outputSerializedData.writeInt64(this.access_hash);
+        outputSerializedData.writeString(this.short_name);
+        outputSerializedData.writeString(this.title);
+        outputSerializedData.writeString(this.description);
+        this.photo.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.document.serializeToStream(outputSerializedData);
         }
+        outputSerializedData.writeInt64(this.hash);
     }
 }

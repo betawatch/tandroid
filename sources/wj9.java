@@ -1,25 +1,29 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class wj9 extends xy2 {
-    public tr7 a;
-    public /* synthetic */ Object b;
-    public final /* synthetic */ xj9 c;
-    public int d;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class wj9 extends zef {
+    public static final /* synthetic */ int b = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wj9(xj9 xj9Var, xy2 xy2Var) {
-        super(xy2Var);
-        this.c = xj9Var;
+    static {
+        zef.h(new wj9());
     }
 
-    @Override // oh0
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= TLObject.FLAG_31;
-        return this.c.a(this);
+    @Override // zef
+    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
+        ((xj9) view).c = (hm0) affVar.H;
+    }
+
+    @Override // zef
+    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
+        return new xj9(context, wueVar);
+    }
+
+    @Override // zef
+    public final boolean f() {
+        return false;
     }
 }

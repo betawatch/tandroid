@@ -2,12 +2,23 @@ package j$.util;
 
 import java.util.Comparator;
 import java.util.function.Consumer;
+import java.util.function.IntConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
 public interface Spliterator<T> {
 
-    /* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+    /* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+    public interface OfInt extends c1 {
+        void forEachRemaining(IntConsumer intConsumer);
+
+        boolean tryAdvance(IntConsumer intConsumer);
+
+        @Override // j$.util.c1, j$.util.Spliterator
+        OfInt trySplit();
+    }
+
+    /* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
     public final /* synthetic */ class Wrapper implements java.util.Spliterator {
         public /* synthetic */ Wrapper() {
         }
@@ -16,7 +27,7 @@ public interface Spliterator<T> {
             if (spliterator == null) {
                 return null;
             }
-            return spliterator instanceof e1 ? ((e1) spliterator).a : spliterator instanceof d1 ? c1.a((d1) spliterator) : new Wrapper();
+            return spliterator instanceof d1 ? ((d1) spliterator).a : spliterator instanceof c1 ? b1.a((c1) spliterator) : new Wrapper();
         }
 
         @Override // java.util.Spliterator

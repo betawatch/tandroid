@@ -1,6 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class p69 implements ne1 {
+import android.graphics.Paint;
+import android.text.TextPaint;
+import android.text.style.LineHeightSpan;
+import android.text.style.MetricAffectingSpan;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class p69 extends MetricAffectingSpan implements LineHeightSpan {
+    public q69 a;
+
+    @Override // android.text.style.LineHeightSpan
+    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
+        q69 q69Var = this.a;
+        if (q69Var.b) {
+            int i5 = q69Var.f ? 7 : 2;
+            if (i <= q69Var.c) {
+                fontMetricsInt.ascent -= pm.M((q69Var.n ? 2 : 0) + i5);
+                fontMetricsInt.top -= pm.M((this.a.n ? 2 : 0) + i5);
+            }
+            if (i2 >= this.a.d) {
+                float f = i5;
+                fontMetricsInt.descent = pm.M(f) + fontMetricsInt.descent;
+                fontMetricsInt.bottom = pm.M(f) + fontMetricsInt.bottom;
+            }
+        }
+    }
+
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        if (textPaint == null) {
+            return;
+        }
+        textPaint.setTextSize(pm.M(this.a.a ? 16.0f : oia.S0 - 2));
+    }
+
+    @Override // android.text.style.MetricAffectingSpan
+    public final void updateMeasureState(TextPaint textPaint) {
+        textPaint.setTextSize(pm.M(this.a.a ? 16.0f : oia.S0 - 2));
+        textPaint.setTextScaleX(this.a.a ? 1.1f : 1.0f);
+    }
 }

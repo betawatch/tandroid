@@ -1,77 +1,109 @@
 package j$.util.stream;
 
+import j$.util.Objects;
 import j$.util.Spliterator;
-import java.util.concurrent.atomic.AtomicLong;
+import java.util.Comparator;
+import java.util.function.DoubleConsumer;
+import java.util.function.IntConsumer;
+import java.util.function.LongConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public abstract class d8 {
-    public final Spliterator a;
-    public final boolean b;
-    public final long c;
-    public final AtomicLong d;
+public abstract class d8 extends g8 implements j$.util.c1 {
+    public abstract void d(Object obj);
 
-    public d8(Spliterator spliterator, long j, long j2) {
-        this.a = spliterator;
-        this.b = j2 < 0;
-        this.c = j2 >= 0 ? j2 : 0L;
-        this.d = new AtomicLong(j2 >= 0 ? j + j2 : j);
+    public k7 e() {
+        return new j7();
     }
 
-    public final long a(long j) {
-        long j2;
-        boolean z;
-        long min;
-        do {
-            j2 = this.d.get();
-            z = this.b;
-            if (j2 != 0) {
-                min = Math.min(j2, j);
-                if (min <= 0) {
+    @Override // j$.util.c1
+    public final void forEachRemaining(Object obj) {
+        Objects.requireNonNull(obj);
+        k7 k7Var = null;
+        while (true) {
+            f8 c = c();
+            if (c == f8.NO_MORE) {
+                return;
+            }
+            f8 f8Var = f8.MAYBE_MORE;
+            Spliterator spliterator = this.a;
+            if (c != f8Var) {
+                ((j$.util.c1) spliterator).forEachRemaining(obj);
+                return;
+            }
+            if (k7Var == null) {
+                k7Var = e();
+            } else {
+                k7Var.b = 0;
+            }
+            long j = 0;
+            while (((j$.util.c1) spliterator).tryAdvance(k7Var)) {
+                j++;
+                if (j >= 128) {
                     break;
                 }
-            } else {
-                if (z) {
-                    return j;
-                }
-                return 0L;
             }
-        } while (!this.d.compareAndSet(j2, j2 - min));
-        if (z) {
-            return Math.max(j - min, 0L);
+            if (j == 0) {
+                return;
+            } else {
+                k7Var.a(obj, a(j));
+            }
         }
-        long j3 = this.c;
-        return j2 > j3 ? Math.max(min - (j2 - j3), 0L) : min;
     }
 
-    public Spliterator b(Spliterator spliterator) {
-        return new z7((j$.util.a1) spliterator, this);
+    @Override // j$.util.Spliterator
+    public final Comparator getComparator() {
+        throw new IllegalStateException();
     }
 
-    public final c8 c() {
-        return this.d.get() > 0 ? c8.MAYBE_MORE : this.b ? c8.UNLIMITED : c8.NO_MORE;
+    @Override // j$.util.Spliterator
+    public final /* synthetic */ long getExactSizeIfKnown() {
+        return j$.time.a.m(this);
     }
 
-    public final int characteristics() {
-        return this.a.characteristics() & (-16465);
+    @Override // j$.util.Spliterator
+    public final /* synthetic */ boolean hasCharacteristics(int i) {
+        return j$.time.a.o(this, i);
     }
 
-    public final long estimateSize() {
-        return this.a.estimateSize();
-    }
-
-    public final Spliterator trySplit() {
-        Spliterator trySplit;
-        if (this.d.get() == 0 || (trySplit = this.a.trySplit()) == null) {
-            return null;
+    @Override // j$.util.c1
+    public final boolean tryAdvance(Object obj) {
+        Objects.requireNonNull(obj);
+        while (c() != f8.NO_MORE && ((j$.util.c1) this.a).tryAdvance(this)) {
+            if (a(1L) == 1) {
+                d(obj);
+                return true;
+            }
         }
-        return b(trySplit);
+        return false;
     }
 
-    public d8(Spliterator spliterator, d8 d8Var) {
-        this.a = spliterator;
-        this.b = d8Var.b;
-        this.d = d8Var.d;
-        this.c = d8Var.c;
+    @Override // j$.util.stream.g8, j$.util.c1, j$.util.Spliterator
+    public final /* bridge */ /* synthetic */ j$.util.c1 trySplit() {
+        return (j$.util.c1) trySplit();
+    }
+
+    public final /* bridge */ /* synthetic */ boolean tryAdvance(IntConsumer intConsumer) {
+        return tryAdvance((Object) intConsumer);
+    }
+
+    public final /* bridge */ /* synthetic */ boolean tryAdvance(LongConsumer longConsumer) {
+        return tryAdvance((Object) longConsumer);
+    }
+
+    public final /* bridge */ /* synthetic */ boolean tryAdvance(DoubleConsumer doubleConsumer) {
+        return tryAdvance((Object) doubleConsumer);
+    }
+
+    public final /* bridge */ /* synthetic */ void forEachRemaining(IntConsumer intConsumer) {
+        forEachRemaining((Object) intConsumer);
+    }
+
+    public final /* bridge */ /* synthetic */ void forEachRemaining(LongConsumer longConsumer) {
+        forEachRemaining((Object) longConsumer);
+    }
+
+    public final /* bridge */ /* synthetic */ void forEachRemaining(DoubleConsumer doubleConsumer) {
+        forEachRemaining((Object) doubleConsumer);
     }
 }

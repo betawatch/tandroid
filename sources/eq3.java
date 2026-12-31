@@ -1,75 +1,90 @@
 // default package
 
-import android.media.AudioRecord;
-import java.util.Arrays;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.os.SystemClock;
+import android.text.Spanned;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class eq3 {
-    public final Object a = new Object();
-    public byte[] b = new byte[320000];
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class eq3 extends ReplacementSpan {
+    public final long a;
+    public final int b;
     public int c;
-    public boolean d;
-    public AudioRecord e;
-    public Thread f;
-    public volatile mr3 g;
-    public double h;
-    public int i;
 
-    public final void a(int i, byte[] bArr) {
-        synchronized (this.a) {
-            int i2 = this.c + i;
-            if (i2 > 19200000) {
-                return;
-            }
-            byte[] bArr2 = this.b;
-            if (i2 > bArr2.length) {
-                bArr2 = Arrays.copyOf(bArr2, Math.min(19200000, Math.max(bArr2.length << 1, i2)));
-                this.b = bArr2;
-            }
-            System.arraycopy(bArr, 0, bArr2, this.c, i);
-            this.c += i;
-            this.a.notifyAll();
-        }
+    public eq3(long j, int i) {
+        this.a = j;
+        this.b = i;
     }
 
-    public final byte[] b(int i, int i2) {
-        byte[] copyOfRange;
-        synchronized (this.a) {
-            int max = Math.max(0, Math.min(i, this.c));
-            copyOfRange = Arrays.copyOfRange(this.b, max, Math.max(max, Math.min(i2, this.c)));
-        }
-        return copyOfRange;
-    }
-
-    public final int c() {
-        int i;
-        synchronized (this.a) {
-            i = this.c;
-        }
-        return i;
-    }
-
-    public final void d() {
-        synchronized (this.a) {
-            this.d = true;
-            this.a.notifyAll();
-        }
-        AudioRecord audioRecord = this.e;
-        if (audioRecord != null) {
-            try {
-                audioRecord.stop();
-            } catch (Exception unused) {
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float f2;
+        float f3;
+        eq3 eq3Var = this;
+        CharSequence charSequence2 = charSequence;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        int color = paint.getColor();
+        float f4 = i4;
+        float textSize = f4 - (paint.getTextSize() * 0.35f);
+        int i6 = eq3Var.b;
+        paint.setColor(i6);
+        int i7 = i;
+        while (i7 < i2) {
+            int charCount = Character.charCount(Character.codePointAt(charSequence2, i7)) + i7;
+            while (charCount < i2 && Character.getType(charSequence2.charAt(charCount)) == 6) {
+                charCount++;
             }
-            try {
-                Thread thread = this.f;
-                if (thread != null) {
-                    thread.join(300L);
+            float f5 = f4;
+            float z = zo6.z((uptimeMillis - eq3Var.a) - ((i7 - i) * 22), 320.0f, 1.0f, 0.0f);
+            if (z > 0.0f) {
+                float measureText = paint.measureText(charSequence2, i, i7) + f;
+                float measureText2 = paint.measureText(charSequence2, i7, charCount);
+                float f6 = z - 1.0f;
+                float f7 = (((1.4f * f6 * f6) + (2.4f * f6 * f6 * f6) + 1.0f) * 0.39999998f) + 0.6f;
+                float alpha = Color.alpha(i6);
+                float min = 1.0f - Math.min(1.0f, z * 1.6f);
+                float f8 = (1.0f - ((min * min) * min)) * alpha;
+                if (charSequence2 instanceof Spanned) {
+                    f2 = f8;
+                    cq3[] cq3VarArr = (cq3[]) ((Spanned) charSequence2).getSpans(i7, i7 + 1, cq3.class);
+                    int length = cq3VarArr.length;
+                    int i8 = 0;
+                    float f9 = 1.0f;
+                    while (i8 < length) {
+                        cq3[] cq3VarArr2 = cq3VarArr;
+                        f9 *= cq3VarArr2[i8].a(uptimeMillis);
+                        i8++;
+                        cq3VarArr = cq3VarArr2;
+                    }
+                    f3 = f9;
+                } else {
+                    f2 = f8;
+                    f3 = 1.0f;
                 }
-            } catch (InterruptedException unused2) {
+                paint.setAlpha((int) (f2 * f3));
+                canvas.save();
+                canvas.scale(f7, f7, (measureText2 / 2.0f) + measureText, textSize);
+                f4 = f5;
+                canvas.drawText(charSequence2, i7, charCount, measureText, f4, paint);
+                canvas.restore();
+            } else {
+                f4 = f5;
             }
-            this.e.release();
-            this.e = null;
+            eq3Var = this;
+            charSequence2 = charSequence;
+            i7 = charCount;
         }
+        paint.setColor(color);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt != null) {
+            paint.getFontMetricsInt(fontMetricsInt);
+        }
+        return Math.round(paint.measureText(charSequence, i, i2));
     }
 }

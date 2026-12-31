@@ -1,24 +1,18 @@
 // default package
 
-import java.util.Iterator;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public abstract class yxe {
+    public static final ThreadLocal a = new ThreadLocal();
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class yxe implements re {
-    public final /* synthetic */ aye a;
-
-    public /* synthetic */ yxe(aye ayeVar) {
-        this.a = ayeVar;
-    }
-
-    @Override // re
-    public final void u(ze zeVar, int i) {
-        dye dyeVar = this.a.a;
-        Iterator it = dyeVar.e.iterator();
-        while (it.hasNext()) {
-            dyeVar.h0(((Integer) it.next()).intValue());
+    public static f64 a() {
+        ThreadLocal threadLocal = a;
+        f64 f64Var = (f64) threadLocal.get();
+        if (f64Var != null) {
+            return f64Var;
         }
-        dyeVar.e.clear();
-        dyeVar.i0();
+        lm0 lm0Var = new lm0(Thread.currentThread());
+        threadLocal.set(lm0Var);
+        return lm0Var;
     }
 }

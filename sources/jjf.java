@@ -1,46 +1,437 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Paint;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.UsersSelectActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jjf implements rg9, sg9 {
-    public final /* synthetic */ pjf a;
+public final class jjf extends za9 {
+    public final Context c;
+    public final sz9 f;
+    public Runnable h;
+    public boolean n;
+    public final int s;
+    public final /* synthetic */ UsersSelectActivity w;
+    public ArrayList d = new ArrayList();
+    public ArrayList e = new ArrayList();
+    public final ArrayList r = new ArrayList();
 
-    public /* synthetic */ jjf(pjf pjfVar) {
-        this.a = pjfVar;
-    }
-
-    @Override // rg9
-    public final void e(float f, float f2, int i, View view) {
-        pjf pjfVar = this.a;
-        ojf ojfVar = pjfVar.H;
-        if (ojfVar == null || ojfVar.c()) {
-            njf njfVar = (njf) view;
-            if (i != pjfVar.J || pjfVar.H == null) {
-                obf obfVar = pjfVar.p0;
-                if (obfVar == null || !((Boolean) obfVar.h(Integer.valueOf(njfVar.a.a), Integer.valueOf(i))).booleanValue()) {
-                    pjfVar.f(njfVar.a.a, i);
-                }
+    public jjf(UsersSelectActivity usersSelectActivity, Context context) {
+        this.w = usersSelectActivity;
+        this.c = context;
+        if (usersSelectActivity.J) {
+            this.s = 0;
+        } else {
+            byte b = usersSelectActivity.y;
+            if (b == 2) {
+                this.s = (!usersSelectActivity.M ? 1 : 0) + 5;
+            } else if (b != 0) {
+                this.s = 0;
+            } else if (usersSelectActivity.N) {
+                this.s = 7;
+            } else {
+                this.s = 5;
             }
         }
-    }
-
-    @Override // sg9
-    public final boolean f(int i, View view) {
-        obf obfVar = this.a.b;
-        if (obfVar == null) {
-            return false;
+        byte b2 = usersSelectActivity.y;
+        boolean z = b2 != 2 || usersSelectActivity.L;
+        boolean z2 = b2 != 2;
+        ArrayList arrayList = usersSelectActivity.getMessagesController().y;
+        int size = arrayList.size();
+        int i = 0;
+        boolean z3 = false;
+        while (i < size) {
+            qub qubVar = (qub) arrayList.get(i);
+            if (!nth.B(qubVar.id)) {
+                if (nth.D(qubVar.id)) {
+                    s8d b22 = usersSelectActivity.getMessagesController().b2(Long.valueOf(qubVar.id));
+                    if (b22 != null && ((usersSelectActivity.K || !iif.D(b22)) && (!b22.bot || z))) {
+                        this.r.add(b22);
+                        if (iif.D(b22)) {
+                            z3 = true;
+                        }
+                    }
+                } else {
+                    iqb O0 = usersSelectActivity.getMessagesController().O0(Long.valueOf(-qubVar.id));
+                    if (z2 && O0 != null) {
+                        this.r.add(O0);
+                    }
+                }
+            }
+            i++;
+            z3 = z3;
         }
-        return ((Boolean) obfVar.h(Integer.valueOf(((njf) view).a.a), view)).booleanValue();
+        if (!z3 && usersSelectActivity.K) {
+            this.r.add(0, usersSelectActivity.getMessagesController().b2(Long.valueOf(usersSelectActivity.getUserConfig().n)));
+        }
+        sz9 sz9Var = new sz9(false);
+        this.f = sz9Var;
+        sz9Var.p = false;
+        sz9Var.a = new i9b(this, (byte) 25);
     }
 
-    @Override // rg9
-    public final boolean z(View view) {
-        return false;
+    @Override // vb9
+    public final void A(rc9 rc9Var) {
+        View view = rc9Var.a;
+        if (view instanceof tg5) {
+            ((tg5) view).a.getImageReceiver().c();
+        }
     }
 
-    @Override // rg9
-    public final void r(View view, float f, float f2) {
+    @Override // qb9
+    public final boolean D(rc9 rc9Var) {
+        return rc9Var.f == 1;
+    }
+
+    @Override // za9
+    public final String F(int i) {
+        return null;
+    }
+
+    @Override // za9
+    public final void G(rb9 rb9Var, float f, int[] iArr) {
+        iArr[0] = (int) (b() * f);
+        iArr[1] = 0;
+    }
+
+    public final void L(String str) {
+        if (this.h != null) {
+            Utilities.g.a(this.h);
+            this.h = null;
+        }
+        UsersSelectActivity usersSelectActivity = this.w;
+        byte b = usersSelectActivity.y;
+        boolean z = b != 2 || usersSelectActivity.L;
+        boolean z2 = b != 2;
+        if (str != null) {
+            tq3 tq3Var = Utilities.g;
+            ijf ijfVar = new ijf(this, str, z2, z, (byte) 0);
+            this.h = ijfVar;
+            tq3Var.c(ijfVar, 300L);
+            return;
+        }
+        this.d.clear();
+        this.e.clear();
+        this.f.f(null, null);
+        this.f.g(null, true, false, false, false, 0L, false, 0, 0);
+        f();
+    }
+
+    @Override // vb9
+    public final int b() {
+        if (this.n) {
+            int size = this.d.size();
+            sz9 sz9Var = this.f;
+            return sz9Var.e.size() + sz9Var.d.size() + size;
+        }
+        UsersSelectActivity usersSelectActivity = this.w;
+        int i = 0;
+        if (!usersSelectActivity.J) {
+            byte b = usersSelectActivity.y;
+            if (b == 2) {
+                i = (!usersSelectActivity.M ? 1 : 0) + 3;
+            } else if (b == 0) {
+                i = usersSelectActivity.N ? 7 : 5;
+            }
+        }
+        return this.r.size() + i;
+    }
+
+    @Override // vb9
+    public final int d(int i) {
+        byte b;
+        if (!this.n) {
+            UsersSelectActivity usersSelectActivity = this.w;
+            if (!usersSelectActivity.J ? !((b = usersSelectActivity.y) != 2 ? b != 0 || (!usersSelectActivity.N ? !(i == 0 || i == 4) : !(i == 0 || i == 6)) : i != 0 && i != (!usersSelectActivity.M ? 1 : 0) + 4) : i == 0) {
+                return 2;
+            }
+        }
+        return 1;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x01d0  */
+    /* JADX WARN: Removed duplicated region for block: B:39:0x01e7  */
+    /* JADX WARN: Removed duplicated region for block: B:64:0x02cb  */
+    /* JADX WARN: Removed duplicated region for block: B:67:0x02df  */
+    /* JADX WARN: Removed duplicated region for block: B:70:0x02eb  */
+    /* JADX WARN: Removed duplicated region for block: B:76:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:77:0x02e2  */
+    /* JADX WARN: Removed duplicated region for block: B:78:0x02d1  */
+    /* JADX WARN: Removed duplicated region for block: B:84:0x01d6  */
+    /* JADX WARN: Type inference failed for: r5v19 */
+    @Override // vb9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void t(rc9 rc9Var, int i) {
+        Object obj;
+        String M0;
+        CharSequence charSequence;
+        SpannableStringBuilder spannableStringBuilder;
+        long j;
+        byte b;
+        long j2;
+        boolean z;
+        SpannableStringBuilder spannableStringBuilder2;
+        boolean z2;
+        SpannableStringBuilder spannableStringBuilder3;
+        SpannableStringBuilder spannableStringBuilder4;
+        boolean z3;
+        sz9 sz9Var = this.f;
+        ArrayList arrayList = sz9Var.d;
+        ArrayList arrayList2 = sz9Var.e;
+        int i2 = rc9Var.f;
+        View view = rc9Var.a;
+        UsersSelectActivity usersSelectActivity = this.w;
+        int i3 = 2;
+        if (i2 != 1) {
+            if (i2 == 2) {
+                qa5 qa5Var = (qa5) view;
+                if (i != 0 || usersSelectActivity.J) {
+                    qa5Var.setText(rf6.M0(2131750719, null));
+                    return;
+                } else {
+                    qa5Var.setText(rf6.M0(2131750720, null));
+                    return;
+                }
+            }
+            return;
+        }
+        tg5 tg5Var = (tg5) view;
+        if (this.n) {
+            int size = this.d.size();
+            int size2 = arrayList2.size();
+            int size3 = arrayList.size();
+            obj = (i < 0 || i >= size) ? (i < size || i >= size3 + size) ? (i <= size + size3 || i >= (size2 + size) + size3) ? null : arrayList2.get((i - size) - size3) : arrayList.get(i - size) : this.d.get(i);
+            if (obj != null) {
+                String K = obj instanceof s8d ? ((s8d) obj).username : gd2.K(false, (iqb) obj);
+                if (i < size) {
+                    charSequence = (CharSequence) this.e.get(i);
+                    if (charSequence != null && !TextUtils.isEmpty(K)) {
+                        if (charSequence.toString().startsWith("@" + K)) {
+                            K = charSequence;
+                        }
+                    }
+                    spannableStringBuilder = null;
+                    j = obj instanceof s8d ? ((s8d) obj).id : obj instanceof iqb ? -((iqb) obj).id : 0L;
+                    b = usersSelectActivity.y;
+                    if (b != 2) {
+                        if (b != 0) {
+                            j2 = 0;
+                            int i4 = usersSelectActivity.getMessagesController().W.f(j) != null ? ((qub) usersSelectActivity.getMessagesController().W.f(j)).ttl_period : 0;
+                            if (i4 > 0) {
+                                SpannableStringBuilder spannableStringBuilder5 = new SpannableStringBuilder();
+                                spannableStringBuilder5.append((CharSequence) "d");
+                                spannableStringBuilder5.setSpan(new fn2(R.drawable.msg_mini_fireon, 0), 0, 1, 0);
+                                spannableStringBuilder5.append((CharSequence) rf6.a0(null, null, 2131753830, rf6.c0(i4)).toLowerCase());
+                                z3 = true;
+                                spannableStringBuilder4 = spannableStringBuilder5;
+                            } else {
+                                SpannableStringBuilder spannableStringBuilder6 = new SpannableStringBuilder();
+                                spannableStringBuilder6.append((CharSequence) "d");
+                                spannableStringBuilder6.setSpan(new fn2(R.drawable.msg_mini_fireoff, 0), 0, 1, 0);
+                                spannableStringBuilder6.append((CharSequence) rf6.M0(2131753815, null));
+                                spannableStringBuilder4 = spannableStringBuilder6;
+                                z3 = false;
+                            }
+                            if (obj instanceof iqb) {
+                                boolean z4 = z3;
+                                z2 = gd2.y(13, (iqb) obj);
+                                z = z4;
+                                spannableStringBuilder3 = spannableStringBuilder4;
+                                if (z2) {
+                                    tg5Var.setAlpha(1.0f);
+                                } else {
+                                    tg5Var.setAlpha(0.5f);
+                                }
+                                tg5Var.d(obj, charSequence, spannableStringBuilder3);
+                                bwe.W(tg5Var.getStatusTextView(), z ? ave.h6 : ave.s6, null);
+                                if (j != j2) {
+                                    tg5Var.c(usersSelectActivity.S.h(j) >= 0, false);
+                                    tg5Var.setCheckBoxEnabled(true);
+                                    return;
+                                }
+                                return;
+                            }
+                            z = z3;
+                            spannableStringBuilder2 = spannableStringBuilder4;
+                            z2 = true;
+                            spannableStringBuilder3 = spannableStringBuilder2;
+                            if (z2) {
+                            }
+                            tg5Var.d(obj, charSequence, spannableStringBuilder3);
+                            bwe.W(tg5Var.getStatusTextView(), z ? ave.h6 : ave.s6, null);
+                            if (j != j2) {
+                            }
+                        } else if (!this.n) {
+                            Paint.FontMetricsInt fontMetricsInt = tg5Var.getStatusTextView().getPaint().getFontMetricsInt();
+                            spannableStringBuilder = new SpannableStringBuilder();
+                            ArrayList arrayList3 = usersSelectActivity.getMessagesController().L0;
+                            int size4 = arrayList3.size();
+                            for (int i5 = 0; i5 < size4; i5++) {
+                                mf7 mf7Var = (mf7) arrayList3.get(i5);
+                                if (mf7Var.a(usersSelectActivity.getAccountInstance(), j)) {
+                                    if (spannableStringBuilder.length() > 0) {
+                                        spannableStringBuilder.append((CharSequence) ", ");
+                                    }
+                                    spannableStringBuilder.append((CharSequence) z77.Q5(wx3.m(new SpannableStringBuilder(mf7Var.b), fontMetricsInt, false, null, 0), mf7Var.c, fontMetricsInt, false));
+                                }
+                            }
+                        }
+                    }
+                    j2 = 0;
+                    z = false;
+                    spannableStringBuilder2 = spannableStringBuilder;
+                    z2 = true;
+                    spannableStringBuilder3 = spannableStringBuilder2;
+                    if (z2) {
+                    }
+                    tg5Var.d(obj, charSequence, spannableStringBuilder3);
+                    bwe.W(tg5Var.getStatusTextView(), z ? ave.h6 : ave.s6, null);
+                    if (j != j2) {
+                    }
+                } else if (i > size && !TextUtils.isEmpty(K)) {
+                    String str = sz9Var.c;
+                    if (str.startsWith("@")) {
+                        str = str.substring(1);
+                    }
+                    try {
+                        SpannableStringBuilder spannableStringBuilder7 = new SpannableStringBuilder();
+                        spannableStringBuilder7.append((CharSequence) "@");
+                        spannableStringBuilder7.append((CharSequence) K);
+                        int C1 = pm.C1(K, str);
+                        if (C1 != -1) {
+                            int length = str.length();
+                            if (C1 == 0) {
+                                length++;
+                            } else {
+                                C1++;
+                            }
+                            spannableStringBuilder7.setSpan(new nq4(ave.k6, null), C1, length + C1, 33);
+                        }
+                        K = spannableStringBuilder7;
+                    } catch (Exception unused) {
+                    }
+                }
+                charSequence = null;
+                spannableStringBuilder = K;
+                if (obj instanceof s8d) {
+                }
+                b = usersSelectActivity.y;
+                if (b != 2) {
+                }
+                j2 = 0;
+                z = false;
+                spannableStringBuilder2 = spannableStringBuilder;
+                z2 = true;
+                spannableStringBuilder3 = spannableStringBuilder2;
+                if (z2) {
+                }
+                tg5Var.d(obj, charSequence, spannableStringBuilder3);
+                bwe.W(tg5Var.getStatusTextView(), z ? ave.h6 : ave.s6, null);
+                if (j != j2) {
+                }
+            }
+        } else {
+            int i6 = this.s;
+            if (i < i6) {
+                String str2 = "non_contacts";
+                if (usersSelectActivity.y == 2) {
+                    if (i == 1) {
+                        M0 = rf6.M0(2131750699, null);
+                        str2 = "existing_chats";
+                        i3 = 1;
+                    } else if (i == 2 && !usersSelectActivity.M) {
+                        M0 = rf6.M0(2131750650, null);
+                        str2 = "new_chats";
+                    } else if (i == (!usersSelectActivity.M ? 1 : 0) + 2) {
+                        M0 = rf6.M0(2131750714, null);
+                        str2 = "contacts";
+                        i3 = 4;
+                    } else {
+                        M0 = rf6.M0(2131750641, null);
+                        i3 = 8;
+                    }
+                } else if (usersSelectActivity.N) {
+                    if (i == 1) {
+                        M0 = rf6.M0(2131750714, null);
+                        int i7 = gg7.A5;
+                        str2 = "contacts";
+                        i3 = 1;
+                    } else if (i == 2) {
+                        M0 = rf6.M0(2131750641, null);
+                        int i8 = gg7.A5;
+                    } else if (i == 3) {
+                        M0 = rf6.M0(2131750697, null);
+                        int i9 = gg7.A5;
+                        str2 = "groups";
+                        i3 = 4;
+                    } else if (i == 4) {
+                        M0 = rf6.M0(2131750723, null);
+                        int i10 = gg7.A5;
+                        str2 = "channels";
+                        i3 = 8;
+                    } else {
+                        M0 = rf6.M0(2131750724, null);
+                        int i11 = gg7.A5;
+                        str2 = "bots";
+                        i3 = 16;
+                    }
+                } else if (i == 1) {
+                    M0 = rf6.M0(2131750659, null);
+                    int i12 = gg7.A5;
+                    str2 = "muted";
+                    i3 = 32;
+                } else if (i == 2) {
+                    M0 = rf6.M0(2131750640, null);
+                    int i13 = gg7.A5;
+                    str2 = "read";
+                    i3 = 64;
+                } else {
+                    M0 = rf6.M0(2131750727, null);
+                    int i14 = gg7.A5;
+                    str2 = "archived";
+                    i3 = 128;
+                }
+                tg5Var.d(str2, M0, null);
+                tg5Var.c((usersSelectActivity.O & i3) == i3, false);
+                tg5Var.setCheckBoxEnabled(true);
+                return;
+            }
+            obj = this.r.get(i - i6);
+        }
+        charSequence = null;
+        spannableStringBuilder = null;
+        if (obj instanceof s8d) {
+        }
+        b = usersSelectActivity.y;
+        if (b != 2) {
+        }
+        j2 = 0;
+        z = false;
+        spannableStringBuilder2 = spannableStringBuilder;
+        z2 = true;
+        spannableStringBuilder3 = spannableStringBuilder2;
+        if (z2) {
+        }
+        tg5Var.d(obj, charSequence, spannableStringBuilder3);
+        bwe.W(tg5Var.getStatusTextView(), z ? ave.h6 : ave.s6, null);
+        if (j != j2) {
+        }
+    }
+
+    @Override // vb9
+    public final rc9 x(ViewGroup viewGroup, int i) {
+        Context context = this.c;
+        return new bb9(i != 1 ? new qa5(context, null) : new tg5(context, 1, 0, true));
     }
 }

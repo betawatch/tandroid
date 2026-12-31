@@ -1,103 +1,174 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.hardware.GeomagneticField;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.location.Location;
+import android.os.SystemClock;
+import android.view.WindowManager;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class xp2 extends FrameLayout implements rle {
-    public final ule a;
-    public final cg0 b;
-    public final TextView c;
-    public final TextView d;
-    public final ImageView e;
+public final class xp2 implements SensorEventListener {
+    public float H;
+    public boolean I;
+    public float J;
+    public boolean K;
+    public long L;
+    public final gg6 a;
+    public SensorManager b;
+    public Sensor c;
+    public Sensor d;
+    public Sensor e;
+    public boolean f;
+    public final float[] h = new float[9];
+    public final float[] n = new float[9];
+    public final float[] r = new float[4];
+    public final float[] s = new float[3];
+    public final float[] w = new float[3];
+    public boolean x;
+    public float y;
 
-    public xp2(Context context, ule uleVar) {
-        super(context);
-        this.a = uleVar;
-        cg0 cg0Var = new cg0(context);
-        this.b = cg0Var;
-        cg0Var.setRoundRadius(nm.M(9.0f));
-        addView(cg0Var, euh.d(32, 32.0f, 19, 20.0f, 0.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        linearLayout.setGravity(16);
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTypeface(nm.o());
-        textView.setTextSize(1, 16.0f);
-        textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        linearLayout.addView(textView, euh.o(-1, -2));
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setTextSize(1, 13.0f);
-        textView2.setSingleLine(true);
-        textView2.setEllipsize(truncateAt);
-        linearLayout.addView(textView2, euh.k(0.0f, 2.0f, 0.0f, 0.0f, -1, -2));
-        addView(linearLayout, euh.d(-1, -2.0f, 19, 67.0f, 0.0f, 48.0f, 1.0f));
-        ImageView imageView = new ImageView(context);
-        this.e = imageView;
-        imageView.setImageResource(R.drawable.msg_inputarrow);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, euh.d(24, 24.0f, 21, 0.0f, 0.0f, 11.0f, 0.0f));
-        updateColors();
+    public xp2(gg6 gg6Var) {
+        this.a = gg6Var;
     }
 
-    public final void a(int i, bxb bxbVar) {
-        if (bxbVar == null) {
+    public final void a(Location location) {
+        if (location == null) {
             return;
         }
-        dxb P0 = mk7.w1(i).P0(bxbVar.id);
-        setTitle(gj3.t(bxbVar));
-        setSubtitle(fj6.G(P0 != null ? P0.linked_peers.size() : 0, "CommunityWithChats", new Object[0]));
-        this.b.g(bxbVar, new sd0(bxbVar));
+        try {
+            this.y = new GeomagneticField((float) location.getLatitude(), (float) location.getLongitude(), (float) location.getAltitude(), System.currentTimeMillis()).getDeclination();
+        } catch (Exception e) {
+            qe4.g(e, true);
+        }
     }
 
-    @Override // rle
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(yle.t6));
-        hashSet.add(Integer.valueOf(yle.A6));
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0081  */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x0099  */
+    /* JADX WARN: Removed duplicated region for block: B:69:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:70:0x008d  */
+    @Override // android.hardware.SensorEventListener
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onSensorChanged(SensorEvent sensorEvent) {
+        int i;
+        int i2;
+        int i3;
+        WindowManager windowManager;
+        if (!this.f) {
+            return;
+        }
+        if (sensorEvent.sensor.getType() == 11) {
+            try {
+                float[] fArr = sensorEvent.values;
+                if (fArr.length > 4) {
+                    System.arraycopy(fArr, 0, this.r, 0, 4);
+                    SensorManager.getRotationMatrixFromVector(this.h, this.r);
+                } else {
+                    SensorManager.getRotationMatrixFromVector(this.h, fArr);
+                }
+            } catch (Exception unused) {
+                return;
+            }
+        } else if (sensorEvent.sensor.getType() == 1) {
+            System.arraycopy(sensorEvent.values, 0, this.s, 0, 3);
+            this.x = true;
+            return;
+        } else {
+            if (sensorEvent.sensor.getType() != 2) {
+                return;
+            }
+            System.arraycopy(sensorEvent.values, 0, this.w, 0, 3);
+            if (!this.x || !SensorManager.getRotationMatrix(this.h, null, this.s, this.w)) {
+                return;
+            }
+        }
+        try {
+            windowManager = (WindowManager) a.b.getSystemService("window");
+        } catch (Exception e) {
+            qe4.g(e, true);
+        }
+        if (windowManager != null && windowManager.getDefaultDisplay() != null) {
+            i = windowManager.getDefaultDisplay().getRotation();
+            i2 = ws7.M1;
+            if (i == 1) {
+                i3 = ws7.N1;
+                if (i != 2) {
+                    if (i != 3) {
+                        i3 = 2;
+                        i2 = 1;
+                    } else {
+                        i2 = 130;
+                        i3 = 1;
+                    }
+                }
+            } else {
+                i3 = 129;
+                i2 = 2;
+            }
+            if (SensorManager.remapCoordinateSystem(this.h, i2, i3, this.n)) {
+                return;
+            }
+            float[] fArr2 = this.n;
+            float f = fArr2[1] - fArr2[2];
+            float f2 = fArr2[4] - fArr2[5];
+            if (f == 0.0f && f2 == 0.0f) {
+                return;
+            }
+            float degrees = (((float) Math.toDegrees(Math.atan2(f, f2))) + this.y) % 360.0f;
+            if (degrees < 0.0f) {
+                degrees += 360.0f;
+            }
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            if (this.I) {
+                float exp = 1.0f - ((float) Math.exp((-(this.L == 0 ? 0.02f : Math.min(0.25f, (elapsedRealtime - r9) / 1000.0f))) / 0.12f));
+                float f3 = this.H;
+                float f4 = (degrees - f3) % 360.0f;
+                if (f4 > 180.0f) {
+                    f4 -= 360.0f;
+                } else if (f4 <= -180.0f) {
+                    f4 += 360.0f;
+                }
+                degrees = ((f4 * exp) + f3) % 360.0f;
+                if (degrees < 0.0f) {
+                    degrees += 360.0f;
+                }
+                this.H = degrees;
+            } else {
+                this.H = degrees;
+                this.I = true;
+            }
+            this.L = elapsedRealtime;
+            if (this.K) {
+                float f5 = (degrees - this.J) % 360.0f;
+                if (f5 > 180.0f) {
+                    f5 -= 360.0f;
+                } else if (f5 <= -180.0f) {
+                    f5 += 360.0f;
+                }
+                if (Math.abs(f5) < 0.3f) {
+                    return;
+                }
+            }
+            this.J = this.H;
+            this.K = true;
+            this.a.b.Y0(false);
+            return;
+        }
+        i = 0;
+        i2 = ws7.M1;
+        if (i == 1) {
+        }
+        if (SensorManager.remapCoordinateSystem(this.h, i2, i3, this.n)) {
+        }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Drawable drawable = yle.P0;
-        cg0 cg0Var = this.b;
-        su3.a(canvas, drawable, (cg0Var.getWidth() / 2.0f) + cg0Var.getLeft(), (cg0Var.getHeight() / 2.0f) + cg0Var.getTop(), cg0Var.getHeight());
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(60.0f), TLObject.FLAG_30));
-    }
-
-    public void setSubtitle(CharSequence charSequence) {
-        this.d.setText(charSequence);
-    }
-
-    public void setTitle(CharSequence charSequence) {
-        this.c.setText(charSequence);
-    }
-
-    @Override // rle
-    public final void updateColors() {
-        int i = yle.t6;
-        ule uleVar = this.a;
-        this.e.setColorFilter(yle.u0(i, uleVar));
-        this.c.setTextColor(yle.u0(yle.A6, uleVar));
-        this.d.setTextColor(yle.u0(i, uleVar));
+    @Override // android.hardware.SensorEventListener
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

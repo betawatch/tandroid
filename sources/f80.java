@@ -1,23 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class f80 implements s08 {
+public final class f80 implements lw7 {
     public static final f80 a = new f80();
-    public static final lf4 b = lf4.c("baseAddress");
-    public static final lf4 c = lf4.c("size");
-    public static final lf4 d = lf4.c("name");
-    public static final lf4 e = lf4.c("uuid");
+    public static final hd4 b = hd4.c("pc");
+    public static final hd4 c = hd4.c("symbol");
+    public static final hd4 d = hd4.c("file");
+    public static final hd4 e = hd4.c("offset");
+    public static final hd4 f = hd4.c("importance");
 
-    @Override // s64
+    @Override // u44
     public final void a(Object obj, Object obj2) {
-        h13 h13Var = (h13) obj;
-        t08 t08Var = (t08) obj2;
-        t08Var.g(b, ((za0) h13Var).a);
-        za0 za0Var = (za0) h13Var;
-        t08Var.g(c, za0Var.b);
-        t08Var.a(d, za0Var.c);
-        String str = za0Var.d;
-        t08Var.a(e, str != null ? str.getBytes(y13.a) : null);
+        vz2 vz2Var = (vz2) obj;
+        mw7 mw7Var = (mw7) obj2;
+        mw7Var.g(b, ((za0) vz2Var).a);
+        za0 za0Var = (za0) vz2Var;
+        mw7Var.a(c, za0Var.b);
+        mw7Var.a(d, za0Var.c);
+        mw7Var.g(e, za0Var.d);
+        mw7Var.e(f, za0Var.e);
     }
 }

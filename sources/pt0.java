@@ -1,86 +1,64 @@
 // default package
 
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
-import android.hardware.SensorManager;
-import org.json.JSONObject;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class pt0 implements SensorEventListener {
-    public long a;
-    public float[] b;
-    public float[] c;
-    public float[] d;
-    public final /* synthetic */ qt0 e;
+public final class pt0 extends cqa {
+    public final /* synthetic */ byte a0;
 
-    public pt0(qt0 qt0Var) {
-        this.e = qt0Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ pt0(Context context, fo5 fo5Var, byte b) {
+        super(context, fo5Var);
+        this.a0 = b;
     }
 
-    public final void a() {
-        if (this.b != null) {
-            qt0 qt0Var = this.e;
-            if (qt0Var.k != null) {
-                this.a = System.currentTimeMillis();
-                float[] fArr = this.c;
-                if (fArr == null) {
-                    fArr = new float[9];
-                    this.c = fArr;
-                }
-                float[] fArr2 = this.d;
-                if (fArr2 == null) {
-                    fArr2 = new float[4];
-                    this.d = fArr2;
-                }
-                float[] fArr3 = this.b;
-                if (fArr3.length > 4) {
-                    System.arraycopy(fArr3, 0, fArr2, 0, 4);
-                    SensorManager.getRotationMatrixFromVector(this.c, this.d);
-                } else {
-                    SensorManager.getRotationMatrixFromVector(fArr, fArr3);
-                }
-                SensorManager.getOrientation(this.c, new float[3]);
-                try {
-                    JSONObject jSONObject = new JSONObject();
-                    jSONObject.put("absolute", false);
-                    jSONObject.put("alpha", -r2[0]);
-                    jSONObject.put("beta", -r2[1]);
-                    jSONObject.put("gamma", r2[2]);
-                    qt0Var.k.c("window.Telegram.WebView.receiveEvent('device_orientation_changed', " + jSONObject + ");");
-                } catch (Exception unused) {
-                }
-            }
+    @Override // cqa
+    public final boolean H() {
+        switch (this.a0) {
+            case 0:
+            case 1:
+            case 2:
+                return false;
+            default:
+                return super.H();
         }
     }
 
-    @Override // android.hardware.SensorEventListener
-    public final void onSensorChanged(SensorEvent sensorEvent) {
-        qt0 qt0Var = this.e;
-        nt0 nt0Var = qt0Var.s;
-        if (nt0Var != null) {
-            nm.r(nt0Var);
-            qt0Var.s = null;
-        }
-        if (qt0Var.l || qt0Var.k == null) {
-            return;
-        }
-        long currentTimeMillis = System.currentTimeMillis() - this.a;
-        long j = qt0Var.j;
-        if (currentTimeMillis < j) {
-            nt0 nt0Var2 = new nt0(this, (byte) 2);
-            qt0Var.s = nt0Var2;
-            nm.i3(nt0Var2, j - currentTimeMillis);
-        } else {
-            if (sensorEvent.sensor.getType() == 15) {
-                this.b = sensorEvent.values;
-            }
-            a();
+    @Override // cqa
+    public final boolean I() {
+        switch (this.a0) {
+            case 0:
+                return false;
+            default:
+                return super.I();
         }
     }
 
-    @Override // android.hardware.SensorEventListener
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+    @Override // cqa
+    public final boolean Q() {
+        switch (this.a0) {
+            case 0:
+                return false;
+            default:
+                return super.Q();
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a0) {
+            case 3:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
+                break;
+            case 4:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
     }
 }

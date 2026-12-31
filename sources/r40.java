@@ -1,25 +1,35 @@
 // default package
 
-import android.os.SystemClock;
-import java.util.concurrent.atomic.AtomicLong;
+import java.io.File;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes3.dex */
-public final class r40 {
-    public static final AtomicLong d = new AtomicLong(1);
-    public final long a = d.getAndIncrement();
-    public final long b = SystemClock.elapsedRealtime();
-    public final e50 c;
+public final /* synthetic */ class r40 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e50 b;
+    public final /* synthetic */ b50 c;
+    public final /* synthetic */ File d;
 
-    public r40(e50 e50Var) {
-        this.c = e50Var;
+    public /* synthetic */ r40(e50 e50Var, b50 b50Var, File file, byte b) {
+        this.a = b;
+        this.b = e50Var;
+        this.c = b50Var;
+        this.d = file;
     }
 
-    public final void a(String str, Throwable th) {
-        this.c.b("AudioRecorder[" + this.a + "] t+" + (SystemClock.elapsedRealtime() - this.b) + "ms [" + Thread.currentThread().getName() + "] " + str, th);
-    }
-
-    public final void b(String str) {
-        this.c.a("AudioRecorder[" + this.a + "] t+" + (SystemClock.elapsedRealtime() - this.b) + "ms [" + Thread.currentThread().getName() + "] " + str);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        File file = this.d;
+        b50 b50Var = this.c;
+        e50 e50Var = this.b;
+        switch (b) {
+            case 0:
+                e50Var.g.q(b50Var.a, file);
+                break;
+            default:
+                e50Var.g.q(b50Var.a, file);
+                break;
+        }
     }
 }

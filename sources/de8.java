@@ -1,62 +1,115 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
+import java.util.ArrayList;
+import org.telegram.tgnet.NativeByteBuffer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class de8 extends LinearLayout implements rle {
-    public final od6 a;
-    public final od6 b;
-    public final /* synthetic */ fe8 c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class de8 {
+    public float a = 0.0f;
+    public float b = 25.0f;
+    public float c = 50.0f;
+    public float d = 75.0f;
+    public float e = 100.0f;
+    public float[] f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public de8(fe8 fe8Var, Context context) {
-        super(context);
-        ule uleVar;
-        ule uleVar2;
-        this.c = fe8Var;
-        setOrientation(1);
-        int i = yle.X5;
-        ne8 ne8Var = fe8Var.t0;
-        ane.h(i, ne8Var.getResourceProvider(), this);
-        cg0 cg0Var = new cg0(getContext());
-        cg0Var.setImageDrawable(new ic9(R.raw.utyan_draw, nm.M(120.0f), nm.M(120.0f)));
-        addView(cg0Var, euh.t(ex7.E1, ex7.E1, 1, 0, 6, 0, 0));
-        Context context2 = getContext();
-        int i2 = yle.s6;
-        uleVar = ((e) ne8Var).resourceProvider;
-        od6 a = s3i.a(context2, 14.0f, i2, false, uleVar);
-        this.a = a;
-        a.setGravity(17);
-        a.setText(fj6.M0(!fe8Var.q0 ? 2131749960 : 2131749959, null));
-        addView(a, euh.t(-1, -2, 1, 64, 8, 64, 8));
-        Context context3 = getContext();
-        int i3 = yle.Rc;
-        uleVar2 = ((e) ne8Var).resourceProvider;
-        od6 a2 = s3i.a(context3, 14.0f, i3, false, uleVar2);
-        this.b = a2;
-        a2.setGravity(17);
-        a2.setText(nm.K2(nm.S2(fj6.M0(2131749961, null), -1, 0, new kv7(this, (byte) 26), null), true, nm.M(2.6666667f), nm.M(1.33f), 1.0f, R.drawable.msg_mini_forumarrow));
-        addView(a2, euh.t(-1, -2, 1, 32, 4, 32, 24));
+    public final float[] a() {
+        float f = this.a;
+        float f2 = this.b / 100.0f;
+        float f3 = this.c / 100.0f;
+        float f4 = this.d / 100.0f;
+        float f5 = this.e;
+        char c = 2;
+        int i = 5;
+        char c2 = '\f';
+        char c3 = '\r';
+        float[] fArr = {-0.001f, f / 100.0f, 0.0f, f / 100.0f, 0.25f, f2, 0.5f, f3, 0.75f, f4, 1.0f, f5 / 100.0f, 1.001f, f5 / 100.0f};
+        int i2 = 100;
+        ArrayList arrayList = new ArrayList(100);
+        ArrayList arrayList2 = new ArrayList(100);
+        arrayList2.add(Float.valueOf(fArr[0]));
+        arrayList2.add(Float.valueOf(fArr[1]));
+        int i3 = 1;
+        while (i3 < i) {
+            int i4 = (i3 - 1) << 1;
+            float f6 = fArr[i4];
+            float f7 = fArr[i4 + 1];
+            int i5 = i3 << 1;
+            float f8 = fArr[i5];
+            float f9 = fArr[i5 + 1];
+            int i6 = i3 + 1;
+            int i7 = i6 << 1;
+            char c4 = c;
+            float f10 = fArr[i7];
+            char c5 = c2;
+            float f11 = fArr[i7 + 1];
+            int i8 = (i3 + 2) << 1;
+            float f12 = fArr[i8];
+            float f13 = fArr[i8 + 1];
+            char c6 = c3;
+            int i9 = 1;
+            while (i9 < i2) {
+                float f14 = i9 * 0.01f;
+                float f15 = f14 * f14;
+                float f16 = f15 * f14;
+                float A = ((((((f8 * 3.0f) - f6) - (f10 * 3.0f)) + f12) * f16) + ((((f10 * 4.0f) + ((f6 * 2.0f) - (f8 * 5.0f))) - f12) * f15) + of4.A(f10, f6, f14, f8 * 2.0f)) * 0.5f;
+                float max = Math.max(0.0f, Math.min(1.0f, ((((((f9 * 3.0f) - f7) - (f11 * 3.0f)) + f13) * f16) + ((((4.0f * f11) + ((2.0f * f7) - (5.0f * f9))) - f13) * f15) + of4.A(f11, f7, f14, f9 * 2.0f)) * 0.5f));
+                if (A > f6) {
+                    arrayList2.add(Float.valueOf(A));
+                    arrayList2.add(Float.valueOf(max));
+                }
+                if ((i9 - 1) % 2 == 0) {
+                    arrayList.add(Float.valueOf(max));
+                }
+                i9++;
+                i2 = 100;
+            }
+            arrayList2.add(Float.valueOf(f10));
+            arrayList2.add(Float.valueOf(f11));
+            i3 = i6;
+            c = c4;
+            c2 = c5;
+            c3 = c6;
+            i = 5;
+            i2 = 100;
+        }
+        arrayList2.add(Float.valueOf(fArr[c2]));
+        arrayList2.add(Float.valueOf(fArr[c3]));
+        this.f = new float[arrayList.size()];
+        int i10 = 0;
+        while (true) {
+            float[] fArr2 = this.f;
+            if (i10 >= fArr2.length) {
+                break;
+            }
+            fArr2[i10] = ((Float) arrayList.get(i10)).floatValue();
+            i10++;
+        }
+        int size = arrayList2.size();
+        float[] fArr3 = new float[size];
+        for (int i11 = 0; i11 < size; i11++) {
+            fArr3[i11] = ((Float) arrayList2.get(i11)).floatValue();
+        }
+        return fArr3;
     }
 
-    @Override // rle
-    public final void updateColors() {
-        ne8 ne8Var = this.c.t0;
-        setBackgroundColor(ne8Var.getThemedColor(yle.X5));
-        this.a.setTextColor(ne8Var.getThemedColor(yle.s6));
-        int i = yle.Rc;
-        int themedColor = ne8Var.getThemedColor(i);
-        od6 od6Var = this.b;
-        od6Var.setTextColor(themedColor);
-        od6Var.setLinkTextColor(ne8Var.getThemedColor(i));
+    public final boolean b() {
+        return ((double) Math.abs(this.a - 0.0f)) < 1.0E-5d && ((double) Math.abs(this.b - 25.0f)) < 1.0E-5d && ((double) Math.abs(this.c - 50.0f)) < 1.0E-5d && ((double) Math.abs(this.d - 75.0f)) < 1.0E-5d && ((double) Math.abs(this.e - 100.0f)) < 1.0E-5d;
     }
 
-    @Override // rle
-    public final void addColorKeys(HashSet hashSet) {
+    public final void c(NativeByteBuffer nativeByteBuffer) {
+        this.a = nativeByteBuffer.readFloat(true);
+        this.b = nativeByteBuffer.readFloat(true);
+        this.c = nativeByteBuffer.readFloat(true);
+        this.d = nativeByteBuffer.readFloat(true);
+        this.e = nativeByteBuffer.readFloat(true);
+    }
+
+    public final void d(NativeByteBuffer nativeByteBuffer) {
+        nativeByteBuffer.writeFloat(this.a);
+        nativeByteBuffer.writeFloat(this.b);
+        nativeByteBuffer.writeFloat(this.c);
+        nativeByteBuffer.writeFloat(this.d);
+        nativeByteBuffer.writeFloat(this.e);
     }
 }

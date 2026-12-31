@@ -1,26 +1,24 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class hmd {
-    public static TL_keyboard.ButtonTypeProto a(TL_keyboard.KeyboardButtonProto keyboardButtonProto, Class cls) {
-        if (keyboardButtonProto == null) {
-            return null;
-        }
-        TL_keyboard.ButtonTypeProto type = keyboardButtonProto.getType();
-        if (cls.isInstance(type)) {
-            return (TL_keyboard.ButtonTypeProto) cls.cast(type);
-        }
-        return null;
+public final class hmd extends fmd {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.dialogsNotModified";
     }
 
-    public static boolean b(TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-        return c(keyboardButtonProto, TL_keyboard.TL_inlineButtonTypeWebView.class) || c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.count = inputSerializedData.readInt32(z);
     }
 
-    public static boolean c(TL_keyboard.KeyboardButtonProto keyboardButtonProto, Class cls) {
-        return a(keyboardButtonProto, cls) != null;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-253500010);
+        outputSerializedData.writeInt32(this.count);
     }
 }

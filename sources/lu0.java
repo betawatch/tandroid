@@ -1,184 +1,128 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.EditText;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.PasscodeActivity;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lu0 implements View.OnFocusChangeListener {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class lu0 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public /* synthetic */ lu0(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public /* synthetic */ lu0(bf bfVar, long j, l5 l5Var, ni7 ni7Var) {
+        this.a = (byte) 2;
+        this.d = bfVar;
+        this.b = j;
+        this.c = l5Var;
+        this.e = ni7Var;
     }
 
-    @Override // android.view.View.OnFocusChangeListener
-    public final void onFocusChange(View view, boolean z) {
-        float f;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, jxb jxbVar) {
+        switch (this.a) {
             case 0:
-                ou0 ou0Var = ((ru0) obj).Z;
-                f = z ? 1.0f : 0.0f;
-                ou0Var.b(f, f, true);
-                break;
+                pm.h3(new fd7((qu0) this.c, (bf) this.d, tLObject, this.b, (yjf) this.e));
+                return;
             case 1:
-                ou0 ou0Var2 = ((zk1) obj).N0;
-                f = z ? 1.0f : 0.0f;
-                ou0Var2.b(f, f, true);
-                break;
+                pm.h3(new xn1(this.c, (Object) tLObject, this.d, (TLObject) jxbVar, this.e, this.b, (byte) 2));
+                return;
             case 2:
-                EditTextBoldCursor editTextBoldCursor = ((no2) obj).c;
-                if (!z && TextUtils.isEmpty(editTextBoldCursor.getText())) {
-                    editTextBoldCursor.setText("0");
-                    break;
-                }
-                break;
+                pm.h3(new fd7(this.d, (Object) tLObject, this.b, this.c, this.e, (byte) 8));
+                return;
             case 3:
-                EditTextBoldCursor editTextBoldCursor2 = ((po2) obj).d;
-                if (!z && TextUtils.isEmpty(editTextBoldCursor2.getText())) {
-                    editTextBoldCursor2.setText("0");
-                    break;
-                }
-                break;
-            case 4:
-                ja2 ja2Var = (ja2) obj;
-                if (!z) {
-                    ja2Var.K();
-                    break;
-                } else {
-                    ja2Var.L(true);
-                    Runnable runnable = ja2Var.k2;
-                    if (runnable != null) {
-                        runnable.run();
-                        break;
+                ko6 ko6Var = (ko6) this.c;
+                long j = this.b;
+                io6 io6Var = (io6) this.d;
+                byte[] bArr = (byte[]) this.e;
+                synchronized (ko6Var) {
+                    if (tLObject instanceof Vector) {
+                        ko6Var.a(((Vector) tLObject).objects);
                     }
-                }
-                break;
-            case 5:
-                an3 an3Var = (an3) obj;
-                if (z) {
-                    an3Var.c0.b(true);
-                    break;
-                }
-                break;
-            case 6:
-                kp6 kp6Var = ((vm6) obj).d0;
-                if (z) {
-                    kp6Var.c.setEditText((EditText) view);
-                    kp6Var.c.setDispatchBackWhenEmpty(true);
-                    break;
-                }
-                break;
-            case 7:
-                w48 w48Var = (w48) obj;
-                f = z ? 1.0f : 0.0f;
-                w48Var.b(f, f, true);
-                break;
-            case 8:
-                w48 w48Var2 = ((en6) obj).y;
-                f = z ? 1.0f : 0.0f;
-                w48Var2.b(f, f, true);
-                break;
-            case 9:
-                w48 w48Var3 = ((mn6) obj).b;
-                f = z ? 1.0f : 0.0f;
-                w48Var3.b(f, f, true);
-                break;
-            case 10:
-                kp6 kp6Var2 = ((pn6) obj).H;
-                if (z) {
-                    kp6Var2.c.setEditText((EditText) view);
-                    kp6Var2.c.setDispatchBackWhenEmpty(true);
-                    break;
-                }
-                break;
-            case 11:
-                w48 w48Var4 = ((bo6) obj).a;
-                f = z ? 1.0f : 0.0f;
-                w48Var4.b(f, f, true);
-                break;
-            case 12:
-                kp6 kp6Var3 = ((po6) obj).y0;
-                if (z) {
-                    kp6Var3.c.setEditText((EditText) view);
-                    kp6Var3.c.setDispatchBackWhenEmpty(true);
-                    break;
-                }
-                break;
-            case 13:
-                w48 w48Var5 = ((jp6) obj).e;
-                f = z ? 1.0f : 0.0f;
-                w48Var5.b(f, f, true);
-                break;
-            case 14:
-                ((me7) obj).n1.c(z, !TextUtils.isEmpty(r5.o1.getText()));
-                break;
-            case 15:
-                xu7 xu7Var = (xu7) obj;
-                if (z && xu7Var.H != null) {
-                    xu7Var.Y1(true);
-                    xu7Var.H.setCloseButtonVisible(true);
-                    if (!xu7Var.H.r.isFocused()) {
-                        xu7Var.H.r.requestFocus();
-                    }
-                    nm.J3(xu7Var.H.r);
-                    break;
-                }
-                break;
-            case 16:
-                w48 w48Var6 = ((PasscodeActivity) obj).f;
-                f = z ? 1.0f : 0.0f;
-                w48Var6.b(f, f, true);
-                break;
-            case 17:
-                ((bw9) obj).o(z);
-                break;
-            case 18:
-                ((eea) obj).k1.c(z, !TextUtils.isEmpty(r5.l1.getText()));
-                break;
-            case 19:
-                fje fjeVar = ((yoe) obj).d;
-                if (!z) {
-                    fjeVar.setText(nm.X2(fj6.M0(2131743600, null)));
-                    break;
-                } else {
-                    fjeVar.setText(nm.X2(fj6.M0(2131743599, null)));
-                    break;
-                }
-            case 20:
-                i6f i6fVar = (i6f) obj;
-                if (z) {
-                    i6fVar.e0.setEditText((EditText) view);
-                    i6fVar.e0.setDispatchBackWhenEmpty(true);
-                    break;
-                }
-                break;
-            default:
-                jwf jwfVar = (jwf) obj;
-                if (z) {
-                    jwfVar.setError(false);
-                    jwfVar.e();
-                    String lowerCase = jwfVar.a.getText().toString().trim().toLowerCase();
-                    if (lowerCase.isEmpty()) {
-                        jwfVar.a();
+                    if (ko6Var.p.containsKey(Long.valueOf(j))) {
+                        ko6.q.postRunnable(new ho6(ko6Var, io6Var, bArr, (byte) 0));
                     } else {
-                        jwfVar.f(lowerCase);
-                    }
-                } else {
-                    jwfVar.a();
-                    if (!jwfVar.w && !jwfVar.b()) {
-                        jwfVar.setError(true);
+                        ko6Var.k = false;
+                        ko6Var.d(io6Var, "RETRY_NO_CDN_HASH");
                     }
                 }
-                jwfVar.d();
-                break;
+                return;
+            case 4:
+                pm.h3(new fd7(this.c, (Object) tLObject, this.b, this.d, this.e, (byte) 10));
+                return;
+            case 5:
+                gg7 gg7Var = (gg7) this.c;
+                long j2 = this.b;
+                int[] iArr = (int[]) this.d;
+                h4c h4cVar = (h4c) this.e;
+                if (jxbVar == null) {
+                    wkd wkdVar = (wkd) tLObject;
+                    if (wkdVar.offset > 0) {
+                        gg7Var.h0(j2, iArr[0], h4cVar);
+                    }
+                    gg7Var.b4(wkdVar.pts, -1, wkdVar.pts_count);
+                    wi7 messagesStorage = gg7Var.getMessagesStorage();
+                    messagesStorage.a.b(new yh7(messagesStorage, j2, (byte) 4));
+                    return;
+                }
+                return;
+            case 6:
+                pm.h3(new xn1(this.c, (Object) tLObject, this.d, (TLObject) this.e, (Object) jxbVar, this.b, (byte) 4));
+                return;
+            case 7:
+                pm.h3(new fd7(this.c, (Object) tLObject, this.d, this.b, this.e, (byte) 17));
+                return;
+            default:
+                r5f r5fVar = (r5f) this.c;
+                e eVar = (e) this.d;
+                long j3 = this.b;
+                ArrayList arrayList = (ArrayList) this.e;
+                r5fVar.getClass();
+                if (jxbVar != null) {
+                    if ("PINNED_TOO_MUCH".equals(jxbVar.text)) {
+                        if (eVar != null) {
+                            r5fVar.a(j3, arrayList, true);
+                            pm.h3(new cf2(r5fVar, eVar, (byte) 14));
+                            return;
+                        }
+                        return;
+                    }
+                    if ("PINNED_TOPIC_NOT_MODIFIED".equals(jxbVar.text)) {
+                        pm.h3(new lp2((Object) r5fVar, j3, false, (byte) 6));
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
+    }
+
+    public /* synthetic */ lu0(Object obj, long j, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
+        this.d = obj2;
+        this.e = obj3;
+    }
+
+    public /* synthetic */ lu0(Object obj, Object obj2, long j, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = j;
+        this.e = obj3;
+    }
+
+    public /* synthetic */ lu0(Object obj, Object obj2, Object obj3, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.b = j;
     }
 }

@@ -1,20 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class z4i {
-    public static s4i a;
+public final class z4i implements lw7 {
+    public static final z4i a = new z4i();
 
-    public static synchronized n3i a(b2i b2iVar) {
-        n3i n3iVar;
-        synchronized (z4i.class) {
-            s4i s4iVar = a;
-            if (s4iVar == null) {
-                s4iVar = new s4i((byte) 0);
-                a = s4iVar;
-            }
-            n3iVar = (n3i) s4iVar.c(b2iVar);
+    static {
+        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)));
+    }
+
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return n3iVar;
+        throw null;
     }
 }

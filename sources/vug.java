@@ -1,27 +1,13 @@
 // default package
 
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class vug implements nwg {
-    public nwg[] a;
+public final class vug {
+    public final x6h a;
+    public final w64 b;
 
-    @Override // nwg
-    public final boolean zza(Class cls) {
-        for (nwg nwgVar : this.a) {
-            if (nwgVar.zza(cls)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // nwg
-    public final d0h zzb(Class cls) {
-        for (nwg nwgVar : this.a) {
-            if (nwgVar.zza(cls)) {
-                return nwgVar.zzb(cls);
-            }
-        }
-        String name = cls.getName();
-        throw new UnsupportedOperationException(name.length() != 0 ? "No factory is available for message type: ".concat(name) : new String("No factory is available for message type: "));
+    public vug(x6h x6hVar, w64 w64Var) {
+        this.a = x6hVar;
+        this.b = w64Var;
     }
 }

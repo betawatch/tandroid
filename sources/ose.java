@@ -1,25 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public enum ose extends wue {
-    public ose() {
-        super("ScriptDataLessthanSign", 16);
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public class ose extends MetricAffectingSpan {
+    public final TextPaint a;
+    public final String b;
+
+    public ose(TextPaint textPaint, String str) {
+        this.a = textPaint;
+        this.b = str;
     }
 
-    @Override // wue
-    public final void c(gse gseVar, yl1 yl1Var) {
-        char d = yl1Var.d();
-        if (d == '!') {
-            gseVar.h("<!");
-            gseVar.c = wue.M;
-        } else if (d == '/') {
-            gseVar.e();
-            gseVar.c = wue.K;
-        } else {
-            gseVar.h("<");
-            yl1Var.q();
-            gseVar.c = wue.f;
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        TextPaint textPaint2 = this.a;
+        if (textPaint2 != null) {
+            textPaint.setColor(textPaint2.getColor());
+            textPaint.setTypeface(textPaint2.getTypeface());
+            textPaint.setFlags(textPaint2.getFlags());
+            textPaint.setTextSize(textPaint2.getTextSize());
+            textPaint.baselineShift = textPaint2.baselineShift;
+            textPaint.bgColor = textPaint2.bgColor;
+        }
+    }
+
+    @Override // android.text.style.MetricAffectingSpan
+    public final void updateMeasureState(TextPaint textPaint) {
+        TextPaint textPaint2 = this.a;
+        if (textPaint2 != null) {
+            textPaint.setColor(textPaint2.getColor());
+            textPaint.setTypeface(textPaint2.getTypeface());
+            textPaint.setFlags(textPaint2.getFlags());
+            textPaint.setTextSize(textPaint2.getTextSize());
+            textPaint.baselineShift = textPaint2.baselineShift;
+            textPaint.bgColor = textPaint2.bgColor;
         }
     }
 }

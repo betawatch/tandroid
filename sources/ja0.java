@@ -1,35 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import java.util.List;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class ja0 extends z03 {
-    public final String a;
-    public final String b;
+public final class ja0 {
+    public String a;
+    public String b;
+    public String c;
+    public long d;
+    public Long e;
+    public boolean f;
+    public la0 g;
+    public kb0 h;
+    public jb0 i;
+    public oa0 j;
+    public List k;
+    public int l;
+    public byte m;
 
-    public ja0(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final ka0 a() {
+        String str;
+        String str2;
+        la0 la0Var;
+        if (this.m == 7 && (str = this.a) != null && (str2 = this.b) != null && (la0Var = this.g) != null) {
+            return new ka0(str, str2, this.c, this.d, this.e, this.f, la0Var, this.h, this.i, this.j, this.k, this.l);
         }
-        if (!(obj instanceof z03)) {
-            return false;
+        StringBuilder sb = new StringBuilder();
+        if (this.a == null) {
+            sb.append(" generator");
         }
-        ja0 ja0Var = (ja0) ((z03) obj);
-        return this.a.equals(ja0Var.a) && this.b.equals(ja0Var.b);
-    }
-
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("CustomAttribute{key=");
-        sb.append(this.a);
-        sb.append(", value=");
-        return h50.k(sb, this.b, "}");
+        if (this.b == null) {
+            sb.append(" identifier");
+        }
+        if ((this.m & 1) == 0) {
+            sb.append(" startedAt");
+        }
+        if ((this.m & 2) == 0) {
+            sb.append(" crashed");
+        }
+        if (this.g == null) {
+            sb.append(" app");
+        }
+        if ((this.m & 4) == 0) {
+            sb.append(" generatorType");
+        }
+        une.b(os2.o("Missing required properties:", sb));
+        return null;
     }
 }

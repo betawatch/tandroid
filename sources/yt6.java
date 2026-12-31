@@ -1,111 +1,134 @@
 // default package
 
-import android.animation.ObjectAnimator;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public abstract class yt6 extends FrameLayout {
-    public TextView a;
-    public TextView b;
-    public t01 c;
-    public long d;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class yt6 implements RequestDelegate {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ tze b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ uze e;
+    public final /* synthetic */ Runnable f;
+    public final /* synthetic */ Object g;
+    public final /* synthetic */ Cloneable h;
+    public final /* synthetic */ Serializable i;
 
-    public final void a(ArrayList arrayList, boolean z) {
-        TextView textView = this.b;
-        t01 t01Var = this.c;
-        super.setEnabled(z);
-        TextView textView2 = this.a;
-        if (arrayList != null) {
-            arrayList.add(ObjectAnimator.ofFloat(textView2, "alpha", z ? 1.0f : 0.5f));
-            arrayList.add(ObjectAnimator.ofFloat(t01Var, "alpha", z ? 1.0f : 0.5f));
-            arrayList.add(ObjectAnimator.ofFloat(textView, "alpha", z ? 1.0f : 0.5f));
-        } else {
-            textView2.setAlpha(z ? 1.0f : 0.5f);
-            t01Var.setAlpha(z ? 1.0f : 0.5f);
-            textView.setAlpha(z ? 1.0f : 0.5f);
-        }
+    public /* synthetic */ yt6(cw6 cw6Var, tze tzeVar, long j, bm6 bm6Var, boolean z, uze uzeVar, AtomicInteger atomicInteger, Runnable runnable) {
+        this.g = cw6Var;
+        this.b = tzeVar;
+        this.c = j;
+        this.h = bm6Var;
+        this.d = z;
+        this.e = uzeVar;
+        this.i = atomicInteger;
+        this.f = runnable;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (isEnabled()) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        return true;
-    }
-
-    public long getSize() {
-        return this.d;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.drawLine(fj6.a0 ? 0.0f : nm.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (fj6.a0 ? nm.M(20.0f) : 0), getMeasuredHeight() - 1, yle.h0);
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (isEnabled()) {
-            return super.onInterceptTouchEvent(motionEvent);
-        }
-        return true;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(80.0f), TLObject.FLAG_30));
-        setMeasuredDimension(View.MeasureSpec.getSize(i), nm.M(80.0f));
-        int measuredWidth = getMeasuredWidth() - nm.M(42.0f);
-        TextView textView = this.b;
-        textView.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(nm.M(30.0f), TLObject.FLAG_30));
-        this.a.measure(View.MeasureSpec.makeMeasureSpec(h50.d(8.0f, measuredWidth - textView.getMeasuredWidth(), nm.M(10.0f)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(30.0f), TLObject.FLAG_30));
-        this.c.measure(nu8.g(20.0f, getMeasuredWidth(), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(30.0f), TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (isEnabled()) {
-            return super.onTouchEvent(motionEvent);
-        }
-        return true;
-    }
-
-    public void setSize(long j) {
-        float max;
-        float f;
-        float f2;
-        this.d = j;
-        this.b.setText(fj6.a0("AutodownloadSizeLimitUpTo", null, 2131753726, nm.j0(j, false, false)));
-        long j2 = j - 512000;
-        if (j2 < 536576) {
-            f2 = Math.max(0.0f, j2 / 536576.0f) * 0.25f;
-        } else {
-            long j3 = j - 1048576;
-            if (j3 < 9437184) {
-                f2 = (Math.max(0.0f, j3 / 9437184.0f) * 0.25f) + 0.25f;
-            } else {
-                long j4 = j - 10485760;
-                if (j4 < 94371840) {
-                    max = Math.max(0.0f, j4 / 9.437184E7f) * 0.25f;
-                    f = 0.5f;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, jxb jxbVar) {
+        char c;
+        byte b = this.a;
+        Runnable runnable = this.f;
+        Object obj = this.i;
+        uze uzeVar = this.e;
+        boolean z = this.d;
+        Cloneable cloneable = this.h;
+        tze tzeVar = this.b;
+        Object obj2 = this.g;
+        switch (b) {
+            case 0:
+                cw6 cw6Var = (cw6) obj2;
+                bm6 bm6Var = (bm6) cloneable;
+                AtomicInteger atomicInteger = (AtomicInteger) obj;
+                uze.a(tzeVar);
+                if (jxbVar == null) {
+                    pnd pndVar = (pnd) tLObject;
+                    int i = 0;
+                    while (true) {
+                        int size = pndVar.messages.size();
+                        ArrayList<fac> arrayList = pndVar.messages;
+                        long j = this.c;
+                        if (i < size) {
+                            fac facVar = arrayList.get(i);
+                            if (facVar.dialog_id == 0) {
+                                facVar.dialog_id = j;
+                            }
+                            i++;
+                        } else {
+                            sq5.T(arrayList);
+                            cw6Var.o(pndVar.messages, bm6Var, pndVar.users, pndVar.chats, j, false);
+                            cw6Var.getMessagesStorage().s1(pndVar.users, pndVar.chats, true, true);
+                            cw6Var.Y1(bm6Var, pndVar.messages, z);
+                        }
+                    }
                 } else {
-                    max = Math.max(0.0f, (j - 104857600) / 1.9922944E9f) * 0.25f;
-                    f = 0.75f;
+                    uze.c(uzeVar, "messages.getMessages error: " + jxbVar.code + " " + jxbVar.text);
                 }
-                f2 = max + f;
-            }
+                if (atomicInteger.decrementAndGet() == 0 && runnable != null) {
+                    pm.h3(runnable);
+                    break;
+                }
+                break;
+            default:
+                e9b e9bVar = (e9b) obj2;
+                ArrayList arrayList2 = (ArrayList) cloneable;
+                int[] iArr = (int[]) obj;
+                int i2 = e9bVar.a;
+                uze.a(tzeVar);
+                if (tLObject != null) {
+                    itd itdVar = (itd) tLObject;
+                    for (int i3 = 0; i3 < arrayList2.size(); i3++) {
+                        z77 z77Var = (z77) arrayList2.get(i3);
+                        int i4 = 0;
+                        while (true) {
+                            int size2 = itdVar.stories.size();
+                            long j2 = this.c;
+                            if (i4 >= size2) {
+                                g0d g0dVar = new g0d();
+                                g0dVar.id = e9b.d(z77Var);
+                                e9b.a(i2, j2, z77Var, g0dVar);
+                            } else if (itdVar.stories.get(i4).id == e9b.d(z77Var)) {
+                                e9b.a(i2, j2, z77Var, itdVar.stories.get(i4));
+                            } else {
+                                i4++;
+                            }
+                        }
+                        if (z) {
+                            e9bVar.b.a.b(new q8b(e9bVar, arrayList2, (byte) 3));
+                        }
+                    }
+                    c = 0;
+                } else {
+                    c = 0;
+                    if (jxbVar != null) {
+                        uze.c(uzeVar, "fillMessagesWithStories: getStoriesByID error " + jxbVar.code + " " + jxbVar.text);
+                    }
+                }
+                int i5 = iArr[c] - 1;
+                iArr[c] = i5;
+                if (i5 == 0) {
+                    runnable.run();
+                    break;
+                }
+                break;
         }
-        this.c.setProgress(Math.min(1.0f, f2));
     }
 
-    public void setText(String str) {
-        this.a.setText(str);
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ yt6(e9b e9bVar, tze tzeVar, ArrayList arrayList, long j, boolean z, uze uzeVar, int[] iArr, Runnable runnable) {
+        this.g = e9bVar;
+        this.b = tzeVar;
+        this.h = arrayList;
+        this.c = j;
+        this.d = z;
+        this.e = uzeVar;
+        this.i = iArr;
+        this.f = runnable;
     }
 }

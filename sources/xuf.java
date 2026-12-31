@@ -1,34 +1,33 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class xuf implements ubf {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class xuf implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gvf b;
+    public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ wi7 c;
 
-    public /* synthetic */ xuf(gvf gvfVar, byte b) {
+    public /* synthetic */ xuf(VoIPService voIPService, wi7 wi7Var, byte b) {
         this.a = b;
-        this.b = gvfVar;
+        this.b = voIPService;
+        this.c = wi7Var;
     }
 
-    @Override // ubf
-    public final void a(Object obj) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, jxb jxbVar) {
         byte b = this.a;
-        gvf gvfVar = this.b;
+        wi7 wi7Var = this.c;
+        VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                gvfVar.z0((String) obj);
-                break;
-            case 1:
-                gvfVar.u0 = (TL_wallet.walletTransaction) obj;
-                break;
-            case 2:
-                gvfVar.u0 = (TL_wallet.walletTransaction) obj;
+                voIPService.lambda$startOutgoingCall$11(wi7Var, tLObject, jxbVar);
                 break;
             default:
-                gvfVar.u0 = (TL_wallet.walletTransaction) obj;
+                voIPService.lambda$acceptIncomingCall$100(wi7Var, tLObject, jxbVar);
                 break;
         }
     }

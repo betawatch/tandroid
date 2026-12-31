@@ -5,19 +5,19 @@ import android.os.Parcelable;
 import com.google.android.gms.common.internal.ReflectedParcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class LatLngBounds extends c4 implements ReflectedParcelable {
-    public static final Parcelable.Creator<LatLngBounds> CREATOR = new pvg(29);
+public final class LatLngBounds extends e4 implements ReflectedParcelable {
+    public static final Parcelable.Creator<LatLngBounds> CREATOR = new d3h(29);
     public final LatLng a;
     public final LatLng b;
 
     public LatLngBounds(LatLng latLng, LatLng latLng2) {
-        ryh.i(latLng, "southwest must not be null.");
-        ryh.i(latLng2, "northeast must not be null.");
+        z6i.i(latLng, "southwest must not be null.");
+        z6i.i(latLng2, "northeast must not be null.");
         double d = latLng2.a;
         double d2 = latLng.a;
-        ryh.c(d >= d2, "southern latitude exceeds northern latitude (%s > %s)", Double.valueOf(d2), Double.valueOf(d));
+        z6i.c(d >= d2, "southern latitude exceeds northern latitude (%s > %s)", Double.valueOf(d2), Double.valueOf(d));
         this.a = latLng;
         this.b = latLng2;
     }
@@ -38,17 +38,17 @@ public final class LatLngBounds extends c4 implements ReflectedParcelable {
     }
 
     public final String toString() {
-        kf4 kf4Var = new kf4(this);
-        kf4Var.r(this.a, "southwest");
-        kf4Var.r(this.b, "northeast");
-        return kf4Var.toString();
+        nw3 nw3Var = new nw3(this);
+        nw3Var.j(this.a, "southwest");
+        nw3Var.j(this.b, "northeast");
+        return nw3Var.toString();
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.k(parcel, 2, this.a, i);
-        n0i.k(parcel, 3, this.b, i);
-        n0i.s(parcel, r);
+        int r = o8i.r(parcel, 20293);
+        o8i.k(parcel, 2, this.a, i);
+        o8i.k(parcel, 3, this.b, i);
+        o8i.s(parcel, r);
     }
 }

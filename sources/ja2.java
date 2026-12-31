@@ -1,34 +1,45 @@
 // default package
 
-import android.content.Context;
-import org.telegram.messenger.beta.R;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class ja2 extends k73 {
-    public final /* synthetic */ ma2 m2;
+public final class ja2 implements xq5 {
+    public boolean a;
+    public final /* synthetic */ f51 b;
+    public final /* synthetic */ h51 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ja2(ma2 ma2Var, Context context, ule uleVar, int i) {
-        super(i, uleVar, context);
-        this.m2 = ma2Var;
+    public ja2(h51 h51Var, f51 f51Var) {
+        this.c = h51Var;
+        this.b = f51Var;
     }
 
-    @Override // ox3
-    public final void H(int i, int i2) {
-        if (i2 > i) {
-            this.m2.I.C0(0, nm.M(30.0f), null);
+    @Override // xq5
+    public final void t0(int i, Drawable drawable) {
+        a79 a79Var;
+        zl0 zl0Var;
+        if (this.a) {
+            return;
+        }
+        if ((i == 0 || i == 3) && drawable != null) {
+            this.a = true;
+            boolean z = drawable instanceof a79;
+            f51 f51Var = this.b;
+            if (z && (zl0Var = (a79Var = (a79) drawable).D0) != null && zl0Var.h()) {
+                a79Var.C0 = new ay1(this, f51Var, (byte) 28);
+            } else {
+                this.c.d();
+                f51Var.run();
+            }
         }
     }
 
-    @Override // ox3, android.widget.EditText, android.widget.TextView
-    public final boolean onTextContextMenuItem(int i) {
-        if (i == R.id.menu_delete || i == 16908320) {
-            return this.m2.o0();
-        }
-        if (i == 16908322 || i == 16908321) {
-            return false;
-        }
-        return super.onTextContextMenuItem(i);
+    @Override // xq5
+    public final void I(ImageReceiver imageReceiver) {
+    }
+
+    @Override // xq5
+    public final void T(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
     }
 }

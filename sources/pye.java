@@ -1,104 +1,157 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.text.TextPaint;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class pye implements px6, ox6 {
+    public final px6 a;
+    public final long b;
+    public ox6 c;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class pye extends FrameLayout {
-    public final cg0 a;
-    public final Paint b;
-    public final RectF c;
-    public final sn d;
-    public oye e;
-    public String f;
-    public cn h;
-    public int n;
-    public boolean r;
-    public final /* synthetic */ rye s;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pye(rye ryeVar, Context context) {
-        super(context);
-        this.s = ryeVar;
-        this.b = new Paint(1);
-        this.c = new RectF();
-        this.d = new sn(this, 0L, 260L, i63.h);
-        setWillNotDraw(false);
-        u0i.a(this);
-        cg0 cg0Var = new cg0(context);
-        this.a = cg0Var;
-        addView(cg0Var, euh.d(20, 20.0f, 19, 12.0f, 0.0f, 0.0f, 0.0f));
+    public pye(px6 px6Var, long j) {
+        this.a = px6Var;
+        this.b = j;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0027  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(boolean z) {
-        boolean z2;
-        oye oyeVar = this.e;
-        if (oyeVar != null) {
-            long j = oyeVar.a;
-            rye ryeVar = this.s;
-            if (j == 0 ? oyeVar.b.equals(ryeVar.c0) : j == ryeVar.b0) {
-                z2 = true;
-                this.r = z2;
-                if (!z) {
-                    this.d.f(true, z2 ? 1.0f : 0.0f);
+    @Override // px6
+    public final long b(long j) {
+        long j2 = this.b;
+        long b = this.a.b(j == Long.MIN_VALUE ? Long.MIN_VALUE : j - j2);
+        if (b == Long.MIN_VALUE) {
+            return Long.MIN_VALUE;
+        }
+        return b + j2;
+    }
+
+    @Override // bca
+    public final boolean d() {
+        return this.a.d();
+    }
+
+    @Override // px6
+    public final long f(r84[] r84VarArr, boolean[] zArr, ax9[] ax9VarArr, boolean[] zArr2, long j) {
+        ax9[] ax9VarArr2 = new ax9[ax9VarArr.length];
+        int i = 0;
+        while (true) {
+            ax9 ax9Var = null;
+            if (i >= ax9VarArr.length) {
+                break;
+            }
+            oye oyeVar = (oye) ax9VarArr[i];
+            if (oyeVar != null) {
+                ax9Var = oyeVar.a;
+            }
+            ax9VarArr2[i] = ax9Var;
+            i++;
+        }
+        px6 px6Var = this.a;
+        long j2 = this.b;
+        long f = px6Var.f(r84VarArr, zArr, ax9VarArr2, zArr2, j - j2);
+        for (int i2 = 0; i2 < ax9VarArr.length; i2++) {
+            ax9 ax9Var2 = ax9VarArr2[i2];
+            if (ax9Var2 == null) {
+                ax9VarArr[i2] = null;
+            } else {
+                ax9 ax9Var3 = ax9VarArr[i2];
+                if (ax9Var3 == null || ((oye) ax9Var3).a != ax9Var2) {
+                    ax9VarArr[i2] = new oye(ax9Var2, j2);
                 }
-                invalidate();
             }
         }
-        z2 = false;
-        this.r = z2;
-        if (!z) {
-        }
-        invalidate();
+        return f + j2;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        rye ryeVar = this.s;
-        TextPaint textPaint = ryeVar.o0;
-        ule uleVar = ryeVar.e;
-        float f = this.d.f(false, this.r ? 1.0f : 0.0f);
-        int u0 = yle.u0(yle.lk, uleVar);
-        RectF rectF = this.c;
-        rectF.set(nm.M(3.0f), (getHeight() - nm.M(28.0f)) / 2.0f, getWidth() - nm.M(3.0f), (nm.M(28.0f) + getHeight()) / 2.0f);
-        int f2 = so2.f(f, yle.u0(yle.I5, uleVar), u0);
-        Paint paint = this.b;
-        paint.setColor(f2);
-        canvas.drawRoundRect(rectF, nm.M(10.0f), nm.M(10.0f), paint);
-        int f3 = so2.f(f, yle.u0(yle.A6, uleVar), yle.u0(yle.ok, uleVar));
-        cn cnVar = this.h;
-        if (cnVar != null && this.n != f3) {
-            this.n = f3;
-            cnVar.setColorFilter(new PorterDuffColorFilter(f3, PorterDuff.Mode.SRC_IN));
-            this.a.invalidate();
-        }
-        if (this.f != null) {
-            textPaint.setColor(f3);
-            canvas.drawText(this.f, nm.M(15.0f), rectF.centerY() - ((textPaint.ascent() + textPaint.descent()) / 2.0f), textPaint);
-        }
+    @Override // px6
+    public final void g() {
+        String str = pjf.a;
+        this.a.g();
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int M;
-        if (this.f == null) {
-            M = nm.M(44.0f);
-        } else {
-            M = nm.M(15.0f) + nm.M(15.0f) + ((int) Math.ceil(this.s.o0.measureText(this.f)));
+    @Override // bca
+    public final long h() {
+        long h = this.a.h();
+        if (h == Long.MIN_VALUE) {
+            return Long.MIN_VALUE;
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_30), i2);
+        return h + this.b;
+    }
+
+    @Override // px6
+    public final long i(long j, b3a b3aVar) {
+        long j2 = this.b;
+        return this.a.i(j - j2, b3aVar) + j2;
+    }
+
+    @Override // px6
+    public final void k() {
+        this.a.k();
+    }
+
+    @Override // px6
+    public final long l(long j) {
+        long j2 = this.b;
+        return this.a.l(j - j2) + j2;
+    }
+
+    @Override // px6
+    public final void m(long j) {
+        this.a.m(j - this.b);
+    }
+
+    @Override // px6
+    public final long o() {
+        long o = this.a.o();
+        if (o == -9223372036854775807L) {
+            return -9223372036854775807L;
+        }
+        return o + this.b;
+    }
+
+    @Override // ox6
+    public final void p(px6 px6Var) {
+        ox6 ox6Var = this.c;
+        ox6Var.getClass();
+        ox6Var.p(this);
+    }
+
+    @Override // px6
+    public final void q(ox6 ox6Var, long j) {
+        this.c = ox6Var;
+        this.a.q(this, j - this.b);
+    }
+
+    @Override // aca
+    public final void r(bca bcaVar) {
+        ox6 ox6Var = this.c;
+        ox6Var.getClass();
+        ox6Var.r(this);
+    }
+
+    @Override // px6
+    public final j8f s() {
+        return this.a.s();
+    }
+
+    @Override // bca
+    public final boolean u(ie6 ie6Var) {
+        he6 he6Var = new he6();
+        long j = ie6Var.a;
+        he6Var.b = ie6Var.b;
+        he6Var.c = ie6Var.c;
+        he6Var.a = j - this.b;
+        return this.a.u(new ie6(he6Var));
+    }
+
+    @Override // bca
+    public final long v() {
+        long v = this.a.v();
+        if (v == Long.MIN_VALUE) {
+            return Long.MIN_VALUE;
+        }
+        return v + this.b;
+    }
+
+    @Override // bca
+    public final void w(long j) {
+        this.a.w(j - this.b);
     }
 }

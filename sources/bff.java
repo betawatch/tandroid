@@ -1,48 +1,39 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class bff extends c4 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public static final zl6 d = new zl6("VideoInfo", null);
-    public static final Parcelable.Creator<bff> CREATOR = new pvg((byte) 9);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class bff extends eff {
+    public static boolean h = true;
+    public final int e;
+    public final qte f;
 
-    public bff(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    public bff(String str, int i, qte qteVar) {
+        super(str, (qte) null);
+        this.e = i;
+        this.f = qteVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // eff, android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        int i = this.e;
+        if (i == 2) {
+            textPaint.setColor(-1);
+        } else {
+            boolean z = h;
+            if (i == 1) {
+                textPaint.setColor(ave.v0(null, z ? ave.Sc : ave.Qc, false));
+            } else {
+                textPaint.setColor(ave.v0(null, z ? ave.Rc : ave.Pc, false));
+            }
         }
-        if (!(obj instanceof bff)) {
-            return false;
+        qte qteVar = this.f;
+        if (qteVar != null) {
+            qteVar.a(textPaint);
+        } else {
+            textPaint.setUnderlineText(false);
         }
-        bff bffVar = (bff) obj;
-        return this.b == bffVar.b && this.a == bffVar.a && this.c == bffVar.c;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Integer.valueOf(this.c)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        n0i.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        n0i.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        n0i.s(parcel, r);
     }
 }

@@ -1,30 +1,31 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.os.CancellationSignal;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class o23 implements TextWatcher {
-    public final /* synthetic */ zw2 a;
-    public final /* synthetic */ m23 b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class o23 implements hu4 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public o23(zw2 zw2Var, m23 m23Var) {
-        this.a = zw2Var;
-        this.b = m23Var;
+    public /* synthetic */ o23(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        this.a.run();
-        this.b.run();
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // hu4
+    public final Object invoke(Object obj) {
+        byte b = this.a;
+        fgf fgfVar = fgf.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                ((CancellationSignal) obj2).cancel();
+                break;
+            default:
+                ((xb1) obj2).resumeWith(fgfVar);
+                break;
+        }
+        return fgfVar;
     }
 }

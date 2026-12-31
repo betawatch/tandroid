@@ -1,39 +1,30 @@
 // default package
 
-import android.os.StrictMode;
-import com.google.firebase.concurrent.ExecutorsRegistrar;
-import java.util.Collections;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
+import java.util.function.LongSupplier;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ss2 implements f79 {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class ss2 extends is2 {
+    public long d;
+    public long e;
+    public long f;
 
-    public /* synthetic */ ss2(byte b) {
-        this.a = b;
+    public final ts2 u(oh2 oh2Var) {
+        long j = this.d;
+        r(j >= this.e && j <= this.f, Long.valueOf(j));
+        final long j2 = this.d;
+        ts2 ts2Var = new ts2(s(), new LongSupplier() { // from class: rs2
+            @Override // java.util.function.LongSupplier
+            public final long getAsLong() {
+                return j2;
+            }
+        }, this.e, this.f, this.a);
+        q(oh2Var, ts2Var);
+        return ts2Var;
     }
 
-    @Override // f79
-    public final Object get() {
-        switch (this.a) {
-            case 0:
-                return Collections.EMPTY_SET;
-            case 1:
-                return ExecutorsRegistrar.a();
-            case 2:
-                h96 h96Var = ExecutorsRegistrar.a;
-                return new mh3(Executors.newFixedThreadPool(Math.max(2, Runtime.getRuntime().availableProcessors()), new o73("Firebase Lite", 0, new StrictMode.ThreadPolicy.Builder().detectAll().penaltyLog().build())), (ScheduledExecutorService) ExecutorsRegistrar.d.get());
-            case 3:
-                h96 h96Var2 = ExecutorsRegistrar.a;
-                return new mh3(Executors.newCachedThreadPool(new o73("Firebase Blocking", 11, null)), (ScheduledExecutorService) ExecutorsRegistrar.d.get());
-            case 4:
-                h96 h96Var3 = ExecutorsRegistrar.a;
-                return Executors.newSingleThreadScheduledExecutor(new o73("Firebase Scheduler", 0, null));
-            case 5:
-            default:
-                return null;
-        }
+    public final void v() {
+        this.e = 0L;
+        this.f = Long.MAX_VALUE;
     }
 }

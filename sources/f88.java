@@ -1,34 +1,47 @@
 // default package
 
-import j$.util.Objects;
+import org.telegram.ui.m;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class f88 {
-    public final Object a;
-    public final Object b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class f88 implements q88 {
+    public final /* synthetic */ m a;
 
-    public f88(Object obj, Object obj2) {
-        this.a = obj;
-        this.b = obj2;
+    public /* synthetic */ f88(m mVar) {
+        this.a = mVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof f88)) {
-            return false;
+    @Override // q88
+    public final void G0(fje fjeVar) {
+        m mVar = this.a;
+        mVar.M0 = fjeVar;
+        mVar.P0(fjeVar.info);
+    }
+
+    @Override // q88
+    public final boolean R(String str, String str2, boolean z, f4c f4cVar, anc ancVar) {
+        return false;
+    }
+
+    public final void a(Exception exc) {
+        m mVar = this.a;
+        if (mVar.U0) {
+            return;
         }
-        f88 f88Var = (f88) obj;
-        return Objects.equals(f88Var.a, this.a) && Objects.equals(f88Var.b, this.b);
+        mVar.V0(true, false);
+        mVar.R0(false);
+        if ((exc instanceof e1) || (exc instanceof f1)) {
+            sk.t0(rf6.M0(2131746936, null), mVar);
+        } else {
+            sk.t0(exc.getMessage(), mVar);
+        }
     }
 
-    public final int hashCode() {
-        Object obj = this.a;
-        int hashCode = obj == null ? 0 : obj.hashCode();
-        Object obj2 = this.b;
-        return hashCode ^ (obj2 != null ? obj2.hashCode() : 0);
+    @Override // q88
+    public final void Q() {
     }
 
-    public final String toString() {
-        return "Pair{" + this.a + " " + this.b + "}";
+    @Override // q88
+    public final void Y(led ledVar) {
     }
 }

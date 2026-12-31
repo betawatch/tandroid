@@ -1,134 +1,40 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Paint;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class mx0 implements Runnable {
+public final class mx0 extends e6 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ny0 b;
+    public final /* synthetic */ cy0 b;
 
-    public /* synthetic */ mx0(ny0 ny0Var, byte b) {
+    public /* synthetic */ mx0(cy0 cy0Var, byte b) {
         this.a = b;
-        this.b = ny0Var;
+        this.b = cy0Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // e6
+    public final void b(int i) {
         byte b = this.a;
-        ny0 ny0Var = this.b;
+        cy0 cy0Var = this.b;
         switch (b) {
             case 0:
-                ny0Var.q();
-                break;
-            case 1:
-                if (!ny0Var.h0 && ny0Var.O != 0) {
-                    y3e y3eVar = new y3e();
-                    y3eVar.bot = mk7.w1(ny0Var.L).s1(ny0Var.M);
-                    y3eVar.peer = mk7.w1(ny0Var.L).n1(ny0Var.N);
-                    y3eVar.query_id = ny0Var.O;
-                    y3eVar.silent = false;
-                    if (ny0Var.P != 0) {
-                        oha.B(ny0Var.L);
-                        int i = ny0Var.P;
-                        m9c m9cVar = new m9c();
-                        m9cVar.reply_to_msg_id = i;
-                        y3eVar.reply_to = m9cVar;
-                        if (ny0Var.Q != 0) {
-                            m9cVar.monoforum_peer_id = mk7.w1(ny0Var.L).n1(ny0Var.Q);
-                            y3eVar.reply_to.flags |= 32;
-                        }
-                    } else if (ny0Var.Q != 0) {
-                        s9c s9cVar = new s9c();
-                        y3eVar.reply_to = s9cVar;
-                        s9cVar.monoforum_peer_id = mk7.w1(ny0Var.L).n1(ny0Var.Q);
+                if (i != -1) {
+                    if (i == R.id.menu_collapse_bot) {
+                        cy0Var.C0 = true;
+                        cy0Var.m(true);
+                        break;
                     }
-                    ConnectionsManager.getInstance(ny0Var.L).sendRequest(y3eVar, new jx0(ny0Var, r2));
+                } else if (!cy0Var.H.A()) {
+                    cy0Var.v();
                     break;
                 }
-                break;
-            case 2:
-                ny0Var.I();
-                break;
-            case 3:
-                ny0Var.x.requestLayout();
-                break;
-            case 4:
-                if (!ny0Var.H.A()) {
-                    ny0Var.v();
-                    break;
-                }
-                break;
-            case 5:
-                ny0Var.C0 = true;
-                ny0Var.m(true);
-                break;
-            case 6:
-                ny0Var.w();
-                break;
-            case 7:
-                ey0 ey0Var = ny0Var.x;
-                float swipeOffsetY = ey0Var.getSwipeOffsetY();
-                Paint paint = ny0Var.T;
-                if (swipeOffsetY > 0.0f) {
-                    paint.setAlpha((int) ((1.0f - mvh.a(ey0Var.getSwipeOffsetY() / ey0Var.getHeight(), 0.0f, 1.0f)) * 64.0f));
-                } else {
-                    paint.setAlpha(64);
-                }
-                ny0Var.f.invalidate();
-                ny0Var.H.l(false, false);
-                if (ny0Var.d != null) {
-                    float f = (1.0f - (Math.min(ey0Var.getTopActionBarOffsetY(), ey0Var.getTranslationY() - ey0Var.getTopActionBarOffsetY()) / ey0Var.getTopActionBarOffsetY()) <= 0.5f ? (byte) 0 : (byte) 1) * 100.0f;
-                    sza szaVar = ny0Var.d;
-                    tza tzaVar = szaVar.m;
-                    if (((float) tzaVar.i) != f) {
-                        tzaVar.i = f;
-                        szaVar.h();
-                    }
-                }
-                if (ny0Var.i0) {
-                    int i2 = ny0Var.n.bottom;
-                } else {
-                    ey0Var.getSwipeOffsetY();
-                }
-                System.currentTimeMillis();
-                break;
-            case 8:
-                ny0Var.H.l(true, false);
-                break;
-            case 9:
-                Activity activity = ny0Var.p0;
-                if (activity instanceof LaunchActivity) {
-                    ((LaunchActivity) activity).u0(yv1.ra(ny0Var.M));
-                }
-                ny0Var.m(true);
-                break;
-            case 10:
-                fy0 fy0Var = ny0Var.H;
-                fy0Var.getClass();
-                fy0Var.T = System.currentTimeMillis();
-                fy0Var.v("settings_button_pressed", null);
-                break;
-            case 11:
-                zz6.e0(ny0Var.L).A0(ny0Var.M, zz6.i2 ? 1 : 0, null);
-                break;
-            case 12:
-                f21.u(ny0Var.getContext(), fj6.M0(2131752836, null));
-                break;
-            case 13:
-                ml9.A0(ny0Var.L, ny0Var.getContext(), new v41(i31.a(ny0Var.getContext()), ny0Var.J), ny0Var.M);
-                break;
-            case 14:
-                ny0.l(ny0Var.L, ny0Var.M, new mx0(ny0Var, (byte) 15));
-                break;
-            case 15:
-                ny0Var.m(false);
                 break;
             default:
-                ny0Var.m(false);
+                if (i == -1) {
+                    cy0Var.v();
+                    break;
+                }
                 break;
         }
     }

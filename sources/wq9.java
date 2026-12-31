@@ -1,36 +1,100 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class wq9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fs9 b;
-    public final /* synthetic */ int c;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
 
-    public /* synthetic */ wq9(fs9 fs9Var, int i, byte b) {
-        this.a = b;
-        this.b = fs9Var;
-        this.c = i;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class wq9 extends x4b {
+    public float d;
+    public final Paint f;
+    public boolean a = false;
+    public long b = 0;
+    public boolean c = false;
+    public int e = 1;
+
+    public wq9(boolean z) {
+        if (z) {
+            this.f = new Paint(1);
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        fs9 fs9Var = this.b;
-        switch (b) {
-            case 0:
-                fs9Var.n4(i);
-                break;
-            case 1:
-                fs9Var.m4(i);
-                break;
-            case 2:
-                fs9Var.o4(i);
-                break;
-            default:
-                fs9Var.scrollBy(0, i);
-                break;
+    @Override // x4b
+    public final void b(int i) {
+        Paint paint = this.f;
+        if (paint != null) {
+            paint.setColor(i);
         }
+    }
+
+    @Override // x4b
+    public final void c(boolean z) {
+        this.a = z;
+    }
+
+    @Override // x4b
+    public final void d() {
+        this.b = System.currentTimeMillis();
+        this.c = true;
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Paint paint = this.f;
+        if (paint == null) {
+            paint = ave.a2;
+        }
+        paint.setAlpha(((int) (this.d * 200.0f)) + 55);
+        canvas.drawCircle(pm.M(6.0f), pm.M(this.a ? 8.0f : 9.0f), pm.M(4.0f), paint);
+        if (this.c) {
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.b;
+            this.b = currentTimeMillis;
+            if (j > 50) {
+                j = 50;
+            }
+            float f = this.d;
+            int i = this.e;
+            float f2 = ((i * j) / 400.0f) + f;
+            this.d = f2;
+            if (i > 0 && f2 >= 1.0f) {
+                this.e = -1;
+                this.d = 1.0f;
+            } else if (i < 0 && f2 <= 0.0f) {
+                this.e = 1;
+                this.d = 0.0f;
+            }
+            a();
+        }
+    }
+
+    @Override // x4b
+    public final void e() {
+        this.c = false;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return pm.M(10.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return pm.M(12.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

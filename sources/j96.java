@@ -1,35 +1,60 @@
 // default package
 
-import j$.util.DesugarCollections;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.Set;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class j96 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p96 b;
+    public final /* synthetic */ String c;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class j96 implements f79 {
-    public volatile Set a;
-    public volatile Set b;
-
-    public final synchronized void a() {
-        Iterator it = this.a.iterator();
-        while (it.hasNext()) {
-            this.b.add(((f79) it.next()).get());
-        }
-        this.a = null;
+    public /* synthetic */ j96(p96 p96Var, String str, byte b) {
+        this.a = b;
+        this.b = p96Var;
+        this.c = str;
     }
 
-    @Override // f79
-    public final Object get() {
-        if (this.b == null) {
-            synchronized (this) {
-                if (this.b == null) {
-                    this.b = Collections.newSetFromMap(new ConcurrentHashMap());
-                    a();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        p96 p96Var = this.b;
+        switch (b) {
+            case 0:
+                if ("disable".equalsIgnoreCase(str)) {
+                    p96Var.y("disablePasscodeRow");
                 }
-            }
+                if ("change".equalsIgnoreCase(str)) {
+                    p96Var.y("changePasscodeRow");
+                }
+                if ("auto-lock".equalsIgnoreCase(str)) {
+                    p96Var.y("autoLockRow");
+                }
+                if ("fingerprint".equalsIgnoreCase(str)) {
+                    p96Var.y("fingerprintRow");
+                    break;
+                }
+                break;
+            case 1:
+                if (p96Var.a()) {
+                    p96Var.x(str);
+                    break;
+                }
+                break;
+            case 2:
+                if ("disable".equalsIgnoreCase(str)) {
+                    p96Var.y("turnPasswordOffRow");
+                }
+                if ("change".equalsIgnoreCase(str)) {
+                    p96Var.y("changePasswordRow");
+                }
+                if ("change-email".equalsIgnoreCase(str)) {
+                    p96Var.y("emailRow");
+                    break;
+                }
+                break;
+            default:
+                p96Var.x(str);
+                break;
         }
-        return DesugarCollections.unmodifiableSet(this.b);
     }
 }

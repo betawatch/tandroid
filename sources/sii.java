@@ -1,39 +1,57 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
+import android.util.Log;
+import com.google.android.gms.common.api.Status;
+import java.util.ArrayDeque;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class sii extends c4 {
-    public static final Parcelable.Creator<sii> CREATOR = new w5i((byte) 25);
-    public final ArrayList a;
+public final /* synthetic */ class sii {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kw6 b;
 
-    public sii(ArrayList arrayList) {
-        ryh.h(arrayList);
-        this.a = arrayList;
+    public /* synthetic */ sii(kw6 kw6Var, byte b) {
+        this.a = b;
+        this.b = kw6Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof sii)) {
-            return false;
+    public final void a(qi9 qi9Var) {
+        byte b = this.a;
+        kw6 kw6Var = this.b;
+        lqg lqgVar = (lqg) qi9Var;
+        switch (b) {
+            case 0:
+                Status a = lqgVar.a();
+                int i = a.a;
+                if (i != 0) {
+                    ii6 ii6Var = (ii6) kw6Var.b;
+                    Log.w(ii6Var.a, ii6Var.d("Error fetching queue item ids, statusCode=" + i + ", statusMessage=" + a.b, new Object[0]));
+                }
+                kw6Var.l = null;
+                if (!((ArrayDeque) kw6Var.h).isEmpty()) {
+                    od9 od9Var = (od9) kw6Var.i;
+                    bz3 bz3Var = (bz3) kw6Var.j;
+                    od9Var.removeCallbacks(bz3Var);
+                    od9Var.postDelayed(bz3Var, 500L);
+                    break;
+                }
+                break;
+            default:
+                Status a2 = lqgVar.a();
+                int i2 = a2.a;
+                if (i2 != 0) {
+                    ii6 ii6Var2 = (ii6) kw6Var.b;
+                    Log.w(ii6Var2.a, ii6Var2.d("Error fetching queue items, statusCode=" + i2 + ", statusMessage=" + a2.b, new Object[0]));
+                }
+                kw6Var.k = null;
+                if (!((ArrayDeque) kw6Var.h).isEmpty()) {
+                    od9 od9Var2 = (od9) kw6Var.i;
+                    bz3 bz3Var2 = (bz3) kw6Var.j;
+                    od9Var2.removeCallbacks(bz3Var2);
+                    od9Var2.postDelayed(bz3Var2, 500L);
+                    break;
+                }
+                break;
         }
-        ArrayList arrayList = ((sii) obj).a;
-        ArrayList arrayList2 = this.a;
-        return arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{new HashSet(this.a)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.p(parcel, 1, this.a);
-        n0i.s(parcel, r);
     }
 }

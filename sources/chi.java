@@ -1,42 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class chi extends pki {
-    private static final tki zzb = new klf();
-    private static final chi zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzi;
-    private long zzk;
-    private ski zzh = qki.d;
-    private xki zzj = lmi.d;
-
-    static {
-        chi chiVar = new chi();
-        zzd = chiVar;
-        pki.e(chi.class, chiVar);
-    }
-
-    @Override // pki
-    public final Object h(int i, pki pkiVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+public abstract class chi {
+    public static boolean a(vea veaVar, Collection collection) {
+        collection.getClass();
+        if (collection instanceof crg) {
+            collection = ((crg) collection).zza();
         }
-        if (i2 == 2) {
-            return new mmi(zzd, "\u0001\u0006\u0000\u0001\u0001\u0007\u0006\u0000\u0002\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003ࠞ\u0005᠌\u0002\u0006\u001b\u0007ဂ\u0003", new Object[]{"zze", "zzf", d8i.H, "zzg", lo7.n, "zzh", d5i.H, "zzi", d5i.r, "zzj", rgi.class, "zzk"});
+        boolean z = false;
+        if (!(collection instanceof Set) || collection.size() <= veaVar.size()) {
+            Iterator it = collection.iterator();
+            while (it.hasNext()) {
+                z |= veaVar.remove(it.next());
+            }
+            return z;
         }
-        if (i2 == 3) {
-            return new chi();
+        Iterator<E> it2 = veaVar.iterator();
+        while (it2.hasNext()) {
+            if (collection.contains(it2.next())) {
+                it2.remove();
+                z = true;
+            }
         }
-        if (i2 == 4) {
-            return new pei(zzd);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzd;
+        return z;
     }
 }

@@ -1,26 +1,35 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class aoc extends xnc {
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "recentMeUrlStickerSet";
-    }
+public abstract class aoc extends TLObject {
+    public String slug;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.url = inputSerializedData.readString(z);
-        this.set = juc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1140172836);
-        outputSerializedData.writeString(this.url);
-        this.set.serializeToStream(outputSerializedData);
+    public static aoc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject eocVar;
+        switch (i) {
+            case -2048646399:
+                eocVar = new eoc();
+                break;
+            case -1615072777:
+                eocVar = new doc();
+                break;
+            case -527056480:
+                eocVar = new coc((byte) 0);
+                break;
+            case -84416311:
+                eocVar = new boc();
+                break;
+            case 1471006352:
+                eocVar = new coc((byte) 1);
+                break;
+            default:
+                eocVar = null;
+                break;
+        }
+        return (aoc) TLObject.TLdeserialize("PhoneCallDiscardReason", eocVar, inputSerializedData, i, z);
     }
 }

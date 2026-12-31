@@ -1,47 +1,28 @@
 // default package
 
-import android.view.WindowInsetsAnimation;
-import android.widget.FrameLayout;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class k3g implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ m3g b;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class k3g extends l3g {
-    public final WindowInsetsAnimation e;
-
-    public k3g(WindowInsetsAnimation windowInsetsAnimation) {
-        super(0, null, 0L);
-        this.e = windowInsetsAnimation;
+    public /* synthetic */ k3g(m3g m3gVar, byte b) {
+        this.a = b;
+        this.b = m3gVar;
     }
 
-    public static ex5 e(WindowInsetsAnimation.Bounds bounds) {
-        return ex5.c(bounds.getUpperBound());
-    }
-
-    public static ex5 f(WindowInsetsAnimation.Bounds bounds) {
-        return ex5.c(bounds.getLowerBound());
-    }
-
-    public static void g(FrameLayout frameLayout, y2g y2gVar) {
-        frameLayout.setWindowInsetsAnimationCallback(new j3g(y2gVar));
-    }
-
-    @Override // l3g
-    public final long a() {
-        return this.e.getDurationMillis();
-    }
-
-    @Override // l3g
-    public final float b() {
-        return this.e.getInterpolatedFraction();
-    }
-
-    @Override // l3g
-    public final int c() {
-        return this.e.getTypeMask();
-    }
-
-    @Override // l3g
-    public final void d(float f) {
-        this.e.setFraction(f);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        m3g m3gVar = this.b;
+        switch (b) {
+            case 0:
+                m3gVar.h0 = null;
+                break;
+            default:
+                m3gVar.getClass();
+                j41.b0(m3gVar).N(rf6.M0(2131745390, null), rf6.M0(2131751028, null)).j();
+                break;
+        }
     }
 }

@@ -1,102 +1,41 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class ru9 extends tt9 implements Drawable.Callback {
-    public final c9f c0;
-    public final int d0;
-    public final int e0;
-    public final int f0;
-    public final int g0;
-    public fm5 h0;
-    public Bitmap i0;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ru9 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ev9 b;
 
-    public ru9(xu9 xu9Var, Rect rect, int i, int i2, int i3) {
-        super(xu9Var, rect, i);
-        this.f0 = i2;
-        this.g0 = i3;
-        c9f c9fVar = new c9f();
-        this.c0 = c9fVar;
-        c9fVar.setCallback(this);
-        c9fVar.n = fj6.M0(2131743246, null);
-        c9fVar.o = fj6.M0(2131743247, null);
-        c9fVar.p = fj6.M0(2131743241, null);
-        c9fVar.j = new um9(xu9Var, (byte) 10);
-        int i4 = this.c;
-        this.d0 = i4;
-        this.e0 = c9fVar.a(i4);
+    public /* synthetic */ ru9(ev9 ev9Var, byte b) {
+        this.a = b;
+        this.b = ev9Var;
     }
 
-    @Override // tt9
-    public final int J() {
-        Rect rect = this.b;
-        return rect.top + this.e0 + rect.bottom;
-    }
-
-    @Override // tt9
-    public final boolean Z(MotionEvent motionEvent) {
-        View view = this.b0;
-        if (view != null) {
-            return this.c0.i.a(view, motionEvent);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ev9 ev9Var = this.b;
+        switch (b) {
+            case 0:
+                ev9Var.n(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 1:
+                ev9Var.A0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                poa poaVar = ev9Var.I;
+                if (poaVar.getTitleTextView() != null) {
+                    poaVar.getTitleTextView().invalidate();
+                    break;
+                }
+                break;
+            case 2:
+                ev9Var.a(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            default:
+                ev9Var.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ev9Var.f.requestLayout();
+                break;
         }
-        return false;
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void invalidateDrawable(Drawable drawable) {
-        View view = this.b0;
-        if (view != null) {
-            view.invalidate();
-        }
-    }
-
-    public final float j0(wd2 wd2Var) {
-        int i;
-        if (wd2Var != null) {
-            xu9 xu9Var = this.a;
-            if (xu9Var.s || xu9Var.u) {
-                i = nm.Y1(Math.max(0.0f, Math.min(1.0f, wd2Var.N1)), this.V, this.T);
-                return i;
-            }
-        }
-        i = this.T;
-        return i;
-    }
-
-    public final float k0(wd2 wd2Var) {
-        if (wd2Var != null) {
-            xu9 xu9Var = this.a;
-            if (xu9Var.s || xu9Var.u) {
-                return nm.V1(this.U, this.S, Math.max(0.0f, Math.min(1.0f, wd2Var.N1)));
-            }
-        }
-        return this.S;
-    }
-
-    @Override // tt9
-    public final void r(Canvas canvas) {
-        Rect rect = this.b;
-        int i = rect.left;
-        int i2 = rect.top;
-        int i3 = this.d0 + i;
-        int i4 = this.e0 + i2;
-        c9f c9fVar = this.c0;
-        c9fVar.setBounds(i, i2, i3, i4);
-        c9fVar.draw(canvas);
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
     }
 }

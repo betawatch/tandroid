@@ -1,68 +1,100 @@
 // default package
 
+import android.content.Context;
+import android.view.KeyEvent;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class xq1 extends zm8 {
-    public final /* synthetic */ yv1 a;
+public final class xq1 extends FrameLayout {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wu1 b;
 
-    public xq1(yv1 yv1Var) {
-        this.a = yv1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ xq1(wu1 wu1Var, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = wu1Var;
     }
 
-    @Override // zm8, fn8
-    public final void L(int i, ydf ydfVar, boolean z, int i2, int i3, boolean z2) {
-        if (i >= 0) {
-            yv1 yv1Var = this.a;
-            if (i < yv1Var.rb.size()) {
-                yv1Var.Kb((ntb) yv1Var.rb.get(i), z, i2, 0L);
-            }
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0075 A[LOOP:0: B:10:0x0029->B:17:0x0075, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x004a A[SYNTHETIC] */
-    @Override // zm8, fn8
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final gn8 M(dc7 dc7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        ls1 ls1Var;
-        ImageReceiver imageReceiver;
-        if (i >= 0) {
-            yv1 yv1Var = this.a;
-            if (i < yv1Var.rb.size() && (ls1Var = yv1Var.b2) != null && ls1Var.getListView() != null) {
-                int childCount = yv1Var.b2.getListView().getChildCount();
-                Object obj = yv1Var.rb.get(i);
-                for (int i2 = 0; i2 < childCount; i2++) {
-                    View childAt = yv1Var.b2.getListView().getChildAt(i2);
-                    if (childAt instanceof sy2) {
-                        sy2 sy2Var = (sy2) childAt;
-                        if (sy2Var.getResult() == obj) {
-                            imageReceiver = sy2Var.getPhotoImage();
-                            if (imageReceiver == null) {
-                                int[] iArr = new int[2];
-                                childAt.getLocationInWindow(iArr);
-                                gn8 gn8Var = new gn8();
-                                gn8Var.b = iArr[0];
-                                gn8Var.c = iArr[1];
-                                gn8Var.d = yv1Var.b2.getListView();
-                                gn8Var.a = imageReceiver;
-                                gn8Var.e = imageReceiver.o();
-                                gn8Var.h = imageReceiver.y();
-                                return gn8Var;
-                            }
-                        }
-                    }
-                    imageReceiver = null;
-                    if (imageReceiver == null) {
-                    }
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        switch (this.a) {
+            case 0:
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
+                    this.b.T5(true);
                 }
-            }
+                return super.dispatchKeyEvent(keyEvent);
+            default:
+                return super.dispatchKeyEvent(keyEvent);
         }
-        return null;
+    }
+
+    @Override // android.view.ViewGroup
+    public final void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 2:
+                wu1 wu1Var = this.b;
+                if (view == wu1Var.n3) {
+                    ImageView imageView = wu1Var.l3;
+                    int i5 = (imageView == null || imageView.getVisibility() == 8) ? 18 : 66;
+                    ImageView imageView2 = wu1Var.m3;
+                    if (imageView2 != null && imageView2.getVisibility() != 8) {
+                        i5 += 48;
+                    }
+                    ((ViewGroup.MarginLayoutParams) view.getLayoutParams()).leftMargin = pm.M(i5);
+                }
+                super.measureChildWithMargins(view, i, i2, i3, i4);
+                break;
+            default:
+                super.measureChildWithMargins(view, i, i2, i3, i4);
+                break;
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                int min = Math.min(View.MeasureSpec.getSize(i2), pm.M(300.0f));
+                if (min == 0) {
+                    min = pm.M(300.0f);
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_31));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        switch (this.a) {
+            case 3:
+                super.setTranslationY(f);
+                this.b.q1.invalidate();
+                break;
+            default:
+                super.setTranslationY(f);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setVisibility(int i) {
+        switch (this.a) {
+            case 1:
+                super.setVisibility(i);
+                this.b.Sd.s(2, i == 0, getMeasuredWidth() > 0);
+                break;
+            default:
+                super.setVisibility(i);
+                break;
+        }
     }
 }

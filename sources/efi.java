@@ -1,110 +1,25 @@
 // default package
 
-import android.content.Context;
-import android.content.ServiceConnection;
-import android.os.HandlerThread;
-import android.os.Looper;
-import java.util.HashMap;
+import android.app.AppOpsManager;
+import android.os.Process;
+import android.text.TextUtils;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class efi {
-    public static final Object g = new Object();
-    public static efi h;
-    public static HandlerThread i;
-    public final HashMap a = new HashMap();
-    public final Context b;
-    public volatile yi9 c;
-    public final j75 d;
-    public final short e;
-    public final int f;
-
-    public efi(Context context, Looper looper) {
-        abi abiVar = new abi(this, (byte) 1);
-        this.b = context.getApplicationContext();
-        yi9 yi9Var = new yi9(looper, abiVar);
-        Looper.getMainLooper();
-        this.c = yi9Var;
-        this.d = j75.A();
-        this.e = (short) 5000;
-        this.f = 300000;
-    }
-
-    public static HandlerThread a() {
-        synchronized (g) {
-            HandlerThread handlerThread = i;
-            if (handlerThread != null) {
-                return handlerThread;
-            }
-            HandlerThread handlerThread2 = new HandlerThread("GoogleApiHandler", 9);
-            i = handlerThread2;
-            handlerThread2.start();
-            return i;
+public abstract class efi {
+    public static boolean a() {
+        try {
+            AppOpsManager appOpsManager = (AppOpsManager) a.b.getSystemService("appops");
+            Class cls = Integer.TYPE;
+            return ((Integer) AppOpsManager.class.getMethod("checkOpNoThrow", cls, cls, String.class).invoke(appOpsManager, 10020, Integer.valueOf(Process.myUid()), a.b.getPackageName())).intValue() == 0;
+        } catch (Exception e) {
+            qe4.g(e, true);
+            return true;
         }
     }
 
-    public final wu2 b(s8i s8iVar, lzg lzgVar, String str) {
-        wu2 wu2Var;
-        HashMap hashMap = this.a;
-        synchronized (hashMap) {
-            cbi cbiVar = (cbi) hashMap.get(s8iVar);
-            if (cbiVar == null) {
-                cbiVar = new cbi(this, s8iVar);
-                cbiVar.a.put(lzgVar, lzgVar);
-                wu2Var = cbiVar.a(str);
-                hashMap.put(s8iVar, cbiVar);
-            } else {
-                this.c.removeMessages(0, s8iVar);
-                if (cbiVar.a.containsKey(lzgVar)) {
-                    String s8iVar2 = s8iVar.toString();
-                    StringBuilder sb = new StringBuilder(s8iVar2.length() + 81);
-                    sb.append("Trying to bind a GmsServiceConnection that was already connected before.  config=");
-                    sb.append(s8iVar2);
-                    throw new IllegalStateException(sb.toString());
-                }
-                cbiVar.a.put(lzgVar, lzgVar);
-                byte b = cbiVar.b;
-                if (b == 1) {
-                    lzgVar.onServiceConnected(cbiVar.f, cbiVar.d);
-                } else if (b == 2) {
-                    wu2Var = cbiVar.a(str);
-                }
-                wu2Var = null;
-            }
-            if (cbiVar.c) {
-                return wu2.f;
-            }
-            if (wu2Var == null) {
-                wu2Var = new wu2(-1, null, null);
-            }
-            return wu2Var;
-        }
-    }
-
-    public final void c(String str, String str2, ServiceConnection serviceConnection, boolean z) {
-        s8i s8iVar = new s8i(str, str2, z);
-        ryh.i(serviceConnection, "ServiceConnection must not be null");
-        HashMap hashMap = this.a;
-        synchronized (hashMap) {
-            cbi cbiVar = (cbi) hashMap.get(s8iVar);
-            if (cbiVar == null) {
-                String s8iVar2 = s8iVar.toString();
-                StringBuilder sb = new StringBuilder(s8iVar2.length() + 50);
-                sb.append("Nonexistent connection status for service config: ");
-                sb.append(s8iVar2);
-                throw new IllegalStateException(sb.toString());
-            }
-            if (!cbiVar.a.containsKey(serviceConnection)) {
-                String s8iVar3 = s8iVar.toString();
-                StringBuilder sb2 = new StringBuilder(s8iVar3.length() + 76);
-                sb2.append("Trying to unbind a GmsServiceConnection  that was not bound before.  config=");
-                sb2.append(s8iVar3);
-                throw new IllegalStateException(sb2.toString());
-            }
-            cbiVar.a.remove(serviceConnection);
-            if (cbiVar.a.isEmpty()) {
-                this.c.sendMessageDelayed(this.c.obtainMessage(0, s8iVar), this.e);
-            }
-        }
+    public static boolean b() {
+        return !TextUtils.isEmpty(pm.n1("ro.miui.ui.version.name"));
     }
 }

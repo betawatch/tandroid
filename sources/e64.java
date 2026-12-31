@@ -1,145 +1,27 @@
 // default package
 
-import j$.util.Map;
-import java.io.Serializable;
-import java.util.Collection;
-import java.util.Map;
-import java.util.Set;
-import java.util.function.BiConsumer;
-import java.util.function.BiFunction;
-import java.util.function.Function;
+import android.content.Context;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class e64 implements Map, Serializable, j$.util.Map {
-    public static final e64 a = new e64();
+public final class e64 implements v19 {
+    public final /* synthetic */ byte a;
+    public final v9 b;
 
-    @Override // java.util.Map
-    public final void clear() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public /* synthetic */ e64(v9 v9Var, byte b) {
+        this.a = b;
+        this.b = v9Var;
     }
 
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ Object compute(Object obj, BiFunction biFunction) {
-        return Map.-CC.$default$compute(this, obj, biFunction);
-    }
-
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ Object computeIfAbsent(Object obj, Function function) {
-        return Map.-CC.$default$computeIfAbsent(this, obj, function);
-    }
-
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ Object computeIfPresent(Object obj, BiFunction biFunction) {
-        return Map.-CC.$default$computeIfPresent(this, obj, biFunction);
-    }
-
-    @Override // java.util.Map
-    public final boolean containsKey(Object obj) {
-        return false;
-    }
-
-    @Override // java.util.Map
-    public final /* bridge */ boolean containsValue(Object obj) {
-        return false;
-    }
-
-    @Override // java.util.Map
-    public final /* bridge */ Set entrySet() {
-        return g64.a;
-    }
-
-    @Override // java.util.Map
-    public final boolean equals(Object obj) {
-        return (obj instanceof java.util.Map) && ((java.util.Map) obj).isEmpty();
-    }
-
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ void forEach(BiConsumer biConsumer) {
-        Map.-CC.$default$forEach(this, biConsumer);
-    }
-
-    @Override // java.util.Map
-    public final Object get(Object obj) {
-        return null;
-    }
-
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ Object getOrDefault(Object obj, Object obj2) {
-        return Map.-CC.$default$getOrDefault(this, obj, obj2);
-    }
-
-    @Override // java.util.Map
-    public final int hashCode() {
-        return 0;
-    }
-
-    @Override // java.util.Map
-    public final boolean isEmpty() {
-        return true;
-    }
-
-    @Override // java.util.Map
-    public final /* bridge */ Set keySet() {
-        return g64.a;
-    }
-
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ Object merge(Object obj, Object obj2, BiFunction biFunction) {
-        return Map.-CC.$default$merge(this, obj, obj2, biFunction);
-    }
-
-    @Override // java.util.Map
-    public final /* bridge */ /* synthetic */ Object put(Object obj, Object obj2) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override // java.util.Map
-    public final void putAll(java.util.Map map) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ Object putIfAbsent(Object obj, Object obj2) {
-        return Map.-CC.$default$putIfAbsent(this, obj, obj2);
-    }
-
-    @Override // java.util.Map
-    public final Object remove(Object obj) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ Object replace(Object obj, Object obj2) {
-        return Map.-CC.$default$replace(this, obj, obj2);
-    }
-
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ void replaceAll(BiFunction biFunction) {
-        Map.-CC.$default$replaceAll(this, biFunction);
-    }
-
-    @Override // java.util.Map
-    public final int size() {
-        return 0;
-    }
-
-    public final String toString() {
-        return "{}";
-    }
-
-    @Override // java.util.Map
-    public final /* bridge */ Collection values() {
-        return d64.a;
-    }
-
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ boolean replace(Object obj, Object obj2, Object obj3) {
-        return Map.-CC.$default$replace(this, obj, obj2, obj3);
-    }
-
-    @Override // java.util.Map, j$.util.Map
-    public final boolean remove(Object obj, Object obj2) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    @Override // w19
+    public final Object get() {
+        byte b = this.a;
+        v9 v9Var = this.b;
+        switch (b) {
+            case 0:
+                return new d64((x19) v9Var.a);
+            default:
+                return new le6((Context) v9Var.a);
+        }
     }
 }

@@ -1,69 +1,49 @@
 // default package
 
-import j$.util.function.Function$-CC;
-import java.util.List;
-import java.util.function.Function;
+import android.view.View;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ug1 implements Function {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class ug1 extends s7i {
+    public z77 a;
+    public int b = 0;
+    public boolean c = true;
+    public int d = 0;
+    public int e;
+    public final /* synthetic */ vg1 f;
 
-    public /* synthetic */ ug1(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public ug1(vg1 vg1Var) {
+        this.f = vg1Var;
     }
 
-    public final /* synthetic */ Function andThen(Function function) {
-        byte b = this.a;
-        return Function$-CC.$default$andThen(this, function);
-    }
-
-    @Override // java.util.function.Function
-    public final Object apply(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                kh1 kh1Var = (kh1) obj2;
-                Long l = (Long) obj;
-                if (l.longValue() >= 0) {
-                    return faf.l(kh1Var.getMessagesController().b2(l));
-                }
-                bxb O0 = kh1Var.getMessagesController().O0(Long.valueOf(-l.longValue()));
-                if (O0 != null) {
-                    return O0.title;
-                }
-                return null;
-            default:
-                va0 va0Var = (va0) obj2;
-                d13 d13Var = (d13) obj;
-                ua0 a = va0Var.a();
-                xa0 xa0Var = va0Var.c;
-                wa0 a2 = xa0Var.a();
-                ya0 ya0Var = xa0Var.a;
-                List list = ya0Var.a;
-                ab0 ab0Var = ya0Var.b;
-                y03 y03Var = ya0Var.c;
-                bb0 bb0Var = ya0Var.e;
-                List list2 = ya0Var.f;
-                if (list2 != null) {
-                    a2.a = new ya0(list, ab0Var, y03Var, d13Var, bb0Var, list2);
-                    a.d = a2.a();
-                    return a.a();
-                }
-                StringBuilder sb = new StringBuilder();
-                if (list2 == null) {
-                    sb.append(" binaries");
-                }
-                rfe.b(eu2.o("Missing required properties:", sb));
-                return null;
+    @Override // s7i
+    public final void a() {
+        z77 z77Var = this.a;
+        vg1 vg1Var = this.f;
+        if (z77Var != null) {
+            int indexOf = vg1Var.t0.indexOf(z77Var) + vg1Var.I.f;
+            if (indexOf >= 0) {
+                vg1Var.y.h1(indexOf, this.e, false);
+            }
+        } else {
+            vg1Var.y.h1(this.b, this.d, this.c);
         }
+        this.a = null;
+        vg1Var.Z = true;
+        vg1Var.q1();
+        pm.h3(new ct0(this, (byte) 28));
     }
 
-    public final /* synthetic */ Function compose(Function function) {
-        byte b = this.a;
-        return Function$-CC.$default$compose(this, function);
+    @Override // s7i
+    public final void c() {
+        vg1 vg1Var = this.f;
+        vg1Var.O0 = vg1Var.getNotificationCenter().p(vg1.V0, vg1Var.O0, true);
+    }
+
+    @Override // s7i
+    public final void d(View view) {
+        if (view instanceof hc2) {
+            this.f.h.add((hc2) view);
+        }
     }
 }

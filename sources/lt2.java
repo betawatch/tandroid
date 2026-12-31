@@ -1,45 +1,41 @@
 // default package
 
-import android.util.SparseArray;
-import j$.util.Objects;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class lt2 {
-    public static final SparseArray e = new SparseArray();
-    public static final ArrayList f = new ArrayList();
-    public final int a;
-    public final boolean b;
-    public final int c;
-    public final boolean d;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class lt2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ int d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public lt2(int i, int i2) {
-        if (i == -2) {
-            this.d = true;
-            i = -1;
-        }
-        this.a = i;
-        Integer valueOf = Integer.valueOf(i);
-        this.b = i2;
-        this.c = Objects.hash(0, valueOf, Integer.valueOf(i2));
+    public /* synthetic */ lt2(boolean z, int i, int i2) {
+        this.a = (byte) 2;
+        this.c = z;
+        this.b = i;
+        this.d = i2;
     }
 
-    public final void a() {
-        if (e.indexOfKey(this.c) >= 0) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                ConnectionsManager.lambda$onPremiumFloodWait$21(this.b, this.c, this.d);
+                break;
+            case 1:
+                ConnectionsManager.lambda$onRequestNewServerIpAndPort$16(this.b, this.c, this.d);
+                break;
+            default:
+                ConnectionsManager.lambda$onPremiumFloodWait$20(this.c, this.b, this.d);
+                break;
         }
-        ArrayList arrayList = f;
-        if (arrayList.contains(Integer.valueOf(this.c))) {
-            return;
-        }
-        arrayList.add(Integer.valueOf(this.c));
-        Utilities.e.b(new wa2(this, (byte) 18));
     }
 
-    public final int hashCode() {
-        return this.c;
+    public /* synthetic */ lt2(int i, boolean z, int i2, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = z;
+        this.d = i2;
     }
 }

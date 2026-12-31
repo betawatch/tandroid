@@ -1,30 +1,31 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class xvb extends mub {
-    public TLRPC.ChannelParticipant new_participant;
-    public TLRPC.ChannelParticipant prev_participant;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "channelAdminLogEventActionParticipantToggleBan";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class xvb extends tvb {
+    @Override // tvb, org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.prev_participant = TLRPC.ChannelParticipant.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.new_participant = TLRPC.ChannelParticipant.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-422036098);
-        this.prev_participant.serializeToStream(outputSerializedData);
-        this.new_participant.serializeToStream(outputSerializedData);
+        int readInt32 = inputSerializedData.readInt32(z) & (-1793);
+        this.flags = readInt32;
+        this.no_webpage = TLObject.hasFlag(readInt32, 2);
+        this.invert_media = TLObject.hasFlag(this.flags, 64);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.reply_to = l5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.message = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.entities = Vector.deserialize(inputSerializedData, new u27((byte) 28), z);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.media = v2c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.date = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 128)) {
+            this.effect = inputSerializedData.readInt64(z);
+        }
     }
 }

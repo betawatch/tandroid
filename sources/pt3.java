@@ -1,48 +1,21 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class pt3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vt3 b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public interface pt3 {
+    public static final jri u = new jri(19);
 
-    public /* synthetic */ pt3(vt3 vt3Var, byte b) {
-        this.a = b;
-        this.b = vt3Var;
-    }
+    void a();
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        vt3 vt3Var = this.b;
-        switch (b) {
-            case 0:
-                vt3Var.b();
-                break;
-            case 1:
-                vt3Var.e = false;
-                st3 st3Var = vt3Var.s;
-                if (st3Var != null) {
-                    st3Var.a(true);
-                    vt3Var.s = null;
-                }
-                ut3 ut3Var = vt3Var.n;
-                if (ut3Var != null) {
-                    ut3Var.a();
-                }
-                vt3Var.c = false;
-                vt3Var.d();
-                break;
-            default:
-                if (vt3Var.c && vt3Var.r != null) {
-                    vt3Var.n.b(R.raw.error, 3500, fj6.N0("VideoConvertFail"));
-                    vt3Var.c = false;
-                    vt3Var.d();
-                    break;
-                }
-                break;
-        }
-    }
+    jt3 b(mt3 mt3Var, qq4 qq4Var);
+
+    ot3 e(mt3 mt3Var, qq4 qq4Var);
+
+    void r(Looper looper, sl8 sl8Var);
+
+    void release();
+
+    int z(qq4 qq4Var);
 }

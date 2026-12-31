@@ -1,19 +1,49 @@
 // default package
 
-import java.io.Closeable;
+import android.content.Context;
+import android.graphics.BitmapFactory;
+import android.net.Uri;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class v73 implements Closeable {
-    public e79 a;
-    public t9 b;
-    public e79 c;
-    public x33 d;
-    public e79 e;
-    public e79 f;
+public final class v73 implements ol0 {
+    public static final nib e = cbi.a(new j60((byte) 1));
+    public final nk7 a;
+    public final e17 b;
+    public final BitmapFactory.Options c;
+    public final int d;
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        ((a2a) this.e.get()).close();
+    public v73(nti ntiVar) {
+        this.b = new e17((Context) ntiVar.b, (byte) 25);
+        nk7 nk7Var = (nk7) ntiVar.c;
+        if (nk7Var == null) {
+            nk7Var = (nk7) e.get();
+            nk7Var.getClass();
+        }
+        this.a = nk7Var;
+        this.c = (BitmapFactory.Options) ntiVar.d;
+        this.d = ntiVar.a;
+    }
+
+    @Override // ol0
+    public final ib6 J(ex6 ex6Var) {
+        byte[] bArr = ex6Var.k;
+        if (bArr != null) {
+            return K(bArr);
+        }
+        Uri uri = ex6Var.n;
+        if (uri != null) {
+            return a(uri);
+        }
+        return null;
+    }
+
+    @Override // ol0
+    public final ib6 K(byte[] bArr) {
+        return this.a.a(new u73(this, bArr, (byte) 0));
+    }
+
+    public final ib6 a(Uri uri) {
+        return this.a.a(new u73(this, uri, (byte) 1));
     }
 }

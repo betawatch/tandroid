@@ -1,53 +1,55 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.SurfaceView;
-import android.view.View;
-import android.widget.ImageView;
-import org.telegram.ui.PhotoViewer;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class xl8 extends zye {
+    public static final Object j = new Object();
+    public final ww6 e;
+    public final boolean f;
+    public final boolean g;
+    public final rw6 h;
+    public final long i;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class xl8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ PhotoViewer c;
-
-    public /* synthetic */ xl8(PhotoViewer photoViewer, View view, byte b) {
-        this.a = b;
-        this.c = photoViewer;
-        this.b = view;
+    public xl8(yl8 yl8Var) {
+        this.e = yl8Var.u();
+        this.f = yl8Var.c0();
+        this.g = yl8Var.u0();
+        this.h = yl8Var.P0() ? rw6.f : null;
+        this.i = pjf.X(yl8Var.z());
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        View view = this.b;
-        PhotoViewer photoViewer = this.c;
-        switch (b) {
-            case 0:
-                photoViewer.E3 = false;
-                photoViewer.l4.run();
-                nm.i3(new oc8(this, view, (byte) 14), 100L);
-                break;
-            default:
-                photoViewer.E3 = false;
-                view.setOutlineProvider(null);
-                ImageView imageView = photoViewer.A3;
-                if (imageView != null) {
-                    imageView.setOutlineProvider(null);
-                }
-                an8 an8Var = photoViewer.I2;
-                if (an8Var != null) {
-                    an8Var.setOutlineProvider(null);
-                }
-                SurfaceView surfaceView = photoViewer.G2;
-                if (surfaceView != null) {
-                    surfaceView.setVisibility(0);
-                    break;
-                }
-                break;
-        }
+    @Override // zye
+    public final int b(Object obj) {
+        return j != obj ? -1 : 0;
+    }
+
+    @Override // zye
+    public final wye f(int i, wye wyeVar, boolean z) {
+        ha haVar = ha.c;
+        Object obj = j;
+        wyeVar.h(obj, obj, 0, this.i, 0L, false);
+        return wyeVar;
+    }
+
+    @Override // zye
+    public final int h() {
+        return 1;
+    }
+
+    @Override // zye
+    public final Object l(int i) {
+        return j;
+    }
+
+    @Override // zye
+    public final yye m(int i, yye yyeVar, long j2) {
+        yyeVar.b(j, this.e, null, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, this.f, this.g, this.h, 0L, this.i, 0, 0, 0L);
+        yyeVar.j = false;
+        return yyeVar;
+    }
+
+    @Override // zye
+    public final int o() {
+        return 1;
     }
 }

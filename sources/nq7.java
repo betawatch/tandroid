@@ -1,27 +1,55 @@
 // default package
 
-import java.io.FileOutputStream;
-import org.telegram.tgnet.TLObject;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class nq7 extends xy2 {
-    public FileOutputStream a;
-    public long b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ d8i d;
-    public int e;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nq7(d8i d8iVar, wy2 wy2Var) {
-        super(wy2Var);
-        this.d = d8iVar;
-    }
-
-    @Override // oh0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return this.d.d(null, this);
-    }
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class nq7 {
+    public boolean A;
+    public boolean B;
+    public boolean C;
+    public boolean D;
+    public boolean E;
+    public boolean F;
+    public boolean G;
+    public boolean H;
+    public zxb I;
+    public zxb J;
+    public bq7 K;
+    public mq7 h;
+    public vz6 i;
+    public gq7 j;
+    public FrameLayout k;
+    public pq7 l;
+    public LinearLayout m;
+    public ImageView n;
+    public TextView o;
+    public Boolean p;
+    public ViewGroup q;
+    public zm4 r;
+    public boolean t;
+    public boolean u;
+    public boolean v;
+    public boolean w;
+    public boolean x;
+    public boolean y;
+    public boolean z;
+    public final ArrayList a = new ArrayList();
+    public final HashSet b = new HashSet();
+    public final IdentityHashMap c = new IdentityHashMap();
+    public final HashMap d = new HashMap();
+    public final HashMap e = new HashMap();
+    public final HashSet f = new HashSet();
+    public final HashSet g = new HashSet();
+    public int s = Utilities.b.nextInt(3);
+    public final HashMap L = new HashMap();
 }

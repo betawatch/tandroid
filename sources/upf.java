@@ -1,45 +1,37 @@
 // default package
 
+import android.os.Build;
 import android.view.View;
+import android.view.ViewTreeObserver;
+import java.util.Map;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class upf implements gw3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ aqf b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class upf implements ViewTreeObserver.OnGlobalLayoutListener, View.OnAttachStateChangeListener {
+    public final WeakHashMap a = new WeakHashMap();
 
-    public /* synthetic */ upf(aqf aqfVar, byte b) {
-        this.a = b;
-        this.b = aqfVar;
+    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+    public final void onGlobalLayout() {
+        if (Build.VERSION.SDK_INT < 28) {
+            for (Map.Entry entry : this.a.entrySet()) {
+                View view = (View) entry.getKey();
+                boolean booleanValue = ((Boolean) entry.getValue()).booleanValue();
+                boolean z = view.isShown() && view.getWindowVisibility() == 0;
+                if (booleanValue != z) {
+                    fqf.h(z ? 16 : 32, view);
+                    entry.setValue(Boolean.valueOf(z));
+                }
+            }
+        }
     }
 
-    @Override // gw3
-    public final void a(sza szaVar, float f, float f2) {
-        byte b = this.a;
-        aqf aqfVar = this.b;
-        switch (b) {
-            case 0:
-                aqfVar.C = f;
-                aqfVar.a.invalidate();
-                break;
-            case 1:
-                aqfVar.c0 = f;
-                xh2 xh2Var = aqfVar.a;
-                xh2Var.invalidate();
-                if (xh2Var.getParent() instanceof View) {
-                    ((View) xh2Var.getParent()).invalidate();
-                    break;
-                }
-                break;
-            default:
-                aqfVar.a0 = f;
-                xh2 xh2Var2 = aqfVar.a;
-                xh2Var2.invalidate();
-                if (xh2Var2.getParent() instanceof View) {
-                    ((View) xh2Var2.getParent()).invalidate();
-                    break;
-                }
-                break;
-        }
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        view.getViewTreeObserver().addOnGlobalLayoutListener(this);
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
     }
 }

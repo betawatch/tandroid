@@ -1,59 +1,8 @@
 // default package
 
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class y6f extends MetricAffectingSpan {
-    public final CharSequence a;
-    public final int b;
-    public final int c;
-    public final byte d;
-    public final oke e;
-
-    public y6f(CharSequence charSequence, int i, int i2, byte b, oke okeVar) {
-        this.a = charSequence;
-        this.b = i;
-        this.c = i2;
-        this.d = b;
-        this.e = okeVar;
-    }
-
-    public final void a() {
-        nm.g(this.a.subSequence(this.b, this.c).toString());
-    }
-
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setTextSize(nm.M(apa.S0 - 1));
-        byte b = this.d;
-        if (b == 2) {
-            textPaint.setColor(-1);
-        } else if (b == 1) {
-            textPaint.setColor(yle.v0(null, yle.Qc, false));
-        } else {
-            textPaint.setColor(yle.v0(null, yle.Pc, false));
-        }
-        oke okeVar = this.e;
-        if (okeVar != null) {
-            okeVar.a(textPaint);
-        } else {
-            textPaint.setTypeface(Typeface.MONOSPACE);
-            textPaint.setUnderlineText(false);
-        }
-    }
-
-    @Override // android.text.style.MetricAffectingSpan
-    public final void updateMeasureState(TextPaint textPaint) {
-        textPaint.setTextSize(nm.M(apa.S0 - 1));
-        textPaint.setFlags(textPaint.getFlags() | 128);
-        oke okeVar = this.e;
-        if (okeVar != null) {
-            okeVar.a(textPaint);
-        } else {
-            textPaint.setTypeface(Typeface.MONOSPACE);
-        }
-    }
+public final class y6f {
+    public long a;
+    public Boolean b;
 }

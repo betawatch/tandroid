@@ -1,9 +1,15 @@
 // default package
 
-import android.view.MotionEvent;
+import android.graphics.drawable.BitmapDrawable;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public interface oq5 {
-    boolean a(MotionEvent motionEvent, n85 n85Var);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class oq5 {
+    public final BitmapDrawable a;
+    public final String b;
+
+    public oq5(String str, BitmapDrawable bitmapDrawable) {
+        this.b = str;
+        this.a = bitmapDrawable;
+    }
 }

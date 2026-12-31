@@ -1,17 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class oii extends tai {
-    public final /* synthetic */ cki n;
+import android.content.Context;
+import android.util.Log;
 
-    public oii(cki ckiVar) {
-        this.n = ckiVar;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public abstract class oii {
+    public static final z0h a;
+    public static final z0h b;
+    public static Context c;
+
+    static {
+        new z0h(f0i.U("0\u0082\u0005È0\u0082\u0003° \u0003\u0002\u0001\u0002\u0002\u0014\u007f¢fú§p\u0085xb±"), (byte) 0);
+        new z0h(f0i.U("0\u0082\u0006\u00040\u0082\u0003ì \u0003\u0002\u0001\u0002\u0002\u0014QÕÛ\u0004÷XçB\u0086<"), (byte) 1);
+        new z0h(f0i.U("0\u0082\u0005È0\u0082\u0003° \u0003\u0002\u0001\u0002\u0002\u0014\u0010\u008ae\bsù/\u008eQí"), (byte) 2);
+        new z0h(f0i.U("0\u0082\u0006\u00040\u0082\u0003ì \u0003\u0002\u0001\u0002\u0002\u0014\u0003£²\u00ad×árÊkì"), (byte) 3);
+        a = new z0h(f0i.U("0\u0082\u0004C0\u0082\u0003+ \u0003\u0002\u0001\u0002\u0002\t\u0000Âà\u0087FdJ0\u008d0"), (byte) 4);
+        b = new z0h(f0i.U("0\u0082\u0004¨0\u0082\u0003\u0090 \u0003\u0002\u0001\u0002\u0002\t\u0000Õ\u0085¸l}ÓNõ0"), (byte) 5);
     }
 
-    @Override // tai
-    public final String a() {
-        bdi bdiVar = (bdi) this.n.a.get();
-        return bdiVar == null ? "Completer object has been garbage collected, future will fail soon" : zt6.o("tag=[", String.valueOf(bdiVar.a), "]");
+    public static synchronized void a(Context context) {
+        synchronized (oii.class) {
+            if (c != null) {
+                Log.w("GoogleCertificates", "GoogleCertificates has been initialized already");
+            } else {
+                if (context != null) {
+                    c = context.getApplicationContext();
+                }
+            }
+        }
     }
 }

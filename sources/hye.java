@@ -1,42 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hye implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rye b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class hye {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final float d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public float i;
+    public dlf j;
+    public final /* synthetic */ jye k;
 
-    public /* synthetic */ hye(rye ryeVar, byte b) {
-        this.a = b;
-        this.b = ryeVar;
+    public hye(jye jyeVar, int i, int i2, int i3) {
+        this.k = jyeVar;
+        this.i = jyeVar.d;
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        int i4 = i - 1;
+        this.d = i4;
+        int max = Math.max(0, Math.min(i4, jyeVar.b.b));
+        this.e = max;
+        int i5 = i - max;
+        this.h = i5;
+        this.f = i2 >> i5;
+        this.g = i3 >> i5;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        xb6 xb6Var;
-        byte b = this.a;
-        rye ryeVar = this.b;
-        switch (b) {
-            case 0:
-                ryeVar.S = null;
-                ryeVar.j();
-                break;
-            default:
-                long j = ryeVar.b;
-                if (!ryeVar.d && ryeVar.y > 0.0f && (xb6Var = (xb6) ryeVar.r.getLayoutManager()) != null && xb6Var.M0() >= ryeVar.s.c.size() - 3) {
-                    if (!ryeVar.i()) {
-                        wwe wweVar = mk7.w1(ryeVar.a).m4;
-                        long j2 = -j;
-                        if (!wweVar.f(j2)) {
-                            wweVar.p(j2);
-                            break;
-                        }
-                    } else {
-                        ryeVar.j();
-                        break;
-                    }
-                }
-                break;
-        }
+    public final float a() {
+        return (-(this.b - (this.f << this.h))) * this.k.d;
+    }
+
+    public final float b() {
+        return (-(this.c - (this.g << this.h))) * this.k.d;
+    }
+
+    public final float c(int i) {
+        return (this.k.d * (1 << this.h)) / i;
     }
 }

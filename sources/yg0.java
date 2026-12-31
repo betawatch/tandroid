@@ -1,55 +1,59 @@
 // default package
 
-import android.graphics.Point;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class yg0 extends c4 {
-    public static final Parcelable.Creator<yg0> CREATOR = new mfg((byte) 14);
-    public qg0 H;
-    public byte[] I;
-    public boolean J;
-    public int a;
-    public String b;
-    public String c;
-    public int d;
-    public Point[] e;
-    public rg0 f;
-    public ug0 h;
-    public vg0 n;
-    public xg0 r;
-    public wg0 s;
-    public sg0 w;
-    public og0 x;
-    public pg0 y;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class yg0 extends kpa {
+    public final /* synthetic */ byte R0;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        int i2 = this.a;
-        n0i.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        n0i.l(parcel, 3, this.b);
-        n0i.l(parcel, 4, this.c);
-        int i3 = this.d;
-        n0i.q(parcel, 5, 4);
-        parcel.writeInt(i3);
-        n0i.o(parcel, 6, this.e, i);
-        n0i.k(parcel, 7, this.f, i);
-        n0i.k(parcel, 8, this.h, i);
-        n0i.k(parcel, 9, this.n, i);
-        n0i.k(parcel, 10, this.r, i);
-        n0i.k(parcel, 11, this.s, i);
-        n0i.k(parcel, 12, this.w, i);
-        n0i.k(parcel, 13, this.x, i);
-        n0i.k(parcel, 14, this.y, i);
-        n0i.k(parcel, 15, this.H, i);
-        n0i.c(parcel, 16, this.I);
-        boolean z = this.J;
-        n0i.q(parcel, 17, 4);
-        parcel.writeInt(z ? 1 : 0);
-        n0i.s(parcel, r);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ yg0(Context context, byte b) {
+        super(context);
+        this.R0 = b;
+    }
+
+    @Override // kpa
+    public final boolean k(CharSequence charSequence) {
+        switch (this.R0) {
+            case 0:
+                return l(wx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+            case 1:
+            case 2:
+            case 3:
+            default:
+                return super.k(charSequence);
+            case 4:
+                return l(wx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+            case 5:
+                return l(wx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+            case 6:
+                return l(wx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+        }
+    }
+
+    @Override // kpa
+    public final boolean l(CharSequence charSequence, boolean z) {
+        switch (this.R0) {
+            case 1:
+                return super.l(wx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), z);
+            case 2:
+                return super.l(wx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), z);
+            default:
+                return super.l(charSequence, z);
+        }
+    }
+
+    @Override // kpa, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.R0) {
+            case 3:
+                super.onMeasure(i, i2);
+                setPivotY(getMeasuredHeight() / 2.0f);
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
     }
 }

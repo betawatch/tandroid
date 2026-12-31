@@ -1,119 +1,101 @@
 // default package
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.app.Activity;
+import android.graphics.Bitmap;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ab8 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ db8 b;
+public final class ab8 implements pu5 {
+    public final /* synthetic */ xb8 a;
 
-    public /* synthetic */ ab8(db8 db8Var, byte b) {
-        this.a = b;
-        this.b = db8Var;
+    public ab8(xb8 xb8Var) {
+        this.a = xb8Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final byte b2 = 1;
-        final db8 db8Var = this.b;
-        switch (b) {
-            case 0:
-                nm.h3(new Runnable() { // from class: cb8
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        int i;
-                        int i2;
-                        switch (b2) {
-                            case 0:
-                                db8 db8Var2 = db8Var;
-                                TLRPC.TL_error tL_error2 = tL_error;
-                                if (tL_error2 != null && "SRP_ID_INVALID".equals(tL_error2.text)) {
-                                    rnd rndVar = new rnd();
-                                    i = ((e) db8Var2.e).currentAccount;
-                                    ConnectionsManager.getInstance(i).sendRequest(rndVar, new ab8(db8Var2, (byte) 3), 8);
-                                    break;
-                                } else {
-                                    Utilities.e.b(new s28((Object) db8Var2, (Object) db8Var2.b, (Object) db8Var2.d, (byte) 6));
-                                    break;
-                                }
-                                break;
-                            default:
-                                db8 db8Var3 = db8Var;
-                                TLRPC.TL_error tL_error3 = tL_error;
-                                mb8 mb8Var = db8Var3.e;
-                                if (tL_error3 != null && "SRP_ID_INVALID".equals(tL_error3.text)) {
-                                    rnd rndVar2 = new rnd();
-                                    i2 = ((e) mb8Var).currentAccount;
-                                    ConnectionsManager.getInstance(i2).sendRequest(rndVar2, new ab8(db8Var3, (byte) 4), 8);
-                                    break;
-                                } else {
-                                    if (mb8Var.H == null) {
-                                        mb8Var.H = new r5d();
-                                    }
-                                    db8Var3.a();
-                                    break;
-                                }
-                        }
-                    }
-                });
-                break;
-            case 1:
-                nm.h3(new bb8(db8Var, tLObject, tL_error));
-                break;
-            case 2:
-                final byte b3 = 0;
-                nm.h3(new Runnable() { // from class: cb8
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        int i;
-                        int i2;
-                        switch (b3) {
-                            case 0:
-                                db8 db8Var2 = db8Var;
-                                TLRPC.TL_error tL_error2 = tL_error;
-                                if (tL_error2 != null && "SRP_ID_INVALID".equals(tL_error2.text)) {
-                                    rnd rndVar = new rnd();
-                                    i = ((e) db8Var2.e).currentAccount;
-                                    ConnectionsManager.getInstance(i).sendRequest(rndVar, new ab8(db8Var2, (byte) 3), 8);
-                                    break;
-                                } else {
-                                    Utilities.e.b(new s28((Object) db8Var2, (Object) db8Var2.b, (Object) db8Var2.d, (byte) 6));
-                                    break;
-                                }
-                                break;
-                            default:
-                                db8 db8Var3 = db8Var;
-                                TLRPC.TL_error tL_error3 = tL_error;
-                                mb8 mb8Var = db8Var3.e;
-                                if (tL_error3 != null && "SRP_ID_INVALID".equals(tL_error3.text)) {
-                                    rnd rndVar2 = new rnd();
-                                    i2 = ((e) mb8Var).currentAccount;
-                                    ConnectionsManager.getInstance(i2).sendRequest(rndVar2, new ab8(db8Var3, (byte) 4), 8);
-                                    break;
-                                } else {
-                                    if (mb8Var.H == null) {
-                                        mb8Var.H = new r5d();
-                                    }
-                                    db8Var3.a();
-                                    break;
-                                }
-                        }
-                    }
-                });
-                break;
-            case 3:
-                nm.h3(new bb8(db8Var, tL_error, tLObject, b2));
-                break;
-            default:
-                nm.h3(new bb8(db8Var, tL_error, tLObject, (byte) 2));
-                break;
+    @Override // pu5
+    public final boolean B() {
+        return false;
+    }
+
+    @Override // pu5
+    public final boolean C(int[] iArr) {
+        return false;
+    }
+
+    @Override // pu5
+    public final void L(ds6 ds6Var, bmf bmfVar, boolean z, int i, boolean z2, long j) {
+        l5 accountInstance;
+        l5 accountInstance2;
+        l5 accountInstance3;
+        xb8 xb8Var = this.a;
+        e0d e0dVar = xb8Var.s1.a;
+        if (e0dVar == null || (e0dVar instanceof h0d)) {
+            return;
         }
+        e0dVar.dialogId = xb8Var.f1;
+        if (ds6Var.b) {
+            accountInstance3 = xb8Var.getAccountInstance();
+            String str = ds6Var.I;
+            hba.a0(ds6Var.x, i, xb8Var.f1, 0L, j, 0L, accountInstance3, null, null, null, null, null, null, e0dVar, bmfVar, ds6Var.a, str, null, ds6Var.n, null, z, false, ds6Var.M);
+        } else if (ds6Var.h != null) {
+            accountInstance2 = xb8Var.getAccountInstance();
+            hba.Y(accountInstance2, ds6Var.h, ds6Var.c, null, xb8Var.f1, null, null, null, ds6Var.n, ds6Var.r, null, ds6Var.x, null, bmfVar, z, i, false, ds6Var.a, null, 0L, j, 0L, null);
+        } else if (ds6Var.I != null) {
+            accountInstance = xb8Var.getAccountInstance();
+            hba.Y(accountInstance, ds6Var.I, ds6Var.c, null, xb8Var.f1, null, null, null, ds6Var.n, ds6Var.r, null, ds6Var.x, null, bmfVar, z, i, false, ds6Var.a, null, 0L, j, 0L, null);
+        }
+        xb8Var.U(j <= 0);
+    }
+
+    @Override // pu5
+    public final boolean N() {
+        return false;
+    }
+
+    @Override // pu5
+    public final boolean U(int[] iArr) {
+        return false;
+    }
+
+    @Override // pu5
+    public final void a0(ArrayList arrayList) {
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((Bitmap) obj).recycle();
+        }
+    }
+
+    @Override // pu5
+    public final float d() {
+        return 0.0f;
+    }
+
+    @Override // pu5
+    public final int getClassGuid() {
+        return this.a.d2;
+    }
+
+    @Override // pu5
+    public final View getFragmentView() {
+        return this.a;
+    }
+
+    @Override // pu5
+    public final Activity getParentActivity() {
+        return pm.X(this.a.getContext());
+    }
+
+    @Override // pu5
+    public final boolean z() {
+        return false;
+    }
+
+    @Override // pu5
+    public final void u(Bitmap bitmap) {
     }
 }

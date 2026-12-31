@@ -1,19 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class i20 {
-    public float a = 1.0f;
+public final class i20 extends Exception {
+    public final int a;
+    public final boolean b;
 
-    public abstract short a();
-
-    public int b() {
-        return -1;
+    public i20(int i, boolean z) {
+        super(loa.k(i, "AudioOutput write failed: "));
+        this.b = z;
+        this.a = i;
     }
-
-    public abstract boolean c();
-
-    public abstract void d();
-
-    public abstract void e(int i, int i2);
 }

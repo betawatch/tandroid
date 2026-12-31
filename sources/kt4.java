@@ -1,60 +1,60 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+import android.animation.ValueAnimator;
+import android.graphics.drawable.GradientDrawable;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class kt4 extends Drawable {
-    public Drawable a;
-    public float b;
-    public int c;
+public final /* synthetic */ class kt4 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mt4 b;
 
-    public final void a(int i) {
-        if (this.c != i) {
-            this.c = i;
-            setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
+    public /* synthetic */ kt4(mt4 mt4Var, byte b) {
+        this.a = b;
+        this.b = mt4Var;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        mt4 mt4Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mt4Var.R = floatValue;
+                mt4Var.d(en2.f(floatValue, mt4Var.P[2], mt4Var.Q[2]));
+                mt4Var.n.setTextColor(en2.f(mt4Var.R, mt4Var.P[3], mt4Var.Q[3]));
+                int[] iArr = mt4Var.P;
+                int f = en2.f(0.25f, iArr[1], iArr[2]);
+                int[] iArr2 = mt4Var.Q;
+                int f2 = en2.f(mt4Var.R, f, en2.f(0.25f, iArr2[1], iArr2[2]));
+                GradientDrawable gradientDrawable = mt4Var.r;
+                if (gradientDrawable != null) {
+                    gradientDrawable.setColor(f2);
+                }
+                i39[] i39VarArr = mt4Var.I;
+                if (i39VarArr != null) {
+                    for (i39 i39Var : i39VarArr) {
+                        ave.G1(i39Var.getBackground(), f2, false);
+                    }
+                }
+                mt4Var.invalidate();
+                break;
+            case 1:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mt4Var.y = floatValue2;
+                mt4Var.h.setTranslationY(mt4Var.x + floatValue2);
+                mt4Var.n.setTranslationY(floatValue2);
+                mt4Var.invalidate();
+                break;
+            case 2:
+                mt4Var.b0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mt4Var.invalidate();
+                break;
+            default:
+                mt4Var.c0 = c50.y((float) Math.pow((r6 * 2.0f) - 2.0f, 2.0d), 0.075f, ((Float) valueAnimator.getAnimatedValue()).floatValue(), 1.0f);
+                mt4Var.invalidate();
+                break;
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        float f = this.b;
-        Drawable drawable = this.a;
-        if (f == 1.0f) {
-            drawable.setBounds(bounds);
-        } else {
-            drawable.setBounds((int) mob.x(bounds.width(), 2.0f, f, bounds.centerX()), (int) mob.x(bounds.height(), 2.0f, f, bounds.centerY()), (int) h50.B(bounds.width(), 2.0f, f, bounds.centerX()), (int) h50.B(bounds.height(), 2.0f, f, bounds.centerY()));
-        }
-        drawable.draw(canvas);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final ColorFilter getColorFilter() {
-        Drawable drawable = this.a;
-        if (drawable != null) {
-            return drawable.getColorFilter();
-        }
-        return null;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
     }
 }

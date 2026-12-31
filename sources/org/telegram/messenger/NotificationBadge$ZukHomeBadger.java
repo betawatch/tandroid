@@ -4,17 +4,17 @@ import android.net.Uri;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public class NotificationBadge$ZukHomeBadger implements sw7 {
+public class NotificationBadge$ZukHomeBadger implements ks7 {
     public final Uri a = Uri.parse("content://com.android.badge/badge");
 
-    @Override // sw7
+    @Override // ks7
     public final void a(int i) {
-        nm.h3(new lv7(this, y69.i(i, "app_badge_count"), (byte) 6));
+        pm.h3(new dr7(this, dd8.h(i, "app_badge_count"), (byte) 6));
     }
 
-    @Override // sw7
+    @Override // ks7
     public final List b() {
         return Collections.singletonList("com.zui.launcher");
     }

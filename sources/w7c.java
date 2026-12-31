@@ -1,29 +1,39 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class w7c extends t7c {
-    public g8c peer;
-    public int top_msg_id;
+public abstract class w7c extends TLObject {
+    public long access_hash;
+    public long user_id;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "inputNotifyForumTopic";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = g8c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.top_msg_id = inputSerializedData.readInt32(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1548122514);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.top_msg_id);
+    public static w7c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject y7cVar;
+        switch (i) {
+            case -1182234929:
+                y7cVar = new y7c();
+                break;
+            case -668391402:
+                y7cVar = new c8c();
+                break;
+            case -233744186:
+                y7cVar = new x7c();
+                break;
+            case -138301121:
+                y7cVar = new b8c();
+                break;
+            case 497305826:
+                y7cVar = new z7c();
+                break;
+            case 756118935:
+                y7cVar = new a8c();
+                break;
+            default:
+                y7cVar = null;
+                break;
+        }
+        return (w7c) TLObject.TLdeserialize("InputUser", y7cVar, inputSerializedData, i, z);
     }
 }

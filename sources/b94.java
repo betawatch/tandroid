@@ -1,378 +1,64 @@
 // default package
 
-import android.util.Log;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.Serializable;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class b94 {
+public final class b94 extends Exception {
+    public static final vd9 b;
     public final int a;
-    public final int b;
-    public final long c;
-    public final byte[] d;
 
-    public b94(long j, byte[] bArr, int i, int i2) {
+    static {
+        mr5 mr5Var = new mr5(4, (byte) 6);
+        mr5Var.J("ERROR_CODE_FAILED_RUNTIME_CHECK", 1001);
+        mr5Var.J("ERROR_CODE_IO_UNSPECIFIED", 2000);
+        mr5Var.J("ERROR_CODE_IO_NETWORK_CONNECTION_FAILED", 2001);
+        mr5Var.J("ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT", 2002);
+        mr5Var.J("ERROR_CODE_IO_INVALID_HTTP_CONTENT_TYPE", 2003);
+        mr5Var.J("ERROR_CODE_IO_BAD_HTTP_STATUS", 2004);
+        mr5Var.J("ERROR_CODE_IO_FILE_NOT_FOUND", 2005);
+        mr5Var.J("ERROR_CODE_IO_NO_PERMISSION", 2006);
+        mr5Var.J("ERROR_CODE_IO_CLEARTEXT_NOT_PERMITTED", 2007);
+        mr5Var.J("ERROR_CODE_IO_READ_POSITION_OUT_OF_RANGE", 2008);
+        mr5Var.J("ERROR_CODE_DECODER_INIT_FAILED", 3001);
+        mr5Var.J("ERROR_CODE_DECODING_FAILED", 3002);
+        mr5Var.J("ERROR_CODE_DECODING_FORMAT_UNSUPPORTED", 3003);
+        mr5Var.J("ERROR_CODE_ENCODER_INIT_FAILED", 4001);
+        mr5Var.J("ERROR_CODE_ENCODING_FAILED", 4002);
+        mr5Var.J("ERROR_CODE_ENCODING_FORMAT_UNSUPPORTED", 4003);
+        mr5Var.J("ERROR_CODE_VIDEO_FRAME_PROCESSING_FAILED", 5001);
+        mr5Var.J("ERROR_CODE_AUDIO_PROCESSING_FAILED", 6001);
+        mr5Var.J("ERROR_CODE_MUXING_FAILED", 7001);
+        mr5Var.J("ERROR_CODE_MUXING_TIMEOUT", 7002);
+        mr5Var.J("ERROR_CODE_MUXING_APPEND", 7003);
+        b = mr5Var.H();
+    }
+
+    public b94(String str, Throwable th, int i, int i2) {
+        super(str, th);
         this.a = i;
-        this.b = i2;
-        this.c = j;
-        this.d = bArr;
+        SystemClock.elapsedRealtime();
     }
 
-    public static b94 a(long j, ByteOrder byteOrder) {
-        long[] jArr = {j};
-        ByteBuffer wrap = ByteBuffer.wrap(new byte[f94.F[4]]);
-        wrap.order(byteOrder);
-        wrap.putInt((int) jArr[0]);
-        return new b94(4, 1, wrap.array());
+    public static b94 a(int i, Throwable th) {
+        return new b94("Asset loader error", th, i, 0);
     }
 
-    public static b94 b(d94 d94Var, ByteOrder byteOrder) {
-        d94[] d94VarArr = {d94Var};
-        ByteBuffer wrap = ByteBuffer.wrap(new byte[f94.F[5]]);
-        wrap.order(byteOrder);
-        d94 d94Var2 = d94VarArr[0];
-        wrap.putInt((int) d94Var2.a);
-        wrap.putInt((int) d94Var2.b);
-        return new b94(5, 1, wrap.array());
+    public static b94 b(k40 k40Var, String str) {
+        StringBuilder p = qp8.p("Audio error: ", str, ", audioFormat=");
+        p.append(k40Var.a);
+        return new b94(p.toString(), k40Var, 6001, 0);
     }
 
-    public static b94 c(int i, ByteOrder byteOrder) {
-        ByteBuffer wrap = ByteBuffer.wrap(new byte[f94.F[3]]);
-        wrap.order(byteOrder);
-        wrap.putShort((short) new int[]{i}[0]);
-        return new b94(3, 1, wrap.array());
+    public static b94 c(Exception exc, int i, k44 k44Var) {
+        return new b94("Codec exception: " + k44Var, exc, i, 0);
     }
 
-    public final double d(ByteOrder byteOrder) {
-        Object g = g(byteOrder);
-        if (g == null) {
-            throw new NumberFormatException("NULL can't be converted to a double value");
-        }
-        if (g instanceof String) {
-            return Double.parseDouble((String) g);
-        }
-        if (g instanceof long[]) {
-            if (((long[]) g).length == 1) {
-                return r3[0];
-            }
-            throw new NumberFormatException("There are more than one component");
-        }
-        if (g instanceof int[]) {
-            if (((int[]) g).length == 1) {
-                return r3[0];
-            }
-            throw new NumberFormatException("There are more than one component");
-        }
-        if (g instanceof double[]) {
-            double[] dArr = (double[]) g;
-            if (dArr.length == 1) {
-                return dArr[0];
-            }
-            throw new NumberFormatException("There are more than one component");
-        }
-        if (!(g instanceof d94[])) {
-            throw new NumberFormatException("Couldn't find a double value");
-        }
-        d94[] d94VarArr = (d94[]) g;
-        if (d94VarArr.length != 1) {
-            throw new NumberFormatException("There are more than one component");
-        }
-        d94 d94Var = d94VarArr[0];
-        return d94Var.a / d94Var.b;
+    public static b94 d(Exception exc) {
+        return exc instanceof RuntimeException ? new b94("Unexpected runtime error", exc, 1001, 0) : new b94("Unexpected error", exc, 1000, 0);
     }
 
-    public final int e(ByteOrder byteOrder) {
-        Object g = g(byteOrder);
-        if (g == null) {
-            throw new NumberFormatException("NULL can't be converted to a integer value");
-        }
-        if (g instanceof String) {
-            return Integer.parseInt((String) g);
-        }
-        if (g instanceof long[]) {
-            long[] jArr = (long[]) g;
-            if (jArr.length == 1) {
-                return (int) jArr[0];
-            }
-            throw new NumberFormatException("There are more than one component");
-        }
-        if (!(g instanceof int[])) {
-            throw new NumberFormatException("Couldn't find a integer value");
-        }
-        int[] iArr = (int[]) g;
-        if (iArr.length == 1) {
-            return iArr[0];
-        }
-        throw new NumberFormatException("There are more than one component");
-    }
-
-    public final String f(ByteOrder byteOrder) {
-        Object g = g(byteOrder);
-        if (g == null) {
-            return null;
-        }
-        if (g instanceof String) {
-            return (String) g;
-        }
-        StringBuilder sb = new StringBuilder();
-        int i = 0;
-        if (g instanceof long[]) {
-            long[] jArr = (long[]) g;
-            while (i < jArr.length) {
-                sb.append(jArr[i]);
-                i++;
-                if (i != jArr.length) {
-                    sb.append(",");
-                }
-            }
-            return sb.toString();
-        }
-        if (g instanceof int[]) {
-            int[] iArr = (int[]) g;
-            while (i < iArr.length) {
-                sb.append(iArr[i]);
-                i++;
-                if (i != iArr.length) {
-                    sb.append(",");
-                }
-            }
-            return sb.toString();
-        }
-        if (g instanceof double[]) {
-            double[] dArr = (double[]) g;
-            while (i < dArr.length) {
-                sb.append(dArr[i]);
-                i++;
-                if (i != dArr.length) {
-                    sb.append(",");
-                }
-            }
-            return sb.toString();
-        }
-        if (!(g instanceof d94[])) {
-            return null;
-        }
-        d94[] d94VarArr = (d94[]) g;
-        while (i < d94VarArr.length) {
-            sb.append(d94VarArr[i].a);
-            sb.append('/');
-            sb.append(d94VarArr[i].b);
-            i++;
-            if (i != d94VarArr.length) {
-                sb.append(",");
-            }
-        }
-        return sb.toString();
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Not initialized variable reg: 4, insn: 0x0105: MOVE (r3 I:??[OBJECT, ARRAY]) = (r4 I:??[OBJECT, ARRAY]) (LINE:262), block:B:105:0x0105 */
-    /* JADX WARN: Removed duplicated region for block: B:108:0x0131 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /* JADX WARN: Type inference failed for: r13v14, types: [int[]] */
-    /* JADX WARN: Type inference failed for: r13v15, types: [long[]] */
-    /* JADX WARN: Type inference failed for: r13v16, types: [d94[]] */
-    /* JADX WARN: Type inference failed for: r13v17, types: [int[]] */
-    /* JADX WARN: Type inference failed for: r13v18, types: [int[]] */
-    /* JADX WARN: Type inference failed for: r13v19, types: [d94[]] */
-    /* JADX WARN: Type inference failed for: r13v20, types: [double[]] */
-    /* JADX WARN: Type inference failed for: r13v21, types: [java.io.Serializable] */
-    /* JADX WARN: Type inference failed for: r13v22, types: [double[]] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Serializable g(ByteOrder byteOrder) {
-        a94 a94Var;
-        InputStream inputStream;
-        String str;
-        byte b;
-        ?? r13;
-        byte[] bArr = this.d;
-        InputStream inputStream2 = null;
-        try {
-            try {
-                a94Var = new a94(bArr);
-                try {
-                    a94Var.b = byteOrder;
-                    int i = this.a;
-                    int i2 = 0;
-                    int i3 = this.b;
-                    switch (i) {
-                        case 1:
-                        case 6:
-                            if (bArr.length != 1 || (b = bArr[0]) < 0 || b > 1) {
-                                str = new String(bArr, f94.O);
-                                try {
-                                    a94Var.close();
-                                    return str;
-                                } catch (IOException e) {
-                                    Log.e("ExifInterface", "IOException occurred while closing InputStream", e);
-                                    return str;
-                                }
-                            }
-                            String str2 = new String(new char[]{(char) (b + 48)});
-                            try {
-                                a94Var.close();
-                                return str2;
-                            } catch (IOException e2) {
-                                Log.e("ExifInterface", "IOException occurred while closing InputStream", e2);
-                                return str2;
-                            }
-                        case 2:
-                        case 7:
-                            if (i3 >= f94.G.length) {
-                                int i4 = 0;
-                                while (true) {
-                                    byte[] bArr2 = f94.G;
-                                    if (i4 >= bArr2.length) {
-                                        i2 = bArr2.length;
-                                    } else if (bArr[i4] == bArr2[i4]) {
-                                        i4++;
-                                    }
-                                }
-                            }
-                            StringBuilder sb = new StringBuilder();
-                            while (i2 < i3) {
-                                byte b2 = bArr[i2];
-                                if (b2 == 0) {
-                                    str = sb.toString();
-                                    a94Var.close();
-                                    return str;
-                                }
-                                if (b2 >= 32) {
-                                    sb.append((char) b2);
-                                } else {
-                                    sb.append('?');
-                                }
-                                i2++;
-                            }
-                            str = sb.toString();
-                            a94Var.close();
-                            return str;
-                        case 3:
-                            r13 = new int[i3];
-                            while (i2 < i3) {
-                                r13[i2] = a94Var.readUnsignedShort();
-                                i2++;
-                            }
-                            try {
-                                a94Var.close();
-                                return r13;
-                            } catch (IOException e3) {
-                                Log.e("ExifInterface", "IOException occurred while closing InputStream", e3);
-                                return r13;
-                            }
-                        case 4:
-                            r13 = new long[i3];
-                            while (i2 < i3) {
-                                r13[i2] = a94Var.readInt() & 4294967295L;
-                                i2++;
-                            }
-                            a94Var.close();
-                            return r13;
-                        case 5:
-                            r13 = new d94[i3];
-                            while (i2 < i3) {
-                                r13[i2] = new d94(a94Var.readInt() & 4294967295L, a94Var.readInt() & 4294967295L);
-                                i2++;
-                            }
-                            a94Var.close();
-                            return r13;
-                        case 8:
-                            r13 = new int[i3];
-                            while (i2 < i3) {
-                                r13[i2] = a94Var.readShort();
-                                i2++;
-                            }
-                            a94Var.close();
-                            return r13;
-                        case 9:
-                            r13 = new int[i3];
-                            while (i2 < i3) {
-                                r13[i2] = a94Var.readInt();
-                                i2++;
-                            }
-                            a94Var.close();
-                            return r13;
-                        case 10:
-                            r13 = new d94[i3];
-                            while (i2 < i3) {
-                                r13[i2] = new d94(a94Var.readInt(), a94Var.readInt());
-                                i2++;
-                            }
-                            a94Var.close();
-                            return r13;
-                        case 11:
-                            r13 = new double[i3];
-                            while (i2 < i3) {
-                                r13[i2] = a94Var.readFloat();
-                                i2++;
-                            }
-                            a94Var.close();
-                            return r13;
-                        case 12:
-                            r13 = new double[i3];
-                            while (i2 < i3) {
-                                r13[i2] = a94Var.readDouble();
-                                i2++;
-                            }
-                            a94Var.close();
-                            return r13;
-                        default:
-                            try {
-                                a94Var.close();
-                                return null;
-                            } catch (IOException e4) {
-                                Log.e("ExifInterface", "IOException occurred while closing InputStream", e4);
-                                return null;
-                            }
-                    }
-                } catch (IOException e5) {
-                    e = e5;
-                    Log.w("ExifInterface", "IOException occurred during reading a value", e);
-                    if (a94Var != null) {
-                        try {
-                            a94Var.close();
-                        } catch (IOException e6) {
-                            Log.e("ExifInterface", "IOException occurred while closing InputStream", e6);
-                        }
-                    }
-                    return null;
-                }
-            } catch (Throwable th) {
-                th = th;
-                inputStream2 = inputStream;
-                if (inputStream2 != null) {
-                    try {
-                        inputStream2.close();
-                    } catch (IOException e7) {
-                        Log.e("ExifInterface", "IOException occurred while closing InputStream", e7);
-                    }
-                }
-                throw th;
-            }
-        } catch (IOException e8) {
-            e = e8;
-            a94Var = null;
-        } catch (Throwable th2) {
-            th = th2;
-            if (inputStream2 != null) {
-            }
-            throw th;
-        }
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("(");
-        sb.append(f94.E[this.a]);
-        sb.append(", data length:");
-        return mob.k(sb, this.d.length, ")");
-    }
-
-    public b94(int i, int i2, byte[] bArr) {
-        this(-1L, bArr, i, i2);
+    public static b94 e(kmf kmfVar) {
+        return new b94("Video frame processing error", kmfVar, 5001, 0);
     }
 }

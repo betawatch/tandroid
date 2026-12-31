@@ -1,89 +1,30 @@
 // default package
 
-import android.os.Binder;
-import android.os.IBinder;
-import android.os.Parcel;
-import java.lang.ref.WeakReference;
+import android.net.Uri;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class jw6 extends Binder implements yq5 {
-    public final WeakReference a;
+public final class jw6 {
+    public static final String b;
+    public final Uri a;
 
-    public jw6() {
-        attachInterface(this, "android.support.v4.media.session.IMediaControllerCallback");
-        this.a = new WeakReference(null);
+    static {
+        String str = pjf.a;
+        b = "0";
     }
 
-    @Override // yq5
-    public final void g(int i) {
-        if (this.a.get() == null) {
-            return;
-        }
-        cze.e();
+    public jw6(lh3 lh3Var) {
+        this.a = (Uri) lh3Var.b;
     }
 
-    @Override // yq5
-    public final void i(int i) {
-        if (this.a.get() == null) {
-            return;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            return (obj instanceof jw6) && this.a.equals(((jw6) obj).a);
         }
-        cze.e();
+        return true;
     }
 
-    @Override // yq5
-    public final void j(vp8 vp8Var) {
-        if (this.a.get() == null) {
-            return;
-        }
-        cze.e();
-    }
-
-    @Override // android.os.Binder
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i == 3) {
-            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-            j(parcel.readInt() != 0 ? vp8.CREATOR.createFromParcel(parcel) : null);
-            return true;
-        }
-        if (i == 9) {
-            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-            g(parcel.readInt());
-            return true;
-        }
-        if (i == 1598968902) {
-            parcel2.getClass();
-            parcel2.writeString("android.support.v4.media.session.IMediaControllerCallback");
-            return true;
-        }
-        WeakReference weakReference = this.a;
-        switch (i) {
-            case 11:
-                parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-                parcel.readInt();
-                if (weakReference.get() != null) {
-                    cze.e();
-                    return false;
-                }
-                return true;
-            case 12:
-                parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-                i(parcel.readInt());
-                return true;
-            case 13:
-                parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-                if (weakReference.get() != null) {
-                    cze.e();
-                    return false;
-                }
-                return true;
-            default:
-                return super.onTransact(i, parcel, parcel2, i2);
-        }
-    }
-
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this;
+    public final int hashCode() {
+        return this.a.hashCode() * 31;
     }
 }

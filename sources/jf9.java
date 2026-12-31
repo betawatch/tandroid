@@ -1,229 +1,174 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class jf9 extends LinearLayout {
-    public final ArrayList a;
-    public final if9 b;
-    public final FrameLayout c;
-    public final FrameLayout d;
-    public final od6 e;
+public final class jf9 extends Drawable {
+    public final al3 e;
+    public final al3 f;
+    public float h;
+    public float i;
+    public final Rect a = new Rect();
+    public final t43 b = dv3.b;
+    public final int c = pm.M(24.0f);
+    public final int d = pm.M(24.0f);
+    public long g = -1;
 
-    public jf9(Context context) {
-        super(context);
-        this.a = new ArrayList();
-        setOrientation(1);
-        setClipChildren(false);
-        FrameLayout frameLayout = new FrameLayout(getContext());
-        this.c = frameLayout;
-        frameLayout.setClipChildren(false);
-        FrameLayout frameLayout2 = new FrameLayout(getContext());
-        this.d = frameLayout2;
-        frameLayout2.setClipChildren(false);
-        frameLayout.addView(frameLayout2, euh.d(-1, 70.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
-        sn8 sn8Var = new sn8(context, (byte) 7);
-        ImageView imageView = new ImageView(sn8Var.getContext());
-        imageView.setImageResource(R.drawable.msg_arrow_avatar);
-        ane.s(imageView, yle.y6, null, PorterDuff.Mode.SRC_ATOP);
-        sn8Var.addView(imageView);
-        frameLayout.addView(sn8Var, euh.e(24, 24, 17));
-        if9 if9Var = new if9(context);
-        this.b = if9Var;
-        if9Var.setLayerType(2, null);
-        frameLayout.addView(if9Var, euh.e(70, 70, 17));
-        addView(frameLayout, euh.k(0.0f, 15.0f, 0.0f, 0.0f, -1, 70));
-        TextView textView = new TextView(context);
-        textView.setTypeface(nm.o());
-        textView.setText(fj6.M0(2131753276, null));
-        textView.setTextSize(1, 20.0f);
-        ane.X(textView, yle.A6, null);
-        addView(textView, euh.t(-2, -2, 1, 0, 15, 0, 7));
-        od6 od6Var = new od6(getContext(), null);
-        this.e = od6Var;
-        od6Var.setTextSize(1, 14.0f);
-        od6Var.setGravity(1);
-        ane.X(od6Var, yle.d5, null);
-        od6Var.setLineSpacing(od6Var.getLineSpacingExtra(), od6Var.getLineSpacingMultiplier() * 1.1f);
-        addView(od6Var, euh.t(-2, -2, 1, 28, 0, 28, 18));
+    public jf9() {
+        al3 al3Var = new al3();
+        this.e = al3Var;
+        al3Var.b.setColor(-2130706433);
+        al3 al3Var2 = new al3();
+        this.f = al3Var2;
+        al3Var2.b.setColor(-2130706433);
     }
 
-    public final void a(bxb bxbVar, ArrayList arrayList) {
-        ArrayList arrayList2;
-        FrameLayout frameLayout;
-        if9 if9Var;
-        FrameLayout frameLayout2;
-        FrameLayout frameLayout3;
-        ArrayList arrayList3 = new ArrayList(arrayList.size());
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            arrayList3.add(mk7.w1(t9f.w0).O0(Long.valueOf(-gj3.n(((fjc) obj).peer))));
+    public final void a(Canvas canvas, float f) {
+        Rect bounds = getBounds();
+        float interpolation = this.b.getInterpolation(f);
+        int M = (int) (pm.M(2.0f) * this.h);
+        Rect rect = this.a;
+        rect.left = M;
+        int M2 = bounds.bottom - ((int) (pm.M(6.0f) * this.i));
+        rect.bottom = M2;
+        rect.right = bounds.right - rect.left;
+        rect.top = M2 - ((int) (pm.M(4.0f) * this.i));
+        al3 al3Var = this.f;
+        al3Var.setBounds(rect);
+        al3Var.draw(canvas);
+        int M3 = pm.M(12.0f);
+        rect.right = M3;
+        rect.left = M3;
+        int M4 = pm.M(8.0f);
+        rect.bottom = M4;
+        rect.top = M4;
+        rect.inset(-pm.M(pm.Y1(interpolation, 10, 11)), -pm.M(pm.Y1(interpolation, 2, 3)));
+        al3 al3Var2 = this.e;
+        al3Var2.setBounds(rect);
+        al3Var2.setAlpha(pm.Y1(interpolation, 128, ws7.d4));
+        al3Var2.draw(canvas);
+    }
+
+    public final void b(Canvas canvas, float f) {
+        Rect bounds = getBounds();
+        float interpolation = this.b.getInterpolation(f);
+        int M = (int) (pm.M(2.0f) * this.h);
+        Rect rect = this.a;
+        rect.left = M;
+        int M2 = bounds.bottom - ((int) (pm.M(6.0f) * this.i));
+        rect.bottom = M2;
+        rect.right = bounds.right - rect.left;
+        rect.top = M2 - ((int) (pm.M(4.0f) * this.i));
+        rect.offset(0, pm.M(pm.Y1(interpolation, 0, -8)));
+        al3 al3Var = this.f;
+        al3Var.setBounds(rect);
+        al3Var.draw(canvas);
+        rect.left = (int) (pm.O(pm.Y1(interpolation, 1, 2)) * this.h);
+        int O = (int) (pm.O(pm.Y1(interpolation, 5, 6)) * this.i);
+        rect.top = O;
+        rect.right = bounds.right - rect.left;
+        rect.bottom = O + ((int) (pm.O(pm.Y1(interpolation, 6, 4)) * this.i));
+        rect.offset(0, pm.M(pm.Y1(interpolation, 0, 8)));
+        al3 al3Var2 = this.e;
+        al3Var2.setBounds(rect);
+        al3Var2.setAlpha(ws7.d4);
+        al3Var2.draw(canvas);
+    }
+
+    public final void c(Canvas canvas, float f) {
+        Rect bounds = getBounds();
+        float interpolation = this.b.getInterpolation(f);
+        int M = (int) (pm.M(2.0f) * this.h);
+        Rect rect = this.a;
+        rect.left = M;
+        int M2 = bounds.bottom - ((int) (pm.M(6.0f) * this.i));
+        rect.bottom = M2;
+        rect.right = bounds.right - rect.left;
+        rect.top = M2 - ((int) (pm.M(4.0f) * this.i));
+        rect.offset(0, pm.M(-8.0f));
+        al3 al3Var = this.f;
+        al3Var.setBounds(rect);
+        al3Var.draw(canvas);
+        rect.left = (int) (pm.O(2.0f) * this.h);
+        int O = (int) (pm.O(6.0f) * this.i);
+        rect.top = O;
+        rect.right = bounds.right - rect.left;
+        rect.bottom = O + ((int) (pm.O(4.0f) * this.i));
+        rect.offset(0, pm.M(8.0f));
+        al3 al3Var2 = this.e;
+        al3Var2.setBounds(rect);
+        al3Var2.setAlpha(pm.Y1(interpolation, ws7.d4, 128));
+        al3Var2.draw(canvas);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        if (this.g <= 0) {
+            a(canvas, 0.0f);
+            return;
         }
-        ArrayList arrayList4 = new ArrayList();
-        ArrayList arrayList5 = new ArrayList();
-        i63 i63Var = i63.f;
-        int size2 = arrayList3.size();
-        int i3 = 0;
-        while (true) {
-            arrayList2 = this.a;
-            if (i3 >= size2) {
-                break;
-            }
-            Object obj2 = arrayList3.get(i3);
-            i3++;
-            bxb bxbVar2 = (bxb) obj2;
-            if (!arrayList2.contains(bxbVar2)) {
-                arrayList5.add(bxbVar2);
-            }
-        }
-        int size3 = arrayList2.size();
-        int i4 = 0;
-        while (i4 < size3) {
-            Object obj3 = arrayList2.get(i4);
-            i4++;
-            bxb bxbVar3 = (bxb) obj3;
-            if (!arrayList3.contains(bxbVar3)) {
-                arrayList4.add(bxbVar3);
-            }
-        }
-        ArrayList arrayList6 = new ArrayList();
-        int i5 = 0;
-        while (true) {
-            frameLayout = this.d;
-            if (i5 >= frameLayout.getChildCount()) {
-                break;
-            }
-            if9 if9Var2 = (if9) frameLayout.getChildAt(i5);
-            if (if9Var2.getTag() == null) {
-                arrayList6.add(if9Var2);
-            }
-            i5++;
-        }
-        int size4 = arrayList5.size();
-        int i6 = 0;
-        while (i6 < size4) {
-            Object obj4 = arrayList5.get(i6);
-            i6++;
-            bxb bxbVar4 = (bxb) obj4;
-            if9 if9Var3 = new if9(getContext());
-            if9Var3.setLayerType(2, null);
-            if9Var3.d = bxbVar4;
-            sd0 sd0Var = if9Var3.e;
-            sd0Var.o(bxbVar4);
-            if9Var3.a.g(bxbVar4, sd0Var);
-            int size5 = arrayList6.size();
-            frameLayout.addView(if9Var3, i, euh.e(70, 70, 17));
-            if9Var3.setTranslationX(nm.M(23.0f) * (-size5));
-            if9Var3.setAlpha(0.0f);
-            if9Var3.setScaleX(0.1f);
-            if9Var3.setScaleY(0.1f);
-            ArrayList arrayList7 = arrayList5;
-            if9Var3.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setInterpolator(i63Var).setDuration(200L).start();
-            if (size5 == 0) {
-                tw twVar = if9Var3.b;
-                twVar.setScaleY(1.0f);
-                twVar.setScaleX(1.0f);
-                twVar.setAlpha(1.0f);
-            }
-            arrayList5 = arrayList7;
-            i = 0;
-        }
-        ArrayList arrayList8 = arrayList5;
-        int size6 = arrayList4.size();
-        int i7 = 0;
-        while (true) {
-            int i8 = 1;
-            if (i7 >= size6) {
-                break;
-            }
-            Object obj5 = arrayList4.get(i7);
-            i7++;
-            bxb bxbVar5 = (bxb) obj5;
-            int size7 = arrayList6.size();
-            int i9 = 0;
-            while (true) {
-                if (i9 >= size7) {
-                    if9Var = null;
-                    break;
-                }
-                Object obj6 = arrayList6.get(i9);
-                i9++;
-                if9Var = (if9) obj6;
-                if (if9Var.d == bxbVar5) {
-                    break;
-                }
-            }
-            if (if9Var != null) {
-                if9Var.setTag("REMOVED");
-                if9Var.animate().alpha(0.0f).translationXBy(nm.M(23.0f)).scaleX(0.1f).scaleY(0.1f).setInterpolator(i63Var).setDuration(200L).setListener(new wa8((Object) this, (Object) if9Var, (byte) 8)).start();
-                int size8 = arrayList6.size();
-                int i10 = 0;
-                int i11 = 0;
-                while (i11 < size8) {
-                    Object obj7 = arrayList6.get(i11);
-                    i11++;
-                    if9 if9Var4 = (if9) obj7;
-                    int size9 = arrayList6.size() - 1;
-                    if (if9Var4 != if9Var) {
-                        i10++;
-                        ViewPropertyAnimator interpolator = if9Var4.animate().translationX((-(size9 - i10)) * nm.M(23.0f)).setInterpolator(i63Var);
-                        frameLayout3 = frameLayout;
-                        interpolator.setDuration(200L).start();
-                    } else {
-                        frameLayout3 = frameLayout;
-                    }
-                    frameLayout = frameLayout3;
-                    i8 = 1;
-                }
-                frameLayout2 = frameLayout;
-                if (h50.g(i8, arrayList6) == if9Var && arrayList6.size() > i8) {
-                    ((if9) h50.g(2, arrayList6)).b.setScaleY(0.1f);
-                    ((if9) arrayList6.get(arrayList6.size() - 2)).b.setScaleX(0.1f);
-                    ((if9) arrayList6.get(arrayList6.size() - 2)).b.animate().alpha(1.0f).scaleY(1.0f).scaleX(1.0f).setDuration(200L).setInterpolator(i63Var).start();
-                }
+        int currentTimeMillis = (int) (System.currentTimeMillis() - this.g);
+        int i = currentTimeMillis - 300;
+        if (i < 0) {
+            a(canvas, 0.0f);
+        } else if (i < 150) {
+            a(canvas, i / 150.0f);
+        } else {
+            int i2 = currentTimeMillis - 750;
+            if (i2 < 0) {
+                a(canvas, 1.0f);
+            } else if (i2 < 200) {
+                b(canvas, i2 / 200.0f);
             } else {
-                frameLayout2 = frameLayout;
+                int i3 = currentTimeMillis - 1250;
+                if (i3 < 0) {
+                    b(canvas, 1.0f);
+                } else if (i3 < 150) {
+                    c(canvas, i3 / 150.0f);
+                } else {
+                    c(canvas, 1.0f);
+                    if (currentTimeMillis - 1400 >= 100) {
+                        this.g = System.currentTimeMillis();
+                    }
+                }
             }
-            frameLayout = frameLayout2;
         }
-        FrameLayout frameLayout4 = frameLayout;
-        if9 if9Var5 = this.b;
-        if (if9Var5.d == null) {
-            if9Var5.d = bxbVar;
-            sd0 sd0Var2 = if9Var5.e;
-            sd0Var2.o(bxbVar);
-            if9Var5.a.g(bxbVar, sd0Var2);
-        }
-        arrayList2.removeAll(arrayList4);
-        arrayList2.addAll(arrayList8);
-        FrameLayout frameLayout5 = this.c;
-        frameLayout5.animate().cancel();
-        if (arrayList2.isEmpty() || arrayList2.size() == 1) {
-            frameLayout5.animate().setInterpolator(i63Var).translationX(0.0f).setDuration(200L).start();
-        } else {
-            frameLayout5.animate().setInterpolator(i63Var).translationX(nm.M(11.5f) * (arrayList2.size() - 1)).setDuration(200L).start();
-        }
-        if9Var5.animate().cancel();
-        frameLayout4.animate().cancel();
-        if (arrayList2.isEmpty()) {
-            frameLayout4.animate().setInterpolator(i63Var).translationX(0.0f).setDuration(200L).start();
-            if9Var5.animate().setInterpolator(i63Var).translationX(0.0f).setDuration(200L).start();
-        } else {
-            frameLayout4.animate().setInterpolator(i63Var).translationX(-nm.M(48.0f)).setDuration(200L).start();
-            if9Var5.animate().setInterpolator(i63Var).translationX(nm.M(48.0f)).setDuration(200L).start();
-        }
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return this.d;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return this.c;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        this.h = rect.width() / this.c;
+        this.i = rect.height() / this.d;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.e.setColorFilter(colorFilter);
+        this.f.setColorFilter(colorFilter);
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
     }
 }

@@ -1,54 +1,22 @@
 // default package
 
-import android.os.SystemClock;
-import org.telegram.messenger.a;
-import sun.misc.Unsafe;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class fu3 {
-    public static double a;
-    public static long b;
-    public static final mv2 c = new mv2("CLOSED", (byte) 3);
+public enum fu3 {
+    b(TimeUnit.NANOSECONDS),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(TimeUnit.MICROSECONDS),
+    c(TimeUnit.MILLISECONDS),
+    d(TimeUnit.SECONDS),
+    e(TimeUnit.MINUTES),
+    f(TimeUnit.HOURS),
+    h(TimeUnit.DAYS);
 
-    public static final Object a(k9a k9aVar, long j, lx4 lx4Var) {
-        while (true) {
-            k9a k9aVar2 = k9aVar;
-            while (true) {
-                if (k9aVar2.d >= j && !k9aVar2.d()) {
-                    return k9aVar2;
-                }
-                Object objectVolatile = ny.a.getObjectVolatile(k9aVar2, qt2.a);
-                mv2 mv2Var = c;
-                if (objectVolatile == mv2Var) {
-                    return mv2Var;
-                }
-                k9aVar = (k9a) ((qt2) objectVolatile);
-                if (k9aVar == null) {
-                    k9a k9aVar3 = (k9a) lx4Var.invoke(Long.valueOf(k9aVar2.d + 1), k9aVar2);
-                    while (true) {
-                        Unsafe unsafe = ny.a;
-                        long j2 = qt2.a;
-                        if (unsafe.compareAndSwapObject(k9aVar2, j2, (Object) null, k9aVar3)) {
-                            if (k9aVar2.d()) {
-                                k9aVar2.e();
-                            }
-                            k9aVar2 = k9aVar3;
-                        } else if (unsafe.getObjectVolatile(k9aVar2, j2) != null) {
-                            break;
-                        }
-                    }
-                }
-            }
-        }
-    }
+    public final TimeUnit a;
 
-    public static synchronized long b() {
-        synchronized (fu3.class) {
-            if (b == 0 || SystemClock.elapsedRealtime() - b > 60000) {
-                return uc3.d(a.b).b();
-            }
-            return (long) a;
-        }
+    fu3(TimeUnit timeUnit) {
+        this.a = timeUnit;
     }
 }

@@ -1,33 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class z54 extends FrameLayout {
-    public int a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class z54 implements jt3 {
+    public final it3 a;
 
-    public z54(Context context) {
-        this(context, 8);
+    public z54(it3 it3Var) {
+        this.a = it3Var;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30));
+    @Override // jt3
+    public final UUID a() {
+        return w61.b;
     }
 
-    public void setHeight(int i) {
-        if (this.a != i) {
-            this.a = i;
-            requestLayout();
-        }
+    @Override // jt3
+    public final boolean b() {
+        return false;
     }
 
-    public z54(Context context, int i) {
-        super(context);
-        this.a = i;
+    @Override // jt3
+    public final int e() {
+        return 1;
+    }
+
+    @Override // jt3
+    public final boolean f(String str) {
+        return false;
+    }
+
+    @Override // jt3
+    public final it3 g() {
+        return this.a;
+    }
+
+    @Override // jt3
+    public final au4 h() {
+        return null;
+    }
+
+    @Override // jt3
+    public final void c(mt3 mt3Var) {
+    }
+
+    @Override // jt3
+    public final void d(mt3 mt3Var) {
     }
 }

@@ -1,23 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class x3i implements s08 {
-    public static final x3i a = new x3i();
-    public static final lf4 b = new lf4("isForegroundConfidenceMaskEnabled", h50.o(zkg.h(gog.class, new bmg(1))));
-    public static final lf4 c = new lf4("isForegroundBitmapEnabled", h50.o(zkg.h(gog.class, new bmg(2))));
-    public static final lf4 d = new lf4("isMultipleSubjectsEnabled", h50.o(zkg.h(gog.class, new bmg(3))));
-    public static final lf4 e = new lf4("isSubjectConfidenceMaskEnabled", h50.o(zkg.h(gog.class, new bmg(4))));
-    public static final lf4 f = new lf4("isSubjectBitmapEnabled", h50.o(zkg.h(gog.class, new bmg(5))));
+public final class x3i extends ofh {
+    private static final x3i zzb;
+    private int zzd;
+    private int zze;
 
-    @Override // s64
-    public final void a(Object obj, Object obj2) {
-        iii iiiVar = (iii) obj;
-        t08 t08Var = (t08) obj2;
-        t08Var.a(b, iiiVar.a);
-        t08Var.a(c, iiiVar.b);
-        t08Var.a(d, iiiVar.c);
-        t08Var.a(e, iiiVar.d);
-        t08Var.a(f, iiiVar.e);
+    static {
+        x3i x3iVar = new x3i();
+        zzb = x3iVar;
+        ofh.k(x3i.class, x3iVar);
+    }
+
+    public static x3i n() {
+        return zzb;
+    }
+
+    @Override // ofh
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new eoh(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", k4h.i});
+        }
+        if (i2 == 3) {
+            return new x3i();
+        }
+        if (i2 == 4) {
+            return new q2h(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

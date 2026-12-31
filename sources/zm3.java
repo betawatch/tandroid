@@ -1,99 +1,65 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
+import android.view.View;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class zm3 extends FrameLayout {
-    public static final /* synthetic */ int P = 0;
-    public hg9 H;
-    public boolean I;
-    public sl3 J;
-    public ln3 K;
-    public boolean L;
-    public final cl3 M;
-    public final cl3 N;
-    public final /* synthetic */ an3 O;
-    public wm3 a;
-    public wq b;
-    public dl3 c;
-    public hl3 d;
-    public n16 e;
-    public ym3 f;
-    public int h;
-    public gl3 n;
-    public t37 r;
-    public int s;
-    public byte w;
-    public lp4 x;
-    public bl3 y;
+public final /* synthetic */ class zm3 implements gn3, hb9 {
+    public final /* synthetic */ in3 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zm3(an3 an3Var, Context context) {
-        super(context);
-        this.O = an3Var;
-        this.M = new cl3(this, (byte) 1);
-        this.N = new cl3(this, (byte) 2);
+    public /* synthetic */ zm3(in3 in3Var) {
+        this.a = in3Var;
     }
 
-    public final boolean a() {
-        int i = this.s;
-        return i == 0 || i == 7 || i == 8;
-    }
-
-    public final void b(boolean z) {
-        boolean z2;
-        z2 = ((e) this.O).isPaused;
-        if (z2) {
-            return;
-        }
-        cl3 cl3Var = this.N;
-        if (z) {
-            nm.r(cl3Var);
-            this.a.setItemAnimator(this.y);
-            cl3Var.run();
-        } else {
-            if (this.L) {
-                return;
+    @Override // gn3
+    public final void a(bm6 bm6Var, ArrayList arrayList) {
+        in3 in3Var = this.a;
+        int i = in3Var.w0;
+        in3Var.x0 = arrayList;
+        in3Var.B0 = bm6Var;
+        for (int i2 = 0; i2 < in3Var.x0.size(); i2++) {
+            hn3 hn3Var = (hn3) in3Var.x0.get(i2);
+            TLObject tLObject = hn3Var.a;
+            if (tLObject instanceof s8d) {
+                gg7.w1(i).n4((s8d) hn3Var.a, true, false);
+            } else if (tLObject instanceof iqb) {
+                gg7.w1(i).f4(true, (iqb) hn3Var.a);
+            } else if (tLObject instanceof TLRPC.EncryptedChat) {
+                gg7.w1(i).k4((TLRPC.EncryptedChat) hn3Var.a, true);
             }
-            this.L = true;
-            if (!this.y.k()) {
-                this.a.setItemAnimator(null);
+        }
+        in3Var.G(null);
+        in3Var.f();
+    }
+
+    @Override // hb9
+    public final boolean f(int i, View view) {
+        s8d b2;
+        nj3 nj3Var = this.a.Y;
+        if (nj3Var != null) {
+            Long l = (Long) view.getTag();
+            long longValue = l.longValue();
+            jl3 jl3Var = nj3Var.a;
+            if (jl3Var.getParentActivity() != null && (b2 = jl3Var.getMessagesController().b2(l)) != null) {
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(jl3Var.getParentActivity());
+                String M0 = rf6.M0(2131752158, null);
+                bf bfVar = alertDialog$Builder.a;
+                bfVar.V = M0;
+                bfVar.X = pm.X2(rf6.a0("ChatHintsDeleteAlert", null, 2131752159, uv2.m(0, b2.first_name, b2.last_name)));
+                alertDialog$Builder.j(rf6.M0(2131744273, null), new g02((Object) nj3Var, longValue, (byte) 2));
+                alertDialog$Builder.g(rf6.M0(2131752532, null), null);
+                jl3Var.showDialog(bfVar);
+                TextView textView = (TextView) bfVar.d(-1);
+                if (textView != null) {
+                    bwe.X(textView, ave.k7, jl3Var.getResourceProvider());
+                }
             }
-            nm.i3(cl3Var, 36L);
         }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        ((FrameLayout.LayoutParams) this.a.getLayoutParams()).bottomMargin = 0;
-        super.onMeasure(i, i2);
-    }
-
-    @Override // android.view.View
-    public void setTranslationX(float f) {
-        d65 d65Var;
-        zm3 zm3Var;
-        if (getTranslationX() != f) {
-            super.setTranslationX(f);
-            an3 an3Var = this.O;
-            if (an3Var.m3 && (zm3Var = an3Var.i0[0]) == this) {
-                an3Var.D0.j(Math.abs(zm3Var.getTranslationX()) / an3Var.i0[0].getMeasuredWidth(), an3Var.i0[1].h);
-            }
-            d65Var = ((e) an3Var).glassEngine;
-            d65Var.g();
-        }
-    }
-
-    @Override // android.view.View
-    public void setTranslationY(float f) {
-        d65 d65Var;
-        if (getTranslationY() != f) {
-            d65Var = ((e) this.O).glassEngine;
-            d65Var.g();
-        }
-        super.setTranslationY(f);
+        return true;
     }
 }

@@ -1,27 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class t96 {
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public final int a;
-    public final long b;
-    public final tja c;
+public final class t96 extends an6 {
+    public String g;
+    public String h;
+    public String i;
 
-    static {
-        String str = lbf.a;
-        d = "0";
-        e = "1";
-        f = "4";
-        g = "5";
-    }
-
-    public t96(int i, long j, tja tjaVar) {
-        this.a = i;
-        this.b = j;
-        this.c = tjaVar;
+    @Override // an6
+    public final void a(mzg mzgVar) {
+        mzgVar.v(this);
     }
 }

@@ -1,117 +1,221 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
-import org.telegram.ui.NotificationsCustomSettingsActivity;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class nz7 extends bh9 {
-    public final Context c;
-    public ArrayList d = new ArrayList();
-    public ArrayList e = new ArrayList();
-    public mz7 f;
-    public final q5a h;
-    public final /* synthetic */ NotificationsCustomSettingsActivity n;
+public final class nz7 {
+    public final byte a;
+    public final int b;
+    public final boolean c;
+    public final int d;
+    public final long e;
+    public final long f;
+    public final long g;
+    public final long h;
+    public long i;
+    public final int j;
+    public boolean k;
+    public final String l;
+    public final int m;
 
-    public nz7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, Context context) {
-        this.n = notificationsCustomSettingsActivity;
-        this.c = context;
-        q5a q5aVar = new q5a(true);
-        this.h = q5aVar;
-        q5aVar.a = new b96(this, (byte) 26);
+    /* JADX WARN: Multi-variable type inference failed */
+    public nz7(int i, int i2, boolean z, int i3, long j, long j2, long j3, long j4, int i4, String str, int i5) {
+        this.a = i;
+        this.b = i2;
+        this.c = z;
+        this.d = i3;
+        this.e = j;
+        this.f = j2;
+        this.g = j3;
+        this.h = j4;
+        this.j = i4;
+        this.l = TextUtils.isEmpty(str) ? null : str;
+        this.m = i5;
     }
 
-    @Override // bh9
-    public final boolean D(ci9 ci9Var) {
-        return true;
-    }
-
-    public final Object E(int i) {
-        ArrayList arrayList = this.h.e;
-        if (i >= 0 && i < this.d.size()) {
-            return this.d.get(i);
+    public static String a(pbd pbdVar) {
+        if (pbdVar instanceof vbd) {
+            return ((vbd) pbdVar).counterparty_address;
         }
-        int l = eu2.l(1, i, this.d);
-        if (l < 0 || l >= arrayList.size()) {
+        if (pbdVar instanceof tbd) {
+            return ((tbd) pbdVar).counterparty_address;
+        }
+        if (pbdVar instanceof ubd) {
+            return ((ubd) pbdVar).counterparty_address;
+        }
+        if (pbdVar instanceof wbd) {
+            return ((wbd) pbdVar).counterparty_address;
+        }
+        if (pbdVar instanceof xbd) {
+            return ((xbd) pbdVar).counterparty_address;
+        }
+        return null;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:30:0x0081  */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x0090  */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x0096  */
+    /* JADX WARN: Removed duplicated region for block: B:42:0x008b  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static nz7 c(TL_wallet.walletTransaction wallettransaction) {
+        int i;
+        long j;
+        wud wudVar;
+        if (wallettransaction == null) {
             return null;
         }
-        return arrayList.get(l);
-    }
-
-    public final void F(String str) {
-        if (this.f != null) {
-            Utilities.g.a(this.f);
-            this.f = null;
+        dcd dcdVar = wallettransaction.peer;
+        if (!(dcdVar instanceof gcd)) {
+            return null;
         }
-        byte b = 0;
-        if (str != null) {
-            js3 js3Var = Utilities.g;
-            mz7 mz7Var = new mz7(this, str, b);
-            this.f = mz7Var;
-            js3Var.c(mz7Var, 300L);
-            return;
-        }
-        this.d.clear();
-        this.e.clear();
-        this.h.f(null, null);
-        q5a q5aVar = this.h;
-        int i = this.n.s;
-        q5aVar.g(null, true, (i == 1 || i == 3) ? false : true, true, false, 0L, false, 0, 0);
-        f();
-    }
-
-    @Override // gh9
-    public final int b() {
-        int size = this.d.size();
-        ArrayList arrayList = this.h.e;
-        return !arrayList.isEmpty() ? arrayList.size() + 1 + size : size;
-    }
-
-    @Override // gh9
-    public final int d(int i) {
-        return i == this.d.size() ? 1 : 0;
-    }
-
-    @Override // gh9
-    public final void t(ci9 ci9Var, int i) {
-        int i2 = ci9Var.f;
-        View view = ci9Var.a;
-        if (i2 != 0) {
-            if (i2 != 1) {
-                return;
+        pbd pbdVar = ((gcd) dcdVar).action;
+        if (pbdVar instanceof qbd) {
+            long j2 = wallettransaction.amount;
+            int i2 = (j2 > 0 || (j2 == 0 && !wallettransaction.incoming)) ? 1 : 0;
+            long abs = Math.abs(j2);
+            if (i2 != 0 && wallettransaction.amount > 0 && (wudVar = wallettransaction.nft) != null) {
+                fwc fwcVar = wudVar.gift;
+                if (fwcVar instanceof nxc) {
+                    i = mz7.h((nxc) fwcVar);
+                    if (i > 0 || i >= 10000) {
+                        j = 0;
+                    } else {
+                        abs = new BigDecimal(wallettransaction.amount).multiply(BigDecimal.valueOf(10000L)).divide(BigDecimal.valueOf(10000 - i), 0, RoundingMode.HALF_UP).longValue();
+                        j = abs - wallettransaction.amount;
+                    }
+                    return new nz7(i2, R.drawable.wallet_transaction_swap, true, i2 == 0 ? wallettransaction.amount > 0 ? 0 : -1 : 1, wallettransaction.amount, abs, j, 0L, 0, null, i2 == 0 ? 2131749403 : 2131749395);
+                }
             }
-            ((kd5) view).setText(fj6.M0(2131754369, "AddToExceptions"));
-            return;
+            i = -1;
+            if (i > 0) {
+            }
+            j = 0;
+            return new nz7(i2, R.drawable.wallet_transaction_swap, true, i2 == 0 ? wallettransaction.amount > 0 ? 0 : -1 : 1, wallettransaction.amount, abs, j, 0L, 0, null, i2 == 0 ? 2131749403 : 2131749395);
         }
-        q9f q9fVar = (q9f) view;
-        int size = this.d.size();
-        ArrayList arrayList = this.d;
-        if (i < size) {
-            q9fVar.f((qz7) arrayList.get(i), (CharSequence) this.e.get(i), i != this.d.size() - 1);
-            q9fVar.setAddButtonVisible(false);
-        } else {
-            int l = eu2.l(1, i, arrayList);
-            ArrayList arrayList2 = this.h.e;
-            q9fVar.e((TLObject) arrayList2.get(l), null, fj6.M0(2131747424, "NotificationsOn"), l != arrayList2.size() - 1);
-            q9fVar.setAddButtonVisible(true);
+        if (pbdVar instanceof rbd) {
+            rbd rbdVar = (rbd) pbdVar;
+            boolean hasFlag = TLObject.hasFlag(rbdVar.flags, 1);
+            long j3 = wallettransaction.amount;
+            if (!hasFlag) {
+                return new nz7(3, R.drawable.wallet_transaction_out, false, -1, j3, rbdVar.new_price, 0L, 0L, 0, null, 0);
+            }
+            nz7 nz7Var = new nz7(9, R.drawable.wallet_transaction_reprice, true, 0, j3, rbdVar.new_price, 0L, 0L, 0, null, 0);
+            nz7Var.i = rbdVar.old_price;
+            return nz7Var;
+        }
+        if (pbdVar instanceof sbd) {
+            return new nz7(4, R.drawable.wallet_transaction_in, true, 1, wallettransaction.amount, 0L, 0L, 0L, 0, null, 0);
+        }
+        if (pbdVar instanceof vbd) {
+            vbd vbdVar = (vbd) pbdVar;
+            long j4 = wallettransaction.amount;
+            return new nz7(5, R.drawable.wallet_transaction_out, false, 0, -(j4 != 0 ? Math.abs(j4) : vbdVar.amount), vbdVar.price, vbdVar.service_fee, 0L, vbdVar.expires_at, vbdVar.counterparty_address, 2131742425);
+        }
+        if (pbdVar instanceof tbd) {
+            tbd tbdVar = (tbd) pbdVar;
+            boolean z = tbdVar.buyer;
+            long j5 = wallettransaction.amount;
+            if (z) {
+                return new nz7(0, R.drawable.wallet_transaction_swap, true, 1, -(j5 != 0 ? Math.abs(j5) : tbdVar.price + tbdVar.service_fee), tbdVar.price, tbdVar.service_fee, 0L, 0, tbdVar.counterparty_address, 2131749395);
+            }
+            return new nz7(2, R.drawable.wallet_transaction_swap, true, 0, j5 != 0 ? Math.abs(j5) : tbdVar.price, tbdVar.price, tbdVar.service_fee, 0L, 0, tbdVar.counterparty_address, 2131749403);
+        }
+        if (pbdVar instanceof ubd) {
+            ubd ubdVar = (ubd) pbdVar;
+            nz7 d = d(6, wallettransaction, ubdVar.refund_amount, ubdVar.price, ubdVar.fine, ubdVar.counterparty_address);
+            d.k = (ubdVar.flags & 4) != 0;
+            return d;
+        }
+        if (pbdVar instanceof wbd) {
+            wbd wbdVar = (wbd) pbdVar;
+            return d(7, wallettransaction, wbdVar.refund_amount, wbdVar.price, 0L, wbdVar.counterparty_address);
+        }
+        if (!(pbdVar instanceof xbd)) {
+            return null;
+        }
+        xbd xbdVar = (xbd) pbdVar;
+        return d(8, wallettransaction, xbdVar.refund_amount, xbdVar.price, 0L, xbdVar.counterparty_address);
+    }
+
+    public static nz7 d(int i, TL_wallet.walletTransaction wallettransaction, long j, long j2, long j3, String str) {
+        long j4 = wallettransaction.amount;
+        return new nz7(i, R.drawable.wallet_transaction_in, true, 0, j4 != 0 ? Math.abs(j4) : j, j2, 0L, j3, 0, str, 2131742425);
+    }
+
+    public static SpannableStringBuilder f(int i, long j) {
+        return n2b.j1(true, rf6.a0(null, null, i, "⭐️ " + c.u(j, false)), 0.7f, null);
+    }
+
+    public final CharSequence b() {
+        byte b = this.a;
+        long j = this.e;
+        long j2 = this.f;
+        switch (b) {
+            case 0:
+                if (j2 == 0) {
+                    j2 = Math.abs(j);
+                }
+                return f(2131742466, j2);
+            case 1:
+                if (j != 0) {
+                    j2 = Math.abs(j);
+                }
+                return f(2131742455, j2);
+            case 2:
+                return f(2131742465, Math.abs(j));
+            case 3:
+                return j2 != 0 ? f(2131742459, j2) : rf6.M0(2131742460, null);
+            case 4:
+                return rf6.M0(2131742458, null);
+            case 5:
+                return rf6.M0(2131742461, null);
+            case 6:
+                return rf6.M0(2131742464, null);
+            case 7:
+                return rf6.M0(2131742463, null);
+            case 8:
+                return rf6.M0(2131742462, null);
+            case 9:
+                return f(2131742457, j2);
+            default:
+                return "";
         }
     }
 
-    @Override // gh9
-    public final ci9 x(ViewGroup viewGroup, int i) {
-        View q9fVar;
-        if (i != 0) {
-            q9fVar = new kd5(this.c, null);
-            q9fVar.setBackgroundColor(0);
-            q9fVar.setTag(-33024);
-        } else {
-            q9fVar = new q9f(4, 0, null, this.c, false, true);
+    public final String e() {
+        switch (this.a) {
+            case 0:
+                return rf6.M0(2131742452, null);
+            case 1:
+                return rf6.M0(2131742449, null);
+            case 2:
+                return rf6.M0(2131742454, null);
+            case 3:
+                return rf6.M0(2131742451, null);
+            case 4:
+                return rf6.M0(2131742450, null);
+            case 5:
+                return rf6.M0(2131742461, null);
+            case 6:
+                return rf6.M0(2131742464, null);
+            case 7:
+                return rf6.M0(2131742463, null);
+            case 8:
+                return rf6.M0(2131742462, null);
+            case 9:
+                return rf6.M0(2131742453, null);
+            default:
+                return "";
         }
-        return new mg9(q9fVar);
     }
 }

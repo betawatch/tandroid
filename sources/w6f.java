@@ -1,39 +1,54 @@
 // default package
 
-import android.text.TextPaint;
+import android.widget.EditText;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class w6f extends z6f {
-    public static boolean h = true;
-    public final int e;
-    public final oke f;
+public final class w6f extends hc9 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ b7f c;
 
-    public w6f(String str, int i, oke okeVar) {
-        super(str, (oke) null);
-        this.e = i;
-        this.f = okeVar;
+    public w6f(b7f b7fVar, int i, long j) {
+        this.c = b7fVar;
+        this.a = i;
+        this.b = j;
     }
 
-    @Override // z6f, android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        int i = this.e;
-        if (i == 2) {
-            textPaint.setColor(-1);
-        } else {
-            boolean z = h;
-            if (i == 1) {
-                textPaint.setColor(yle.v0(null, z ? yle.Sc : yle.Qc, false));
-            } else {
-                textPaint.setColor(yle.v0(null, z ? yle.Rc : yle.Pc, false));
-            }
+    @Override // hc9
+    public final void a(RecyclerView recyclerView, int i) {
+        EditText editText = this.c.w;
+        if (i == 1 && editText.hasFocus()) {
+            pm.x1(editText);
+            editText.clearFocus();
         }
-        oke okeVar = this.f;
-        if (okeVar != null) {
-            okeVar.a(textPaint);
-        } else {
-            textPaint.setUnderlineText(false);
+    }
+
+    @Override // hc9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        b7f b7fVar = this.c;
+        b7fVar.o();
+        l86 l86Var = (l86) recyclerView.getLayoutManager();
+        if (l86Var == null || l86Var.M0() < ((ArrayList) b7fVar.s.d).size() - 3) {
+            return;
         }
+        if (b7fVar.i()) {
+            b7fVar.j();
+            return;
+        }
+        boolean z = b7fVar.d;
+        int i3 = this.a;
+        if (z) {
+            gg7.w1(i3).J1().g(false);
+            return;
+        }
+        r5f r5fVar = gg7.w1(i3).m4;
+        long j = -this.b;
+        if (r5fVar.f(j)) {
+            return;
+        }
+        r5fVar.p(j);
     }
 }

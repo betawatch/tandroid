@@ -1,29 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class uo4 extends ur {
-    public static final uo4 e;
-
-    static {
-        int[] iArr = new int[ex7.K4];
-        int i = 0;
-        while (i < 144) {
-            iArr[i] = 8;
-            i++;
-        }
-        while (i < 256) {
-            iArr[i] = 9;
-            i++;
-        }
-        while (i < 280) {
-            iArr[i] = 7;
-            i++;
-        }
-        while (i < 288) {
-            iArr[i] = 8;
-            i++;
-        }
-        e = new uo4(iArr);
-    }
+public interface uo4 {
+    Object c(Object obj, hx2 hx2Var);
 }

@@ -1,34 +1,45 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class qkc extends TLObject {
-    public String id;
-    public String provider_charge_id;
-
-    public static qkc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (qkc) TLObject.TLdeserialize("paymentCharge", -368917890 != i ? null : new qkc(), inputSerializedData, i, z);
-    }
+public class qkc extends wjc {
+    public String author;
+    public long author_photo_id;
+    public ArrayList<wjc> blocks = new ArrayList<>();
+    public int date;
+    public String url;
+    public long webpage_id;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "paymentCharge";
+        return "pageBlockEmbedPost";
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.id = inputSerializedData.readString(z);
-        this.provider_charge_id = inputSerializedData.readString(z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.url = inputSerializedData.readString(z);
+        this.webpage_id = inputSerializedData.readInt64(z);
+        this.author_photo_id = inputSerializedData.readInt64(z);
+        this.author = inputSerializedData.readString(z);
+        this.date = inputSerializedData.readInt32(z);
+        this.blocks = Vector.deserialize(inputSerializedData, new une((byte) 14), z);
+        this.caption = ylc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-368917890);
-        outputSerializedData.writeString(this.id);
-        outputSerializedData.writeString(this.provider_charge_id);
+        outputSerializedData.writeInt32(-229005301);
+        outputSerializedData.writeString(this.url);
+        outputSerializedData.writeInt64(this.webpage_id);
+        outputSerializedData.writeInt64(this.author_photo_id);
+        outputSerializedData.writeString(this.author);
+        outputSerializedData.writeInt32(this.date);
+        Vector.serialize(outputSerializedData, this.blocks);
+        this.caption.serializeToStream(outputSerializedData);
     }
 }

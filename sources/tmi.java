@@ -1,76 +1,22 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.ResolveInfo;
-import android.util.Log;
-import java.util.List;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class tmi {
-    public final Context a;
-    public int b;
-    public byte c = 0;
+public abstract class tmi {
+    public static final String[] a = {"text1", "text2", "icon", "intent_action", "intent_data", "intent_data_id", "intent_extra_data", "suggest_large_icon", "intent_activity", "thing_proto"};
+    public static final HashMap b = new HashMap(10);
 
-    public tmi(Context context) {
-        this.a = context;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x0049, code lost:
-    
-        if (r0.isEmpty() == false) goto L23;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final synchronized int a() {
-        byte b = this.c;
-        if (b != 0) {
-            return b;
-        }
-        Context context = this.a;
-        PackageManager packageManager = context.getPackageManager();
-        if (v4g.a(context).a.getPackageManager().checkPermission("com.google.android.c2dm.permission.SEND", "com.google.android.gms") == -1) {
-            Log.e("Metadata", "Google Play services missing or without correct permission.");
-            return 0;
-        }
-        if (!kyh.a()) {
-            Intent intent = new Intent("com.google.android.c2dm.intent.REGISTER");
-            intent.setPackage("com.google.android.gms");
-            List<ResolveInfo> queryIntentServices = packageManager.queryIntentServices(intent, 0);
-            if (queryIntentServices != null) {
+    static {
+        int i = 0;
+        while (true) {
+            String[] strArr = a;
+            if (i >= 10) {
+                return;
             }
+            b.put(strArr[i], Integer.valueOf(i));
+            i++;
         }
-        Intent intent2 = new Intent("com.google.iid.TOKEN_REQUEST");
-        intent2.setPackage("com.google.android.gms");
-        List<ResolveInfo> queryBroadcastReceivers = packageManager.queryBroadcastReceivers(intent2, 0);
-        if (queryBroadcastReceivers != null && !queryBroadcastReceivers.isEmpty()) {
-            r2 = 2;
-            this.c = r2;
-            return r2;
-        }
-        Log.w("Metadata", "Failed to resolve IID implementation package, falling back");
-        r2 = true == kyh.a() ? (byte) 2 : (byte) 1;
-        this.c = r2;
-        return r2;
-    }
-
-    public final synchronized int b() {
-        PackageInfo packageInfo;
-        if (this.b == 0) {
-            try {
-                packageInfo = v4g.a(this.a).a(0, "com.google.android.gms");
-            } catch (PackageManager.NameNotFoundException e) {
-                Log.w("Metadata", "Failed to find package ".concat(e.toString()));
-                packageInfo = null;
-            }
-            if (packageInfo != null) {
-                this.b = packageInfo.versionCode;
-            }
-        }
-        return this.b;
     }
 }

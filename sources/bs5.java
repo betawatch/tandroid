@@ -1,33 +1,41 @@
 // default package
 
-import android.os.IInterface;
+import java.util.Collection;
+import java.util.Map;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public interface bs5 extends IInterface {
-    void B(int i, byte[] bArr);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class bs5 extends rr5 {
+    public final wr5 b;
 
-    void E(int i, int i2, byte[] bArr);
+    public bs5(wr5 wr5Var) {
+        this.b = wr5Var;
+    }
 
-    void I(byte[] bArr);
+    @Override // rr5, java.util.AbstractCollection, java.util.Collection
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            Collection collection = (Collection) this.b.a().get(key);
+            if (collection != null && collection.contains(value)) {
+                return true;
+            }
+        }
+        return false;
+    }
 
-    void J(int i, float f);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
+    /* renamed from: n */
+    public final vgf iterator() {
+        wr5 wr5Var = this.b;
+        wr5Var.getClass();
+        return new as5(wr5Var);
+    }
 
-    void O(int i);
-
-    void m(int i, int i2, int i3, byte[] bArr);
-
-    byte[] n(int i, int i2, int i3, int i4, int i5);
-
-    void o(int i);
-
-    void p(byte[] bArr, byte[] bArr2, double d, int i, int i2, float f, float f2, int i3, int i4);
-
-    float[] q(int i, byte[] bArr, float f, int i2, boolean z, byte[] bArr2);
-
-    void w(byte[] bArr);
-
-    float y(int i, byte[] bArr);
-
-    void z(int i, int i2, int i3, int[] iArr);
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final int size() {
+        return this.b.f;
+    }
 }

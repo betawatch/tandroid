@@ -1,51 +1,46 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.Wallet.c;
+import android.widget.LinearLayout;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class n1b implements pbf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ v4b b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class n1b extends ei8 {
+    public final /* synthetic */ wf0 a;
+    public final /* synthetic */ LinearLayout b;
+    public final /* synthetic */ long c;
 
-    public /* synthetic */ n1b(v4b v4bVar, byte b) {
-        this.a = b;
-        this.b = v4bVar;
+    public n1b(wf0 wf0Var, LinearLayout linearLayout, long j) {
+        this.a = wf0Var;
+        this.b = linearLayout;
+        this.c = j;
     }
 
-    @Override // pbf
-    public final void a(Object obj, Object obj2, Object obj3) {
-        switch (this.a) {
-            case 0:
-                this.b.x2((View) obj2, (CharSequence) obj, ((Boolean) obj3).booleanValue());
-                break;
-            default:
-                ArrayList arrayList = (ArrayList) obj;
-                v4b v4bVar = this.b;
-                bw0 bw0Var = new bw0((Object) v4bVar, obj3, (Object) arrayList, obj2, (byte) 23);
-                ArrayList arrayList2 = new ArrayList();
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj4 = arrayList.get(i);
-                    i++;
-                    TL_stars.StarGift starGift = (TL_stars.StarGift) obj4;
-                    if ((starGift instanceof TL_stars.TL_starGiftUnique) && !v4bVar.V2.contains(starGift.slug) && (v4bVar.W2.contains(starGift.slug) || v4bVar.B2((TL_stars.TL_starGiftUnique) starGift) || (!TextUtils.isEmpty(starGift.gift_address) && c.F(v4bVar.a).D().c(starGift.gift_address)))) {
-                        arrayList2.add((TL_stars.TL_starGiftUnique) starGift);
-                    }
-                }
-                if (!arrayList2.isEmpty()) {
-                    v4bVar.g2(arrayList2, 0, new wy6((Object) new boolean[]{false}, (Object) bw0Var, (Object) new int[]{arrayList2.size()}, (byte) 13));
-                    break;
-                } else {
-                    bw0Var.a(Boolean.TRUE);
-                    break;
-                }
-                break;
+    @Override // ei8, ki8
+    public final boolean K() {
+        return true;
+    }
+
+    @Override // ei8, ki8
+    public final li8 M(z77 z77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        wf0 wf0Var = this.a;
+        ImageReceiver imageReceiver = wf0Var.getImageReceiver();
+        int[] iArr = new int[2];
+        wf0Var.getLocationInWindow(iArr);
+        li8 li8Var = new li8();
+        li8Var.b = iArr[0];
+        li8Var.c = iArr[1];
+        li8Var.d = this.b;
+        li8Var.m = null;
+        li8Var.a = imageReceiver;
+        if (z) {
+            li8Var.e = imageReceiver.o();
         }
+        li8Var.h = imageReceiver.y();
+        li8Var.f = this.c;
+        li8Var.j = 0;
+        li8Var.i = 0;
+        return li8Var;
     }
 }

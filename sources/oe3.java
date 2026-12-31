@@ -1,77 +1,23 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class oe3 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pe3 b;
-    public final /* synthetic */ ViewPropertyAnimator c;
-    public final /* synthetic */ View d;
-    public final /* synthetic */ re3 e;
+public abstract class oe3 {
+    public final int a;
+    public final i8f b;
+    public final int c;
+    public final qq4 d;
 
-    public /* synthetic */ oe3(re3 re3Var, pe3 pe3Var, ViewPropertyAnimator viewPropertyAnimator, View view, byte b) {
-        this.a = b;
-        this.e = re3Var;
-        this.b = pe3Var;
-        this.c = viewPropertyAnimator;
-        this.d = view;
+    public oe3(int i, i8f i8fVar, int i2) {
+        this.a = i;
+        this.b = i8fVar;
+        this.c = i2;
+        this.d = i8fVar.d[i2];
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        re3 re3Var = this.e;
-        View view = this.d;
-        ViewPropertyAnimator viewPropertyAnimator = this.c;
-        pe3 pe3Var = this.b;
-        switch (b) {
-            case 0:
-                viewPropertyAnimator.setListener(null);
-                view.setAlpha(1.0f);
-                if (re3Var.A(view) > 0.0f) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
-                }
-                view.setTranslationX(0.0f);
-                view.setTranslationY(0.0f);
-                ci9 ci9Var = pe3Var.a;
-                re3Var.O();
-                re3Var.d(pe3Var.a);
-                re3Var.B.remove(pe3Var.a);
-                re3Var.G();
-                break;
-            default:
-                viewPropertyAnimator.setListener(null);
-                view.setAlpha(1.0f);
-                if (re3Var.A(view) > 0.0f) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
-                }
-                view.setTranslationX(0.0f);
-                view.setTranslationY(0.0f);
-                ci9 ci9Var2 = pe3Var.b;
-                re3Var.O();
-                re3Var.d(pe3Var.b);
-                re3Var.B.remove(pe3Var.b);
-                re3Var.G();
-                break;
-        }
-    }
+    public abstract int a();
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                ci9 ci9Var = this.b.a;
-                break;
-            default:
-                ci9 ci9Var2 = this.b.b;
-                break;
-        }
+    public boolean b(oe3 oe3Var) {
+        return false;
     }
 }

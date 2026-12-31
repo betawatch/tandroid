@@ -2,27 +2,42 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public class j8c extends g8c {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class j8c extends i8c {
+    public byte[] anchor_public_key;
+    private int flags;
+    public ybd proof;
+    public byte[] public_key;
+
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "inputPeerChannelFromMessage";
+        return "inputWalletImported";
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = g8c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.msg_id = inputSerializedData.readInt32(z);
-        this.channel_id = inputSerializedData.readInt64(z);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.public_key = inputSerializedData.readByteArray(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.anchor_public_key = inputSerializedData.readByteArray(z);
+        }
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.proof = (ybd) TLObject.TLdeserialize("walletOwnershipProof", 1622985485 != readInt32 ? null : new ybd(), inputSerializedData, readInt32, z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1121318848);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
-        outputSerializedData.writeInt64(this.channel_id);
+        outputSerializedData.writeInt32(1722182203);
+        int flag = TLObject.setFlag(this.flags, 1, this.anchor_public_key != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeByteArray(this.public_key);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeByteArray(this.anchor_public_key);
+        }
+        this.proof.serializeToStream(outputSerializedData);
     }
 }

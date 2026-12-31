@@ -1,29 +1,32 @@
 // default package
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnum;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public enum t4d implements TLEnum {
-    a(1438248251),
-    b(253279603),
-    c(887385256);
+public final class t4d extends a2d {
+    public long bot_id;
+    public int qts;
+    public long user_id;
 
-    private final int constructor;
-
-    t4d(int i) {
-        this.constructor = i;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateManagedBot";
     }
 
-    @Override // org.telegram.tgnet.TLEnum
-    public final /* synthetic */ boolean is(TLObject tLObject) {
-        return mob.d(this, tLObject);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.user_id = inputSerializedData.readInt64(z);
+        this.bot_id = inputSerializedData.readInt64(z);
+        this.qts = inputSerializedData.readInt32(z);
     }
 
-    @Override // org.telegram.tgnet.TLEnum
+    @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(this.constructor);
+        outputSerializedData.writeInt32(1216408986);
+        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeInt64(this.bot_id);
+        outputSerializedData.writeInt32(this.qts);
     }
 }

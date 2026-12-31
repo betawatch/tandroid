@@ -1,13 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class e5h implements s08 {
-    public static final e5h a = new e5h();
-    public static final lf4 b = new lf4("identifiedLanguage", h50.o(mob.q(leg.class, new edg(1))));
+import java.io.IOException;
 
-    @Override // s64
-    public final void a(Object obj, Object obj2) {
-        ((t08) obj2).a(b, ((cth) obj).a);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public abstract class e5h {
+    protected int zza;
+
+    public final byte[] a() {
+        try {
+            ofh ofhVar = (ofh) this;
+            int e = ofhVar.e();
+            byte[] bArr = new byte[e];
+            o9h o9hVar = new o9h(e, bArr);
+            koh a = tnh.c.a(ofhVar.getClass());
+            w6b w6bVar = o9hVar.a;
+            if (w6bVar == null) {
+                w6bVar = new w6b(o9hVar);
+            }
+            a.b(ofhVar, w6bVar);
+            if (e - o9hVar.d == 0) {
+                return bArr;
+            }
+            throw new IllegalStateException("Did not write as much data as expected.");
+        } catch (IOException e2) {
+            v8f.h(zo6.o("Serializing ", getClass().getName(), " to a byte array threw an IOException (should never happen)."), e2);
+            return null;
+        }
     }
+
+    public abstract int b(koh kohVar);
 }

@@ -1,61 +1,103 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.widget.TextView;
-import java.util.HashSet;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class me4 extends TextView implements rle {
-    public final boolean a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class me4 implements Runnable {
+    public final /* synthetic */ byte a;
     public final /* synthetic */ ne4 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public me4(ne4 ne4Var, Context context, boolean z) {
-        super(context);
+    public /* synthetic */ me4(ne4 ne4Var, byte b) {
+        this.a = b;
         this.b = ne4Var;
-        this.a = z;
-        setTextSize(14.0f);
-        setTypeface(nm.o());
-        setIncludeFontPadding(false);
-        setGravity(17);
-        setSingleLine();
-        setEllipsize(TextUtils.TruncateAt.END);
-        setPadding(nm.M(14.0f), 0, nm.M(14.0f), 0);
-        setMinWidth(nm.M(72.0f));
-        u0i.b(this, 0.04f, 1.2f);
-        updateColors();
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public void setEnabled(boolean z) {
-        super.setEnabled(z);
-        updateColors();
-    }
-
-    @Override // rle
-    public final void updateColors() {
-        float f;
-        ule uleVar = this.b.a;
-        boolean z = this.a;
-        int u0 = yle.u0(z ? yle.xi : yle.h6, uleVar);
-        int u02 = yle.u0(z ? yle.Bi : yle.h6, uleVar);
-        setTextColor(isEnabled() ? u02 : yle.q1(0.6f, u02));
-        setBackground(yle.Z(nm.M(15.0f), z ? u0 : yle.q1(0.1f, u0)));
-        int M = nm.M(15.0f);
-        if (z) {
-            f = 0.18f;
-            u0 = u02;
-        } else {
-            f = 0.25f;
+    /* JADX WARN: Code restructure failed: missing block: B:25:0x0066, code lost:
+    
+        if (r6 < r8) goto L28;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:30:0x008f  */
+    /* JADX WARN: Removed duplicated region for block: B:83:0x0117 A[LOOP:1: B:81:0x010d->B:83:0x0117, LOOP_END] */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        wd4 wd4Var;
+        int i;
+        int i2;
+        byte b = this.a;
+        ne4 ne4Var = this.b;
+        switch (b) {
+            case 0:
+                ne4Var.b(false);
+                break;
+            default:
+                boolean z = ne4Var.b;
+                int i3 = ne4Var.a;
+                int f = (z ? gg7.w1(i3).r4.x3 : gg7.w1(i3).r4.y3).f();
+                ((ArrayList) ne4Var.e).clear();
+                if (ne4Var.b && !((ArrayList) ne4Var.d).isEmpty()) {
+                    wd4Var = (wd4) ((ArrayList) ne4Var.d).get(0);
+                    if (wd4Var.j && wd4Var.T0 >= 1048576 && !wd4Var.a && wd4Var.X != 3) {
+                        if (wd4Var.k) {
+                            long j = wd4Var.Z;
+                            int i4 = wd4Var.J;
+                            if (i4 <= 0) {
+                                i4 = 1048576;
+                            }
+                            break;
+                        }
+                        ((tq3) ne4Var.f).a((me4) ne4Var.g);
+                        ((tq3) ne4Var.f).c((me4) ne4Var.g, 250L);
+                        i = 0;
+                        boolean z2 = false;
+                        int i5 = 0;
+                        while (i < ((ArrayList) ne4Var.d).size()) {
+                            wd4 wd4Var2 = i > 0 ? (wd4) ((ArrayList) ne4Var.d).get(i - 1) : null;
+                            wd4 wd4Var3 = (wd4) ((ArrayList) ne4Var.d).get(i);
+                            if (wd4Var == null || wd4Var3 == wd4Var || (wd4Var3.o0 == wd4Var.o0 && ps3.b() >= 3000000)) {
+                                if (i > 0 && !z2) {
+                                    if (ne4Var.b && wd4Var2 != null && wd4Var2.j && wd4Var2.T0 >= 1048576 && wd4Var3.T0 <= 0) {
+                                        z2 = true;
+                                    }
+                                    if (i5 > 0 && wd4Var3.T0 == 0) {
+                                        z2 = true;
+                                    }
+                                }
+                                if (wd4Var3.a) {
+                                    f++;
+                                } else {
+                                    if (!z2 && i < f) {
+                                        ((ArrayList) ne4Var.e).add(wd4Var3);
+                                    } else if (wd4Var3.R && !wd4Var3.Y) {
+                                        wd4Var3.m();
+                                    }
+                                    i5 = wd4Var3.T0;
+                                }
+                            } else if (wd4Var3.R && !wd4Var3.Y) {
+                                wd4Var3.m();
+                            }
+                            i++;
+                        }
+                        for (i2 = 0; i2 < ((ArrayList) ne4Var.e).size(); i2++) {
+                            ((wd4) ((ArrayList) ne4Var.e).get(i2)).r();
+                        }
+                        ne4Var.c = false;
+                        break;
+                    }
+                }
+                wd4Var = null;
+                i = 0;
+                boolean z22 = false;
+                int i52 = 0;
+                while (i < ((ArrayList) ne4Var.d).size()) {
+                }
+                while (i2 < ((ArrayList) ne4Var.e).size()) {
+                }
+                ne4Var.c = false;
+                break;
         }
-        int q1 = yle.q1(f, u0);
-        setForeground(yle.h0(M, M, M, M, 0, q1, q1));
-        invalidate();
-    }
-
-    @Override // rle
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

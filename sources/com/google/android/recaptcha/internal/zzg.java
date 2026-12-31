@@ -1,25 +1,25 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public abstract class zzg {
     private boolean zza;
 
-    public abstract Object zza(String str, wy2 wy2Var);
+    public abstract Object zza(String str, hx2 hx2Var);
 
-    public abstract Object zzb(String str, wy2 wy2Var);
+    public abstract Object zzb(String str, hx2 hx2Var);
 
-    public Object zzc(zzcg zzcgVar, wy2 wy2Var) {
-        return a8f.a;
+    public Object zzc(zzcg zzcgVar, hx2 hx2Var) {
+        return fgf.a;
     }
 
-    public abstract Object zzd(zzxn zzxnVar, wy2 wy2Var);
+    public abstract Object zzd(zzxn zzxnVar, hx2 hx2Var);
 
-    public Object zze(String str, long j, Exception exc, wy2 wy2Var) {
-        return a8f.a;
+    public Object zze(String str, long j, Exception exc, hx2 hx2Var) {
+        return fgf.a;
     }
 
-    public Object zzf(Exception exc, wy2 wy2Var) {
+    public Object zzf(Exception exc, hx2 hx2Var) {
         return zzh.zza(exc, new zzcg(zzce.zzb, zzcd.zzap, exc.getMessage(), null, 8, null));
     }
 

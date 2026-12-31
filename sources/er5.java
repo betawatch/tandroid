@@ -1,43 +1,40 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public interface er5 {
-    boolean a();
+public final class er5 extends ei8 {
+    public final /* synthetic */ ArrayList a;
+    public final /* synthetic */ hr5 b;
 
-    void b(boolean z, boolean z2);
+    public er5(hr5 hr5Var, ArrayList arrayList) {
+        this.b = hr5Var;
+        this.a = arrayList;
+    }
 
-    void c(TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
+    @Override // ei8, ki8
+    public final void L(int i, bmf bmfVar, boolean z, int i2, int i3, boolean z2) {
+        this.b.s((ds6) this.a.get(0));
+    }
 
-    boolean f();
+    @Override // ei8, ki8
+    public final li8 M(z77 z77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        gr5 gr5Var = this.b.b;
+        if (gr5Var == null) {
+            return null;
+        }
+        return gr5Var.getCloseIntoObject();
+    }
 
-    float getAlpha();
+    @Override // ei8, ki8
+    public final boolean T() {
+        return false;
+    }
 
-    float getCheckBoxTranslation();
-
-    float getDeltaBottom();
-
-    int getHeight();
-
-    int getMeasuredHeight();
-
-    dc7 getMessageObject();
-
-    float getPivotX();
-
-    float getScaleX();
-
-    float getScaleY();
-
-    float getSlidingOffsetX();
-
-    float getX();
-
-    float getY();
-
-    boolean k();
-
-    boolean l();
+    @Override // ei8, ki8
+    public final boolean y() {
+        return false;
+    }
 }

@@ -1,51 +1,69 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class oa0 {
-    public String a;
-    public String b;
-    public String c;
-    public long d;
-    public Long e;
-    public boolean f;
-    public qa0 g;
-    public pb0 h;
-    public ob0 i;
-    public ta0 j;
-    public List k;
-    public int l;
-    public byte m;
+public final class oa0 extends rz2 {
+    public final int a;
+    public final String b;
+    public final int c;
+    public final long d;
+    public final long e;
+    public final boolean f;
+    public final int g;
+    public final String h;
+    public final String i;
 
-    public final pa0 a() {
-        String str;
-        String str2;
-        qa0 qa0Var;
-        if (this.m == 7 && (str = this.a) != null && (str2 = this.b) != null && (qa0Var = this.g) != null) {
-            return new pa0(str, str2, this.c, this.d, this.e, this.f, qa0Var, this.h, this.i, this.j, this.k, this.l);
+    public oa0(int i, String str, int i2, long j, long j2, boolean z, int i3, String str2, String str3) {
+        this.a = i;
+        this.b = str;
+        this.c = i2;
+        this.d = j;
+        this.e = j2;
+        this.f = z;
+        this.g = i3;
+        this.h = str2;
+        this.i = str3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        StringBuilder sb = new StringBuilder();
-        if (this.a == null) {
-            sb.append(" generator");
+        if (obj instanceof rz2) {
+            oa0 oa0Var = (oa0) ((rz2) obj);
+            if (this.a == oa0Var.a && this.b.equals(oa0Var.b) && this.c == oa0Var.c && this.d == oa0Var.d && this.e == oa0Var.e && this.f == oa0Var.f && this.g == oa0Var.g && this.h.equals(oa0Var.h) && this.i.equals(oa0Var.i)) {
+                return true;
+            }
         }
-        if (this.b == null) {
-            sb.append(" identifier");
-        }
-        if ((this.m & 1) == 0) {
-            sb.append(" startedAt");
-        }
-        if ((this.m & 2) == 0) {
-            sb.append(" crashed");
-        }
-        if (this.g == null) {
-            sb.append(" app");
-        }
-        if ((this.m & 4) == 0) {
-            sb.append(" generatorType");
-        }
-        rfe.b(eu2.o("Missing required properties:", sb));
-        return null;
+        return false;
+    }
+
+    public final int hashCode() {
+        int hashCode = (((((this.a ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c) * 1000003;
+        long j = this.d;
+        int i = (hashCode ^ ((int) ((j >>> 32) ^ j))) * 1000003;
+        long j2 = this.e;
+        return ((((((((i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ (this.f ? 1231 : 1237)) * 1000003) ^ this.g) * 1000003) ^ this.h.hashCode()) * 1000003) ^ this.i.hashCode();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("Device{arch=");
+        sb.append(this.a);
+        sb.append(", model=");
+        sb.append(this.b);
+        sb.append(", cores=");
+        sb.append(this.c);
+        sb.append(", ram=");
+        sb.append(this.d);
+        sb.append(", diskSpace=");
+        sb.append(this.e);
+        sb.append(", simulator=");
+        sb.append(this.f);
+        sb.append(", state=");
+        sb.append(this.g);
+        sb.append(", manufacturer=");
+        sb.append(this.h);
+        sb.append(", modelClass=");
+        return c50.k(sb, this.i, "}");
     }
 }

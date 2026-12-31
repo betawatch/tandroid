@@ -1,41 +1,81 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.database.DataSetObserver;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class d53 extends c4 {
-    public static final Parcelable.Creator<d53> CREATOR = new mfg((byte) 0);
-    public final String a;
-    public final String b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class d53 extends DataSetObserver {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public d53(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    public /* synthetic */ d53(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.database.DataSetObserver
+    public final void onChanged() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                hib hibVar = (hib) obj;
+                hibVar.a = true;
+                hibVar.notifyDataSetChanged();
+                break;
+            case 1:
+                db6 db6Var = (db6) obj;
+                if (db6Var.S.isShowing()) {
+                    db6Var.e();
+                    break;
+                }
+                break;
+            case 2:
+                yw8 yw8Var = (yw8) obj;
+                ProfileActivity profileActivity = yw8Var.n;
+                int realCount = profileActivity.r0.getRealCount();
+                if (profileActivity.E0 == 0 && realCount > 1 && realCount <= 20 && profileActivity.Q.I) {
+                    profileActivity.E0 = (byte) 1;
+                }
+                yw8Var.a(false);
+                yw8Var.b(1.0f);
+                if (profileActivity.u0 != null) {
+                    if (!profileActivity.W0.z()) {
+                        yw8Var.c();
+                        break;
+                    } else {
+                        pm.i3(new nv8(yw8Var, (byte) 2), 500L);
+                        break;
+                    }
+                }
+                break;
+            default:
+                ((erf) obj).f();
+                break;
         }
-        if (!(obj instanceof d53)) {
-            return false;
+    }
+
+    @Override // android.database.DataSetObserver
+    public final void onInvalidated() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                hib hibVar = (hib) obj;
+                hibVar.a = false;
+                hibVar.notifyDataSetInvalidated();
+                break;
+            case 1:
+                ((db6) obj).dismiss();
+                break;
+            case 2:
+            default:
+                super.onInvalidated();
+                break;
+            case 3:
+                ((erf) obj).f();
+                break;
         }
-        d53 d53Var = (d53) obj;
-        return kxh.a(this.a, d53Var.a) && kxh.a(this.b, d53Var.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.l(parcel, 1, this.a);
-        n0i.l(parcel, 2, this.b);
-        n0i.s(parcel, r);
     }
 }

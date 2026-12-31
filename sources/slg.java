@@ -1,23 +1,42 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.util.Base64;
+import android.util.Log;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class slg extends c4 {
-    public static final Parcelable.Creator<slg> CREATOR = new mfg((byte) 27);
-    public final int a;
+public final class slg extends yjg {
+    public final Object i;
+    public String j;
+    public poh k;
 
-    public slg(int i) {
-        this.a = i;
+    public slg(qqf qqfVar, String str, poh pohVar) {
+        super(qqfVar, str, pohVar);
+        this.i = new Object();
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        n0i.s(parcel, r);
+    @Override // yjg
+    public final Object d(String str) {
+        poh pohVar;
+        try {
+            synchronized (this.i) {
+                if (!str.equals(this.j)) {
+                    poh g = poh.g(Base64.decode(str, 3));
+                    this.j = str;
+                    this.k = g;
+                }
+                pohVar = this.k;
+            }
+            return pohVar;
+        } catch (IOException | IllegalArgumentException unused) {
+            String str2 = this.b;
+            StringBuilder sb = new StringBuilder(String.valueOf(str).length() + str2.length() + 27);
+            sb.append("Invalid byte[] value for ");
+            sb.append(str2);
+            sb.append(": ");
+            sb.append(str);
+            Log.e("PhenotypeFlag", sb.toString());
+            return null;
+        }
     }
 }

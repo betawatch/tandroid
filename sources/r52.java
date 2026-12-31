@@ -1,52 +1,63 @@
 // default package
 
-import android.view.MotionEvent;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.util.Property;
 import android.view.View;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.PopupNotificationActivity;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
+import org.telegram.messenger.camera.CameraView;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r52 implements View.OnTouchListener {
-    public final /* synthetic */ byte a;
+public final class r52 implements CameraView.CameraViewDelegate {
+    public final /* synthetic */ ChatAttachAlertPhotoLayout a;
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        switch (this.a) {
-            case 17:
-                int i = PopupNotificationActivity.f0;
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-            case 6:
-            case 7:
-            case 8:
-            case 9:
-            case 10:
-            case 11:
-            case 12:
-            case 13:
-            case 14:
-            case 15:
-            case 16:
-                return true;
-            default:
-                int i2 = UndoView.m0;
-            case 18:
-            case 19:
-            case 20:
-            case 21:
-            case 22:
-            case 23:
-            case 24:
-            case 25:
-            case 26:
-            case 27:
-            case 28:
-                return true;
+    public r52(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout) {
+        this.a = chatAttachAlertPhotoLayout;
+    }
+
+    @Override // org.telegram.messenger.camera.CameraView.CameraViewDelegate
+    public final void onCameraInit() {
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.a;
+        ImageView imageView = chatAttachAlertPhotoLayout.G0;
+        ImageView[] imageViewArr = chatAttachAlertPhotoLayout.k0;
+        x52 x52Var = chatAttachAlertPhotoLayout.h0;
+        if (x52Var == null || x52Var.getCameraSession() == null) {
+            return;
         }
+        String currentFlashMode = chatAttachAlertPhotoLayout.h0.getCameraSession().getCurrentFlashMode();
+        String nextFlashMode = chatAttachAlertPhotoLayout.h0.getCameraSession().getNextFlashMode();
+        if (currentFlashMode == null || nextFlashMode == null) {
+            return;
+        }
+        if (currentFlashMode.equals(nextFlashMode)) {
+            for (int i = 0; i < 2; i++) {
+                imageViewArr[i].setVisibility(4);
+                imageViewArr[i].setAlpha(0.0f);
+                imageViewArr[i].setTranslationY(0.0f);
+            }
+        } else {
+            ChatAttachAlertPhotoLayout.N0(imageViewArr[0], chatAttachAlertPhotoLayout.h0.getCameraSession().getCurrentFlashMode());
+            int i2 = 0;
+            while (i2 < 2) {
+                imageViewArr[i2].setVisibility(i2 == 0 ? 0 : 4);
+                imageViewArr[i2].setAlpha((i2 == 0 && chatAttachAlertPhotoLayout.q0) ? 1.0f : 0.0f);
+                imageViewArr[i2].setTranslationY(0.0f);
+                i2++;
+            }
+        }
+        imageView.setImageResource(chatAttachAlertPhotoLayout.h0.isFrontface() ? R.drawable.camera_revert1 : R.drawable.camera_revert2);
+        imageView.setVisibility(chatAttachAlertPhotoLayout.h0.hasFrontFaceCamera() ? 0 : 4);
+        if (chatAttachAlertPhotoLayout.q0) {
+            return;
+        }
+        AnimatorSet animatorSet = new AnimatorSet();
+        chatAttachAlertPhotoLayout.g0 = animatorSet;
+        animatorSet.playTogether(ObjectAnimator.ofFloat(chatAttachAlertPhotoLayout.h0, (Property<x52, Float>) View.ALPHA, 0.0f, 1.0f));
+        chatAttachAlertPhotoLayout.g0.setDuration(180L);
+        chatAttachAlertPhotoLayout.g0.addListener(new hz0(this, (byte) 20));
+        chatAttachAlertPhotoLayout.g0.start();
     }
 }

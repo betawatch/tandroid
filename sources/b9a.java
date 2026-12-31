@@ -1,13 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public interface b9a {
-    boolean d();
+public final /* synthetic */ class b9a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hba b;
+    public final /* synthetic */ h5d c;
 
-    boolean e();
+    public /* synthetic */ b9a(hba hbaVar, h5d h5dVar, byte b) {
+        this.a = b;
+        this.b = hbaVar;
+        this.c = h5dVar;
+    }
 
-    a9a f(long j);
-
-    long h();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        h5d h5dVar = this.c;
+        hba hbaVar = this.b;
+        switch (b) {
+            case 0:
+                hbaVar.getMessagesController().b4(h5dVar.pts, -1, h5dVar.pts_count);
+                break;
+            case 1:
+                hbaVar.getMessagesController().b4(h5dVar.pts, -1, h5dVar.pts_count);
+                break;
+            default:
+                hbaVar.getMessagesController().b4(h5dVar.pts, -1, h5dVar.pts_count);
+                break;
+        }
+    }
 }

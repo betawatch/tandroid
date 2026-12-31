@@ -1,16 +1,28 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public abstract class v8c extends TLObject {
-    public long access_hash;
-    public byte[] file_reference;
-    public long id;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class v8c extends u8c {
+    public ArrayList<u8c> value;
 
-    public static v8c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (v8c) TLObject.TLdeserialize("InputPhoto", i != 483901197 ? i != 1001634122 ? null : new w8c((byte) 0) : new w8c((byte) 1), inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "jsonArray";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.value = Vector.deserialize(inputSerializedData, new nkb((byte) 21), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-146520221);
+        Vector.serialize(outputSerializedData, this.value);
     }
 }

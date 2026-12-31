@@ -1,76 +1,7 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.TextView;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public class mn extends TextView {
-    public int a;
-    public PorterDuffColorFilter b;
-    public jn c;
-
-    public mn(Context context) {
-        super(context);
-        this.a = 0;
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.c = nn.update(this.a, this, this.c, getLayout());
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        nn.release(this, this.c);
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        super.onDraw(canvas);
-        float height = ((getGravity() & 16) == 0 || getLayout() == null) ? 0.0f : ((((getHeight() - getPaddingTop()) - getPaddingBottom()) - getLayout().getHeight()) / 2.0f) + getPaddingTop();
-        float paddingRight = fj6.a0 ? getPaddingRight() : getPaddingLeft();
-        if (height == 0.0f && paddingRight == 0.0f) {
-            canvas2 = canvas;
-        } else {
-            canvas.save();
-            canvas2 = canvas;
-            canvas2.translate(paddingRight, height);
-        }
-        nn.drawAnimatedEmojis(canvas2, getLayout(), this.c, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f, this.b);
-        if (height == 0.0f && paddingRight == 0.0f) {
-            return;
-        }
-        canvas.restore();
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.c = nn.update(this.a, this, this.c, getLayout());
-    }
-
-    public void setCacheType(int i) {
-        if (this.a == i) {
-            return;
-        }
-        this.a = i;
-        this.c = nn.update(i, this, this.c, getLayout());
-    }
-
-    public void setEmojiColor(int i) {
-        this.b = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
-    }
-
-    @Override // android.widget.TextView
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(charSequence, bufferType);
-        this.c = nn.update(this.a, this, this.c, getLayout());
-    }
+public interface mn {
+    void invalidate();
 }

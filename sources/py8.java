@@ -1,36 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class py8 {
-    public final String a;
-    public final int b;
-    public final int c;
-    public final boolean d;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class py8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cz8 b;
+    public final /* synthetic */ int c;
 
-    public py8(int i, int i2, String str, boolean z) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
+    public /* synthetic */ py8(cz8 cz8Var, int i, byte b) {
+        this.a = b;
+        this.b = cz8Var;
+        this.c = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        cz8 cz8Var = this.b;
+        switch (b) {
+            case 0:
+                cz8Var.f.scrollBy(0, i);
+                break;
+            default:
+                za zaVar = cz8Var.f;
+                if (zaVar != null) {
+                    zaVar.setSpanCount(i);
+                    break;
+                }
+                break;
         }
-        if (!(obj instanceof py8)) {
-            return false;
-        }
-        py8 py8Var = (py8) obj;
-        return this.a.equals(py8Var.a) && this.b == py8Var.b && this.c == py8Var.c && this.d == py8Var.d;
-    }
-
-    public final int hashCode() {
-        return (((((this.a.hashCode() * 31) + this.b) * 31) + this.c) * 31) + (this.d ? 1231 : 1237);
-    }
-
-    public final String toString() {
-        return "ProcessDetails(processName=" + this.a + ", pid=" + this.b + ", importance=" + this.c + ", isDefaultProcess=" + this.d + ')';
     }
 }

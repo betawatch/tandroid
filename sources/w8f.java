@@ -1,22 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class w8f extends u88 {
-    public final fv5 c;
+import android.graphics.LinearGradient;
+import android.graphics.Shader;
+import android.graphics.drawable.ShapeDrawable;
 
-    public w8f(String str, gj9 gj9Var) {
-        super(str, null, false, 1);
-        this.c = fv5.q(gj9Var);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class w8f extends ShapeDrawable.ShaderFactory {
+    public final /* synthetic */ xo5 a;
+
+    public w8f(xo5 xo5Var) {
+        this.a = xo5Var;
     }
 
-    @Override // u88, java.lang.Throwable
-    public final String getMessage() {
-        String message = super.getMessage();
-        fv5 fv5Var = this.c;
-        if (fv5Var.isEmpty()) {
-            return message;
-        }
-        return message + "\nsniff failures: " + fv5Var;
+    @Override // android.graphics.drawable.ShapeDrawable.ShaderFactory
+    public final Shader resize(int i, int i2) {
+        xo5 xo5Var = this.a;
+        return new LinearGradient(0.0f, 0.0f, 0.0f, i2, xo5Var.a, xo5Var.b, Shader.TileMode.CLAMP);
     }
 }

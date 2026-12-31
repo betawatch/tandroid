@@ -1,32 +1,44 @@
 // default package
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnum;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public enum src implements TLEnum {
-    a(1386872376),
-    b(49415304),
-    c(199010177),
-    d(1682022436),
-    e(-2102227530),
-    f(924559884);
+public final class src extends TLObject {
+    public boolean bg_danger;
+    public boolean bg_primary;
+    public boolean bg_success;
+    public int flags;
+    public boolean link;
 
-    private final int constructor;
-
-    src(int i) {
-        this.constructor = i;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "richButtonStyle";
     }
 
-    @Override // org.telegram.tgnet.TLEnum
-    public final /* synthetic */ boolean is(TLObject tLObject) {
-        return mob.d(this, tLObject);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.bg_primary = TLObject.hasFlag(readInt32, 1);
+        this.bg_danger = TLObject.hasFlag(this.flags, 2);
+        this.bg_success = TLObject.hasFlag(this.flags, 4);
+        this.link = TLObject.hasFlag(this.flags, 8);
     }
 
-    @Override // org.telegram.tgnet.TLEnum
+    @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(this.constructor);
+        outputSerializedData.writeInt32(63312061);
+        int flag = TLObject.setFlag(this.flags, 1, this.bg_primary);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.bg_danger);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.bg_success);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 8, this.link);
+        this.flags = flag4;
+        outputSerializedData.writeInt32(flag4);
     }
 }

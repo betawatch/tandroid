@@ -6,36 +6,32 @@ import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
 public final class lfe extends TLMethod {
-    public byte[] body;
-    private int flags;
-    public int msg_id;
-    public long session_id;
-    public String trace_id;
+    public uuc action;
+    public int flags;
+    public h4c peer;
+    public int top_msg_id;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "wallet.tonConnectSubmitResponse";
+        return "messages.setTyping";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-87655108);
-        int flag = TLObject.setFlag(this.flags, 1, this.trace_id != null);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt64(this.session_id);
-        outputSerializedData.writeInt32(this.msg_id);
-        outputSerializedData.writeByteArray(this.body);
+        outputSerializedData.writeInt32(1486110434);
+        outputSerializedData.writeInt32(this.flags);
+        this.peer.serializeToStream(outputSerializedData);
         if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.trace_id);
+            outputSerializedData.writeInt32(this.top_msg_id);
         }
+        this.action.serializeToStream(outputSerializedData);
     }
 }

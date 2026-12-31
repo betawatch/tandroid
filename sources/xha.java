@@ -1,166 +1,59 @@
 // default package
 
-import android.app.ApplicationExitInfo;
-import android.content.pm.ShortcutManager;
-import android.util.Log;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.Task;
-import java.io.File;
-import java.io.FileNotFoundException;
+import android.content.Context;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class xha implements wva, xva, Continuation, g05, re, obf, xme, yme, dua, OnFailureListener, wbf {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class xha extends dn3 {
+    public final /* synthetic */ yha n;
 
-    public /* synthetic */ xha(byte b) {
-        this.a = b;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xha(yha yhaVar, Context context, int i, wue wueVar) {
+        super(i, wueVar, context, true, true);
+        this.n = yhaVar;
     }
 
-    public static /* bridge */ /* synthetic */ ApplicationExitInfo d(Object obj) {
-        return (ApplicationExitInfo) obj;
-    }
-
-    public static /* bridge */ /* synthetic */ ShortcutManager e(Object obj) {
-        return (ShortcutManager) obj;
-    }
-
-    public static /* bridge */ /* synthetic */ Class l() {
-        return ShortcutManager.class;
-    }
-
-    public static /* synthetic */ void n(Object obj) {
-        throw new IllegalArgumentException(obj.toString());
-    }
-
-    public static /* synthetic */ void o(Object obj, String str) {
-        throw new FileNotFoundException(str + obj);
-    }
-
-    public static /* synthetic */ void p(Throwable th) {
-        throw new IllegalStateException(th);
-    }
-
-    @Override // yme
-    public final void a(int i, View view) {
-        ((g7b) view).setColor(i);
-    }
-
-    @Override // xme
-    public final int b(View view) {
-        return ((g7b) view).y;
-    }
-
-    @Override // xva
-    public final void c(Object obj, float f) {
-        zha zhaVar = (zha) obj;
-        zhaVar.n = f;
-        zhaVar.invalidate();
-    }
-
-    @Override // dua
-    public final float g(RecyclerView recyclerView) {
-        return fua.j(recyclerView);
-    }
-
-    @Override // wva
-    public final float get(Object obj) {
-        return ((zha) obj).n;
-    }
-
-    @Override // obf
-    public final Object h(Integer num, Object obj) {
-        Integer num2 = (Integer) obj;
-        switch (this.a) {
-            case 15:
-                if (num.intValue() != 0) {
-                    break;
-                } else {
-                    break;
-                }
-            default:
-                if (num.intValue() != 0) {
-                    break;
-                } else if (num2.intValue() != 0) {
-                    break;
-                } else {
-                    break;
-                }
+    @Override // dn3, vb9
+    public final void t(rc9 rc9Var, int i) {
+        iqb iqbVar;
+        qj5 qj5Var = (qj5) rc9Var.a;
+        bia biaVar = this.n.O;
+        s8d s8dVar = null;
+        if (biaVar.b2 || biaVar.c2) {
+            int i2 = ave.Wg;
+            int i3 = ave.Og;
+            bwe.X(qj5Var.b, i2, null);
+            qj5Var.L = i3;
+            qj5Var.w.b(ave.v5, i3, ave.w5);
         }
-        return String.valueOf(num2);
-    }
-
-    @Override // dua
-    public final RecyclerView i(View view) {
-        return ((i9b) view).a;
-    }
-
-    @Override // g05
-    public final Object k(Object obj) {
-        int i = noa.S2;
-        return 0;
-    }
-
-    @Override // dua
-    public final /* synthetic */ void t(RecyclerView recyclerView) {
-        y69.a(recyclerView);
-    }
-
-    @Override // com.google.android.gms.tasks.Continuation
-    public final Object then(Task task) {
-        boolean z;
-        if (task.isSuccessful()) {
-            fa0 fa0Var = (fa0) task.getResult();
-            d5i d5iVar = d5i.d;
-            d5iVar.h("Crashlytics report successfully enqueued to DataTransport: " + fa0Var.b);
-            File file = fa0Var.c;
-            if (file.delete()) {
-                d5iVar.h("Deleted report file: " + file.getPath());
-            } else {
-                d5iVar.k("Crashlytics could not delete report file: " + file.getPath(), null);
-            }
-            z = true;
+        v1d v1dVar = (v1d) cw6.e0(biaVar.a).m1.get(i);
+        bnc bncVar = v1dVar.peer;
+        long j = bncVar.user_id;
+        if (j != 0) {
+            s8dVar = gg7.w1(biaVar.a).b2(Long.valueOf(v1dVar.peer.user_id));
+            iqbVar = null;
         } else {
-            Log.w("FirebaseCrashlytics", "Crashlytics report could not be enqueued to DataTransport", task.getException());
-            z = false;
+            long j2 = bncVar.channel_id;
+            if (j2 != 0) {
+                j = -j2;
+                iqbVar = gg7.w1(biaVar.a).O0(Long.valueOf(v1dVar.peer.channel_id));
+            } else {
+                long j3 = bncVar.chat_id;
+                if (j3 != 0) {
+                    j = -j3;
+                    iqbVar = gg7.w1(biaVar.a).O0(Long.valueOf(v1dVar.peer.chat_id));
+                } else {
+                    iqbVar = null;
+                    j = 0;
+                }
+            }
         }
-        return Boolean.valueOf(z);
-    }
-
-    @Override // re
-    public final void u(ze zeVar, int i) {
-        switch (this.a) {
-            case 7:
-                break;
-            case 8:
-                zeVar.dismiss();
-                break;
-            case 9:
-                zeVar.dismiss();
-                break;
-            case 10:
-                zeVar.dismiss();
-                break;
-            case 17:
-                v4b.h2(new i6f(6, null));
-                break;
-            default:
-                zeVar.dismiss();
-                break;
+        boolean z = j == qj5Var.getDialogId();
+        qj5Var.setTag(Long.valueOf(j));
+        qj5Var.a(j, true, s8dVar != null ? iif.k(s8dVar, true) : iqbVar != null ? iqbVar.title : "");
+        boolean z2 = biaVar.O1.h(j) >= 0;
+        if (qj5Var.x) {
+            qj5Var.w.a(z2, z);
         }
-    }
-
-    public /* synthetic */ xha(Object obj, byte b) {
-        this.a = b;
-    }
-
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-    }
-
-    private final void q(ze zeVar, int i) {
     }
 }

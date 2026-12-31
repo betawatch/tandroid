@@ -2,13 +2,13 @@ package j$.util;
 
 import j$.util.Collection;
 import j$.util.stream.Stream;
-import j$.util.stream.w3;
+import j$.util.stream.j8;
 import java.util.Arrays;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.function.Consumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
 public final class s extends v {
     private static final long serialVersionUID = 7854390611657943733L;
@@ -60,7 +60,7 @@ public final class s extends v {
 
     @Override // j$.util.n, java.util.Collection, j$.util.Collection
     public final Stream parallelStream() {
-        return w3.a0(spliterator(), true);
+        return j8.a(spliterator(), true);
     }
 
     @Override // j$.util.n, java.util.Collection, java.lang.Iterable, j$.util.Collection
@@ -70,7 +70,7 @@ public final class s extends v {
 
     @Override // j$.util.n, java.util.Collection, j$.util.Collection
     public final Stream stream() {
-        return w3.a0(spliterator(), false);
+        return j8.a(spliterator(), false);
     }
 
     @Override // j$.util.n, java.util.Collection

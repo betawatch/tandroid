@@ -1,14 +1,89 @@
 package j$.util;
 
-import java.util.function.LongConsumer;
+import java.util.Comparator;
+import java.util.Spliterator;
+import java.util.function.Consumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public interface a1 extends d1 {
-    void forEachRemaining(LongConsumer longConsumer);
+public final /* synthetic */ class a1 implements c1 {
+    public final /* synthetic */ Spliterator.OfPrimitive a;
 
-    boolean tryAdvance(LongConsumer longConsumer);
+    public /* synthetic */ a1(Spliterator.OfPrimitive ofPrimitive) {
+        this.a = ofPrimitive;
+    }
 
-    @Override // j$.util.d1, j$.util.Spliterator
-    a1 trySplit();
+    public static /* synthetic */ c1 a(Spliterator.OfPrimitive ofPrimitive) {
+        if (ofPrimitive == null) {
+            return null;
+        }
+        return ofPrimitive instanceof b1 ? ((b1) ofPrimitive).a : ofPrimitive instanceof Spliterator.OfDouble ? s0.a((Spliterator.OfDouble) ofPrimitive) : ofPrimitive instanceof Spliterator.OfInt ? v0.a((Spliterator.OfInt) ofPrimitive) : ofPrimitive instanceof Spliterator.OfLong ? x0.a((Spliterator.OfLong) ofPrimitive) : new a1(ofPrimitive);
+    }
+
+    @Override // j$.util.Spliterator
+    public final /* synthetic */ int characteristics() {
+        return this.a.characteristics();
+    }
+
+    public final /* synthetic */ boolean equals(Object obj) {
+        Spliterator.OfPrimitive ofPrimitive = this.a;
+        if (obj instanceof a1) {
+            obj = ((a1) obj).a;
+        }
+        return ofPrimitive.equals(obj);
+    }
+
+    @Override // j$.util.Spliterator
+    public final /* synthetic */ long estimateSize() {
+        return this.a.estimateSize();
+    }
+
+    @Override // j$.util.c1
+    public final /* synthetic */ void forEachRemaining(Object obj) {
+        this.a.forEachRemaining((Spliterator.OfPrimitive) obj);
+    }
+
+    @Override // j$.util.Spliterator
+    public final /* synthetic */ Comparator getComparator() {
+        return this.a.getComparator();
+    }
+
+    @Override // j$.util.Spliterator
+    public final /* synthetic */ long getExactSizeIfKnown() {
+        return this.a.getExactSizeIfKnown();
+    }
+
+    @Override // j$.util.Spliterator
+    public final /* synthetic */ boolean hasCharacteristics(int i) {
+        return this.a.hasCharacteristics(i);
+    }
+
+    public final /* synthetic */ int hashCode() {
+        return this.a.hashCode();
+    }
+
+    @Override // j$.util.c1
+    public final /* synthetic */ boolean tryAdvance(Object obj) {
+        return this.a.tryAdvance((Spliterator.OfPrimitive) obj);
+    }
+
+    @Override // j$.util.c1, j$.util.Spliterator
+    public final /* synthetic */ c1 trySplit() {
+        return a(this.a.trySplit());
+    }
+
+    @Override // j$.util.Spliterator
+    public final /* synthetic */ void forEachRemaining(Consumer consumer) {
+        this.a.forEachRemaining(consumer);
+    }
+
+    @Override // j$.util.Spliterator
+    public final /* synthetic */ boolean tryAdvance(Consumer consumer) {
+        return this.a.tryAdvance(consumer);
+    }
+
+    @Override // j$.util.Spliterator
+    public final /* synthetic */ Spliterator trySplit() {
+        return d1.a(this.a.trySplit());
+    }
 }

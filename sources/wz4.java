@@ -1,86 +1,67 @@
 // default package
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import android.graphics.Color;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class wz4 {
-    public static final Pattern c = Pattern.compile("^ [0-9a-fA-F]{8} ([0-9a-fA-F]{8}) ([0-9a-fA-F]{8})");
-    public int a = -1;
-    public int b = -1;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class wz4 implements um0 {
+    public float a = 1.0f;
+    public Object b;
 
-    public final boolean a(String str) {
-        Matcher matcher = c.matcher(str);
-        if (!matcher.find()) {
-            return false;
-        }
-        try {
-            String group = matcher.group(1);
-            String str2 = lbf.a;
-            int parseInt = Integer.parseInt(group, 16);
-            int parseInt2 = Integer.parseInt(matcher.group(2), 16);
-            if (parseInt <= 0 && parseInt2 <= 0) {
-                return false;
-            }
-            this.a = parseInt;
-            this.b = parseInt2;
-            return true;
-        } catch (NumberFormatException unused) {
-            return false;
-        }
+    public wz4(hn0 hn0Var) {
+        this.b = hn0Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:30:0x007e, code lost:
-    
-        if (r0.apply(r6) == false) goto L25;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(on7 on7Var) {
-        mn7 mn7Var;
-        on7Var.getClass();
-        dv5 p = fv5.p();
-        mn7[] mn7VarArr = on7Var.a;
-        int length = mn7VarArr.length;
-        int i = 0;
-        while (true) {
-            mn7 mn7Var2 = null;
-            if (i >= length) {
-                break;
-            }
-            mn7 mn7Var3 = mn7VarArr[i];
-            if (ap2.class.isAssignableFrom(mn7Var3.getClass())) {
-                mn7 mn7Var4 = (mn7) ap2.class.cast(mn7Var3);
-                if (((ap2) mn7Var4).c.equals("iTunSMPB")) {
-                    mn7Var2 = mn7Var4;
-                }
-            }
-            if (mn7Var2 != null) {
-                p.c(mn7Var2);
-            }
-            i++;
+    @Override // um0
+    public final int C0() {
+        hn0 hn0Var = (hn0) this.b;
+        return hn0Var.a(hn0Var.d);
+    }
+
+    @Override // um0
+    public final float D0() {
+        return ((hn0) this.b).r;
+    }
+
+    @Override // um0
+    public final float H0() {
+        return ((hn0) this.b).n;
+    }
+
+    @Override // um0
+    public final int a0() {
+        hn0 hn0Var = (hn0) this.b;
+        return hn0Var.a(hn0Var.c);
+    }
+
+    @Override // um0
+    public final float c1() {
+        return 0.0f;
+    }
+
+    @Override // um0
+    public final int f1() {
+        return 0;
+    }
+
+    @Override // um0
+    public final int j() {
+        hn0 hn0Var = (hn0) this.b;
+        return hn0Var.a(hn0Var.e);
+    }
+
+    @Override // um0
+    public final int o1() {
+        hn0 hn0Var = (hn0) this.b;
+        int a = hn0Var.a(hn0Var.b);
+        if (this.a >= 1.0f) {
+            return a;
         }
-        yr4 listIterator = p.g().listIterator(0);
-        while (listIterator.hasNext()) {
-            if (a(((ap2) listIterator.next()).d)) {
-                return;
-            }
-        }
-        c20 c20Var = new c20((byte) 5);
-        dv5 p2 = fv5.p();
-        for (mn7 mn7Var5 : on7Var.a) {
-            if (ry5.class.isAssignableFrom(mn7Var5.getClass())) {
-                mn7Var = (mn7) ry5.class.cast(mn7Var5);
-            }
-            mn7Var = null;
-            if (mn7Var != null) {
-                p2.c(mn7Var);
-            }
-        }
-        yr4 listIterator2 = p2.g().listIterator(0);
-        while (listIterator2.hasNext() && !a(((ry5) listIterator2.next()).d)) {
-        }
+        return en2.p(a, Math.round(Math.max(0.0f, this.a) * Color.alpha(a)));
+    }
+
+    @Override // um0
+    public final int y0() {
+        return 0;
     }
 }

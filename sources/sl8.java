@@ -1,22 +1,29 @@
 // default package
 
-import android.view.ContextThemeWrapper;
-import org.telegram.ui.PhotoViewer;
+import android.media.metrics.LogSessionId;
+import android.os.Build;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class sl8 extends ucb {
-    public final /* synthetic */ PhotoViewer c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class sl8 {
+    public static final sl8 c;
+    public final String a;
+    public final rl8 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sl8(PhotoViewer photoViewer, ContextThemeWrapper contextThemeWrapper) {
-        super(contextThemeWrapper);
-        this.c = photoViewer;
+    static {
+        new sl8("");
+        c = new sl8("preload");
     }
 
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        super.setAlpha(f);
-        this.c.k0.invalidate();
+    public sl8(String str) {
+        this.a = str;
+        this.b = Build.VERSION.SDK_INT >= 31 ? new rl8() : null;
+    }
+
+    public final synchronized LogSessionId a() {
+        rl8 rl8Var;
+        rl8Var = this.b;
+        rl8Var.getClass();
+        return rl8Var.a;
     }
 }

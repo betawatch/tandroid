@@ -1,172 +1,163 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.net.Uri;
+import android.os.Handler;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class fk5 extends bh9 {
-    public final Context c;
-    public final /* synthetic */ ik5 d;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class fk5 {
+    public final id1 a;
+    public final b93 b;
+    public final fb3 c;
+    public final vr5 d;
+    public final vr5 e;
+    public final vr5 f;
+    public final vr5 g;
+    public final HashSet h;
+    public final HashSet i;
+    public final zjb j;
+    public boolean k;
+    public String l;
+    public vr5 m;
 
-    public fk5(ik5 ik5Var, Context context) {
-        this.d = ik5Var;
-        this.c = context;
+    public fk5(tq9 tq9Var, oc3 oc3Var, b93 b93Var, fb3 fb3Var) {
+        this.a = new id1(new dz4((Object) tq9Var, (byte) 15));
+        this.b = b93Var;
+        this.c = fb3Var;
+        vr5 c = oc3Var.c(0);
+        c.getClass();
+        this.d = c;
+        vr5 c2 = oc3Var.c(1);
+        c2.getClass();
+        this.e = c2;
+        vr5 c3 = oc3Var.c(2);
+        c3.getClass();
+        this.f = c3;
+        vr5 c4 = oc3Var.c(3);
+        c4.getClass();
+        this.g = c4;
+        a7i.q(!c.isEmpty());
+        bl5 bl5Var = (bl5) c.get(0);
+        bl5Var.getClass();
+        this.h = new HashSet(bl5Var.a());
+        this.i = new HashSet();
+        this.j = new zjb(new Handler(pjf.B(), null));
+        this.l = ((bl5) c.get(0)).d;
     }
 
-    @Override // gh9
-    public final void A(ci9 ci9Var) {
-        View view = ci9Var.a;
-        if (view instanceof fr6) {
-            ((fr6) view).a();
+    public static Uri.Builder b(Uri uri, b5b b5bVar) {
+        Uri.Builder clearQuery = uri.buildUpon().clearQuery();
+        String str = b5bVar.a;
+        if (str != null) {
+            clearQuery.authority(str);
+        }
+        TreeMap treeMap = new TreeMap();
+        for (String str2 : uri.getQueryParameterNames()) {
+            String queryParameter = uri.getQueryParameter(str2);
+            queryParameter.getClass();
+            treeMap.put(str2, queryParameter);
+        }
+        treeMap.putAll(b5bVar.b);
+        for (Map.Entry entry : treeMap.entrySet()) {
+            clearQuery.appendQueryParameter((String) entry.getKey(), (String) entry.getValue());
+        }
+        return clearQuery;
+    }
+
+    public static void d(a5b a5bVar, List list, tr5 tr5Var, tr5 tr5Var2) {
+        Uri build;
+        b5b b5bVar = a5bVar.c;
+        zr5 zr5Var = b5bVar.d;
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            bl5 bl5Var = (bl5) it.next();
+            Uri uri = (Uri) bl5Var.b.get(a5bVar.a);
+            String str = bl5Var.a.b;
+            uri.getClass();
+            if (zr5Var.containsKey(str)) {
+                build = (Uri) zr5Var.get(str);
+                build.getClass();
+            } else {
+                build = b(uri, b5bVar).build();
+            }
+            if (build != null) {
+                tr5Var.c(build);
+                tr5Var2.c(uri);
+            }
         }
     }
 
-    @Override // bh9
-    public final boolean D(ci9 ci9Var) {
-        View view = ci9Var.a;
-        if ((view instanceof fr6) && this.d.Y1.contains(Long.valueOf(((fr6) view).getUserId()))) {
+    public final boolean a(long j) {
+        if (!this.k || this.m == null) {
             return false;
         }
-        int i = ci9Var.f;
-        return i == 0 || i == 1;
+        String str = this.l;
+        e(j);
+        if (this.l.equals(str)) {
+            return false;
+        }
+        this.i.add(str);
+        this.j.g(new b85(this, str, (byte) 13), j);
+        return true;
     }
 
-    @Override // gh9
-    public final int b() {
-        return this.d.k2;
-    }
-
-    @Override // gh9
-    public final int d(int i) {
-        ik5 ik5Var = this.d;
-        if (i >= ik5Var.d2 && i < ik5Var.e2) {
-            return 0;
-        }
-        if (i >= ik5Var.g2 && i < ik5Var.h2) {
-            return 0;
-        }
-        if (i == ik5Var.b2) {
-            return 1;
-        }
-        if (i == ik5Var.i2 || i == ik5Var.f2) {
-            return 2;
-        }
-        if (i == 0) {
-            return 3;
-        }
-        if (i == ik5Var.c2) {
-            return 4;
-        }
-        return i == ik5Var.j2 ? 5 : 0;
-    }
-
-    @Override // gh9
-    public final void t(ci9 ci9Var, int i) {
-        TLObject tLObject;
-        int i2;
-        ik5 ik5Var = this.d;
-        ArrayList arrayList = ik5Var.Q1;
-        int i3 = ci9Var.f;
-        View view = ci9Var.a;
-        if (i3 == 0) {
-            fr6 fr6Var = (fr6) view;
-            fr6Var.setTag(Integer.valueOf(i));
-            int i4 = ik5Var.d2;
-            if (i < i4 || i >= ik5Var.e2) {
-                int i5 = ik5Var.g2;
-                tLObject = (i < i5 || i >= ik5Var.h2) ? null : (TLObject) ik5Var.R1.get(i - i5);
+    public final void c(long j) {
+        String str = this.l;
+        oc3 oc3Var = (oc3) this.b.a;
+        boolean z = j == -9223372036854775807L && oc3Var.M == null;
+        for (nc3 nc3Var : oc3Var.d.values()) {
+            Uri b = j != -9223372036854775807L ? nc3Var.a.b() : null;
+            if (b == null) {
+                nc3Var.f(str, z);
             } else {
-                tLObject = (TLObject) arrayList.get(i - i4);
+                nc3Var.a(j, b, str);
             }
-            if (i < ik5Var.d2 || i >= (i2 = ik5Var.e2)) {
-                i2 = ik5Var.h2;
-            }
-            k2d b2 = mk7.w1(ik5Var.a).b2(Long.valueOf(tLObject instanceof zzb ? ((zzb) tLObject).user_id : tLObject instanceof k2d ? ((k2d) tLObject).id : tLObject instanceof TLRPC.ChannelParticipant ? dc7.G1(((TLRPC.ChannelParticipant) tLObject).peer) : ((TLRPC.ChatParticipant) tLObject).user_id));
-            if (b2 != null) {
-                fr6Var.setCustomImageVisible(ik5Var.Y1.contains(Long.valueOf(b2.id)));
-                fr6Var.c(b2, null, null, i != i2 - 1);
-                return;
-            }
-            return;
         }
-        if (i3 == 1) {
-            br6 br6Var = (br6) view;
-            if (i == ik5Var.b2) {
-                if ((!ik5Var.V1 || ik5Var.W1) && ik5Var.i2 == -1 && !arrayList.isEmpty()) {
-                    r2 = true;
-                }
-                br6Var.b(R.drawable.msg_link, 7, fj6.M0(2131742800, null), r2);
-                return;
+    }
+
+    public final void e(long j) {
+        String str = this.l;
+        mp4 listIterator = this.m.listIterator(0);
+        while (true) {
+            if (!listIterator.hasNext()) {
+                break;
             }
-            return;
-        }
-        if (i3 == 2) {
-            kd5 kd5Var = (kd5) view;
-            if (i == ik5Var.i2) {
-                kd5Var.setText(fj6.M0(2131752265, null));
-            } else if (i == ik5Var.f2) {
-                if (ik5Var.a2) {
-                    kd5Var.setText(fj6.M0(2131742136, null));
-                } else {
-                    kd5Var.setText(fj6.M0(2131749098, null));
+            String str2 = (String) listIterator.next();
+            if (j == -9223372036854775807L || !str2.equals(str)) {
+                if (this.h.contains(str2) && !this.i.contains(str2)) {
+                    this.l = str2;
+                    break;
                 }
             }
         }
+        if (this.l.equals(str)) {
+            return;
+        }
+        c(j);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r8v4, types: [br6] */
-    /* JADX WARN: Type inference failed for: r8v5, types: [android.view.View, kd5] */
-    /* JADX WARN: Type inference failed for: r8v6, types: [android.view.View] */
-    /* JADX WARN: Type inference failed for: r8v9, types: [android.view.View] */
-    /* JADX WARN: Type inference failed for: r9v5, types: [lp4] */
-    @Override // gh9
-    public final ci9 x(ViewGroup viewGroup, int i) {
-        fr6 fr6Var;
-        if (i != 0) {
-            Context context = this.c;
-            if (i == 1) {
-                ?? br6Var = new br6(context, null);
-                int i2 = yle.Yg;
-                br6Var.a(i2, i2);
-                br6Var.setDividerColor(yle.Pg);
-                fr6Var = br6Var;
-            } else if (i == 2) {
-                ?? kd5Var = new kd5(context, null);
-                ane.h(yle.Sg, null, kd5Var);
-                kd5Var.setTextColor(yle.zh);
-                fr6Var = kd5Var;
-            } else if (i == 3) {
-                ?? view = new View(context);
-                view.setLayoutParams(new oh9(-1, nm.M(56.0f)));
-                fr6Var = view;
-            } else if (i != 5) {
-                fr6Var = new View(context);
-            } else {
-                ?? lp4Var = new lp4(context, null);
-                lp4Var.setViewType(6);
-                lp4Var.setIsSingleCell(true);
-                lp4Var.e(yle.Og, yle.Ah, yle.Sg);
-                fr6Var = lp4Var;
-            }
-        } else {
-            fr6 fr6Var2 = new fr6(6, 2, null, this.c, false);
-            fr6Var2.setCustomRightImage(R.drawable.msg_invited);
-            fr6Var2.setNameColor(yle.v0(null, yle.Wg, false));
-            int v0 = yle.v0(null, yle.Ug, false);
-            int v02 = yle.v0(null, yle.Yg, false);
-            fr6Var2.S = true;
-            fr6Var2.L = v0;
-            fr6Var2.M = v02;
-            fr6Var2.setDividerColor(yle.Pg);
-            fr6Var = fr6Var2;
+    public final void f() {
+        id1 id1Var = this.a;
+        f17 f17Var = (f17) id1Var.j;
+        if (f17Var != null) {
+            f17Var.f0(null);
+            id1Var.j = null;
         }
-        return new mg9(fr6Var);
+        zjb zjbVar = (zjb) id1Var.i;
+        if (zjbVar != null) {
+            zjbVar.h();
+            id1Var.i = null;
+        }
+        id1Var.f = null;
+        id1Var.h = null;
+        id1Var.g = null;
+        id1Var.b = false;
+        this.j.h();
+        this.k = false;
     }
 }

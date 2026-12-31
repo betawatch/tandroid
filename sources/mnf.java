@@ -1,55 +1,95 @@
 // default package
 
-import android.graphics.Point;
-import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.webrtc.RendererCommon;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
 public final class mnf {
-    public float a;
-    public float b;
+    private final Path[] a;
+    public final RectF[] b = {new RectF(0.0f, 0.0f, 102.6f, 108.9f), new RectF(0.0f, 0.0f, 101.7f, 107.1f)};
+    public final Paint c = new Paint(1);
+    public final Matrix d = new Matrix();
+    public final long e = SystemClock.uptimeMillis();
+    public float f;
+    public float g;
+    public long h;
 
-    public static float a(RendererCommon.ScalingType scalingType) {
-        int i = lnf.a[scalingType.ordinal()];
-        if (i == 1) {
-            return 1.0f;
+    public mnf() {
+        this.a = new Path[]{r7, r8};
+        Path path = new Path();
+        path.moveTo(87.7976f, 11.4416f);
+        path.cubicTo(96.9988f, 20.3084f, 100.844f, 34.3302f, 102.149f, 47.9396f);
+        path.cubicTo(103.453f, 61.549f, 102.08f, 74.6773f, 96.0375f, 84.85f);
+        path.cubicTo(89.9262f, 95.0228f, 79.077f, 102.309f, 67.4038f, 106.02f);
+        path.cubicTo(55.6619f, 109.732f, 43.1647f, 109.938f, 31.7661f, 106.158f);
+        path.cubicTo(20.2989f, 102.446f, 9.99898f, 94.7478f, 4.64304f, 84.5751f);
+        path.cubicTo(-0.644246f, 74.4024f, -0.918907f, 61.824f, 1.34707f, 49.7955f);
+        path.cubicTo(3.61305f, 37.7669f, 8.41967f, 26.2883f, 16.8656f, 17.284f);
+        path.cubicTo(25.3115f, 8.27983f, 37.4654f, 1.75005f, 50.7866f, 0.306629f);
+        path.cubicTo(64.0391f, -1.1368f, 78.5963f, 2.50613f, 87.7976f, 11.4416f);
+        path.close();
+        Path path2 = new Path();
+        path2.moveTo(82.4463f, 12.9378f);
+        path2.cubicTo(92.1931f, 20.7955f, 99.7248f, 31.5682f, 101.37f, 43.1014f);
+        path2.cubicTo(102.953f, 54.6345f, 98.6489f, 66.8647f, 92.5096f, 78.5245f);
+        path2.cubicTo(86.3703f, 90.121f, 78.3956f, 101.211f, 67.7627f, 105.203f);
+        path2.cubicTo(57.0664f, 109.258f, 43.7752f, 106.28f, 31.56f, 101.274f);
+        path2.cubicTo(19.408f, 96.3312f, 8.39532f, 89.3606f, 3.45859f, 79.5384f);
+        path2.cubicTo(-1.47814f, 69.7163f, -0.338896f, 56.9791f, 2.00289f, 44.6222f);
+        path2.cubicTo(4.40796f, 32.2653f, 8.01557f, 20.352f, 15.9903f, 12.1774f);
+        path2.cubicTo(23.965f, 4.06618f, 36.3701f, -0.242897f, 48.5221f, 0.0105778f);
+        path2.cubicTo(60.7373f, 0.264053f, 72.6994f, 5.14345f, 82.4463f, 12.9378f);
+        path2.close();
+        Matrix matrix = new Matrix();
+        float f = pm.p;
+        matrix.setScale(f, f);
+        for (int i = 0; i < 2; i++) {
+            this.a[i].transform(matrix);
+            matrix.mapRect(this.b[i]);
         }
-        if (i == 2) {
-            return 0.0f;
-        }
-        if (i == 3) {
-            return 0.5625f;
-        }
-        s98.d();
-        return 0.0f;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x0050, code lost:
-    
-        if ((r11 > 1.0f) == (r12 > 1.0f)) goto L31;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Point b(boolean z, int i, int i2, int i3, int i4) {
-        int defaultSize = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i);
-        int defaultSize2 = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i2);
-        if (i3 == 0 || i4 == 0 || defaultSize == 0 || defaultSize2 == 0) {
-            return new Point(defaultSize, defaultSize2);
-        }
-        float f = i3 / i4;
-        float f2 = defaultSize / defaultSize2;
-        Point displaySize = RendererCommon.getDisplaySize(((f > 1.0f ? 1 : (f == 1.0f ? 0 : -1)) > 0) == ((f2 > 1.0f ? 1 : (f2 == 1.0f ? 0 : -1)) > 0) ? this.a : this.b, f, defaultSize, defaultSize2);
-        if (!z) {
-            if (View.MeasureSpec.getMode(i) == 1073741824) {
-                displaySize.x = defaultSize;
+    public final void a(float f, float f2, float f3, float f4, int i, Canvas canvas) {
+        double d;
+        double d2;
+        if (f4 > 0.0f) {
+            float uptimeMillis = (SystemClock.uptimeMillis() - this.e) / 1000.0f;
+            float f5 = (uptimeMillis % 1.8f) / 0.9f;
+            if (f5 > 1.0f) {
+                f5 = 2.0f - f5;
             }
-            if (View.MeasureSpec.getMode(i2) != 1073741824) {
+            float max = ((Math.max(0.0f, this.f) * 0.12f) + ((3.0f - (f5 * 2.0f)) * f5 * f5 * 0.06f) + 1.0f) * f3;
+            Paint paint = this.c;
+            paint.setColor(i);
+            paint.setAlpha((int) (f4 * 51.0f));
+            int i2 = 0;
+            while (i2 < 2) {
+                if (i2 == 0) {
+                    d = uptimeMillis;
+                    d2 = 7.0d;
+                } else {
+                    d = -uptimeMillis;
+                    d2 = 9.0d;
+                }
+                float f6 = ((float) (((d / d2) % 1.0d) * 360.0d)) + (i2 == 0 ? 180.0f : 0.0f);
+                Matrix matrix = this.d;
+                matrix.reset();
+                RectF[] rectFArr = this.b;
+                matrix.postTranslate((-rectFArr[i2].width()) / 2.0f, (-rectFArr[i2].height()) / 2.0f);
+                matrix.postRotate(f6);
+                matrix.postScale(max, max);
+                matrix.postTranslate(f, (0.45f * max * pm.p) + f2);
+                canvas.save();
+                canvas.concat(matrix);
+                canvas.drawPath(this.a[i2], paint);
+                canvas.restore();
+                i2++;
             }
-            displaySize.y = defaultSize2;
         }
-        return displaySize;
     }
 }

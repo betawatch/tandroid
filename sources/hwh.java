@@ -1,17 +1,19 @@
 // default package
 
-import java.math.RoundingMode;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class hwh {
-    public static int a(long j, long j2) {
-        if (j > 0 && j2 > 0) {
-            long g0 = lbf.g0(j, 8000000L, j2, RoundingMode.HALF_UP);
-            if (g0 > 0 && g0 <= 2147483647L) {
-                return (int) g0;
-            }
+public final class hwh implements lw7 {
+    public static final hwh a = new hwh();
+
+    static {
+        emg.o(emg.j(yxg.class, new rwg(1)));
+    }
+
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return -2147483647;
+        throw null;
     }
 }

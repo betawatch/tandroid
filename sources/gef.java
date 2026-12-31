@@ -1,9 +1,38 @@
 // default package
 
-import android.media.MediaFormat;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gef implements te {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nef b;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public interface gef {
-    void a(long j, long j2, et4 et4Var, MediaFormat mediaFormat);
+    public /* synthetic */ gef(nef nefVar, byte b) {
+        this.a = b;
+        this.b = nefVar;
+    }
+
+    @Override // te
+    public final void q(bf bfVar, int i) {
+        byte b = this.a;
+        nef nefVar = this.b;
+        switch (b) {
+            case 0:
+                nefVar.J0();
+                nefVar.finishFragment();
+                break;
+            case 1:
+                nefVar.U = "";
+                nefVar.M0(false);
+                break;
+            case 2:
+                nefVar.p0();
+                break;
+            case 3:
+                nefVar.v0();
+                break;
+            default:
+                nefVar.finishFragment();
+                break;
+        }
+    }
 }

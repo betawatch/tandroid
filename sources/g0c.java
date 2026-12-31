@@ -1,58 +1,14 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class g0c extends TLObject {
-    public long community_id;
-    public d1c draft;
-    public int flags;
-    public int folder_id;
-    public long id;
-    public boolean isFolder;
-    public int last_message_date;
-    public zkc notify_settings;
-    public ukc peer;
-    public boolean pinned;
-    public int pinnedNum;
-    public int pts;
-    public int read_inbox_max_id;
-    public int read_outbox_max_id;
-    public boolean spam;
-    public int top_message;
-    public int ttl_period;
-    public int unread_count;
-    public boolean unread_mark;
-    public int unread_mentions_count;
-    public int unread_poll_votes_count;
-    public int unread_reactions_count;
-    public boolean view_forum_as_messages;
-
-    public static g0c TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tL_dialog_layer149;
-        switch (i) {
-            case TLRPC.TL_dialog_layer149.constructor /* -1460809483 */:
-                tL_dialog_layer149 = new TLRPC.TL_dialog_layer149();
-                break;
-            case TLRPC.TL_dialog_layer223.constructor /* -712374074 */:
-                tL_dialog_layer149 = new TLRPC.TL_dialog_layer223();
-                break;
-            case -141948557:
-                tL_dialog_layer149 = new r0c();
-                break;
-            case q0c.constructor /* -58066957 */:
-                tL_dialog_layer149 = new q0c();
-                break;
-            case 1908216652:
-                tL_dialog_layer149 = new s0c();
-                break;
-            default:
-                tL_dialog_layer149 = null;
-                break;
-        }
-        return (g0c) TLObject.TLdeserialize("Dialog", tL_dialog_layer149, inputSerializedData, i, z);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class g0c extends f0c {
+    @Override // f0c, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.peer = h4c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.msg_id = inputSerializedData.readInt32(z);
+        this.channel_id = inputSerializedData.readInt32(z);
     }
 }

@@ -1,41 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract /* synthetic */ class dsh {
-    public static final /* synthetic */ int[] a;
-    public static final /* synthetic */ int[] b;
+import java.util.Arrays;
 
-    static {
-        int[] iArr = new int[kvh.values().length];
-        b = iArr;
-        try {
-            iArr[kvh.r.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class dsh extends bth {
+    public final long a;
+
+    public dsh(long j) {
+        this.a = j;
+    }
+
+    @Override // java.lang.Comparable
+    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
+        bth bthVar = (bth) obj;
+        if (zza() != bthVar.zza()) {
+            return zza() - bthVar.zza();
         }
-        try {
-            b[kvh.w.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
+        long abs = Math.abs(this.a);
+        long abs2 = Math.abs(((dsh) bthVar).a);
+        if (abs < abs2) {
+            return -1;
         }
-        try {
-            int[] iArr2 = b;
-            kvh kvhVar = kvh.b;
-            iArr2[6] = 3;
-        } catch (NoSuchFieldError unused3) {
+        return abs > abs2 ? 1 : 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        int[] iArr3 = new int[nu8.G(4).length];
-        a = iArr3;
-        try {
-            iArr3[3] = 1;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[1] = 2;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[0] = 3;
-        } catch (NoSuchFieldError unused6) {
-        }
+        return obj != null && dsh.class == obj.getClass() && this.a == ((dsh) obj).a;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(zza()), Long.valueOf(this.a)});
+    }
+
+    public final String toString() {
+        return Long.toString(this.a);
+    }
+
+    @Override // bth
+    public final int zza() {
+        return bth.c(this.a >= 0 ? (byte) 0 : (byte) 32);
     }
 }

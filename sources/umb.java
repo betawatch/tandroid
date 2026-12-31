@@ -1,52 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class umb {
-    public e0f b;
-    public zb4 c;
-    public r18 d;
-    public long e;
-    public long f;
-    public long g;
-    public byte h;
-    public int i;
-    public long k;
-    public boolean l;
-    public boolean m;
-    public final p18 a = new p18();
-    public ul9 j = new ul9((byte) 8, false);
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-    public void a(long j) {
-        this.g = j;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class umb extends tmb {
+    public String text;
+    public String url;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "botMenuButton";
     }
 
-    public long b(r88 r88Var) {
-        byte[] bArr = r88Var.a;
-        if (bArr[0] != -1) {
-            return -1L;
-        }
-        int i = (bArr[2] & 255) >> 4;
-        if (i == 6 || i == 7) {
-            r88Var.O(4);
-            r88Var.I();
-        }
-        int b = soh.b(i, r88Var);
-        r88Var.N(0);
-        return b;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.text = inputSerializedData.readString(z);
+        this.url = inputSerializedData.readString(z);
     }
 
-    public abstract boolean c(r88 r88Var, long j, ul9 ul9Var);
-
-    public void d(boolean z) {
-        if (z) {
-            this.j = new ul9((byte) 8, false);
-            this.f = 0L;
-            this.h = (byte) 0;
-        } else {
-            this.h = (byte) 1;
-        }
-        this.e = -1L;
-        this.g = 0L;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-944407322);
+        outputSerializedData.writeString(this.text);
+        outputSerializedData.writeString(this.url);
     }
 }

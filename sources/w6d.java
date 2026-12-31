@@ -2,16 +2,16 @@
 
 import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class w6d extends u6d {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class w6d extends a2d {
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "account.savedMusicIdsNotModified";
+        return "updateSavedGifs";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1338514798);
+        outputSerializedData.writeInt32(-1821035490);
     }
 }

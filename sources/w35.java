@@ -1,29 +1,50 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class w35 extends u6f {
-    public static final /* synthetic */ int b = 0;
+public final class w35 {
+    public final float a;
+    public final int b;
+    public final float c;
+    public final int d;
+    public final float e;
+    public final int f;
+    public final float g;
+    public final float h;
+    public final float i;
+    public final float j;
+    public final float k;
+    public final int l;
 
-    static {
-        u6f.h(new w35());
+    public w35(float f, int i, float f2, int i2, float f3, int i3, float f4, float f5, float f6, float f7, float f8, int i4) {
+        this.a = f;
+        this.b = i;
+        this.c = f2;
+        this.d = i2;
+        this.e = f3;
+        this.f = i3;
+        this.g = f4;
+        this.h = f5;
+        this.i = f6;
+        this.j = f7;
+        this.k = f8;
+        this.l = i4;
     }
 
-    @Override // u6f
-    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
-        bda bdaVar = (bda) view;
-        bdaVar.setUser((k2d) v6fVar.H);
-        bdaVar.c(v6fVar.e, false);
-        bdaVar.setDivider(z);
+    public final boolean a() {
+        if (this.e <= 0.05f || (this.f >>> 24) == 0) {
+            return false;
+        }
+        return this.g > 0.0f || this.h > 0.0f || this.i > 0.0f;
     }
 
-    @Override // u6f
-    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
-        bda bdaVar = new bda(context, false, true, uleVar, false);
-        bdaVar.setCellBackgroundVisible(false);
-        return bdaVar;
+    public final boolean b() {
+        float f = this.g;
+        float f2 = this.i;
+        return f == f2 && this.h == f2;
+    }
+
+    public w35(float f, int i, float f2, int i2, float f3, int i3, float f4, float f5, float f6, float f7) {
+        this(f, i, f2, i2, f3, i3, f4, f5, f6, f7, 0.0f, 0);
     }
 }

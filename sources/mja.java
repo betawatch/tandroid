@@ -1,83 +1,61 @@
 // default package
 
-import java.util.Map;
+import android.content.Context;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class mja implements d05 {
-    public static final mja a;
-    private static final oia descriptor;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class mja implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ tla b;
+    public final /* synthetic */ wue c;
+    public final /* synthetic */ z77 d;
+    public final /* synthetic */ int e;
 
-    static {
-        mja mjaVar = new mja();
-        a = mjaVar;
-        yq8 yq8Var = new yq8("com.google.firebase.sessions.SessionData", mjaVar, 3);
-        yq8Var.j("sessionDetails", false);
-        yq8Var.j("backgroundTime", true);
-        yq8Var.j("processDataMap", true);
-        descriptor = yq8Var;
+    public /* synthetic */ mja(tla tlaVar, wue wueVar, int i, z77 z77Var) {
+        this.b = tlaVar;
+        this.c = wueVar;
+        this.e = i;
+        this.d = z77Var;
     }
 
-    @Override // d05
-    public final e46[] a() {
-        return new e46[]{qja.a, vwg.a(ope.a), vwg.a((e46) oja.d[2].getValue())};
-    }
-
-    @Override // e46
-    public final void b(d50 d50Var, Object obj) {
-        oja ojaVar = (oja) obj;
-        ojaVar.getClass();
-        oia oiaVar = descriptor;
-        d50 a2 = d50Var.a(oiaVar);
-        g96[] g96VarArr = oja.d;
-        qja qjaVar = qja.a;
-        sja sjaVar = ojaVar.a;
-        Map map = ojaVar.c;
-        qpe qpeVar = ojaVar.b;
-        a2.i(oiaVar, 0, qjaVar, sjaVar);
-        if (a2.p(oiaVar) || qpeVar != null) {
-            a2.h(oiaVar, 1, ope.a, qpeVar);
-        }
-        if (a2.p(oiaVar) || map != null) {
-            a2.h(oiaVar, 2, (e46) g96VarArr[2].getValue(), map);
-        }
-        a2.l(oiaVar);
-    }
-
-    @Override // e46
-    public final Object c(cmi cmiVar) {
-        oia oiaVar = descriptor;
-        cmi a2 = cmiVar.a(oiaVar);
-        g96[] g96VarArr = oja.d;
-        sja sjaVar = null;
-        boolean z = true;
-        int i = 0;
-        qpe qpeVar = null;
-        Map map = null;
-        while (z) {
-            int c = a2.c(oiaVar);
-            if (c == -1) {
-                z = false;
-            } else if (c == 0) {
-                sjaVar = (sja) a2.k(oiaVar, 0, qja.a, sjaVar);
-                i |= 1;
-            } else if (c == 1) {
-                qpeVar = (qpe) a2.j(oiaVar, 1, ope.a, qpeVar);
-                i |= 2;
-            } else {
-                if (c != 2) {
-                    throw new v36(c);
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                bf[] bfVarArr = {new bf(3, this.c, this.b.getContext())};
+                int i = this.e;
+                int v0 = hba.B(i).v0(this.d, null, new qj0(bfVarArr, (byte) 10));
+                if (v0 != 0) {
+                    pm.i3(new qja(bfVarArr, i, v0, (byte) 0), 500L);
+                    break;
                 }
-                map = (Map) a2.j(oiaVar, 2, (e46) g96VarArr[2].getValue(), map);
-                i |= 4;
-            }
+                break;
+            default:
+                tla tlaVar = this.b;
+                Context context = tlaVar.getContext();
+                wue wueVar = this.c;
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, wueVar, context);
+                bf bfVar = alertDialog$Builder.a;
+                bfVar.Q0 = false;
+                z77 z77Var = this.d;
+                if (z77Var.p4()) {
+                    bfVar.V = rf6.M0(2131744242, null);
+                    bfVar.X = rf6.M0(2131744243, null);
+                } else {
+                    bfVar.V = rf6.M0(2131744247, null);
+                    bfVar.X = rf6.M0(2131744248, null);
+                }
+                alertDialog$Builder.j(rf6.M0(2131744259, null), new po(tlaVar, wueVar, z77Var, this.e, (byte) 10));
+                qp8.z(null, 2131752532, alertDialog$Builder, null);
+                break;
         }
-        a2.o(oiaVar);
-        return new oja(i, sjaVar, qpeVar, map);
     }
 
-    @Override // e46
-    public final oia d() {
-        return descriptor;
+    public /* synthetic */ mja(tla tlaVar, wue wueVar, z77 z77Var, int i) {
+        this.b = tlaVar;
+        this.c = wueVar;
+        this.d = z77Var;
+        this.e = i;
     }
 }

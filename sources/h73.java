@@ -1,60 +1,45 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.text.TextPaint;
-import android.view.View;
-import java.util.HashSet;
+import java.nio.ByteBuffer;
+import java.nio.channels.WritableByteChannel;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class h73 extends View implements rle {
-    public final TextPaint a;
-    public final TextPaint b;
-    public final String c;
-    public final String d;
-    public final Rect e;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class h73 extends a2 {
+    public final /* synthetic */ byte f;
 
-    public h73(Context context, String str, String str2) {
-        super(context);
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        TextPaint textPaint2 = new TextPaint(1);
-        this.b = textPaint2;
-        this.e = new Rect();
-        this.c = str;
-        this.d = str2;
-        textPaint.setTextSize(nm.M(24.0f));
-        textPaint2.setTextSize(nm.M(14.0f));
-        textPaint.setColor(yle.v0(null, yle.A6, false));
-        textPaint2.setColor(yle.v0(null, yle.B6, false));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ h73(String str, byte b) {
+        super(str);
+        this.f = b;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        TextPaint textPaint = this.b;
-        String str = this.d;
-        float measureText = textPaint.measureText(str);
-        TextPaint textPaint2 = this.a;
-        String str2 = this.c;
-        float measureText2 = textPaint2.measureText(str2);
-        int length = str2.length();
-        Rect rect = this.e;
-        textPaint2.getTextBounds(str2, 0, length, rect);
-        textPaint.getTextBounds(str, 0, str.length(), rect);
-        canvas.drawText(str2, (getWidth() * 0.25f) - (measureText2 / 2.0f), (getHeight() / 2.0f) + (rect.height() / 2.0f), textPaint2);
-        canvas.drawText(str, (getWidth() * 0.7f) - (measureText / 2.0f), (getHeight() / 2.0f) + (rect.height() / 2.0f), textPaint);
+    @Override // a2, vz0
+    public final void getBox(WritableByteChannel writableByteChannel) {
+        switch (this.f) {
+            case 1:
+                writableByteChannel.write(e());
+                ByteBuffer allocate = ByteBuffer.allocate(8);
+                l1i.f(0, allocate);
+                l1i.e(0, allocate);
+                allocate.putInt(this.b.size());
+                writableByteChannel.write((ByteBuffer) allocate.rewind());
+                d(writableByteChannel);
+                break;
+            default:
+                super.getBox(writableByteChannel);
+                break;
+        }
     }
 
-    @Override // rle
-    public final void updateColors() {
-        this.a.setColor(yle.v0(null, yle.A6, false));
-        this.b.setColor(yle.v0(null, yle.B6, false));
-        invalidate();
-    }
-
-    @Override // rle
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // a2, vz0
+    public final long getSize() {
+        switch (this.f) {
+            case 1:
+                long b = b();
+                return 8 + b + (b + 16 >= 4294967296L ? 16 : 8);
+            default:
+                return super.getSize();
+        }
     }
 }

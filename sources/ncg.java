@@ -1,64 +1,43 @@
 // default package
 
-import java.util.List;
-import java.util.ListIterator;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class ncg extends d3 implements ListIterator {
-    public final /* synthetic */ m3 e;
+public final class ncg {
+    public static final ncg c;
+    public static final ncg d;
+    public static final ncg e;
+    public static final ncg f;
+    public static final /* synthetic */ ncg[] h;
+    public static final /* synthetic */ r54 n;
+    public final char a;
+    public final char b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ncg(m3 m3Var, int i) {
-        super(m3Var, ((List) m3Var.c).listIterator(i), (byte) 0);
-        this.e = m3Var;
+    static {
+        ncg ncgVar = new ncg("OBJ", 0, '{', '}');
+        c = ncgVar;
+        ncg ncgVar2 = new ncg("LIST", 1, '[', ']');
+        d = ncgVar2;
+        ncg ncgVar3 = new ncg("MAP", 2, '{', '}');
+        e = ncgVar3;
+        ncg ncgVar4 = new ncg("POLY_OBJ", 3, '[', ']');
+        f = ncgVar4;
+        ncg[] ncgVarArr = {ncgVar, ncgVar2, ncgVar3, ncgVar4};
+        h = ncgVarArr;
+        n = new r54(ncgVarArr);
     }
 
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        m3 m3Var = this.e;
-        boolean isEmpty = m3Var.isEmpty();
-        b();
-        ((ListIterator) this.b).add(obj);
-        ((mdg) m3Var.h).d++;
-        if (isEmpty) {
-            m3Var.k();
-        }
+    public ncg(String str, int i, char c2, char c3) {
+        this.a = c2;
+        this.b = c3;
     }
 
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        b();
-        return ((ListIterator) this.b).hasPrevious();
+    public static ncg valueOf(String str) {
+        return (ncg) Enum.valueOf(ncg.class, str);
     }
 
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        b();
-        return ((ListIterator) this.b).nextIndex();
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        b();
-        return ((ListIterator) this.b).previous();
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        b();
-        return ((ListIterator) this.b).previousIndex();
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        b();
-        ((ListIterator) this.b).set(obj);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ncg(m3 m3Var) {
-        super(m3Var, (byte) 0);
-        this.e = m3Var;
+    public static ncg[] values() {
+        return (ncg[]) h.clone();
     }
 }

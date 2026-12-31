@@ -1,92 +1,23 @@
 package j$.util.stream;
 
-import j$.util.Spliterator;
-import java.util.concurrent.CountedCompleter;
-import java.util.function.IntFunction;
+import java.util.function.LongPredicate;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class t8 extends b {
-    public final a j;
-    public final IntFunction k;
-    public final boolean l;
-    public long m;
-    public boolean n;
-    public volatile boolean o;
-
-    public t8(a aVar, a aVar2, Spliterator spliterator, IntFunction intFunction) {
-        super(aVar2, spliterator);
-        this.j = aVar;
-        this.k = intFunction;
-        this.l = b7.ORDERED.n(aVar2.f);
+public final class t8 extends k5 implements x8 {
+    public t8(k6 k6Var, p5 p5Var, boolean z) {
+        super(p5Var);
     }
 
-    @Override // j$.util.stream.d
-    public final Object a() {
-        z1 I = this.a.I(-1L, this.k);
-        n5 M = this.j.M(this.a.f, I);
-        a aVar = this.a;
-        boolean A = aVar.A(this.b, aVar.R(M));
-        this.n = A;
-        if (A) {
-            g();
-        }
-        h2 build = I.build();
-        this.m = build.count();
-        return build;
+    @Override // j$.util.stream.o5, j$.util.stream.p5
+    public final void accept(long j) {
+        LongPredicate longPredicate = null;
+        longPredicate.test(j);
+        throw null;
     }
 
-    @Override // j$.util.stream.d
-    public final d c(Spliterator spliterator) {
-        return new t8(this, spliterator);
-    }
-
-    @Override // j$.util.stream.b
-    public final void f() {
-        this.i = true;
-        if (this.l && this.o) {
-            d(w3.G(this.j.H()));
-        }
-    }
-
-    @Override // j$.util.stream.b
-    public final Object h() {
-        return w3.G(this.j.H());
-    }
-
-    @Override // j$.util.stream.d, java.util.concurrent.CountedCompleter
-    public final void onCompletion(CountedCompleter countedCompleter) {
-        Object E;
-        d dVar = this.d;
-        if (dVar != null) {
-            this.n = ((t8) dVar).n | ((t8) this.e).n;
-            if (this.l && this.i) {
-                this.m = 0L;
-                E = w3.G(this.j.H());
-            } else {
-                if (this.l) {
-                    t8 t8Var = (t8) this.d;
-                    if (t8Var.n) {
-                        this.m = t8Var.m;
-                        E = (h2) t8Var.i();
-                    }
-                }
-                t8 t8Var2 = (t8) this.d;
-                long j = t8Var2.m;
-                t8 t8Var3 = (t8) this.e;
-                this.m = j + t8Var3.m;
-                E = t8Var2.m == 0 ? (h2) t8Var3.i() : t8Var3.m == 0 ? (h2) t8Var2.i() : w3.E(this.j.H(), (h2) ((t8) this.d).i(), (h2) ((t8) this.e).i());
-            }
-            d(E);
-        }
-        this.o = true;
-        super.onCompletion(countedCompleter);
-    }
-
-    public t8(t8 t8Var, Spliterator spliterator) {
-        super(t8Var, spliterator);
-        this.j = t8Var.j;
-        this.k = t8Var.k;
-        this.l = t8Var.l;
+    @Override // j$.util.stream.x8
+    public final long v() {
+        return 0L;
     }
 }

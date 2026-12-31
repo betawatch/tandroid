@@ -1,47 +1,40 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.tl.TL_keyboard;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import org.telegram.messenger.camera.CameraView;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class ps9 implements nx3, rs9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ es9 b;
+public final class ps9 extends CameraView {
+    private final Path a;
+    public final /* synthetic */ qs9 b;
 
-    public /* synthetic */ ps9(es9 es9Var, byte b) {
-        this.a = b;
-        this.b = es9Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ps9(qs9 qs9Var, Context context) {
+        super(context, true, false);
+        this.b = qs9Var;
+        this.a = new Path();
     }
 
-    @Override // nx3
-    public final void a(String str) {
-        byte b = this.a;
-        es9 es9Var = this.b;
-        switch (b) {
-            case 0:
-                if (!TextUtils.isEmpty(str)) {
-                    TL_keyboard.TL_inlineButtonTypeUrl tL_inlineButtonTypeUrl = new TL_keyboard.TL_inlineButtonTypeUrl();
-                    tL_inlineButtonTypeUrl.url = str;
-                    es9Var.a(tL_inlineButtonTypeUrl);
-                    break;
-                }
-                break;
-            default:
-                if (!TextUtils.isEmpty(str)) {
-                    TL_keyboard.TL_inlineButtonTypeCopy tL_inlineButtonTypeCopy = new TL_keyboard.TL_inlineButtonTypeCopy();
-                    tL_inlineButtonTypeCopy.copy_text = str;
-                    es9Var.a(tL_inlineButtonTypeCopy);
-                    break;
-                }
-                break;
-        }
+    @Override // org.telegram.messenger.camera.CameraView, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        this.a.rewind();
+        this.a.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min(getWidth() / 2.0f, getHeight() / 2.0f), Path.Direction.CW);
+        canvas.clipPath(this.a);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
-    @Override // rs9
-    public final void run(long j) {
-        TL_keyboard.TL_inlineButtonTypeUserProfile tL_inlineButtonTypeUserProfile = new TL_keyboard.TL_inlineButtonTypeUserProfile();
-        tL_inlineButtonTypeUserProfile.user_id = j;
-        this.b.a(tL_inlineButtonTypeUserProfile);
+    @Override // org.telegram.messenger.camera.CameraView
+    public final void receivedAmplitude(double d) {
+        ((yc1) this.b).J.setAmplitude(d);
+    }
+
+    @Override // org.telegram.messenger.camera.CameraView
+    public final boolean square() {
+        return true;
     }
 }

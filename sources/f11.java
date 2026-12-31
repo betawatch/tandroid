@@ -1,38 +1,26 @@
 // default package
 
-import java.util.Iterator;
-import java.util.LinkedHashMap;
+import j$.util.function.BiFunction$-CC;
+import java.util.function.BiFunction;
+import java.util.function.Function;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class f11 {
-    public final long a;
-    public int b;
-    public d11 c;
-    public d11 d;
-    public int e;
-    public long f;
-    public boolean g;
-    public byte[] h;
-    public int i;
-    public int j;
-    public final LinkedHashMap k = new LinkedHashMap();
-    public long l;
+public final /* synthetic */ class f11 implements BiFunction {
+    public final /* synthetic */ byte a;
 
-    public f11(long j) {
-        this.a = j;
+    public final /* synthetic */ BiFunction andThen(Function function) {
+        byte b = this.a;
+        return BiFunction$-CC.$default$andThen(this, function);
     }
 
-    public final boolean a() {
-        if (this.h == null) {
-            return false;
+    @Override // java.util.function.BiFunction
+    public final Object apply(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                return Long.valueOf(Math.max(((Long) obj).longValue(), ((Long) obj2).longValue()));
+            default:
+                return Integer.valueOf(((Integer) obj2).intValue() + ((Integer) obj).intValue());
         }
-        Iterator it = this.k.values().iterator();
-        while (it.hasNext()) {
-            if (((n11) it.next()).i == null) {
-                return false;
-            }
-        }
-        return true;
     }
 }

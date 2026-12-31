@@ -1,112 +1,43 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class h40 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ i40 b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ String d;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class h40 {
+    public static final h40 e = new h40(-1, -1, -1);
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    public /* synthetic */ h40(i40 i40Var, String str, ArrayList arrayList) {
-        this.b = i40Var;
-        this.d = str;
-        this.c = arrayList;
+    public h40(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = pjf.P(i3) ? pjf.w(i3) * i2 : -1;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        boolean z;
-        String str;
-        byte b = this.a;
-        String str2 = null;
-        String str3 = this.d;
-        ArrayList arrayList = this.c;
-        i40 i40Var = this.b;
-        switch (b) {
-            case 0:
-                i40Var.getClass();
-                String lowerCase = str3.trim().toLowerCase();
-                if (lowerCase.length() == 0) {
-                    nm.h3(new h40(i40Var, new ArrayList(), str3));
-                    break;
-                } else {
-                    String S0 = fj6.D0().S0(lowerCase, true, false);
-                    if (!lowerCase.equals(S0) && S0.length() != 0) {
-                        str2 = S0;
-                    }
-                    int i = (str2 != null ? 1 : 0) + 1;
-                    String[] strArr = new String[i];
-                    strArr[0] = lowerCase;
-                    if (str2 != null) {
-                        strArr[1] = str2;
-                    }
-                    ArrayList arrayList2 = new ArrayList();
-                    for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                        dc7 dc7Var = (dc7) arrayList.get(i2);
-                        int i3 = 0;
-                        while (true) {
-                            if (i3 < i) {
-                                String str4 = strArr[i3];
-                                String M0 = dc7Var.M0();
-                                if (M0 != null && M0.length() != 0) {
-                                    if (M0.toLowerCase().contains(str4)) {
-                                        arrayList2.add(dc7Var);
-                                    } else {
-                                        int i4 = dc7Var.D;
-                                        TLRPC.Message message = dc7Var.k;
-                                        TLRPC.Document document = i4 == 0 ? message.media.webpage.document : message.media.document;
-                                        int i5 = 0;
-                                        while (true) {
-                                            if (i5 < document.attributes.size()) {
-                                                u0c u0cVar = document.attributes.get(i5);
-                                                if (u0cVar instanceof TLRPC.TL_documentAttributeAudio) {
-                                                    String str5 = u0cVar.performer;
-                                                    z = str5 != null ? str5.toLowerCase().contains(str4) : false;
-                                                    if (!z && (str = u0cVar.title) != null) {
-                                                        z = str.toLowerCase().contains(str4);
-                                                    }
-                                                } else {
-                                                    i5++;
-                                                }
-                                            } else {
-                                                z = false;
-                                            }
-                                        }
-                                        if (z) {
-                                            arrayList2.add(dc7Var);
-                                        }
-                                    }
-                                }
-                                i3++;
-                            }
-                        }
-                    }
-                    nm.h3(new h40(i40Var, arrayList2, str3));
-                    break;
-                }
-                break;
-            default:
-                j40 j40Var = i40Var.n;
-                if (j40Var.p1) {
-                    j40Var.o1 = true;
-                    i40Var.d = arrayList;
-                    i40Var.e = str3;
-                    i40Var.f();
-                    j40Var.r1.m0(0);
-                    y69.q(null, null, 2131747776, new Object[]{str3}, j40Var.v1);
-                    break;
-                }
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof h40)) {
+            return false;
+        }
+        h40 h40Var = (h40) obj;
+        return this.a == h40Var.a && this.b == h40Var.b && this.c == h40Var.c;
     }
 
-    public /* synthetic */ h40(i40 i40Var, ArrayList arrayList, String str) {
-        this.b = i40Var;
-        this.c = arrayList;
-        this.d = str;
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.a), Integer.valueOf(this.b), Integer.valueOf(this.c));
+    }
+
+    public final String toString() {
+        return "AudioFormat[sampleRate=" + this.a + ", channelCount=" + this.b + ", encoding=" + this.c + ']';
+    }
+
+    public h40(qq4 qq4Var) {
+        this(qq4Var.P, qq4Var.N, qq4Var.Q);
     }
 }

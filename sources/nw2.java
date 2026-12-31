@@ -1,147 +1,58 @@
 // default package
 
-import android.accounts.Account;
-import android.accounts.AccountManager;
-import android.provider.ContactsContract;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
+import android.app.Activity;
+import android.view.View;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class nw2 implements Runnable {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class nw2 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ jx2 b;
+    public final /* synthetic */ zw2 b;
 
-    public /* synthetic */ nw2(jx2 jx2Var, byte b) {
+    public /* synthetic */ nw2(zw2 zw2Var, byte b) {
         this.a = b;
-        this.b = jx2Var;
+        this.b = zw2Var;
     }
 
-    private final void a() {
-        jx2 jx2Var = this.b;
-        if (jx2Var.i0.isEmpty() && !jx2Var.h) {
-            jx2Var.A(0L, true);
-            return;
-        }
-        synchronized (jx2Var.c) {
-            jx2Var.b = false;
-        }
-    }
-
-    private final void b() {
-        jx2 jx2Var = this.b;
-        synchronized (jx2Var.c) {
-            jx2Var.b = false;
-        }
-        jx2Var.getNotificationCenter().k(ex7.N, new Object[0]);
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        boolean z = true;
-        byte b = 0;
-        switch (this.a) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        zw2 zw2Var = this.b;
+        switch (b) {
             case 0:
-                jx2 jx2Var = this.b;
-                AccountManager accountManager = AccountManager.get(a.b);
-                try {
-                    Account[] accountsByType = accountManager.getAccountsByType("org.telegram.messenger");
-                    for (int i = 0; i < accountsByType.length; i++) {
-                        Account account = accountsByType[i];
-                        int i2 = 0;
-                        while (true) {
-                            if (i2 < 4) {
-                                k2d f = t9f.h(i2).f();
-                                if (f != null) {
-                                    if (account.name.equals("" + f.id)) {
-                                        if (i2 == jx2Var.currentAccount) {
-                                            jx2Var.a = account;
-                                        }
-                                    }
-                                }
-                                i2++;
-                            } else {
-                                try {
-                                    accountManager.removeAccount(accountsByType[i], null, null);
-                                } catch (Exception unused) {
-                                }
-                            }
-                        }
-                    }
-                } catch (Throwable unused2) {
-                }
-                if (jx2Var.getUserConfig().o()) {
-                    synchronized (jx2Var.c) {
-                        if (!jx2Var.b) {
-                            jx2Var.b = true;
-                            Utilities.d.b(new nw2(jx2Var, (byte) 5));
-                        }
-                    }
-                    if (jx2Var.a == null) {
-                        try {
-                            Account account2 = new Account("" + jx2Var.getUserConfig().e(), "org.telegram.messenger");
-                            jx2Var.a = account2;
-                            accountManager.addAccountExplicitly(account2, "", null);
-                            return;
-                        } catch (Exception unused3) {
-                            return;
-                        }
-                    }
-                    return;
-                }
-                return;
+                zw2Var.K = false;
+                zw2Var.z.invalidate();
+                zw2Var.b();
+                break;
             case 1:
-                jx2 jx2Var2 = this.b;
-                if (z21.a) {
-                    ug4.b("force import contacts");
+                Activity activity = zw2Var.w;
+                if (activity instanceof LaunchActivity) {
+                    LaunchActivity launchActivity = (LaunchActivity) activity;
+                    if (launchActivity.O() != null && launchActivity.O().getLastFragment() != null) {
+                        launchActivity.O().getLastFragment().dismissCurrentDialog();
+                    }
+                    launchActivity.u0(new PremiumPreviewFragment(0, PremiumPreviewFragment.w0(5)));
                 }
-                jx2Var2.F(new HashMap(), true, true, true, true, false, false);
-                return;
+                zw2Var.K = false;
+                zw2Var.z.invalidate();
+                zw2Var.b();
+                break;
             case 2:
-                this.b.A(0L, false);
-                return;
-            case 3:
-                jx2 jx2Var3 = this.b;
-                if (jx2Var3.e()) {
-                    if (z21.a) {
-                        ug4.b("detected contacts change");
-                    }
-                    jx2Var3.F(jx2.q(jx2Var3.c0), true, false, true, false, true, false);
-                    return;
+                xw2 xw2Var = zw2Var.l;
+                if (xw2Var != null) {
+                    xw2Var.C1();
                 }
-                return;
-            case 4:
-                jx2 jx2Var4 = this.b;
-                jx2Var4.s = false;
-                jx2Var4.q0 = 0;
-                return;
-            case 5:
-                a();
-                return;
-            case 6:
-                jx2 jx2Var5 = this.b;
-                try {
-                    if (jx2.w()) {
-                        a.b.getContentResolver().registerContentObserver(ContactsContract.Contacts.CONTENT_URI, true, new hx2(jx2Var5));
-                        return;
-                    }
-                    return;
-                } catch (Throwable unused4) {
-                    return;
-                }
-            case 7:
-                b();
-                return;
-            case 8:
-                cn7 messagesStorage = this.b.getMessagesStorage();
-                messagesStorage.a.b(new zl7(messagesStorage, z, b));
-                return;
+                zw2Var.d();
+                break;
             default:
-                jx2 jx2Var6 = this.b;
-                jx2Var6.n = true;
-                jx2Var6.getNotificationCenter().k(25, new Object[0]);
-                return;
+                xw2 xw2Var2 = zw2Var.l;
+                if (xw2Var2 != null) {
+                    xw2Var2.Q();
+                }
+                zw2Var.d();
+                break;
         }
     }
 }

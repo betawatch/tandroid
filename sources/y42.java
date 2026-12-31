@@ -1,36 +1,47 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class y42 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ z42 b;
+public final /* synthetic */ class y42 implements au2 {
+    public final /* synthetic */ byte a;
 
-    public y42(z42 z42Var) {
-        this.b = z42Var;
+    public /* synthetic */ y42(byte b) {
+        this.a = b;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        z42 z42Var = this.b;
-        switch (b) {
+    @Override // au2
+    public final void accept(Object obj) {
+        switch (this.a) {
             case 0:
-                ((b52) z42Var.d).Y.e();
+                View view = (View) obj;
+                boolean z = ChatAttachAlertPhotoLayout.T1;
+                if (view instanceof id8) {
+                    id8 id8Var = (id8) view;
+                    id8Var.g(id8Var.getPhotoEntry() != null && id8Var.getPhotoEntry().M, Float.valueOf(250.0f));
+                    id8Var.setHighQuality(id8Var.getPhotoEntry() != null && id8Var.getPhotoEntry().c());
+                    id8Var.j(id8Var.getPhotoEntry() != null ? id8Var.getPhotoEntry().N : 0L, ChatAttachAlertPhotoLayout.V1.size() > 1);
+                    break;
+                }
+                break;
+            case 1:
+                break;
+            case 2:
+                View view2 = (View) obj;
+                if (view2 instanceof m0a) {
+                    ((m0a) view2).a(false, true);
+                    break;
+                }
                 break;
             default:
-                lp4 lp4Var = z42Var.b;
-                lp4Var.setAlpha(1.0f);
-                nh9.w0(lp4Var);
-                ((b52) z42Var.d).b0.N.removeView(lp4Var);
+                View view3 = (View) obj;
+                if (view3 instanceof m0a) {
+                    ((m0a) view3).a(false, true);
+                    break;
+                }
                 break;
         }
-    }
-
-    public y42(z42 z42Var, nh9 nh9Var) {
-        this.b = z42Var;
     }
 }

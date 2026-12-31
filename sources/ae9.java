@@ -1,51 +1,36 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ae9 implements ubf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ne9 b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class ae9 extends vr5 {
+    public final transient Object[] c;
+    public final transient boolean d;
+    public final transient int e;
 
-    public /* synthetic */ ae9(ne9 ne9Var, byte b) {
-        this.a = b;
-        this.b = ne9Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public ae9(int i, int i2, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
+        this.e = i2;
     }
 
-    @Override // ubf
-    public final void a(Object obj) {
-        byte b = this.a;
-        ne9 ne9Var = this.b;
-        View view = (View) obj;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = ne9Var.d;
-                ne9Var.b.getClass();
-                int U = RecyclerView.U(view);
-                if (U >= 0 && U < arrayList.size() && (view instanceof le9)) {
-                    ((le9) view).f(((ee9) arrayList.get(U)).c, true);
-                    break;
-                }
-                break;
-            default:
-                if (view instanceof le9) {
-                    le9 le9Var = (le9) view;
-                    ke9 ke9Var = le9Var.b;
-                    le9Var.R = false;
-                    ke9Var.setAlpha(1.0f);
-                    if (!ne9Var.R0) {
-                        le9Var.c();
-                        break;
-                    } else {
-                        ke9Var.setScaleX(le9Var.M * (le9Var.x ? 0.76f : 1.0f));
-                        ke9Var.setScaleY(le9Var.M * (le9Var.x ? 0.76f : 1.0f));
-                        break;
-                    }
-                }
-                break;
-        }
+    @Override // java.util.List
+    public final Object get(int i) {
+        a7i.j(i, this.e);
+        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override // rr5
+    public final boolean m() {
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.e;
     }
 }

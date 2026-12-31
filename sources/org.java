@@ -1,53 +1,36 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class org extends xng {
-    public static final org w = new org(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
+public final class org extends grg {
+    public final w29 a;
 
-    public org(int i, Object[] objArr) {
-        super((byte) 4);
-        this.r = objArr;
-        this.s = i;
+    public org(w29 w29Var) {
+        this.a = w29Var;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        q7i.a(i, this.s);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
+    @Override // grg
+    public final Object a() {
+        return this.a;
     }
 
-    @Override // xng, o5g
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    @Override // grg
+    public final boolean b() {
+        return true;
     }
 
-    @Override // o5g
-    public final int q() {
-        return this.s;
+    public final boolean equals(Object obj) {
+        if (obj instanceof org) {
+            return this.a.equals(((org) obj).a);
+        }
+        return false;
     }
 
-    @Override // o5g
-    public final int s() {
-        return 0;
+    public final int hashCode() {
+        return this.a.hashCode() + 1502476572;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // o5g
-    public final Object[] v() {
-        return this.r;
+    public final String toString() {
+        return zo6.o("Optional.of(", this.a.toString(), ")");
     }
 }

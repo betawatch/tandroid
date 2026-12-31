@@ -1,28 +1,18 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class hjb extends LinearLayout {
-    public final TextView a;
-    public final TextView b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class hjb {
+    public final HashMap a = new HashMap();
 
-    public hjb(ule uleVar, Context context, boolean z) {
-        super(context);
-        setOrientation(1);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        sh4.w(textView, yle.d5, uleVar, 1, 20.0f);
-        addView(textView, euh.t(-1, -2, 55, 27, 16, 27, z ? 4 : 13));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        ane.X(textView2, yle.k5, uleVar);
-        textView2.setTextSize(1, 14.0f);
-        if (z) {
-            addView(textView2, euh.t(-1, -2, 55, 27, 0, 27, 13));
+    public hjb(String str) {
+        for (String str2 : str.split(";")) {
+            String[] split = str2.split(":");
+            if (split.length == 2) {
+                this.a.put(split[0].trim(), split[1].trim());
+            }
         }
     }
 }

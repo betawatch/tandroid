@@ -1,69 +1,65 @@
 // default package
 
-import android.os.Bundle;
-import java.io.Serializable;
+import android.content.Context;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ld5 implements re, sbf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ md5 b;
+public final class ld5 extends xd5 {
+    public final /* synthetic */ byte h = 0;
+    public final /* synthetic */ qb9 n;
 
-    public /* synthetic */ ld5(md5 md5Var, byte b) {
-        this.a = b;
-        this.b = md5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ld5(of5 of5Var, Context context) {
+        super(context, true);
+        this.n = of5Var;
     }
 
-    @Override // sbf
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        v6f v6fVar = (v6f) obj;
-        md5 md5Var = this.b;
-        if (md5Var.c.h(v6fVar)) {
-            return;
-        }
-        int i = v6fVar.d;
-        if (i == 2 || v6fVar.a == 17) {
-            Bundle bundle = new Bundle();
-            bundle.putLong("user_id", md5Var.getUserConfig().e());
-            bundle.putInt("chatMode", 5);
-            bundle.putString("quick_reply", "hello");
-            md5Var.presentFragment(new yv1(bundle));
-            return;
-        }
-        if (i == 1) {
-            md5Var.r = !md5Var.r;
-            md5Var.b.j3.O(true);
-            md5Var.h0(true);
-        } else {
-            if (i == 3) {
-                l61 l61Var = md5Var.c;
-                md5Var.s = true;
-                l61Var.h = true;
-                md5Var.b.j3.O(true);
-                md5Var.h0(true);
-                return;
-            }
-            if (i == 4) {
-                l61 l61Var2 = md5Var.c;
-                md5Var.s = false;
-                l61Var2.h = false;
-                md5Var.b.j3.O(true);
-                md5Var.h0(true);
-            }
-        }
-    }
-
-    @Override // re
-    public final void u(ze zeVar, int i) {
-        byte b = this.a;
-        md5 md5Var = this.b;
+    @Override // xd5, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        byte b = this.h;
+        qb9 qb9Var = this.n;
         switch (b) {
             case 0:
-                md5Var.k0();
+                super.onAttachedToWindow();
+                rd5 rd5Var = ((md5) qb9Var).Q;
+                if (rd5Var.I1.getVisibility() == 0 && rd5Var.E4) {
+                    rd5Var.z0(this, true);
+                    break;
+                }
                 break;
             default:
-                md5Var.finishFragment();
+                super.onAttachedToWindow();
+                of5 of5Var = (of5) qb9Var;
+                if (of5Var.r && getParticipant() != null) {
+                    of5Var.E(this, true);
+                    break;
+                }
                 break;
         }
+    }
+
+    @Override // xd5, android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        byte b = this.h;
+        qb9 qb9Var = this.n;
+        switch (b) {
+            case 0:
+                super.onDetachedFromWindow();
+                rd5 rd5Var = ((md5) qb9Var).Q;
+                rd5 rd5Var2 = rd5.r5;
+                rd5Var.z0(this, false);
+                break;
+            default:
+                super.onDetachedFromWindow();
+                ((of5) qb9Var).E(this, false);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ld5(md5 md5Var, LaunchActivity launchActivity) {
+        super(launchActivity, false);
+        this.n = md5Var;
     }
 }

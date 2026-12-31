@@ -1,25 +1,59 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
+import java.util.AbstractSet;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class vea extends FrameLayout {
-    public final /* synthetic */ float a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public abstract class vea extends AbstractSet {
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vea(Context context, float f) {
-        super(context);
-        this.a = f;
+    @Override // java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public boolean removeAll(Collection collection) {
+        switch (this.a) {
+            case 0:
+                collection.getClass();
+                if (collection instanceof fs5) {
+                    collection = ((ce9) ((fs5) collection)).o();
+                }
+                boolean z = false;
+                if (!(collection instanceof Set) || collection.size() <= size()) {
+                    Iterator it = collection.iterator();
+                    while (it.hasNext()) {
+                        z |= remove(it.next());
+                    }
+                } else {
+                    Iterator<E> it2 = iterator();
+                    while (it2.hasNext()) {
+                        if (collection.contains(it2.next())) {
+                            it2.remove();
+                            z = true;
+                        }
+                    }
+                }
+                return z;
+            case 1:
+                return chi.a(this, collection);
+            default:
+                return qhi.a(this, collection);
+        }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(0.0f, 0.0f, getWidth() * this.a, getHeight());
-        super.dispatchDraw(canvas);
-        canvas.restore();
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public boolean retainAll(Collection collection) {
+        switch (this.a) {
+            case 0:
+                collection.getClass();
+                break;
+            case 1:
+                collection.getClass();
+                break;
+            default:
+                collection.getClass();
+                break;
+        }
+        return super.retainAll(collection);
     }
 }

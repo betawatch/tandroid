@@ -1,51 +1,10 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.AbstractList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class c5h extends AbstractList implements osg, RandomAccess {
-    public final dsg a;
-
-    public c5h(dsg dsgVar) {
-        this.a = dsgVar;
-    }
-
-    @Override // osg
-    public final List d() {
-        return DesugarCollections.unmodifiableList(this.a.b);
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final /* synthetic */ Object get(int i) {
-        return (String) this.a.get(i);
-    }
-
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final Iterator iterator() {
-        fig figVar = new fig((byte) 2);
-        figVar.b = this.a.iterator();
-        return figVar;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final ListIterator listIterator(int i) {
-        d5h d5hVar = new d5h((byte) 0);
-        d5hVar.b = this.a.listIterator(i);
-        return d5hVar;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.a.size();
-    }
-
-    @Override // osg
-    public final osg j() {
-        return this;
+public abstract class c5h {
+    public static final t06 a(t06 t06Var) {
+        t06Var.getClass();
+        return t06Var.d().c() ? t06Var : new pv7(t06Var);
     }
 }

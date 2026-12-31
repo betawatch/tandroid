@@ -1,123 +1,87 @@
 // default package
 
-import java.math.RoundingMode;
-import java.util.Arrays;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class sh0 {
-    public final String a;
-    public final char[] b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final byte[] g;
-    public final boolean h;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class sh0 implements z21 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e b;
 
-    /* JADX WARN: Removed duplicated region for block: B:13:0x007a A[LOOP:0: B:11:0x0076->B:13:0x007a, LOOP_END] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public sh0(String str, char[] cArr, byte[] bArr, boolean z) {
-        int i;
-        this.a = str;
-        cArr.getClass();
-        this.b = cArr;
-        try {
-            int length = cArr.length;
-            RoundingMode roundingMode = RoundingMode.UNNECESSARY;
-            RoundingMode roundingMode2 = RoundingMode.UNNECESSARY;
-            if (length > 0) {
-                switch (hy5.a[roundingMode2.ordinal()]) {
-                    case 1:
-                        hvh.b((length > 0) & (((length + (-1)) & length) == 0));
-                    case 2:
-                    case 3:
-                        i = 31 - Integer.numberOfLeadingZeros(length);
-                        break;
-                    case 4:
-                    case 5:
-                        i = 32 - Integer.numberOfLeadingZeros(length - 1);
-                        break;
-                    case 6:
-                    case 7:
-                    case 8:
-                        int numberOfLeadingZeros = Integer.numberOfLeadingZeros(length);
-                        i = (31 - numberOfLeadingZeros) + ((~(~(((-1257966797) >>> numberOfLeadingZeros) - length))) >>> 31);
-                        break;
-                    default:
-                        wa5.i();
-                        break;
+    public /* synthetic */ sh0(e eVar, byte b) {
+        this.a = b;
+        this.b = eVar;
+    }
+
+    @Override // z21
+    public final boolean a() {
+        byte b = this.a;
+        return true;
+    }
+
+    @Override // z21
+    public final void b(float f) {
+        byte b = this.a;
+    }
+
+    @Override // z21
+    public final void c(c41 c41Var) {
+        byte b = this.a;
+    }
+
+    @Override // z21
+    public final boolean d() {
+        byte b = this.a;
+        return true;
+    }
+
+    @Override // z21
+    public final int e(int i) {
+        byte b = this.a;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                if (eVar.isSupportEdgeToEdge()) {
+                    return pm.n;
                 }
-                this.d = i;
-                int numberOfTrailingZeros = Integer.numberOfTrailingZeros(i);
-                int i2 = 1 << (3 - numberOfTrailingZeros);
-                this.e = i2;
-                this.f = i >> numberOfTrailingZeros;
-                this.c = cArr.length - 1;
-                this.g = bArr;
-                boolean[] zArr = new boolean[i2];
-                for (int i3 = 0; i3 < this.f; i3++) {
-                    int i4 = this.d;
-                    RoundingMode roundingMode3 = RoundingMode.CEILING;
-                    zArr[esh.b(i3 << 3, i4)] = true;
-                }
-                this.h = z;
-            }
-            ej6.j(sh4.p(length, "x (", ") must be > 0"));
-            i = 0;
-            this.d = i;
-            int numberOfTrailingZeros2 = Integer.numberOfTrailingZeros(i);
-            int i22 = 1 << (3 - numberOfTrailingZeros2);
-            this.e = i22;
-            this.f = i >> numberOfTrailingZeros2;
-            this.c = cArr.length - 1;
-            this.g = bArr;
-            boolean[] zArr2 = new boolean[i22];
-            while (i3 < this.f) {
-            }
-            this.h = z;
-        } catch (ArithmeticException e) {
-            throw new IllegalArgumentException("Illegal alphabet length " + cArr.length, e);
+                return 0;
+            default:
+                return eVar.getBottomInset();
         }
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof sh0)) {
-            return false;
-        }
-        sh0 sh0Var = (sh0) obj;
-        return this.h == sh0Var.h && Arrays.equals(this.b, sh0Var.b);
+    @Override // z21
+    public final boolean f(int i) {
+        byte b = this.a;
+        return false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(this.b) + (this.h ? 1231 : 1237);
+    @Override // z21
+    public final void g(c41 c41Var) {
+        byte b = this.a;
     }
 
-    public final String toString() {
-        return this.a;
+    @Override // z21
+    public final int h(int i) {
+        byte b = this.a;
+        return 0;
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public sh0(String str, char[] cArr) {
-        this(str, cArr, r1, false);
-        byte[] bArr = new byte[128];
-        Arrays.fill(bArr, (byte) -1);
-        for (int i = 0; i < cArr.length; i++) {
-            char c = cArr[i];
-            if (!(c < 128)) {
-                ej6.j(q1i.a("Non-ASCII character: %s", Character.valueOf(c)));
-                throw null;
-            }
-            if (!(bArr[c] == -1)) {
-                ej6.j(q1i.a("Duplicate character: %s", Character.valueOf(c)));
-                throw null;
-            }
-            bArr[c] = (byte) i;
-        }
+    private final void i(float f) {
+    }
+
+    private final void j(float f) {
+    }
+
+    private final void k(c41 c41Var) {
+    }
+
+    private final void l(c41 c41Var) {
+    }
+
+    private final void m(c41 c41Var) {
+    }
+
+    private final void n(c41 c41Var) {
     }
 }

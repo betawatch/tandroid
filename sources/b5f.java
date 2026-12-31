@@ -1,58 +1,95 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class b5f {
-    public final byte[] a = new byte[10];
-    public boolean b;
-    public int c;
-    public long d;
-    public int e;
-    public int f;
-    public int g;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-    public final void a(e0f e0fVar, d0f d0fVar) {
-        if (this.c > 0) {
-            e0fVar.a(this.d, this.e, this.f, this.g, d0fVar);
-            this.c = 0;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class b5f extends FrameLayout implements tue {
+    public final wf0 a;
+    public final TextView b;
+    public fyb c;
+    public boolean d;
+
+    public b5f(Context context) {
+        super(context);
+        wf0 wf0Var = new wf0(context);
+        this.a = wf0Var;
+        TextView textView = new TextView(context);
+        this.b = textView;
+        of4.x(textView, ave.A6, null, 1, 16.0f);
+        if (rf6.a0) {
+            addView(wf0Var, g2i.d(30, 30.0f, 21, 12.0f, 0.0f, 12.0f, 0.0f));
+            addView(textView, g2i.d(-1, -2.0f, 21, 12.0f, 0.0f, 56.0f, 0.0f));
+        } else {
+            addView(wf0Var, g2i.d(30, 30.0f, 16, 12.0f, 0.0f, 12.0f, 0.0f));
+            addView(textView, g2i.d(-1, -2.0f, 16, 56.0f, 0.0f, 12.0f, 0.0f));
         }
     }
 
-    public final void b(e0f e0fVar, long j, int i, int i2, int i3, d0f d0fVar) {
-        wyh.p("TrueHD chunk samples must be contiguous in the sample queue.", this.g <= i2 + i3);
-        if (this.b) {
-            int i4 = this.c;
-            int i5 = i4 + 1;
-            this.c = i5;
-            if (i4 == 0) {
-                this.d = j;
-                this.e = i;
-                this.f = 0;
-            }
-            this.f += i2;
-            this.g = i3;
-            if (i5 >= 16) {
-                a(e0fVar, d0fVar);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.d) {
+            int M = pm.M(56.0f);
+            if (rf6.a0) {
+                canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth() - M, getMeasuredHeight() - 1, ave.h0);
+            } else {
+                canvas.drawLine(M, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, ave.h0);
             }
         }
     }
 
-    public final void c(yb4 yb4Var) {
-        if (this.b) {
+    public fyb getTopic() {
+        return this.c;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(48.0f), TLObject.FLAG_30));
+    }
+
+    public void setTopic(fyb fybVar) {
+        this.c = fybVar;
+        boolean isEmpty = TextUtils.isEmpty(fybVar.searchQuery);
+        String str = fybVar.title;
+        TextView textView = this.b;
+        if (isEmpty) {
+            textView.setText(pm.E2(str));
+        } else {
+            textView.setText(pm.y1(pm.E2(str), fybVar.searchQuery, null));
+        }
+        wf0 wf0Var = this.a;
+        xq4.p(wf0Var, fybVar, false, false, null);
+        if (wf0Var == null || wf0Var.getImageReceiver() == null || !(wf0Var.getImageReceiver().s() instanceof wq4)) {
             return;
         }
-        byte[] bArr = this.a;
-        yb4Var.e(0, 10, bArr);
-        yb4Var.t();
-        if (bArr[4] == -8 && bArr[5] == 114 && bArr[6] == 111) {
-            byte b = bArr[7];
-            if ((b & 254) == 186) {
-                r1 = 40 << ((bArr[((b & 255) == 187 ? 1 : 0) != 0 ? '\t' : '\b'] >> 4) & 7);
+        ((wq4) wf0Var.getImageReceiver().s()).a(ave.v0(null, ave.W8, false));
+    }
+
+    @Override // tue
+    public final void updateColors() {
+        wf0 wf0Var = this.a;
+        if (wf0Var != null) {
+            try {
+                if (wf0Var.getImageReceiver() == null || !(wf0Var.getImageReceiver().s() instanceof wq4)) {
+                    return;
+                }
+                ((wq4) wf0Var.getImageReceiver().s()).a(ave.v0(null, ave.W8, false));
+                wf0Var.invalidate();
+            } catch (Exception e) {
+                qe4.g(e, true);
             }
         }
-        if (r1 == 0) {
-            return;
-        }
-        this.b = true;
+    }
+
+    @Override // tue
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

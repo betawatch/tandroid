@@ -1,136 +1,41 @@
 // default package
 
-import android.os.Handler;
-import android.os.HandlerThread;
-import java.util.ArrayList;
-import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class y11 implements e11 {
-    public final HandlerThread a;
-    public final Handler b;
-    public final b21 c;
-    public final p11 d;
-    public final NativeInstance e;
-    public final x11 f;
-    public final Object g = new Object();
-    public boolean h;
-    public final w11 i;
-
-    public y11(int i, y6c y6cVar, int i2, NativeInstance nativeInstance, x11 x11Var) {
-        this.e = nativeInstance;
-        this.f = x11Var;
-        HandlerThread handlerThread = new HandlerThread("BroadcastListener");
-        this.a = handlerThread;
-        handlerThread.start();
-        Handler handler = new Handler(handlerThread.getLooper());
-        this.b = handler;
-        this.c = new b21(i, y6cVar, i2, false, new k60(handler, (byte) 0), null);
-        this.d = new p11(this, true);
-        this.i = new w11(nativeInstance);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class y11 extends c21 {
+    @Override // c21
+    public final float a() {
+        return 1.0f;
     }
 
-    @Override // e11
-    public final void a(String str) {
-        if (z21.a) {
-            ug4.b("[BroadcastListener] ".concat(str));
+    @Override // c21
+    public final float c() {
+        return 1.0f;
+    }
+
+    @Override // c21
+    public final int d() {
+        return R.raw.photo_eraser;
+    }
+
+    @Override // c21
+    public final float f() {
+        return 0.35f;
+    }
+
+    @Override // c21
+    public final String h(int i) {
+        if (i == 0) {
+            return "blitWithMaskEraser";
         }
-    }
-
-    @Override // e11
-    public final void c(l11 l11Var) {
-        synchronized (this.g) {
-            if (this.h) {
-                return;
-            }
-            int i = l11Var.d;
-            if (i > 0 && !this.e.deliverListenerAudio(l11Var.a, l11Var.c, i)) {
-                a("segment " + l11Var.a + " was not queued");
-            }
-            ArrayList arrayList = l11Var.f;
-            int size = arrayList.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                o11 o11Var = (o11) obj;
-                if (!this.i.a(l11Var.a, o11Var)) {
-                    this.e.deliverListenerVideo(l11Var.a, o11Var.d, o11Var.e);
-                }
-            }
+        if (i == 1) {
+            return "compositeWithMaskEraser";
         }
-    }
-
-    @Override // e11
-    public final void e(v01 v01Var) {
-        this.c.b(v01Var);
-    }
-
-    @Override // e11
-    public final void f() {
-        boolean z;
-        x11 x11Var = this.f;
-        synchronized (this.g) {
-            z = this.h;
+        if (i != 2) {
+            return null;
         }
-        if (z) {
-            return;
-        }
-        x11Var.onRejoinRequested();
-    }
-
-    @Override // e11
-    public final void g(long j, int i, long j2) {
-        synchronized (this.g) {
-            if (this.h) {
-                return;
-            }
-            this.e.playListenerAudio(j, j2 * 1000, i);
-            this.i.d(j, i, j2);
-        }
-    }
-
-    @Override // e11
-    public final long h() {
-        return System.nanoTime() / 1000000;
-    }
-
-    @Override // e11
-    public final oi i(i11 i11Var, h11 h11Var) {
-        return this.c.a(i11Var, new n(i11Var, h11Var, (byte) 28));
-    }
-
-    @Override // e11
-    public final d11 j(Runnable runnable, long j) {
-        j20 j20Var = new j20(this, runnable, (byte) 29);
-        this.b.postDelayed(j20Var, Math.max(0L, j));
-        return new n(this, j20Var, (byte) 27);
-    }
-
-    public final void k() {
-        synchronized (this.g) {
-            this.h = true;
-        }
-        w11 w11Var = this.i;
-        w11Var.f = true;
-        ArrayList arrayList = new ArrayList(w11Var.b.keySet());
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            w11Var.e((String) obj);
-        }
-        w11Var.e.clear();
-        this.b.post(new nt0(this, (byte) 12));
-    }
-
-    @Override // e11
-    public final void b(float f) {
-    }
-
-    @Override // e11
-    public final void d(long j) {
+        return "brush";
     }
 }

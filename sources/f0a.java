@@ -1,28 +1,51 @@
 // default package
 
-import org.telegram.messenger.voip.Instance;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.widget.FrameLayout;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class f0a implements Instance.OnStateUpdatedListener {
-    public final /* synthetic */ g0a a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class f0a extends FrameLayout implements tue {
+    private final Path a;
+    public cn0 b;
 
-    public f0a(g0a g0aVar) {
-        this.a = g0aVar;
+    public f0a(Activity activity) {
+        super(activity);
+        this.a = new Path();
     }
 
-    @Override // org.telegram.messenger.voip.Instance.OnStateUpdatedListener
-    public final void onStateUpdated(int i, boolean z) {
-        ug4.b("[LivePlayer] connectionState = " + i);
-        g0a g0aVar = this.a;
-        boolean z2 = true;
-        if (i != 3 && i != 1 && i != 2) {
-            z2 = false;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.a);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        this.a.rewind();
+        this.a.addRoundRect(pm.M(9.0f), pm.M(9.0f), i - pm.M(9.0f), i2 - pm.M(9.0f), pm.M(16.0f), pm.M(16.0f), Path.Direction.CW);
+    }
+
+    public void setBlurredBackground(cn0 cn0Var) {
+        this.b = cn0Var;
+        setBackground(cn0Var);
+    }
+
+    @Override // tue
+    public final void updateColors() {
+        cn0 cn0Var = this.b;
+        if (cn0Var != null) {
+            cn0Var.updateColors();
         }
-        if (g0aVar.J == z2) {
-            return;
-        }
-        g0aVar.J = z2;
-        nm.h3(new ug6(g0aVar, (byte) 3));
+    }
+
+    @Override // tue
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

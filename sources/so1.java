@@ -1,177 +1,29 @@
 // default package
 
-import android.os.SystemClock;
-import android.view.View;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class so1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ yv1 b;
+    public final /* synthetic */ wu1 b;
+    public final /* synthetic */ s8d c;
 
-    public /* synthetic */ so1(yv1 yv1Var, byte b) {
+    public /* synthetic */ so1(wu1 wu1Var, s8d s8dVar, byte b) {
         this.a = b;
-        this.b = yv1Var;
+        this.b = wu1Var;
+        this.c = s8dVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        a8 a8Var;
-        an5 an5Var;
         byte b = this.a;
-        byte b2 = 8;
-        yv1 yv1Var = this.b;
+        s8d s8dVar = this.c;
+        wu1 wu1Var = this.b;
         switch (b) {
             case 0:
-                yv1Var.Za = null;
-                yv1Var.Ya = -1;
-                View view = yv1Var.fragmentView;
-                if (view != null) {
-                    view.requestLayout();
-                    break;
-                }
-                break;
-            case 1:
-                yv1Var.getClass();
-                ze zeVar = new ze(3, yv1Var.Na, yv1Var.getParentActivity());
-                yv1Var.zc = zeVar;
-                zeVar.setOnShowListener(new dn1(yv1Var, (byte) 1));
-                yv1Var.zc.setOnCancelListener(yv1Var.Va);
-                yv1Var.zc.r(500L);
-                break;
-            case 2:
-                yv1Var.K9();
-                break;
-            case 3:
-                yv1Var.C1.d(true);
-                break;
-            case 4:
-                yv1Var.g5();
-                break;
-            case 5:
-                yv1Var.d6 = null;
-                yv1Var.L6();
-                break;
-            case 6:
-                yv1Var.d6 = null;
-                yv1Var.L6();
-                break;
-            case 7:
-                yv1Var.hd(false);
-                break;
-            case 8:
-                yv1Var.a = (yv1Var.a + 1) % 3;
-                break;
-            case 9:
-                yv1Var.b = !yv1Var.b;
-                break;
-            case 10:
-                yv1Var.Zc(true);
-                yv1Var.Td(true);
-                v41.z(yv1Var, 4, 0, yv1Var.Na).j();
-                break;
-            case 11:
-                yv1Var.pc = null;
-                break;
-            case 12:
-                ts1 ts1Var = yv1Var.e0;
-                if (ts1Var != null && yv1Var.Wd != null) {
-                    boolean Z0 = ts1Var.Z0();
-                    ts1 ts1Var2 = yv1Var.e0;
-                    if (!Z0) {
-                        ts1Var2.M1(false, false, false);
-                        yv1Var.e0.n2();
-                        ((fo0) yv1Var.Wd.b.c).a(true, true);
-                        break;
-                    } else {
-                        ts1Var2.Q0(false);
-                        nm.J3(yv1Var.Wd.a);
-                        ((fo0) yv1Var.Wd.b.c).a(false, true);
-                        break;
-                    }
-                }
-                break;
-            case 13:
-                yv1Var.Ua();
-                break;
-            case 14:
-                yv1Var.T5(true);
-                break;
-            case 15:
-                yv1Var.T5(true);
-                break;
-            case 16:
-                yv1Var.T5(false);
-                dv8 dv8Var = new dv8((e) yv1Var, 24, true);
-                dv8Var.q0 = false;
-                dv8Var.J0 = new um1(yv1Var, b2);
-                dv8Var.show();
-                break;
-            case 17:
-                a8[] a8VarArr = yv1Var.t9;
-                if (a8VarArr != null && a8VarArr.length > 0 && (a8Var = a8VarArr[0]) != null) {
-                    a8Var.requestFocus();
-                    yv1Var.t9[0].performAccessibilityAction(64, null);
-                    yv1Var.t9[0].sendAccessibilityEvent(8);
-                    break;
-                }
-                break;
-            case 18:
-                yv1Var.F6(false, true, 0.0f);
-                break;
-            case 19:
-                yv1Var.F6(false, true, 0.0f);
-                break;
-            case 20:
-                yv1Var.W7();
-                yv1Var.Y7();
-                yv1Var.K5();
-                yv1Var.M5();
-                break;
-            case 21:
-                yv1Var.hb = false;
-                yv1Var.xd();
-                break;
-            case 22:
-                yv1Var.H0.Q.clear();
-                lu1 lu1Var = yv1Var.H0;
-                lu1Var.P = false;
-                lu1Var.J(true);
-                yv1Var.Jc(false);
-                break;
-            case 23:
-                yv1Var.F6(false, true, 0.0f);
-                break;
-            case 24:
-                yv1Var.T5(true);
-                eu2.v(null, 2131743385, v41.b0(yv1Var), R.raw.chats_infotip, 36);
-                break;
-            case 25:
-                yv1Var.H0.Q.clear();
-                lu1 lu1Var2 = yv1Var.H0;
-                lu1Var2.P = false;
-                lu1Var2.J(true);
-                yv1Var.Jc(false);
-                break;
-            case 26:
-                yv1Var.yd = 0;
-                yv1Var.zd = false;
-                yv1Var.E0.n1();
-                break;
-            case 27:
-                ws1 ws1Var = yv1Var.k3;
-                if ((ws1Var == null || ws1Var.getVisibility() != 0) && (an5Var = yv1Var.P1) != null) {
-                    an5Var.y();
-                    break;
-                }
-                break;
-            case 28:
-                yv1Var.D5();
+                wu1Var.presentFragment(wu1.ra(s8dVar.id));
                 break;
             default:
-                yv1Var.Bd(0, yv1Var.m6 != 0 && SystemClock.elapsedRealtime() >= yv1Var.m6 + 150);
+                wu1Var.Na(s8dVar);
                 break;
         }
     }

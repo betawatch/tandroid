@@ -3,14 +3,14 @@ package org.telegram.tgnet;
 import android.util.SparseArray;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public class TLClassStore {
     static TLClassStore store;
     private final SparseArray<TLObjectFactory> classStore;
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+    /* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
     interface TLObjectFactory {
         TLObject create();
     }
@@ -19,12 +19,12 @@ public class TLClassStore {
         SparseArray<TLObjectFactory> sparseArray = new SparseArray<>();
         this.classStore = sparseArray;
         final byte b = 0;
-        sparseArray.put(TLRPC.TL_error.constructor, new TLObjectFactory() { // from class: org.telegram.tgnet.c
+        sparseArray.put(-994444869, new TLObjectFactory() { // from class: org.telegram.tgnet.c
             @Override // org.telegram.tgnet.TLClassStore.TLObjectFactory
             public final TLObject create() {
                 switch (b) {
                     case 0:
-                        return new TLRPC.TL_error();
+                        return new jxb();
                     case 1:
                         return new TLRPC.TL_message_secret();
                     case 2:
@@ -34,7 +34,7 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new tjc();
+                        return new rjc();
                     case 6:
                         return new TLRPC.TL_decryptedMessageService();
                     case 7:
@@ -56,7 +56,7 @@ public class TLClassStore {
             public final TLObject create() {
                 switch (b2) {
                     case 0:
-                        return new TLRPC.TL_error();
+                        return new jxb();
                     case 1:
                         return new TLRPC.TL_message_secret();
                     case 2:
@@ -66,7 +66,7 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new tjc();
+                        return new rjc();
                     case 6:
                         return new TLRPC.TL_decryptedMessageService();
                     case 7:
@@ -88,7 +88,7 @@ public class TLClassStore {
             public final TLObject create() {
                 switch (b3) {
                     case 0:
-                        return new TLRPC.TL_error();
+                        return new jxb();
                     case 1:
                         return new TLRPC.TL_message_secret();
                     case 2:
@@ -98,7 +98,7 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new tjc();
+                        return new rjc();
                     case 6:
                         return new TLRPC.TL_decryptedMessageService();
                     case 7:
@@ -120,7 +120,7 @@ public class TLClassStore {
             public final TLObject create() {
                 switch (b4) {
                     case 0:
-                        return new TLRPC.TL_error();
+                        return new jxb();
                     case 1:
                         return new TLRPC.TL_message_secret();
                     case 2:
@@ -130,7 +130,7 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new tjc();
+                        return new rjc();
                     case 6:
                         return new TLRPC.TL_decryptedMessageService();
                     case 7:
@@ -152,7 +152,7 @@ public class TLClassStore {
             public final TLObject create() {
                 switch (b5) {
                     case 0:
-                        return new TLRPC.TL_error();
+                        return new jxb();
                     case 1:
                         return new TLRPC.TL_message_secret();
                     case 2:
@@ -162,7 +162,7 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new tjc();
+                        return new rjc();
                     case 6:
                         return new TLRPC.TL_decryptedMessageService();
                     case 7:
@@ -184,7 +184,7 @@ public class TLClassStore {
             public final TLObject create() {
                 switch (b6) {
                     case 0:
-                        return new TLRPC.TL_error();
+                        return new jxb();
                     case 1:
                         return new TLRPC.TL_message_secret();
                     case 2:
@@ -194,7 +194,7 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new tjc();
+                        return new rjc();
                     case 6:
                         return new TLRPC.TL_decryptedMessageService();
                     case 7:
@@ -216,7 +216,7 @@ public class TLClassStore {
             public final TLObject create() {
                 switch (b7) {
                     case 0:
-                        return new TLRPC.TL_error();
+                        return new jxb();
                     case 1:
                         return new TLRPC.TL_message_secret();
                     case 2:
@@ -226,7 +226,7 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new tjc();
+                        return new rjc();
                     case 6:
                         return new TLRPC.TL_decryptedMessageService();
                     case 7:
@@ -248,7 +248,7 @@ public class TLClassStore {
             public final TLObject create() {
                 switch (b8) {
                     case 0:
-                        return new TLRPC.TL_error();
+                        return new jxb();
                     case 1:
                         return new TLRPC.TL_message_secret();
                     case 2:
@@ -258,7 +258,7 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new tjc();
+                        return new rjc();
                     case 6:
                         return new TLRPC.TL_decryptedMessageService();
                     case 7:
@@ -280,7 +280,7 @@ public class TLClassStore {
             public final TLObject create() {
                 switch (b9) {
                     case 0:
-                        return new TLRPC.TL_error();
+                        return new jxb();
                     case 1:
                         return new TLRPC.TL_message_secret();
                     case 2:
@@ -290,7 +290,7 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new tjc();
+                        return new rjc();
                     case 6:
                         return new TLRPC.TL_decryptedMessageService();
                     case 7:
@@ -312,7 +312,7 @@ public class TLClassStore {
             public final TLObject create() {
                 switch (b10) {
                     case 0:
-                        return new TLRPC.TL_error();
+                        return new jxb();
                     case 1:
                         return new TLRPC.TL_message_secret();
                     case 2:
@@ -322,7 +322,7 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new tjc();
+                        return new rjc();
                     case 6:
                         return new TLRPC.TL_decryptedMessageService();
                     case 7:
@@ -344,7 +344,7 @@ public class TLClassStore {
             public final TLObject create() {
                 switch (b11) {
                     case 0:
-                        return new TLRPC.TL_error();
+                        return new jxb();
                     case 1:
                         return new TLRPC.TL_message_secret();
                     case 2:
@@ -354,7 +354,7 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new tjc();
+                        return new rjc();
                     case 6:
                         return new TLRPC.TL_decryptedMessageService();
                     case 7:
@@ -376,7 +376,7 @@ public class TLClassStore {
             public final TLObject create() {
                 switch (b12) {
                     case 0:
-                        return new TLRPC.TL_error();
+                        return new jxb();
                     case 1:
                         return new TLRPC.TL_message_secret();
                     case 2:
@@ -386,7 +386,7 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new tjc();
+                        return new rjc();
                     case 6:
                         return new TLRPC.TL_decryptedMessageService();
                     case 7:
@@ -408,7 +408,7 @@ public class TLClassStore {
             public final TLObject create() {
                 switch (b13) {
                     case 0:
-                        return new TLRPC.TL_error();
+                        return new jxb();
                     case 1:
                         return new TLRPC.TL_message_secret();
                     case 2:
@@ -418,7 +418,7 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new tjc();
+                        return new rjc();
                     case 6:
                         return new TLRPC.TL_decryptedMessageService();
                     case 7:

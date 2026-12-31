@@ -2,18 +2,18 @@
 
 import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public abstract class g2 extends y1 {
-    public static final /* synthetic */ be3 c;
-    public static final /* synthetic */ be3 d;
+    public static final /* synthetic */ lh3 c;
+    public static final /* synthetic */ lh3 d;
     public int a;
     public int b;
 
     static {
-        nc4 nc4Var = new nc4(g2.class, "AbstractFullBox.java");
-        c = nc4Var.e(nc4Var.d("setVersion", "com.googlecode.mp4parser.AbstractFullBox", "int", "version", "void"));
-        d = nc4Var.e(nc4Var.d("setFlags", "com.googlecode.mp4parser.AbstractFullBox", "int", "flags", "void"));
+        ma4 ma4Var = new ma4(g2.class, "AbstractFullBox.java");
+        c = ma4Var.e(ma4Var.d("setVersion", "com.googlecode.mp4parser.AbstractFullBox", "int", "version", "void"));
+        d = ma4Var.e(ma4Var.d("setFlags", "com.googlecode.mp4parser.AbstractFullBox", "int", "flags", "void"));
     }
 
     @Override // y1
@@ -36,12 +36,12 @@ public abstract class g2 extends y1 {
     }
 
     public final void f(ByteBuffer byteBuffer) {
-        this.a = ysh.i(byteBuffer);
-        this.b = ysh.a(byteBuffer.get()) + (ysh.f(byteBuffer) << 8);
+        this.a = i1i.i(byteBuffer);
+        this.b = i1i.a(byteBuffer.get()) + (i1i.f(byteBuffer) << 8);
     }
 
     public final void g(int i) {
-        oq1.q(nc4.c(d, this, this, new Integer(i)));
+        vp1.q(ma4.c(d, this, this, new Integer(i)));
         this.b = i;
     }
 
@@ -51,12 +51,12 @@ public abstract class g2 extends y1 {
     }
 
     public final void h() {
-        oq1.q(nc4.c(c, this, this, new Integer(1)));
+        vp1.q(ma4.c(c, this, this, new Integer(1)));
         this.a = 1;
     }
 
     public final void i(ByteBuffer byteBuffer) {
-        fth.f(this.a, byteBuffer);
-        fth.e(this.b, byteBuffer);
+        l1i.f(this.a, byteBuffer);
+        l1i.e(this.b, byteBuffer);
     }
 }

@@ -1,244 +1,330 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.RenderEffect;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
+import android.util.Property;
 import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.view.ViewGroup;
+import android.view.ViewParent;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.PollVotesAlert$UserCell;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class zn8 extends t31 {
-    public final LinearLayout a;
-    public final TextView b;
-    public final lc9 c;
-    public final RectF d;
-    private final Path e;
-    public final zm0 f;
-    public ValueAnimator h;
-    public float n;
-    public float r;
-    public float s;
-    public float w;
-    public boolean x;
+public final class zn8 extends mb9 {
+    public final Context r;
+    public final /* synthetic */ do8 s;
 
-    public zn8(Context context, ule uleVar, Drawable drawable, SpannableStringBuilder spannableStringBuilder) {
-        super(context, uleVar);
-        this.d = new RectF();
-        this.e = new Path();
-        this.n = 1.0f;
-        this.r = 1.0f;
-        this.s = 1.0f;
-        this.w = 1.0f;
-        setPadding(nm.M(4.0f), nm.M(4.0f), nm.M(4.0f), nm.M(4.0f));
-        setBackground(TLObject.FLAG_31, 24);
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.a = linearLayout;
-        linearLayout.setGravity(16);
-        linearLayout.setPadding(nm.M(16.0f), 0, nm.M(16.0f), 0);
-        lc9 lc9Var = new lc9(context);
-        this.c = lc9Var;
-        lc9Var.setImageDrawable(drawable);
-        lc9Var.setColorFilter(-1);
-        linearLayout.addView(lc9Var, euh.o(24, 24));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextColor(-1);
-        textView.setTextSize(1, 15.0f);
-        textView.setGravity(16);
-        textView.setMaxLines(2);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setText(spannableStringBuilder);
-        linearLayout.addView(textView, euh.m(1.0f, 0, -1, 12, 0, 0));
-        addView(linearLayout, euh.e(-1, 48, 17));
-        this.f = new zm0(new c18(this, (byte) 15));
+    public zn8(do8 do8Var, Context context) {
+        this.s = do8Var;
+        this.r = context;
     }
 
-    public static float h(float f) {
-        return Math.max(0.0f, Math.min(1.0f, f));
+    @Override // za9
+    public final String F(int i) {
+        return null;
     }
 
-    @Override // t31
-    public final s31 createTransition() {
-        return new xa8((Object) this, (byte) 6);
+    @Override // za9
+    public final void G(rb9 rb9Var, float f, int[] iArr) {
+        iArr[0] = 0;
+        iArr[1] = 0;
     }
 
-    @Override // t31, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float width = (getWidth() - nm.M(8.0f)) * this.n;
-        float M = nm.M(48.0f) * this.r;
-        RectF rectF = this.d;
-        rectF.set((getWidth() - width) / 2.0f, (getHeight() - M) / 2.0f, (getWidth() + width) / 2.0f, (getHeight() + M) / 2.0f);
-        this.background.setBounds(Math.round(rectF.left), Math.round(rectF.top), Math.round(rectF.right), Math.round(rectF.bottom));
-        this.background.setAlpha(Math.round(this.w * 255.0f));
-        this.background.draw(canvas);
-        this.background.setAlpha(ex7.d4);
-        if (this.s > 0.0f) {
-            canvas.save();
-            this.e.rewind();
-            float f = M / 2.0f;
-            this.e.addRoundRect(rectF, f, f, Path.Direction.CW);
-            canvas.clipPath(this.e);
-            float f2 = this.s;
-            zm0 zm0Var = this.f;
-            if (f2 < 1.0f && zm0Var.c == null) {
-                zm0Var.b(getWidth(), getHeight(), 2.0f, nm.M(3.0f));
-            }
-            zm0Var.setBounds(0, 0, getWidth(), getHeight());
-            zm0Var.i = Math.round(this.s * 255.0f);
-            zm0Var.draw(canvas);
-            canvas.restore();
+    @Override // mb9
+    public final int M(int i) {
+        int i2 = 1;
+        if (i == 0) {
+            return 1;
         }
-    }
-
-    public final void g(final boolean z, Runnable runnable, Runnable runnable2, final pv2 pv2Var) {
-        ValueAnimator valueAnimator = this.h;
-        if (valueAnimator != null) {
-            valueAnimator.removeAllListeners();
-            this.h.cancel();
-            this.transitionRunningEnter = false;
+        co8 co8Var = (co8) this.s.v1.get(i - 1);
+        int b = co8Var.b() + 1;
+        if (TextUtils.isEmpty(co8Var.c) && !co8Var.e) {
+            i2 = 0;
         }
-        this.f.a();
-        t31.IN_OUT_OFFSET_Y.b(this, 0.0f);
-        runnable.run();
-        final boolean z2 = z && this.x;
-        byte b = 2;
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, z2 ? 220.0f : z ? 320.0f : 180.0f);
-        this.h = ofFloat;
-        ofFloat.setDuration(z2 ? 220L : z ? 320L : 180L);
-        this.h.setInterpolator(null);
-        this.h.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: yn8
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-            public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                zn8.this.i(z2, pv2Var, z, valueAnimator2);
-            }
-        });
-        this.h.addListener(new wa8(this, runnable2, b));
-        if (z2) {
-            this.w = 1.0f;
-            this.s = 1.0f;
-            this.r = 1.0f;
-            this.n = 1.0f;
-            setAlpha(0.0f);
-            setScaleX(0.92f);
-            setScaleY(0.92f);
-            if (Build.VERSION.SDK_INT >= 31) {
-                setRenderEffect(null);
-            }
-        } else if (z) {
-            this.w = 0.0f;
-            this.s = 0.0f;
-            this.r = 0.0f;
-            this.n = 0.0f;
-        } else {
-            setAlpha(1.0f);
-            setScaleX(1.0f);
-            setScaleY(1.0f);
+        return b + i2;
+    }
+
+    @Override // mb9
+    public final Object O(int i, int i2) {
+        int i3;
+        ArrayList arrayList = this.s.v1;
+        if (i == 0) {
+            return 293145;
         }
-        this.h.start();
+        int i4 = i - 1;
+        if (i2 == 0) {
+            return -928312;
+        }
+        if (i4 < 0 || i4 >= arrayList.size() || (i3 = i2 - 1) >= ((co8) arrayList.get(i4)).b()) {
+            return -182734;
+        }
+        return Integer.valueOf(Objects.hash(Long.valueOf(nth.n(((ugc) ((co8) arrayList.get(i4)).b.get(i3)).peer))));
     }
 
-    @Override // t31
-    public CharSequence getAccessibilityText() {
-        return this.b.getText();
+    @Override // mb9
+    public final int P(int i, int i2) {
+        if (i == 0) {
+            return 1;
+        }
+        if (i2 == 0) {
+            return 2;
+        }
+        return i2 + (-1) < ((co8) this.s.v1.get(i + (-1))).b() ? 0 : 3;
     }
 
-    public final /* synthetic */ void i(boolean z, pv2 pv2Var, boolean z2, ValueAnimator valueAnimator) {
-        RenderEffect renderEffect;
-        Shader.TileMode tileMode;
-        Float valueOf = Float.valueOf(0.0f);
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        if (z) {
-            float pow = 1.0f - ((float) Math.pow(1.0f - h(floatValue / 220.0f), 3.0d));
-            this.s = 1.0f;
-            this.r = 1.0f;
-            this.n = 1.0f;
-            this.w = 1.0f;
-            setAlpha(pow);
-            float f = (pow * 0.08f) + 0.92f;
-            setScaleX(f);
-            setScaleY(f);
-            pv2Var.accept(valueOf);
-            invalidate();
+    @Override // mb9
+    public final int R() {
+        return this.s.v1.size() + 1;
+    }
+
+    @Override // mb9
+    public final View T(int i, View view) {
+        ArrayList<fec> arrayList;
+        String str;
+        fac facVar;
+        do8 do8Var = this.s;
+        soc socVar = do8Var.r1;
+        z77 z77Var = do8Var.q1;
+        if (view == null) {
+            view = new yn8(this, this.r);
+        }
+        yn8 yn8Var = (yn8) view;
+        if (i == 0) {
+            yn8Var.setAlpha(0.0f);
+            return view;
+        }
+        view.setAlpha(1.0f);
+        co8 co8Var = (co8) do8Var.v1.get(i - 1);
+        int size = socVar.answers.size();
+        int i2 = 0;
+        for (int i3 = 0; i3 < size; i3++) {
+            toc tocVar = socVar.answers.get(i3);
+            if (Arrays.equals(tocVar.option, co8Var.d) && ((ao8) do8Var.u1.get(co8Var)) != null) {
+                TLRPC.TL_textWithEntities tL_textWithEntities = tocVar.text;
+                if (z77Var != null && z77Var.M2 && (facVar = z77Var.k) != null && facVar.translatedPoll != null) {
+                    while (true) {
+                        if (i2 >= z77Var.k.translatedPoll.b.size()) {
+                            break;
+                        }
+                        toc tocVar2 = (toc) z77Var.k.translatedPoll.b.get(i2);
+                        if (Arrays.equals(tocVar2.option, tocVar.option)) {
+                            tL_textWithEntities = tocVar2.text;
+                            break;
+                        }
+                        i2++;
+                    }
+                }
+                if (tL_textWithEntities == null) {
+                    str = "";
+                    arrayList = null;
+                } else {
+                    String str2 = tL_textWithEntities.text;
+                    arrayList = tL_textWithEntities.entities;
+                    str = str2;
+                }
+                yn8Var.a(str, arrayList, do8Var.z0(co8Var.d), co8Var.a, co8Var.a(), false);
+                yn8Var.setTag(R.id.object_tag, co8Var);
+                return view;
+            }
+        }
+        return view;
+    }
+
+    @Override // mb9
+    public final boolean V(int i, int i2, rc9 rc9Var) {
+        if (i == 0 || i2 == 0) {
+            return false;
+        }
+        ArrayList arrayList = this.s.y1;
+        return arrayList == null || arrayList.isEmpty();
+    }
+
+    @Override // mb9
+    public final void W(int i, int i2, rc9 rc9Var) {
+        ArrayList<fec> arrayList;
+        String str;
+        fac facVar;
+        do8 do8Var = this.s;
+        soc socVar = do8Var.r1;
+        ArrayList arrayList2 = do8Var.v1;
+        z77 z77Var = do8Var.q1;
+        int i3 = rc9Var.f;
+        View view = rc9Var.a;
+        int i4 = 0;
+        if (i3 != 2) {
+            if (i3 == 3) {
+                co8 co8Var = (co8) arrayList2.get(i - 1);
+                ((rre) view).o(R.drawable.arrow_more, rf6.G(co8Var.a - co8Var.b(), "ShowVotes", new Object[0]), false);
+                return;
+            }
             return;
         }
-        if (z2) {
-            if (floatValue <= 200.0f) {
-                float h = 1.0f - h(floatValue / 200.0f);
-                this.n = (1.0f - (h * h)) * 1.027027f;
-            } else {
-                float h2 = 1.0f - h((floatValue - 200.0f) / 120.0f);
-                this.n = h50.y(h2, 0.027027028f, h2, 1.0f);
+        yn8 yn8Var = (yn8) view;
+        co8 co8Var2 = (co8) arrayList2.get(i - 1);
+        ArrayList arrayList3 = co8Var2.b;
+        byte[] bArr = co8Var2.d;
+        int size = socVar.answers.size();
+        for (int i5 = 0; i5 < size; i5++) {
+            toc tocVar = socVar.answers.get(i5);
+            if (Arrays.equals(tocVar.option, bArr) && ((ao8) do8Var.u1.get(co8Var2)) != null) {
+                TLRPC.TL_textWithEntities tL_textWithEntities = tocVar.text;
+                if (z77Var != null && z77Var.M2 && (facVar = z77Var.k) != null && facVar.translatedPoll != null) {
+                    while (true) {
+                        if (i4 >= z77Var.k.translatedPoll.b.size()) {
+                            break;
+                        }
+                        toc tocVar2 = (toc) z77Var.k.translatedPoll.b.get(i4);
+                        if (Arrays.equals(tocVar2.option, tocVar.option)) {
+                            tL_textWithEntities = tocVar2.text;
+                            break;
+                        }
+                        i4++;
+                    }
+                }
+                if (tL_textWithEntities == null) {
+                    str = "";
+                    arrayList = null;
+                } else {
+                    String str2 = tL_textWithEntities.text;
+                    arrayList = tL_textWithEntities.entities;
+                    str = str2;
+                }
+                yn8Var.a(str, arrayList, do8Var.z0(bArr), co8Var2.a, co8Var2.a(), false);
+                yn8Var.setTag(R.id.object_tag, co8Var2);
+                return;
             }
-            this.r = floatValue < 160.0f ? 1.0f - ((float) Math.pow(1.0f - (floatValue / 160.0f), 3.0d)) : (((float) Math.sin(h((floatValue - 160.0f) / 160.0f) * 3.141592653589793d)) / 48.0f) + 1.0f;
-            this.s = h((floatValue - 130.0f) / 70.0f);
-            this.w = h(floatValue / 160.0f);
+        }
+    }
+
+    @Override // vb9
+    public final rc9 x(ViewGroup viewGroup, int i) {
+        View view;
+        do8 do8Var = this.s;
+        View view2 = do8Var.w1;
+        Context context = this.r;
+        if (i == 0) {
+            view = new PollVotesAlert$UserCell(do8Var, context);
+        } else if (i == 1) {
+            ViewParent parent = view2.getParent();
+            view = view2;
+            if (parent != null) {
+                ((ViewGroup) view2.getParent()).removeView(view2);
+                view = view2;
+            }
+        } else if (i != 2) {
+            rre rreVar = new rre(23, context, true);
+            rreVar.setOffsetFromImage(65);
+            bwe.h(ave.b5, do8Var.K0, rreVar);
+            rreVar.g(ave.H6, ave.k6);
+            view = rreVar;
         } else {
-            this.s = 1.0f - h(floatValue / 60.0f);
-            float h3 = h(floatValue / 150.0f);
-            this.n = 1.0f - (((float) Math.pow(h3, 0.7d)) * 0.8783784f);
-            this.r = oq1.f(h3, 0.625f, h3, 1.0f);
-            this.w = (1.0f - h((floatValue - 150.0f) / 30.0f)) * (1.0f - (h3 * 0.15f));
+            View yn8Var = new yn8(this, context);
+            yn8Var.setTag(-33024);
+            view = yn8Var;
         }
-        if (Build.VERSION.SDK_INT >= 31) {
-            float h4 = z2 ? (1.0f - h(floatValue / 160.0f)) * nm.M(6.0f) : (h(floatValue / 180.0f) + 1.0f) * nm.M(3.0f);
-            if (h4 > 0.01f) {
-                tileMode = Shader.TileMode.DECAL;
-                renderEffect = RenderEffect.createBlurEffect(h4, h4, tileMode);
+        return new bb9(view);
+    }
+
+    @Override // vb9
+    public final void y(rc9 rc9Var) {
+        if (rc9Var.f == 0) {
+            int b = rc9Var.b();
+            int S = S(b);
+            int Q = Q(b) - 1;
+            PollVotesAlert$UserCell pollVotesAlert$UserCell = (PollVotesAlert$UserCell) rc9Var.a;
+            do8 do8Var = this.s;
+            co8 co8Var = (co8) do8Var.v1.get(S - 1);
+            ugc ugcVar = (ugc) co8Var.b.get(Q);
+            TLObject f2 = gg7.w1(do8Var.a).f2(nth.n(ugcVar.peer));
+            int i = ugcVar.date;
+            boolean z = (Q == co8Var.b() - 1 && TextUtils.isEmpty(co8Var.c) && !co8Var.e) ? false : true;
+            wf0 wf0Var = pollVotesAlert$UserCell.a;
+            kpa kpaVar = pollVotesAlert$UserCell.b;
+            if (f2 instanceof s8d) {
+                pollVotesAlert$UserCell.h = (s8d) f2;
+                pollVotesAlert$UserCell.n = null;
+            } else if (f2 instanceof iqb) {
+                pollVotesAlert$UserCell.n = (iqb) f2;
+                pollVotesAlert$UserCell.h = null;
             } else {
-                renderEffect = null;
+                pollVotesAlert$UserCell.h = null;
+                pollVotesAlert$UserCell.n = null;
             }
-            setRenderEffect(renderEffect);
+            long j = i;
+            pollVotesAlert$UserCell.d.setText(rf6.D0().o0().format(1000 * j));
+            pollVotesAlert$UserCell.c.setText(rf6.r(j, true));
+            pollVotesAlert$UserCell.s = z;
+            pollVotesAlert$UserCell.x = f2 == null;
+            pollVotesAlert$UserCell.w = Q;
+            if (f2 == null) {
+                kpaVar.l("", false);
+                wf0Var.setImageDrawable(null);
+            } else {
+                nd0 nd0Var = pollVotesAlert$UserCell.e;
+                s8d s8dVar = pollVotesAlert$UserCell.h;
+                if (s8dVar != null) {
+                    nd0Var.p(s8dVar);
+                    t9d t9dVar = pollVotesAlert$UserCell.h.status;
+                } else {
+                    iqb iqbVar = pollVotesAlert$UserCell.n;
+                    if (iqbVar != null) {
+                        nd0Var.o(iqbVar);
+                    }
+                }
+                s8d s8dVar2 = pollVotesAlert$UserCell.h;
+                if (s8dVar2 != null) {
+                    String r = iif.r(s8dVar2);
+                    pollVotesAlert$UserCell.r = r;
+                    pollVotesAlert$UserCell.r = c50.f(kpaVar, r, false, null, 0);
+                } else {
+                    iqb iqbVar2 = pollVotesAlert$UserCell.n;
+                    if (iqbVar2 != null) {
+                        String str = iqbVar2.title;
+                        pollVotesAlert$UserCell.r = str;
+                        pollVotesAlert$UserCell.r = c50.f(kpaVar, str, false, null, 0);
+                    } else {
+                        pollVotesAlert$UserCell.r = "";
+                    }
+                }
+                kpaVar.l(pollVotesAlert$UserCell.r, false);
+                k49 k49Var = pollVotesAlert$UserCell.f;
+                s8d s8dVar3 = pollVotesAlert$UserCell.h;
+                iqb iqbVar3 = pollVotesAlert$UserCell.n;
+                int i2 = ave.t9;
+                do8 do8Var2 = pollVotesAlert$UserCell.I;
+                eo eoVar = do8.K1;
+                kpaVar.i(k49Var.t0(s8dVar3, iqbVar3, ave.u0(i2, do8Var2.K0), false));
+                iqb iqbVar4 = pollVotesAlert$UserCell.n;
+                if (iqbVar4 != null) {
+                    wf0Var.g(iqbVar4, nd0Var);
+                } else {
+                    s8d s8dVar4 = pollVotesAlert$UserCell.h;
+                    if (s8dVar4 != null) {
+                        wf0Var.g(s8dVar4, nd0Var);
+                    } else {
+                        wf0Var.setImageDrawable(nd0Var);
+                    }
+                }
+            }
+            ArrayList arrayList = pollVotesAlert$UserCell.H;
+            if (arrayList == null) {
+                if (pollVotesAlert$UserCell.x) {
+                    return;
+                }
+                pollVotesAlert$UserCell.y = 0.0f;
+            } else {
+                Property property = View.ALPHA;
+                arrayList.add(ObjectAnimator.ofFloat(wf0Var, (Property<wf0, Float>) property, 0.0f, 1.0f));
+                pollVotesAlert$UserCell.H.add(ObjectAnimator.ofFloat(kpaVar, (Property<kpa, Float>) property, 0.0f, 1.0f));
+                pollVotesAlert$UserCell.H.add(ObjectAnimator.ofFloat(pollVotesAlert$UserCell, do8.K1, 1.0f, 0.0f));
+            }
         }
-        pv2Var.accept(valueOf);
-        invalidate();
-    }
-
-    public final /* synthetic */ void j(Canvas canvas, int i) {
-        int saveLayerAlpha = canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i);
-        drawChild(canvas, this.a, getDrawingTime());
-        canvas.restoreToCount(saveLayerAlpha);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ValueAnimator valueAnimator = this.h;
-        if (valueAnimator != null) {
-            valueAnimator.removeAllListeners();
-            this.h.cancel();
-            this.h = null;
-        }
-        this.f.a();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int min = Math.min(nm.M(304.0f), Math.max(0, View.MeasureSpec.getSize(i) - nm.M(24.0f)));
-        if (this.x) {
-            TextView textView = this.b;
-            int ceil = (int) Math.ceil(Layout.getDesiredWidth(textView.getText(), textView.getPaint()));
-            int paddingRight = getPaddingRight() + getPaddingLeft();
-            LinearLayout linearLayout = this.a;
-            min = Math.min(min, nm.M(24.0f) + linearLayout.getPaddingRight() + linearLayout.getPaddingLeft() + paddingRight + ((LinearLayout.LayoutParams) textView.getLayoutParams()).leftMargin + ceil);
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(56.0f), TLObject.FLAG_30));
-    }
-
-    @Override // t31
-    public final void onShow() {
-        super.onShow();
-        this.c.d();
     }
 }

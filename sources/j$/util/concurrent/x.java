@@ -1,13 +1,13 @@
 package j$.util.concurrent;
 
-import j$.util.a1;
+import j$.util.z0;
 import java.util.Comparator;
 import java.util.function.Consumer;
 import java.util.function.LongConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class x implements a1 {
+public final class x implements z0 {
     public long a;
     public final long b;
     public final long c;
@@ -20,7 +20,7 @@ public final class x implements a1 {
         this.d = j4;
     }
 
-    @Override // j$.util.d1, j$.util.Spliterator
+    @Override // j$.util.z0, j$.util.c1, j$.util.Spliterator
     /* renamed from: a, reason: merged with bridge method [inline-methods] */
     public final x trySplit() {
         long j = this.a;
@@ -42,7 +42,7 @@ public final class x implements a1 {
         return this.b - this.a;
     }
 
-    @Override // j$.util.d1
+    @Override // j$.util.c1
     public final void forEachRemaining(LongConsumer longConsumer) {
         longConsumer.getClass();
         long j = this.a;
@@ -72,7 +72,7 @@ public final class x implements a1 {
         return j$.time.a.o(this, i);
     }
 
-    @Override // j$.util.d1
+    @Override // j$.util.c1
     public final boolean tryAdvance(LongConsumer longConsumer) {
         longConsumer.getClass();
         long j = this.a;

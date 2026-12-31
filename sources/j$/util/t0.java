@@ -6,7 +6,7 @@ import java.util.Spliterator;
 import java.util.function.Consumer;
 import java.util.function.DoubleConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
 public final /* synthetic */ class t0 implements Spliterator.OfDouble {
     public final /* synthetic */ u0 a;
@@ -96,7 +96,7 @@ public final /* synthetic */ class t0 implements Spliterator.OfDouble {
 
     @Override // java.util.Spliterator.OfDouble, java.util.Spliterator.OfPrimitive, java.util.Spliterator
     public final /* synthetic */ Spliterator.OfPrimitive trySplit() {
-        return c1.a(this.a.trySplit());
+        return b1.a(this.a.trySplit());
     }
 
     @Override // java.util.Spliterator.OfDouble, java.util.Spliterator.OfPrimitive, java.util.Spliterator

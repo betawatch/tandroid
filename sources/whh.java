@@ -1,44 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
-
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class whh extends ji0 {
-    public final kzg q;
+public final class whh implements lw7 {
+    public static final whh a = new whh();
 
-    public whh(kzg kzgVar, b8g b8gVar) {
-        super(uk2.j, b8gVar);
-        this.q = kzgVar;
+    static {
+        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)), 3)), 4)));
     }
 
-    @Override // ji0
-    public final void n(q75 q75Var) {
-        kzg kzgVar = this.q;
-        ush ushVar = (ush) q75Var;
-        pnh pnhVar = new pnh(this);
-        try {
-            oih oihVar = kzgVar.r;
-            int c = oihVar.c();
-            byte[] bArr = new byte[c];
-            jah.b(oihVar, bArr, c);
-            kzgVar.b = bArr;
-            ebi ebiVar = (ebi) ushVar.k();
-            Parcel obtain = Parcel.obtain();
-            obtain.writeInterfaceToken("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
-            int i = kmg.a;
-            obtain.writeStrongBinder(pnhVar);
-            obtain.writeInt(1);
-            kzgVar.writeToParcel(obtain, 0);
-            try {
-                ebiVar.a.transact(1, obtain, null, 1);
-            } finally {
-                obtain.recycle();
-            }
-        } catch (RuntimeException e) {
-            Log.e("ClearcutLoggerApiImpl", "derived ClearcutLogger.MessageProducer ", e);
-            o(new Status(10, "MessageProducer", null, null));
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

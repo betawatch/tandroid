@@ -1,81 +1,97 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewPropertyAnimator;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class oc2 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pe3 b;
-    public final /* synthetic */ ViewPropertyAnimator c;
-    public final /* synthetic */ View d;
-    public final /* synthetic */ rc2 e;
+public final class oc2 extends View implements tue {
+    public final ghf a;
+    public final qca b;
+    public int c;
+    public int d;
+    public ac2 e;
+    public float f;
+    public int h;
 
-    public /* synthetic */ oc2(rc2 rc2Var, pe3 pe3Var, ViewPropertyAnimator viewPropertyAnimator, View view, byte b) {
-        this.a = b;
-        this.e = rc2Var;
-        this.b = pe3Var;
-        this.c = viewPropertyAnimator;
-        this.d = view;
+    public oc2(Context context, wue wueVar) {
+        super(context);
+        this.b = new qca(wueVar);
+        ghf ghfVar = new ghf();
+        this.a = ghfVar;
+        ghfVar.setCallback(this);
+        ghfVar.n = rf6.M0(2131743240, null);
+        ghfVar.o = rf6.M0(2131743241, null);
+        ghfVar.p = rf6.M0(2131743239, null);
+        ghfVar.j = new p92(this, (byte) 1);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        View view = this.d;
-        ViewPropertyAnimator viewPropertyAnimator = this.c;
-        rc2 rc2Var = this.e;
-        pe3 pe3Var = this.b;
-        switch (b) {
-            case 0:
-                viewPropertyAnimator.setListener(null);
-                view.setAlpha(1.0f);
-                view.setScaleX(1.0f);
-                view.setScaleX(1.0f);
-                if (view instanceof pd2) {
-                    ((pd2) view).setAnimationOffsetX(0.0f);
-                } else {
-                    view.setTranslationX(0.0f);
-                }
-                view.setTranslationY(0.0f);
-                if (rc2Var.B.remove(pe3Var.a)) {
-                    rc2Var.d(pe3Var.a);
-                    rc2Var.G();
-                    break;
-                }
-                break;
-            default:
-                viewPropertyAnimator.setListener(null);
-                view.setAlpha(1.0f);
-                view.setScaleX(1.0f);
-                view.setScaleX(1.0f);
-                if (view instanceof pd2) {
-                    ((pd2) view).setAnimationOffsetX(0.0f);
-                } else {
-                    view.setTranslationX(0.0f);
-                }
-                view.setTranslationY(0.0f);
-                if (rc2Var.B.remove(pe3Var.b)) {
-                    rc2Var.d(pe3Var.b);
-                    rc2Var.G();
-                    break;
-                }
-                break;
-        }
+    public final void a(Canvas canvas) {
+        float measuredWidth = getMeasuredWidth();
+        float f = this.h;
+        float f2 = this.f;
+        qca qcaVar = this.b;
+        qcaVar.c(measuredWidth, f, 0.0f, f2);
+        RectF rectF = pm.P;
+        rectF.set(pm.M(18.0f), pm.M(6.0f), pm.M(18.0f) + this.c, pm.M(6.0f) + this.d);
+        canvas.drawRoundRect(rectF, pm.M(18.0f), pm.M(18.0f), qcaVar.b(1.0f, 1));
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                ci9 ci9Var = this.b.a;
-                break;
-            default:
-                ci9 ci9Var2 = this.b.b;
-                break;
-        }
+    public final void b(float f, int i) {
+        this.f = f;
+        this.h = i;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int M = pm.M(18.0f);
+        int M2 = pm.M(6.0f);
+        int M3 = pm.M(18.0f) + this.c;
+        int M4 = pm.M(6.0f) + this.d;
+        ghf ghfVar = this.a;
+        ghfVar.setBounds(M, M2, M3, M4);
+        ghfVar.draw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int M = size - pm.M(36.0f);
+        this.c = M;
+        int a = this.a.a(M);
+        this.d = a;
+        setMeasuredDimension(size, pm.M(12.0f) + a);
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return this.a.i.a(this, motionEvent);
+    }
+
+    public void setDelegate(ac2 ac2Var) {
+        this.e = ac2Var;
+    }
+
+    @Override // tue
+    public final void updateColors() {
+        this.a.b();
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return super.verifyDrawable(drawable) || drawable == this.a;
+    }
+
+    @Override // tue
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    @Override // android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
     }
 }

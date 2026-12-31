@@ -1,20 +1,18 @@
 // default package
 
-import org.telegram.ui.TwoStepVerificationActivity;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class x5f extends i6f {
-    public final /* synthetic */ TwoStepVerificationActivity k0;
+public final class x5f extends cy5 {
+    public final /* synthetic */ l6f W;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x5f(TwoStepVerificationActivity twoStepVerificationActivity, int i, j6d j6dVar) {
-        super(i, 4, j6dVar);
-        this.k0 = twoStepVerificationActivity;
+    public x5f(l6f l6fVar, k6f k6fVar) {
+        super(k6fVar);
+        this.W = l6fVar;
     }
 
-    @Override // i6f
-    public final void J0() {
-        this.k0.M = true;
+    @Override // cy5
+    public final boolean r() {
+        return this.W.y > 0;
     }
 }

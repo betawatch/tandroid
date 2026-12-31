@@ -1,55 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Messenger;
-import android.os.RemoteException;
-import android.util.Log;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import j$.util.Objects;
-import java.util.concurrent.atomic.AtomicLong;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class dfi implements Continuation {
-    public final Object a;
-    public final Object b;
-
-    public dfi(IBinder iBinder) {
-        String interfaceDescriptor = iBinder.getInterfaceDescriptor();
-        if (Objects.equals(interfaceDescriptor, "android.os.IMessenger")) {
-            this.a = new Messenger(iBinder);
-            this.b = null;
-        } else {
-            if (!Objects.equals(interfaceDescriptor, "com.google.android.gms.iid.IMessengerCompat")) {
-                Log.w("MessengerIpcClient", "Invalid interface descriptor: ".concat(String.valueOf(interfaceDescriptor)));
-                throw new RemoteException();
-            }
-            this.b = new gtg(iBinder);
-            this.a = null;
+public abstract class dfi {
+    public static final hca a(hca hcaVar, ojh ojhVar) {
+        hcaVar.getClass();
+        ojhVar.getClass();
+        if (!lv5.a(hcaVar.e(), jca.b)) {
+            return hcaVar.isInline() ? a(hcaVar.i(0), ojhVar) : hcaVar;
         }
+        dqh.a(hcaVar);
+        return hcaVar;
     }
 
-    @Override // com.google.android.gms.tasks.Continuation
-    public final Object then(Task task) {
-        zz9 zz9Var = (zz9) this.a;
-        Bundle bundle = (Bundle) this.b;
-        if (!task.isSuccessful()) {
-            return task;
+    public static final ncg b(c06 c06Var, hca hcaVar) {
+        hcaVar.getClass();
+        z8i e = hcaVar.e();
+        if (e instanceof eo8) {
+            return ncg.f;
         }
-        Bundle bundle2 = (Bundle) task.getResult();
-        return (bundle2 == null || !bundle2.containsKey("google.messenger")) ? task : zz9Var.d(bundle).onSuccessTask(ds3.d, rpf.a);
-    }
-
-    public dfi(Context context) {
-        this.b = new AtomicLong(-1L);
-        this.a = new if4(context, if4.o, new eie("mlkit:vision"), t75.c);
-    }
-
-    public /* synthetic */ dfi(zz9 zz9Var, Bundle bundle) {
-        this.a = zz9Var;
-        this.b = bundle;
+        if (lv5.a(e, pgb.c)) {
+            return ncg.d;
+        }
+        if (!lv5.a(e, pgb.d)) {
+            return ncg.c;
+        }
+        hca a = a(hcaVar.i(0), c06Var.b);
+        z8i e2 = a.e();
+        if ((e2 instanceof vr8) || lv5.a(e2, jca.c)) {
+            return ncg.e;
+        }
+        throw new i06("Value of type '" + a.a() + "' can't be used in JSON as a key in the map. It should have either primitive or enum kind, but its kind is '" + a.e() + "'.\nUse 'allowStructuredMapKeys = true' in 'Json {}' builder to convert such maps to [key1, value1, key2, value2,...] arrays.");
     }
 }

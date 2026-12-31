@@ -1,183 +1,231 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-import android.os.Looper;
-import android.os.Messenger;
-import android.util.Log;
-import android.util.SparseArray;
-import java.util.ArrayDeque;
+import java.util.AbstractMap;
+import java.util.Collection;
+import java.util.HashSet;
 import java.util.Iterator;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
+import java.util.Map;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class fdi implements ServiceConnection {
-    public byte a = 0;
-    public final Messenger b;
-    public dfi c;
-    public final ArrayDeque d;
-    public final SparseArray e;
-    public final /* synthetic */ cmi f;
+public final class fdi extends vea {
+    public final /* synthetic */ byte b = 1;
+    public final AbstractMap c;
 
-    public fdi(cmi cmiVar) {
-        this.f = cmiVar;
-        yi9 yi9Var = new yi9(Looper.getMainLooper(), new abi(this, (byte) 0));
-        Looper.getMainLooper();
-        this.b = new Messenger(yi9Var);
-        this.d = new ArrayDeque();
-        this.e = new SparseArray();
+    public fdi(avi aviVar, sp2 sp2Var) {
+        super((byte) 1);
+        sp2Var.getClass();
+        this.c = sp2Var;
     }
 
-    public final synchronized boolean a(ygi ygiVar) {
-        Throwable th;
-        fdi fdiVar;
-        j75 A;
-        cmi cmiVar;
-        Context context;
-        try {
-            try {
-                byte b = this.a;
-                byte b2 = 0;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final void clear() {
+        switch (this.b) {
+            case 0:
+                ((f3) this.c).clear();
+                break;
+            default:
+                Iterator it = iterator();
+                while (true) {
+                    nki nkiVar = (nki) it;
+                    if (!nkiVar.hasNext()) {
+                        break;
+                    } else {
+                        nkiVar.next();
+                        nkiVar.remove();
+                    }
+                }
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        byte b = this.b;
+        AbstractMap abstractMap = this.c;
+        switch (b) {
+            case 0:
                 try {
-                    if (b != 0) {
-                        if (b == 1) {
-                            this.d.add(ygiVar);
-                            return true;
-                        }
-                        if (b != 2) {
+                    return ((sp2) ((f3) abstractMap).d).entrySet().contains(obj);
+                } catch (ClassCastException | NullPointerException unused) {
+                    return false;
+                }
+            default:
+                return ((sp2) abstractMap).containsKey(obj);
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean containsAll(Collection collection) {
+        switch (this.b) {
+            case 1:
+                return ((sp2) this.c).keySet().containsAll(collection);
+            default:
+                return super.containsAll(collection);
+        }
+    }
+
+    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        switch (this.b) {
+            case 1:
+                return this == obj || ((sp2) this.c).keySet().equals(obj);
+            default:
+                return super.equals(obj);
+        }
+    }
+
+    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        switch (this.b) {
+            case 1:
+                return ((sp2) this.c).keySet().hashCode();
+            default:
+                return super.hashCode();
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean isEmpty() {
+        byte b = this.b;
+        AbstractMap abstractMap = this.c;
+        switch (b) {
+            case 0:
+                return ((f3) abstractMap).isEmpty();
+            default:
+                return ((sp2) abstractMap).isEmpty();
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        byte b = this.b;
+        AbstractMap abstractMap = this.c;
+        switch (b) {
+            case 0:
+                return new e3((f3) abstractMap, (byte) 0);
+            default:
+                return new nki(this, ((sp2) abstractMap).entrySet().iterator());
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean remove(Object obj) {
+        Object obj2;
+        byte b = this.b;
+        AbstractMap abstractMap = this.c;
+        switch (b) {
+            case 0:
+                if (contains(obj)) {
+                    Map.Entry entry = (Map.Entry) obj;
+                    entry.getClass();
+                    Object key = entry.getKey();
+                    sp2 sp2Var = ((avi) ((f3) abstractMap).e).c;
+                    sp2Var.getClass();
+                    try {
+                        obj2 = sp2Var.remove(key);
+                    } catch (ClassCastException | NullPointerException unused) {
+                        obj2 = null;
+                    }
+                    Collection collection = (Collection) obj2;
+                    if (collection != null) {
+                        collection.size();
+                        collection.clear();
+                    }
+                    break;
+                }
+                break;
+            default:
+                Collection collection2 = (Collection) ((sp2) abstractMap).remove(obj);
+                if (collection2 != null) {
+                    int size = collection2.size();
+                    collection2.clear();
+                    if (size > 0) {
+                        break;
+                    }
+                }
+                break;
+        }
+        return true;
+    }
+
+    @Override // vea, java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean removeAll(Collection collection) {
+        switch (this.b) {
+            case 0:
+                try {
+                    if (collection != null) {
+                        return chi.a(this, collection);
+                    }
+                    throw null;
+                } catch (UnsupportedOperationException unused) {
+                    Iterator it = collection.iterator();
+                    boolean z = false;
+                    while (it.hasNext()) {
+                        z |= remove(it.next());
+                    }
+                    return z;
+                }
+            default:
+                return super.removeAll(collection);
+        }
+    }
+
+    @Override // vea, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean retainAll(Collection collection) {
+        int ceil;
+        switch (this.b) {
+            case 0:
+                try {
+                    if (collection != null) {
+                        return super.retainAll(collection);
+                    }
+                    throw null;
+                } catch (UnsupportedOperationException unused) {
+                    int size = collection.size();
+                    if (size >= 3) {
+                        ceil = size < 1073741824 ? (int) Math.ceil(size / 0.75d) : ConnectionsManager.DEFAULT_DATACENTER_ID;
+                    } else {
+                        if (size < 0) {
+                            qf6.j(loa.k(size, "expectedSize cannot be negative but was: "));
                             return false;
                         }
-                        this.d.add(ygiVar);
-                        ((ScheduledExecutorService) this.f.c).execute(new osh(this, (byte) 1));
-                        return true;
+                        ceil = size + 1;
                     }
-                    this.d.add(ygiVar);
-                    ryh.k(this.a == 0);
-                    if (Log.isLoggable("MessengerIpcClient", 2)) {
-                        Log.v("MessengerIpcClient", "Starting bind to GmsCore");
-                    }
-                    this.a = (byte) 1;
-                    Intent intent = new Intent("com.google.android.c2dm.intent.REGISTER");
-                    intent.setPackage("com.google.android.gms");
-                    try {
-                        A = j75.A();
-                        cmiVar = this.f;
-                        try {
-                            context = (Context) cmiVar.b;
-                            fdiVar = this;
-                        } catch (Throwable th2) {
-                            th = th2;
-                            fdiVar = this;
+                    HashSet hashSet = new HashSet(ceil);
+                    for (Object obj : collection) {
+                        if (contains(obj) && (obj instanceof Map.Entry)) {
+                            hashSet.add(((Map.Entry) obj).getKey());
                         }
-                    } catch (SecurityException e) {
-                        e = e;
-                        fdiVar = this;
                     }
-                    try {
-                        try {
-                            if (A.R(context, context.getClass().getName(), intent, fdiVar, 1)) {
-                                ((ScheduledExecutorService) cmiVar.c).schedule(new osh(fdiVar, b2), 30L, TimeUnit.SECONDS);
-                            } else {
-                                fdiVar.b("Unable to bind to service");
-                            }
-                        } catch (SecurityException e2) {
-                            e = e2;
-                            fdiVar.c("Unable to bind to service", e);
-                            return true;
-                        }
-                        return true;
-                    } catch (Throwable th3) {
-                        th = th3;
-                        th = th;
-                        throw th;
+                    avi aviVar = (avi) ((f3) this.c).e;
+                    fdi fdiVar = aviVar.a;
+                    if (fdiVar == null) {
+                        fdiVar = new fdi(aviVar, aviVar.c);
+                        aviVar.a = fdiVar;
                     }
-                } catch (Throwable th4) {
-                    th = th4;
-                    fdiVar = this;
+                    return fdiVar.retainAll(hashSet);
                 }
-            } catch (Throwable th5) {
-                th = th5;
-                fdiVar = this;
-                th = th;
-                throw th;
-            }
-        } catch (Throwable th6) {
-            th = th6;
+            default:
+                return super.retainAll(collection);
         }
     }
 
-    public final synchronized void b(String str) {
-        c(str, null);
-    }
-
-    public final synchronized void c(String str, SecurityException securityException) {
-        if (Log.isLoggable("MessengerIpcClient", 3)) {
-            Log.d("MessengerIpcClient", "Disconnected: ".concat(String.valueOf(str)));
-        }
-        byte b = this.a;
-        if (b == 0) {
-            throw new IllegalStateException();
-        }
-        if (b != 1 && b != 2) {
-            if (b != 3) {
-                return;
-            }
-            this.a = (byte) 4;
-            return;
-        }
-        if (Log.isLoggable("MessengerIpcClient", 2)) {
-            Log.v("MessengerIpcClient", "Unbinding service");
-        }
-        this.a = (byte) 4;
-        j75.A().Q((Context) this.f.b, this);
-        y50 y50Var = new y50(str, securityException);
-        ArrayDeque arrayDeque = this.d;
-        Iterator it = arrayDeque.iterator();
-        while (it.hasNext()) {
-            ((ygi) it.next()).c(y50Var);
-        }
-        arrayDeque.clear();
-        int i = 0;
-        while (true) {
-            SparseArray sparseArray = this.e;
-            if (i >= sparseArray.size()) {
-                sparseArray.clear();
-                return;
-            } else {
-                ((ygi) sparseArray.valueAt(i)).c(y50Var);
-                i++;
-            }
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        byte b = this.b;
+        AbstractMap abstractMap = this.c;
+        switch (b) {
+            case 0:
+                return ((sp2) ((f3) abstractMap).d).size();
+            default:
+                return ((sp2) abstractMap).size();
         }
     }
 
-    public final synchronized void d() {
-        if (this.a == 2 && this.d.isEmpty() && this.e.size() == 0) {
-            if (Log.isLoggable("MessengerIpcClient", 2)) {
-                Log.v("MessengerIpcClient", "Finished handling requests, unbinding");
-            }
-            this.a = (byte) 3;
-            j75.A().Q((Context) this.f.b, this);
-        }
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        if (Log.isLoggable("MessengerIpcClient", 2)) {
-            Log.v("MessengerIpcClient", "Service connected");
-        }
-        ((ScheduledExecutorService) this.f.c).execute(new trg(this, iBinder, (byte) 19));
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        if (Log.isLoggable("MessengerIpcClient", 2)) {
-            Log.v("MessengerIpcClient", "Service disconnected");
-        }
-        ((ScheduledExecutorService) this.f.c).execute(new osh(this, (byte) 2));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fdi(f3 f3Var) {
+        super((byte) 1);
+        this.c = f3Var;
     }
 }

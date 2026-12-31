@@ -1,52 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.util.SparseArray;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class hl5 extends nsa {
-    public final /* synthetic */ kl5 n2;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class hl5 {
+    public final int a;
+    public final int b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hl5(kl5 kl5Var, Context context, gsa gsaVar, kl5 kl5Var2, gl5 gl5Var, ule uleVar) {
-        super(context, 0L, gsaVar, 0, null, null, null, 8, 0, kl5Var2, gl5Var, 0, uleVar, null);
-        this.n2 = kl5Var;
+    public hl5(int i, String str, int i2, String str2, String str3, String str4) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = str2;
+        this.e = str3;
+        this.f = str4;
     }
 
-    @Override // nsa
-    public final int getInitialTab() {
-        return 8;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && hl5.class == obj.getClass()) {
+            hl5 hl5Var = (hl5) obj;
+            if (this.a == hl5Var.a && this.b == hl5Var.b && TextUtils.equals(this.c, hl5Var.c) && TextUtils.equals(this.d, hl5Var.d) && TextUtils.equals(this.e, hl5Var.e) && TextUtils.equals(this.f, hl5Var.f)) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // nsa
-    public final String getStoriesHashtag() {
-        return this.n2.b;
-    }
-
-    @Override // nsa
-    public final String getStoriesHashtagUsername() {
-        return this.n2.c;
-    }
-
-    @Override // nsa
-    public final boolean x0() {
-        return true;
-    }
-
-    @Override // nsa
-    public final void Q0(SparseArray sparseArray) {
-    }
-
-    @Override // nsa
-    public final void Y0(boolean z) {
-    }
-
-    @Override // nsa
-    public final void a1(float f) {
-    }
-
-    @Override // nsa
-    public final void s1(boolean z) {
+    public final int hashCode() {
+        int i = ((this.a * 31) + this.b) * 31;
+        String str = this.c;
+        int hashCode = (i + (str != null ? str.hashCode() : 0)) * 31;
+        String str2 = this.d;
+        int hashCode2 = (hashCode + (str2 != null ? str2.hashCode() : 0)) * 31;
+        String str3 = this.e;
+        int hashCode3 = (hashCode2 + (str3 != null ? str3.hashCode() : 0)) * 31;
+        String str4 = this.f;
+        return hashCode3 + (str4 != null ? str4.hashCode() : 0);
     }
 }

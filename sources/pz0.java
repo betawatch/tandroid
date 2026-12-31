@@ -1,33 +1,89 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pz0 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xz0 b;
+public final class pz0 extends a {
+    public final /* synthetic */ byte L1;
+    public final /* synthetic */ Object M1;
+    public final /* synthetic */ sy0 N1;
 
-    public /* synthetic */ pz0(xz0 xz0Var, byte b) {
-        this.a = b;
-        this.b = xz0Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ pz0(sy0 sy0Var, Context context, Object obj, byte b) {
+        super(context, null);
+        this.L1 = b;
+        this.N1 = sy0Var;
+        this.M1 = obj;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        xz0 xz0Var = this.b;
-        switch (b) {
-            case 0:
-                xz0Var.c0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xz0Var.invalidate();
-                break;
+    @Override // org.telegram.ui.ActionBar.a, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.L1) {
             case 1:
-                xz0Var.P = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qh2 qh2Var = (qh2) this.M1;
+                super.dispatchDraw(canvas);
+                if (getAdditionalSubtitleTextView().getVisibility() == 0) {
+                    canvas.save();
+                    canvas.translate(getSubtitleTextView().getLeft(), getSubtitleTextView().getY() - pm.M(1.0f));
+                    qh2Var.f = (int) (getAdditionalSubtitleTextView().getAlpha() * 255.0f);
+                    qh2Var.draw(canvas);
+                    canvas.restore();
+                    invalidate();
+                    break;
+                }
                 break;
             default:
-                xz0Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xz0Var.invalidate();
+                super.dispatchDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.a, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.L1) {
+            case 0:
+                sz0 sz0Var = (sz0) this.N1;
+                if (!sz0Var.E1 || !sz0Var.F1) {
+                    break;
+                }
+                break;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        switch (this.L1) {
+            case 0:
+                if (getAlpha() != f) {
+                    super.setAlpha(f);
+                    ((cqa) this.M1).invalidate();
+                    break;
+                }
+                break;
+            default:
+                if (getAlpha() != f) {
+                    super.setAlpha(f);
+                    ((rd5) this.N1).b.invalidate();
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setTag(Object obj) {
+        switch (this.L1) {
+            case 0:
+                super.setTag(obj);
+                ((sz0) this.N1).R0();
+                break;
+            default:
+                super.setTag(obj);
                 break;
         }
     }

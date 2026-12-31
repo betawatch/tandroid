@@ -1,196 +1,165 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.animation.OvershootInterpolator;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.tl.TL_wallet;
+import android.opengl.GLES20;
+import android.opengl.Matrix;
+import java.lang.reflect.Array;
+import java.nio.Buffer;
+import java.nio.FloatBuffer;
+import org.webrtc.GlShader;
+import org.webrtc.GlUtil;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes3.dex */
-public final class otf extends q45 {
-    public TL_wallet.nftItem B0;
-    public auf C0;
-    public float D0;
-    public boolean E0;
-    public ValueAnimator F0;
+public final class otf {
+    public static final FloatBuffer m = GlUtil.createFloatBuffer(new float[]{-1.0f, -1.0f, 1.0f, -1.0f, -1.0f, 1.0f, 1.0f, 1.0f});
+    public static final FloatBuffer n = GlUtil.createFloatBuffer(new float[]{0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f});
+    public final GlShader[][] a = (GlShader[][]) Array.newInstance((Class<?>) GlShader.class, 3, 3);
+    public final int[][] b;
+    public final int[][] c;
+    public final int[][] d;
+    public final int[][] e;
+    public final int[] f;
+    public int[] g;
+    public float[] h;
+    public final int[] i;
+    public final int[] j;
+    public float[] k;
+    public float l;
 
-    @Override // q45
-    public final void b(d16 d16Var, Canvas canvas, float f, float f2, float f3) {
-        if (this.D0 == 1.0f) {
-            super.b(d16Var, canvas, f, f2, f3);
-            return;
-        }
-        canvas.save();
-        float f4 = this.D0;
-        canvas.scale(f4, f4, f / 2.0f, f2 / 2.0f);
-        super.b(d16Var, canvas, f, f2, f3);
-        canvas.restore();
+    public otf() {
+        Class cls = Integer.TYPE;
+        this.b = (int[][]) Array.newInstance((Class<?>) cls, 3, 3);
+        this.c = (int[][]) Array.newInstance((Class<?>) cls, 3, 3);
+        this.d = (int[][]) Array.newInstance((Class<?>) cls, 3, 3);
+        this.e = (int[][]) Array.newInstance((Class<?>) cls, 3, 3);
+        this.f = new int[2];
+        this.i = new int[2];
+        this.j = new int[2];
     }
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        if (this.D0 == 1.0f) {
-            super.draw(canvas);
-            return;
+    public final GlShader a(int i, boolean z) {
+        StringBuilder sb = new StringBuilder();
+        if (i == 0) {
+            sb.append("#extension GL_OES_EGL_image_external : require\n");
         }
-        canvas.save();
-        float f = this.D0;
-        canvas.scale(f, f, getWidth() / 2.0f, getHeight() / 2.0f);
-        super.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        auf aufVar;
-        float f;
-        float f2;
-        int i;
-        float f3;
-        float f4;
-        boolean drawChild = super.drawChild(canvas, view, j);
-        FrameLayout frameLayout = this.d;
-        if (view == frameLayout && (aufVar = this.C0) != null) {
-            RectF rectF = aufVar.L;
-            Paint paint = aufVar.y;
-            ztf ztfVar = aufVar.o1;
-            if (this == aufVar.p1 && ztfVar != null && ztfVar.v != null) {
-                paint.setShader(null);
-                paint.setColorFilter(null);
-                float l = Utilities.l(aufVar.t1.a);
-                float[] E = aufVar.E(aufVar.r1 % 2.0f);
-                float f5 = E[0] * l;
-                float f6 = E[1] * l;
-                float f7 = E[2] * l;
-                int left = frameLayout.getLeft();
-                cg0 cg0Var = this.H;
-                float left2 = cg0Var.getLeft() + left + (cg0Var.getWidth() / 2.0f);
-                float height = (cg0Var.getHeight() / 2.0f) + cg0Var.getTop() + frameLayout.getTop();
-                float B = mob.B(f7, 0.025f, (0.07f * f6) + 1.0f, (cg0Var.getWidth() * ex7.K4) / 268.0f);
-                if (f6 <= 0.01f || ztfVar.w == null) {
-                    f = 0.01f;
-                } else {
-                    float f8 = ((176.0f * B) / 128.0f) / 2.0f;
-                    float M = (nm.M(2.0f) * f6) + height;
-                    f = 0.01f;
-                    rectF.set(left2 - f8, M - f8, left2 + f8, M + f8);
-                    paint.setColor(-16777216);
-                    paint.setAlpha((int) (60.0f * f6));
-                    canvas.drawBitmap(ztfVar.w, (Rect) null, rectF, paint);
-                    paint.setColor(-1);
-                }
-                float l2 = ztfVar.u == null ? 0.0f : Utilities.l(1.4f * f6);
-                float M2 = height - (nm.M(5.0f) * f6);
-                float f9 = f6 * (-5.0f);
-                if (l2 < 0.99f) {
-                    paint.setAlpha(ex7.d4);
-                    f3 = M2;
-                    f4 = f9;
-                    f2 = B;
-                    i = 255;
-                    aufVar.r(canvas, ztfVar.v, left2, f3, f2, f5, 1.0f, f4, 0.24f, 0.97f);
-                } else {
-                    f2 = B;
-                    i = 255;
-                    f3 = M2;
-                    f4 = f9;
-                }
-                if (l2 > f) {
-                    paint.setAlpha((int) (l2 * 255.0f));
-                    aufVar.r(canvas, ztfVar.u, left2, f3, f2, f5, 1.0f, f4, 0.24f, 0.97f);
-                }
-                paint.setAlpha(i);
+        sb.append("precision highp float;\n");
+        if (!z) {
+            sb.append("varying vec2 tc;\n");
+        }
+        if (i == 2) {
+            sb.append("uniform sampler2D y_tex;\nuniform sampler2D u_tex;\nuniform sampler2D v_tex;\nvec4 sample(vec2 p) {\n  float y = texture2D(y_tex, p).r * 1.16438;\n  float u = texture2D(u_tex, p).r;\n  float v = texture2D(v_tex, p).r;\n  return vec4(y + 1.59603 * v - 0.874202,\n    y - 0.391762 * u - 0.812968 * v + 0.531668,\n    y + 2.01723 * u - 1.08563, 1);\n}\nvoid main() {\n  gl_FragColor = sample(tc);\n}\n");
+        } else {
+            qp8.A("uniform ", i == 0 ? "samplerExternalOES" : "sampler2D", " tex;\n", sb);
+            if (z) {
+                sb.append("precision mediump float;\nvarying vec2 tc;\nconst mediump vec3 satLuminanceWeighting = vec3(0.2126, 0.7152, 0.0722);\nuniform float texelWidthOffset;\nuniform float texelHeightOffset;\nvoid main(){\nint rad = 3;\nint diameter = 2 * rad + 1;\nvec4 sampleTex = vec4(0, 0, 0, 0);\nvec3 col = vec3(0, 0, 0);\nfloat weightSum = 0.0;\nfor(int i = 0; i < diameter; i++) {\nvec2 offset = vec2(float(i - rad) * texelWidthOffset, float(i - rad) * texelHeightOffset);\nsampleTex = vec4(texture2D(tex, tc.st+offset));\nfloat index = float(i);\nfloat boxWeight = float(rad) + 1.0 - abs(index - float(rad));\ncol += sampleTex.rgb * boxWeight;\nweightSum += boxWeight;\n}\nvec3 result = col / weightSum;\nlowp float satLuminance = dot(result.rgb, satLuminanceWeighting);\nlowp vec3 greyScaleColor = vec3(satLuminance);\ngl_FragColor = vec4(clamp(mix(greyScaleColor, result.rgb, 1.1), 0.0, 1.0), 1.0);\n}\n");
+            } else {
+                sb.append("void main() {\n  gl_FragColor = sample(tc);\n}\n".replace("sample(", "texture2D(tex, "));
             }
         }
-        return drawChild;
+        return new GlShader("varying vec2 tc;\nattribute vec4 in_pos;\nattribute vec4 in_tc;\nuniform mat4 tex_mat;\nvoid main() {\n  gl_Position = in_pos;\n  tc = (tex_mat * in_tc).xy;\n}\n", sb.toString());
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void drawableStateChanged() {
-        OvershootInterpolator overshootInterpolator;
-        float f;
-        long j;
-        super.drawableStateChanged();
-        if (isPressed() == this.E0) {
-            return;
+    public final void b(int i, int i2, int i3) {
+        int[] iArr = this.g;
+        int[] iArr2 = this.f;
+        if (iArr == null) {
+            int[] iArr3 = new int[2];
+            this.g = iArr3;
+            GLES20.glGenFramebuffers(2, iArr3, 0);
+            GLES20.glGenTextures(2, iArr2, 0);
+            for (int i4 : iArr2) {
+                GLES20.glBindTexture(3553, i4);
+                GLES20.glTexParameteri(3553, 10241, 9729);
+                GLES20.glTexParameteri(3553, 10240, 9729);
+                GLES20.glTexParameteri(3553, 10242, 33071);
+                GLES20.glTexParameteri(3553, 10243, 33071);
+            }
+            float[] fArr = new float[16];
+            this.h = fArr;
+            Matrix.setIdentityM(fArr, 0);
         }
-        boolean isPressed = isPressed();
-        this.E0 = isPressed;
-        if (isPressed) {
-            f = 0.96f;
-            j = 80;
-            overshootInterpolator = null;
-        } else {
-            overshootInterpolator = new OvershootInterpolator(1.5f);
-            f = 1.0f;
-            j = 350;
-        }
-        m(f, j, overshootInterpolator);
-    }
-
-    public final void m(float f, long j, OvershootInterpolator overshootInterpolator) {
-        ValueAnimator valueAnimator = this.F0;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.D0, f);
-        this.F0 = ofFloat;
-        ofFloat.addUpdateListener(new mtf(this, (byte) 0));
-        if (overshootInterpolator != null) {
-            this.F0.setInterpolator(overshootInterpolator);
-        }
-        this.F0.setDuration(j);
-        this.F0.start();
-    }
-
-    public final void n(float f) {
-        this.D0 = f;
-        invalidate();
-        if (getParent() instanceof View) {
-            ((View) getParent()).invalidate();
+        int[] iArr4 = this.i;
+        if (iArr4[i3] != i) {
+            this.l = Math.max(1.0f, Math.max(i, i2) / 50.0f);
+            GLES20.glBindTexture(3553, iArr2[i3]);
+            float f = this.l;
+            GLES20.glTexImage2D(3553, 0, 6408, (int) (i / f), (int) (i2 / f), 0, 6408, 5121, null);
+            iArr4[i3] = i;
+            this.j[i3] = i2;
         }
     }
 
-    public final void o() {
-        ValueAnimator valueAnimator = this.F0;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
+    public final void c(int i, float[] fArr, int i2, int i3, int i4) {
+        boolean z = i4 != 0;
+        GlShader[][] glShaderArr = this.a;
+        GlShader glShader = glShaderArr[i][i4];
+        int[][] iArr = this.d;
+        int[][] iArr2 = this.c;
+        int[][] iArr3 = this.b;
+        int[][] iArr4 = this.e;
+        if (glShader == null) {
+            try {
+                glShader = a(i, z);
+                glShaderArr[i][i4] = glShader;
+                glShader.useProgram();
+                if (i == 2) {
+                    GLES20.glUniform1i(glShader.getUniformLocation("y_tex"), 0);
+                    GLES20.glUniform1i(glShader.getUniformLocation("u_tex"), 1);
+                    GLES20.glUniform1i(glShader.getUniformLocation("v_tex"), 2);
+                } else {
+                    GLES20.glUniform1i(glShader.getUniformLocation("tex"), 0);
+                }
+                GlUtil.checkNoGLES2Error("Create shader");
+                if (z) {
+                    iArr4[i][0] = glShader.getUniformLocation("texelWidthOffset");
+                    iArr4[i][1] = glShader.getUniformLocation("texelHeightOffset");
+                }
+                iArr[i][i4] = glShader.getUniformLocation("tex_mat");
+                iArr3[i][i4] = glShader.getAttribLocation("in_pos");
+                iArr2[i][i4] = glShader.getAttribLocation("in_tc");
+            } catch (Exception e) {
+                qe4.g(e, true);
+                return;
+            }
         }
-        if (this.D0 == 1.0f) {
-            return;
+        glShader.useProgram();
+        if (z) {
+            GLES20.glUniform1f(iArr4[i][0], i4 == 1 ? 1.0f / i2 : 0.0f);
+            GLES20.glUniform1f(iArr4[i][1], i4 == 2 ? 1.0f / i3 : 0.0f);
         }
-        setScaleX(getScaleX() * this.D0);
-        setScaleY(getScaleY() * this.D0);
-        n(1.0f);
+        GLES20.glEnableVertexAttribArray(iArr3[i][i4]);
+        GLES20.glVertexAttribPointer(iArr3[i][i4], 2, 5126, false, 0, (Buffer) m);
+        GLES20.glEnableVertexAttribArray(iArr2[i][i4]);
+        GLES20.glVertexAttribPointer(iArr2[i][i4], 2, 5126, false, 0, (Buffer) n);
+        GLES20.glUniformMatrix4fv(iArr[i][i4], 1, false, fArr, 0);
+        GlUtil.checkNoGLES2Error("Prepare shader");
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        auf aufVar = this.C0;
-        if (aufVar != null) {
-            aufVar.i(this);
+    public final void d() {
+        int i = 0;
+        while (true) {
+            GlShader[][] glShaderArr = this.a;
+            if (i >= glShaderArr.length) {
+                break;
+            }
+            int i2 = 0;
+            while (true) {
+                GlShader[] glShaderArr2 = glShaderArr[i];
+                if (i2 < glShaderArr2.length) {
+                    GlShader glShader = glShaderArr2[i2];
+                    if (glShader != null) {
+                        glShader.release();
+                        glShaderArr[i][i2] = null;
+                    }
+                    i2++;
+                }
+            }
+            i++;
         }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        auf aufVar = this.C0;
-        if (aufVar != null) {
-            aufVar.h.remove(this);
+        int[] iArr = this.g;
+        if (iArr != null) {
+            GLES20.glDeleteFramebuffers(2, iArr, 0);
+            GLES20.glDeleteTextures(2, this.f, 0);
         }
-        super.onDetachedFromWindow();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        mn2.c0 = getMeasuredHeight();
     }
 }

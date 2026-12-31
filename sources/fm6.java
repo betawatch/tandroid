@@ -1,46 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fm6 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ kp6 b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ boolean e;
+import java.util.HashMap;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ fm6(kp6 kp6Var, int i, boolean z, boolean z2) {
-        this.b = kp6Var;
-        this.c = i;
-        this.d = z;
-        this.e = z2;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class fm6 extends lcg {
+    public final HashMap l;
+    public final HashMap m;
+
+    public fm6(li0 li0Var) {
+        super(new sp6(li0Var, false));
+        this.l = new HashMap();
+        this.m = new HashMap();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.e;
-        boolean z2 = this.d;
-        boolean z3 = this.c;
-        kp6 kp6Var = this.b;
-        switch (b) {
-            case 0:
-                kp6Var.c2(z3, z2, z);
-                break;
-            default:
-                boolean z4 = kp6Var.N;
-                kp6Var.N = z3;
-                kp6Var.c2(z2, z, true);
-                kp6Var.N = z4;
-                break;
+    @Override // li0
+    public final px6 c(k37 k37Var, oh2 oh2Var, long j) {
+        return this.k.c(k37Var, oh2Var, j);
+    }
+
+    @Override // lcg, li0
+    public final zye h() {
+        return new em6(((sp6) this.k).o, (byte) 0);
+    }
+
+    @Override // lcg, li0
+    public final boolean j() {
+        return false;
+    }
+
+    @Override // li0
+    public final void o(px6 px6Var) {
+        this.k.o(px6Var);
+        k37 k37Var = (k37) this.m.remove(px6Var);
+        if (k37Var != null) {
+            this.l.remove(k37Var);
         }
     }
 
-    public /* synthetic */ fm6(kp6 kp6Var, boolean z, boolean z2, boolean z3) {
-        this.b = kp6Var;
-        this.c = z;
-        this.d = z2;
-        this.e = z3;
+    @Override // lcg
+    public final k37 z(k37 k37Var) {
+        return k37Var;
     }
 }

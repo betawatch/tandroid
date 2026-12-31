@@ -1,295 +1,238 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class rw7 {
-    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z', ' ', '$', '%', '*', '+', '-', '.', '/', ':'};
+public final class rw7 {
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final boolean j;
+    public final int k;
+    public final boolean l;
+    public final boolean m;
+    public final boolean n;
+    public final boolean o;
+    public final boolean p;
+    public final int q;
 
-    public static void a(pl0 pl0Var, StringBuilder sb, int i, boolean z) {
-        while (i > 1) {
-            if (pl0Var.a() < 11) {
-                throw ft4.a();
-            }
-            int d = pl0Var.d(11);
-            sb.append(f(d / 45));
-            sb.append(f(d % 45));
-            i -= 2;
-        }
-        if (i == 1) {
-            if (pl0Var.a() < 6) {
-                throw ft4.a();
-            }
-            sb.append(f(pl0Var.d(6)));
-        }
-        if (z) {
-            for (int length = sb.length(); length < sb.length(); length++) {
-                if (sb.charAt(length) == '%') {
-                    if (length < sb.length() - 1) {
-                        int i2 = length + 1;
-                        if (sb.charAt(i2) == '%') {
-                            sb.deleteCharAt(i2);
-                        }
-                    }
-                    sb.setCharAt(length, (char) 29);
-                }
-            }
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:132:0x011b A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:81:0x00b3  */
-    /* JADX WARN: Removed duplicated region for block: B:95:0x00d0  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static void b(pl0 pl0Var, StringBuilder sb, int i, zl1 zl1Var, ArrayList arrayList) {
-        Charset charset;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r8v4, types: [int] */
+    /* JADX WARN: Type inference failed for: r8v5 */
+    /* JADX WARN: Type inference failed for: r8v6 */
+    public rw7(qw7 qw7Var) {
+        int i;
+        int i2;
+        boolean z;
+        ?? r8;
+        boolean z2;
+        boolean e;
+        boolean z3;
+        boolean z4;
         byte b;
-        if ((i << 3) > pl0Var.a()) {
-            throw ft4.a();
-        }
-        byte[] bArr = new byte[i];
-        int i2 = 0;
-        for (int i3 = 0; i3 < i; i3++) {
-            bArr[i3] = (byte) pl0Var.d(8);
-        }
-        if (zl1Var == null) {
-            Charset charset2 = gnb.b;
-            boolean z = true;
-            if (i <= 2 || !(((b = bArr[0]) == -2 && bArr[1] == -1) || (b == -1 && bArr[1] == -2))) {
-                boolean z2 = charset2 != null;
-                boolean z3 = i > 3 && bArr[0] == -17 && bArr[1] == -69 && bArr[2] == -65;
-                int i4 = 0;
-                int i5 = 0;
-                int i6 = 0;
-                int i7 = 0;
-                int i8 = 0;
-                int i9 = 0;
-                int i10 = 0;
-                int i11 = 0;
-                int i12 = 0;
-                int i13 = 0;
-                int i14 = 0;
-                boolean z4 = z2;
-                boolean z5 = true;
-                while (i6 < i && (z || z4 || z5)) {
-                    Charset charset3 = charset2;
-                    byte b2 = bArr[i6];
-                    boolean z6 = z;
-                    int i15 = b2 & 255;
-                    boolean z7 = z5;
-                    if (z7) {
-                        if (i7 > 0) {
-                            if ((b2 & 192) == 128) {
-                                i7--;
-                            }
-                            z5 = false;
-                        } else if ((b2 & 128) != 0) {
-                            if ((b2 & 64) != 0) {
-                                int i16 = i7 + 1;
-                                if ((b2 & 32) == 0) {
-                                    i9++;
-                                } else {
-                                    i16 = i7 + 2;
-                                    if ((b2 & 16) == 0) {
-                                        i10++;
-                                    } else {
-                                        i7 += 3;
-                                        if ((b2 & 8) == 0) {
-                                            i11++;
-                                        }
-                                    }
-                                }
-                                i7 = i16;
-                            }
-                            z5 = false;
-                        }
-                        if (z6) {
-                            if (i15 > 127 && i15 < 160) {
-                                z6 = false;
-                            } else if (i15 > 159 && (i15 < 192 || i15 == 215 || i15 == 247)) {
-                                i12++;
-                            }
-                        }
-                        if (z4) {
-                            if (i8 > 0) {
-                                if (i15 >= 64 && i15 != 127 && i15 <= 252) {
-                                    i8--;
-                                }
-                                z4 = false;
-                            } else {
-                                if (i15 != 128 && i15 != 160 && i15 <= 239) {
-                                    if (i15 <= 160 || i15 >= 224) {
-                                        if (i15 > 127) {
-                                            i8++;
-                                            int i17 = i13 + 1;
-                                            if (i17 > i4) {
-                                                i4 = i17;
-                                                i13 = i4;
-                                            } else {
-                                                i13 = i17;
-                                            }
-                                        } else {
-                                            i13 = 0;
-                                        }
-                                        i14 = 0;
-                                    } else {
-                                        i5++;
-                                        int i18 = i14 + 1;
-                                        if (i18 > i2) {
-                                            i2 = i18;
-                                            i14 = i2;
-                                        } else {
-                                            i14 = i18;
-                                        }
-                                        i13 = 0;
-                                    }
-                                }
-                                z4 = false;
-                            }
-                        }
-                        i6++;
-                        charset2 = charset3;
-                        z = z6;
+        byte b2;
+        byte b3;
+        boolean z5;
+        byte b4 = qw7Var.a;
+        ByteBuffer byteBuffer = qw7Var.b;
+        boolean z6 = true;
+        a7i.f(b4 == 1);
+        int remaining = byteBuffer.remaining();
+        byte[] bArr = new byte[remaining];
+        byteBuffer.asReadOnlyBuffer().get(bArr);
+        af1 af1Var = new af1(remaining, bArr);
+        this.g = af1Var.f(3);
+        af1Var.m();
+        boolean e2 = af1Var.e();
+        this.a = e2;
+        if (e2) {
+            i2 = af1Var.f(5);
+            this.b = false;
+            this.j = false;
+            r8 = 0;
+            i = 0;
+        } else {
+            if (af1Var.e()) {
+                af1Var.n(64);
+                if (af1Var.e()) {
+                    int i3 = 0;
+                    while (!af1Var.e()) {
+                        i3++;
                     }
-                    z5 = z7;
-                    if (z6) {
+                    if (i3 < 32) {
+                        af1Var.n(i3);
                     }
-                    if (z4) {
-                    }
-                    i6++;
-                    charset2 = charset3;
-                    z = z6;
                 }
-                Charset charset4 = charset2;
-                boolean z8 = z;
-                boolean z9 = z5;
-                boolean z10 = (!z9 || i7 <= 0) ? z9 : false;
-                boolean z11 = (!z4 || i8 <= 0) ? z4 : false;
-                if (!z10 || (!z3 && i9 + i10 + i11 <= 0)) {
-                    if (!z11 || (!gnb.d && i2 < 3 && i4 < 3)) {
-                        if (z8) {
-                            if (!z11) {
-                                charset = StandardCharsets.ISO_8859_1;
-                            } else if ((i2 != 2 || i5 != 2) && i12 * 10 < i) {
-                                charset = StandardCharsets.ISO_8859_1;
-                            }
-                        } else if (!z11) {
-                            charset = z10 ? StandardCharsets.UTF_8 : gnb.a;
-                        }
-                    }
-                    charset = charset4;
-                } else {
-                    charset = StandardCharsets.UTF_8;
+                boolean e3 = af1Var.e();
+                this.b = e3;
+                if (e3) {
+                    af1Var.n(47);
                 }
             } else {
-                charset = StandardCharsets.UTF_16;
+                this.b = false;
             }
+            this.j = af1Var.e();
+            int f = af1Var.f(5);
+            int i4 = 0;
+            int i5 = 0;
+            boolean z7 = false;
+            i = 0;
+            while (i5 <= f) {
+                af1Var.n(12);
+                if (i5 == 0) {
+                    i4 = af1Var.f(5);
+                    z = z7;
+                    if (i4 > 7) {
+                        z = af1Var.e();
+                    }
+                } else {
+                    z = z7;
+                    if (af1Var.f(5) > 7) {
+                        af1Var.m();
+                        z = z7;
+                    }
+                }
+                if (this.b) {
+                    af1Var.m();
+                }
+                if (this.j && af1Var.e()) {
+                    if (i5 == 0) {
+                        i = af1Var.f(4);
+                    } else {
+                        af1Var.n(4);
+                    }
+                }
+                i5++;
+                z7 = z;
+            }
+            i2 = i4;
+            r8 = z7;
+        }
+        int f2 = af1Var.f(4);
+        int f3 = af1Var.f(4);
+        af1Var.n(f2 + 1);
+        af1Var.n(f3 + 1);
+        if (this.a) {
+            this.c = false;
+            z2 = false;
         } else {
-            Charset charset5 = zl1Var.b;
-            if (charset5 == null) {
-                charset5 = Charset.forName(zl1Var.name());
+            z2 = af1Var.e();
+            this.c = z2;
+        }
+        if (z2) {
+            af1Var.n(4);
+            af1Var.n(3);
+        }
+        af1Var.n(3);
+        if (this.a) {
+            this.e = true;
+            this.d = true;
+            this.f = 0;
+        } else {
+            af1Var.n(4);
+            boolean e4 = af1Var.e();
+            if (e4) {
+                af1Var.n(2);
             }
-            charset = charset5;
-        }
-        sb.append(new String(bArr, charset));
-        arrayList.add(bArr);
-    }
-
-    public static void c(pl0 pl0Var, StringBuilder sb, int i) {
-        if (gnb.c == null) {
-            throw ft4.a();
-        }
-        if (i * 13 > pl0Var.a()) {
-            throw ft4.a();
-        }
-        byte[] bArr = new byte[i << 1];
-        int i2 = 0;
-        while (i > 0) {
-            int d = pl0Var.d(13);
-            int i3 = d / 96;
-            int i4 = d % 96;
-            if (i3 > 84 || i4 > 93) {
-                throw ft4.a();
+            if (af1Var.e()) {
+                this.d = true;
+                e = true;
+            } else {
+                e = af1Var.e();
+                this.d = e;
             }
-            bArr[i2] = (byte) (i3 + (i3 < 10 ? ex7.q2 : ex7.v2));
-            bArr[i2 + 1] = (byte) (i4 + ex7.q2);
-            i2 += 2;
-            i--;
-        }
-        sb.append(new String(bArr, gnb.c));
-    }
-
-    public static void d(pl0 pl0Var, StringBuilder sb, int i) {
-        if (gnb.b == null) {
-            throw ft4.a();
-        }
-        if (i * 13 > pl0Var.a()) {
-            throw ft4.a();
-        }
-        byte[] bArr = new byte[i << 1];
-        int i2 = 0;
-        while (i > 0) {
-            int d = pl0Var.d(13);
-            int i3 = d / ex7.V2;
-            int i4 = (d % ex7.V2) + 64;
-            if (i4 == 127 || i4 > 252) {
-                throw ft4.a();
+            if (!e) {
+                this.e = true;
+            } else if (af1Var.e()) {
+                this.e = true;
+            } else {
+                this.e = af1Var.e();
             }
-            bArr[i2] = (byte) (i3 + (i3 < 31 ? ex7.M1 : ex7.W2));
-            bArr[i2 + 1] = (byte) i4;
-            i2 += 2;
-            i--;
+            if (e4) {
+                this.f = af1Var.f(3) + 1;
+            } else {
+                this.f = 0;
+            }
         }
-        sb.append(new String(bArr, gnb.b));
-    }
-
-    public static void e(pl0 pl0Var, StringBuilder sb, int i) {
-        while (i >= 3) {
-            if (pl0Var.a() < 10) {
-                throw ft4.a();
-            }
-            int d = pl0Var.d(10);
-            if (d >= 1000) {
-                throw ft4.a();
-            }
-            sb.append(f(d / 100));
-            sb.append(f((d / 10) % 10));
-            sb.append(f(d % 10));
-            i -= 3;
+        this.h = i2;
+        this.i = r8;
+        this.k = i;
+        af1Var.n(3);
+        boolean e5 = af1Var.e();
+        this.l = e5;
+        if (this.g == 2 && e5) {
+            z3 = af1Var.e();
+            this.m = z3;
+        } else {
+            this.m = false;
+            z3 = false;
         }
-        if (i == 2) {
-            if (pl0Var.a() < 7) {
-                throw ft4.a();
-            }
-            int d2 = pl0Var.d(7);
-            if (d2 >= 100) {
-                throw ft4.a();
-            }
-            sb.append(f(d2 / 10));
-            sb.append(f(d2 % 10));
-            return;
+        if (this.g != 1) {
+            z4 = af1Var.e();
+            this.n = z4;
+        } else {
+            this.n = false;
+            z4 = false;
         }
-        if (i == 1) {
-            if (pl0Var.a() < 4) {
-                throw ft4.a();
-            }
-            int d3 = pl0Var.d(4);
-            if (d3 >= 10) {
-                throw ft4.a();
-            }
-            sb.append(f(d3));
+        if (af1Var.e()) {
+            b2 = (byte) af1Var.f(8);
+            b3 = (byte) af1Var.f(8);
+            b = (byte) af1Var.f(8);
+        } else {
+            b = 0;
+            b2 = 0;
+            b3 = 0;
         }
-    }
-
-    public static char f(int i) {
-        if (i < 45) {
-            return a[i];
+        if (z4) {
+            af1Var.m();
+            this.o = false;
+            this.p = false;
+            this.q = 0;
+        } else if (b2 == 1 && b3 == 13 && b == 0) {
+            this.o = false;
+            this.p = false;
+            this.q = 0;
+        } else {
+            af1Var.m();
+            int i6 = this.g;
+            if (i6 == 0) {
+                this.o = true;
+                this.p = true;
+                z5 = true;
+            } else if (i6 == 1) {
+                this.o = false;
+                this.p = false;
+                z5 = false;
+                z6 = false;
+            } else {
+                if (z3) {
+                    z6 = af1Var.e();
+                    this.o = z6;
+                    if (z6) {
+                        z5 = af1Var.e();
+                        this.p = z5;
+                    } else {
+                        this.p = false;
+                    }
+                } else {
+                    this.o = true;
+                    this.p = false;
+                }
+                z5 = false;
+            }
+            if (z6 && z5) {
+                this.q = af1Var.f(2);
+            } else {
+                this.q = 0;
+            }
         }
-        throw ft4.a();
+        af1Var.m();
     }
 }

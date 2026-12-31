@@ -1,31 +1,39 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final class oce extends TLMethod {
-    public int position;
-    public y5c sticker;
+    public int hash;
+    public String url;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.messages_StickerSet.TLdeserialize(inputSerializedData, i, z);
+        spd spdVar;
+        if (-44166467 != i) {
+            spdVar = null;
+        } else {
+            spdVar = new spd();
+            spdVar.chats = new ArrayList<>();
+            spdVar.users = new ArrayList<>();
+        }
+        return (spd) TLObject.TLdeserialize("messages.webPage", spdVar, inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "stickers.changeStickerPosition";
+        return "messages.getWebPage";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-4795190);
-        this.sticker.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.position);
+        outputSerializedData.writeInt32(-1919511901);
+        outputSerializedData.writeString(this.url);
+        outputSerializedData.writeInt32(this.hash);
     }
 }

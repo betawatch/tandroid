@@ -1,46 +1,82 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class pr1 extends AnimatorListenerAdapter {
-    public int a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Runnable c;
-    public final /* synthetic */ yv1 d;
+public final class pr1 extends wl1 {
+    public final /* synthetic */ wu1 B0;
 
-    public pr1(yv1 yv1Var, boolean z, Runnable runnable) {
-        this.d = yv1Var;
-        this.b = z;
-        this.c = runnable;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pr1(wu1 wu1Var, wue wueVar, Context context) {
+        super(wueVar, context, false);
+        this.B0 = wu1Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // wl1, android.view.View
+    public final void onDraw(Canvas canvas) {
         a aVar;
-        yv1 yv1Var = this.d;
-        yv1Var.l6 = true;
-        ((e) yv1Var).fragmentBeginToShow = true;
-        yv1Var.Ea = null;
-        if (this.b) {
-            yv1Var.Ta = false;
+        wu1 wu1Var = this.B0;
+        if (wu1Var.a9 == null) {
+            float y = ((wu1Var.E0.getY() + wu1Var.Y9) - getY()) - pm.M(4.0f);
+            aVar = ((e) wu1Var).actionBar;
+            if (aVar.getVisibility() == 0 || wu1Var.Ma != null) {
+                y -= a.getCurrentActionBarHeight() / 2.0f;
+            }
+            if (y <= 0.0f) {
+                super.onDraw(canvas);
+            } else if (y < getMeasuredHeight()) {
+                canvas.save();
+                canvas.clipRect(0.0f, y, getMeasuredWidth(), getMeasuredHeight());
+                super.onDraw(canvas);
+                canvas.restore();
+            }
         }
-        aVar = ((e) yv1Var).actionBar;
-        aVar.invalidate();
-        yv1Var.q1.invalidate();
-        nm.i3(new jp1(this, (byte) 6), 32L);
-        this.c.run();
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        int i;
-        super.onAnimationStart(animator);
-        i = ((e) this.d).currentAccount;
-        this.a = ex7.f(i).p(null, this.a, true);
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        a aVar;
+        if (getAlpha() == 0.0f) {
+            return false;
+        }
+        wu1 wu1Var = this.B0;
+        aVar = ((e) wu1Var).actionBar;
+        if (aVar.D() || wu1Var.m8()) {
+            return false;
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // wl1, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        a aVar;
+        if (getAlpha() == 0.0f) {
+            return false;
+        }
+        wu1 wu1Var = this.B0;
+        aVar = ((e) wu1Var).actionBar;
+        if (aVar.D() || wu1Var.m8()) {
+            return false;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        super.setAlpha(f);
+        setVisibility(f > 0.0f ? 0 : 4);
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        if (getTranslationY() != f) {
+            invalidate();
+        }
+        super.setTranslationY(f);
     }
 }

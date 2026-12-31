@@ -1,43 +1,33 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class xn3 extends AnimatorListenerAdapter {
+public final /* synthetic */ class xn3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ yn3 b;
+    public final /* synthetic */ oh2 b;
 
-    public /* synthetic */ xn3(yn3 yn3Var, byte b) {
+    public /* synthetic */ xn3(oh2 oh2Var, byte b) {
         this.a = b;
-        this.b = yn3Var;
+        this.b = oh2Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        yn3 yn3Var = this.b;
+        oh2 oh2Var = this.b;
         switch (b) {
             case 0:
-                Runnable runnable = yn3Var.b;
-                if (runnable != null) {
-                    runnable.run();
-                }
-                if (animator == yn3Var.e) {
-                    yn3Var.e = null;
+                io3[] io3VarArr = DictationAsr.a;
+                io3 io3Var = (io3) oh2Var.b;
+                if (DictationAsr.o(io3Var) != 0) {
+                    DictationAsr.s0(io3Var);
                     break;
                 }
                 break;
             default:
-                Runnable runnable2 = yn3Var.b;
-                if (runnable2 != null) {
-                    runnable2.run();
-                }
-                if (animator == yn3Var.e) {
-                    yn3Var.e = null;
-                    break;
-                }
+                DictationAsr.O0((io3) oh2Var.b, false, new cc6());
                 break;
         }
     }

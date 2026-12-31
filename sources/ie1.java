@@ -1,20 +1,63 @@
 // default package
 
-import java.util.HashSet;
+import android.os.Bundle;
+import com.google.android.gms.cast.CastDevice;
+import java.util.Arrays;
+import java.util.Set;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class ie1 {
-    public static final ie1 b = new ie1(new int[]{0, 1, 2, 3, 4, 5, 6, 7});
-    public final HashSet a = new HashSet();
+public final class ie1 implements lp {
+    public final CastDevice a;
+    public final zui b;
+    public final Bundle c;
+    public final String d = UUID.randomUUID().toString();
 
-    static {
-        new ie1(new int[]{1, 2, 3, 4, 5, 6, 7});
+    public /* synthetic */ ie1(f17 f17Var) {
+        this.a = (CastDevice) f17Var.b;
+        this.b = (zui) f17Var.c;
+        this.c = (Bundle) f17Var.d;
     }
 
-    public ie1(int[] iArr) {
-        for (int i : iArr) {
-            this.a.add(Integer.valueOf(i));
+    /* JADX WARN: Code restructure failed: missing block: B:28:0x0055, code lost:
+    
+        if (r3 == r1) goto L24;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if (!(obj instanceof ie1)) {
+            return false;
+        }
+        ie1 ie1Var = (ie1) obj;
+        if (t5i.a(this.a, ie1Var.a)) {
+            Bundle bundle = ie1Var.c;
+            Bundle bundle2 = this.c;
+            if (bundle2 != null && bundle != null) {
+                if (bundle2.size() == bundle.size()) {
+                    Set<String> keySet = bundle2.keySet();
+                    if (keySet.containsAll(bundle.keySet())) {
+                        for (String str : keySet) {
+                            if (!t5i.a(bundle2.get(str), bundle.get(str))) {
+                                break;
+                            }
+                        }
+                        if (t5i.a(this.d, ie1Var.d)) {
+                            return true;
+                        }
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.c, 0, this.d});
     }
 }

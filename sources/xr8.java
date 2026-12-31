@@ -1,131 +1,30 @@
 // default package
 
-import android.R;
-import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.Arrays;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class xr8 {
+    public static final xr8 a;
+    public static final xr8 b;
+    public static final xr8 c;
+    public static final /* synthetic */ xr8[] d;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class xr8 extends ds8 {
-    public final /* synthetic */ yr8 J;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xr8(yr8 yr8Var, Context context, int i, cr6 cr6Var) {
-        super(context, i, cr6Var, null);
-        this.J = yr8Var;
+    static {
+        xr8 xr8Var = new xr8("DEFAULT", 0);
+        a = xr8Var;
+        xr8 xr8Var2 = new xr8("VERY_LOW", 1);
+        b = xr8Var2;
+        xr8 xr8Var3 = new xr8("HIGHEST", 2);
+        c = xr8Var3;
+        d = new xr8[]{xr8Var, xr8Var2, xr8Var3};
     }
 
-    @Override // ds8
-    public final boolean f() {
-        as8 as8Var = this.J.d;
-        ome omeVar = as8Var.c;
-        View I = omeVar.I(this);
-        ci9 W = I == null ? null : omeVar.W(I);
-        if (W != null) {
-            int b = W.b();
-            int i = as8Var.H;
-            if (i == as8Var.n && b == (as8Var.r0 + i) - 1) {
-                return false;
-            }
-        }
-        return true;
+    public static xr8 valueOf(String str) {
+        return (xr8) Enum.valueOf(xr8.class, str);
     }
 
-    @Override // ds8
-    public final boolean g(ds8 ds8Var) {
-        int b;
-        as8 as8Var = this.J.d;
-        ome omeVar = as8Var.c;
-        View I = omeVar.I(ds8Var);
-        ci9 W = I == null ? null : omeVar.W(I);
-        if (W == null || (b = W.b()) == -1) {
-            return false;
-        }
-        return as8Var.x[b - as8Var.r0];
-    }
-
-    @Override // ds8
-    public final void h(p00 p00Var, ActionMode actionMode) {
-        if (p00Var.isFocused() && p00Var.hasSelection()) {
-            Menu menu = actionMode.getMenu();
-            if (menu.findItem(R.id.copy) != null) {
-                yv1.M6(menu, this.J.d.f.h, false, true, true, true);
-            }
-        }
-    }
-
-    @Override // ds8
-    public final void i(ds8 ds8Var, boolean z) {
-        int b;
-        as8 as8Var = this.J.d;
-        as8Var.c.getChildCount();
-        if (z && as8Var.P) {
-            Arrays.fill(as8Var.x, false);
-            for (int i = as8Var.r0; i < as8Var.r0 + as8Var.H; i++) {
-                ci9 N = as8Var.c.N(i);
-                if (N != null) {
-                    View view = N.a;
-                    if (view instanceof ds8) {
-                        ((ds8) view).r.a(false, true);
-                    }
-                }
-            }
-        }
-        super.i(ds8Var, z);
-        ome omeVar = as8Var.c;
-        View I = omeVar.I(ds8Var);
-        ci9 W = I == null ? null : omeVar.W(I);
-        if (W != null && (b = W.b()) != -1) {
-            as8Var.x[b - as8Var.r0] = z;
-        }
-        as8Var.s0();
-    }
-
-    @Override // ds8
-    public final void j(boolean z) {
-        this.J.d.w0(this, z);
-    }
-
-    @Override // ds8
-    public final void k(ds8 ds8Var) {
-        this.J.d.x0(ds8Var);
-    }
-
-    @Override // ds8
-    public final boolean m(ArrayList arrayList) {
-        as8 as8Var = this.J.d;
-        if (!arrayList.isEmpty()) {
-            as8Var.c.getClass();
-            int U = RecyclerView.U(this) - as8Var.r0;
-            if (U >= 0) {
-                p00 p00Var = this.d;
-                p00Var.getText().replace(p00Var.getSelectionStart(), p00Var.getSelectionEnd(), (CharSequence) arrayList.remove(0));
-                int i = U + 1;
-                while (!arrayList.isEmpty() && i < as8Var.n) {
-                    for (int length = as8Var.w.length - 1; length > i; length--) {
-                        CharSequence[] charSequenceArr = as8Var.w;
-                        charSequenceArr[length] = charSequenceArr[length - 1];
-                    }
-                    as8Var.w[i] = (CharSequence) arrayList.remove(0);
-                    as8Var.H++;
-                    i++;
-                }
-                as8Var.D0();
-                as8Var.k0 = (as8Var.r0 + i) - 1;
-                as8Var.b.f();
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // ds8
-    public final boolean p() {
-        return this.J.d.P;
+    public static xr8[] values() {
+        return (xr8[]) d.clone();
     }
 }

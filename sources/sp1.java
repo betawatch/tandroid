@@ -1,36 +1,44 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sp1 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ActionBarPopupWindow$ActionBarPopupWindowLayout b;
+public final /* synthetic */ class sp1 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ wu1 c;
+    public final /* synthetic */ boolean d;
 
-    public /* synthetic */ sp1(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, byte b) {
-        this.a = b;
-        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ sp1(int i, wu1 wu1Var, boolean z) {
+        this.b = i;
+        this.c = wu1Var;
+        this.d = z;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
+        boolean z = this.d;
+        wu1 wu1Var = this.c;
+        byte b2 = this.b;
         switch (b) {
             case 0:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
-                break;
-            case 1:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
-                break;
-            case 2:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
+                wu1Var.Bd(b2, z);
                 break;
             default:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
+                if (b2 != 2) {
+                    wu1Var.ua();
+                    wu1Var.Vc();
+                }
+                qoh.f(j41.b0(wu1Var), b2, z);
                 break;
         }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ sp1(wu1 wu1Var, boolean z, int i) {
+        this.c = wu1Var;
+        this.d = z;
+        this.b = i;
     }
 }

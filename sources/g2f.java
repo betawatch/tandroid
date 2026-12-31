@@ -1,64 +1,66 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewParent;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public enum g2f extends s3f {
+    public g2f() {
+        super("BeforeAttributeValue", 36);
+    }
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class g2f extends gh9 {
-    public Context c;
-    public View d;
-    public int e;
-    public le8 f;
-    public View h;
-    public boolean n;
-
-    public final void D(View view) {
-        this.h = null;
-        if (this.d != view) {
-            if (this.f != null && view != null) {
-                ViewParent parent = view.getParent();
-                le8 le8Var = this.f;
-                if (parent == le8Var) {
-                    if (le8Var.getItemAnimator() != null) {
-                        this.f.getItemAnimator().g();
-                    }
-                    ViewParent parent2 = view.getParent();
-                    le8 le8Var2 = this.f;
-                    if (parent2 == le8Var2) {
-                        this.h = view;
-                        if (this.n) {
-                            return;
-                        }
-                        this.n = true;
-                        le8Var2.postOnAnimation(new axe(this, (byte) 6));
-                        return;
-                    }
-                }
+    @Override // s3f
+    public final void c(c1f c1fVar, fl1 fl1Var) {
+        char d = fl1Var.d();
+        k2f k2fVar = s3f.g0;
+        if (d == 0) {
+            c1fVar.m(this);
+            c1fVar.i.v((char) 65533);
+            c1fVar.c = k2fVar;
+            return;
+        }
+        if (d != ' ') {
+            if (d == '\"') {
+                c1fVar.c = s3f.e0;
+                return;
             }
-            this.e++;
-            this.d = view;
-            g(1);
+            if (d != '`') {
+                n1f n1fVar = s3f.a;
+                if (d == 65535) {
+                    c1fVar.l(this);
+                    c1fVar.k();
+                    c1fVar.c = n1fVar;
+                    return;
+                }
+                if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
+                    return;
+                }
+                if (d == '&') {
+                    fl1Var.q();
+                    c1fVar.c = k2fVar;
+                    return;
+                }
+                if (d == '\'') {
+                    c1fVar.c = s3f.f0;
+                    return;
+                }
+                switch (d) {
+                    case ws7.w0 /* 60 */:
+                    case ws7.x0 /* 61 */:
+                        break;
+                    case ws7.y0 /* 62 */:
+                        c1fVar.m(this);
+                        c1fVar.k();
+                        c1fVar.c = n1fVar;
+                        break;
+                    default:
+                        fl1Var.q();
+                        c1fVar.c = k2fVar;
+                        break;
+                }
+                return;
+            }
+            c1fVar.m(this);
+            c1fVar.i.v(d);
+            c1fVar.c = k2fVar;
         }
-    }
-
-    @Override // gh9
-    public final int b() {
-        return 2;
-    }
-
-    @Override // gh9
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        return this.e;
-    }
-
-    @Override // gh9
-    public final ci9 x(ViewGroup viewGroup, int i) {
-        return i == 0 ? new mg9(new xoe(this.c, (byte) 1)) : new mg9(this.d);
     }
 }

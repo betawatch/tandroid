@@ -1,102 +1,147 @@
 // default package
 
-import android.content.Context;
-import android.opengl.GLES20;
-import java.io.IOException;
-import java.util.ArrayDeque;
-import org.telegram.messenger.beta.R;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Outline;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class yk9 extends ei0 {
-    public final fg0 h;
-    public final ype[] i;
-    public int j;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class yk9 extends Drawable implements Drawable.Callback {
+    public final Drawable a;
+    public final Paint b;
+    private final Path c;
+    public final RectF d;
+    public final Outline e;
+    public boolean f;
+    public final boolean h;
+    public boolean n;
 
-    public yk9(Context context, boolean z) {
-        super(2, z);
-        try {
-            fg0 fg0Var = new fg0(context, R.raw.vertex_shader_transformation_es2, R.raw.fragment_shader_transformation_es2);
-            this.h = fg0Var;
-            float[] g = agg.g();
-            fg0Var.h("uTexTransformationMatrix", g);
-            fg0Var.h("uTransformationMatrix", g);
-            fg0Var.h("uRgbMatrix", g);
-            fg0Var.f("aFramePosition", agg.r());
-            this.i = new ype[2];
-        } catch (IOException | p55 e) {
-            throw hef.a(e, -9223372036854775807L);
+    public yk9(Drawable drawable) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = new Path();
+        this.d = new RectF();
+        this.e = new Outline();
+        this.f = true;
+        this.a = drawable;
+        drawable.setCallback(this);
+        paint.setColor(0);
+        this.h = true;
+        a(ave.I.o());
+    }
+
+    public final void a(boolean z) {
+        this.n = z;
+        this.b.setShadowLayer(pm.M(12.0f), 0.0f, pm.M(4.0f), ave.q1(z ? 0.3f : 0.1f, -16777216));
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0042  */
+    /* JADX WARN: Removed duplicated region for block: B:15:0x0048  */
+    @Override // android.graphics.drawable.Drawable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void draw(Canvas canvas) {
+        float radius;
+        if (this.h && this.n != ave.I.o()) {
+            a(!this.n);
         }
-    }
-
-    @Override // ei0, m55
-    public final void c(g55 g55Var, n55 n55Var, long j) {
-        wyh.q(this.j < 2);
-        super.c(g55Var, n55Var, j);
-        int i = this.j;
-        this.j = i + 1;
-        ArrayDeque arrayDeque = this.a.b;
-        n55 n55Var2 = arrayDeque.isEmpty() ? null : (n55) arrayDeque.getLast();
-        n55Var2.getClass();
-        this.i[i] = new ype(n55Var2, j);
-    }
-
-    @Override // ei0, m55
-    public final void flush() {
-        this.j = 0;
-        super.flush();
-    }
-
-    @Override // ei0
-    public final void h(int i, long j) {
-        fg0 fg0Var = this.h;
-        try {
-            GLES20.glUseProgram(fg0Var.a);
-            agg.d();
-            fg0Var.j(i, 0, "uTexSampler");
-            fg0Var.b();
-            GLES20.glDrawArrays(5, 0, 4);
-        } catch (p55 e) {
-            throw hef.a(e, -9223372036854775807L);
-        }
-    }
-
-    public final void j(long j) {
-        int i = this.j;
-        if (i >= 2) {
-            ype[] ypeVarArr = this.i;
-            ype ypeVar = ypeVarArr[1];
-            if (j >= ypeVar.b) {
-                ype ypeVar2 = ypeVarArr[0];
-                ypeVarArr[0] = ypeVar;
-                this.j = i - 1;
-                super.d(ypeVar2.a);
+        boolean z = this.f;
+        Drawable drawable = this.a;
+        if (z) {
+            Outline outline = this.e;
+            this.c.reset();
+            Rect bounds = getBounds();
+            RectF rectF = this.d;
+            rectF.set(bounds);
+            if (Build.VERSION.SDK_INT >= 24) {
+                try {
+                    drawable.getOutline(outline);
+                    radius = outline.getRadius();
+                } catch (Throwable unused) {
+                }
+                Path path = this.c;
+                if (radius <= 0.0f) {
+                    path.addRoundRect(rectF, radius, radius, Path.Direction.CW);
+                } else {
+                    path.addRect(rectF, Path.Direction.CW);
+                }
+                this.f = false;
             }
-        }
-    }
-
-    public final void k() {
-        for (int i = 0; i < this.j; i++) {
-            super.d(this.i[i].a);
-        }
-        this.j = 0;
-    }
-
-    @Override // m55
-    public final void release() {
-        try {
-            this.a.b();
-            try {
-                this.h.c();
-            } catch (p55 e) {
-                throw new hef(e);
+            radius = -1.0f;
+            Path path2 = this.c;
+            if (radius <= 0.0f) {
             }
-        } catch (p55 e2) {
-            throw new hef(e2);
+            this.f = false;
         }
+        canvas.drawPath(this.c, this.b);
+        drawable.draw(canvas);
     }
 
-    @Override // ei0, m55
-    public final void d(n55 n55Var) {
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void invalidateDrawable(Drawable drawable) {
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final boolean isStateful() {
+        return this.a.isStateful();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void jumpToCurrentState() {
+        this.a.jumpToCurrentState();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        this.a.setBounds(rect);
+        this.f = true;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final boolean onStateChange(int[] iArr) {
+        return this.a.setState(iArr);
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        scheduleSelf(runnable, j);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setHotspot(float f, float f2) {
+        this.a.setHotspot(f, f2);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setHotspotBounds(int i, int i2, int i3, int i4) {
+        this.a.setHotspotBounds(i, i2, i3, i4);
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        unscheduleSelf(runnable);
     }
 }

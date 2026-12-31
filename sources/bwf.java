@@ -1,20 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class bwf {
-    public static ks3 a;
-    public static final int[] b = new int[ex7.M1];
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-    static {
-        int i = 0;
-        while (true) {
-            int[] iArr = b;
-            if (i >= 129) {
-                return;
-            }
-            iArr[i] = (int) (Math.max(0.0d, Math.min(1.0d, 7.5d - Math.sqrt(i))) * 255.0d);
-            i++;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class bwf extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dwf b;
+
+    public /* synthetic */ bwf(dwf dwfVar, byte b) {
+        this.a = b;
+        this.b = dwfVar;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        dwf dwfVar = this.b;
+        switch (b) {
+            case 0:
+                dwfVar.r = 0;
+                dwfVar.invalidate();
+                break;
+            default:
+                dwfVar.s = 0;
+                dwfVar.invalidate();
+                break;
         }
     }
 }

@@ -1,7 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
+import android.graphics.SurfaceTexture;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
 public interface znf {
-    void b(aof aofVar);
+    void onError(bof bofVar, Exception exc);
+
+    void onRenderedFirstFrame();
+
+    void onRenderedFirstFrame(cl clVar);
+
+    void onSeekFinished(cl clVar);
+
+    void onSeekStarted(cl clVar);
+
+    void onStateChanged(boolean z, int i);
+
+    boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture);
+
+    void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture);
+
+    void onVideoSizeChanged(int i, int i2, int i3, float f);
 }

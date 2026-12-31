@@ -1,22 +1,42 @@
 // default package
 
-import android.content.Context;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class hpb extends bm5 {
-    public final vo r;
+public final class hpb extends tnb {
+    private int flags;
+    public fyb new_topic;
+    public fyb prev_topic;
 
-    public hpb(Context context, ule uleVar) {
-        super(context, uleVar);
-        vo voVar = new vo(context, true, true, true);
-        this.r = voVar;
-        voVar.b(0.45f, 240L, i63.h);
-        voVar.setGravity(fj6.a0 ? 3 : 5);
-        voVar.setTextSize(nm.M(15.0f));
-        voVar.setTypeface(nm.o());
-        ane.U(voVar, yle.F6, uleVar);
-        addView(voVar, euh.d(-2, 24.0f, (fj6.a0 ? 3 : 5) | 80, 24.0f, 0.0f, 24.0f, 0.0f));
-        ane.h(yle.b5, uleVar, this);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channelAdminLogEventActionPinTopic";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.prev_topic = fyb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.new_topic = fyb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1569535291);
+        outputSerializedData.writeInt32(this.flags);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.prev_topic.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.new_topic.serializeToStream(outputSerializedData);
+        }
     }
 }

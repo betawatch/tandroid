@@ -2,46 +2,46 @@ package j$.util.stream;
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
 public final class n6 extends b6 {
-    public Object[] d;
-    public int e;
+    public double[] c;
+    public int d;
 
-    @Override // java.util.function.Consumer
-    public final void accept(Object obj) {
-        Object[] objArr = this.d;
-        int i = this.e;
-        this.e = i + 1;
-        objArr[i] = obj;
+    @Override // j$.util.stream.m5, j$.util.stream.p5
+    public final void accept(double d) {
+        double[] dArr = this.c;
+        int i = this.d;
+        this.d = i + 1;
+        dArr[i] = d;
     }
 
-    @Override // j$.util.stream.j5, j$.util.stream.n5
+    @Override // j$.util.stream.i5, j$.util.stream.p5
     public final void end() {
         int i = 0;
-        Arrays.sort(this.d, 0, this.e, this.b);
-        long j = this.e;
-        n5 n5Var = this.a;
-        n5Var.n(j);
-        if (this.c) {
-            while (i < this.e && !n5Var.q()) {
-                n5Var.accept((n5) this.d[i]);
+        Arrays.sort(this.c, 0, this.d);
+        long j = this.d;
+        p5 p5Var = this.a;
+        p5Var.n(j);
+        if (this.b) {
+            while (i < this.d && !p5Var.q()) {
+                p5Var.accept(this.c[i]);
                 i++;
             }
         } else {
-            while (i < this.e) {
-                n5Var.accept((n5) this.d[i]);
+            while (i < this.d) {
+                p5Var.accept(this.c[i]);
                 i++;
             }
         }
-        n5Var.end();
-        this.d = null;
+        p5Var.end();
+        this.c = null;
     }
 
-    @Override // j$.util.stream.j5, j$.util.stream.n5
+    @Override // j$.util.stream.i5, j$.util.stream.p5
     public final void n(long j) {
         if (j < 2147483639) {
-            this.d = new Object[(int) j];
+            this.c = new double[(int) j];
         } else {
             j$.time.g.c("Stream size exceeds max array size");
         }

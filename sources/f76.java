@@ -1,35 +1,34 @@
 // default package
 
-import org.telegram.ui.LaunchActivity;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class f76 implements gd8 {
+public final class f76 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ oea b;
+    public final /* synthetic */ g76 b;
+    public final /* synthetic */ h76 c;
 
-    public /* synthetic */ f76(oea oeaVar, byte b) {
+    public /* synthetic */ f76(h76 h76Var, g76 g76Var, byte b) {
         this.a = b;
-        this.b = oeaVar;
+        this.c = h76Var;
+        this.b = g76Var;
     }
 
-    @Override // gd8
-    public final void d(int i) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        oea oeaVar = this.b;
+        h76 h76Var = this.c;
+        g76 g76Var = this.b;
         switch (b) {
             case 0:
-                String str = LaunchActivity.I1;
-                if (i == 1) {
-                    oeaVar.run();
-                    break;
-                }
+                g76Var.f = null;
+                h76Var.a();
                 break;
             default:
-                if (i == 1) {
-                    oeaVar.run();
-                    break;
-                }
+                g76Var.f = null;
+                h76Var.a();
                 break;
         }
     }

@@ -1,67 +1,23 @@
 // default package
 
-import java.math.RoundingMode;
+import android.net.Uri;
+import java.util.Collections;
+import java.util.Map;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public abstract class esh {
-    public static int a(int i, int i2) {
-        long j = i + i2;
-        int i3 = (int) j;
-        if (j == ((long) i3)) {
-            return i3;
+    public static z73 a(ig9 ig9Var, String str, n79 n79Var, int i) {
+        Map map = Collections.EMPTY_MAP;
+        Uri d = eei.d(str, n79Var.c);
+        long j = n79Var.a;
+        long j2 = n79Var.b;
+        String b = ig9Var.b();
+        if (b == null) {
+            b = eei.d(((qi0) ig9Var.b.get(0)).a, n79Var.c).toString();
         }
-        throw new ArithmeticException("overflow: checkedAdd(" + i + ", " + i2 + ")");
-    }
-
-    public static int b(int i, int i2) {
-        RoundingMode roundingMode = RoundingMode.CEILING;
-        roundingMode.getClass();
-        if (i2 == 0) {
-            throw new ArithmeticException("/ by zero");
-        }
-        int i3 = i / i2;
-        int i4 = i - (i2 * i3);
-        if (i4 == 0) {
-            return i3;
-        }
-        int i5 = ((i ^ i2) >> 31) | 1;
-        switch (hy5.a[roundingMode.ordinal()]) {
-            case 1:
-                hvh.b(i4 == 0);
-                return i3;
-            case 2:
-                return i3;
-            case 3:
-                if (i5 >= 0) {
-                    return i3;
-                }
-                break;
-            case 4:
-                break;
-            case 5:
-                if (i5 <= 0) {
-                    return i3;
-                }
-                break;
-            case 6:
-            case 7:
-            case 8:
-                int abs = Math.abs(i4);
-                int abs2 = abs - (Math.abs(i2) - abs);
-                if (abs2 == 0) {
-                    RoundingMode roundingMode2 = RoundingMode.HALF_UP;
-                    RoundingMode roundingMode3 = RoundingMode.HALF_EVEN;
-                    return i3;
-                }
-                if (abs2 <= 0) {
-                    return i3;
-                }
-                break;
-            default:
-                wa5.i();
-                return 0;
-        }
-        return i3 + i5;
+        String str2 = b;
+        a7i.l(d, "The uri must be set.");
+        return new z73(d, 1, null, be9.h, j, j2, str2, i);
     }
 }

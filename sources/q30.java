@@ -1,52 +1,47 @@
 // default package
 
-import android.view.ContextThemeWrapper;
-import org.telegram.ui.PhotoViewer;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class q30 extends bf1 {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ ax7 c;
+public final class q30 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e40 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ q30(ax7 ax7Var, ContextThemeWrapper contextThemeWrapper, byte b) {
-        super(contextThemeWrapper);
-        this.b = b;
-        this.c = ax7Var;
+    public /* synthetic */ q30(e40 e40Var, byte b) {
+        this.a = b;
+        this.b = e40Var;
     }
 
-    @Override // bf1
-    public final void c(boolean z) {
-        byte b = this.b;
-        ax7 ax7Var = this.c;
-        switch (b) {
-            case 0:
-                j40 j40Var = (j40) ax7Var;
-                j40Var.updateColors();
-                zi2 zi2Var = j40Var.G1;
-                if (zi2Var != null) {
-                    zi2Var.a(sp.w());
-                    break;
-                }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 2:
+                this.b.u2 = null;
                 break;
             default:
-                PhotoViewer photoViewer = (PhotoViewer) ax7Var;
-                a8 a8Var = photoViewer.J0;
-                if (a8Var != null) {
-                    a8Var.g(z);
-                    photoViewer.J0.setSelectorColor(z ? 259241196 : 268435455);
-                }
-                yff yffVar = photoViewer.J2;
-                if (yffVar != null) {
-                    yffVar.s0(sp.w() || photoViewer.r);
-                }
-                zi2 zi2Var2 = photoViewer.A0;
-                if (zi2Var2 != null) {
-                    zi2Var2.a(sp.w());
-                    break;
-                }
+                super.onAnimationCancel(animator);
                 break;
         }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        e40 e40Var = this.b;
+        switch (b) {
+            case 0:
+                e40Var.e2 = false;
+                break;
+            case 1:
+                e40Var.a2.setVisibility(4);
+                e40Var.b2.setImageBitmap(null);
+                e40Var.e2 = false;
+                break;
+        }
+    }
+
+    private final void a(Animator animator) {
     }
 }

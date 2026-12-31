@@ -1,57 +1,36 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.HashMap;
+import org.telegram.messenger.voip.ConferenceCall;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final /* synthetic */ class fs2 {
+public final /* synthetic */ class fs2 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ms2 b;
+    public final /* synthetic */ ConferenceCall b;
+    public final /* synthetic */ long c;
 
-    public /* synthetic */ fs2(ms2 ms2Var, byte b) {
+    public /* synthetic */ fs2(ConferenceCall conferenceCall, long j, byte b) {
         this.a = b;
-        this.b = ms2Var;
+        this.b = conferenceCall;
+        this.c = j;
     }
 
-    public final void a() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, jxb jxbVar) {
         byte b = this.a;
-        ms2 ms2Var = this.b;
+        long j = this.c;
+        ConferenceCall conferenceCall = this.b;
         switch (b) {
             case 0:
-                Bundle c = ((aq) ms2Var.e.d).c("android:support:activity-result");
-                if (c != null) {
-                    gs2 gs2Var = ms2Var.x;
-                    HashMap hashMap = gs2Var.b;
-                    HashMap hashMap2 = gs2Var.a;
-                    Bundle bundle = gs2Var.g;
-                    ArrayList<Integer> integerArrayList = c.getIntegerArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_RCS");
-                    ArrayList<String> stringArrayList = c.getStringArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_KEYS");
-                    if (stringArrayList != null && integerArrayList != null) {
-                        gs2Var.d = c.getStringArrayList("KEY_COMPONENT_ACTIVITY_LAUNCHED_KEYS");
-                        bundle.putAll(c.getBundle("KEY_COMPONENT_ACTIVITY_PENDING_RESULT"));
-                        for (int i = 0; i < stringArrayList.size(); i++) {
-                            String str = stringArrayList.get(i);
-                            if (hashMap.containsKey(str)) {
-                                Integer num = (Integer) hashMap.remove(str);
-                                if (!bundle.containsKey(str)) {
-                                    hashMap2.remove(num);
-                                }
-                            }
-                            Integer num2 = integerArrayList.get(i);
-                            num2.intValue();
-                            String str2 = stringArrayList.get(i);
-                            hashMap2.put(num2, str2);
-                            gs2Var.b.put(str2, num2);
-                        }
-                        break;
-                    }
-                }
+                conferenceCall.lambda$updateParticipants$11(j, tLObject, jxbVar);
+                break;
+            case 1:
+                conferenceCall.lambda$pull_outbound$6(j, tLObject, jxbVar);
                 break;
             default:
-                cu4 cu4Var = (cu4) ((du4) ms2Var).N.b;
-                cu4Var.d.b(cu4Var, cu4Var, null);
+                conferenceCall.lambda$kick$13(j, tLObject, jxbVar);
                 break;
         }
     }

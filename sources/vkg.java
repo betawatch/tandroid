@@ -1,204 +1,61 @@
 // default package
 
-import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.TreeSet;
-import org.scilab.forge.jlatexmath.TeXFormulaSettingsParser;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class vkg {
-    public static final void a(StringBuilder sb, int i, String str, Object obj) {
-        if (obj instanceof List) {
-            Iterator it = ((List) obj).iterator();
-            while (it.hasNext()) {
-                a(sb, i, str, it.next());
-            }
-            return;
-        }
-        if (obj instanceof Map) {
-            Iterator it2 = ((Map) obj).entrySet().iterator();
-            while (it2.hasNext()) {
-                a(sb, i, str, (Map.Entry) it2.next());
-            }
-            return;
-        }
-        sb.append('\n');
-        int i2 = 0;
-        for (int i3 = 0; i3 < i; i3++) {
-            sb.append(' ');
-        }
-        sb.append(str);
-        if (obj instanceof String) {
-            sb.append(": \"");
-            cjg cjgVar = cjg.c;
-            sb.append(d9i.a(new cjg(((String) obj).getBytes(epg.a))));
-            sb.append('\"');
-            return;
-        }
-        if (obj instanceof cjg) {
-            sb.append(": \"");
-            sb.append(d9i.a((cjg) obj));
-            sb.append('\"');
-            return;
-        }
-        if (obj instanceof vog) {
-            sb.append(" {");
-            b((vog) obj, sb, i + 2);
-            sb.append("\n");
-            while (i2 < i) {
-                sb.append(' ');
-                i2++;
-            }
-        } else {
-            if (!(obj instanceof Map.Entry)) {
-                sb.append(": ");
-                sb.append(obj.toString());
-                return;
-            }
-            sb.append(" {");
-            Map.Entry entry = (Map.Entry) obj;
-            int i4 = i + 2;
-            a(sb, i4, "key", entry.getKey());
-            a(sb, i4, "value", entry.getValue());
-            sb.append("\n");
-            while (i2 < i) {
-                sb.append(' ');
-                i2++;
-            }
-        }
-        sb.append("}");
+public final class vkg extends e4 {
+    public static final Parcelable.Creator<vkg> CREATOR = new pig((byte) 19);
+    public final znh a;
+    public final znh b;
+    public final znh c;
+    public final int d;
+
+    public vkg(znh znhVar, znh znhVar2, znh znhVar3, int i) {
+        this.a = znhVar;
+        this.b = znhVar2;
+        this.c = znhVar3;
+        this.d = i;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:102:0x01e5, code lost:
-    
-        if (((java.lang.Float) r7).floatValue() == 0.0f) goto L112;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:106:0x01f7, code lost:
-    
-        if (((java.lang.Double) r7).doubleValue() == 0.0d) goto L112;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:86:0x01c6, code lost:
-    
-        if (((java.lang.Boolean) r7).booleanValue() == false) goto L112;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:94:0x022a, code lost:
-    
-        r9 = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:98:0x01d4, code lost:
-    
-        if (((java.lang.Integer) r7).intValue() == 0) goto L112;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static void b(vog vogVar, StringBuilder sb, int i) {
-        Object b;
-        String c;
-        boolean equals;
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = new HashMap();
-        TreeSet treeSet = new TreeSet();
-        for (Method method : vogVar.getClass().getDeclaredMethods()) {
-            hashMap2.put(method.getName(), method);
-            if (method.getParameterTypes().length == 0) {
-                hashMap.put(method.getName(), method);
-                if (method.getName().startsWith("get")) {
-                    treeSet.add(method.getName());
-                }
-            }
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof vkg)) {
+            return false;
         }
-        Iterator it = treeSet.iterator();
-        while (it.hasNext()) {
-            String str = (String) it.next();
-            Object obj = "";
-            String replaceFirst = str.replaceFirst("get", "");
-            boolean z = true;
-            if (replaceFirst.endsWith("List") && !replaceFirst.endsWith("OrBuilderList") && !replaceFirst.equals("List")) {
-                String valueOf = String.valueOf(replaceFirst.substring(0, 1).toLowerCase());
-                String n = eu2.n(4, 1, replaceFirst);
-                String concat = n.length() != 0 ? valueOf.concat(n) : new String(valueOf);
-                Method method2 = (Method) hashMap.get(str);
-                if (method2 != null && method2.getReturnType().equals(List.class)) {
-                    c = c(concat);
-                    b = vog.b(method2, vogVar, new Object[0]);
-                    a(sb, i, c, b);
-                }
-            }
-            if (replaceFirst.endsWith(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && !replaceFirst.equals(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL)) {
-                String valueOf2 = String.valueOf(replaceFirst.substring(0, 1).toLowerCase());
-                String n2 = eu2.n(3, 1, replaceFirst);
-                String concat2 = n2.length() != 0 ? valueOf2.concat(n2) : new String(valueOf2);
-                Method method3 = (Method) hashMap.get(str);
-                if (method3 != null && method3.getReturnType().equals(Map.class) && !method3.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method3.getModifiers())) {
-                    a(sb, i, c(concat2), vog.b(method3, vogVar, new Object[0]));
-                }
-            }
-            if (((Method) hashMap2.get(replaceFirst.length() != 0 ? "set".concat(replaceFirst) : new String("set"))) != null) {
-                if (replaceFirst.endsWith("Bytes")) {
-                    String n3 = eu2.n(5, 0, replaceFirst);
-                    if (!hashMap.containsKey(n3.length() != 0 ? "get".concat(n3) : new String("get"))) {
-                    }
-                }
-                String valueOf3 = String.valueOf(replaceFirst.substring(0, 1).toLowerCase());
-                String substring = replaceFirst.substring(1);
-                String concat3 = substring.length() != 0 ? valueOf3.concat(substring) : new String(valueOf3);
-                Method method4 = (Method) hashMap.get(replaceFirst.length() != 0 ? "get".concat(replaceFirst) : new String("get"));
-                Method method5 = (Method) hashMap.get(replaceFirst.length() != 0 ? "has".concat(replaceFirst) : new String("has"));
-                if (method4 != null) {
-                    b = vog.b(method4, vogVar, new Object[0]);
-                    if (method5 == null) {
-                        if (!(b instanceof Boolean)) {
-                            if (!(b instanceof Integer)) {
-                                if (!(b instanceof Float)) {
-                                    if (!(b instanceof Double)) {
-                                        if (!(b instanceof String)) {
-                                            if (b instanceof cjg) {
-                                                obj = cjg.c;
-                                            } else {
-                                                equals = !(b instanceof jfg) ? false : false;
-                                            }
-                                        }
-                                        equals = b.equals(obj);
-                                    }
-                                }
-                            }
-                        }
-                        if (equals) {
-                            z = false;
-                        }
-                    } else {
-                        z = ((Boolean) vog.b(method5, vogVar, new Object[0])).booleanValue();
-                    }
-                    if (z) {
-                        c = c(concat3);
-                        a(sb, i, c, b);
-                    }
-                }
-            }
-        }
-        b4h b4hVar = vogVar.zzjp;
-        if (b4hVar != null) {
-            for (int i2 = 0; i2 < b4hVar.a; i2++) {
-                a(sb, i, String.valueOf(b4hVar.b[i2] >>> 3), b4hVar.c[i2]);
-            }
-        }
+        vkg vkgVar = (vkg) obj;
+        return t5i.a(this.a, vkgVar.a) && t5i.a(this.b, vkgVar.b) && t5i.a(this.c, vkgVar.c) && this.d == vkgVar.d;
     }
 
-    public static final String c(String str) {
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < str.length(); i++) {
-            char charAt = str.charAt(i);
-            if (Character.isUpperCase(charAt)) {
-                sb.append("_");
-            }
-            sb.append(Character.toLowerCase(charAt));
-        }
-        return sb.toString();
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, Integer.valueOf(this.d)});
+    }
+
+    public final String toString() {
+        znh znhVar = this.a;
+        String b = u2h.b(znhVar == null ? null : znhVar.p());
+        znh znhVar2 = this.b;
+        String b2 = u2h.b(znhVar2 == null ? null : znhVar2.p());
+        znh znhVar3 = this.c;
+        String b3 = u2h.b(znhVar3 != null ? znhVar3.p() : null);
+        StringBuilder o = loa.o("HmacSecretExtension{coseKeyAgreement=", b, ", saltEnc=", b2, ", saltAuth=");
+        o.append(b3);
+        o.append(", getPinUvAuthProtocol=");
+        return loa.l(o, this.d, "}");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        znh znhVar = this.a;
+        o8i.c(parcel, 1, znhVar == null ? null : znhVar.p());
+        znh znhVar2 = this.b;
+        o8i.c(parcel, 2, znhVar2 == null ? null : znhVar2.p());
+        znh znhVar3 = this.c;
+        o8i.c(parcel, 3, znhVar3 != null ? znhVar3.p() : null);
+        o8i.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        o8i.s(parcel, r);
     }
 }

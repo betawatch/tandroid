@@ -1,28 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
 public final class xe6 {
-    public final Object a;
-    public final String b;
-
-    public xe6(Object obj, String str) {
-        this.a = obj;
-        this.b = str;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof xe6)) {
-            return false;
-        }
-        xe6 xe6Var = (xe6) obj;
-        return this.a == xe6Var.a && this.b.equals(xe6Var.b);
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + (System.identityHashCode(this.a) * 31);
-    }
+    public TLRPC.TL_textWithEntities a;
+    public int b;
+    public int c;
+    public int d;
 }

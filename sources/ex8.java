@@ -1,182 +1,65 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
-import java.util.Locale;
-import java.util.Map;
-import java.util.Set;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.DataSettingsActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class ex8 implements AutoCloseable {
-    public long e;
-    public boolean f;
-    public xl2 h;
-    public Throwable n;
-    public volatile Set r;
-    public final Object a = new Object();
-    public final LinkedHashMap c = new LinkedHashMap(16, 0.75f, true);
-    public final HashMap d = new HashMap();
-    public final ExecutorService b = Executors.newSingleThreadExecutor(new z40((byte) 5));
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ex8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e b;
 
-    public ex8(ay1 ay1Var, ay1 ay1Var2) {
+    public /* synthetic */ ex8(e eVar, byte b) {
+        this.a = b;
+        this.b = eVar;
     }
 
-    public static String b(String str) {
-        String lowerCase;
-        if (str == null) {
-            return "";
-        }
-        lowerCase = str.trim().toLowerCase(Locale.ROOT);
-        lowerCase.getClass();
-        switch (lowerCase) {
-            case "c#":
-                return "csharp";
-            case "fc":
-                return "func";
-            case "c++":
-                return "cpp";
-            case "fif":
-                return "fift";
-            case "tl-b":
-                return "tlb";
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                eVar.presentFragment(new DataSettingsActivity());
+                break;
+            case 1:
+                eVar.presentFragment(new DataSettingsActivity());
+                break;
+            case 2:
+                eVar.presentFragment(new g99());
+                break;
+            case 3:
+                eVar.presentFragment(new wzf());
+                break;
+            case 4:
+                wzf.X0(eVar.getContext(), eVar.getResourceProvider());
+                break;
+            case 5:
+                sk.q0(7, null, eVar);
+                break;
+            case 6:
+                sk.q0(8, null, eVar);
+                break;
+            case 7:
+                ThemeActivity themeActivity = new ThemeActivity(0);
+                themeActivity.b1 = true;
+                eVar.presentFragment(themeActivity);
+                break;
+            case 8:
+                loa.s(1, eVar);
+                break;
+            case 9:
+                eVar.presentFragment(new PremiumPreviewFragment(0, "summarize_limit"));
+                break;
             default:
-                return lowerCase;
-        }
-    }
-
-    public final boolean a() {
-        synchronized (this.a) {
-            if (this.f) {
-                return false;
-            }
-            if (this.h != null) {
-                return true;
-            }
-            if (this.n == null) {
-                try {
-                    try {
-                        xl2 a = ay1.a();
-                        try {
-                            LinkedHashSet linkedHashSet = new LinkedHashSet();
-                            Collections.addAll(linkedHashSet, a.a.a());
-                            if (linkedHashSet.contains("func")) {
-                                linkedHashSet.add("fc");
-                            }
-                            if (linkedHashSet.contains("fift")) {
-                                linkedHashSet.add("fif");
-                            }
-                            if (linkedHashSet.contains("tlb")) {
-                                linkedHashSet.add("tl-b");
-                            }
-                            this.r = DesugarCollections.unmodifiableSet(linkedHashSet);
-                            this.h = a;
-                            return true;
-                        } catch (Error | RuntimeException e) {
-                            a.close();
-                            throw e;
-                        }
-                    } catch (Exception e2) {
-                        e = e2;
-                        this.n = e;
-                        try {
-                            ug4.g(e, true);
-                        } catch (LinkageError | RuntimeException unused) {
-                        }
-                        return false;
-                    }
-                } catch (LinkageError e3) {
-                    e = e3;
-                    this.n = e;
-                    ug4.g(e, true);
-                    return false;
-                } catch (OutOfMemoryError e4) {
-                    e = e4;
-                    this.n = e;
-                    ug4.g(e, true);
-                    return false;
+                if (j41.a(eVar)) {
+                    j41.b0(eVar).I(R.raw.contact_check, rf6.M0(2131742556, null), rf6.M0(2131742555, null)).j();
+                    break;
                 }
-            }
-            return false;
-        }
-    }
-
-    @Override // java.lang.AutoCloseable
-    public final void close() {
-        synchronized (this.a) {
-            if (this.f) {
-                return;
-            }
-            this.f = true;
-            Iterator it = this.d.values().iterator();
-            while (true) {
-                int i = 0;
-                if (!it.hasNext()) {
-                    this.d.clear();
-                    this.c.clear();
-                    this.e = 0L;
-                    this.b.execute(new yw8(this, (byte) 0));
-                    this.b.shutdown();
-                    return;
-                }
-                ArrayList arrayList = (ArrayList) it.next();
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((dx8) obj).a = null;
-                }
-            }
-        }
-    }
-
-    public final void d(cx8 cx8Var, ey3 ey3Var) {
-        ax8 ax8Var = new ax8(cx8Var, ey3Var);
-        long j = ax8Var.b;
-        if (j > 8388608) {
-            return;
-        }
-        LinkedHashMap linkedHashMap = this.c;
-        linkedHashMap.put(cx8Var, ax8Var);
-        this.e += j;
-        while (true) {
-            if (linkedHashMap.size() <= 256 && this.e <= 8388608) {
-                return;
-            }
-            Map.Entry entry = (Map.Entry) linkedHashMap.entrySet().iterator().next();
-            this.e -= ((ax8) entry.getValue()).b;
-            linkedHashMap.remove(entry.getKey());
-        }
-    }
-
-    public final dx8 e(String str, String str2, bx8 bx8Var) {
-        if (str == null) {
-            throw null;
-        }
-        cx8 cx8Var = new cx8(str, b(str2));
-        dx8 dx8Var = new dx8();
-        dx8Var.a = bx8Var;
-        synchronized (this.a) {
-            if (this.f) {
-                throw new IllegalStateException("Service is closed");
-            }
-            ArrayList arrayList = (ArrayList) this.d.get(cx8Var);
-            if (arrayList != null) {
-                arrayList.add(dx8Var);
-                return dx8Var;
-            }
-            ArrayList arrayList2 = new ArrayList();
-            arrayList2.add(dx8Var);
-            this.d.put(cx8Var, arrayList2);
-            this.b.execute(new zw8(this, cx8Var, (byte) 0));
-            return dx8Var;
+                break;
         }
     }
 }

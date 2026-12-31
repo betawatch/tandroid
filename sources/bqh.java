@@ -1,35 +1,30 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.MotionEvent;
-import android.widget.LinearLayout;
-import java.util.Locale;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public abstract class bqh {
-    public static boolean a(LinearLayout linearLayout, MotionEvent motionEvent, int i) {
-        float f = i;
-        return motionEvent.getX() >= f && motionEvent.getY() >= f && motionEvent.getX() <= ((float) (linearLayout.getWidth() - i)) && motionEvent.getY() <= ((float) (linearLayout.getHeight() - i));
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class bqh extends e4 {
+    public static final Parcelable.Creator<bqh> CREATOR = new cch((byte) 26);
+    public final int a;
+    public final int b;
+    public final byte[] c;
+
+    public bqh(int i, int i2, byte[] bArr) {
+        this.a = i;
+        this.b = i2;
+        this.c = bArr;
     }
 
-    public static boolean b(String str, String str2) {
-        if (TextUtils.isEmpty(str2)) {
-            return true;
-        }
-        if (str != null) {
-            Locale locale = Locale.ROOT;
-            String lowerCase = str.toLowerCase(locale);
-            String trim = (str2 == null ? "" : str2.toLowerCase(locale)).trim();
-            if (trim.isEmpty()) {
-                return true;
-            }
-            for (int i = 0; i < lowerCase.length(); i++) {
-                if ((i == 0 || Character.isWhitespace(lowerCase.charAt(i - 1))) && lowerCase.startsWith(trim, i)) {
-                    return true;
-                }
-            }
-        }
-        return false;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        o8i.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        o8i.c(parcel, 3, this.c);
+        o8i.s(parcel, r);
     }
 }

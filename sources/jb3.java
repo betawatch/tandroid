@@ -1,39 +1,24 @@
 // default package
 
-import android.content.DialogInterface;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class jb3 extends ki0 {
+    public final ib3 d;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class jb3 implements DialogInterface.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-
-    public /* synthetic */ jb3(int i, byte b) {
-        this.a = b;
-        this.b = i;
+    public jb3(ib3 ib3Var, long j, long j2) {
+        super(j, j2);
+        this.d = ib3Var;
     }
 
-    @Override // android.content.DialogInterface.OnClickListener
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        switch (this.a) {
-            case 0:
-                int i2 = 2 - i;
-                if (i2 != this.b) {
-                    apa.v(i2);
-                    break;
-                } else {
-                    apa.v(-1);
-                    break;
-                }
-            default:
-                int i3 = 2 - i;
-                if (i3 != this.b) {
-                    apa.v(i3);
-                    break;
-                } else {
-                    apa.v(-1);
-                    break;
-                }
-        }
+    @Override // lq6
+    public final long f() {
+        a();
+        return this.d.e(this.c);
+    }
+
+    @Override // lq6
+    public final long z() {
+        a();
+        return this.d.d(this.c);
     }
 }

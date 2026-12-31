@@ -1,44 +1,63 @@
 // default package
 
-import android.view.MenuItem;
-import java.lang.reflect.Method;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class dqb implements MenuItem.OnMenuItemClickListener {
-    public static final Class[] d = {MenuItem.class};
-    public final /* synthetic */ byte a = 0;
-    public Object b;
-    public Object c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class dqb extends cqb {
+    public final /* synthetic */ byte a;
 
-    public dqb(x97 x97Var, MenuItem.OnMenuItemClickListener onMenuItemClickListener) {
-        this.c = x97Var;
-        this.b = onMenuItemClickListener;
+    public /* synthetic */ dqb(byte b) {
+        this.a = b;
     }
 
-    @Override // android.view.MenuItem.OnMenuItemClickListener
-    public final boolean onMenuItemClick(MenuItem menuItem) {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
         switch (this.a) {
             case 0:
-                Object obj = this.b;
-                Method method = (Method) this.c;
-                boolean z = false;
-                try {
-                    if (method.getReturnType() == Boolean.TYPE) {
-                        z = ((Boolean) method.invoke(obj, menuItem)).booleanValue();
-                    } else {
-                        method.invoke(obj, menuItem);
-                        z = true;
-                    }
-                } catch (Exception e) {
-                    cze.i(e);
-                }
-                return z;
+                return "channelParticipantsAdmins";
+            case 1:
+                return "channelParticipantsBanned";
+            case 2:
+                return "channelParticipantsKicked";
             default:
-                return ((MenuItem.OnMenuItemClickListener) this.b).onMenuItemClick(((x97) this.c).f(menuItem));
+                return "channelParticipantsRecent";
         }
     }
 
-    public /* synthetic */ dqb() {
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        switch (this.a) {
+            case 1:
+                this.q = inputSerializedData.readString(z);
+                break;
+            case 2:
+                this.q = inputSerializedData.readString(z);
+                break;
+            default:
+                super.readParams(inputSerializedData, z);
+                break;
+        }
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        switch (this.a) {
+            case 0:
+                outputSerializedData.writeInt32(-1268741783);
+                break;
+            case 1:
+                outputSerializedData.writeInt32(338142689);
+                outputSerializedData.writeString(this.q);
+                break;
+            case 2:
+                outputSerializedData.writeInt32(-1548400251);
+                outputSerializedData.writeString(this.q);
+                break;
+            default:
+                outputSerializedData.writeInt32(-566281095);
+                break;
+        }
     }
 }

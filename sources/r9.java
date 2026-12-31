@@ -1,48 +1,71 @@
 // default package
 
-import android.content.Intent;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.app.Activity;
+import android.app.Application;
+import android.os.Bundle;
+import android.util.Log;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class r9 implements Parcelable {
-    public static final Parcelable.Creator<r9> CREATOR = new y41(2);
-    public final int a;
-    public final Intent b;
+public final class r9 implements Application.ActivityLifecycleCallbacks {
+    public Object a;
+    public Activity b;
+    public final int c;
+    public boolean d = false;
+    public boolean e = false;
+    public boolean f = false;
 
-    public r9(Parcel parcel) {
-        this.a = parcel.readInt();
-        this.b = parcel.readInt() == 0 ? null : (Intent) Intent.CREATOR.createFromParcel(parcel);
+    public r9(Activity activity) {
+        this.b = activity;
+        this.c = activity.hashCode();
     }
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("ActivityResult{resultCode=");
-        int i = this.a;
-        sb.append(i != -1 ? i != 0 ? String.valueOf(i) : "RESULT_CANCELED" : "RESULT_OK");
-        sb.append(", data=");
-        sb.append(this.b);
-        sb.append('}');
-        return sb.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a);
-        Intent intent = this.b;
-        parcel.writeInt(intent == null ? 0 : 1);
-        if (intent != null) {
-            intent.writeToParcel(parcel, i);
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityDestroyed(Activity activity) {
+        if (this.b == activity) {
+            this.b = null;
+            this.e = true;
         }
     }
 
-    public r9(Intent intent, int i) {
-        this.a = i;
-        this.b = intent;
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityPaused(Activity activity) {
+        if (!this.e || this.f || this.d) {
+            return;
+        }
+        Object obj = this.a;
+        try {
+            Object obj2 = s9.c.get(activity);
+            if (obj2 == obj && activity.hashCode() == this.c) {
+                s9.g.postAtFrontOfQueue(new hzg(s9.b.get(activity), obj2, (byte) 2));
+                this.f = true;
+                this.a = null;
+            }
+        } catch (Throwable th) {
+            Log.e("ActivityRecreator", "Exception while fetching field values", th);
+        }
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityStarted(Activity activity) {
+        if (this.b == activity) {
+            this.d = true;
+        }
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityResumed(Activity activity) {
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityStopped(Activity activity) {
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityCreated(Activity activity, Bundle bundle) {
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
     }
 }

@@ -1,30 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class op2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ up2 b;
-    public final /* synthetic */ long c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class op2 extends qp2 {
+    public final /* synthetic */ byte f;
+    public final /* synthetic */ sp2 h;
 
-    public /* synthetic */ op2(up2 up2Var, long j, byte b) {
-        this.a = b;
-        this.b = up2Var;
-        this.c = j;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ op2(sp2 sp2Var, byte b) {
+        super(sp2Var);
+        this.f = b;
+        this.h = sp2Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        up2 up2Var = this.b;
+    @Override // qp2
+    public final Object a(int i) {
+        byte b = this.f;
+        sp2 sp2Var = this.h;
         switch (b) {
             case 0:
-                up2Var.i0(j);
-                break;
+                return sp2Var.g(i);
+            case 1:
+                return new rp2(sp2Var, i);
             default:
-                up2Var.presentFragment(yv1.ra(j));
-                break;
+                return sp2Var.l(i);
         }
     }
 }

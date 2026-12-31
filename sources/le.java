@@ -1,69 +1,58 @@
 // default package
 
-import android.view.ViewTreeObserver;
-import android.widget.PopupWindow;
+import android.content.Context;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class le implements ViewTreeObserver.OnScrollChangedListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class le extends yte {
+    public final /* synthetic */ byte d;
 
-    public /* synthetic */ le(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ le(Context context, byte b) {
+        super(context);
+        this.d = b;
     }
 
-    @Override // android.view.ViewTreeObserver.OnScrollChangedListener
-    public final void onScrollChanged() {
-        a16 a16Var;
-        byte b = this.a;
-        boolean z = false;
-        Object obj = this.b;
-        switch (b) {
+    @Override // android.widget.TextView, android.view.View
+    public final void setEnabled(boolean z) {
+        switch (this.d) {
             case 0:
-                ze zeVar = ((me) obj).w;
-                zeVar.j(0, zeVar.f != null && zeVar.w.getScrollY() > zeVar.x.getTop());
-                if (zeVar.x0 != null) {
-                    if (zeVar.w.getHeight() + zeVar.w.getScrollY() < zeVar.x.getBottom()) {
-                        z = true;
-                    }
-                }
-                zeVar.j(1, z);
-                zeVar.w.invalidate();
+                super.setEnabled(z);
+                setAlpha(z ? 1.0f : 0.5f);
                 break;
             case 1:
-                ((oj4) obj).run();
+                super.setEnabled(z);
+                setAlpha(z ? 1.0f : 0.5f);
                 break;
             case 2:
-                h16 h16Var = (h16) obj;
-                if (h16Var.x0 != null && (a16Var = h16Var.m) != null && a16Var.isShowing()) {
-                    int[] iArr = new int[2];
-                    h16Var.x0.getLocationOnScreen(iArr);
-                    int i = iArr[0];
-                    int[] iArr2 = h16Var.A0;
-                    if (i != iArr2[0] || iArr[1] != iArr2[1]) {
-                        iArr2[0] = i;
-                        iArr2[1] = iArr[1];
-                        h16Var.R();
-                        break;
-                    }
-                }
-                break;
-            case 3:
-                auf aufVar = (auf) obj;
-                if (aufVar.l1) {
-                    aufVar.h0();
-                    break;
-                }
+                super.setEnabled(z);
+                setAlpha(z ? 1.0f : 0.5f);
                 break;
             default:
-                jwf jwfVar = (jwf) obj;
-                PopupWindow popupWindow = jwfVar.s;
-                if (popupWindow != null && popupWindow.isShowing()) {
-                    jwfVar.c();
-                    break;
-                }
+                super.setEnabled(z);
+                setAlpha(z ? 1.0f : 0.5f);
+                break;
+        }
+    }
+
+    @Override // yte, android.widget.TextView
+    public final void setTextColor(int i) {
+        switch (this.d) {
+            case 0:
+                super.setTextColor(i);
+                setBackground(ave.H0(pm.M(20.0f), i));
+                break;
+            case 1:
+                super.setTextColor(i);
+                setBackground(ave.H0(pm.M(20.0f), i));
+                break;
+            case 2:
+                super.setTextColor(i);
+                setBackground(ave.H0(pm.M(20.0f), i));
+                break;
+            default:
+                super.setTextColor(i);
+                setBackgroundDrawable(ave.H0(pm.M(20.0f), i));
                 break;
         }
     }

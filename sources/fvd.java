@@ -3,36 +3,30 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class fvd extends TLMethod {
-    public m5c chatlist;
+public final class fvd extends TLObject {
+    public ArrayList<t1d> requests;
+    public u1d session;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        s9d s9dVar;
-        if (279670215 != i) {
-            s9dVar = null;
-        } else {
-            s9dVar = new s9d();
-            s9dVar.invites = new ArrayList<>();
-            s9dVar.chats = new ArrayList<>();
-            s9dVar.users = new ArrayList<>();
-        }
-        return (s9d) TLObject.TLdeserialize("chatlists.exportedInvites", s9dVar, inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "wallet.tonConnectPending";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "chatlists.getExportedInvites";
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.session = u1d.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.requests = Vector.deserialize(inputSerializedData, new ctd((byte) 10), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-838608253);
-        this.chatlist.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-2050952924);
+        this.session.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.requests);
     }
 }

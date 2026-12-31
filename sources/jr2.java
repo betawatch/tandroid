@@ -1,39 +1,44 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Comparator;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.ComposeShader;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class jr2 extends q48 implements Serializable {
-    public final Comparator a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class jr2 extends gr2 {
+    public final gga d;
+    public final gga e;
 
-    public jr2(Comparator comparator) {
-        comparator.getClass();
-        this.a = comparator;
+    public jr2() {
+        super((byte) 0);
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        this.d = new gga(tileMode);
+        this.e = new gga(tileMode);
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj, obj2);
-    }
-
-    @Override // java.util.Comparator
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // x4g
+    public final void o0(Canvas canvas, l4g l4gVar) {
+        Paint paint = (Paint) this.a;
+        boolean r = r(l4gVar.k, l4gVar);
+        Bitmap bitmap = l4gVar.h;
+        gga ggaVar = this.d;
+        boolean c = r | ggaVar.c(bitmap);
+        Bitmap d = l4gVar.d();
+        gga ggaVar2 = this.e;
+        boolean c2 = c | ggaVar2.c(d);
+        BitmapShader bitmapShader = ggaVar.d;
+        Matrix matrix = l4gVar.c;
+        bitmapShader.setLocalMatrix(matrix);
+        ggaVar2.d.setLocalMatrix(matrix);
+        if (c2 || paint.getShader() == null) {
+            paint.setShader(new ComposeShader(ggaVar.d, new ComposeShader(ggaVar2.d, ((gga) this.b).d, PorterDuff.Mode.DST_IN), PorterDuff.Mode.SRC_OVER));
         }
-        if (obj instanceof jr2) {
-            return this.a.equals(((jr2) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
+        c(canvas, l4gVar);
     }
 }

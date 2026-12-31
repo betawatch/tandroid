@@ -1,115 +1,108 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.View;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class ica extends la {
-    public k2d c;
-    public g8c d;
-    public nbd e;
-    public String f;
-    public String g;
-    public byte h;
-    public int i;
-    public boolean j;
-    public int k;
-    public hge l;
-    public hge m;
-    public iaf n;
-    public iaf o;
-    public View p;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class ica implements hca, f91 {
+    public final hca a;
+    public final String b;
+    public final Set c;
 
-    public ica(int i, boolean z) {
-        super(i, z);
-        this.k = -1;
-    }
-
-    public static ica b(String str) {
-        ica icaVar = new ica(8, false);
-        icaVar.f = str;
-        return icaVar;
-    }
-
-    public static ica c(k2d k2dVar, boolean z) {
-        ica icaVar = new ica(3, true);
-        icaVar.c = k2dVar;
-        icaVar.d = null;
-        icaVar.j = z;
-        return icaVar;
-    }
-
-    @Override // la
-    public final boolean a(la laVar) {
-        if (this != laVar) {
-            if (ica.class == laVar.getClass()) {
-                ica icaVar = (ica) laVar;
-                if (this.j == icaVar.j) {
-                    if (this.a == 8) {
-                        if (TextUtils.equals(this.g, icaVar.g)) {
-                            if ((this.l == null) != (icaVar.l == null)) {
-                            }
-                        }
-                    }
-                }
+    public ica(hca hcaVar) {
+        Set set;
+        hcaVar.getClass();
+        this.a = hcaVar;
+        this.b = hcaVar.a() + '?';
+        if (hcaVar instanceof f91) {
+            set = ((f91) hcaVar).b();
+        } else {
+            HashSet hashSet = new HashSet(hcaVar.f());
+            int f = hcaVar.f();
+            for (int i = 0; i < f; i++) {
+                hashSet.add(hcaVar.g(i));
             }
-            return false;
+            set = hashSet;
         }
+        this.c = set;
+    }
+
+    @Override // hca
+    public final String a() {
+        return this.b;
+    }
+
+    @Override // f91
+    public final Set b() {
+        return this.c;
+    }
+
+    @Override // hca
+    public final boolean c() {
         return true;
     }
 
+    @Override // hca
+    public final int d(String str) {
+        str.getClass();
+        return this.a.d(str);
+    }
+
+    @Override // hca
+    public final z8i e() {
+        return this.a.e();
+    }
+
     public final boolean equals(Object obj) {
-        long m;
         if (this == obj) {
             return true;
         }
-        if (obj == null || ica.class != obj.getClass()) {
-            return false;
-        }
-        ica icaVar = (ica) obj;
-        int i = this.a;
-        if (i != icaVar.a) {
-            return false;
-        }
-        if (i == -1 && this.k != icaVar.k) {
-            return false;
-        }
-        if (i == 3) {
-            k2d k2dVar = this.c;
-            long j = 0;
-            if (k2dVar != null) {
-                m = k2dVar.id;
-            } else {
-                g8c g8cVar = this.d;
-                m = g8cVar != null ? gj3.m(g8cVar) : 0L;
-            }
-            k2d k2dVar2 = icaVar.c;
-            if (k2dVar2 != null) {
-                j = k2dVar2.id;
-            } else {
-                g8c g8cVar2 = icaVar.d;
-                if (g8cVar2 != null) {
-                    j = gj3.m(g8cVar2);
-                }
-            }
-            if (m != j) {
-                return false;
-            }
-        }
-        int i2 = this.a;
-        if (i2 == 6 && this.e != icaVar.e) {
-            return false;
-        }
-        if (i2 == 7 && !TextUtils.equals(this.f, icaVar.f)) {
-            return false;
-        }
-        if (this.a == 8 && !TextUtils.equals(this.f, icaVar.f)) {
-            return false;
-        }
-        if (this.a != 9 || (TextUtils.equals(this.f, icaVar.f) && this.h == icaVar.h && this.i == icaVar.i)) {
-            return this.a != 10 || this.p == icaVar.p;
+        if (obj instanceof ica) {
+            return lv5.a(this.a, ((ica) obj).a);
         }
         return false;
+    }
+
+    @Override // hca
+    public final int f() {
+        return this.a.f();
+    }
+
+    @Override // hca
+    public final String g(int i) {
+        return this.a.g(i);
+    }
+
+    @Override // hca
+    public final List getAnnotations() {
+        return this.a.getAnnotations();
+    }
+
+    @Override // hca
+    public final List h(int i) {
+        return this.a.h(i);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode() * 31;
+    }
+
+    @Override // hca
+    public final hca i(int i) {
+        return this.a.i(i);
+    }
+
+    @Override // hca
+    public final boolean isInline() {
+        return this.a.isInline();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.a);
+        sb.append('?');
+        return sb.toString();
     }
 }

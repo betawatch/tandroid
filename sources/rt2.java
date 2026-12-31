@@ -1,81 +1,41 @@
 // default package
 
-import android.os.SystemClock;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class rt2 {
-    public final irb a;
-    public boolean b;
+public final /* synthetic */ class rt2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rjf b;
+    public final /* synthetic */ TLObject c;
+    public final /* synthetic */ jxb d;
 
-    public rt2() {
-        this(irb.a);
+    public /* synthetic */ rt2(rjf rjfVar, TLObject tLObject, jxb jxbVar, byte b) {
+        this.a = b;
+        this.b = rjfVar;
+        this.c = tLObject;
+        this.d = jxbVar;
     }
 
-    public final synchronized void a() {
-        while (!this.b) {
-            this.a.getClass();
-            wait();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        jxb jxbVar = this.d;
+        TLObject tLObject = this.c;
+        rjf rjfVar = this.b;
+        switch (b) {
+            case 0:
+                rjfVar.a(tLObject, jxbVar);
+                break;
+            case 1:
+                rjfVar.a(tLObject instanceof rrd ? ((rrd) tLObject).status : null, jxbVar);
+                break;
+            case 2:
+                rjfVar.a(tLObject instanceof gjd ? (gjd) tLObject : null, jxbVar);
+                break;
+            default:
+                rjfVar.a(tLObject, jxbVar);
+                break;
         }
-    }
-
-    public final synchronized void b() {
-        boolean z = false;
-        while (!this.b) {
-            try {
-                this.a.getClass();
-                wait();
-            } catch (InterruptedException unused) {
-                z = true;
-            }
-        }
-        if (z) {
-            Thread.currentThread().interrupt();
-        }
-    }
-
-    public final synchronized boolean c(long j) {
-        if (j <= 0) {
-            return this.b;
-        }
-        this.a.getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j2 = j + elapsedRealtime;
-        if (j2 < elapsedRealtime) {
-            b();
-        } else {
-            boolean z = false;
-            while (!this.b && elapsedRealtime < j2) {
-                try {
-                    this.a.getClass();
-                    wait(j2 - elapsedRealtime);
-                } catch (InterruptedException unused) {
-                    z = true;
-                }
-                this.a.getClass();
-                elapsedRealtime = SystemClock.elapsedRealtime();
-            }
-            if (z) {
-                Thread.currentThread().interrupt();
-            }
-        }
-        return this.b;
-    }
-
-    public final synchronized void d() {
-        this.b = false;
-    }
-
-    public final synchronized boolean e() {
-        if (this.b) {
-            return false;
-        }
-        this.b = true;
-        notifyAll();
-        return true;
-    }
-
-    public rt2(irb irbVar) {
-        this.a = irbVar;
     }
 }

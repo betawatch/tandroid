@@ -2,39 +2,31 @@
 
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class kld extends ild {
-    public int dc_id;
-    public byte[] encryption_iv;
-    public byte[] encryption_key;
-    public ArrayList<f3c> file_hashes;
-    public byte[] file_token;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public abstract class kld extends TLObject {
+    public int cache_time;
+    public int flags;
+    public boolean gallery;
+    public String next_offset;
+    public long query_id;
+    public hzb switch_pm;
+    public izb switch_webview;
+    public ArrayList<pmb> results = new ArrayList<>();
+    public ArrayList<s8d> users = new ArrayList<>();
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "upload.fileCdnRedirect";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.dc_id = inputSerializedData.readInt32(z);
-        this.file_token = inputSerializedData.readByteArray(z);
-        this.encryption_key = inputSerializedData.readByteArray(z);
-        this.encryption_iv = inputSerializedData.readByteArray(z);
-        this.file_hashes = Vector.deserialize(inputSerializedData, new akd((byte) 7), z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-242427324);
-        outputSerializedData.writeInt32(this.dc_id);
-        outputSerializedData.writeByteArray(this.file_token);
-        outputSerializedData.writeByteArray(this.encryption_key);
-        outputSerializedData.writeByteArray(this.encryption_iv);
-        Vector.serialize(outputSerializedData, this.file_hashes);
+    public static kld a(InputSerializedData inputSerializedData, int i, boolean z) {
+        kld mldVar;
+        if (i == -1803769784) {
+            mldVar = new mld();
+        } else if (i != -858565059) {
+            mldVar = i != -534646026 ? null : new lld();
+        } else {
+            mldVar = new nld();
+            mldVar.users = new ArrayList<>();
+        }
+        return (kld) TLObject.TLdeserialize("messages.BotResults", mldVar, inputSerializedData, i, z);
     }
 }

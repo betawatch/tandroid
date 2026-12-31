@@ -1,13 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public interface zb4 {
-    public static final jbi v = new jbi(20);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class zb4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ec4 b;
 
-    e0f Z0(int i, int i2);
+    public /* synthetic */ zb4(ec4 ec4Var, byte b) {
+        this.a = b;
+        this.b = ec4Var;
+    }
 
-    void h1(b9a b9aVar);
-
-    void z0();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 0;
+        ec4 ec4Var = this.b;
+        switch (b) {
+            case 0:
+                ec4Var.a0 = false;
+                ec4Var.W = true;
+                ec4Var.h();
+                break;
+            default:
+                ec4Var.post(new zb4(ec4Var, b2));
+                break;
+        }
+    }
 }

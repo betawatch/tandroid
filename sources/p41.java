@@ -1,27 +1,90 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class p41 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ v31 b;
+import android.os.Bundle;
+import android.os.SharedMemory;
+import android.system.OsConstants;
+import java.nio.ByteBuffer;
 
-    public /* synthetic */ p41(v31 v31Var, byte b) {
-        this.a = b;
-        this.b = v31Var;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class p41 {
+    public final SharedMemory a;
+
+    public p41(SharedMemory sharedMemory) {
+        this.a = sharedMemory;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        v31 v31Var = this.b;
-        switch (b) {
-            case 0:
-                v31Var.performHapticFeedback(3, 2);
-                break;
-            default:
-                v31Var.performHapticFeedback(3, 2);
-                break;
+    public static p41 a(byte[] bArr) {
+        SharedMemory sharedMemory;
+        try {
+            sharedMemory = SharedMemory.create("BundleableByteArray", bArr.length);
+        } catch (Exception e) {
+            e = e;
+            sharedMemory = null;
+        }
+        try {
+            ByteBuffer mapReadWrite = sharedMemory.mapReadWrite();
+            mapReadWrite.put(bArr);
+            SharedMemory.unmap(mapReadWrite);
+            sharedMemory.setProtect(OsConstants.PROT_READ);
+            return new p41(sharedMemory);
+        } catch (Exception e2) {
+            e = e2;
+            log.h("BundleableByteArray", "Failed to allocate shared memory for byte array, size=" + bArr.length, e);
+            if (sharedMemory != null) {
+                sharedMemory.close();
+            }
+            return null;
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:21:0x003c  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static byte[] b(Bundle bundle) {
+        ByteBuffer byteBuffer;
+        Throwable th;
+        SharedMemory sharedMemory = (SharedMemory) bundle.getParcelable(r41.f);
+        if (sharedMemory == null) {
+            return null;
+        }
+        try {
+            byteBuffer = sharedMemory.mapReadOnly();
+            try {
+                try {
+                    byte[] bArr = new byte[sharedMemory.getSize()];
+                    byteBuffer.get(bArr);
+                    SharedMemory.unmap(byteBuffer);
+                    sharedMemory.close();
+                    return bArr;
+                } catch (Exception e) {
+                    e = e;
+                    log.h("BundleableByteArray", "Failed to read byte array from shared memory", e);
+                    if (byteBuffer != null) {
+                        SharedMemory.unmap(byteBuffer);
+                    }
+                    sharedMemory.close();
+                    return null;
+                }
+            } catch (Throwable th2) {
+                th = th2;
+                if (byteBuffer != null) {
+                    SharedMemory.unmap(byteBuffer);
+                }
+                sharedMemory.close();
+                throw th;
+            }
+        } catch (Exception e2) {
+            e = e2;
+            byteBuffer = null;
+        } catch (Throwable th3) {
+            byteBuffer = null;
+            th = th3;
+            if (byteBuffer != null) {
+            }
+            sharedMemory.close();
+            throw th;
         }
     }
 }

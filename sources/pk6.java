@@ -1,225 +1,139 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.os.SystemClock;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
+import java.io.Serializable;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class pk6 extends FrameLayout {
-    public static lp4 y;
-    public final vo a;
-    public final vo b;
-    public final cg0 c;
-    public final ShapeDrawable d;
-    public boolean e;
-    public final ule f;
-    public boolean h;
-    public CharSequence n;
-    public String r;
-    public String s;
-    public float w;
-    public ValueAnimator x;
+public final /* synthetic */ class pk6 implements RequestDelegate {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ Serializable b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ Serializable d;
+    public final /* synthetic */ ss7 e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object g;
+    public final /* synthetic */ Object h;
 
-    public pk6(Context context, ule uleVar) {
-        super(context);
-        this.w = 0.0f;
-        this.f = uleVar;
-        cg0 cg0Var = new cg0(context);
-        this.c = cg0Var;
-        ShapeDrawable I = yle.I(nm.M(42.0f), -1);
-        this.d = I;
-        cg0Var.setBackground(I);
-        cg0Var.u(nm.M(30.0f), nm.M(30.0f));
-        boolean z = fj6.a0;
-        addView(cg0Var, euh.d(42, 42.0f, (z ? 5 : 3) | 48, z ? 0.0f : 15.0f, 11.0f, z ? 15.0f : 0.0f, 0.0f));
-        vo voVar = new vo(context, true, true, true);
-        this.a = voVar;
-        i63 i63Var = i63.h;
-        voVar.b(0.4f, 350L, i63Var);
-        voVar.setScaleProperty(0.6f);
-        voVar.setTextSize(nm.M(16.0f));
-        voVar.setEllipsizeByGradient(true);
-        ane.U(voVar, yle.A6, uleVar);
-        voVar.setTypeface(nm.o());
-        voVar.setGravity(fj6.a0 ? 5 : 3);
-        voVar.getDrawable().N = nm.q.x;
-        ex7.i(voVar);
-        boolean z2 = fj6.a0;
-        addView(voVar, euh.d(-1, 22.0f, (z2 ? 5 : 3) | 48, z2 ? 16 : 73, 10.0f, z2 ? 73 : 16, 0.0f));
-        vo voVar2 = new vo(context, true, true, true);
-        this.b = voVar2;
-        voVar2.setScaleProperty(0.6f);
-        voVar2.b(0.4f, 350L, i63Var);
-        voVar2.setTextSize(nm.M(14.0f));
-        voVar2.setEllipsizeByGradient(true);
-        ane.U(voVar2, yle.u6, uleVar);
-        voVar2.setGravity(fj6.a0 ? 5 : 3);
-        boolean z3 = fj6.a0;
-        addView(voVar2, euh.d(-1, 20.0f, (z3 ? 5 : 3) | 48, z3 ? 16 : 73, 35.0f, z3 ? 73 : 16, 0.0f));
-        cg0Var.setAlpha(this.w);
-        voVar.setAlpha(this.w);
-        voVar2.setAlpha(this.w);
+    public /* synthetic */ pk6(yk6 yk6Var, l6c l6cVar, j6c j6cVar, String str, boolean z, String str2, vvd vvdVar) {
+        this.e = yk6Var;
+        this.f = l6cVar;
+        this.g = j6cVar;
+        this.b = str;
+        this.c = z;
+        this.d = str2;
+        this.h = vvdVar;
     }
 
-    public final void a(TLRPC.TL_messageMediaVenue tL_messageMediaVenue, int i, boolean z, boolean z2) {
-        String str;
-        CharSequence charSequence;
-        this.e = z;
-        vo voVar = this.a;
-        if (tL_messageMediaVenue != null) {
-            if (TextUtils.equals(this.r, tL_messageMediaVenue.emoji) && TextUtils.equals(this.s, tL_messageMediaVenue.title)) {
-                charSequence = this.n;
-            } else {
-                charSequence = tL_messageMediaVenue.title;
-                if (!TextUtils.isEmpty(tL_messageMediaVenue.emoji)) {
-                    charSequence = oz3.m(tL_messageMediaVenue.emoji + " " + ((Object) charSequence), voVar.getPaint().getFontMetricsInt(), false, null, 0);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, jxb jxbVar) {
+        int i;
+        int i2;
+        int i3;
+        boolean[] zArr;
+        switch (this.a) {
+            case 0:
+                yk6 yk6Var = (yk6) this.e;
+                l6c l6cVar = (l6c) this.f;
+                j6c j6cVar = (j6c) this.g;
+                String str = (String) this.b;
+                boolean z = this.c;
+                String str2 = (String) this.d;
+                vvd vvdVar = (vvd) this.h;
+                tl6 tl6Var = yk6Var.y0;
+                if (tLObject instanceof g8d) {
+                    i3 = ((e) tl6Var).currentAccount;
+                    hoa n = hoa.n(i3);
+                    g8d g8dVar = (g8d) tLObject;
+                    int i4 = (l6cVar == null || (l6cVar.flags & 2) == 0) ? (j6cVar == null || (j6cVar.flags & 1) == 0) ? -1 : j6cVar.subscription_id : l6cVar.matched_subscription_id;
+                    tq3 tq3Var = Utilities.d;
+                    mga mgaVar = new mga((Object) n, i4, (Object) g8dVar, (Object) str, (byte) 6);
+                    str = str;
+                    tq3Var.b(mgaVar);
+                } else if (jxbVar != null) {
+                    i = ((e) tl6Var).currentAccount;
+                    Utilities.d.b(new lea(hoa.n(i), jxbVar, str, (byte) 9));
                 }
-                this.r = tL_messageMediaVenue.emoji;
-                this.s = tL_messageMediaVenue.title;
-                this.n = charSequence;
-            }
-            voVar.c(charSequence, this.h && !fj6.a0 && z2, true);
-        }
-        vo voVar2 = this.b;
-        if (tL_messageMediaVenue != null) {
-            voVar2.c(tL_messageMediaVenue.address, this.h && !fj6.a0 && z2, true);
-        }
-        int i2 = i % 7;
-        int i3 = i2 != 0 ? i2 != 1 ? i2 != 2 ? i2 != 3 ? i2 != 4 ? i2 != 5 ? -1285237 : -12338729 : -7900675 : -13187226 : -12214795 : -868277 : -1351584;
-        cg0 cg0Var = this.c;
-        if (tL_messageMediaVenue != null && (str = tL_messageMediaVenue.icon) != null) {
-            if ("pin".equals(str) || "city".equals(tL_messageMediaVenue.icon) || "country".equals(tL_messageMediaVenue.icon) || tL_messageMediaVenue.icon.startsWith("emoji")) {
-                Drawable mutate = getResources().getDrawable("city".equals(tL_messageMediaVenue.icon) ? R.drawable.location_city : "country".equals(tL_messageMediaVenue.icon) ? R.drawable.location_country : R.drawable.pin).mutate();
-                ane.x(this, mutate, yle.Wi, this.f, PorterDuff.Mode.MULTIPLY);
-                wo2 wo2Var = new wo2(yle.I(nm.M(42.0f), 0), mutate);
-                int M = nm.M(42.0f);
-                int M2 = nm.M(42.0f);
-                wo2Var.h = M;
-                wo2Var.n = M2;
-                int M3 = nm.M(24.0f);
-                int M4 = nm.M(24.0f);
-                wo2Var.e = M3;
-                wo2Var.f = M4;
-                cg0Var.setImageDrawable(wo2Var);
-            } else {
-                cg0Var.p(tL_messageMediaVenue.icon, null, null);
-            }
-        }
-        this.d.getPaint().setColor(i3);
-        setWillNotDraw(false);
-        setClickable(tL_messageMediaVenue == null);
-        ValueAnimator valueAnimator = this.x;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        boolean z3 = tL_messageMediaVenue == null;
-        final float f = this.w;
-        final float f2 = z3 ? 0.0f : 1.0f;
-        final long abs = (long) (Math.abs(f - f2) * 150.0f);
-        this.x = ValueAnimator.ofFloat(f, f2);
-        final long elapsedRealtime = SystemClock.elapsedRealtime();
-        this.x.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: ok6
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-            public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                float elapsedRealtime2 = SystemClock.elapsedRealtime() - elapsedRealtime;
-                long j = abs;
-                float V1 = nm.V1(f, f2, j > 0 ? Math.min(Math.max(elapsedRealtime2 / j, 0.0f), 1.0f) : 1.0f);
-                pk6 pk6Var = pk6.this;
-                pk6Var.w = V1;
-                pk6Var.c.setAlpha(V1);
-                pk6Var.a.setAlpha(pk6Var.w);
-                pk6Var.b.setAlpha(pk6Var.w);
-                pk6Var.invalidate();
-            }
-        });
-        this.x.setDuration(z3 ? Long.MAX_VALUE : abs);
-        this.x.start();
-        cg0Var.setAlpha(f);
-        voVar.setAlpha(f);
-        voVar2.setAlpha(f);
-        try {
-            try {
-                if (tL_messageMediaVenue == null) {
-                    setContentDescription(null);
+                if (!z || jxbVar == null || !"SIM_BIND_STORE_FAILED".equals(jxbVar.text)) {
+                    pm.h3(new dk6(yk6Var, jxbVar, vvdVar, (byte) 3));
+                    break;
                 } else {
-                    StringBuilder sb = new StringBuilder();
-                    if (tL_messageMediaVenue != null && !TextUtils.isEmpty(tL_messageMediaVenue.title)) {
-                        sb.append(tL_messageMediaVenue.title);
-                    }
-                    String str2 = tL_messageMediaVenue != null ? tL_messageMediaVenue.address : null;
-                    if (!TextUtils.isEmpty(str2)) {
-                        if (sb.length() > 0) {
-                            sb.append(", ");
-                        }
-                        sb.append((CharSequence) str2);
-                    }
-                    setContentDescription(sb.length() > 0 ? sb.toString() : null);
+                    i2 = ((e) tl6Var).currentAccount;
+                    hoa.n(i2).u(null);
+                    pm.i3(new t05((Object) yk6Var, (Object) str2, (Object) j6cVar, (Object) l6cVar, (Object) str, (byte) 20), 2000L);
+                    break;
                 }
-            } catch (Exception unused) {
-            }
-        } catch (Exception unused2) {
-            setContentDescription(null);
+                break;
+            case 1:
+                pm.h3(new eu6((d57) this.e, (String) this.b, this.c, tLObject, (s8d) this.f, (String) this.d, (wi7) this.g, (String) this.h, (byte) 4));
+                break;
+            default:
+                hba hbaVar = (hba) this.e;
+                ArrayList arrayList = (ArrayList) this.f;
+                TLMethod tLMethod = (TLMethod) this.g;
+                ArrayList arrayList2 = (ArrayList) this.b;
+                ArrayList arrayList3 = (ArrayList) this.d;
+                waa waaVar = (waa) this.h;
+                boolean z2 = this.c;
+                if (jxbVar != null && nf4.r(jxbVar.text)) {
+                    int c = nf4.c(jxbVar.text);
+                    if (arrayList == null) {
+                        if (waaVar != null) {
+                            if (!((c < 0 || (zArr = waaVar.s) == null || c >= zArr.length) ? waaVar.r : zArr[c])) {
+                                if (c < 0) {
+                                    waaVar.r = true;
+                                } else {
+                                    boolean[] zArr2 = waaVar.s;
+                                    if (zArr2 == null) {
+                                        zArr2 = new boolean[waaVar.x.size()];
+                                        waaVar.s = zArr2;
+                                    }
+                                    zArr2[c] = true;
+                                }
+                                pm.h3(new j75(hbaVar, tLMethod, c, waaVar, arrayList2, z2, (byte) 3));
+                                break;
+                            }
+                        }
+                    } else {
+                        ArrayList arrayList4 = new ArrayList(arrayList);
+                        if (c >= 0) {
+                            int i5 = 0;
+                            while (i5 < arrayList4.size()) {
+                                arrayList4.set(i5, c == i5 ? arrayList4.get(i5) : null);
+                                i5++;
+                            }
+                        }
+                        hbaVar.getFileRefController().u(new Object[]{tLMethod, arrayList2, arrayList3, arrayList4, waaVar, Boolean.valueOf(z2)}, arrayList4);
+                        break;
+                    }
+                }
+                pm.h3(new eaa(hbaVar, jxbVar, tLObject, z2, arrayList2, arrayList3, tLMethod));
+                break;
         }
-        invalidate();
     }
 
-    public cg0 getImageView() {
-        return this.c;
+    public /* synthetic */ pk6(d57 d57Var, String str, boolean z, s8d s8dVar, String str2, wi7 wi7Var, String str3) {
+        this.e = d57Var;
+        this.b = str;
+        this.c = z;
+        this.f = s8dVar;
+        this.d = str2;
+        this.g = wi7Var;
+        this.h = str3;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        lp4 lp4Var = y;
-        ule uleVar = this.f;
-        if (lp4Var == null) {
-            lp4 lp4Var2 = new lp4(getContext(), uleVar);
-            y = lp4Var2;
-            lp4Var2.setIsSingleCell(true);
-        }
-        int indexOfChild = getParent() instanceof ViewGroup ? ((ViewGroup) getParent()).indexOfChild(this) : 0;
-        lp4 lp4Var3 = y;
-        int measuredWidth = getMeasuredWidth();
-        int measuredHeight = getMeasuredHeight();
-        int M = nm.M(56.0f);
-        lp4Var3.S = measuredWidth;
-        lp4Var3.T = measuredHeight;
-        lp4Var3.U = M * (-indexOfChild);
-        y.setViewType(4);
-        y.updateColors();
-        y.f();
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - this.w) * 255.0f), 31);
-        canvas.translate(nm.M(2.0f), nu8.E(56.0f, getMeasuredHeight(), 2));
-        y.draw(canvas);
-        canvas.restore();
-        super.onDraw(canvas);
-        if (this.e) {
-            Paint c = uleVar == null ? null : uleVar.c("paintDivider");
-            if (c == null) {
-                c = yle.h0;
-            }
-            canvas.drawLine(fj6.a0 ? 0.0f : nm.M(72.0f), getHeight() - 1, fj6.a0 ? getWidth() - nm.M(72.0f) : getWidth(), getHeight() - 1, c);
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(64.0f) + (this.e ? 1 : 0), TLObject.FLAG_30));
-    }
-
-    public void setAllowTextAnimation(boolean z) {
-        this.h = z;
+    public /* synthetic */ pk6(hba hbaVar, ArrayList arrayList, TLMethod tLMethod, ArrayList arrayList2, ArrayList arrayList3, waa waaVar, boolean z) {
+        this.e = hbaVar;
+        this.f = arrayList;
+        this.g = tLMethod;
+        this.b = arrayList2;
+        this.d = arrayList3;
+        this.h = waaVar;
+        this.c = z;
     }
 }

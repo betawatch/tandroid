@@ -1,38 +1,33 @@
 // default package
 
-import j$.util.Objects;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class bn7 {
-    public long a;
-    public long b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class bn7 extends zef {
+    public static final /* synthetic */ int b = 0;
 
-    public static bn7 a(long j, long j2) {
-        bn7 bn7Var = new bn7();
-        bn7Var.a = j;
-        bn7Var.b = j2;
-        return bn7Var;
+    static {
+        zef.h(new bn7());
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // zef
+    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
+        cn7 cn7Var = (cn7) view;
+        cn7Var.a(affVar.d, affVar.A, (bbb) affVar.H);
+        cn7Var.b(affVar.e, false);
+        boolean z2 = affVar.f;
+        if (cn7Var.h != z2) {
+            cn7Var.h = z2;
+            cn7Var.J.a(z2);
+            cn7Var.invalidate();
         }
-        if (obj != null && bn7.class == obj.getClass()) {
-            bn7 bn7Var = (bn7) obj;
-            if (this.a == bn7Var.a && this.b == bn7Var.b) {
-                return true;
-            }
-        }
-        return false;
+        cn7Var.setOnCheckboxClick(affVar.E);
     }
 
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b));
-    }
-
-    public final String toString() {
-        return "TopicKey{dialogId=" + this.a + ", topicId=" + this.b + '}';
+    @Override // zef
+    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
+        return new cn7(context, wueVar);
     }
 }

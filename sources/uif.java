@@ -1,65 +1,27 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Outline;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.os.Build;
-import android.os.Looper;
-import android.view.ViewOutlineProvider;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class uif implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ajf b;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public abstract class uif {
-    public static final hk a = new hk(23);
-    public static final hk b = new hk(24);
-    private static Path c;
-    public static Outline d;
-    public static Rect e;
+    public /* synthetic */ uif(ajf ajfVar, byte b) {
+        this.a = b;
+        this.b = ajfVar;
+    }
 
-    public static void a(Canvas canvas, ae8 ae8Var, mc7 mc7Var) {
-        Path path;
-        Outline outline;
-        Rect rect;
-        ViewOutlineProvider outlineProvider = ae8Var.getOutlineProvider();
-        if (canvas.isHardwareAccelerated() || Build.VERSION.SDK_INT < 24 || !ae8Var.getClipToOutline() || outlineProvider == null) {
-            mc7Var.a(canvas);
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ajf ajfVar = this.b;
+        switch (b) {
+            case 0:
+                ajfVar.S1.O(true);
+                break;
+            default:
+                ajfVar.S1.O(false);
+                break;
         }
-        if (Looper.myLooper() == Looper.getMainLooper()) {
-            if (c == null) {
-                c = new Path();
-                d = new Outline();
-                e = new Rect();
-            }
-            path = c;
-            outline = d;
-            rect = e;
-            outline.setEmpty();
-            rect.setEmpty();
-        } else {
-            path = new Path();
-            outline = new Outline();
-            rect = new Rect();
-        }
-        Path path2 = path;
-        outlineProvider.getOutline(ae8Var, outline);
-        path2.rewind();
-        if (outline.isEmpty() || !outline.getRect(rect)) {
-            mc7Var.a(canvas);
-            return;
-        }
-        float radius = outline.getRadius();
-        float f = rect.left;
-        float f2 = rect.top;
-        if (radius > 0.0f) {
-            path2.addRoundRect(f, f2, rect.right, rect.bottom, radius, radius, Path.Direction.CW);
-        } else {
-            path2.addRect(f, f2, rect.right, rect.bottom, Path.Direction.CW);
-        }
-        int save = canvas.save();
-        canvas.clipPath(path2);
-        mc7Var.a(canvas);
-        canvas.restoreToCount(save);
     }
 }

@@ -1,31 +1,19 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class xnh {
-    public static String a(byte[] bArr) {
-        StringBuilder sb = new StringBuilder(bArr.length << 1);
-        for (byte b : bArr) {
-            sb.append(String.format("%02x", Byte.valueOf(b)));
-        }
-        return sb.toString();
+public final class xnh implements lw7 {
+    public static final xnh a = new xnh();
+
+    static {
+        emg.o(emg.i(vvg.class, new qtg(1)));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static long[] b(Serializable serializable) {
-        if (!(serializable instanceof int[])) {
-            if (serializable instanceof long[]) {
-                return (long[]) serializable;
-            }
-            return null;
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        int[] iArr = (int[]) serializable;
-        long[] jArr = new long[iArr.length];
-        for (int i = 0; i < iArr.length; i++) {
-            jArr[i] = iArr[i];
-        }
-        return jArr;
+        throw null;
     }
 }

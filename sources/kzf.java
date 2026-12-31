@@ -1,110 +1,40 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.os.Build;
-import android.text.TextUtils;
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes3.dex */
-public final class kzf extends TLObject {
-    public long a = System.currentTimeMillis();
-    public String b;
-    public String c;
-    public String d;
-    public int e;
-    public int f;
-    public Bitmap i;
-    public byte[] j;
+public final class kzf extends FrameLayout {
+    public View a;
+    public float b;
+    public int c;
+    public final gc d;
+    public final /* synthetic */ wzf e;
 
-    public static kzf a(dx0 dx0Var) {
-        kzf kzfVar = new kzf();
-        String L0 = nm.L0(dx0Var.getUrl(), true);
-        kzfVar.b = L0;
-        if (TextUtils.isEmpty(L0)) {
-            return null;
-        }
-        if (dx0Var.N) {
-            kzfVar.c = dx0Var.O;
-        }
-        kzfVar.d = dx0Var.r;
-        if (dx0Var.s) {
-            kzfVar.e = dx0Var.x;
-        }
-        if (dx0Var.w) {
-            kzfVar.f = dx0Var.y;
-        }
-        if (dx0Var.Q) {
-            kzfVar.i = dx0Var.S;
-        }
-        return kzfVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kzf(wzf wzfVar, Context context) {
+        super(context);
+        this.e = wzfVar;
+        this.d = new gc(this, (byte) 14);
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.a = inputSerializedData.readInt64(z);
-        this.b = inputSerializedData.readString(z);
-        this.c = inputSerializedData.readString(z);
-        this.d = inputSerializedData.readString(z);
-        this.e = inputSerializedData.readInt32(z);
-        this.f = inputSerializedData.readInt32(z);
-        if (inputSerializedData.readInt32(z) == 1450380236) {
-            this.i = null;
-        } else {
-            this.j = inputSerializedData.readByteArray(z);
-            this.i = BitmapFactory.decodeStream(new ByteArrayInputStream(this.j));
-        }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        getViewTreeObserver().addOnPreDrawListener(this.d);
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        Bitmap.CompressFormat compressFormat;
-        outputSerializedData.writeInt64(this.a);
-        String str = this.b;
-        if (str == null) {
-            str = "";
-        }
-        outputSerializedData.writeString(str);
-        String str2 = this.c;
-        if (str2 == null) {
-            str2 = "";
-        }
-        outputSerializedData.writeString(str2);
-        String str3 = this.d;
-        outputSerializedData.writeString(str3 != null ? str3 : "");
-        outputSerializedData.writeInt32(this.e);
-        outputSerializedData.writeInt32(this.f);
-        if (this.i == null) {
-            outputSerializedData.writeInt32(1450380236);
-            return;
-        }
-        outputSerializedData.writeInt32(953850003);
-        byte[] bArr = this.j;
-        if (bArr != null) {
-            outputSerializedData.writeByteArray(bArr);
-            return;
-        }
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        int i = Build.VERSION.SDK_INT;
-        Bitmap bitmap = this.i;
-        if (i >= 30) {
-            compressFormat = Bitmap.CompressFormat.WEBP_LOSSY;
-            bitmap.compress(compressFormat, 80, byteArrayOutputStream);
-        } else {
-            bitmap.compress(Bitmap.CompressFormat.WEBP, 80, byteArrayOutputStream);
-        }
-        byte[] byteArray = byteArrayOutputStream.toByteArray();
-        this.j = byteArray;
-        outputSerializedData.writeByteArray(byteArray);
-        try {
-            byteArrayOutputStream.close();
-        } catch (Exception e) {
-            ug4.g(e, true);
-        }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        getViewTreeObserver().removeOnPreDrawListener(this.d);
+        super.onDetachedFromWindow();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.e.m1();
     }
 }

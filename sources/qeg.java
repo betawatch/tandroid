@@ -1,36 +1,33 @@
 // default package
 
-import java.util.Iterator;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class qeg extends udg {
-    public final transient xeg r;
-    public final transient ueg s;
+public final class qeg extends meg {
+    public final /* synthetic */ TaskCompletionSource h;
+    public final /* synthetic */ meg n;
+    public final /* synthetic */ bdg r;
 
-    public qeg(xeg xegVar, ueg uegVar) {
-        super((byte) 2);
-        this.r = xegVar;
-        this.s = uegVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qeg(bdg bdgVar, TaskCompletionSource taskCompletionSource, TaskCompletionSource taskCompletionSource2, meg megVar) {
+        super(taskCompletionSource);
+        this.h = taskCompletionSource2;
+        this.n = megVar;
+        this.r = bdgVar;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.r.get(obj) != null;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return this.s.listIterator(0);
-    }
-
-    @Override // o5g
-    public final int p(Object[] objArr) {
-        return this.s.p(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.r.h;
+    @Override // meg
+    public final void b() {
+        synchronized (this.r.f) {
+            bdg bdgVar = this.r;
+            TaskCompletionSource taskCompletionSource = this.h;
+            bdgVar.e.add(taskCompletionSource);
+            taskCompletionSource.getTask().addOnCompleteListener(new xc9(bdgVar, taskCompletionSource, (byte) 23));
+            if (this.r.l.getAndIncrement() > 0) {
+                this.r.b.b("Already connected to the service.", new Object[0]);
+            }
+            bdg.b(this.r, this.n);
+        }
     }
 }

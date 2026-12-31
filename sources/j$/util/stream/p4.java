@@ -1,79 +1,77 @@
 package j$.util.stream;
 
 import j$.util.function.Consumer$-CC;
+import j$.util.function.IntConsumer$-CC;
 import java.util.function.Consumer;
-import java.util.function.LongBinaryOperator;
-import java.util.function.LongConsumer;
+import java.util.function.IntConsumer;
+import java.util.function.ObjIntConsumer;
+import java.util.function.Supplier;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class p4 implements r4, m5 {
-    public long a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ LongBinaryOperator c;
+public final class p4 extends t4 implements s4, n5 {
+    public final /* synthetic */ Supplier b;
+    public final /* synthetic */ ObjIntConsumer c;
+    public final /* synthetic */ r d;
 
-    public p4(long j, LongBinaryOperator longBinaryOperator) {
-        this.b = j;
-        this.c = longBinaryOperator;
+    public p4(Supplier supplier, ObjIntConsumer objIntConsumer, r rVar) {
+        this.b = supplier;
+        this.c = objIntConsumer;
+        this.d = rVar;
     }
 
-    @Override // j$.util.stream.n5
-    public final void accept(long j) {
-        this.a = this.c.applyAsLong(this.a, j);
+    @Override // j$.util.stream.p5
+    public final void accept(int i) {
+        this.c.accept(this.a, i);
     }
 
     public final /* synthetic */ Consumer andThen(Consumer consumer) {
         return Consumer$-CC.$default$andThen(this, consumer);
     }
 
-    @Override // java.util.function.Supplier
-    public final Object get() {
-        return Long.valueOf(this.a);
-    }
-
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final void n(long j) {
-        this.a = this.b;
+        this.a = this.b.get();
     }
 
     @Override // j$.util.stream.n5
+    public final /* synthetic */ void o(Integer num) {
+        x3.g(this, num);
+    }
+
+    @Override // j$.util.stream.p5
     public final boolean q() {
         return false;
     }
 
-    @Override // j$.util.stream.r4
-    public final void w(r4 r4Var) {
-        accept(((p4) r4Var).a);
+    @Override // j$.util.stream.s4
+    public final void w(s4 s4Var) {
+        this.a = this.d.apply(this.a, ((p4) s4Var).a);
     }
 
-    @Override // j$.util.stream.m5
-    public final /* synthetic */ void x(Long l) {
-        w3.i(this, l);
+    public final /* synthetic */ IntConsumer andThen(IntConsumer intConsumer) {
+        return IntConsumer$-CC.$default$andThen(this, intConsumer);
     }
 
-    public final /* synthetic */ LongConsumer andThen(LongConsumer longConsumer) {
-        return j$.time.a.c(this, longConsumer);
-    }
-
-    @Override // j$.util.stream.n5
-    public final /* synthetic */ void accept(int i) {
-        w3.k();
+    @Override // j$.util.stream.p5
+    public final /* synthetic */ void accept(long j) {
+        x3.l();
         throw null;
     }
 
     @Override // java.util.function.Consumer
     /* renamed from: accept */
     public final /* bridge */ /* synthetic */ void x(Object obj) {
-        x((Long) obj);
+        o((Integer) obj);
     }
 
-    @Override // j$.util.stream.n5, j$.util.stream.k5, java.util.function.DoubleConsumer
+    @Override // j$.util.stream.p5
     public final /* synthetic */ void accept(double d) {
-        w3.d();
+        x3.d();
         throw null;
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final void end() {
     }
 }

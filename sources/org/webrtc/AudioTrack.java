@@ -3,11 +3,11 @@ package org.webrtc;
 import org.webrtc.AudioTrack;
 import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes3.dex */
 public class AudioTrack extends MediaStreamTrack {
 
-    /* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+    /* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
     interface Natives {
         void setVolume(long j, double d);
     }
@@ -26,7 +26,7 @@ public class AudioTrack extends MediaStreamTrack {
     }
 
     public void setVolume(final double d) {
-        this.lifecycleLock.run(new NativeLifecycleLock.NativePointerRunnable() { // from class: f60
+        this.lifecycleLock.run(new NativeLifecycleLock.NativePointerRunnable() { // from class: a60
             @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
             public final void run(long j) {
                 AudioTrack.lambda$setVolume$0(d, j);

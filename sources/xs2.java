@@ -1,33 +1,50 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ComposeShader;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.Shader;
+import java.util.concurrent.TimeUnit;
+import java.util.function.LongSupplier;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes3.dex */
-public final class xs2 extends ws2 {
-    public final rma d;
+public final class xs2 extends is2 {
+    public int d;
+    public ts e;
+    public TimeUnit f;
 
-    public xs2() {
-        super((byte) 0);
-        this.d = new rma(Shader.TileMode.CLAMP);
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r4v1, types: [ws2] */
+    /* JADX WARN: Type inference failed for: r5v0, types: [is2, xs2] */
+    public final ys2 u(oh2 oh2Var) {
+        if (this.e == null) {
+            long j = this.d;
+            r(j >= 0 && j <= Long.MAX_VALUE, Long.valueOf(j));
+        }
+        if (this.f == null) {
+            throw new IllegalStateException("ConfigTime " + s() + " without a unit");
+        }
+        String s = s();
+        ts tsVar = this.e;
+        if (tsVar == null) {
+            final long j2 = this.d;
+            tsVar = new LongSupplier(j2) { // from class: ws2
+                public final /* synthetic */ int a;
+
+                {
+                    this.a = (int) j2;
+                }
+
+                @Override // java.util.function.LongSupplier
+                public final long getAsLong() {
+                    return this.a;
+                }
+            };
+        }
+        ys2 ys2Var = new ys2(s, tsVar, this.f, this.a);
+        q(oh2Var, ys2Var);
+        return ys2Var;
     }
 
-    @Override // exf
-    public final void Z(Canvas canvas, rwf rwfVar) {
-        Paint paint = (Paint) this.a;
-        boolean r = r(rwfVar.c(), rwfVar);
-        Bitmap a = rwfVar.a();
-        rma rmaVar = this.d;
-        boolean c = r | rmaVar.c(a);
-        rmaVar.d.setLocalMatrix(rwfVar.c);
-        if (c || paint.getShader() == null) {
-            paint.setShader(new ComposeShader(rmaVar.d, ((rma) this.b).d, PorterDuff.Mode.SRC_OVER));
-        }
-        c(canvas, rwfVar);
+    public final void v(long j) {
+        this.d = (int) j;
+        this.e = null;
     }
 }

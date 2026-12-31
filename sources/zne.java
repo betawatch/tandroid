@@ -1,45 +1,30 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class zne extends AnimatorListenerAdapter {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ ooe e;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class zne extends TLMethod {
+    public ArrayList<String> msg_hash;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public zne(ooe ooeVar, boolean z, int i, int i2, boolean z2) {
-        this.e = ooeVar;
-        this.a = z;
-        this.b = i;
-        this.c = i2;
-        this.d = z2;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return hvd.a(inputSerializedData, i, z);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        ooe ooeVar = this.e;
-        ooeVar.w1 = null;
-        FrameLayout[] frameLayoutArr = ooeVar.Q0;
-        int i = this.c;
-        boolean z = this.b;
-        if (!this.a) {
-            frameLayoutArr[i].setVisibility(4);
-        } else if (frameLayoutArr[z ? 1 : 0].getVisibility() == 0) {
-            frameLayoutArr[z ? 1 : 0].setAlpha(1.0f);
-            frameLayoutArr[z ? 1 : 0].setVisibility(4);
-        }
-        byte b = ooeVar.b;
-        if (b == 1 || b == 2) {
-            ooeVar.O0[this.d ? (char) 0 : (char) 2].setVisibility(4);
-        } else if (i == 1) {
-            frameLayoutArr[z ? 1 : 0].setAlpha(0.0f);
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "wallet.getTransactionsByMsgHash";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1497663139);
+        Vector.serializeString(outputSerializedData, this.msg_hash);
     }
 }

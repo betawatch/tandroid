@@ -1,98 +1,46 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class aq7 extends Drawable {
-    public zp7 a;
-    public final Paint b;
-    public int c;
-    public int d;
-    public final long e;
-    public int f;
+public final /* synthetic */ class aq7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rq7 b;
+    public final /* synthetic */ sq7 c;
 
-    public aq7() {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = ex7.d4;
-        this.d = ex7.d4;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(nm.M(1.0f));
-        this.e = System.currentTimeMillis();
+    public /* synthetic */ aq7(rq7 rq7Var, sq7 sq7Var, byte b) {
+        this.a = b;
+        this.b = rq7Var;
+        this.c = sq7Var;
     }
 
-    public final void a(int i) {
-        if (i != this.f) {
-            int alpha = Color.alpha(i);
-            this.d = alpha;
-            this.b.setColor(so2.p(i, (int) ((alpha / 255.0f) * this.c)));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        sq7 sq7Var = this.c;
+        rq7 rq7Var = this.b;
+        switch (b) {
+            case 0:
+                rq7Var.E0(sq7Var.g);
+                break;
+            case 1:
+                rq7Var.E0(sq7Var.h);
+                break;
+            case 2:
+                rq7Var.E0(sq7Var.d);
+                break;
+            default:
+                rq7Var.getClass();
+                if (!sq7Var.j) {
+                    sq7Var.j = true;
+                    for (int i = 0; i < 2; i++) {
+                        mq7 mq7Var = rq7Var.b[i].h;
+                        if (mq7Var != null) {
+                            mq7Var.j3.O(true);
+                        }
+                    }
+                    break;
+                }
+                break;
         }
-        this.f = i;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        int min = Math.min(bounds.width(), bounds.height());
-        float centerX = bounds.centerX();
-        float centerY = bounds.centerY();
-        float M = (min >> 1) - nm.M(0.5f);
-        Paint paint = this.b;
-        canvas.drawCircle(centerX, centerY, M, paint);
-        long currentTimeMillis = System.currentTimeMillis();
-        canvas.save();
-        long j = this.e;
-        canvas.rotate((((currentTimeMillis - j) % 1500.0f) * 360.0f) / 1500.0f, bounds.centerX(), bounds.centerY());
-        canvas.drawLine(bounds.centerX(), bounds.centerY(), bounds.centerX(), bounds.centerY() - nm.M(3.0f), paint);
-        canvas.restore();
-        canvas.save();
-        canvas.rotate((((currentTimeMillis - j) % 4500.0f) * 360.0f) / 4500.0f, bounds.centerX(), bounds.centerY());
-        canvas.drawLine(bounds.centerX(), bounds.centerY(), nm.M(2.3f) + bounds.centerX(), bounds.centerY(), paint);
-        canvas.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final Drawable.ConstantState getConstantState() {
-        zp7 zp7Var = this.a;
-        if (zp7Var != null) {
-            return zp7Var;
-        }
-        zp7 zp7Var2 = new zp7();
-        this.a = zp7Var2;
-        return zp7Var2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return nm.M(12.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return nm.M(12.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        if (this.c != i) {
-            this.c = i;
-            this.b.setAlpha((int) ((this.d / 255.0f) * i));
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

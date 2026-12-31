@@ -1,99 +1,55 @@
 // default package
 
-import android.content.Intent;
-import android.os.Bundle;
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
 import java.util.Iterator;
-import java.util.Map;
-import java.util.WeakHashMap;
+import java.util.Set;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class mtg extends au4 implements fa6 {
-    public static final WeakHashMap p0 = new WeakHashMap();
-    public final so8 o0 = new so8();
+public abstract class mtg extends csg implements Set, j$.util.Set {
+    public transient tsg b;
 
-    @Override // au4
-    public final void A() {
-        this.Y = true;
-        so8 so8Var = this.o0;
-        so8Var.a = (byte) 5;
-        Iterator it = ((Map) so8Var.b).values().iterator();
-        while (it.hasNext()) {
-            ((ba6) it.next()).onDestroy();
+    @Override // java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
+            return true;
         }
-    }
-
-    @Override // au4
-    public final void F() {
-        this.Y = true;
-        so8 so8Var = this.o0;
-        so8Var.a = (byte) 3;
-        Iterator it = ((Map) so8Var.b).values().iterator();
-        while (it.hasNext()) {
-            ((ba6) it.next()).onResume();
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    return containsAll(set);
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
         }
+        return false;
     }
 
-    @Override // au4
-    public final void G(Bundle bundle) {
-        this.o0.c(bundle);
-    }
-
-    @Override // au4
-    public final void H() {
-        this.Y = true;
-        so8 so8Var = this.o0;
-        so8Var.a = (byte) 2;
-        Iterator it = ((Map) so8Var.b).values().iterator();
+    @Override // java.util.Collection, java.util.Set
+    public final int hashCode() {
+        Iterator it = iterator();
+        int i = 0;
         while (it.hasNext()) {
-            ((ba6) it.next()).onStart();
+            Object next = it.next();
+            i += next != null ? next.hashCode() : 0;
         }
+        return i;
     }
 
-    @Override // au4
-    public final void I() {
-        this.Y = true;
-        so8 so8Var = this.o0;
-        so8Var.a = (byte) 4;
-        Iterator it = ((Map) so8Var.b).values().iterator();
-        while (it.hasNext()) {
-            ((ba6) it.next()).onStop();
+    @Override // csg
+    public tsg k() {
+        tsg tsgVar = this.b;
+        if (tsgVar != null) {
+            return tsgVar;
         }
+        tsg n = n();
+        this.b = n;
+        return n;
     }
 
-    @Override // fa6
-    public final void a(String str, ba6 ba6Var) {
-        this.o0.a(str, ba6Var);
-    }
-
-    @Override // fa6
-    public final ba6 b(Class cls, String str) {
-        return (ba6) cls.cast(((Map) this.o0.b).get(str));
-    }
-
-    @Override // au4
-    public final void i(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
-        super.i(str, fileDescriptor, printWriter, strArr);
-        Iterator it = ((Map) this.o0.b).values().iterator();
-        while (it.hasNext()) {
-            ((ba6) it.next()).dump(str, fileDescriptor, printWriter, strArr);
-        }
-    }
-
-    @Override // au4
-    public final void x(int i, int i2, Intent intent) {
-        super.x(i, i2, intent);
-        Iterator it = ((Map) this.o0.b).values().iterator();
-        while (it.hasNext()) {
-            ((ba6) it.next()).onActivityResult(i, i2, intent);
-        }
-    }
-
-    @Override // au4
-    public final void z(Bundle bundle) {
-        super.z(bundle);
-        this.o0.b(bundle);
+    public tsg n() {
+        Object[] array = toArray(csg.a);
+        hsg hsgVar = tsg.b;
+        return tsg.o(array.length, array);
     }
 }

@@ -1,199 +1,163 @@
 // default package
 
-import android.text.SpannableString;
-import android.text.Spanned;
-import android.view.KeyEvent;
-import android.view.View;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class k78 implements w44 {
-    public final /* synthetic */ q78 a;
+public final class k78 {
+    private Path a = new Path();
+    public float b = -1.0f;
+    public final ArrayList c = new ArrayList();
 
-    public k78(q78 q78Var) {
-        this.a = q78Var;
-    }
-
-    @Override // w44
-    public final boolean A() {
-        return false;
-    }
-
-    @Override // w44
-    public final long a() {
-        return 0L;
-    }
-
-    @Override // w44
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // w44
-    public final int d() {
-        return 0;
-    }
-
-    @Override // w44
-    public final boolean e() {
-        return false;
-    }
-
-    @Override // w44
-    public final boolean g() {
-        return false;
-    }
-
-    @Override // w44
-    public final boolean i() {
-        return false;
-    }
-
-    @Override // w44
-    public final boolean j() {
-        by3 editText = ((pje) this.a.n0).getEditText();
-        if (editText == null || editText.length() == 0) {
-            return false;
-        }
-        editText.dispatchKeyEvent(new KeyEvent(0, 67));
-        return true;
-    }
-
-    @Override // w44
-    public final void k(String str) {
-        pje pjeVar;
-        by3 editText;
-        lz3[] lz3VarArr;
-        o74 o74Var = this.a.n0;
-        if (!(o74Var instanceof pje) || (editText = (pjeVar = (pje) o74Var).getEditText()) == null) {
-            return;
-        }
-        int selectionEnd = editText.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
+    public final void a(String str, float f) {
         try {
-            CharSequence m = oz3.m(str, pjeVar.getFontMetricsInt(), false, null, 0);
-            if ((m instanceof Spanned) && (lz3VarArr = (lz3[]) ((Spanned) m).getSpans(0, m.length(), lz3.class)) != null) {
-                for (lz3 lz3Var : lz3VarArr) {
-                    lz3Var.b = 0.85f;
+            h78 h78Var = new h78();
+            h78Var.a = new ArrayList();
+            h78Var.b = f * 1.0f;
+            String[] split = str.split(" ");
+            int i = 0;
+            while (i < split.length) {
+                char charAt = split[i].charAt(0);
+                if (charAt == 'C') {
+                    g78 g78Var = new g78();
+                    g78Var.c = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
+                    g78Var.d = (Float.parseFloat(split[i + 2]) - 28.0f) * 0.293f;
+                    g78Var.e = (Float.parseFloat(split[i + 3]) - 26.0f) * 0.293f;
+                    g78Var.f = (Float.parseFloat(split[i + 4]) - 28.0f) * 0.293f;
+                    g78Var.a = (Float.parseFloat(split[i + 5]) - 26.0f) * 0.293f;
+                    i += 6;
+                    g78Var.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
+                    h78Var.a.add(g78Var);
+                } else if (charAt == 'L') {
+                    i78 i78Var = new i78();
+                    i78Var.a = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
+                    i += 2;
+                    i78Var.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
+                    h78Var.a.add(i78Var);
+                } else if (charAt == 'M') {
+                    j78 j78Var = new j78();
+                    j78Var.a = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
+                    i += 2;
+                    j78Var.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
+                    h78Var.a.add(j78Var);
+                }
+                i++;
+            }
+            this.c.add(h78Var);
+        } catch (Exception e) {
+            qe4.g(e, true);
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:8:0x0026, code lost:
+    
+        if (r10 < r11) goto L10;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(Canvas canvas, Paint paint, float f) {
+        float f2;
+        float f3;
+        if (this.b != f) {
+            this.b = f;
+            ArrayList arrayList = this.c;
+            int size = arrayList.size();
+            h78 h78Var = null;
+            h78 h78Var2 = null;
+            for (int i = 0; i < size; i++) {
+                h78 h78Var3 = (h78) arrayList.get(i);
+                if (h78Var2 != null) {
+                    float f4 = h78Var2.b;
+                    f3 = h78Var3.b;
+                }
+                f3 = h78Var3.b;
+                if (f3 <= f) {
+                    h78Var2 = h78Var3;
+                }
+                if ((h78Var == null || h78Var.b > f3) && f3 >= f) {
+                    h78Var = h78Var3;
                 }
             }
-            editText.setText(editText.getText().insert(selectionEnd, m));
-            int length = selectionEnd + m.length();
-            editText.setSelection(length, length);
-        } catch (Exception e) {
-            ug4.g(e, true);
-        }
-    }
-
-    @Override // w44
-    public final void n() {
-        q78 q78Var = this.a;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, q78Var.m1, q78Var.getContext());
-        String M0 = fj6.M0(2131751991, null);
-        ze zeVar = alertDialog$Builder.a;
-        zeVar.V = M0;
-        zeVar.X = fj6.M0(2131751992, null);
-        alertDialog$Builder.j(fj6.M0(2131752022, null), new c18(this, (byte) 5));
-        alertDialog$Builder.g(fj6.M0(2131752532, null), null);
-        alertDialog$Builder.o();
-    }
-
-    @Override // w44
-    public final float o() {
-        return 0.0f;
-    }
-
-    @Override // w44
-    public final void v(long j, TLRPC.Document document, String str, boolean z) {
-        nn nnVar;
-        by3 editText = ((pje) this.a.n0).getEditText();
-        if (editText == null) {
-            return;
-        }
-        int selectionEnd = editText.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            SpannableString spannableString = new SpannableString(str);
-            if (document != null) {
-                nnVar = new nn(document.id, 1.0f, editText.getPaint().getFontMetricsInt());
-                nnVar.document = document;
-            } else {
-                nnVar = new nn(j, 1.0f, editText.getPaint().getFontMetricsInt());
+            if (h78Var == h78Var2) {
+                h78Var2 = null;
             }
-            spannableString.setSpan(nnVar, 0, spannableString.length(), 33);
-            editText.setText(editText.getText().insert(selectionEnd, spannableString));
-            int length = selectionEnd + spannableString.length();
-            editText.setSelection(length, length);
-        } catch (Exception e) {
-            ug4.g(e, true);
+            if (h78Var2 != null && h78Var == null) {
+                h78Var = h78Var2;
+                h78Var2 = null;
+            }
+            if (h78Var == null) {
+                return;
+            }
+            ArrayList arrayList2 = h78Var.a;
+            if (h78Var2 != null && h78Var2.a.size() != arrayList2.size()) {
+                return;
+            }
+            this.a.reset();
+            int size2 = arrayList2.size();
+            for (int i2 = 0; i2 < size2; i2++) {
+                Object obj = h78Var2 != null ? h78Var2.a.get(i2) : null;
+                Object obj2 = arrayList2.get(i2);
+                if (obj != null && obj.getClass() != obj2.getClass()) {
+                    return;
+                }
+                if (h78Var2 != null) {
+                    float f5 = h78Var2.b;
+                    f2 = (f - f5) / (h78Var.b - f5);
+                } else {
+                    f2 = 1.0f;
+                }
+                if (obj2 instanceof j78) {
+                    j78 j78Var = (j78) obj2;
+                    j78 j78Var2 = (j78) obj;
+                    Path path = this.a;
+                    if (j78Var2 != null) {
+                        float f6 = j78Var2.a;
+                        float O = pm.O(((j78Var.a - f6) * f2) + f6);
+                        float f7 = j78Var2.b;
+                        path.moveTo(O, pm.O(((j78Var.b - f7) * f2) + f7));
+                    } else {
+                        path.moveTo(pm.O(j78Var.a), pm.O(j78Var.b));
+                    }
+                } else if (obj2 instanceof i78) {
+                    i78 i78Var = (i78) obj2;
+                    i78 i78Var2 = (i78) obj;
+                    Path path2 = this.a;
+                    if (i78Var2 != null) {
+                        float f8 = i78Var2.a;
+                        float O2 = pm.O(((i78Var.a - f8) * f2) + f8);
+                        float f9 = i78Var2.b;
+                        path2.lineTo(O2, pm.O(((i78Var.b - f9) * f2) + f9));
+                    } else {
+                        path2.lineTo(pm.O(i78Var.a), pm.O(i78Var.b));
+                    }
+                } else if (obj2 instanceof g78) {
+                    g78 g78Var = (g78) obj2;
+                    g78 g78Var2 = (g78) obj;
+                    Path path3 = this.a;
+                    if (g78Var2 != null) {
+                        float f10 = g78Var2.c;
+                        float O3 = pm.O(((g78Var.c - f10) * f2) + f10);
+                        float f11 = g78Var2.d;
+                        float O4 = pm.O(((g78Var.d - f11) * f2) + f11);
+                        float f12 = g78Var2.e;
+                        float O5 = pm.O(((g78Var.e - f12) * f2) + f12);
+                        float f13 = g78Var2.f;
+                        float O6 = pm.O(((g78Var.f - f13) * f2) + f13);
+                        float f14 = g78Var2.a;
+                        float O7 = pm.O(((g78Var.a - f14) * f2) + f14);
+                        float f15 = g78Var2.b;
+                        path3.cubicTo(O3, O4, O5, O6, O7, pm.O(((g78Var.b - f15) * f2) + f15));
+                    } else {
+                        path3.cubicTo(pm.O(g78Var.c), pm.O(g78Var.d), pm.O(g78Var.e), pm.O(g78Var.f), pm.O(g78Var.a), pm.O(g78Var.b));
+                    }
+                }
+            }
+            this.a.close();
         }
-    }
-
-    @Override // w44
-    public final boolean y() {
-        return false;
-    }
-
-    @Override // w44
-    public final void p() {
-    }
-
-    @Override // w44
-    public final void s() {
-    }
-
-    @Override // w44
-    public final void u() {
-    }
-
-    @Override // w44
-    public final void f(y4f y4fVar) {
-    }
-
-    @Override // w44
-    public final void h(int i) {
-    }
-
-    @Override // w44
-    public final void m(juc jucVar) {
-    }
-
-    @Override // w44
-    public final void q(int i) {
-    }
-
-    @Override // w44
-    public final void r(ArrayList arrayList) {
-    }
-
-    @Override // w44
-    public final void x(long j) {
-    }
-
-    @Override // w44
-    public final void z(juc jucVar) {
-    }
-
-    @Override // w44
-    public final void c(Object obj, Object obj2) {
-    }
-
-    @Override // w44
-    public final void l(TLRPC.StickerSet stickerSet, oac oacVar, boolean z) {
-    }
-
-    @Override // w44
-    public final void t(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override // w44
-    public final void w(View view, TLRPC.Document document, String str, Object obj, yb7 yb7Var, boolean z, int i) {
+        canvas.drawPath(this.a, paint);
     }
 }

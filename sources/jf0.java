@@ -1,321 +1,36 @@
 // default package
 
-import android.util.Log;
-import java.io.PrintWriter;
-import java.lang.reflect.Modifier;
-import java.util.ArrayList;
+import android.R;
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class jf0 implements zu4 {
-    public final ArrayList a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public boolean g;
-    public String h;
-    public int i;
-    public CharSequence j;
-    public int k;
-    public CharSequence l;
-    public ArrayList m;
-    public ArrayList n;
-    public boolean o;
-    public ArrayList p;
-    public final cv4 q;
-    public boolean r;
-    public int s;
+public abstract class jf0 {
+    public static ExecutorService a;
+    public static final int[] b = {R.attr.name, R.attr.tint, R.attr.height, R.attr.width, R.attr.alpha, R.attr.autoMirrored, R.attr.tintMode, R.attr.viewportWidth, R.attr.viewportHeight};
+    public static final int[] c = {R.attr.name, R.attr.pivotX, R.attr.pivotY, R.attr.scaleX, R.attr.scaleY, R.attr.rotation, R.attr.translateX, R.attr.translateY};
+    public static final int[] d = {R.attr.name, R.attr.fillColor, R.attr.pathData, R.attr.strokeColor, R.attr.strokeWidth, R.attr.trimPathStart, R.attr.trimPathEnd, R.attr.trimPathOffset, R.attr.strokeLineCap, R.attr.strokeLineJoin, R.attr.strokeMiterLimit, R.attr.strokeAlpha, R.attr.fillAlpha, R.attr.fillType};
+    public static final int[] e = {R.attr.name, R.attr.pathData, R.attr.fillType};
+    public static final int[] f = {R.attr.drawable};
+    public static final int[] g = {R.attr.name, R.attr.animation};
+    public static final int[] h = {R.attr.interpolator, R.attr.duration, R.attr.startOffset, R.attr.repeatCount, R.attr.repeatMode, R.attr.valueFrom, R.attr.valueTo, R.attr.valueType};
+    public static final int[] i = {R.attr.ordering};
+    public static final int[] j = {R.attr.valueFrom, R.attr.valueTo, R.attr.valueType, R.attr.propertyName};
+    public static final int[] k = {R.attr.value, R.attr.interpolator, R.attr.valueType, R.attr.fraction};
+    public static final int[] l = {R.attr.propertyName, R.attr.pathData, R.attr.propertyXName, R.attr.propertyYName};
 
-    public jf0(cv4 cv4Var) {
-        cv4Var.H();
-        cu4 cu4Var = cv4Var.w;
-        if (cu4Var != null) {
-            cu4Var.b.getClassLoader();
-        }
-        this.a = new ArrayList();
-        this.o = false;
-        this.s = -1;
-        this.q = cv4Var;
-    }
-
-    @Override // zu4
-    public final boolean a(ArrayList arrayList, ArrayList arrayList2) {
-        if (cv4.K(2)) {
-            Log.v("FragmentManager", "Run: " + this);
-        }
-        arrayList.add(this);
-        arrayList2.add(Boolean.FALSE);
-        if (!this.g) {
-            return true;
-        }
-        this.q.d.add(this);
-        return true;
-    }
-
-    public final void b(sv4 sv4Var) {
-        this.a.add(sv4Var);
-        sv4Var.d = this.b;
-        sv4Var.e = this.c;
-        sv4Var.f = this.d;
-        sv4Var.g = this.e;
-    }
-
-    public final void c(int i) {
-        if (this.g) {
-            if (cv4.K(2)) {
-                Log.v("FragmentManager", "Bump nesting in " + this + " by " + i);
-            }
-            ArrayList arrayList = this.a;
-            int size = arrayList.size();
-            for (int i2 = 0; i2 < size; i2++) {
-                sv4 sv4Var = (sv4) arrayList.get(i2);
-                au4 au4Var = sv4Var.b;
-                if (au4Var != null) {
-                    au4Var.M += i;
-                    if (cv4.K(2)) {
-                        Log.v("FragmentManager", "Bump nesting of " + sv4Var.b + " to " + sv4Var.b.M);
-                    }
-                }
+    public static synchronized Executor a() {
+        ExecutorService executorService;
+        synchronized (jf0.class) {
+            executorService = a;
+            if (executorService == null) {
+                String str = pjf.a;
+                executorService = Executors.newSingleThreadExecutor(new yr2("ExoPlayer:BackgroundExecutor", (byte) 1));
+                a = executorService;
             }
         }
-    }
-
-    public final void d() {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size() - 1;
-        while (size >= 0) {
-            sv4 sv4Var = (sv4) arrayList.get(size);
-            if (sv4Var.c) {
-                if (sv4Var.a == 8) {
-                    sv4Var.c = false;
-                    arrayList.remove(size - 1);
-                    size--;
-                } else {
-                    int i = sv4Var.b.S;
-                    sv4Var.a = 2;
-                    sv4Var.c = false;
-                    for (int i2 = size - 1; i2 >= 0; i2--) {
-                        sv4 sv4Var2 = (sv4) arrayList.get(i2);
-                        if (sv4Var2.c && sv4Var2.b.S == i) {
-                            arrayList.remove(i2);
-                            size--;
-                        }
-                    }
-                }
-            }
-            size--;
-        }
-    }
-
-    public final int e(boolean z, boolean z2) {
-        if (this.r) {
-            rfe.b("commit already called");
-            return 0;
-        }
-        if (cv4.K(2)) {
-            Log.v("FragmentManager", "Commit: " + this);
-            PrintWriter printWriter = new PrintWriter(new xl6());
-            g("  ", printWriter, true);
-            printWriter.close();
-        }
-        this.r = true;
-        boolean z3 = this.g;
-        cv4 cv4Var = this.q;
-        if (z3) {
-            this.s = cv4Var.k.getAndIncrement();
-        } else {
-            this.s = -1;
-        }
-        if (z2) {
-            cv4Var.y(this, z);
-        }
-        return this.s;
-    }
-
-    public final void f(int i, au4 au4Var, String str) {
-        String str2 = au4Var.f0;
-        if (str2 != null) {
-            rv4.c(au4Var, str2);
-        }
-        Class<?> cls = au4Var.getClass();
-        int modifiers = cls.getModifiers();
-        if (cls.isAnonymousClass() || !Modifier.isPublic(modifiers) || (cls.isMemberClass() && !Modifier.isStatic(modifiers))) {
-            throw new IllegalStateException("Fragment " + cls.getCanonicalName() + " must be a public static class to be  properly recreated from instance state.");
-        }
-        if (str != null) {
-            String str3 = au4Var.T;
-            if (str3 != null && !str.equals(str3)) {
-                StringBuilder sb = new StringBuilder("Can't change tag of fragment ");
-                sb.append(au4Var);
-                sb.append(": was ");
-                rfe.b(zt6.q(au4Var.T, " now ", str, sb));
-                return;
-            }
-            au4Var.T = str;
-        }
-        if (i != 0) {
-            if (i == -1) {
-                throw new IllegalArgumentException("Can't add fragment " + au4Var + " with tag " + str + " to container view with no id");
-            }
-            int i2 = au4Var.R;
-            if (i2 != 0 && i2 != i) {
-                StringBuilder sb2 = new StringBuilder("Can't change container ID of fragment ");
-                sb2.append(au4Var);
-                int i3 = au4Var.R;
-                sb2.append(": was ");
-                sb2.append(i3);
-                sb2.append(" now ");
-                sb2.append(i);
-                throw new IllegalStateException(sb2.toString());
-            }
-            au4Var.R = i;
-            au4Var.S = i;
-        }
-        b(new sv4(1, au4Var));
-        au4Var.N = this.q;
-    }
-
-    public final void g(String str, PrintWriter printWriter, boolean z) {
-        String str2;
-        if (z) {
-            printWriter.print(str);
-            printWriter.print("mName=");
-            printWriter.print(this.h);
-            printWriter.print(" mIndex=");
-            printWriter.print(this.s);
-            printWriter.print(" mCommitted=");
-            printWriter.println(this.r);
-            if (this.f != 0) {
-                printWriter.print(str);
-                printWriter.print("mTransition=#");
-                printWriter.print(Integer.toHexString(this.f));
-            }
-            if (this.b != 0 || this.c != 0) {
-                printWriter.print(str);
-                printWriter.print("mEnterAnim=#");
-                printWriter.print(Integer.toHexString(this.b));
-                printWriter.print(" mExitAnim=#");
-                printWriter.println(Integer.toHexString(this.c));
-            }
-            if (this.d != 0 || this.e != 0) {
-                printWriter.print(str);
-                printWriter.print("mPopEnterAnim=#");
-                printWriter.print(Integer.toHexString(this.d));
-                printWriter.print(" mPopExitAnim=#");
-                printWriter.println(Integer.toHexString(this.e));
-            }
-            if (this.i != 0 || this.j != null) {
-                printWriter.print(str);
-                printWriter.print("mBreadCrumbTitleRes=#");
-                printWriter.print(Integer.toHexString(this.i));
-                printWriter.print(" mBreadCrumbTitleText=");
-                printWriter.println(this.j);
-            }
-            if (this.k != 0 || this.l != null) {
-                printWriter.print(str);
-                printWriter.print("mBreadCrumbShortTitleRes=#");
-                printWriter.print(Integer.toHexString(this.k));
-                printWriter.print(" mBreadCrumbShortTitleText=");
-                printWriter.println(this.l);
-            }
-        }
-        ArrayList arrayList = this.a;
-        if (arrayList.isEmpty()) {
-            return;
-        }
-        printWriter.print(str);
-        printWriter.println("Operations:");
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            sv4 sv4Var = (sv4) arrayList.get(i);
-            switch (sv4Var.a) {
-                case 0:
-                    str2 = "NULL";
-                    break;
-                case 1:
-                    str2 = "ADD";
-                    break;
-                case 2:
-                    str2 = "REPLACE";
-                    break;
-                case 3:
-                    str2 = "REMOVE";
-                    break;
-                case 4:
-                    str2 = "HIDE";
-                    break;
-                case 5:
-                    str2 = "SHOW";
-                    break;
-                case 6:
-                    str2 = "DETACH";
-                    break;
-                case 7:
-                    str2 = "ATTACH";
-                    break;
-                case 8:
-                    str2 = "SET_PRIMARY_NAV";
-                    break;
-                case 9:
-                    str2 = "UNSET_PRIMARY_NAV";
-                    break;
-                case 10:
-                    str2 = "OP_SET_MAX_LIFECYCLE";
-                    break;
-                default:
-                    str2 = "cmd=" + sv4Var.a;
-                    break;
-            }
-            printWriter.print(str);
-            printWriter.print("  Op #");
-            printWriter.print(i);
-            printWriter.print(": ");
-            printWriter.print(str2);
-            printWriter.print(" ");
-            printWriter.println(sv4Var.b);
-            if (z) {
-                if (sv4Var.d != 0 || sv4Var.e != 0) {
-                    printWriter.print(str);
-                    printWriter.print("enterAnim=#");
-                    printWriter.print(Integer.toHexString(sv4Var.d));
-                    printWriter.print(" exitAnim=#");
-                    printWriter.println(Integer.toHexString(sv4Var.e));
-                }
-                if (sv4Var.f != 0 || sv4Var.g != 0) {
-                    printWriter.print(str);
-                    printWriter.print("popEnterAnim=#");
-                    printWriter.print(Integer.toHexString(sv4Var.f));
-                    printWriter.print(" popExitAnim=#");
-                    printWriter.println(Integer.toHexString(sv4Var.g));
-                }
-            }
-        }
-    }
-
-    public final void h(au4 au4Var) {
-        cv4 cv4Var = au4Var.N;
-        if (cv4Var == null || cv4Var == this.q) {
-            b(new sv4(3, au4Var));
-            return;
-        }
-        throw new IllegalStateException("Cannot remove Fragment attached to a different FragmentManager. Fragment " + au4Var.toString() + " is already attached to a FragmentManager.");
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder(128);
-        sb.append("BackStackEntry{");
-        sb.append(Integer.toHexString(System.identityHashCode(this)));
-        if (this.s >= 0) {
-            sb.append(" #");
-            sb.append(this.s);
-        }
-        if (this.h != null) {
-            sb.append(" ");
-            sb.append(this.h);
-        }
-        sb.append("}");
-        return sb.toString();
+        return executorService;
     }
 }

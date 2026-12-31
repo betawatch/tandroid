@@ -1,47 +1,112 @@
 // default package
 
+import android.content.ComponentName;
+import android.content.ServiceConnection;
 import android.os.IBinder;
 import android.os.IInterface;
+import android.os.RemoteException;
+import android.os.SystemClock;
+import android.util.Log;
+import org.telegram.utils.twidget.n;
+import org.telegram.utils.twidget.o;
+import org.telegram.utils.twidget.x;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class t9g extends q75 {
-    @Override // hi0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class t9g implements ServiceConnection, IBinder.DeathRecipient {
+    public final /* synthetic */ x H;
+    public final int a;
+    public final boolean b;
+    public final boolean c;
+    public volatile so5 d;
+    public int e;
+    public int f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public long s;
+    public volatile int w;
+    public final long x = SystemClock.uptimeMillis();
+    public final b5g y = new b5g(this, (byte) 9);
+
+    public t9g(x xVar, int i, boolean z, boolean z2) {
+        this.H = xVar;
+        this.a = i;
+        this.b = z;
+        this.c = z2;
+    }
+
+    @Override // android.os.IBinder.DeathRecipient
+    public final void binderDied() {
+        this.H.r(this, "died");
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onBindingDied(ComponentName componentName) {
+        this.H.r(this, "died");
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onNullBinding(ComponentName componentName) {
+        this.H.r(this, "no binding");
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r1v8, types: [so5] */
+    @Override // android.content.ServiceConnection
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        ro5 ro5Var;
+        synchronized (this.H.a) {
+            if (this.n) {
+                return;
+            }
+            try {
+                iBinder.linkToDeath(this, 0);
+                int i = n.b;
+                IInterface queryLocalInterface = iBinder.queryLocalInterface("org.telegram.utils.twidget.IWidgetEngine");
+                if (queryLocalInterface == null || !(queryLocalInterface instanceof so5)) {
+                    ro5 ro5Var2 = new ro5();
+                    ro5Var2.a = iBinder;
+                    ro5Var = ro5Var2;
+                } else {
+                    ro5Var = (so5) queryLocalInterface;
+                }
+                try {
+                    try {
+                        ro5Var.v(o.b());
+                        this.d = ro5Var;
+                        if (n21.a) {
+                            StringBuilder sb = new StringBuilder("process ");
+                            sb.append(this.a);
+                            sb.append(" up in ");
+                            sb.append(SystemClock.uptimeMillis() - this.x);
+                            sb.append(" ms");
+                            sb.append(this.b ? " (app zygote)" : "");
+                            Log.d("WidgetEngine", sb.toString());
+                        }
+                        if (this.r) {
+                            try {
+                                ro5Var.L();
+                            } catch (RemoteException unused) {
+                            }
+                        }
+                        this.H.a.notifyAll();
+                    } catch (RuntimeException e) {
+                        String message = e.getMessage();
+                        if (message != null && message.startsWith("Widget engine: libtwidget did not load")) {
+                            this.H.t("Widget engine: libtwidget did not load", message);
+                        }
+                        this.H.p(this);
+                    }
+                } catch (RemoteException unused2) {
+                }
+            } catch (RemoteException unused3) {
+            }
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.moduleinstall.internal.IModuleInstallService");
-        return queryLocalInterface instanceof u8g ? (u8g) queryLocalInterface : new u8g(iBinder, "com.google.android.gms.common.moduleinstall.internal.IModuleInstallService", (byte) 1);
     }
 
-    @Override // hi0
-    public final tc4[] f() {
-        return ekg.b;
-    }
-
-    @Override // hi0
-    public final int i() {
-        return 17895000;
-    }
-
-    @Override // hi0
-    public final String l() {
-        return "com.google.android.gms.common.moduleinstall.internal.IModuleInstallService";
-    }
-
-    @Override // hi0
-    public final String n() {
-        return "com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START";
-    }
-
-    @Override // hi0
-    public final boolean p() {
-        return true;
-    }
-
-    @Override // hi0
-    public final boolean x() {
-        return true;
+    @Override // android.content.ServiceConnection
+    public final void onServiceDisconnected(ComponentName componentName) {
+        this.H.r(this, "died");
     }
 }

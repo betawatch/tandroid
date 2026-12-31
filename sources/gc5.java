@@ -1,87 +1,68 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class gc5 implements ubf {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ w61 b;
-    public final /* synthetic */ w61 c;
-    public final /* synthetic */ ts7 d;
-    public final /* synthetic */ ule e;
-    public final /* synthetic */ rc5 f;
-    public final /* synthetic */ Object g;
-    public final /* synthetic */ Object h;
+import android.content.SharedPreferences;
+import android.view.TextureView;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.messenger.voip.VoIPService;
 
-    public /* synthetic */ gc5(w61 w61Var, w61 w61Var2, uc5 uc5Var, rc5 rc5Var, ts7 ts7Var, ule uleVar, oj4 oj4Var) {
-        this.b = w61Var;
-        this.c = w61Var2;
-        this.g = uc5Var;
-        this.f = rc5Var;
-        this.d = ts7Var;
-        this.e = uleVar;
-        this.h = oj4Var;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class gc5 implements ny0, jj8 {
+    public final /* synthetic */ rd5 a;
+
+    public /* synthetic */ gc5(rd5 rd5Var) {
+        this.a = rd5Var;
     }
 
-    @Override // ubf
-    public final void a(Object obj) {
-        byte b = this.a;
-        boolean z = false;
-        Object obj2 = this.h;
-        Object obj3 = this.g;
-        switch (b) {
-            case 0:
-                uc5 uc5Var = (uc5) obj3;
-                oj4 oj4Var = (oj4) obj2;
-                Boolean bool = (Boolean) obj;
-                w61 w61Var = this.b;
-                w61Var.setEnabled(false);
-                w61 w61Var2 = this.c;
-                w61Var2.setEnabled(false);
-                (bool.booleanValue() ? w61Var2 : w61Var).setLoading(true);
-                boolean booleanValue = bool.booleanValue();
-                ts7 ts7Var = this.d;
-                ule uleVar = this.e;
-                rc5 rc5Var = this.f;
-                uc5Var.e(rc5Var, booleanValue, new ic5(w61Var, w61Var2, ts7Var, uleVar, oj4Var, rc5Var));
-                break;
-            default:
-                boolean[] zArr = (boolean[]) obj3;
-                boolean[] zArr2 = (boolean[]) obj2;
-                String str = (String) obj;
-                w61 w61Var3 = this.b;
-                w61Var3.setLoading(false);
-                w61 w61Var4 = this.c;
-                w61Var4.setLoading(false);
-                ts7 ts7Var2 = this.d;
-                if (str != null) {
-                    if (!zArr[0]) {
-                        v41.d0(str, ts7Var2.H, this.e);
-                        rc5 rc5Var2 = this.f;
-                        w61Var3.setEnabled(!rc5Var2.n && zArr2[0]);
-                        if (!rc5Var2.n && !rc5Var2.o) {
-                            z = true;
-                        }
-                        w61Var4.setEnabled(z);
-                        break;
-                    } else {
-                        v41.c0(str);
-                        break;
-                    }
-                } else {
-                    ts7Var2.dismiss();
-                    break;
-                }
-                break;
+    @Override // jj8
+    public final TextureView V() {
+        return null;
+    }
+
+    @Override // ny0
+    public final void a() {
+        CountDownLatch groupCallBottomSheetLatch;
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null && (groupCallBottomSheetLatch = sharedInstance.getGroupCallBottomSheetLatch()) != null) {
+            groupCallBottomSheetLatch.countDown();
+        }
+        rd5 rd5Var = this.a;
+        if (rd5Var.y3 == 6) {
+            SharedPreferences g1 = gg7.g1();
+            if (g1.getBoolean("reminderhint", false)) {
+                return;
+            }
+            g1.edit().putBoolean("reminderhint", true).commit();
+            if (rd5Var.f2 == null) {
+                xj5 xj5Var = new xj5(rd5Var.getContext(), 8);
+                rd5Var.f2 = xj5Var;
+                xj5Var.setAlpha(0.0f);
+                rd5Var.f2.setVisibility(4);
+                rd5Var.f2.setShowingDuration(4000L);
+                rd5Var.b.addView(rd5Var.f2, g2i.d(-2, -2.0f, 51, 19.0f, 0.0f, 19.0f, 0.0f));
+                rd5Var.f2.setText(rf6.M0(2131742846, null));
+                rd5Var.f2.b();
+            }
+            rd5Var.f2.setExtraTranslationY(-pm.m);
+            rd5Var.f2.c(rd5Var.u1);
         }
     }
 
-    public /* synthetic */ gc5(w61 w61Var, w61 w61Var2, ts7 ts7Var, boolean[] zArr, ule uleVar, rc5 rc5Var, boolean[] zArr2) {
-        this.b = w61Var;
-        this.c = w61Var2;
-        this.d = ts7Var;
-        this.g = zArr;
-        this.e = uleVar;
-        this.f = rc5Var;
-        this.h = zArr2;
+    @Override // ny0
+    public final boolean b() {
+        return true;
+    }
+
+    @Override // jj8
+    public final void h0(z77 z77Var) {
+        this.a.b.invalidate();
+    }
+
+    @Override // jj8
+    public final void p(z77 z77Var) {
+        rd5 rd5Var = this.a;
+        rd5Var.I1.P0(true);
+        rd5Var.U3.f.p0(pm.M(13.0f), pm.M(13.0f), 0, 0);
+        rd5Var.b.invalidate();
     }
 }

@@ -1,104 +1,139 @@
 // default package
 
-import android.opengl.EGLDisplay;
-import android.util.SparseArray;
-import j$.util.Objects;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.Executor;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class wf1 implements lef {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class wf1 extends aa6 {
+    public final /* synthetic */ byte P;
+    public final /* synthetic */ Object Q;
 
-    public /* synthetic */ wf1(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ wf1(byte b, Context context, Object obj) {
+        super(context, null);
+        this.P = b;
+        this.Q = obj;
     }
 
-    @Override // lef
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                ((m55) ((d57) this.b).b).d((n55) this.c);
-                return;
-            case 1:
-                ((xg3) this.b).b((wg3) this.c, true);
-                return;
-            case 2:
-                wb4 wb4Var = (wb4) this.b;
-                if (((nf3) this.c) == wb4Var.e) {
-                    wb4Var.y++;
-                    wb4Var.v();
-                    return;
-                }
-                return;
+    @Override // aa6
+    public final int a() {
+        switch (this.P) {
+            case 4:
+                return ((UndoView) this.Q).a;
+            default:
+                return super.a();
+        }
+    }
+
+    @Override // aa6
+    public final int c() {
+        switch (this.P) {
             case 3:
-                qm4 qm4Var = (qm4) this.b;
-                iqb iqbVar = (iqb) this.c;
-                if (qm4Var.o != null || Objects.equals(qm4Var.z, iqbVar)) {
-                    return;
+                Integer num = ((hse) this.Q).d;
+                if (num == null) {
+                    break;
+                } else {
+                    break;
                 }
-                iqb iqbVar2 = qm4Var.z;
-                if (iqbVar2 != null && (iqbVar == null || !iqbVar2.a.equals(iqbVar.a))) {
-                    Executor executor = qm4Var.i;
-                    EGLDisplay eGLDisplay = qm4Var.d;
-                    if (qm4Var.B != null) {
-                        try {
-                            try {
-                                nf3 nf3Var = qm4Var.s;
-                                if (nf3Var != null) {
-                                    nf3Var.release();
-                                    qm4Var.s = null;
-                                }
-                                agg.m(eGLDisplay, qm4Var.e, qm4Var.f, 1, 1);
-                                agg.l(eGLDisplay, qm4Var.B);
-                            } catch (hef e) {
-                                executor.execute(new nj4(qm4Var, e, (byte) 11));
-                            } catch (p55 e2) {
-                                executor.execute(new nj4(qm4Var, e2, (byte) 10));
-                            }
-                        } finally {
-                            qm4Var.B = null;
-                        }
+        }
+        return super.c();
+    }
+
+    @Override // aa6, android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        byte b = this.P;
+        Object obj = this.Q;
+        switch (b) {
+            case 2:
+                super.onDraw(canvas);
+                ((bh2) obj).f();
+                break;
+            case 3:
+                hse hseVar = (hse) obj;
+                hseVar.b();
+                super.onDraw(canvas);
+                hseVar.a();
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r8v0, types: [aa6, android.widget.TextView, java.lang.Object, wf1] */
+    /* JADX WARN: Type inference failed for: r9v0, types: [java.lang.CharSequence] */
+    /* JADX WARN: Type inference failed for: r9v1, types: [java.lang.CharSequence] */
+    /* JADX WARN: Type inference failed for: r9v3, types: [android.text.SpannableStringBuilder] */
+    /* JADX WARN: Type inference failed for: r9v4, types: [java.lang.CharSequence] */
+    /* JADX WARN: Type inference failed for: r9v6, types: [android.text.SpannableStringBuilder] */
+    @Override // aa6, android.widget.TextView
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        byte b = this.P;
+        Object obj = this.Q;
+        int i = 0;
+        switch (b) {
+            case 0:
+                if (charSequence != 0) {
+                    charSequence = pm.X2(charSequence.toString());
+                    int indexOf = charSequence.toString().indexOf(10);
+                    if (indexOf >= 0) {
+                        charSequence.replace(indexOf, indexOf + 1, " ");
+                        charSequence.setSpan(new nq4(ave.j7, ((xf1) obj).e.getResourceProvider()), 0, indexOf, 33);
+                    }
+                    xef[] xefVarArr = (xef[]) charSequence.getSpans(0, charSequence.length(), xef.class);
+                    while (i < xefVarArr.length) {
+                        charSequence.setSpan(new g41(this, (byte) 1), charSequence.getSpanStart(xefVarArr[i]), charSequence.getSpanEnd(xefVarArr[i]), 33);
+                        charSequence.removeSpan(xefVarArr[i]);
+                        i++;
                     }
                 }
-                iqb iqbVar3 = qm4Var.z;
-                qm4Var.y = (iqbVar3 != null && iqbVar != null && iqbVar3.b == iqbVar.b && iqbVar3.c == iqbVar.c && iqbVar3.d == iqbVar.d) ? false : true;
-                qm4Var.z = iqbVar;
-                return;
-            case 4:
-                fs6 fs6Var = (fs6) this.b;
-                ype ypeVar = (ype) this.c;
-                ((m55) fs6Var.d).c((g55) fs6Var.c, ypeVar.a, ypeVar.b);
-                return;
-            case 5:
-                lie lieVar = (lie) this.b;
-                n55 n55Var = (n55) this.c;
-                zq7 zq7Var = lieVar.e;
-                zq7Var.getClass();
-                int i = n55Var.a;
-                agg.j();
-                cr7 cr7Var = zq7Var.a;
-                SparseArray sparseArray = cr7Var.j;
-                String str = lbf.a;
-                wyh.q(sparseArray.indexOfKey(i) >= 0);
-                ar7 ar7Var = (ar7) sparseArray.get(i);
-                ar7Var.a.a(ar7Var.b);
-                sparseArray.remove(i);
-                cr7Var.b();
-                return;
-            default:
-                mef mefVar = (mef) this.b;
-                CountDownLatch countDownLatch = (CountDownLatch) this.c;
-                synchronized (mefVar.e) {
-                    mefVar.g = false;
+                super.setText(charSequence, bufferType);
+                break;
+            case 1:
+                ej1 ej1Var = (ej1) obj;
+                if (charSequence != 0) {
+                    charSequence = pm.X2(charSequence.toString());
+                    int indexOf2 = charSequence.toString().indexOf(10);
+                    if (indexOf2 >= 0) {
+                        charSequence.replace(indexOf2, indexOf2 + 1, " ");
+                        charSequence.setSpan(new nq4(ave.j7, ej1Var.getResourceProvider()), 0, indexOf2, 33);
+                    }
+                    xef[] xefVarArr2 = (xef[]) charSequence.getSpans(0, charSequence.length(), xef.class);
+                    EditTextBoldCursor editTextBoldCursor = ej1Var.x;
+                    String obj2 = (editTextBoldCursor == null || editTextBoldCursor.getText() == null) ? "" : ej1Var.x.getText().toString();
+                    while (i < xefVarArr2.length) {
+                        charSequence.setSpan(new q1((Object) this, (Object) obj2, (byte) 2), charSequence.getSpanStart(xefVarArr2[i]), charSequence.getSpanEnd(xefVarArr2[i]), 33);
+                        charSequence.removeSpan(xefVarArr2[i]);
+                        i++;
+                    }
                 }
-                countDownLatch.countDown();
-                return;
+                super.setText(charSequence, bufferType);
+                break;
+            case 2:
+                super.setText(wx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                break;
+            default:
+                super.setText(charSequence, bufferType);
+                break;
         }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wf1(hse hseVar, Context context, x96 x96Var, wue wueVar) {
+        super(context, x96Var, wueVar);
+        this.P = (byte) 3;
+        this.Q = hseVar;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wf1(UndoView undoView, Context context, wue wueVar) {
+        super(context, wueVar);
+        this.P = (byte) 4;
+        this.Q = undoView;
     }
 }

@@ -1,37 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public enum iph implements zcg {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF5(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF9(8),
-    b(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF69(5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF78(6),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF91(9);
+public final class iph implements lw7 {
+    public static final iph a = new iph();
+    public static final hd4 b = new hd4("maxMs", c50.o(emg.i(vvg.class, new qtg(1))));
+    public static final hd4 c = new hd4("minMs", c50.o(emg.i(vvg.class, new qtg(2))));
+    public static final hd4 d = new hd4("avgMs", c50.o(emg.i(vvg.class, new qtg(3))));
+    public static final hd4 e = new hd4("firstQuartileMs", c50.o(emg.i(vvg.class, new qtg(4))));
+    public static final hd4 f = new hd4("medianMs", c50.o(emg.i(vvg.class, new qtg(5))));
+    public static final hd4 g = new hd4("thirdQuartileMs", c50.o(emg.i(vvg.class, new qtg(6))));
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    iph(int i) {
-        this.a = i;
-    }
-
-    @Override // zcg
-    public final int zza() {
-        return this.a;
+    @Override // u44
+    public final void a(Object obj, Object obj2) {
+        lgi lgiVar = (lgi) obj;
+        mw7 mw7Var = (mw7) obj2;
+        mw7Var.a(b, lgiVar.a);
+        mw7Var.a(c, lgiVar.b);
+        mw7Var.a(d, lgiVar.c);
+        mw7Var.a(e, lgiVar.d);
+        mw7Var.a(f, lgiVar.e);
+        mw7Var.a(g, lgiVar.f);
     }
 }

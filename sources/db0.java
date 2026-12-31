@@ -1,34 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class db0 {
-    public long a;
-    public String b;
-    public String c;
-    public long d;
-    public int e;
-    public byte f;
+public final class db0 extends b03 {
+    public final String a;
 
-    public final eb0 a() {
-        String str;
-        if (this.f == 7 && (str = this.b) != null) {
-            return new eb0(str, this.e, this.c, this.a, this.d);
+    public db0(String str) {
+        this.a = str;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        StringBuilder sb = new StringBuilder();
-        if ((this.f & 1) == 0) {
-            sb.append(" pc");
+        if (!(obj instanceof b03)) {
+            return false;
         }
-        if (this.b == null) {
-            sb.append(" symbol");
-        }
-        if ((this.f & 2) == 0) {
-            sb.append(" offset");
-        }
-        if ((this.f & 4) == 0) {
-            sb.append(" importance");
-        }
-        rfe.b(eu2.o("Missing required properties:", sb));
-        return null;
+        return this.a.equals(((db0) ((b03) obj)).a);
+    }
+
+    public final int hashCode() {
+        return 1000003 ^ this.a.hashCode();
+    }
+
+    public final String toString() {
+        return c50.k(new StringBuilder("Log{content="), this.a, "}");
     }
 }

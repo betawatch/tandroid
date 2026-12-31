@@ -1,228 +1,102 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class bm9 implements ubf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hn9 b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class bm9 implements qn9 {
+    public final /* synthetic */ f47 a;
+    public final /* synthetic */ hm0 b;
+    public final /* synthetic */ om9 c;
 
-    public /* synthetic */ bm9(hn9 hn9Var, byte b) {
-        this.a = b;
-        this.b = hn9Var;
+    public bm9(om9 om9Var, f47 f47Var, hm0 hm0Var) {
+        this.c = om9Var;
+        this.a = f47Var;
+        this.b = hm0Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:100:0x0169  */
-    /* JADX WARN: Removed duplicated region for block: B:102:0x016d  */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x00d0  */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x0119  */
-    /* JADX WARN: Removed duplicated region for block: B:98:0x0160  */
-    @Override // ubf
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(Object obj) {
-        boolean z;
-        boolean z2;
-        int l0;
-        boolean z3;
-        HashSet hashSet;
-        boolean z4;
-        HashSet hashSet2;
-        boolean z5;
-        byte b = this.a;
-        hn9 hn9Var = this.b;
-        switch (b) {
-            case 0:
-                boolean booleanValue = ((Boolean) obj).booleanValue();
-                xm9 xm9Var = hn9Var.d;
-                if (!hn9Var.Q) {
-                    cc7 cc7Var = hn9Var.O;
-                    if (cc7Var != null) {
-                        boolean z6 = xm9Var.A;
-                        ArrayList arrayList = xm9Var.j;
-                        ArrayList arrayList2 = xm9Var.i;
-                        ArrayList arrayList3 = xm9Var.h;
-                        if (!z6 && (!arrayList3.isEmpty() || !arrayList2.isEmpty() || !arrayList.isEmpty())) {
-                            hn9Var.O = null;
-                            if (!xm9Var.n()) {
-                                HashSet hashSet3 = (HashSet) cc7Var.b;
-                                HashSet hashSet4 = xm9Var.m;
-                                if (!hashSet3.isEmpty()) {
-                                    ArrayList arrayList4 = new ArrayList();
-                                    int size = arrayList3.size();
-                                    int i = 0;
-                                    while (i < size) {
-                                        Object obj2 = arrayList3.get(i);
-                                        i++;
-                                        lsc lscVar = (lsc) obj2;
-                                        TLRPC.Document document = lscVar.document;
-                                        Long valueOf = document == null ? null : Long.valueOf(document.id);
-                                        String str = lscVar.name;
-                                        if (valueOf != null && str != null && hashSet3.contains(hn9.r0(str))) {
-                                            arrayList4.add(valueOf);
-                                        }
-                                    }
-                                    z = true;
-                                    if (!arrayList4.isEmpty()) {
-                                        hashSet4.clear();
-                                        hashSet4.addAll(arrayList4);
-                                        z3 = true;
-                                        hashSet = (HashSet) cc7Var.c;
-                                        HashSet hashSet5 = xm9Var.n;
-                                        if (!hashSet.isEmpty()) {
-                                            ArrayList arrayList5 = new ArrayList();
-                                            int size2 = arrayList2.size();
-                                            int i2 = 0;
-                                            while (i2 < size2) {
-                                                Object obj3 = arrayList2.get(i2);
-                                                i2++;
-                                                jsc jscVar = (jsc) obj3;
-                                                Integer valueOf2 = Integer.valueOf(jscVar.backdrop_id);
-                                                String str2 = jscVar.name;
-                                                if (str2 != null && hashSet.contains(hn9.r0(str2))) {
-                                                    arrayList5.add(valueOf2);
-                                                }
-                                            }
-                                            if (!arrayList5.isEmpty()) {
-                                                hashSet5.clear();
-                                                hashSet5.addAll(arrayList5);
-                                                z4 = z;
-                                                boolean z7 = z3 | z4;
-                                                hashSet2 = (HashSet) cc7Var.d;
-                                                HashSet hashSet6 = xm9Var.o;
-                                                if (!hashSet2.isEmpty()) {
-                                                    ArrayList arrayList6 = new ArrayList();
-                                                    int size3 = arrayList.size();
-                                                    int i3 = 0;
-                                                    while (i3 < size3) {
-                                                        Object obj4 = arrayList.get(i3);
-                                                        i3++;
-                                                        psc pscVar = (psc) obj4;
-                                                        TLRPC.Document document2 = pscVar.document;
-                                                        Long valueOf3 = document2 == null ? null : Long.valueOf(document2.id);
-                                                        String str3 = pscVar.name;
-                                                        if (valueOf3 != null && str3 != null && hashSet2.contains(hn9.r0(str3))) {
-                                                            arrayList6.add(valueOf3);
-                                                        }
-                                                    }
-                                                    if (!arrayList6.isEmpty()) {
-                                                        hashSet6.clear();
-                                                        hashSet6.addAll(arrayList6);
-                                                        z5 = z;
-                                                        z2 = z5 | z7;
-                                                        if (z2) {
-                                                            xm9Var.s();
-                                                        }
-                                                        if (!z2) {
-                                                            hn9Var.E0();
-                                                            break;
-                                                        } else {
-                                                            xa xaVar = hn9Var.h;
-                                                            if (xaVar != null && xaVar.j3 != null) {
-                                                                boolean z8 = (hn9Var.R || xm9Var.e.isEmpty()) ? false : z;
-                                                                hn9Var.R = !xm9Var.e.isEmpty();
-                                                                hn9Var.h.j3.O(z);
-                                                                if (booleanValue || z8) {
-                                                                    hn9Var.h.B0(0);
-                                                                }
-                                                            }
-                                                            hn9Var.E0();
-                                                            if (hn9Var.M != null && (l0 = hn9Var.l0()) != hn9Var.N) {
-                                                                hn9Var.N = l0;
-                                                                hn9Var.M.run();
-                                                            }
-                                                            if (hn9Var.h != null && hn9Var.o0()) {
-                                                                xm9Var.r(false);
-                                                                break;
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                                z5 = false;
-                                                z2 = z5 | z7;
-                                                if (z2) {
-                                                }
-                                                if (!z2) {
-                                                }
-                                            }
-                                        }
-                                        z4 = false;
-                                        boolean z72 = z3 | z4;
-                                        hashSet2 = (HashSet) cc7Var.d;
-                                        HashSet hashSet62 = xm9Var.o;
-                                        if (!hashSet2.isEmpty()) {
-                                        }
-                                        z5 = false;
-                                        z2 = z5 | z72;
-                                        if (z2) {
-                                        }
-                                        if (!z2) {
-                                        }
-                                    }
-                                    z3 = false;
-                                    hashSet = (HashSet) cc7Var.c;
-                                    HashSet hashSet52 = xm9Var.n;
-                                    if (!hashSet.isEmpty()) {
-                                    }
-                                    z4 = false;
-                                    boolean z722 = z3 | z4;
-                                    hashSet2 = (HashSet) cc7Var.d;
-                                    HashSet hashSet622 = xm9Var.o;
-                                    if (!hashSet2.isEmpty()) {
-                                    }
-                                    z5 = false;
-                                    z2 = z5 | z722;
-                                    if (z2) {
-                                    }
-                                    if (!z2) {
-                                    }
-                                }
-                            }
-                            z = true;
-                            z3 = false;
-                            hashSet = (HashSet) cc7Var.c;
-                            HashSet hashSet522 = xm9Var.n;
-                            if (!hashSet.isEmpty()) {
-                            }
-                            z4 = false;
-                            boolean z7222 = z3 | z4;
-                            hashSet2 = (HashSet) cc7Var.d;
-                            HashSet hashSet6222 = xm9Var.o;
-                            if (!hashSet2.isEmpty()) {
-                            }
-                            z5 = false;
-                            z2 = z5 | z7222;
-                            if (z2) {
-                            }
-                            if (!z2) {
-                            }
-                        }
-                    }
-                    z = true;
-                    z2 = false;
-                    if (!z2) {
-                    }
-                }
-                break;
-            case 1:
-                HashSet hashSet7 = (HashSet) obj;
-                xm9 xm9Var2 = hn9Var.d;
-                if (!hashSet7.equals(new HashSet(hn9Var.d.m))) {
-                    hn9Var.O = null;
-                    xm9Var2.m.clear();
-                    xm9Var2.m.addAll(hashSet7);
-                    xm9Var2.s();
-                    hn9Var.E0();
-                    break;
-                }
-                break;
-            default:
-                hn9Var.q0((HashSet) obj);
-                break;
+    @Override // qn9
+    public final void a() {
+        f47 f47Var = this.a;
+        f47Var.a = (byte) 3;
+        om9 om9Var = this.c;
+        om9Var.k4.remove(f47Var);
+        om9Var.A4(this.b, f47Var);
+        om9Var.s3.onContentChanged();
+    }
+
+    @Override // qn9
+    public final void b(int i, int i2) {
+        if (i > 0 && i2 > 0) {
+            f47 f47Var = this.a;
+            f47Var.j = i;
+            f47Var.k = i2;
         }
+        View L1 = this.c.L1(this.b);
+        if (L1 instanceof ln9) {
+            L1.requestLayout();
+            L1.invalidate();
+        }
+    }
+
+    @Override // qn9
+    public final void c(TLRPC.Photo photo) {
+        int i;
+        int i2;
+        f47 f47Var = this.a;
+        f47Var.g = photo;
+        f47Var.a = (byte) 2;
+        TLRPC.PhotoSize y = le4.y(photo.sizes, pm.b1(false), false, null, false);
+        if (y != null && (i = y.w) > 0 && (i2 = y.h) > 0) {
+            f47Var.j = i;
+            f47Var.k = i2;
+        }
+        hm0 hm0Var = this.b;
+        wjc S3 = om9.S3(hm0Var, f47Var);
+        if (S3 instanceof jlc) {
+            ((jlc) S3).photo_id = photo.id;
+        }
+        om9 om9Var = this.c;
+        om9Var.k4.remove(f47Var);
+        om9Var.x4(hm0Var);
+        om9Var.s3.onContentChanged();
+    }
+
+    @Override // qn9
+    public final void d(TLRPC.Document document) {
+        f47 f47Var = this.a;
+        f47Var.h = document;
+        f47Var.a = (byte) 2;
+        hm0 hm0Var = this.b;
+        wjc S3 = om9.S3(hm0Var, f47Var);
+        if (S3 instanceof wlc) {
+            ((wlc) S3).video_id = document.id;
+        }
+        om9 om9Var = this.c;
+        om9Var.k4.remove(f47Var);
+        om9Var.x4(hm0Var);
+        om9Var.s3.onContentChanged();
+    }
+
+    @Override // qn9
+    public final void g(float f) {
+        this.a.f = f;
+        hm0 hm0Var = this.b;
+        om9 om9Var = this.c;
+        View L1 = om9Var.L1(hm0Var);
+        if (L1 instanceof ln9) {
+            L1.requestLayout();
+            L1.invalidate();
+        }
+        om9Var.s3.onContentChanged();
+    }
+
+    @Override // qn9
+    public final void e(TLRPC.Document document) {
+    }
+
+    @Override // qn9
+    public final void f(TLRPC.Document document) {
     }
 }

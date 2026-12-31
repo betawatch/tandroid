@@ -1,23 +1,9 @@
 // default package
 
-import android.content.Context;
-import android.os.CancellationSignal;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.Executor;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class p05 extends n43 {
-    public final Context e;
-    public d43 f;
-    public Executor g;
-    public CancellationSignal h;
-    public final m33 i;
-
-    public p05(Context context) {
-        context.getClass();
-        this.e = context;
-        this.i = new m33(this, new Handler(Looper.getMainLooper()), (byte) 4);
-    }
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public interface p05 {
+    void b(TLRPC.TL_textWithEntities tL_textWithEntities, boolean z);
 }

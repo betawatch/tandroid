@@ -2,17 +2,18 @@ package j$.util;
 
 import java.util.Comparator;
 import java.util.function.Consumer;
+import java.util.function.DoubleConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class j1 implements Spliterator {
-    public final Object[] a;
+public final class j1 implements u0 {
+    public final double[] a;
     public int b;
     public final int c;
     public final int d;
 
-    public j1(Object[] objArr, int i, int i2, int i3) {
-        this.a = objArr;
+    public j1(double[] dArr, int i, int i2, int i3) {
+        this.a = dArr;
         this.b = i;
         this.c = i2;
         this.d = i3 | 16448;
@@ -28,12 +29,12 @@ public final class j1 implements Spliterator {
         return this.c - this.b;
     }
 
-    @Override // j$.util.Spliterator
-    public final void forEachRemaining(Consumer consumer) {
+    @Override // j$.util.c1
+    public final void forEachRemaining(DoubleConsumer doubleConsumer) {
         int i;
-        consumer.getClass();
-        Object[] objArr = this.a;
-        int length = objArr.length;
+        doubleConsumer.getClass();
+        double[] dArr = this.a;
+        int length = dArr.length;
         int i2 = this.c;
         if (length < i2 || (i = this.b) < 0) {
             return;
@@ -41,7 +42,7 @@ public final class j1 implements Spliterator {
         this.b = i2;
         if (i < i2) {
             do {
-                consumer.x(objArr[i]);
+                doubleConsumer.accept(dArr[i]);
                 i++;
             } while (i < i2);
         }
@@ -65,20 +66,20 @@ public final class j1 implements Spliterator {
         return j$.time.a.o(this, i);
     }
 
-    @Override // j$.util.Spliterator
-    public final boolean tryAdvance(Consumer consumer) {
-        consumer.getClass();
+    @Override // j$.util.c1
+    public final boolean tryAdvance(DoubleConsumer doubleConsumer) {
+        doubleConsumer.getClass();
         int i = this.b;
         if (i < 0 || i >= this.c) {
             return false;
         }
         this.b = i + 1;
-        consumer.x(this.a[i]);
+        doubleConsumer.accept(this.a[i]);
         return true;
     }
 
-    @Override // j$.util.Spliterator
-    public final Spliterator trySplit() {
+    @Override // j$.util.c1, j$.util.Spliterator
+    public final u0 trySplit() {
         int i = this.b;
         int i2 = (this.c + i) >>> 1;
         if (i >= i2) {
@@ -86,5 +87,15 @@ public final class j1 implements Spliterator {
         }
         this.b = i2;
         return new j1(this.a, i, i2, this.d);
+    }
+
+    @Override // j$.util.Spliterator
+    public final /* synthetic */ boolean tryAdvance(Consumer consumer) {
+        return j$.time.a.y(this, consumer);
+    }
+
+    @Override // j$.util.Spliterator
+    public final /* synthetic */ void forEachRemaining(Consumer consumer) {
+        j$.time.a.h(this, consumer);
     }
 }

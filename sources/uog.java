@@ -1,16 +1,6 @@
 // default package
 
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class uog {
-    static {
-        int i = blg.a;
-        Class cls = tkg.a;
-        if (cls != null) {
-            try {
-                return;
-            } catch (Exception unused) {
-            }
-        }
-        int i2 = blg.a;
-    }
+public final class uog extends ycg {
 }

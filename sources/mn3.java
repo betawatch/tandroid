@@ -1,72 +1,157 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
+import android.opengl.GLES20;
+import android.opengl.GLSurfaceView;
+import javax.microedition.khronos.egl.EGLConfig;
+import javax.microedition.khronos.opengles.GL10;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mn3 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ Object e;
+public final class mn3 implements GLSurfaceView.Renderer {
+    public long a;
+    public boolean b;
+    public int c;
+    public final /* synthetic */ on3 d;
 
-    public /* synthetic */ mn3(int i, String str, VoIPService voIPService, boolean z) {
-        this.a = (byte) 4;
-        this.e = voIPService;
-        this.b = i;
-        this.d = z;
-        this.c = str;
+    public mn3(on3 on3Var) {
+        this.d = on3Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.e;
-        switch (b) {
-            case 0:
-                nm.h3(new nn3((sn3) obj2, this.b, (n5e) obj, this.d, tLObject, (byte) 0));
-                break;
-            case 1:
-                nm.h3(new nn3((un3) obj2, this.b, (n5e) obj, this.d, tLObject, (byte) 1));
-                break;
-            case 2:
-                nm.h3(new nn3((oha) obj2, tLObject, (aha) obj, this.d, this.b));
-                break;
-            case 3:
-                nm.h3(new nn3((y6b) obj2, (int[]) obj, tLObject, this.b, this.d));
-                break;
-            default:
-                ((VoIPService) obj2).lambda$startConferenceGroupCall$57(this.b, this.d, (String) obj, tLObject, tL_error);
-                break;
+    @Override // android.opengl.GLSurfaceView.Renderer
+    public final void onDrawFrame(GL10 gl10) {
+        if (this.d.r) {
+            GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+            GLES20.glClear(TLObject.FLAG_14);
+            return;
+        }
+        final byte b = 1;
+        if (!this.d.y) {
+            final byte b2 = 0;
+            GLES20.glBindFramebuffer(36160, 0);
+            GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+            GLES20.glClear(TLObject.FLAG_14);
+            if (this.d.H) {
+                return;
+            }
+            this.d.H = true;
+            final int i = this.d.I;
+            this.d.post(new Runnable(this) { // from class: ln3
+                public final /* synthetic */ mn3 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // java.lang.Runnable
+                public final void run() {
+                    switch (b2) {
+                        case 0:
+                            mn3 mn3Var = this.b;
+                            mn3Var.d.d(i);
+                            break;
+                        default:
+                            mn3 mn3Var2 = this.b;
+                            int i2 = i;
+                            on3 on3Var = mn3Var2.d;
+                            if (on3Var.e && !on3Var.r && i2 == mn3Var2.d.K) {
+                                on3 on3Var2 = mn3Var2.d;
+                                on3Var2.s = true;
+                                Runnable runnable = on3Var2.w;
+                                on3Var2.w = null;
+                                if (runnable != null) {
+                                    runnable.run();
+                                    break;
+                                }
+                            }
+                            break;
+                    }
+                }
+            });
+            return;
+        }
+        try {
+            long nanoTime = System.nanoTime();
+            this.d.a.G = this.a == 0 ? 0.016666668f : Math.min(0.1f, (nanoTime - r5) / 1.0E9f);
+            this.a = nanoTime;
+            on3 on3Var = this.d;
+            on3Var.a.c.A = on3Var.x;
+            this.d.a.onDrawFrame(gl10);
+            int glGetError = GLES20.glGetError();
+            if (glGetError != 0) {
+                throw new IllegalStateException("Diamond GL error: " + glGetError);
+            }
+            if (this.b) {
+                return;
+            }
+            this.b = true;
+            final int i2 = this.c;
+            this.d.post(new Runnable(this) { // from class: ln3
+                public final /* synthetic */ mn3 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // java.lang.Runnable
+                public final void run() {
+                    switch (b) {
+                        case 0:
+                            mn3 mn3Var = this.b;
+                            mn3Var.d.d(i2);
+                            break;
+                        default:
+                            mn3 mn3Var2 = this.b;
+                            int i22 = i2;
+                            on3 on3Var2 = mn3Var2.d;
+                            if (on3Var2.e && !on3Var2.r && i22 == mn3Var2.d.K) {
+                                on3 on3Var22 = mn3Var2.d;
+                                on3Var22.s = true;
+                                Runnable runnable = on3Var22.w;
+                                on3Var22.w = null;
+                                if (runnable != null) {
+                                    runnable.run();
+                                    break;
+                                }
+                            }
+                            break;
+                    }
+                }
+            });
+        } catch (RuntimeException e) {
+            qe4.g(e, true);
+            this.d.r = true;
+            this.d.post(new qb3((Object) this, (byte) 17));
         }
     }
 
-    public /* synthetic */ mn3(oha ohaVar, aha ahaVar, boolean z, int i) {
-        this.a = (byte) 2;
-        this.e = ohaVar;
-        this.c = ahaVar;
-        this.d = z;
-        this.b = i;
+    @Override // android.opengl.GLSurfaceView.Renderer
+    public final void onSurfaceChanged(GL10 gl10, int i, int i2) {
+        this.b = false;
+        this.c = this.d.K;
+        if (this.d.r) {
+            return;
+        }
+        this.d.a.onSurfaceChanged(gl10, i, i2);
     }
 
-    public /* synthetic */ mn3(y6b y6bVar, int[] iArr, int i, boolean z) {
-        this.a = (byte) 3;
-        this.e = y6bVar;
-        this.c = iArr;
-        this.b = i;
-        this.d = z;
-    }
-
-    public /* synthetic */ mn3(f8f f8fVar, int i, n5e n5eVar, boolean z, byte b) {
-        this.a = b;
-        this.e = f8fVar;
-        this.b = i;
-        this.c = n5eVar;
-        this.d = z;
+    @Override // android.opengl.GLSurfaceView.Renderer
+    public final void onSurfaceCreated(GL10 gl10, EGLConfig eGLConfig) {
+        on3 on3Var = this.d;
+        int i = on3Var.K + 1;
+        on3Var.K = i;
+        this.c = i;
+        this.b = false;
+        this.a = 0L;
+        this.d.r = false;
+        lv4 lv4Var = this.d.a;
+        lv4Var.c = null;
+        try {
+            lv4Var.onSurfaceCreated(gl10, eGLConfig);
+        } catch (RuntimeException e) {
+            qe4.g(e, true);
+            this.d.r = true;
+            this.d.post(new qb3((Object) this, (byte) 17));
+        }
     }
 }

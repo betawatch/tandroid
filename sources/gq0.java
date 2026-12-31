@@ -1,53 +1,70 @@
 // default package
 
-import j$.util.Objects;
-import org.telegram.tgnet.tl.TL_stories;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class gq0 extends la {
-    public final String c;
-    public final TL_stories.Boost d;
-    public ymc e;
-    public boolean f;
-    public final int g;
+public final class gq0 extends i3h {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public gq0(TL_stories.Boost boost, boolean z, int i) {
-        super(5, true);
-        this.d = boost;
-        this.f = z;
-        this.g = i;
+    public /* synthetic */ gq0(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final boolean equals(Object obj) {
-        ymc ymcVar;
-        boolean z = this.f;
-        if (this == obj) {
-            return true;
+    @Override // i3h
+    public final void a(int i, CharSequence charSequence) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                qe4.b("BotBiometry onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
+                iq0 iq0Var = (iq0) obj;
+                ye2 ye2Var = iq0Var.j;
+                if (ye2Var != null) {
+                    iq0Var.j = null;
+                    ye2Var.a(Boolean.FALSE, null);
+                    break;
+                }
+                break;
+            default:
+                qe4.b("PasscodeView onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
+                ((g58) obj).o(true);
+                break;
         }
-        if (obj == null || gq0.class != obj.getClass()) {
-            return false;
-        }
-        gq0 gq0Var = (gq0) obj;
-        TL_stories.Boost boost = gq0Var.d;
-        boolean z2 = gq0Var.f;
-        ymc ymcVar2 = this.e;
-        if (ymcVar2 != null && (ymcVar = gq0Var.e) != null) {
-            return ymcVar2.id == ymcVar.id && z == z2;
-        }
-        TL_stories.Boost boost2 = this.d;
-        if (boost2 == null || boost == null) {
-            return true;
-        }
-        return boost2.id.hashCode() == boost.id.hashCode() && z == z2 && this.g == gq0Var.g;
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.c, this.d, this.e, Boolean.valueOf(this.f), Integer.valueOf(this.g));
+    @Override // i3h
+    public final void b() {
+        switch (this.a) {
+            case 0:
+                qe4.b("BotBiometry onAuthenticationFailed");
+                break;
+            default:
+                qe4.b("PasscodeView onAuthenticationFailed");
+                ((g58) this.b).o(true);
+                break;
+        }
     }
 
-    public gq0(int i, String str) {
-        super(i, false);
-        this.c = str;
+    @Override // i3h
+    public final void c(yk0 yk0Var) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                qe4.b("BotBiometry onAuthenticationSucceeded");
+                iq0 iq0Var = (iq0) obj;
+                ye2 ye2Var = iq0Var.j;
+                if (ye2Var != null) {
+                    iq0Var.j = null;
+                    ye2Var.a(Boolean.TRUE, yk0Var);
+                    break;
+                }
+                break;
+            default:
+                qe4.b("PasscodeView onAuthenticationSucceeded");
+                ((g58) obj).n(true);
+                break;
+        }
     }
 }

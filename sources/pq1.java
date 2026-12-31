@@ -1,96 +1,46 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.s;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class pq1 extends AnimatorListenerAdapter {
+public final /* synthetic */ class pq1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ yv1 b;
+    public final /* synthetic */ qq1 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ c99 e;
+    public final /* synthetic */ float f;
+    public final /* synthetic */ float h;
+    public final /* synthetic */ p99 n;
 
-    public /* synthetic */ pq1(yv1 yv1Var, byte b) {
+    public /* synthetic */ pq1(qq1 qq1Var, int i, boolean z, c99 c99Var, float f, float f2, p99 p99Var, byte b) {
         this.a = b;
-        this.b = yv1Var;
+        this.b = qq1Var;
+        this.c = i;
+        this.d = z;
+        this.e = c99Var;
+        this.f = f;
+        this.h = f2;
+        this.n = p99Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        es1 es1Var;
-        byte b = this.a;
-        yv1 yv1Var = this.b;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        int i;
+        switch (this.a) {
             case 0:
-                yv1Var.nb = 0.0f;
-                yv1Var.W7();
-                break;
-            case 1:
-                s sVar = yv1Var.u3;
-                if (sVar != null) {
-                    sVar.setIsMessageTransition(false);
-                    yv1Var.u3.v();
-                    yv1Var.u3.setVisibility(4);
-                    break;
-                }
-                break;
-            case 2:
-                yv1Var.ja = nm.M(30.0f);
-                yv1Var.W7();
-                break;
-            case 3:
-                if (yv1Var.fragmentView != null && (es1Var = yv1Var.E0) != null) {
-                    es1Var.invalidate();
-                    yv1Var.fragmentView.invalidate();
-                    break;
-                }
-                break;
-            case 4:
-                yv1Var.V.setVisibility(4);
-                break;
-            case 5:
-                if (animator.equals(yv1Var.z3)) {
-                    yv1Var.z3 = null;
-                    break;
-                }
-                break;
-            case 6:
-                if (animator.equals(yv1Var.z3)) {
-                    yv1Var.z3 = null;
-                    break;
-                }
-                break;
-            case 7:
-                if (animator.equals(yv1Var.A3)) {
-                    yv1Var.B3 = 1.0f;
-                    yv1Var.od();
-                    yv1Var.A3 = null;
-                    break;
-                }
-                break;
-            case 8:
-                if (animator.equals(yv1Var.A3)) {
-                    yv1Var.B3 = 0.0f;
-                    yv1Var.od();
-                    yv1Var.A3 = null;
-                    break;
-                }
-                break;
-            case 9:
-                yv1Var.fa = false;
-                if (animator.equals(yv1Var.z3)) {
-                    yv1Var.z3 = null;
-                    break;
-                }
-                break;
-            case 10:
-                yv1Var.m5 = null;
+                pm.i3(new pq1(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 1), 50L);
                 break;
             default:
-                yv1Var.nb = 1.0f;
-                yv1Var.e0.setVisibility(4);
-                yv1Var.h1.setVisibility(4);
-                yv1Var.W7();
+                wu1 wu1Var = this.b.s;
+                bh0 U6 = wu1Var.U6(this.c, true);
+                if (this.d) {
+                    i = ((e) wu1Var).currentAccount;
+                    l99.d(wu1Var, this.e, U6, null, this.f, this.h, this.n, i, 1);
+                    l99.f();
+                    break;
+                }
                 break;
         }
     }

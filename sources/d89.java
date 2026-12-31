@@ -1,368 +1,521 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.os.ResultReceiver;
-import android.util.Base64;
-import android.util.Log;
-import com.google.android.gms.fido.common.Transport;
-import java.util.ArrayList;
-import java.util.Arrays;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.text.style.RelativeSizeSpan;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
 import java.util.HashSet;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class d89 extends c4 {
-    public static final Parcelable.Creator<d89> CREATOR = new zag((byte) 23);
-    public final g89 a;
-    public final j89 b;
-    public final byte[] c;
-    public final ArrayList d;
-    public final Double e;
-    public final ArrayList f;
-    public final g70 h;
-    public final Integer n;
-    public final fse r;
-    public final d00 s;
-    public final z60 w;
-    public final String x;
-    public final ResultReceiver y;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public class d89 extends FrameLayout implements tue {
+    public static final c97 L;
+    public static final c97 M;
+    public static final c97 N;
+    public static final c97 O;
+    public long H;
+    public final k82 I;
+    public float J;
+    public ValueAnimator K;
+    public boolean a;
+    public final int b;
+    public final c89 c;
+    public final yg0 d;
+    public final kpa e;
+    public final wf0 f;
+    public final wf0 h;
+    public int n;
+    public final nd0 r;
+    public final View s;
+    public final k49 w;
+    public final wue x;
+    public final boolean y;
 
-    public d89(g89 g89Var, j89 j89Var, byte[] bArr, ArrayList arrayList, Double d, ArrayList arrayList2, g70 g70Var, Integer num, fse fseVar, String str, z60 z60Var, String str2, ResultReceiver resultReceiver) {
-        this.y = resultReceiver;
-        if (str2 != null) {
-            try {
-                d89 b = b(new JSONObject(str2));
-                this.a = b.a;
-                this.b = b.b;
-                this.c = b.c;
-                this.d = b.d;
-                this.e = b.e;
-                this.f = b.f;
-                this.h = b.h;
-                this.n = b.n;
-                this.r = b.r;
-                this.s = b.s;
-                this.w = b.w;
-                this.x = str2;
-                return;
-            } catch (JSONException e) {
-                throw new IllegalArgumentException(e);
-            }
-        }
-        ryh.h(g89Var);
-        this.a = g89Var;
-        ryh.h(j89Var);
-        this.b = j89Var;
-        ryh.h(bArr);
-        this.c = bArr;
-        ryh.h(arrayList);
-        this.d = arrayList;
-        this.e = d;
-        this.f = arrayList2;
-        this.h = g70Var;
-        this.n = num;
-        this.r = fseVar;
-        if (str != null) {
-            try {
-                this.s = d00.a(str);
-            } catch (c00 e2) {
-                throw new IllegalArgumentException(e2);
-            }
-        } else {
-            this.s = null;
-        }
-        this.w = z60Var;
-        this.x = null;
+    static {
+        int i = ave.s6;
+        L = new c97(R.drawable.msg_mini_checks, i);
+        c97 c97Var = new c97(R.drawable.msg_reactions, i);
+        c97Var.g = 16;
+        c97Var.h = 16;
+        c97Var.i = 5.66f;
+        M = c97Var;
+        int i2 = ave.Qk;
+        N = new c97(R.drawable.mini_repost_story, i2);
+        O = new c97(R.drawable.mini_forward_story, i2);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:101:0x0283  */
-    /* JADX WARN: Removed duplicated region for block: B:104:0x029f  */
-    /* JADX WARN: Removed duplicated region for block: B:107:0x02bc  */
-    /* JADX WARN: Removed duplicated region for block: B:110:0x02d8  */
-    /* JADX WARN: Removed duplicated region for block: B:113:0x02f3  */
-    /* JADX WARN: Removed duplicated region for block: B:116:0x030f  */
-    /* JADX WARN: Removed duplicated region for block: B:119:0x032b  */
-    /* JADX WARN: Removed duplicated region for block: B:136:0x0337  */
-    /* JADX WARN: Removed duplicated region for block: B:137:0x0321  */
-    /* JADX WARN: Removed duplicated region for block: B:138:0x0305  */
-    /* JADX WARN: Removed duplicated region for block: B:139:0x02e9  */
-    /* JADX WARN: Removed duplicated region for block: B:140:0x02ce  */
-    /* JADX WARN: Removed duplicated region for block: B:141:0x02b2  */
-    /* JADX WARN: Removed duplicated region for block: B:142:0x0295  */
-    /* JADX WARN: Removed duplicated region for block: B:143:0x0279  */
-    /* JADX WARN: Removed duplicated region for block: B:144:0x025d  */
-    /* JADX WARN: Removed duplicated region for block: B:90:0x020f  */
-    /* JADX WARN: Removed duplicated region for block: B:98:0x0267  */
+    /* JADX WARN: Multi-variable type inference failed */
+    public d89(int i, int i2, wue wueVar, Context context, boolean z, boolean z2) {
+        super(context);
+        float f;
+        float f2;
+        this.r = new nd0((wue) null);
+        this.J = 1.0f;
+        this.y = i;
+        this.b = i2;
+        this.x = wueVar;
+        this.I = new k82(this, wueVar);
+        setLayoutParams(new dc9(-1, pm.M(50.0f)));
+        int i3 = i == 1 ? 48 : 34;
+        c89 c89Var = new c89(this, context, i);
+        this.c = c89Var;
+        float f3 = i3;
+        c89Var.setRoundRadius(pm.M(f3));
+        addView(c89Var, g2i.i(f3, f3, 8388627, 10.0f, 0.0f, 0.0f, 0.0f));
+        if (i == 1) {
+            setClipChildren(false);
+        }
+        yg0 yg0Var = new yg0(context, (byte) 4);
+        this.d = yg0Var;
+        ws7.i(yg0Var);
+        yg0Var.setTextSize(16);
+        bwe.W(yg0Var, ave.y8, wueVar);
+        yg0Var.setEllipsizeByGradient(true);
+        yg0Var.setImportantForAccessibility(2);
+        yg0Var.setRightPadding(pm.M(30.0f));
+        yg0Var.setTranslationX(rf6.a0 ? pm.M(30.0f) : 0.0f);
+        yg0Var.setRightDrawableOutside(true);
+        if (i == 1) {
+            f = 7.66f;
+            f2 = 73.0f;
+        } else {
+            f = 5.33f;
+            f2 = 55.0f;
+        }
+        float f4 = f2;
+        addView(yg0Var, g2i.i(-1.0f, -2.0f, 55, f4, f, 12.0f, 0.0f));
+        k49 k49Var = new k49(this);
+        this.w = k49Var;
+        yg0Var.setDrawablePadding(pm.M(3.0f));
+        yg0Var.i((cn) k49Var.b);
+        kpa kpaVar = new kpa(context);
+        this.e = kpaVar;
+        kpaVar.setTextSize(13);
+        bwe.W(kpaVar, ave.s6, wueVar);
+        kpaVar.setEllipsizeByGradient(true);
+        kpaVar.setImportantForAccessibility(2);
+        kpaVar.setTranslationX(rf6.a0 ? pm.M(30.0f) : 0.0f);
+        addView(kpaVar, g2i.i(-1.0f, -2.0f, 55, f4, i == 1 ? 24.0f : 19.0f, 20.0f, 0.0f));
+        if (z2) {
+            wf0 wf0Var = new wf0(context);
+            this.f = wf0Var;
+            addView(wf0Var, g2i.i(24.0f, 24.0f, 8388629, 0.0f, 0.0f, 12.0f, 0.0f));
+            wf0 wf0Var2 = new wf0(context);
+            this.h = wf0Var2;
+            addView(wf0Var2, g2i.i(22.0f, 35.0f, 8388629, 0.0f, 0.0f, 12.0f, 0.0f));
+        }
+        if (z) {
+            View view = new View(context);
+            this.s = view;
+            view.setBackground(ave.L0(false));
+            addView(view, g2i.c(-1.0f, -1));
+        }
+    }
+
+    public final void a(boolean z, float f) {
+        ValueAnimator valueAnimator = this.K;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.K = null;
+        }
+        if (!z) {
+            this.J = f;
+            invalidate();
+            return;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.J, f);
+        this.K = ofFloat;
+        ofFloat.addUpdateListener(new gv8(this, (byte) 9));
+        this.K.addListener(new v7(this, f, (byte) 6));
+        this.K.setInterpolator(t43.h);
+        this.K.setDuration(420L);
+        this.K.start();
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:128:0x0053, code lost:
+    
+        if (r1 != 0) goto L23;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:15:0x0040, code lost:
+    
+        if (r1 != 0) goto L23;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x0055, code lost:
+    
+        r4 = r1;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:102:0x009d  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x006a  */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0133  */
+    /* JADX WARN: Removed duplicated region for block: B:37:0x01aa  */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x01c3  */
+    /* JADX WARN: Removed duplicated region for block: B:52:0x0291  */
+    /* JADX WARN: Removed duplicated region for block: B:55:0x02a2  */
+    /* JADX WARN: Removed duplicated region for block: B:58:0x02cf  */
+    /* JADX WARN: Removed duplicated region for block: B:61:0x02db  */
+    /* JADX WARN: Removed duplicated region for block: B:66:0x02f1  */
+    /* JADX WARN: Removed duplicated region for block: B:71:0x0302  */
+    /* JADX WARN: Removed duplicated region for block: B:78:0x02d1  */
+    /* JADX WARN: Removed duplicated region for block: B:79:0x0299  */
+    /* JADX WARN: Removed duplicated region for block: B:92:0x02bc  */
+    /* JADX WARN: Removed duplicated region for block: B:99:0x0199  */
+    /* JADX WARN: Type inference failed for: r19v0, types: [android.view.View, d89] */
+    /* JADX WARN: Type inference failed for: r1v3, types: [android.graphics.drawable.BitmapDrawable] */
+    /* JADX WARN: Type inference failed for: r1v47, types: [android.graphics.drawable.BitmapDrawable] */
+    /* JADX WARN: Type inference failed for: r21v0, types: [iqb] */
+    /* JADX WARN: Type inference failed for: r6v1, types: [android.view.View, kpa] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static d89 b(JSONObject jSONObject) {
-        ArrayList arrayList;
-        g70 g70Var;
-        z60 z60Var;
-        d00 d00Var;
-        int i;
-        zdg zdgVar;
-        zdg b;
-        sii siiVar;
-        bli bliVar;
-        JSONArray jSONArray;
+    public final void c(s8d s8dVar, iqb iqbVar, qqc qqcVar, boolean z, long j, e0d e0dVar, boolean z2, boolean z3, boolean z4) {
+        String a0;
+        boolean z5;
+        boolean z6;
         String str;
-        ArrayList arrayList2;
-        JSONArray jSONArray2;
-        String str2;
-        pjg pjgVar;
-        JSONObject jSONObject2 = jSONObject.getJSONObject("rp");
-        String str3 = "id";
-        g89 g89Var = new g89(jSONObject2.getString("id"), jSONObject2.getString("name"), jSONObject2.has("icon") ? jSONObject2.optString("icon") : null);
-        JSONObject jSONObject3 = jSONObject.getJSONObject("user");
-        j89 j89Var = new j89(jSONObject3.getString("name"), xug.a(jSONObject3.getString("id")), jSONObject3.has("icon") ? jSONObject3.optString("icon") : null, jSONObject3.optString("displayName"));
-        byte[] a = xug.a(jSONObject.getString("challenge"));
-        ryh.h(a);
-        JSONArray jSONArray3 = jSONObject.getJSONArray("pubKeyCredParams");
-        ArrayList arrayList3 = new ArrayList();
-        for (int i2 = 0; i2 < jSONArray3.length(); i2++) {
-            JSONObject jSONObject4 = jSONArray3.getJSONObject(i2);
-            try {
-                pjgVar = new yjg(new f89(jSONObject4.getString(TeXSymbolParser.TYPE_ATTR), jSONObject4.getInt("alg")));
-            } catch (IllegalArgumentException unused) {
-                pjgVar = ahg.a;
-            }
-            if (pjgVar.b()) {
-                arrayList3.add(pjgVar.a());
-            }
+        long j2;
+        long j3;
+        float f;
+        float f2;
+        d0d d0dVar;
+        nd0 nd0Var;
+        s8d s8dVar2 = s8dVar == null ? iqbVar : s8dVar;
+        if (s8dVar2 == null) {
+            return;
         }
-        Double valueOf = jSONObject.has("timeout") ? Double.valueOf(jSONObject.getDouble("timeout") / 1000.0d) : null;
-        int i3 = 11;
-        if (jSONObject.has("excludeCredentials")) {
-            JSONArray jSONArray4 = jSONObject.getJSONArray("excludeCredentials");
-            ArrayList arrayList4 = new ArrayList();
-            int i4 = 0;
-            while (i4 < jSONArray4.length()) {
-                JSONObject jSONObject5 = jSONArray4.getJSONObject(i4);
-                Parcelable.Creator<e89> creator = e89.CREATOR;
-                String string = jSONObject5.getString(TeXSymbolParser.TYPE_ATTR);
-                byte[] decode = Base64.decode(jSONObject5.getString(str3), i3);
-                if (!jSONObject5.has("transports") || (jSONArray2 = jSONObject5.getJSONArray("transports")) == null) {
-                    jSONArray = jSONArray4;
-                    str = str3;
-                    arrayList2 = null;
-                } else {
-                    HashSet hashSet = new HashSet(jSONArray2.length());
-                    jSONArray = jSONArray4;
-                    int i5 = 0;
-                    while (i5 < jSONArray2.length()) {
-                        String string2 = jSONArray2.getString(i5);
-                        if (string2 == null || string2.isEmpty()) {
-                            str2 = str3;
-                        } else {
-                            str2 = str3;
-                            try {
-                                hashSet.add(Transport.a(string2));
-                            } catch (b4f unused2) {
-                                Log.w("Transport", "Ignoring unrecognized transport ".concat(string2));
-                            }
-                        }
-                        i5++;
-                        str3 = str2;
-                    }
-                    str = str3;
-                    arrayList2 = new ArrayList(hashSet);
+        int i = this.y ? ave.A6 : ave.t9;
+        wue wueVar = this.x;
+        this.w.t0(s8dVar, iqbVar, ave.u0(i, wueVar), false);
+        nd0 nd0Var2 = this.r;
+        nd0Var2.q(s8dVar2);
+        yg0 yg0Var = this.d;
+        if (s8dVar == null) {
+            this.H = -iqbVar.id;
+            yg0Var.k(iqbVar.title);
+            wsb wsbVar = iqbVar.photo;
+            if (wsbVar != null) {
+                ?? r1 = wsbVar.strippedBitmap;
+                nd0Var = r1;
+            }
+            int i2 = this.b;
+            this.c.n(tq5.m(i2, 1, s8dVar2), "50_50", nd0Var2, s8dVar2);
+            wf0 wf0Var = this.f;
+            if (!z) {
+            }
+            wf0 wf0Var2 = this.h;
+            if (e0dVar == null) {
+            }
+            j3 = j;
+            if (j3 != j2) {
+            }
+            setContentDescription(a0);
+            f = 0.0f;
+            ?? r6 = this.e;
+            if (j3 != j2) {
+            }
+            yg0Var.setRightPadding(pm.M(z5 ? 30.0f : 0.0f));
+            yg0Var.setTranslationX((z5 || !rf6.a0) ? 0.0f : pm.M(30.0f));
+            ((ViewGroup.MarginLayoutParams) r6.getLayoutParams()).rightMargin = pm.M((z5 || rf6.a0) ? 12.0f : 36.0f);
+            if (z5) {
+            }
+            r6.setTranslationX(f);
+        }
+        this.H = s8dVar.id;
+        yg0Var.k(iif.r(s8dVar));
+        q9d q9dVar = s8dVar.photo;
+        if (q9dVar != null) {
+            ?? r12 = q9dVar.strippedBitmap;
+            nd0Var = r12;
+        }
+        int i22 = this.b;
+        this.c.n(tq5.m(i22, 1, s8dVar2), "50_50", nd0Var2, s8dVar2);
+        wf0 wf0Var3 = this.f;
+        if (!z) {
+            if (wf0Var3 != null) {
+                wf0Var3.setAnimatedEmojiDrawable(null);
+            }
+            Drawable mutate = getContext().getDrawable(R.drawable.media_like_active).mutate();
+            wf0Var3.setColorFilter(new PorterDuffColorFilter(-53704, PorterDuff.Mode.MULTIPLY));
+            wf0Var3.setImageDrawable(mutate);
+            a0 = rf6.a0("AccDescrLike", null, 2131754846, new Object[0]);
+            z5 = true;
+        } else if (qqcVar != null) {
+            p99 e = p99.e(qqcVar);
+            if (e.f != null) {
+                if (wf0Var3 != null) {
+                    wf0Var3.setAnimatedEmojiDrawable(null);
                 }
-                arrayList4.add(new e89(string, decode, arrayList2));
-                i4++;
-                jSONArray4 = jSONArray;
-                str3 = str;
-                i3 = 11;
-            }
-            arrayList = arrayList4;
-        } else {
-            arrayList = null;
-        }
-        if (jSONObject.has("authenticatorSelection")) {
-            JSONObject jSONObject6 = jSONObject.getJSONObject("authenticatorSelection");
-            g70Var = new g70(jSONObject6.has("authenticatorAttachment") ? jSONObject6.optString("authenticatorAttachment") : null, jSONObject6.has("requireResidentKey") ? Boolean.valueOf(jSONObject6.optBoolean("requireResidentKey")) : null, jSONObject6.has("userVerification") ? jSONObject6.optString("userVerification") : null, jSONObject6.has("residentKey") ? jSONObject6.optString("residentKey") : null);
-        } else {
-            g70Var = null;
-        }
-        if (jSONObject.has("extensions")) {
-            JSONObject jSONObject7 = jSONObject.getJSONObject("extensions");
-            jf4 jf4Var = jSONObject7.has("fidoAppIdExtension") ? new jf4(jSONObject7.getJSONObject("fidoAppIdExtension").getString("appid")) : null;
-            if (jSONObject7.has("appid")) {
-                jf4Var = new jf4(jSONObject7.getString("appid"));
-            }
-            jf4 jf4Var2 = jf4Var;
-            if (!jSONObject7.has("prf")) {
-                i = 0;
-                if (jSONObject7.has("prfAlreadyHashed")) {
-                    b = zdg.b(jSONObject7.getJSONObject("prfAlreadyHashed"), true);
+                blb blbVar = (blb) cw6.e0(i22).r.get(e.f);
+                if (wf0Var3 != null) {
+                    if (blbVar != null) {
+                        wf0Var3.o(tq5.c(blbVar.center_icon), "40_40_lastreactframe", "webp", lr3.d(blbVar.static_icon.thumbs, ave.U6, 1.0f, false), blbVar);
+                        z6 = true;
+                    } else {
+                        wf0Var3.setImageDrawable(null);
+                        z6 = false;
+                    }
+                    wf0Var3.setColorFilter(null);
                 } else {
-                    zdgVar = null;
-                    if (jSONObject7.has("cableAuthenticationExtension")) {
-                        siiVar = null;
-                    } else {
-                        JSONArray jSONArray5 = jSONObject7.getJSONArray("cableAuthenticationExtension");
-                        ArrayList arrayList5 = new ArrayList();
-                        while (i < jSONArray5.length()) {
-                            JSONObject jSONObject8 = jSONArray5.getJSONObject(i);
-                            arrayList5.add(new gfi(jSONObject8.getLong("version"), Base64.decode(jSONObject8.getString("clientEid"), 11), Base64.decode(jSONObject8.getString("authenticatorEid"), 11), Base64.decode(jSONObject8.getString("sessionPreKey"), 11)));
-                            i++;
-                        }
-                        siiVar = new sii(arrayList5);
-                    }
-                    oaf oafVar = !jSONObject7.has("userVerificationMethodExtension") ? new oaf(jSONObject7.getJSONObject("userVerificationMethodExtension").getBoolean("uvm")) : null;
-                    qni qniVar = !jSONObject7.has("google_multiAssertionExtension") ? new qni(jSONObject7.getJSONObject("google_multiAssertionExtension").getBoolean("requestForMultiAssertion")) : null;
-                    tbg tbgVar = !jSONObject7.has("google_sessionIdExtension") ? new tbg(jSONObject7.getJSONObject("google_sessionIdExtension").getInt("sessionId")) : null;
-                    ecg ecgVar = !jSONObject7.has("google_silentVerificationExtension") ? new ecg(jSONObject7.getJSONObject("google_silentVerificationExtension").getBoolean("silentVerification")) : null;
-                    if (jSONObject7.has("devicePublicKeyExtension")) {
-                        bliVar = null;
-                    } else {
-                        jSONObject7.getJSONObject("devicePublicKeyExtension").getBoolean("devicePublicKey");
-                        bliVar = new bli();
-                    }
-                    z60Var = new z60(jf4Var2, siiVar, oafVar, qniVar, tbgVar, ecgVar, bliVar, !jSONObject7.has("google_tunnelServerIdExtension") ? new vcg(jSONObject7.getJSONObject("google_tunnelServerIdExtension").getString("tunnelServerId")) : null, !jSONObject7.has("google_thirdPartyPaymentExtension") ? new u85(jSONObject7.getJSONObject("google_thirdPartyPaymentExtension").getBoolean("thirdPartyPayment")) : null, zdgVar, !jSONObject7.has("txAuthSimple") ? new kgg(jSONObject7.getString("txAuthSimple")) : null, null);
+                    z6 = false;
                 }
             } else {
-                if (jSONObject7.has("prfAlreadyHashed")) {
-                    throw new JSONException("both prf and prfAlreadyHashed extensions found");
+                en enVar = new en(0, i22, e.g);
+                enVar.setColorFilter(ave.m0(wueVar));
+                if (wf0Var3 != null) {
+                    wf0Var3.setAnimatedEmojiDrawable(enVar);
                 }
-                i = 0;
-                b = zdg.b(jSONObject7.getJSONObject("prf"), false);
+                z6 = true;
             }
-            zdgVar = b;
-            if (jSONObject7.has("cableAuthenticationExtension")) {
+            CharSequence text = yg0Var.getText();
+            Object obj = e.f;
+            if (obj == null) {
+                obj = qqcVar;
             }
-            if (!jSONObject7.has("userVerificationMethodExtension")) {
-            }
-            if (!jSONObject7.has("google_multiAssertionExtension")) {
-            }
-            if (!jSONObject7.has("google_sessionIdExtension")) {
-            }
-            if (!jSONObject7.has("google_silentVerificationExtension")) {
-            }
-            if (jSONObject7.has("devicePublicKeyExtension")) {
-            }
-            z60Var = new z60(jf4Var2, siiVar, oafVar, qniVar, tbgVar, ecgVar, bliVar, !jSONObject7.has("google_tunnelServerIdExtension") ? new vcg(jSONObject7.getJSONObject("google_tunnelServerIdExtension").getString("tunnelServerId")) : null, !jSONObject7.has("google_thirdPartyPaymentExtension") ? new u85(jSONObject7.getJSONObject("google_thirdPartyPaymentExtension").getBoolean("thirdPartyPayment")) : null, zdgVar, !jSONObject7.has("txAuthSimple") ? new kgg(jSONObject7.getString("txAuthSimple")) : null, null);
+            z5 = z6;
+            a0 = rf6.a0("AccDescrReactedWith", null, 2131754786, text, obj);
         } else {
-            z60Var = null;
+            if (wf0Var3 != null) {
+                wf0Var3.setAnimatedEmojiDrawable(null);
+                wf0Var3.setImageDrawable(null);
+            }
+            a0 = rf6.a0("AccDescrPersonHasSeen", null, 2131754807, yg0Var.getText());
+            z5 = false;
         }
-        if (jSONObject.has("attestation")) {
+        wf0 wf0Var22 = this.h;
+        if (e0dVar == null) {
+            this.n = e0dVar.id;
+            if (wf0Var22 != null) {
+                mfc mfcVar = e0dVar.media;
+                if (mfcVar != null) {
+                    TLRPC.Photo photo = mfcVar.photo;
+                    if (photo != null) {
+                        str = null;
+                        j2 = 0;
+                        wf0Var22.j(tq5.j(le4.y(photo.sizes, 35, false, null, true), e0dVar.media.photo), "22_35", null, null, -1, e0dVar);
+                    } else {
+                        str = null;
+                        j2 = 0;
+                        TLRPC.Document document = mfcVar.document;
+                        if (document != null) {
+                            wf0Var22.j(tq5.d(le4.y(document.thumbs, 35, false, null, true), e0dVar.media.document), "22_35", null, null, -1, e0dVar);
+                        }
+                    }
+                } else {
+                    str = null;
+                    j2 = 0;
+                }
+                wf0Var22.setRoundRadius(pm.M(3.33f));
+            } else {
+                str = null;
+                j2 = 0;
+            }
+            if (j <= j2) {
+                j3 = e0dVar.date;
+                if (j3 != j2) {
+                    StringBuilder l = c50.l(a0, " ");
+                    l.append(rf6.O(j3));
+                    a0 = l.toString();
+                }
+                setContentDescription(a0);
+                f = 0.0f;
+                ?? r62 = this.e;
+                if (j3 != j2) {
+                    r62.setVisibility(0);
+                    c97 c97Var = e0dVar != null ? z2 ? O : N : z3 ? L : M;
+                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+                    spannableStringBuilder.append(c97Var.a(getContext(), wueVar));
+                    spannableStringBuilder.append((CharSequence) rf6.O(j3));
+                    if (z2 || e0dVar == null) {
+                        f2 = 9.0f;
+                    } else {
+                        f2 = 9.0f;
+                        if (!TextUtils.isEmpty(e0dVar.caption)) {
+                            spannableStringBuilder.append((CharSequence) "\u2004");
+                            spannableStringBuilder.append((CharSequence) ".");
+                            nr3 nr3Var = new nr3();
+                            nr3Var.c = 2.33333f;
+                            nr3Var.b = pm.M(5.0f);
+                            spannableStringBuilder.setSpan(nr3Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
+                            spannableStringBuilder.append((CharSequence) "\u2004");
+                            int length = spannableStringBuilder.length();
+                            spannableStringBuilder.append((CharSequence) rf6.M0(2131743904, str));
+                            spannableStringBuilder.setSpan(new RelativeSizeSpan(0.95f), length, spannableStringBuilder.length(), 33);
+                            r62.l(spannableStringBuilder, false);
+                            r62.setTranslationY(z3 ? pm.M(-1.0f) : 0.0f);
+                            yg0Var.setTranslationY(0.0f);
+                            if (z4) {
+                                yg0Var.setTranslationY(pm.M(f2));
+                                yg0Var.animate().translationY(0.0f);
+                                r62.setAlpha(0.0f);
+                                r62.animate().alpha(1.0f);
+                            }
+                        }
+                    }
+                    if (!z2 && e0dVar != null && (d0dVar = e0dVar.fwd_from) != null && d0dVar.modified) {
+                        spannableStringBuilder.append((CharSequence) "\u2004");
+                        spannableStringBuilder.append((CharSequence) ".");
+                        nr3 nr3Var2 = new nr3();
+                        nr3Var2.c = 2.33333f;
+                        nr3Var2.b = pm.M(5.0f);
+                        spannableStringBuilder.setSpan(nr3Var2, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
+                        spannableStringBuilder.append((CharSequence) "\u2004");
+                        int length2 = spannableStringBuilder.length();
+                        spannableStringBuilder.append((CharSequence) "edited");
+                        spannableStringBuilder.setSpan(new RelativeSizeSpan(0.95f), length2, spannableStringBuilder.length(), 33);
+                    }
+                    r62.l(spannableStringBuilder, false);
+                    r62.setTranslationY(z3 ? pm.M(-1.0f) : 0.0f);
+                    yg0Var.setTranslationY(0.0f);
+                    if (z4) {
+                    }
+                } else {
+                    r62.setVisibility(8);
+                    yg0Var.setTranslationY(pm.M(9.0f));
+                }
+                yg0Var.setRightPadding(pm.M(z5 ? 30.0f : 0.0f));
+                yg0Var.setTranslationX((z5 || !rf6.a0) ? 0.0f : pm.M(30.0f));
+                ((ViewGroup.MarginLayoutParams) r62.getLayoutParams()).rightMargin = pm.M((z5 || rf6.a0) ? 12.0f : 36.0f);
+                if (z5 && rf6.a0) {
+                    f = pm.M(30.0f);
+                }
+                r62.setTranslationX(f);
+            }
+        } else {
+            str = null;
+            j2 = 0;
+            this.n = -1;
+            if (wf0Var22 != null) {
+                wf0Var22.setImageDrawable(null);
+            }
+        }
+        j3 = j;
+        if (j3 != j2) {
+        }
+        setContentDescription(a0);
+        f = 0.0f;
+        ?? r622 = this.e;
+        if (j3 != j2) {
+        }
+        yg0Var.setRightPadding(pm.M(z5 ? 30.0f : 0.0f));
+        yg0Var.setTranslationX((z5 || !rf6.a0) ? 0.0f : pm.M(30.0f));
+        ((ViewGroup.MarginLayoutParams) r622.getLayoutParams()).rightMargin = pm.M((z5 || rf6.a0) ? 12.0f : 36.0f);
+        if (z5) {
+            f = pm.M(30.0f);
+        }
+        r622.setTranslationX(f);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        boolean z;
+        if (this.J < 1.0f) {
+            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (this.J * 255.0f), 31);
+            z = true;
+        } else {
+            z = false;
+        }
+        super.dispatchDraw(canvas);
+        if (this.a) {
+            float M2 = pm.M(this.y ? 73.0f : 55.0f);
+            boolean z2 = rf6.a0;
+            wue wueVar = this.x;
+            if (z2) {
+                canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth() - M2, getMeasuredHeight() - 1, ave.V0(wueVar));
+            } else {
+                canvas.drawLine(M2, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, ave.V0(wueVar));
+            }
+        }
+        if (z) {
+            canvas.restore();
+        }
+    }
+
+    public float getAlphaInternal() {
+        return this.J;
+    }
+
+    public wue getResourcesProvider() {
+        return this.x;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        ((cn) this.w.b).a();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ((cn) this.w.b).b();
+        this.I.g();
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setEnabled(true);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(!this.y ? 50 : 58), TLObject.FLAG_30));
+    }
+
+    public void setUserReaction(rgc rgcVar) {
+        iqb O0;
+        s8d s8dVar;
+        if (rgcVar == null) {
+            return;
+        }
+        long G1 = z77.G1(rgcVar.peer_id);
+        int i = this.b;
+        if (G1 > 0) {
+            s8dVar = gg7.w1(i).b2(Long.valueOf(G1));
+            O0 = null;
+        } else {
+            O0 = gg7.w1(i).O0(Long.valueOf(-G1));
+            s8dVar = null;
+        }
+        c(s8dVar, O0, rgcVar.reaction, false, rgcVar.date, null, false, rgcVar.dateIsSeen, false);
+    }
+
+    @Override // tue
+    public final void updateColors() {
+        k49 k49Var = this.w;
+        if (k49Var != null) {
             try {
-                d00Var = d00.a(jSONObject.getString("attestation"));
-            } catch (c00 e) {
-                Log.w("PKCCreationOptions", "Invalid AttestationConveyancePreference", e);
-                d00Var = d00.b;
+                cn cnVar = (cn) k49Var.b;
+                if (!(cnVar != null) || cnVar.J == null) {
+                    return;
+                }
+                cnVar.k(Integer.valueOf(ave.u0(this.y ? ave.A6 : ave.t9, this.x)));
+                yg0 yg0Var = this.d;
+                if (yg0Var != null) {
+                    yg0Var.invalidate();
+                }
+            } catch (Exception e) {
+                qe4.g(e, true);
             }
-        } else {
-            d00Var = null;
         }
-        return new d89(g89Var, j89Var, a, arrayList3, valueOf, arrayList, g70Var, null, null, d00Var == null ? null : d00Var.a, z60Var, null, null);
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof d89)) {
-            return false;
-        }
-        d89 d89Var = (d89) obj;
-        ArrayList arrayList = d89Var.f;
-        ArrayList arrayList2 = d89Var.d;
-        if (!kxh.a(this.a, d89Var.a) || !kxh.a(this.b, d89Var.b) || !Arrays.equals(this.c, d89Var.c) || !kxh.a(this.e, d89Var.e)) {
-            return false;
-        }
-        ArrayList arrayList3 = this.d;
-        if (!arrayList3.containsAll(arrayList2) || !arrayList2.containsAll(arrayList3)) {
-            return false;
-        }
-        ArrayList arrayList4 = this.f;
-        if (arrayList4 == null) {
-            if (arrayList != null) {
-                return false;
-            }
-        } else if (arrayList == null || !arrayList4.containsAll(arrayList) || !arrayList.containsAll(arrayList4)) {
-            return false;
-        }
-        return kxh.a(this.h, d89Var.h) && kxh.a(this.n, d89Var.n) && kxh.a(this.r, d89Var.r) && kxh.a(this.s, d89Var.s) && kxh.a(this.w, d89Var.w) && kxh.a(this.x, d89Var.x);
+    @Override // tue
+    public final void addColorKeys(HashSet hashSet) {
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, Integer.valueOf(Arrays.hashCode(this.c)), this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w, this.x});
-    }
-
-    public final String toString() {
-        String valueOf = String.valueOf(this.a);
-        String valueOf2 = String.valueOf(this.b);
-        String b = xug.b(this.c);
-        String valueOf3 = String.valueOf(this.d);
-        String valueOf4 = String.valueOf(this.f);
-        String valueOf5 = String.valueOf(this.h);
-        String valueOf6 = String.valueOf(this.r);
-        String valueOf7 = String.valueOf(this.s);
-        String valueOf8 = String.valueOf(this.w);
-        StringBuilder n = mob.n("PublicKeyCredentialCreationOptions{\n rp=", valueOf, ", \n user=", valueOf2, ", \n challenge=");
-        zt6.x(n, b, ", \n parameters=", valueOf3, ", \n timeoutSeconds=");
-        n.append(this.e);
-        n.append(", \n excludeList=");
-        n.append(valueOf4);
-        n.append(", \n authenticatorSelection=");
-        n.append(valueOf5);
-        n.append(", \n requestId=");
-        n.append(this.n);
-        n.append(", \n tokenBinding=");
-        n.append(valueOf6);
-        n.append(", \n attestationConveyancePreference=");
-        n.append(valueOf7);
-        n.append(", \n authenticationExtensions=");
-        n.append(valueOf8);
-        n.append("}");
-        return n.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.k(parcel, 2, this.a, i);
-        n0i.k(parcel, 3, this.b, i);
-        n0i.c(parcel, 4, this.c);
-        n0i.p(parcel, 5, this.d);
-        Double d = this.e;
-        if (d != null) {
-            n0i.q(parcel, 6, 8);
-            parcel.writeDouble(d.doubleValue());
-        }
-        n0i.p(parcel, 7, this.f);
-        n0i.k(parcel, 8, this.h, i);
-        n0i.i(parcel, 9, this.n);
-        n0i.k(parcel, 10, this.r, i);
-        d00 d00Var = this.s;
-        n0i.l(parcel, 11, d00Var == null ? null : d00Var.a);
-        n0i.k(parcel, 12, this.w, i);
-        n0i.l(parcel, 13, this.x);
-        n0i.k(parcel, 14, this.y, i);
-        n0i.s(parcel, r);
-    }
-
-    public d89(String str) {
-        try {
-            d89 b = b(new JSONObject(str));
-            this.a = b.a;
-            this.b = b.b;
-            this.c = b.c;
-            this.d = b.d;
-            this.e = b.e;
-            this.f = b.f;
-            this.h = b.h;
-            this.n = b.n;
-            this.r = b.r;
-            this.s = b.s;
-            this.w = b.w;
-            this.x = str;
-        } catch (JSONException e) {
-            throw new IllegalArgumentException(e);
-        }
+    public void b(long j) {
     }
 }

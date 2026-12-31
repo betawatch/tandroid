@@ -1,60 +1,62 @@
 // default package
 
-import android.util.SparseArray;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class gw4 implements b9a {
-    public final SparseArray a;
-    public final SparseArray b;
-    public final long c;
-    public final long d;
-    public final int e;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gw4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hw4 b;
+    public final /* synthetic */ jw4 c;
 
-    public gw4(SparseArray sparseArray, SparseArray sparseArray2, long j, long j2, int i) {
-        this.a = sparseArray;
-        this.b = sparseArray2;
-        this.c = j;
-        this.d = j2;
-        this.e = i;
+    public /* synthetic */ gw4(hw4 hw4Var, jw4 jw4Var, byte b) {
+        this.a = b;
+        this.b = hw4Var;
+        this.c = jw4Var;
     }
 
-    @Override // b9a
-    public final boolean d() {
-        return true;
-    }
-
-    @Override // b9a
-    public final boolean e() {
-        return false;
-    }
-
-    @Override // b9a
-    public final a9a f(long j) {
-        SparseArray sparseArray = this.a;
-        int i = this.e;
-        long[] jArr = (long[]) sparseArray.get(i);
-        SparseArray sparseArray2 = this.b;
-        long[] jArr2 = (long[]) sparseArray2.get(i);
-        if (jArr == null || jArr2 == null) {
-            jArr = (long[]) sparseArray.get(i);
-            jArr2 = (long[]) sparseArray2.get(i);
-            if (jArr == null || jArr2 == null) {
-                jArr = (long[]) sparseArray.valueAt(0);
-                jArr2 = (long[]) sparseArray2.valueAt(0);
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        jw4 jw4Var = this.c;
+        hw4 hw4Var = this.b;
+        switch (b) {
+            case 0:
+                pv pvVar = hw4Var.c.d;
+                pvVar.getClass();
+                int U = RecyclerView.U(jw4Var);
+                if (U != -1) {
+                    fb9 fb9Var = pvVar.X0;
+                    if (fb9Var == null) {
+                        gb9 gb9Var = pvVar.Y0;
+                        if (gb9Var != null) {
+                            gb9Var.e(0.0f, 0.0f, U, jw4Var);
+                            break;
+                        }
+                    } else {
+                        fb9Var.f(U, jw4Var);
+                        break;
+                    }
+                }
+                break;
+            default:
+                pv pvVar2 = hw4Var.c.d;
+                pvVar2.getClass();
+                int U2 = RecyclerView.U(jw4Var);
+                if (U2 != -1) {
+                    hb9 hb9Var = pvVar2.Z0;
+                    if (hb9Var == null) {
+                        ib9 ib9Var = pvVar2.a1;
+                        if (ib9Var != null) {
+                            ib9Var.e(0.0f, 0.0f, U2, jw4Var);
+                            break;
+                        }
+                    } else {
+                        hb9Var.f(U2, jw4Var);
+                        break;
+                    }
+                }
+                break;
         }
-        if (jArr.length == 0 || j < jArr[0]) {
-            d9a d9aVar = new d9a(0L, this.d);
-            return new a9a(d9aVar, d9aVar);
-        }
-        int f = lbf.f(jArr, j, true);
-        d9a d9aVar2 = new d9a(jArr[f], jArr2[f]);
-        return new a9a(d9aVar2, d9aVar2);
-    }
-
-    @Override // b9a
-    public final long h() {
-        return this.c;
     }
 }

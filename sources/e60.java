@@ -1,48 +1,60 @@
 // default package
 
-import android.media.AudioTrack;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.RtpSender;
+import org.webrtc.TimestampAligner;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class e60 {
-    public final d60 a;
-    public final int b;
-    public final kq6 c;
-    public byte d;
-    public long e;
-    public int f;
-    public long g;
-    public long h;
-    public long i;
+public final /* synthetic */ class e60 implements mb6, zt2, NativeLifecycleLock.NativePointerCallable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
 
-    public e60(AudioTrack audioTrack, kq6 kq6Var) {
-        this.a = new d60(audioTrack);
-        this.b = audioTrack.getSampleRate();
-        this.c = kq6Var;
-        a(0);
+    public /* synthetic */ e60(byte b, long j) {
+        this.a = b;
+        this.b = j;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void a(int i) {
-        this.d = i;
-        if (i == 0) {
-            this.g = 0L;
-            this.h = -1L;
-            this.i = -9223372036854775807L;
-            this.e = System.nanoTime() / 1000;
-            this.f = 10000;
+    @Override // zt2
+    public final void accept(Object obj) {
+        ((yl8) obj).f(this.b);
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        Boolean lambda$removeMediaStreamTrack$12;
+        Boolean lambda$removeTrack$8;
+        Boolean lambda$removeTrack$6;
+        Boolean lambda$setTrack$0;
+        Long lambda$translateTimestamp$0;
+        switch (this.a) {
+            case 2:
+                lambda$removeMediaStreamTrack$12 = MediaStream.lambda$removeMediaStreamTrack$12(this.b, j);
+                return lambda$removeMediaStreamTrack$12;
+            case 3:
+                lambda$removeTrack$8 = MediaStream.lambda$removeTrack$8(this.b, j);
+                return lambda$removeTrack$8;
+            case 4:
+                lambda$removeTrack$6 = MediaStream.lambda$removeTrack$6(this.b, j);
+                return lambda$removeTrack$6;
+            case 5:
+                lambda$setTrack$0 = RtpSender.lambda$setTrack$0(this.b, j);
+                return lambda$setTrack$0;
+            default:
+                lambda$translateTimestamp$0 = TimestampAligner.lambda$translateTimestamp$0(this.b, j);
+                return lambda$translateTimestamp$0;
+        }
+    }
+
+    @Override // mb6
+    public final void invoke(Object obj) {
+        s50 s50Var;
+        bb3 bb3Var = (bb3) obj;
+        db3 db3Var = bb3Var.a;
+        if (bb3Var != db3Var.j || (s50Var = db3Var.n) == null) {
             return;
         }
-        if (i == 1) {
-            this.f = 10000;
-            return;
-        }
-        if (i == 2 || i == 3) {
-            this.f = 10000000;
-        } else if (i == 4) {
-            this.f = 500000;
-        } else {
-            rfe.a();
-        }
+        s50Var.j(this.b);
     }
 }

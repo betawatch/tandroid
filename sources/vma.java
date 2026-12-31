@@ -1,47 +1,113 @@
 // default package
 
-import android.graphics.RectF;
+import android.content.Context;
+import android.content.Intent;
+import android.content.LocusId;
+import android.content.pm.ShortcutInfo;
+import android.os.Build;
+import android.os.PersistableBundle;
+import android.text.TextUtils;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
 public final class vma {
-    public final n21 a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
-    public boolean l;
+    public final wma a;
 
-    public vma(n21 n21Var) {
-        this.a = n21Var;
-    }
-
-    public final void a(RectF rectF) {
-        n21 n21Var = this.a;
-        if (n21Var.n() == 4) {
-            float f = this.b;
-            float f2 = this.k;
-            float f3 = this.c;
-            rectF.set(f - f2, f3 - f2, f + f2, f3 + f2);
-            rectF.union(this.d, this.e);
-            rectF.union(this.i, this.j);
+    public vma(Context context, ShortcutInfo shortcutInfo) {
+        kc8[] kc8VarArr;
+        String string;
+        wma wmaVar = new wma();
+        this.a = wmaVar;
+        wmaVar.a = context;
+        wmaVar.b = shortcutInfo.getId();
+        shortcutInfo.getPackage();
+        Intent[] intents = shortcutInfo.getIntents();
+        wmaVar.c = (Intent[]) Arrays.copyOf(intents, intents.length);
+        wmaVar.d = shortcutInfo.getActivity();
+        wmaVar.e = shortcutInfo.getShortLabel();
+        wmaVar.f = shortcutInfo.getLongLabel();
+        wmaVar.g = shortcutInfo.getDisabledMessage();
+        if (Build.VERSION.SDK_INT >= 28) {
+            shortcutInfo.getDisabledReason();
         } else {
-            float max = Math.max(Math.abs(this.d), Math.abs(this.e));
-            float f4 = this.b;
-            float f5 = max * 1.42f;
-            float f6 = this.c;
-            rectF.set(f4 - f5, f6 - f5, f4 + f5, f6 + f5);
-            if (n21Var.n() == 3) {
-                rectF.union(this.i, this.j);
+            shortcutInfo.isEnabled();
+        }
+        wmaVar.j = shortcutInfo.getCategories();
+        PersistableBundle extras = shortcutInfo.getExtras();
+        zh6 zh6Var = null;
+        if (extras == null || !extras.containsKey("extraPersonCount")) {
+            kc8VarArr = null;
+        } else {
+            int i = extras.getInt("extraPersonCount");
+            kc8VarArr = new kc8[i];
+            int i2 = 0;
+            while (i2 < i) {
+                StringBuilder sb = new StringBuilder("extraPerson_");
+                int i3 = i2 + 1;
+                sb.append(i3);
+                PersistableBundle persistableBundle = extras.getPersistableBundle(sb.toString());
+                String string2 = persistableBundle.getString("name");
+                String string3 = persistableBundle.getString("uri");
+                String string4 = persistableBundle.getString("key");
+                boolean z = persistableBundle.getBoolean("isBot");
+                boolean z2 = persistableBundle.getBoolean("isImportant");
+                kc8 kc8Var = new kc8();
+                kc8Var.a = string2;
+                kc8Var.b = null;
+                kc8Var.c = string3;
+                kc8Var.d = string4;
+                kc8Var.e = z;
+                kc8Var.f = z2;
+                kc8VarArr[i2] = kc8Var;
+                i2 = i3;
             }
         }
-        float f7 = (-this.f) - 3.0f;
-        rectF.inset(f7, f7);
+        wmaVar.i = kc8VarArr;
+        shortcutInfo.getUserHandle();
+        shortcutInfo.getLastChangedTimestamp();
+        int i4 = Build.VERSION.SDK_INT;
+        if (i4 >= 30) {
+            shortcutInfo.isCached();
+        }
+        shortcutInfo.isDynamic();
+        shortcutInfo.isPinned();
+        shortcutInfo.isDeclaredInManifest();
+        shortcutInfo.isImmutable();
+        shortcutInfo.isEnabled();
+        shortcutInfo.hasKeyFieldsOnly();
+        wma wmaVar2 = this.a;
+        if (i4 < 29) {
+            PersistableBundle extras2 = shortcutInfo.getExtras();
+            if (extras2 != null && (string = extras2.getString("extraLocusId")) != null) {
+                zh6Var = new zh6(string);
+            }
+        } else if (shortcutInfo.getLocusId() != null) {
+            LocusId locusId = shortcutInfo.getLocusId();
+            e7i.a(locusId, "locusId cannot be null");
+            String id = locusId.getId();
+            if (TextUtils.isEmpty(id)) {
+                qf6.j("id cannot be empty");
+                throw null;
+            }
+            zh6Var = new zh6(id);
+        }
+        wmaVar2.k = zh6Var;
+        this.a.m = shortcutInfo.getRank();
+        this.a.n = shortcutInfo.getExtras();
+    }
+
+    public final wma a() {
+        wma wmaVar = this.a;
+        if (TextUtils.isEmpty(wmaVar.e)) {
+            qf6.j("Shortcut must have a non-empty label");
+            return null;
+        }
+        Intent[] intentArr = wmaVar.c;
+        if (intentArr != null && intentArr.length != 0) {
+            return wmaVar;
+        }
+        qf6.j("Shortcut must have an intent");
+        return null;
     }
 }

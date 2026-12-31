@@ -1,23 +1,74 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class ja4 {
-    public final /* synthetic */ pa4 a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-    public ja4(pa4 pa4Var) {
-        this.a = pa4Var;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class ja4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ Object d;
+
+    public /* synthetic */ ja4(Object obj, float f, float f2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = f;
+        this.c = f2;
     }
 
     public final void a() {
-        pa4 pa4Var = this.a;
-        if (!pa4Var.P) {
-            if (pa4Var.X) {
-                pa4Var.W.getClass();
-            } else if (!pa4Var.n0) {
-                return;
+        la4 la4Var = (la4) this.d;
+        if (la4Var.h) {
+            la4Var.d(this.b + this.c, 1.0f);
+            if (la4Var.h) {
+                la4Var.h = false;
             }
+            la4Var.b.G0(la4Var.f, la4Var.a);
         }
-        pa4Var.h.j(2);
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 0:
+                a();
+                break;
+            default:
+                super.onAnimationCancel(animator);
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        switch (this.a) {
+            case 0:
+                a();
+                break;
+            default:
+                wsf wsfVar = (wsf) this.d;
+                wsfVar.S = false;
+                wsfVar.Q = true;
+                wsfVar.d0 = this.b;
+                wsfVar.e0 = this.c;
+                wsfVar.requestLayout();
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                super.onAnimationStart(animator);
+                break;
+        }
+    }
+
+    private final void b(Animator animator) {
     }
 }

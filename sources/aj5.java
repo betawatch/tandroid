@@ -1,45 +1,119 @@
 // default package
 
-import android.view.View;
+import java.io.Serializable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class aj5 implements View.OnClickListener {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class aj5 extends x1 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ lj5 b;
+    public final cm0 b;
+    public final Serializable c;
 
-    public /* synthetic */ aj5(lj5 lj5Var, byte b) {
-        this.a = b;
-        this.b = lj5Var;
+    public aj5() {
+        this.a = (byte) 1;
+        this.b = new ss5();
+        this.c = new ArrayList();
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        lj5 lj5Var = this.b;
-        switch (b) {
-            case 0:
-                lj5Var.b0 = null;
-                lj5Var.d0.b();
-                lj5Var.h.b();
-                lj5Var.u0();
-                lj5Var.E0();
-                lj5Var.F0();
-                break;
+    @Override // x1
+    public final void a(CharSequence charSequence) {
+        switch (this.a) {
             case 1:
-                lj5Var.f.r.clearFocus();
-                lj5Var.f.r.requestFocus();
-                nm.J3(lj5Var.f.r);
-                break;
-            case 2:
-                lj5Var.A0();
-                break;
-            case 3:
-                lj5Var.z0(lj5Var.w0());
-                break;
-            default:
-                lj5Var.z0(lj5Var.w0());
+                ((ArrayList) this.c).add(charSequence);
                 break;
         }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:21:0x003f A[LOOP:2: B:19:0x003b->B:21:0x003f, LOOP_END] */
+    @Override // x1
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void d() {
+        int i;
+        int i2;
+        switch (this.a) {
+            case 1:
+                ArrayList arrayList = (ArrayList) this.c;
+                int size = arrayList.size();
+                do {
+                    size--;
+                    if (size >= 0) {
+                        CharSequence charSequence = (CharSequence) arrayList.get(size);
+                        int length = charSequence.length();
+                        i2 = 0;
+                        while (true) {
+                            if (i2 < length) {
+                                char charAt = charSequence.charAt(i2);
+                                if (charAt != ' ') {
+                                    switch (charAt) {
+                                    }
+                                }
+                                i2++;
+                            } else {
+                                i2 = -1;
+                            }
+                        }
+                    }
+                    StringBuilder sb = new StringBuilder();
+                    for (i = 0; i < size + 1; i++) {
+                        sb.append((CharSequence) arrayList.get(i));
+                        sb.append('\n');
+                    }
+                    ((ss5) this.b).g = sb.toString();
+                    break;
+                } while (i2 == -1);
+                StringBuilder sb2 = new StringBuilder();
+                while (i < size + 1) {
+                }
+                ((ss5) this.b).g = sb2.toString();
+                break;
+        }
+    }
+
+    @Override // x1
+    public final cm0 e() {
+        byte b = this.a;
+        cm0 cm0Var = this.b;
+        switch (b) {
+            case 0:
+                return (zi5) cm0Var;
+            default:
+                return (ss5) cm0Var;
+        }
+    }
+
+    @Override // x1
+    public final void g(bt5 bt5Var) {
+        switch (this.a) {
+            case 0:
+                bt5Var.a((String) this.c, (zi5) this.b);
+                break;
+        }
+    }
+
+    @Override // x1
+    public final yk2 h(mr3 mr3Var) {
+        switch (this.a) {
+            case 0:
+                return null;
+            default:
+                if (mr3Var.g >= 4) {
+                    return new yk2(-1, mr3Var.c + 4, false);
+                }
+                if (mr3Var.h) {
+                    return yk2.a(mr3Var.e);
+                }
+                return null;
+        }
+    }
+
+    public aj5(int i, String str) {
+        this.a = (byte) 0;
+        zi5 zi5Var = new zi5();
+        this.b = zi5Var;
+        zi5Var.g = i;
+        this.c = str;
     }
 }

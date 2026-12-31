@@ -1,13 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class o70 implements s08 {
+public final class o70 implements lw7 {
     public static final o70 a = new o70();
-    public static final lf4 b = lf4.c("prequest");
+    public static final hd4 b = hd4.c("pid");
+    public static final hd4 c = hd4.c("processName");
+    public static final hd4 d = hd4.c("reasonCode");
+    public static final hd4 e = hd4.c("importance");
+    public static final hd4 f = hd4.c("pss");
+    public static final hd4 g = hd4.c("rss");
+    public static final hd4 h = hd4.c("timestamp");
+    public static final hd4 i = hd4.c("traceFile");
+    public static final hd4 j = hd4.c("buildIdMappingForArch");
 
-    @Override // s64
+    @Override // u44
     public final void a(Object obj, Object obj2) {
-        ((t08) obj2).a(b, ((xb0) ((tb4) obj)).a);
+        jz2 jz2Var = (jz2) obj;
+        mw7 mw7Var = (mw7) obj2;
+        mw7Var.e(b, ((ca0) jz2Var).a);
+        ca0 ca0Var = (ca0) jz2Var;
+        mw7Var.a(c, ca0Var.b);
+        mw7Var.e(d, ca0Var.c);
+        mw7Var.e(e, ca0Var.d);
+        mw7Var.g(f, ca0Var.e);
+        mw7Var.g(g, ca0Var.f);
+        mw7Var.g(h, ca0Var.g);
+        mw7Var.a(i, ca0Var.h);
+        mw7Var.a(j, ca0Var.i);
     }
 }

@@ -3,51 +3,27 @@
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final class z5c extends y5c {
-    public final /* synthetic */ byte a;
-
-    public /* synthetic */ z5c(byte b) {
-        this.a = b;
-    }
+    public h4c peer;
+    public long saved_id;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        switch (this.a) {
-            case 0:
-                return "inputDocument";
-            default:
-                return "inputDocumentEmpty";
-        }
+        return "inputSavedStarGiftChat";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        switch (this.a) {
-            case 0:
-                this.id = inputSerializedData.readInt64(z);
-                this.access_hash = inputSerializedData.readInt64(z);
-                this.file_reference = inputSerializedData.readByteArray(z);
-                break;
-            default:
-                super.readParams(inputSerializedData, z);
-                break;
-        }
+        this.peer = h4c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.saved_id = inputSerializedData.readInt64(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        switch (this.a) {
-            case 0:
-                outputSerializedData.writeInt32(448771445);
-                outputSerializedData.writeInt64(this.id);
-                outputSerializedData.writeInt64(this.access_hash);
-                outputSerializedData.writeByteArray(this.file_reference);
-                break;
-            default:
-                outputSerializedData.writeInt32(1928391342);
-                break;
-        }
+        outputSerializedData.writeInt32(-251549057);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.saved_id);
     }
 }

@@ -1,72 +1,107 @@
 // default package
 
-import android.os.Parcel;
-import android.os.RemoteException;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.HashMap;
+import android.app.Activity;
+import android.app.Fragment;
+import android.content.Intent;
+import android.os.Bundle;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final /* synthetic */ class hig implements pj9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ alg b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ String d;
+public final class hig extends Fragment implements u66 {
+    public static final WeakHashMap b = new WeakHashMap();
+    public final yj8 a = new yj8();
 
-    public /* synthetic */ hig(alg algVar, String str, String str2, byte b) {
-        this.a = b;
-        this.b = algVar;
-        this.c = str;
-        this.d = str2;
+    @Override // u66
+    public final void a(String str, q66 q66Var) {
+        this.a.a(str, q66Var);
     }
 
-    @Override // pj9
-    public final void accept(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                alg algVar = this.b;
-                String str = this.c;
-                String str2 = this.d;
-                fni fniVar = (fni) obj;
-                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
-                ryh.j("Not connected to device", algVar.G == 2);
-                adg adgVar = (adg) fniVar.k();
-                Parcel R = adgVar.R();
-                R.writeString(str);
-                R.writeString(str2);
-                int i = jmg.a;
-                R.writeInt(0);
-                adgVar.W(R, 14);
-                synchronized (algVar.s) {
-                    if (algVar.p != null) {
-                        algVar.i(2477);
-                    }
-                    algVar.p = taskCompletionSource;
-                }
-                return;
-            default:
-                alg algVar2 = this.b;
-                String str3 = this.c;
-                String str4 = this.d;
-                fni fniVar2 = (fni) obj;
-                TaskCompletionSource taskCompletionSource2 = (TaskCompletionSource) obj2;
-                HashMap hashMap = algVar2.C;
-                long incrementAndGet = algVar2.r.incrementAndGet();
-                ryh.j("Not connected to device", algVar2.G == 2);
-                try {
-                    hashMap.put(Long.valueOf(incrementAndGet), taskCompletionSource2);
-                    adg adgVar2 = (adg) fniVar2.k();
-                    Parcel R2 = adgVar2.R();
-                    R2.writeString(str3);
-                    R2.writeString(str4);
-                    R2.writeLong(incrementAndGet);
-                    adgVar2.W(R2, 9);
-                    return;
-                } catch (RemoteException e) {
-                    hashMap.remove(Long.valueOf(incrementAndGet));
-                    taskCompletionSource2.setException(e);
-                    return;
-                }
+    @Override // u66
+    public final q66 b(Class cls, String str) {
+        return (q66) cls.cast(((Map) this.a.b).get(str));
+    }
+
+    @Override // android.app.Fragment
+    public final void dump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+        super.dump(str, fileDescriptor, printWriter, strArr);
+        Iterator it = ((Map) this.a.b).values().iterator();
+        while (it.hasNext()) {
+            ((q66) it.next()).dump(str, fileDescriptor, printWriter, strArr);
+        }
+    }
+
+    @Override // u66
+    public final Activity e() {
+        return getActivity();
+    }
+
+    @Override // android.app.Fragment
+    public final void onActivityResult(int i, int i2, Intent intent) {
+        super.onActivityResult(i, i2, intent);
+        Iterator it = ((Map) this.a.b).values().iterator();
+        while (it.hasNext()) {
+            ((q66) it.next()).onActivityResult(i, i2, intent);
+        }
+    }
+
+    @Override // android.app.Fragment
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        this.a.b(bundle);
+    }
+
+    @Override // android.app.Fragment
+    public final void onDestroy() {
+        super.onDestroy();
+        yj8 yj8Var = this.a;
+        yj8Var.a = (byte) 5;
+        Iterator it = ((Map) yj8Var.b).values().iterator();
+        while (it.hasNext()) {
+            ((q66) it.next()).onDestroy();
+        }
+    }
+
+    @Override // android.app.Fragment
+    public final void onResume() {
+        super.onResume();
+        yj8 yj8Var = this.a;
+        yj8Var.a = (byte) 3;
+        Iterator it = ((Map) yj8Var.b).values().iterator();
+        while (it.hasNext()) {
+            ((q66) it.next()).onResume();
+        }
+    }
+
+    @Override // android.app.Fragment
+    public final void onSaveInstanceState(Bundle bundle) {
+        super.onSaveInstanceState(bundle);
+        this.a.c(bundle);
+    }
+
+    @Override // android.app.Fragment
+    public final void onStart() {
+        super.onStart();
+        yj8 yj8Var = this.a;
+        yj8Var.a = (byte) 2;
+        Iterator it = ((Map) yj8Var.b).values().iterator();
+        while (it.hasNext()) {
+            ((q66) it.next()).onStart();
+        }
+    }
+
+    @Override // android.app.Fragment
+    public final void onStop() {
+        super.onStop();
+        yj8 yj8Var = this.a;
+        yj8Var.a = (byte) 4;
+        Iterator it = ((Map) yj8Var.b).values().iterator();
+        while (it.hasNext()) {
+            ((q66) it.next()).onStop();
         }
     }
 }

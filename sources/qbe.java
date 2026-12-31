@@ -1,45 +1,44 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
 public final class qbe extends TLMethod {
-    public long allow_paid_stars;
-    public y6c call;
-    public int flags;
-    public TLRPC.TL_textWithEntities message;
-    public long random_id;
-    public g8c send_as;
+    public boolean attached;
+    private int flags;
+    public long hash;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
+        TLObject tLObject;
+        if (i != -1999405994) {
+            tLObject = i != 186120336 ? null : new jod();
+        } else {
+            iod iodVar = new iod();
+            iodVar.packs = new ArrayList<>();
+            iodVar.stickers = new ArrayList<>();
+            iodVar.dates = new ArrayList<>();
+            tLObject = iodVar;
+        }
+        return (hod) TLObject.TLdeserialize("messages.RecentStickers", tLObject, inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "phone.sendGroupCallMessage";
+        return "messages.getRecentStickers";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1311697904);
-        int flag = TLObject.setFlag(this.flags, 2, this.send_as != null);
+        outputSerializedData.writeInt32(-1649852357);
+        int flag = TLObject.setFlag(this.flags, 1, this.attached);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        this.call.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.random_id);
-        this.message.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt64(this.allow_paid_stars);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.send_as.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt64(this.hash);
     }
 }

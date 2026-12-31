@@ -1,34 +1,35 @@
 // default package
 
-import android.content.Context;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class sy1 extends be7 {
-    public final /* synthetic */ byte H0;
-    public final /* synthetic */ Object I0;
+public final /* synthetic */ class sy1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ux1 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ sy1(Object obj, Context context, ule uleVar, byte b) {
-        super(context, uleVar);
-        this.H0 = b;
-        this.I0 = obj;
+    public /* synthetic */ sy1(ux1 ux1Var, byte b) {
+        this.a = b;
+        this.b = ux1Var;
     }
 
-    @Override // be7
-    public final void m(long j) {
-        byte b = this.H0;
-        Object obj = this.I0;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ux1 ux1Var = this.b;
         switch (b) {
             case 0:
-                ((ChatActivityEnterView) obj).setEffectId(j);
+                ChatActivityEnterView chatActivityEnterView = ux1Var.j2;
+                float f = ChatActivityEnterView.s9;
+                chatActivityEnterView.q2();
+                break;
+            case 1:
+                ChatActivityEnterView chatActivityEnterView2 = ux1Var.j2;
+                chatActivityEnterView2.d4 = false;
+                chatActivityEnterView2.w1();
                 break;
             default:
-                w22 w22Var = (w22) obj;
-                a22 a22Var = w22Var.U1;
-                w22Var.Z1 = j;
-                a22Var.setEffect(j);
+                pm.J3(ux1Var);
                 break;
         }
     }

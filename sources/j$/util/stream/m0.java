@@ -4,7 +4,7 @@ import j$.util.Spliterator;
 import java.util.concurrent.CountedCompleter;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
 public final class m0 extends b {
     public final g0 j;
@@ -19,9 +19,9 @@ public final class m0 extends b {
     @Override // j$.util.stream.d
     public final Object a() {
         a aVar = this.a;
-        i8 i8Var = (i8) this.j.d.get();
-        aVar.Q(this.b, i8Var);
-        Object obj = i8Var.get();
+        m8 m8Var = (m8) this.j.d.get();
+        aVar.Q(this.b, m8Var);
+        Object obj = m8Var.get();
         if (this.k) {
             if (obj != null) {
                 d dVar = this;

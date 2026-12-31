@@ -1,13 +1,167 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_wallet;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.Region;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes3.dex */
-public final class o0f extends TL_wallet.walletTransaction {
-    public final TL_wallet.walletTransaction a;
+public class o0f extends View implements wm4 {
+    private final Path a;
+    public final Paint b;
+    public final Paint c;
+    public boolean d;
+    public final un e;
+    public Drawable f;
+    public Bitmap h;
+    public int n;
+    public ValueAnimator r;
 
-    public o0f(TL_wallet.walletTransaction wallettransaction) {
-        this.a = wallettransaction;
+    public o0f(Activity activity) {
+        super(activity);
+        this.a = new Path();
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Paint paint2 = new Paint(3);
+        this.c = paint2;
+        this.e = new un(this, 0L, 380L, t43.h);
+        paint.setColor(-1);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+    }
+
+    public final void a(jl2 jl2Var, boolean z) {
+        if (this.f == jl2Var) {
+            return;
+        }
+        ValueAnimator valueAnimator = this.r;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.r = null;
+        }
+        if (!z) {
+            setDrawable(jl2Var);
+            return;
+        }
+        this.r = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(150L);
+        this.r.addUpdateListener(new vl(this, new AtomicBoolean(), jl2Var, (byte) 7));
+        this.r.start();
+    }
+
+    public final void b(boolean z, boolean z2) {
+        this.d = z;
+        if (!z2) {
+            this.e.f(true, z ? 1.0f : 0.0f);
+        }
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.f != null) {
+            float e = this.e.e(this.d);
+            int intrinsicWidth = this.f.getIntrinsicWidth();
+            int intrinsicHeight = this.f.getIntrinsicHeight();
+            Rect rect = pm.Q;
+            rect.set((getWidth() - intrinsicWidth) / 2, (getHeight() - intrinsicHeight) / 2, (getWidth() + intrinsicWidth) / 2, (getHeight() + intrinsicHeight) / 2);
+            if (e <= 0.0f) {
+                this.f.setBounds(rect);
+                this.f.draw(canvas);
+            } else if (e < 1.0f) {
+                canvas.save();
+                this.a.rewind();
+                this.a.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, pm.M(16.0f) * e, Path.Direction.CW);
+                canvas.clipPath(this.a, Region.Op.DIFFERENCE);
+                this.f.setBounds(rect);
+                this.f.draw(canvas);
+                canvas.restore();
+            }
+            if (e > 0.0f) {
+                canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), ws7.d4, 31);
+                canvas.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, pm.M(16.0f) * e, this.b);
+                canvas.save();
+                Bitmap bitmap = this.h;
+                if (bitmap != null) {
+                    canvas.drawBitmap(bitmap, (Rect) null, rect, this.c);
+                }
+                canvas.restore();
+                canvas.restore();
+            }
+        }
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (this.h != null || this.n == 0) {
+            return;
+        }
+        this.h = BitmapFactory.decodeResource(getResources(), this.n);
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        Bitmap bitmap = this.h;
+        if (bitmap != null) {
+            bitmap.recycle();
+            this.h = null;
+        }
+    }
+
+    public void setDrawable(Drawable drawable) {
+        this.f = drawable;
+        Bitmap bitmap = this.h;
+        if (bitmap != null) {
+            bitmap.recycle();
+            this.h = null;
+        }
+        if (this.h == null && drawable != null && drawable.getIntrinsicWidth() > 0 && drawable.getIntrinsicHeight() > 0) {
+            Bitmap createBitmap = Bitmap.createBitmap(drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight(), Bitmap.Config.ARGB_8888);
+            this.h = createBitmap;
+            drawable.setBounds(0, 0, createBitmap.getWidth(), this.h.getHeight());
+            drawable.draw(new Canvas(this.h));
+        }
+        invalidate();
+    }
+
+    @Override // wm4
+    public void setInvert(float f) {
+        Drawable drawable = this.f;
+        if (drawable != null) {
+            drawable.setColorFilter(new PorterDuffColorFilter(en2.f(f, -1, -16777216), PorterDuff.Mode.MULTIPLY));
+        }
+        this.b.setColor(en2.f(f, -1, -16777216));
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public void setSelected(boolean z) {
+        this.d = z;
+        invalidate();
+    }
+
+    public void setDrawable(int i) {
+        this.f = getContext().getResources().getDrawable(i).mutate();
+        Bitmap bitmap = this.h;
+        if (bitmap != null) {
+            bitmap.recycle();
+            this.h = null;
+        }
+        if (this.h == null && i != 0) {
+            this.h = BitmapFactory.decodeResource(getResources(), i);
+        }
+        invalidate();
     }
 }

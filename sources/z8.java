@@ -1,61 +1,78 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
-import org.telegram.messenger.beta.R;
+import androidx.appcompat.view.menu.ActionMenuItemView;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class z8 extends ca7 {
-    public final /* synthetic */ byte l = 0;
-    public final /* synthetic */ c9 m;
+public final class z8 extends ar4 {
+    public final /* synthetic */ byte s = 0;
+    public final /* synthetic */ View w;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z8(c9 c9Var, Context context, nob nobVar, View view) {
-        super(context, nobVar, view, false, R.attr.actionOverflowMenuStyle, 0);
-        this.m = c9Var;
-        if ((nobVar.A.x & 32) != 32) {
-            View view2 = c9Var.r;
-            this.e = view2 == null ? (View) c9Var.n : view2;
-        }
-        sw9 sw9Var = c9Var.Q;
-        this.h = sw9Var;
-        z97 z97Var = this.i;
-        if (z97Var != null) {
-            z97Var.h(sw9Var);
-        }
+    public z8(ActionMenuItemView actionMenuItemView) {
+        super(actionMenuItemView);
+        this.w = actionMenuItemView;
     }
 
-    @Override // ca7
-    public final void c() {
-        byte b = this.l;
-        c9 c9Var = this.m;
+    @Override // ar4
+    public final dna b() {
+        b9 b9Var;
+        byte b = this.s;
+        View view = this.w;
         switch (b) {
             case 0:
-                c9Var.N = null;
-                super.c();
+                a9 a9Var = ((ActionMenuItemView) view).y;
+                if (a9Var == null || (b9Var = ((c9) a9Var).a.N) == null) {
+                    return null;
+                }
+                return b9Var.a();
+            default:
+                b9 b9Var2 = ((d9) view).d.M;
+                if (b9Var2 != null) {
+                    return b9Var2.a();
+                }
+                return null;
+        }
+    }
+
+    @Override // ar4
+    public final boolean c() {
+        dna b;
+        byte b2 = this.s;
+        View view = this.w;
+        switch (b2) {
+            case 0:
+                ActionMenuItemView actionMenuItemView = (ActionMenuItemView) view;
+                o57 o57Var = actionMenuItemView.w;
+                if (o57Var == null || !o57Var.a(actionMenuItemView.n) || (b = b()) == null || !b.a()) {
+                }
                 break;
             default:
-                p97 p97Var = c9Var.c;
-                if (p97Var != null) {
-                    p97Var.c(true);
-                }
-                c9Var.M = null;
-                super.c();
+                ((d9) view).d.l();
                 break;
+        }
+        return true;
+    }
+
+    @Override // ar4
+    public final boolean d() {
+        switch (this.s) {
+            case 1:
+                e9 e9Var = ((d9) this.w).d;
+                if (e9Var.O != null) {
+                    return false;
+                }
+                e9Var.e();
+                return true;
+            default:
+                return super.d();
         }
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z8(c9 c9Var, Context context, p97 p97Var, View view) {
-        super(context, p97Var, view, true, R.attr.actionOverflowMenuStyle, 0);
-        this.m = c9Var;
-        this.f = 8388613;
-        sw9 sw9Var = c9Var.Q;
-        this.h = sw9Var;
-        z97 z97Var = this.i;
-        if (z97Var != null) {
-            z97Var.h(sw9Var);
-        }
+    public z8(d9 d9Var, d9 d9Var2) {
+        super(d9Var2);
+        this.w = d9Var;
     }
 }

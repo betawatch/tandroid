@@ -1,17 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public interface zy3 {
-    void e(r88 r88Var);
+import android.graphics.Canvas;
+import android.graphics.RectF;
 
-    void g();
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public abstract class zy3 {
+    public byte a;
+    public float b;
+    public float c;
+    public float d = 0.0f;
+    public int e = 0;
+    public final RectF f = new RectF();
+    public final a61 g;
+    public final un h;
 
-    void h();
+    public zy3(dz3 dz3Var) {
+        this.g = new a61(dz3Var);
+        this.h = new un(350L, dz3Var, t43.h);
+    }
 
-    void i();
+    public abstract void a(Canvas canvas, float f, float f2);
 
-    void j(int i, long j);
-
-    void k(zb4 zb4Var, g5f g5fVar);
+    public void b(boolean z) {
+    }
 }

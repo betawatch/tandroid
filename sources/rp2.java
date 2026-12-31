@@ -1,38 +1,72 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
+import j$.util.Objects;
+import java.util.Map;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class rp2 implements sbf, tbf, t18, tm7 {
-    public final /* synthetic */ up2 a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class rp2 extends o3 {
+    public final Object b;
+    public int c;
+    public final /* synthetic */ sp2 d;
 
-    public /* synthetic */ rp2(up2 up2Var) {
-        this.a = up2Var;
+    public rp2(sp2 sp2Var, int i) {
+        super((byte) 0);
+        this.d = sp2Var;
+        Object obj = sp2.x;
+        this.b = sp2Var.g(i);
+        this.c = i;
     }
 
-    @Override // tbf
-    public final Boolean f(v6f v6fVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.l0(v6fVar, view));
+    public final void a() {
+        int i = this.c;
+        Object obj = this.b;
+        sp2 sp2Var = this.d;
+        if (i == -1 || i >= sp2Var.size() || !Objects.equals(obj, sp2Var.g(this.c))) {
+            Object obj2 = sp2.x;
+            this.c = sp2Var.f(obj);
+        }
     }
 
-    @Override // sbf
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.k0((v6f) obj);
+    @Override // java.util.Map.Entry
+    public final Object getKey() {
+        return this.b;
     }
 
-    @Override // tm7
-    public final void n(boolean z) {
-        up2 up2Var = this.a;
-        up2Var.finishFragment();
-        up2Var.getNotificationCenter().k(ex7.L2, Long.valueOf(-up2Var.c), null, up2Var.M, Boolean.valueOf(z));
+    @Override // java.util.Map.Entry
+    public final Object getValue() {
+        sp2 sp2Var = this.d;
+        Map d = sp2Var.d();
+        if (d != null) {
+            return d.get(this.b);
+        }
+        a();
+        int i = this.c;
+        if (i == -1) {
+            return null;
+        }
+        return sp2Var.l(i);
     }
 
-    @Override // t18
-    public final b4g w1(View view, b4g b4gVar) {
-        ex5 f = b4gVar.a.f(519);
-        this.a.e.setPadding(0, f.b, 0, f.d);
-        return b4g.b;
+    @Override // o3, java.util.Map.Entry
+    public final Object setValue(Object obj) {
+        sp2 sp2Var = this.d;
+        Map d = sp2Var.d();
+        Object obj2 = this.b;
+        if (d != null) {
+            return d.put(obj2, obj);
+        }
+        a();
+        int i = this.c;
+        if (i == -1) {
+            sp2Var.put(obj2, obj);
+            return null;
+        }
+        Object l = sp2Var.l(i);
+        int i2 = this.c;
+        Object[] objArr = sp2Var.e;
+        Objects.requireNonNull(objArr);
+        objArr[i2] = obj;
+        return l;
     }
 }

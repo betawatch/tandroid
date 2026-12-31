@@ -1,26 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.hardware.biometrics.BiometricManager;
-import android.hardware.biometrics.BiometricPrompt;
-import java.lang.reflect.Method;
+import android.os.Build;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class al0 {
-    public static int a(BiometricManager biometricManager) {
-        return biometricManager.canAuthenticate();
-    }
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class al0 {
+    public String a = null;
+    public String b = null;
+    public String c = null;
+    public byte d = 0;
 
-    public static BiometricManager b(Context context) {
-        return (BiometricManager) context.getSystemService(BiometricManager.class);
-    }
-
-    public static Method c() {
-        try {
-            return BiometricManager.class.getMethod("canAuthenticate", BiometricPrompt.CryptoObject.class);
-        } catch (NoSuchMethodException unused) {
+    public final al0 a() {
+        if (TextUtils.isEmpty(this.a)) {
+            qf6.j("Title must be set and non-empty.");
             return null;
         }
+        if (!a2h.c(this.d)) {
+            StringBuilder sb = new StringBuilder("Authenticator combination is unsupported on API ");
+            sb.append(Build.VERSION.SDK_INT);
+            sb.append(": ");
+            byte b = this.d;
+            sb.append(b != 15 ? b != 255 ? b != 32768 ? b != 32783 ? b != 33023 ? String.valueOf((int) b) : "BIOMETRIC_WEAK | DEVICE_CREDENTIAL" : "BIOMETRIC_STRONG | DEVICE_CREDENTIAL" : "DEVICE_CREDENTIAL" : "BIOMETRIC_WEAK" : "BIOMETRIC_STRONG");
+            throw new IllegalArgumentException(sb.toString());
+        }
+        byte b2 = this.d;
+        boolean b3 = b2 != 0 ? a2h.b(b2) : false;
+        if (TextUtils.isEmpty(this.c) && !b3) {
+            qf6.j("Negative text must be set and non-empty.");
+            return null;
+        }
+        if (!TextUtils.isEmpty(this.c) && b3) {
+            qf6.j("Negative text must not be set if device credential authentication is allowed.");
+            return null;
+        }
+        String str = this.a;
+        String str2 = this.b;
+        String str3 = this.c;
+        byte b4 = this.d;
+        al0 al0Var = new al0();
+        al0Var.a = str;
+        al0Var.b = str2;
+        al0Var.c = str3;
+        al0Var.d = b4;
+        return al0Var;
     }
 }

@@ -1,84 +1,105 @@
 // default package
 
 import android.app.Activity;
-import android.app.Application;
-import android.os.Build;
-import android.os.Handler;
-import java.lang.reflect.Method;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class n9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Activity b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class n9 extends FrameLayout {
+    public final wo a;
+    public final Paint b;
+    public final jy2 c;
+    public final Drawable d;
+    public final int e;
+    public int f;
 
-    public /* synthetic */ n9(Activity activity, byte b) {
-        this.a = b;
-        this.b = activity;
+    public n9(Activity activity, int i) {
+        super(activity);
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = new jy2(new l0(this, (byte) 4));
+        this.e = i;
+        this.d = activity.getResources().getDrawable(R.drawable.filled_gift_sell_24).mutate();
+        wo woVar = new wo(false, false, false);
+        this.a = woVar;
+        woVar.N = pm.q.x;
+        woVar.setCallback(this);
+        woVar.x(pm.o());
+        woVar.w(pm.M(14.0f));
+        woVar.u(-1);
+        woVar.b = 3;
+        paint.setShader(new LinearGradient(0.0f, 0.0f, pm.M(72.0f), 0.0f, new int[]{-13460514, -10042885}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        Object obj;
-        byte b = this.a;
-        Activity activity = this.b;
-        switch (b) {
-            case 0:
-                if (!activity.isFinishing()) {
-                    Handler handler = q9.g;
-                    Method method = q9.f;
-                    int i = Build.VERSION.SDK_INT;
-                    if (i < 28) {
-                        if (((i != 26 && i != 27) || method != null) && (q9.e != null || q9.d != null)) {
-                            try {
-                                Object obj2 = q9.c.get(activity);
-                                if (obj2 != null && (obj = q9.b.get(activity)) != null) {
-                                    Application application = activity.getApplication();
-                                    p9 p9Var = new p9(activity);
-                                    application.registerActivityLifecycleCallbacks(p9Var);
-                                    handler.post(new trg(p9Var, obj2, (byte) 1));
-                                    try {
-                                        if (i == 26 || i == 27) {
-                                            Boolean bool = Boolean.FALSE;
-                                            method.invoke(obj, obj2, null, null, 0, bool, null, null, bool, bool);
-                                        } else {
-                                            activity.recreate();
-                                        }
-                                        handler.post(new ay4(application, p9Var, (byte) 2));
-                                        break;
-                                    } catch (Throwable th) {
-                                        handler.post(new ay4(application, p9Var, (byte) 2));
-                                        throw th;
-                                    }
-                                }
-                            } catch (Throwable unused) {
-                            }
-                        }
-                        activity.recreate();
-                        break;
-                    } else {
-                        activity.recreate();
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                float f = ChatActivityEnterView.s9;
-                nm.P3(activity);
-                break;
-            case 2:
-                f21.u(activity, "https://promote.telegram.org/guidelines");
-                break;
-            case 3:
-                f21.u(activity, "https://promote.telegram.org/guidelines");
-                break;
-            case 4:
-                f21.u(activity, "https://promote.telegram.org/guidelines");
-                break;
-            default:
-                f21.u(activity, fj6.M0(2131744386, null));
-                break;
+    public final void a(int i) {
+        this.f = i;
+        if (isAttachedToWindow()) {
+            long max = Math.max(0, i - ConnectionsManager.getInstance(this.e).getCurrentTime());
+            this.c.a(max);
+            b(max);
         }
+    }
+
+    public final void b(long j) {
+        wo woVar = this.a;
+        if (j == 0) {
+            woVar.t(rf6.M0(2131750216, null), true, true);
+        } else {
+            int i = (int) j;
+            woVar.t(j > 3600 ? pm.h0(i, false, false) : pm.i0(i, false), isAttachedToWindow(), true);
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        int measuredWidth = getMeasuredWidth() - pm.M(14.0f);
+        wo woVar = this.a;
+        int c = measuredWidth - ((int) woVar.c());
+        int M = c - pm.M(30.0f);
+        canvas.save();
+        canvas.translate(M, 0.0f);
+        canvas.drawRoundRect(0.0f, 0.0f, getWidth() - M, getHeight(), pm.M(14.0f), pm.M(14.0f), this.b);
+        canvas.restore();
+        woVar.setBounds(c, 0, getMeasuredWidth() - pm.M(8.0f), getMeasuredHeight() - pm.M(1.0f));
+        woVar.draw(canvas);
+        int M2 = pm.M(-22.0f) + c;
+        int M3 = pm.M(5.0f);
+        int M4 = pm.M(-4.0f) + c;
+        int M5 = pm.M(23.0f);
+        Drawable drawable = this.d;
+        drawable.setBounds(M2, M3, M4, M5);
+        drawable.draw(canvas);
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a(this.f);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.c.b();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(pm.M(172.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(28.0f), TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.a || super.verifyDrawable(drawable);
     }
 }

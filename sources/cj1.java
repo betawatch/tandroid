@@ -1,26 +1,36 @@
 // default package
 
 import android.content.Context;
-import android.widget.TextView;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class cj1 extends ke8 {
-    public final /* synthetic */ dj1 K;
+public final class cj1 extends jw3 {
+    public final /* synthetic */ byte g0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cj1(dj1 dj1Var, Context context, int i, long j, ule uleVar) {
-        super(i, j, uleVar, context);
-        this.K = dj1Var;
+    public /* synthetic */ cj1(Context context, cqa cqaVar, e eVar, int i, boolean z, wue wueVar, byte b) {
+        super(context, cqaVar, eVar, i, z, wueVar);
+        this.g0 = b;
     }
 
-    @Override // ke8
-    public final void b(int i, boolean z) {
-        super.b(i, z);
-        dj1 dj1Var = this.K;
-        TextView textView = dj1Var.d;
-        if (textView != null) {
-            textView.setTextColor(dj1Var.b.h.getTextColor());
+    @Override // jw3
+    public final void g() {
+        switch (this.g0) {
+            case 0:
+                super.g();
+                if (getEmojiView() != null) {
+                    getEmojiView().setBottomInset(pm.n);
+                    break;
+                }
+                break;
+            default:
+                super.g();
+                if (getEmojiView() != null) {
+                    getEmojiView().setBottomInset(pm.n);
+                    break;
+                }
+                break;
         }
     }
 }

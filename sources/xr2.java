@@ -1,33 +1,50 @@
 // default package
 
-import android.util.SparseArray;
+import java.io.Serializable;
+import java.util.Arrays;
+import java.util.Comparator;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class xr2 {
-    public static final xr2 a;
-    public static final /* synthetic */ xr2[] b;
+public final class xr2 extends g08 implements Serializable {
+    public final Comparator[] a;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    xr2 EF0;
-
-    static {
-        xr2 xr2Var = new xr2("NOT_SET", 0);
-        xr2 xr2Var2 = new xr2("EVENT_OVERRIDE", 1);
-        a = xr2Var2;
-        b = new xr2[]{xr2Var, xr2Var2};
-        SparseArray sparseArray = new SparseArray();
-        sparseArray.put(0, xr2Var);
-        sparseArray.put(5, xr2Var2);
+    public xr2(l61 l61Var, l61 l61Var2) {
+        this.a = new Comparator[]{l61Var, l61Var2};
     }
 
-    public static xr2 valueOf(String str) {
-        return (xr2) Enum.valueOf(xr2.class, str);
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        int i = 0;
+        while (true) {
+            Comparator[] comparatorArr = this.a;
+            if (i >= comparatorArr.length) {
+                return 0;
+            }
+            int compare = comparatorArr[i].compare(obj, obj2);
+            if (compare != 0) {
+                return compare;
+            }
+            i++;
+        }
     }
 
-    public static xr2[] values() {
-        return (xr2[]) b.clone();
+    @Override // java.util.Comparator
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof xr2) {
+            return Arrays.equals(this.a, ((xr2) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.a);
+    }
+
+    public final String toString() {
+        return c50.k(new StringBuilder("Ordering.compound("), Arrays.toString(this.a), ")");
     }
 }

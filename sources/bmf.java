@@ -1,409 +1,254 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.SurfaceTexture;
-import android.os.SystemClock;
-import android.view.View;
-import android.view.WindowManager;
+import android.graphics.PointF;
 import java.util.ArrayList;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.ui.LaunchActivity;
+import java.util.Locale;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class bmf implements mo8 {
-    public static bmf h;
-    public po8 a;
-    public hb1 b;
-    public long c;
-    public boolean d;
-    public final oca e = new oca((Object) this, (byte) 20);
-    public boolean f;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class bmf {
+    public byte[] A;
+    public fs6 B;
+    public String C;
+    public String D;
+    public String E;
+    public String F;
+    public String G;
+    public ArrayList H;
+    public wr6 I;
+    public boolean J;
+    public boolean K;
+    public abb L;
+    public il2 M;
+    public ArrayList N;
+    public boolean O;
+    public boolean P;
+    public Integer Q;
+    public Integer R;
+    public int S;
+    public boolean T;
+    public boolean V;
+    public volatile boolean W;
+    public boolean X;
+    public long a;
+    public boolean a0;
+    public long b;
+    public float d;
+    public float e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public int k;
+    public int l;
+    public int m;
+    public String o;
+    public long p;
+    public long q;
+    public long r;
+    public boolean s;
+    public tad t;
+    public boolean u;
+    public long w;
+    public k1c x;
+    public f1c y;
+    public byte[] z;
+    public long c = -1;
+    public int n = 24;
+    public float v = 1.0f;
+    public long U = Long.MIN_VALUE;
+    public volatile boolean Y = false;
+    public boolean Z = true;
+    public final ArrayList b0 = new ArrayList();
 
-    /* JADX WARN: Type inference failed for: r5v1 */
-    /* JADX WARN: Type inference failed for: r5v2, types: [boolean, byte] */
-    /* JADX WARN: Type inference failed for: r5v3 */
-    public static void c() {
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        boolean z = (jlf.p1 == null && amf.d() == null) ? false : true;
-        if (sharedInstance == null || !z) {
-            bmf bmfVar = h;
-            if (bmfVar != null) {
-                h = null;
-                po8 po8Var = bmfVar.a;
-                if (po8Var != null) {
-                    bmfVar.a = null;
-                    po8Var.h();
-                    return;
-                }
-                return;
-            }
-            return;
-        }
-        bmf bmfVar2 = h;
-        if (bmfVar2 == null) {
-            bmfVar2 = new bmf();
-            h = bmfVar2;
-        }
-        po8 po8Var2 = bmfVar2.a;
-        if (po8Var2 == null || !po8Var2.f()) {
-            bmfVar2.a = xe3.b().h(bmfVar2);
-        }
-        po8 po8Var3 = bmfVar2.a;
-        if (po8Var3.c == 2) {
-            po8Var3.e();
-            return;
-        }
-        amf d = jlf.p1 == null ? amf.d() : null;
-        po8 po8Var4 = bmfVar2.a;
-        ?? r5 = d != null ? 1 : 0;
-        boolean z2 = d != null && d.e;
-        byte b = po8Var4.c;
-        if (b != 3) {
-            po8Var4.g = r5;
-            po8Var4.h = z2;
-            if (b == 2) {
-                po8Var4.d = r5;
+    public final String a() {
+        byte[] bArr;
+        String f;
+        Object obj;
+        ArrayList arrayList;
+        if (this.c == -1 && this.B == null && this.C == null && this.D == null && (((arrayList = this.H) == null || arrayList.isEmpty()) && this.I == null)) {
+            f = "";
+        } else {
+            int i = this.B != null ? ws7.z2 : 10;
+            String str = this.C;
+            byte[] bArr2 = null;
+            if (str != null) {
+                bArr = str.getBytes();
+                i += bArr.length;
             } else {
-                po8Var4.c = r5;
+                bArr = null;
             }
-            po8Var4.b.d();
-        }
-        bmfVar2.a.e();
-    }
-
-    @Override // mo8
-    public final void B(Rect rect) {
-        rect.setEmpty();
-    }
-
-    @Override // mo8
-    public final View C(LaunchActivity launchActivity) {
-        return new hb1(launchActivity);
-    }
-
-    @Override // mo8
-    public final void D(View view) {
-        nm.r(this.e);
-        if (this.b == view) {
-            this.b = null;
-        }
-        hb1 hb1Var = (hb1) view;
-        hb1Var.f.b();
-        hb1Var.a.d.e();
-    }
-
-    @Override // mo8
-    public final boolean E() {
-        return false;
-    }
-
-    @Override // mo8
-    public final void F(View view) {
-        hb1 hb1Var;
-        jlf jlfVar = jlf.p1;
-        if (jlfVar == null || (hb1Var = this.b) != view || this.f) {
-            return;
-        }
-        this.f = true;
-        hb1Var.getClass();
-        hb1Var.r = SystemClock.elapsedRealtime();
-        hb1Var.b();
-        jlfVar.n1 = this.b.a;
-        jlfVar.o1 = true;
-        jlfVar.y();
-        try {
-            ((WindowManager) jlfVar.b.getSystemService("window")).removeView(jlfVar.x0);
-        } catch (Exception e) {
-            ug4.g(e, true);
-        }
-    }
-
-    @Override // mo8
-    public final View G() {
-        return null;
-    }
-
-    @Override // mo8
-    public final boolean H() {
-        jlf jlfVar = jlf.p1;
-        return jlfVar != null && jlfVar.g0.isAttachedToWindow();
-    }
-
-    @Override // mo8
-    public final int J() {
-        return 0;
-    }
-
-    @Override // mo8
-    public final int L() {
-        int i;
-        if (!hb1.a(VoIPService.getSharedInstance())) {
-            return 1;
-        }
-        ble a = a();
-        if (a == null || (i = a.e) <= 0) {
-            return 9;
-        }
-        return i;
-    }
-
-    @Override // mo8
-    public final boolean P() {
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        return (sharedInstance == null || sharedInstance.isHangingUp() || sharedInstance.getCallState() == 11 || sharedInstance.getCallState() == 10) ? false : true;
-    }
-
-    @Override // mo8
-    public final boolean Q() {
-        return false;
-    }
-
-    @Override // mo8
-    public final hq8 S() {
-        return null;
-    }
-
-    @Override // mo8
-    public final boolean T() {
-        return false;
-    }
-
-    @Override // mo8
-    public final void U() {
-        this.a = null;
-        if (h == this) {
-            h = null;
-        }
-        jlf jlfVar = jlf.p1;
-        if (jlfVar != null) {
-            jlfVar.J0 = true;
-            jlfVar.g0.d.e();
-            jlfVar.h0.d.e();
-            jlfVar.f0.e();
-            jlfVar.b();
-            jlfVar.x0.d();
-            jlf.p1 = null;
-            c();
-        }
-        amf.b();
-    }
-
-    @Override // mo8
-    public final void X(View view) {
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        ixg.a = (sharedInstance == null || sharedInstance.getVideoState(false) == 0) ? false : true;
-        hb1 hb1Var = (hb1) view;
-        this.b = hb1Var;
-        hb1Var.b();
-        this.c = ixg.c();
-        this.d = hb1.a(VoIPService.getSharedInstance());
-        oca ocaVar = this.e;
-        nm.r(ocaVar);
-        nm.i3(ocaVar, 500L);
-        this.f = false;
-        if (jlf.p1 != null || amf.d() == null) {
-            return;
-        }
-        amf d = amf.d();
-        enf enfVar = this.b.a;
-        d.getClass();
-        VoIPService sharedInstance2 = VoIPService.getSharedInstance();
-        if (sharedInstance2 != null) {
-            sharedInstance2.setSinks(d.r.d, enfVar.d);
-        }
-        try {
-            d.c.removeView(d.a);
-        } catch (Exception e) {
-            ug4.g(e, true);
-        }
-    }
-
-    public final ble a() {
-        enf enfVar;
-        hb1 hb1Var = this.b;
-        if (hb1Var != null) {
-            dnf dnfVar = hb1Var.a.d;
-            if (dnfVar.e > 0) {
-                return dnfVar;
+            String str2 = this.D;
+            if (str2 != null) {
+                bArr2 = str2.getBytes();
+                i += bArr2.length;
             }
-        }
-        jlf jlfVar = jlf.p1;
-        if (jlfVar != null && (enfVar = jlfVar.g0) != null) {
-            return enfVar.d;
-        }
-        amf d = amf.d();
-        if (d != null) {
-            return d.s.d;
-        }
-        return null;
-    }
-
-    @Override // mo8
-    public final int a0() {
-        int i;
-        if (!hb1.a(VoIPService.getSharedInstance())) {
-            return 1;
-        }
-        ble a = a();
-        if (a == null || (i = a.f) <= 0) {
-            return 16;
-        }
-        return i;
-    }
-
-    @Override // mo8
-    public final sy9 b0() {
-        return null;
-    }
-
-    @Override // mo8
-    public final float d0() {
-        return 0.0f;
-    }
-
-    @Override // mo8
-    public final boolean g() {
-        return true;
-    }
-
-    @Override // mo8
-    public final void g0(int i, ArrayList arrayList) {
-        ixg.a(i, arrayList, false);
-    }
-
-    @Override // mo8
-    public final long getDuration() {
-        return 0L;
-    }
-
-    @Override // mo8
-    public final boolean j0() {
-        return false;
-    }
-
-    @Override // mo8
-    public final long k() {
-        return 0L;
-    }
-
-    @Override // mo8
-    public final boolean k0() {
-        return true;
-    }
-
-    @Override // mo8
-    public final void l(View view) {
-        ixg.a = false;
-        nm.r(this.e);
-        this.b = null;
-        jlf jlfVar = jlf.p1;
-        if (jlfVar != null) {
-            try {
-                if (jlfVar.x0.getParent() == null) {
-                    WindowManager windowManager = (WindowManager) jlfVar.b.getSystemService("window");
-                    elf elfVar = jlfVar.x0;
-                    elfVar.getClass();
-                    windowManager.addView(elfVar, nnf.a());
+            SerializedData serializedData = new SerializedData(i);
+            serializedData.writeInt32(11);
+            serializedData.writeInt64(this.c);
+            serializedData.writeInt32(this.j);
+            if (this.B != null) {
+                serializedData.writeByte(1);
+                serializedData.writeFloat(this.B.a);
+                serializedData.writeFloat(this.B.b);
+                serializedData.writeFloat(this.B.c);
+                serializedData.writeFloat(this.B.d);
+                serializedData.writeFloat(this.B.e);
+                serializedData.writeFloat(this.B.f);
+                serializedData.writeFloat(this.B.g);
+                serializedData.writeInt32(this.B.h);
+                serializedData.writeInt32(this.B.i);
+                serializedData.writeFloat(this.B.j);
+                serializedData.writeFloat(this.B.k);
+                serializedData.writeFloat(this.B.l);
+                serializedData.writeFloat(this.B.m);
+                serializedData.writeInt32(this.B.n);
+                serializedData.writeFloat(this.B.o);
+                serializedData.writeFloat(this.B.q);
+                PointF pointF = this.B.r;
+                if (pointF != null) {
+                    serializedData.writeFloat(pointF.x);
+                    serializedData.writeFloat(this.B.r.y);
+                } else {
+                    serializedData.writeFloat(0.0f);
+                    serializedData.writeFloat(0.0f);
                 }
-            } catch (Exception e) {
-                ug4.g(e, true);
-            }
-            jlfVar.o1 = false;
-            jlfVar.n1 = null;
-            jlfVar.y();
-            jlfVar.x0.invalidate();
-            return;
-        }
-        if (amf.d() != null) {
-            amf d = amf.d();
-            daa daaVar = d.a;
-            try {
-                if (daaVar.getParent() == null) {
-                    d.c.addView(daaVar, d.d);
+                serializedData.writeFloat(this.B.s);
+                serializedData.writeFloat(this.B.t);
+                int i2 = 0;
+                while (i2 < 4) {
+                    if (i2 == 0) {
+                        obj = this.B.p.b;
+                    } else {
+                        fs6 fs6Var = this.B;
+                        obj = i2 == 1 ? fs6Var.p.c : i2 == 2 ? fs6Var.p.d : fs6Var.p.e;
+                    }
+                    de8 de8Var = (de8) obj;
+                    serializedData.writeFloat(de8Var.a);
+                    serializedData.writeFloat(de8Var.b);
+                    serializedData.writeFloat(de8Var.c);
+                    serializedData.writeFloat(de8Var.d);
+                    serializedData.writeFloat(de8Var.e);
+                    i2++;
                 }
-            } catch (Exception e2) {
-                ug4.g(e2, true);
+            } else {
+                serializedData.writeByte(0);
             }
-            VoIPService sharedInstance = VoIPService.getSharedInstance();
-            if (sharedInstance != null) {
-                sharedInstance.setSinks(d.r.d, d.s.d);
+            if (bArr != null) {
+                serializedData.writeByte(1);
+                serializedData.writeByteArray(bArr);
+            } else {
+                serializedData.writeByte(0);
             }
+            ArrayList arrayList2 = this.H;
+            if (arrayList2 == null || arrayList2.isEmpty()) {
+                serializedData.writeByte(0);
+            } else {
+                serializedData.writeByte(1);
+                serializedData.writeInt32(this.H.size());
+                int size = this.H.size();
+                for (int i3 = 0; i3 < size; i3++) {
+                    ((zlf) this.H.get(i3)).b(serializedData, false);
+                }
+                serializedData.writeByte(this.J ? 1 : 0);
+            }
+            if (this.I != null) {
+                serializedData.writeByte(1);
+                serializedData.writeFloat(this.I.a);
+                serializedData.writeFloat(this.I.b);
+                serializedData.writeFloat(this.I.e);
+                serializedData.writeFloat(this.I.f);
+                serializedData.writeFloat(this.I.c);
+                serializedData.writeFloat(this.I.d);
+                serializedData.writeInt32(this.I.i);
+                serializedData.writeInt32(this.I.j);
+                serializedData.writeInt32(this.I.k);
+                serializedData.writeBool(this.I.l);
+            } else {
+                serializedData.writeByte(0);
+            }
+            serializedData.writeInt32(0);
+            serializedData.writeBool(this.K);
+            serializedData.writeBool(this.a0);
+            if (bArr2 != null) {
+                serializedData.writeByte(1);
+                serializedData.writeByteArray(bArr2);
+            } else {
+                serializedData.writeByte(0);
+            }
+            serializedData.writeFloat(this.v);
+            serializedData.writeBool(this.O);
+            il2 il2Var = this.M;
+            if (il2Var == null || this.N == null || il2Var.e.size() <= 1 || this.N.isEmpty()) {
+                serializedData.writeInt32(1450380236);
+            } else {
+                serializedData.writeInt32(-559038737);
+                serializedData.writeString(this.M.a);
+                for (int i4 = 0; i4 < this.N.size(); i4++) {
+                    ((amf) this.N.get(i4)).serializeToStream(serializedData);
+                }
+            }
+            f = Utilities.f(serializedData.toByteArray());
+            serializedData.cleanup();
         }
+        Locale locale = Locale.US;
+        long j = this.a;
+        long j2 = this.b;
+        int i5 = this.g;
+        int i6 = this.h;
+        int i7 = this.i;
+        int i8 = this.m;
+        int i9 = this.k;
+        int i10 = this.l;
+        long j3 = this.w;
+        int i11 = this.n;
+        long j4 = this.p;
+        String str3 = this.o;
+        StringBuilder o = qp8.o(j, "-1_", "_");
+        o.append(j2);
+        o.append("_");
+        o.append(i5);
+        o.append("_");
+        o.append(i6);
+        o.append("_");
+        o.append(i7);
+        o.append("_");
+        o.append(i8);
+        o.append("_");
+        o.append(i9);
+        o.append("_");
+        o.append(i10);
+        o.append("_");
+        o.append(j3);
+        o.append("_");
+        o.append(i11);
+        o.append("_");
+        o.append(j4);
+        o.append("_-");
+        return zo6.q(f, "_", str3, o);
     }
 
-    @Override // mo8
-    public final boolean l0() {
-        return true;
-    }
-
-    @Override // mo8
-    public final void m0(int i) {
-        ixg.b(i, false);
-        nm.i3(new uua((byte) 16), 300L);
-    }
-
-    @Override // mo8
-    public final int q() {
-        return 10;
-    }
-
-    @Override // mo8
-    public final void r(SurfaceTexture surfaceTexture, Bitmap bitmap) {
-        surfaceTexture.release();
-    }
-
-    @Override // mo8
-    public final boolean s() {
-        return false;
-    }
-
-    @Override // mo8
-    public final boolean u() {
-        return true;
-    }
-
-    @Override // mo8
-    public final boolean x(boolean z, float f, e9a e9aVar) {
-        return false;
-    }
-
-    @Override // mo8
-    public final boolean z() {
-        return false;
-    }
-
-    @Override // mo8
-    public final void K() {
-    }
-
-    @Override // mo8
-    public final void Y() {
-    }
-
-    @Override // mo8
-    public final void b() {
-    }
-
-    @Override // mo8
-    public final void i() {
-    }
-
-    @Override // mo8
-    public final void I(qo8 qo8Var) {
-    }
-
-    @Override // mo8
-    public final void N(float f) {
-    }
-
-    @Override // mo8
-    public final void d(long j) {
-    }
-
-    @Override // mo8
-    public final void i0(Canvas canvas, int i, int i2) {
+    public final boolean b() {
+        boolean z = this.K;
+        ArrayList arrayList = this.b0;
+        if (!z) {
+            if (!arrayList.isEmpty() || this.H != null || this.C != null || this.D != null || this.B != null || this.I != null || !this.s || this.a > 0) {
+                return true;
+            }
+            long j = this.b;
+            return (j == -1 || j == this.r) ? false : true;
+        }
+        if (!this.a0 || !arrayList.isEmpty() || this.H != null || this.C != null || this.D != null || this.B != null) {
+            return true;
+        }
+        wr6 wr6Var = this.I;
+        if ((wr6Var != null && !wr6Var.b()) || this.a > 0) {
+            return true;
+        }
+        long j2 = this.b;
+        return ((j2 == -1 || j2 == this.r) && this.i == this.l && this.h == this.k) ? false : true;
     }
 }

@@ -1,46 +1,38 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.l;
+import android.view.View;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class wu implements RequestDelegate {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ ax7 d;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class wu implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ gx b;
+    public final /* synthetic */ View c;
 
-    public /* synthetic */ wu(mk7 mk7Var, long j, int i) {
-        this.d = mk7Var;
-        this.b = j;
-        this.c = i;
+    public /* synthetic */ wu(gx gxVar, View view) {
+        this.b = gxVar;
+        this.c = view;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        ax7 ax7Var = this.d;
+        View view = this.c;
+        gx gxVar = this.b;
         switch (b) {
             case 0:
-                nm.h3(new ef7(ax7Var, (Object) tLObject, this.c, this.b, (byte) 2));
+                view.post(new wu(gxVar, view));
                 break;
             default:
-                mk7 mk7Var = (mk7) ax7Var;
-                mk7Var.q5.remove(this.b + "_" + this.c);
-                if (tL_error == null && tLObject != null) {
-                    mk7Var.d4((y1d) tLObject, false);
-                    break;
-                }
+                gxVar.M.clear();
+                gxVar.O.set(null);
+                view.invalidate();
                 break;
         }
     }
 
-    public /* synthetic */ wu(l lVar, int i, long j) {
-        this.d = lVar;
-        this.c = i;
-        this.b = j;
+    public /* synthetic */ wu(View view, gx gxVar) {
+        this.c = view;
+        this.b = gxVar;
     }
 }

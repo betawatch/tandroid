@@ -3,9 +3,9 @@ package j$.util.stream;
 import j$.util.function.Consumer$-CC;
 import java.util.function.Consumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public abstract class l0 implements i8 {
+public abstract class l0 implements m8 {
     public boolean a;
     public Object b;
 
@@ -23,34 +23,34 @@ public abstract class l0 implements i8 {
         return Consumer$-CC.$default$andThen(this, consumer);
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final boolean q() {
         return this.a;
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public /* synthetic */ void accept(int i) {
-        w3.k();
+        x3.k();
         throw null;
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public /* synthetic */ void accept(long j) {
-        w3.l();
+        x3.l();
         throw null;
     }
 
-    @Override // j$.util.stream.n5, j$.util.stream.k5, java.util.function.DoubleConsumer
+    @Override // j$.util.stream.p5
     public /* synthetic */ void accept(double d) {
-        w3.d();
+        x3.d();
         throw null;
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final void n(long j) {
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final void end() {
     }
 }

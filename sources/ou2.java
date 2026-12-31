@@ -1,23 +1,33 @@
 // default package
 
-import java.util.concurrent.TimeUnit;
-import java.util.function.LongSupplier;
+import org.telegram.ui.ContactsActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class ou2 extends tp6 {
-    public final TimeUnit j;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ou2 implements pi7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ContactsActivity b;
 
-    public ou2(String str, LongSupplier longSupplier, TimeUnit timeUnit, int i) {
-        super(str, longSupplier, 0L, Long.MAX_VALUE, i);
-        this.j = timeUnit;
+    public /* synthetic */ ou2(ContactsActivity contactsActivity, byte b) {
+        this.a = b;
+        this.b = contactsActivity;
     }
 
-    public final long g(TimeUnit timeUnit) {
-        return timeUnit.convert(f(), this.j);
-    }
-
-    public final String toString() {
-        return this.a + "=" + f() + " " + this.j;
+    @Override // pi7
+    public final void a(int i) {
+        byte b = this.a;
+        ContactsActivity contactsActivity = this.b;
+        switch (b) {
+            case 0:
+                contactsActivity.b0 = i != 0;
+                if (i != 0) {
+                    contactsActivity.i0(false);
+                    break;
+                }
+                break;
+            default:
+                contactsActivity.p0(i);
+                break;
+        }
     }
 }

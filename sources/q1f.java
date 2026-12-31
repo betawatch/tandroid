@@ -1,24 +1,31 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class q1f extends h2f {
-    public final /* synthetic */ vib f2;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q1f(Context context, String str, String str2, CharSequence charSequence, vib vibVar) {
-        super(context, str, str2, charSequence, null, null, 0, false, null);
-        this.f2 = vibVar;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public enum q1f extends s3f {
+    public q1f() {
+        super("ScriptDataEscaped", 21);
     }
 
-    @Override // h2f, dz0, android.app.Dialog, android.content.DialogInterface, zh0
-    public final void dismiss() {
-        super.dismiss();
-        vib vibVar = this.f2;
-        if (vibVar != null) {
-            vibVar.run();
+    @Override // s3f
+    public final void c(c1f c1fVar, fl1 fl1Var) {
+        if (fl1Var.j()) {
+            c1fVar.l(this);
+            c1fVar.c = s3f.a;
+            return;
+        }
+        char i = fl1Var.i();
+        if (i == 0) {
+            c1fVar.m(this);
+            fl1Var.a();
+            c1fVar.f((char) 65533);
+        } else if (i == '-') {
+            c1fVar.f('-');
+            c1fVar.a(s3f.P);
+        } else if (i != '<') {
+            c1fVar.h(fl1Var.g('-', '<', 0));
+        } else {
+            c1fVar.a(s3f.R);
         }
     }
 }

@@ -1,28 +1,138 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class f84 implements d79 {
-    public final /* synthetic */ byte a;
-    public final zd3 b;
+import java.util.HashMap;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
 
-    public /* synthetic */ f84(zd3 zd3Var, byte b) {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class f84 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
+
+    public /* synthetic */ f84(Object obj, int i, boolean z, byte b) {
         this.a = b;
-        this.b = zd3Var;
+        this.d = obj;
+        this.c = i;
+        this.b = z;
     }
 
-    @Override // e79
-    public final Object get() {
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // java.lang.Runnable
+    public final void run() {
+        String G;
+        int i;
+        myd mydVar;
         byte b = this.a;
-        zd3 zd3Var = this.b;
+        int i2 = this.c;
+        boolean z = this.b;
+        Object obj = this.d;
         switch (b) {
             case 0:
-                return new e84((f79) zd3Var.b);
+                o84 o84Var = (o84) obj;
+                ua3 ua3Var = o84Var.Q;
+                byte b2 = o84Var.a[i2].a.b;
+                cl U = ua3Var.U();
+                ua3Var.V(U, 1033, new qa3(U, i2, b2, z));
+                break;
+            case 1:
+                j41 b0 = j41.b0((yh4) obj);
+                if (z) {
+                    G = rf6.G(i2, "FolderLinkAddedChats", new Object[0]);
+                    i = R.raw.folder_in;
+                } else {
+                    G = rf6.G(i2, "FolderLinkRemovedChats", new Object[0]);
+                    i = R.raw.folder_out;
+                }
+                c41 I = b0.I(i, G, rf6.M0(2131750586, null));
+                I.j = 5000;
+                I.j();
+                break;
+            case 2:
+                gg7 gg7Var = (gg7) obj;
+                int i3 = 0;
+                while (i3 < gg7Var.L0.size()) {
+                    if (((mf7) gg7Var.L0.get(i3)).a == i2) {
+                        gg7Var.L0.remove(i3);
+                        i3--;
+                    }
+                    i3++;
+                }
+                gg7Var.M0 = null;
+                gg7Var.N0.clear();
+                gg7Var.getNotificationCenter().k(ws7.P2, new Object[0]);
+                if (z) {
+                    gg7Var.getNotificationCenter().k(3, new Object[0]);
+                    break;
+                }
+                break;
+            case 3:
+                kh9 kh9Var = (kh9) obj;
+                if (i2 == kh9Var.D) {
+                    kh9Var.A = false;
+                    kh9Var.r(z);
+                    break;
+                }
+                break;
+            case 4:
+                HashMap hashMap = ((hba) obj).L;
+                Boolean bool = (Boolean) hashMap.get(Integer.valueOf(i2));
+                if (bool != null && bool.booleanValue() == z) {
+                    hashMap.remove(Integer.valueOf(i2));
+                    break;
+                }
+                break;
+            case 5:
+                tla tlaVar = (tla) ((fx6) obj).b;
+                e eVar = tlaVar.k1;
+                if (eVar != null) {
+                    if (z) {
+                        l3e l3eVar = new l3e();
+                        l3eVar.tab = tla.a0(i2, true);
+                        l3eVar.channel = eVar.getMessagesController().j1(tlaVar.W0.id);
+                        lqb lqbVar = tlaVar.W0;
+                        lqbVar.flags2 |= TLObject.FLAG_22;
+                        lqbVar.main_tab = l3eVar.tab;
+                        mydVar = l3eVar;
+                    } else {
+                        myd mydVar2 = new myd();
+                        lqc a0 = tla.a0(i2, true);
+                        mydVar2.tab = a0;
+                        t8d t8dVar = tlaVar.X0;
+                        mydVar = mydVar2;
+                        if (t8dVar != null) {
+                            t8dVar.flags2 |= TLObject.FLAG_20;
+                            t8dVar.main_tab = a0;
+                            eVar.getMessagesStorage().r2(tlaVar.X0, true);
+                            mydVar = mydVar2;
+                        }
+                    }
+                    eVar.getConnectionsManager().sendRequest(mydVar, null);
+                    tlaVar.T1(true);
+                    break;
+                }
+                break;
             default:
-                en4 en4Var = (en4) zd3Var.b;
-                en4Var.getClass();
-                vja vjaVar = vja.a;
-                return vja.a(en4Var);
+                l0b l0bVar = (l0b) obj;
+                if (z) {
+                    l0bVar.Q.remove(Integer.valueOf(i2));
+                    Runnable runnable = (Runnable) l0bVar.R.remove(Integer.valueOf(i2));
+                    if (runnable != null) {
+                        runnable.run();
+                        break;
+                    }
+                }
+                break;
         }
+    }
+
+    public /* synthetic */ f84(Object obj, boolean z, int i, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = z;
+        this.c = i;
     }
 }

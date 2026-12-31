@@ -1,50 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class rxg extends lxg {
-    public static final rxg e = new rxg(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
+public final class rxg implements lw7 {
+    public static final rxg a = new rxg();
 
-    public rxg(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
+    static {
+        emg.o(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, new xjg(1)), 2)), 3)), 4)));
     }
 
-    @Override // lxg, ywg
-    public final int c(Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i = this.d;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // ywg
-    public final int g() {
-        return this.d;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        m8i.a(i, this.d);
-        Object obj = this.c[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override // ywg
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // ywg
-    public final Object[] l() {
-        return this.c;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.d;
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

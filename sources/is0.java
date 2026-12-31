@@ -1,101 +1,104 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.text.SpannableStringBuilder;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_keyboard;
+import android.text.TextUtils;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class is0 extends FrameLayout {
-    public final qza a;
-    public final ImageView b;
-    public final TL_keyboard.KeyboardButton c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public boolean h;
-    public final /* synthetic */ ks0 n;
+public final /* synthetic */ class is0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s12 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public is0(ks0 ks0Var, Context context, TL_keyboard.KeyboardButton keyboardButton) {
-        super(context);
-        this.n = ks0Var;
-        this.c = keyboardButton;
-        qza qzaVar = new qza(context);
-        this.a = qzaVar;
-        qzaVar.r = false;
-        qzaVar.setTextSize(1, 14.0f);
-        qzaVar.setTypeface(nm.o());
-        ex7.i(qzaVar);
-        addView(qzaVar, euh.e(-2, -2, 17));
-        ex7.i(qzaVar);
-        setTag(keyboardButton);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        cdc cdcVar = keyboardButton.style;
-        if (cdcVar != null && cdcVar.icon != 0) {
-            spannableStringBuilder.append((CharSequence) "* ");
-            spannableStringBuilder.setSpan(new nn(keyboardButton.style.icon, qzaVar.getPaint().getFontMetricsInt()), 0, 1, 33);
-        }
-        spannableStringBuilder.append(oz3.m(keyboardButton.text, qzaVar.getPaint().getFontMetricsInt(), false, null, 0));
-        ImageView imageView = new ImageView(getContext());
-        this.b = imageView;
-        ane.s(imageView, yle.Jf, ks0Var.a, PorterDuff.Mode.SRC_ATOP);
-        if (hmd.b(keyboardButton)) {
-            imageView.setImageResource(R.drawable.bot_webview);
-            imageView.setVisibility(0);
-        } else {
-            imageView.setVisibility(8);
-        }
-        addView(imageView, euh.d(12, 12.0f, 53, 0.0f, 8.0f, 8.0f, 0.0f));
-        qzaVar.setText(spannableStringBuilder);
+    public /* synthetic */ is0(s12 s12Var, byte b) {
+        this.a = b;
+        this.b = s12Var;
     }
 
-    public final void a() {
-        int i;
-        int i2;
-        int q1;
-        int l;
-        int M = nm.M(21.0f);
-        int M2 = nm.M(11.0f);
-        int i3 = yle.Kf;
-        ule uleVar = this.n.a;
-        int u0 = yle.u0(i3, uleVar);
-        int u02 = yle.u0(yle.Lf, uleVar);
-        int u03 = yle.u0(yle.Jf, uleVar);
-        cdc cdcVar = this.c.style;
-        if (cdcVar != null) {
-            if (cdcVar.bg_primary) {
-                q1 = yle.q1(0.8f, yle.u0(yle.Ml, uleVar));
-                l = so2.l(yle.u0(yle.c6, uleVar), q1);
-            } else if (cdcVar.bg_danger) {
-                q1 = yle.q1(0.8f, yle.u0(yle.Nl, uleVar));
-                l = so2.l(yle.u0(yle.c6, uleVar), q1);
-            } else if (cdcVar.bg_success) {
-                q1 = yle.q1(0.8f, yle.u0(yle.Ol, uleVar));
-                l = so2.l(yle.u0(yle.c6, uleVar), q1);
-            }
-            i = q1;
-            i2 = l;
-            u03 = -1;
-            this.b.setColorFilter(u03);
-            this.a.setTextColor(u03);
-            boolean z = this.d;
-            int i4 = (z || !this.e) ? M2 : M;
-            boolean z2 = this.f;
-            setBackground(yle.h0(i4, (z2 || !this.e) ? M2 : M, (z2 || !this.h) ? M2 : M, (z || !this.h) ? M2 : M, i, i2, i2));
+    @Override // java.lang.Runnable
+    public final void run() {
+        g12 g12Var;
+        k62 k62Var;
+        byte b = this.a;
+        boolean z = false;
+        s12 s12Var = this.b;
+        switch (b) {
+            case 0:
+                s12Var.hide();
+                break;
+            case 1:
+                jw3 jw3Var = s12Var.k1 ? s12Var.b2 : s12Var.Q1;
+                s12Var.Z0(jw3Var.getEditText().getLineCount() > 2 && !TextUtils.isEmpty(jw3Var.getText().toString().trim()));
+                break;
+            case 2:
+                s12Var.s1(false);
+                break;
+            case 3:
+                s12Var.s1(true);
+                break;
+            case 4:
+                s12Var.v3 = false;
+                s12Var.i1();
+                break;
+            case 5:
+                s12Var.y = null;
+                s12Var.H = (byte) 0;
+                s12Var.d();
+                break;
+            case 6:
+                s12 s12Var2 = this.b;
+                rx1 rx1Var = s12Var2.p1;
+                long i = rx1Var != null ? rx1Var.i() : 0L;
+                w02 w02Var = s12Var2.U1;
+                s12Var2.Z1 = i;
+                w02Var.setEffect(i);
+                g12 g12Var2 = s12Var2.K1;
+                if (g12Var2 == s12Var2.s1 || g12Var2 == s12Var2.z1) {
+                    z = s12Var2.R0(false, 0, 0, i, s12Var2.v0());
+                } else if (!g12Var2.W(false, 0, 0, i, s12Var2.v0())) {
+                    s12Var2.dismiss();
+                }
+                rx1 rx1Var2 = s12Var2.p1;
+                if (rx1Var2 != null) {
+                    rx1Var2.f(!z);
+                    s12Var2.p1 = null;
+                    break;
+                }
+                break;
+            case 7:
+                s12Var.C2 = null;
+                g12 g12Var3 = s12Var.K1;
+                if (g12Var3 != s12Var.s1 && (g12Var = s12Var.L1) != (k62Var = s12Var.z1) && g12Var3 != g12Var && g12Var3 != k62Var) {
+                    s12Var.d.removeView(g12Var3);
+                }
+                s12Var.K1.setVisibility(8);
+                s12Var.K1.B();
+                s12Var.L1.U();
+                g12 g12Var4 = s12Var.L1;
+                s12Var.K1 = g12Var4;
+                s12Var.L1 = null;
+                int[] iArr = s12Var.i3.b;
+                iArr[0] = iArr[1];
+                if (s12Var.D3 == null && s12Var.C3 != s12.j1(g12Var4)) {
+                    s12Var.A(s12Var.K1);
+                }
+                s12Var.M0();
+                s12Var.p1(s12Var.K1);
+                s12Var.T0(s12Var.k1, false);
+                s12Var.D(true);
+                s12Var.U();
+                s12Var.b4 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                s12Var.q1(s12Var.K1, 0);
+                break;
+            default:
+                s12Var.V(true);
+                e eVar = s12Var.n1;
+                if (eVar != null) {
+                    eVar.presentFragment(new PremiumPreviewFragment(0, "caption_limit"));
+                    break;
+                }
+                break;
         }
-        i = u0;
-        i2 = u02;
-        this.b.setColorFilter(u03);
-        this.a.setTextColor(u03);
-        boolean z3 = this.d;
-        if (z3) {
-        }
-        boolean z22 = this.f;
-        setBackground(yle.h0(i4, (z22 || !this.e) ? M2 : M, (z22 || !this.h) ? M2 : M, (z3 || !this.h) ? M2 : M, i, i2, i2));
     }
 }

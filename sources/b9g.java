@@ -1,27 +1,14 @@
 // default package
 
-import android.os.RemoteException;
-import com.google.android.gms.common.api.Status;
+import android.graphics.Bitmap;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class b9g {
-    public final byte a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public interface b9g {
+    Bitmap canvasBitmap(int i);
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public b9g(int i) {
-        this.a = i;
-    }
+    Paint font(int i);
 
-    public static Status e(RemoteException remoteException) {
-        return new Status(19, remoteException.getClass().getSimpleName() + ": " + remoteException.getLocalizedMessage(), null, null);
-    }
-
-    public abstract void a(Status status);
-
-    public abstract void b(RuntimeException runtimeException);
-
-    public abstract void c(uk9 uk9Var, boolean z);
-
-    public abstract void d(y7g y7gVar);
+    Bitmap image(int i);
 }

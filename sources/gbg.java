@@ -1,141 +1,80 @@
 // default package
 
-import android.text.TextUtils;
-import android.util.Log;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Calendar;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public abstract class gbg {
-    public static final zl6 a = new zl6("MetadataUtils", null);
-    public static final String[] b;
-    public static final String c;
+    public final qbg a;
+    public ut5[] b;
 
-    static {
-        String[] strArr = {"Z", "+hh", "+hhmm", "+hh:mm"};
-        b = strArr;
-        c = "yyyyMMdd'T'HHmmss".concat(String.valueOf(strArr[0]));
+    public gbg() {
+        this(new qbg());
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:12:0x003b  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0043  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x00e1  */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x00f3  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static Calendar a(String str) {
-        String substring;
-        String substring2;
-        String str2;
-        boolean isEmpty = TextUtils.isEmpty(str);
-        zl6 zl6Var = a;
-        if (isEmpty) {
-            zl6Var.b("Input string is empty or null", new Object[0]);
-            return null;
-        }
-        if (TextUtils.isEmpty(str)) {
-            zl6Var.b("Input string is empty or null", new Object[0]);
-        } else {
-            try {
-                substring = str.substring(0, 8);
-            } catch (IndexOutOfBoundsException e) {
-                Log.e(zl6Var.a, zl6Var.d("Error extracting the date", new Object[0]), e);
+    public final void a() {
+        ut5[] ut5VarArr = this.b;
+        if (ut5VarArr != null) {
+            ut5 ut5Var = ut5VarArr[0];
+            ut5 ut5Var2 = ut5VarArr[1];
+            qbg qbgVar = this.a;
+            if (ut5Var2 == null) {
+                ut5Var2 = qbgVar.a.f(2);
             }
-            if (!TextUtils.isEmpty(substring)) {
-                zl6Var.b("Invalid date format", new Object[0]);
-                return null;
+            if (ut5Var == null) {
+                ut5Var = qbgVar.a.f(1);
             }
-            try {
-                if (TextUtils.isEmpty(str)) {
-                    zl6Var.b("string is empty or null", new Object[0]);
-                } else {
-                    int indexOf = str.indexOf(84);
-                    int i = indexOf + 1;
-                    if (indexOf == 8) {
-                        try {
-                            substring2 = str.substring(i);
-                            if (substring2.length() != 6) {
-                                char charAt = substring2.charAt(6);
-                                String[] strArr = b;
-                                if (charAt == '+' || charAt == '-') {
-                                    int length = substring2.length();
-                                    if (length == strArr[1].length() + 6 || length == strArr[2].length() + 6 || length == strArr[3].length() + 6) {
-                                        substring2 = substring2.replaceAll("([\\+\\-]\\d\\d):(\\d\\d)", "$1$2");
-                                    }
-                                } else if (charAt == 'Z' && substring2.length() == strArr[0].length() + 6) {
-                                    substring2 = substring2.substring(0, substring2.length() - 1).concat("+0000");
-                                }
-                            }
-                        } catch (IndexOutOfBoundsException e2) {
-                            Log.e(zl6Var.a, zl6Var.d("Error extracting the time substring: %s", new Object[0]), e2);
-                        }
-                        if (TextUtils.isEmpty(substring2)) {
-                            substring = sh4.r(substring, "T", substring2);
-                            str2 = substring2.length() == 6 ? "yyyyMMdd'T'HHmmss" : c;
-                        } else {
-                            str2 = "yyyyMMdd";
-                        }
-                        Calendar calendar = Calendar.getInstance();
-                        calendar.setTime(new SimpleDateFormat(str2).parse(substring));
-                        return calendar;
-                    }
-                    zl6Var.b("T delimeter is not found", new Object[0]);
-                }
-                calendar.setTime(new SimpleDateFormat(str2).parse(substring));
-                return calendar;
-            } catch (ParseException e3) {
-                Log.e(zl6Var.a, zl6Var.d("Error parsing string", new Object[0]), e3);
-                return null;
+            h(ut5.a(ut5Var, ut5Var2));
+            ut5 ut5Var3 = this.b[afi.a(16)];
+            if (ut5Var3 != null) {
+                g(ut5Var3);
             }
-            substring2 = null;
-            if (TextUtils.isEmpty(substring2)) {
+            ut5 ut5Var4 = this.b[afi.a(32)];
+            if (ut5Var4 != null) {
+                e(ut5Var4);
             }
-            Calendar calendar2 = Calendar.getInstance();
-        }
-        substring = null;
-        if (!TextUtils.isEmpty(substring)) {
+            ut5 ut5Var5 = this.b[afi.a(64)];
+            if (ut5Var5 != null) {
+                i(ut5Var5);
+            }
         }
     }
 
-    public static JSONArray b(ArrayList arrayList) {
-        arrayList.getClass();
-        JSONArray jSONArray = new JSONArray();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            xyf xyfVar = (xyf) obj;
-            xyfVar.getClass();
-            JSONObject jSONObject = new JSONObject();
-            try {
-                jSONObject.put("url", xyfVar.b.toString());
-                jSONObject.put("width", xyfVar.c);
-                jSONObject.put("height", xyfVar.d);
-            } catch (JSONException unused) {
-            }
-            jSONArray.put(jSONObject);
+    public abstract qbg b();
+
+    public void c(int i, ut5 ut5Var) {
+        if (this.b == null) {
+            this.b = new ut5[10];
         }
-        return jSONArray;
+        for (int i2 = 1; i2 <= 512; i2 <<= 1) {
+            if ((i & i2) != 0) {
+                this.b[afi.a(i2)] = ut5Var;
+            }
+        }
     }
 
-    public static void c(ArrayList arrayList, JSONArray jSONArray) {
-        try {
-            arrayList.clear();
-            for (int i = 0; i < jSONArray.length(); i++) {
-                try {
-                    arrayList.add(new xyf(jSONArray.getJSONObject(i)));
-                } catch (IllegalArgumentException unused) {
-                }
-            }
-        } catch (JSONException unused2) {
+    public void d(int i, ut5 ut5Var) {
+        if (i != 8) {
+            return;
         }
+        qf6.j("Ignoring visibility inset not available for IME");
+    }
+
+    public abstract void f(ut5 ut5Var);
+
+    public abstract void h(ut5 ut5Var);
+
+    public gbg(qbg qbgVar) {
+        this.a = qbgVar;
+    }
+
+    public void e(ut5 ut5Var) {
+    }
+
+    public void g(ut5 ut5Var) {
+    }
+
+    public void i(ut5 ut5Var) {
+    }
+
+    public void j(int i, boolean z) {
     }
 }

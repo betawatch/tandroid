@@ -1,86 +1,122 @@
 // default package
 
-import java.io.Serializable;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.net.Uri;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.io.IOException;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final /* synthetic */ class zy6 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Serializable h;
+public final class zy6 extends vb9 {
+    public final ArrayList c = new ArrayList();
+    public final LayoutInflater d;
+    public final Drawable e;
+    public final Drawable f;
+    public final Drawable h;
+    public final Drawable n;
+    public final /* synthetic */ az6 r;
 
-    public /* synthetic */ zy6(zz6 zz6Var, boolean z, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, int i, String str, boolean z2) {
-        this.e = zz6Var;
-        this.c = z;
-        this.f = tL_messages_stickerSet;
-        this.b = i;
-        this.h = str;
-        this.d = z2;
+    public zy6(az6 az6Var) {
+        this.r = az6Var;
+        Context context = az6Var.n;
+        this.d = LayoutInflater.from(context);
+        this.e = v3i.d(context, R.attr.mediaRouteDefaultIconDrawable);
+        this.f = v3i.d(context, R.attr.mediaRouteTvIconDrawable);
+        this.h = v3i.d(context, R.attr.mediaRouteSpeakerIconDrawable);
+        this.n = v3i.d(context, R.attr.mediaRouteSpeakerGroupIconDrawable);
+        D();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.f;
-        Serializable serializable = this.h;
-        Object obj2 = this.e;
-        switch (b) {
-            case 0:
-                zz6 zz6Var = (zz6) obj2;
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
-                String str = (String) serializable;
-                boolean z = this.c;
-                int i = this.b;
-                if (z) {
-                    if (tL_messages_stickerSet == null || Math.abs((System.currentTimeMillis() / 1000) - i) >= 86400) {
-                        nm.i3(new fx6(zz6Var, str, this.d, (byte) 0), (tL_messages_stickerSet != null || z) ? 0L : 1000L);
-                        if (tL_messages_stickerSet == null) {
-                        }
-                    }
-                }
-                if (tL_messages_stickerSet == null) {
-                    if (!z) {
-                        zz6Var.K1(str, null, i);
-                        break;
-                    }
-                } else {
-                    if (!z) {
-                        zz6Var.K1(str, tL_messages_stickerSet, i);
-                    }
-                    nm.h3(new un6(zz6Var, str, tL_messages_stickerSet, (byte) 9));
-                    break;
-                }
-                break;
-            case 1:
-                ((d97) obj2).U((CharSequence) obj, this.b, (ArrayList) serializable, this.c, this.d);
-                break;
-            default:
-                nm.h3(new vib(yle.o1((tle) obj2, (String) serializable, this.b, this.c, (TLRPC.Document) obj, this.d), (byte) 22));
-                break;
+    public final void D() {
+        ArrayList arrayList = this.c;
+        arrayList.clear();
+        az6 az6Var = this.r;
+        arrayList.add(new xy6(az6Var.n.getString(R.string.mr_chooser_title)));
+        ArrayList arrayList2 = az6Var.s;
+        int size = arrayList2.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList2.get(i);
+            i++;
+            arrayList.add(new xy6((xz6) obj));
         }
+        f();
     }
 
-    public /* synthetic */ zy6(d97 d97Var, CharSequence charSequence, int i, ArrayList arrayList, boolean z, boolean z2) {
-        this.e = d97Var;
-        this.f = charSequence;
-        this.b = i;
-        this.h = arrayList;
-        this.c = z;
-        this.d = z2;
+    @Override // vb9
+    public final int b() {
+        return this.c.size();
     }
 
-    public /* synthetic */ zy6(tle tleVar, String str, int i, boolean z, TLRPC.Document document, boolean z2) {
-        this.e = tleVar;
-        this.h = str;
-        this.b = i;
-        this.c = z;
-        this.f = document;
-        this.d = z2;
+    @Override // vb9
+    public final int d(int i) {
+        return ((xy6) this.c.get(i)).b;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x0054, code lost:
+    
+        if (r1 != null) goto L25;
+     */
+    @Override // vb9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void t(rc9 rc9Var, int i) {
+        Drawable createFromStream;
+        int d = d(i);
+        xy6 xy6Var = (xy6) this.c.get(i);
+        if (d == 1) {
+            ((wy6) rc9Var).v.setText(xy6Var.a.toString());
+            return;
+        }
+        byte b = 2;
+        if (d != 2) {
+            Log.w("RecyclerAdapter", "Cannot bind item to ViewHolder because of wrong view type");
+            return;
+        }
+        yy6 yy6Var = (yy6) rc9Var;
+        xz6 xz6Var = (xz6) xy6Var.a;
+        View view = yy6Var.v;
+        view.setVisibility(0);
+        yy6Var.x.setVisibility(4);
+        view.setOnClickListener(new ce3(yy6Var, xz6Var, b));
+        yy6Var.y.setText(xz6Var.d);
+        ImageView imageView = yy6Var.w;
+        zy6 zy6Var = yy6Var.z;
+        Uri uri = xz6Var.f;
+        if (uri != null) {
+            try {
+                createFromStream = Drawable.createFromStream(zy6Var.r.n.getContentResolver().openInputStream(uri), null);
+            } catch (IOException e) {
+                Log.w("RecyclerAdapter", "Failed to load " + uri, e);
+            }
+        }
+        int i2 = xz6Var.n;
+        createFromStream = i2 != 1 ? i2 != 2 ? xz6Var.e() ? zy6Var.n : zy6Var.e : zy6Var.h : zy6Var.f;
+        imageView.setImageDrawable(createFromStream);
+    }
+
+    @Override // vb9
+    public final rc9 x(ViewGroup viewGroup, int i) {
+        LayoutInflater layoutInflater = this.d;
+        if (i != 1) {
+            if (i == 2) {
+                return new yy6(this, layoutInflater.inflate(R.layout.mr_picker_route_item, viewGroup, false));
+            }
+            une.a();
+            return null;
+        }
+        View inflate = layoutInflater.inflate(R.layout.mr_picker_header_item, viewGroup, false);
+        wy6 wy6Var = new wy6(inflate);
+        wy6Var.v = (TextView) inflate.findViewById(R.id.mr_picker_header_name);
+        return wy6Var;
     }
 }

@@ -1,49 +1,57 @@
 // default package
 
-import java.util.HashMap;
-import org.telegram.tgnet.TLMethod;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ffa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ oha b;
-    public final /* synthetic */ TLMethod c;
-    public final /* synthetic */ dc7 d;
-    public final /* synthetic */ String e;
-    public final /* synthetic */ aha f;
-    public final /* synthetic */ boolean h;
-    public final /* synthetic */ aha n;
-    public final /* synthetic */ Object r;
-    public final /* synthetic */ HashMap s;
-    public final /* synthetic */ boolean w;
-
-    public /* synthetic */ ffa(oha ohaVar, TLMethod tLMethod, dc7 dc7Var, String str, aha ahaVar, boolean z, aha ahaVar2, Object obj, HashMap hashMap, boolean z2, byte b) {
-        this.a = b;
-        this.b = ohaVar;
-        this.c = tLMethod;
-        this.d = dc7Var;
-        this.e = str;
-        this.f = ahaVar;
-        this.h = z;
-        this.n = ahaVar2;
-        this.r = obj;
-        this.s = hashMap;
-        this.w = z2;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class ffa extends zef {
+    static {
+        zef.h(new ffa());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
-                break;
-            case 1:
-                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
-                break;
-            default:
-                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
-                break;
-        }
+    public static aff i(int i, int i2, int i3, int i4, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3) {
+        aff M = aff.M(ffa.class);
+        M.d = i;
+        M.k = i4;
+        M.m = charSequence;
+        M.n = charSequence2;
+        M.o = charSequence3;
+        M.C = (i3 << 32) | (i2 & 4294967295L);
+        return M;
+    }
+
+    @Override // zef
+    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
+        long j = affVar.C;
+        int i = (int) j;
+        int i2 = (int) (j >>> 32);
+        gfa gfaVar = (gfa) view;
+        int i3 = affVar.k;
+        CharSequence charSequence = affVar.m;
+        CharSequence charSequence2 = affVar.n;
+        CharSequence charSequence3 = affVar.o;
+        TextView textView = gfaVar.e;
+        TextView textView2 = gfaVar.f;
+        gfaVar.n = (i == 0 && i2 == 0) ? false : true;
+        gfaVar.c.setVisibility(i3 != 0 ? 0 : 8);
+        textView.setTranslationX(i3 == 0 ? pm.M(2.0f) : 0.0f);
+        textView2.setTranslationX(i3 == 0 ? pm.M(2.0f) : 0.0f);
+        gfaVar.b.b(i, i2);
+        gfaVar.d.setImageResource(i3);
+        textView.setText(charSequence);
+        boolean isEmpty = TextUtils.isEmpty(charSequence2);
+        gfaVar.r = !isEmpty;
+        textView2.setVisibility(isEmpty ? 8 : 0);
+        textView2.setText(charSequence2);
+        gfaVar.setValue(charSequence3);
+        gfaVar.updateColors();
+    }
+
+    @Override // zef
+    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
+        return new gfa(context, wueVar);
     }
 }

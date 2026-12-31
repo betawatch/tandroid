@@ -1,36 +1,49 @@
 package j$.util.stream;
 
-import java.util.function.Consumer;
-import java.util.function.DoubleConsumer;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class q6 extends w6 implements j$.util.u0 {
-    public final /* synthetic */ r6 g;
+public final class q6 extends e6 {
+    public Object[] d;
+    public int e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q6(r6 r6Var, int i, int i2, int i3, int i4) {
-        super(r6Var, i, i2, i3, i4);
-        this.g = r6Var;
+    @Override // java.util.function.Consumer
+    public final void accept(Object obj) {
+        Object[] objArr = this.d;
+        int i = this.e;
+        this.e = i + 1;
+        objArr[i] = obj;
     }
 
-    @Override // j$.util.stream.w6
-    public final void a(int i, Object obj, Object obj2) {
-        ((DoubleConsumer) obj2).accept(((double[]) obj)[i]);
+    @Override // j$.util.stream.l5, j$.util.stream.p5
+    public final void end() {
+        int i = 0;
+        Arrays.sort(this.d, 0, this.e, this.b);
+        long j = this.e;
+        p5 p5Var = this.a;
+        p5Var.n(j);
+        if (this.c) {
+            while (i < this.e && !p5Var.q()) {
+                p5Var.accept((p5) this.d[i]);
+                i++;
+            }
+        } else {
+            while (i < this.e) {
+                p5Var.accept((p5) this.d[i]);
+                i++;
+            }
+        }
+        p5Var.end();
+        this.d = null;
     }
 
-    @Override // j$.util.stream.w6
-    public final j$.util.d1 c(int i, int i2, int i3, int i4) {
-        return new q6(this.g, i, i2, i3, i4);
-    }
-
-    @Override // j$.util.Spliterator
-    public final /* synthetic */ void forEachRemaining(Consumer consumer) {
-        j$.time.a.h(this, consumer);
-    }
-
-    @Override // j$.util.Spliterator
-    public final /* synthetic */ boolean tryAdvance(Consumer consumer) {
-        return j$.time.a.y(this, consumer);
+    @Override // j$.util.stream.l5, j$.util.stream.p5
+    public final void n(long j) {
+        if (j < 2147483639) {
+            this.d = new Object[(int) j];
+        } else {
+            j$.time.g.c("Stream size exceeds max array size");
+        }
     }
 }

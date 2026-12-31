@@ -1,79 +1,31 @@
 // default package
 
-import java.util.Map;
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class ndg extends n3 {
-    public final Object b;
-    public int c;
-    public final /* synthetic */ ir2 d;
-
-    public ndg(ir2 ir2Var, int i) {
-        super((byte) 2, false);
-        this.d = ir2Var;
-        Object[] objArr = ir2Var.d;
-        objArr.getClass();
-        this.b = objArr[i];
-        this.c = i;
+public abstract class ndg extends Binder implements IInterface {
+    public ndg(String str) {
+        attachInterface(this, str);
     }
 
-    public final void a() {
-        int i = this.c;
-        Object obj = this.b;
-        ir2 ir2Var = this.d;
-        if (i != -1 && i < ir2Var.size()) {
-            int i2 = this.c;
-            Object[] objArr = ir2Var.d;
-            objArr.getClass();
-            if (x8i.a(obj, objArr[i2])) {
-                return;
-            }
+    public abstract boolean a(int i, Parcel parcel, Parcel parcel2, int i2);
+
+    @Override // android.os.Binder
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i <= 16777215) {
+            parcel.enforceInterface(getInterfaceDescriptor());
+        } else if (super.onTransact(i, parcel, parcel2, i2)) {
+            return true;
         }
-        Object obj2 = ir2.x;
-        this.c = ir2Var.s(obj);
+        return a(i, parcel, parcel2, i2);
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.b;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        ir2 ir2Var = this.d;
-        Map m = ir2Var.m();
-        if (m != null) {
-            return m.get(this.b);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            return null;
-        }
-        Object[] objArr = ir2Var.e;
-        objArr.getClass();
-        return objArr[i];
-    }
-
-    @Override // n3, java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        ir2 ir2Var = this.d;
-        Map m = ir2Var.m();
-        Object obj2 = this.b;
-        if (m != null) {
-            return m.put(obj2, obj);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            ir2Var.put(obj2, obj);
-            return null;
-        }
-        Object[] objArr = ir2Var.e;
-        objArr.getClass();
-        Object obj3 = objArr[i];
-        objArr[i] = obj;
-        return obj3;
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this;
     }
 }

@@ -1,35 +1,34 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class kod extends TLMethod {
-    public String message;
-    public g8c peer;
-    public v8c photo_id;
-    public foc reason;
-
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
-    }
-
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "account.reportProfilePhoto";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-91437323);
-        this.peer.serializeToStream(outputSerializedData);
-        this.photo_id.serializeToStream(outputSerializedData);
-        this.reason.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.message);
+public abstract class kod extends TLObject {
+    /* JADX WARN: Multi-variable type inference failed */
+    public static kod a(InputSerializedData inputSerializedData, int i, boolean z) {
+        mod modVar;
+        if (i == -1071681560) {
+            modVar = new mod();
+        } else if (i == -130358751) {
+            lod lodVar = new lod();
+            lodVar.dialogs = new ArrayList<>();
+            lodVar.messages = new ArrayList<>();
+            lodVar.chats = new ArrayList<>();
+            lodVar.users = new ArrayList<>();
+            modVar = lodVar;
+        } else if (i != 1153080793) {
+            modVar = null;
+        } else {
+            nod nodVar = new nod();
+            nodVar.dialogs = new ArrayList<>();
+            nodVar.messages = new ArrayList<>();
+            nodVar.chats = new ArrayList<>();
+            nodVar.users = new ArrayList<>();
+            modVar = nodVar;
+        }
+        return (kod) TLObject.TLdeserialize("messages.SavedDialogs", modVar, inputSerializedData, i, z);
     }
 }

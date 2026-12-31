@@ -1,41 +1,80 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.cast.MediaInfo;
+import java.util.Arrays;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final /* synthetic */ class bx6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zz6 b;
-    public final /* synthetic */ TLRPC.Document c;
+public final class bx6 extends e4 {
+    public final MediaInfo a;
+    public final ux6 b;
+    public final Boolean c;
+    public final long d;
+    public final double e;
+    public final long[] f;
+    public String h;
+    public final JSONObject n;
+    public final String r;
+    public final String s;
+    public final String w;
+    public final String x;
+    public final long y;
+    public static final ii6 H = new ii6("MediaLoadRequestData", null);
+    public static final Parcelable.Creator<bx6> CREATOR = new xtg(9);
 
-    public /* synthetic */ bx6(zz6 zz6Var, TLRPC.Document document, byte b) {
-        this.a = b;
-        this.b = zz6Var;
-        this.c = document;
+    public bx6(MediaInfo mediaInfo, ux6 ux6Var, Boolean bool, long j, double d, long[] jArr, JSONObject jSONObject, String str, String str2, String str3, String str4, long j2) {
+        this.a = mediaInfo;
+        this.b = ux6Var;
+        this.c = bool;
+        this.d = j;
+        this.e = d;
+        this.f = jArr;
+        this.n = jSONObject;
+        this.r = str;
+        this.s = str2;
+        this.w = str3;
+        this.x = str4;
+        this.y = j2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.Document document = this.c;
-        zz6 zz6Var = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    zz6Var.getMessagesStorage().b.executeFast("DELETE FROM web_recent_v3 WHERE id = '" + document.id + "' AND type = 2").stepThis().dispose();
-                    break;
-                } catch (Exception e) {
-                    ug4.g(e, true);
-                }
-            default:
-                try {
-                    zz6Var.getMessagesStorage().b.executeFast("DELETE FROM web_recent_v3 WHERE id = '" + document.id + "' AND type = 2").stepThis().dispose();
-                    break;
-                } catch (Exception e2) {
-                    ug4.g(e2, true);
-                    return;
-                }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof bx6)) {
+            return false;
+        }
+        bx6 bx6Var = (bx6) obj;
+        return m06.a(this.n, bx6Var.n) && t5i.a(this.a, bx6Var.a) && t5i.a(this.b, bx6Var.b) && t5i.a(this.c, bx6Var.c) && this.d == bx6Var.d && this.e == bx6Var.e && Arrays.equals(this.f, bx6Var.f) && t5i.a(this.r, bx6Var.r) && t5i.a(this.s, bx6Var.s) && t5i.a(this.w, bx6Var.w) && t5i.a(this.x, bx6Var.x) && this.y == bx6Var.y;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, Long.valueOf(this.d), Double.valueOf(this.e), this.f, String.valueOf(this.n), this.r, this.s, this.w, this.x, Long.valueOf(this.y)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        JSONObject jSONObject = this.n;
+        this.h = jSONObject == null ? null : jSONObject.toString();
+        int r = o8i.r(parcel, 20293);
+        o8i.k(parcel, 2, this.a, i);
+        o8i.k(parcel, 3, this.b, i);
+        o8i.a(parcel, 4, this.c);
+        o8i.q(parcel, 5, 8);
+        parcel.writeLong(this.d);
+        o8i.q(parcel, 6, 8);
+        parcel.writeDouble(this.e);
+        o8i.j(parcel, 7, this.f);
+        o8i.l(parcel, 8, this.h);
+        o8i.l(parcel, 9, this.r);
+        o8i.l(parcel, 10, this.s);
+        o8i.l(parcel, 11, this.w);
+        o8i.l(parcel, 12, this.x);
+        o8i.q(parcel, 13, 8);
+        parcel.writeLong(this.y);
+        o8i.s(parcel, r);
     }
 }

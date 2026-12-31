@@ -1,34 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class ps1 extends gw1 {
-    public final /* synthetic */ byte f;
-    public boolean h;
+public final /* synthetic */ class ps1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qs1 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ps1(Context context, lr5 lr5Var, Bundle bundle, byte b) {
-        super(context, lr5Var, bundle);
-        this.f = b;
+    public /* synthetic */ ps1(qs1 qs1Var, byte b) {
+        this.a = b;
+        this.b = qs1Var;
     }
 
-    @Override // gw1
-    public final void a() {
-        switch (this.f) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        qs1 qs1Var = this.b;
+        switch (b) {
             case 0:
-                if (!this.h) {
-                    this.h = true;
-                    super.a();
-                    break;
+                xr1 xr1Var = qs1Var.L.e0;
+                if (xr1Var != null) {
+                    xr1Var.X0 = false;
+                    ny1 ny1Var = xr1Var.Y0;
+                    if (ny1Var != null) {
+                        ny1Var.s(false);
+                        break;
+                    }
                 }
                 break;
             default:
-                if (!this.h) {
-                    this.h = true;
-                    super.a();
+                xr1 xr1Var2 = qs1Var.L.e0;
+                if (xr1Var2 != null) {
+                    xr1Var2.v1();
                     break;
                 }
                 break;

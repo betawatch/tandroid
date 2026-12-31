@@ -1,99 +1,160 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Shader;
+import android.os.SystemClock;
 import android.view.MotionEvent;
 import android.view.View;
-import android.view.animation.PathInterpolator;
-import android.widget.ListView;
-import org.telegram.tgnet.TLObject;
+import android.view.ViewConfiguration;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class ar4 extends ListView {
-    public final cr4 a;
-    public final LinearGradient b;
-    public final Paint c;
-    public final Paint d;
-    public final Matrix e;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public abstract class ar4 implements View.OnTouchListener, View.OnAttachStateChangeListener {
+    public final float a;
+    public final int b;
+    public final int c;
+    public final View d;
+    public zq4 e;
+    public zq4 f;
+    public boolean h;
+    public int n;
+    public final int[] r = new int[2];
 
-    public ar4(cr4 cr4Var) {
-        super(cr4Var.a);
-        float M = nm.M(16.0f);
-        int[] iArr = new int[8];
-        PathInterpolator pathInterpolator = a95.i;
-        a95.a(pathInterpolator, -16777216, iArr);
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        LinearGradient linearGradient = new LinearGradient(0.0f, M, 0.0f, 0.0f, iArr, (float[]) null, tileMode);
-        float M2 = nm.M(16.0f);
-        int[] iArr2 = new int[8];
-        a95.a(pathInterpolator, -16777216, iArr2);
-        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, M2, iArr2, (float[]) null, tileMode);
-        this.b = linearGradient2;
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        this.e = new Matrix();
-        paint.setShader(linearGradient);
-        PorterDuff.Mode mode = PorterDuff.Mode.DST_IN;
-        paint.setXfermode(new PorterDuffXfermode(mode));
-        paint2.setShader(linearGradient2);
-        paint2.setXfermode(new PorterDuffXfermode(mode));
-        this.a = cr4Var;
-        setVerticalScrollBarEnabled(false);
+    public ar4(View view) {
+        this.d = view;
+        view.setLongClickable(true);
+        view.addOnAttachStateChangeListener(this);
+        this.a = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
+        int tapTimeout = ViewConfiguration.getTapTimeout();
+        this.b = tapTimeout;
+        this.c = (ViewConfiguration.getLongPressTimeout() + tapTimeout) / 2;
     }
 
-    @Override // android.view.View
-    public final boolean awakenScrollBars() {
-        return super.awakenScrollBars();
+    public final void a() {
+        zq4 zq4Var = this.f;
+        View view = this.d;
+        if (zq4Var != null) {
+            view.removeCallbacks(zq4Var);
+        }
+        zq4 zq4Var2 = this.e;
+        if (zq4Var2 != null) {
+            view.removeCallbacks(zq4Var2);
+        }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.a.d()) {
+    public abstract dna b();
+
+    public abstract boolean c();
+
+    public boolean d() {
+        dna b = b();
+        if (b == null || !b.a()) {
             return true;
         }
-        return super.dispatchTouchEvent(motionEvent);
+        b.dismiss();
+        return true;
     }
 
-    @Override // android.widget.ListView, android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        float y = view.getY();
-        float height = y + view.getHeight();
-        boolean z = y < ((float) nm.M(16.0f));
-        boolean z2 = height > ((float) (getHeight() - nm.M(16.0f)));
-        if (!z && !z2) {
-            return super.drawChild(canvas, view, j);
-        }
-        canvas.saveLayer(0.0f, y, getWidth(), height, null);
-        boolean drawChild = super.drawChild(canvas, view, j);
-        if (z) {
-            canvas.drawRect(0.0f, 0.0f, getWidth(), nm.M(16.0f), this.c);
-        }
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x0057, code lost:
+    
+        if (r14 != false) goto L21;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:35:0x0076, code lost:
+    
+        if (r4 != 3) goto L53;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:50:0x00f4  */
+    @Override // android.view.View.OnTouchListener
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        boolean z;
+        vt3 f;
+        boolean z2 = this.h;
+        View view2 = this.d;
         if (z2) {
-            canvas.drawRect(0.0f, getHeight() - nm.M(16.0f), getWidth(), getHeight(), this.d);
+            dna b = b();
+            if (b != null && b.a() && (f = b.f()) != null && f.isShown()) {
+                MotionEvent obtainNoHistory = MotionEvent.obtainNoHistory(motionEvent);
+                int[] iArr = this.r;
+                view2.getLocationOnScreen(iArr);
+                obtainNoHistory.offsetLocation(iArr[0], iArr[1]);
+                f.getLocationOnScreen(iArr);
+                obtainNoHistory.offsetLocation(-iArr[0], -iArr[1]);
+                boolean b2 = f.b(this.n, obtainNoHistory);
+                obtainNoHistory.recycle();
+                int actionMasked = motionEvent.getActionMasked();
+                boolean z3 = (actionMasked == 1 || actionMasked == 3) ? false : true;
+                if (b2) {
+                }
+            }
+            if (d()) {
+                z = false;
+            }
+            z = true;
+        } else {
+            if (view2.isEnabled()) {
+                int actionMasked2 = motionEvent.getActionMasked();
+                if (actionMasked2 != 0) {
+                    if (actionMasked2 != 1) {
+                        if (actionMasked2 == 2) {
+                            int findPointerIndex = motionEvent.findPointerIndex(this.n);
+                            if (findPointerIndex >= 0) {
+                                float x = motionEvent.getX(findPointerIndex);
+                                float y = motionEvent.getY(findPointerIndex);
+                                float f2 = this.a;
+                                float f3 = -f2;
+                                if (x < f3 || y < f3 || x >= (view2.getRight() - view2.getLeft()) + f2 || y >= (view2.getBottom() - view2.getTop()) + f2) {
+                                    a();
+                                    view2.getParent().requestDisallowInterceptTouchEvent(true);
+                                    if (c()) {
+                                        z = true;
+                                        if (z) {
+                                            long uptimeMillis = SystemClock.uptimeMillis();
+                                            MotionEvent obtain = MotionEvent.obtain(uptimeMillis, uptimeMillis, 3, 0.0f, 0.0f, 0);
+                                            view2.onTouchEvent(obtain);
+                                            obtain.recycle();
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    a();
+                } else {
+                    this.n = motionEvent.getPointerId(0);
+                    zq4 zq4Var = this.e;
+                    if (zq4Var == null) {
+                        zq4Var = new zq4(this, (byte) 0);
+                        this.e = zq4Var;
+                    }
+                    view2.postDelayed(zq4Var, this.b);
+                    zq4 zq4Var2 = this.f;
+                    if (zq4Var2 == null) {
+                        zq4Var2 = new zq4(this, (byte) 1);
+                        this.f = zq4Var2;
+                    }
+                    view2.postDelayed(zq4Var2, this.c);
+                }
+            }
+            z = false;
+            if (z) {
+            }
         }
-        canvas.restore();
-        return drawChild;
+        this.h = z;
+        return z || z2;
     }
 
-    @Override // android.widget.ListView, android.widget.AbsListView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        cr4 cr4Var = this.a;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cr4Var.I.getHeight() - cr4Var.H.getHeight(), TLObject.FLAG_30));
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        this.h = false;
+        this.n = -1;
+        zq4 zq4Var = this.e;
+        if (zq4Var != null) {
+            this.d.removeCallbacks(zq4Var);
+        }
     }
 
-    @Override // android.widget.ListView, android.widget.AbsListView, android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        Matrix matrix = this.e;
-        matrix.reset();
-        matrix.postTranslate(0.0f, i2 - nm.M(16.0f));
-        this.b.setLocalMatrix(matrix);
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
     }
 }

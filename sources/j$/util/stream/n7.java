@@ -1,121 +1,86 @@
 package j$.util.stream;
 
+import j$.util.Spliterator;
+import j$.util.concurrent.ConcurrentHashMap;
 import j$.util.function.Consumer$-CC;
-import j$.util.function.IntConsumer$-CC;
+import java.util.Comparator;
 import java.util.function.Consumer;
-import java.util.function.IntConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final /* synthetic */ class n7 implements l5 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ IntConsumer b;
+public final class n7 implements Spliterator, Consumer {
+    public static final Object d = new Object();
+    public final Spliterator a;
+    public final ConcurrentHashMap b;
+    public Object c;
 
-    public /* synthetic */ n7(IntConsumer intConsumer, byte b) {
-        this.a = b;
-        this.b = intConsumer;
-    }
-
-    @Override // j$.util.stream.l5, j$.util.stream.n5
-    public final void accept(int i) {
-        byte b = this.a;
-        IntConsumer intConsumer = this.b;
-        switch (b) {
-            case 0:
-                intConsumer.accept(i);
-                break;
-            default:
-                ((t6) intConsumer).accept(i);
-                break;
-        }
-    }
-
-    public final /* synthetic */ Consumer andThen(Consumer consumer) {
-        switch (this.a) {
-        }
-        return Consumer$-CC.$default$andThen(this, consumer);
-    }
-
-    @Override // j$.util.stream.n5
-    public final void end() {
-        byte b = this.a;
-    }
-
-    @Override // j$.util.stream.n5
-    public final void n(long j) {
-        byte b = this.a;
-    }
-
-    @Override // j$.util.stream.l5
-    public final /* synthetic */ void o(Integer num) {
-        switch (this.a) {
-            case 0:
-                w3.g(this, num);
-                break;
-            default:
-                w3.g(this, num);
-                break;
-        }
-    }
-
-    @Override // j$.util.stream.n5
-    public final boolean q() {
-        byte b = this.a;
-        return false;
-    }
-
-    public final /* synthetic */ IntConsumer andThen(IntConsumer intConsumer) {
-        switch (this.a) {
-        }
-        return IntConsumer$-CC.$default$andThen(this, intConsumer);
-    }
-
-    @Override // j$.util.stream.n5, j$.util.stream.k5, java.util.function.DoubleConsumer
-    public final /* synthetic */ void accept(double d) {
-        switch (this.a) {
-            case 0:
-                w3.d();
-                throw null;
-            default:
-                w3.d();
-                throw null;
-        }
-    }
-
-    @Override // j$.util.stream.n5
-    public final /* synthetic */ void accept(long j) {
-        switch (this.a) {
-            case 0:
-                w3.l();
-                throw null;
-            default:
-                w3.l();
-                throw null;
-        }
+    public n7(Spliterator spliterator, ConcurrentHashMap concurrentHashMap) {
+        this.a = spliterator;
+        this.b = concurrentHashMap;
     }
 
     @Override // java.util.function.Consumer
     /* renamed from: accept */
-    public final /* bridge */ /* synthetic */ void x(Object obj) {
-        switch (this.a) {
-            case 0:
-                o((Integer) obj);
-                break;
-            default:
-                o((Integer) obj);
-                break;
+    public final void x(Object obj) {
+        this.c = obj;
+    }
+
+    public final /* synthetic */ Consumer andThen(Consumer consumer) {
+        return Consumer$-CC.$default$andThen(this, consumer);
+    }
+
+    @Override // j$.util.Spliterator
+    public final int characteristics() {
+        return (this.a.characteristics() & (-16469)) | 1;
+    }
+
+    @Override // j$.util.Spliterator
+    public final long estimateSize() {
+        return this.a.estimateSize();
+    }
+
+    @Override // j$.util.Spliterator
+    public final void forEachRemaining(Consumer consumer) {
+        this.a.forEachRemaining(new j$.util.function.a(this, consumer, (byte) 6));
+    }
+
+    @Override // j$.util.Spliterator
+    public final Comparator getComparator() {
+        return this.a.getComparator();
+    }
+
+    @Override // j$.util.Spliterator
+    public final /* synthetic */ long getExactSizeIfKnown() {
+        return j$.time.a.m(this);
+    }
+
+    @Override // j$.util.Spliterator
+    public final /* synthetic */ boolean hasCharacteristics(int i) {
+        return j$.time.a.o(this, i);
+    }
+
+    @Override // j$.util.Spliterator
+    public final boolean tryAdvance(Consumer consumer) {
+        while (this.a.tryAdvance(this)) {
+            Object obj = this.c;
+            if (obj == null) {
+                obj = d;
+            }
+            if (this.b.putIfAbsent(obj, Boolean.TRUE) == null) {
+                consumer.x(this.c);
+                this.c = null;
+                return true;
+            }
         }
+        return false;
     }
 
-    private final void a(long j) {
-    }
-
-    private final void b(long j) {
-    }
-
-    private final void c() {
-    }
-
-    private final void d() {
+    @Override // j$.util.Spliterator
+    public final Spliterator trySplit() {
+        Spliterator trySplit = this.a.trySplit();
+        if (trySplit != null) {
+            return new n7(trySplit, this.b);
+        }
+        return null;
     }
 }

@@ -1,20 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import android.content.Context;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class as1 implements o7, by5 {
-    public final /* synthetic */ yv1 a;
+public final class as1 extends dv1 {
+    public final /* synthetic */ wu1 Q;
 
-    public /* synthetic */ as1(yv1 yv1Var) {
-        this.a = yv1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public as1(wu1 wu1Var, Context context, wue wueVar, ar1 ar1Var, en0 en0Var) {
+        super(context, wueVar, ar1Var, en0Var);
+        this.Q = wu1Var;
     }
 
-    @Override // o7
-    public final void O() {
-        l4a.d(new bn1(this.a, (byte) 0));
-    }
-
-    @Override // o7
-    public final void m() {
+    @Override // dv1, android.view.View
+    public final void setVisibility(int i) {
+        super.setVisibility(i);
+        this.Q.Sd.s(3, i == 0, getMeasuredWidth() > 0);
     }
 }

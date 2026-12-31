@@ -1,47 +1,121 @@
 // default package
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class uii extends hii implements ScheduledExecutorService {
-    public final ScheduledExecutorService b;
+public enum uii implements ivg {
+    b(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF3(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF5(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF9(6),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF11(7),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF14(8),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(9),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF6(5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF4(100),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF8(101),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF10(ws7.m1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF12(ws7.n1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF13(ws7.o1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ws7.p1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ws7.q1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(ws7.r1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ws7.s1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ws7.t1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(ws7.u1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ws7.v1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ws7.w1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ws7.x1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ws7.y1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ws7.z1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ws7.A1),
+    c(ws7.e3),
+    d(ws7.f3),
+    e(203),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ws7.h3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ws7.i3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ws7.j3),
+    f(ws7.k3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF452(ws7.X4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF465(ws7.Y4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF478(ws7.Z4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF491(ws7.a5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF504(ws7.b5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF517(400),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF530(401),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF543(402),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF556(403),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF569(404),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF582(405),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF595(406),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF608(407),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF621(500),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF634(501),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF647(600),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF660(601),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF673(602),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF686(603),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF699(9999);
 
-    public uii(ScheduledExecutorService scheduledExecutorService) {
-        super(scheduledExecutorService);
-        this.b = scheduledExecutorService;
+    public final short a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    uii(int i) {
+        this.a = i;
     }
 
-    @Override // hii, java.lang.AutoCloseable
-    public final /* synthetic */ void close() {
-        a3.j(this);
-    }
-
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
-        yii yiiVar = new yii(Executors.callable(runnable, null));
-        return new jii(yiiVar, this.b.schedule(yiiVar, j, timeUnit));
-    }
-
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final /* bridge */ /* synthetic */ ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        tii tiiVar = new tii(runnable);
-        return new jii(tiiVar, this.b.scheduleAtFixedRate(tiiVar, j, j2, timeUnit));
-    }
-
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final /* bridge */ /* synthetic */ ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        tii tiiVar = new tii(runnable);
-        return new jii(tiiVar, this.b.scheduleWithFixedDelay(tiiVar, j, j2, timeUnit));
-    }
-
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final /* bridge */ /* synthetic */ ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
-        yii yiiVar = new yii(callable);
-        return new jii(yiiVar, this.b.schedule(yiiVar, j, timeUnit));
+    @Override // ivg
+    public final int zza() {
+        return this.a;
     }
 }

@@ -1,36 +1,39 @@
 // default package
 
-import android.graphics.Path;
 import android.view.View;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class c16 implements ubf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ View d;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class c16 implements View.OnAttachStateChangeListener {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ View b;
+    public final /* synthetic */ d16 c;
 
-    public /* synthetic */ c16(View view, float f, float f2, byte b) {
-        this.a = b;
-        this.d = view;
-        this.b = f;
-        this.c = f2;
+    public c16(d16 d16Var, boolean z, View view) {
+        this.c = d16Var;
+        this.a = z;
+        this.b = view;
     }
 
-    @Override // ubf
-    public final void a(Object obj) {
-        byte b = this.a;
-        float f = this.c;
-        float f2 = this.b;
-        View view = this.d;
-        switch (b) {
-            case 0:
-                ((d16) view).b(f2, f, (Path) obj);
-                break;
-            default:
-                ((qsa) view).n(f2, f);
-                break;
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        boolean z = this.a;
+        d16 d16Var = this.c;
+        if (z) {
+            d16Var.b = view.getRootView();
         }
+        View view2 = this.b;
+        view2.getViewTreeObserver().addOnGlobalLayoutListener(d16Var.j);
+        view2.addOnLayoutChangeListener(d16Var.i);
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        View view2 = this.b;
+        ViewTreeObserver viewTreeObserver = view2.getViewTreeObserver();
+        d16 d16Var = this.c;
+        viewTreeObserver.removeOnGlobalLayoutListener(d16Var.j);
+        view2.removeOnLayoutChangeListener(d16Var.i);
     }
 }

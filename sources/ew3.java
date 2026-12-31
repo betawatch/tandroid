@@ -1,61 +1,50 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
+import android.graphics.Canvas;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class ew3 extends np4 {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class ew3 extends w34 {
+    public int X2;
+    public boolean Y2;
+    public boolean Z2;
+    public final /* synthetic */ jw3 a3;
 
-    @Override // np4
-    public final float a(Object obj) {
-        switch (this.a) {
-            case 0:
-                return ((View) obj).getAlpha();
-            case 1:
-                return ((View) obj).getTranslationX();
-            case 2:
-                return ((View) obj).getTranslationY();
-            case 3:
-                return ((View) obj).getScaleX();
-            case 4:
-                return ((View) obj).getScaleY();
-            case 5:
-                return ((View) obj).getRotation();
-            case 6:
-                return ((View) obj).getRotationX();
-            default:
-                return ((View) obj).getRotationY();
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ew3(jw3 jw3Var, e eVar, boolean z, Context context, boolean z2, boolean z3, wue wueVar, boolean z4) {
+        super(eVar, z, false, false, context, z2, null, null, z3, wueVar, false, z4);
+        this.a3 = jw3Var;
     }
 
-    @Override // np4
-    public final void b(Object obj, float f) {
-        switch (this.a) {
-            case 0:
-                ((View) obj).setAlpha(f);
-                break;
-            case 1:
-                ((View) obj).setTranslationX(f);
-                break;
-            case 2:
-                ((View) obj).setTranslationY(f);
-                break;
-            case 3:
-                ((View) obj).setScaleX(f);
-                break;
-            case 4:
-                ((View) obj).setScaleY(f);
-                break;
-            case 5:
-                ((View) obj).setRotation(f);
-                break;
-            case 6:
-                ((View) obj).setRotationX(f);
-                break;
-            default:
-                ((View) obj).setRotationY(f);
-                break;
+    @Override // w34, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        jw3 jw3Var = this.a3;
+        int i = jw3Var.O;
+        if (i == 2 || i == 3) {
+            jw3Var.h(canvas, this);
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // w34, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        super.onLayout(z, i, i2, i3, i4);
+        jw3 jw3Var = this.a3;
+        if (jw3Var.b()) {
+            int i6 = i4 - i2;
+            if (!this.Y2 && jw3Var.y) {
+                this.Z2 = true;
+            }
+            if (this.Z2 && (i5 = this.X2) > 0 && i6 > 0 && i6 != i5) {
+                setTranslationY(i6 - i5);
+                qp8.u(animate().translationY(0.0f), kb.w, 250L);
+                this.Z2 = false;
+            }
+            this.Y2 = jw3Var.y;
+            this.X2 = i6;
         }
     }
 }

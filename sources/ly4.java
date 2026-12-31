@@ -1,713 +1,96 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.SurfaceTexture;
-import android.opengl.GLES20;
-import android.opengl.GLUtils;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.TextureView;
-import android.view.animation.LinearInterpolator;
-import android.view.animation.OvershootInterpolator;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashSet;
-import javax.microedition.khronos.egl.EGL10;
-import javax.microedition.khronos.egl.EGLConfig;
-import javax.microedition.khronos.egl.EGLContext;
-import javax.microedition.khronos.egl.EGLDisplay;
-import javax.microedition.khronos.egl.EGLSurface;
-import javax.microedition.khronos.opengles.GL10;
-import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLEnumObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public class ly4 extends TextureView implements TextureView.SurfaceTextureListener, rle {
-    public volatile int H;
-    public int I;
-    public int J;
-    public volatile boolean K;
-    public volatile boolean L;
-    public boolean M;
-    public volatile ky4 N;
-    public final int O;
-    public final short P;
-    public boolean Q;
-    public final byte R;
-    public int S;
-    public final ArrayList T;
-    public boolean U;
-    public c5b V;
-    public final byte W;
-    public boolean a;
-    public volatile boolean a0;
-    public by4 b;
-    public final int[] b0;
-    public SurfaceTexture c;
-    public final int[] c0;
-    public final Object d;
-    public volatile boolean d0;
-    public by4 e;
-    public volatile Runnable e0;
-    public EGLDisplay f;
-    public final GestureDetector f0;
-    public ValueAnimator g0;
-    public EGLSurface h;
-    public AnimatorSet h0;
-    public final hy4 i0;
-    public final dy4 j0;
-    public final dy4 k0;
-    public final dy4 l0;
-    public EGLContext n;
-    public EGL10 r;
-    public EGLConfig s;
-    public GL10 w;
-    public long x;
-    public volatile int y;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ly4 implements rjf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r2v11, types: [int, short] */
-    /* JADX WARN: Type inference failed for: r2v5, types: [dy4] */
-    /* JADX WARN: Type inference failed for: r2v6, types: [dy4] */
-    /* JADX WARN: Type inference failed for: r2v7, types: [dy4] */
-    public ly4(Context context, int i, int i2) {
-        super(context);
-        this.d = new Object();
-        this.K = true;
-        int i3 = 0;
-        this.L = false;
-        this.M = false;
-        this.Q = true;
-        this.T = new ArrayList();
-        this.b0 = new int[1];
-        this.c0 = new int[1];
-        this.h0 = new AnimatorSet();
-        final byte b = 0;
-        this.i0 = new hy4(this, (byte) 0);
-        this.j0 = new ValueAnimator.AnimatorUpdateListener(this) { // from class: dy4
-            public final /* synthetic */ ly4 b;
+    public /* synthetic */ ly4(Object obj, long j, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
+        this.d = obj2;
+    }
 
-            {
-                this.b = this;
-            }
-
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                byte b2 = b;
-                ly4 ly4Var = this.b;
-                switch (b2) {
-                    case 0:
-                        ly4Var.b.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                        break;
-                    case 1:
-                        ly4Var.b.d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                        break;
-                    default:
-                        ly4Var.b.i = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                        break;
+    @Override // rjf
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        g8d g8dVar = null;
+        long j = this.b;
+        Object obj3 = this.d;
+        Object obj4 = this.c;
+        switch (b) {
+            case 0:
+                ((ii) obj3).a(((ry4) obj4).b(j), (jxb) obj2);
+                break;
+            case 1:
+                wz5 wz5Var = (wz5) obj4;
+                tce tceVar = (tce) obj3;
+                sld sldVar = (sld) obj;
+                jxb jxbVar = (jxb) obj2;
+                if (sldVar instanceof tld) {
+                    g8dVar = ((tld) sldVar).updates;
+                    gg7.w1(wz5Var.a).d4(g8dVar, false);
+                } else if (sldVar instanceof uld) {
+                    pm.h3(new sz5(wz5Var, (uld) sldVar, this.b, (byte) 0));
                 }
-            }
-        };
-        final byte b2 = 1;
-        this.k0 = new ValueAnimator.AnimatorUpdateListener(this) { // from class: dy4
-            public final /* synthetic */ ly4 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                byte b22 = b2;
-                ly4 ly4Var = this.b;
-                switch (b22) {
-                    case 0:
-                        ly4Var.b.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                        break;
-                    case 1:
-                        ly4Var.b.d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                        break;
-                    default:
-                        ly4Var.b.i = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                        break;
+                pm.h3(new tb5((Object) wz5Var, (Object) jxbVar, (Object) g8dVar, (Object) tceVar, (byte) 7));
+                break;
+            case 2:
+                gg7 gg7Var = (gg7) obj4;
+                kp2 kp2Var = (kp2) obj3;
+                TLEnumObject tLEnumObject = (TLEnumObject) obj;
+                jxb jxbVar2 = (jxb) obj2;
+                if (tLEnumObject != null) {
+                    gg7Var.h3(0, j, true);
                 }
-            }
-        };
-        final byte b3 = 2;
-        this.l0 = new ValueAnimator.AnimatorUpdateListener(this) { // from class: dy4
-            public final /* synthetic */ ly4 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                byte b22 = b3;
-                ly4 ly4Var = this.b;
-                switch (b22) {
-                    case 0:
-                        ly4Var.b.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                        break;
-                    case 1:
-                        ly4Var.b.d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                        break;
-                    default:
-                        ly4Var.b.i = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                        break;
+                kp2Var.a(tLEnumObject, jxbVar2);
+                break;
+            case 3:
+                gg7 gg7Var2 = (gg7) obj4;
+                kp2 kp2Var2 = (kp2) obj3;
+                TLEnumObject tLEnumObject2 = (TLEnumObject) obj;
+                jxb jxbVar3 = (jxb) obj2;
+                if (tLEnumObject2 != null) {
+                    gg7Var2.h3(0, j, true);
                 }
-            }
-        };
-        this.W = i2;
-        this.R = (i2 == 1 || i2 == 4 || i2 == 3) ? (byte) 1 : (byte) 5;
-        this.P = (int) (i2 == 4 ? 0L : 2000L);
-        setOpaque(false);
-        setRenderer(new by4(context, i, i2));
-        this.O = (int) nm.r;
-        setSurfaceTextureListener(this);
-        GestureDetector gestureDetector = new GestureDetector(context, new gy4(this, i2));
-        this.f0 = gestureDetector;
-        gestureDetector.setIsLongpressEnabled(true);
-        while (true) {
-            byte b4 = this.R;
-            ArrayList arrayList = this.T;
-            if (i3 >= b4) {
-                Collections.shuffle(arrayList);
-                return;
-            }
-            i3 = zt6.g(i3, i3, 1, arrayList);
-        }
-    }
-
-    public final void a() {
-        ValueAnimator valueAnimator = this.g0;
-        if (valueAnimator != null) {
-            valueAnimator.removeAllListeners();
-            this.g0.cancel();
-            this.g0 = null;
-        }
-        AnimatorSet animatorSet = this.h0;
-        if (animatorSet != null) {
-            animatorSet.removeAllListeners();
-            this.h0.cancel();
-            this.h0 = null;
-        }
-    }
-
-    public final void b() {
-        if (this.n.equals(this.r.eglGetCurrentContext()) && this.h.equals(this.r.eglGetCurrentSurface(12377))) {
-            return;
-        }
-        c();
-        EGL10 egl10 = this.r;
-        EGLDisplay eGLDisplay = this.f;
-        EGLSurface eGLSurface = this.h;
-        if (egl10.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, this.n)) {
-            c();
-        } else {
-            cze.m(GLUtils.getEGLErrorString(this.r.eglGetError()), "eglMakeCurrent failed ");
-        }
-    }
-
-    public final void c() {
-        if (this.r.eglGetError() != 12288) {
-            ug4.d("cannot swap buffers!");
-        }
-    }
-
-    public final void d() {
-        int glGetError = this.w.glGetError();
-        if (glGetError == 0 || this.W != 4) {
-            return;
-        }
-        wa5.p(Integer.toHexString(glGetError), "Diamond GL error: 0x");
-    }
-
-    public final synchronized void e(float f) {
-        int i;
-        b();
-        if (this.b != null) {
-            int i2 = this.H;
-            int i3 = this.y;
-            if (this.a0) {
-                this.r.eglQuerySurface(this.f, this.h, 12375, this.b0);
-                this.r.eglQuerySurface(this.f, this.h, 12374, this.c0);
-                int i4 = this.b0[0];
-                if (i4 > 0 && (i = this.c0[0]) > 0 && (i4 != i2 || i != i3)) {
-                    this.c.setDefaultBufferSize(i2, i3);
-                    i2 = this.b0[0];
-                    i3 = this.c0[0];
-                }
-            }
-            if (i2 != this.I || i3 != this.J) {
-                this.I = i2;
-                this.J = i3;
-                this.b.onSurfaceChanged(this.w, i2, i3);
-            }
-            by4 by4Var = this.b;
-            by4Var.G = f;
-            by4Var.onDrawFrame(this.w);
-        }
-        d();
-        if (!this.r.eglSwapBuffers(this.f, this.h) && this.W == 4) {
-            throw new IllegalStateException("Diamond buffer swap failed: " + this.r.eglGetError());
-        }
-    }
-
-    public final synchronized void f(by4 by4Var) {
-        if (by4Var != null) {
-            this.e = by4Var;
-            by4Var.onSurfaceCreated(this.w, this.s);
-            this.I = this.H;
-            int i = this.y;
-            this.J = i;
-            by4Var.onSurfaceChanged(this.w, this.I, i);
-        }
-    }
-
-    public int getMaxFrameRate() {
-        return this.W == 4 ? apa.o() == 2 ? 60 : 30 : this.O;
-    }
-
-    public int getMsaaSamples() {
-        return 4;
-    }
-
-    public float getRenderScale() {
-        return 1.0f;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x001b, code lost:
-    
-        if (r2 != null) goto L18;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x0028, code lost:
-    
-        r6.e = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x002a, code lost:
-    
-        r2 = r6.r;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:17:0x002c, code lost:
-    
-        if (r2 == null) goto L37;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x002e, code lost:
-    
-        r3 = r6.f;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x0030, code lost:
-    
-        if (r3 == null) goto L37;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x0034, code lost:
-    
-        if (r3 == javax.microedition.khronos.egl.EGL10.EGL_NO_DISPLAY) goto L37;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:22:0x0036, code lost:
-    
-        r4 = javax.microedition.khronos.egl.EGL10.EGL_NO_SURFACE;
-        r5 = javax.microedition.khronos.egl.EGL10.EGL_NO_CONTEXT;
-        r2.eglMakeCurrent(r3, r4, r4, r5);
-        r2 = r6.h;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x003f, code lost:
-    
-        if (r2 == null) goto L30;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x0041, code lost:
-    
-        if (r2 == r4) goto L30;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x0043, code lost:
-    
-        r6.r.eglDestroySurface(r6.f, r2);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:26:0x004a, code lost:
-    
-        r2 = r6.n;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x004c, code lost:
-    
-        if (r2 == null) goto L37;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x004e, code lost:
-    
-        if (r2 == r5) goto L37;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x0050, code lost:
-    
-        r6.r.eglDestroyContext(r6.f, r2);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:34:0x0067, code lost:
-    
-        r0 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:35:0x0068, code lost:
-    
-        r6.h = null;
-        r6.n = null;
-        r6.f = null;
-        r6.w = null;
-        r6.c = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:36:0x0072, code lost:
-    
-        throw r0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x0058, code lost:
-    
-        r2 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:38:0x0059, code lost:
-    
-        ug4.g(r2, true);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:39:0x0026, code lost:
-    
-        r2.c = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:43:0x0024, code lost:
-    
-        if (r2 == null) goto L19;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void i() {
-        by4 by4Var;
-        ds5 ds5Var;
-        try {
-            try {
-                by4 by4Var2 = this.e;
-                if (by4Var2 != null && (ds5Var = by4Var2.c) != null) {
-                    zo3 zo3Var = ds5Var.a;
-                    if (zo3Var != null) {
-                        zo3Var.b();
-                        ds5Var.a = null;
-                    } else {
-                        GLES20.glDeleteProgram(ds5Var.f);
-                    }
-                }
-                by4Var = this.e;
-            } catch (Exception e) {
-                ug4.g(e, true);
-                by4Var = this.e;
-            }
-        } catch (Throwable th) {
-            by4 by4Var3 = this.e;
-            if (by4Var3 != null) {
-                by4Var3.c = null;
-            }
-            this.e = null;
-            throw th;
-        }
-    }
-
-    public final void j(long j) {
-        hy4 hy4Var = this.i0;
-        nm.r(hy4Var);
-        if (this.M || !this.Q) {
-            return;
-        }
-        nm.i3(hy4Var, j);
-    }
-
-    public final void k(SurfaceTexture surfaceTexture, int i, int i2) {
-        float renderScale = getRenderScale();
-        this.a0 = renderScale < 1.0f;
-        if (renderScale < 1.0f && i > 0 && i2 > 0) {
-            i = Math.max(1, Math.round(i * renderScale));
-            i2 = Math.max(1, Math.round(i2 * renderScale));
-            surfaceTexture.setDefaultBufferSize(i, i2);
-        }
-        this.H = i;
-        this.y = i2;
-    }
-
-    public final void l() {
-        a();
-        by4 by4Var = this.b;
-        float f = by4Var.d;
-        float f2 = by4Var.i;
-        float f3 = by4Var.e;
-        float f4 = f + f2;
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, 0.0f);
-        this.g0 = ofFloat;
-        ofFloat.addUpdateListener(new ey4(this, f, f3, f2, (byte) 0));
-        this.g0.setDuration(600L);
-        this.g0.setInterpolator(new OvershootInterpolator());
-        this.g0.start();
-        c5b c5bVar = this.V;
-        if (c5bVar != null) {
-            c5bVar.b(Math.abs(f4));
-        }
-        j(this.P);
-    }
-
-    public final void m(long j) {
-        by4 by4Var = this.b;
-        if (by4Var != null) {
-            by4Var.d = -180.0f;
-            nm.i3(new hy4(this, (byte) 1), j);
-        }
-    }
-
-    public void n() {
-        if (this.U && this.Q) {
-            int i = this.S;
-            ArrayList arrayList = this.T;
-            int intValue = ((Integer) arrayList.get(i)).intValue();
-            int i2 = this.S + 1;
-            this.S = i2;
-            if (i2 >= arrayList.size()) {
-                Collections.shuffle(arrayList);
-                this.S = 0;
-            }
-            dy4 dy4Var = this.l0;
-            dy4 dy4Var2 = this.k0;
-            if (intValue == 0) {
-                int abs = Math.abs(Utilities.b.nextInt() % 4);
-                this.h0 = new AnimatorSet();
-                byte b = this.W;
-                if (b == 4) {
-                    float f = this.b.d;
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 360.0f + f);
-                    ofFloat.addUpdateListener(dy4Var2);
-                    ofFloat.setDuration(12000L);
-                    ofFloat.setInterpolator(new LinearInterpolator());
-                    this.h0.playTogether(ofFloat);
-                } else if (abs != 0 || b == 1 || b == 3) {
-                    int i3 = (b == 1 || b == 3) ? 360 : 485;
-                    if (abs == 2) {
-                        i3 = -i3;
-                    }
-                    float f2 = i3;
-                    ValueAnimator ofFloat2 = ValueAnimator.ofFloat(this.b.i, f2);
-                    ofFloat2.addUpdateListener(dy4Var2);
-                    ofFloat2.setDuration(3000L);
-                    ofFloat2.setInterpolator(i63.h);
-                    ValueAnimator ofFloat3 = ValueAnimator.ofFloat(f2, 0.0f);
-                    ofFloat3.addUpdateListener(dy4Var2);
-                    ofFloat3.setDuration(1000L);
-                    ofFloat3.setStartDelay(3000L);
-                    ofFloat3.setInterpolator(nm.H);
-                    this.h0.playTogether(ofFloat2, ofFloat3);
+                kp2Var2.a(tLEnumObject2, jxbVar3);
+                break;
+            case 4:
+                ml6 ml6Var = (ml6) obj3;
+                egd egdVar = (egd) obj;
+                jxb jxbVar4 = (jxb) obj2;
+                ((bf) obj4).dismiss();
+                if (jxbVar4 == null) {
+                    ml6Var.a(Long.valueOf(j), egdVar, null);
+                    break;
                 } else {
-                    ValueAnimator ofFloat4 = ValueAnimator.ofFloat(this.b.i, 48.0f);
-                    ofFloat4.addUpdateListener(dy4Var);
-                    ofFloat4.setDuration(2300L);
-                    ofFloat4.setInterpolator(i63.h);
-                    ValueAnimator ofFloat5 = ValueAnimator.ofFloat(48.0f, 0.0f);
-                    ofFloat5.addUpdateListener(dy4Var);
-                    ofFloat5.setDuration(500L);
-                    ofFloat5.setStartDelay(2300L);
-                    ofFloat5.setInterpolator(nm.H);
-                    this.h0.playTogether(ofFloat4, ofFloat5);
+                    ml6Var.a(Long.valueOf(j), null, jxbVar4.text);
+                    break;
                 }
-                this.h0.addListener(new iy4(this, (byte) 1));
-                this.h0.start();
-                return;
-            }
-            if (intValue == 1) {
-                this.h0 = new AnimatorSet();
-                ValueAnimator ofFloat6 = ValueAnimator.ofFloat(this.b.d, 360.0f);
-                ofFloat6.addUpdateListener(dy4Var2);
-                ofFloat6.setDuration(8000L);
-                ofFloat6.setInterpolator(i63.f);
-                this.h0.playTogether(ofFloat6);
-                this.h0.addListener(new iy4(this, (byte) 0));
-                this.h0.start();
-                return;
-            }
-            if (intValue != 2) {
-                this.h0 = new AnimatorSet();
-                ValueAnimator ofFloat7 = ValueAnimator.ofFloat(this.b.d, 180.0f);
-                ofFloat7.addUpdateListener(dy4Var2);
-                ofFloat7.setDuration(600L);
-                i63 i63Var = i63.f;
-                ofFloat7.setInterpolator(i63Var);
-                ValueAnimator ofFloat8 = ValueAnimator.ofFloat(180.0f, 360.0f);
-                ofFloat8.addUpdateListener(dy4Var2);
-                ofFloat8.setDuration(600L);
-                ofFloat8.setStartDelay(2000L);
-                ofFloat8.setInterpolator(i63Var);
-                this.h0.playTogether(ofFloat7, ofFloat8);
-                this.h0.addListener(new iy4(this, (byte) 2));
-                this.h0.start();
-                return;
-            }
-            this.h0 = new AnimatorSet();
-            ValueAnimator ofFloat9 = ValueAnimator.ofFloat(this.b.d, 184.0f);
-            ofFloat9.addUpdateListener(dy4Var2);
-            ofFloat9.setDuration(600L);
-            i63 i63Var2 = i63.g;
-            ofFloat9.setInterpolator(i63Var2);
-            ValueAnimator ofFloat10 = ValueAnimator.ofFloat(this.b.i, 50.0f);
-            ofFloat10.addUpdateListener(dy4Var);
-            ofFloat10.setDuration(600L);
-            ofFloat10.setInterpolator(i63Var2);
-            ValueAnimator ofFloat11 = ValueAnimator.ofFloat(180.0f, 0.0f);
-            ofFloat11.addUpdateListener(dy4Var2);
-            ofFloat11.setDuration(800L);
-            ofFloat11.setStartDelay(10000L);
-            OvershootInterpolator overshootInterpolator = nm.H;
-            ofFloat11.setInterpolator(overshootInterpolator);
-            ValueAnimator ofFloat12 = ValueAnimator.ofFloat(60.0f, 0.0f);
-            ofFloat12.addUpdateListener(dy4Var);
-            ofFloat12.setDuration(800L);
-            ofFloat12.setStartDelay(10000L);
-            ofFloat12.setInterpolator(overshootInterpolator);
-            ValueAnimator ofFloat13 = ValueAnimator.ofFloat(0.0f, 2.0f, -3.0f, 2.0f, -1.0f, 2.0f, -3.0f, 2.0f, -1.0f, 0.0f);
-            ofFloat13.addUpdateListener(this.j0);
-            ofFloat13.setDuration(10000L);
-            ofFloat13.setInterpolator(new LinearInterpolator());
-            this.h0.playTogether(ofFloat9, ofFloat10, ofFloat11, ofFloat12, ofFloat13);
-            this.h0.addListener(new iy4(this, (byte) 3));
-            this.h0.start();
+            case 5:
+                th9 th9Var = (th9) obj4;
+                nxc nxcVar = (nxc) obj3;
+                dxa dxaVar = (dxa) obj;
+                t11 t11Var = (t11) obj2;
+                t11Var.d();
+                l0b.u(th9Var.a, dxaVar.a).f(dxaVar.b, nxcVar, this.b, null, true, new p((Object) th9Var, (Object) t11Var, (Object) nxcVar, (byte) 27));
+                break;
+            default:
+                ((y1b) obj4).U0((aff) obj3, this.b, (Boolean) obj, (String) obj2);
+                break;
         }
     }
 
-    public final void o() {
-        ky4 ky4Var = this.N;
-        this.N = null;
-        this.d0 = false;
-        if (ky4Var != null) {
-            ky4Var.b = true;
-            ky4Var.interrupt();
-        }
-    }
-
-    @Override // android.view.TextureView, android.view.View
-    public void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.U = true;
-        this.L = true;
-        j(this.P);
-    }
-
-    @Override // android.view.View
-    public void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        a();
-        by4 by4Var = this.b;
-        if (by4Var != null) {
-            by4Var.d = 0.0f;
-            by4Var.i = 0.0f;
-            by4Var.e = 0.0f;
-        }
-        this.U = false;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        o();
-        this.d0 = false;
-        this.N = new ky4(this, surfaceTexture);
-        k(surfaceTexture, i, i2);
-        this.x = 1000000000 / Math.max(1, Math.min(this.O, getMaxFrameRate()));
-        this.N.start();
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        this.d0 = false;
-        o();
-        return true;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        k(surfaceTexture, i, i2);
-    }
-
-    @Override // android.view.View
-    public boolean onTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            getParent().requestDisallowInterceptTouchEvent(true);
-        } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
-            this.a = false;
-            l();
-            getParent().requestDisallowInterceptTouchEvent(false);
-        }
-        return this.f0.onTouchEvent(motionEvent);
-    }
-
-    public void setBackgroundBitmap(Bitmap bitmap) {
-        by4 by4Var = this.b;
-        ds5 ds5Var = by4Var.c;
-        if (ds5Var != null && ds5Var.a == null) {
-            ds5Var.Z = bitmap;
-        }
-        by4Var.r = bitmap;
-    }
-
-    public void setDialogVisible(boolean z) {
-        this.M = z;
-        if (!z) {
-            j(this.P);
-        } else {
-            nm.r(this.i0);
-            l();
-        }
-    }
-
-    public void setIdleAnimationEnabled(boolean z) {
-        this.Q = z;
-        if (z) {
-            j(this.P);
-        } else {
-            nm.r(this.i0);
-            a();
-        }
-    }
-
-    public void setPaused(boolean z) {
-        boolean z2 = this.K;
-        this.K = z;
-        if (!z2 || z || this.N == null) {
-            return;
-        }
-        this.N.interrupt();
-    }
-
-    public synchronized void setRenderer(by4 by4Var) {
-        this.b = by4Var;
-        this.L = true;
-    }
-
-    public void setStarParticlesView(c5b c5bVar) {
-        this.V = c5bVar;
-    }
-
-    @Override // rle
-    public final void updateColors() {
-        try {
-            by4 by4Var = this.b;
-            if (by4Var != null) {
-                by4Var.b();
-            }
-        } catch (Exception e) {
-            ug4.g(e, true);
-        }
-    }
-
-    public void g() {
-    }
-
-    public void h() {
-    }
-
-    @Override // rle
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+    public /* synthetic */ ly4(Object obj, Object obj2, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = j;
     }
 }

@@ -1,26 +1,34 @@
 // default package
 
-import android.text.InputFilter;
-import android.text.Spanned;
+import java.io.InputStream;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class d74 extends InputFilter.LengthFilter {
-    public final /* synthetic */ f74 a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d74(f74 f74Var) {
-        super(128);
-        this.a = f74Var;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class d74 extends z64 {
+    public d74(InputStream inputStream) {
+        super(inputStream);
+        if (inputStream.markSupported()) {
+            this.a.mark(ConnectionsManager.DEFAULT_DATACENTER_ID);
+        } else {
+            qf6.j("Cannot create SeekableByteOrderedDataInputStream with stream that does not support mark/reset");
+            throw null;
+        }
     }
 
-    @Override // android.text.InputFilter.LengthFilter, android.text.InputFilter
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        CharSequence filter = super.filter(charSequence, i, i2, spanned, i3, i4);
-        if (filter != null && filter.length() == 0) {
-            nm.E3(this.a.a);
-            oy0.H.a();
+    public final void b(long j) {
+        int i = this.c;
+        if (i > j) {
+            this.c = 0;
+            this.a.reset();
+        } else {
+            j -= i;
         }
-        return filter;
+        a((int) j);
+    }
+
+    public d74(byte[] bArr) {
+        super(bArr);
+        this.a.mark(ConnectionsManager.DEFAULT_DATACENTER_ID);
     }
 }

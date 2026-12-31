@@ -1,109 +1,42 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
+import android.content.Context;
+import android.os.Looper;
+import com.google.android.gms.common.api.Scope;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class w45 extends Drawable {
-    public final int a;
-    public final RectF b;
-    public final Path c;
-    public final Paint d;
-    public final w9b e;
-    public boolean f;
-    public s45 g;
-    public fn3 h;
-    public boolean i;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public abstract class w45 extends bi0 {
+    public final Set E;
 
-    public w45(int i, int i2, boolean z) {
-        this.b = new RectF();
-        this.c = new Path();
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.a = i;
-        paint.setColor(i2);
-        if (!z || Build.VERSION.SDK_INT < 29) {
-            this.e = null;
-        } else {
-            this.e = new w9b(1, 25);
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public w45(int i, xf4 xf4Var, c55 c55Var, d55 d55Var, Context context, Looper looper) {
+        super(context, looper, r5, i, new w6b((Object) c55Var, (byte) 11), new ina((Object) d55Var, (byte) 14), (String) xf4Var.e);
+        pmi pmiVar;
+        synchronized (pmi.g) {
+            pmi pmiVar2 = pmi.h;
+            if (pmiVar2 == null) {
+                pmiVar2 = new pmi(context.getApplicationContext(), context.getMainLooper());
+                pmi.h = pmiVar2;
+            }
+            pmiVar = pmiVar2;
         }
-    }
-
-    public final void a() {
-        byte b = 1;
-        boolean z = this.e != null && this.i && tuh.e(131072);
-        if (this.f == z) {
-            return;
-        }
-        this.f = z;
-        if (z) {
-            ej2 e = ej2.e();
-            s45 s45Var = new s45(this, b);
-            this.g = s45Var;
-            e.a(15, s45Var);
-        } else {
-            ej2.e().h(this.g);
-        }
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        canvas.drawPath(this.c, this.d);
-        w9b w9bVar = this.e;
-        if (w9bVar != null) {
-            if (this.f || !this.i) {
-                canvas.save();
-                canvas.clipPath(this.c);
-                if (this.g == null) {
-                    w9bVar.d();
-                }
-                w9bVar.a(canvas, this.a);
-                canvas.restore();
-                if (this.g == null) {
-                    invalidateSelf();
-                }
+        Object obj = a55.d;
+        z6i.h(c55Var);
+        z6i.h(d55Var);
+        Set set = (Set) xf4Var.c;
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            if (!set.contains((Scope) it.next())) {
+                une.b("Expanding scopes is not permitted, use implied scopes instead");
+                throw null;
             }
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        float min = Math.min(rect.width(), rect.height()) / 2.0f;
-        RectF rectF = this.b;
-        rectF.set(rect);
-        this.c.rewind();
-        this.c.addRoundRect(rectF, min, min, Path.Direction.CW);
-        w9b w9bVar = this.e;
-        if (w9bVar != null) {
-            w9bVar.g(rectF);
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.d.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.d.setColorFilter(colorFilter);
-    }
-
-    public w45(int i) {
-        this(so2.p(i, 128), i, true);
+        this.E = set;
     }
 }

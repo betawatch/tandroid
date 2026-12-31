@@ -1,24 +1,49 @@
 // default package
 
-import android.content.Context;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class m91 extends yoa {
-    public final /* synthetic */ h91 p0;
-    public final /* synthetic */ n91 q0;
+public final class m91 extends AnimatorListenerAdapter {
+    public final /* synthetic */ p91 a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ float d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ n91 h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m91(n91 n91Var, Context context, h91 h91Var) {
-        super(0, null, context);
-        this.q0 = n91Var;
-        this.p0 = h91Var;
+    public m91(n91 n91Var, p91 p91Var, float f, float f2, float f3, int i, boolean z) {
+        this.h = n91Var;
+        this.a = p91Var;
+        this.b = f;
+        this.c = f2;
+        this.d = f3;
+        this.e = i;
+        this.f = z;
     }
 
-    @Override // yoa
-    public final void a() {
-        q91 q91Var = this.q0.n;
-        h91 h91Var = this.p0;
-        q91Var.b((w81) h91Var.getTag(), h91Var);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        float f = this.b;
+        p91 p91Var = this.a;
+        p91Var.a = f;
+        p91Var.b = this.c;
+        p91Var.c = this.d;
+        this.h.invalidate();
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        n91 n91Var = this.h;
+        SparseArray sparseArray = n91Var.w;
+        int i = this.e;
+        sparseArray.remove(i);
+        if (this.f) {
+            return;
+        }
+        n91Var.x.remove(i);
     }
 }

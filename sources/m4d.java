@@ -1,47 +1,29 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.Drawable;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class m4d extends TLObject {
-    public long access_hash;
-    public boolean creator;
-    public boolean dark;
-    public TLRPC.Document document;
-    public int flags;
-    public long id;
-    public boolean isDefault;
-    public boolean pattern;
-    public n4d settings;
-    public String slug;
-    public Bitmap stripedThumb;
-    public Drawable thumbDrawable;
-    public String uploadingImage;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class m4d extends a2d {
+    public c2c call;
+    public vyb message;
 
-    public static m4d TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tL_wallPaperNoFile_layer128;
-        switch (i) {
-            case TLRPC.TL_wallPaperNoFile_layer128.constructor /* -1963717851 */:
-                tL_wallPaperNoFile_layer128 = new TLRPC.TL_wallPaperNoFile_layer128();
-                break;
-            case q4d.constructor /* -1539849235 */:
-                tL_wallPaperNoFile_layer128 = new q4d();
-                break;
-            case r4d.constructor /* -528465642 */:
-                tL_wallPaperNoFile_layer128 = new r4d();
-                break;
-            case TLRPC.TL_wallPaper_layer94.constructor /* -263220756 */:
-                tL_wallPaperNoFile_layer128 = new TLRPC.TL_wallPaper_layer94();
-                break;
-            default:
-                tL_wallPaperNoFile_layer128 = null;
-                break;
-        }
-        return (m4d) TLObject.TLdeserialize("WallPaper", tL_wallPaperNoFile_layer128, inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateGroupCallMessage";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.call = c2c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.message = vyb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-667783411);
+        this.call.serializeToStream(outputSerializedData);
+        this.message.serializeToStream(outputSerializedData);
     }
 }

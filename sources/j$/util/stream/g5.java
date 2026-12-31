@@ -1,61 +1,15 @@
 package j$.util.stream;
 
-import j$.util.Objects;
-import j$.util.function.Consumer$-CC;
-import java.util.function.Consumer;
-import java.util.function.DoubleConsumer;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public abstract class g5 implements k5 {
-    public final n5 a;
-
-    public g5(n5 n5Var) {
-        this.a = (n5) Objects.requireNonNull(n5Var);
+public abstract class g5 extends h5 {
+    @Override // j$.util.stream.a
+    public final boolean L() {
+        return false;
     }
 
-    @Override // j$.util.stream.k5
-    public final /* synthetic */ void C(Double d) {
-        w3.e(this, d);
-    }
-
-    @Override // j$.util.stream.n5
-    public final /* synthetic */ void accept(int i) {
-        w3.k();
-        throw null;
-    }
-
-    public final /* synthetic */ Consumer andThen(Consumer consumer) {
-        return Consumer$-CC.$default$andThen(this, consumer);
-    }
-
-    @Override // j$.util.stream.n5
-    public void end() {
-        this.a.end();
-    }
-
-    @Override // j$.util.stream.n5
-    public void n(long j) {
-        this.a.n(j);
-    }
-
-    @Override // j$.util.stream.n5
-    public boolean q() {
-        return this.a.q();
-    }
-
-    @Override // j$.util.stream.n5
-    public final /* synthetic */ void accept(long j) {
-        w3.l();
-        throw null;
-    }
-
-    public final /* synthetic */ DoubleConsumer andThen(DoubleConsumer doubleConsumer) {
-        return j$.time.a.b(this, doubleConsumer);
-    }
-
-    @Override // java.util.function.Consumer
-    public final /* bridge */ /* synthetic */ void accept(Object obj) {
-        C((Double) obj);
+    @Override // j$.util.stream.BaseStream
+    public final BaseStream unordered() {
+        return !e7.ORDERED.n(this.f) ? this : new c5(this, e7.r);
     }
 }

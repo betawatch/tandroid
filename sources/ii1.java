@@ -1,101 +1,145 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ii1 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ubf b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class ii1 extends FrameLayout implements tue {
+    public kpa a;
+    public ore b;
+    public cn c;
+    public wue d;
+    public boolean e;
+    public int f;
 
-    public /* synthetic */ ii1(ubf ubfVar, byte b) {
-        this.a = b;
-        this.b = ubfVar;
+    public final void a(int i, int i2, boolean z) {
+        if (i2 < 0) {
+            b(null);
+        } else if (i2 < 7) {
+            this.f = ave.u0(ave.l8[i2], this.d);
+        } else {
+            gg7 w1 = gg7.w1(i);
+            a01 a01Var = z ? w1.K3 : w1.L3;
+            b(a01Var != null ? a01Var.g(i2) : null);
+        }
+        invalidate();
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final ubf ubfVar = this.b;
-        switch (b) {
-            case 0:
-                nm.h3(new ji1(tLObject, ubfVar, tL_error));
-                break;
-            case 1:
-                ubfVar.a(tLObject instanceof e9d ? ((e9d) tLObject).participant : null);
-                break;
-            case 2:
-                final byte b2 = 0;
-                nm.h3(new Runnable() { // from class: q6b
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        boolean z;
-                        byte b3 = b2;
-                        ubf ubfVar2 = ubfVar;
-                        TLObject tLObject2 = tLObject;
-                        switch (b3) {
-                            case 0:
-                                if (!(tLObject2 instanceof g6d)) {
-                                    ubfVar2.a(0L);
-                                    break;
-                                } else {
-                                    ubfVar2.a(Long.valueOf(((g6d) tLObject2).stars_amount));
-                                    break;
-                                }
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
-                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
-                                    z = true;
-                                    zz6.e0(t9f.w0).N1(tL_messages_stickerSet, true);
-                                    if (!zz6.e0(t9f.w0).E0(tL_messages_stickerSet.set.id, true)) {
-                                        zz6.e0(t9f.w0).j2(null, tL_messages_stickerSet, 2, null, false, false);
-                                    }
-                                } else {
-                                    z = false;
-                                }
-                                ubfVar2.a(Boolean.valueOf(z));
-                                break;
-                        }
-                    }
-                });
-                break;
-            default:
-                final byte b3 = 1;
-                nm.h3(new Runnable() { // from class: q6b
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        boolean z;
-                        byte b32 = b3;
-                        ubf ubfVar2 = ubfVar;
-                        TLObject tLObject2 = tLObject;
-                        switch (b32) {
-                            case 0:
-                                if (!(tLObject2 instanceof g6d)) {
-                                    ubfVar2.a(0L);
-                                    break;
-                                } else {
-                                    ubfVar2.a(Long.valueOf(((g6d) tLObject2).stars_amount));
-                                    break;
-                                }
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
-                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
-                                    z = true;
-                                    zz6.e0(t9f.w0).N1(tL_messages_stickerSet, true);
-                                    if (!zz6.e0(t9f.w0).E0(tL_messages_stickerSet.set.id, true)) {
-                                        zz6.e0(t9f.w0).j2(null, tL_messages_stickerSet, 2, null, false, false);
-                                    }
-                                } else {
-                                    z = false;
-                                }
-                                ubfVar2.a(Boolean.valueOf(z));
-                                break;
-                        }
-                    }
-                });
-                break;
+    public final void b(wf7 wf7Var) {
+        wue wueVar = this.d;
+        if (wf7Var != null) {
+            this.f = wf7Var.e(0, wueVar);
+            return;
         }
+        int i = ave.m8;
+        if (pm.B(ave.u0(i, wueVar)) > 0.8f) {
+            this.f = ave.u0(ave.h6, wueVar);
+        } else if (pm.B(ave.u0(i, wueVar)) < 0.2f) {
+            this.f = ave.q1(0.5f, ave.u0(ave.u8, wueVar));
+        } else {
+            this.f = ave.s(ave.u0(ave.X5, wueVar), ave.q1(0.7f, w98.H0(ave.u0(i, wueVar))));
+        }
+    }
+
+    public final void c(long j, boolean z, boolean z2) {
+        cn cnVar = this.c;
+        if (j == 0) {
+            cnVar.g(null, z2);
+            if (this.b == null) {
+                this.b = new ore(rf6.M0(2131752236, null), 16.0f, null);
+            }
+        } else {
+            cnVar.j(j, z2);
+            this.b = null;
+        }
+        cnVar.m(z, z2);
+    }
+
+    public final void d(TLRPC.Document document) {
+        cn cnVar = this.c;
+        if (document == null) {
+            cnVar.g(null, false);
+            if (this.b == null) {
+                this.b = new ore(rf6.M0(2131752236, null), 16.0f, null);
+            }
+        } else {
+            cnVar.i(document, false);
+            this.b = null;
+        }
+        cnVar.m(false, false);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        wue wueVar = this.d;
+        super.dispatchDraw(canvas);
+        f();
+        cn cnVar = this.c;
+        cnVar.k(Integer.valueOf(this.f));
+        ore oreVar = this.b;
+        if (oreVar != null) {
+            canvas2 = canvas;
+            oreVar.c((getMeasuredWidth() - this.b.j()) - pm.M(19.0f), getMeasuredHeight() / 2.0f, 1.0f, ave.u0(ave.k6, wueVar), canvas2);
+        } else {
+            canvas2 = canvas;
+            cnVar.draw(canvas2);
+        }
+        if (this.e) {
+            Paint c = wueVar != null ? wueVar.c("paintDivider") : ave.h0;
+            if (c != null) {
+                canvas2.drawLine(rf6.a0 ? 0.0f : pm.M(23.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (rf6.a0 ? pm.M(23.0f) : 0), getMeasuredHeight() - 1, c);
+            }
+        }
+    }
+
+    public final void e(int i) {
+        kpa kpaVar = this.a;
+        if (i <= 0) {
+            kpaVar.i(null);
+            return;
+        }
+        kpaVar.i(new sd(i, this.d, getContext(), false));
+        kpaVar.setDrawablePadding(pm.M(6.0f));
+    }
+
+    public final void f() {
+        cn cnVar = this.c;
+        cnVar.setBounds((getWidth() - cnVar.s) - pm.M(21.0f), (getHeight() - cnVar.s) / 2, getWidth() - pm.M(21.0f), (getHeight() + cnVar.s) / 2);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.c.a();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.c.b();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(50.0f), TLObject.FLAG_30));
+    }
+
+    @Override // tue
+    public final void updateColors() {
+        kpa kpaVar = this.a;
+        if (kpaVar != null) {
+            kpaVar.setTextColor(ave.u0(ave.A6, this.d));
+        }
+    }
+
+    @Override // tue
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

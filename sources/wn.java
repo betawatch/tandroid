@@ -1,42 +1,51 @@
 // default package
 
-import android.text.Spanned;
-import android.text.style.ReplacementSpan;
-import java.util.Comparator;
+import android.view.View;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wn implements Comparator {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Spanned b;
+public final class wn implements ka6, pg3 {
+    public final View a;
+    public boolean b;
+    public boolean c;
+    public byte d;
+    public int e;
 
-    public /* synthetic */ wn(Spanned spanned, byte b) {
-        this.a = b;
-        this.b = spanned;
+    public wn(View view) {
+        this.a = view;
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        int spanStart;
-        int spanStart2;
-        byte b = this.a;
-        Spanned spanned = this.b;
-        switch (b) {
-            case 0:
-                return Integer.compare(spanned.getSpanStart((ReplacementSpan) obj), spanned.getSpanStart((ReplacementSpan) obj2));
-            case 1:
-                spanStart = spanned.getSpanStart((dm2) obj2);
-                spanStart2 = spanned.getSpanStart((dm2) obj);
-                break;
-            case 2:
-                spanStart = spanned.getSpanStart((dke) obj2);
-                spanStart2 = spanned.getSpanStart((dke) obj);
-                break;
-            default:
-                spanStart = spanned.getSpanStart((wt9) obj2);
-                spanStart2 = spanned.getSpanStart((wt9) obj);
-                break;
+    @Override // pg3
+    public final void a() {
+        if (!this.b) {
+            this.a.setVisibility(8);
         }
-        return spanStart - spanStart2;
+        this.c = false;
+    }
+
+    @Override // ka6
+    public final int b(boolean z) {
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof wn)) {
+            return false;
+        }
+        return this.a.equals(((wn) obj).a);
+    }
+
+    @Override // ka6
+    public final int getHeight() {
+        return this.a.getMeasuredHeight();
+    }
+
+    @Override // ka6
+    public final int getWidth() {
+        return this.a.getMeasuredWidth();
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

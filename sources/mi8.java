@@ -1,81 +1,119 @@
 // default package
 
 import android.content.Context;
-import android.text.TextUtils;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.TextPaint;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.RadioButton;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class mi8 extends FrameLayout {
-    public final TextView a;
-    public final LinearLayout b;
-    public View.OnClickListener c;
+public final class mi8 extends View {
+    public final Paint a;
+    public final TextPaint b;
+    public int c;
     public int d;
-    public final int[] e;
+    public int e;
+    public int f;
+    public final String h;
+    public final String n;
+    public int r;
+    public final /* synthetic */ PhotoViewer s;
 
-    public mi8(Context context) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mi8(Context context, PhotoViewer photoViewer) {
         super(context);
-        this.e = new int[]{0, -45747, -753630, -13056, -8269183, -9321002, -16747844, -10080879};
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setGravity(5);
-        textView.setTextColor(-1);
-        textView.setTextSize(1, 12.0f);
-        textView.setMaxLines(1);
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, euh.d(80, -2.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.b = linearLayout;
-        linearLayout.setOrientation(0);
-        for (int i = 0; i < this.e.length; i++) {
-            RadioButton radioButton = new RadioButton(context);
-            radioButton.setSize(nm.M(20.0f));
-            radioButton.setTag(Integer.valueOf(i));
-            this.b.addView(radioButton, euh.l(1.0f / this.e.length, 0, -1));
-            radioButton.setOnClickListener(new cr6(this, (byte) 18));
-        }
-        addView(this.b, euh.d(-1, 40.0f, 51, 96.0f, 0.0f, 24.0f, 0.0f));
-    }
-
-    public final void a(int i, String str) {
-        this.d = i;
-        this.a.setText(str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase());
-        b(false);
-    }
-
-    public final void b(boolean z) {
-        LinearLayout linearLayout = this.b;
-        int childCount = linearLayout.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = linearLayout.getChildAt(i);
-            if (childAt instanceof RadioButton) {
-                RadioButton radioButton = (RadioButton) childAt;
-                int intValue = ((Integer) radioButton.getTag()).intValue();
-                int[] iArr = this.e;
-                radioButton.a(this.d == iArr[intValue], z);
-                int i2 = intValue == 0 ? -1 : iArr[intValue];
-                radioButton.b(i2, i2);
-            }
-        }
-    }
-
-    public int getCurrentColor() {
-        return this.d;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(40.0f), TLObject.FLAG_30));
+        this.s = photoViewer;
+        this.a = new Paint(1);
+        TextPaint textPaint = new TextPaint(1);
+        this.b = textPaint;
+        textPaint.setTextSize(pm.M(14.0f));
+        textPaint.setColor(-3289651);
+        this.h = rf6.M0(2131754732, "AccDescrVideoCompressLow");
+        this.n = rf6.M0(2131754733, "AccDescrVideoCompressHigh");
+        setImportantForAccessibility(1);
+        setFocusable(true);
+        setAccessibilityDelegate(new wb6(this, (byte) 1));
     }
 
     @Override // android.view.View
-    public void setOnClickListener(View.OnClickListener onClickListener) {
-        this.c = onClickListener;
+    public final void onDraw(Canvas canvas) {
+        if (this.s.n8 != 1) {
+            this.f = (((getMeasuredWidth() - (this.c * this.s.n8)) - (((this.s.n8 << 1) - 2) * this.d)) - (this.e << 1)) / (this.s.n8 - 1);
+        } else {
+            this.f = ((getMeasuredWidth() - (this.c * this.s.n8)) - (this.d << 1)) - (this.e << 1);
+        }
+        int M = pm.M(6.0f) + (getMeasuredHeight() / 2);
+        int i = 0;
+        while (i < this.s.n8) {
+            int i2 = this.e;
+            int i3 = this.f + (this.d << 1);
+            int i4 = this.c;
+            int i5 = (i4 / 2) + ((i3 + i4) * i) + i2;
+            int i6 = this.s.m8;
+            Paint paint = this.a;
+            if (i <= i6) {
+                paint.setColor(-11292945);
+            } else {
+                paint.setColor(1728053247);
+            }
+            canvas.drawCircle(i5, M, i == this.s.m8 ? pm.M(6.0f) : this.c / 2, this.a);
+            if (i != 0) {
+                canvas.drawRect((i == this.s.m8 + 1 ? pm.O(2.0f) : 0.0f) + (((i5 - (this.c / 2)) - this.d) - this.f), M - pm.M(1.0f), (r4 + this.f) - (i == this.s.m8 ? pm.O(2.0f) : 0.0f), pm.M(2.0f) + M, this.a);
+            }
+            i++;
+        }
+        canvas.drawText(this.h, this.e, M - pm.M(16.0f), this.b);
+        canvas.drawText(this.n, (getMeasuredWidth() - this.e) - this.b.measureText(this.n), M - pm.M(16.0f), this.b);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.c = pm.M(8.0f);
+        this.d = pm.M(2.0f);
+        this.e = pm.M(18.0f);
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        float x = motionEvent.getX();
+        if (motionEvent.getAction() == 0) {
+            this.r = this.s.m8;
+            getParent().requestDisallowInterceptTouchEvent(true);
+        }
+        int i = 0;
+        if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2) {
+            while (true) {
+                if (i >= this.s.n8) {
+                    break;
+                }
+                int i2 = this.e;
+                int i3 = this.f;
+                int i4 = this.d;
+                int i5 = this.c;
+                int i6 = (((i4 << 1) + i3 + i5) * i) + i2;
+                int i7 = i5 / 2;
+                int i8 = i6 + i7;
+                int i9 = (i3 / 2) + i7 + i4;
+                if (x <= i8 - i9 || x >= i8 + i9) {
+                    i++;
+                } else if (this.s.m8 != i) {
+                    this.s.m8 = i;
+                    this.s.M();
+                    invalidate();
+                    return true;
+                }
+            }
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            if (this.s.m8 != this.r) {
+                this.s.y1(1);
+            }
+            this.s.N6 = false;
+            return true;
+        }
+        return true;
     }
 }

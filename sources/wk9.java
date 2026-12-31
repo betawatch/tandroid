@@ -1,24 +1,55 @@
 // default package
 
-import android.view.animation.Interpolator;
-import java.util.Collections;
-import java.util.Iterator;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class wk9 implements Iterable {
-    public final ae6 a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class wk9 extends Drawable {
+    public boolean c;
+    public final Paint a = new Paint(1);
+    public final un b = new un(new jj9(this, (byte) 2), 420, t43.h, 0);
+    public int d = ws7.d4;
 
-    public wk9(vk9 vk9Var, Interpolator interpolator, long j) {
-        this.a = new ae6(new uk9(this, vk9Var, (byte) 0), interpolator, j);
+    public wk9(int i) {
+        a(i);
     }
 
-    public final void c(Object obj, boolean z) {
-        this.a.m(obj != null ? Collections.singletonList(obj) : null, z);
+    public final void a(int i) {
+        this.a.setColor(i);
     }
 
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        return this.a.b.iterator();
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        float e = this.b.e(this.c);
+        if (e <= 0.0f) {
+            return;
+        }
+        Paint paint = this.a;
+        paint.setAlpha((int) (this.d * e));
+        paint.setShadowLayer(pm.M(12.0f) * e, 0.0f, pm.M(3.0f), ave.q1(e, 805306368));
+        Rect bounds = getBounds();
+        float M = pm.M(8.0f) * e;
+        float M2 = pm.M(0.0f) * e;
+        float M3 = pm.M(12.0f) * e;
+        canvas.drawRoundRect(bounds.left + M, bounds.top + M2, bounds.right - M, (pm.M(6.0f) * e) + (bounds.bottom - M2), M3, M3, paint);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.d = i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

@@ -1,17 +1,29 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public abstract class qsb extends TLObject {
-    public long access_hash;
-    public long id;
-    public String short_name;
-    public String title;
+public final class qsb extends lsb {
+    public final /* synthetic */ byte a;
 
-    public static qsb a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (qsb) TLObject.TLdeserialize("BotApp", i != -1778593322 ? i != 1571189943 ? null : new ssb() : new rsb(), inputSerializedData, i, z);
+    public /* synthetic */ qsb(byte b) {
+        this.a = b;
+    }
+
+    @Override // lsb, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        switch (this.a) {
+            case 0:
+                this.user_id = inputSerializedData.readInt32(z);
+                this.inviter_id = inputSerializedData.readInt32(z);
+                this.date = inputSerializedData.readInt32(z);
+                break;
+            default:
+                this.user_id = inputSerializedData.readInt64(z);
+                this.inviter_id = inputSerializedData.readInt64(z);
+                this.date = inputSerializedData.readInt32(z);
+                break;
+        }
     }
 }

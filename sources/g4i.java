@@ -1,31 +1,33 @@
 // default package
 
-import android.os.Build;
-import android.text.TextUtils;
-import android.view.View;
+import j$.util.Objects;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public abstract class g4i {
-    public static void a(View view, CharSequence charSequence) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            pve.a(view, charSequence);
-            return;
+    public static String a(ArrayList arrayList) {
+        int size = arrayList.size();
+        boolean z = false;
+        String str = null;
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            String str2 = ((n8f) obj).a.g.t;
+            if (rj7.m(str2)) {
+                return "video/mp4";
+            }
+            if (rj7.i(str2)) {
+                z = true;
+            } else if (rj7.k(str2)) {
+                if (Objects.equals(str2, "image/heic")) {
+                    str = "image/heif";
+                } else if (Objects.equals(str2, "image/avif")) {
+                    str = "image/avif";
+                }
+            }
         }
-        rve rveVar = rve.w;
-        if (rveVar != null && rveVar.a == view) {
-            rve.b(null);
-        }
-        if (!TextUtils.isEmpty(charSequence)) {
-            new rve(view, charSequence);
-            return;
-        }
-        rve rveVar2 = rve.x;
-        if (rveVar2 != null && rveVar2.a == view) {
-            rveVar2.a();
-        }
-        view.setOnLongClickListener(null);
-        view.setLongClickable(false);
-        view.setOnHoverListener(null);
+        return z ? "audio/mp4" : str != null ? str : "application/mp4";
     }
 }

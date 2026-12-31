@@ -1,34 +1,62 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class s5 extends AnimatorListenerAdapter {
+public final /* synthetic */ class s5 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ a c;
+    public final /* synthetic */ a b;
 
-    public /* synthetic */ s5(a aVar, boolean z, byte b) {
+    public /* synthetic */ s5(a aVar, byte b) {
         this.a = b;
-        this.c = aVar;
-        this.b = z;
+        this.b = aVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        t6 t6Var;
         byte b = this.a;
-        boolean z = this.b;
-        a aVar = this.c;
+        a aVar = this.b;
         switch (b) {
             case 0:
-                aVar.J1 = z ? 1.0f : 0.0f;
+                jj9 jj9Var = aVar.i1;
+                if (jj9Var != null) {
+                    jj9Var.run();
+                    break;
+                }
+                break;
+            case 1:
+                jj9 jj9Var2 = aVar.i1;
+                if (jj9Var2 != null) {
+                    jj9Var2.run();
+                    break;
+                }
+                break;
+            case 2:
+                aVar.s0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                if (aVar.a != null && aVar.V0) {
+                    float M = pm.M(23.0f);
+                    float Y1 = pm.Y1(aVar.s0, pm.M(18.33f), pm.M(23.0f));
+                    aVar.a.t(Y1, M, M, Y1);
+                    aVar.invalidate();
+                }
+                if (aVar.T0 && (t6Var = aVar.I) != null) {
+                    t6Var.setTranslationX(-pm.V1(pm.M(10.0f), pm.M(5.0f), aVar.s0));
+                }
+                jj9 jj9Var3 = aVar.i1;
+                if (jj9Var3 != null) {
+                    jj9Var3.run();
+                    break;
+                }
+                break;
+            case 3:
+                aVar.J1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 aVar.o();
                 break;
             default:
-                aVar.J1 = z ? 1.0f : 0.0f;
+                aVar.J1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 aVar.o();
                 break;
         }

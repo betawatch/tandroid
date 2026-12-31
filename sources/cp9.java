@@ -1,143 +1,125 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.Layout;
-import android.view.View;
-import java.util.ArrayList;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class cp9 {
-    public final wp9 a;
-    public final ule b;
-    public final bp9 c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class cp9 extends MetricAffectingSpan {
+    public final fp9 a;
+    public final int b;
+    public final boolean c;
     public boolean d;
+    public int e;
 
-    public cp9(Context context, ule uleVar, bp9 bp9Var) {
-        this.b = uleVar;
-        this.c = bp9Var;
-        wp9 wp9Var = new wp9(context, uleVar);
-        this.a = wp9Var;
-        wp9Var.setPadding(nm.M(2.0f), nm.M(4.0f), nm.M(2.0f), nm.M(2.0f));
-        wp9Var.setAllowNewlines(false);
-        wp9Var.setInputType(147457);
-        wp9Var.setGravity(8388659);
-        wp9Var.setTextSize(1, Math.max(8, apa.S0 - 2));
-        wp9Var.setHint(fj6.M0(2131754447, null));
-        wp9Var.setListener(new uk9(this, bp9Var, (byte) 1));
-        wp9Var.setDelegate(new ve8((Object) this, (Object) bp9Var, (byte) 27));
-        a();
+    public cp9(fp9 fp9Var, int i, boolean z) {
+        this.a = fp9Var;
+        this.b = i;
+        this.c = z;
     }
 
-    public static void d(TL_iv.PageBlock pageBlock) {
-        if (pageBlock != null) {
-            yjc yjcVar = pageBlock.caption;
-            if (yjcVar == null) {
-                yjcVar = new yjc();
-                pageBlock.caption = yjcVar;
+    public final void a(TextPaint textPaint) {
+        Typeface r1;
+        int M;
+        int u0;
+        int i = this.b;
+        int i2 = i & 15;
+        if (i2 == 8) {
+            r1 = Typeface.MONOSPACE;
+        } else if (i2 == 11) {
+            r1 = pm.o();
+        } else if (i2 >= 1 && i2 <= 6) {
+            r1 = TLObject.hasFlag(i, 32) ? pm.r1("fonts/rmediumitalic.ttf") : pm.o();
+        } else if (TLObject.hasFlag(i, 256)) {
+            r1 = Typeface.MONOSPACE;
+        } else {
+            boolean hasFlag = TLObject.hasFlag(i, 16);
+            boolean z = TLObject.hasFlag(i, 32) || i2 == 12;
+            r1 = hasFlag ? z ? pm.r1("fonts/rmediumitalic.ttf") : pm.o() : z ? pm.r1("fonts/ritalic.ttf") : null;
+        }
+        if (r1 != null) {
+            textPaint.setTypeface(r1);
+        }
+        int i3 = oia.S0;
+        if (i2 != 14 || !this.d) {
+            switch (i2) {
+                case 1:
+                    M = pm.M(i3 + 4);
+                    break;
+                case 2:
+                    M = pm.M(i3 + 2);
+                    break;
+                case 3:
+                    M = pm.M(i3 + 1);
+                    break;
+                case 4:
+                case 5:
+                case 6:
+                    M = pm.M(i3);
+                    break;
+                case 7:
+                case 13:
+                    M = pm.M(i3 - 2);
+                    break;
+                case 8:
+                    int i4 = i3 - 2;
+                    M = pm.M(Math.max(Math.min(10, i4), i4 - this.e));
+                    break;
+                case 9:
+                case 11:
+                case 12:
+                    M = pm.M(i3 - 2);
+                    break;
+                case 10:
+                    M = pm.M(i3 - 2);
+                    break;
+                case 14:
+                    M = pm.M(Math.max(8, i3 - 2));
+                    break;
+                case 15:
+                    M = pm.M(i3 - 2);
+                    break;
+                default:
+                    M = pm.M(i3);
+                    break;
             }
-            if (yjcVar.text == null) {
-                yjcVar.text = new TL_iv.textEmpty();
-            }
-            yjc yjcVar2 = pageBlock.caption;
-            if (yjcVar2.credit == null) {
-                yjcVar2.credit = new TL_iv.textEmpty();
-            }
+        } else {
+            M = pm.M(i3);
         }
-    }
-
-    public final void a() {
-        wp9 wp9Var = this.a;
-        wp9Var.updateColors();
-        int i = yle.A6;
-        ule uleVar = this.b;
-        yle.u0(i, uleVar);
-        ane.Y(wp9Var, ane.K(0.5f, i), uleVar);
-        wme K = ane.K(0.35f, i);
-        ane.n(wp9Var, 1, K.a, -1, 2, K.d, uleVar);
-    }
-
-    public final void b() {
-        TL_iv.PageBlock pageBlock;
-        nm0 L0 = this.c.L0();
-        if (L0 == null || (pageBlock = L0.b) == null) {
-            return;
+        if (TLObject.hasFlag(i, 6144)) {
+            M -= pm.M(4.0f);
         }
-        d(pageBlock);
-        TL_iv.RichText richText = L0.b.caption.text;
-        String l = dw9.l(richText);
-        wp9 wp9Var = this.a;
-        if (String.valueOf(wp9Var.getText()).equals(l)) {
-            return;
-        }
-        wp9Var.setTextSilently(dw9.r(richText, null, true));
-        wp9Var.f();
-    }
-
-    public final void c(Canvas canvas) {
-        bp9 bp9Var = this.c;
-        yje z0 = bp9Var.z0();
-        if (z0 != null) {
-            if (this.a.getLayout() != null) {
-                canvas.save();
-                canvas.translate(r4.getPaddingLeft() + r4.getLeft(), r4.getPaddingTop() + r4.getTop());
-                z0.Y(canvas, bp9Var.E0(), 0);
-                canvas.restore();
-            }
-        }
-    }
-
-    public final void e(ArrayList arrayList) {
-        wp9 wp9Var = this.a;
-        Layout layout = wp9Var.getLayout();
-        if (layout == null) {
-            return;
-        }
-        arrayList.add(new ap9(this, layout, wp9Var.getPaddingLeft() + wp9Var.getLeft(), wp9Var.getPaddingTop() + wp9Var.getTop()));
-    }
-
-    public final boolean f(int i, int i2) {
-        int lineForVertical;
-        wp9 wp9Var = this.a;
-        Layout layout = wp9Var.getLayout();
-        if (layout == null) {
-            return false;
-        }
-        int paddingLeft = i - (wp9Var.getPaddingLeft() + wp9Var.getLeft());
-        int paddingTop = i2 - (wp9Var.getPaddingTop() + wp9Var.getTop());
-        if (paddingTop >= 0 && paddingTop < layout.getHeight() && (lineForVertical = layout.getLineForVertical(paddingTop)) >= 0 && lineForVertical < layout.getLineCount()) {
-            float f = paddingLeft;
-            if (f >= layout.getLineLeft(lineForVertical) && f <= layout.getLineRight(lineForVertical)) {
-                return true;
+        textPaint.setTextSize(M);
+        if (!this.c) {
+            textPaint.setFlags(TLObject.setFlag(TLObject.setFlag(textPaint.getFlags(), 8, TLObject.hasFlag(i, 64)), 16, TLObject.hasFlag(i, 128)));
+            if (i2 != 8) {
+                fp9 fp9Var = this.a;
+                if (i2 == 11) {
+                    u0 = ave.u0(fp9Var.D() ? ave.Nb : ave.Hd, fp9Var.D);
+                } else if (i2 == 10) {
+                    u0 = ave.q1(0.5f, ave.u0(fp9Var.D() ? ave.Qc : ave.Pc, fp9Var.D));
+                } else {
+                    u0 = ave.u0(fp9Var.D() ? ave.Qc : ave.Pc, fp9Var.D);
+                }
+                textPaint.setColor(u0);
             }
         }
-        return false;
-    }
-
-    public final void g(int i, int i2, int i3, int i4) {
-        int M = nm.M(16.0f) + i;
-        int max = Math.max(M, (i3 - i2) - nm.M(16.0f));
-        wp9 wp9Var = this.a;
-        wp9Var.layout(M, i4, max, wp9Var.getMeasuredHeight() + i4);
-    }
-
-    public final int h(int i, int i2, int i3) {
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.max(0, ((i3 - i) - i2) - (nm.M(16.0f) << 1)), TLObject.FLAG_30);
-        wp9 wp9Var = this.a;
-        wp9Var.measure(makeMeasureSpec, 0);
-        return wp9Var.getMeasuredHeight();
-    }
-
-    public final void i() {
-        TL_iv.PageBlock pageBlock;
-        nm0 L0 = this.c.L0();
-        if (L0 == null || (pageBlock = L0.b) == null) {
-            return;
+        if (TLObject.hasFlag(i, TLObject.FLAG_12)) {
+            textPaint.baselineShift -= pm.M(6.0f);
+        } else if (TLObject.hasFlag(i, 2048)) {
+            textPaint.baselineShift = pm.M(2.0f) + textPaint.baselineShift;
         }
-        d(pageBlock);
-        L0.b.caption.text = dw9.f(this.a.getText());
+    }
+
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        a(textPaint);
+    }
+
+    @Override // android.text.style.MetricAffectingSpan
+    public final void updateMeasureState(TextPaint textPaint) {
+        a(textPaint);
     }
 }

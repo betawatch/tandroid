@@ -1,12 +1,13 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class ioa {
+    public final long a;
+    public final g6c b;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class ioa extends q5a {
-    @Override // q5a
-    public final boolean d(TLObject tLObject) {
-        return !(tLObject instanceof bxb) || qe2.B((bxb) tLObject);
+    public ioa(long j, g6c g6cVar) {
+        this.a = j;
+        this.b = g6cVar;
     }
 }

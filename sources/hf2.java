@@ -1,11 +1,59 @@
 // default package
 
-import android.content.DialogInterface;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hf2 implements DialogInterface.OnClickListener {
-    @Override // android.content.DialogInterface.OnClickListener
-    public final void onClick(DialogInterface dialogInterface, int i) {
+public final class hf2 extends t82 {
+    public bya H0;
+
+    @Override // t82, wl1
+    public ImageReceiver getAvatarImage() {
+        return null;
+    }
+
+    @Override // t82, wl1, yn5
+    public float getCheckBoxTranslation() {
+        return 0.0f;
+    }
+
+    @Override // t82, wl1
+    public r77 getCurrentPosition() {
+        return null;
+    }
+
+    @Override // wl1
+    public na2 getItemType() {
+        return na2.K;
+    }
+
+    @Override // t82, wl1
+    public int getLayoutHeight() {
+        return getMeasuredHeight();
+    }
+
+    @Override // t82, wl1, yn5
+    public float getSlidingOffsetX() {
+        return 0.0f;
+    }
+
+    @Override // t82
+    public final q8 i0(z77 z77Var, boolean z) {
+        bya byaVar = this.H0;
+        if (byaVar == null) {
+            byaVar = new bya(getCurrentAccount(), getResourcesProvider(), this);
+            this.H0 = byaVar;
+        }
+        byaVar.a(z77Var, !z);
+        return this.H0;
+    }
+
+    @Override // t82, wl1
+    public final void t(z77 z77Var, boolean z, boolean z2) {
+        bya byaVar;
+        if (!z && (byaVar = this.H0) != null) {
+            byaVar.a(null, false);
+        }
+        super.t(z77Var, z, z2);
     }
 }

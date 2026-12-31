@@ -8,18 +8,18 @@ import android.os.IBinder;
 import android.os.Looper;
 import android.util.Log;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public class WearAuthListenerService extends Service implements ci1 {
+public class WearAuthListenerService extends Service implements nh1 {
     public static final /* synthetic */ int r = 0;
     public ComponentName a;
-    public p8i b;
-    public jbg c;
+    public dgi b;
+    public zig c;
     public Intent d;
     public Looper e;
     public boolean h;
     public final Object f = new Object();
-    public final big n = new big(new w2g(this));
+    public final qpg n = new qpg(new shf(this));
 
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
     /* JADX WARN: Code restructure failed: missing block: B:10:0x0048, code lost:
@@ -95,11 +95,11 @@ public class WearAuthListenerService extends Service implements ci1 {
             looper = handlerThread.getLooper();
             this.e = looper;
         }
-        this.b = new p8i(this, looper);
+        this.b = new dgi(this, looper);
         Intent intent = new Intent("com.google.android.gms.wearable.BIND_LISTENER");
         this.d = intent;
         intent.setComponent(this.a);
-        this.c = new jbg(this);
+        this.c = new zig(this);
     }
 
     @Override // android.app.Service
@@ -109,29 +109,29 @@ public class WearAuthListenerService extends Service implements ci1 {
         }
         synchronized (this.f) {
             this.h = true;
-            p8i p8iVar = this.b;
-            if (p8iVar == null) {
+            dgi dgiVar = this.b;
+            if (dgiVar == null) {
                 throw new IllegalStateException("onDestroy: mServiceHandler not set, did you override onCreate() but forget to call super.onCreate()? component=".concat(String.valueOf(this.a)));
             }
-            p8iVar.getLooper().quit();
-            p8iVar.a("quit");
+            dgiVar.getLooper().quit();
+            dgiVar.a("quit");
         }
         super.onDestroy();
     }
 
-    @Override // ci1
-    public final void a(nkg nkgVar) {
+    @Override // nh1
+    public final void a(dsg dsgVar) {
     }
 
-    @Override // ci1
-    public final void b(nkg nkgVar) {
+    @Override // nh1
+    public final void b(dsg dsgVar) {
     }
 
-    @Override // ci1
-    public final void c(nkg nkgVar) {
+    @Override // nh1
+    public final void c(dsg dsgVar) {
     }
 
-    @Override // ci1
-    public final void d(nkg nkgVar) {
+    @Override // nh1
+    public final void d(dsg dsgVar) {
     }
 }

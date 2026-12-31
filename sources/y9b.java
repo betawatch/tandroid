@@ -1,34 +1,40 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.graphics.LinearGradient;
-import android.graphics.Shader;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class y9b extends AnimatorListenerAdapter {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ int b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class y9b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qab b;
     public final /* synthetic */ int c;
     public final /* synthetic */ int d;
-    public final /* synthetic */ z9b e;
 
-    public y9b(z9b z9bVar, int i, int i2, int i3, int i4) {
-        this.e = z9bVar;
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
+    public /* synthetic */ y9b(qab qabVar, int i, int i2, byte b) {
+        this.a = b;
+        this.b = qabVar;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        int f = so2.f(1.0f, this.a, this.b);
-        z9b z9bVar = this.e;
-        z9bVar.r = f;
-        z9bVar.s = so2.f(1.0f, this.c, this.d);
-        z9bVar.H = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{z9bVar.r, z9bVar.s}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        z9bVar.invalidate();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        int i2 = this.c;
+        qab qabVar = this.b;
+        switch (b) {
+            case 0:
+                qabVar.g(i2 + 1, i + 1);
+                break;
+            default:
+                if (!qabVar.i && i2 == qabVar.h) {
+                    if (qabVar.m == i) {
+                        qabVar.m = -1;
+                    }
+                    qabVar.A = false;
+                    qabVar.q();
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -1,24 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class pi9 {
-    public static final qi9 a;
+import java.io.Serializable;
 
-    static {
-        qi9 qi9Var = null;
-        try {
-            qi9Var = (qi9) Class.forName("kotlin.reflect.jvm.internal.ReflectionFactoryImpl").newInstance();
-        } catch (ClassCastException | ClassNotFoundException | IllegalAccessException | InstantiationException unused) {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class pi9 implements Serializable {
+    public final Object a;
+
+    public static final Throwable a(Object obj) {
+        if (obj instanceof oi9) {
+            return ((oi9) obj).a;
         }
-        if (qi9Var == null) {
-            qi9Var = new qi9();
-        }
-        a = qi9Var;
+        return null;
     }
 
-    public static fk2 a(Class cls) {
-        a.getClass();
-        return new fk2(cls);
+    public final boolean equals(Object obj) {
+        if (obj instanceof pi9) {
+            return lv5.a(this.a, ((pi9) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        Object obj = this.a;
+        if (obj == null) {
+            return 0;
+        }
+        return obj.hashCode();
+    }
+
+    public final String toString() {
+        Object obj = this.a;
+        if (obj instanceof oi9) {
+            return ((oi9) obj).toString();
+        }
+        return "Success(" + obj + ')';
     }
 }

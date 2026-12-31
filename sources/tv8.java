@@ -1,38 +1,80 @@
 // default package
 
-import android.app.Activity;
+import android.view.TextureView;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.PremiumPreviewFragment;
+import android.view.ViewGroup;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class tv8 extends qba {
-    public final /* synthetic */ fh7 i2;
-    public final /* synthetic */ hba[] j2;
-    public final /* synthetic */ PremiumPreviewFragment k2;
+public final class tv8 implements jj8, feb {
+    public final /* synthetic */ ProfileActivity a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tv8(PremiumPreviewFragment premiumPreviewFragment, PremiumPreviewFragment premiumPreviewFragment2, Activity activity, Integer num, int i, ule uleVar, int i2, fh7 fh7Var, hba[] hbaVarArr) {
-        super(premiumPreviewFragment2, activity, true, num, i, true, uleVar, i2);
-        this.k2 = premiumPreviewFragment;
-        this.i2 = fh7Var;
-        this.j2 = hbaVarArr;
+    public /* synthetic */ tv8(ProfileActivity profileActivity) {
+        this.a = profileActivity;
     }
 
-    @Override // qba
-    public final float getScrimDrawableTranslationY() {
-        return 0.0f;
+    @Override // jj8
+    public final TextureView V() {
+        return null;
     }
 
-    @Override // qba
-    public final void n(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        this.i2.a(l, num);
-        hba hbaVar = this.j2[0];
-        if (hbaVar != null) {
-            this.k2.y0 = null;
-            hbaVar.dismiss();
+    @Override // feb
+    public final jeb a(long j) {
+        ProfileActivity profileActivity = this.a;
+        if (j != profileActivity.a()) {
+            return null;
         }
+        profileActivity.i0.setRoundRadiusForExpand((int) pm.V1(profileActivity.C2(), 0.0f, profileActivity.o2));
+        ov8 ov8Var = profileActivity.i0;
+        boolean c0 = gd2.c0(profileActivity.I2);
+        if (ov8Var == null || ov8Var.getRootView() == null) {
+            return null;
+        }
+        float scaleX = ((View) ov8Var.getParent()).getScaleX();
+        float f = ov8Var.getImageReceiver().Q0 * scaleX;
+        float f2 = c0 ? 0.32f * f : f;
+        heb hebVar = new heb(ov8Var, (byte) 0);
+        float[] fArr = new float[2];
+        ov8Var.getRootView().getLocationOnScreen(new int[2]);
+        pm.t1(ov8Var, (ViewGroup) ov8Var.getRootView(), fArr);
+        float f3 = (ov8Var.getImageReceiver().O0 * scaleX) + r4[0] + fArr[0];
+        float f4 = (ov8Var.getImageReceiver().P0 * scaleX) + r4[1] + fArr[1];
+        hebVar.c.set(f3, f4, f3 + f, f + f4);
+        hebVar.e = ov8Var.getImageReceiver();
+        hebVar.b = f2;
+        return hebVar;
+    }
+
+    @Override // feb
+    public final void b(long j, ys9 ys9Var) {
+        ProfileActivity profileActivity = this.a;
+        profileActivity.i0.setHasStories(profileActivity.j3());
+        if (j == profileActivity.a() && profileActivity.s2 && profileActivity.o2 > 0.0f) {
+            profileActivity.c.g1(0, profileActivity.r2() - profileActivity.a.getPaddingTop());
+            profileActivity.a.post(new l96(profileActivity, (byte) 17));
+        }
+        pm.i3(ys9Var, 30L);
+    }
+
+    @Override // jj8
+    public final void h0(z77 z77Var) {
+        wx8 wx8Var = this.a.q0;
+        if (wx8Var == null || !wx8Var.a) {
+            return;
+        }
+        wx8Var.O.f(true, 0.0f);
+        wx8Var.invalidate();
+    }
+
+    @Override // jj8
+    public final void p(z77 z77Var) {
+        ProfileActivity profileActivity = this.a;
+        profileActivity.a.P0(true);
+        dv8 dv8Var = profileActivity.R;
+        if (dv8Var != null && dv8Var.getCurrentListView() != null) {
+            profileActivity.R.getCurrentListView().P0(true);
+        }
+        profileActivity.g1.setBackgroundColor(en2.f(0.1f, profileActivity.l2(profileActivity.h5.f), ave.u0(ave.U6, profileActivity.D0)));
     }
 }

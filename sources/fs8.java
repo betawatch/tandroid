@@ -1,51 +1,182 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fs8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ns8 b;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
-    public /* synthetic */ fs8(ns8 ns8Var, boolean z) {
-        this.a = (byte) 0;
-        this.b = ns8Var;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class fs8 implements AutoCloseable {
+    public long e;
+    public boolean f;
+    public kk2 h;
+    public Throwable n;
+    public volatile Set r;
+    public final Object a = new Object();
+    public final LinkedHashMap c = new LinkedHashMap(16, 0.75f, true);
+    public final HashMap d = new HashMap();
+    public final ExecutorService b = Executors.newSingleThreadExecutor(new u40((byte) 5));
+
+    public fs8(zw1 zw1Var, zw1 zw1Var2) {
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ns8 ns8Var = this.b;
-        switch (b) {
-            case 0:
-                nm.h3(new fs8(ns8Var, (byte) 3));
-                pd2 pd2Var = ns8Var.P;
-                if (pd2Var != null) {
-                    pd2Var.setVisibility(0);
-                    pd2 pd2Var2 = ns8Var.P;
-                    pd2Var2.j6 = null;
-                    pd2Var2.invalidate();
-                }
-                vu1 vu1Var = ns8Var.i0;
-                if (vu1Var != null) {
-                    nm.h3(vu1Var);
-                    ns8Var.i0 = null;
-                    break;
-                }
-                break;
-            case 1:
-                ns8Var.b(false);
-                break;
-            case 2:
-                ns8Var.b(false);
-                break;
+    public static String b(String str) {
+        String lowerCase;
+        if (str == null) {
+            return "";
+        }
+        lowerCase = str.trim().toLowerCase(Locale.ROOT);
+        lowerCase.getClass();
+        switch (lowerCase) {
+            case "c#":
+                return "csharp";
+            case "fc":
+                return "func";
+            case "c++":
+                return "cpp";
+            case "fif":
+                return "fift";
+            case "tl-b":
+                return "tlb";
             default:
-                ns8Var.c();
-                break;
+                return lowerCase;
         }
     }
 
-    public /* synthetic */ fs8(ns8 ns8Var, byte b) {
-        this.a = b;
-        this.b = ns8Var;
+    public final boolean a() {
+        synchronized (this.a) {
+            if (this.f) {
+                return false;
+            }
+            if (this.h != null) {
+                return true;
+            }
+            if (this.n == null) {
+                try {
+                    try {
+                        kk2 a = zw1.a();
+                        try {
+                            LinkedHashSet linkedHashSet = new LinkedHashSet();
+                            Collections.addAll(linkedHashSet, a.a.a());
+                            if (linkedHashSet.contains("func")) {
+                                linkedHashSet.add("fc");
+                            }
+                            if (linkedHashSet.contains("fift")) {
+                                linkedHashSet.add("fif");
+                            }
+                            if (linkedHashSet.contains("tlb")) {
+                                linkedHashSet.add("tl-b");
+                            }
+                            this.r = DesugarCollections.unmodifiableSet(linkedHashSet);
+                            this.h = a;
+                            return true;
+                        } catch (Error | RuntimeException e) {
+                            a.close();
+                            throw e;
+                        }
+                    } catch (Exception e2) {
+                        e = e2;
+                        this.n = e;
+                        try {
+                            qe4.g(e, true);
+                        } catch (LinkageError | RuntimeException unused) {
+                        }
+                        return false;
+                    }
+                } catch (LinkageError e3) {
+                    e = e3;
+                    this.n = e;
+                    qe4.g(e, true);
+                    return false;
+                } catch (OutOfMemoryError e4) {
+                    e = e4;
+                    this.n = e;
+                    qe4.g(e, true);
+                    return false;
+                }
+            }
+            return false;
+        }
+    }
+
+    @Override // java.lang.AutoCloseable
+    public final void close() {
+        synchronized (this.a) {
+            if (this.f) {
+                return;
+            }
+            this.f = true;
+            Iterator it = this.d.values().iterator();
+            while (true) {
+                int i = 0;
+                if (!it.hasNext()) {
+                    this.d.clear();
+                    this.c.clear();
+                    this.e = 0L;
+                    this.b.execute(new zr8(this, (byte) 0));
+                    this.b.shutdown();
+                    return;
+                }
+                ArrayList arrayList = (ArrayList) it.next();
+                int size = arrayList.size();
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    ((es8) obj).a = null;
+                }
+            }
+        }
+    }
+
+    public final void d(ds8 ds8Var, oj3 oj3Var) {
+        bs8 bs8Var = new bs8(ds8Var, oj3Var);
+        long j = bs8Var.b;
+        if (j > 8388608) {
+            return;
+        }
+        LinkedHashMap linkedHashMap = this.c;
+        linkedHashMap.put(ds8Var, bs8Var);
+        this.e += j;
+        while (true) {
+            if (linkedHashMap.size() <= 256 && this.e <= 8388608) {
+                return;
+            }
+            Map.Entry entry = (Map.Entry) linkedHashMap.entrySet().iterator().next();
+            this.e -= ((bs8) entry.getValue()).b;
+            linkedHashMap.remove(entry.getKey());
+        }
+    }
+
+    public final es8 e(String str, String str2, cs8 cs8Var) {
+        if (str == null) {
+            throw null;
+        }
+        ds8 ds8Var = new ds8(str, b(str2));
+        es8 es8Var = new es8();
+        es8Var.a = cs8Var;
+        synchronized (this.a) {
+            if (this.f) {
+                throw new IllegalStateException("Service is closed");
+            }
+            ArrayList arrayList = (ArrayList) this.d.get(ds8Var);
+            if (arrayList != null) {
+                arrayList.add(es8Var);
+                return es8Var;
+            }
+            ArrayList arrayList2 = new ArrayList();
+            arrayList2.add(es8Var);
+            this.d.put(ds8Var, arrayList2);
+            this.b.execute(new as8(this, ds8Var, (byte) 0));
+            return es8Var;
+        }
     }
 }

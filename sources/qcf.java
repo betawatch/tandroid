@@ -1,233 +1,104 @@
 // default package
 
-import android.graphics.Matrix;
+import android.app.Activity;
+import android.graphics.Canvas;
 import android.graphics.Paint;
-import java.util.ArrayList;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class qcf extends rcf {
-    public final Matrix a;
-    public final ArrayList b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public final Matrix j;
-    public String k;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class qcf extends View {
+    public final a79 a;
+    public final wo b;
+    public final Paint c;
+    public final Paint d;
+    public final a61 e;
+    public boolean f;
+    public final un h;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public qcf(qcf qcfVar, bu buVar) {
-        ocf ocfVar;
-        this.a = new Matrix();
-        this.b = new ArrayList();
-        this.c = 0.0f;
-        this.d = 0.0f;
-        this.e = 0.0f;
-        this.f = 1.0f;
-        this.g = 1.0f;
-        this.h = 0.0f;
-        this.i = 0.0f;
-        Matrix matrix = new Matrix();
-        this.j = matrix;
-        this.k = null;
-        this.c = qcfVar.c;
-        this.d = qcfVar.d;
-        this.e = qcfVar.e;
-        this.f = qcfVar.f;
-        this.g = qcfVar.g;
-        this.h = qcfVar.h;
-        this.i = qcfVar.i;
-        String str = qcfVar.k;
-        this.k = str;
-        if (str != null) {
-            buVar.put(str, this);
-        }
-        matrix.set(qcfVar.j);
-        ArrayList arrayList = qcfVar.b;
-        for (int i = 0; i < arrayList.size(); i++) {
-            Object obj = arrayList.get(i);
-            if (obj instanceof qcf) {
-                this.b.add(new qcf((qcf) obj, buVar));
-            } else {
-                if (obj instanceof pcf) {
-                    pcf pcfVar = (pcf) obj;
-                    pcf pcfVar2 = new pcf(pcfVar);
-                    pcfVar2.e = 0.0f;
-                    pcfVar2.g = 1.0f;
-                    pcfVar2.h = 1.0f;
-                    pcfVar2.i = 0.0f;
-                    pcfVar2.j = 1.0f;
-                    pcfVar2.k = 0.0f;
-                    pcfVar2.l = Paint.Cap.BUTT;
-                    pcfVar2.m = Paint.Join.MITER;
-                    pcfVar2.n = 4.0f;
-                    pcfVar2.d = pcfVar.d;
-                    pcfVar2.e = pcfVar.e;
-                    pcfVar2.g = pcfVar.g;
-                    pcfVar2.f = pcfVar.f;
-                    pcfVar2.c = pcfVar.c;
-                    pcfVar2.h = pcfVar.h;
-                    pcfVar2.i = pcfVar.i;
-                    pcfVar2.j = pcfVar.j;
-                    pcfVar2.k = pcfVar.k;
-                    pcfVar2.l = pcfVar.l;
-                    pcfVar2.m = pcfVar.m;
-                    pcfVar2.n = pcfVar.n;
-                    ocfVar = pcfVar2;
-                } else {
-                    if (!(obj instanceof ocf)) {
-                        rfe.b("Unknown object in the tree!");
-                        throw null;
-                    }
-                    ocfVar = new ocf((ocf) obj);
-                }
-                this.b.add(ocfVar);
-                Object obj2 = ocfVar.b;
-                if (obj2 != null) {
-                    buVar.put(obj2, ocfVar);
-                }
+    public qcf(Activity activity) {
+        super(activity);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        this.e = new a61(this);
+        t43 t43Var = t43.h;
+        this.h = new un(this, 0L, 240L, t43Var);
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(pm.O(2.66f));
+        paint.setShadowLayer(pm.O(3.0f), 0.0f, pm.M(1.66f), 805306368);
+        paint2.setColor(855638016);
+        a79 a79Var = new a79(R.raw.group_pip_delete_icon, pm.M(48.0f), pm.M(48.0f), true, null);
+        this.a = a79Var;
+        a79Var.N(this);
+        a79Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
+        a79Var.h = true;
+        a79Var.L(0);
+        a79Var.F(true);
+        a79Var.start();
+        wo woVar = new wo(true, true, false);
+        this.b = woVar;
+        woVar.n(0.3f, 250L, t43Var);
+        woVar.N = pm.q.x;
+        woVar.w(pm.M(14.0f));
+        woVar.u(-1);
+        woVar.s(pm.O(1.33f), pm.M(1.0f), TLObject.FLAG_30);
+        woVar.t(rf6.M0(2131743358, null), true, true);
+        woVar.b = 17;
+    }
+
+    public final void a(boolean z, boolean z2) {
+        this.e.c(z);
+        this.b.t(rf6.M0((z || z2) ? 2131743357 : 2131743358, null), true, true);
+        boolean z3 = z && !z2;
+        this.f = z3;
+        a79 a79Var = this.a;
+        if (z3) {
+            if (a79Var.e0 > 34) {
+                a79Var.J(0, false, false);
             }
+            a79Var.L(33);
+            a79Var.start();
+        } else {
+            a79Var.L(z2 ? 66 : 0);
+            a79Var.start();
         }
+        invalidate();
     }
 
-    @Override // rcf
-    public final boolean a() {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i >= arrayList.size()) {
-                return false;
-            }
-            if (((rcf) arrayList.get(i)).a()) {
-                return true;
-            }
-            i++;
-        }
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float M = pm.M(30.0f);
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float e = (this.h.e(this.f) * pm.M(3.0f)) + M;
+        canvas.drawCircle(width, height, e, this.d);
+        canvas.drawCircle(width, height, e, this.c);
+        float M2 = pm.M(48.0f) / 2.0f;
+        a79 a79Var = this.a;
+        a79Var.setBounds((int) (width - M2), (int) (height - M2), (int) (width + M2), (int) (M2 + height));
+        a79Var.draw(canvas);
+        int width2 = getWidth();
+        int height2 = getHeight();
+        wo woVar = this.b;
+        woVar.setBounds(0, (int) (height + M + pm.M(7.0f)), width2, height2);
+        woVar.draw(canvas);
     }
 
-    @Override // rcf
-    public final boolean b(int[] iArr) {
-        int i = 0;
-        boolean z = false;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i >= arrayList.size()) {
-                return z;
-            }
-            z |= ((rcf) arrayList.get(i)).b(iArr);
-            i++;
-        }
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(i, pm.M(120.0f));
     }
 
-    public final void c() {
-        Matrix matrix = this.j;
-        matrix.reset();
-        matrix.postTranslate(-this.d, -this.e);
-        matrix.postScale(this.f, this.g);
-        matrix.postRotate(this.c, 0.0f, 0.0f);
-        matrix.postTranslate(this.h + this.d, this.i + this.e);
-    }
-
-    public String getGroupName() {
-        return this.k;
-    }
-
-    public Matrix getLocalMatrix() {
-        return this.j;
-    }
-
-    public float getPivotX() {
-        return this.d;
-    }
-
-    public float getPivotY() {
-        return this.e;
-    }
-
-    public float getRotation() {
-        return this.c;
-    }
-
-    public float getScaleX() {
-        return this.f;
-    }
-
-    public float getScaleY() {
-        return this.g;
-    }
-
-    public float getTranslateX() {
-        return this.h;
-    }
-
-    public float getTranslateY() {
-        return this.i;
-    }
-
-    public void setPivotX(float f) {
-        if (f != this.d) {
-            this.d = f;
-            c();
-        }
-    }
-
-    public void setPivotY(float f) {
-        if (f != this.e) {
-            this.e = f;
-            c();
-        }
-    }
-
-    public void setRotation(float f) {
-        if (f != this.c) {
-            this.c = f;
-            c();
-        }
-    }
-
-    public void setScaleX(float f) {
-        if (f != this.f) {
-            this.f = f;
-            c();
-        }
-    }
-
-    public void setScaleY(float f) {
-        if (f != this.g) {
-            this.g = f;
-            c();
-        }
-    }
-
-    public void setTranslateX(float f) {
-        if (f != this.h) {
-            this.h = f;
-            c();
-        }
-    }
-
-    public void setTranslateY(float f) {
-        if (f != this.i) {
-            this.i = f;
-            c();
-        }
-    }
-
-    public qcf() {
-        this.a = new Matrix();
-        this.b = new ArrayList();
-        this.c = 0.0f;
-        this.d = 0.0f;
-        this.e = 0.0f;
-        this.f = 1.0f;
-        this.g = 1.0f;
-        this.h = 0.0f;
-        this.i = 0.0f;
-        this.j = new Matrix();
-        this.k = null;
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.b || super.verifyDrawable(drawable);
     }
 }

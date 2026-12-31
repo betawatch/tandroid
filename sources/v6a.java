@@ -1,82 +1,38 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.TouchDelegate;
+import android.view.KeyEvent;
 import android.view.View;
-import android.view.ViewConfiguration;
+import java.util.ArrayList;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class v6a extends TouchDelegate {
-    public final View a;
-    public final Rect b;
-    public final Rect c;
-    public final Rect d;
-    public final int e;
-    public boolean f;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class v6a implements View.OnKeyListener {
+    public boolean a;
+    public final /* synthetic */ HashSet b;
+    public final /* synthetic */ Runnable c;
+    public final /* synthetic */ y6a d;
 
-    public v6a(Rect rect, Rect rect2, View view) {
-        super(rect, view);
-        int scaledTouchSlop = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
-        this.e = scaledTouchSlop;
-        Rect rect3 = new Rect();
-        this.b = rect3;
-        Rect rect4 = new Rect();
-        this.d = rect4;
-        Rect rect5 = new Rect();
-        this.c = rect5;
-        rect3.set(rect);
-        rect4.set(rect);
-        int i = -scaledTouchSlop;
-        rect4.inset(i, i);
-        rect5.set(rect2);
-        this.a = view;
+    public v6a(y6a y6aVar, HashSet hashSet, Runnable runnable) {
+        this.d = y6aVar;
+        this.b = hashSet;
+        this.c = runnable;
     }
 
-    @Override // android.view.TouchDelegate
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean z;
-        boolean z2;
-        int x = (int) motionEvent.getX();
-        int y = (int) motionEvent.getY();
-        int action = motionEvent.getAction();
-        boolean z3 = true;
-        if (action != 0) {
-            if (action == 1 || action == 2) {
-                z2 = this.f;
-                if (z2 && !this.d.contains(x, y)) {
-                    z3 = z2;
-                    z = false;
-                }
-            } else {
-                if (action == 3) {
-                    z2 = this.f;
-                    this.f = false;
-                }
-                z = true;
-                z3 = false;
+    @Override // android.view.View.OnKeyListener
+    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
+        y6a y6aVar = this.d;
+        ArrayList arrayList = y6aVar.e;
+        if (i == 67) {
+            if (keyEvent.getAction() == 0) {
+                this.a = y6aVar.b.length() == 0;
+                return false;
             }
-            z3 = z2;
-            z = true;
-        } else {
-            if (this.b.contains(x, y)) {
-                this.f = true;
-                z = true;
+            if (keyEvent.getAction() == 1 && this.a && !arrayList.isEmpty()) {
+                y6aVar.a((sg5) c50.g(1, arrayList), this.b, this.c);
+                return true;
             }
-            z = true;
-            z3 = false;
         }
-        if (!z3) {
-            return false;
-        }
-        Rect rect = this.c;
-        View view = this.a;
-        if (!z || rect.contains(x, y)) {
-            motionEvent.setLocation(x - rect.left, y - rect.top);
-        } else {
-            motionEvent.setLocation(view.getWidth() / 2, view.getHeight() / 2);
-        }
-        return view.dispatchTouchEvent(motionEvent);
+        return false;
     }
 }

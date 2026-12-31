@@ -1,62 +1,54 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.EditTextBoldCursor;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class cy3 implements yjf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fz3 b;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class cy3 extends FrameLayout {
-    public final EditTextBoldCursor a;
-
-    public cy3(Context context) {
-        super(context);
-        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
-        this.a = editTextBoldCursor;
-        ane.X(editTextBoldCursor, yle.A6, null);
-        ane.D(editTextBoldCursor, yle.B6, null);
-        editTextBoldCursor.setTextSize(1, 16.0f);
-        editTextBoldCursor.setLines(1);
-        editTextBoldCursor.setMaxLines(1);
-        editTextBoldCursor.setSingleLine(true);
-        editTextBoldCursor.setEllipsize(TextUtils.TruncateAt.END);
-        editTextBoldCursor.setGravity((fj6.a0 ? 5 : 3) | 16);
-        editTextBoldCursor.setBackgroundDrawable(null);
-        editTextBoldCursor.setPadding(0, 0, 0, 0);
-        editTextBoldCursor.setInputType(editTextBoldCursor.getInputType() | TLObject.FLAG_14);
-        addView(editTextBoldCursor, euh.d(-1, -1.0f, (fj6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+    public /* synthetic */ cy3(fz3 fz3Var, byte b) {
+        this.a = b;
+        this.b = fz3Var;
     }
 
-    public final void a(String str) {
-        EditTextBoldCursor editTextBoldCursor = this.a;
-        editTextBoldCursor.setText("");
-        editTextBoldCursor.setHint(str);
-        setWillNotDraw(true);
-    }
-
-    public String getText() {
-        return this.a.getText().toString();
-    }
-
-    public EditTextBoldCursor getTextView() {
-        return this.a;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), nm.M(50.0f));
-        this.a.measure(View.MeasureSpec.makeMeasureSpec(((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - nm.M(42.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
-    }
-
-    public void setTextColor(int i) {
-        this.a.setTextColor(i);
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
+    @Override // yjf
+    public final void a(Object obj) {
+        byte b = this.a;
+        fz3 fz3Var = this.b;
+        Integer num = (Integer) obj;
+        switch (b) {
+            case 0:
+                jy0 jy0Var = fz3Var.c;
+                boolean z = fz3Var.t1;
+                boolean z2 = fz3Var.d;
+                if (z != z2) {
+                    fz3Var.t1 = z2;
+                    jy0Var.clearAnimation();
+                    float f = 0.0f;
+                    if (fz3Var.d) {
+                        int i = pm.q.y;
+                        int i2 = fz3Var.e;
+                        f = Math.min(0.0f, Math.max(((i - i2) * 0.3f) - fz3Var.w1, (-i2) / 3.0f));
+                    }
+                    jy0Var.animate().translationY(f).setDuration(250L).setInterpolator(kb.w).start();
+                    break;
+                }
+                break;
+            case 1:
+                tr1 tr1Var = fz3Var.o1;
+                if (!tr1Var.q() && tr1Var.getCurrentPosition() != num.intValue()) {
+                    tr1Var.C(num.intValue());
+                    ez3 ez3Var = fz3Var.p1;
+                    ez3Var.J = num.intValue();
+                    ez3Var.invalidate();
+                    break;
+                }
+                break;
+            default:
+                int intValue = num.intValue();
+                int i3 = fz3.B1;
+                fz3Var.C0(intValue);
+                break;
+        }
     }
 }

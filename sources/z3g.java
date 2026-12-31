@@ -1,35 +1,57 @@
 // default package
 
-import android.view.WindowInsets;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class z3g {
-    public static int a(int i) {
-        int statusBars;
-        int i2 = 0;
-        for (int i3 = 1; i3 <= 512; i3 <<= 1) {
-            if ((i & i3) != 0) {
-                if (i3 == 1) {
-                    statusBars = WindowInsets.Type.statusBars();
-                } else if (i3 == 2) {
-                    statusBars = WindowInsets.Type.navigationBars();
-                } else if (i3 == 4) {
-                    statusBars = WindowInsets.Type.captionBar();
-                } else if (i3 == 8) {
-                    statusBars = WindowInsets.Type.ime();
-                } else if (i3 == 16) {
-                    statusBars = WindowInsets.Type.systemGestures();
-                } else if (i3 == 32) {
-                    statusBars = WindowInsets.Type.mandatorySystemGestures();
-                } else if (i3 == 64) {
-                    statusBars = WindowInsets.Type.tappableElement();
-                } else if (i3 == 128) {
-                    statusBars = WindowInsets.Type.displayCutout();
-                }
-                i2 |= statusBars;
-            }
-        }
-        return i2;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class z3g extends FrameLayout implements tue {
+    public final wue a;
+    public final wf0 b;
+    public final TextView c;
+    public final TextView d;
+
+    public z3g(Context context, wue wueVar) {
+        super(context);
+        this.a = wueVar;
+        wf0 wf0Var = new wf0(context);
+        this.b = wf0Var;
+        wf0Var.setRoundRadius(pm.M(10.0f));
+        addView(wf0Var, g2i.d(28, 28.0f, 19, 18.0f, 0.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, g2i.d(-1, -2.0f, 23, 62.0f, 0.0f, 20.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextSize(1, 16.0f);
+        TextView l = dd8.l(linearLayout, textView, g2i.k(0.0f, 0.0f, 0.0f, 2.0f, -1, -2), context);
+        this.d = l;
+        l.setTextSize(1, 14.0f);
+        linearLayout.addView(l, g2i.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
+        updateColors();
+    }
+
+    @Override // tue
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(ave.A6));
+        hashSet.add(Integer.valueOf(ave.t6));
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(58.0f), TLObject.FLAG_30));
+    }
+
+    @Override // tue
+    public final void updateColors() {
+        int i = ave.A6;
+        wue wueVar = this.a;
+        this.c.setTextColor(ave.u0(i, wueVar));
+        this.d.setTextColor(ave.u0(ave.t6, wueVar));
     }
 }

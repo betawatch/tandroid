@@ -1,19 +1,68 @@
 package j$.util.stream;
 
+import j$.util.Objects;
 import j$.util.Spliterator;
 import java.util.function.Consumer;
+import java.util.function.LongConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class t7 extends u7 implements j$.util.a1 {
-    @Override // j$.util.stream.w7
-    public final Spliterator a(Spliterator spliterator, long j, long j2, long j3, long j4) {
-        return new t7((j$.util.a1) spliterator, j, j2, j3, j4);
+public final class t7 extends g7 implements j$.util.z0 {
+    @Override // j$.util.stream.g7
+    public final void d() {
+        y6 y6Var = new y6();
+        this.h = y6Var;
+        Objects.requireNonNull(y6Var);
+        this.e = this.b.R(new s7(y6Var, (byte) 1));
+        this.f = new j$.time.v((byte) 11, this);
     }
 
-    @Override // j$.util.stream.u7
-    public final Object b() {
-        return new e2((byte) 1);
+    @Override // j$.util.stream.g7
+    public final g7 e(Spliterator spliterator) {
+        return new t7(this.b, spliterator, this.a);
+    }
+
+    @Override // j$.util.c1
+    public final void forEachRemaining(LongConsumer longConsumer) {
+        if (this.h != null || this.i) {
+            while (tryAdvance(longConsumer)) {
+            }
+            return;
+        }
+        Objects.requireNonNull(longConsumer);
+        c();
+        Objects.requireNonNull(longConsumer);
+        s7 s7Var = new s7(longConsumer, (byte) 0);
+        this.b.Q(this.d, s7Var);
+        this.i = true;
+    }
+
+    @Override // j$.util.c1
+    public final boolean tryAdvance(LongConsumer longConsumer) {
+        Objects.requireNonNull(longConsumer);
+        boolean a = a();
+        if (a) {
+            y6 y6Var = (y6) this.h;
+            long j = this.g;
+            int k = y6Var.k(j);
+            longConsumer.accept((y6Var.c == 0 && k == 0) ? ((long[]) y6Var.e)[(int) j] : ((long[][]) y6Var.f)[k][(int) (j - y6Var.d[k])]);
+        }
+        return a;
+    }
+
+    @Override // j$.util.stream.g7, j$.util.Spliterator
+    public final j$.util.z0 trySplit() {
+        return (j$.util.z0) super.trySplit();
+    }
+
+    @Override // j$.util.stream.g7, j$.util.Spliterator
+    public final j$.util.c1 trySplit() {
+        return (j$.util.z0) super.trySplit();
+    }
+
+    @Override // j$.util.stream.g7, j$.util.Spliterator
+    public final Spliterator trySplit() {
+        return (j$.util.z0) super.trySplit();
     }
 
     @Override // j$.util.Spliterator

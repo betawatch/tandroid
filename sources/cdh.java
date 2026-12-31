@@ -1,95 +1,103 @@
 // default package
 
+import java.lang.reflect.InvocationTargetException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
 import java.util.Iterator;
+import java.util.ServiceConfigurationError;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class cdh extends oah {
-    public static final Object[] I;
-    public static final cdh J;
-    public final transient int H;
-    public final transient Object[] s;
-    public final transient int w;
-    public final transient Object[] x;
-    public final transient int y;
-
-    static {
-        Object[] objArr = new Object[0];
-        I = objArr;
-        J = new cdh(0, 0, 0, objArr, objArr);
+public abstract class cdh {
+    public static h21 a(int i, f21 f21Var, int i2) {
+        int i3 = i2 & 2;
+        f21 f21Var2 = f21.a;
+        if (i3 != 0) {
+            f21Var = f21Var2;
+        }
+        if (i == -2) {
+            if (f21Var != f21Var2) {
+                return new zs2(1, f21Var);
+            }
+            ag1.p.getClass();
+            return new h21(zf1.b);
+        }
+        if (i != -1) {
+            return i != 0 ? i != Integer.MAX_VALUE ? f21Var == f21Var2 ? new h21(i) : new zs2(i, f21Var) : new h21(ConnectionsManager.DEFAULT_DATACENTER_ID) : f21Var == f21Var2 ? new h21(0) : new zs2(1, f21Var);
+        }
+        if (f21Var == f21Var2) {
+            return new zs2(1, f21.b);
+        }
+        qf6.j("CONFLATED capacity cannot be used with non-default onBufferOverflow");
+        return null;
     }
 
-    public cdh(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
-        super((byte) 5);
-        this.s = objArr;
-        this.w = i;
-        this.x = objArr2;
-        this.y = i2;
-        this.H = i3;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj != null) {
-            Object[] objArr = this.x;
-            if (objArr.length != 0) {
-                int a = dai.a(obj.hashCode());
-                while (true) {
-                    int i = a & this.y;
-                    Object obj2 = objArr[i];
-                    if (obj2 == null) {
-                        return false;
-                    }
-                    if (obj2.equals(obj)) {
-                        return true;
-                    }
-                    a = i + 1;
+    public static zah b() {
+        String str;
+        ClassLoader classLoader = cdh.class.getClassLoader();
+        if (zah.class.equals(zah.class)) {
+            str = "com.google.protobuf.BlazeGeneratedExtensionRegistryLiteLoader";
+        } else {
+            if (!zah.class.getPackage().equals(cdh.class.getPackage())) {
+                qf6.j(zah.class.getName());
+                return null;
+            }
+            str = zah.class.getPackage().getName() + ".BlazeGenerated" + zah.class.getSimpleName() + "Loader";
+        }
+        try {
+            try {
+                try {
+                    os2.u(Class.forName(str, true, classLoader).getConstructor(null).newInstance(null));
+                    throw null;
+                } catch (IllegalAccessException e) {
+                    throw new IllegalStateException(e);
+                } catch (InstantiationException e2) {
+                    throw new IllegalStateException(e2);
                 }
+            } catch (NoSuchMethodException e3) {
+                throw new IllegalStateException(e3);
+            } catch (InvocationTargetException e4) {
+                throw new IllegalStateException(e4);
+            }
+        } catch (ClassNotFoundException unused) {
+            try {
+                Iterator it = Arrays.asList(new cdh[0]).iterator();
+                ArrayList arrayList = new ArrayList();
+                while (it.hasNext()) {
+                    try {
+                        if (it.next() == null) {
+                            throw null;
+                        }
+                        throw new ClassCastException();
+                    } catch (ServiceConfigurationError e5) {
+                        Logger.getLogger(o9h.class.getName()).logp(Level.SEVERE, "com.google.protobuf.GeneratedExtensionRegistryLoader", "load", "Unable to load ".concat(zah.class.getSimpleName()), (Throwable) e5);
+                    }
+                }
+                if (arrayList.size() == 1) {
+                    return (zah) arrayList.get(0);
+                }
+                if (arrayList.size() == 0) {
+                    return null;
+                }
+                try {
+                    return (zah) zah.class.getMethod("combine", Collection.class).invoke(null, arrayList);
+                } catch (IllegalAccessException e6) {
+                    qba.p(e6);
+                    return null;
+                } catch (NoSuchMethodException e7) {
+                    qba.p(e7);
+                    return null;
+                } catch (InvocationTargetException e8) {
+                    qba.p(e8);
+                    return null;
+                }
+            } catch (Throwable th) {
+                throw new ServiceConfigurationError(th.getMessage(), th);
             }
         }
-        return false;
-    }
-
-    @Override // oah, java.util.Collection, java.util.Set
-    public final int hashCode() {
-        return this.w;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        s9h s9hVar = this.n;
-        if (s9hVar == null) {
-            s9hVar = s9h.z(this.H, this.s);
-            this.n = s9hVar;
-        }
-        return s9hVar.listIterator(0);
-    }
-
-    @Override // o5g
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.s;
-        int i = this.H;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // o5g
-    public final int q() {
-        return this.H;
-    }
-
-    @Override // o5g
-    public final int s() {
-        return 0;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.H;
-    }
-
-    @Override // o5g
-    public final Object[] x() {
-        return this.s;
     }
 }

@@ -1,56 +1,35 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public abstract class lyb extends TLObject {
-    public String about;
-    public boolean can_refulfill_subscription;
-    public boolean channel;
-    public bxb chat;
-    public int color;
-    public int expires;
-    public boolean fake;
-    public boolean megagroup;
-    public ArrayList<k2d> participants = new ArrayList<>();
-    public int participants_count;
-    public TLRPC.Photo photo;
-    public boolean request_needed;
-    public boolean scam;
-    public long subscription_form_id;
-    public jtc subscription_pricing;
-    public String title;
-    public boolean verified;
+    public double _long;
+    public long access_hash;
+    public int accuracy_radius;
+    public double lat;
 
-    public static lyb TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject qybVar;
+    public static lyb a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject nybVar;
         switch (i) {
-            case -840897472:
-                qybVar = new qyb();
+            case -1297942941:
+                nybVar = new nyb();
                 break;
-            case -26920803:
-                qybVar = new ryb();
+            case 43446532:
+                nybVar = new pyb((byte) 0);
                 break;
-            case TLRPC.TL_chatInvite_layer165.constructor /* 806110401 */:
-                qybVar = new TLRPC.TL_chatInvite_layer165();
+            case 286776671:
+                nybVar = new oyb();
                 break;
-            case 1516793212:
-                qybVar = new oyb();
-                break;
-            case nyb.constructor /* 1553807106 */:
-                qybVar = new nyb();
-                break;
-            case 1634294960:
-                qybVar = new pyb();
+            case 541710092:
+                nybVar = new pyb((byte) 1);
                 break;
             default:
-                qybVar = null;
+                nybVar = null;
                 break;
         }
-        return (lyb) TLObject.TLdeserialize("ChatInvite", qybVar, inputSerializedData, i, z);
+        return (lyb) TLObject.TLdeserialize("GeoPoint", nybVar, inputSerializedData, i, z);
     }
 }

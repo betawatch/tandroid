@@ -1,36 +1,56 @@
 // default package
 
+import java.io.File;
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class vjc extends TLObject {
-    public int expires_date;
-    public String provider;
-    public String session_id;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public abstract class vjc extends TLObject {
+    public int flags;
+    public File local;
+    public boolean part;
+    public boolean rtl;
     public String url;
+    public boolean v2;
+    public int views;
+    public boolean web;
+    public ArrayList<wjc> blocks = new ArrayList<>();
+    public ArrayList<TLRPC.Photo> photos = new ArrayList<>();
+    public ArrayList<TLRPC.Document> documents = new ArrayList<>();
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "onrampSession";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.provider = inputSerializedData.readString(z);
-        this.session_id = inputSerializedData.readString(z);
-        this.url = inputSerializedData.readString(z);
-        this.expires_date = inputSerializedData.readInt32(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-773575132);
-        outputSerializedData.writeString(this.provider);
-        outputSerializedData.writeString(this.session_id);
-        outputSerializedData.writeString(this.url);
-        outputSerializedData.writeInt32(this.expires_date);
+    public static vjc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        mmc tL_pagePart_layer67;
+        switch (i) {
+            case TL_iv.TL_pagePart_layer67.constructor /* -1913754556 */:
+                tL_pagePart_layer67 = new TL_iv.TL_pagePart_layer67();
+                break;
+            case TL_iv.TL_pagePart_layer82.constructor /* -1908433218 */:
+                tL_pagePart_layer67 = new TL_iv.TL_pagePart_layer82();
+                break;
+            case mmc.constructor /* -1738178803 */:
+                tL_pagePart_layer67 = new mmc();
+                break;
+            case -1366746132:
+                tL_pagePart_layer67 = new nmc();
+                break;
+            case TL_iv.TL_pageFull_layer67.constructor /* -677274263 */:
+                tL_pagePart_layer67 = new TL_iv.TL_pageFull_layer67();
+                break;
+            case -241590104:
+                tL_pagePart_layer67 = new omc();
+                tL_pagePart_layer67.url = "";
+                break;
+            case TL_iv.TL_pageFull_layer82.constructor /* 1433323434 */:
+                tL_pagePart_layer67 = new TL_iv.TL_pageFull_layer82();
+                break;
+            default:
+                tL_pagePart_layer67 = null;
+                break;
+        }
+        return (vjc) TLObject.TLdeserialize("Page", tL_pagePart_layer67, inputSerializedData, i, z);
     }
 }

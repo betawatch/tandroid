@@ -1,46 +1,92 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Bundle;
-import androidx.core.graphics.drawable.IconCompat;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public final class gx7 {
-    public final Bundle a;
-    public IconCompat b;
-    public final qj9[] c;
-    public final boolean d;
-    public final boolean e;
-    public final byte f;
-    public final int g;
-    public final CharSequence h;
-    public final PendingIntent i;
+    public static final byte[] d = {79, 103, 103, 83, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 28, -43, -59, -9, 1, 19, 79, 112, 117, 115, 72, 101, 97, 100, 1, 2, 56, 1, Byte.MIN_VALUE, -69, 0, 0, 0, 0, 0};
+    public static final byte[] e = {79, 103, 103, 83, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 11, -103, 87, 83, 1, 16, 79, 112, 117, 115, 84, 97, 103, 115, 0, 0, 0, 0, 0, 0, 0, 0};
+    public ByteBuffer a;
+    public int b;
+    public int c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public gx7(IconCompat iconCompat, CharSequence charSequence, PendingIntent pendingIntent, Bundle bundle, qj9[] qj9VarArr, boolean z, int i, boolean z2) {
-        this.e = true;
-        this.b = iconCompat;
-        if (iconCompat != null && iconCompat.i() == 2) {
-            this.g = iconCompat.g();
+    public gx7(ByteBuffer byteBuffer, byte b) {
+        switch (b) {
+            case 2:
+                this.c = 0;
+                this.a = byteBuffer;
+                this.b = byteBuffer.position();
+                break;
+            default:
+                this.a = byteBuffer;
+                this.b = byteBuffer.position();
+                break;
         }
-        this.h = rx7.c(charSequence);
-        this.i = pendingIntent;
-        this.a = bundle;
-        this.c = qj9VarArr;
-        this.d = z;
-        this.f = i;
-        this.e = z2;
     }
 
-    public final IconCompat a() {
-        int i;
-        IconCompat iconCompat = this.b;
-        if (iconCompat != null || (i = this.g) == 0) {
-            return iconCompat;
+    public static void d(ByteBuffer byteBuffer, long j, int i, int i2, boolean z) {
+        byteBuffer.put((byte) 79);
+        byteBuffer.put((byte) 103);
+        byteBuffer.put((byte) 103);
+        byteBuffer.put((byte) 83);
+        byteBuffer.put((byte) 0);
+        byteBuffer.put(z ? (byte) 2 : (byte) 0);
+        byteBuffer.putLong(j);
+        byteBuffer.putInt(0);
+        byteBuffer.putInt(i);
+        byteBuffer.putInt(0);
+        byteBuffer.put(dei.a(i2));
+    }
+
+    public final int a(int i) {
+        int a;
+        ByteBuffer byteBuffer = this.a;
+        int i2 = this.b;
+        int i3 = byteBuffer.get((this.c / 8) + i2);
+        if (i3 < 0) {
+            i3 += 256;
         }
-        IconCompat e = IconCompat.e(null, "", i);
-        this.b = e;
-        return e;
+        int i4 = this.c;
+        int i5 = 8 - (i4 % 8);
+        if (i <= i5) {
+            a = ((i3 << (i4 % 8)) & ws7.d4) >> ((i5 - i) + (i4 % 8));
+            this.c = i4 + i;
+        } else {
+            int i6 = i - i5;
+            a = (a(i5) << i6) + a(i6);
+        }
+        byteBuffer.position(i2 + ((int) Math.ceil(this.c / 8.0d)));
+        return a;
+    }
+
+    public final boolean b() {
+        return a(1) == 1;
+    }
+
+    public final void c(int i, int i2) {
+        int i3 = this.b;
+        ByteBuffer byteBuffer = this.a;
+        int i4 = this.c;
+        int i5 = 8 - (i4 % 8);
+        if (i2 <= i5) {
+            int i6 = byteBuffer.get((i4 / 8) + i3);
+            if (i6 < 0) {
+                i6 += 256;
+            }
+            int i7 = i6 + (i << (i5 - i2));
+            int i8 = (this.c / 8) + i3;
+            if (i7 > 127) {
+                i7 -= 256;
+            }
+            byteBuffer.put(i8, (byte) i7);
+            this.c += i2;
+        } else {
+            int i9 = i2 - i5;
+            c(i >> i9, i5);
+            c(i & ((1 << i9) - 1), i9);
+        }
+        int i10 = this.c;
+        byteBuffer.position((i10 / 8) + i3 + (i10 % 8 <= 0 ? 0 : 1));
     }
 }

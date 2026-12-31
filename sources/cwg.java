@@ -1,17 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class cwg {
-    public static final wvg a;
-    public static final wvg b;
+public final class cwg implements lw7 {
+    public static final cwg a = new cwg();
 
     static {
-        wvg wvgVar = null;
-        try {
-            wvgVar = (wvg) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        emg.o(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, new tkg(1)), 2)), 3)), 4)));
+    }
+
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        a = wvgVar;
-        b = new wvg();
+        throw null;
     }
 }

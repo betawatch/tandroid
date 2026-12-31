@@ -1,101 +1,45 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.SurfaceView;
-import android.view.TextureView;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-import org.telegram.ui.PhotoViewer;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class fm8 extends ry {
-    public final /* synthetic */ byte h;
-    public final /* synthetic */ Object n;
+public final class fm8 {
+    public final double a;
+    public final double b;
+    public final double c;
+    public boolean d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ fm8(byte b, Context context, Object obj) {
-        super(context);
-        this.h = b;
-        this.n = obj;
+    public fm8(double d, double d2, double d3, int i) {
+        this.a = d;
+        this.b = d2;
+        this.c = d3;
+        this.d = true;
     }
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        switch (this.h) {
-            case 0:
-                Drawable[] drawableArr = PhotoViewer.m9;
-                super.draw(canvas);
-                break;
-            default:
-                super.draw(canvas);
-                break;
-        }
+    public final float a(fm8 fm8Var) {
+        return (float) Math.sqrt(Math.pow(this.c - fm8Var.c, 2.0d) + Math.pow(this.b - fm8Var.b, 2.0d) + Math.pow(this.a - fm8Var.a, 2.0d));
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.h) {
-            case 0:
-                PhotoViewer photoViewer = (PhotoViewer) this.n;
-                if (view == photoViewer.H3 && photoViewer.j4) {
-                    return true;
-                }
-                return super.drawChild(canvas, view, j);
-            default:
-                return super.drawChild(canvas, view, j);
-        }
+    public final fm8 b(fm8 fm8Var) {
+        return new fm8((this.a + fm8Var.a) * 0.5d, (this.b + fm8Var.b) * 0.5d, (this.c + fm8Var.c) * 0.5d);
     }
 
-    @Override // ry, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        byte b = this.h;
-        Object obj = this.n;
-        switch (b) {
-            case 0:
-                super.onMeasure(i, i2);
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                ImageView imageView = photoViewer.A3;
-                if (imageView != null) {
-                    ViewGroup.LayoutParams layoutParams = imageView.getLayoutParams();
-                    layoutParams.width = getMeasuredWidth();
-                    layoutParams.height = getMeasuredHeight();
-                }
-                TextureView textureView = photoViewer.F2;
-                if (textureView instanceof udf) {
-                    textureView.setPivotX(textureView.getMeasuredWidth() / 2);
-                    photoViewer.I2.setPivotX(photoViewer.F2.getMeasuredWidth() / 2);
-                } else {
-                    if (textureView != null) {
-                        textureView.setPivotX(0.0f);
-                    }
-                    SurfaceView surfaceView = photoViewer.G2;
-                    if (surfaceView != null) {
-                        surfaceView.setPivotX(0.0f);
-                    }
-                    photoViewer.I2.setPivotX(0.0f);
-                }
-                photoViewer.t();
-                break;
-            default:
-                super.onMeasure(i, i2);
-                vzf vzfVar = (vzf) obj;
-                if (vzfVar.f != null) {
-                    ViewGroup.LayoutParams layoutParams2 = vzfVar.d.getLayoutParams();
-                    layoutParams2.width = getMeasuredWidth();
-                    layoutParams2.height = getMeasuredHeight();
-                    ImageView imageView2 = vzfVar.e;
-                    if (imageView2 != null) {
-                        ViewGroup.LayoutParams layoutParams3 = imageView2.getLayoutParams();
-                        layoutParams3.width = getMeasuredWidth();
-                        layoutParams3.height = getMeasuredHeight();
-                        break;
-                    }
-                }
-                break;
+    public final boolean equals(Object obj) {
+        if (obj == null) {
+            return false;
         }
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof fm8)) {
+            return false;
+        }
+        fm8 fm8Var = (fm8) obj;
+        return this.a == fm8Var.a && this.b == fm8Var.b && this.c == fm8Var.c;
+    }
+
+    public fm8(double d, double d2, double d3) {
+        this.a = d;
+        this.b = d2;
+        this.c = d3;
     }
 }

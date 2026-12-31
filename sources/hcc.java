@@ -1,38 +1,29 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class hcc extends TLObject {
-    public ArrayList<u0c> attributes;
-    public String mime_type;
-    public int size;
-    public String url;
+public final class hcc extends gac {
+    public boolean new_value;
+    public boolean prev_value;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "inputWebDocument";
+        return "messageActionNoForwardsToggle";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.url = inputSerializedData.readString(z);
-        this.size = inputSerializedData.readInt32(z);
-        this.mime_type = inputSerializedData.readString(z);
-        this.attributes = Vector.deserialize(inputSerializedData, new nfe((byte) 7), z);
+        this.prev_value = inputSerializedData.readBool(z);
+        this.new_value = inputSerializedData.readBool(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1678949555);
-        outputSerializedData.writeString(this.url);
-        outputSerializedData.writeInt32(this.size);
-        outputSerializedData.writeString(this.mime_type);
-        Vector.serialize(outputSerializedData, this.attributes);
+        outputSerializedData.writeInt32(-1082301070);
+        outputSerializedData.writeBool(this.prev_value);
+        outputSerializedData.writeBool(this.new_value);
     }
 }

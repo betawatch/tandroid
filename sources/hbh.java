@@ -1,14 +1,19 @@
 // default package
 
-import java.nio.charset.Charset;
-
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class hbh {
-    public static final Object a;
+public final class hbh implements lw7 {
+    public static final hbh a = new hbh();
 
     static {
-        Charset.forName("UTF-8");
-        Charset.forName("ISO-8859-1");
-        a = new Object();
+        emg.o(loa.q(ykg.class, emg.k(loa.q(ykg.class, new xjg(1)), 2)));
+    }
+
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

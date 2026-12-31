@@ -1,19 +1,21 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class ec8 extends c4 {
-    public static final Parcelable.Creator<ec8> CREATOR = new rli((byte) 16);
-    public PendingIntent a;
+public final class ec8 {
+    public final String a;
+    public final long b;
+    public final List c;
+    public final List d;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.k(parcel, 1, this.a, i);
-        n0i.s(parcel, r);
+    public ec8(String str, long j, ArrayList arrayList, List list) {
+        this.a = str;
+        this.b = j;
+        this.c = DesugarCollections.unmodifiableList(arrayList);
+        this.d = DesugarCollections.unmodifiableList(list);
     }
 }

@@ -1,147 +1,52 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.Collections;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class tj3 extends ch9 {
-    public final /* synthetic */ byte i3;
-    public final /* synthetic */ rl3 j3;
+public final class tj3 extends gp {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ jl3 c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ tj3(rl3 rl3Var, Context context, byte b) {
-        super(context, null);
-        this.i3 = b;
-        this.j3 = rl3Var;
-    }
-
-    @Override // ch9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        switch (this.i3) {
+    public tj3(jl3 jl3Var, byte b) {
+        super("animationValue", (byte) 0);
+        this.b = b;
+        switch (b) {
             case 1:
-                rl3 rl3Var = this.j3;
-                ArrayList arrayList = rl3Var.T;
-                arrayList.clear();
-                int i = 0;
-                for (int i2 = 0; i2 < getChildCount(); i2++) {
-                    zj3 zj3Var = (zj3) getChildAt(i2);
-                    int U = RecyclerView.U(zj3Var);
-                    zj3Var.b = U;
-                    boolean z = true;
-                    zj3Var.a = true;
-                    zj3Var.d = U == 0;
-                    if (U != rl3Var.H.size() - 1) {
-                        z = false;
-                    }
-                    zj3Var.c = z;
-                    arrayList.add(zj3Var);
-                }
-                Collections.sort(arrayList, rl3Var.A0);
-                while (i < arrayList.size()) {
-                    zj3 zj3Var2 = (zj3) arrayList.get(i);
-                    int save = canvas.save();
-                    canvas.translate(zj3Var2.getX(), zj3Var2.getY());
-                    if (zj3Var2.getAlpha() != 1.0f) {
-                        canvas2 = canvas;
-                        canvas2.saveLayerAlpha(-nm.M(4.0f), -nm.M(4.0f), nm.M(50.0f), nm.M(50.0f), (int) (zj3Var2.getAlpha() * 255.0f), 31);
-                    } else {
-                        canvas2 = canvas;
-                    }
-                    canvas2.scale(zj3Var2.getScaleX(), zj3Var2.getScaleY(), nm.M(14.0f), zj3Var2.getCy());
-                    zj3Var2.draw(canvas2);
-                    canvas2.restoreToCount(save);
-                    i++;
-                    canvas = canvas2;
-                }
+                this.c = jl3Var;
+                super("viewPagerTranslation", (byte) 0);
                 break;
             default:
-                super.dispatchDraw(canvas);
+                this.c = jl3Var;
                 break;
         }
     }
 
-    @Override // ch9, android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.i3) {
+    @Override // gp
+    public final void c(Object obj, float f) {
+        switch (this.b) {
             case 0:
-                if (motionEvent.getAction() == 0) {
-                    rl3 rl3Var = this.j3;
-                    if (rl3Var.g0 > 0.2f || rl3Var.getAlpha() == 0.0f) {
-                        return false;
-                    }
-                }
-                return super.dispatchTouchEvent(motionEvent);
+                ((jl3) obj).f5(f);
+                break;
             default:
-                return false;
+                jl3 jl3Var = this.c;
+                jl3Var.M0 = f;
+                ((View) obj).setTranslationY(jl3Var.N0 + f);
+                jl3Var.i3();
+                break;
         }
     }
 
-    @Override // ch9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.i3) {
+    @Override // android.util.Property
+    public final Object get(Object obj) {
+        byte b = this.b;
+        jl3 jl3Var = this.c;
+        switch (b) {
             case 0:
-                if (!this.j3.T.contains(view)) {
-                    break;
-                }
-                break;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override // ch9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        switch (this.i3) {
-            case 1:
-                return false;
+                return Float.valueOf(jl3Var.R);
             default:
-                return super.onInterceptTouchEvent(motionEvent);
-        }
-    }
-
-    @Override // ch9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.i3) {
-            case 0:
-                ArrayList arrayList = this.j3.f0;
-                super.onLayout(z, i, i2, i3, i4);
-                for (int i5 = 0; i5 < arrayList.size(); i5++) {
-                    ((Runnable) arrayList.get(i5)).run();
-                }
-                arrayList.clear();
-                break;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                break;
-        }
-    }
-
-    @Override // ch9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.i3) {
-            case 1:
-                return false;
-            default:
-                return super.onTouchEvent(motionEvent);
-        }
-    }
-
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void q0(int i) {
-        switch (this.i3) {
-            case 1:
-                an5 an5Var = this.j3.N;
-                if (an5Var != null) {
-                    an5Var.f(true);
-                    break;
-                }
-                break;
+                return Float.valueOf(jl3Var.M0);
         }
     }
 }

@@ -3,9 +3,9 @@ package j$.util.stream;
 import j$.util.Spliterator;
 import java.util.function.LongConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class q0 extends s0 implements m5 {
+public final class q0 extends s0 implements o5 {
     public final LongConsumer b;
 
     public q0(LongConsumer longConsumer, boolean z) {
@@ -13,13 +13,13 @@ public final class q0 extends s0 implements m5 {
         this.b = longConsumer;
     }
 
-    @Override // j$.util.stream.h8
+    @Override // j$.util.stream.l8
     public final Object a(a aVar, Spliterator spliterator) {
         aVar.Q(spliterator, this);
         return null;
     }
 
-    @Override // j$.util.stream.s0, j$.util.stream.n5
+    @Override // j$.util.stream.s0, j$.util.stream.p5
     public final void accept(long j) {
         this.b.accept(j);
     }
@@ -28,7 +28,7 @@ public final class q0 extends s0 implements m5 {
         return j$.time.a.c(this, longConsumer);
     }
 
-    @Override // j$.util.stream.h8
+    @Override // j$.util.stream.l8
     public final /* bridge */ /* synthetic */ Object b(a aVar, Spliterator spliterator) {
         d(aVar, spliterator);
         return null;
@@ -39,9 +39,9 @@ public final class q0 extends s0 implements m5 {
         return null;
     }
 
-    @Override // j$.util.stream.m5
+    @Override // j$.util.stream.o5
     public final /* synthetic */ void x(Long l) {
-        w3.i(this, l);
+        x3.i(this, l);
     }
 
     @Override // java.util.function.Consumer

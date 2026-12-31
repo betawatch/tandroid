@@ -1,63 +1,13 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class e70 extends f70 {
-    public static final Parcelable.Creator<e70> CREATOR = new mnh((byte) 25);
-    public final x74 a;
-    public final String b;
-    public final int c;
+public final class e70 implements lw7 {
+    public static final e70 a = new e70();
+    public static final hd4 b = hd4.c("logRequest");
 
-    public e70(int i, int i2, String str) {
-        try {
-            this.a = x74.a(i);
-            this.b = str;
-            this.c = i2;
-        } catch (w74 e) {
-            throw new IllegalArgumentException(e);
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof e70)) {
-            return false;
-        }
-        e70 e70Var = (e70) obj;
-        return kxh.a(this.a, e70Var.a) && kxh.a(this.b, e70Var.b) && kxh.a(Integer.valueOf(this.c), Integer.valueOf(e70Var.c));
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, Integer.valueOf(this.c)});
-    }
-
-    public final String toString() {
-        sbg sbgVar = new sbg(getClass().getSimpleName(), (byte) 7);
-        String valueOf = String.valueOf((int) this.a.a);
-        qig qigVar = new qig((byte) 6);
-        ((sbg) sbgVar.d).d = qigVar;
-        sbgVar.d = qigVar;
-        qigVar.b = valueOf;
-        qigVar.c = "errorCode";
-        String str = this.b;
-        if (str != null) {
-            sbgVar.c(str, "errorMessage");
-        }
-        return sbgVar.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        byte b = this.a.a;
-        n0i.q(parcel, 2, 4);
-        parcel.writeInt(b);
-        n0i.l(parcel, 3, this.b);
-        n0i.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        n0i.s(parcel, r);
+    @Override // u44
+    public final void a(Object obj, Object obj2) {
+        ((mw7) obj2).a(b, ((v90) ((ui0) obj)).a);
     }
 }

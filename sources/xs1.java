@@ -1,21 +1,34 @@
 // default package
 
-import android.content.Context;
+import android.app.Activity;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class xs1 extends fw1 {
-    public final /* synthetic */ yv1 Q;
+public final class xs1 extends ote {
+    public final /* synthetic */ wu1 O;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xs1(yv1 yv1Var, Context context, ule uleVar, ur1 ur1Var, kn0 kn0Var) {
-        super(context, uleVar, ur1Var, kn0Var);
-        this.Q = yv1Var;
+    public xs1(wu1 wu1Var, wue wueVar, Activity activity) {
+        super(activity, wueVar);
+        this.O = wu1Var;
     }
 
-    @Override // fw1, android.view.View
-    public final void setVisibility(int i) {
-        super.setVisibility(i);
-        this.Q.Sd.s(3, i == 0, getMeasuredWidth() > 0);
+    public final void d() {
+        int i = -(pm.M(16.0f) + getMeasuredHeight());
+        wu1 wu1Var = this.O;
+        setTranslationY((wu1Var.e0.getTop() - wu1Var.q1.getMeasuredHeight()) - ((1.0f - getPrepareProgress()) * (r2 + i)));
+    }
+
+    @Override // ote, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        d();
+    }
+
+    @Override // ote, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        d();
     }
 }

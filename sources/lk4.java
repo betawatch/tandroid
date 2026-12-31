@@ -1,59 +1,76 @@
 // default package
 
-import org.telegram.utils.twidget.z;
+import android.content.Context;
+import android.hardware.fingerprint.FingerprintManager;
+import android.os.Build;
+import android.os.CancellationSignal;
+import java.security.Signature;
+import javax.crypto.Cipher;
+import javax.crypto.Mac;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lk4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ Object e;
-
-    public /* synthetic */ lk4(Object obj, boolean z, boolean z2, boolean z3, byte b) {
-        this.a = b;
-        this.e = obj;
-        this.b = z;
-        this.c = z2;
-        this.d = z3;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public abstract class lk4 {
+    public static void a(Object obj, Object obj2, CancellationSignal cancellationSignal, kk4 kk4Var) {
+        ((FingerprintManager) obj).authenticate((FingerprintManager.CryptoObject) obj2, cancellationSignal, 0, kk4Var, null);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        f2g f2gVar;
-        k2g k2gVar;
-        switch (this.a) {
-            case 0:
-                mk4 mk4Var = (mk4) this.e;
-                boolean z = this.b;
-                boolean z2 = this.c;
-                boolean z3 = this.d;
-                if (z) {
-                    qk4 qk4Var = mk4Var.N;
-                    qk4Var.a = true;
-                    qk4Var.b = true;
-                }
-                if (z2) {
-                    mk4Var.y = true;
-                }
-                long currentTimeMillis = System.currentTimeMillis();
-                if (z3 || Math.abs(mk4Var.e0 - currentTimeMillis) > 30) {
-                    mk4Var.e0 = currentTimeMillis;
-                    mk4Var.h0.run();
-                    break;
-                }
-                break;
-            default:
-                z zVar = (z) this.e;
-                boolean z4 = this.b;
-                boolean z5 = this.c;
-                boolean z6 = this.d;
-                if (!zVar.A && (f2gVar = zVar.R) != null && (k2gVar = f2gVar.g) != null && k2gVar.w && !k2gVar.x) {
-                    k2gVar.l(z4, z5, z6);
-                    break;
-                }
-                break;
+    public static FingerprintManager.CryptoObject b(Object obj) {
+        return ((FingerprintManager.AuthenticationResult) obj).getCryptoObject();
+    }
+
+    public static FingerprintManager c(Context context) {
+        int i = Build.VERSION.SDK_INT;
+        if (i == 23) {
+            return (FingerprintManager) context.getSystemService(FingerprintManager.class);
         }
+        if (i <= 23 || !context.getPackageManager().hasSystemFeature("android.hardware.fingerprint")) {
+            return null;
+        }
+        return (FingerprintManager) context.getSystemService(FingerprintManager.class);
+    }
+
+    public static boolean d(Object obj) {
+        return ((FingerprintManager) obj).hasEnrolledFingerprints();
+    }
+
+    public static boolean e(Object obj) {
+        return ((FingerprintManager) obj).isHardwareDetected();
+    }
+
+    public static oh2 f(Object obj) {
+        FingerprintManager.CryptoObject cryptoObject = (FingerprintManager.CryptoObject) obj;
+        if (cryptoObject == null) {
+            return null;
+        }
+        if (cryptoObject.getCipher() != null) {
+            return new oh2(cryptoObject.getCipher());
+        }
+        if (cryptoObject.getSignature() != null) {
+            return new oh2(cryptoObject.getSignature());
+        }
+        if (cryptoObject.getMac() != null) {
+            return new oh2(cryptoObject.getMac());
+        }
+        return null;
+    }
+
+    public static FingerprintManager.CryptoObject g(oh2 oh2Var) {
+        if (oh2Var == null) {
+            return null;
+        }
+        Mac mac = (Mac) oh2Var.d;
+        Signature signature = (Signature) oh2Var.b;
+        Cipher cipher = (Cipher) oh2Var.c;
+        if (cipher != null) {
+            return new FingerprintManager.CryptoObject(cipher);
+        }
+        if (signature != null) {
+            return new FingerprintManager.CryptoObject(signature);
+        }
+        if (mac != null) {
+            return new FingerprintManager.CryptoObject(mac);
+        }
+        return null;
     }
 }

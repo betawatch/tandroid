@@ -1,32 +1,23 @@
 // default package
 
-import java.io.IOException;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class hl2 {
+    public final il2 a;
+    public final int b;
+    public final int c;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class hl2 extends IOException {
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public hl2(long j, int i, long j2) {
-        super("Illegal clipping: ".concat(r4));
-        String str;
-        if (i != 0) {
-            if (i == 1) {
-                str = "not seekable to start";
-            } else if (i != 2) {
-                str = "unknown";
-            } else {
-                wyh.q((j == -9223372036854775807L || j2 == -9223372036854775807L) ? false : true);
-                str = "start exceeds end. Start time: " + j + ", End time: " + j2;
-            }
-        } else {
-            str = "invalid period count";
-        }
+    public hl2(il2 il2Var, int i, int i2) {
+        this.a = il2Var;
+        this.b = i;
+        this.c = i2;
     }
 
-    public hl2(int i) {
-        this(-9223372036854775807L, i, -9223372036854775807L);
+    public final float a(float f) {
+        return (f / this.a.d[this.c]) * this.b;
+    }
+
+    public final float b(float f) {
+        return (f / this.a.d[this.c]) * (this.b + 1);
     }
 }

@@ -1,38 +1,33 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import java.util.ArrayList;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class f78 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q78 b;
-
-    public /* synthetic */ f78(q78 q78Var, byte b) {
-        this.a = b;
-        this.b = q78Var;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public abstract class f78 {
+    static {
+        Pattern.compile("(....|\\.\\.)(\\[(.*)\\])?");
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        q78 q78Var = this.b;
-        switch (b) {
-            case 0:
-                q78Var.H1 = 0.0f;
-                q78Var.F1.setAlpha(1.0f);
-                q78Var.F1.setVisibility(8);
-                q78Var.F1.k();
-                break;
-            case 1:
-                q78Var.Z1.setTranslationY(0.0f);
-                break;
-            default:
-                q78Var.c2 = false;
-                q78Var.Z1.setTranslationY(0.0f);
-                q78Var.n0();
-                break;
+    public static String a(vz0 vz0Var, String str) {
+        zv2 parent = vz0Var.getParent();
+        ArrayList arrayList = ((si0) parent).b;
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            vz0 vz0Var2 = (vz0) obj;
+            if (vz0Var2.getType().equals(vz0Var.getType())) {
+                if (vz0Var2 == vz0Var) {
+                    break;
+                }
+                i++;
+            }
         }
+        String concat = String.format("/%s[%d]", vz0Var.getType(), Integer.valueOf(i)).concat(str);
+        return parent instanceof vz0 ? a((vz0) parent, concat) : concat;
     }
 }

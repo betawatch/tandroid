@@ -1,21 +1,30 @@
 // default package
 
-import android.opengl.GLES20;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class fy9 {
+    public static final fy9 a;
+    public static final fy9 b;
+    public static final fy9 c;
+    public static final /* synthetic */ fy9[] d;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class fy9 extends dy9 {
-    public final int e;
-    public final int f;
-    public final int g;
+    static {
+        fy9 fy9Var = new fy9("NETWORK_UNMETERED", 0);
+        a = fy9Var;
+        fy9 fy9Var2 = new fy9("DEVICE_IDLE", 1);
+        b = fy9Var2;
+        fy9 fy9Var3 = new fy9("DEVICE_CHARGING", 2);
+        c = fy9Var3;
+        d = new fy9[]{fy9Var, fy9Var2, fy9Var3};
+    }
 
-    public fy9() {
-        super("#extension GL_OES_EGL_image_external : require\nprecision mediump float;\nvarying vec2 vTextureCoord;\nvarying vec2 vScreenTextureCoord;\nuniform samplerExternalOES sTexture;\nuniform sampler2D hTexture;\nuniform vec2 sampleStepX;\nuniform vec2 sampleStepY;\nuniform float historyWeight;\nvoid main() {\n    vec3 current = texture2D(sTexture, vTextureCoord).rgb * 0.25;\n    current += (texture2D(sTexture, vTextureCoord + sampleStepX).rgb\n            + texture2D(sTexture, vTextureCoord - sampleStepX).rgb\n            + texture2D(sTexture, vTextureCoord + sampleStepY).rgb\n            + texture2D(sTexture, vTextureCoord - sampleStepY).rgb) * 0.125;\n    current += (texture2D(sTexture, vTextureCoord + sampleStepX + sampleStepY).rgb\n            + texture2D(sTexture, vTextureCoord + sampleStepX - sampleStepY).rgb\n            + texture2D(sTexture, vTextureCoord - sampleStepX + sampleStepY).rgb\n            + texture2D(sTexture, vTextureCoord - sampleStepX - sampleStepY).rgb) * 0.0625;\n    vec3 history = texture2D(hTexture, vScreenTextureCoord).rgb;\n    float difference = dot(abs(current - history), vec3(0.333333));\n    float motion = smoothstep(0.035, 0.18, difference);\n    float weight = mix(historyWeight, historyWeight * 0.65, motion);\n    gl_FragColor = vec4(mix(current, history, weight), 1.0);\n}\n", (byte) 0);
-        int glGetUniformLocation = GLES20.glGetUniformLocation(this.a, "hTexture");
-        this.e = GLES20.glGetUniformLocation(this.a, "sampleStepX");
-        this.f = GLES20.glGetUniformLocation(this.a, "sampleStepY");
-        this.g = GLES20.glGetUniformLocation(this.a, "historyWeight");
-        GLES20.glUseProgram(this.a);
-        GLES20.glUniform1i(glGetUniformLocation, 1);
+    public static fy9 valueOf(String str) {
+        return (fy9) Enum.valueOf(fy9.class, str);
+    }
+
+    public static fy9[] values() {
+        return (fy9[]) d.clone();
     }
 }

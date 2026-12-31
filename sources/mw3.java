@@ -1,32 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public enum mw3 implements rk {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(-260),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF17(-261),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF26(-8),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF35(-7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF45(-25),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF55(-35),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF65(-36);
+import android.content.DialogInterface;
+import android.content.SharedPreferences;
+import org.telegram.ui.NotificationsSettingsActivity;
+import org.telegram.ui.ThemeActivity;
+import org.telegram.ui.c0;
 
-    public final short a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class mw3 implements DialogInterface.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    mw3(int i) {
-        this.a = i;
+    public /* synthetic */ mw3(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 
-    @Override // rk
-    public final int a() {
-        return this.a;
+    @Override // android.content.DialogInterface.OnClickListener
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        byte b = this.a;
+        int i2 = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                rw3 rw3Var = (rw3) ((nw3) obj).c;
+                if (i == 0) {
+                    rw3Var.e.remove(i2 - rw3Var.n);
+                    rw3Var.l0();
+                    qw3 qw3Var = rw3Var.f;
+                    if (qw3Var != null) {
+                        qw3Var.a();
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                ((NotificationsSettingsActivity) obj).K0(i2, i);
+                break;
+            default:
+                ThemeActivity themeActivity = (ThemeActivity) obj;
+                themeActivity.getClass();
+                SharedPreferences.Editor edit = gg7.g1().edit();
+                edit.putInt("sortContactsBy", i);
+                edit.commit();
+                c0 c0Var = themeActivity.a;
+                if (c0Var != null) {
+                    c0Var.g(i2);
+                    break;
+                }
+                break;
+        }
     }
 }

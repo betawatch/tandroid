@@ -1,39 +1,67 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class rt5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ut5 b;
+import android.graphics.Bitmap;
+import android.os.SystemClock;
+import com.google.android.gms.tasks.Task;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
 
-    public /* synthetic */ rt5(ut5 ut5Var, byte b) {
-        this.a = b;
-        this.b = ut5Var;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class rt5 {
+    public volatile Bitmap a;
+    public final int b;
+    public final int c;
+    public final int d;
+
+    public rt5(int i, Bitmap bitmap) {
+        z6i.h(bitmap);
+        this.a = bitmap;
+        this.b = bitmap.getWidth();
+        this.c = bitmap.getHeight();
+        boolean z = true;
+        if (i != 0 && i != 90 && i != 180 && i != 270) {
+            z = false;
+        }
+        z6i.a("Invalid rotation. Only 0, 90, 180, 270 are supported currently.", z);
+        this.d = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ut5 ut5Var = this.b;
-        switch (b) {
-            case 0:
-                zt5 zt5Var = ut5Var.h;
-                ThreadLocal threadLocal = zt5.I;
-                zt5Var.R(true);
-                break;
-            case 1:
-                ut5Var.h.u.remove(ut5Var.a.e);
-                nm.h3(new rt5(ut5Var, (byte) 3));
-                break;
-            case 2:
-                zt5 zt5Var2 = ut5Var.h;
-                ThreadLocal threadLocal2 = zt5.I;
-                zt5Var2.R(true);
-                break;
-            default:
-                nt5 nt5Var = ut5Var.a;
-                ex7.f(nt5Var.o).k(ex7.b2, nt5Var.e, 1);
-                break;
+    public static rt5 a(int i, Bitmap bitmap) {
+        nei b;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        rt5 rt5Var = new rt5(i, bitmap);
+        int height = bitmap.getHeight();
+        int width = bitmap.getWidth();
+        int allocationByteCount = bitmap.getAllocationByteCount();
+        synchronized (ifi.class) {
+            b = ifi.b(new sdi());
         }
+        long elapsedRealtime2 = SystemClock.elapsedRealtime() - elapsedRealtime;
+        dzh dzhVar = dzh.b;
+        Task task = b.e;
+        long elapsedRealtime3 = SystemClock.elapsedRealtime();
+        HashMap hashMap = b.i;
+        if (hashMap.get(dzhVar) != null && elapsedRealtime3 - ((Long) hashMap.get(dzhVar)).longValue() <= 30000) {
+            return rt5Var;
+        }
+        hashMap.put(dzhVar, Long.valueOf(elapsedRealtime3));
+        xf4 xf4Var = new xf4();
+        xf4Var.c = wwh.b;
+        xf4Var.b = xxh.b;
+        xf4Var.d = Integer.valueOf(allocationByteCount & ConnectionsManager.DEFAULT_DATACENTER_ID);
+        xf4Var.f = Integer.valueOf(height & ConnectionsManager.DEFAULT_DATACENTER_ID);
+        xf4Var.e = Integer.valueOf(width & ConnectionsManager.DEFAULT_DATACENTER_ID);
+        xf4Var.a = Long.valueOf(elapsedRealtime2 & Long.MAX_VALUE);
+        xf4Var.h = Integer.valueOf(i & ConnectionsManager.DEFAULT_DATACENTER_ID);
+        gyh gyhVar = new gyh(xf4Var);
+        qqf qqfVar = new qqf((byte) 23);
+        qqfVar.d = gyhVar;
+        mqg mqgVar = new mqg();
+        mqgVar.b = new rlf();
+        mqgVar.a = qqfVar;
+        rfi.k();
+        emg.a(1, new ty1(b, mqgVar, task.isSuccessful() ? (String) task.getResult() : j66.c.a(b.g)));
+        return rt5Var;
     }
 }

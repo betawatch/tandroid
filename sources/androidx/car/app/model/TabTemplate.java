@@ -4,13 +4,13 @@ import j$.util.Objects;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public class TabTemplate implements fie {
+public class TabTemplate implements hre {
     private final String mActiveTabContentId;
     private final Action mHeaderAction;
     private final boolean mIsLoading;
-    private final yfe mTabCallbackDelegate;
+    private final bpe mTabCallbackDelegate;
     private final TabContents mTabContents;
     private final List<Tab> mTabs;
 
@@ -46,10 +46,10 @@ public class TabTemplate implements fie {
         return action;
     }
 
-    public yfe getTabCallbackDelegate() {
-        yfe yfeVar = this.mTabCallbackDelegate;
-        Objects.requireNonNull(yfeVar);
-        return yfeVar;
+    public bpe getTabCallbackDelegate() {
+        bpe bpeVar = this.mTabCallbackDelegate;
+        Objects.requireNonNull(bpeVar);
+        return bpeVar;
     }
 
     public TabContents getTabContents() {
@@ -75,7 +75,7 @@ public class TabTemplate implements fie {
         return "TabTemplate";
     }
 
-    public TabTemplate(age ageVar) {
+    public TabTemplate(dpe dpeVar) {
         throw null;
     }
 }

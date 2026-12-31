@@ -1,59 +1,61 @@
 // default package
 
 import android.content.Context;
-import android.graphics.drawable.Drawable;
+import android.view.View;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class b9 extends xq implements d9 {
-    public final /* synthetic */ c9 d;
+public final class b9 extends c67 {
+    public final /* synthetic */ byte l = 0;
+    public final /* synthetic */ e9 m;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b9(c9 c9Var, Context context) {
-        super(context, null, R.attr.actionOverflowButtonStyle);
-        this.d = c9Var;
-        setClickable(true);
-        setFocusable(true);
-        setVisibility(0);
-        setEnabled(true);
-        g4i.a(this, getContentDescription());
-        setOnTouchListener(new x8(this, this));
-    }
-
-    @Override // d9
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // d9
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // android.view.View
-    public final boolean performClick() {
-        if (super.performClick()) {
-            return true;
+    public b9(e9 e9Var, Context context, chb chbVar, View view) {
+        super(context, chbVar, view, false, R.attr.actionOverflowMenuStyle, 0);
+        this.m = e9Var;
+        if ((chbVar.A.x & 32) != 32) {
+            View view2 = e9Var.r;
+            this.e = view2 == null ? (View) e9Var.n : view2;
         }
-        playSoundEffect(0);
-        this.d.l();
-        return true;
+        tq9 tq9Var = e9Var.Q;
+        this.h = tq9Var;
+        z57 z57Var = this.i;
+        if (z57Var != null) {
+            z57Var.h(tq9Var);
+        }
     }
 
-    @Override // android.widget.ImageView
-    public final boolean setFrame(int i, int i2, int i3, int i4) {
-        boolean frame = super.setFrame(i, i2, i3, i4);
-        Drawable drawable = getDrawable();
-        Drawable background = getBackground();
-        if (drawable != null && background != null) {
-            int width = getWidth();
-            int height = getHeight();
-            int max = Math.max(width, height) / 2;
-            int paddingLeft = (width + (getPaddingLeft() - getPaddingRight())) / 2;
-            int paddingTop = (height + (getPaddingTop() - getPaddingBottom())) / 2;
-            background.setHotspotBounds(paddingLeft - max, paddingTop - max, paddingLeft + max, paddingTop + max);
+    @Override // c67
+    public final void c() {
+        byte b = this.l;
+        e9 e9Var = this.m;
+        switch (b) {
+            case 0:
+                e9Var.N = null;
+                super.c();
+                break;
+            default:
+                p57 p57Var = e9Var.c;
+                if (p57Var != null) {
+                    p57Var.c(true);
+                }
+                e9Var.M = null;
+                super.c();
+                break;
         }
-        return frame;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public b9(e9 e9Var, Context context, p57 p57Var, View view) {
+        super(context, p57Var, view, true, R.attr.actionOverflowMenuStyle, 0);
+        this.m = e9Var;
+        this.f = 8388613;
+        tq9 tq9Var = e9Var.Q;
+        this.h = tq9Var;
+        z57 z57Var = this.i;
+        if (z57Var != null) {
+            z57Var.h(tq9Var);
+        }
     }
 }

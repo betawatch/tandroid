@@ -1,78 +1,73 @@
 // default package
 
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.Components.l;
+import android.view.View;
+import java.io.Serializable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cp1 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ yv1 b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ long d;
+public final /* synthetic */ class cp1 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wu1 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ String e;
+    public final /* synthetic */ String f;
+    public final /* synthetic */ Serializable h;
+    public final /* synthetic */ h4c n;
+    public final /* synthetic */ int[] r;
+    public final /* synthetic */ boolean s;
+    public final /* synthetic */ bp1 w;
+    public final /* synthetic */ Object x;
 
-    public /* synthetic */ cp1(yv1 yv1Var, long j, boolean z) {
-        this.b = yv1Var;
-        this.d = j;
-        this.c = z;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ cp1(wu1 wu1Var, int i, ArrayList arrayList, String[] strArr, String str, String str2, h4c h4cVar, int[] iArr, CharSequence charSequence, boolean z, bp1 bp1Var) {
+        this.a = (byte) 2;
+        this.b = wu1Var;
+        this.c = i;
+        this.d = arrayList;
+        this.h = strArr;
+        this.e = str;
+        this.f = str2;
+        this.n = h4cVar;
+        this.r = iArr;
+        this.x = charSequence;
+        this.s = z;
+        this.w = bp1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        long j = this.d;
-        boolean z = this.c;
-        yv1 yv1Var = this.b;
+        Object obj = this.x;
+        Object obj2 = this.h;
         switch (b) {
             case 0:
-                yv1Var.A9(j, z);
+                this.b.F8(this.c, this.d, this.e, this.f, (String) obj2, this.n, this.r, (trc) obj, this.s, this.w);
+                break;
+            case 1:
+                this.b.G8(this.c, this.d, this.e, this.f, (String) obj2, this.n, this.r, (CharSequence) obj, this.s, this.w);
                 break;
             default:
-                ts1 ts1Var = yv1Var.e0;
-                if (ts1Var != null) {
-                    MediaController x = MediaController.x();
-                    if (!ts1Var.Q2 && !ts1Var.x3 && x.I() && !x.J() && x.i1 == ts1Var.y3) {
-                        ts1Var.g1 = false;
-                        by1 by1Var = ts1Var.f1;
-                        if (by1Var != null) {
-                            by1Var.j(l02.a, false);
-                        }
-                        ts1Var.A4 = true;
-                        ts1Var.x3 = true;
-                        zz1 zz1Var = ts1Var.R3;
-                        if (zz1Var != null) {
-                            zz1Var.f0(1);
-                        }
-                        ts1Var.K2(0, true);
-                        if (z) {
-                            ts1Var.S = true;
-                            l lVar = ts1Var.G2;
-                            if (lVar != null) {
-                                lVar.H.f(1, true, false);
-                            }
-                            zz6 e0 = zz6.e0(ts1Var.U);
-                            long j2 = ts1Var.I3;
-                            yv1 yv1Var2 = ts1Var.H3;
-                            e0.i2(j2, (yv1Var2 == null || !yv1Var2.B4) ? 0L : yv1Var2.b(), true);
-                        }
-                        long currentTimeMillis = j > 0 ? System.currentTimeMillis() - j : x.l1;
-                        ts1Var.a2 = currentTimeMillis;
-                        i02 i02Var = ts1Var.c1;
-                        if (i02Var != null) {
-                            i02Var.b(currentTimeMillis);
-                        }
-                        ts1Var.m5 = true;
-                        ts1Var.t2();
-                        break;
-                    }
-                }
+                boolean z = this.s;
+                bp1 bp1Var = this.w;
+                this.b.H8(this.c, this.d, (String[]) obj2, this.e, this.f, this.n, this.r, (CharSequence) obj, z, bp1Var);
                 break;
         }
     }
 
-    public /* synthetic */ cp1(yv1 yv1Var, boolean z, long j) {
-        this.b = yv1Var;
-        this.c = z;
-        this.d = j;
+    public /* synthetic */ cp1(wu1 wu1Var, int i, ArrayList arrayList, String str, String str2, String str3, h4c h4cVar, int[] iArr, Object obj, boolean z, bp1 bp1Var, byte b) {
+        this.a = b;
+        this.b = wu1Var;
+        this.c = i;
+        this.d = arrayList;
+        this.e = str;
+        this.f = str2;
+        this.h = str3;
+        this.n = h4cVar;
+        this.r = iArr;
+        this.x = obj;
+        this.s = z;
+        this.w = bp1Var;
     }
 }

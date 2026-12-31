@@ -1,81 +1,75 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class p7h extends ith {
-    private static final p7h zzi;
-    private static volatile x1i zzj;
-    private int zzc;
-    private int zzd;
-    private long zze;
-    private long zzf;
-    private long zzg;
-    private long zzh;
-
-    static {
-        p7h p7hVar = new p7h();
-        zzi = p7hVar;
-        ith.g(p7h.class, p7hVar);
-    }
-
-    public static o7h j() {
-        return (o7h) ((eth) zzi.d(5));
-    }
-
-    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, x1i] */
-    @Override // ith
-    public final Object d(int i) {
-        x1i x1iVar;
-        switch (j8h.a[i - 1]) {
-            case 1:
-                return new p7h();
-            case 2:
-                return new o7h(zzi);
-            case 3:
-                return new n2i(zzi, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဌ\u0000\u0002ဂ\u0001\u0003ဂ\u0002\u0004ဂ\u0004\u0005ဂ\u0003", new Object[]{"zzc", "zzd", z8h.g, "zze", "zzf", "zzh", "zzg"});
-            case 4:
-                return zzi;
-            case 5:
-                x1i x1iVar2 = zzj;
-                if (x1iVar2 != null) {
-                    return x1iVar2;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public abstract class p7h {
+    public static void a(long j, h48 h48Var, m8f[] m8fVarArr) {
+        int i;
+        while (true) {
+            if (h48Var.a() <= 1) {
+                return;
+            }
+            int i2 = 0;
+            while (true) {
+                if (h48Var.a() == 0) {
+                    i = -1;
+                    break;
                 }
-                synchronized (p7h.class) {
-                    x1i x1iVar3 = zzj;
-                    x1iVar = x1iVar3;
-                    if (x1iVar3 == null) {
-                        ?? dthVar = new dth();
-                        zzj = dthVar;
-                        x1iVar = dthVar;
-                    }
+                int A = h48Var.A();
+                i2 += A;
+                if (A != 255) {
+                    i = i2;
+                    break;
                 }
-                return x1iVar;
-            case 6:
-                return (byte) 1;
-            default:
-                i3g.b();
-            case 7:
-                return null;
+            }
+            int i3 = 0;
+            while (true) {
+                if (h48Var.a() == 0) {
+                    i3 = -1;
+                    break;
+                }
+                int A2 = h48Var.A();
+                i3 += A2;
+                if (A2 != 255) {
+                    break;
+                }
+            }
+            int i4 = h48Var.b + i3;
+            if (i3 == -1 || i3 > h48Var.a()) {
+                log.g("CeaUtil", "Skipping remainder of malformed SEI NAL unit.");
+                i4 = h48Var.c;
+            } else if (i == 4 && i3 >= 8) {
+                int A3 = h48Var.A();
+                int H = h48Var.H();
+                int m = H == 49 ? h48Var.m() : 0;
+                int A4 = h48Var.A();
+                if (H == 47) {
+                    h48Var.O(1);
+                }
+                boolean z = A3 == 181 && (H == 49 || H == 47) && A4 == 3;
+                if (H == 49) {
+                    z &= m == 1195456820;
+                }
+                if (z) {
+                    b(j, h48Var, m8fVarArr);
+                }
+            }
+            h48Var.N(i4);
         }
     }
 
-    public final void k(long j) {
-        this.zzc |= 2;
-        this.zze = j;
-    }
-
-    public final void l(long j) {
-        this.zzc |= 4;
-        this.zzf = j;
-    }
-
-    public final void m(long j) {
-        this.zzc |= 8;
-        this.zzg = j;
-    }
-
-    public final void n(long j) {
-        this.zzc |= 16;
-        this.zzh = j;
+    public static void b(long j, h48 h48Var, m8f[] m8fVarArr) {
+        int A = h48Var.A();
+        if ((A & 64) != 0) {
+            h48Var.O(1);
+            int i = (A & 31) * 3;
+            int i2 = h48Var.b;
+            for (m8f m8fVar : m8fVarArr) {
+                h48Var.N(i2);
+                m8fVar.e(i, h48Var);
+                a7i.q(j != -9223372036854775807L);
+                m8fVar.a(j, 1, i, 0, null);
+            }
+        }
     }
 }

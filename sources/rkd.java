@@ -1,24 +1,26 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public abstract class rkd extends TLObject {
-    public int count;
-    public int flags;
-    public int forwards_count;
-    public int reactions_count;
-    public int views_count;
-    public ArrayList<ruc> views = new ArrayList<>();
-    public ArrayList<bxb> chats = new ArrayList<>();
-    public ArrayList<k2d> users = new ArrayList<>();
-    public String next_offset = "";
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class rkd extends pkd {
+    public int expires;
 
-    public static rkd TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (rkd) TLObject.TLdeserialize("stories.StoryViewsList", i != 1189722604 ? i != 1507299269 ? null : new skd() : new TL_stories.TL_storyViewsList_layer167(), inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "help.termsOfServiceUpdateEmpty";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.expires = inputSerializedData.readInt32(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-483352705);
+        outputSerializedData.writeInt32(this.expires);
     }
 }

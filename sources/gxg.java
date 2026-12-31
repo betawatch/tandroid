@@ -1,19 +1,74 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class gxg implements s08 {
-    public static final gxg a = new gxg();
-
-    static {
-        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)), 4)), 5)));
+public final class gxg extends uhi {
+    @Override // uhi
+    public final axg a(f2h f2hVar) {
+        axg axgVar;
+        axg axgVar2 = axg.d;
+        synchronized (f2hVar) {
+            axgVar = f2hVar.b;
+            if (axgVar != axgVar2) {
+                f2hVar.b = axgVar2;
+            }
+        }
+        return axgVar;
     }
 
-    @Override // s64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // uhi
+    public final ixg b(f2h f2hVar) {
+        ixg ixgVar;
+        ixg ixgVar2 = ixg.c;
+        synchronized (f2hVar) {
+            ixgVar = f2hVar.c;
+            if (ixgVar != ixgVar2) {
+                f2hVar.c = ixgVar2;
+            }
         }
-        throw null;
+        return ixgVar;
+    }
+
+    @Override // uhi
+    public final void c(ixg ixgVar, ixg ixgVar2) {
+        ixgVar.b = ixgVar2;
+    }
+
+    @Override // uhi
+    public final void d(ixg ixgVar, Thread thread) {
+        ixgVar.a = thread;
+    }
+
+    @Override // uhi
+    public final boolean e(f2h f2hVar, axg axgVar, axg axgVar2) {
+        synchronized (f2hVar) {
+            if (f2hVar.b != axgVar) {
+                return false;
+            }
+            f2hVar.b = axgVar2;
+            return true;
+        }
+    }
+
+    @Override // uhi
+    public final boolean f(oxg oxgVar, Object obj, Object obj2) {
+        synchronized (oxgVar) {
+            if (oxgVar.a != obj) {
+                return false;
+            }
+            oxgVar.a = obj2;
+            return true;
+        }
+    }
+
+    @Override // uhi
+    public final boolean g(oxg oxgVar, ixg ixgVar, ixg ixgVar2) {
+        synchronized (oxgVar) {
+            if (oxgVar.c != ixgVar) {
+                return false;
+            }
+            oxgVar.c = ixgVar2;
+            return true;
+        }
     }
 }

@@ -1,37 +1,6 @@
 // default package
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public interface n94 {
-    l94 B0(byte[] bArr, List list, int i, HashMap hashMap);
-
-    void G(byte[] bArr, byte[] bArr2);
-
-    int I0();
-
-    void J0(byte[] bArr, mq8 mq8Var);
-
-    void T(byte[] bArr);
-
-    boolean X0(String str, byte[] bArr);
-
-    Map e(byte[] bArr);
-
-    byte[] f0(byte[] bArr, byte[] bArr2);
-
-    m94 g();
-
-    void p0(byte[] bArr);
-
-    void release();
-
-    void s(kq6 kq6Var);
-
-    qw4 x(byte[] bArr);
-
-    byte[] y();
+public final class n94 {
 }

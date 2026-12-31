@@ -1,100 +1,144 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class s33 implements RequestDelegate {
+public final class s33 implements b43 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ u33 b;
-    public final /* synthetic */ w61 c;
+    public final /* synthetic */ FrameLayout b;
 
-    public /* synthetic */ s33(u33 u33Var, w61 w61Var, byte b) {
+    public /* synthetic */ s33(FrameLayout frameLayout, byte b) {
         this.a = b;
-        this.b = u33Var;
-        this.c = w61Var;
+        this.b = frameLayout;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // b43
+    public final boolean a() {
         byte b = this.a;
-        final w61 w61Var = this.c;
-        final u33 u33Var = this.b;
+        FrameLayout frameLayout = this.b;
         switch (b) {
             case 0:
-                final byte b2 = 0;
-                nm.h3(new Runnable() { // from class: r33
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        w61 w61Var2 = w61Var;
-                        u33 u33Var2 = u33Var;
-                        switch (b3) {
-                            case 0:
-                                w61Var2.setLoading(false);
-                                if (tLObject2 != null && (tLObject2 instanceof ljd)) {
-                                    ljd ljdVar = (ljd) tLObject2;
-                                    u33Var2.V1 = ljdVar.url;
-                                    u33Var2.W1 = ljdVar.key;
-                                    u33Var2.X1 = new SpannableStringBuilder(u33Var2.W1);
-                                    u33Var2.Y1.O(true);
-                                    break;
-                                }
-                                break;
-                            default:
-                                w61Var2.setLoading(false);
-                                if (tLObject2 instanceof ljd) {
-                                    ljd ljdVar2 = (ljd) tLObject2;
-                                    u33Var2.V1 = ljdVar2.url;
-                                    u33Var2.W1 = ljdVar2.key;
-                                    u33Var2.X1 = new SpannableStringBuilder(u33Var2.W1);
-                                    u33Var2.Y1.O(true);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
+                u33 u33Var = (u33) frameLayout;
+                u33Var.d.invalidate();
+                return u33Var.f.j();
+            case 1:
+                z33 z33Var = (z33) frameLayout;
+                z33Var.e.invalidate();
+                return z33Var.h.j();
+            default:
+                od8 od8Var = ((pd8) frameLayout).a;
+                if (od8Var == null) {
+                    return false;
+                }
+                PhotoViewer photoViewer = ((ng8) od8Var).a;
+                Drawable[] drawableArr = PhotoViewer.m9;
+                return photoViewer.I();
+        }
+    }
+
+    @Override // b43
+    public final void b() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                ((u33) frameLayout).f.o();
+                break;
+            case 1:
+                ((z33) frameLayout).h.o();
                 break;
             default:
-                final byte b3 = 1;
-                nm.h3(new Runnable() { // from class: r33
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        w61 w61Var2 = w61Var;
-                        u33 u33Var2 = u33Var;
-                        switch (b32) {
-                            case 0:
-                                w61Var2.setLoading(false);
-                                if (tLObject2 != null && (tLObject2 instanceof ljd)) {
-                                    ljd ljdVar = (ljd) tLObject2;
-                                    u33Var2.V1 = ljdVar.url;
-                                    u33Var2.W1 = ljdVar.key;
-                                    u33Var2.X1 = new SpannableStringBuilder(u33Var2.W1);
-                                    u33Var2.Y1.O(true);
-                                    break;
-                                }
-                                break;
-                            default:
-                                w61Var2.setLoading(false);
-                                if (tLObject2 instanceof ljd) {
-                                    ljd ljdVar2 = (ljd) tLObject2;
-                                    u33Var2.V1 = ljdVar2.url;
-                                    u33Var2.W1 = ljdVar2.key;
-                                    u33Var2.X1 = new SpannableStringBuilder(u33Var2.W1);
-                                    u33Var2.Y1.O(true);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
+                ((pd8) frameLayout).b.o();
+                break;
+        }
+    }
+
+    @Override // b43
+    public final void c() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                ((u33) frameLayout).f.a.g(1, true);
+                break;
+            case 1:
+                ((z33) frameLayout).h.a.g(1, true);
+                break;
+            default:
+                ((pd8) frameLayout).b.a.g(1, true);
+                break;
+        }
+    }
+
+    @Override // b43
+    public final boolean d() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                u33 u33Var = (u33) frameLayout;
+                r33 r33Var = u33Var.f;
+                boolean m = r33Var.m(-90.0f);
+                r33Var.i();
+                u33Var.d.invalidate();
+                return m;
+            case 1:
+                z33 z33Var = (z33) frameLayout;
+                r33 r33Var2 = z33Var.h;
+                boolean m2 = r33Var2.m(-90.0f);
+                r33Var2.i();
+                z33Var.e.invalidate();
+                return m2;
+            default:
+                od8 od8Var = ((pd8) frameLayout).a;
+                if (od8Var == null) {
+                    return false;
+                }
+                PhotoViewer photoViewer = ((ng8) od8Var).a;
+                Drawable[] drawableArr = PhotoViewer.m9;
+                return photoViewer.J(-90.0f, false, null);
+        }
+    }
+
+    @Override // b43
+    public final void e() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                ((u33) frameLayout).f.k();
+                break;
+            case 1:
+                ((z33) frameLayout).h.k();
+                break;
+            default:
+                ((pd8) frameLayout).b.k();
+                break;
+        }
+    }
+
+    @Override // b43
+    public final void f(float f) {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                ((u33) frameLayout).f.setRotation(f);
+                break;
+            case 1:
+                ((z33) frameLayout).h.setRotation(f);
+                break;
+            default:
+                pd8 pd8Var = (pd8) frameLayout;
+                pd8Var.b.setRotation(f);
+                od8 od8Var = pd8Var.a;
+                if (od8Var != null) {
+                    ((ng8) od8Var).a(false);
+                    break;
+                }
                 break;
         }
     }

@@ -1,12 +1,12 @@
 package j$.util.stream;
 
-import java.util.function.LongConsumer;
+import java.util.function.DoubleConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public interface m5 extends n5, LongConsumer {
-    @Override // j$.util.stream.n5
-    void accept(long j);
+public interface m5 extends p5, DoubleConsumer {
+    void C(Double d);
 
-    void x(Long l);
+    @Override // j$.util.stream.p5
+    void accept(double d);
 }

@@ -1,61 +1,42 @@
 // default package
 
-import android.content.Context;
-import android.util.LongSparseArray;
-import android.view.View;
-import java.util.HashMap;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public abstract class u6f {
-    public final int a;
+public final class u6f extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b7f b;
 
-    public u6f() {
-        int i = v6f.K;
-        v6f.K = i + 1;
-        this.a = i;
+    public /* synthetic */ u6f(b7f b7fVar, byte b) {
+        this.a = b;
+        this.b = b7fVar;
     }
 
-    public static void h(u6f u6fVar) {
-        if (v6f.M == null) {
-            v6f.M = new HashMap();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        b7f b7fVar = this.b;
+        switch (b) {
+            case 0:
+                if (b7fVar.e0 == animator) {
+                    b7fVar.e0 = null;
+                    break;
+                }
+                break;
+            case 1:
+                if (b7fVar.n0 == animator) {
+                    b7fVar.n0 = null;
+                }
+                b7fVar.b(1.0f);
+                break;
+            default:
+                if (b7fVar.N == animator) {
+                    b7fVar.N = null;
+                    break;
+                }
+                break;
         }
-        if (v6f.L == null) {
-            v6f.L = new LongSparseArray();
-        }
-        Class<?> cls = u6fVar.getClass();
-        if (v6f.M.containsKey(cls)) {
-            return;
-        }
-        v6f.M.put(cls, u6fVar);
-        v6f.L.put(u6fVar.a, u6fVar);
-    }
-
-    public boolean c(v6f v6fVar, v6f v6fVar2) {
-        return v6fVar.K(v6fVar2);
-    }
-
-    public View d(Context context, ch9 ch9Var, int i, ule uleVar) {
-        n5 n5Var = new n5(i, uleVar, context);
-        n5Var.setLayoutParams(euh.c(-2.0f, -1));
-        return n5Var;
-    }
-
-    public boolean e(v6f v6fVar, v6f v6fVar2) {
-        return v6fVar.L(v6fVar2);
-    }
-
-    public boolean f() {
-        return !(this instanceof ot9);
-    }
-
-    public boolean g() {
-        return this instanceof e32;
-    }
-
-    public void a(ch9 ch9Var, View view, v6f v6fVar) {
-    }
-
-    public void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
     }
 }

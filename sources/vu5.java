@@ -1,39 +1,12 @@
 // default package
 
-import java.util.Set;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class vu5 extends y7g {
+    public final int b;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class vu5 extends wq {
-    public final fj9 D() {
-        if (this.b == 0) {
-            return fj9.r;
-        }
-        return new fj9(this.b, (Object[]) this.c);
-    }
-
-    public final void E(Object obj, Object obj2) {
-        super.x(obj, obj2);
-    }
-
-    public final void F(Set set) {
-        super.y(set);
-    }
-
-    @Override // wq
-    public final jv5 e() {
-        throw new UnsupportedOperationException("Not supported for bimaps");
-    }
-
-    @Override // wq
-    public final wq x(Object obj, Object obj2) {
-        super.x(obj, obj2);
-        return this;
-    }
-
-    @Override // wq
-    public final wq y(Set set) {
-        super.y(set);
-        return this;
+    public vu5(int i) {
+        super(20, "The end of the stream has been reached unexpectedly.");
+        this.b = i;
     }
 }

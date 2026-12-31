@@ -1,183 +1,315 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.HashSet;
+import java.util.Arrays;
+import java.util.Map;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class c1f extends View implements rle {
-    public int a;
-    public float b;
-    public final Paint c;
-    public final Paint d;
-    public Drawable e;
-    public boolean f;
-    public int h;
-    public final RectF n;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class c1f {
+    public static final char[] r;
+    public static final int[] s = {8364, ws7.M1, 8218, 402, 8222, 8230, 8224, 8225, 710, 8240, ws7.W5, 8249, ws7.I5, ws7.W1, 381, ws7.Y1, ws7.Z1, 8216, 8217, 8220, 8221, 8226, 8211, 8212, 732, 8482, ws7.X5, 8250, ws7.J5, ws7.m2, 382, 376};
+    public final fl1 a;
+    public final i48 b;
+    public zx5 d;
+    public x0f i;
+    public final w0f j;
+    public final v0f k;
+    public final r0f l;
+    public final t0f m;
+    public final s0f n;
+    public String o;
+    public final int[] p;
+    public final int[] q;
+    public s3f c = s3f.a;
+    public boolean e = false;
+    public String f = null;
+    public final StringBuilder g = new StringBuilder(1024);
+    public final StringBuilder h = new StringBuilder(1024);
 
-    public c1f(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        this.f = true;
-        this.h = 0;
-        this.n = new RectF();
-        int v0 = yle.v0(null, yle.J9, false);
-        this.a = v0;
-        paint.setColor(v0);
-        paint2.setStrokeWidth(nm.M(2.0f));
-        paint2.setStyle(Paint.Style.STROKE);
-        paint2.setStrokeCap(Paint.Cap.ROUND);
+    static {
+        char[] cArr = {'\t', '\n', '\r', '\f', ' ', '<', '&'};
+        r = cArr;
+        Arrays.sort(cArr);
     }
 
-    @Override // android.view.View
-    public final void drawableHotspotChanged(float f, float f2) {
-        super.drawableHotspotChanged(f, f2);
-        Drawable drawable = this.e;
-        if (drawable != null) {
-            drawable.setHotspot(f, f2);
+    public c1f(fl1 fl1Var, i48 i48Var) {
+        w0f w0fVar = new w0f(2);
+        w0fVar.m = new b00();
+        this.j = w0fVar;
+        this.k = new v0f(3);
+        this.l = new r0f(5, (byte) 2);
+        this.m = new t0f();
+        this.n = new s0f();
+        this.p = new int[1];
+        this.q = new int[2];
+        this.a = fl1Var;
+        this.b = i48Var;
+    }
+
+    public final void a(s3f s3fVar) {
+        this.a.a();
+        this.c = s3fVar;
+    }
+
+    public final void b(String str) {
+        i48 i48Var = this.b;
+        if (i48Var.size() < 0) {
+            fl1 fl1Var = this.a;
+            i48Var.add(new am5(fl1Var.f + fl1Var.e, "Invalid character reference: %s", new Object[]{str}));
         }
     }
 
-    @Override // android.view.View
-    public final void drawableStateChanged() {
-        super.drawableStateChanged();
-        Drawable drawable = this.e;
-        if (drawable != null) {
-            drawable.setState(getDrawableState());
-            invalidate();
-        }
-    }
-
-    @Override // android.view.View
-    public final void jumpDrawablesToCurrentState() {
-        super.jumpDrawablesToCurrentState();
-        Drawable drawable = this.e;
-        if (drawable != null) {
-            drawable.jumpToCurrentState();
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2 = canvas;
-        if (this.f) {
-            float M = nm.M(((this.h == 0 ? this.b : 1.0f) * 26.0f) + 6.0f);
-            float width = getWidth();
-            float height = getHeight();
-            RectF rectF = this.n;
-            rectF.set(0.0f, 0.0f, width, height);
-            canvas2.drawRoundRect(rectF, M, M, this.c);
-        }
-        int i = this.h;
-        Paint paint = this.d;
-        if (i == 0) {
-            float max = (Math.max(0.4f, this.b) - 0.4f) / 0.6f;
-            if (max != 0.0f) {
-                float width2 = ((getWidth() - (nm.M(21.0f) << 1)) * max) + nm.M(21.0f);
-                float height2 = getHeight() / 2.0f;
-                canvas.drawLine(nm.M(21.0f), height2, width2, height2, paint);
-                double M2 = nm.M(9.0f) * max;
-                float f = (float) (width2 - (0.7071067811865476d * M2));
-                float f2 = (float) (M2 * 0.7071067811865475d);
-                canvas2 = canvas;
-                canvas2.drawLine(width2, height2, f, height2 - f2, paint);
-                canvas2.drawLine(width2, height2, f, height2 + f2, paint);
-            } else {
-                canvas2 = canvas;
+    /* JADX WARN: Code restructure failed: missing block: B:9:0x002d, code lost:
+    
+        if (java.util.Arrays.binarySearch(c1f.r, r3[r1.e]) >= 0) goto L11;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int[] c(Character ch, boolean z) {
+        int i;
+        char c;
+        int i2;
+        char c2;
+        char c3;
+        char c4;
+        char c5;
+        int[] iArr;
+        int i3;
+        String c6;
+        char c7;
+        int i4;
+        int i5;
+        fl1 fl1Var = this.a;
+        String[] strArr = fl1Var.h;
+        char[] cArr = fl1Var.a;
+        if (!fl1Var.j() && (ch == null || ch.charValue() != fl1Var.i())) {
+            fl1Var.b();
+            if (!fl1Var.j()) {
             }
-        } else if (i == 1) {
-            float M3 = nm.M(21.0f);
-            float width3 = getWidth() - nm.M(21.0f);
-            float height3 = getHeight() / 2.0f;
-            canvas2.save();
-            canvas2.translate((-nm.M(2.0f)) * this.b, 0.0f);
-            canvas2.rotate(this.b * 90.0f, getWidth() / 2.0f, getHeight() / 2.0f);
-            canvas2.drawLine(M3 + ((width3 - M3) * this.b), height3, width3, height3, paint);
-            int M4 = nm.M((this.b * (-1.0f)) + 9.0f);
-            int M5 = nm.M((this.b * 7.0f) + 9.0f);
-            double d = width3;
-            double d2 = M4;
-            double d3 = height3;
-            canvas.drawLine(width3, height3, (float) (d - (d2 * 0.7071067811865476d)), (float) ((d2 * 0.7071067811865475d) + d3), paint);
-            double d4 = M5;
-            canvas2 = canvas;
-            canvas2.drawLine(width3, height3, (float) (d - (0.7071067811865476d * d4)), (float) (d3 - (d4 * 0.7071067811865475d)), paint);
-            canvas.restore();
-        }
-        Drawable drawable = this.e;
-        if (drawable != null) {
-            drawable.setBounds(0, 0, getWidth(), getHeight());
-            this.e.setHotspotBounds(0, 0, getWidth(), getHeight());
-            this.e.draw(canvas2);
-        }
-    }
-
-    @Override // android.view.View
-    public void setBackgroundColor(int i) {
-        this.c.setColor(i);
-        invalidate();
-    }
-
-    public void setColor(int i) {
-        this.d.setColor(i);
-        invalidate();
-    }
-
-    public void setDrawBackground(boolean z) {
-        this.f = z;
-    }
-
-    public void setProgress(float f) {
-        this.b = f;
-        invalidate();
-    }
-
-    public void setRippleDrawable(Drawable drawable) {
-        this.e = drawable;
-        invalidate();
-    }
-
-    public void setTransformType(int i) {
-        this.h = i;
-        invalidate();
-    }
-
-    @Override // rle
-    public final void updateColors() {
-        Paint paint = this.c;
-        try {
-            if (paint.getColor() == this.a) {
-                this.a = yle.v0(null, yle.J9, false);
-                int color = paint.getColor();
-                int i = this.a;
-                if (color != i) {
-                    paint.setColor(i);
-                    invalidate();
+            fl1Var.g = fl1Var.e;
+            boolean k = fl1Var.k("#");
+            int[] iArr2 = this.p;
+            if (k) {
+                boolean l = fl1Var.l("X");
+                if (l) {
+                    fl1Var.b();
+                    int i6 = fl1Var.e;
+                    while (true) {
+                        i5 = fl1Var.e;
+                        iArr = null;
+                        if (i5 >= fl1Var.c) {
+                            c5 = 0;
+                            break;
+                        }
+                        char c8 = cArr[i5];
+                        if (c8 < '0' || c8 > '9') {
+                            c5 = 0;
+                            if (c8 >= 'A') {
+                                if (c8 <= 'F') {
+                                    continue;
+                                }
+                            }
+                            if (c8 < 'a' || c8 > 'f') {
+                                break;
+                            }
+                        }
+                        fl1Var.e = i5 + 1;
+                    }
+                    c6 = fl1.c(cArr, strArr, i6, i5 - i6);
+                } else {
+                    c5 = 0;
+                    iArr = null;
+                    fl1Var.b();
+                    int i7 = fl1Var.e;
+                    while (true) {
+                        i3 = fl1Var.e;
+                        if (i3 >= fl1Var.c || (c7 = cArr[i3]) < '0' || c7 > '9') {
+                            break;
+                        }
+                        fl1Var.e = i3 + 1;
+                    }
+                    c6 = fl1.c(cArr, strArr, i7, i3 - i7);
                 }
+                if (c6.length() == 0) {
+                    b("numeric reference with no numerals");
+                    fl1Var.e = fl1Var.g;
+                    return iArr;
+                }
+                if (!fl1Var.k(";")) {
+                    b("missing semicolon");
+                }
+                try {
+                    i4 = Integer.valueOf(c6, l ? 16 : 10).intValue();
+                } catch (NumberFormatException unused) {
+                    i4 = -1;
+                }
+                if (i4 == -1 || ((i4 >= 55296 && i4 <= 57343) || i4 > 1114111)) {
+                    b("character outside of valid range");
+                    iArr2[c5] = 65533;
+                    return iArr2;
+                }
+                if (i4 >= 128 && i4 < 160) {
+                    b("character is not a valid unicode code point");
+                    i4 = s[i4 - 128];
+                }
+                iArr2[c5] = i4;
+                return iArr2;
             }
-        } catch (Exception e) {
-            ug4.g(e, true);
+            fl1Var.b();
+            int i8 = fl1Var.e;
+            while (true) {
+                int i9 = fl1Var.e;
+                if (i9 >= fl1Var.c || (((c4 = cArr[i9]) < 'A' || c4 > 'Z') && ((c4 < 'a' || c4 > 'z') && !Character.isLetter(c4)))) {
+                    break;
+                }
+                fl1Var.e++;
+            }
+            while (true) {
+                i = fl1Var.e;
+                if (i >= fl1Var.c || (c3 = cArr[i]) < '0' || c3 > '9') {
+                    break;
+                }
+                fl1Var.e = i + 1;
+            }
+            String c9 = fl1.c(cArr, strArr, i8, i - i8);
+            boolean m = fl1Var.m(';');
+            Map map = nn2.a;
+            if (!map.containsKey(c9) || !m) {
+                fl1Var.e = fl1Var.g;
+                if (!m) {
+                    return null;
+                }
+                b("invalid named referenece '" + c9 + "'");
+                return null;
+            }
+            if (z && (fl1Var.o() || ((!fl1Var.j() && (c2 = cArr[fl1Var.e]) >= '0' && c2 <= '9') || fl1Var.n('=', '-', '_')))) {
+                fl1Var.e = fl1Var.g;
+                return null;
+            }
+            if (!fl1Var.k(";")) {
+                b("missing semicolon");
+            }
+            String str = (String) map.get(c9);
+            int[] iArr3 = this.q;
+            if (str != null) {
+                i2 = str.length();
+                c = 0;
+                if (i2 == 1) {
+                    iArr3[0] = str.charAt(0);
+                } else {
+                    iArr3[0] = str.charAt(0);
+                    iArr3[1] = str.charAt(1);
+                }
+            } else {
+                c = 0;
+                i2 = 0;
+            }
+            if (i2 == 1) {
+                iArr2[c] = iArr3[c];
+                return iArr2;
+            }
+            if (i2 == 2) {
+                return iArr3;
+            }
+            qf6.j("Unexpected characters returned for ".concat(c9));
+            return null;
+        }
+        return null;
+    }
+
+    public final x0f d(boolean z) {
+        x0f x0fVar;
+        if (z) {
+            x0fVar = this.j;
+            x0fVar.s();
+        } else {
+            x0fVar = this.k;
+            x0fVar.s();
+        }
+        this.i = x0fVar;
+        return x0fVar;
+    }
+
+    public final void e() {
+        zx5.t(this.h);
+    }
+
+    public final void f(char c) {
+        h(String.valueOf(c));
+    }
+
+    public final void g(zx5 zx5Var) {
+        if (this.e) {
+            qf6.j("There is an unread token pending!");
+            return;
+        }
+        this.d = zx5Var;
+        this.e = true;
+        int i = zx5Var.b;
+        if (i == 2) {
+            this.o = ((w0f) zx5Var).e;
+            return;
+        }
+        if (i != 3 || ((v0f) zx5Var).m == null) {
+            return;
+        }
+        i48 i48Var = this.b;
+        if (i48Var.size() < 0) {
+            fl1 fl1Var = this.a;
+            int i2 = fl1Var.f + fl1Var.e;
+            am5 am5Var = new am5();
+            am5Var.b = i2;
+            am5Var.c = "Attributes incorrectly present on end tag";
+            i48Var.add(am5Var);
         }
     }
 
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (super.verifyDrawable(drawable)) {
-            return true;
+    public final void h(String str) {
+        if (this.f == null) {
+            this.f = str;
+            return;
         }
-        Drawable drawable2 = this.e;
-        return drawable2 != null && drawable == drawable2;
+        StringBuilder sb = this.g;
+        if (sb.length() == 0) {
+            sb.append(this.f);
+        }
+        sb.append(str);
     }
 
-    @Override // rle
-    public final void addColorKeys(HashSet hashSet) {
+    public final void i() {
+        g(this.n);
+    }
+
+    public final void j() {
+        g(this.m);
+    }
+
+    public final void k() {
+        x0f x0fVar = this.i;
+        if (x0fVar.g != null) {
+            x0fVar.A();
+        }
+        g(this.i);
+    }
+
+    public final void l(s3f s3fVar) {
+        i48 i48Var = this.b;
+        if (i48Var.size() < 0) {
+            fl1 fl1Var = this.a;
+            i48Var.add(new am5(fl1Var.f + fl1Var.e, "Unexpectedly reached end of file (EOF) in input state [%s]", new Object[]{s3fVar}));
+        }
+    }
+
+    public final void m(s3f s3fVar) {
+        i48 i48Var = this.b;
+        if (i48Var.size() < 0) {
+            fl1 fl1Var = this.a;
+            i48Var.add(new am5(fl1Var.f + fl1Var.e, "Unexpected character '%s' in input state [%s]", new Object[]{Character.valueOf(fl1Var.i()), s3fVar}));
+        }
+    }
+
+    public final boolean n() {
+        return this.o != null && this.i.z().equalsIgnoreCase(this.o);
     }
 }

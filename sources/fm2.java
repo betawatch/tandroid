@@ -1,16 +1,20 @@
 // default package
 
-import android.text.Spannable;
-import java.lang.ref.WeakReference;
-import java.util.HashMap;
+import java.util.AbstractCollection;
+import java.util.Collection;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class fm2 {
-    public final WeakReference a;
-    public final HashMap b = new HashMap();
-
-    public fm2(Spannable spannable) {
-        this.a = new WeakReference(spannable);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public abstract class fm2 extends em2 {
+    public static void d(Iterable iterable, AbstractCollection abstractCollection) {
+        if (iterable instanceof Collection) {
+            abstractCollection.addAll((Collection) iterable);
+            return;
+        }
+        Iterator it = iterable.iterator();
+        while (it.hasNext()) {
+            abstractCollection.add(it.next());
+        }
     }
 }

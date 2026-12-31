@@ -1,108 +1,65 @@
 // default package
 
-import java.text.Collator;
-import java.util.Comparator;
+import android.view.View;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class jp0 implements Comparator {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Collator b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class jp0 implements qk, eqa, u82, g54 {
+    public final /* synthetic */ rp0 a;
 
-    public /* synthetic */ jp0(Collator collator, byte b) {
-        this.a = b;
-        this.b = collator;
+    public /* synthetic */ jp0(rp0 rp0Var) {
+        this.a = rp0Var;
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        String str;
-        byte b = this.a;
-        Collator collator = this.b;
-        switch (b) {
-            case 0:
-                return collator.compare((String) obj, (String) obj2);
-            case 1:
-                String str2 = (String) obj;
-                String str3 = (String) obj2;
-                char charAt = str2.charAt(0);
-                char charAt2 = str3.charAt(0);
-                if (charAt == '#') {
-                    return 1;
-                }
-                if (charAt2 != '#') {
-                    return collator.compare(str2, str3);
-                }
-                return -1;
-            case 2:
-                gx2 gx2Var = (gx2) obj;
-                gx2 gx2Var2 = (gx2) obj2;
-                String str4 = gx2Var.i;
-                if (str4.length() == 0) {
-                    str4 = gx2Var.j;
-                }
-                String str5 = gx2Var2.i;
-                if (str5.length() == 0) {
-                    str5 = gx2Var2.j;
-                }
-                return collator.compare(str4, str5);
-            case 3:
-                String str6 = "";
-                if (obj instanceof k2d) {
-                    k2d k2dVar = (k2d) obj;
-                    str = jx2.m(0, k2dVar.first_name, k2dVar.last_name);
-                } else if (obj instanceof gx2) {
-                    gx2 gx2Var3 = (gx2) obj;
-                    k2d k2dVar2 = gx2Var3.m;
-                    str = k2dVar2 != null ? jx2.m(0, k2dVar2.first_name, k2dVar2.last_name) : jx2.m(0, gx2Var3.i, gx2Var3.j);
-                } else {
-                    str = "";
-                }
-                if (obj2 instanceof k2d) {
-                    k2d k2dVar3 = (k2d) obj2;
-                    str6 = jx2.m(0, k2dVar3.first_name, k2dVar3.last_name);
-                } else if (obj2 instanceof gx2) {
-                    gx2 gx2Var4 = (gx2) obj2;
-                    k2d k2dVar4 = gx2Var4.m;
-                    str6 = k2dVar4 != null ? jx2.m(0, k2dVar4.first_name, k2dVar4.last_name) : jx2.m(0, gx2Var4.i, gx2Var4.j);
-                }
-                return collator.compare(str, str6);
-            case 4:
-                String str7 = (String) obj;
-                String str8 = (String) obj2;
-                char charAt3 = str7.charAt(0);
-                char charAt4 = str8.charAt(0);
-                if (charAt3 == '#') {
-                    return 1;
-                }
-                if (charAt4 != '#') {
-                    return collator.compare(str7, str8);
-                }
-                return -1;
-            case 5:
-                String str9 = (String) obj;
-                String str10 = (String) obj2;
-                char charAt5 = str9.charAt(0);
-                char charAt6 = str10.charAt(0);
-                if (charAt5 == '#') {
-                    return 1;
-                }
-                if (charAt6 != '#') {
-                    return collator.compare(str9, str10);
-                }
-                return -1;
-            default:
-                String str11 = (String) obj;
-                String str12 = (String) obj2;
-                char charAt7 = str11.charAt(0);
-                char charAt8 = str12.charAt(0);
-                if (charAt7 == '#') {
-                    return 1;
-                }
-                if (charAt8 != '#') {
-                    return collator.compare(str11, str12);
-                }
-                return -1;
+    @Override // qk
+    public final void B(int i, int i2, boolean z) {
+        rp0 rp0Var = this.a;
+        rp0Var.g2 = i * 1000;
+        rp0Var.b1(false, true);
+    }
+
+    @Override // eqa
+    public final void m(int i) {
+        rp0 rp0Var = this.a;
+        int i2 = rp0Var.b2;
+        int i3 = gp0.w;
+        if (i2 == 2) {
+            rp0Var.h2 = i;
+        } else {
+            rp0Var.i2 = i;
         }
+        rp0Var.k2.a.c(rp0Var.W0(), true);
+        if (rp0Var.b2 == 3) {
+            rp0Var.b1(true, true);
+        } else {
+            rp0Var.b1(false, false);
+        }
+        eo0 eo0Var = rp0Var.a2;
+        int W0 = rp0Var.W0();
+        for (int i4 = 0; i4 < eo0Var.f.getChildCount(); i4++) {
+            View childAt = eo0Var.f.getChildAt(i4);
+            if (childAt instanceof whb) {
+                xo xoVar = ((whb) childAt).r;
+                String G = W0 <= 0 ? "" : rf6.G(W0, "BoostingBoostsCountTitle", Integer.valueOf(W0));
+                xoVar.a();
+                xoVar.c(G, true, true);
+            }
+            if (childAt instanceof v82) {
+                v82 v82Var = (v82) childAt;
+                int F = eo0Var.F(v82Var.getChat());
+                boolean V = gd2.V(v82Var.x);
+                if (v82Var.y) {
+                    v82Var.setSubtitle(F >= 1 ? rf6.G(F, V ? "Subscribers" : "Members", new Object[0]) : rf6.M0(V ? 2131751313 : 2131754872, null));
+                } else {
+                    v82Var.setSubtitle(rf6.G(W0, V ? "BoostingChannelWillReceiveBoost" : "BoostingGroupWillReceiveBoost", new Object[0]));
+                }
+            }
+        }
+        eo0Var.g(8);
+        eo0Var.m(eo0Var.e.size() - 12, 12);
+    }
+
+    @Override // eqa
+    public final void p() {
     }
 }

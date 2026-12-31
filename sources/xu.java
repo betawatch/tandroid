@@ -1,55 +1,45 @@
 // default package
 
-import android.content.Context;
-import android.net.Uri;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
 public final /* synthetic */ class xu implements RequestDelegate {
     public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object g;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ ss7 d;
 
-    public /* synthetic */ xu(e21 e21Var, ze[] zeVarArr, int i, Uri uri, Context context, boolean z) {
-        this.d = e21Var;
-        this.e = zeVarArr;
-        this.b = i;
-        this.f = uri;
-        this.g = context;
-        this.c = z;
+    public /* synthetic */ xu(gg7 gg7Var, long j, int i) {
+        this.d = gg7Var;
+        this.b = j;
+        this.c = i;
     }
 
     @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run(TLObject tLObject, jxb jxbVar) {
         byte b = this.a;
-        Object obj = this.g;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        Object obj4 = this.d;
+        ss7 ss7Var = this.d;
         switch (b) {
             case 0:
-                nm.h3(new ru((l) obj4, tLObject, this.b, (d5d) obj3, (dc7) obj2, this.c, (String) obj));
+                pm.h3(new bb7(ss7Var, (Object) tLObject, this.c, this.b, (byte) 2));
                 break;
             default:
-                nm.h3(new ru((e21) obj4, (ze[]) obj3, tLObject, this.b, (Uri) obj2, (Context) obj, this.c));
+                gg7 gg7Var = (gg7) ss7Var;
+                gg7Var.q5.remove(this.b + "_" + this.c);
+                if (jxbVar == null && tLObject != null) {
+                    gg7Var.d4((g8d) tLObject, false);
+                    break;
+                }
                 break;
         }
     }
 
-    public /* synthetic */ xu(l lVar, int i, d5d d5dVar, dc7 dc7Var, boolean z, String str) {
+    public /* synthetic */ xu(l lVar, int i, long j) {
         this.d = lVar;
-        this.b = i;
-        this.e = d5dVar;
-        this.f = dc7Var;
-        this.c = z;
-        this.g = str;
+        this.c = i;
+        this.b = j;
     }
 }

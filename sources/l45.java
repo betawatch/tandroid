@@ -1,29 +1,17 @@
 // default package
 
-import android.view.ViewTreeObserver;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class l45 extends hn9 {
-    public final /* synthetic */ ViewTreeObserver U;
-    public final /* synthetic */ d45 V;
+public final class l45 implements b45 {
+    public b45 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l45(long j, String str, long j2, ule uleVar, ViewTreeObserver viewTreeObserver, d45 d45Var) {
-        super(j, str, j2, uleVar);
-        this.U = viewTreeObserver;
-        this.V = d45Var;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onPause() {
-        super.onPause();
-        this.U.removeOnPreDrawListener(this.V);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onResume() {
-        super.onResume();
-        this.U.addOnPreDrawListener(this.V);
+    @Override // b45
+    public final void f(float f, float f2, float f3, float f4, Canvas canvas) {
+        b45 b45Var = this.a;
+        if (b45Var != null) {
+            b45Var.f(f, f2, f3, f4, canvas);
+        }
     }
 }

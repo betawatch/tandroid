@@ -1,16 +1,38 @@
 // default package
 
-import java.util.LinkedHashMap;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class c89 {
-    public static final LinkedHashMap a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class c89 extends wf0 {
+    public final /* synthetic */ boolean K;
+    public final /* synthetic */ d89 L;
 
-    static {
-        e88[] e88VarArr = {new e88(x74.r, new h1((byte) 26)), new e88(x74.f, new h1((byte) 0)), new e88(x74.y, new h1((byte) 16)), new e88(x74.s, new h1((byte) 1)), new e88(x74.w, new h1((byte) 3)), new e88(x74.c, new h1((byte) 10)), new e88(x74.n, new h1((byte) 4)), new e88(x74.e, new h1((byte) 12)), new e88(x74.x, new h1((byte) 14)), new e88(x74.b, new h1((byte) 17)), new e88(x74.d, new h1((byte) 22)), new e88(x74.h, new h1((byte) 24))};
-        LinkedHashMap linkedHashMap = new LinkedHashMap(ws6.b(12));
-        ws6.d(linkedHashMap, e88VarArr);
-        a = linkedHashMap;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public c89(d89 d89Var, Context context, int i) {
+        super(context);
+        this.L = d89Var;
+        this.K = i;
+    }
+
+    @Override // wf0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        d89 d89Var = this.L;
+        k82 k82Var = d89Var.I;
+        c97 c97Var = d89.L;
+        if (!this.K) {
+            super.onDraw(canvas);
+        } else {
+            k82Var.F.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+            h9b.h(d89Var.H, canvas, getImageReceiver(), k82Var);
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return this.L.I.a(this, motionEvent);
     }
 }

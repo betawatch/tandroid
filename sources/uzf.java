@@ -1,532 +1,209 @@
 // default package
 
-import android.os.AsyncTask;
-import java.net.URLDecoder;
-import java.net.URLEncoder;
-import java.util.HashMap;
-import java.util.concurrent.CountDownLatch;
-import java.util.regex.Matcher;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import android.animation.ValueAnimator;
+import android.app.ActivityManager;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.text.style.ForegroundColorSpan;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class uzf extends AsyncTask {
-    public static final /* synthetic */ int f = 0;
-    public final String a;
-    public final CountDownLatch b = new CountDownLatch(1);
-    public final String[] c = new String[2];
-    public String d;
-    public final /* synthetic */ vzf e;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class uzf extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final FrameLayout c;
+    public final FrameLayout d;
+    public final FrameLayout e;
+    public av2 f;
+    public boolean h;
+    public boolean n;
+    public ValueAnimator r;
 
-    public uzf(vzf vzfVar, String str) {
-        this.e = vzfVar;
-        this.a = str;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:122:0x023e, code lost:
-    
-        r2 = r24.c;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:123:0x0242, code lost:
-    
-        if (r2[r19] != null) goto L101;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:124:0x0244, code lost:
-    
-        if (r10 == null) goto L101;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:125:0x0246, code lost:
-    
-        r2[r19] = r10;
-        r2[1] = "other";
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:126:0x024e, code lost:
-    
-        r2 = r2[r19];
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:127:0x0250, code lost:
-    
-        if (r2 == null) goto L168;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:128:0x0252, code lost:
-    
-        if (r0 != 0) goto L106;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:130:0x0258, code lost:
-    
-        if (r2.contains("/s/") == false) goto L168;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:131:0x025a, code lost:
-    
-        if (r4 == null) goto L168;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:132:0x025c, code lost:
-    
-        r0 = r24.c[r19].indexOf("/s/");
-        r2 = r24.c[r19].indexOf(47, r0 + 10);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:133:0x0271, code lost:
-    
-        if (r0 == (-1)) goto L166;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:134:0x0273, code lost:
-    
-        if (r2 != (-1)) goto L111;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:135:0x0275, code lost:
-    
-        r2 = r24.c[r19].length();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:136:0x027d, code lost:
-    
-        r24.d = r24.c[r19].substring(r0, r2);
-        r0 = vzf.y0.matcher(r4);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:137:0x0291, code lost:
-    
-        if (r0.find() == false) goto L121;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:138:0x02b1, code lost:
-    
-        r3 = 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:139:0x02b2, code lost:
-    
-        r0 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:140:0x02b3, code lost:
-    
-        if (r0 != null) goto L124;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:141:0x02b5, code lost:
-    
-        r2 = vzf.E0.matcher(r0);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:142:0x02bf, code lost:
-    
-        if (r2.find() != false) goto L126;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:143:0x02c1, code lost:
-    
-        r2 = r2.group(r3) + r2.group(2);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:144:0x02db, code lost:
-    
-        r5 = r19;
-        r3 = org.telegram.messenger.a.b.getSharedPreferences("youtubecode", r5);
-        r6 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:145:0x02e8, code lost:
-    
-        if (r2 != null) goto L130;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:146:0x02ea, code lost:
-    
-        r7 = r3.getString(r2, null);
-        r8 = r3.getString(r2.concat("n"), null);
-        r6 = r7;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:147:0x02f9, code lost:
-    
-        if (r6 == null) goto L133;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:149:0x0301, code lost:
-    
-        if (r0.startsWith("//") != false) goto L135;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:150:0x0303, code lost:
-    
-        r0 = "https:".concat(r0);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:151:0x0318, code lost:
-    
-        r24.e.getClass();
-        r7 = null;
-        r0 = vzf.c(r24, r0, null, true);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:152:0x0327, code lost:
-    
-        if (isCancelled() == false) goto L141;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:153:0x0329, code lost:
-    
-        if (r0 != null) goto L142;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:154:0x032b, code lost:
-    
-        r10 = vzf.z0.matcher(r0);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:155:0x0335, code lost:
-    
-        if (r10.find() != false) goto L144;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:156:0x0337, code lost:
-    
-        r8 = r10.group(1);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:157:0x034c, code lost:
-    
-        if (r8 != null) goto L177;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:159:0x034e, code lost:
-    
-        r6 = new zia(r0).n(r8);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:160:0x035b, code lost:
-    
-        if (android.text.TextUtils.isEmpty(r6) == false) goto L151;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:162:0x035f, code lost:
-    
-        r3.edit().putString(r2, r6).putString(r2 + "n", r8).commit();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:164:0x037e, code lost:
-    
-        r0 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:165:0x037f, code lost:
-    
-        ug4.g(r0, true);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:166:0x033c, code lost:
-    
-        r10 = vzf.A0.matcher(r0);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:167:0x0346, code lost:
-    
-        if (r10.find() != false) goto L147;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:168:0x0348, code lost:
-    
-        r8 = r10.group(1);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:170:0x0389, code lost:
-    
-        if (android.text.TextUtils.isEmpty(r6) == false) goto L159;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:173:0x03ae, code lost:
-    
-        nm.h3(new jxf(r24, r6 + r8 + "('" + r24.d.substring(3) + "');", 9));
-        r24.b.await();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:175:0x03d2, code lost:
-    
-        if (isCancelled() == false) goto L171;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:178:?, code lost:
-    
-        return r24.c;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:180:0x03be, code lost:
-    
-        r0 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:181:0x03bf, code lost:
-    
-        r3 = 1;
-        ug4.g(r0, true);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:182:0x03ca, code lost:
-    
-        r5 = r3;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:183:0x03c4, code lost:
-    
-        r3 = 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:185:0x03da, code lost:
-    
-        return r7;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:187:0x0310, code lost:
-    
-        if (r0.startsWith("/") != false) goto L138;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:188:0x0312, code lost:
-    
-        r0 = "https://www.youtube.com".concat(r0);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:189:0x0384, code lost:
-    
-        r7 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:190:0x02f8, code lost:
-    
-        r8 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:191:0x02da, code lost:
-    
-        r2 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:192:0x03c6, code lost:
-    
-        r7 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:194:0x0293, code lost:
-    
-        r0 = new org.json.JSONTokener(r0.group(1)).nextValue();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:195:0x02a3, code lost:
-    
-        if ((r0 instanceof java.lang.String) == false) goto L117;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:196:0x02a5, code lost:
-    
-        r0 = (java.lang.String) r0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:197:0x02a9, code lost:
-    
-        r3 = 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:199:0x02a8, code lost:
-    
-        r0 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:200:0x02ab, code lost:
-    
-        r0 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:201:0x02ac, code lost:
-    
-        r3 = 1;
-        ug4.g(r0, true);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:202:0x03c8, code lost:
-    
-        r3 = 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:203:0x03cc, code lost:
-    
-        r7 = null;
-        r5 = r0;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:176:0x03d4 A[ADDED_TO_REGION] */
-    /* JADX WARN: Type inference failed for: r16v0 */
-    /* JADX WARN: Type inference failed for: r16v1 */
-    /* JADX WARN: Type inference failed for: r16v3, types: [java.lang.String] */
-    /* JADX WARN: Type inference failed for: r16v4 */
-    /* JADX WARN: Type inference failed for: r16v5 */
-    /* JADX WARN: Type inference failed for: r3v42, types: [boolean] */
-    /* JADX WARN: Type inference failed for: r5v14, types: [boolean] */
-    /* JADX WARN: Type inference failed for: r5v28 */
-    /* JADX WARN: Type inference failed for: r5v29 */
-    @Override // android.os.AsyncTask
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object doInBackground(Object[] objArr) {
-        int i;
-        int i2;
-        int i3;
-        String str;
-        int i4;
-        int i5;
-        vzf vzfVar = this.e;
-        String str2 = "https://www.youtube.com/embed/" + this.a;
-        vzfVar.getClass();
-        HashMap hashMap = null;
-        boolean z = true;
-        String c = vzf.c(this, str2, null, true);
-        if (!isCancelled()) {
-            String k = h50.k(new StringBuilder("video_id="), this.a, "&ps=default&gl=US&hl=en");
-            try {
-                StringBuilder sb = new StringBuilder();
-                sb.append(k);
-                sb.append("&eurl=");
-                sb.append(URLEncoder.encode("https://youtube.googleapis.com/v/" + this.a, "UTF-8"));
-                k = sb.toString();
-            } catch (Exception e) {
-                ug4.g(e, true);
+    public uzf(Context context, String str) {
+        super(context);
+        ActivityManager activityManager;
+        addView(new lzf(context, str), g2i.e(-1, -1, 17));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.c = frameLayout;
+        frameLayout.setBackground(ave.Z(pm.M(20.0f), -1));
+        frameLayout.setCameraDistance(pm.M(8000.0f));
+        addView(frameLayout, g2i.d(ws7.p3, 244.0f, 49, 0.0f, 22.0f, 0.0f, 0.0f));
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        this.d = frameLayout2;
+        frameLayout.addView(frameLayout2, g2i.c(-1.0f, -1));
+        FrameLayout frameLayout3 = new FrameLayout(context);
+        frameLayout2.addView(frameLayout3, g2i.d(ws7.t2, 164.0f, 49, 0.0f, 24.0f, 0.0f, 0.0f));
+        final byte b = 0;
+        q39 c = r39.c("ton://transfer/".concat(str), 768, x54.d, 1.0f, new ColorDrawable(0));
+        frameLayout3.addView(new bd(context, c), g2i.c(-1.0f, -1));
+        float f = c == null ? 0.0f : c.k / c.b;
+        if (f > 0.0f) {
+            if (oia.o() == 0 || a3i.f() || (activityManager = (ActivityManager) context.getSystemService("activity")) == null || activityManager.getDeviceConfigurationInfo().reqGlEsVersion < 196608) {
+                ImageView imageView = new ImageView(context);
+                imageView.setScaleType(ImageView.ScaleType.FIT_XY);
+                imageView.setImageResource(R.drawable.mini_gram_72);
+                int round = Math.round(f * 164.0f);
+                frameLayout3.addView(imageView, g2i.e(round, round, 17));
+            } else {
+                int round2 = Math.round(f * 164.0f * 1.35f);
+                frameLayout3.addView(new l2g(context), g2i.e(round2, round2, 17));
             }
-            if (c != null) {
-                Matcher matcher = vzf.x0.matcher(c);
-                if (matcher.find()) {
-                    StringBuilder l = h50.l(k, "&sts=");
-                    l.append(c.substring(matcher.start() + 6, matcher.end()));
-                    k = l.toString();
-                } else {
-                    k = k.concat("&sts=");
-                }
+        }
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setText(rf6.M0(2131742558, null));
+        textView.setTextColor(-15556886);
+        textView.setTextSize(1, 14.0f);
+        textView.setGravity(17);
+        textView.setCompoundDrawablePadding(pm.M(4.0f));
+        textView.setTypeface(pm.r1("fonts/rmedium.ttf"));
+        textView.setPadding(pm.M(10.0f), 0, pm.M(12.0f), 0);
+        int M = pm.M(18.0f);
+        textView.setBackground(ave.h0(M, M, M, M, -984578, -1903620, -1903620));
+        Drawable e = c50.e(context, R.drawable.wallet_copy);
+        e.setColorFilter(new PorterDuffColorFilter(-15556886, PorterDuff.Mode.SRC_IN));
+        e.setBounds(0, 0, pm.M(14.0f), pm.M(14.0f));
+        textView.setCompoundDrawables(e, null, null, null);
+        u8i.a(textView);
+        frameLayout2.addView(textView, g2i.d(-2, 28.0f, 49, 0.0f, 202.0f, 0.0f, 0.0f));
+        FrameLayout frameLayout4 = new FrameLayout(context);
+        this.e = frameLayout4;
+        frameLayout4.setVisibility(4);
+        frameLayout4.setRotationY(180.0f);
+        frameLayout.addView(frameLayout4, g2i.c(-1.0f, -1));
+        TextView textView2 = new TextView(context);
+        String replace = str.replace(" ", "");
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        int i = 0;
+        int i2 = 0;
+        while (i < replace.length()) {
+            if (i2 > 0) {
+                spannableStringBuilder.append(i2 % 3 == 0 ? '\n' : ' ');
             }
-            this.c[1] = "dash";
-            String[] strArr = {"", "&el=leanback", "&el=embedded", "&el=detailpage", "&el=vevo"};
-            int i6 = 0;
-            String str3 = null;
-            int i7 = 0;
-            int i8 = 0;
-            while (true) {
-                int i9 = 2;
-                if (i8 >= 5) {
-                    i = i6;
-                    break;
-                }
-                vzf vzfVar2 = this.e;
-                StringBuilder l2 = h50.l("https://www.youtube.com/get_video_info?", k);
-                l2.append(strArr[i8]);
-                String sb2 = l2.toString();
-                vzfVar2.getClass();
-                String c2 = vzf.c(this, sb2, hashMap, z);
-                if (!isCancelled()) {
-                    if (c2 != null) {
-                        String[] split = c2.split("&");
-                        ?? r16 = hashMap;
-                        int i10 = i6;
-                        i2 = i10;
-                        i3 = i2;
-                        String str4 = str3;
-                        int i11 = i7;
-                        ?? r5 = z;
-                        while (i10 < split.length) {
-                            if (split[i10].startsWith("dashmpd")) {
-                                String[] split2 = split[i10].split("=");
-                                if (split2.length == i9) {
-                                    try {
-                                        this.c[i6] = URLDecoder.decode(split2[r5], "UTF-8");
-                                    } catch (Exception e2) {
-                                        ug4.g(e2, r5);
-                                    }
-                                }
-                                i3 = r5;
-                                i4 = i6;
-                            } else {
-                                i4 = i6;
-                                if (split[i10].startsWith("url_encoded_fmt_stream_map")) {
-                                    String[] split3 = split[i10].split("=");
-                                    if (split3.length == i9) {
-                                        try {
-                                            String[] split4 = URLDecoder.decode(split3[r5], "UTF-8").split("[&,]");
-                                            i5 = r5;
-                                            int i12 = i4;
-                                            int i13 = i12;
-                                            String str5 = null;
-                                            while (true) {
-                                                try {
-                                                    if (i12 < split4.length) {
-                                                        String[] split5 = split4[i12].split("=");
-                                                        String[] strArr2 = split4;
-                                                        if (split5[i4].startsWith(TeXSymbolParser.TYPE_ATTR)) {
-                                                            if (URLDecoder.decode(split5[i5], "UTF-8").contains("video/mp4")) {
-                                                                i13 = i5;
-                                                            }
-                                                        } else if (split5[i4].startsWith("url")) {
-                                                            str5 = URLDecoder.decode(split5[i5], "UTF-8");
-                                                        } else if (split5[i4].startsWith("itag")) {
-                                                            i13 = i4;
-                                                            str5 = null;
-                                                        }
-                                                        if (i13 != 0 && str5 != null) {
-                                                            str4 = str5;
-                                                            break;
-                                                        }
-                                                        i12++;
-                                                        split4 = strArr2;
-                                                    }
-                                                } catch (Exception e3) {
-                                                    e = e3;
-                                                    ug4.g(e, i5);
-                                                    i10++;
-                                                    i6 = i4;
-                                                    r5 = 1;
-                                                    i9 = 2;
-                                                    r16 = r16;
-                                                }
-                                            }
-                                        } catch (Exception e4) {
-                                            e = e4;
-                                            i5 = r5;
-                                        }
-                                    }
-                                } else if (split[i10].startsWith("use_cipher_signature")) {
-                                    String[] split6 = split[i10].split("=");
-                                    if (split6.length == 2 && split6[1].toLowerCase().equals("true")) {
-                                        i11 = 1;
-                                    }
-                                } else if (split[i10].startsWith("hlsvp")) {
-                                    String[] split7 = split[i10].split("=");
-                                    if (split7.length == 2) {
-                                        try {
-                                            r16 = URLDecoder.decode(split7[1], "UTF-8");
-                                        } catch (Exception e5) {
-                                            ug4.g(e5, true);
-                                        }
-                                    }
-                                } else if (split[i10].startsWith("livestream")) {
-                                    String[] split8 = split[i10].split("=");
-                                    if (split8.length == 2 && split8[1].toLowerCase().equals("1")) {
-                                        i2 = 1;
-                                    }
-                                }
+            int length = spannableStringBuilder.length();
+            int i3 = i + 4;
+            spannableStringBuilder.append((CharSequence) replace, i, Math.min(i3, replace.length()));
+            if ((i2 & 1) != 0) {
+                spannableStringBuilder.setSpan(new ForegroundColorSpan(-7434605), length, spannableStringBuilder.length(), 33);
+            }
+            i2++;
+            i = i3;
+        }
+        textView2.setText(spannableStringBuilder);
+        textView2.setTextColor(-16777216);
+        textView2.setTextSize(1, 18.0f);
+        textView2.setTypeface(wzf.z0(context));
+        textView2.setGravity(17);
+        textView2.setIncludeFontPadding(false);
+        textView2.setMaxLines(4);
+        textView2.setLineSpacing(0.0f, 1.0f);
+        TextView m = qp8.m(this.e, textView2, g2i.d(-1, 112.0f, 55, 8.0f, 32.0f, 8.0f, 0.0f), context);
+        m.setText(rf6.M0(2131742607, null));
+        m.setTextColor(-15556886);
+        m.setTextSize(1, 14.0f);
+        m.setTypeface(pm.r1("fonts/rmedium.ttf"));
+        m.setGravity(17);
+        m.setCompoundDrawablePadding(pm.M(3.0f));
+        Drawable mutate = context.getResources().getDrawable(R.drawable.msg_text_check).mutate();
+        mutate.setColorFilter(new PorterDuffColorFilter(-15556886, PorterDuff.Mode.SRC_IN));
+        mutate.setBounds(0, 0, pm.M(16.0f), pm.M(16.0f));
+        m.setCompoundDrawables(mutate, null, null, null);
+        TextView m2 = qp8.m(this.e, m, g2i.d(-2, 28.0f, 49, 0.0f, 149.0f, 0.0f, 0.0f), context);
+        this.b = m2;
+        m2.setText(rf6.M0(2131742398, null));
+        m2.setTextColor(-15556886);
+        m2.setTextSize(1, 14.0f);
+        m2.setTypeface(pm.r1("fonts/rmedium.ttf"));
+        m2.setGravity(17);
+        m2.setPadding(pm.M(12.0f), 0, pm.M(12.0f), 0);
+        int M2 = pm.M(18.0f);
+        m2.setBackground(ave.h0(M2, M2, M2, M2, -984578, -1903620, -1903620));
+        u8i.a(m2);
+        this.e.addView(m2, g2i.d(-2, 28.0f, 49, 0.0f, 202.0f, 0.0f, 0.0f));
+        View.OnClickListener onClickListener = new View.OnClickListener(this) { // from class: tzf
+            public final /* synthetic */ uzf b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b2 = b;
+                uzf uzfVar = this.b;
+                switch (b2) {
+                    case 0:
+                        if (!uzfVar.h && !uzfVar.n) {
+                            av2 av2Var = uzfVar.f;
+                            if (av2Var != null) {
+                                av2Var.run();
                             }
-                            i10++;
-                            i6 = i4;
-                            r5 = 1;
-                            i9 = 2;
-                            r16 = r16;
-                        }
-                        i = i6;
-                        i7 = i11;
-                        str3 = str4;
-                        str = r16;
-                    } else {
-                        i = i6;
-                        i2 = i;
-                        i3 = i2;
-                        str = null;
-                    }
-                    if (i2 != 0) {
-                        if (str == null || i7 != 0 || str.contains("/s/")) {
+                            uzfVar.a(true);
                             break;
                         }
-                        String[] strArr3 = this.c;
-                        strArr3[i] = str;
-                        strArr3[1] = "hls";
-                    }
-                    if (i3 != 0) {
                         break;
-                    }
-                    i8++;
-                    i6 = i;
-                    hashMap = null;
-                    z = true;
-                } else {
-                    return hashMap;
+                    default:
+                        uzfVar.a(false);
+                        break;
                 }
             }
-        } else {
-            return null;
-        }
+        };
+        frameLayout3.setOnClickListener(onClickListener);
+        this.a.setOnClickListener(onClickListener);
+        final byte b2 = 1;
+        m2.setOnClickListener(new View.OnClickListener(this) { // from class: tzf
+            public final /* synthetic */ uzf b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b22 = b2;
+                uzf uzfVar = this.b;
+                switch (b22) {
+                    case 0:
+                        if (!uzfVar.h && !uzfVar.n) {
+                            av2 av2Var = uzfVar.f;
+                            if (av2Var != null) {
+                                av2Var.run();
+                            }
+                            uzfVar.a(true);
+                            break;
+                        }
+                        break;
+                    default:
+                        uzfVar.a(false);
+                        break;
+                }
+            }
+        });
     }
 
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        String[] strArr = (String[]) obj;
-        String str = strArr[0];
-        vzf vzfVar = this.e;
-        if (str == null) {
-            if (isCancelled()) {
-                return;
-            }
-            vzfVar.h();
+    public final void a(boolean z) {
+        if (this.h == z || this.n) {
             return;
         }
-        if (z21.a) {
-            StringBuilder sb = new StringBuilder("start play youtube video ");
-            sb.append(strArr[1]);
-            sb.append(" ");
-            y69.r(strArr[0], sb);
-        }
-        vzfVar.x = true;
-        vzfVar.y = strArr[0];
-        String str2 = strArr[1];
-        vzfVar.H = str2;
-        if (str2.equals("hls")) {
-            vzfVar.L = true;
-        }
-        if (vzfVar.s) {
-            vzfVar.i();
-        }
-        vzfVar.j(false, true);
-        vzfVar.j0.d(true, true);
+        this.n = true;
+        this.h = z;
+        FrameLayout frameLayout = this.c;
+        frameLayout.setLayerType(2, null);
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(frameLayout.getRotationY(), z ? 180.0f : 0.0f);
+        this.r = ofFloat;
+        ofFloat.setDuration(420L);
+        this.r.setInterpolator(t43.h);
+        this.r.addUpdateListener(new fbb(this, (byte) 27));
+        this.r.addListener(new jsf(this, (byte) 10));
+        this.r.start();
     }
 }

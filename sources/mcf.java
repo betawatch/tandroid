@@ -1,20 +1,25 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
+import java.util.Set;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class mcf extends ImageReceiver {
-    public final /* synthetic */ ncf Q1;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class mcf implements lcf {
+    public final Set a;
+    public final qc0 b;
+    public final ocf c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mcf(ncf ncfVar) {
-        super(null);
-        this.Q1 = ncfVar;
+    public mcf(Set set, qc0 qc0Var, ocf ocfVar) {
+        this.a = set;
+        this.b = qc0Var;
+        this.c = ocfVar;
     }
 
-    @Override // org.telegram.messenger.ImageReceiver, kn
-    public final void invalidate() {
-        this.Q1.invalidate();
+    public final ncf a(String str, y44 y44Var, q9f q9fVar) {
+        Set set = this.a;
+        if (set.contains(y44Var)) {
+            return new ncf(this.b, str, y44Var, q9fVar, this.c);
+        }
+        throw new IllegalArgumentException(String.format("%s is not supported byt this factory. Supported encodings are: %s.", y44Var, set));
     }
 }

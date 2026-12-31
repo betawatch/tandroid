@@ -2,22 +2,91 @@
 
 import android.content.Context;
 import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final class e98 extends FrameLayout {
-    public final lc9 a;
+    public long a;
+    public twc b;
+    public zwc c;
+    public final FrameLayout d;
+    public final u15 e;
+    public final wf0 f;
+    public final y15 h;
+    public TLRPC.Document n;
 
-    public e98(Context context) {
+    public e98(wue wueVar, Context context, boolean z) {
         super(context);
-        lc9 lc9Var = new lc9(context);
-        this.a = lc9Var;
-        lc9Var.setOnClickListener(new cr6(this, (byte) 12));
-        int M = nm.M(120.0f);
-        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(M, M);
-        layoutParams.gravity = 1;
-        addView(lc9Var, layoutParams);
-        setPadding(0, nm.M(32.0f), 0, 0);
-        setLayoutParams(new oh9(-1, -2));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.d = frameLayout;
+        u15 u15Var = new u15(wueVar, frameLayout, false);
+        this.e = u15Var;
+        frameLayout.setBackground(u15Var);
+        addView(frameLayout, g2i.e(-1, -1, ws7.D1));
+        u8i.b(frameLayout, 0.025f, 1.25f);
+        wf0 wf0Var = new wf0(context);
+        this.f = wf0Var;
+        frameLayout.addView(wf0Var, g2i.d(80, 80.0f, 17, 0.0f, 12.0f, 0.0f, 12.0f));
+        if (!z) {
+            this.h = null;
+            return;
+        }
+        y15 y15Var = new y15(context);
+        this.h = y15Var;
+        addView(y15Var, g2i.d(-2, -2.0f, 53, 0.0f, 2.0f, 1.0f, 0.0f));
+    }
+
+    public final void a(int i, nxc nxcVar) {
+        int i2;
+        int i3;
+        this.a = nxcVar.id;
+        if (i % 3 == 1) {
+            i3 = pm.M(4.0f);
+            i2 = pm.M(4.0f);
+        } else {
+            i2 = 0;
+            i3 = 0;
+        }
+        setPadding(i3, 0, i2, 0);
+        c(roe.b(nxcVar), nxcVar);
+        this.b = (twc) l0b.i(nxcVar.attributes, twc.class);
+        this.c = (zwc) l0b.i(nxcVar.attributes, zwc.class);
+        twc twcVar = this.b;
+        u15 u15Var = this.e;
+        u15Var.d(twcVar);
+        u15Var.e(this.c);
+    }
+
+    public final void b(boolean z, boolean z2) {
+        this.e.f(z, z2);
+        float f = z ? 0.9f : 1.0f;
+        wf0 wf0Var = this.f;
+        if (z2) {
+            wf0Var.animate().scaleX(f).scaleY(f).start();
+            return;
+        }
+        wf0Var.animate().cancel();
+        wf0Var.setScaleX(f);
+        wf0Var.setScaleY(f);
+    }
+
+    public final void c(TLRPC.Document document, fwc fwcVar) {
+        wf0 wf0Var = this.f;
+        if (document == null) {
+            wf0Var.c();
+            this.n = null;
+        } else {
+            if (this.n == document) {
+                return;
+            }
+            this.n = document;
+            TLRPC.PhotoSize y = le4.y(document.thumbs, pm.M(100.0f), false, null, false);
+            wf0Var.k(tq5.c(document), "100_100", tq5.d(y, document), "100_100", lr3.f(document, ave.U6, 0.3f, null), fwcVar);
+        }
+    }
+
+    public long getGiftId() {
+        return this.a;
     }
 }

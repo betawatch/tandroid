@@ -1,16 +1,13 @@
 // default package
 
-import android.graphics.Matrix;
-import android.graphics.RectF;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
 public final class twf {
-    public final RectF a;
-    public final Matrix b;
+    public final String a;
+    public final int[] b;
 
-    public twf(RectF rectF, Matrix matrix) {
-        this.a = rectF;
-        this.b = matrix;
+    public twf(String str, int[] iArr) {
+        this.a = str;
+        this.b = iArr;
     }
 }

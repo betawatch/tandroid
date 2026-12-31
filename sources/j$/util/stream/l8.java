@@ -1,51 +1,13 @@
 package j$.util.stream;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import j$.util.Spliterator;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class l8 extends j5 implements r8 {
-    public long b;
-    public boolean c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ k8 e;
+public interface l8 {
+    Object a(a aVar, Spliterator spliterator);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l8(k8 k8Var, n5 n5Var, boolean z) {
-        super(n5Var);
-        this.e = k8Var;
-        this.d = z;
-    }
+    Object b(a aVar, Spliterator spliterator);
 
-    @Override // java.util.function.Consumer
-    public final void accept(Object obj) {
-        boolean z;
-        boolean z2;
-        if (!this.c) {
-            boolean test = this.e.m.test(obj);
-            this.c = !test;
-            if (test) {
-                z = false;
-                z2 = this.d;
-                if (z2 && !z) {
-                    this.b++;
-                }
-                if (!z2 || z) {
-                    this.a.accept((n5) obj);
-                }
-                return;
-            }
-        }
-        z = true;
-        z2 = this.d;
-        if (z2) {
-            this.b++;
-        }
-        if (z2) {
-        }
-        this.a.accept((n5) obj);
-    }
-
-    @Override // j$.util.stream.r8
-    public final long v() {
-        return this.b;
-    }
+    int c();
 }

@@ -1,352 +1,225 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.text.SpannableStringBuilder;
-import android.util.Pair;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.firebase.messaging.FirebaseMessaging;
-import java.util.ArrayList;
+import android.widget.TextView;
 import java.util.HashSet;
-import java.util.Iterator;
+import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.FiltersSetupActivity;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.Wallet.WalletEngine2;
-import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nj4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+public final class nj4 extends FrameLayout implements tue {
+    public ValueAnimator H;
+    public boolean I;
+    public final un J;
+    public final Paint K;
+    public final /* synthetic */ FiltersSetupActivity L;
+    public final kpa a;
+    public final TextView b;
+    public final ImageView c;
+    public int d;
+    public int e;
+    public final View f;
+    public final ImageView h;
+    public final mj4 n;
+    public boolean r;
+    public final ge6 s;
+    public boolean w;
+    public float x;
+    public mf7 y;
 
-    public /* synthetic */ nj4(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nj4(FiltersSetupActivity filtersSetupActivity, Context context) {
+        super(context);
+        wue wueVar;
+        this.L = filtersSetupActivity;
+        this.d = -2;
+        this.e = -1;
+        this.r = false;
+        this.J = new un(this, 0L, 420L, t43.h);
+        this.K = new Paint(1);
+        setWillNotDraw(false);
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setFocusable(false);
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        imageView.setImageResource(R.drawable.list_reorder);
+        int i = ave.Di;
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        bwe.s(imageView, i, null, mode);
+        imageView.setContentDescription(rf6.M0(2131750628, null));
+        imageView.setClickable(true);
+        addView(imageView, g2i.d(48, 48.0f, (rf6.a0 ? 5 : 3) | 16, 7.0f, 0.0f, 6.0f, 0.0f));
+        View view = new View(context);
+        this.f = view;
+        addView(view, g2i.d(20, 20.0f, (rf6.a0 ? 5 : 3) | 16, 22.0f, 0.0f, 22.0f, 0.0f));
+        kpa kpaVar = new kpa(context);
+        this.a = kpaVar;
+        kpaVar.setPadding(0, pm.M(4.0f), 0, pm.M(4.0f));
+        bwe.W(kpaVar, ave.A6, null);
+        kpaVar.setTextSize(16);
+        kpaVar.setMaxLines(1);
+        kpaVar.setGravity((rf6.a0 ? 5 : 3) | 16);
+        Drawable drawable = getContext().getDrawable(R.drawable.other_lockedfolders2);
+        bwe.x(this, drawable, i, null, mode);
+        kpaVar.i(drawable);
+        int i2 = ave.xi;
+        wueVar = ((e) filtersSetupActivity).resourceProvider;
+        kpaVar.setEmojiColor(ave.u0(i2, wueVar));
+        boolean z = rf6.a0;
+        addView(kpaVar, g2i.d(-1, -2.0f, (z ? 5 : 3) | 48, z ? 80.0f : 64.0f, 10.0f, z ? 64.0f : 80.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        bwe.X(textView, ave.t6, null);
+        textView.setTextSize(1, 13.0f);
+        textView.setGravity(rf6.a0 ? 5 : 3);
+        textView.setLines(1);
+        textView.setMaxLines(1);
+        textView.setSingleLine(true);
+        textView.setPadding(0, 0, 0, 0);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        boolean z2 = rf6.a0;
+        addView(textView, g2i.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 80.0f : 64.0f, 35.0f, z2 ? 64.0f : 80.0f, 0.0f));
+        textView.setVisibility(8);
+        ge6 ge6Var = new ge6();
+        this.s = ge6Var;
+        ge6Var.D = true;
+        ge6Var.t = 2.0f;
+        int i3 = ave.c6;
+        int v0 = ave.v0(null, i3, false);
+        ge6Var.g(ave.q1(0.4f, v0), ave.q1(1.0f, v0), ave.q1(0.9f, v0), ave.q1(1.7f, v0));
+        int M = pm.M(1.0f);
+        ge6Var.x.setStrokeWidth(M);
+        ge6Var.j(40.0f);
+        mj4 mj4Var = new mj4(this, context, M, (byte) 0);
+        this.n = mj4Var;
+        ge6Var.setCallback(mj4Var);
+        mj4Var.setFocusable(false);
+        mj4Var.setScaleType(scaleType);
+        rq9 d0 = ave.d0(v0, 1, -1);
+        xve M2 = bwe.M(i3);
+        mj4Var.setBackground(d0);
+        bwe.j(mj4Var, d0, null, M2, null);
+        bwe.s(mj4Var, i, null, mode);
+        mj4Var.setContentDescription(rf6.M0(2131750627, null));
+        mj4Var.setVisibility(8);
+        mj4Var.setImageResource(R.drawable.msg_link_folder);
+        bwe.s(mj4Var, i, null, mode);
+        boolean z3 = rf6.a0;
+        addView(mj4Var, g2i.d(40, 40.0f, (z3 ? 3 : 5) | 16, z3 ? 52.0f : 6.0f, 0.0f, z3 ? 6.0f : 52.0f, 0.0f));
+        mj4Var.setOnClickListener(new dg3(this, (byte) 18));
+        ImageView imageView2 = new ImageView(context);
+        this.h = imageView2;
+        imageView2.setFocusable(false);
+        imageView2.setScaleType(scaleType);
+        rq9 d02 = ave.d0(ave.v0(null, i3, false), 1, -1);
+        xve M3 = bwe.M(i3);
+        imageView2.setBackground(d02);
+        bwe.j(imageView2, d02, null, M3, null);
+        bwe.s(imageView2, i, null, mode);
+        imageView2.setImageResource(R.drawable.msg_actions);
+        imageView2.setContentDescription(rf6.M0(2131754834, null));
+        addView(imageView2, g2i.d(40, 40.0f, (rf6.a0 ? 3 : 5) | 16, 6.0f, 0.0f, 6.0f, 0.0f));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        k25 k25Var;
-        TL_stars.StarsTransaction starsTransaction;
-        TL_stars.StarsAmount starsAmount;
-        byte b = this.a;
-        byte b2 = 3;
-        byte b3 = 2;
-        SurfaceTexture surfaceTexture = null;
-        byte b4 = 1;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                ik4 ik4Var = (ik4) obj2;
-                fj4 fj4Var = new fj4(ik4Var.r, ((ak4) obj).m);
-                fj4Var.y = new jj4(ik4Var, b4);
-                fj4Var.x = new jj4(ik4Var, b3);
-                ik4Var.presentFragment(fj4Var);
-                break;
-            case 1:
-                ik4 ik4Var2 = (ik4) obj2;
-                ik4Var2.h = false;
-                ik4Var2.s = false;
-                ik4Var2.r.g = ik4Var2.H;
-                ik4Var2.t0(true);
-                ik4Var2.getNotificationCenter().k(ex7.P2, new Object[0]);
-                ((Runnable) obj).run();
-                break;
-            case 2:
-                ik4 ik4Var3 = (ik4) obj2;
-                TLObject tLObject = (TLObject) obj;
-                ArrayList arrayList = ik4Var3.P;
-                ik4Var3.R = false;
-                if (tLObject instanceof s9d) {
-                    s9d s9dVar = (s9d) tLObject;
-                    ik4Var3.getMessagesController().h4(s9dVar.chats, false);
-                    ik4Var3.getMessagesController().o4(s9dVar.users, false);
-                    arrayList.clear();
-                    arrayList.addAll(s9dVar.invites);
-                    ik4Var3.K0();
-                }
-                ik4Var3.Q = 0;
-                break;
-            case 3:
-                ik4 ik4Var4 = (ik4) obj2;
-                ze zeVar = (ze) obj;
-                sj7 sj7Var = ik4Var4.r;
-                if (zeVar != null) {
-                    try {
-                        zeVar.dismiss();
-                    } catch (Exception e) {
-                        ug4.g(e, true);
-                    }
-                }
-                ik4Var4.getMessagesController().x4(sj7Var);
-                cn7 messagesStorage = ik4Var4.getMessagesStorage();
-                messagesStorage.a.b(new fk7(messagesStorage, sj7Var, (byte) 10));
-                ik4Var4.finishFragment();
-                break;
-            case 4:
-                ik4 ik4Var5 = (ik4) obj2;
-                ik4Var5.getClass();
-                ik4Var5.A0(((r9d) obj).invite);
-                break;
-            case 5:
-                mk4 mk4Var = (mk4) obj2;
-                eib eibVar = (eib) obj;
-                mk4Var.a();
-                mk4Var.e(eibVar);
-                qk4 qk4Var = mk4Var.N;
-                qk4Var.h1 = eibVar;
-                qk4Var.j();
-                break;
-            case 6:
-                ((mk4) obj2).N.f1 = (pk4) obj;
-                break;
-            case 7:
-                FiltersSetupActivity filtersSetupActivity = (FiltersSetupActivity) obj2;
-                filtersSetupActivity.getClass();
-                if (((p6e) obj).enabled && !filtersSetupActivity.y) {
-                    filtersSetupActivity.y = true;
-                    filtersSetupActivity.n0(new yl4(filtersSetupActivity, b2));
-                    break;
-                }
-                break;
-            case 8:
-                FiltersSetupActivity filtersSetupActivity2 = ((em4) obj2).e;
-                filtersSetupActivity2.getMessagesController().R0.remove((i0c) obj);
-                filtersSetupActivity2.getNotificationCenter().k(ex7.P2, new Object[0]);
-                break;
-            case 9:
-                ((qm4) obj2).j.d(hef.a((InterruptedException) obj, -9223372036854775807L));
-                break;
-            case 10:
-                ((qm4) obj2).j.d(hef.a((p55) obj, -9223372036854775807L));
-                break;
-            case 11:
-                ((qm4) obj2).j.d((hef) obj);
-                break;
-            case 12:
-                pwa pwaVar = (pwa) obj;
-                ((qm4) obj2).j.f(pwaVar.a, pwaVar.b);
-                break;
-            case 13:
-                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj;
-                try {
-                    taskCompletionSource.setResult(((FirebaseMessaging) obj2).a());
-                    break;
-                } catch (Exception e2) {
-                    taskCompletionSource.setException(e2);
-                    return;
-                }
-            case 14:
-                ((jp4) obj2).e(0.0f, 240L, (Runnable) obj);
-                break;
-            case 15:
-                pq4 pq4Var = (pq4) obj2;
-                qo8 qo8Var = (qo8) obj;
-                mo8 mo8Var = pq4Var.b;
-                if (pq4Var.m == qo8Var) {
-                    ImageView imageView = pq4Var.o;
-                    if (imageView != null && imageView.getVisibility() == 0) {
-                        qo8Var.setFirstFrameCallback(new fq4(pq4Var, (byte) 4));
-                    }
-                    if (mo8Var.Q()) {
-                        mo8Var.i();
-                        break;
-                    } else if (!mo8Var.g()) {
-                        mo8Var.d(mo8Var.k());
-                        break;
-                    }
-                }
-                break;
-            case 16:
-                pq4 pq4Var2 = (pq4) obj2;
-                ubf ubfVar = (ubf) obj;
-                pq4Var2.m();
-                qo8 qo8Var2 = pq4Var2.m;
-                pq4Var2.m = null;
-                if (qo8Var2 != null) {
-                    nm.F2(qo8Var2);
-                    SurfaceTexture surfaceTexture2 = qo8Var2.a;
-                    qo8Var2.a = null;
-                    surfaceTexture = surfaceTexture2;
-                }
-                ubfVar.a(surfaceTexture);
-                break;
-            case 17:
-                ((js4) obj2).t2 = -1;
-                ((Runnable) ((Pair) obj).first).run();
-                break;
-            case 18:
-                ((ox1) obj2).a((e) obj);
-                break;
-            case 19:
-                xv4 xv4Var = (xv4) obj2;
-                TL_wallet.nftItem nftitem = (TL_wallet.nftItem) obj;
-                e T = LaunchActivity.T();
-                if (T != null) {
-                    xv4Var.dismiss();
-                    pvf pvfVar = new pvf();
-                    pvfVar.v0(nftitem);
-                    T.presentFragment(pvfVar);
-                    break;
-                }
-                break;
-            case 20:
-                ((bw4) obj2).removeView((LinearLayout) obj);
-                break;
-            case 21:
-                zia ziaVar = (zia) obj2;
-                n99 n99Var = (n99) obj;
-                if (ziaVar != null && (k25Var = (k25) ziaVar.e) != null) {
-                    k25Var.b(false);
-                }
-                n99Var.run();
-                break;
-            case 22:
-                ((w25) obj2).getOverlay().remove((View) obj);
-                break;
-            case 23:
-                ((k45) obj2).i().g0((TLRPC.TL_error) obj, false);
-                break;
-            case 24:
-                q45 q45Var = (q45) obj2;
-                q45Var.getClass();
-                if (!((voc) obj).unsaved) {
-                    q45Var.J.setVisibility(8);
-                    break;
-                }
-                break;
-            case 25:
-                k95 k95Var = (k95) obj2;
-                TLObject tLObject2 = (TLObject) obj;
-                int i = k95Var.a;
-                if (l95.b[i] == k95Var) {
-                    if (tLObject2 instanceof ajd) {
-                        ajd ajdVar = (ajd) tLObject2;
-                        mk7.w1(i).o4(ajdVar.users, false);
-                        mk7.w1(i).h4(ajdVar.chats, false);
-                        ArrayList<TL_stars.StarsTransaction> arrayList2 = ajdVar.history;
-                        int size = arrayList2.size();
-                        int i2 = 0;
-                        while (true) {
-                            if (i2 < size) {
-                                TL_stars.StarsTransaction starsTransaction2 = arrayList2.get(i2);
-                                i2++;
-                                starsTransaction = starsTransaction2;
-                                String str = k95Var.g;
-                                if (str != null) {
-                                    if (str.equals(starsTransaction.id)) {
-                                    }
-                                } else if (starsTransaction != null && starsTransaction.id != null && (starsTransaction.peer instanceof stc) && (starsAmount = starsTransaction.amount) != null && starsAmount.amount < 0 && starsTransaction.date >= k95Var.d - 120 && !l95.e(i).contains(starsTransaction.id)) {
-                                }
-                            } else {
-                                starsTransaction = null;
-                            }
-                        }
-                        if (starsTransaction != null) {
-                            if (k95Var.g == null) {
-                                String str2 = starsTransaction.id;
-                                k95Var.g = str2;
-                                HashSet e3 = l95.e(i);
-                                if (e3.add(str2)) {
-                                    if (e3.size() > 100) {
-                                        Iterator it = e3.iterator();
-                                        while (e3.size() > 100 && it.hasNext()) {
-                                            if (!((String) it.next()).equals(str2)) {
-                                                it.remove();
-                                            }
-                                        }
-                                    }
-                                    mk7.w1(i).d4.edit().putStringSet("gram_earnings_wallet_withdraws", new HashSet(e3)).apply();
-                                }
-                            }
-                            h7b v = h7b.v(i, true);
-                            int[] iArr = {0, 2};
-                            for (int i3 = 0; i3 < 2; i3++) {
-                                ArrayList arrayList3 = v.q[iArr[i3]];
-                                int i4 = 0;
-                                while (true) {
-                                    if (i4 >= arrayList3.size()) {
-                                        arrayList3.add(0, starsTransaction);
-                                    } else if (starsTransaction.id.equals(((TL_stars.StarsTransaction) arrayList3.get(i4)).id)) {
-                                        arrayList3.set(i4, starsTransaction);
-                                    } else {
-                                        i4++;
-                                    }
-                                }
-                            }
-                            ex7.f(i).k(ex7.F3, new Object[0]);
-                            if (!starsTransaction.pending) {
-                                k95Var.h = true;
-                                h7b.v(i, true).L();
-                                bv0.g(i).j(t9f.h(i).e(), true);
-                                c.F(i).O();
-                                e eVar = (e) k95Var.f.get();
-                                if (eVar != null && eVar.getParentActivity() != null && LaunchActivity.R() == eVar) {
-                                    long j = k95Var.c;
-                                    v41 b0 = v41.b0(eVar);
-                                    String a0 = fj6.a0(null, null, 2131749159, c.y(j, false));
-                                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(fj6.M0(2131749158, null));
-                                    l95.f(spannableStringBuilder, "⚙", R.drawable.msg_settings, -1);
-                                    l95.f(spannableStringBuilder, "💎", R.drawable.mini_gram_16, yle.p6);
-                                    o41 L = b0.L(R.raw.contact_check, a0, spannableStringBuilder, fj6.M0(2131747349, null), new xh0(eVar, b2));
-                                    L.j = 5000;
-                                    L.j();
-                                    break;
-                                }
-                            }
-                        }
-                    }
-                    nm.i3(new i95(k95Var, b4), 4000L);
-                    break;
-                }
-                break;
-            case 26:
-                c cVar = (c) obj2;
-                c.V("enable backup: ready! getting secret phrase...");
-                cVar.H(false, true, false, new kg2((Object) cVar, obj, (byte) 18));
-                break;
-            case 27:
-                mk7.w1(((c) obj2).a).d4((y1d) obj, false);
-                break;
-            case 28:
-                c cVar2 = (c) obj2;
-                huf hufVar = (huf) obj;
-                c.V("emulate disable backup: ready");
-                if (cVar2.C() <= 0) {
-                    hufVar.a(500000L, null);
-                    break;
-                } else {
-                    WalletEngine2 walletEngine2 = cVar2.b;
-                    if (walletEngine2 == null) {
-                        c.o("emulate disable backup: no engine!");
-                        hufVar.a(null, "NULL_ENGINE");
-                        break;
-                    } else {
-                        walletEngine2.emulateRotateKey(new jz4(cVar2, hufVar));
-                        break;
-                    }
-                }
-            default:
-                boolean[] zArr = (boolean[]) obj2;
-                p95 p95Var = (p95) obj;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    p95Var.run();
-                    break;
-                }
-                break;
+    public mf7 getCurrentFilter() {
+        return this.y;
+    }
+
+    public float getDraggingProgress() {
+        return this.J.c;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float e = this.J.e(this.I);
+        if (e > 0.0f) {
+            int v0 = ave.v0(null, ave.X5, false);
+            Paint paint = this.K;
+            paint.setColor(v0);
+            paint.setAlpha((int) (255.0f * e));
+            paint.setShadowLayer(pm.M(12.0f) * e, 0.0f, pm.M(3.0f), ave.q1(e, 301989888));
+            float M = pm.M(8.0f) * e;
+            float M2 = pm.M(12.0f) * e;
+            canvas.drawRoundRect(M, 0.0f, getWidth() - M, getHeight(), M2, M2, paint);
         }
+        if (this.w && e < 1.0f) {
+            int alpha = ave.h0.getAlpha();
+            ave.h0.setAlpha((int) ((1.0f - e) * alpha));
+            canvas.drawLine(rf6.a0 ? 0.0f : pm.M(62.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (rf6.a0 ? pm.M(62.0f) : 0), getMeasuredHeight() - 1, ave.h0);
+            ave.h0.setAlpha(alpha);
+        }
+        mf7 mf7Var = this.y;
+        if (mf7Var != null) {
+            boolean z = mf7Var.p;
+            float f = this.x;
+            if (z) {
+                if (f != 1.0f) {
+                    this.x = f + 0.10666667f;
+                    invalidate();
+                }
+            } else if (f != 0.0f) {
+                this.x = f - 0.10666667f;
+                invalidate();
+            }
+        }
+        float i = Utilities.i(this.x, 1.0f, 0.0f);
+        this.x = i;
+        kpa kpaVar = this.a;
+        kpaVar.setRightDrawableScale(i);
+        kpaVar.invalidate();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(50.0f), TLObject.FLAG_30));
+    }
+
+    public void setDragging(boolean z) {
+        if (this.I == z) {
+            return;
+        }
+        this.I = z;
+        invalidate();
+    }
+
+    public void setOnOptionsClick(View.OnClickListener onClickListener) {
+        this.h.setOnClickListener(onClickListener);
+    }
+
+    public void setOnReorderButtonTouchListener(View.OnTouchListener onTouchListener) {
+        this.c.setOnTouchListener(onTouchListener);
+    }
+
+    @Override // tue
+    public final void updateColors() {
+        wue wueVar;
+        try {
+            kpa kpaVar = this.a;
+            if (kpaVar != null) {
+                int i = ave.xi;
+                wueVar = ((e) this.L).resourceProvider;
+                kpaVar.setEmojiColor(ave.u0(i, wueVar));
+            }
+        } catch (Exception e) {
+            qe4.g(e, true);
+        }
+    }
+
+    @Override // tue
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

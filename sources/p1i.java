@@ -1,21 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public abstract class p1i {
-    public static String a(String str, String str2) {
-        int length = str.length() - str2.length();
-        if (length < 0 || length > 1) {
-            ej6.j("Invalid input received");
-            return null;
-        }
-        StringBuilder sb = new StringBuilder(str2.length() + str.length());
-        for (int i = 0; i < str.length(); i++) {
-            sb.append(str.charAt(i));
-            if (str2.length() > i) {
-                sb.append(str2.charAt(i));
+    public static final Charset a = Charset.forName("UTF-8");
+    public static final byte[] b;
+
+    static {
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        int length = bArr.length;
+        try {
+            if (length < 0) {
+                throw p2i.b();
             }
+            if (length > Integer.MAX_VALUE) {
+                throw p2i.a();
+            }
+        } catch (p2i e) {
+            throw new IllegalArgumentException(e);
         }
-        return sb.toString();
+    }
+
+    public static int a(long j) {
+        return (int) (j ^ (j >>> 32));
+    }
+
+    public static w0i b(Object obj, Object obj2) {
+        w0i w0iVar = (w0i) ((zqh) obj);
+        s0i s0iVar = (s0i) w0iVar.d(5);
+        s0iVar.a(w0iVar);
+        zqh zqhVar = (zqh) obj2;
+        if (s0iVar.a.getClass().isInstance(zqhVar)) {
+            s0iVar.a((w0i) zqhVar);
+            return s0iVar.e();
+        }
+        qf6.j("mergeFrom(MessageLite) can only merge messages of the same type.");
+        return null;
     }
 }

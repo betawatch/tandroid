@@ -1,106 +1,118 @@
 // default package
 
 import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.text.TextUtils;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class wc extends EditTextBoldCursor {
-    public final /* synthetic */ byte Q1;
+public final class wc extends LinearLayout implements ss7 {
+    public static final /* synthetic */ int h = 0;
+    public final int a;
+    public final e b;
+    public final wue c;
+    public final vc d;
+    public int e;
+    public boolean f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wc(b6a b6aVar, Context context) {
+    public wc(Context context, int i, e eVar, wue wueVar) {
         super(context);
-        this.Q1 = (byte) 6;
+        this.e = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        this.a = i;
+        this.b = eVar;
+        this.c = wueVar;
+        setOrientation(0);
+        setGravity(16);
+        vc vcVar = new vc(this, context);
+        this.d = vcVar;
+        vcVar.setOnClickListener(new j1(this, (byte) 7));
+        u8i.b(vcVar, 0.05f, 1.2f);
+        addView(vcVar, g2i.r(-2, 26, 16));
+        a();
     }
 
-    @Override // sx3, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.Q1) {
-            case 5:
-                return false;
+    public final void a() {
+        String M0;
+        oc c = oc.c(this.a);
+        agd agdVar = (agd) c.h;
+        int i = ave.Fe;
+        wue wueVar = this.c;
+        int u0 = ave.u0(i, wueVar);
+        String str = agdVar == null ? null : !TextUtils.isEmpty(agdVar.model_name) ? agdVar.model_name : agdVar.model;
+        vc vcVar = this.d;
+        TextView textView = vcVar.a;
+        TextView textView2 = vcVar.b;
+        if (TextUtils.isEmpty(str)) {
+            str = rf6.M0(2131754273, null);
+        }
+        textView.setText(str);
+        vcVar.a.setTextColor(u0);
+        String b = c.b();
+        b.getClass();
+        switch (b) {
+            case "expert":
+                M0 = rf6.M0(2131754279, null);
+                break;
+            case "fast":
+                M0 = rf6.M0(2131754278, null);
+                break;
+            case "ultra":
+                M0 = rf6.M0(2131754275, null);
+                break;
             default:
-                return super.dispatchTouchEvent(motionEvent);
+                M0 = rf6.M0(2131754277, null);
+                break;
+        }
+        textView2.setText(M0);
+        textView2.setTextColor(ave.q1(0.5f, u0));
+        textView2.setVisibility((agdVar == null || !agdVar.effort_supported) ? 8 : 0);
+        if (!this.f || vcVar.getBackground() != null) {
+            this.f = true;
+            int M = pm.M(13.0f);
+            int q1 = ave.q1(0.06f, ave.u0(i, wueVar));
+            int q12 = ave.q1(0.12f, u0);
+            vcVar.setBackground(ave.h0(M, M, M, M, q1, q12, q12));
+        }
+        vcVar.requestLayout();
+    }
+
+    @Override // ss7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        dd ddVar;
+        if (i == ws7.g4) {
+            a();
+            e eVar = this.b;
+            if (!(eVar instanceof wu1) || (ddVar = ((wu1) eVar).xc) == null) {
+                return;
+            }
+            zc zcVar = ddVar.H;
+            if (ddVar.c.g(ddVar)) {
+                zcVar.c();
+                zcVar.d(true);
+            }
         }
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, sx3, android.view.View
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        ws7.f(this.a).a(this, ws7.g4);
+        a();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
-        switch (this.Q1) {
-            case 1:
-                super.onDetachedFromWindow();
-                nm.x1(this);
-                break;
-            case 2:
-                super.onDetachedFromWindow();
-                nm.x1(this);
-                break;
-            default:
-                super.onDetachedFromWindow();
-                break;
-        }
+        super.onDetachedFromWindow();
+        ws7.f(this.a).n(this, ws7.g4);
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.Q1) {
-            case 4:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(64.0f), TLObject.FLAG_30));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
+    public void setChipMaxWidth(int i) {
+        if (this.e != i) {
+            this.e = i;
+            this.d.requestLayout();
         }
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.Q1) {
-            case 0:
-                if (motionEvent.getAction() == 1 && !hasFocus()) {
-                    requestFocus();
-                    nm.J3(this);
-                }
-                break;
-            case 3:
-                if (isEnabled()) {
-                    break;
-                }
-                break;
-            case 6:
-                if (isEnabled()) {
-                    motionEvent.getAction();
-                    break;
-                }
-                break;
-            case 7:
-                if (motionEvent.getAction() == 0 && !nm.J3(this)) {
-                    clearFocus();
-                    requestFocus();
-                }
-                break;
-            case 8:
-                if (motionEvent.getAction() == 0 && !nm.J3(this)) {
-                    clearFocus();
-                    requestFocus();
-                }
-                break;
-            case 9:
-                if (motionEvent.getAction() == 0 && !nm.J3(this)) {
-                    clearFocus();
-                    requestFocus();
-                }
-                break;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ wc(Context context, byte b) {
-        super(context);
-        this.Q1 = b;
     }
 }

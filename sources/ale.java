@@ -1,77 +1,39 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
-import java.util.concurrent.CountDownLatch;
-import org.webrtc.Logging;
-import org.webrtc.ThreadUtils;
-import org.webrtc.VideoFrame;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class ale extends okf implements TextureView.SurfaceTextureListener {
-    public ble P;
-    public final Object Q;
-    public boolean R;
-    public boolean S;
-    public int T;
-    public int U;
-    public int V;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class ale extends TLMethod {
+    public w7c bot;
+    public boolean fallback;
+    private int flags;
+    public w4c id;
 
-    public ale(String str) {
-        super(str);
-        this.Q = new Object();
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return jsd.a(inputSerializedData, i, z);
     }
 
-    @Override // okf
-    public final void g(float f) {
-        synchronized (this.Q) {
-            this.R = f == 0.0f;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "photos.updateProfilePhoto";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(166207545);
+        int flag = TLObject.setFlag(this.flags, 1, this.fallback);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.bot != null);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.bot.serializeToStream(outputSerializedData);
         }
-        super.g(f);
-    }
-
-    @Override // okf, org.webrtc.VideoSink
-    public final void onFrame(VideoFrame videoFrame) {
-        synchronized (this.Q) {
-            if (!this.R) {
-                if (this.T != videoFrame.getRotatedWidth() || this.U != videoFrame.getRotatedHeight() || this.V != videoFrame.getRotation()) {
-                    Logging.d("TextureEglRenderer", this.b + ": " + ("Reporting frame resolution changed to " + videoFrame.getBuffer().getWidth() + "x" + videoFrame.getBuffer().getHeight() + " with rotation " + videoFrame.getRotation()));
-                    ble bleVar = this.P;
-                    if (bleVar != null) {
-                        bleVar.onFrameResolutionChanged(videoFrame.getBuffer().getWidth(), videoFrame.getBuffer().getHeight(), videoFrame.getRotation());
-                    }
-                    this.T = videoFrame.getRotatedWidth();
-                    this.U = videoFrame.getRotatedHeight();
-                    this.V = videoFrame.getRotation();
-                }
-            }
-        }
-        super.onFrame(videoFrame);
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        ThreadUtils.checkIsOnMainThread();
-        a(surfaceTexture, false);
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        ThreadUtils.checkIsOnMainThread();
-        CountDownLatch countDownLatch = new CountDownLatch(1);
-        f(new ar3(countDownLatch, (byte) 1), false);
-        ThreadUtils.awaitUninterruptibly(countDownLatch);
-        return true;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        ThreadUtils.checkIsOnMainThread();
-        Logging.d("TextureEglRenderer", this.b + ": " + ("surfaceChanged: size: " + i + "x" + i2));
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        this.id.serializeToStream(outputSerializedData);
     }
 }

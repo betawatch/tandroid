@@ -1,85 +1,43 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.Button;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class r87 extends TextView {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class r87 extends hc2 {
+    public final /* synthetic */ xs Ye;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ r87(Context context, byte b) {
-        super(context);
-        this.a = b;
+    public r87(xs xsVar, Context context, int i, f17 f17Var, wue wueVar) {
+        super(context, i, false, f17Var, wueVar);
+        this.Ye = xsVar;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 5:
-                if (getPaddingLeft() > 0) {
-                    canvas.drawCircle((getPaddingLeft() - nm.M(2.5f)) / 2.0f, nm.M(10.0f), nm.M(2.5f), getPaint());
-                }
-                super.dispatchDraw(canvas);
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
-        }
+    @Override // hc2
+    public final void P3(z77 z77Var, u77 u77Var, boolean z, boolean z2, boolean z3, boolean z4) {
+        super.P3(z77Var, u77Var, z, z2, z3, z4);
+        s87 s87Var = (s87) this.Ye.d;
+        int i = s87.h0;
+        s87Var.h(this);
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final CharSequence getAccessibilityClassName() {
-        switch (this.a) {
-            case 4:
-                return Button.class.getName();
-            default:
-                return super.getAccessibilityClassName();
-        }
+    @Override // hc2, android.view.View, hte
+    public final void invalidate() {
+        super.invalidate();
+        ((s87) this.Ye.d).f.invalidate();
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(100.0f), TLObject.FLAG_31));
-                break;
-            case 2:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(100.0f), TLObject.FLAG_31));
-                break;
-            case 6:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(nm.M(26.0f)), TLObject.FLAG_30));
-                break;
-            case 8:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), TLObject.FLAG_30));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
+    @Override // hc2, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        s87 s87Var = (s87) this.Ye.d;
+        int i5 = s87.h0;
+        s87Var.h(this);
     }
 
-    @Override // android.widget.TextView
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        switch (this.a) {
-            case 0:
-                super.setText(oz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                break;
-            case 7:
-                super.setText(oz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                break;
-            case 9:
-                super.setText(oz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                break;
-            default:
-                super.setText(charSequence, bufferType);
-                break;
-        }
+    @Override // hc2, android.view.View
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        super.invalidate(i, i2, i3, i4);
+        ((s87) this.Ye.d).f.invalidate();
     }
 }

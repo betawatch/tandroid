@@ -1,51 +1,78 @@
 // default package
 
-import j$.util.Objects;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.KeyEvent;
+import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class jp7 implements mn7 {
-    public final float a;
-    public final ip7 b;
-    public final ip7 c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class jp7 extends AnimatedPhoneNumberEditText {
+    public final /* synthetic */ byte g2;
+    public final /* synthetic */ kp7 h2;
 
-    public jp7(float f, ip7 ip7Var, ip7 ip7Var2) {
-        this.a = f;
-        this.b = ip7Var;
-        this.c = ip7Var2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ jp7(kp7 kp7Var, Context context, byte b) {
+        super(context);
+        this.g2 = b;
+        this.h2 = kp7Var;
     }
 
-    @Override // mn7
-    public final et4 a() {
-        return null;
-    }
-
-    @Override // mn7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof jp7)) {
-            return false;
+    @Override // rj5, org.telegram.ui.Components.EditTextBoldCursor, bw3, android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.g2) {
+            case 1:
+                this.Q1.setColor(ave.v0(null, ave.B6, false));
+                super.onDraw(canvas);
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
         }
-        jp7 jp7Var = (jp7) obj;
-        return Float.compare(this.a, jp7Var.a) == 0 && Objects.equals(this.b, jp7Var.b) && Objects.equals(this.c, jp7Var.c);
     }
 
-    public final int hashCode() {
-        int floatToIntBits = Float.floatToIntBits(this.a) * 31;
-        ip7 ip7Var = this.b;
-        int hashCode = (floatToIntBits + (ip7Var != null ? ip7Var.hashCode() : 0)) * 31;
-        ip7 ip7Var2 = this.c;
-        return hashCode + (ip7Var2 != null ? ip7Var2.hashCode() : 0);
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final void onFocusChanged(boolean z, int i, Rect rect) {
+        byte b = this.g2;
+        float f = 1.0f;
+        kp7 kp7Var = this.h2;
+        switch (b) {
+            case 0:
+                super.onFocusChanged(z, i, rect);
+                m08 m08Var = kp7Var.r1;
+                if (!z && !kp7Var.I1.isFocused()) {
+                    f = 0.0f;
+                }
+                m08Var.b(f, f, true);
+                break;
+            default:
+                super.onFocusChanged(z, i, rect);
+                m08 m08Var2 = kp7Var.r1;
+                if (!z && !kp7Var.G1.isFocused()) {
+                    f = 0.0f;
+                }
+                m08Var2.b(f, f, true);
+                break;
+        }
     }
 
-    public final String toString() {
-        return "ReplayGain Xing/Info: peak=" + this.a + ", field 1=" + this.b + ", field 2=" + this.c;
-    }
-
-    @Override // mn7
-    public final void b(a17 a17Var) {
+    @Override // android.widget.TextView, android.view.View, android.view.KeyEvent.Callback
+    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
+        switch (this.g2) {
+            case 1:
+                if (i == 67) {
+                    kp7 kp7Var = this.h2;
+                    if (kp7Var.I1.length() == 0) {
+                        kp7Var.G1.requestFocus();
+                        jp7 jp7Var = kp7Var.G1;
+                        jp7Var.setSelection(jp7Var.length());
+                        kp7Var.G1.dispatchKeyEvent(keyEvent);
+                    }
+                }
+                return super.onKeyDown(i, keyEvent);
+            default:
+                return super.onKeyDown(i, keyEvent);
+        }
     }
 }

@@ -1,31 +1,6 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class vhg extends n3 implements Serializable {
-    public final Object b;
-    public final m3 c;
-
-    public vhg(Object obj, m3 m3Var) {
-        super((byte) 1, false);
-        this.b = obj;
-        this.c = m3Var;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.b;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        return this.c;
-    }
-
-    @Override // n3, java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        throw new UnsupportedOperationException();
-    }
+public final class vhg extends ycg {
 }

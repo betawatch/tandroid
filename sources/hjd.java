@@ -1,27 +1,12 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class hjd extends TLObject {
-    public String link;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "phone.exportedGroupCallInvite";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.link = inputSerializedData.readString(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(541839704);
-        outputSerializedData.writeString(this.link);
+public abstract class hjd extends TLObject {
+    public static hjd a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (hjd) TLObject.TLdeserialize("help.AppConfig", i != -585598930 ? i != 2094949405 ? null : new jjd() : new ijd(), inputSerializedData, i, z);
     }
 }

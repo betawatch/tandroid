@@ -1,231 +1,431 @@
 // default package
 
-import java.nio.ByteBuffer;
+import java.math.RoundingMode;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class me0 extends y1 {
-    public static final /* synthetic */ be3 H;
-    public static final /* synthetic */ be3 b;
-    public static final /* synthetic */ be3 c;
-    public static final /* synthetic */ be3 d;
-    public static final /* synthetic */ be3 e;
-    public static final /* synthetic */ be3 f;
-    public static final /* synthetic */ be3 h;
-    public static final /* synthetic */ be3 n;
-    public static final /* synthetic */ be3 r;
-    public static final /* synthetic */ be3 s;
-    public static final /* synthetic */ be3 w;
-    public static final /* synthetic */ be3 x;
-    public static final /* synthetic */ be3 y;
-    public ne0 a;
+public final class me0 implements w94 {
+    public final h48 a;
+    public final le0 b;
+    public final boolean c;
+    public final jri d;
+    public byte e;
+    public y94 f;
+    public ne0 g;
+    public long h;
+    public di2[] i;
+    public long j;
+    public di2 k;
+    public int l;
+    public long m;
+    public long n;
+    public int o;
+    public boolean p;
 
-    static {
-        nc4 nc4Var = new nc4(me0.class, "AvcConfigurationBox.java");
-        nc4Var.e(nc4Var.d("getConfigurationVersion", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
-        nc4Var.e(nc4Var.d("getAvcProfileIndication", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
-        e = nc4Var.e(nc4Var.d("setAvcLevelIndication", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "avcLevelIndication", "void"));
-        f = nc4Var.e(nc4Var.d("setLengthSizeMinusOne", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "lengthSizeMinusOne", "void"));
-        h = nc4Var.e(nc4Var.d("setSequenceParameterSets", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "java.util.List", "sequenceParameterSets", "void"));
-        n = nc4Var.e(nc4Var.d("setPictureParameterSets", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "java.util.List", "pictureParameterSets", "void"));
-        nc4Var.e(nc4Var.d("getChromaFormat", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
-        r = nc4Var.e(nc4Var.d("setChromaFormat", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "chromaFormat", "void"));
-        nc4Var.e(nc4Var.d("getBitDepthLumaMinus8", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
-        s = nc4Var.e(nc4Var.d("setBitDepthLumaMinus8", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "bitDepthLumaMinus8", "void"));
-        nc4Var.e(nc4Var.d("getBitDepthChromaMinus8", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
-        w = nc4Var.e(nc4Var.d("setBitDepthChromaMinus8", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "bitDepthChromaMinus8", "void"));
-        nc4Var.e(nc4Var.d("getProfileCompatibility", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
-        nc4Var.e(nc4Var.d("getSequenceParameterSetExts", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "java.util.List"));
-        nc4Var.e(nc4Var.d("setSequenceParameterSetExts", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "java.util.List", "sequenceParameterSetExts", "void"));
-        nc4Var.e(nc4Var.d("hasExts", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "boolean"));
-        nc4Var.e(nc4Var.d("setHasExts", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "boolean", "hasExts", "void"));
-        x = nc4Var.e(nc4Var.d("getContentSize", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "long"));
-        y = nc4Var.e(nc4Var.d("getContent", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "java.nio.ByteBuffer", "byteBuffer", "void"));
-        nc4Var.e(nc4Var.d("getSPS", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "[Ljava.lang.String;"));
-        nc4Var.e(nc4Var.d("getPPS", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "[Ljava.lang.String;"));
-        nc4Var.e(nc4Var.d("getavcDecoderConfigurationRecord", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "com.mp4parser.iso14496.part15.AvcDecoderConfigurationRecord"));
-        H = nc4Var.e(nc4Var.d("toString", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "java.lang.String"));
-        nc4Var.e(nc4Var.d("getAvcLevelIndication", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
-        nc4Var.e(nc4Var.d("getLengthSizeMinusOne", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
-        nc4Var.e(nc4Var.d("getSequenceParameterSets", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "java.util.List"));
-        nc4Var.e(nc4Var.d("getPictureParameterSets", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "java.util.List"));
-        b = nc4Var.e(nc4Var.d("setConfigurationVersion", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "configurationVersion", "void"));
-        c = nc4Var.e(nc4Var.d("setAvcProfileIndication", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "avcProfileIndication", "void"));
-        d = nc4Var.e(nc4Var.d("setProfileCompatibility", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "profileCompatibility", "void"));
+    public me0(int i, jri jriVar) {
+        this.d = jriVar;
+        this.c = (i & 1) == 0;
+        this.a = new h48(12);
+        this.b = new le0();
+        this.f = new yj2((byte) 24);
+        this.i = new di2[0];
+        this.m = -1L;
+        this.n = -1L;
+        this.l = -1;
+        this.h = -9223372036854775807L;
     }
 
-    @Override // y1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0033 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0034  */
+    /* JADX WARN: Removed duplicated region for block: B:179:0x03ad  */
+    /* JADX WARN: Removed duplicated region for block: B:64:0x010d  */
+    /* JADX WARN: Removed duplicated region for block: B:66:0x0114  */
+    @Override // w94
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int b(x94 x94Var, d31 d31Var) {
+        boolean z;
+        di2 di2Var;
         int i;
-        ne0 ne0Var = new ne0();
-        ne0Var.f = new ArrayList();
-        ne0Var.g = new ArrayList();
-        ne0Var.h = true;
-        ne0Var.i = 1;
-        ne0Var.j = 0;
-        ne0Var.k = 0;
-        ne0Var.l = new ArrayList();
-        ne0Var.m = 63;
-        ne0Var.n = 7;
-        ne0Var.o = 31;
-        ne0Var.p = 31;
-        ne0Var.q = 31;
-        ne0Var.a = ysh.i(byteBuffer);
-        ne0Var.b = ysh.a(byteBuffer.get());
-        ne0Var.c = ysh.a(byteBuffer.get());
-        ne0Var.d = ysh.a(byteBuffer.get());
-        o18 o18Var = new o18(byteBuffer, (byte) 1);
-        ne0Var.m = o18Var.a(6);
-        ne0Var.e = o18Var.a(2);
-        ne0Var.n = o18Var.a(3);
-        int a = o18Var.a(5);
-        for (int i2 = 0; i2 < a; i2++) {
-            byte[] bArr = new byte[ysh.f(byteBuffer)];
-            byteBuffer.get(bArr);
-            ne0Var.f.add(bArr);
-        }
-        long a2 = ysh.a(byteBuffer.get());
-        for (int i3 = 0; i3 < a2; i3++) {
-            byte[] bArr2 = new byte[ysh.f(byteBuffer)];
-            byteBuffer.get(bArr2);
-            ne0Var.g.add(bArr2);
-        }
-        if (byteBuffer.remaining() < 4) {
-            ne0Var.h = false;
-        }
-        if (ne0Var.h && ((i = ne0Var.b) == 100 || i == 110 || i == 122 || i == 144)) {
-            o18 o18Var2 = new o18(byteBuffer, (byte) 1);
-            ne0Var.o = o18Var2.a(6);
-            ne0Var.i = o18Var2.a(2);
-            ne0Var.p = o18Var2.a(5);
-            ne0Var.j = o18Var2.a(3);
-            ne0Var.q = o18Var2.a(5);
-            ne0Var.k = o18Var2.a(3);
-            long a3 = ysh.a(byteBuffer.get());
-            for (int i4 = 0; i4 < a3; i4++) {
-                byte[] bArr3 = new byte[ysh.f(byteBuffer)];
-                byteBuffer.get(bArr3);
-                ne0Var.l.add(bArr3);
-            }
-        } else {
-            ne0Var.i = -1;
-            ne0Var.j = -1;
-            ne0Var.k = -1;
-        }
-        this.a = ne0Var;
-    }
-
-    public final void d(int i) {
-        oq1.q(nc4.c(e, this, this, new Integer(i)));
-        this.a.d = i;
-    }
-
-    public final void e(int i) {
-        oq1.q(nc4.c(c, this, this, new Integer(i)));
-        this.a.b = i;
-    }
-
-    @Override // y1
-    public final void getContent(ByteBuffer byteBuffer) {
-        oq1.q(nc4.c(y, this, this, byteBuffer));
-        ne0 ne0Var = this.a;
-        fth.f(ne0Var.a, byteBuffer);
-        byteBuffer.put((byte) (ne0Var.b & ex7.d4));
-        byteBuffer.put((byte) (ne0Var.c & ex7.d4));
-        byteBuffer.put((byte) (ne0Var.d & ex7.d4));
-        o18 o18Var = new o18(byteBuffer, (byte) 2);
-        o18Var.c(ne0Var.m, 6);
-        o18Var.c(ne0Var.e, 2);
-        o18Var.c(ne0Var.n, 3);
-        o18Var.c(ne0Var.g.size(), 5);
-        ArrayList arrayList = ne0Var.f;
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            byte[] bArr = (byte[]) obj;
-            fth.d(bArr.length, byteBuffer);
-            byteBuffer.put(bArr);
-        }
-        byteBuffer.put((byte) (ne0Var.g.size() & ex7.d4));
-        ArrayList arrayList2 = ne0Var.g;
-        int size2 = arrayList2.size();
-        int i3 = 0;
-        while (i3 < size2) {
-            Object obj2 = arrayList2.get(i3);
-            i3++;
-            byte[] bArr2 = (byte[]) obj2;
-            fth.d(bArr2.length, byteBuffer);
-            byteBuffer.put(bArr2);
-        }
-        if (ne0Var.h) {
-            int i4 = ne0Var.b;
-            if (i4 == 100 || i4 == 110 || i4 == 122 || i4 == 144) {
-                o18 o18Var2 = new o18(byteBuffer, (byte) 2);
-                o18Var2.c(ne0Var.o, 6);
-                o18Var2.c(ne0Var.i, 2);
-                o18Var2.c(ne0Var.p, 5);
-                o18Var2.c(ne0Var.j, 3);
-                o18Var2.c(ne0Var.q, 5);
-                o18Var2.c(ne0Var.k, 3);
-                ArrayList arrayList3 = ne0Var.l;
-                int size3 = arrayList3.size();
-                while (i < size3) {
-                    Object obj3 = arrayList3.get(i);
-                    i++;
-                    byte[] bArr3 = (byte[]) obj3;
-                    fth.d(bArr3.length, byteBuffer);
-                    byteBuffer.put(bArr3);
-                }
-            }
-        }
-    }
-
-    @Override // y1
-    public final long getContentSize() {
-        int i;
-        oq1.q(nc4.b(x, this, this));
-        ne0 ne0Var = this.a;
-        ArrayList arrayList = ne0Var.f;
-        int size = arrayList.size();
-        long j = 6;
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            j = j + 2 + ((byte[]) obj).length;
-        }
-        long j2 = j + 1;
-        ArrayList arrayList2 = ne0Var.g;
-        int size2 = arrayList2.size();
+        long j;
+        int i2;
+        int i3;
+        di2 di2Var2;
+        long j2 = this.j;
         int i4 = 0;
-        while (i4 < size2) {
-            Object obj2 = arrayList2.get(i4);
-            i4++;
-            j2 = j2 + 2 + ((byte[]) obj2).length;
+        if (j2 != -1) {
+            long j3 = ((ec3) x94Var).d;
+            if (j2 < j3 || j2 > 262144 + j3) {
+                d31Var.a = j2;
+                z = true;
+                this.j = -1L;
+                if (!z) {
+                    return 1;
+                }
+                byte b = this.e;
+                int i5 = 4;
+                di2 di2Var3 = null;
+                le0 le0Var = this.b;
+                int i6 = 2;
+                h48 h48Var = this.a;
+                switch (b) {
+                    case 0:
+                        if (!c(x94Var)) {
+                            throw k48.a("AVI Header List not found", null);
+                        }
+                        ((ec3) x94Var).j(12, false);
+                        this.e = (byte) 1;
+                        return 0;
+                    case 1:
+                        ((ec3) x94Var).e(h48Var.a, 0, 12, false);
+                        h48Var.N(0);
+                        le0Var.a = h48Var.o();
+                        le0Var.b = h48Var.o();
+                        le0Var.c = 0;
+                        if (le0Var.a != 1414744396) {
+                            throw k48.a("LIST expected, found: " + le0Var.a, null);
+                        }
+                        int o = h48Var.o();
+                        le0Var.c = o;
+                        if (o == 1819436136) {
+                            this.l = le0Var.b;
+                            this.e = (byte) 2;
+                            return 0;
+                        }
+                        throw k48.a("hdrl expected, found: " + le0Var.c, null);
+                    case 2:
+                        int i7 = this.l - 4;
+                        h48 h48Var2 = new h48(i7);
+                        ((ec3) x94Var).e(h48Var2.a, 0, i7, false);
+                        qa6 b2 = qa6.b(1819436136, h48Var2);
+                        int i8 = b2.b;
+                        if (i8 != 1819436136) {
+                            throw k48.a("Unexpected header list type " + i8, null);
+                        }
+                        ne0 ne0Var = (ne0) b2.a(ne0.class);
+                        if (ne0Var == null) {
+                            throw k48.a("AviHeader not found", null);
+                        }
+                        this.g = ne0Var;
+                        this.h = ne0Var.c * ne0Var.a;
+                        ArrayList arrayList = new ArrayList();
+                        mp4 listIterator = b2.a.listIterator(0);
+                        int i9 = 0;
+                        while (listIterator.hasNext()) {
+                            je0 je0Var = (je0) listIterator.next();
+                            if (je0Var.getType() == 1819440243) {
+                                qa6 qa6Var = (qa6) je0Var;
+                                int i10 = i9 + 1;
+                                oe0 oe0Var = (oe0) qa6Var.a(oe0.class);
+                                ifb ifbVar = (ifb) qa6Var.a(ifb.class);
+                                if (oe0Var == null) {
+                                    log.g("AviExtractor", "Missing Stream Header");
+                                } else if (ifbVar == null) {
+                                    log.g("AviExtractor", "Missing Stream Format");
+                                } else {
+                                    long j4 = oe0Var.c;
+                                    String str = pjf.a;
+                                    long g0 = pjf.g0(oe0Var.d, oe0Var.b * 1000000, j4, RoundingMode.DOWN);
+                                    qq4 qq4Var = ifbVar.a;
+                                    pq4 a = qq4Var.a();
+                                    a.a = Integer.toString(i9);
+                                    int i11 = oe0Var.e;
+                                    if (i11 != 0) {
+                                        a.t = i11;
+                                    }
+                                    kfb kfbVar = (kfb) qa6Var.a(kfb.class);
+                                    if (kfbVar != null) {
+                                        a.b = kfbVar.a;
+                                    }
+                                    int h = rj7.h(qq4Var.t);
+                                    if (h == 1 || h == i6) {
+                                        m8f D1 = this.f.D1(i9, h);
+                                        qq4 qq4Var2 = new qq4(a);
+                                        D1.g(qq4Var2);
+                                        D1.d(g0);
+                                        this.h = Math.max(this.h, g0);
+                                        di2Var = new di2(i9, oe0Var, D1, rj7.a(qq4Var2.t, qq4Var2.l));
+                                        if (di2Var != null) {
+                                            arrayList.add(di2Var);
+                                        }
+                                        i9 = i10;
+                                    }
+                                }
+                                di2Var = null;
+                                if (di2Var != null) {
+                                }
+                                i9 = i10;
+                            }
+                            i4 = 0;
+                            i6 = 2;
+                        }
+                        int i12 = i4;
+                        this.i = (di2[]) arrayList.toArray(new di2[i12]);
+                        this.f.O0();
+                        this.e = (byte) 3;
+                        return i12;
+                    case 3:
+                        long j5 = this.m;
+                        if (j5 != -1) {
+                            i = 16;
+                            if (((ec3) x94Var).d != j5) {
+                                this.j = j5;
+                                return 0;
+                            }
+                        } else {
+                            i = 16;
+                        }
+                        ((ec3) x94Var).f(h48Var.a, 0, 12, false);
+                        ec3 ec3Var = (ec3) x94Var;
+                        ec3Var.f = 0;
+                        h48Var.N(0);
+                        le0Var.a = h48Var.o();
+                        le0Var.b = h48Var.o();
+                        le0Var.c = 0;
+                        int o2 = h48Var.o();
+                        int i13 = le0Var.a;
+                        if (i13 == 1179011410) {
+                            ec3Var.j(12, false);
+                            return 0;
+                        }
+                        if (i13 != 1414744396 || o2 != 1769369453) {
+                            this.j = ec3Var.d + le0Var.b + 8;
+                            return 0;
+                        }
+                        long j6 = ec3Var.d;
+                        this.m = j6;
+                        this.n = j6 + le0Var.b + 8;
+                        if (!this.p) {
+                            ne0 ne0Var2 = this.g;
+                            ne0Var2.getClass();
+                            if ((ne0Var2.b & i) == i) {
+                                this.e = (byte) 4;
+                                this.j = this.n;
+                                return 0;
+                            }
+                            this.f.S1(new ke0(this.h));
+                            this.p = true;
+                        }
+                        this.j = ec3Var.d + 12;
+                        this.e = (byte) 6;
+                        return 0;
+                    case 4:
+                        ((ec3) x94Var).e(h48Var.a, 0, 8, false);
+                        h48Var.N(0);
+                        int o3 = h48Var.o();
+                        int o4 = h48Var.o();
+                        if (o3 != 829973609) {
+                            this.j = ((ec3) x94Var).d + o4;
+                            return 0;
+                        }
+                        this.e = (byte) 5;
+                        this.o = o4;
+                        return 0;
+                    case 5:
+                        h48 h48Var3 = new h48(this.o);
+                        ((ec3) x94Var).e(h48Var3.a, 0, this.o, false);
+                        if (h48Var3.a() < 16) {
+                            j = 0;
+                        } else {
+                            int i14 = h48Var3.b;
+                            h48Var3.O(8);
+                            long o5 = h48Var3.o();
+                            long j7 = this.m;
+                            j = o5 > j7 ? 0L : j7 + 8;
+                            h48Var3.N(i14);
+                        }
+                        while (h48Var3.a() >= 16) {
+                            int o6 = h48Var3.o();
+                            int o7 = h48Var3.o();
+                            long o8 = h48Var3.o() + j;
+                            h48Var3.O(i5);
+                            di2[] di2VarArr = this.i;
+                            int length = di2VarArr.length;
+                            while (true) {
+                                if (i3 < length) {
+                                    di2Var2 = di2VarArr[i3];
+                                    i3 = (di2Var2.c == o6 || di2Var2.d == o6) ? 0 : i3 + 1;
+                                } else {
+                                    di2Var2 = null;
+                                }
+                            }
+                            if (di2Var2 != null) {
+                                boolean z2 = (o7 & 16) == 16;
+                                if (di2Var2.m == -1) {
+                                    di2Var2.m = o8;
+                                }
+                                if (z2 || di2Var2.f) {
+                                    int i15 = di2Var2.l;
+                                    int[] iArr = di2Var2.o;
+                                    if (i15 == iArr.length) {
+                                        long[] jArr = di2Var2.n;
+                                        di2Var2.n = Arrays.copyOf(jArr, (jArr.length * 3) / 2);
+                                        int[] iArr2 = di2Var2.o;
+                                        iArr = Arrays.copyOf(iArr2, (iArr2.length * 3) / 2);
+                                        di2Var2.o = iArr;
+                                    }
+                                    long[] jArr2 = di2Var2.n;
+                                    int i16 = di2Var2.l;
+                                    jArr2[i16] = o8;
+                                    iArr[i16] = di2Var2.k;
+                                    di2Var2.l = i16 + 1;
+                                }
+                                di2Var2.k++;
+                            }
+                            i5 = 4;
+                        }
+                        for (di2 di2Var4 : this.i) {
+                            di2Var4.n = Arrays.copyOf(di2Var4.n, di2Var4.l);
+                            di2Var4.o = Arrays.copyOf(di2Var4.o, di2Var4.l);
+                            if (di2Var4.f && di2Var4.a.f != 0 && (i2 = di2Var4.l) > 0) {
+                                di2Var4.g = i2;
+                            }
+                        }
+                        this.p = true;
+                        int length2 = this.i.length;
+                        y94 y94Var = this.f;
+                        long j8 = this.h;
+                        if (length2 == 0) {
+                            y94Var.S1(new ke0(j8));
+                        } else {
+                            y94Var.S1(new ke0(this, j8, (byte) 0));
+                        }
+                        this.e = (byte) 6;
+                        this.j = this.m;
+                        return 0;
+                    case 6:
+                        if (((ec3) x94Var).d >= this.n) {
+                            return -1;
+                        }
+                        di2 di2Var5 = this.k;
+                        if (di2Var5 != null) {
+                            m8f m8fVar = di2Var5.b;
+                            int i17 = di2Var5.i;
+                            int f = i17 - m8fVar.f(x94Var, i17, false);
+                            di2Var5.i = f;
+                            boolean z3 = f == 0;
+                            if (z3) {
+                                if (di2Var5.h > 0) {
+                                    int i18 = di2Var5.j;
+                                    m8fVar.a((di2Var5.e * i18) / di2Var5.g, (di2Var5.f || Arrays.binarySearch(di2Var5.o, i18) >= 0) ? 1 : 0, di2Var5.h, 0, null);
+                                }
+                                di2Var5.j++;
+                            }
+                            if (z3) {
+                                this.k = null;
+                            }
+                            return 0;
+                        }
+                        ec3 ec3Var2 = (ec3) x94Var;
+                        if ((ec3Var2.d & 1) == 1) {
+                            ec3Var2.j(1, false);
+                        }
+                        ec3Var2.f(h48Var.a, 0, 12, false);
+                        h48Var.N(0);
+                        int o9 = h48Var.o();
+                        if (o9 == 1414744396) {
+                            h48Var.N(8);
+                            ec3Var2.j(h48Var.o() == 1769369453 ? 12 : 8, false);
+                            ec3Var2.f = 0;
+                            return 0;
+                        }
+                        int o10 = h48Var.o();
+                        if (o9 == 1263424842) {
+                            this.j = ec3Var2.d + o10 + 8;
+                            return 0;
+                        }
+                        ec3Var2.j(8, false);
+                        ec3Var2.f = 0;
+                        for (di2 di2Var6 : this.i) {
+                            if (di2Var6.c == o9 || di2Var6.d == o9) {
+                                di2Var3 = di2Var6;
+                                if (di2Var3 != null) {
+                                    this.j = ec3Var2.d + o10;
+                                    return 0;
+                                }
+                                di2Var3.h = o10;
+                                di2Var3.i = o10;
+                                this.k = di2Var3;
+                                return 0;
+                            }
+                        }
+                        if (di2Var3 != null) {
+                        }
+                        break;
+                    default:
+                        c85.i();
+                        return 0;
+                }
+            } else {
+                ((ec3) x94Var).j((int) (j2 - j3), false);
+            }
         }
-        if (!ne0Var.h || ((i = ne0Var.b) != 100 && i != 110 && i != 122 && i != 144)) {
-            return j2;
+        z = false;
+        this.j = -1L;
+        if (!z) {
         }
-        long j3 = j2 + 4;
-        ArrayList arrayList3 = ne0Var.l;
-        int size3 = arrayList3.size();
-        while (i2 < size3) {
-            Object obj3 = arrayList3.get(i2);
-            i2++;
-            j3 = j3 + 2 + ((byte[]) obj3).length;
-        }
-        return j3;
     }
 
-    public final String toString() {
-        zia b2 = nc4.b(H, this, this);
-        zl9.a().getClass();
-        zl9.b(b2);
-        return "AvcConfigurationBox{avcDecoderConfigurationRecord=" + this.a + '}';
+    @Override // w94
+    public final boolean c(x94 x94Var) {
+        h48 h48Var = this.a;
+        ((ec3) x94Var).f(h48Var.a, 0, 12, false);
+        h48Var.N(0);
+        if (h48Var.o() == 1179011410) {
+            h48Var.O(4);
+            if (h48Var.o() == 541677121) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // w94
+    public final void d(long j, long j2) {
+        this.j = -1L;
+        this.k = null;
+        for (di2 di2Var : this.i) {
+            if (di2Var.l == 0) {
+                di2Var.j = 0;
+            } else {
+                di2Var.j = di2Var.o[pjf.f(di2Var.n, j, true)];
+            }
+        }
+        if (j != 0) {
+            this.e = (byte) 6;
+        } else if (this.i.length == 0) {
+            this.e = (byte) 0;
+        } else {
+            this.e = (byte) 3;
+        }
+    }
+
+    @Override // w94
+    public final List e() {
+        mp4 mp4Var = vr5.b;
+        return wd9.e;
+    }
+
+    @Override // w94
+    public final void f(y94 y94Var) {
+        this.e = (byte) 0;
+        if (this.c) {
+            y94Var = new gk4(y94Var, this.d);
+        }
+        this.f = y94Var;
+        this.j = -1L;
+    }
+
+    @Override // w94
+    public final w94 a() {
+        return this;
+    }
+
+    @Override // w94
+    public final void release() {
     }
 }

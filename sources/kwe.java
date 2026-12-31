@@ -1,30 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class kwe implements Runnable {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class kwe implements yjf {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wwe b;
-    public final /* synthetic */ long c;
+    public final /* synthetic */ kxe b;
 
-    public /* synthetic */ kwe(wwe wweVar, long j, byte b) {
+    public /* synthetic */ kwe(kxe kxeVar, byte b) {
         this.a = b;
-        this.b = wweVar;
-        this.c = j;
+        this.b = kxeVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // yjf
+    public final void a(Object obj) {
         byte b = this.a;
-        long j = this.c;
-        wwe wweVar = this.b;
+        kxe kxeVar = this.b;
         switch (b) {
             case 0:
-                wweVar.c.put(j, 0);
-                wweVar.getNotificationCenter().k(ex7.z5, Long.valueOf(j), Boolean.FALSE);
+                kxeVar.s1 = ((Float) obj).floatValue();
+                kxeVar.C0.invalidate();
+                kxeVar.f1();
+                break;
+            case 1:
+                kxeVar.a2 = (osd) obj;
+                kxeVar.Z1 = true;
+                kxeVar.v1(true);
+                kxeVar.Y1 = false;
                 break;
             default:
-                wweVar.o(0, j, false);
+                kxeVar.g1((vh1) obj);
                 break;
         }
     }

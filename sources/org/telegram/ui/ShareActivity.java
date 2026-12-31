@@ -11,19 +11,18 @@ import android.view.ViewGroup;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public class ShareActivity extends Activity {
     public static final /* synthetic */ int b = 0;
-    public noa a;
+    public bia a;
 
     @Override // android.app.Activity
     public final void onCreate(Bundle bundle) {
         org.telegram.messenger.a.v();
-        nm.v(this, getResources().getConfiguration());
-        nm.w3(getWindow());
+        pm.v(this, getResources().getConfiguration());
+        pm.w3(getWindow());
         requestWindowFeature(1);
         setTheme(R.style.Theme_TMessages_Transparent);
         super.onCreate(bundle);
@@ -48,24 +47,24 @@ public class ShareActivity extends Activity {
             return;
         }
         SerializedData serializedData = new SerializedData(Utilities.w(string));
-        TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(serializedData, serializedData.readInt32(false), false);
+        fac TLdeserialize = fac.TLdeserialize(serializedData, serializedData.readInt32(false), false);
         if (TLdeserialize == null) {
             finish();
             return;
         }
-        TLdeserialize.readAttachPath(serializedData, 0L);
+        kvd.b(TLdeserialize, serializedData, 0L);
         serializedData.cleanup();
         String string2 = sharedPreferences.getString(queryParameter + "_link", null);
-        dc7 dc7Var = new dc7(t9f.w0, TLdeserialize, false, true);
-        dc7Var.k.with_my_score = true;
+        z77 z77Var = new z77(zhf.w0, TLdeserialize, false, true);
+        z77Var.k.with_my_score = true;
         try {
-            noa C0 = noa.C0(this, dc7Var, null, false, string2);
-            this.a = C0;
-            C0.setCanceledOnTouchOutside(true);
-            this.a.setOnDismissListener(new jk8(this, (byte) 8));
+            bia B0 = bia.B0(this, z77Var, null, false, string2);
+            this.a = B0;
+            B0.setCanceledOnTouchOutside(true);
+            this.a.setOnDismissListener(new of8(this, (byte) 8));
             this.a.show();
         } catch (Exception e) {
-            ug4.g(e, true);
+            qe4.g(e, true);
             finish();
         }
     }
@@ -74,14 +73,14 @@ public class ShareActivity extends Activity {
     public final void onPause() {
         super.onPause();
         try {
-            noa noaVar = this.a;
-            if (noaVar == null || !noaVar.isShowing()) {
+            bia biaVar = this.a;
+            if (biaVar == null || !biaVar.isShowing()) {
                 return;
             }
             this.a.dismiss();
             this.a = null;
         } catch (Exception e) {
-            ug4.g(e, true);
+            qe4.g(e, true);
         }
     }
 }

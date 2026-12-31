@@ -1,74 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public enum f7i {
-    b(0),
-    c(1),
-    d(2),
-    e(3),
-    f(4),
-    h(5),
-    n(6),
-    r(7),
-    s(8),
-    w(9),
-    x(10),
-    y(11),
-    H(12),
-    I(13),
-    J(14),
-    K(15),
-    L(16),
-    M(17),
-    N(18),
-    O(19),
-    P(20),
-    Q(21),
-    R(22),
-    S(23),
-    T(24),
-    U(25),
-    V(26),
-    W(27),
-    X(28),
-    Y(29),
-    Z(30),
-    a0(31),
-    b0(32),
-    c0(33),
-    d0(34),
-    e0(35),
-    f0(36),
-    g0(37),
-    h0(38),
-    i0(39),
-    j0(40),
-    k0(41),
-    l0(42),
-    m0(43),
-    n0(44),
-    o0(45),
-    p0(46),
-    q0(47),
-    r0(48),
-    s0(49),
-    t0(50),
-    u0(51),
-    v0(52),
-    w0(53),
-    x0(54),
-    y0(55);
-
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    f7i(int i) {
-        this.a = i;
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return Integer.toString(this.a);
+public abstract class f7i {
+    /* JADX WARN: Removed duplicated region for block: B:18:0x002e  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x0020  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static final Object a(vt8 vt8Var, rf4 rf4Var, ix2 ix2Var) {
+        ut8 ut8Var;
+        int i;
+        try {
+            if (ix2Var instanceof ut8) {
+                ut8Var = (ut8) ix2Var;
+                int i2 = ut8Var.c;
+                if ((i2 & TLObject.FLAG_31) != 0) {
+                    ut8Var.c = i2 - TLObject.FLAG_31;
+                    Object obj = ut8Var.b;
+                    i = ut8Var.c;
+                    if (i != 0) {
+                        x7i.b(obj);
+                        if (ut8Var.getContext().get(fk7.c) != vt8Var) {
+                            une.b("awaitClose() can only be invoked from the producer context");
+                            return null;
+                        }
+                        ut8Var.a = rf4Var;
+                        ut8Var.c = 1;
+                        xb1 xb1Var = new xb1(1, c1i.a(ut8Var));
+                        xb1Var.s();
+                        vt8Var.S(new o23(xb1Var, (byte) 1));
+                        Object q = xb1Var.q();
+                        dy2 dy2Var = dy2.a;
+                        if (q == dy2Var) {
+                            return dy2Var;
+                        }
+                    } else {
+                        if (i != 1) {
+                            une.b("call to 'resume' before 'invoke' with coroutine");
+                            return null;
+                        }
+                        rf4Var = ut8Var.a;
+                        x7i.b(obj);
+                    }
+                    rf4Var.invoke();
+                    return fgf.a;
+                }
+            }
+            if (i != 0) {
+            }
+            rf4Var.invoke();
+            return fgf.a;
+        } catch (Throwable th) {
+            rf4Var.invoke();
+            throw th;
+        }
+        ut8Var = new ut8(ix2Var);
+        Object obj2 = ut8Var.b;
+        i = ut8Var.c;
     }
 }

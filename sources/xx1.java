@@ -1,29 +1,116 @@
 // default package
 
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class xx1 extends View.AccessibilityDelegate {
-    public final /* synthetic */ byte a = 1;
+public final class xx1 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public final /* synthetic */ ViewGroup c;
 
-    @Override // android.view.View.AccessibilityDelegate
-    public final void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.a) {
+    public xx1(ChatActivityEnterView chatActivityEnterView) {
+        this.a = (byte) 0;
+        this.c = chatActivityEnterView;
+        this.b = true;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        ux1 ux1Var;
+        wu1 wu1Var;
+        int j;
+        byte b = this.a;
+        ViewGroup viewGroup = this.c;
+        switch (b) {
             case 0:
-                super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
-                accessibilityNodeInfo.setClassName("android.widget.ImageButton");
-                accessibilityNodeInfo.setClickable(true);
-                accessibilityNodeInfo.setLongClickable(true);
-                break;
-            default:
-                super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
-                if (view.isEnabled()) {
-                    accessibilityNodeInfo.addAction(16);
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) viewGroup;
+                if (this.b && !chatActivityEnterView.J3 && chatActivityEnterView.K3 <= 0 && (ux1Var = chatActivityEnterView.I0) != null && ux1Var.hasFocus() && editable != null && !TextUtils.isEmpty(editable.toString().trim()) && (wu1Var = chatActivityEnterView.H3) != null && !wu1Var.B() && !chatActivityEnterView.n6 && chatActivityEnterView.n() != 0 && qd.b(chatActivityEnterView.U, chatActivityEnterView.n()) != null) {
+                    pm.i3(new ro1(this, (byte) 16), 250L);
                     break;
                 }
                 break;
+            case 1:
+                jj6 jj6Var = (jj6) viewGroup;
+                ImageView imageView = jj6Var.f;
+                if (this.b) {
+                    if (imageView.getVisibility() != 0 && !TextUtils.isEmpty(editable)) {
+                        if (jj6Var.H) {
+                            imageView.callOnClick();
+                        }
+                        pm.Y3(imageView, true, 0.1f, true, true);
+                        break;
+                    } else if (imageView.getVisibility() != 8 && TextUtils.isEmpty(editable)) {
+                        pm.Y3(imageView, false, 0.1f, true, true);
+                        break;
+                    }
+                }
+                break;
+            default:
+                rse rseVar = (rse) viewGroup;
+                pse pseVar = rseVar.v0;
+                if (this.b && rseVar.B0 > 0 && rseVar.C0 > 0 && !rseVar.E0 && pseVar.getLayout() != null) {
+                    int height = pseVar.getLayout().getHeight();
+                    float f = pm.q.y / 3.0f;
+                    float f2 = height;
+                    if (f2 > f && (j = Utilities.j((int) ((f / f2) * rseVar.getBaseFontSize()), rseVar.C0, rseVar.B0)) != rseVar.getBaseFontSize()) {
+                        rseVar.setBaseFontSize(j);
+                        Runnable runnable = rseVar.D0;
+                        if (runnable != null) {
+                            runnable.run();
+                        }
+                    }
+                }
+                rseVar.t();
+                break;
         }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 0:
+                this.b = charSequence == null || TextUtils.isEmpty(charSequence.toString().trim());
+                break;
+            case 1:
+                break;
+            default:
+                this.b = i3 > 3;
+                break;
+        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    public xx1(jj6 jj6Var, boolean z) {
+        this.a = (byte) 1;
+        this.c = jj6Var;
+        this.b = z;
+    }
+
+    public xx1(rse rseVar) {
+        this.a = (byte) 2;
+        this.c = rseVar;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

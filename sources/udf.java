@@ -1,162 +1,57 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.Matrix;
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class udf extends TextureView implements TextureView.SurfaceTextureListener {
-    public yff a;
-    public mk4 b;
-    public final ag9 c;
-    public int d;
-    public int e;
-    public eib f;
-    public tdf h;
-    public int n;
-    public int r;
-    public tn0 s;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class udf extends gr2 {
+    public final /* synthetic */ byte d;
 
-    public udf(yff yffVar, Context context) {
-        super(context);
-        this.c = new ag9();
-        this.a = yffVar;
-        setSurfaceTextureListener(this);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ udf(byte b) {
+        super((byte) 3);
+        this.d = b;
     }
 
-    public final void a(float f, float f2, float f3, float f4) {
-        ag9 ag9Var = this.c;
-        ag9Var.a = f;
-        ag9Var.b = f2;
-        ag9Var.c = f3;
-        ag9Var.d = f4;
-    }
-
-    public Bitmap getUiBlurBitmap() {
-        yn0 yn0Var;
-        mk4 mk4Var = this.b;
-        if (mk4Var == null || (yn0Var = mk4Var.M) == null) {
-            return null;
+    @Override // x4g
+    public final void o0(Canvas canvas, l4g l4gVar) {
+        byte b = this.d;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                Bitmap a = l4gVar.a();
+                Paint paint = (Paint) this.a;
+                paint.setAlpha(l4gVar.a);
+                canvas.save();
+                canvas.concat(l4gVar.c);
+                canvas.drawBitmap(a, 0.0f, 0.0f, paint);
+                canvas.restore();
+                b(canvas, l4gVar.c(), l4gVar);
+                break;
+            case 1:
+                Paint paint2 = (Paint) obj;
+                paint2.setColor(l4gVar.b());
+                paint2.setAlpha(l4gVar.a);
+                canvas.drawRect(l4gVar.b, paint2);
+                b(canvas, l4gVar.c(), l4gVar);
+                break;
+            default:
+                Paint paint3 = (Paint) obj;
+                paint3.setColor(l4gVar.j);
+                paint3.setAlpha(l4gVar.a);
+                canvas.drawRect(l4gVar.b, paint3);
+                Paint paint4 = (Paint) this.c;
+                paint4.setShader(null);
+                paint4.setColor(l4gVar.e());
+                Bitmap bitmap = l4gVar.k;
+                paint4.setAlpha(l4gVar.a);
+                canvas.save();
+                canvas.concat(l4gVar.d);
+                canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint4);
+                canvas.restore();
+                break;
         }
-        synchronized (yn0Var.n) {
-            if (yn0Var.q) {
-                return yn0Var.p;
-            }
-            return null;
-        }
-    }
-
-    public int getVideoHeight() {
-        return this.e;
-    }
-
-    public int getVideoWidth() {
-        return this.d;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        int i3;
-        if (this.b != null || surfaceTexture == null || this.a == null) {
-            return;
-        }
-        mk4 mk4Var = new mk4(surfaceTexture, new tlb((Object) this, (byte) 26), this.f, this.s, i, i2);
-        this.b = mk4Var;
-        mk4Var.f(this.n, this.r);
-        mk4 mk4Var2 = this.b;
-        tn0 tn0Var = this.s;
-        yn0 yn0Var = mk4Var2.M;
-        if (yn0Var != null) {
-            tn0 tn0Var2 = yn0Var.t;
-            if (tn0Var2 != null && tn0Var2.m != null) {
-                tn0Var2.m = null;
-            }
-            yn0Var.t = tn0Var;
-            if (tn0Var != null && tn0Var.m != yn0Var) {
-                tn0Var.m = yn0Var;
-                tn0Var.d();
-            }
-        }
-        int i4 = this.d;
-        byte b = 0;
-        if (i4 != 0 && (i3 = this.e) != 0) {
-            mk4 mk4Var3 = this.b;
-            mk4Var3.getClass();
-            mk4Var3.postRunnable(new jk4(mk4Var3, i4, i3, b));
-        }
-        this.b.b(true, true, false);
-        tdf tdfVar = this.h;
-        if (tdfVar != null) {
-            tdfVar.a(this.b);
-        }
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        mk4 mk4Var = this.b;
-        if (mk4Var == null) {
-            return true;
-        }
-        mk4Var.postRunnable(new kk4(mk4Var, (byte) 0));
-        this.b = null;
-        return true;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        mk4 mk4Var = this.b;
-        if (mk4Var != null) {
-            mk4Var.postRunnable(new jk4(mk4Var, i, i2, (byte) 1));
-            this.b.b(false, true, false);
-            this.b.postRunnable(new axe(this, (byte) 21));
-        }
-    }
-
-    public void setDelegate(tdf tdfVar) {
-        this.h = tdfVar;
-        mk4 mk4Var = this.b;
-        if (mk4Var != null) {
-            if (tdfVar == null) {
-                mk4Var.c(null);
-            } else {
-                tdfVar.a(mk4Var);
-            }
-        }
-    }
-
-    public void setHDRInfo(eib eibVar) {
-        this.f = eibVar;
-        mk4 mk4Var = this.b;
-        if (mk4Var != null) {
-            mk4Var.postRunnable(new nj4(mk4Var, eibVar, (byte) 5));
-        }
-    }
-
-    @Override // android.view.TextureView
-    public void setTransform(Matrix matrix) {
-        super.setTransform(matrix);
-        mk4 mk4Var = this.b;
-        if (mk4Var != null) {
-            int width = getWidth();
-            int height = getHeight();
-            yn0 yn0Var = mk4Var.M;
-            if (yn0Var != null) {
-                Matrix matrix2 = yn0Var.v;
-                matrix.invert(matrix2);
-                float f = width;
-                float f2 = height;
-                matrix2.preScale(f, f2);
-                matrix2.postScale(1.0f / f, 1.0f / f2);
-                yn0Var.c(matrix2);
-                mk4Var.b(false, false, false);
-            }
-        }
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 }

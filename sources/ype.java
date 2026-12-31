@@ -1,13 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class ype {
-    public final n55 a;
-    public final long b;
+import android.graphics.Canvas;
+import android.view.View;
 
-    public ype(n55 n55Var, long j) {
-        this.a = n55Var;
-        this.b = j;
-    }
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public interface ype extends kte {
+    int b();
+
+    void d(Canvas canvas, View view);
+
+    void h(View view);
+
+    void i(int i);
+
+    void j(int i);
+
+    void k(View view);
+
+    void l(int i);
 }

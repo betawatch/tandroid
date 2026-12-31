@@ -1,26 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class bc7 {
-    public final int a;
-    public final int b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
-    public final String f;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class bc7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gg7 b;
+    public final /* synthetic */ t54 c;
 
-    public bc7(int i, int i2, boolean z, boolean z2, boolean z3, String str) {
-        this.a = i;
-        this.b = i2;
-        this.c = z;
-        this.d = z2;
-        this.e = z && z3;
-        this.f = str;
+    public /* synthetic */ bc7(gg7 gg7Var, t54 t54Var, byte b) {
+        this.a = b;
+        this.b = gg7Var;
+        this.c = t54Var;
     }
 
-    public bc7(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        t54 t54Var = this.c;
+        gg7 gg7Var = this.b;
+        switch (b) {
+            case 0:
+                bm6 bm6Var = (bm6) t54Var.d;
+                int m = bm6Var.m();
+                for (int i = 0; i < m; i++) {
+                    gg7Var.getNotificationCenter().k(52, Long.valueOf(bm6Var.j(i)), bm6Var.n(i), Boolean.FALSE);
+                }
+                break;
+            case 1:
+                bm6 bm6Var2 = (bm6) t54Var.d;
+                int m2 = bm6Var2.m();
+                for (int i2 = 0; i2 < m2; i2++) {
+                    gg7Var.getNotificationCenter().k(52, Long.valueOf(bm6Var2.j(i2)), bm6Var2.n(i2), Boolean.FALSE);
+                }
+                break;
+            default:
+                bm6 bm6Var3 = (bm6) t54Var.d;
+                if (!bm6Var3.i()) {
+                    int m3 = bm6Var3.m();
+                    for (int i3 = 0; i3 < m3; i3++) {
+                        gg7Var.getNotificationCenter().k(1, Long.valueOf(bm6Var3.j(i3)), bm6Var3.n(i3), Boolean.FALSE, 0);
+                    }
+                    break;
+                }
+                break;
+        }
     }
 }

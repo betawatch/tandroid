@@ -1,28 +1,40 @@
 // default package
 
-import j$.util.Objects;
+import java.util.concurrent.Future;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public abstract class hyh {
-    public static boolean a(gh8 gh8Var, gh8 gh8Var2) {
-        if (gh8Var == null) {
-            if (gh8Var2 == null) {
-                return true;
+    public static Object a(Future future) {
+        Object obj;
+        a7i.s(future.isDone(), "Future was expected to be done: %s", future);
+        boolean z = false;
+        while (true) {
+            try {
+                obj = future.get();
+                break;
+            } catch (InterruptedException unused) {
+                z = true;
+            } catch (Throwable th) {
+                if (z) {
+                    Thread.currentThread().interrupt();
+                }
+                throw th;
             }
-        } else if (gh8Var2 != null) {
-            String str = gh8Var.d;
-            String str2 = gh8Var2.d;
-            return (str == null && str2 == null) ? Objects.equals(Objects.toString(gh8Var.a), Objects.toString(gh8Var2.a)) && Objects.equals(gh8Var.c, gh8Var2.c) && Boolean.valueOf(gh8Var.e).equals(Boolean.valueOf(gh8Var2.e)) && Boolean.valueOf(gh8Var.f).equals(Boolean.valueOf(gh8Var2.f)) : Objects.equals(str, str2);
         }
-        return false;
+        if (z) {
+            Thread.currentThread().interrupt();
+        }
+        return obj;
     }
 
-    public static int b(gh8 gh8Var) {
-        if (gh8Var == null) {
-            return 0;
-        }
-        String str = gh8Var.d;
-        return str != null ? str.hashCode() : Objects.hash(gh8Var.a, gh8Var.c, Boolean.valueOf(gh8Var.e), Boolean.valueOf(gh8Var.f));
+    public static kr5 b(Exception exc) {
+        kr5 kr5Var = new kr5();
+        kr5Var.n(exc);
+        return kr5Var;
+    }
+
+    public static lr5 c(Object obj) {
+        return obj == null ? lr5.b : new lr5(obj);
     }
 }

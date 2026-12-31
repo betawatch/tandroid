@@ -1,49 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class i56 implements s78 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pje b;
-    public final /* synthetic */ float c;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ i56(pje pjeVar, float f, byte b) {
-        this.a = b;
-        this.b = pjeVar;
-        this.c = f;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class i56 implements zd2 {
+    public final /* synthetic */ jl3 a;
+    public final /* synthetic */ int b;
+
+    public i56(jl3 jl3Var, int i) {
+        this.a = jl3Var;
+        this.b = i;
     }
 
-    @Override // s78
-    public final void I0(float f) {
-        byte b = this.a;
-        float f2 = this.c;
-        pje pjeVar = this.b;
-        switch (b) {
-            case 0:
-                pjeVar.E0 = true;
-                pjeVar.setBaseFontSize((int) (f2 * f));
-                break;
-            default:
-                pjeVar.E0 = true;
-                pjeVar.setBaseFontSize((int) (f2 * f));
-                break;
-        }
+    @Override // zd2
+    public final void b(int i, jqb jqbVar, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        this.a.removeSelfFromStack();
+        ws7.f(this.b).k(ws7.s, new Object[0]);
     }
 
-    @Override // s78
-    public final float get() {
-        float baseFontSize;
-        float f;
-        switch (this.a) {
-            case 0:
-                baseFontSize = this.b.getBaseFontSize();
-                f = this.c;
-                break;
-            default:
-                baseFontSize = this.b.getBaseFontSize();
-                f = this.c;
-                break;
-        }
-        return baseFontSize / f;
+    @Override // zd2
+    public final void a(s8d s8dVar) {
     }
 }

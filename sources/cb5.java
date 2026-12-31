@@ -1,240 +1,198 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.view.MotionEvent;
+import android.view.ViewConfiguration;
+import android.view.ViewParent;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class cb5 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ ubf b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class cb5 implements gc9 {
+    public final rb9 a;
+    public final bb5 b;
+    public final float c;
+    public float h;
+    public float i;
+    public int l;
+    public int m;
+    public byte e = 0;
+    public int f = -1;
+    public int g = -1;
+    public final long[] j = new long[6];
+    public final float[] k = new float[6];
+    public final float d = pm.M(48.0f);
 
-    public /* synthetic */ cb5(fb5 fb5Var, String str, pa5 pa5Var, long j, long j2, ubf ubfVar) {
-        this.e = fb5Var;
-        this.f = str;
-        this.h = pa5Var;
-        this.c = j;
-        this.d = j2;
-        this.b = ubfVar;
+    public cb5(rb9 rb9Var, bb5 bb5Var) {
+        this.a = rb9Var;
+        this.b = bb5Var;
+        this.c = ViewConfiguration.get(rb9Var.getContext()).getScaledTouchSlop();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:58:0x0159 A[Catch: all -> 0x0190, TryCatch #0 {all -> 0x0190, blocks: (B:37:0x00f3, B:38:0x0109, B:52:0x0130, B:56:0x0152, B:58:0x0159, B:96:0x013b, B:99:0x013e, B:100:0x0147), top: B:18:0x00af }] */
-    /* JADX WARN: Removed duplicated region for block: B:61:0x0163  */
-    /* JADX WARN: Removed duplicated region for block: B:65:0x0174 A[LOOP:1: B:63:0x016e->B:65:0x0174, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:67:0x015e  */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x0194  */
-    /* JADX WARN: Removed duplicated region for block: B:76:0x01a5 A[LOOP:2: B:74:0x019f->B:76:0x01a5, LOOP_END] */
-    /* JADX WARN: Type inference failed for: r10v0, types: [long] */
-    /* JADX WARN: Type inference failed for: r10v1 */
-    /* JADX WARN: Type inference failed for: r10v11, types: [java.util.LinkedHashMap, java.util.Map] */
-    /* JADX WARN: Type inference failed for: r10v2 */
-    /* JADX WARN: Type inference failed for: r10v4 */
-    /* JADX WARN: Type inference failed for: r10v5 */
-    /* JADX WARN: Type inference failed for: r10v6, types: [java.util.LinkedHashMap] */
-    /* JADX WARN: Type inference failed for: r10v7 */
-    /* JADX WARN: Type inference failed for: r2v1, types: [fb5, java.lang.Object] */
-    /* JADX WARN: Type inference failed for: r5v1, types: [java.util.LinkedHashMap] */
-    /* JADX WARN: Type inference failed for: r5v3 */
-    /* JADX WARN: Type inference failed for: r5v4 */
-    /* JADX WARN: Type inference failed for: r5v5, types: [pa5] */
-    /* JADX WARN: Type inference failed for: r5v6 */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        Throwable th;
-        LinkedHashMap linkedHashMap;
-        pa5 pa5Var;
-        Iterator it;
-        Iterator it2;
-        eb5 s;
-        String str = null;
-        switch (this.a) {
-            case 0:
-                ?? r2 = (fb5) this.e;
-                String str2 = (String) this.f;
-                pa5 pa5Var2 = (pa5) this.h;
-                long j = this.c;
-                long j2 = this.d;
-                ubf ubfVar = this.b;
-                ?? r10 = j2;
-                ArrayList arrayList = new ArrayList();
-                ?? linkedHashMap2 = new LinkedHashMap();
-                try {
-                    try {
-                        try {
-                            r2.f = null;
-                        } catch (Throwable th2) {
-                            th = th2;
-                            th = th;
-                            pa5Var = linkedHashMap2;
-                            linkedHashMap = r10;
-                            if (pa5Var != null) {
-                                pa5Var.close();
-                            }
-                            it = linkedHashMap.values().iterator();
-                            while (it.hasNext()) {
-                                ((pa5) it.next()).close();
-                            }
-                            r2.e(arrayList);
-                            throw th;
-                        }
-                    } catch (Exception e) {
-                        e = e;
-                        r10 = linkedHashMap2;
-                    }
-                    try {
-                    } catch (Exception e2) {
-                        e = e2;
-                        r2.m(e);
-                        str = !(e instanceof db5) ? e.getMessage() : "STORAGE_BROKEN";
-                        if (linkedHashMap2 != 0) {
-                            linkedHashMap2.close();
-                        }
-                        it2 = r10.values().iterator();
-                        while (it2.hasNext()) {
-                            ((pa5) it2.next()).close();
-                        }
-                        r2.e(arrayList);
-                        nm.h3(new qh7((Object) r2, (Object) ubfVar, j, (Object) str, (byte) 9));
+    @Override // gc9
+    public final void a(RecyclerView recyclerView, MotionEvent motionEvent) {
+        ViewParent parent;
+        bb5 bb5Var = this.b;
+        ab5 ab5Var = bb5Var.b;
+        byte b = this.e;
+        if ((b == 1 || b == 2) && (parent = this.a.getParent()) != null) {
+            parent.requestDisallowInterceptTouchEvent(true);
+        }
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked != 1) {
+            if (actionMasked == 2) {
+                byte b2 = this.e;
+                if (b2 == 1 || b2 == 2) {
+                    int findPointerIndex = motionEvent.findPointerIndex(this.f);
+                    int findPointerIndex2 = motionEvent.findPointerIndex(this.g);
+                    if (findPointerIndex < 0 || findPointerIndex2 < 0) {
+                        e();
                         return;
                     }
-                    if (str2.isEmpty() || pa5Var2 == null || pa5Var2.e()) {
-                        throw new db5("INVALID_ARGUMENT");
-                    }
-                    Object obj = fb5.g;
-                    synchronized (obj) {
-                        try {
-                            r2.c(j);
-                            s = r2.s();
-                        } catch (Throwable th3) {
-                            th = th3;
-                            while (true) {
-                                try {
-                                    throw th;
-                                } catch (Throwable th4) {
-                                    th = th4;
-                                }
-                            }
+                    float hypot = (float) Math.hypot(motionEvent.getX(findPointerIndex) - motionEvent.getX(findPointerIndex2), motionEvent.getY(findPointerIndex) - motionEvent.getY(findPointerIndex2));
+                    float x = (motionEvent.getX(findPointerIndex2) + motionEvent.getX(findPointerIndex)) / 2.0f;
+                    float y = (motionEvent.getY(findPointerIndex2) + motionEvent.getY(findPointerIndex)) / 2.0f;
+                    byte b3 = this.e;
+                    float f = this.d;
+                    if (b3 != 1) {
+                        float max = Math.max(hypot, f) / this.i;
+                        d((float) Math.log(max));
+                        if (bb5Var.e == 1) {
+                            db5 db5Var = bb5Var.c;
+                            db5Var.r = x;
+                            db5Var.s = y;
+                            bb5Var.o(true, bb5Var.i * max);
+                            return;
                         }
-                    }
-                    if (!((LinkedHashMap) s.e).isEmpty()) {
-                        try {
-                            if (s.d != r10) {
-                                throw new db5("USER_MISMATCH");
-                            }
-                        } catch (Throwable th5) {
-                            th = th5;
-                            linkedHashMap = linkedHashMap2;
-                            pa5Var = pa5Var2;
-                            if (pa5Var != null) {
-                            }
-                            it = linkedHashMap.values().iterator();
-                            while (it.hasNext()) {
-                            }
-                            r2.e(arrayList);
-                            throw th;
-                        }
-                    }
-                    s.d = r10;
-                    r2.t(s, str2, linkedHashMap2, arrayList, j);
-                    r10 = linkedHashMap2;
-                    try {
-                        ((LinkedHashMap) s.e).put(str2, r2.j(s, str2, pa5Var2, arrayList, j));
-                        r10.put(str2, pa5Var2);
-                        s.a = ConnectionsManager.getInstance(r2.b).getCurrentTime();
-                        synchronized (obj) {
-                            r2.c(j);
-                            r2.w(s, r10);
-                            r2.d(s);
-                        }
-                        pa5Var2.close();
-                        Iterator it3 = r10.values().iterator();
-                        while (it3.hasNext()) {
-                            ((pa5) it3.next()).close();
-                        }
-                    } catch (Exception e3) {
-                        e = e3;
-                        linkedHashMap2 = pa5Var2;
-                        r2.m(e);
-                        str = !(e instanceof db5) ? e.getMessage() : "STORAGE_BROKEN";
-                        if (linkedHashMap2 != 0) {
-                        }
-                        it2 = r10.values().iterator();
-                        while (it2.hasNext()) {
-                        }
-                        r2.e(arrayList);
-                        nm.h3(new qh7((Object) r2, (Object) ubfVar, j, (Object) str, (byte) 9));
                         return;
-                    } catch (Throwable th6) {
-                        th = th6;
-                        linkedHashMap2 = pa5Var2;
-                        th = th;
-                        pa5Var = linkedHashMap2;
-                        linkedHashMap = r10;
-                        if (pa5Var != null) {
-                        }
-                        it = linkedHashMap.values().iterator();
-                        while (it.hasNext()) {
-                        }
-                        r2.e(arrayList);
-                        throw th;
                     }
-                    r2.e(arrayList);
-                    nm.h3(new qh7((Object) r2, (Object) ubfVar, j, (Object) str, (byte) 9));
+                    if (Math.abs(hypot - this.h) > Math.max(this.c, this.h * 0.04f)) {
+                        if (bb5Var.e != 0 || !ab5Var.t0(y) || !bb5Var.b(x, y)) {
+                            this.e = (byte) 3;
+                            return;
+                        }
+                        this.e = (byte) 2;
+                        this.i = Math.max(hypot, f);
+                        this.l = 0;
+                        this.m = 0;
+                        d(0.0f);
+                        return;
+                    }
                     return;
-                } catch (Throwable th7) {
-                    th = th7;
-                    r10 = linkedHashMap2;
                 }
-            default:
-                v4b v4bVar = (v4b) this.e;
-                ubf ubfVar2 = this.b;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) this.f;
-                TLObject tLObject = (TLObject) this.h;
-                long j3 = this.c;
-                long j4 = this.d;
-                ubfVar2.a(tL_error);
-                e T = LaunchActivity.T();
-                if (T != null) {
-                    if (!(tLObject instanceof y1d)) {
-                        v41.b0(T).g0(tL_error, false);
-                    } else if (j3 < 0 || j4 < 0) {
-                        o41 I = v41.b0(T).I(R.raw.forward, fj6.M0(2131749763, null), nm.X2(fj6.a0(null, null, 2131749764, v4bVar.r1(), gj3.s(j3))));
-                        I.u = true;
-                        I.j();
-                    } else {
-                        yv1 ra = yv1.ra(j3);
-                        ra.whenFullyVisible(new l2b(v4bVar, ra, j3, (byte) 0));
-                        T.presentFragment(ra);
-                    }
-                }
-                h7b.v(v4bVar.a, false).M(j3);
-                h7b.v(v4bVar.a, false).M(j4);
                 return;
+            }
+            if (actionMasked != 3) {
+                if (actionMasked == 6) {
+                    int pointerId = motionEvent.getPointerId(motionEvent.getActionIndex());
+                    if (pointerId == this.f || pointerId == this.g) {
+                        e();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            }
+        }
+        e();
+        if (bb5Var.e == 0) {
+            ab5Var.T();
         }
     }
 
-    public /* synthetic */ cb5(v4b v4bVar, ubf ubfVar, TLRPC.TL_error tL_error, TLObject tLObject, long j, long j2) {
-        this.e = v4bVar;
-        this.b = ubfVar;
-        this.f = tL_error;
-        this.h = tLObject;
-        this.c = j;
-        this.d = j2;
+    /* JADX WARN: Code restructure failed: missing block: B:27:0x007e, code lost:
+    
+        if (r8 != 3) goto L27;
+     */
+    @Override // gc9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean b(RecyclerView recyclerView, MotionEvent motionEvent) {
+        bb5 bb5Var = this.b;
+        ab5 ab5Var = bb5Var.b;
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 0) {
+            this.e = (byte) 0;
+            byte b = bb5Var.e;
+            if (b == 2 || b == 1) {
+                bb5Var.f();
+            }
+            this.e = (byte) 3;
+            return true;
+        }
+        if (actionMasked == 1 || actionMasked == 3) {
+            this.e = (byte) 0;
+            return false;
+        }
+        if (actionMasked == 5 && this.e == 0 && motionEvent.getPointerCount() == 2) {
+            motionEvent.getX(0);
+            motionEvent.getX(1);
+            float y = (motionEvent.getY(1) + motionEvent.getY(0)) / 2.0f;
+            if (bb5Var.e == 0 && ab5Var.t0(y)) {
+                this.f = motionEvent.getPointerId(0);
+                this.g = motionEvent.getPointerId(1);
+                this.h = (float) Math.hypot(motionEvent.getX(0) - motionEvent.getX(1), motionEvent.getY(0) - motionEvent.getY(1));
+                this.e = (byte) 1;
+                ViewParent parent = this.a.getParent();
+                if (parent != null) {
+                    parent.requestDisallowInterceptTouchEvent(true);
+                }
+                ab5Var.f1();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final void d(float f) {
+        this.j[this.m] = System.nanoTime();
+        int i = this.m;
+        this.k[i] = f;
+        this.m = (i + 1) % 6;
+        this.l = Math.min(6, this.l + 1);
+    }
+
+    public final void e() {
+        byte b = this.e;
+        if (b == 1) {
+            this.e = (byte) 3;
+            return;
+        }
+        if (b == 2) {
+            this.e = (byte) 3;
+            this.g = -1;
+            this.f = -1;
+            float f = 0.0f;
+            if (this.l >= 2) {
+                int i = (this.m + 5) % 6;
+                long[] jArr = this.j;
+                long j = jArr[i];
+                int i2 = i;
+                int i3 = 1;
+                while (i3 < this.l) {
+                    int i4 = ((i - i3) + 6) % 6;
+                    if (j - jArr[i4] > 100000000) {
+                        break;
+                    }
+                    i3++;
+                    i2 = i4;
+                }
+                long j2 = j - jArr[i2];
+                if (j2 >= 8000000 && System.nanoTime() - j <= 100000000) {
+                    float[] fArr = this.k;
+                    f = (fArr[i] - fArr[i2]) / (j2 / 1.0E9f);
+                }
+            }
+            bb5 bb5Var = this.b;
+            if (bb5Var.e != 1) {
+                return;
+            }
+            float max = Math.max(-0.4f, Math.min(0.4f, f * 0.12f));
+            bb5Var.l(bb5Var.c.j((float) (Math.exp(max) * r1.B)));
+        }
+    }
+
+    @Override // gc9
+    public final void c(boolean z) {
     }
 }

@@ -1,8 +1,12 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.InputSerializedData;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public abstract class o4c extends TLObject {
+public final class o4c extends n4c {
+    @Override // n4c, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.chat_id = inputSerializedData.readInt32(z);
+    }
 }

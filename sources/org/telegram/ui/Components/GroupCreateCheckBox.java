@@ -5,9 +5,9 @@ import android.graphics.Typeface;
 import android.view.View;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public class GroupCreateCheckBox extends View implements rle {
+public class GroupCreateCheckBox extends View implements tue {
     public float a;
 
     public float getProgress() {
@@ -33,7 +33,7 @@ public class GroupCreateCheckBox extends View implements rle {
         }
         getMeasuredWidth();
         getMeasuredHeight();
-        Typeface typeface = nm.a;
+        Typeface typeface = pm.a;
         throw null;
     }
 
@@ -45,13 +45,13 @@ public class GroupCreateCheckBox extends View implements rle {
         invalidate();
     }
 
-    @Override // rle
+    @Override // tue
     public final void updateColors() {
-        yle.t0(0);
+        ave.t0(0);
         throw null;
     }
 
-    @Override // rle
+    @Override // tue
     public final void addColorKeys(HashSet hashSet) {
     }
 

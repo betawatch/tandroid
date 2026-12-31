@@ -1,70 +1,96 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.widget.TextView;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.ObjectAnimator;
+import android.util.Property;
+import android.view.View;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class m52 implements TextWatcher {
-    public final /* synthetic */ byte a = 0;
-    public boolean b;
-    public final /* synthetic */ TextView c;
+public final class m52 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ChatAttachAlertPhotoLayout b;
 
-    public m52(l52 l52Var, TextView textView) {
-        this.c = textView;
-        this.b = TextUtils.isEmpty(l52Var.getText());
+    public /* synthetic */ m52(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, byte b) {
+        this.a = b;
+        this.b = chatAttachAlertPhotoLayout;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        TextView textView = this.c;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
         switch (b) {
             case 0:
-                boolean isEmpty = TextUtils.isEmpty(editable);
-                if (isEmpty != this.b) {
-                    this.b = isEmpty;
-                    textView.setText(fj6.M0(isEmpty ? 2131745852 : 2131754479, null));
+                ImageView imageView = chatAttachAlertPhotoLayout.G0;
+                x52 x52Var = chatAttachAlertPhotoLayout.h0;
+                imageView.setImageResource((x52Var == null || !x52Var.isFrontface()) ? R.drawable.camera_revert2 : R.drawable.camera_revert1);
+                ObjectAnimator.ofFloat(imageView, (Property<ImageView, Float>) View.SCALE_X, 1.0f).setDuration(100L).start();
+                break;
+            case 1:
+                chatAttachAlertPhotoLayout.B0 = null;
+                break;
+            case 2:
+                chatAttachAlertPhotoLayout.D1.e();
+                chatAttachAlertPhotoLayout.s0 = false;
+                x52 x52Var2 = chatAttachAlertPhotoLayout.h0;
+                if (x52Var2 != null) {
+                    x52Var2.invalidateOutline();
+                    chatAttachAlertPhotoLayout.h0.invalidate();
+                }
+                if (chatAttachAlertPhotoLayout.q0) {
+                    chatAttachAlertPhotoLayout.d.g3.A0();
+                }
+                x52 x52Var3 = chatAttachAlertPhotoLayout.h0;
+                if (x52Var3 != null) {
+                    x52Var3.setSystemUiVisibility(1028);
+                }
+                n52 n52Var = chatAttachAlertPhotoLayout.T;
+                if (n52Var != null) {
+                    n52Var.invalidate();
                     break;
                 }
                 break;
             default:
-                boolean isEmpty2 = TextUtils.isEmpty(editable);
-                if (isEmpty2 != this.b) {
-                    this.b = isEmpty2;
-                    textView.setText(fj6.M0(isEmpty2 ? 2131745852 : 2131754479, null));
+                ucg ucgVar = chatAttachAlertPhotoLayout.A0;
+                chatAttachAlertPhotoLayout.D1.e();
+                chatAttachAlertPhotoLayout.K1 = false;
+                chatAttachAlertPhotoLayout.setAlertKeepScreenOn(false);
+                chatAttachAlertPhotoLayout.setCameraOpenProgress(0.0f);
+                chatAttachAlertPhotoLayout.s0 = false;
+                n52 n52Var2 = chatAttachAlertPhotoLayout.T;
+                if (n52Var2 != null) {
+                    n52Var2.invalidate();
+                }
+                x52 x52Var4 = chatAttachAlertPhotoLayout.h0;
+                if (x52Var4 != null) {
+                    x52Var4.invalidateOutline();
+                    chatAttachAlertPhotoLayout.h0.invalidate();
+                }
+                chatAttachAlertPhotoLayout.q0 = false;
+                ke keVar = chatAttachAlertPhotoLayout.y0;
+                if (keVar != null) {
+                    keVar.setVisibility(8);
+                }
+                if (ucgVar != null) {
+                    ucgVar.setVisibility(8);
+                    ucgVar.setTag(null);
+                }
+                n52 n52Var3 = chatAttachAlertPhotoLayout.N;
+                if (n52Var3 != null) {
+                    n52Var3.setVisibility(8);
+                }
+                x52 x52Var5 = chatAttachAlertPhotoLayout.h0;
+                if (x52Var5 != null) {
+                    x52Var5.setFpsLimit(30);
+                    chatAttachAlertPhotoLayout.h0.setSystemUiVisibility(1024);
                     break;
                 }
                 break;
         }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    public m52(l52 l52Var, TextView textView, byte b) {
-        this.c = textView;
-        this.b = TextUtils.isEmpty(l52Var.getText());
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

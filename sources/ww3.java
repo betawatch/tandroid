@@ -1,51 +1,37 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.media.metrics.EditingSession;
+import android.media.metrics.LogSessionId;
+import android.media.metrics.MediaMetricsManager;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ww3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class ww3 implements AutoCloseable {
+    public EditingSession a;
+    public boolean b;
 
-    public /* synthetic */ ww3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public ww3(Context context) {
+        MediaMetricsManager g = qf6.g(context.getSystemService("media_metrics"));
+        if (g != null) {
+            this.a = g.createEditingSession();
+        }
     }
 
-    public final void a(int i, boolean z) {
-        xa xaVar;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = ((yw3) obj).b;
-                int size = arrayList.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj2 = arrayList.get(i2);
-                    i2++;
-                    ((ww3) obj2).a(i, z);
-                }
-                break;
-            case 1:
-                d65 d65Var = (d65) obj;
-                d65Var.h++;
-                d65Var.j += z ? 1 : -1;
-                break;
-            case 2:
-                ((Runnable) obj).run();
-                break;
-            default:
-                wrf wrfVar = (wrf) obj;
-                oca ocaVar = wrfVar.w;
-                if ((i == 1 || i == 3) && (xaVar = wrfVar.a) != null) {
-                    wrfVar.s = z;
-                    xaVar.removeCallbacks(ocaVar);
-                    ocaVar.run();
-                    break;
-                }
-                break;
+    public final LogSessionId a() {
+        EditingSession editingSession = this.a;
+        if (editingSession != null) {
+            return editingSession.getSessionId();
+        }
+        return null;
+    }
+
+    @Override // java.lang.AutoCloseable
+    public final void close() {
+        EditingSession editingSession = this.a;
+        if (editingSession != null) {
+            editingSession.close();
+            this.a = null;
         }
     }
 }

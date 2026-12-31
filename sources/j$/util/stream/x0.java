@@ -4,18 +4,18 @@ import java.util.function.IntPredicate;
 import java.util.function.IntToDoubleFunction;
 import java.util.function.IntToLongFunction;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class x0 extends h5 {
+public final class x0 extends j5 {
     public final /* synthetic */ byte b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ x0(a aVar, n5 n5Var, byte b) {
-        super(n5Var);
+    public /* synthetic */ x0(a aVar, p5 p5Var, byte b) {
+        super(p5Var);
         this.b = b;
     }
 
-    @Override // j$.util.stream.l5, j$.util.stream.n5
+    @Override // j$.util.stream.n5, j$.util.stream.p5
     public final void accept(int i) {
         switch (this.b) {
             case 0:
@@ -43,7 +43,7 @@ public final class x0 extends h5 {
         }
     }
 
-    @Override // j$.util.stream.h5, j$.util.stream.n5
+    @Override // j$.util.stream.j5, j$.util.stream.p5
     public final void n(long j) {
         switch (this.b) {
             case 4:
@@ -58,7 +58,7 @@ public final class x0 extends h5 {
         }
     }
 
-    @Override // j$.util.stream.h5, j$.util.stream.n5
+    @Override // j$.util.stream.j5, j$.util.stream.p5
     public final boolean q() {
         switch (this.b) {
             case 5:
@@ -69,8 +69,8 @@ public final class x0 extends h5 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ x0(n5 n5Var, byte b) {
-        super(n5Var);
+    public /* synthetic */ x0(p5 p5Var, byte b) {
+        super(p5Var);
         this.b = b;
     }
 }

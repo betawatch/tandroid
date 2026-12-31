@@ -1,54 +1,56 @@
 // default package
 
-import org.json.JSONObject;
+import android.os.Bundle;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xv0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ String[] b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ dx0 d;
-    public final /* synthetic */ fx0 e;
+public final class xv0 extends wu1 {
+    public final /* synthetic */ byte je = 1;
+    public boolean ke;
+    public final /* synthetic */ s8d le;
+    public final /* synthetic */ long me;
+    public final /* synthetic */ Object ne;
 
-    public /* synthetic */ xv0(String[] strArr, int i, dx0 dx0Var, fx0 fx0Var, byte b) {
-        this.a = b;
-        this.b = strArr;
-        this.c = i;
-        this.d = dx0Var;
-        this.e = fx0Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xv0(Bundle bundle, s8d s8dVar, s8d[] s8dVarArr, long j) {
+        super(bundle);
+        this.le = s8dVar;
+        this.ne = s8dVarArr;
+        this.me = j;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        fx0 fx0Var = this.e;
-        dx0 dx0Var = this.d;
-        int i = this.c;
-        String[] strArr = this.b;
+    @Override // wu1, org.telegram.ui.ActionBar.e
+    public final void onBecomeFullyVisible() {
+        byte b = this.je;
+        long j = this.me;
+        Object obj = this.ne;
+        s8d s8dVar = this.le;
         switch (b) {
             case 0:
-                if (strArr[0] != null) {
-                    try {
-                        JSONObject jSONObject = new JSONObject();
-                        jSONObject.put("status", strArr[0]);
-                        hx0.t(i, dx0Var, fx0Var, "phone_requested", jSONObject);
-                        break;
-                    } catch (Exception e) {
-                        ug4.g(e, true);
-                    }
+                super.onBecomeFullyVisible();
+                if (!this.ke) {
+                    this.ke = true;
+                    j41.b0(this).I(R.raw.contact_check, rf6.a0(null, null, 2131751662, iif.r(s8dVar)), pm.S2(rf6.a0(null, null, 2131751663, iif.r(((ww0) obj).b0)), -1, 0, new uu((Object) this, j, (byte) 3), null)).j();
+                    break;
                 }
                 break;
             default:
-                try {
-                    JSONObject jSONObject2 = new JSONObject();
-                    jSONObject2.put("status", strArr[0]);
-                    hx0.t(i, dx0Var, fx0Var, "write_access_requested", jSONObject2);
+                super.onBecomeFullyVisible();
+                if (!this.ke) {
+                    this.ke = true;
+                    j41.b0(this).I(R.raw.contact_check, rf6.a0(null, null, 2131751662, iif.r(s8dVar)), pm.S2(rf6.a0(null, null, 2131751663, iif.r(((s8d[]) obj)[0])), -1, 0, new uu((Object) this, j, (byte) 18), null)).j();
                     break;
-                } catch (Exception e2) {
-                    ug4.g(e2, true);
-                    return;
                 }
+                break;
         }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xv0(ww0 ww0Var, Bundle bundle, s8d s8dVar, long j) {
+        super(bundle);
+        this.ne = ww0Var;
+        this.le = s8dVar;
+        this.me = j;
     }
 }

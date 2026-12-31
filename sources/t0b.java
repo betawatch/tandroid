@@ -1,27 +1,87 @@
 // default package
 
-import android.os.Build;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class t0b implements z55, a65 {
-    public final /* synthetic */ a1b a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class t0b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sy0[] b;
+    public final /* synthetic */ long c;
 
-    @Override // a65
-    public final int k() {
-        return this.a.U0();
+    public /* synthetic */ t0b(sy0[] sy0VarArr, long j, byte b) {
+        this.a = b;
+        this.b = sy0VarArr;
+        this.c = j;
     }
 
-    @Override // z55
-    public final void l(int i) {
-        a1b a1bVar = this.a;
-        ju3 ju3Var = a1bVar.l2;
-        if (Build.VERSION.SDK_INT < 31 || ju3Var == null) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        sy0[] sy0VarArr = this.b;
+        switch (b) {
+            case 0:
+                sy0VarArr[0].dismiss();
+                e T = LaunchActivity.T();
+                if (T != null) {
+                    T.presentFragment(wu1.ra(j));
+                    break;
+                }
+                break;
+            case 1:
+                sy0VarArr[0].dismiss();
+                e T2 = LaunchActivity.T();
+                if (T2 != null) {
+                    T2.presentFragment(new fc(j));
+                    break;
+                }
+                break;
+            case 2:
+                sy0VarArr[0].dismiss();
+                e T3 = LaunchActivity.T();
+                if (T3 != null) {
+                    T3.presentFragment(ProfileActivity.m3(j));
+                    break;
+                }
+                break;
+            case 3:
+                sy0VarArr[0].dismiss();
+                e T4 = LaunchActivity.T();
+                if (T4 != null) {
+                    T4.presentFragment(ProfileActivity.m3(j));
+                    break;
+                }
+                break;
+            case 4:
+                sy0VarArr[0].dismiss();
+                e T5 = LaunchActivity.T();
+                if (T5 != null) {
+                    T5.presentFragment(ProfileActivity.m3(j));
+                    break;
+                }
+                break;
+            case 5:
+                sy0VarArr[0].dismiss();
+                e T6 = LaunchActivity.T();
+                if (T6 != null) {
+                    T6.presentFragment(wu1.ra(j));
+                    break;
+                }
+                break;
+            default:
+                sy0 sy0Var = sy0VarArr[0];
+                if (sy0Var != null) {
+                    sy0Var.dismiss();
+                }
+                e T7 = LaunchActivity.T();
+                if (T7 != null) {
+                    T7.presentFragment(wu1.ra(j));
+                    break;
+                }
+                break;
         }
-        if (uvg.a(i, 4)) {
-            ju3Var.h(a1bVar.Y0.e());
-        }
-        ju3Var.e(a1bVar.q2, a1bVar.b.getWidth(), a1bVar.b.getHeight());
     }
 }

@@ -1,57 +1,35 @@
 // default package
 
-import j$.util.Objects;
+import android.content.Context;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class nng extends elg {
-    public static final nng e = new nng(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
+public final /* synthetic */ class nng implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jog b;
 
-    public nng(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
+    public /* synthetic */ nng(jog jogVar, byte b) {
+        this.a = b;
+        this.b = jogVar;
     }
 
-    @Override // elg, mkg
-    public final int c(Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i = this.d;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // mkg
-    public final int g() {
-        return this.d;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        l7i.a(i, this.d);
-        Object obj = this.c[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override // mkg
-    public final int h() {
-        return 0;
-    }
-
-    @Override // mkg
-    public final boolean l() {
-        return false;
-    }
-
-    @Override // mkg
-    public final Object[] m() {
-        return this.c;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.d;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        jog jogVar = this.b;
+        switch (b) {
+            case 0:
+                mqg mqgVar = jogVar.e;
+                zz6 zz6Var = (zz6) mqgVar.b;
+                if (zz6Var == null) {
+                    zz6Var = zz6.d((Context) mqgVar.a);
+                    mqgVar.b = zz6Var;
+                }
+                zz6Var.h(jogVar);
+                break;
+            default:
+                jogVar.n();
+                break;
+        }
     }
 }

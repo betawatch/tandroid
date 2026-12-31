@@ -7,7 +7,7 @@ import java.util.function.Consumer;
 import java.util.function.IntFunction;
 import java.util.function.LongConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
 public class l3 implements f2 {
     public final long[] a;
@@ -56,22 +56,22 @@ public class l3 implements f2 {
 
     @Override // j$.util.stream.h2
     public final /* synthetic */ h2 e(long j, long j2, IntFunction intFunction) {
-        return w3.v(this, j, j2);
+        return x3.v(this, j, j2);
     }
 
     @Override // j$.util.stream.h2
     public final /* synthetic */ void f(Object[] objArr, int i) {
-        w3.p(this, (Long[]) objArr, i);
+        x3.p(this, (Long[]) objArr, i);
     }
 
     @Override // j$.util.stream.h2
     public final /* synthetic */ void forEach(Consumer consumer) {
-        w3.s(this, consumer);
+        x3.s(this, consumer);
     }
 
     @Override // j$.util.stream.h2
     public final /* synthetic */ Object[] g(IntFunction intFunction) {
-        return w3.m(this, intFunction);
+        return x3.m(this, intFunction);
     }
 
     @Override // j$.util.stream.h2
@@ -80,8 +80,8 @@ public class l3 implements f2 {
     }
 
     @Override // j$.util.stream.g2, j$.util.stream.h2
-    public final j$.util.d1 spliterator() {
-        return DesugarArrays.c(this.a, 0, this.b);
+    public final j$.util.c1 spliterator() {
+        return DesugarArrays.b(this.a, 0, this.b);
     }
 
     public String toString() {
@@ -96,7 +96,7 @@ public class l3 implements f2 {
 
     @Override // j$.util.stream.h2
     public final Spliterator spliterator() {
-        return DesugarArrays.c(this.a, 0, this.b);
+        return DesugarArrays.b(this.a, 0, this.b);
     }
 
     public l3(long[] jArr) {

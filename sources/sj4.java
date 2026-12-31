@@ -1,74 +1,65 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
 import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
 import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class sj4 extends FrameLayout {
-    public final TextView a;
-    public final ImageView b;
-    public boolean c;
+public final class sj4 extends FrameLayout implements tue {
+    public TextView a;
+    public TextView b;
+    public w09 c;
+    public boolean d;
+    public sub e;
 
-    public sj4(Context context) {
-        super(context);
-        int i;
-        int i2;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        ane.X(textView, yle.k6, null);
-        eu2.q(16.0f, 1, 2131751636, textView, null);
-        textView.setGravity(fj6.a0 ? 5 : 3);
-        if (fj6.a0) {
-            i2 = 16;
-            i = 0;
-        } else {
-            i = 16;
-            i2 = 0;
-        }
-        textView.setPadding(i2, 0, i, 0);
-        boolean z = fj6.a0;
-        addView(textView, euh.d(-1, -2.0f, 23, z ? 0.0f : 64.0f, 0.0f, z ? 64.0f : 0.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        Drawable drawable = context.getResources().getDrawable(R.drawable.poll_add_circle);
-        Drawable drawable2 = context.getResources().getDrawable(R.drawable.poll_add_plus);
-        int i3 = yle.xi;
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        ane.x(this, drawable, i3, null, mode);
-        ane.x(this, drawable2, yle.e7, null, mode);
-        imageView.setImageDrawable(new wo2(drawable, drawable2));
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        boolean z2 = fj6.a0;
-        addView(imageView, euh.d(32, 32.0f, (z2 ? 5 : 3) | 16, z2 ? 0.0f : 16.0f, 0.0f, z2 ? 16.0f : 0.0f, 0.0f));
+    public sub getSuggestedFilter() {
+        return this.e;
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.c) {
-            TextView textView = this.a;
-            canvas.drawRect(textView.getLeft(), getMeasuredHeight() - 1, textView.getRight(), getMeasuredHeight(), yle.h0);
+        if (this.d) {
+            canvas.drawLine(0.0f, getHeight() - 1, getWidth() - getPaddingRight(), getHeight() - 1, ave.h0);
         }
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setEnabled(true);
+        accessibilityNodeInfo.setText(this.c.getText());
+        accessibilityNodeInfo.setClassName("android.widget.Button");
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(45.0f), TLObject.FLAG_30));
+        setMeasuredDimension(View.MeasureSpec.getSize(i), pm.M(64.0f));
+        measureChildWithMargins(this.c, i, 0, i2, 0);
+        TextView textView = this.a;
+        w09 w09Var = this.c;
+        measureChildWithMargins(textView, i, w09Var.getMeasuredWidth(), i2, 0);
+        measureChildWithMargins(this.b, i, w09Var.getMeasuredWidth(), i2, 0);
     }
 
-    @Override // android.view.View
-    public final void setEnabled(boolean z) {
-        super.setEnabled(z);
-        this.a.setAlpha(z ? 1.0f : 0.5f);
-        this.b.setAlpha(z ? 1.0f : 0.5f);
+    public void setAddOnClickListener(View.OnClickListener onClickListener) {
+        this.c.setOnClickListener(onClickListener);
+    }
+
+    @Override // tue
+    public final void updateColors() {
+        try {
+            this.c.setProgressColor(ave.v0(null, ave.wi, false));
+            invalidate();
+        } catch (Exception e) {
+            qe4.g(e, true);
+        }
+    }
+
+    @Override // tue
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

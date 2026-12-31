@@ -1,45 +1,36 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.os.Build;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class vs5 implements zx4 {
-    public final /* synthetic */ ws5 a;
+public final class vs5 extends vr5 {
+    public final /* synthetic */ es5 c;
 
-    public vs5(ws5 ws5Var) {
-        this.a = ws5Var;
+    public vs5(es5 es5Var) {
+        this.c = es5Var;
     }
 
-    @Override // zx4
-    public final void h(Throwable th) {
-        this.a.d.a(cb4.a(2000, th));
+    @Override // java.util.List
+    public final Object get(int i) {
+        es5 es5Var = this.c;
+        switch (es5Var.d) {
+            case 0:
+                iw7 iw7Var = ((ce9) es5Var.e).e;
+                a7i.j(i, iw7Var.c);
+                return new hw7(iw7Var, i);
+            default:
+                iw7 iw7Var2 = ((ce9) es5Var.e).e;
+                a7i.j(i, iw7Var2.c);
+                return iw7Var2.a[i];
+        }
     }
 
-    @Override // zx4
-    public final void onSuccess(Object obj) {
-        et4 et4Var;
-        Bitmap bitmap = (Bitmap) obj;
-        this.a.i = (byte) 50;
-        dt4 dt4Var = new dt4();
-        dt4Var.A = bitmap.getHeight();
-        dt4Var.z = bitmap.getWidth();
-        dt4Var.s = xn7.n("image/raw");
-        dt4Var.K = xn2.i;
-        et4 et4Var2 = new et4(dt4Var);
-        if (this.a.e && Build.VERSION.SDK_INT >= 34 && bitmap.hasGainmap()) {
-            dt4 a = et4Var2.a();
-            a.s = xn7.n("image/jpeg_r");
-            et4Var = new et4(a);
-        } else {
-            et4Var = et4Var2;
-        }
-        try {
-            this.a.d.g(2, et4Var2);
-            this.a.f.submit(new oj4((Object) this, (Object) bitmap, (Object) et4Var, (byte) 26));
-        } catch (RuntimeException e) {
-            this.a.d.a(cb4.a(1000, e));
-        }
+    @Override // rr5
+    public final boolean m() {
+        return this.c.m();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.c.size();
     }
 }

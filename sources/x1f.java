@@ -1,21 +1,30 @@
 // default package
 
-import android.app.Activity;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class x1f extends h2f {
-    public final /* synthetic */ so1 f2;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x1f(Activity activity, String str, String str2, g8c g8cVar, int i, qoc qocVar, so1 so1Var) {
-        super(activity, str, str2, null, null, g8cVar, i, false, qocVar);
-        this.f2 = so1Var;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public enum x1f extends s3f {
+    public x1f() {
+        super("ScriptDataDoubleEscaped", 28);
     }
 
-    @Override // h2f, dz0, android.app.Dialog, android.content.DialogInterface, zh0
-    public final void dismiss() {
-        super.dismiss();
-        this.f2.run();
+    @Override // s3f
+    public final void c(c1f c1fVar, fl1 fl1Var) {
+        char i = fl1Var.i();
+        if (i == 0) {
+            c1fVar.m(this);
+            fl1Var.a();
+            c1fVar.f((char) 65533);
+        } else if (i == '-') {
+            c1fVar.f(i);
+            c1fVar.a(s3f.W);
+        } else if (i == '<') {
+            c1fVar.f(i);
+            c1fVar.a(s3f.Y);
+        } else if (i != 65535) {
+            c1fVar.h(fl1Var.g('-', '<', 0));
+        } else {
+            c1fVar.l(this);
+            c1fVar.c = s3f.a;
+        }
     }
 }

@@ -1,38 +1,49 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
+import android.content.ClipDescription;
+import android.net.Uri;
+import android.view.inputmethod.InputContentInfo;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final /* synthetic */ class pt5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qt5 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
+public final class pt5 implements qt5 {
+    public final InputContentInfo a;
 
-    public /* synthetic */ pt5(qt5 qt5Var, long j, long j2, byte b) {
-        this.a = b;
-        this.b = qt5Var;
-        this.c = j;
-        this.d = j2;
+    public pt5(Uri uri, ClipDescription clipDescription, Uri uri2) {
+        this.a = new InputContentInfo(uri, clipDescription, uri2);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                qt5 qt5Var = this.b;
-                ConcurrentHashMap concurrentHashMap = qt5Var.i.u;
-                String str = qt5Var.a;
-                long j = this.c;
-                long j2 = this.d;
-                concurrentHashMap.put(str, new long[]{j, j2});
-                nm.h3(new pt5(qt5Var, j, j2, (byte) 1));
-                break;
-            default:
-                qt5 qt5Var2 = this.b;
-                ex7.f(qt5Var2.h).k(ex7.Z1, qt5Var2.a, Long.valueOf(this.c), Long.valueOf(this.d));
-                break;
-        }
+    @Override // qt5
+    public final Uri a() {
+        return this.a.getContentUri();
+    }
+
+    @Override // qt5
+    public final void b() {
+        this.a.requestPermission();
+    }
+
+    @Override // qt5
+    public final Uri c() {
+        return this.a.getLinkUri();
+    }
+
+    @Override // qt5
+    public final Object d() {
+        return this.a;
+    }
+
+    @Override // qt5
+    public final void e() {
+        this.a.releasePermission();
+    }
+
+    @Override // qt5
+    public final ClipDescription getDescription() {
+        return this.a.getDescription();
+    }
+
+    public pt5(Object obj) {
+        this.a = (InputContentInfo) obj;
     }
 }

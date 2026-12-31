@@ -1,232 +1,153 @@
 // default package
 
-import android.util.Pair;
-import java.nio.ByteOrder;
-import java.util.Arrays;
-import java.util.List;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.os.SystemClock;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class txf implements xb4 {
-    public zb4 a;
-    public e0f b;
-    public byte c;
-    public long d;
-    public rxf e;
-    public int f;
-    public long g;
+public final class txf implements epg {
+    public boolean a;
+    public boolean b;
+    public final Object c;
+    public final Object d;
+    public Object e;
 
-    /* JADX WARN: Removed duplicated region for block: B:59:0x01ca  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x01d7  */
-    /* JADX WARN: Removed duplicated region for block: B:74:0x022b  */
-    /* JADX WARN: Removed duplicated region for block: B:75:0x0241  */
-    @Override // xb4
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int b(yb4 yb4Var, p31 p31Var) {
-        byte[] bArr;
-        int i;
-        int i2;
-        int H;
-        int i3;
-        this.b.getClass();
-        String str = lbf.a;
-        byte b = this.c;
-        if (b == 0) {
-            wyh.q(((td3) yb4Var).d == 0);
-            int i4 = this.f;
-            if (i4 != -1) {
-                ((td3) yb4Var).h(i4, false);
-                this.c = (byte) 4;
-                return 0;
-            }
-            td3 td3Var = (td3) yb4Var;
-            if (!rjg.a(td3Var)) {
-                throw u88.a("Unsupported or unrecognized wav file type.", null);
-            }
-            td3Var.h((int) (td3Var.l() - td3Var.d), false);
-            this.c = (byte) 1;
-            return 0;
+    public txf(Context context, Looper looper, xjb xjbVar) {
+        this.c = new k49(context.getApplicationContext(), (byte) 19);
+        this.d = xjbVar.a(looper, null);
+        this.e = xjbVar.a(Looper.getMainLooper(), null);
+    }
+
+    public final void a(boolean z, boolean z2) {
+        zjb zjbVar = (zjb) this.d;
+        if (z && z2) {
+            zjbVar.f(new m14(this, z, z2, (byte) 5));
+            return;
         }
-        long j = -1;
-        if (b == 1) {
-            r88 r88Var = new r88(8);
-            uxf a = uxf.a((td3) yb4Var, r88Var);
-            if (a.a != 1685272116) {
-                ((td3) yb4Var).f = 0;
+        AtomicBoolean atomicBoolean = new AtomicBoolean(true);
+        ((zjb) this.e).g(new psf(this, atomicBoolean, (byte) 11), 1000L);
+        zjbVar.f(new db1((Object) this, (Object) atomicBoolean, z, z2, (byte) 6));
+    }
+
+    public final void b(boolean z) {
+        if (this.b != z) {
+            this.b = z;
+            if (this.a) {
+                a(true, z);
+            }
+        }
+    }
+
+    @Override // epg
+    public final ArrayList e(rt5 rt5Var) {
+        if (((bji) this.e) == null) {
+            zzb();
+        }
+        bji bjiVar = (bji) this.e;
+        z6i.h(bjiVar);
+        if (!this.a) {
+            try {
+                bjiVar.V(bjiVar.R(), 1);
+                this.a = true;
+            } catch (RemoteException e) {
+                throw new yj7("Failed to init thin image labeler.", e);
+            }
+        }
+        int i = rt5Var.b;
+        int i2 = rt5Var.c;
+        int a = aoh.a(rt5Var.d);
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        Bitmap bitmap = rt5Var.a;
+        z6i.h(bitmap);
+        nw7 nw7Var = new nw7(bitmap);
+        try {
+            Parcel R = bjiVar.R();
+            int i3 = kug.a;
+            R.writeStrongBinder(nw7Var);
+            R.writeInt(1);
+            int r = o8i.r(R, 20293);
+            o8i.q(R, 1, 4);
+            R.writeInt(-1);
+            o8i.q(R, 2, 4);
+            R.writeInt(i);
+            o8i.q(R, 3, 4);
+            R.writeInt(i2);
+            o8i.q(R, 4, 4);
+            R.writeInt(a);
+            o8i.q(R, 5, 8);
+            R.writeLong(elapsedRealtime);
+            o8i.s(R, r);
+            Parcel T = bjiVar.T(R, 3);
+            ArrayList createTypedArrayList = T.createTypedArrayList(lji.CREATOR);
+            T.recycle();
+            ArrayList arrayList = new ArrayList();
+            int size = createTypedArrayList.size();
+            int i4 = 0;
+            while (i4 < size) {
+                Object obj = createTypedArrayList.get(i4);
+                i4++;
+                lji ljiVar = (lji) obj;
+                arrayList.add(new tp5(ljiVar.b, ljiVar.d, ljiVar.a, ljiVar.c));
+            }
+            return arrayList;
+        } catch (RemoteException e2) {
+            throw new yj7("Failed to run thin image labeler.", e2);
+        }
+    }
+
+    @Override // epg
+    public final void zzb() {
+        iji djiVar;
+        Context context = (Context) this.c;
+        if (((bji) this.e) != null) {
+            return;
+        }
+        try {
+            IBinder b = vu3.c(context, vu3.b, "com.google.android.gms.vision.ica").b("com.google.android.gms.vision.label.mlkit.ImageLabelerCreator");
+            int i = gji.b;
+            if (b == null) {
+                djiVar = null;
             } else {
-                td3 td3Var2 = (td3) yb4Var;
-                td3Var2.a(8, false);
-                r88Var.N(0);
-                td3Var2.i(r88Var.a, 0, 8, false);
-                j = r88Var.p();
-                td3Var2.h(((int) a.b) + 8, false);
+                IInterface queryLocalInterface = b.queryLocalInterface("com.google.mlkit.vision.label.aidls.IImageLabelerCreator");
+                djiVar = queryLocalInterface instanceof iji ? (iji) queryLocalInterface : new dji(b, "com.google.mlkit.vision.label.aidls.IImageLabelerCreator", (byte) 7);
             }
-            this.d = j;
-            this.c = (byte) 2;
-            return 0;
-        }
-        if (b != 2) {
-            if (b != 3) {
-                if (b != 4) {
-                    rfe.a();
-                    return 0;
-                }
-                wyh.q(this.g != -1);
-                long j2 = this.g - ((td3) yb4Var).d;
-                rxf rxfVar = this.e;
-                rxfVar.getClass();
-                return rxfVar.a((td3) yb4Var, j2) ? -1 : 0;
+            this.e = ((dji) djiVar).Z(new nw7(context), new qji(((wp5) this.d).a, -1));
+        } catch (RemoteException e) {
+            throw new yj7("Failed to create thin image labeler.", e);
+        } catch (su3 unused) {
+            if (!this.b) {
+                b08.a(context);
+                this.b = true;
             }
-            ((td3) yb4Var).f = 0;
-            td3 td3Var3 = (td3) yb4Var;
-            uxf b2 = rjg.b(1684108385, td3Var3, new r88(8));
-            td3Var3.h(8, false);
-            Pair create = Pair.create(Long.valueOf(td3Var3.d), Long.valueOf(b2.b));
-            this.f = ((Long) create.first).intValue();
-            long longValue = ((Long) create.second).longValue();
-            long j3 = this.d;
-            if (j3 != -1 && longValue == 4294967295L) {
-                longValue = j3;
-            }
-            long j4 = this.f + longValue;
-            this.g = j4;
-            long j5 = td3Var3.c;
-            if (j5 != -1 && j4 > j5) {
-                tgg.g("WavExtractor", "Data exceeds input length: " + this.g + ", " + j5);
-                this.g = j5;
-            }
-            rxf rxfVar2 = this.e;
-            rxfVar2.getClass();
-            rxfVar2.c(this.f, this.g);
-            this.c = (byte) 4;
-            return 0;
-        }
-        r88 r88Var2 = new r88(16);
-        long j6 = rjg.b(1718449184, (td3) yb4Var, r88Var2).b;
-        wyh.q(j6 >= 16);
-        td3 td3Var4 = (td3) yb4Var;
-        td3Var4.i(r88Var2.a, 0, 16, false);
-        r88Var2.N(0);
-        int t = r88Var2.t();
-        int t2 = r88Var2.t();
-        int s = r88Var2.s();
-        r88Var2.s();
-        int t3 = r88Var2.t();
-        int t4 = r88Var2.t();
-        int i5 = ((int) j6) - 16;
-        if (i5 > 0) {
-            bArr = new byte[i5];
-            td3Var4.i(bArr, 0, i5, false);
-            if (t == 65534 && i5 == 24) {
-                r88 r88Var3 = new r88(bArr);
-                r88Var3.t();
-                int t5 = r88Var3.t();
-                if (t5 != 0 && t5 != t4) {
-                    throw u88.d("validBits ( " + t5 + ")  != bitsPerSample( " + t4 + ") are not supported");
-                }
-                i = r88Var3.s();
-                if ((i >> 18) != 0 || (i != 0 && Integer.bitCount(i) != t2)) {
-                    throw u88.d("Channel mask " + i + " is invalid or does not match channel count " + t2);
-                }
-                int t6 = r88Var3.t();
-                byte[] bArr2 = new byte[14];
-                r88Var3.k(0, 14, bArr2);
-                if (!Arrays.equals(bArr2, rjg.a) && !Arrays.equals(bArr2, rjg.b)) {
-                    throw u88.d("invalid wav format extension guid");
-                }
-                t = t6;
-                i2 = t;
-                td3Var4.h((int) (td3Var4.l() - td3Var4.d), false);
-                wn2 wn2Var = new wn2();
-                wn2Var.a = t2;
-                wn2Var.b = s;
-                wn2Var.c = t3;
-                wn2Var.d = t4;
-                wn2Var.e = bArr;
-                wn2Var.f = i;
-                if (i2 != 17) {
-                    this.e = new qxf(this.a, this.b, wn2Var);
-                } else if (i2 == 6) {
-                    this.e = new sxf(this.a, this.b, wn2Var, "audio/g711-alaw", -1);
-                } else if (i2 == 7) {
-                    this.e = new sxf(this.a, this.b, wn2Var, "audio/g711-mlaw", -1);
-                } else {
-                    if (i2 != 1) {
-                        if (i2 == 3) {
-                            H = lbf.E(t4, ByteOrder.LITTLE_ENDIAN);
-                            i3 = H;
-                            if (i3 == 0) {
-                            }
-                        } else if (i2 != 65534) {
-                            i3 = 0;
-                            if (i3 == 0) {
-                                throw u88.d("Unsupported WAV format type: " + i2);
-                            }
-                            this.e = new sxf(this.a, this.b, wn2Var, "audio/raw", i3);
-                        }
-                    }
-                    H = lbf.H(t4, ByteOrder.LITTLE_ENDIAN);
-                    i3 = H;
-                    if (i3 == 0) {
-                    }
-                }
-                this.c = (byte) 3;
-                return 0;
-            }
-        } else {
-            bArr = lbf.b;
-        }
-        i = 0;
-        i2 = t;
-        td3Var4.h((int) (td3Var4.l() - td3Var4.d), false);
-        wn2 wn2Var2 = new wn2();
-        wn2Var2.a = t2;
-        wn2Var2.b = s;
-        wn2Var2.c = t3;
-        wn2Var2.d = t4;
-        wn2Var2.e = bArr;
-        wn2Var2.f = i;
-        if (i2 != 17) {
-        }
-        this.c = (byte) 3;
-        return 0;
-    }
-
-    @Override // xb4
-    public final boolean c(yb4 yb4Var) {
-        return rjg.a((td3) yb4Var);
-    }
-
-    @Override // xb4
-    public final void d(long j, long j2) {
-        this.c = j == 0 ? (byte) 0 : (byte) 4;
-        rxf rxfVar = this.e;
-        if (rxfVar != null) {
-            rxfVar.b(j2);
+            throw new yj7("Waiting for the label optional module to be downloaded. Please wait.", 14);
         }
     }
 
-    @Override // xb4
-    public final List e() {
-        yr4 yr4Var = fv5.b;
-        return gj9.e;
+    @Override // epg
+    public final void zzc() {
+        bji bjiVar = (bji) this.e;
+        if (bjiVar != null) {
+            try {
+                bjiVar.V(bjiVar.R(), 2);
+            } catch (RemoteException unused) {
+                Log.e("DecoupledImageLabeler", "Failed to release thin image labeler.");
+            }
+            this.e = null;
+            this.a = false;
+        }
     }
 
-    @Override // xb4
-    public final void f(zb4 zb4Var) {
-        this.a = zb4Var;
-        this.b = zb4Var.Z0(0, 1);
-        zb4Var.z0();
-    }
-
-    @Override // xb4
-    public final xb4 a() {
-        return this;
-    }
-
-    @Override // xb4
-    public final void release() {
+    public txf(Context context, wp5 wp5Var) {
+        this.c = context;
+        this.d = wp5Var;
     }
 }

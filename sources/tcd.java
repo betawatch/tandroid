@@ -2,31 +2,78 @@
 
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class tcd extends scd {
-    public long hash2;
-    public ArrayList<TLRPC.StickerSet> sets = new ArrayList<>();
+public abstract class tcd extends TLObject {
+    public ArrayList<ucd> attributes = new ArrayList<>();
+    public String author;
+    public vjc cached_page;
+    public int date;
+    public String description;
+    public String display_url;
+    public String displayedText;
+    public TLRPC.Document document;
+    public int embed_height;
+    public String embed_url;
+    public int embed_width;
+    public int flags;
+    public int hash;
+    public long id;
+    public TLRPC.Photo photo;
+    public String site_name;
+    public String title;
+    public String type;
+    public String url;
+    public boolean video_cover_photo;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "messages.allStickers";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.hash2 = inputSerializedData.readInt64(z);
-        this.sets = Vector.deserialize(inputSerializedData, new u9d((byte) 16), z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-843329861);
-        outputSerializedData.writeInt64(this.hash2);
-        Vector.serialize(outputSerializedData, this.sets);
+    public static tcd TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        tcd iddVar;
+        switch (i) {
+            case -2054908813:
+                iddVar = new idd();
+                break;
+            case -1558273867:
+                iddVar = new mdd();
+                iddVar.hash = 0;
+                break;
+            case -1328464313:
+                iddVar = new jdd();
+                break;
+            case -981018084:
+                iddVar = new kdd();
+                break;
+            case -897446185:
+                iddVar = new ndd();
+                iddVar.hash = 0;
+                break;
+            case TLRPC.TL_webPageUrlPending.constructor /* -736472729 */:
+                iddVar = new TLRPC.TL_webPageUrlPending();
+                break;
+            case edd.constructor /* -392411726 */:
+                iddVar = new edd();
+                break;
+            case -350980120:
+                iddVar = new gdd();
+                break;
+            case TLRPC.TL_webPage_layer107.constructor /* -94051982 */:
+                iddVar = new TLRPC.TL_webPage_layer107();
+                break;
+            case 555358088:
+                iddVar = new fdd();
+                break;
+            case 1594340540:
+                iddVar = new ldd();
+                break;
+            case 1930545681:
+                iddVar = new hdd();
+                break;
+            default:
+                iddVar = null;
+                break;
+        }
+        return (tcd) TLObject.TLdeserialize("WebPage", iddVar, inputSerializedData, i, z);
     }
 }

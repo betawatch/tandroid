@@ -1,77 +1,97 @@
 // default package
 
-import android.util.DisplayMetrics;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.Handler;
+import j$.util.DesugarCollections;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.concurrent.LinkedBlockingDeque;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class bq4 extends GestureDetector.SimpleOnGestureListener {
-    public float a;
-    public float b;
-    public final /* synthetic */ dq4 c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class bq4 implements lz3 {
+    public final Context a;
+    public final aq4 b;
+    public final Object c = new Object();
+    public Handler d;
+    public ThreadPoolExecutor e;
+    public ThreadPoolExecutor f;
+    public svh g;
 
-    public bq4(dq4 dq4Var) {
-        this.c = dq4Var;
+    public bq4(Context context, aq4 aq4Var) {
+        e7i.a(context, "Context cannot be null");
+        this.a = context.getApplicationContext();
+        this.b = aq4Var;
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        return true;
+    @Override // lz3
+    public final void a(svh svhVar) {
+        synchronized (this.c) {
+            this.g = svhVar;
+        }
+        c();
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        DisplayMetrics displayMetrics;
-        float f3;
-        dq4 dq4Var = this.c;
-        if (!dq4Var.f || dq4Var.n) {
-            return false;
+    public final void b() {
+        synchronized (this.c) {
+            this.g = null;
+            Handler handler = this.d;
+            if (handler != null) {
+                handler.removeCallbacks(null);
+            }
+            this.d = null;
+            ThreadPoolExecutor threadPoolExecutor = this.f;
+            if (threadPoolExecutor != null) {
+                threadPoolExecutor.shutdown();
+            }
+            this.e = null;
+            this.f = null;
         }
-        tza tzaVar = dq4Var.c.m;
-        if ((f / 7.0f) + ((float) tzaVar.i) >= dq4Var.getWidth() / 2.0f) {
-            displayMetrics = dq4Var.getResources().getDisplayMetrics();
-            f3 = 2.1474836E9f;
-        } else {
-            displayMetrics = dq4Var.getResources().getDisplayMetrics();
-            f3 = -2.1474836E9f;
-        }
-        tzaVar.i = dq4.a(displayMetrics, f3);
-        dq4Var.d.m.i = dq4.b(dq4Var.getResources().getDisplayMetrics(), (f2 / 10.0f) + ((float) dq4Var.d.m.i));
-        dq4Var.c.h();
-        dq4Var.d.h();
-        dq4Var.h = true;
-        return true;
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        dq4 dq4Var = this.c;
-        int i = dq4Var.J;
-        if (!dq4Var.n) {
-            nm.r(dq4Var.r);
+    public final void c() {
+        synchronized (this.c) {
+            if (this.g == null) {
+                return;
+            }
+            ThreadPoolExecutor threadPoolExecutor = this.e;
+            if (threadPoolExecutor == null) {
+                ThreadPoolExecutor threadPoolExecutor2 = new ThreadPoolExecutor(0, 1, 15L, TimeUnit.SECONDS, new LinkedBlockingDeque(), new yr2("emojiCompat", (byte) 0));
+                threadPoolExecutor2.allowCoreThreadTimeOut(true);
+                this.f = threadPoolExecutor2;
+                this.e = threadPoolExecutor2;
+                threadPoolExecutor = threadPoolExecutor2;
+            }
+            threadPoolExecutor.execute(new lj4(this, (byte) 11));
         }
-        if (!dq4Var.f && (Math.abs(f) >= i || Math.abs(f2) >= i)) {
-            this.a = (float) dq4Var.c.m.i;
-            this.b = (float) dq4Var.d.m.i;
-            dq4Var.f = true;
-        }
-        if (dq4Var.f && !dq4Var.n) {
-            dq4Var.c.m.i = (motionEvent2.getRawX() + this.a) - motionEvent.getRawX();
-            dq4Var.d.m.i = (motionEvent2.getRawY() + this.b) - motionEvent.getRawY();
-            dq4Var.c.h();
-            dq4Var.d.h();
-        }
-        return dq4Var.f;
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        dq4 dq4Var = this.c;
-        if (dq4Var.n || dq4Var.s) {
-            return false;
+    public final mq4 d() {
+        try {
+            Context context = this.a;
+            Object[] objArr = {this.b};
+            ArrayList arrayList = new ArrayList(1);
+            Object obj = objArr[0];
+            Objects.requireNonNull(obj);
+            arrayList.add(obj);
+            lq4 a = zp4.a(context, DesugarCollections.unmodifiableList(arrayList));
+            boolean z = a.c;
+            if (z) {
+                tk4.h(of4.q(z ? 1 : 0, "fetchFonts failed (", ")"));
+                return null;
+            }
+            mq4[] mq4VarArr = (mq4[]) a.b.get(0);
+            if (mq4VarArr != null && mq4VarArr.length != 0) {
+                return mq4VarArr[0];
+            }
+            tk4.h("fetchFonts failed (empty result)");
+            return null;
+        } catch (PackageManager.NameNotFoundException e) {
+            v8f.h("provider not found", e);
+            return null;
         }
-        dq4Var.c(true);
-        return true;
     }
 }

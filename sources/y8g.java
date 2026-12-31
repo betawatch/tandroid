@@ -1,32 +1,50 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-import java.util.ArrayList;
+import java.nio.charset.StandardCharsets;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class y8g extends c4 implements do9 {
-    public static final Parcelable.Creator<y8g> CREATOR = new f7g((byte) 10);
-    public final ArrayList a;
-    public final String b;
+public abstract class y8g {
+    public static final Pattern a = Pattern.compile("^NOTE([ \t].*)?$");
 
-    public y8g(String str, ArrayList arrayList) {
-        this.a = arrayList;
-        this.b = str;
+    public static boolean a(h48 h48Var) {
+        String n = h48Var.n(StandardCharsets.UTF_8);
+        return n != null && n.startsWith("WEBVTT");
     }
 
-    @Override // do9
-    public final Status a() {
-        return this.b != null ? Status.e : Status.r;
+    public static float b(String str) {
+        if (str.endsWith("%")) {
+            return Float.parseFloat(str.substring(0, str.length() - 1)) / 100.0f;
+        }
+        throw new NumberFormatException("Percentages must end with %");
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.n(parcel, 1, this.a);
-        n0i.l(parcel, 2, this.b);
-        n0i.s(parcel, r);
+    public static long c(String str) {
+        String str2 = pjf.a;
+        String[] split = str.split("\\.", 2);
+        long j = 0;
+        for (String str3 : split[0].split(":", -1)) {
+            j = (j * 60) + Long.parseLong(str3);
+        }
+        long j2 = j * 1000;
+        if (split.length == 2) {
+            String trim = split[1].trim();
+            if (trim.length() != 3) {
+                qf6.j("Expected 3 decimal places, got: ".concat(trim));
+                return 0L;
+            }
+            j2 += Long.parseLong(trim);
+        }
+        return j2 * 1000;
+    }
+
+    public static void d(h48 h48Var) {
+        int i = h48Var.b;
+        if (a(h48Var)) {
+            return;
+        }
+        h48Var.N(i);
+        throw k48.a("Expected WEBVTT. Got " + h48Var.n(StandardCharsets.UTF_8), null);
     }
 }

@@ -1,56 +1,87 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.beta.R;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
+import android.webkit.PermissionRequest;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class iw0 extends yv1 {
-    public final /* synthetic */ byte je = 1;
-    public boolean ke;
-    public final /* synthetic */ k2d le;
-    public final /* synthetic */ long me;
-    public final /* synthetic */ Object ne;
+public final /* synthetic */ class iw0 implements au2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public iw0(Bundle bundle, k2d k2dVar, k2d[] k2dVarArr, long j) {
-        super(bundle);
-        this.le = k2dVar;
-        this.ne = k2dVarArr;
-        this.me = j;
+    public /* synthetic */ iw0(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 
-    @Override // yv1, org.telegram.ui.ActionBar.e
-    public final void onBecomeFullyVisible() {
-        byte b = this.je;
-        long j = this.me;
-        Object obj = this.ne;
-        k2d k2dVar = this.le;
+    @Override // au2
+    public final void accept(Object obj) {
+        byte b = this.a;
+        byte b2 = 1;
+        Object obj2 = this.d;
+        Object obj3 = this.c;
+        Object obj4 = this.b;
         switch (b) {
             case 0:
-                super.onBecomeFullyVisible();
-                if (!this.ke) {
-                    this.ke = true;
-                    v41.b0(this).I(R.raw.contact_check, fj6.a0(null, null, 2131751662, faf.r(k2dVar)), nm.S2(fj6.a0(null, null, 2131751663, faf.r(((hx0) obj).b0)), -1, 0, new tu((Object) this, j, (byte) 3), null)).j();
-                    break;
+                pw0 pw0Var = (pw0) obj4;
+                PermissionRequest permissionRequest = (PermissionRequest) obj3;
+                String[] strArr = (String[]) obj2;
+                Boolean bool = (Boolean) obj;
+                if (pw0Var.a != null) {
+                    pw0Var.a = null;
+                    if (!bool.booleanValue()) {
+                        permissionRequest.deny();
+                        break;
+                    } else {
+                        iw0 iw0Var = new iw0(pw0Var, permissionRequest, strArr, b2);
+                        boolean z = ww0.U0;
+                        pw0Var.e.U.R(new String[]{"android.permission.CAMERA", "android.permission.RECORD_AUDIO"}, iw0Var);
+                        break;
+                    }
                 }
                 break;
-            default:
-                super.onBecomeFullyVisible();
-                if (!this.ke) {
-                    this.ke = true;
-                    v41.b0(this).I(R.raw.contact_check, fj6.a0(null, null, 2131751662, faf.r(k2dVar)), nm.S2(fj6.a0(null, null, 2131751663, faf.r(((k2d[]) obj)[0])), -1, 0, new tu((Object) this, j, (byte) 18), null)).j();
+            case 1:
+                pw0 pw0Var2 = (pw0) obj4;
+                PermissionRequest permissionRequest2 = (PermissionRequest) obj3;
+                String[] strArr2 = (String[]) obj2;
+                if (!((Boolean) obj).booleanValue()) {
+                    permissionRequest2.deny();
+                    break;
+                } else {
+                    permissionRequest2.grant(new String[]{strArr2[0], strArr2[1]});
+                    pw0Var2.e.U.a0 = true;
                     break;
                 }
+            default:
+                Path path = (Path) obj3;
+                float[] fArr = (float[]) obj2;
+                Canvas canvas = (Canvas) obj;
+                xq8 xq8Var = ((zq8) obj4).e;
+                View pressedChildView = xq8Var.getPressedChildView();
+                int b3 = pressedChildView == null ? -1 : xq8Var.W(pressedChildView).b();
+                path.rewind();
+                Rect selectorRect = xq8Var.getSelectorRect();
+                RectF rectF = pm.P;
+                rectF.set(selectorRect.left, selectorRect.top, selectorRect.right, selectorRect.bottom);
+                Arrays.fill(fArr, 0.0f);
+                if (b3 == 0) {
+                    Arrays.fill(fArr, 0, 4, pm.M(12.0f));
+                }
+                if (b3 == xq8Var.getAdapter().b() - 1) {
+                    Arrays.fill(fArr, 4, 8, pm.M(12.0f));
+                }
+                path.addRoundRect(rectF, fArr, Path.Direction.CW);
+                canvas.clipPath(path);
                 break;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public iw0(hx0 hx0Var, Bundle bundle, k2d k2dVar, long j) {
-        super(bundle);
-        this.ne = hx0Var;
-        this.le = k2dVar;
-        this.me = j;
     }
 }

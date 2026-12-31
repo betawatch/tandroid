@@ -1,24 +1,29 @@
 // default package
 
 import android.content.Context;
-import java.util.concurrent.atomic.AtomicLong;
+import android.util.DisplayMetrics;
+import android.util.TypedValue;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class u3i {
-    public final if4 a;
-    public final AtomicLong b;
-
-    public u3i(Context context, byte b) {
-        switch (b) {
-            case 1:
-                this.b = new AtomicLong(-1L);
-                this.a = new if4(context, if4.o, new eie("mlkit:vision"), t75.c);
-                break;
-            default:
-                this.b = new AtomicLong(-1L);
-                this.a = new if4(context, if4.o, new eie("mlkit:natural_language"), t75.c);
-                break;
+public abstract class u3i {
+    public static int a(Context context) {
+        float fraction;
+        DisplayMetrics displayMetrics = context.getResources().getDisplayMetrics();
+        boolean z = displayMetrics.widthPixels < displayMetrics.heightPixels;
+        TypedValue typedValue = new TypedValue();
+        context.getResources().getValue(z ? R.dimen.mr_dialog_fixed_width_minor : R.dimen.mr_dialog_fixed_width_major, typedValue, true);
+        int i = typedValue.type;
+        if (i == 5) {
+            fraction = typedValue.getDimension(displayMetrics);
+        } else {
+            if (i != 6) {
+                return -2;
+            }
+            int i2 = displayMetrics.widthPixels;
+            fraction = typedValue.getFraction(i2, i2);
         }
+        return (int) fraction;
     }
 }

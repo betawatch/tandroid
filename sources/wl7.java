@@ -1,33 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class wl7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cn7 b;
-    public final /* synthetic */ yxb c;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashSet;
 
-    public /* synthetic */ wl7(cn7 cn7Var, yxb yxbVar, byte b) {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class wl7 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bm7 b;
+
+    public /* synthetic */ wl7(bm7 bm7Var, byte b) {
         this.a = b;
-        this.b = cn7Var;
-        this.c = yxbVar;
+        this.b = bm7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        yxb yxbVar = this.c;
-        cn7 cn7Var = this.b;
+        bm7 bm7Var = this.b;
         switch (b) {
             case 0:
-                ex7 notificationCenter = cn7Var.getNotificationCenter();
-                Boolean bool = Boolean.FALSE;
-                notificationCenter.k(33, yxbVar, 0, bool, bool);
+                am7 am7Var = bm7Var.k2;
+                HashSet hashSet = bm7Var.X1;
+                if (hashSet.size() != 0 && am7Var != null) {
+                    ArrayList arrayList = new ArrayList();
+                    for (s8d s8dVar : bm7Var.c2.values()) {
+                        if (hashSet.contains(Long.valueOf(s8dVar.id))) {
+                            arrayList.add(Long.valueOf(s8dVar.id));
+                        }
+                    }
+                    am7Var.a(arrayList);
+                    bm7Var.dismiss();
+                    break;
+                }
                 break;
             default:
-                ex7 notificationCenter2 = cn7Var.getNotificationCenter();
-                Boolean bool2 = Boolean.FALSE;
-                notificationCenter2.k(33, yxbVar, 0, bool2, bool2);
+                bm7Var.X1.clear();
+                bm7Var.S1.d.b(true);
+                bm7Var.X0(true, false);
                 break;
         }
     }

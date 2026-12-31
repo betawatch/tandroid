@@ -1,115 +1,76 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BlurMaskFilter;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class y49 extends LinearLayout implements rle {
-    public final ule a;
-    public final uh6 b;
-    public final ImageReceiver c;
-    public final TextView d;
-    public boolean e;
+public final /* synthetic */ class y49 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ h59 b;
+    public final /* synthetic */ int c;
 
-    public y49(Context context, ule uleVar) {
-        super(context);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.c = imageReceiver;
-        this.a = uleVar;
-        setOrientation(1);
-        uh6 uh6Var = new uh6();
-        this.b = uh6Var;
-        int i = yle.A6;
-        int u0 = yle.u0(i, uleVar);
-        uh6Var.g(yle.q1(0.05f, u0), yle.q1(0.15f, u0), yle.q1(0.1f, u0), yle.q1(0.3f, u0));
-        uh6Var.j(4.0f);
-        uh6Var.x.setStrokeWidth(nm.M(1.0f));
-        imageReceiver.o0(nm.M(4.0f));
-        TextView textView = new TextView(context);
-        this.d = textView;
-        textView.setGravity(fj6.a0 ? 5 : 3);
-        ane.X(textView, i, uleVar);
-        textView.setTextSize(1, 16.0f);
-        boolean z = fj6.a0;
-        addView(textView, euh.t(-1, -2, 55, z ? 70 : 18, 10, z ? 18 : 70, 4));
-        TextView textView2 = new TextView(context);
-        textView2.setGravity(fj6.a0 ? 5 : 3);
-        nu8.y(textView2, yle.t6, uleVar, null, 2131752632);
-        textView2.setTextSize(1, 13.0f);
-        boolean z2 = fj6.a0;
-        addView(textView2, euh.t(-1, -2, 55, z2 ? 70 : 18, 0, z2 ? 18 : 70, 8));
-        setWillNotDraw(false);
+    public /* synthetic */ y49(h59 h59Var, int i, byte b) {
+        this.a = b;
+        this.b = h59Var;
+        this.c = i;
     }
 
-    public final void a(hub hubVar, boolean z) {
-        if (hubVar != null) {
-            this.d.setText(hubVar.address);
-            k3c k3cVar = hubVar.geo_point;
-            ImageReceiver imageReceiver = this.c;
-            if (k3cVar != null) {
-                imageReceiver.a0(au5.p(wyf.b(hubVar.geo_point, nm.M(44.0f), nm.M(44.0f), 15, Math.min(2, (int) Math.ceil(nm.p)))), "44_44", this.b, 0L, null, null, 0);
-            } else {
-                imageReceiver.e0(null);
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte[] bArr;
+        switch (this.a) {
+            case 0:
+                h59 h59Var = this.b;
+                int i = this.c;
+                synchronized (h59.class) {
+                    if (h59.V9 != null) {
+                        bArr = h59.V9;
+                    } else {
+                        float M = pm.M(30.0f) / 4.0f;
+                        int ceil = (int) Math.ceil(3.0f * r0);
+                        int ceil2 = ((int) Math.ceil(M)) + ceil + 1;
+                        int i2 = (ceil2 << 1) + 2;
+                        Bitmap createBitmap = Bitmap.createBitmap(i2, i2, Bitmap.Config.ARGB_8888);
+                        Paint paint = new Paint(1);
+                        paint.setMaskFilter(new BlurMaskFilter(os2.C(((pm.M(24.0f) * 0.57735f) + 0.5f) / 4.0f, 0.5f, 0.57735f, 0.1f), BlurMaskFilter.Blur.NORMAL));
+                        float f = ceil;
+                        float f2 = i2 - ceil;
+                        new Canvas(createBitmap).drawRoundRect(f, f, f2, f2, M, M, paint);
+                        Bitmap extractAlpha = createBitmap.extractAlpha();
+                        createBitmap.recycle();
+                        int rowBytes = extractAlpha.getRowBytes();
+                        byte[] bArr2 = new byte[rowBytes * i2];
+                        byte[] bArr3 = new byte[i2 * i2];
+                        extractAlpha.copyPixelsToBuffer(ByteBuffer.wrap(bArr2));
+                        extractAlpha.recycle();
+                        for (int i3 = 0; i3 < i2; i3++) {
+                            System.arraycopy(bArr2, i3 * rowBytes, bArr3, i3 * i2, i2);
+                        }
+                        h59.W9 = i2;
+                        h59.X9 = ceil;
+                        h59.Y9 = ceil2;
+                        h59.V9 = bArr3;
+                        bArr = bArr3;
+                    }
+                }
+                int i4 = h59.W9;
+                Bitmap createBitmap2 = Bitmap.createBitmap(i4, i4, Bitmap.Config.ARGB_8888);
+                int[] iArr = new int[i4 * i4];
+                h59.s(iArr, bArr, i);
+                createBitmap2.setPixels(iArr, 0, i4, 0, 0, i4, i4);
+                createBitmap2.prepareToDraw();
+                pm.h3(new l76((Object) h59Var, (Object) createBitmap2, (Object) iArr, i, (byte) 23));
+                return;
+            case 1:
+                this.b.F0(this.c);
+                return;
+            default:
+                this.b.F0(this.c);
+                return;
         }
-        this.e = z;
-        setPadding(0, 0, 0, z ? 1 : 0);
-        invalidate();
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onDraw(Canvas canvas) {
-        float M = fj6.a0 ? nm.M(16.0f) : getWidth() - nm.M(60.0f);
-        float M2 = nm.M(8.0f);
-        float M3 = nm.M(44.0f);
-        float M4 = nm.M(44.0f);
-        ImageReceiver imageReceiver = this.c;
-        imageReceiver.g0(M, M2, M3, M4);
-        imageReceiver.g(canvas);
-        super.onDraw(canvas);
-        if (this.e) {
-            Paint V0 = yle.V0(this.a);
-            if (V0 == null) {
-                V0 = yle.h0;
-            }
-            canvas.drawRect(nm.M(fj6.a0 ? 0.0f : 21.33f), getMeasuredHeight() - 1, getWidth() - nm.M(fj6.a0 ? 21.33f : 0.0f), getMeasuredHeight(), V0);
-        }
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-    }
-
-    @Override // rle
-    public final void updateColors() {
-        uh6 uh6Var = this.b;
-        if (uh6Var != null) {
-            try {
-                int u0 = yle.u0(yle.A6, this.a);
-                uh6Var.g(yle.q1(0.05f, u0), yle.q1(0.15f, u0), yle.q1(0.1f, u0), yle.q1(0.3f, u0));
-                invalidate();
-            } catch (Exception e) {
-                ug4.g(e, true);
-            }
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.b || super.verifyDrawable(drawable);
-    }
-
-    @Override // rle
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

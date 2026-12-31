@@ -1,71 +1,78 @@
 // default package
 
-import android.os.Bundle;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.List;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public abstract class op4 extends u8a {
-    public final boolean d;
+public final /* synthetic */ class op4 implements yjf {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ mw1 b;
+    public final /* synthetic */ fo5 c;
 
-    public op4(boolean z) {
-        this.d = z;
+    public /* synthetic */ op4(mw1 mw1Var, fo5 fo5Var) {
+        this.b = mw1Var;
+        this.c = fo5Var;
     }
 
-    @Override // u8a
-    public final boolean a() {
-        return k() > j();
-    }
-
-    @Override // u8a
-    public final boolean b() {
-        return k() < i();
-    }
-
-    @Override // u8a
-    public final void c(boolean z) {
-        float h = h();
-        if (z) {
-            h *= -1.0f;
+    /* JADX WARN: Removed duplicated region for block: B:21:0x0043  */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0050  */
+    /* JADX WARN: Removed duplicated region for block: B:26:0x0063  */
+    /* JADX WARN: Removed duplicated region for block: B:28:0x0049  */
+    @Override // yjf
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(Object obj) {
+        boolean z;
+        byte b = this.a;
+        fo5 fo5Var = this.c;
+        switch (b) {
+            case 0:
+                Integer num = (Integer) obj;
+                List fragmentStack = fo5Var.getFragmentStack();
+                boolean z2 = true;
+                e eVar = null;
+                for (int size = fragmentStack.size() - 1; size >= 0; size--) {
+                    eVar = (e) fragmentStack.get(size);
+                    if (!(eVar instanceof jl3) && !(eVar instanceof hn6)) {
+                        if (z2) {
+                            eVar.finishFragment();
+                            z2 = false;
+                        } else {
+                            eVar.removeSelfFromStack();
+                        }
+                    }
+                    e eVar2 = eVar;
+                    e eVar3 = !(eVar2 instanceof hn6) ? ((hn6) eVar2).Q : eVar2;
+                    z = eVar3 instanceof jl3;
+                    mw1 mw1Var = this.b;
+                    if (z) {
+                        mw1Var.a(eVar2);
+                        break;
+                    } else {
+                        jl3 jl3Var = (jl3) eVar3;
+                        jl3Var.n3();
+                        pm.i3(new wo1(jl3Var, num, mw1Var, eVar2, (byte) 19), 80L);
+                        break;
+                    }
+                }
+                e eVar22 = eVar;
+                if (!(eVar22 instanceof hn6)) {
+                }
+                z = eVar3 instanceof jl3;
+                mw1 mw1Var2 = this.b;
+                if (z) {
+                }
+                break;
+            default:
+                this.b.a(fo5Var.getLastFragment());
+                break;
         }
-        l(Math.min(i(), Math.max(j(), k() + h)));
     }
 
-    @Override // u8a
-    public final void e(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.e(view, accessibilityNodeInfo);
-        if (this.d) {
-            accessibilityNodeInfo.addAction((AccessibilityNodeInfo.AccessibilityAction) s4.j.a);
-            accessibilityNodeInfo.setRangeInfo(AccessibilityNodeInfo.RangeInfo.obtain(1, j(), i(), k()));
-        }
+    public /* synthetic */ op4(fo5 fo5Var, mw1 mw1Var) {
+        this.c = fo5Var;
+        this.b = mw1Var;
     }
-
-    @Override // u8a
-    public final boolean g(View view, int i, Bundle bundle) {
-        if (super.g(view, i, bundle)) {
-            return true;
-        }
-        if (i != s4.j.a()) {
-            return false;
-        }
-        l(bundle.getFloat("android.view.accessibility.action.ARGUMENT_PROGRESS_VALUE"));
-        return true;
-    }
-
-    public float h() {
-        return 0.05f;
-    }
-
-    public float i() {
-        return 1.0f;
-    }
-
-    public float j() {
-        return 0.0f;
-    }
-
-    public abstract float k();
-
-    public abstract void l(float f);
 }

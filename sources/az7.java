@@ -1,69 +1,43 @@
 // default package
 
-import android.net.Uri;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class az7 {
-    public final int a;
-    public final long b;
-    public final boolean c;
-    public final String d;
-    public final k2d e;
-    public final bxb f;
-    public final rx7 g;
-    public final /* synthetic */ long h;
-    public final /* synthetic */ String i;
-    public final /* synthetic */ long[] j;
-    public final /* synthetic */ int k;
-    public final /* synthetic */ Uri l;
-    public final /* synthetic */ byte m;
-    public final /* synthetic */ boolean n;
-    public final /* synthetic */ boolean o;
-    public final /* synthetic */ boolean p;
-    public final /* synthetic */ byte q;
-    public final /* synthetic */ dz7 r;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class az7 implements Runnable {
+    public final /* synthetic */ Context a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ nxc c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ TLRPC.TL_textWithEntities e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ wue h;
+    public final /* synthetic */ yjf n;
+    public final /* synthetic */ j41 r;
+    public final /* synthetic */ Runnable s;
+    public final /* synthetic */ Runnable w;
+    public final /* synthetic */ nv8 x;
+    public final /* synthetic */ yua y;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public az7(dz7 dz7Var, int i, long j, boolean z, String str, k2d k2dVar, bxb bxbVar, rx7 rx7Var, long j2, String str2, long[] jArr, int i2, Uri uri, int i3, boolean z2, boolean z3, boolean z4, int i4) {
-        this.r = dz7Var;
-        this.h = j2;
-        this.i = str2;
-        this.j = jArr;
-        this.k = i2;
-        this.l = uri;
-        this.m = i3;
-        this.n = z2;
-        this.o = z3;
-        this.p = z4;
-        this.q = i4;
-        this.a = i;
-        this.d = str;
-        this.e = k2dVar;
-        this.f = bxbVar;
-        this.g = rx7Var;
-        this.b = j;
-        this.c = z;
+    public /* synthetic */ az7(Context context, int i, nxc nxcVar, long j, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z, wue wueVar, yjf yjfVar, j41 j41Var, Runnable runnable, Runnable runnable2, nv8 nv8Var, yua yuaVar) {
+        this.a = context;
+        this.b = i;
+        this.c = nxcVar;
+        this.d = j;
+        this.e = tL_textWithEntities;
+        this.f = z;
+        this.h = wueVar;
+        this.n = yjfVar;
+        this.r = j41Var;
+        this.s = runnable;
+        this.w = runnable2;
+        this.x = nv8Var;
+        this.y = yuaVar;
     }
 
-    public final void a() {
-        rx7 rx7Var = this.g;
-        boolean z = z21.a;
-        int i = this.a;
-        if (z) {
-            StringBuilder m = mob.m(i, "show dialog notification with id ", " ");
-            m.append(this.b);
-            m.append(" user=");
-            m.append(this.e);
-            m.append(" chat=");
-            m.append(this.f);
-            ug4.l(m.toString());
-        }
-        try {
-            dz7.p0.e(null, i, rx7Var.b());
-        } catch (SecurityException e) {
-            ug4.g(e, true);
-            this.r.P(rx7Var, this.b, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.p, this.q);
-        }
+    @Override // java.lang.Runnable
+    public final void run() {
+        mz7.d(this.a, this.b, this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w, this.x, this.y);
     }
 }

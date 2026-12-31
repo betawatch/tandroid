@@ -1,134 +1,397 @@
 // default package
 
-import android.content.DialogInterface;
+import android.app.Activity;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import org.json.JSONObject;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pp0 implements Runnable {
+public final /* synthetic */ class pp0 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ yp0 b;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public /* synthetic */ pp0(yp0 yp0Var, byte b) {
-        this.a = b;
-        this.b = yp0Var;
+    public /* synthetic */ pp0(rp0 rp0Var, upc upcVar, long j, e eVar) {
+        this.a = (byte) 0;
+        this.c = rp0Var;
+        this.d = upcVar;
+        this.b = j;
+        this.e = eVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        int i;
+        String str;
         byte b = this.a;
-        final byte b2 = 1;
-        final byte b3 = 0;
-        final yp0 yp0Var = this.b;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        Object obj3 = this.c;
         switch (b) {
             case 0:
-                nm.x1(yp0Var.m1);
+                rp0 rp0Var = (rp0) obj3;
+                upc upcVar = (upc) obj2;
+                e eVar = (e) obj;
+                ArrayList arrayList = rp0Var.Y1;
+                ArrayList arrayList2 = rp0Var.W1;
+                iqb iqbVar = rp0Var.V1;
+                ArrayList arrayList3 = rp0Var.X1;
+                ArrayList arrayList4 = rp0Var.Z1;
+                p8 p8Var = rp0Var.k2;
+                if (!p8Var.a.U) {
+                    if (rp0Var.Z0()) {
+                        wpc wpcVar = upcVar instanceof wpc ? (wpc) upcVar : null;
+                        ky4 ky4Var = new ky4((Object) rp0Var, (TLObject) upcVar, (TLObject) wpcVar, this.b, wpcVar != null ? wpcVar.stars : 0L, (byte) 2);
+                        e R = LaunchActivity.R();
+                        if (R != null) {
+                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, R.getResourceProvider(), R.getContext());
+                            String M0 = rf6.M0(2131753146, null);
+                            bf bfVar = alertDialog$Builder.a;
+                            bfVar.V = M0;
+                            bfVar.X = pm.X2(rf6.M0(2131753147, null));
+                            alertDialog$Builder.j(rf6.M0(2131744333, null), new uf0(ky4Var, (byte) 8));
+                            alertDialog$Builder.g(rf6.M0(2131752532, null), new jn0((byte) 3));
+                            alertDialog$Builder.o();
+                            break;
+                        }
+                    } else {
+                        int i2 = rp0Var.b2;
+                        int i3 = gp0.w;
+                        byte b2 = 2;
+                        if (i2 == 3) {
+                            Activity X = pm.X(rp0Var.getContext());
+                            if (X == null) {
+                                X = LaunchActivity.N1;
+                            }
+                            if (X != null && !X.isFinishing()) {
+                                byc X0 = rp0Var.X0(rp0Var.j2);
+                                int V0 = rp0Var.V0();
+                                if (X0 != null) {
+                                    p8Var.a.setLoading(true);
+                                    int i4 = rp0Var.d2;
+                                    int i5 = n48.w;
+                                    boolean z = i4 == 1;
+                                    l0b v = l0b.v(rp0Var.a, false);
+                                    int n = fp0.n(rp0Var.g2);
+                                    boolean z2 = rp0Var.r2;
+                                    boolean z3 = rp0Var.q2;
+                                    String str2 = rp0Var.p2;
+                                    ye2 ye2Var = new ye2(rp0Var, X0, (byte) 4);
+                                    int i6 = v.a;
+                                    if (gg7.w1(i6).n5()) {
+                                        o7c o7cVar = new o7c();
+                                        o7cVar.only_new_subscribers = z;
+                                        o7cVar.winners_are_visible = z2;
+                                        boolean z4 = 4;
+                                        o7cVar.stars = X0.stars;
+                                        gg7.w1(i6);
+                                        o7cVar.boost_peer = gg7.o1(iqbVar);
+                                        if (arrayList2 != null && !arrayList2.isEmpty()) {
+                                            o7cVar.flags |= 2;
+                                            int size = arrayList2.size();
+                                            int i7 = 0;
+                                            while (i7 < size) {
+                                                Object obj4 = arrayList2.get(i7);
+                                                i7++;
+                                                boolean z5 = z4;
+                                                ArrayList<h4c> arrayList5 = o7cVar.additional_peers;
+                                                gg7.w1(i6);
+                                                arrayList5.add(gg7.r1((TLObject) obj4));
+                                                z4 = z5;
+                                            }
+                                        }
+                                        int size2 = arrayList.size();
+                                        int i8 = 0;
+                                        while (i8 < size2) {
+                                            Object obj5 = arrayList.get(i8);
+                                            i8++;
+                                            o7cVar.countries_iso2.add(((qjd) ((TLObject) obj5)).iso2);
+                                        }
+                                        if (!o7cVar.countries_iso2.isEmpty()) {
+                                            o7cVar.flags |= 4;
+                                        }
+                                        if (z3) {
+                                            o7cVar.flags |= 16;
+                                            o7cVar.prize_description = str2;
+                                        }
+                                        hba.B(i6);
+                                        o7cVar.random_id = hba.D();
+                                        o7cVar.until_date = n;
+                                        o7cVar.currency = X0.currency;
+                                        o7cVar.amount = X0.amount;
+                                        o7cVar.users = V0;
+                                        if (!n21.b() && wj0.h().j() && (str = X0.store_product) != null) {
+                                            k5 k5Var = new k5();
+                                            k5Var.b = "inapp";
+                                            k5Var.a = str;
+                                            wj0.h().o(Arrays.asList(k5Var.a()), new zu((Object) v, (Object) ye2Var, (Object) o7cVar, (Object) X, (byte) 24));
+                                            break;
+                                        } else {
+                                            u2c u2cVar = new u2c();
+                                            u2cVar.purpose = o7cVar;
+                                            ohe oheVar = new ohe();
+                                            JSONObject u = cy0.u(l0b.F(), false);
+                                            if (u != null) {
+                                                nub nubVar = new nub();
+                                                oheVar.theme_params = nubVar;
+                                                nubVar.data = u.toString();
+                                            }
+                                            oheVar.invoice = u2cVar;
+                                            ConnectionsManager.getInstance(i6).sendRequest(oheVar, new z78((Object) v, (Object) ye2Var, (Object) u2cVar, (byte) 22));
+                                            break;
+                                        }
+                                    } else {
+                                        e R2 = LaunchActivity.R();
+                                        if (R2 != null && R2.getContext() != null) {
+                                            l0b.d0(R2.getContext(), R2.getResourceProvider());
+                                            break;
+                                        } else {
+                                            l0b.d0(X, null);
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                        } else if (rp0Var.c2 == 1) {
+                            ArrayList c = fp0.c(arrayList3.size(), arrayList4);
+                            int i9 = 0;
+                            while (i9 < c.size()) {
+                                qpc qpcVar = (qpc) c.get(i9);
+                                if (qpcVar.months == rp0Var.f2 && arrayList3.size() > 0) {
+                                    if (fp0.j()) {
+                                        Context context = rp0Var.getContext();
+                                        wue wueVar = rp0Var.K0;
+                                        if (qpcVar.store_product == null) {
+                                            ArrayList arrayList6 = new ArrayList();
+                                            int size3 = arrayList4.size();
+                                            int i10 = 0;
+                                            while (i10 < size3) {
+                                                Object obj6 = arrayList4.get(i10);
+                                                i10++;
+                                                qpc qpcVar2 = (qpc) obj6;
+                                                if (qpcVar2.months == qpcVar.months && qpcVar2.store_product != null) {
+                                                    arrayList6.add(Integer.valueOf(qpcVar2.users));
+                                                }
+                                            }
+                                            String join = TextUtils.join(", ", arrayList6);
+                                            int i11 = qpcVar.users;
+                                            AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, wueVar, context);
+                                            String M02 = rf6.M0(2131753257, "BoostingReduceQuantity");
+                                            bf bfVar2 = alertDialog$Builder2.a;
+                                            bfVar2.V = M02;
+                                            bfVar2.X = pm.X2(rf6.G(i11, "BoostingReduceUsersTextPlural", join));
+                                            alertDialog$Builder2.j(rf6.M0(2131747363, "OK"), new qba((byte) 7));
+                                            alertDialog$Builder2.o();
+                                            break;
+                                        }
+                                    }
+                                    p8Var.b(true);
+                                    fp0.m(arrayList3, qpcVar, rp0Var.V1, null, eVar, new kp0(rp0Var, (byte) 1), new kp0(rp0Var, b2));
+                                    break;
+                                } else {
+                                    i9++;
+                                    b2 = 2;
+                                }
+                            }
+                            break;
+                        } else {
+                            ArrayList c2 = fp0.c(rp0Var.V0(), arrayList4);
+                            for (int i12 = 0; i12 < c2.size(); i12++) {
+                                qpc qpcVar3 = (qpc) c2.get(i12);
+                                if (qpcVar3.months == rp0Var.f2) {
+                                    if (fp0.j()) {
+                                        List list = rp0Var.S1;
+                                        Context context2 = rp0Var.getContext();
+                                        wue wueVar2 = rp0Var.K0;
+                                        kp0 kp0Var = new kp0(rp0Var, (byte) 3);
+                                        if (qpcVar3.store_product == null) {
+                                            ArrayList arrayList7 = new ArrayList();
+                                            int size4 = arrayList4.size();
+                                            int i13 = 0;
+                                            while (i13 < size4) {
+                                                Object obj7 = arrayList4.get(i13);
+                                                i13++;
+                                                qpc qpcVar4 = (qpc) obj7;
+                                                if (qpcVar4.months == qpcVar3.months && qpcVar4.store_product != null && list.contains(Integer.valueOf(qpcVar4.users))) {
+                                                    arrayList7.add(qpcVar4);
+                                                }
+                                            }
+                                            qpc qpcVar5 = (qpc) arrayList7.get(0);
+                                            int size5 = arrayList7.size();
+                                            int i14 = 0;
+                                            while (i14 < size5) {
+                                                Object obj8 = arrayList7.get(i14);
+                                                i14++;
+                                                qpc qpcVar6 = (qpc) obj8;
+                                                int i15 = qpcVar3.users;
+                                                int i16 = qpcVar6.users;
+                                                if (i15 > i16 && i16 > qpcVar5.users) {
+                                                    qpcVar5 = qpcVar6;
+                                                }
+                                            }
+                                            String G = rf6.G(qpcVar5.months, "GiftMonths", new Object[0]);
+                                            int i17 = qpcVar3.users;
+                                            int i18 = qpcVar5.users;
+                                            AlertDialog$Builder alertDialog$Builder3 = new AlertDialog$Builder(0, wueVar2, context2);
+                                            String M03 = rf6.M0(2131753257, "BoostingReduceQuantity");
+                                            bf bfVar3 = alertDialog$Builder3.a;
+                                            bfVar3.V = M03;
+                                            bfVar3.X = pm.X2(rf6.G(i17, "BoostingReduceQuantityTextPlural", G, Integer.valueOf(i18)));
+                                            alertDialog$Builder3.j(rf6.M0(2131745872, "Reduce"), new n(kp0Var, qpcVar5, (byte) 20));
+                                            alertDialog$Builder3.g(rf6.M0(2131752532, "Cancel"), new qba((byte) 7));
+                                            alertDialog$Builder3.o();
+                                            break;
+                                        }
+                                    }
+                                    int i19 = rp0Var.d2;
+                                    int i20 = n48.w;
+                                    boolean z6 = i19 == 1;
+                                    int n2 = fp0.n(rp0Var.g2);
+                                    p8Var.b(true);
+                                    boolean z7 = rp0Var.r2;
+                                    boolean z8 = rp0Var.q2;
+                                    String str3 = rp0Var.p2;
+                                    kp0 kp0Var2 = new kp0(rp0Var, (byte) 4);
+                                    kp0 kp0Var3 = new kp0(rp0Var, (byte) 5);
+                                    boolean j = fp0.j();
+                                    int i21 = zhf.w0;
+                                    if (j) {
+                                        gg7 w1 = gg7.w1(i21);
+                                        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(zhf.w0);
+                                        l7c l7cVar = new l7c();
+                                        l7cVar.only_new_subscribers = z6;
+                                        l7cVar.winners_are_visible = z7;
+                                        l7cVar.prize_description = str3;
+                                        l7cVar.until_date = n2;
+                                        int i22 = l7cVar.flags;
+                                        l7cVar.flags = i22 | 6;
+                                        if (z8) {
+                                            l7cVar.flags = i22 | 22;
+                                        }
+                                        l7cVar.random_id = System.currentTimeMillis();
+                                        l7cVar.additional_peers = new ArrayList<>();
+                                        int size6 = arrayList2.size();
+                                        int i23 = 0;
+                                        while (i23 < size6) {
+                                            Object obj9 = arrayList2.get(i23);
+                                            i23++;
+                                            TLObject tLObject = (TLObject) obj9;
+                                            if (tLObject instanceof iqb) {
+                                                l7cVar.additional_peers.add(w1.n1(-((iqb) tLObject).id));
+                                            }
+                                        }
+                                        l7cVar.boost_peer = w1.n1(-iqbVar.id);
+                                        int size7 = arrayList.size();
+                                        int i24 = 0;
+                                        while (i24 < size7) {
+                                            Object obj10 = arrayList.get(i24);
+                                            i24++;
+                                            l7cVar.countries_iso2.add(((qjd) ((TLObject) obj10)).iso2);
+                                        }
+                                        k5 k5Var2 = new k5();
+                                        k5Var2.b = "inapp";
+                                        k5Var2.a = qpcVar3.store_product;
+                                        wj0.h().o(Arrays.asList(k5Var2.a()), new wi((Object) l7cVar, (Object) qpcVar3, (Object) connectionsManager, (Object) kp0Var3, (Object) kp0Var2, (Object) eVar, (byte) 2));
+                                        break;
+                                    } else {
+                                        gg7 w12 = gg7.w1(i21);
+                                        ConnectionsManager connectionsManager2 = ConnectionsManager.getInstance(zhf.w0);
+                                        ohe oheVar2 = new ohe();
+                                        k2c k2cVar = new k2c();
+                                        l7c l7cVar2 = new l7c();
+                                        l7cVar2.only_new_subscribers = z6;
+                                        l7cVar2.winners_are_visible = z7;
+                                        l7cVar2.prize_description = str3;
+                                        l7cVar2.until_date = n2;
+                                        int i25 = l7cVar2.flags;
+                                        l7cVar2.flags = i25 | 6;
+                                        if (z8) {
+                                            l7cVar2.flags = i25 | 22;
+                                        }
+                                        l7cVar2.random_id = System.currentTimeMillis();
+                                        l7cVar2.additional_peers = new ArrayList<>();
+                                        int size8 = arrayList2.size();
+                                        int i26 = 0;
+                                        while (i26 < size8) {
+                                            Object obj11 = arrayList2.get(i26);
+                                            int i27 = i26 + 1;
+                                            TLObject tLObject2 = (TLObject) obj11;
+                                            if (tLObject2 instanceof iqb) {
+                                                i = i27;
+                                                l7cVar2.additional_peers.add(w12.n1(-((iqb) tLObject2).id));
+                                            } else {
+                                                i = i27;
+                                            }
+                                            i26 = i;
+                                        }
+                                        l7cVar2.boost_peer = w12.n1(-iqbVar.id);
+                                        l7cVar2.boost_peer = w12.n1(-iqbVar.id);
+                                        l7cVar2.currency = qpcVar3.currency;
+                                        l7cVar2.amount = qpcVar3.amount;
+                                        int size9 = arrayList.size();
+                                        int i28 = 0;
+                                        while (i28 < size9) {
+                                            Object obj12 = arrayList.get(i28);
+                                            i28++;
+                                            l7cVar2.countries_iso2.add(((qjd) ((TLObject) obj12)).iso2);
+                                        }
+                                        k2cVar.purpose = l7cVar2;
+                                        k2cVar.option = qpcVar3;
+                                        JSONObject u2 = cy0.u(eVar.getResourceProvider(), false);
+                                        if (u2 != null) {
+                                            nub nubVar2 = new nub();
+                                            oheVar2.theme_params = nubVar2;
+                                            nubVar2.data = u2.toString();
+                                        }
+                                        oheVar2.invoice = k2cVar;
+                                        connectionsManager2.sendRequest(oheVar2, new zo0((Object) kp0Var3, (Object) w12, (Object) k2cVar, (Object) eVar, (Object) kp0Var2, (byte) 0));
+                                        break;
+                                    }
+                                }
+                            }
+                            break;
+                        }
+                    }
+                }
                 break;
             case 1:
-                ex7.f(t9f.w0).k(ex7.Y2, yp0Var.V1, Boolean.TRUE);
-                break;
-            case 2:
-                ex7.f(t9f.w0).k(ex7.Y2, yp0Var.V1, Boolean.FALSE);
-                break;
-            case 3:
-                pv8 pv8Var = new pv8(yp0Var.q1, yp0Var.a, null, yp0Var.K0);
-                pv8Var.setOnDismissListener(new DialogInterface.OnDismissListener() { // from class: sp0
-                    @Override // android.content.DialogInterface.OnDismissListener
-                    public final void onDismiss(DialogInterface dialogInterface) {
-                        byte b4 = b2;
-                        yp0 yp0Var2 = yp0Var;
-                        switch (b4) {
-                            case 0:
-                                am5 am5Var = yp0Var2.a2.r;
-                                if (am5Var != null) {
-                                    am5Var.setPaused(false);
-                                    break;
-                                }
-                                break;
-                            default:
-                                am5 am5Var2 = yp0Var2.a2.r;
-                                if (am5Var2 != null) {
-                                    am5Var2.setPaused(false);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                pv8Var.setOnShowListener(new DialogInterface.OnShowListener() { // from class: tp0
-                    @Override // android.content.DialogInterface.OnShowListener
-                    public final void onShow(DialogInterface dialogInterface) {
-                        byte b4 = b2;
-                        yp0 yp0Var2 = yp0Var;
-                        switch (b4) {
-                            case 0:
-                                am5 am5Var = yp0Var2.a2.r;
-                                if (am5Var != null) {
-                                    am5Var.setPaused(true);
-                                    break;
-                                }
-                                break;
-                            default:
-                                am5 am5Var2 = yp0Var2.a2.r;
-                                if (am5Var2 != null) {
-                                    am5Var2.setPaused(true);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                pv8Var.show();
+                g23 g23Var = (g23) obj3;
+                k61 k61Var = (k61) obj;
+                AlertDialog$Builder alertDialog$Builder4 = new AlertDialog$Builder(0, g23Var.K0, (Context) obj2);
+                String M04 = rf6.M0(2131748434, null);
+                bf bfVar4 = alertDialog$Builder4.a;
+                bfVar4.V = M04;
+                bfVar4.X = rf6.M0(2131748435, null);
+                alertDialog$Builder4.j(rf6.M0(2131745552, null), new wt0((Object) g23Var, (Object) k61Var, this.b, (byte) 2));
+                alertDialog$Builder4.g(rf6.M0(2131752532, null), null);
+                alertDialog$Builder4.c(-1);
+                alertDialog$Builder4.o();
                 break;
             default:
-                pv8 pv8Var2 = new pv8(yp0Var.q1, yp0Var.a, null, yp0Var.K0);
-                pv8Var2.setOnDismissListener(new DialogInterface.OnDismissListener() { // from class: sp0
-                    @Override // android.content.DialogInterface.OnDismissListener
-                    public final void onDismiss(DialogInterface dialogInterface) {
-                        byte b4 = b3;
-                        yp0 yp0Var2 = yp0Var;
-                        switch (b4) {
-                            case 0:
-                                am5 am5Var = yp0Var2.a2.r;
-                                if (am5Var != null) {
-                                    am5Var.setPaused(false);
-                                    break;
-                                }
-                                break;
-                            default:
-                                am5 am5Var2 = yp0Var2.a2.r;
-                                if (am5Var2 != null) {
-                                    am5Var2.setPaused(false);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                pv8Var2.setOnShowListener(new DialogInterface.OnShowListener() { // from class: tp0
-                    @Override // android.content.DialogInterface.OnShowListener
-                    public final void onShow(DialogInterface dialogInterface) {
-                        byte b4 = b3;
-                        yp0 yp0Var2 = yp0Var;
-                        switch (b4) {
-                            case 0:
-                                am5 am5Var = yp0Var2.a2.r;
-                                if (am5Var != null) {
-                                    am5Var.setPaused(true);
-                                    break;
-                                }
-                                break;
-                            default:
-                                am5 am5Var2 = yp0Var2.a2.r;
-                                if (am5Var2 != null) {
-                                    am5Var2.setPaused(true);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                pv8Var2.show();
+                jl3 jl3Var = (jl3) obj3;
+                jl3Var.finishPreviewFragment();
+                pm.i3(new dd7((Object) jl3Var, obj2, obj, this.b, (byte) 7), 100L);
                 break;
         }
+    }
+
+    public /* synthetic */ pp0(Object obj, Object obj2, Object obj3, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.b = j;
     }
 }

@@ -1,81 +1,41 @@
 // default package
 
-import java.util.Map;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class e00 implements Map.Entry, Cloneable {
-    public String a;
-    public String b;
-    public f00 c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class e00 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p00 b;
 
-    public final Object clone() {
-        try {
-            return (e00) super.clone();
-        } catch (CloneNotSupportedException e) {
-            cze.i(e);
-            return null;
-        }
+    public /* synthetic */ e00(p00 p00Var, byte b) {
+        this.a = b;
+        this.b = p00Var;
     }
 
-    @Override // java.util.Map.Entry
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        p00 p00Var = this.b;
+        switch (b) {
+            case 0:
+                p00Var.dismiss();
+                break;
+            case 1:
+                int value = p00Var.W1.getValue();
+                int e = (int) p00Var.f2.e();
+                if (value >= e) {
+                    p00Var.X0(value);
+                    break;
+                } else {
+                    pm.E3(p00Var.U1);
+                    c50.w(rf6.G(e, "Gift2AuctionMinimumBidIncreased", new Object[0]), new j41(p00Var.c, p00Var.K0), R.raw.info, 36);
+                    break;
+                }
+            default:
+                p00Var.W1.setValueAnimated((int) p00Var.f2.e());
+                break;
         }
-        if (obj != null && e00.class == obj.getClass()) {
-            e00 e00Var = (e00) obj;
-            String str = this.a;
-            String str2 = e00Var.a;
-            if (str == null ? str2 != null : !str.equals(str2)) {
-                return false;
-            }
-            String str3 = this.b;
-            String str4 = e00Var.b;
-            if (str3 != null) {
-                return str3.equals(str4);
-            }
-            if (str4 == null) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.a;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        return this.b;
-    }
-
-    @Override // java.util.Map.Entry
-    public final int hashCode() {
-        String str = this.a;
-        int hashCode = (str != null ? str.hashCode() : 0) * 31;
-        String str2 = this.b;
-        return hashCode + (str2 != null ? str2.hashCode() : 0);
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        String str;
-        String str2 = (String) obj;
-        f00 f00Var = this.c;
-        String str3 = this.a;
-        int c = f00Var.c(str3);
-        String str4 = "";
-        if (c != -1 && (str = f00Var.c[c]) != null) {
-            str4 = str;
-        }
-        int c2 = f00Var.c(str3);
-        if (c2 != -1) {
-            f00Var.c[c2] = str2;
-        }
-        this.b = str2;
-        return str4;
     }
 }

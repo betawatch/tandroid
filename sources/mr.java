@@ -1,37 +1,124 @@
 // default package
 
-import android.view.View;
-import android.widget.AdapterView;
-import androidx.appcompat.widget.SearchView;
+import android.content.DialogInterface;
+import android.graphics.drawable.Drawable;
+import android.util.Log;
+import android.widget.ListAdapter;
+import androidx.appcompat.app.AlertController$RecycleListView;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class mr implements AdapterView.OnItemClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class mr implements sr, DialogInterface.OnClickListener {
+    public cf a;
+    public nr b;
+    public CharSequence c;
+    public final /* synthetic */ tr d;
 
-    public /* synthetic */ mr(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public mr(tr trVar) {
+        this.d = trVar;
     }
 
-    @Override // android.widget.AdapterView.OnItemClickListener
-    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                or orVar = (or) obj;
-                rr rrVar = orVar.a0;
-                rrVar.setSelection(i);
-                if (rrVar.getOnItemClickListener() != null) {
-                    rrVar.performItemClick(view, i, orVar.X.getItemId(i));
-                }
-                orVar.dismiss();
-                break;
-            default:
-                ((SearchView) obj).m(i);
-                break;
+    @Override // sr
+    public final boolean a() {
+        cf cfVar = this.a;
+        if (cfVar != null) {
+            return cfVar.isShowing();
         }
+        return false;
+    }
+
+    @Override // sr
+    public final int b() {
+        return 0;
+    }
+
+    @Override // sr
+    public final void c(int i) {
+        Log.e("AppCompatSpinner", "Cannot set horizontal offset for MODE_DIALOG, ignoring");
+    }
+
+    @Override // sr
+    public final CharSequence d() {
+        return this.c;
+    }
+
+    @Override // sr
+    public final void dismiss() {
+        cf cfVar = this.a;
+        if (cfVar != null) {
+            cfVar.dismiss();
+            this.a = null;
+        }
+    }
+
+    @Override // sr
+    public final Drawable h() {
+        return null;
+    }
+
+    @Override // sr
+    public final void i(CharSequence charSequence) {
+        this.c = charSequence;
+    }
+
+    @Override // sr
+    public final void j(Drawable drawable) {
+        Log.e("AppCompatSpinner", "Cannot set popup background for MODE_DIALOG, ignoring");
+    }
+
+    @Override // sr
+    public final void l(int i) {
+        Log.e("AppCompatSpinner", "Cannot set vertical offset for MODE_DIALOG, ignoring");
+    }
+
+    @Override // sr
+    public final void m(int i) {
+        Log.e("AppCompatSpinner", "Cannot set horizontal (original) offset for MODE_DIALOG, ignoring");
+    }
+
+    @Override // sr
+    public final void n(int i, int i2) {
+        if (this.b == null) {
+            return;
+        }
+        tr trVar = this.d;
+        pe peVar = new pe(trVar.getPopupContext());
+        ae aeVar = (ae) peVar.c;
+        CharSequence charSequence = this.c;
+        if (charSequence != null) {
+            aeVar.f = charSequence;
+        }
+        nr nrVar = this.b;
+        int selectedItemPosition = trVar.getSelectedItemPosition();
+        aeVar.l = nrVar;
+        aeVar.m = this;
+        aeVar.a = selectedItemPosition;
+        aeVar.b = true;
+        cf s = peVar.s();
+        this.a = s;
+        AlertController$RecycleListView alertController$RecycleListView = s.f.e;
+        kr.d(alertController$RecycleListView, i);
+        kr.c(alertController$RecycleListView, i2);
+        this.a.show();
+    }
+
+    @Override // sr
+    public final int o() {
+        return 0;
+    }
+
+    @Override // android.content.DialogInterface.OnClickListener
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        tr trVar = this.d;
+        trVar.setSelection(i);
+        if (trVar.getOnItemClickListener() != null) {
+            trVar.performItemClick(null, i, this.b.getItemId(i));
+        }
+        dismiss();
+    }
+
+    @Override // sr
+    public final void p(ListAdapter listAdapter) {
+        this.b = (nr) listAdapter;
     }
 }

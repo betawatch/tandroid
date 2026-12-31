@@ -1,54 +1,128 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.PasskeysActivity;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class v98 implements nbf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PasskeysActivity b;
+public final class v98 extends FrameLayout {
+    public int H;
+    public int I;
+    public g98 J;
+    public cn0 K;
+    public cn0 L;
+    public boolean M;
+    private Path N;
+    public int O;
+    public final u98 a;
+    public final l86 b;
+    public final xs c;
+    public int d;
+    public final un e;
+    public final ArrayList f;
+    public h98 h;
+    public final RectF n;
+    public final RectF r;
+    public final RectF s;
+    public final Paint w;
+    public final Paint x;
+    public int y;
 
-    public /* synthetic */ v98(PasskeysActivity passkeysActivity, byte b) {
-        this.a = b;
-        this.b = passkeysActivity;
+    public v98(Context context, wue wueVar) {
+        super(context);
+        this.f = new ArrayList();
+        this.n = new RectF();
+        this.r = new RectF();
+        this.s = new RectF();
+        this.w = new Paint(1);
+        this.x = new Paint(1);
+        this.N = new Path();
+        this.O = TLObject.FLAG_31;
+        u98 u98Var = new u98(this, context, wueVar, (byte) 0);
+        this.a = u98Var;
+        u98Var.setClipToPadding(false);
+        u98Var.setClipChildren(false);
+        u98Var.setPadding(pm.M(4.0f), pm.M(4.0f), pm.M(4.0f), pm.M(4.0f));
+        u98Var.setOverScrollMode(2);
+        u98Var.setHorizontalScrollBarEnabled(false);
+        u98Var.setItemAnimator(null);
+        l86 l86Var = new l86(0, false);
+        this.b = l86Var;
+        u98Var.setLayoutManager(l86Var);
+        xs xsVar = new xs(this, (byte) 7);
+        this.c = xsVar;
+        u98Var.setAdapter(xsVar);
+        u98Var.setOnItemClickListener(new si4(this, (byte) 19));
+        addView(u98Var, g2i.e(-1, -1, ws7.D1));
+        setHorizontalScrollBarEnabled(false);
+        setClipToPadding(false);
+        setClipChildren(false);
+        this.e = new un(u98Var, 0L, 320L, t43.h);
     }
 
-    @Override // nbf
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        PasskeysActivity passkeysActivity = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                ArrayList arrayList2 = passkeysActivity.b;
-                passkeysActivity.addPasskeyRow = -1;
-                String M0 = fj6.M0(2131747161, null);
-                v6f v6fVar = new v6f(2);
-                v6fVar.m = M0;
-                v6fVar.k = R.raw.passkey;
-                arrayList.add(v6fVar);
-                for (int i = 0; i < arrayList2.size(); i++) {
-                    mkc mkcVar = (mkc) arrayList2.get(i);
-                    cr6 cr6Var = new cr6(passkeysActivity, (byte) 13);
-                    int i2 = w98.b;
-                    v6f M = v6f.M(w98.class);
-                    M.H = mkcVar;
-                    M.E = cr6Var;
-                    arrayList.add(M);
-                }
-                if (arrayList2.size() + 1 <= passkeysActivity.getMessagesController().r4.M.f()) {
-                    passkeysActivity.addPasskeyRow = arrayList.size();
-                    v6f c = v6f.c(-1, R.drawable.menu_passkey_add, fj6.M0(2131747182, null));
-                    c.r = true;
-                    arrayList.add(c);
-                }
-                arrayList.add(v6f.E(nm.I2(nm.S2(fj6.M0(2131747167, null), -1, 0, new kv7(passkeysActivity, (byte) 17), null), true)));
-                break;
-            default:
-                passkeysActivity.j0((mkc) obj, (String) obj2);
-                break;
+    public final void a(int i, boolean z) {
+        int i2 = this.d;
+        this.d = i;
+        if (!z) {
+            this.e.f(true, i);
         }
+        b(i2);
+        if (i != i2) {
+            b(i);
+        }
+        ArrayList arrayList = this.f;
+        boolean isEmpty = arrayList.isEmpty();
+        u98 u98Var = this.a;
+        if (!isEmpty) {
+            int j = Utilities.j(i, arrayList.size() - 1, 0);
+            if (z) {
+                u98Var.E0(j);
+            } else {
+                u98Var.B0(j);
+            }
+        }
+        u98Var.invalidate();
+    }
+
+    public final void b(int i) {
+        View m = this.b.m(i);
+        if (m instanceof TextView) {
+            ((TextView) m).setTextColor(i == this.d ? this.I : this.H);
+            m.invalidate();
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        ct3.g(this.K, 0, 0, getWidth(), getHeight());
+        ct3.g(this.L, 0, 0, getWidth(), getHeight());
+        (this.M ? this.L : this.K).draw(canvas);
+        canvas.save();
+        canvas.clipPath(this.N);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        int M = pm.M(3.0f);
+        this.N.rewind();
+        float f = M;
+        this.N.addRoundRect(f, f, i - M, i2 - M, pm.M(18.0f) - M, pm.M(18.0f) - M, Path.Direction.CW);
     }
 }

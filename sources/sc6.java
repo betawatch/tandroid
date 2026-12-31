@@ -1,71 +1,31 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class sc6 implements TextWatcher {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wc6 b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class sc6 extends zef {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ sc6(wc6 wc6Var, byte b) {
-        this.a = b;
-        this.b = wc6Var;
+    static {
+        zef.h(new sc6());
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        byte b = this.a;
-        wc6 wc6Var = this.b;
-        switch (b) {
-            case 0:
-                if (!wc6Var.R) {
-                    if (editable.toString().equals("0")) {
-                        wc6Var.J.setText("");
-                        break;
-                    } else {
-                        try {
-                            int parseInt = Integer.parseInt(editable.toString());
-                            if (parseInt <= 100000) {
-                                wc6Var.j0(parseInt);
-                                break;
-                            } else {
-                                wc6Var.k0();
-                                break;
-                            }
-                        } catch (NumberFormatException unused) {
-                            wc6Var.k0();
-                            return;
-                        }
-                    }
-                }
-                break;
-            default:
-                oz3.l(editable, wc6Var.O.getPaint().getFontMetricsInt(), false);
-                break;
-        }
+    @Override // zef
+    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
+        ((tc6) view).set((yc6) affVar.H);
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
+    @Override // zef
+    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
+        tc6 tc6Var = new tc6(i, context, false);
+        tc6Var.setLayoutParams(new dc9(-2, -2));
+        return tc6Var;
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    @Override // zef
+    public final boolean e(aff affVar, aff affVar2) {
+        return affVar.H == affVar2.H;
     }
 }

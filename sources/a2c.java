@@ -1,31 +1,17 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class a2c extends z1c {
-    public ArrayList<Long> document_id = new ArrayList<>();
-    public long hash;
+public abstract class a2c extends TLObject {
+    public double _long;
+    public int accuracy_radius;
+    public int flags;
+    public double lat;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "emojiList";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.hash = inputSerializedData.readInt64(z);
-        this.document_id = Vector.deserializeLong(inputSerializedData, z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2048790993);
-        outputSerializedData.writeInt64(this.hash);
-        Vector.serializeLong(outputSerializedData, this.document_id);
+    public static a2c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (a2c) TLObject.TLdeserialize("InputGeoPoint", i != -457104426 ? i != 1210199983 ? null : new b2c((byte) 0) : new b2c((byte) 1), inputSerializedData, i, z);
     }
 }

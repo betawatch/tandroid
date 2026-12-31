@@ -7,16 +7,16 @@ import j$.util.Objects;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class SignInTemplate implements fie {
+public final class SignInTemplate implements hre {
     private final List<Action> mActionList;
     private final ActionStrip mActionStrip;
     private final CarText mAdditionalText;
     private final Action mHeaderAction;
     private final CarText mInstructions;
     private final boolean mIsLoading;
-    private final kua mSignInMethod;
+    private final tna mSignInMethod;
     private final CarText mTitle;
 
     private SignInTemplate() {
@@ -62,10 +62,10 @@ public final class SignInTemplate implements fie {
         return this.mInstructions;
     }
 
-    public kua getSignInMethod() {
-        kua kuaVar = this.mSignInMethod;
-        Objects.requireNonNull(kuaVar);
-        return kuaVar;
+    public tna getSignInMethod() {
+        tna tnaVar = this.mSignInMethod;
+        Objects.requireNonNull(tnaVar);
+        return tnaVar;
     }
 
     public CarText getTitle() {
@@ -84,7 +84,7 @@ public final class SignInTemplate implements fie {
         return "SignInTemplate";
     }
 
-    public SignInTemplate(jua juaVar) {
+    public SignInTemplate(sna snaVar) {
         throw null;
     }
 }

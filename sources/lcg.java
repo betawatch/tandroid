@@ -1,37 +1,78 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class lcg extends q75 {
-    @Override // hi0
-    public final /* bridge */ /* synthetic */ IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
-        return queryLocalInterface instanceof mbg ? (mbg) queryLocalInterface : new mbg(iBinder);
+public abstract class lcg extends or2 {
+    public final li0 k;
+
+    public lcg(li0 li0Var) {
+        this.k = li0Var;
     }
 
-    @Override // hi0
-    public final int i() {
-        return 12600000;
+    public void A(zye zyeVar) {
+        n(new em6(zyeVar, (byte) 0));
     }
 
-    @Override // hi0
-    public final String l() {
-        return "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch";
+    public void B() {
+        y(null, this.k);
     }
 
-    @Override // hi0
-    public final String n() {
-        return "com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE";
+    @Override // li0
+    public boolean a(ww6 ww6Var) {
+        return this.k.a(ww6Var);
     }
 
-    @Override // hi0
-    public final boolean x() {
-        return true;
+    @Override // li0
+    public zye h() {
+        return this.k.h();
+    }
+
+    @Override // li0
+    public final ww6 i() {
+        return this.k.i();
+    }
+
+    @Override // li0
+    public boolean j() {
+        return this.k.j();
+    }
+
+    @Override // li0
+    public final void m(l9f l9fVar) {
+        this.j = pjf.r(null);
+        B();
+    }
+
+    @Override // li0
+    public void t(ww6 ww6Var) {
+        this.k.t(ww6Var);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // or2
+    public final k37 u(Integer num, k37 k37Var) {
+        return z(k37Var);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // or2
+    public final long v(long j, Integer num) {
+        return j;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // or2
+    public final int w(int i, Integer num) {
+        return i;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // or2
+    public final void x(Integer num, li0 li0Var, zye zyeVar) {
+        A(zyeVar);
+    }
+
+    public k37 z(k37 k37Var) {
+        return k37Var;
     }
 }

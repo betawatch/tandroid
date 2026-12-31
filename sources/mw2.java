@@ -1,98 +1,75 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class mw2 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jx2 b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class mw2 implements lx7, b99 {
+    public final /* synthetic */ zw2 a;
 
-    public /* synthetic */ mw2(jx2 jx2Var, byte b) {
-        this.a = b;
-        this.b = jx2Var;
+    public /* synthetic */ mw2(zw2 zw2Var) {
+        this.a = zw2Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final byte b2 = 1;
-        final jx2 jx2Var = this.b;
-        switch (b) {
-            case 0:
-                nm.h3(new Runnable() { // from class: pw2
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        jx2 jx2Var2 = jx2Var;
-                        switch (b3) {
-                            case 0:
-                                if (tL_error2 == null) {
-                                    jx2Var2.L = ((rrb) tLObject2).days;
-                                    jx2Var2.K = (byte) 2;
-                                } else {
-                                    jx2Var2.K = (byte) 0;
-                                }
-                                jx2Var2.getNotificationCenter().k(50, new Object[0]);
-                                break;
-                            default:
-                                if (tL_error2 == null) {
-                                    jx2Var2.b0 = (o3c) tLObject2;
-                                    jx2Var2.J = (byte) 2;
-                                } else {
-                                    jx2Var2.J = (byte) 0;
-                                }
-                                jx2Var2.getNotificationCenter().k(50, new Object[0]);
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 1:
-                if (tLObject != null) {
-                    sbd sbdVar = (sbd) tLObject;
-                    if (sbdVar.message.length() != 0) {
-                        nm.h3(new pg2(jx2Var, sbdVar, b2));
-                        break;
-                    }
+    @Override // b99
+    public final boolean C0() {
+        return false;
+    }
+
+    @Override // b99
+    public final boolean O1() {
+        return false;
+    }
+
+    @Override // lx7
+    public final qbg V0(View view, qbg qbgVar) {
+        this.a.q = pm.J0(qbgVar, false);
+        return qbgVar;
+    }
+
+    @Override // b99
+    public final void o0(View view, p99 p99Var, boolean z, boolean z2) {
+        if (p99Var != null) {
+            zw2 zw2Var = this.a;
+            n53 reactionsWindow = zw2Var.P.getReactionsWindow();
+            boolean contains = zw2Var.o.contains(p99Var.f);
+            ArrayList arrayList = zw2Var.o;
+            if (!contains) {
+                arrayList.add(p99Var.f);
+                if (zw2Var.o.size() > 7) {
+                    zw2Var.o.remove(0);
                 }
-                break;
-            default:
-                final byte b3 = 0;
-                nm.h3(new Runnable() { // from class: pw2
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        jx2 jx2Var2 = jx2Var;
-                        switch (b32) {
-                            case 0:
-                                if (tL_error2 == null) {
-                                    jx2Var2.L = ((rrb) tLObject2).days;
-                                    jx2Var2.K = (byte) 2;
-                                } else {
-                                    jx2Var2.K = (byte) 0;
-                                }
-                                jx2Var2.getNotificationCenter().k(50, new Object[0]);
-                                break;
-                            default:
-                                if (tL_error2 == null) {
-                                    jx2Var2.b0 = (o3c) tLObject2;
-                                    jx2Var2.J = (byte) 2;
-                                } else {
-                                    jx2Var2.J = (byte) 0;
-                                }
-                                jx2Var2.getNotificationCenter().k(50, new Object[0]);
-                                break;
-                        }
-                    }
-                });
-                break;
+            } else if (arrayList.size() <= 1) {
+                return;
+            } else {
+                zw2Var.o.remove(p99Var.f);
+            }
+            zw2Var.P.setSelectedEmojis(zw2Var.o);
+            if (reactionsWindow != null) {
+                j53 j53Var = reactionsWindow.m;
+                zw2Var.P.m(null, null, false);
+                if (j53Var != null) {
+                    j53Var.setSelectedReactions(zw2Var.o);
+                    j53Var.setRecentReactions(zw2Var.P.c0);
+                }
+                reactionsWindow.d();
+            }
         }
+    }
+
+    @Override // b99
+    public final boolean p0() {
+        return true;
+    }
+
+    @Override // b99
+    public final void p1() {
+    }
+
+    @Override // b99
+    public final void o1(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

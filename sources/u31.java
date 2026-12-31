@@ -1,16 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class u31 extends v31 {
-    public od6 d;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.Typeface;
+import android.widget.ImageView;
 
-    @Override // v31
-    public void setTextColor(int i) {
-        super.setTextColor(i);
-        od6 od6Var = this.d;
-        if (od6Var != null) {
-            od6Var.setTextColor(i);
-        }
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public class u31 extends y21 {
+    public final ImageView a;
+    public final aa6 b;
+
+    public u31(Context context, wue wueVar) {
+        super(context, wueVar);
+        int i = ave.qj;
+        getThemedColor(i);
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        bwe.s(imageView, i, wueVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView, g2i.i(24.0f, 24.0f, 8388627, 16.0f, 12.0f, 16.0f, 12.0f));
+        aa6 aa6Var = new aa6(context, null);
+        this.b = aa6Var;
+        aa6Var.setDisablePaddingsOffsetY(true);
+        aa6Var.setSingleLine();
+        bwe.X(aa6Var, i, wueVar);
+        aa6Var.setTypeface(Typeface.SANS_SERIF);
+        aa6Var.setTextSize(1, 15.0f);
+        addView(aa6Var, g2i.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
+    }
+
+    @Override // h31
+    public CharSequence getAccessibilityText() {
+        return this.b.getText();
     }
 }

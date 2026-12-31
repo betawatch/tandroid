@@ -1,34 +1,20 @@
 // default package
 
-import android.os.Looper;
+import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkCapabilities;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class jt extends l3i {
-    public static volatile jt b;
-    public final sf3 a = new sf3();
-
-    public static jt a() {
-        if (b != null) {
-            return b;
-        }
-        synchronized (jt.class) {
-            if (b == null) {
-                b = new jt();
-            }
-        }
-        return b;
+public final class jt extends ConnectivityManager.NetworkCallback {
+    @Override // android.net.ConnectivityManager.NetworkCallback
+    public final void onAvailable(Network network) {
+        a.r = -1;
     }
 
-    public final void b(Runnable runnable) {
-        sf3 sf3Var = this.a;
-        if (sf3Var.c == null) {
-            synchronized (sf3Var.a) {
-                if (sf3Var.c == null) {
-                    sf3Var.c = sf3.a(Looper.getMainLooper());
-                }
-            }
-        }
-        sf3Var.c.post(runnable);
+    @Override // android.net.ConnectivityManager.NetworkCallback
+    public final void onCapabilitiesChanged(Network network, NetworkCapabilities networkCapabilities) {
+        a.r = -1;
     }
 }

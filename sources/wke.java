@@ -1,56 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.TextView;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public abstract class wke extends TextView {
-    public boolean a;
-    public final sn b;
-    public final yj2 c;
+public final class wke extends TLMethod {
+    public c2c call;
+    private int flags;
+    public Boolean join_muted;
+    public Boolean messages_enabled;
+    public boolean reset_invite_hash;
+    public Long send_paid_messages_stars;
 
-    public wke(Context context) {
-        super(context);
-        this.a = false;
-        this.b = new sn(320L, this, i63.h);
-        this.c = new yj2(-1);
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return g8d.a(inputSerializedData, i, z);
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float e = this.b.e(this.a);
-        if (e < 1.0f) {
-            if (e <= 0.0f) {
-                canvas.save();
-                canvas2 = canvas;
-            } else {
-                canvas2 = canvas;
-                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - e) * 255.0f), 31);
-            }
-            canvas2.translate(0.0f, nm.M(6.0f) * e);
-            super.onDraw(canvas2);
-            canvas2.restore();
-        } else {
-            canvas2 = canvas;
-        }
-        if (e > 0.0f) {
-            int width = getWidth() / 2;
-            int height = getHeight() / 2;
-            int M = width - ((int) ((1.0f - e) * nm.M(6.0f)));
-            yj2 yj2Var = this.c;
-            yj2Var.setAlpha((int) (e * 255.0f));
-            yj2Var.setBounds(M - (yj2Var.getIntrinsicWidth() / 2), height - (yj2Var.getIntrinsicWidth() / 2), (yj2Var.getIntrinsicWidth() / 2) + M, (yj2Var.getIntrinsicHeight() / 2) + height);
-            yj2Var.draw(canvas2);
-            invalidate();
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "phone.toggleGroupCallSettings";
     }
 
-    @Override // android.widget.TextView
-    public void setTextColor(int i) {
-        super.setTextColor(i);
-        this.c.b(i);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1757179150);
+        int flag = TLObject.setFlag(this.flags, 2, this.reset_invite_hash);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 1, this.join_muted != null);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.messages_enabled != null);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 8, this.send_paid_messages_stars != null);
+        this.flags = flag4;
+        outputSerializedData.writeInt32(flag4);
+        this.call.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeBool(this.join_muted.booleanValue());
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeBool(this.messages_enabled.booleanValue());
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeInt64(this.send_paid_messages_stars.longValue());
+        }
     }
 }

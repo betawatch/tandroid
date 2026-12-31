@@ -1,33 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class tf4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ag4 b;
-    public final /* synthetic */ zf4 c;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ tf4(ag4 ag4Var, zf4 zf4Var, byte b) {
-        this.a = b;
-        this.b = ag4Var;
-        this.c = zf4Var;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class tf4 extends ix2 {
+    public vf4 a;
+    public bf4 b;
+    public boolean c;
+    public /* synthetic */ Object d;
+    public final /* synthetic */ vf4 e;
+    public int f;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tf4(vf4 vf4Var, ix2 ix2Var) {
+        super(ix2Var);
+        this.e = vf4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        zf4 zf4Var = this.c;
-        ag4 ag4Var = this.b;
-        switch (b) {
-            case 0:
-                ag4Var.n(zf4Var, null);
-                zf4Var.f.freeResources();
-                break;
-            default:
-                zf4Var.m = null;
-                ag4Var.E0.remove(zf4Var);
-                zf4Var.l = true;
-                break;
-        }
+    @Override // ih0
+    public final Object invokeSuspend(Object obj) {
+        this.d = obj;
+        this.f |= TLObject.FLAG_31;
+        return this.e.a(null, this);
     }
 }

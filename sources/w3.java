@@ -1,17 +1,55 @@
 // default package
 
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class w3 {
-    public static final w3 d = new w3(null, null);
-    public final Runnable a;
-    public final Executor b;
-    public w3 c;
+public final class w3 extends Throwable {
+    public final /* synthetic */ byte a;
 
-    public w3(Runnable runnable, Executor executor) {
-        this.a = runnable;
-        this.b = executor;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ w3(String str, byte b) {
+        super(str);
+        this.a = b;
+    }
+
+    private final synchronized Throwable a() {
+        return this;
+    }
+
+    private final synchronized Throwable b() {
+        return this;
+    }
+
+    private final synchronized Throwable c() {
+        return this;
+    }
+
+    private final synchronized Throwable d() {
+        return this;
+    }
+
+    private final synchronized Throwable e() {
+        return this;
+    }
+
+    @Override // java.lang.Throwable
+    public final synchronized Throwable fillInStackTrace() {
+        switch (this.a) {
+            case 0:
+                a();
+                break;
+            case 1:
+                b();
+                break;
+            case 2:
+                c();
+                break;
+            case 3:
+                d();
+                break;
+            default:
+                e();
+                break;
+        }
+        return this;
     }
 }

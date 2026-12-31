@@ -1,111 +1,22 @@
 // default package
 
-import android.content.ContentResolver;
-import android.content.Context;
-import android.net.Uri;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-import java.util.HashMap;
+import android.os.Parcel;
+import android.os.Parcelable;
 
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class idi {
-    public static final Charset b = Charset.forName("UTF-8");
-    public static final sbg c;
-    public static final sbg d;
-    public static final ConcurrentHashMap e;
-    public static final HashMap f;
-    public static Boolean g;
-    public static Long h;
-    public static final sdg i;
-    public final Context a;
+public final class idi extends e4 {
+    public static final Parcelable.Creator<idi> CREATOR = new kdi((byte) 4);
+    public final byte[] a;
 
-    static {
-        sbg sbgVar = new sbg(Uri.parse("content://com.google.android.gms.phenotype/com.google.android.gms.clearcut.public"), "gms:playlog:service:samplingrules_", "LogSamplingRules__", (byte) 2);
-        c = sbgVar;
-        d = new sbg(Uri.parse("content://com.google.android.gms.phenotype/com.google.android.gms.clearcut.public"), "gms:playlog:service:sampling_", "LogSampling__", (byte) 2);
-        e = new ConcurrentHashMap();
-        f = new HashMap();
-        g = null;
-        h = null;
-        i = new sdg(sbgVar, "enable_log_sampling_rules", Boolean.FALSE, (byte) 0);
+    public idi(byte[] bArr) {
+        this.a = bArr;
     }
 
-    public idi(Context context) {
-        this.a = context;
-        if (context != null) {
-            jcg.b(context);
-        }
-    }
-
-    public static long a(long j, String str) {
-        if (str == null || str.isEmpty()) {
-            return kci.c(ByteBuffer.allocate(8).putLong(j).array());
-        }
-        byte[] bytes = str.getBytes(b);
-        ByteBuffer allocate = ByteBuffer.allocate(bytes.length + 8);
-        allocate.put(bytes);
-        allocate.putLong(j);
-        return kci.c(allocate.array());
-    }
-
-    public static boolean b(long j, long j2, long j3) {
-        if (j2 < 0 || j3 <= 0) {
-            return true;
-        }
-        if (j < 0) {
-            j = ((j & Long.MAX_VALUE) % j3) + (Long.MAX_VALUE % j3) + 1;
-        }
-        return j % j3 < j2;
-    }
-
-    public static boolean c(Context context) {
-        Boolean bool = g;
-        if (bool == null) {
-            bool = Boolean.valueOf(v4g.a(context).a.checkCallingOrSelfPermission("com.google.android.providers.gsf.permission.READ_GSERVICES") == 0);
-            g = bool;
-        }
-        return bool.booleanValue();
-    }
-
-    public static long d(Context context) {
-        Object obj;
-        long j = 0;
-        Long l = 0L;
-        Long l2 = h;
-        if (l2 != null) {
-            l = l2;
-        } else {
-            if (context == null) {
-                return 0L;
-            }
-            if (c(context)) {
-                ContentResolver contentResolver = context.getContentResolver();
-                Uri uri = kni.a;
-                synchronized (kni.class) {
-                    kni.c(contentResolver);
-                    obj = kni.k;
-                }
-                HashMap hashMap = kni.i;
-                Long l3 = (Long) kni.a(hashMap, "android_id", l);
-                if (l3 != null) {
-                    j = l3.longValue();
-                } else {
-                    String b2 = kni.b(contentResolver, "android_id");
-                    if (b2 != null) {
-                        try {
-                            long parseLong = Long.parseLong(b2);
-                            l3 = Long.valueOf(parseLong);
-                            j = parseLong;
-                        } catch (NumberFormatException unused) {
-                        }
-                    }
-                    kni.e(obj, hashMap, "android_id", l3);
-                }
-                l = Long.valueOf(j);
-            }
-            h = l;
-        }
-        return l.longValue();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.c(parcel, 1, this.a);
+        o8i.s(parcel, r);
     }
 }

@@ -5,32 +5,24 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final class lwd extends TLMethod {
-    private int flags;
-    public String referer;
-    public String username;
+    public long hash;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (fad) TLObject.TLdeserialize("contacts.resolvedPeer", 2131196633 != i ? null : new fad(), inputSerializedData, i, z);
+        return ifd.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "contacts.resolveUsername";
+        return "account.getChatThemes";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1918565308);
-        int flag = TLObject.setFlag(this.flags, 1, this.referer != null);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeString(this.username);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.referer);
-        }
+        outputSerializedData.writeInt32(-700916087);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

@@ -1,126 +1,162 @@
 // default package
 
-import android.content.Context;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicReference;
-import org.json.JSONObject;
-import org.telegram.messenger.Utilities;
+import android.animation.ValueAnimator;
+import android.graphics.Paint;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class w89 {
-    public final AtomicReference a;
-    public final Object b;
-    public final Object c;
-    public Object d;
-    public final Object e;
-    public Object f;
-    public Object g;
-    public final Object h;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class w89 extends hc9 {
+    public boolean a;
+    public boolean b;
+    public ValueAnimator c;
+    public ValueAnimator d;
+    public final /* synthetic */ c99 e;
 
-    public w89(Context context, dkb dkbVar) {
-        this.a = new AtomicReference();
-        this.b = new AtomicBoolean(false);
-        this.h = new t89(this, (byte) 0);
-        this.c = dkbVar;
-        this.e = mk7.w1(t9f.w0).S2;
-        Utilities.e.b(new zw8(this, context, (byte) 28));
+    public w89(c99 c99Var) {
+        this.e = c99Var;
     }
 
-    public static void e(String str, JSONObject jSONObject) {
-        String str2 = str + jSONObject.toString();
-        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-            Log.d("FirebaseCrashlytics", str2, null);
-        }
+    public static ValueAnimator c(float f, float f2, au2 au2Var, Runnable runnable) {
+        ValueAnimator duration = ValueAnimator.ofFloat(f, f2).setDuration((long) (Math.abs(f2 - f) * 150.0f));
+        duration.addUpdateListener(new gv8(au2Var, (byte) 13));
+        duration.addListener(new bt8((Object) runnable, (byte) 8));
+        duration.start();
+        return duration;
     }
 
-    public final void a(xkb xkbVar) {
-        this.f = xkbVar;
-        if (this.a.get() == null || ((AtomicBoolean) this.b).get()) {
-            return;
-        }
-        Utilities.e.a((t89) this.h);
-        Utilities.e.c((t89) this.h, d());
-    }
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // hc9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        c99 c99Var = this.e;
+        wf2 wf2Var = c99Var.d0;
+        Object[] objArr = 0;
+        Object[] objArr2 = 0;
+        final byte b = 1;
+        boolean z = wf2Var.K0() != 0;
+        if (z != this.a) {
+            ValueAnimator valueAnimator = this.c;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            float f = c99Var.r;
+            float f2 = z ? 1.0f : 0.0f;
+            final Object[] objArr3 = objArr2 == true ? 1 : 0;
+            au2 au2Var = new au2(this) { // from class: u89
+                public final /* synthetic */ w89 b;
 
-    public final ila b(int i) {
-        ila ilaVar = null;
-        try {
-            if (!nu8.c(2, i)) {
-                JSONObject V0 = ((sw9) this.e).V0();
-                if (V0 != null) {
-                    ila h0 = ((v87) this.d).h0(V0);
-                    e("Loaded cached settings: ", V0);
-                    long currentTimeMillis = System.currentTimeMillis();
-                    if (nu8.c(3, i) || h0.c >= currentTimeMillis) {
-                        try {
-                            if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-                                Log.v("FirebaseCrashlytics", "Returning cached settings.", null);
-                            }
-                            return h0;
-                        } catch (Exception e) {
-                            ilaVar = h0;
-                            e = e;
-                            Log.e("FirebaseCrashlytics", "Failed to get cached settings", e);
-                            return ilaVar;
-                        }
-                    }
-                    if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-                        Log.v("FirebaseCrashlytics", "Cached settings have expired.", null);
-                        return null;
-                    }
-                } else if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                    Log.d("FirebaseCrashlytics", "No cached settings data found.", null);
+                {
+                    this.b = this;
                 }
+
+                @Override // au2
+                public final void accept(Object obj) {
+                    byte b2 = objArr3;
+                    w89 w89Var = this.b;
+                    Float f3 = (Float) obj;
+                    switch (b2) {
+                        case 0:
+                            c99 c99Var2 = w89Var.e;
+                            Paint paint = c99Var2.h;
+                            float floatValue = f3.floatValue();
+                            c99Var2.r = floatValue;
+                            paint.setAlpha((int) (floatValue * 255.0f));
+                            c99Var2.invalidate();
+                            break;
+                        default:
+                            c99 c99Var3 = w89Var.e;
+                            Paint paint2 = c99Var3.n;
+                            float floatValue2 = f3.floatValue();
+                            c99Var3.s = floatValue2;
+                            paint2.setAlpha((int) (floatValue2 * 255.0f));
+                            c99Var3.invalidate();
+                            break;
+                    }
+                }
+            };
+            final Object[] objArr4 = objArr == true ? 1 : 0;
+            this.c = c(f, f2, au2Var, new Runnable(this) { // from class: v89
+                public final /* synthetic */ w89 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b2 = objArr4;
+                    w89 w89Var = this.b;
+                    switch (b2) {
+                        case 0:
+                            w89Var.c = null;
+                            break;
+                        default:
+                            w89Var.d = null;
+                            break;
+                    }
+                }
+            });
+            this.a = z;
+        }
+        boolean z2 = wf2Var.M0() != c99Var.e0.b() - 1;
+        if (z2 != this.b) {
+            ValueAnimator valueAnimator2 = this.d;
+            if (valueAnimator2 != null) {
+                valueAnimator2.cancel();
             }
-            return null;
-        } catch (Exception e2) {
-            e = e2;
-        }
-    }
+            this.d = c(c99Var.s, z2 ? 1.0f : 0.0f, new au2(this) { // from class: u89
+                public final /* synthetic */ w89 b;
 
-    public final ila c() {
-        return (ila) this.a.get();
-    }
+                {
+                    this.b = this;
+                }
 
-    public final long d() {
-        if (((u89) this.d) == null) {
-            return 750L;
-        }
-        int o = apa.o();
-        if (o != 1) {
-            return o != 2 ? 800L : 80L;
-        }
-        return 400L;
-    }
+                @Override // au2
+                public final void accept(Object obj) {
+                    byte b2 = b;
+                    w89 w89Var = this.b;
+                    Float f3 = (Float) obj;
+                    switch (b2) {
+                        case 0:
+                            c99 c99Var2 = w89Var.e;
+                            Paint paint = c99Var2.h;
+                            float floatValue = f3.floatValue();
+                            c99Var2.r = floatValue;
+                            paint.setAlpha((int) (floatValue * 255.0f));
+                            c99Var2.invalidate();
+                            break;
+                        default:
+                            c99 c99Var3 = w89Var.e;
+                            Paint paint2 = c99Var3.n;
+                            float floatValue2 = f3.floatValue();
+                            c99Var3.s = floatValue2;
+                            paint2.setAlpha((int) (floatValue2 * 255.0f));
+                            c99Var3.invalidate();
+                            break;
+                    }
+                }
+            }, new Runnable(this) { // from class: v89
+                public final /* synthetic */ w89 b;
 
-    public final void f(boolean z) {
-        if (((AtomicBoolean) this.b).getAndSet(z) != z) {
-            if (!z) {
-                Utilities.e.a((t89) this.h);
-                Utilities.e.c((t89) this.h, d());
-                return;
-            }
-            Utilities.e.a((t89) this.h);
-            if (((u89) this.d) != null) {
-                this.d = null;
-                nm.h3(new t89(this, (byte) 1));
-            }
-        }
-    }
+                {
+                    this.b = this;
+                }
 
-    public w89(Context context, cma cmaVar, jbi jbiVar, v87 v87Var, sw9 sw9Var, zd3 zd3Var, q83 q83Var) {
-        AtomicReference atomicReference = new AtomicReference();
-        this.a = atomicReference;
-        this.h = new AtomicReference(new TaskCompletionSource());
-        this.b = context;
-        this.c = cmaVar;
-        this.d = v87Var;
-        this.e = sw9Var;
-        this.f = zd3Var;
-        this.g = q83Var;
-        atomicReference.set(jbi.C1(jbiVar));
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b2 = b;
+                    w89 w89Var = this.b;
+                    switch (b2) {
+                        case 0:
+                            w89Var.c = null;
+                            break;
+                        default:
+                            w89Var.d = null;
+                            break;
+                    }
+                }
+            });
+            this.b = z2;
+        }
     }
 }

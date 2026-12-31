@@ -1,43 +1,67 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class ytf {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
 
-    public ytf(float f, float f2, float f3) {
-        this.b = f;
-        this.a = f;
-        this.d = f2;
-        this.e = f3;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class ytf extends FrameLayout {
+    public String a;
+    public final ImageView b;
+    public final TextView c;
+    public boolean d;
+    public final ksf e;
+    public final RectF f;
+
+    public ytf(Context context, ksf ksfVar, int i) {
+        super(context);
+        this.f = new RectF();
+        setFocusable(true);
+        setFocusableInTouchMode(true);
+        this.e = ksfVar;
+        ksfVar.a(this);
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        addView(imageView, g2i.d(24, 24.0f, 16, 8.0f, 2.0f, 8.0f, 2.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextColor(-1);
+        textView.setTextSize(1, 14.0f);
+        addView(textView, g2i.d(-2, -2.0f, 16, i != 0 ? 36.0f : 14.0f, 2.0f, 14.0f, 2.0f));
     }
 
-    public final void a(float f) {
-        this.b = f;
-        this.a = f;
-        this.c = 0.0f;
-    }
-
-    public final boolean b(float f) {
-        float sqrt = this.e * 2.0f * ((float) Math.sqrt(this.d));
-        while (f > 0.0f) {
-            float min = Math.min(f, 0.0020833334f);
-            float f2 = this.c;
-            float f3 = -this.d;
-            float f4 = this.a;
-            float f5 = ((((f4 - this.b) * f3) - (sqrt * f2)) * min) + f2;
-            this.c = f5;
-            this.a = (f5 * min) + f4;
-            f -= min;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float width = getWidth();
+        float height = getHeight();
+        RectF rectF = this.f;
+        rectF.set(0.0f, 0.0f, width, height);
+        float x = ((View) getParent()).getX() + getX();
+        float y = ((View) getParent()).getY() + getY();
+        ksf ksfVar = this.e;
+        ksfVar.d(x, y);
+        Paint paint = ksfVar.l;
+        int alpha = (this.d ? paint : ksfVar.b()).getAlpha();
+        canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), alpha, 31);
+        (this.d ? paint : ksfVar.b()).setAlpha(ws7.d4);
+        canvas.drawRoundRect(rectF, pm.M(16.0f), pm.M(16.0f), this.d ? paint : ksfVar.b());
+        if (!this.d) {
+            paint = ksfVar.b();
         }
-        boolean z = Math.abs(this.a - this.b) > 0.002f || Math.abs(this.c) > 0.02f;
-        if (!z) {
-            a(this.b);
+        paint.setAlpha(alpha);
+        if (ksfVar.e) {
+            int alpha2 = ((Paint) ksfVar.d.a).getAlpha();
+            ((Paint) ksfVar.d.a).setAlpha(ws7.d4);
+            canvas.drawRoundRect(rectF, pm.M(16.0f), pm.M(16.0f), (Paint) ksfVar.d.a);
+            ((Paint) ksfVar.d.a).setAlpha(alpha2);
         }
-        return z;
+        canvas.restore();
+        super.dispatchDraw(canvas);
     }
 }

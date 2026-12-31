@@ -1,35 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class vi6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fj6 b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ j66 d;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ vi6(fj6 fj6Var, String str, j66 j66Var, byte b) {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class vi6 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ej6 b;
+    public final /* synthetic */ String c;
+
+    public /* synthetic */ vi6(ej6 ej6Var, String str, byte b) {
         this.a = b;
-        this.b = fj6Var;
+        this.b = ej6Var;
         this.c = str;
-        this.d = j66Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, jxb jxbVar) {
         byte b = this.a;
-        byte b2 = 1;
-        j66 j66Var = this.d;
         String str = this.c;
-        fj6 fj6Var = this.b;
+        ej6 ej6Var = this.b;
         switch (b) {
             case 0:
-                nm.h3(new vi6(fj6Var, str, j66Var, b2));
+                pm.h3(new wi6(ej6Var, jxbVar, str, tLObject));
                 break;
             default:
-                mk7.g1().edit().putBoolean("langpack_patched" + str, true).apply();
-                j66Var.run();
-                fj6Var.Q = false;
+                pm.h3(new wi6(ej6Var, jxbVar, tLObject, str));
                 break;
         }
     }

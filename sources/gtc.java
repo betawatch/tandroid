@@ -1,47 +1,46 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class gtc extends TLObject {
-    public long current_level_stars;
-    private int flags;
-    public int level;
-    public long next_level_stars;
-    public long stars;
-
-    public static gtc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (gtc) TLObject.TLdeserialize("starsRating", 453922567 != i ? null : new gtc(), inputSerializedData, i, z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "starsRating";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
+public final class gtc extends ftc {
+    @Override // ftc, org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.level = inputSerializedData.readInt32(z);
-        this.current_level_stars = inputSerializedData.readInt64(z);
-        this.stars = inputSerializedData.readInt64(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.next_level_stars = inputSerializedData.readInt64(z);
+        int readInt32 = inputSerializedData.readInt32(z) & (-2088961);
+        this.flags = readInt32;
+        this.name_hidden = TLObject.hasFlag(readInt32, 1);
+        this.unsaved = TLObject.hasFlag(this.flags, 32);
+        this.refunded = TLObject.hasFlag(this.flags, 512);
+        this.can_upgrade = TLObject.hasFlag(this.flags, 1024);
+        this.pinned_to_top = TLObject.hasFlag(this.flags, TLObject.FLAG_12);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.from_id = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(453922567);
-        outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeInt32(this.level);
-        outputSerializedData.writeInt64(this.current_level_stars);
-        outputSerializedData.writeInt64(this.stars);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt64(this.next_level_stars);
+        this.date = inputSerializedData.readInt32(z);
+        this.gift = fwc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.message = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.msg_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2048)) {
+            this.saved_id = inputSerializedData.readInt64(z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.convert_stars = inputSerializedData.readInt64(z);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.upgrade_stars = inputSerializedData.readInt64(z);
+        }
+        if (TLObject.hasFlag(this.flags, 128)) {
+            this.can_export_at = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 256)) {
+            this.transfer_stars = inputSerializedData.readInt64(z);
         }
     }
 }

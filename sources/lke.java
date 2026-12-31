@@ -1,46 +1,31 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lke implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mke b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class lke extends TLMethod {
+    public nub debug;
+    public v4c peer;
 
-    public /* synthetic */ lke(mke mkeVar, byte b) {
-        this.a = b;
-        this.b = mkeVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        mke mkeVar = this.b;
-        switch (b) {
-            case 0:
-                mkeVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mkeVar.invalidate();
-                break;
-            case 1:
-                mkeVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mkeVar.invalidate();
-                break;
-            case 2:
-                mkeVar.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mkeVar.invalidate();
-                break;
-            case 3:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mkeVar.s = floatValue;
-                mkeVar.x = (int) ((mkeVar.h * floatValue) + 0.0f);
-                mkeVar.invalidate();
-                break;
-            default:
-                mkeVar.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mkeVar.y = mkeVar.r + ((int) Math.ceil((mkeVar.n - r0) * r4));
-                mkeVar.invalidate();
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "phone.saveCallDebug";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(662363518);
+        this.peer.serializeToStream(outputSerializedData);
+        this.debug.serializeToStream(outputSerializedData);
     }
 }

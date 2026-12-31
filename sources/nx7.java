@@ -1,25 +1,60 @@
 // default package
 
-import android.app.Notification;
-import android.app.PendingIntent;
-import androidx.core.graphics.drawable.IconCompat;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class nx7 {
-    public static Notification.BubbleMetadata a(px7 px7Var) {
-        PendingIntent pendingIntent;
-        if (px7Var == null || (pendingIntent = px7Var.a) == null) {
-            return null;
+public final class nx7 extends n26 implements fu4 {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ tx7 c;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ nx7(tx7 tx7Var, byte b) {
+        super(0);
+        this.b = b;
+        this.c = tx7Var;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r3v2 */
+    /* JADX WARN: Type inference failed for: r3v3 */
+    /* JADX WARN: Type inference failed for: r3v4, types: [java.lang.Object] */
+    @Override // fu4
+    public final Object invoke() {
+        gs4 gs4Var;
+        byte b = this.b;
+        fgf fgfVar = fgf.a;
+        tx7 tx7Var = this.c;
+        switch (b) {
+            case 0:
+                tx7Var.a();
+                break;
+            case 1:
+                gs4 gs4Var2 = tx7Var.c;
+                if (gs4Var2 == null) {
+                    wt wtVar = tx7Var.b;
+                    ListIterator listIterator = wtVar.listIterator(wtVar.c);
+                    while (true) {
+                        if (listIterator.hasPrevious()) {
+                            gs4Var = listIterator.previous();
+                            if (((gs4) gs4Var).a) {
+                            }
+                        } else {
+                            gs4Var = 0;
+                        }
+                    }
+                    gs4Var2 = gs4Var;
+                }
+                tx7Var.c = null;
+                if (gs4Var2 != null) {
+                    gs4Var2.a();
+                    break;
+                }
+                break;
+            default:
+                tx7Var.a();
+                break;
         }
-        Notification.BubbleMetadata.Builder builder = new Notification.BubbleMetadata.Builder();
-        IconCompat iconCompat = px7Var.b;
-        iconCompat.getClass();
-        Notification.BubbleMetadata.Builder suppressNotification = builder.setIcon(mrh.a(iconCompat, null)).setIntent(pendingIntent).setDeleteIntent(null).setAutoExpandBubble((px7Var.d & 1) != 0).setSuppressNotification((px7Var.d & 2) != 0);
-        int i = px7Var.c;
-        if (i != 0) {
-            suppressNotification.setDesiredHeight(i);
-        }
-        return suppressNotification.build();
+        return fgfVar;
     }
 }

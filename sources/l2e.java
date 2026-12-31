@@ -1,40 +1,30 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
 public final class l2e extends TLMethod {
-    public long hash;
+    public c0c channel;
+    public i0c photo;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        rfd rfdVar;
-        if (i != -963811691) {
-            rfdVar = i != 1603398491 ? null : new tfd();
-        } else {
-            sfd sfdVar = new sfd();
-            sfdVar.quick_replies = new ArrayList<>();
-            sfdVar.messages = new ArrayList<>();
-            sfdVar.chats = new ArrayList<>();
-            sfdVar.users = new ArrayList<>();
-            rfdVar = sfdVar;
-        }
-        return (rfd) TLObject.TLdeserialize("messages.QuickReplies", rfdVar, inputSerializedData, i, z);
+        return g8d.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.getQuickReplies";
+        return "channels.editPhoto";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-729550168);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(-248621111);
+        this.channel.serializeToStream(outputSerializedData);
+        this.photo.serializeToStream(outputSerializedData);
     }
 }

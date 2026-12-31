@@ -1,45 +1,43 @@
 // default package
 
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class gw8 extends bh9 {
-    public final /* synthetic */ xu8 c;
+public final /* synthetic */ class gw8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hw8 b;
 
-    public gw8(xu8 xu8Var) {
-        this.c = xu8Var;
+    public /* synthetic */ gw8(hw8 hw8Var, byte b) {
+        this.a = b;
+        this.b = hw8Var;
     }
 
-    @Override // bh9
-    public final boolean D(ci9 ci9Var) {
-        return false;
-    }
-
-    @Override // gh9
-    public final int b() {
-        return ConnectionsManager.DEFAULT_DATACENTER_ID;
-    }
-
-    @Override // gh9
-    public final void t(ci9 ci9Var, int i) {
-        ArrayList arrayList = this.c.i3;
-        if (arrayList.isEmpty()) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        hw8 hw8Var = this.b;
+        switch (b) {
+            case 0:
+                ProfileActivity profileActivity = hw8Var.h0;
+                vv8 vv8Var = profileActivity.f6;
+                if (vv8Var != null) {
+                    vv8Var.dismiss();
+                    profileActivity.f6 = null;
+                    break;
+                }
+                break;
+            default:
+                try {
+                    rb9 currentListView = hw8Var.b0.R.getCurrentListView();
+                    if (currentListView != null && currentListView.getAdapter() != null) {
+                        currentListView.getAdapter().f();
+                        break;
+                    }
+                } catch (Throwable unused) {
+                    return;
+                }
+                break;
         }
-        iw8 iw8Var = (iw8) ci9Var.a;
-        iw8Var.r = (TLRPC.Document) arrayList.get(i % arrayList.size());
-        iw8Var.s = true;
-        iw8Var.a(!r2.n3, false, false);
-    }
-
-    @Override // gh9
-    public final ci9 x(ViewGroup viewGroup, int i) {
-        iw8 iw8Var = new iw8(this.c, viewGroup.getContext());
-        iw8Var.setLayoutParams(new oh9(-1, -2));
-        return new mg9(iw8Var);
     }
 }

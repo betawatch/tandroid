@@ -1,37 +1,30 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final class m9e extends TLMethod {
-    public String slug;
+    public rzb app;
+    public long hash;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        djd djdVar;
-        if (1097619176 != i) {
-            djdVar = null;
-        } else {
-            djdVar = new djd();
-            djdVar.chats = new ArrayList<>();
-            djdVar.users = new ArrayList<>();
-        }
-        return (djd) TLObject.TLdeserialize("payments.uniqueStarGift", djdVar, inputSerializedData, i, z);
+        return (ild) TLObject.TLdeserialize("messages.botApp", -347034123 != i ? null : new ild(), inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "payments.getUniqueStarGift";
+        return "messages.getBotApp";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1583919758);
-        outputSerializedData.writeString(this.slug);
+        outputSerializedData.writeInt32(889046467);
+        this.app.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

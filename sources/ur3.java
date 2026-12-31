@@ -1,90 +1,46 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.os.SystemClock;
-import android.text.Spanned;
-import android.text.style.ReplacementSpan;
+import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class ur3 extends ReplacementSpan {
-    public final long a;
-    public final int b;
-    public int c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public abstract /* synthetic */ class ur3 {
+    public static final /* synthetic */ int[] a;
 
-    public ur3(long j, int i) {
-        this.a = j;
-        this.b = i;
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float f2;
-        float f3;
-        ur3 ur3Var = this;
-        CharSequence charSequence2 = charSequence;
-        long uptimeMillis = SystemClock.uptimeMillis();
-        int color = paint.getColor();
-        float f4 = i4;
-        float textSize = f4 - (paint.getTextSize() * 0.35f);
-        int i6 = ur3Var.b;
-        paint.setColor(i6);
-        int i7 = i;
-        while (i7 < i2) {
-            int charCount = Character.charCount(Character.codePointAt(charSequence2, i7)) + i7;
-            while (charCount < i2 && Character.getType(charSequence2.charAt(charCount)) == 6) {
-                charCount++;
-            }
-            float f5 = f4;
-            float z = zt6.z((uptimeMillis - ur3Var.a) - ((i7 - i) * 22), 320.0f, 1.0f, 0.0f);
-            if (z > 0.0f) {
-                float measureText = paint.measureText(charSequence2, i, i7) + f;
-                float measureText2 = paint.measureText(charSequence2, i7, charCount);
-                float f6 = z - 1.0f;
-                float f7 = (((1.4f * f6 * f6) + (2.4f * f6 * f6 * f6) + 1.0f) * 0.39999998f) + 0.6f;
-                float alpha = Color.alpha(i6);
-                float min = 1.0f - Math.min(1.0f, z * 1.6f);
-                float f8 = (1.0f - ((min * min) * min)) * alpha;
-                if (charSequence2 instanceof Spanned) {
-                    f2 = f8;
-                    sr3[] sr3VarArr = (sr3[]) ((Spanned) charSequence2).getSpans(i7, i7 + 1, sr3.class);
-                    int length = sr3VarArr.length;
-                    int i8 = 0;
-                    float f9 = 1.0f;
-                    while (i8 < length) {
-                        sr3[] sr3VarArr2 = sr3VarArr;
-                        f9 *= sr3VarArr2[i8].a(uptimeMillis);
-                        i8++;
-                        sr3VarArr = sr3VarArr2;
-                    }
-                    f3 = f9;
-                } else {
-                    f2 = f8;
-                    f3 = 1.0f;
-                }
-                paint.setAlpha((int) (f2 * f3));
-                canvas.save();
-                canvas.scale(f7, f7, (measureText2 / 2.0f) + measureText, textSize);
-                f4 = f5;
-                canvas.drawText(charSequence2, i7, charCount, measureText, f4, paint);
-                canvas.restore();
-            } else {
-                f4 = f5;
-            }
-            ur3Var = this;
-            charSequence2 = charSequence;
-            i7 = charCount;
+    static {
+        int[] iArr = new int[RoundingMode.values().length];
+        a = iArr;
+        try {
+            iArr[RoundingMode.UNNECESSARY.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-        paint.setColor(color);
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt != null) {
-            paint.getFontMetricsInt(fontMetricsInt);
+        try {
+            a[RoundingMode.FLOOR.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
         }
-        return Math.round(paint.measureText(charSequence, i, i2));
+        try {
+            a[RoundingMode.CEILING.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            a[RoundingMode.DOWN.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[RoundingMode.UP.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[RoundingMode.HALF_EVEN.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            a[RoundingMode.HALF_UP.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        try {
+            a[RoundingMode.HALF_DOWN.ordinal()] = 8;
+        } catch (NoSuchFieldError unused8) {
+        }
     }
 }

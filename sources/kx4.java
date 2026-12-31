@@ -1,6 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public interface kx4 extends mx4 {
+public abstract class kx4 implements Cloneable {
+    public final mx4 a;
+    public mx4 b;
+
+    public kx4(mx4 mx4Var) {
+        this.a = mx4Var;
+        if (mx4Var.g()) {
+            qf6.j("Default instance must be immutable.");
+            throw null;
+        }
+        this.b = mx4Var.i();
+    }
+
+    public final mx4 a() {
+        mx4 b = b();
+        b.getClass();
+        if (mx4.f(b, true)) {
+            return b;
+        }
+        throw new egf();
+    }
+
+    public final mx4 b() {
+        boolean g = this.b.g();
+        mx4 mx4Var = this.b;
+        if (!g) {
+            return mx4Var;
+        }
+        mx4Var.getClass();
+        q19 q19Var = q19.c;
+        q19Var.getClass();
+        q19Var.a(mx4Var.getClass()).c(mx4Var);
+        mx4Var.h();
+        return this.b;
+    }
+
+    public final void c() {
+        if (this.b.g()) {
+            return;
+        }
+        mx4 i = this.a.i();
+        mx4 mx4Var = this.b;
+        q19 q19Var = q19.c;
+        q19Var.getClass();
+        q19Var.a(i.getClass()).b(i, mx4Var);
+        this.b = i;
+    }
+
+    public final Object clone() {
+        kx4 kx4Var = (kx4) this.a.c(5);
+        kx4Var.b = b();
+        return kx4Var;
+    }
 }

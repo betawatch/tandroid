@@ -1,51 +1,39 @@
 // default package
 
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ex0 implements yjf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cy0 b;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class ex0 {
-    public final String a;
-    public final String b;
-    public final int c;
+    public /* synthetic */ ex0(cy0 cy0Var, byte b) {
+        this.a = b;
+        this.b = cy0Var;
+    }
 
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue
-    java.lang.NullPointerException
-     */
-    public ex0(JSONObject jSONObject) {
-        this.c = -1;
-        this.a = jSONObject.getString("id");
-        String string = jSONObject.getString(TeXSymbolParser.TYPE_ATTR);
-        switch (string.hashCode()) {
-            case -1829997182:
-                if (string.equals("destructive")) {
-                    this.c = yle.k7;
-                    break;
+    @Override // yjf
+    public final void a(Object obj) {
+        byte b = this.a;
+        cy0 cy0Var = this.b;
+        switch (b) {
+            case 0:
+                Boolean bool = (Boolean) obj;
+                ux0 ux0Var = cy0Var.H;
+                if (ux0Var != null) {
+                    if (!bool.booleanValue()) {
+                        ux0Var.T = System.currentTimeMillis();
+                        ux0Var.v("secondary_button_pressed", null);
+                        break;
+                    } else {
+                        ux0Var.T = System.currentTimeMillis();
+                        ux0Var.v("main_button_pressed", null);
+                        break;
+                    }
                 }
                 break;
-            case -1367724422:
-                if (string.equals("cancel")) {
-                    this.b = fj6.M0(2131752532, null);
-                    return;
-                }
-                break;
-            case 3548:
-                if (string.equals("ok")) {
-                    this.b = fj6.M0(2131747363, null);
-                    return;
-                }
-                break;
-            case 94756344:
-                if (string.equals("close")) {
-                    this.b = fj6.M0(2131751964, null);
-                    return;
-                }
-                break;
-            case 1544803905:
-                string.equals("default");
+            default:
+                pm.h3(new e20(cy0Var, (t8d) obj, (byte) 23));
                 break;
         }
-        this.b = jSONObject.getString("text");
     }
 }

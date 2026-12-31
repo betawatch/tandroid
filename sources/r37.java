@@ -1,16 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class r37 {
-    public final x37 a;
-    public final q37 b;
-    public p37 c = p37.c;
-    public int d;
-    public long e;
+import android.util.Pair;
 
-    public r37(x37 x37Var, q37 q37Var) {
-        this.a = x37Var;
-        this.b = q37Var;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class r37 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ u37 b;
+    public final /* synthetic */ Pair c;
+    public final /* synthetic */ ax6 d;
+
+    public /* synthetic */ r37(u37 u37Var, Pair pair, ax6 ax6Var, byte b) {
+        this.a = b;
+        this.b = u37Var;
+        this.c = pair;
+        this.d = ax6Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ax6 ax6Var = this.d;
+        Pair pair = this.c;
+        u37 u37Var = this.b;
+        switch (b) {
+            case 0:
+                ua3 ua3Var = u37Var.b.i;
+                int intValue = ((Integer) pair.first).intValue();
+                k37 k37Var = (k37) pair.second;
+                k37Var.getClass();
+                ua3Var.c(intValue, k37Var, ax6Var);
+                break;
+            default:
+                u37Var.b.i.b(((Integer) pair.first).intValue(), (k37) pair.second, ax6Var);
+                break;
+        }
     }
 }

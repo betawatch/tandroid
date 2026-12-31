@@ -14,57 +14,57 @@ import com.google.android.gms.tasks.TaskCompletionSource;
 import com.google.android.gms.tasks.Tasks;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 final class aj {
-    final l5g a;
-    private final u6g b;
+    final bdg a;
+    private final keg b;
     private final String c;
     private final Context d;
     private final at e;
     private final k f;
 
-    public aj(Context context, u6g u6gVar, at atVar, k kVar) {
-        u6g u6gVar2;
+    public aj(Context context, keg kegVar, at atVar, k kVar) {
+        keg kegVar2;
         this.c = context.getPackageName();
-        this.b = u6gVar;
+        this.b = kegVar;
         this.e = atVar;
         this.f = kVar;
         this.d = context;
-        u6g u6gVar3 = n5g.a;
+        keg kegVar3 = ddg.a;
         try {
             if (context.getPackageManager().getApplicationInfo("com.android.vending", 0).enabled) {
                 try {
-                    if (n5g.b(context.getPackageManager().getPackageInfo("com.android.vending", 64).signatures)) {
-                        this.a = new l5g(context, u6gVar, "IntegrityService", ak.a, new c7g() { // from class: com.google.android.play.core.integrity.ae
-                            @Override // c7g
+                    if (ddg.b(context.getPackageManager().getPackageInfo("com.android.vending", 64).signatures)) {
+                        this.a = new bdg(context, kegVar, "IntegrityService", ak.a, new seg() { // from class: com.google.android.play.core.integrity.ae
+                            @Override // seg
                             public final Object a(IBinder iBinder) {
-                                int i = p6g.i;
+                                int i = feg.i;
                                 if (iBinder == null) {
                                     return null;
                                 }
                                 IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.play.core.integrity.protocol.IIntegrityService");
-                                return queryLocalInterface instanceof q6g ? (q6g) queryLocalInterface : new m6g(iBinder, "com.google.android.play.core.integrity.protocol.IIntegrityService", (byte) 0);
+                                return queryLocalInterface instanceof geg ? (geg) queryLocalInterface : new ceg(iBinder, "com.google.android.play.core.integrity.protocol.IIntegrityService", (byte) 0);
                             }
                         });
                         return;
                     }
                 } catch (PackageManager.NameNotFoundException unused) {
-                    u6gVar2 = u6gVar;
-                    u6gVar3.c("Play Store package is not found.", new Object[0]);
+                    kegVar2 = kegVar;
+                    kegVar3.c("Play Store package is not found.", new Object[0]);
                 }
             } else {
-                u6gVar3.c("Play Store package is disabled.", new Object[0]);
+                kegVar3.c("Play Store package is disabled.", new Object[0]);
             }
-            u6gVar2 = u6gVar;
+            kegVar2 = kegVar;
         } catch (PackageManager.NameNotFoundException unused2) {
-            u6gVar2 = u6gVar;
-            u6gVar3.c("Play Store package is not found.", new Object[0]);
+            kegVar2 = kegVar;
+            kegVar3.c("Play Store package is not found.", new Object[0]);
         }
         Object[] objArr = new Object[0];
-        u6gVar2.getClass();
+        kegVar2.getClass();
         if (Log.isLoggable("PlayCore", 6)) {
-            Log.e("PlayCore", u6g.d(u6gVar2.a, "Phonesky is not installed.", objArr));
+            Log.e("PlayCore", keg.d(kegVar2.a, "Phonesky is not installed.", objArr));
         }
         this.a = null;
     }
@@ -83,8 +83,8 @@ final class aj {
             bundle.putParcelable("network", parcelable);
         }
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new d6g(3, System.currentTimeMillis()));
-        bundle.putParcelableArrayList("event_timestamps", new ArrayList<>(s6i.a(arrayList)));
+        arrayList.add(new tdg(3, System.currentTimeMillis()));
+        bundle.putParcelableArrayList("event_timestamps", new ArrayList<>(ifi.a(arrayList)));
         return bundle;
     }
 
@@ -103,7 +103,7 @@ final class aj {
         if (this.a == null) {
             return Tasks.forException(new IntegrityServiceException(-2, null));
         }
-        if (n5g.a(this.d) < 82380000) {
+        if (ddg.a(this.d) < 82380000) {
             return Tasks.forException(new IntegrityServiceException(-14, null));
         }
         try {

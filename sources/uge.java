@@ -1,41 +1,28 @@
 // default package
 
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public class uge {
-    public int a;
-    public int b;
-    public int c;
+public final class uge extends TLMethod {
+    public String slug;
 
-    public uge() {
-        c();
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (bqd) TLObject.TLdeserialize("payments.checkedGiftCode", -342343793 != i ? null : new bqd(), inputSerializedData, i, z);
     }
 
-    public int a(che cheVar, wge wgeVar, pge pgeVar, int i, boolean z) {
-        return this.a - pgeVar.a(wgeVar, i);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.checkGiftCode";
     }
 
-    public void b(int i, int i2) {
-        this.a = Math.max(this.a, i);
-        this.b = Math.max(this.b, i2);
-    }
-
-    public void c() {
-        this.a = TLObject.FLAG_31;
-        this.b = TLObject.FLAG_31;
-        this.c = 2;
-    }
-
-    public int d(boolean z) {
-        if (!z) {
-            int i = this.c;
-            pge pgeVar = che.a0;
-            if ((i & 2) != 0) {
-                return 100000;
-            }
-        }
-        return this.a + this.b;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1907247935);
+        outputSerializedData.writeString(this.slug);
     }
 }

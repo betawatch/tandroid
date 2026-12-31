@@ -1,77 +1,52 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class p4d extends o4d {
-    public final /* synthetic */ byte a;
+public final class p4d extends a2d {
+    public bnc peer;
+    public long query_id;
+    public b9c result;
 
-    public /* synthetic */ p4d(byte b) {
-        this.a = b;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateJoinChatWebViewDecision";
     }
 
-    @Override // o4d, org.telegram.tgnet.TLObject
+    @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        switch (this.a) {
-            case 0:
-                int readInt32 = inputSerializedData.readInt32(z) & (-241);
-                this.flags = readInt32;
-                this.blur = TLObject.hasFlag(readInt32, 2);
-                this.motion = TLObject.hasFlag(this.flags, 4);
-                if (TLObject.hasFlag(this.flags, 1)) {
-                    this.background_color = inputSerializedData.readInt32(z);
-                }
-                if (TLObject.hasFlag(this.flags, 8)) {
-                    this.intensity = inputSerializedData.readInt32(z);
-                    break;
-                }
+        TLObject e9cVar;
+        this.peer = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.query_id = inputSerializedData.readInt64(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        switch (readInt32) {
+            case -1734105024:
+                e9cVar = new e9c();
                 break;
-            case 1:
-                int readInt322 = inputSerializedData.readInt32(z) & (-225);
-                this.flags = readInt322;
-                this.blur = TLObject.hasFlag(readInt322, 2);
-                this.motion = TLObject.hasFlag(this.flags, 4);
-                if (TLObject.hasFlag(this.flags, 1)) {
-                    this.background_color = inputSerializedData.readInt32(z);
-                }
-                if (TLObject.hasFlag(this.flags, 16)) {
-                    this.second_background_color = inputSerializedData.readInt32(z);
-                }
-                if (TLObject.hasFlag(this.flags, 8)) {
-                    this.intensity = inputSerializedData.readInt32(z);
-                }
-                if (TLObject.hasFlag(this.flags, 16)) {
-                    this.rotation = inputSerializedData.readInt32(z);
-                    break;
-                }
+            case -1374344599:
+                e9cVar = new c9c();
+                break;
+            case -689719277:
+                e9cVar = new f9c();
+                break;
+            case 251265428:
+                e9cVar = new d9c();
                 break;
             default:
-                int readInt323 = inputSerializedData.readInt32(z) & (-129);
-                this.flags = readInt323;
-                this.blur = TLObject.hasFlag(readInt323, 2);
-                this.motion = TLObject.hasFlag(this.flags, 4);
-                if (TLObject.hasFlag(this.flags, 1)) {
-                    this.background_color = inputSerializedData.readInt32(z);
-                }
-                if (TLObject.hasFlag(this.flags, 16)) {
-                    this.second_background_color = inputSerializedData.readInt32(z);
-                }
-                if (TLObject.hasFlag(this.flags, 32)) {
-                    this.third_background_color = inputSerializedData.readInt32(z);
-                }
-                if (TLObject.hasFlag(this.flags, 64)) {
-                    this.fourth_background_color = inputSerializedData.readInt32(z);
-                }
-                if (TLObject.hasFlag(this.flags, 8)) {
-                    this.intensity = inputSerializedData.readInt32(z);
-                }
-                if (TLObject.hasFlag(this.flags, 16)) {
-                    this.rotation = inputSerializedData.readInt32(z);
-                    break;
-                }
+                e9cVar = null;
                 break;
         }
+        this.result = (b9c) TLObject.TLdeserialize("JoinChatBotResult", e9cVar, inputSerializedData, readInt32, z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1112768912);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.query_id);
+        this.result.serializeToStream(outputSerializedData);
     }
 }

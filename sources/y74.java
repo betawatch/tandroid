@@ -1,47 +1,105 @@
 // default package
 
-/* JADX WARN: Enum visitor error
-jadx.core.utils.exceptions.JadxRuntimeException: Can't remove SSA var: r4v1 y74, still in use, count: 1, list:
-  (r4v1 y74) from 0x0033: FILLED_NEW_ARRAY (r1v1 y74), (r0v0 y74), (r5v1 y74), (r4v1 y74) A[WRAPPED] (LINE:52) elemType: y74
-	at jadx.core.utils.InsnRemover.removeSsaVar(InsnRemover.java:162)
-	at jadx.core.utils.InsnRemover.unbindResult(InsnRemover.java:127)
-	at jadx.core.utils.InsnRemover.lambda$unbindInsns$1(InsnRemover.java:99)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-	at jadx.core.utils.InsnRemover.unbindInsns(InsnRemover.java:98)
-	at jadx.core.utils.InsnRemover.removeAllAndUnbind(InsnRemover.java:252)
-	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:180)
-	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:100)
- */
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import android.graphics.SurfaceTexture;
+import android.view.Surface;
+import android.view.SurfaceHolder;
+import android.view.TextureView;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class y74 {
-    b(1),
-    c(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF4(3),
-    d(2);
+public final class y74 implements nof, l50, SurfaceHolder.Callback, TextureView.SurfaceTextureListener {
+    public final /* synthetic */ e84 a;
 
-    public static final y74[] e;
-    public final byte a;
-
-    static {
-        y74 y74Var = b;
-        y74 y74Var2 = c;
-        y74 y74Var3 = d;
-        e = new y74[]{y74Var2, y74Var, y74Var3, r4};
+    public y74(e84 e84Var) {
+        this.a = e84Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public y74(int i) {
-        this.a = i;
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        e84 e84Var = this.a;
+        xe2 xe2Var = e84Var.s0;
+        if (xe2Var != null) {
+            xe2Var.execute(new rq1((Object) this, (Object) surfaceTexture, i, i2, (byte) 5));
+            return;
+        }
+        Surface surface = new Surface(surfaceTexture);
+        e84Var.t1(surface);
+        e84Var.U = surface;
+        e84Var.g1(i, i2);
     }
 
-    public static y74 valueOf(String str) {
-        return (y74) Enum.valueOf(y74.class, str);
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        e84 e84Var = this.a;
+        ArrayList arrayList = e84Var.t0;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (((bof) ((fnf) obj)).N.onSurfaceDestroyed(surfaceTexture)) {
+                return false;
+            }
+        }
+        xe2 xe2Var = e84Var.s0;
+        if (xe2Var != null) {
+            xe2Var.execute(new xx3(this, surfaceTexture));
+            return true;
+        }
+        e84Var.t1(null);
+        e84Var.g1(0, 0);
+        return true;
     }
 
-    public static y74[] values() {
-        return (y74[]) f.clone();
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        e84 e84Var = this.a;
+        xe2 xe2Var = e84Var.s0;
+        if (xe2Var != null) {
+            xe2Var.execute(new nu(this, surfaceTexture, i, i2));
+        } else {
+            e84Var.g1(i, i2);
+        }
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        e84 e84Var = this.a;
+        xe2 xe2Var = e84Var.s0;
+        if (xe2Var != null) {
+            xe2Var.execute(new ly3(this, surfaceTexture, (byte) 11));
+            return;
+        }
+        ArrayList arrayList = e84Var.t0;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((bof) ((fnf) obj)).N.onSurfaceTextureUpdated(surfaceTexture);
+        }
+    }
+
+    @Override // android.view.SurfaceHolder.Callback
+    public final void surfaceChanged(SurfaceHolder surfaceHolder, int i, int i2, int i3) {
+        this.a.g1(i2, i3);
+    }
+
+    @Override // android.view.SurfaceHolder.Callback
+    public final void surfaceCreated(SurfaceHolder surfaceHolder) {
+        e84 e84Var = this.a;
+        if (e84Var.W) {
+            e84Var.t1(surfaceHolder.getSurface());
+        }
+    }
+
+    @Override // android.view.SurfaceHolder.Callback
+    public final void surfaceDestroyed(SurfaceHolder surfaceHolder) {
+        e84 e84Var = this.a;
+        if (e84Var.W) {
+            e84Var.t1(null);
+        }
+        e84Var.g1(0, 0);
     }
 }

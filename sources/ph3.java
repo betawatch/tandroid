@@ -1,70 +1,31 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.text.SpannableStringBuilder;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class ph3 extends vva implements wob {
-    public final String r;
-    public final fpb s;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public abstract class ph3 {
+    public static final SparseArray a = new SparseArray(6);
 
-    public ph3(String str, fpb fpbVar) {
-        super(new bpb[2], new cpb[2]);
-        this.r = str;
-        q(1024);
-        this.s = fpbVar;
-    }
-
-    @Override // vva
-    public final xb3 f() {
-        return new bpb();
-    }
-
-    @Override // vva
-    public final zb3 g() {
-        return new awa(this);
-    }
-
-    @Override // sb3
-    public final String getName() {
-        return this.r;
-    }
-
-    @Override // vva
-    public final vb3 h(Throwable th) {
-        return new xob("Unexpected decode error", th);
-    }
-
-    @Override // vva
-    public final vb3 i(xb3 xb3Var, zb3 zb3Var, boolean z) {
-        bpb bpbVar = (bpb) xb3Var;
-        cpb cpbVar = (cpb) zb3Var;
-        try {
-            ByteBuffer byteBuffer = bpbVar.c;
-            byteBuffer.getClass();
-            byte[] array = byteBuffer.array();
-            int limit = byteBuffer.limit();
-            fpb fpbVar = this.s;
-            if (z) {
-                fpbVar.reset();
-            }
-            vob q = fpbVar.q(0, limit, array);
-            long j = bpbVar.e;
-            long j2 = bpbVar.r;
-            cpbVar.timeUs = j;
-            cpbVar.a = q;
-            if (j2 != Long.MAX_VALUE) {
-                j = j2;
-            }
-            cpbVar.b = j;
-            cpbVar.shouldBeSkipped = false;
-            return null;
-        } catch (xob e) {
-            return e;
+    public static SpannableStringBuilder a(int i, CharSequence charSequence, boolean z) {
+        SpannableStringBuilder spannableStringBuilder = charSequence instanceof SpannableStringBuilder ? (SpannableStringBuilder) charSequence : new SpannableStringBuilder(charSequence);
+        if (z) {
+            spannableStringBuilder.insert(0, (CharSequence) "* \u2068");
+        } else {
+            spannableStringBuilder.insert(0, (CharSequence) "* ");
         }
-    }
-
-    @Override // wob
-    public final void b(long j) {
+        SparseArray sparseArray = a;
+        fn2 fn2Var = (fn2) sparseArray.get(i);
+        if (fn2Var == null) {
+            fn2Var = new fn2(i, 0);
+            fn2Var.a(ave.Rl);
+            sparseArray.put(i, fn2Var);
+        }
+        spannableStringBuilder.setSpan(fn2Var, 0, 1, 33);
+        if (z) {
+            spannableStringBuilder.append((char) 8297);
+        }
+        return spannableStringBuilder;
     }
 }

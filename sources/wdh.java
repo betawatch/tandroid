@@ -1,19 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class wdh implements s08 {
-    public static final wdh a = new wdh();
+import java.lang.ref.WeakReference;
 
-    static {
-        zkg.l(zkg.i(kqg.class, new cpg(1)));
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class wdh extends WeakReference {
+    public final int a;
+
+    public wdh(Exception exc) {
+        super(exc, null);
+        this.a = System.identityHashCode(exc);
     }
 
-    @Override // s64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final boolean equals(Object obj) {
+        if (obj != null && obj.getClass() == wdh.class) {
+            if (this == obj) {
+                return true;
+            }
+            wdh wdhVar = (wdh) obj;
+            if (this.a == wdhVar.a && get() == wdhVar.get()) {
+                return true;
+            }
         }
-        throw null;
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a;
     }
 }

@@ -1,37 +1,28 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class nje extends by3 {
-    public final /* synthetic */ pje l2;
+public final class nje extends TLMethod {
+    public int msg_id;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nje(pje pjeVar, Context context) {
-        super(context);
-        this.l2 = pjeVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return g8d.a(inputSerializedData, i, z);
     }
 
-    @Override // sx3, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        n74 n74Var = this.l2.M;
-        if (n74Var == null || n74Var.getVisibility() != 0) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "phone.declineConferenceCallInvite";
     }
 
-    @Override // sx3, android.widget.TextView, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.l2.m();
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.l2.m();
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1011325297);
+        outputSerializedData.writeInt32(this.msg_id);
     }
 }

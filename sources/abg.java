@@ -1,27 +1,37 @@
 // default package
 
-import android.graphics.PointF;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.view.animation.Interpolator;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class abg extends c4 {
-    public static final Parcelable.Creator<abg> CREATOR = new img((byte) 4);
-    public final PointF[] a;
-    public final int b;
+public abstract class abg {
+    public final int a;
+    public float b;
+    public final Interpolator c;
+    public final short d;
 
-    public abg(PointF[] pointFArr, int i) {
-        this.a = pointFArr;
-        this.b = i;
+    /* JADX WARN: Type inference failed for: r1v1, types: [int, short] */
+    public abg(int i, Interpolator interpolator, long j) {
+        this.a = i;
+        this.c = interpolator;
+        this.d = (int) j;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.o(parcel, 2, this.a, i);
-        n0i.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        n0i.s(parcel, r);
+    public long a() {
+        return this.d;
+    }
+
+    public float b() {
+        float f = this.b;
+        Interpolator interpolator = this.c;
+        return interpolator != null ? interpolator.getInterpolation(f) : f;
+    }
+
+    public int c() {
+        return this.a;
+    }
+
+    public void d(float f) {
+        this.b = f;
     }
 }

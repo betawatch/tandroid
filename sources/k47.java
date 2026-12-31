@@ -1,32 +1,30 @@
 // default package
 
-import java.util.List;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class k47 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ i47 b;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class k47 {
-    public final fv5 a;
-    public final int b;
-    public final long c;
-
-    public k47(List list, int i, long j) {
-        this.a = fv5.q(list);
-        this.b = i;
-        this.c = j;
+    public /* synthetic */ k47(i47 i47Var, byte b) {
+        this.a = b;
+        this.b = i47Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        i47 i47Var = this.b;
+        switch (b) {
+            case 0:
+                i47Var.e();
+                break;
+            case 1:
+                i47.l(i47Var.q, true, true);
+                break;
+            default:
+                i47Var.e();
+                break;
         }
-        if (!(obj instanceof k47)) {
-            return false;
-        }
-        k47 k47Var = (k47) obj;
-        return this.a.equals(k47Var.a) && this.b == k47Var.b && this.c == k47Var.c;
-    }
-
-    public final int hashCode() {
-        return yuh.b(this.c) + (((this.a.hashCode() * 31) + this.b) * 31);
     }
 }

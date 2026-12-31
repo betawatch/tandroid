@@ -1,35 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import android.content.Context;
+import org.telegram.ui.Components.FragmentContextView;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class sr1 extends m8 {
-    public final /* synthetic */ yv1 p;
+public final class sr1 extends FragmentContextView {
+    public final /* synthetic */ byte a1;
+    public final /* synthetic */ wu1 b1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sr1(yv1 yv1Var, qr1 qr1Var) {
-        super(qr1Var, -2, -2);
-        this.p = yv1Var;
+    public sr1(wu1 wu1Var, Context context, wu1 wu1Var2, wue wueVar, byte b) {
+        super(context, wu1Var2, null, true, wueVar);
+        this.a1 = b;
+        switch (b) {
+            case 1:
+                this.b1 = wu1Var;
+                super(context, wu1Var2, null, false, wueVar);
+                break;
+            default:
+                this.b1 = wu1Var;
+                break;
+        }
     }
 
-    @Override // m8, android.widget.PopupWindow
-    public final void dismiss() {
-        d(true);
-        yv1 yv1Var = this.p;
-        if (yv1Var.p9 == this) {
-            yv1Var.p9 = null;
-            yv1Var.u9 = null;
-            yv1Var.t9 = null;
-            yv1Var.G0.R = true;
-            if (yv1Var.q9) {
-                yv1Var.F6(false, true, 0.0f);
-            } else {
-                yv1Var.q9 = true;
-            }
-            ts1 ts1Var = yv1Var.e0;
-            if (ts1Var == null || ts1Var.getEditField() == null) {
-                return;
-            }
-            yv1Var.e0.getEditField().setAllowDrawCursor(true);
+    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
+    public final void setVisibility(int i) {
+        byte b = this.a1;
+        wu1 wu1Var = this.b1;
+        switch (b) {
+            case 0:
+                wu1Var.f1.j(wu1Var.t2, i == 0, true);
+                break;
+            default:
+                wu1Var.f1.j(wu1Var.r2, i == 0, true);
+                break;
         }
     }
 }

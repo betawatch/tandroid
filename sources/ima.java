@@ -1,33 +1,27 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ima implements ubf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pv0 b;
-    public final /* synthetic */ TLRPC.Document c;
+public final class ima {
+    public static final ima a;
+    public static final ima b;
+    public static final /* synthetic */ ima[] c;
 
-    public /* synthetic */ ima(pv0 pv0Var, TLRPC.Document document, byte b) {
-        this.a = b;
-        this.b = pv0Var;
-        this.c = document;
+    static {
+        ima imaVar = new ima("GENERAL", 0);
+        a = imaVar;
+        ima imaVar2 = new ima("FALLBACK", 1);
+        b = imaVar2;
+        c = new ima[]{imaVar, imaVar2};
     }
 
-    @Override // ubf
-    public final void a(Object obj) {
-        byte b = this.a;
-        TLRPC.Document document = this.c;
-        pv0 pv0Var = this.b;
-        String str = (String) obj;
-        switch (b) {
-            case 0:
-                pv0Var.a(str, document);
-                break;
-            default:
-                pv0Var.a(str, document);
-                break;
-        }
+    public static ima valueOf(String str) {
+        return (ima) Enum.valueOf(ima.class, str);
+    }
+
+    public static ima[] values() {
+        return (ima[]) c.clone();
     }
 }

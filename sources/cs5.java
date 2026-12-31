@@ -1,14 +1,36 @@
 // default package
 
-import android.os.Build;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class cs5 {
-    public static final rv5 a;
+public final class cs5 extends vgf {
+    public int b;
+    public Object c;
+    public final /* synthetic */ vgf d;
 
-    static {
-        Integer valueOf = Integer.valueOf(ex7.a4);
-        a = Build.VERSION.SDK_INT < 32 ? rv5.p(4, 12, valueOf, 6396, 4) : rv5.t(12, valueOf, 6396, 4, 3145980, 82172, 737532, 9126140, 33904892, 202070268, 744444, 67108860, 743676, 3152124, 88316, 81980, 205215996, 3890172);
+    public cs5(vgf vgfVar) {
+        super((byte) 0);
+        this.d = vgfVar;
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.b > 0 || this.d.hasNext();
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        int i = this.b;
+        if (i <= 0) {
+            hw7 hw7Var = (hw7) this.d.next();
+            this.c = hw7Var.a;
+            i = hw7Var.a();
+            this.b = i;
+        }
+        this.b = i - 1;
+        Object obj = this.c;
+        Objects.requireNonNull(obj);
+        return obj;
     }
 }

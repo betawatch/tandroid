@@ -1,67 +1,23 @@
 // default package
 
-import android.os.Environment;
-import android.text.TextUtils;
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.messenger.FilesMigrationService;
-import org.telegram.messenger.a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public interface li4 {
+    void C0(mi4 mi4Var, boolean z);
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class li4 extends Thread {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ Object b;
+    boolean F();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public li4(vva vvaVar) {
-        super("ExoPlayer:SimpleDecoder");
-        this.b = vvaVar;
-    }
+    void G(int i);
 
-    @Override // java.lang.Thread, java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                FilesMigrationService filesMigrationService = (FilesMigrationService) this.b;
-                File externalStorageDirectory = Environment.getExternalStorageDirectory();
-                if (!TextUtils.isEmpty(apa.c0)) {
-                    ArrayList g1 = nm.g1();
-                    int size = g1.size();
-                    int i = 0;
-                    while (true) {
-                        if (i < size) {
-                            File file = (File) g1.get(i);
-                            if (file.getAbsolutePath().startsWith(apa.c0)) {
-                                externalStorageDirectory = file;
-                            } else {
-                                i++;
-                            }
-                        }
-                    }
-                }
-                File file2 = new File(a.b.getExternalFilesDir(null), "Telegram");
-                File file3 = new File(externalStorageDirectory, "Telegram");
-                filesMigrationService.a = FilesMigrationService.b(file3);
-                long currentTimeMillis = System.currentTimeMillis();
-                if (file3.canRead() && file3.canWrite()) {
-                    filesMigrationService.c(file3, file2);
-                }
-                ug4.b("move time = " + (System.currentTimeMillis() - currentTimeMillis));
-                a.b.getSharedPreferences("systemConfig", 0).edit().putBoolean("migration_to_scoped_storage_finished", true).apply();
-                nm.h3(new xy3((Object) this, (byte) 27));
-                break;
-            default:
-                do {
-                    try {
-                    } catch (InterruptedException e) {
-                        xha.p(e);
-                    }
-                } while (((vva) this.b).j());
-        }
-    }
+    void a(float f);
 
-    public li4(FilesMigrationService filesMigrationService) {
-        this.b = filesMigrationService;
-    }
+    boolean c();
+
+    void f();
+
+    boolean k(oi4 oi4Var);
+
+    void p0(int i, int i2);
+
+    int u0(int i);
 }

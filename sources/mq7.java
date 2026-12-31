@@ -1,496 +1,629 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Shader;
-import android.text.Layout;
-import android.view.Choreographer;
+import android.graphics.Rect;
+import android.net.Uri;
+import android.os.SystemClock;
+import android.text.style.ClickableSpan;
+import android.text.style.URLSpan;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
 import android.view.View;
-import java.util.ArrayList;
+import android.view.ViewConfiguration;
+import android.widget.LinearLayout;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class mq7 implements Choreographer.FrameCallback {
-    public static final LinearGradient H;
-    public static final Matrix I = new Matrix();
-    public static final Paint y;
-    public final Choreographer a = Choreographer.getInstance();
-    public ArrayList b = new ArrayList();
-    public final ArrayList c = new ArrayList();
-    public int d = 0;
-    public int e = 0;
-    public float f = 0.0f;
-    public boolean h = false;
-    public boolean n = true;
-    public long r = 0;
-    public float s = nm.M(40.0f);
-    public View w;
-    public hz1 x;
+public final class mq7 extends pgf implements tb4, eb4 {
+    public static final /* synthetic */ int G3 = 0;
+    public float A3;
+    public float B3;
+    public float C3;
+    public float D3;
+    public VelocityTracker E3;
+    public final /* synthetic */ rq7 F3;
+    public final int q3;
+    public boolean r3;
+    public boolean s3;
+    public float t3;
+    public final sca u3;
+    public boolean v3;
+    public boolean w3;
+    public boolean x3;
+    public boolean y3;
+    public boolean z3;
 
-    static {
-        Paint paint = new Paint(1);
-        y = paint;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
-        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 1.0f, 0.0f, -1, 16777215, Shader.TileMode.CLAMP);
-        H = linearGradient;
-        paint.setShader(linearGradient);
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public mq7(rq7 rq7Var, Context context, int i, e eVar, ug ugVar, qi qiVar) {
+        super(context, r2, r3, false, eVar, ugVar, qiVar, r8);
+        int i2;
+        int i3;
+        wue wueVar;
+        wue wueVar2;
+        this.F3 = rq7Var;
+        i2 = ((e) rq7Var).currentAccount;
+        i3 = ((e) rq7Var).classGuid;
+        wueVar = ((e) rq7Var).resourceProvider;
+        this.t3 = -1.0f;
+        wueVar2 = ((e) rq7Var).resourceProvider;
+        this.u3 = new sca(rq7Var, wueVar2, new q56(this, (byte) 27));
+        this.q3 = i;
+        ViewConfiguration.get(context).getScaledTouchSlop();
+        lq7 lq7Var = new lq7(this, i);
+        this.i3 = lq7Var;
+        setLayoutManager(lq7Var);
     }
 
-    public static void b(Canvas canvas, Layout layout, int i, float f, lq7 lq7Var) {
-        if (layout != null) {
-            int lineCount = layout.getLineCount();
-            if (i < 0 || i >= lineCount) {
+    public static float a2(int i, MotionEvent motionEvent) {
+        float f = 0.0f;
+        int i2 = 0;
+        for (int i3 = 0; i3 < motionEvent.getPointerCount() && i2 < 2; i3++) {
+            if (i3 != i) {
+                f += motionEvent.getY(i3);
+                i2++;
+            }
+        }
+        if (i2 > 0) {
+            return f / i2;
+        }
+        return 0.0f;
+    }
+
+    public static float b2(int i, MotionEvent motionEvent) {
+        float f = 0.0f;
+        float f2 = 0.0f;
+        int i2 = 0;
+        for (int i3 = 0; i3 < motionEvent.getPointerCount() && i2 < 2; i3++) {
+            if (i3 != i) {
+                if (i2 != 0) {
+                    return (float) Math.hypot(motionEvent.getX(i3) - f, motionEvent.getY(i3) - f2);
+                }
+                f = motionEvent.getX(i3);
+                f2 = motionEvent.getY(i3);
+                i2++;
+            }
+        }
+        return 0.0f;
+    }
+
+    @Override // rb9
+    public final boolean O0(View view, float f, float f2) {
+        if (!(view instanceof xb4)) {
+            return true;
+        }
+        xb4 xb4Var = (xb4) view;
+        ob4 ob4Var = xb4Var.O;
+        return xb4Var.h0 <= 0.0f || ob4Var.getVisibility() != 0 || f2 < ((float) ob4Var.getTop()) || f2 > ((float) ob4Var.getBottom());
+    }
+
+    public final void U1() {
+        int childCount;
+        float top;
+        rq7 rq7Var = this.F3;
+        boolean c1 = rq7Var.c1();
+        if ((c1 || this.w3) && (childCount = getChildCount()) != 0) {
+            if (!c1) {
+                for (int i = 0; i < childCount; i++) {
+                    getChildAt(i).setTranslationY(0.0f);
+                }
+                this.w3 = false;
                 return;
             }
-            lq7 b96Var = lq7Var != null ? lq7Var : new b96(layout, (byte) 20);
-            int width = layout.getWidth();
-            layout.getHeight();
-            int lineTop = layout.getLineTop(i);
-            int lineBottom = layout.getLineBottom(i);
-            if (lineTop > 0) {
-                canvas.save();
-                canvas.clipRect(0.0f, 0.0f, width, lineTop);
-                b96Var.b(canvas);
-                canvas.restore();
+            jq7 jq7Var = rq7Var.b0[this.q3];
+            View m = (jq7Var == null || !jq7Var.c) ? null : this.i3.m(jq7Var.e);
+            if (m != null) {
+                top = (jq7Var.a - Math.round(r0)) + m.getTop();
+            } else {
+                m = getChildAt(0);
+                top = m.getTop();
             }
-            float lineLeft = layout.getLineLeft(i);
-            float lineRight = layout.getLineRight(i);
-            float min = Math.min(lineLeft, lineRight);
-            float max = Math.max(lineLeft, lineRight);
-            if (max > min) {
-                int paragraphDirection = layout.getParagraphDirection(i);
-                float f2 = max - min;
-                float a = mvh.a(f, 0.0f, f2);
-                float f3 = a / f2;
-                if (a > 0.0f) {
-                    if (a >= f2) {
-                        canvas.save();
-                        canvas.clipRect(0.0f, lineTop, width, lineBottom);
-                        b96Var.b(canvas);
-                        canvas.restore();
-                        return;
-                    }
-                    float V1 = nm.V1(-nm.M(50.0f), f2, f3);
-                    float f4 = lineTop;
-                    float f5 = lineBottom;
-                    int saveLayer = canvas.saveLayer(min, f4, max, f5, null);
-                    canvas.save();
-                    canvas.clipRect(min, f4, max, f5);
-                    b96Var.b(canvas);
-                    canvas.restore();
-                    Matrix matrix = I;
-                    matrix.reset();
-                    if (paragraphDirection >= 0) {
-                        matrix.setScale(nm.M(50.0f), 1.0f);
-                        matrix.postTranslate(V1, 0.0f);
-                    } else {
-                        matrix.setScale(-nm.M(50.0f), 1.0f);
-                        matrix.postTranslate(f2 - V1, 0.0f);
-                    }
-                    H.setLocalMatrix(matrix);
-                    canvas.drawRect(min, f4, max, f5, y);
-                    canvas.restoreToCount(saveLayer);
-                }
+            int indexOfChild = indexOfChild(m);
+            float f = top;
+            for (int i2 = indexOfChild; i2 < childCount; i2++) {
+                View childAt = getChildAt(i2);
+                childAt.setTranslationY(f - childAt.getTop());
+                f += rq7.Z0(childAt, -1.0f);
             }
+            for (int i3 = indexOfChild - 1; i3 >= 0; i3--) {
+                View childAt2 = getChildAt(i3);
+                top -= rq7.Z0(childAt2, -1.0f);
+                childAt2.setTranslationY(top - childAt2.getTop());
+            }
+            this.w3 = true;
         }
     }
 
-    public static float h(Layout layout, int i) {
-        float lineRight = layout.getLineRight(i) - layout.getLineLeft(i);
-        return lineRight >= 0.0f ? lineRight : -lineRight;
-    }
-
-    public final void a(float f) {
-        int size = this.b.size();
-        View view = null;
-        int i = 0;
-        while (i < size) {
-            kq7 kq7Var = (kq7) this.b.get(i);
-            float f2 = (this.n || i <= this.d) ? 1.0f : 0.0f;
-            ArrayList arrayList = this.c;
-            float floatValue = i < arrayList.size() ? ((Float) arrayList.get(i)).floatValue() : f2;
-            if (floatValue == f2) {
-                f2 = floatValue;
-            } else if (f > 0.0f && !kq7Var.e()) {
-                float f3 = f / 0.2f;
-                f2 = f2 > floatValue ? Math.min(f2, f3 + floatValue) : Math.max(f2, floatValue - f3);
-            }
-            if (i < arrayList.size() && f2 != floatValue) {
-                arrayList.set(i, Float.valueOf(f2));
-            }
-            View f4 = kq7Var.f();
-            if (f4 != null && f4 != view) {
-                if (f4.getAlpha() != f2) {
-                    f4.setAlpha(f2);
-                }
-                view = f4;
-            }
-            i++;
-        }
-    }
-
-    public final float c(kq7 kq7Var) {
-        int d = d(kq7Var);
-        if (d < 0) {
-            return 1.0f;
-        }
-        ArrayList arrayList = this.c;
-        if (d < arrayList.size()) {
-            return ((Float) arrayList.get(d)).floatValue();
-        }
-        return 1.0f;
-    }
-
-    public final int d(kq7 kq7Var) {
-        int size = this.b.size();
-        for (int i = 0; i < size; i++) {
-            if (this.b.get(i) == kq7Var) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    @Override // android.view.Choreographer.FrameCallback
-    public final void doFrame(long j) {
-        if (this.h) {
-            float f = 0.0f;
-            if (this.r != 0) {
-                float f2 = (j - r0) * 1.0E-9f;
-                if (this.b.isEmpty() || f2 <= 0.0f) {
-                    this.n = this.b.isEmpty();
-                } else {
-                    float f3 = this.s * f2;
-                    while (true) {
-                        if (f3 <= 0.0f) {
-                            break;
-                        }
-                        if (this.d >= this.b.size()) {
-                            this.n = true;
-                            break;
-                        }
-                        kq7 kq7Var = (kq7) this.b.get(this.d);
-                        Layout a = kq7Var.a();
-                        if (a != null && a.getLineCount() != 0 && !kq7Var.e()) {
-                            if (this.e >= a.getLineCount()) {
-                                int lineCount = a.getLineCount() - 1;
-                                this.e = lineCount;
-                                this.f = h(a, lineCount);
-                            }
-                            float h = h(a, this.e);
-                            if (h <= 0.001f) {
-                                if (j(a)) {
-                                    break;
-                                }
-                            } else {
-                                float f4 = this.f;
-                                float f5 = h - f4;
-                                if (f5 <= 0.001f) {
-                                    if (j(a)) {
-                                        break;
-                                    }
-                                } else {
-                                    if (f3 < f5) {
-                                        f5 = f3;
-                                    }
-                                    float f6 = f4 + f5;
-                                    this.f = f6;
-                                    f3 -= f5;
-                                    if (h - f6 <= 0.001f && !j(a)) {
-                                        f3 = 0.0f;
-                                    }
-                                }
-                            }
-                        } else {
-                            this.d++;
-                            this.e = 0;
-                            this.f = 0.0f;
-                        }
-                    }
-                    this.n = f();
-                }
-                f = f2;
-            }
-            this.r = j;
-            a(f);
-            e();
-            if (!this.n) {
-                this.a.postFrameCallback(this);
-                return;
-            }
-            this.h = false;
-            ArrayList arrayList = this.c;
-            int size = arrayList.size();
-            for (int i = 0; i < size; i++) {
-                arrayList.set(i, Float.valueOf(1.0f));
-            }
-            int size2 = this.b.size();
-            View view = null;
-            for (int i2 = 0; i2 < size2; i2++) {
-                View f7 = ((kq7) this.b.get(i2)).f();
-                if (f7 != null && f7 != view) {
-                    if (f7.getAlpha() != 1.0f) {
-                        f7.setAlpha(1.0f);
-                    }
-                    view = f7;
-                }
-            }
-            hz1 hz1Var = this.x;
-            if (hz1Var != null) {
-                hz1Var.run();
-                this.x = null;
-            }
-        }
-    }
-
-    public final void e() {
-        kq7 kq7Var;
-        int i = this.d;
-        View f = (i < 0 || i >= this.b.size() || (kq7Var = (kq7) this.b.get(this.d)) == null) ? null : kq7Var.f();
-        if (f != null) {
-            f.invalidate();
-            View view = this.w;
-            if (view != null && view != f) {
-                view.invalidate();
-            }
-            this.w = f;
-        }
-    }
-
-    public final boolean f() {
-        if (!this.b.isEmpty()) {
-            int size = this.b.size() - 1;
-            Layout layout = null;
-            while (size >= 0 && (((kq7) this.b.get(size)).e() || (layout = ((kq7) this.b.get(size)).a()) == null || layout.getLineCount() <= 0)) {
-                size--;
-            }
-            if (size >= 0 && layout != null) {
-                int i = this.d;
-                if (i < size) {
-                    return false;
-                }
-                if (i <= size) {
-                    int lineCount = layout.getLineCount() - 1;
-                    float h = h(layout, lineCount);
-                    if (this.e < lineCount || this.f < h - 0.001f) {
-                        return false;
-                    }
-                }
-            }
-        }
-        return true;
-    }
-
-    public final boolean g(kq7 kq7Var) {
-        Layout a;
-        return d(kq7Var) == this.d && !kq7Var.e() && (a = kq7Var.a()) != null && this.e < a.getLineCount();
-    }
-
-    public final boolean i(kq7 kq7Var) {
-        int d = d(kq7Var);
-        if (d < 0 || this.b.isEmpty()) {
+    public final boolean V1(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        boolean z = false;
+        if (actionMasked == 0) {
+            this.z3 = false;
+            this.y3 = false;
+            this.x3 = false;
             return false;
         }
-        int i = this.d;
-        return d < i || d <= i;
-    }
-
-    public final boolean j(Layout layout) {
-        int i = this.e + 1;
-        this.e = i;
-        this.f = 0.0f;
-        if (i >= layout.getLineCount()) {
-            int i2 = this.d + 1;
-            this.d = i2;
-            this.e = 0;
-            this.f = 0.0f;
-            if (i2 >= this.b.size()) {
+        int i = this.q3;
+        rq7 rq7Var = this.F3;
+        if (actionMasked != 5 || this.x3 || motionEvent.getPointerCount() != 2 || this.r3 || rq7Var.b1(i)) {
+            if (this.x3) {
+                VelocityTracker velocityTracker = this.E3;
+                if (velocityTracker != null) {
+                    velocityTracker.addMovement(motionEvent);
+                }
+                if (actionMasked == 5) {
+                    if (motionEvent.getPointerCount() == 2 && !this.z3) {
+                        X1(motionEvent, -1, true);
+                        return true;
+                    }
+                    if (this.z3) {
+                        X1(motionEvent, -1, false);
+                        return true;
+                    }
+                } else if (actionMasked != 2 || motionEvent.getPointerCount() < 2) {
+                    if (actionMasked == 6) {
+                        if (motionEvent.getPointerCount() == 2) {
+                            Y1(motionEvent);
+                            return true;
+                        }
+                        if (this.z3) {
+                            X1(motionEvent, motionEvent.getActionIndex(), false);
+                            return true;
+                        }
+                    } else if (actionMasked == 1 || actionMasked == 3) {
+                        Y1(motionEvent);
+                        this.x3 = false;
+                        VelocityTracker velocityTracker2 = this.E3;
+                        if (velocityTracker2 != null) {
+                            velocityTracker2.recycle();
+                            this.E3 = null;
+                        }
+                    }
+                } else if (this.z3) {
+                    if (b2(-1, motionEvent) > 0.0f) {
+                        float y = loa.y(this.B3, (float) (Math.log(r0 / this.A3) / 0.7884573820386862d), 1.0f, 0.0f);
+                        float a2 = a2(-1, motionEvent) + this.C3;
+                        jq7 jq7Var = rq7Var.b0[i];
+                        if (jq7Var != null && jq7Var.h && jq7Var.i != a2) {
+                            z = true;
+                        }
+                        if (z) {
+                            jq7Var.i = a2;
+                        }
+                        oq7 oq7Var = rq7Var.Y;
+                        if (oq7Var.a != y) {
+                            oq7Var.c(y);
+                            return true;
+                        }
+                        if (z) {
+                            rq7Var.t0(i);
+                            return true;
+                        }
+                    }
+                }
                 return true;
             }
+        } else if (b2(-1, motionEvent) >= pm.M(16.0f)) {
+            this.x3 = true;
+            I0();
+            P0(true);
+            getParent().requestDisallowInterceptTouchEvent(true);
+            X1(motionEvent, -1, true);
+            return true;
         }
         return false;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:28:0x0084  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x008d  */
-    /* JADX WARN: Removed duplicated region for block: B:63:0x00fa  */
-    /* JADX WARN: Removed duplicated region for block: B:66:0x016a  */
-    /* JADX WARN: Removed duplicated region for block: B:70:0x018b A[LOOP:2: B:68:0x017d->B:70:0x018b, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:71:0x018f A[EDGE_INSN: B:71:0x018f->B:72:0x018f BREAK  A[LOOP:2: B:68:0x017d->B:70:0x018b], SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:75:0x019d  */
-    /* JADX WARN: Removed duplicated region for block: B:83:0x01b1 A[EDGE_INSN: B:83:0x01b1->B:84:0x01b1 BREAK  A[LOOP:3: B:73:0x0193->B:80:0x01a7], SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:90:0x01c1  */
-    /* JADX WARN: Removed duplicated region for block: B:95:0x016d  */
-    /* JADX WARN: Removed duplicated region for block: B:96:0x00fc  */
+    public final void W1(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        float f = rf6.a0 ? -1.0f : 1.0f;
+        if (actionMasked == 0) {
+            this.r3 = false;
+            getWidth();
+            boolean z = rf6.a0;
+            motionEvent.getX();
+            if (z) {
+                getWidth();
+            }
+            H(motionEvent.getX(), motionEvent.getY());
+            return;
+        }
+        if (actionMasked != 2) {
+            if ((actionMasked == 1 || actionMasked == 3) && this.r3) {
+                this.r3 = false;
+                throw null;
+            }
+            return;
+        }
+        float x = (motionEvent.getX() - 0.0f) * f;
+        motionEvent.getY();
+        if (this.r3) {
+            float M = pm.M(88.0f);
+            float max = Math.max(0.0f, x);
+            if (max > M) {
+                max = of4.A(max, M, 0.3f, M);
+            }
+            boolean z2 = max >= M;
+            if (z2 == this.s3) {
+                throw null;
+            }
+            this.s3 = z2;
+            if (!z2) {
+                throw null;
+            }
+            this.F3.V0();
+            throw null;
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:51:0x0134  */
+    /* JADX WARN: Removed duplicated region for block: B:54:0x0141  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void k(ArrayList arrayList) {
-        String str;
-        int i;
+    public final void X1(MotionEvent motionEvent, int i, boolean z) {
+        nq7[] nq7VarArr;
+        jq7 jq7Var;
+        VelocityTracker velocityTracker;
         float f;
-        Layout a;
-        ArrayList arrayList2;
-        int size;
-        int size2;
+        float a2 = a2(i, motionEvent);
+        rq7 rq7Var = this.F3;
+        oq7 oq7Var = rq7Var.Y;
+        jq7[] jq7VarArr = rq7Var.b0;
+        int i2 = this.q3;
+        if (z) {
+            oq7Var.c(oq7Var.a);
+            int i3 = 0;
+            while (true) {
+                nq7VarArr = rq7Var.b;
+                if (i3 >= nq7VarArr.length) {
+                    break;
+                }
+                if (i3 != i2) {
+                    jq7VarArr[i3] = rq7Var.z0(i3);
+                }
+                i3++;
+            }
+            mq7 mq7Var = nq7VarArr[i2].h;
+            if (mq7Var != null) {
+                float f2 = Float.MAX_VALUE;
+                View view = null;
+                for (int i4 = 0; i4 < mq7Var.getChildCount(); i4++) {
+                    View childAt = mq7Var.getChildAt(i4);
+                    if (RecyclerView.U(childAt) != -1) {
+                        float translationY = childAt.getTranslationY() + childAt.getTop();
+                        float Z0 = rq7.Z0(childAt, -1.0f) + translationY;
+                        float f3 = a2 < translationY ? translationY - a2 : a2 > Z0 ? a2 - Z0 : 0.0f;
+                        if (f3 < f2) {
+                            f2 = f3;
+                            view = childAt;
+                        }
+                    }
+                }
+                if (view != null) {
+                    float translationY2 = view.getTranslationY() + view.getTop();
+                    float Z02 = rq7.Z0(view, -1.0f);
+                    jq7Var = new jq7();
+                    jq7Var.h = true;
+                    jq7Var.e = RecyclerView.U(view);
+                    jq7Var.i = a2;
+                    jq7Var.j = Z02 > 0.0f ? os2.j(a2, translationY2, Z02, 1.0f, 0.0f) : 0.0f;
+                    jq7Var.k = oq7Var.a;
+                    jq7Var.l = translationY2;
+                    jq7Var.m = translationY2 + Z02;
+                    nq7 nq7Var = nq7VarArr[i2];
+                    int[] iArr = new int[2];
+                    nq7Var.h.getLocationInWindow(iArr);
+                    float f4 = iArr[1];
+                    float R0 = rq7Var.R0();
+                    View view2 = rq7Var.fragmentView;
+                    if (view2 != null) {
+                        view2.getLocationInWindow(iArr);
+                        f = (iArr[1] - f4) + R0;
+                    } else {
+                        f = R0 - f4;
+                    }
+                    pq7 pq7Var = nq7Var.l;
+                    LinearLayout linearLayout = nq7Var.m;
+                    if (pq7Var != null && linearLayout != null && Boolean.TRUE.equals(nq7Var.p) && linearLayout.isAttachedToWindow()) {
+                        pq7Var.getLocationInWindow(iArr);
+                        f = Math.max(f, ((((((pq7Var.getScaleY() - 1.0f) * pq7Var.getHeight()) / 2.0f) + (iArr[1] - pq7Var.getTranslationY())) + linearLayout.getTop()) + linearLayout.getHeight()) - f4);
+                    }
+                    jq7Var.n = f + pm.M(6.0f);
+                    jq7Var.o = mq7Var.getHeight() - mq7Var.getPaddingBottom();
+                    if (jq7Var == null) {
+                        jq7Var = rq7Var.z0(i2);
+                    }
+                    jq7VarArr[i2] = jq7Var;
+                    this.C3 = 0.0f;
+                    velocityTracker = this.E3;
+                    if (velocityTracker == null) {
+                        velocityTracker = VelocityTracker.obtain();
+                        this.E3 = velocityTracker;
+                    }
+                    velocityTracker.clear();
+                    this.E3.addMovement(motionEvent);
+                    this.D3 = b2(i, motionEvent);
+                }
+            }
+            jq7Var = null;
+            if (jq7Var == null) {
+            }
+            jq7VarArr[i2] = jq7Var;
+            this.C3 = 0.0f;
+            velocityTracker = this.E3;
+            if (velocityTracker == null) {
+            }
+            velocityTracker.clear();
+            this.E3.addMovement(motionEvent);
+            this.D3 = b2(i, motionEvent);
+        } else {
+            jq7 jq7Var2 = jq7VarArr[i2];
+            this.C3 = (jq7Var2 == null || !jq7Var2.h) ? 0.0f : jq7Var2.i - a2;
+        }
+        this.z3 = true;
+        this.A3 = Math.max(pm.M(16.0f), b2(i, motionEvent));
+        this.B3 = oq7Var.a;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:19:0x00c7, code lost:
+    
+        if (r7 > 0.5f) goto L31;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:20:0x00c9, code lost:
+    
+        r14 = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:43:0x00cb, code lost:
+    
+        r14 = false;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:45:0x00c4, code lost:
+    
+        if (r7 < 0.5f) goto L31;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:12:0x0089  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x00d0  */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x00d5  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x00d8  */
+    /* JADX WARN: Removed duplicated region for block: B:30:0x00de  */
+    /* JADX WARN: Removed duplicated region for block: B:32:0x00ff  */
+    /* JADX WARN: Removed duplicated region for block: B:35:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x00e2  */
+    /* JADX WARN: Removed duplicated region for block: B:42:0x00d2  */
+    /* JADX WARN: Removed duplicated region for block: B:50:0x008c  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void Y1(MotionEvent motionEvent) {
+        float f;
+        float f2;
         boolean z;
         boolean z2;
-        if (!this.b.isEmpty() && this.d >= this.b.size()) {
-            int size3 = this.b.size() - 1;
-            this.d = size3;
-            Layout a2 = ((kq7) this.b.get(size3)).a();
-            int max = Math.max(0, a2 == null ? 0 : a2.getLineCount() - 1);
-            this.e = max;
-            this.f = a2 == null ? 0.0f : a2.getLineWidth(max);
+        rq7 rq7Var = this.F3;
+        oq7 oq7Var = rq7Var.Y;
+        if (!this.z3) {
+            return;
         }
-        int i2 = this.d;
-        if (i2 < 0 || i2 >= this.b.size()) {
-            str = null;
-        } else {
-            str = ((kq7) this.b.get(this.d)).g();
-            if (str != null) {
-                int i3 = this.d;
-                while (i3 > 0 && str.equals(((kq7) this.b.get(i3 - 1)).g())) {
-                    i3--;
+        this.z3 = false;
+        if (this.E3 != null && motionEvent.getPointerCount() >= 2) {
+            this.E3.computeCurrentVelocity(1000);
+            int pointerId = motionEvent.getPointerId(0);
+            int pointerId2 = motionEvent.getPointerId(1);
+            float x = motionEvent.getX(1) - motionEvent.getX(0);
+            float y = motionEvent.getY(1) - motionEvent.getY(0);
+            float hypot = (float) Math.hypot(x, y);
+            if (hypot > 0.0f) {
+                f = c50.A(this.E3.getYVelocity(pointerId2) - this.E3.getYVelocity(pointerId), y, (this.E3.getXVelocity(pointerId2) - this.E3.getXVelocity(pointerId)) * x, hypot);
+                float max = Math.max(pm.M(16.0f), b2(-1, motionEvent));
+                float f3 = (float) ((f / max) / 0.7884573820386862d);
+                float f4 = oq7Var.b;
+                float f5 = f4 <= 0.5f ? -1.0f : 1.0f;
+                float f6 = (oq7Var.a - f4) * f5;
+                f2 = f * f5;
+                float f7 = (max - this.D3) * f5;
+                if (f2 >= pm.M(300.0f) ? f2 <= (-pm.M(300.0f)) || f6 < 0.35f : f7 < pm.M(12.0f) && f6 < 0.35f) {
                 }
-                i = this.d - i3;
-                if (arrayList == null) {
-                    arrayList = new ArrayList();
+                z2 = z == rq7Var.X;
+                float f8 = z ? 1.0f : 0.0f;
+                if (!z2) {
+                    f8 = oq7Var.b;
                 }
-                this.b = arrayList;
-                if (str != null) {
-                    int size4 = arrayList.size();
-                    int i4 = -1;
-                    int i5 = -1;
-                    for (int i6 = 0; i6 < size4; i6++) {
-                        if (!str.equals(((kq7) this.b.get(i6)).g())) {
-                            if (i4 >= 0) {
-                                break;
-                            }
-                        } else {
-                            if (i4 < 0) {
-                                i4 = i6;
-                            }
-                            i5 = i6 + 1;
-                        }
-                    }
-                    if (i4 >= 0) {
-                        int i7 = i4 + i;
-                        if (i7 >= i5) {
-                            this.d = i5;
-                            this.e = 0;
-                            this.f = 0.0f;
-                        } else if (i7 != this.d) {
-                            this.d = i7;
-                            Layout a3 = ((kq7) this.b.get(i7)).a();
-                            int lineCount = a3 == null ? 0 : a3.getLineCount();
-                            if (this.e >= lineCount) {
-                                int max2 = Math.max(0, lineCount - 1);
-                                this.e = max2;
-                                this.f = lineCount == 0 ? 0.0f : h(a3, max2);
-                            }
-                        }
-                    }
-                }
-                if (this.b.isEmpty()) {
-                    int i8 = this.d;
-                    f = 0.0f;
-                    while (i8 < this.b.size()) {
-                        if (!((kq7) this.b.get(i8)).e() && (a = ((kq7) this.b.get(i8)).a()) != null) {
-                            int min = i8 == this.d ? Math.min(Math.max(this.e, 0), Math.max(0, a.getLineCount() - 1)) : 0;
-                            for (int i9 = min; i9 < a.getLineCount(); i9++) {
-                                float h = h(a, i9);
-                                if (h > 0.001f) {
-                                    if (i8 == this.d && i9 == min) {
-                                        h -= this.f;
-                                        if (h <= 0.001f) {
-                                        }
-                                    }
-                                    f += h;
-                                }
-                            }
-                        }
-                        i8++;
-                    }
+                if (oq7Var.f) {
+                    oq7Var.a(f8);
                 } else {
-                    f = 0.0f;
-                }
-                float M = nm.M(40.0f);
-                if (f > 0.001f) {
-                    this.s = M;
-                } else {
-                    this.s = Math.max(M, f / 1.05f);
-                }
-                this.n = f();
-                while (true) {
-                    arrayList2 = this.c;
-                    if (arrayList2.size() > this.b.size()) {
-                        break;
+                    oq7Var.f = false;
+                    if (oq7Var.a == f8) {
+                        oq7Var.b = f8;
+                        oq7Var.g.C1();
                     } else {
-                        sh4.v(1, arrayList2);
+                        oq7Var.a(f8);
+                        ata ataVar = oq7Var.c;
+                        if (ataVar.f) {
+                            ataVar.a = f3;
+                        }
                     }
                 }
-                size = arrayList2.size();
-                while (true) {
-                    size2 = this.b.size();
-                    z = this.n;
-                    if (size < size2) {
-                        break;
-                    }
-                    arrayList2.add(Float.valueOf((z || size <= this.d) ? 1.0f : 0.0f));
-                    size++;
+                if (z2) {
+                    return;
                 }
-                if (!z && !(z2 = this.h) && !z2) {
-                    this.h = true;
-                    if (f()) {
-                        this.n = true;
-                    }
-                    this.r = 0L;
-                    this.a.postFrameCallback(this);
-                }
-                a(0.0f);
-                e();
+                rq7Var.O0();
+                rq7Var.W1(z, true);
+                return;
             }
         }
-        i = 0;
-        if (arrayList == null) {
+        f = 0.0f;
+        float max2 = Math.max(pm.M(16.0f), b2(-1, motionEvent));
+        float f32 = (float) ((f / max2) / 0.7884573820386862d);
+        float f42 = oq7Var.b;
+        if (f42 <= 0.5f) {
         }
-        this.b = arrayList;
-        if (str != null) {
+        float f62 = (oq7Var.a - f42) * f5;
+        f2 = f * f5;
+        float f72 = (max2 - this.D3) * f5;
+        if (f2 >= pm.M(300.0f)) {
         }
-        if (this.b.isEmpty()) {
+        if (z == rq7Var.X) {
         }
-        float M2 = nm.M(40.0f);
-        if (f > 0.001f) {
+        if (z) {
         }
-        this.n = f();
-        while (true) {
-            arrayList2 = this.c;
-            if (arrayList2.size() > this.b.size()) {
+        if (!z2) {
+        }
+        if (oq7Var.f) {
+        }
+        if (z2) {
+        }
+    }
+
+    public final boolean Z1(z77 z77Var, ClickableSpan clickableSpan) {
+        String url;
+        String str;
+        rq7 rq7Var = this.F3;
+        cd4 cd4Var = rq7Var.e0;
+        boolean z = clickableSpan instanceof hff;
+        s8d b2 = z ? rq7Var.getMessagesController().b2(Utilities.B(((hff) clickableSpan).getURL())) : null;
+        if (z) {
+            if (b2 != null) {
+                url = "@";
             }
-            sh4.v(1, arrayList2);
+            return true;
         }
-        size = arrayList2.size();
-        while (true) {
-            size2 = this.b.size();
-            z = this.n;
-            if (size < size2) {
+        url = (!(clickableSpan instanceof URLSpan) || (clickableSpan instanceof tq4)) ? null : ((URLSpan) clickableSpan).getURL();
+        String b = twh.b(url, url != null && j4h.h(url));
+        boolean z2 = b != null && cd4Var.b != null && url.equals(rq7Var.f0) && SystemClock.uptimeMillis() - cd4Var.c < 1000;
+        if (b != null && !z2) {
+            boolean equals = b.equals("iv");
+            if (equals) {
+                str = "open_iv";
+                b = null;
+            } else {
+                str = "open_link";
             }
-            arrayList2.add(Float.valueOf((z || size <= this.d) ? 1.0f : 0.0f));
-            size++;
+            rq7Var.w0(rq7Var.M0(this.q3, z77Var, str, b), false, equals ? j4h.C(Uri.parse(url)).toString() : null);
+            rq7Var.f0 = url;
         }
         if (!z) {
-            this.h = true;
-            if (f()) {
-            }
-            this.r = 0L;
-            this.a.postFrameCallback(this);
+            return false;
         }
-        a(0.0f);
-        e();
+        if (!z2) {
+            rq7Var.getMessagesController().N3(b2, null, rq7Var, 0);
+        }
+        return true;
+    }
+
+    @Override // pgf, rb9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        rq7 rq7Var;
+        tr1 tr1Var;
+        int i = this.q3;
+        if (i != 2 && (tr1Var = (rq7Var = this.F3).x) != null && i == tr1Var.getCurrentPosition()) {
+            float U1 = rq7Var.U1(i);
+            if (U1 != this.t3) {
+                this.t3 = U1;
+                rq7Var.m2();
+            }
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // rb9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        boolean z = this.v3;
+        if (!z && (view instanceof xb4) && ((xb4) view).U0) {
+            return false;
+        }
+        if (!z && (view instanceof gb4) && ((gb4) view).S) {
+            return false;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override // rb9, androidx.recyclerview.widget.RecyclerView
+    public final void k0(View view) {
+        super.k0(view);
+        if (!(view instanceof xb4)) {
+            if (view instanceof gb4) {
+                ((gb4) view).p();
+                return;
+            }
+            return;
+        }
+        xb4 xb4Var = (xb4) view;
+        if (xb4Var.J0 != oia.S0) {
+            z77 z77Var = xb4Var.U;
+            if (z77Var != null) {
+                xb4Var.x(z77Var, xb4Var.V);
+            } else {
+                xb4Var.a();
+            }
+        }
+        xb4Var.B();
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView
+    public final void l0(View view) {
+        if (this.w3) {
+            view.setTranslationY(0.0f);
+        }
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView
+    public final void o(Canvas canvas, View view, long j) {
+        this.v3 = true;
+        drawChild(canvas, view, j);
+        this.v3 = false;
+    }
+
+    @Override // rb9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (V1(motionEvent)) {
+            return true;
+        }
+        W1(motionEvent);
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // rb9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        View view;
+        super.onLayout(z, i, i2, i3, i4);
+        U1();
+        Rect rect = this.I1;
+        if (rect.isEmpty() || (view = this.H1) == null || view.getParent() != this) {
+            return;
+        }
+        rect.set(this.H1.getLeft(), this.H1.getTop(), this.H1.getRight(), this.H1.getBottom());
+        rq9 rq9Var = this.F1;
+        if (rq9Var != null) {
+            rq9Var.setBounds(rect);
+        }
+    }
+
+    @Override // rb9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!V1(motionEvent)) {
+            if (this.r3) {
+                W1(motionEvent);
+                return true;
+            }
+            if (motionEvent.getActionMasked() != 0) {
+                W1(motionEvent);
+            }
+            return super.onTouchEvent(motionEvent);
+        }
+        if (!this.y3) {
+            this.y3 = true;
+            MotionEvent obtain = MotionEvent.obtain(motionEvent);
+            obtain.setAction(3);
+            super.onTouchEvent(obtain);
+            obtain.recycle();
+        }
+        return true;
     }
 }

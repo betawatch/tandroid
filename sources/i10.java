@@ -1,79 +1,101 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.media.AudioAttributes;
+import android.os.Build;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class i10 extends q45 {
-    public final RectF B0;
-    public final RectF C0;
-    Path D0;
-    public final /* synthetic */ l10 E0;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class i10 {
+    public static final i10 i = new i10(0, 0, 1, 1, false, 0, true);
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public static final String p;
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final boolean f;
+    public final boolean g;
+    public AudioAttributes h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i10(l10 l10Var, Context context, int i, ule uleVar) {
-        super(i, uleVar, context);
-        this.E0 = l10Var;
-        this.B0 = new RectF();
-        this.C0 = new RectF();
-        this.D0 = new Path();
+    static {
+        String str = pjf.a;
+        j = "0";
+        k = "1";
+        l = "2";
+        m = "3";
+        n = "4";
+        o = "5";
+        p = "6";
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+    public i10(int i2, int i3, int i4, int i5, boolean z, int i6, boolean z2) {
+        this.a = i2;
+        this.b = i3;
+        this.c = i4;
+        this.d = i5;
+        this.e = i6;
+        this.f = z;
+        this.g = z2;
+    }
+
+    public static i10 a(Bundle bundle) {
+        String str = j;
+        int i2 = bundle.containsKey(str) ? bundle.getInt(str) : 0;
+        String str2 = k;
+        int i3 = bundle.containsKey(str2) ? bundle.getInt(str2) : 0;
+        String str3 = l;
+        int i4 = bundle.containsKey(str3) ? bundle.getInt(str3) : 1;
+        String str4 = m;
+        int i5 = bundle.containsKey(str4) ? bundle.getInt(str4) : 1;
+        String str5 = n;
+        int i6 = bundle.containsKey(str5) ? bundle.getInt(str5) : 0;
+        String str6 = o;
+        boolean z = bundle.containsKey(str6) ? bundle.getBoolean(str6) : false;
+        String str7 = p;
+        return new i10(i2, i3, i4, i5, z, i6, bundle.containsKey(str7) ? bundle.getBoolean(str7) : true);
+    }
+
+    public final AudioAttributes b() {
+        AudioAttributes audioAttributes = this.h;
+        if (audioAttributes != null) {
+            return audioAttributes;
+        }
+        AudioAttributes.Builder usage = new AudioAttributes.Builder().setContentType(this.a).setFlags(this.b).setUsage(this.c);
+        int i2 = Build.VERSION.SDK_INT;
+        if (i2 >= 29) {
+            re.y(usage, this.d);
+            re.D(usage, this.g);
+        }
+        if (i2 >= 32) {
+            h10.b(usage, this.e);
+            h10.a(usage, this.f);
+        }
+        AudioAttributes build = usage.build();
+        this.h = build;
+        return build;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && i10.class == obj.getClass()) {
+            i10 i10Var = (i10) obj;
+            if (this.a == i10Var.a && this.b == i10Var.b && this.c == i10Var.c && this.d == i10Var.d && this.e == i10Var.e && this.f == i10Var.f && this.g == i10Var.g) {
+                return true;
+            }
+        }
         return false;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        l10 l10Var = this.E0;
-        g10 g10Var = l10Var.U1;
-        boolean drawChild = super.drawChild(canvas, view, j);
-        FrameLayout frameLayout = this.d;
-        if (view == frameLayout) {
-            FrameLayout frameLayout2 = g10Var.b;
-            f10 f10Var = l10Var.S1;
-            RectF rectF = this.B0;
-            if (!tjf.c(frameLayout2, f10Var, rectF)) {
-                return true;
-            }
-            RectF rectF2 = this.C0;
-            if (!tjf.c(frameLayout, this, rectF2)) {
-                return true;
-            }
-            float centerX = rectF2.centerX() - nm.M(40.0f);
-            float centerY = rectF2.centerY() - nm.M(40.0f);
-            if (!rectF.isEmpty()) {
-                canvas.save();
-                canvas.clipPath(this.D0);
-                canvas.scale(0.6f, 0.6f, rectF2.centerX(), rectF2.centerY());
-                y69.m(g10Var.getHeight(), 2.0f, rectF2.centerY(), rectF2.centerX() - (g10Var.getWidth() / 2.0f), canvas);
-                g10Var.b(g10Var.getWidth() / 2.0f, nm.M(104.0f), g10Var.getWidth(), g10Var.getHeight(), canvas);
-                g10Var.c(g10Var.getWidth() / 2.0f, nm.M(104.0f), g10Var.getWidth(), g10Var.getHeight(), canvas);
-                canvas.restore();
-                canvas.save();
-                canvas.translate(centerX, centerY);
-                canvas.scale(nm.M(80.0f) / rectF.width(), nm.M(80.0f) / rectF.height());
-                g10Var.b.draw(canvas);
-                canvas.restore();
-            }
-        }
-        return drawChild;
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.D0.rewind();
-        RectF rectF = this.B0;
-        rectF.set(0.0f, 0.0f, i, i2);
-        rectF.inset(nm.M(3.33f), nm.M(4.0f));
-        this.D0.addRoundRect(rectF, nm.M(11.0f), nm.M(11.0f), Path.Direction.CW);
+    public final int hashCode() {
+        return ((((((((((((527 + this.a) * 31) + this.b) * 31) + this.c) * 31) + this.d) * 31) + this.e) * 31) + (this.f ? 1 : 0)) * 31) + (this.g ? 1 : 0);
     }
 }

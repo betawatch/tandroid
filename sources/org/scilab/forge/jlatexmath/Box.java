@@ -7,7 +7,7 @@ import ru.noties.jlatexmath.awt.Graphics2D;
 import ru.noties.jlatexmath.awt.Stroke;
 import ru.noties.jlatexmath.awt.geom.Rectangle2D;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public abstract class Box {
     public static boolean DEBUG = false;
@@ -44,7 +44,7 @@ public abstract class Box {
         if (i <= MAX_BOX_BUDGET) {
             return;
         }
-        pn0.k("Formula is too large to lay out!");
+        jn0.k("Formula is too large to lay out!");
     }
 
     public static void resetBoxBudget() {

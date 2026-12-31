@@ -1,42 +1,102 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.util.SparseIntArray;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class si1 extends qba {
-    public final /* synthetic */ qi1 i2;
-    public final /* synthetic */ hba[] j2;
-    public final /* synthetic */ kj1 k2;
+public final class si1 implements wue {
+    public final /* synthetic */ ti1 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public si1(kj1 kj1Var, kj1 kj1Var2, Activity activity, Integer num, int i, ule uleVar, int i2, int i3, qi1 qi1Var, hba[] hbaVarArr) {
-        super(kj1Var2, activity, true, num, i, true, uleVar, i2, i3);
-        this.k2 = kj1Var;
-        this.i2 = qi1Var;
-        this.j2 = hbaVarArr;
+    public si1(ti1 ti1Var) {
+        this.a = ti1Var;
     }
 
-    @Override // qba
-    public final long getDialogId() {
-        return this.k2.a;
+    @Override // wue
+    public final boolean a() {
+        return this.a.N;
     }
 
-    @Override // qba
-    public final float getScrimDrawableTranslationY() {
-        return 0.0f;
+    @Override // wue
+    public final ColorFilter b() {
+        return ave.p3;
     }
 
-    @Override // qba
-    public final void n(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        this.i2.a(Long.valueOf(l == null ? 0L : l.longValue()), num, tL_starGiftUnique);
-        hba hbaVar = this.j2[0];
-        if (hbaVar != null) {
-            this.k2.U = null;
-            hbaVar.dismiss();
+    @Override // wue
+    public final Paint c(String str) {
+        return str.equals("paintDivider") ? this.a.C0 : ave.W0(str);
+    }
+
+    @Override // wue
+    public final oca d() {
+        return ave.X;
+    }
+
+    @Override // wue
+    public final boolean e() {
+        return oia.B0;
+    }
+
+    @Override // wue
+    public final int f(int i) {
+        return h(i);
+    }
+
+    @Override // wue
+    public final boolean g() {
+        return false;
+    }
+
+    @Override // wue
+    public final Drawable getDrawable(String str) {
+        ti1 ti1Var = this.a;
+        Drawable drawable = ti1Var.B0;
+        Drawable drawable2 = ti1Var.A0;
+        if (str.equals("drawableMsgIn")) {
+            return ti1Var.w0;
         }
+        if (str.equals("drawableMsgInSelected")) {
+            return ti1Var.x0;
+        }
+        if (str.equals("drawableMsgOut")) {
+            return ti1Var.y0;
+        }
+        if (str.equals("drawableMsgOutSelected")) {
+            return ti1Var.z0;
+        }
+        if (str.equals("drawableMsgOutCheckRead")) {
+            drawable2.setColorFilter(h(ave.wb), PorterDuff.Mode.MULTIPLY);
+            return drawable2;
+        }
+        if (str.equals("drawableMsgOutHalfCheck")) {
+            drawable.setColorFilter(h(ave.wb), PorterDuff.Mode.MULTIPLY);
+            return drawable;
+        }
+        wue wueVar = ti1Var.u0;
+        return wueVar != null ? wueVar.getDrawable(str) : ave.R0(str);
+    }
+
+    @Override // wue
+    public final int h(int i) {
+        ti1 ti1Var = this.a;
+        SparseIntArray sparseIntArray = ti1Var.v0;
+        int indexOfKey = sparseIntArray.indexOfKey(i);
+        if (indexOfKey >= 0) {
+            return sparseIntArray.valueAt(indexOfKey);
+        }
+        wue wueVar = ti1Var.u0;
+        return wueVar != null ? wueVar.h(i) : ave.v0(null, i, false);
+    }
+
+    @Override // wue
+    public final int j(int i) {
+        return h(i);
+    }
+
+    @Override // wue
+    public final void i(int i, int i2) {
     }
 }

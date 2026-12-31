@@ -1,32 +1,10 @@
 // default package
 
-import android.os.Build;
+import java.util.Arrays;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public abstract class qp {
-    public static final HashSet c = new HashSet();
-    public final String a;
-    public final String b;
-
-    public qp(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        c.add(this);
-    }
-
-    public boolean a() {
-        return Build.VERSION.SDK_INT >= 33;
-    }
-
-    public boolean b() {
-        HashSet hashSet = op.a;
-        String str = this.b;
-        if (hashSet.contains(str)) {
-            return true;
-        }
-        String str2 = Build.TYPE;
-        return ("eng".equals(str2) || "userdebug".equals(str2)) && hashSet.contains(str.concat(":dev"));
-    }
+    public static final HashSet a = new HashSet(Arrays.asList(j8g.a.l0()));
 }

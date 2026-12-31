@@ -1,103 +1,76 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import java.util.Iterator;
-import java.util.LinkedHashSet;
-import java.util.Map;
-import java.util.Set;
-import org.telegram.tgnet.TLObject;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class vsa {
-    public final x93 a;
-    public final wsa b;
-    public final Context c;
-    public final String d;
-    public final grb e;
-    public final LinkedHashSet f;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class vsa extends GestureDetector.SimpleOnGestureListener {
+    public final /* synthetic */ View a;
+    public final /* synthetic */ ArrayList b;
+    public final /* synthetic */ wsa c;
+    public final /* synthetic */ im0 d;
 
-    public vsa(Context context, String str, Set set, x93 x93Var, wsa wsaVar) {
-        set.getClass();
-        du8 du8Var = new du8((byte) 1, context, str);
-        this.a = x93Var;
-        this.b = wsaVar;
-        this.c = context;
-        this.d = str;
-        this.e = new grb(du8Var);
-        this.f = set == ysa.a ? null : new LinkedHashSet(set);
+    public vsa(im0 im0Var, View view, ArrayList arrayList, wsa wsaVar) {
+        this.d = im0Var;
+        this.a = view;
+        this.b = arrayList;
+        this.c = wsaVar;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x0063, code lost:
-    
-        if (r4.isEmpty() == false) goto L35;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0048  */
-    /* JADX WARN: Removed duplicated region for block: B:15:0x004b  */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x002e  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x001f  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object a(Object obj, xy2 xy2Var) {
-        usa usaVar;
-        Object obj2;
-        int i;
-        if (xy2Var instanceof usa) {
-            usaVar = (usa) xy2Var;
-            int i2 = usaVar.d;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                usaVar.d = i2 - TLObject.FLAG_31;
-                obj2 = usaVar.b;
-                i = usaVar.d;
-                boolean z = true;
-                if (i != 0) {
-                    wzh.b(obj2);
-                    usaVar.a = this;
-                    usaVar.d = 1;
-                    obj2 = this.a.invoke(obj, usaVar);
-                    sz2 sz2Var = sz2.a;
-                    if (obj2 == sz2Var) {
-                        return sz2Var;
-                    }
-                } else {
-                    if (i != 1) {
-                        rfe.b("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    this = usaVar.a;
-                    wzh.b(obj2);
-                }
-                if (((Boolean) obj2).booleanValue()) {
-                    return Boolean.FALSE;
-                }
-                LinkedHashSet linkedHashSet = this.f;
-                grb grbVar = this.e;
-                if (linkedHashSet != null) {
-                    SharedPreferences sharedPreferences = (SharedPreferences) grbVar.getValue();
-                    if (!linkedHashSet.isEmpty()) {
-                        Iterator it = linkedHashSet.iterator();
-                        while (it.hasNext()) {
-                            if (sharedPreferences.contains((String) it.next())) {
-                                break;
-                            }
-                        }
-                    }
-                    z = false;
-                    return Boolean.valueOf(z);
-                }
-                Map<String, ?> all = ((SharedPreferences) grbVar.getValue()).getAll();
-                all.getClass();
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        int x = (int) motionEvent.getX();
+        int y = (int) motionEvent.getY();
+        View view = this.a;
+        int scrollY = view.getScrollY() + y;
+        int paddingLeft = x - view.getPaddingLeft();
+        int paddingTop = scrollY - view.getPaddingTop();
+        im0 im0Var = this.d;
+        int i = paddingLeft - im0Var.b;
+        int i2 = paddingTop - im0Var.c;
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            if (((ssa) obj).getBounds().contains(i, i2)) {
+                im0Var.a = true;
+                return true;
             }
         }
-        usaVar = new usa(this, xy2Var);
-        obj2 = usaVar.b;
-        i = usaVar.d;
-        boolean z2 = true;
-        if (i != 0) {
+        return false;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+        im0 im0Var = this.d;
+        if (im0Var.a) {
+            View view = this.a;
+            view.playSoundEffect(0);
+            im0Var.a = false;
+            int x = (int) motionEvent.getX();
+            int scrollY = view.getScrollY() + ((int) motionEvent.getY());
+            int paddingLeft = x - view.getPaddingLeft();
+            int paddingTop = scrollY - view.getPaddingTop();
+            int i = paddingLeft - im0Var.b;
+            int i2 = paddingTop - im0Var.c;
+            ArrayList arrayList = this.b;
+            int size = arrayList.size();
+            int i3 = 0;
+            while (i3 < size) {
+                Object obj = arrayList.get(i3);
+                i3++;
+                ssa ssaVar = (ssa) obj;
+                if (ssaVar.getBounds().contains(i, i2)) {
+                    this.c.k(ssaVar, i, i2);
+                    return true;
+                }
+            }
         }
-        if (((Boolean) obj2).booleanValue()) {
-        }
+        return false;
     }
 }

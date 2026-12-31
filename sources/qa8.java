@@ -1,83 +1,46 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import android.widget.TextView;
-import java.io.Serializable;
-import java.util.HashMap;
-import org.telegram.ui.Components.EditTextBoldCursor;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class qa8 implements yjf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xb8 b;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class qa8 implements TextWatcher {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ EditTextBoldCursor b;
-    public final /* synthetic */ Serializable c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ ax7 e;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public qa8(meb mebVar, int[] iArr, TextView textView, EditTextBoldCursor editTextBoldCursor) {
-        this.e = mebVar;
-        this.c = iArr;
-        this.d = textView;
-        this.b = editTextBoldCursor;
+    public /* synthetic */ qa8(xb8 xb8Var, byte b) {
+        this.a = b;
+        this.b = xb8Var;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        switch (this.a) {
-            case 0:
-                mb8 mb8Var = (mb8) this.e;
-                String str = (String) this.c;
-                boolean z = ((HashMap) this.d) == mb8Var.x1;
-                EditTextBoldCursor editTextBoldCursor = this.b;
-                mb8Var.X0(editTextBoldCursor, str, editable, z);
-                int intValue = ((Integer) editTextBoldCursor.getTag()).intValue();
-                EditTextBoldCursor editTextBoldCursor2 = mb8Var.c0[intValue];
-                if (intValue == 6) {
-                    mb8Var.Z0(true);
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // yjf
+    public final void a(Object obj) {
         byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        switch (this.a) {
+        xb8 xb8Var = this.b;
+        switch (b) {
             case 0:
+                xb8Var.getClass();
+                xb8Var.o3 = ((Long) obj).longValue();
+                wa8 wa8Var = xb8Var.F1;
+                if (wa8Var != null) {
+                    wa8Var.R(true);
+                    xb8Var.F1.S2();
+                }
+                xb8Var.b0(true);
                 break;
             default:
-                if (((int[]) this.c)[0] == 2) {
-                    ((meb) this.e).A0((TextView) this.d, this.b.getText().toString(), false);
+                osd osdVar = (osd) obj;
+                if (osdVar != null) {
+                    xb8Var.m3 = osdVar;
+                    gg7.w1(xb8Var.g2).I0().G(xb8Var.f1, osdVar, new i75(xb8Var, osdVar, (byte) 22));
                     break;
+                } else {
+                    efb efbVar = xb8Var.n0;
+                    if (efbVar != null) {
+                        efbVar.n1 = false;
+                        efbVar.U();
+                        break;
+                    }
                 }
                 break;
         }
-    }
-
-    public qa8(mb8 mb8Var, EditTextBoldCursor editTextBoldCursor, String str, HashMap hashMap) {
-        this.e = mb8Var;
-        this.b = editTextBoldCursor;
-        this.c = str;
-        this.d = hashMap;
-    }
-
-    private final void a(Editable editable) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

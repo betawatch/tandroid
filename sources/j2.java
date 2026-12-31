@@ -1,13 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class j2 {
-    public static final j2 b = new j2(new i2("Failure occurred while trying to finish a future.", (byte) 0));
-    public final Throwable a;
+public final class j2 extends Throwable {
+    public final /* synthetic */ byte a;
 
-    public j2(Throwable th) {
-        th.getClass();
-        this.a = th;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ j2(String str, byte b) {
+        super(str);
+        this.a = b;
+    }
+
+    @Override // java.lang.Throwable
+    public final Throwable fillInStackTrace() {
+        byte b = this.a;
+        return this;
     }
 }

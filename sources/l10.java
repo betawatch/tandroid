@@ -1,336 +1,237 @@
 // default package
 
+import android.content.ContentResolver;
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stars;
+import android.content.Intent;
+import android.media.AudioDeviceInfo;
+import android.media.AudioManager;
+import android.os.Build;
+import android.provider.Settings;
+import android.util.Pair;
+import android.util.SparseArray;
+import j$.util.Objects;
+import java.util.HashSet;
+import java.util.List;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class l10 extends d01 implements g15 {
-    public final long R1;
-    public final f10 S1;
-    public final LinearLayout T1;
-    public final g10 U1;
-    public final TextView V1;
-    public final i10 W1;
-    public d15 X1;
-    public f8f Y1;
-    public int Z1;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class l10 {
+    public static final wd9 e;
+    public static final l10 f;
+    public static final wd9 g;
+    public static final zr5 h;
+    public final SparseArray a = new SparseArray();
+    public final int b;
+    public final vr5 c;
+    public final vr5 d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r12v1 */
-    /* JADX WARN: Type inference failed for: r12v2, types: [int[], java.lang.String, ume] */
-    /* JADX WARN: Type inference failed for: r12v25 */
-    public l10(Context context, ule uleVar, long j, TL_stars.StarGift starGift, ArrayList arrayList, c45 c45Var, boolean z) {
-        super(context, null, false, false, 1, uleVar);
-        sd0 sd0Var;
-        bxb bxbVar;
-        ?? r12;
-        Context context2;
-        ule uleVar2;
-        od6 od6Var;
-        long j2 = starGift.id;
-        this.R1 = j2;
-        this.D1 = nm.M(6.0f);
-        this.t1 = 0.2f;
-        p0(so2.f(0.1f, yle.u0(yle.c5, this.K0), yle.u0(yle.b5, this.K0)));
-        D();
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.T1 = linearLayout;
-        byte b = 1;
-        linearLayout.setOrientation(1);
-        linearLayout.setClipChildren(false);
-        linearLayout.setClipToPadding(false);
-        linearLayout.setClickable(true);
-        f10 f10Var = new f10(this, context);
-        this.S1 = f10Var;
-        linearLayout.addView(f10Var);
-        w61 w61Var = new w61(uleVar, context, true);
-        w61Var.f();
-        FrameLayout.LayoutParams d = euh.d(-1, 48.0f, 80, 16.0f, 16.0f, 16.0f, 16.0f);
-        int i = d.leftMargin;
-        int i2 = this.v0;
-        d.leftMargin = i + i2;
-        d.rightMargin += i2;
-        this.b.addView(w61Var, d);
-        ch9 ch9Var = this.m1;
-        int i3 = this.v0;
-        ch9Var.setPadding(i3, 0, i3, nm.M(64.0f));
-        this.Y1.O(false);
-        int i4 = z ? ex7.w3 : ex7.l3;
-        this.X1 = h15.c(this.a).l(j2, this);
-        g10 g10Var = new g10(this, context, uleVar, new qz(this, (byte) 3), new z20(b), new z20(b), new z20(b), new z20(b), new z20(b), new z20(b), i4);
-        this.U1 = g10Var;
-        g10Var.d(new x3b(1, 1));
-        g10Var.setPreviewingAttributes(arrayList);
-        g10Var.removeView(g10Var.U);
-        f10Var.addView(g10Var, 0, euh.e(-1, i4, 48));
-        cg0 cg0Var = new cg0(context);
-        cg0Var.setRoundRadius(nm.M(45.0f));
-        f10Var.addView(cg0Var, euh.d(90, 90.0f, 49, 0.0f, 42.0f, 0.0f, 0.0f));
-        int i5 = this.a;
-        if (j == 0) {
-            k2d b2 = mk7.w1(i5).b2(Long.valueOf(t9f.h(this.a).e()));
-            sd0Var = new sd0(0, b2);
-            bxbVar = b2;
-        } else if (j > 0) {
-            k2d b22 = mk7.w1(i5).b2(Long.valueOf(j));
-            sd0Var = new sd0(0, b22);
-            bxbVar = b22;
-        } else {
-            bxb O0 = mk7.w1(i5).O0(Long.valueOf(-j));
-            sd0Var = new sd0(O0);
-            bxbVar = O0;
+    static {
+        wd9 u = vr5.u(12);
+        e = u;
+        f = new l10(vr5.u(k10.d), u, wd9.e);
+        Object[] objArr = {2, 5, 6};
+        q5i.a(3, objArr);
+        g = vr5.o(3, objArr);
+        yq yqVar = new yq(4, (byte) 6);
+        yqVar.y(5, 6);
+        yqVar.y(17, 6);
+        yqVar.y(7, 6);
+        yqVar.y(30, 10);
+        yqVar.y(18, 6);
+        yqVar.y(6, 8);
+        yqVar.y(8, 8);
+        yqVar.y(14, 8);
+        h = yqVar.e(true);
+    }
+
+    public l10(wd9 wd9Var, vr5 vr5Var, List list) {
+        for (int i = 0; i < wd9Var.d; i++) {
+            k10 k10Var = (k10) wd9Var.get(i);
+            this.a.put(k10Var.a, k10Var);
         }
-        cg0Var.g(bxbVar, sd0Var);
-        TextView textView = new TextView(context);
-        this.V1 = textView;
-        nu8.w(textView, 1, 21.0f);
-        textView.setText(gj3.s(j != 0 ? j : t9f.h(this.a).e()));
-        textView.setGravity(17);
-        textView.setTextColor(-1);
-        textView.setPadding(0, 0, nm.M(36.0f), 0);
-        textView.setSingleLine();
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setMaxLines(1);
-        f10Var.addView(textView, euh.d(-2, -2.0f, 81, 16.0f, 0.0f, 16.0f, 40.0f));
-        TextView textView2 = new TextView(context);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setPadding(nm.M(8.0f), nm.M(8.0f), nm.M(8.0f), nm.M(8.0f));
-        textView2.setGravity(17);
-        textView2.setTextColor(-1342177281);
-        if (z) {
-            textView2.setText(fj6.M0(2131749674, null));
-            context2 = context;
-            r12 = 0;
-            uleVar2 = uleVar;
-        } else {
-            textView2.setText(nm.J2(fj6.M0(2131750229, null), false, nm.M(2.6666667f), nm.M(1.0f)));
-            r12 = 0;
-            context2 = context;
-            uleVar2 = uleVar;
-            textView2.setOnClickListener(new z00(context, uleVar, j, starGift, arrayList));
-            u0i.b(textView2, 0.02f, 1.5f);
+        int i2 = 0;
+        for (int i3 = 0; i3 < this.a.size(); i3++) {
+            i2 = Math.max(i2, ((k10) this.a.valueAt(i3)).b);
         }
-        f10Var.addView(textView2, euh.d(-1, -2.0f, 87, 16.0f, 0.0f, 16.0f, 12.0f));
-        LinearLayout linearLayout2 = new LinearLayout(context2);
-        linearLayout2.setOrientation(0);
-        linearLayout2.setGravity(17);
-        linearLayout2.setClickable(true);
-        h10 h10Var = new h10(this.a, uleVar2, context2);
-        h10Var.h0 = true;
-        ule uleVar3 = uleVar2;
-        h10Var.h(starGift, true, false, false, false, false);
-        h10Var.setImageSize(nm.M(84.0f));
-        h10Var.setImageLayer(7);
-        h10Var.N.setVisibility(8);
-        h10Var.e.g(r12);
-        h10Var.setRibbonTextOneOf(this.X1.d.availability_total);
-        linearLayout2.addView(h10Var, euh.l(0.0f, ex7.A1, ex7.A1));
-        ImageView imageView = new ImageView(context);
-        imageView.setImageResource(R.drawable.ic_ab_back);
-        imageView.setScaleX(-1.0f);
-        ane.s(imageView, yle.g6, uleVar3, PorterDuff.Mode.SRC_IN);
-        linearLayout2.addView(imageView, euh.q(24, 24, 0.0f, 16, 12, 0, 12, 0));
-        i10 i10Var = new i10(this, context, this.a, uleVar3);
-        this.W1 = i10Var;
-        i10Var.d.removeView(i10Var.H);
-        i10Var.h0 = true;
-        i10Var.h(starGift, true, false, false, false, false);
-        i10Var.setImageSize(nm.M(100.0f));
-        i10Var.setImageLayer(7);
-        i10Var.N.setVisibility(8);
-        i10Var.e.g(r12);
-        i10Var.setRibbonTextOneOf(this.X1.d.availability_total);
-        i10Var.setRibbonText(fj6.M0(2131750199, r12));
-        linearLayout2.addView(i10Var, euh.l(0.0f, ex7.A1, ex7.A1));
-        TextView textView3 = new TextView(context);
-        textView3.setTextSize(1, 13.0f);
-        textView3.setGravity(17);
-        textView3.setText(fj6.M0(2131749697, r12));
-        int i6 = yle.s6;
-        ane.X(textView3, i6, uleVar3);
-        float i7 = Utilities.i(starGift.availability_remains / starGift.availability_total, 1.0f, 0.0f);
-        FrameLayout frameLayout = new FrameLayout(context);
-        int M = nm.M(14.0f);
-        int i8 = yle.X5;
-        int u0 = yle.u0(i8, uleVar3);
-        int i9 = yle.A6;
-        Drawable Z = yle.Z(M, so2.f(0.2f, u0, yle.u0(i9, uleVar3)));
-        frameLayout.setBackground(Z);
-        vme o = ane.o(frameLayout, true);
-        o.d = Z;
-        o.e = r12;
-        o.f = r12;
-        ume umeVar = new ume();
-        o.e = umeVar;
-        umeVar.c(i8, i9, 3, 0.2f, uleVar3);
-        umeVar.g = ane.t(Z);
-        TextView textView4 = new TextView(context);
-        textView4.setTextSize(1, 13.0f);
-        textView4.setGravity(19);
-        textView4.setTypeface(nm.o());
-        ane.X(textView4, i9, uleVar3);
-        textView4.setText(fj6.H(',', "Gift2AvailabilityLeft", starGift.availability_remains));
-        TextView m = nu8.m(frameLayout, textView4, euh.d(-1, -1.0f, 3, 11.0f, 0.0f, 11.0f, 0.0f), context);
-        m.setTextSize(1, 13.0f);
-        m.setGravity(21);
-        m.setTypeface(nm.o());
-        ane.X(m, i9, uleVar3);
-        m.setText(fj6.H(',', "Gift2AvailabilitySold", starGift.availability_total - starGift.availability_remains));
-        frameLayout.addView(m, euh.d(-1, -1.0f, 5, 11.0f, 0.0f, 11.0f, 0.0f));
-        View j10Var = new j10(context, i7);
-        int M2 = nm.M(14.0f);
-        int i10 = yle.xi;
-        Drawable Z2 = yle.Z(M2, yle.u0(i10, uleVar3));
-        wme M3 = ane.M(i10);
-        j10Var.setBackground(Z2);
-        ane.j(j10Var, Z2, M3, null, uleVar3);
-        frameLayout.addView(j10Var, euh.e(-1, -1, ex7.D1));
-        k10 k10Var = new k10(context, i7);
-        k10Var.setWillNotDraw(false);
-        frameLayout.addView(k10Var, euh.e(-1, -1, ex7.D1));
-        TextView textView5 = new TextView(context);
-        textView5.setTextSize(1, 13.0f);
-        textView5.setGravity(19);
-        textView5.setTypeface(nm.o());
-        textView5.setTextColor(-1);
-        textView5.setText(fj6.H(',', "Gift2AvailabilityLeft", starGift.availability_remains));
-        k10Var.addView(textView5, euh.d(-1, -1.0f, 3, 11.0f, 0.0f, 11.0f, 0.0f));
-        TextView textView6 = new TextView(context);
-        textView6.setTextSize(1, 13.0f);
-        textView6.setGravity(21);
-        textView6.setTypeface(nm.o());
-        textView6.setTextColor(-1);
-        textView6.setText(fj6.H(',', "Gift2AvailabilitySold", starGift.availability_total - starGift.availability_remains));
-        k10Var.addView(textView6, euh.d(-1, -1.0f, 5, 11.0f, 0.0f, 11.0f, 0.0f));
-        d15 d15Var = this.X1;
-        if (d15Var == null || d15Var.f == null) {
-            od6Var = null;
-        } else {
-            od6Var = new od6(context, null);
-            od6Var.setTextSize(1, 13.0f);
-            od6Var.setGravity(17);
-            ane.X(od6Var, i6, uleVar3);
-            od6Var.setText(nm.W2(fj6.V(null, null, 2131750238, fj6.E(starGift.availability_total, ','), Integer.valueOf(this.X1.f.total_rounds), Integer.valueOf(starGift.gifts_per_round), nm.J2(nm.S2(fj6.M0(2131750237, null), -1, 0, new x00(context, uleVar3, starGift, (byte) 1), null), true, nm.M(2.6666667f), nm.M(1.0f)))));
-            ane.G(od6Var, yle.D6, uleVar3);
+        this.b = i2;
+        this.c = vr5.q(vr5Var);
+        this.d = vr5.q(list);
+    }
+
+    public static wd9 a(int[] iArr, int i) {
+        tr5 p = vr5.p();
+        if (iArr == null) {
+            iArr = new int[0];
         }
+        for (int i2 : iArr) {
+            p.c(new k10(i2, i));
+        }
+        return p.g();
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:45:0x00c3, code lost:
+    
+        if (r0.equals("Xiaomi") == false) goto L50;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static l10 b(Context context, Intent intent, i10 i10Var, AudioDeviceInfo audioDeviceInfo, List list) {
+        AudioManager e2 = f20.e(context);
+        if (audioDeviceInfo == null) {
+            audioDeviceInfo = Build.VERSION.SDK_INT >= 33 ? v4.f(e2, i10Var) : null;
+        }
+        vr5 b = audioDeviceInfo != null ? sra.b(audioDeviceInfo) : e;
+        if (Build.VERSION.SDK_INT >= 33 && (pjf.T(context) || context.getPackageManager().hasSystemFeature("android.hardware.type.automotive"))) {
+            return v4.e(e2, i10Var, b, list);
+        }
+        for (AudioDeviceInfo audioDeviceInfo2 : audioDeviceInfo == null ? e2.getDevices(2) : new AudioDeviceInfo[]{audioDeviceInfo}) {
+            if (hth.a(audioDeviceInfo2.getType())) {
+                return new l10(vr5.u(k10.d), b, list);
+            }
+        }
+        gs5 gs5Var = new gs5(4);
+        gs5Var.f(2);
+        if (Build.VERSION.SDK_INT >= 29 && (pjf.T(context) || context.getPackageManager().hasSystemFeature("android.hardware.type.automotive"))) {
+            gs5Var.g(re.h(i10Var));
+            return new l10(a(h1i.f(gs5Var.h()), 10), b, list);
+        }
+        ContentResolver contentResolver = context.getContentResolver();
+        boolean z = Settings.Global.getInt(contentResolver, "use_external_surround_sound_flag", 0) == 1;
         if (!z) {
-            linearLayout.addView(linearLayout2, euh.k(0.0f, 20.0f, 0.0f, 10.0f, -1, -2));
-            linearLayout.addView(textView3, euh.k(40.0f, 0.0f, 40.0f, 15.0f, -1, -2));
-            linearLayout.addView(frameLayout, euh.k(14.0f, 18.0f, 14.0f, 10.0f, -1, 28));
-            if (od6Var != null) {
-                linearLayout.addView(od6Var, euh.k(40.0f, 0.0f, 40.0f, 32.0f, -1, -2));
+            String str = Build.MANUFACTURER;
+            if (!str.equals("Amazon")) {
             }
-            int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
-            d15 d15Var2 = this.X1;
-            if (d15Var2 == null || !d15Var2.g(currentTime)) {
-                w61Var.i(fj6.M0(2131750225, null), false, true);
-            } else {
-                w61Var.i(fj6.M0(2131750220, null), false, true);
+        }
+        if (Settings.Global.getInt(contentResolver, "external_surround_sound_enabled", 0) == 1) {
+            gs5Var.g(g);
+        }
+        if (intent == null || z || intent.getIntExtra("android.media.extra.AUDIO_PLUG_STATE", 0) != 1) {
+            return new l10(a(h1i.f(gs5Var.h()), 10), b, list);
+        }
+        int[] intArrayExtra = intent.getIntArrayExtra("android.media.extra.ENCODINGS");
+        if (intArrayExtra != null) {
+            gs5Var.g(h1i.a(intArrayExtra));
+        }
+        return new l10(a(h1i.f(gs5Var.h()), intent.getIntExtra("android.media.extra.MAX_CHANNEL_COUNT", 10)), b, list);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:43:0x00ca, code lost:
+    
+        if (r8 != 5) goto L62;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:33:0x00ec  */
+    /* JADX WARN: Removed duplicated region for block: B:36:? A[RETURN, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Pair c(i10 i10Var, qq4 qq4Var) {
+        String str = qq4Var.t;
+        int i = qq4Var.O;
+        int i2 = qq4Var.N;
+        str.getClass();
+        int c = rj7.c(str, qq4Var.l);
+        Integer valueOf = Integer.valueOf(c);
+        zr5 zr5Var = h;
+        if (!zr5Var.containsKey(valueOf)) {
+            return null;
+        }
+        int i3 = 6;
+        SparseArray sparseArray = this.a;
+        if (c == 18 && !pjf.l(sparseArray, 18)) {
+            c = 6;
+        } else if ((c == 8 && !pjf.l(sparseArray, 8)) || (c == 30 && !pjf.l(sparseArray, 30))) {
+            c = 7;
+        }
+        if (!pjf.l(sparseArray, c)) {
+            return null;
+        }
+        k10 k10Var = (k10) sparseArray.get(c);
+        k10Var.getClass();
+        int i4 = k10Var.b;
+        hs5 hs5Var = k10Var.c;
+        boolean z = false;
+        if (i2 == -1 || c == 18) {
+            int i5 = qq4Var.P;
+            if (i5 == -1) {
+                i5 = 48000;
             }
-            d15 d15Var3 = this.X1;
-            if (d15Var3 != null && d15Var3.f != null) {
-                boolean g = d15Var3.g(currentTime);
-                d15 d15Var4 = this.X1;
-                if (g) {
-                    w61Var.g(fj6.a0(null, null, 2131750215, fj6.c0(d15Var4.f.start_date - currentTime)), false);
+            int i6 = k10Var.a;
+            if (hs5Var == null) {
+                if (Build.VERSION.SDK_INT >= 29) {
+                    i4 = re.l(i6, i5, i10Var);
                 } else {
-                    w61Var.g(fj6.a0(null, null, 2131750201, fj6.c0(d15Var4.f.end_date - currentTime)), false);
+                    Object obj = zr5Var.get(Integer.valueOf(i6));
+                    i4 = ((Integer) (obj != null ? obj : 0)).intValue();
                 }
             }
-            w61Var.setOnClickListener(new z00(this, j, context, uleVar3, c45Var, (byte) 1));
-            return;
-        }
-        if (context != null) {
-            TextView textView7 = new TextView(context);
-            textView7.setTypeface(nm.o());
-            textView7.setGravity(17);
-            textView7.setText(fj6.a0(null, null, 2131749675, starGift.title));
-            textView7.setTextSize(1, 20.0f);
-            ane.X(textView7, i9, uleVar3);
-            linearLayout.addView(textView7, euh.t(-1, -2, 17, 20, 14, 20, 6));
-            TextView textView8 = new TextView(context);
-            textView8.setGravity(17);
-            sh4.u(14.0f, 2131749673, 1, textView8, null);
-            ane.X(textView8, i9, uleVar3);
-            linearLayout.addView(textView8, euh.t(-1, -2, 17, 20, 0, 20, 16));
-            ev8 ev8Var = new ev8(context, uleVar3);
-            ev8Var.a.l(fj6.M0(2131749681, null), false);
-            ev8Var.b.setText(fj6.M0(2131749680, null));
-            ev8Var.d.setVisibility(8);
-            ImageView imageView2 = ev8Var.c;
-            imageView2.setImageResource(R.drawable.msg_emoji_gem);
-            PorterDuff.Mode mode = PorterDuff.Mode.SRC_ATOP;
-            ane.s(imageView2, i9, uleVar3, mode);
-            linearLayout.addView(ev8Var, euh.k(6.0f, 0.0f, 6.0f, -2.0f, -1, -2));
-            ev8 ev8Var2 = new ev8(context, uleVar3);
-            ev8Var2.a.l(fj6.M0(2131749679, null), false);
-            ev8Var2.b.setText(fj6.M0(2131749678, null));
-            ev8Var2.d.setVisibility(8);
-            ImageView imageView3 = ev8Var2.c;
-            imageView3.setImageResource(R.drawable.menu_feature_cover_24);
-            ane.s(imageView3, i9, uleVar3, mode);
-            linearLayout.addView(ev8Var2, euh.k(6.0f, 0.0f, 6.0f, -2.0f, -1, -2));
-            ev8 ev8Var3 = new ev8(context, uleVar3);
-            ev8Var3.a.l(fj6.M0(2131749677, null), false);
-            ev8Var3.b.setText(fj6.M0(2131749676, null));
-            ev8Var3.d.setVisibility(8);
-            ImageView imageView4 = ev8Var3.c;
-            imageView4.setImageResource(R.drawable.menu_verification);
-            ane.s(imageView4, i9, uleVar3, mode);
-            linearLayout.addView(ev8Var3, euh.k(6.0f, 0.0f, 6.0f, 14.0f, -1, -2));
-        }
-        w61Var.i(v4b.k2(fj6.M0(2131743303, null)), false, true);
-        w61Var.setOnClickListener(new j1(this, (byte) 14));
-    }
-
-    @Override // d01
-    public final bh9 C0(ch9 ch9Var) {
-        f8f f8fVar = new f8f(this.m1, getContext(), this.a, 0, true, new d(this, (byte) 12), this.K0);
-        this.Y1 = f8fVar;
-        f8fVar.r = false;
-        return f8fVar;
-    }
-
-    @Override // d01
-    public final CharSequence F0() {
-        return "";
-    }
-
-    @Override // dz0, android.app.Dialog, android.content.DialogInterface, zh0
-    public final void dismiss() {
-        h15.c(this.a).n(this.R1, this);
-        super.dismiss();
-    }
-
-    @Override // dz0
-    public final void m0() {
-        super.m0();
-        try {
-            int f = so2.f(0.1f, yle.u0(yle.c5, this.K0), yle.u0(yle.b5, this.K0));
-            if (f != this.Z1) {
-                this.Z1 = f;
-                p0(f);
+        } else {
+            if (!qq4Var.t.equals("audio/vnd.dts.uhd;profile=p2") || Build.VERSION.SDK_INT >= 33) {
+                k10 k10Var2 = k10.d;
+                if (hs5Var != null) {
+                    int v = i != -1 ? i : pjf.v(i2);
+                    if (v != 0) {
+                        z = hs5Var.contains(Integer.valueOf(v));
+                    }
+                } else if (i2 <= i4) {
+                    z = true;
+                }
+                if (!z) {
+                    return null;
+                }
+            } else if (i2 > 10) {
+                return null;
             }
-        } catch (Exception e) {
-            ug4.g(e, true);
+            i4 = i2;
+        }
+        int i7 = Build.VERSION.SDK_INT;
+        if (i7 <= 28) {
+            if (i4 == 7) {
+                i3 = 8;
+            } else if (i4 != 3) {
+                if (i4 != 4) {
+                }
+            }
+            HashSet hashSet = xw6.a;
+            if (i7 <= 26 && "fugu".equals(Build.DEVICE) && i3 == 1) {
+                i3 = 2;
+            }
+            if (i != -1 || i2 != i3) {
+                i = pjf.v(i3);
+            }
+            if (i != 0) {
+                return null;
+            }
+            return Pair.create(Integer.valueOf(c), Integer.valueOf(i));
+        }
+        i3 = i4;
+        HashSet hashSet2 = xw6.a;
+        if (i7 <= 26) {
+            i3 = 2;
+        }
+        if (i != -1) {
+        }
+        i = pjf.v(i3);
+        if (i != 0) {
         }
     }
 
-    @Override // g15
-    public final void q(d15 d15Var) {
-        this.X1 = d15Var;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof l10)) {
+            return false;
+        }
+        l10 l10Var = (l10) obj;
+        return pjf.n(this.a, l10Var.a) && this.b == l10Var.b && Objects.equals(this.c, l10Var.c) && Objects.equals(this.d, l10Var.d);
+    }
+
+    public final int hashCode() {
+        return Objects.hashCode(this.d) + ((Objects.hashCode(this.c) + ((pjf.o(this.a) + (this.b * 31)) * 31)) * 31);
+    }
+
+    public final String toString() {
+        return "AudioCapabilities[maxChannelCount=" + this.b + ", audioProfiles=" + this.a + ", speakerLayoutChannelMasks=" + this.c + ", spatializerChannelMasks=" + this.d + "]";
     }
 }

@@ -1,40 +1,103 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.widget.FrameLayout;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class o4b implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ r4b b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class o4b extends LinearLayout implements tue {
+    public final TextView[] a;
+    public final TextView[] b;
+    public final TextView[] c;
 
-    public /* synthetic */ o4b(r4b r4bVar, byte b) {
-        this.a = b;
-        this.b = r4bVar;
+    public o4b(Context context, int i) {
+        super(context);
+        int i2 = i << 1;
+        this.a = new TextView[i2];
+        this.b = new TextView[i2];
+        this.c = new TextView[i2];
+        setOrientation(1);
+        setPadding(pm.M(16.0f), 0, pm.M(16.0f), 0);
+        for (int i3 = 0; i3 < i; i3++) {
+            LinearLayout j = dd8.j(context, 0);
+            for (int i4 = 0; i4 < 2; i4++) {
+                LinearLayout j2 = dd8.j(context, 1);
+                LinearLayout j3 = dd8.j(context, 0);
+                int i5 = (i3 << 1) + i4;
+                this.a[i5] = new TextView(context);
+                this.b[i5] = new TextView(context);
+                this.c[i5] = new TextView(context);
+                this.a[i5].setTypeface(pm.o());
+                this.a[i5].setTextSize(1, 17.0f);
+                this.c[i5].setTextSize(1, 13.0f);
+                this.c[i5].setGravity(3);
+                this.b[i5].setTextSize(1, 13.0f);
+                this.b[i5].setPadding(pm.M(4.0f), 0, 0, 0);
+                j3.addView(this.a[i5]);
+                j3.addView(this.b[i5]);
+                j2.addView(j3);
+                j2.addView(this.c[i5]);
+                j.addView(j2, g2i.l(1.0f, -1, -2));
+            }
+            addView(j, g2i.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, 16.0f));
+        }
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        r4b r4bVar = this.b;
-        switch (b) {
-            case 0:
-                r4bVar.D0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                r4bVar.d(r4bVar.f0);
-                break;
-            case 1:
-                float y = h50.y((float) Math.pow((r5 * 2.0f) - 2.0f, 2.0d), 0.075f, ((Float) valueAnimator.getAnimatedValue()).floatValue(), 1.0f);
-                r4bVar.E0 = y;
-                FrameLayout frameLayout = r4bVar.b;
-                frameLayout.setScaleX(y);
-                frameLayout.setScaleY(r4bVar.E0);
-                r4bVar.invalidate();
-                break;
-            default:
-                r4bVar.D0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                r4bVar.d(r4bVar.f0);
-                break;
+    public final void a(String str, int i, String str2, String str3) {
+        this.a[i].setText(str);
+        this.b[i].setText(str2);
+        this.c[i].setText(str3);
+        updateColors();
+    }
+
+    public void setData(q4b q4bVar) {
+        TextView[] textViewArr = this.a;
+        textViewArr[0].setText(q4bVar.b);
+        textViewArr[1].setText(q4bVar.f);
+        textViewArr[2].setText(q4bVar.j);
+        textViewArr[3].setText(q4bVar.n);
+        TextView[] textViewArr2 = this.b;
+        textViewArr2[0].setText(q4bVar.c);
+        textViewArr2[0].setTag(Integer.valueOf(q4bVar.d ? ave.r6 : ave.j7));
+        textViewArr2[1].setText(q4bVar.g);
+        textViewArr2[1].setTag(Integer.valueOf(q4bVar.h ? ave.r6 : ave.j7));
+        textViewArr2[2].setText(q4bVar.k);
+        textViewArr2[2].setTag(Integer.valueOf(q4bVar.l ? ave.r6 : ave.j7));
+        textViewArr2[3].setText(q4bVar.o);
+        textViewArr2[3].setTag(Integer.valueOf(q4bVar.p ? ave.r6 : ave.j7));
+        TextView[] textViewArr3 = this.c;
+        textViewArr3[0].setText(q4bVar.a);
+        textViewArr3[1].setText(q4bVar.e);
+        textViewArr3[2].setText(q4bVar.i);
+        textViewArr3[3].setText(q4bVar.m);
+        updateColors();
+    }
+
+    @Override // tue
+    public final void updateColors() {
+        TextView[] textViewArr;
+        TextView[] textViewArr2;
+        TextView[] textViewArr3 = this.a;
+        if (textViewArr3 == null || (textViewArr = this.b) == null || (textViewArr2 = this.c) == null) {
+            return;
         }
+        for (int i = 0; i < textViewArr3.length; i++) {
+            TextView textView = textViewArr3[i];
+            int i2 = ave.A6;
+            textView.setTextColor(ave.v0(null, i2, false));
+            textViewArr2[i].setTextColor(ave.v0(null, ave.t6, false));
+            Integer num = (Integer) textViewArr[i].getTag();
+            if (num != null) {
+                textViewArr[i].setTextColor(ave.v0(null, num.intValue(), false));
+            } else {
+                textViewArr[i].setTextColor(ave.v0(null, i2, false));
+            }
+        }
+    }
+
+    @Override // tue
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,73 +1,186 @@
 // default package
 
 import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class woa extends FrameLayout {
-    public final cg0 a;
-    public final ooa b;
-    public final TextView c;
-    public long d;
-    public long e;
-    public final int f;
-    public final ule h;
+public final class woa extends t7 {
+    public final voa F0;
+    public boolean G0;
+    public p7 H0;
+    public boolean I0;
+    public boolean J0;
 
-    public woa(Context context, ule uleVar) {
-        super(context);
-        this.f = t9f.w0;
-        this.h = uleVar;
-        setWillNotDraw(false);
-        cg0 cg0Var = new cg0(context);
-        this.a = cg0Var;
-        cg0Var.setRoundRadius(nm.M(28.0f));
-        addView(cg0Var, euh.d(56, 56.0f, 49, 0.0f, 7.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        ane.X(textView, yle.d5, uleVar);
-        textView.setTextSize(1, 12.0f);
-        textView.setMaxLines(2);
-        textView.setGravity(49);
-        textView.setLines(2);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, euh.d(-1, -2.0f, 51, 6.0f, 66.0f, 6.0f, 0.0f));
-        this.b = new ooa(this, uleVar, (byte) 1);
-        int i = yle.c6;
-        Drawable W = yle.W(yle.v0(null, i, false), nm.M(2.0f), nm.M(2.0f));
-        wme M = ane.M(i);
-        setBackground(W);
-        ane.j(this, W, null, M, null);
+    public woa(Context context, voa voaVar, int i, int i2, boolean z, wue wueVar) {
+        super(context, null, i, i2, z, wueVar);
+        this.I0 = true;
+        this.J0 = true;
+        this.F0 = voaVar;
+        setDelegate(new toa(voaVar));
     }
 
-    public long getCurrentDialog() {
-        return this.d;
+    @Override // t7
+    public final void G() {
+        p7 p7Var = this.H0;
+        if (p7Var != null) {
+            p7Var.k(getSearchField());
+        }
     }
 
-    public long getCurrentTopic() {
-        return this.e;
+    @Override // t7
+    public final void H(boolean z) {
+        this.F0.a.V(z, true);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(103.0f), TLObject.FLAG_30));
+    @Override // t7
+    public final t7 L(p7 p7Var) {
+        this.H0 = p7Var;
+        return this;
     }
 
-    public void setAsNewBotForumTopic(boolean z) {
-        this.c.setText(fj6.M0(z ? 2131744958 : 2131744957, null));
-        cg0 cg0Var = this.a;
-        cg0Var.setAnimatedEmojiDrawable(null);
-        it4 it4Var = new it4(it4.k[0]);
-        r96 r96Var = new r96(1, null);
-        r96Var.a("");
-        r96Var.i = 1.8f;
-        wo2 wo2Var = new wo2(it4Var, r96Var, 0, 0);
-        wo2Var.x = true;
-        cg0Var.setImageDrawable(wo2Var);
+    @Override // t7
+    public final t7 N() {
+        O();
+        return this;
+    }
+
+    @Override // t7
+    public final t7 O() {
+        this.G0 = true;
+        this.F0.a.setSearchItem(this);
+        return this;
+    }
+
+    @Override // t7
+    public final void Q(CharSequence charSequence, boolean z) {
+        this.F0.a.setSearchFieldText(charSequence);
+    }
+
+    @Override // t7
+    public final boolean U(boolean z) {
+        poa poaVar = this.F0.a;
+        if (!poaVar.Q) {
+            return poaVar.V(z, true);
+        }
+        poaVar.y(z);
+        return false;
+    }
+
+    public final void Y() {
+        if (this.I0) {
+            return;
+        }
+        super.setVisibility(8);
+    }
+
+    public final void Z(boolean z, boolean z2) {
+        boolean z3 = this.I0;
+        voa voaVar = this.F0;
+        if (z3 == z) {
+            if (!z && !z2 && getVisibility() != 8) {
+                super.setVisibility(8);
+                voaVar.f = true;
+                voaVar.requestLayout();
+                return;
+            } else {
+                if (!z || getVisibility() == 0) {
+                    return;
+                }
+                super.setVisibility(0);
+                return;
+            }
+        }
+        this.I0 = z;
+        if (z) {
+            setEnabled(this.J0);
+            super.setVisibility(0);
+        } else {
+            this.J0 = isEnabled();
+            setEnabled(false);
+            if (!z2 || !isLaidOut() || !voaVar.isLaidOut()) {
+                super.setVisibility(8);
+            }
+        }
+        if (!z2 || !voaVar.a.N()) {
+            voaVar.f = true;
+        }
+        voaVar.requestLayout();
+    }
+
+    public voa getParentMenu() {
+        return this.F0;
+    }
+
+    @Override // t7
+    public EditTextBoldCursor getSearchField() {
+        return this.F0.a.getSearchField();
+    }
+
+    public p7 getSearchListener() {
+        return this.H0;
+    }
+
+    @Override // t7
+    public yoa getSubMenuOverlay() {
+        return this.F0.a.getMenuOverlay();
+    }
+
+    @Override // t7
+    public y57 getSubMenuOverlayHost() {
+        return this.F0.a;
+    }
+
+    @Override // t7
+    public final boolean j() {
+        voa voaVar = this.F0;
+        return !voaVar.b || voaVar.a.M();
+    }
+
+    @Override // t7
+    public final void o() {
+        this.F0.a.setSearchFieldText("");
+    }
+
+    @Override // t7
+    public void setSearchFieldCaption(CharSequence charSequence) {
+        this.F0.a.setSearchFieldCaption(charSequence);
+    }
+
+    @Override // t7
+    public void setSearchFieldHint(CharSequence charSequence) {
+        this.F0.a.setSearchFieldHint(charSequence);
+        setContentDescription(charSequence);
+    }
+
+    @Override // android.view.View
+    public void setVisibility(int i) {
+        voa voaVar = this.F0;
+        if (voaVar == null || i == 4) {
+            super.setVisibility(i);
+            return;
+        }
+        boolean z = false;
+        boolean z2 = i == 0;
+        poa poaVar = voaVar.a;
+        if (voaVar.isLaidOut() && poaVar.N() && (!voaVar.b || (poaVar.M() && poaVar.getActionModeFactor() > 0.0f))) {
+            z = true;
+        }
+        Z(z2, z);
+    }
+
+    @Override // t7
+    public final boolean v() {
+        return this.G0;
+    }
+
+    @Override // t7
+    public final boolean w() {
+        return this.F0.a.Q;
+    }
+
+    @Override // t7
+    public final boolean x() {
+        return this.F0.a.Q;
     }
 }

@@ -1,49 +1,73 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
+import java.util.concurrent.atomic.AtomicReferenceArray;
+import sun.misc.Unsafe;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class icg implements jdg {
-    public final byte a;
+public final class icg {
+    public static final /* synthetic */ AtomicIntegerFieldUpdater b;
+    public static final /* synthetic */ AtomicIntegerFieldUpdater c;
+    public static final /* synthetic */ long d;
+    public static final /* synthetic */ long e;
+    public static final /* synthetic */ long f;
+    public static final /* synthetic */ long g;
+    public final AtomicReferenceArray a = new AtomicReferenceArray(128);
+    private volatile /* synthetic */ int blockingTasksInBuffer$volatile;
+    private volatile /* synthetic */ int consumerIndex$volatile;
+    private volatile /* synthetic */ Object lastScheduledTask$volatile;
+    private volatile /* synthetic */ int producerIndex$volatile;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public icg(int i) {
-        this.a = i;
+    static {
+        Unsafe unsafe = jy.a;
+        f = unsafe.objectFieldOffset(icg.class.getDeclaredField("lastScheduledTask$volatile"));
+        b = AtomicIntegerFieldUpdater.newUpdater(icg.class, "producerIndex$volatile");
+        g = unsafe.objectFieldOffset(icg.class.getDeclaredField("producerIndex$volatile"));
+        e = unsafe.objectFieldOffset(icg.class.getDeclaredField("consumerIndex$volatile"));
+        c = AtomicIntegerFieldUpdater.newUpdater(icg.class, "blockingTasksInBuffer$volatile");
+        d = unsafe.objectFieldOffset(icg.class.getDeclaredField("blockingTasksInBuffer$volatile"));
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final Class annotationType() {
-        return jdg.class;
+    public final int a() {
+        return jy.a.getIntVolatile(this, g) - jy.a.getIntVolatile(this, e);
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final vqe b() {
+        vqe vqeVar;
+        while (true) {
+            Unsafe unsafe = jy.a;
+            long j = e;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile - unsafe.getIntVolatile(this, g) == 0) {
+                return null;
+            }
+            int i = intVolatile & ws7.K1;
+            icg icgVar = this;
+            if (unsafe.compareAndSwapInt(icgVar, j, intVolatile, intVolatile + 1) && (vqeVar = (vqe) icgVar.a.getAndSet(i, null)) != null) {
+                if (vqeVar.b) {
+                    c.decrementAndGet(icgVar);
+                }
+                return vqeVar;
+            }
+            this = icgVar;
         }
-        if (!(obj instanceof jdg)) {
-            return false;
+    }
+
+    public final vqe c(int i, boolean z) {
+        int i2 = i & ws7.K1;
+        AtomicReferenceArray atomicReferenceArray = this.a;
+        vqe vqeVar = (vqe) atomicReferenceArray.get(i2);
+        if (vqeVar != null && vqeVar.b == z) {
+            while (!atomicReferenceArray.compareAndSet(i2, vqeVar, null)) {
+                if (atomicReferenceArray.get(i2) != vqeVar) {
+                }
+            }
+            if (z) {
+                c.decrementAndGet(this);
+            }
+            return vqeVar;
         }
-        jdg jdgVar = (jdg) obj;
-        return this.a == jdgVar.zza() && bdg.a.equals(jdgVar.zzb());
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (bdg.a.hashCode() ^ 2041407134);
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + bdg.a + ')';
-    }
-
-    @Override // jdg
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override // jdg
-    public final bdg zzb() {
-        return bdg.a;
+        return null;
     }
 }

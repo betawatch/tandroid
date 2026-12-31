@@ -1,24 +1,30 @@
 // default package
 
-import android.os.SystemClock;
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class sr3 extends CharacterStyle implements UpdateAppearance {
-    public long a;
+public final class sr3 extends ll1 {
+    public float[] l;
 
-    public final float a(long j) {
-        if (this.a == 0) {
-            return 0.5f;
+    @Override // ll1
+    public final void e() {
+        super.e();
+        int size = this.d.size();
+        long j = 0;
+        for (int i = 0; i < size; i++) {
+            long j2 = ((kl1) this.d.get(i)).e;
+            if (j2 > j) {
+                j = j2;
+            }
         }
-        return (wr3.b(Math.max(0.0f, Math.min(1.0f, (j - r0) / 300.0f))) * 0.5f) + 0.5f;
-    }
-
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setAlpha((int) (a(SystemClock.uptimeMillis()) * textPaint.getAlpha()));
+        this.l = new float[size];
+        for (int i2 = 0; i2 < size; i2++) {
+            long j3 = ((kl1) this.d.get(i2)).e;
+            float[] fArr = this.l;
+            if (j == j3) {
+                fArr[i2] = 1.0f;
+            } else {
+                fArr[i2] = j / j3;
+            }
+        }
     }
 }

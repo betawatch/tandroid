@@ -1,55 +1,26 @@
 package j$.util.stream;
 
-import j$.util.Collection;
-import j$.util.List;
 import j$.util.Objects;
-import java.util.ArrayList;
+import j$.util.Spliterator;
+import java.util.Arrays;
+import java.util.function.IntFunction;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class j6 extends b6 {
-    public ArrayList d;
-
-    @Override // java.util.function.Consumer
-    /* renamed from: accept */
-    public final void x(Object obj) {
-        this.d.add(obj);
+public final class j6 extends a1 {
+    @Override // j$.util.stream.a
+    public final h2 J(a aVar, Spliterator spliterator, IntFunction intFunction) {
+        if (e7.SORTED.n(aVar.f)) {
+            return aVar.B(spliterator, false, intFunction);
+        }
+        int[] iArr = (int[]) ((d2) aVar.B(spliterator, true, intFunction)).b();
+        Arrays.sort(iArr);
+        return new c3(iArr);
     }
 
-    @Override // j$.util.stream.j5, j$.util.stream.n5
-    public final void end() {
-        List.-EL.sort(this.d, this.b);
-        long size = this.d.size();
-        n5 n5Var = this.a;
-        n5Var.n(size);
-        boolean z = this.c;
-        ArrayList arrayList = this.d;
-        if (z) {
-            int size2 = arrayList.size();
-            int i = 0;
-            while (i < size2) {
-                Object obj = arrayList.get(i);
-                i++;
-                if (n5Var.q()) {
-                    break;
-                } else {
-                    n5Var.x((n5) obj);
-                }
-            }
-        } else {
-            Objects.requireNonNull(n5Var);
-            Collection.-EL.a(arrayList, new j$.time.v((byte) 8, n5Var));
-        }
-        n5Var.end();
-        this.d = null;
-    }
-
-    @Override // j$.util.stream.j5, j$.util.stream.n5
-    public final void n(long j) {
-        if (j < 2147483639) {
-            this.d = j >= 0 ? new ArrayList((int) j) : new ArrayList();
-        } else {
-            j$.time.g.c("Stream size exceeds max array size");
-        }
+    @Override // j$.util.stream.a
+    public final p5 M(int i, p5 p5Var) {
+        Objects.requireNonNull(p5Var);
+        return e7.SORTED.n(i) ? p5Var : e7.SIZED.n(i) ? new o6(p5Var) : new g6(p5Var);
     }
 }

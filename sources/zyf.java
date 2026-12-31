@@ -1,63 +1,55 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class zyf extends FrameLayout {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class zyf extends ep7 {
+    public final /* synthetic */ ViewGroup V1;
+    public final /* synthetic */ View[] W1;
+    public final /* synthetic */ Context X1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ zyf(Context context, byte b) {
-        super(context);
-        this.a = b;
+    public zyf(Context context, ViewGroup viewGroup, wue wueVar, ViewGroup viewGroup2, View[] viewArr, Context context2) {
+        super(context, viewGroup, wueVar);
+        this.V1 = viewGroup2;
+        this.W1 = viewArr;
+        this.X1 = context2;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                return false;
-            default:
-                return super.dispatchTouchEvent(motionEvent);
+    @Override // ep7, sz0
+    public final void K0(float f) {
+        super.K0(f);
+        if (this.V1 instanceof urf) {
+            this.t0.setBounds(0, (int) f, this.b.getWidth(), this.b.getHeight());
         }
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.a) {
-            case 0:
-                return false;
-            default:
-                return super.drawChild(canvas, view, j);
-        }
+    @Override // sz0
+    public final boolean Q0() {
+        return !(this.V1 instanceof urf);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(nm.M(500.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(500.0f), TLObject.FLAG_30));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                setPivotY(getMeasuredHeight());
-                break;
-        }
+    @Override // ep7
+    public final int U0() {
+        return ave.u0(ave.X5, this.K0);
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                return false;
-            default:
-                return super.onTouchEvent(motionEvent);
+    @Override // ep7, sy0, android.app.Dialog
+    public final void show() {
+        super.show();
+        if (this.V1 instanceof urf) {
+            View[] viewArr = this.W1;
+            if (viewArr[0] == null) {
+                i8a i8aVar = new i8a(this, this.X1);
+                viewArr[0] = i8aVar;
+                this.b.addView(i8aVar, 0, g2i.e(-1, 50, 80));
+            }
+            this.b.setBackground(null);
+            this.b.setPadding(0, 0, 0, 0);
+            this.m1.setPadding(0, 0, 0, 0);
         }
     }
 }

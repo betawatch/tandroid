@@ -1,41 +1,30 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnum;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class vad extends TLObject {
-    public ArrayList<bxb> chats;
-    public int count;
-    public ArrayList<uad> items;
-    public String next_offset;
-    public ArrayList<k2d> users;
+public enum vad implements TLEnum {
+    a(-350921608),
+    b(-613324265),
+    c(1065266307),
+    d(-405400550);
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "feed.hiddenChannels";
+    private final int constructor;
+
+    vad(int i) {
+        this.constructor = i;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.count = inputSerializedData.readInt32(z);
-        this.items = Vector.deserialize(inputSerializedData, new u9d((byte) 9), z);
-        this.chats = Vector.deserialize(inputSerializedData, new nfe((byte) 12), z);
-        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
-        this.next_offset = inputSerializedData.readString(z);
+    @Override // org.telegram.tgnet.TLEnum
+    public final /* synthetic */ boolean is(TLObject tLObject) {
+        return loa.d(this, tLObject);
     }
 
-    @Override // org.telegram.tgnet.TLObject
+    @Override // org.telegram.tgnet.TLEnum
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(173820154);
-        outputSerializedData.writeInt32(this.count);
-        Vector.serialize(outputSerializedData, this.items);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
-        outputSerializedData.writeString(this.next_offset);
+        outputSerializedData.writeInt32(this.constructor);
     }
 }

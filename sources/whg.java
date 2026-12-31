@@ -1,70 +1,80 @@
 // default package
 
-import org.json.JSONException;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class whg extends mjg {
-    public final /* synthetic */ byte r;
-    public final /* synthetic */ double s;
-    public final /* synthetic */ sj9 t;
+public final class whg extends vgf implements ListIterator {
+    public final int b;
+    public int c;
+    public final zhg d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ whg(sj9 sj9Var, double d, byte b) {
-        super(sj9Var, false);
-        this.r = b;
-        this.t = sj9Var;
-        this.s = d;
+    public whg(zhg zhgVar, int i) {
+        super((byte) 2);
+        int size = zhgVar.size();
+        if (i < 0 || i > size) {
+            lq3.d(kfi.c(i, size, "index"));
+            throw null;
+        }
+        this.b = size;
+        this.c = i;
+        this.d = zhgVar;
     }
 
-    @Override // mjg
-    public final void n() {
-        byte b = this.r;
-        double d = this.s;
-        sj9 sj9Var = this.t;
-        switch (b) {
-            case 0:
-                bfg bfgVar = sj9Var.c;
-                ifg o = o();
-                bfgVar.getClass();
-                if (Double.isInfinite(d) || Double.isNaN(d)) {
-                    throw new IllegalArgumentException("Volume cannot be " + d);
-                }
-                JSONObject jSONObject = new JSONObject();
-                long l = bfgVar.l();
-                try {
-                    jSONObject.put("requestId", l);
-                    jSONObject.put(TeXSymbolParser.TYPE_ATTR, "SET_VOLUME");
-                    jSONObject.put("mediaSessionId", bfgVar.p());
-                    JSONObject jSONObject2 = new JSONObject();
-                    jSONObject2.put("level", d);
-                    jSONObject.put("volume", jSONObject2);
-                } catch (JSONException unused) {
-                }
-                bfgVar.n(l, jSONObject.toString());
-                bfgVar.n.a(l, o);
-                return;
-            default:
-                bfg bfgVar2 = sj9Var.c;
-                ifg o2 = o();
-                if (bfgVar2.f == null) {
-                    throw new peg();
-                }
-                JSONObject jSONObject3 = new JSONObject();
-                long l2 = bfgVar2.l();
-                try {
-                    jSONObject3.put("requestId", l2);
-                    jSONObject3.put(TeXSymbolParser.TYPE_ATTR, "SET_PLAYBACK_RATE");
-                    jSONObject3.put("playbackRate", d);
-                    ryh.i(bfgVar2.f, "mediaStatus should not be null");
-                    jSONObject3.put("mediaSessionId", bfgVar2.f.b);
-                } catch (JSONException unused2) {
-                }
-                bfgVar2.n(l2, jSONObject3.toString());
-                bfgVar2.u.a(l2, o2);
-                return;
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final boolean hasNext() {
+        return this.c < this.b;
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return this.c > 0;
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final Object next() {
+        if (!hasNext()) {
+            c85.o();
+            return null;
         }
+        int i = this.c;
+        this.c = i + 1;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        if (!hasPrevious()) {
+            c85.o();
+            return null;
+        }
+        int i = this.c - 1;
+        this.c = i;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

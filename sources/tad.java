@@ -6,40 +6,24 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
 public final class tad extends TLObject {
-    public ArrayList<bxb> chats;
-    public int flags;
-    public ArrayList<y2c> items;
-    public long recommendation_id;
-    public ArrayList<k2d> users;
+    public ArrayList<wad> events = new ArrayList<>();
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "feed.forYouFeed";
+        return "videoMessageDisplayMetadata";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.items = Vector.deserialize(inputSerializedData, new u9d((byte) 8), z);
-        this.chats = Vector.deserialize(inputSerializedData, new nfe((byte) 12), z);
-        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.recommendation_id = inputSerializedData.readInt64(z);
-        }
+        this.events = Vector.deserialize(inputSerializedData, new zgc((byte) 29), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1096716611);
-        outputSerializedData.writeInt32(this.flags);
-        Vector.serialize(outputSerializedData, this.items);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt64(this.recommendation_id);
-        }
+        outputSerializedData.writeInt32(-735180565);
+        Vector.serialize(outputSerializedData, this.events);
     }
 }

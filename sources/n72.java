@@ -1,139 +1,250 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Paint;
-import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class n72 {
-    public long i;
-    public j72 k;
-    public float n;
-    public float o;
-    public float p;
-    public float q;
-    public float r;
-    public float s;
-    public mie u;
-    public long v;
-    public final db7 x;
-    public final cb7 y;
-    public final /* synthetic */ o72 z;
-    public float a = 0.0f;
-    public int b = 0;
-    public long c = 0;
-    public float d = 0.0f;
-    public float e = 0.0f;
-    public float f = 0.0f;
-    public float g = 0.0f;
-    public final ArrayList h = new ArrayList();
-    public final i63 j = i63.j;
-    public final int l = nm.M(4.0f);
-    public final int m = nm.M(2.0f) / 2;
-    public final RectF t = new RectF();
-    public final Paint w = new Paint(1);
+public final class n72 extends g12 implements tue, ss7, ka4 {
+    public final zn0 M;
+    public final FrameLayout N;
+    public final pv O;
+    public final u22 P;
+    public final HashSet Q;
+    public final k72 R;
+    public final l72 S;
+    public final j44 T;
+    public final k12 U;
+    public final q12 V;
 
-    public n72(o72 o72Var) {
-        this.z = o72Var;
-        ule uleVar = o72Var.T.M;
-        Drawable drawable = uleVar != null ? uleVar.getDrawable("drawableMsgOutMedia") : null;
-        this.x = (db7) (drawable == null ? yle.R0("drawableMsgOutMedia") : drawable);
-        this.y = new cb7();
+    public n72(s12 s12Var, wue wueVar, Context context) {
+        super(s12Var, wueVar, context);
+        this.M = new zn0(0, this, t43.h, 380L, false);
+        this.Q = new HashSet();
+        this.S = new l72(this, context);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.N = frameLayout;
+        k12 k12Var = new k12(this.d, wueVar, context);
+        this.U = k12Var;
+        q12 q12Var = new q12(context, this.d, new xc1((Object) k12Var, (byte) 21));
+        this.V = q12Var;
+        k12Var.setPadding(pm.M(4.0f), pm.M(4.0f), pm.M(4.0f), pm.M(4.0f));
+        u uVar = new u(this, (byte) 13);
+        n7 n7Var = k12Var.r;
+        n7Var.addTextChangedListener(uVar);
+        n7Var.setHint(rf6.M0(2131752599, null));
+        frameLayout.addView(q12Var, g2i.g());
+        FrameLayout.LayoutParams d = g2i.d(-1, 48.0f, 51, 7.0f, 8.0f, 7.0f, 4.0f);
+        ((ViewGroup.MarginLayoutParams) d).topMargin += this.d.W.c;
+        frameLayout.addView(k12Var, d);
+        j44 j44Var = new j44(context, wueVar);
+        this.T = j44Var;
+        j44Var.c();
+        addView(j44Var, g2i.d(-1, -1.0f, 51, 0.0f, 52.0f, 0.0f, 0.0f));
+        pv pvVar = new pv(this, context, wueVar, (byte) 11);
+        this.O = pvVar;
+        pvVar.z1();
+        setBlur3Capture(pvVar);
+        this.r = true;
+        this.n = true;
+        ws7.e().h(pvVar, ws7.r4, new af2(this, (byte) 19));
+        pvVar.setClipToPadding(false);
+        getContext();
+        u22 u22Var = new u22(this, pm.M(9.0f), pvVar, (byte) 4);
+        this.P = u22Var;
+        pvVar.setLayoutManager(u22Var);
+        u22Var.P = false;
+        pvVar.setHorizontalScrollBarEnabled(false);
+        pvVar.setVerticalScrollBarEnabled(false);
+        pvVar.setClipToPadding(false);
+        addView(pvVar, g2i.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
+        k72 k72Var = new k72(this, context);
+        this.R = k72Var;
+        pvVar.setAdapter(k72Var);
+        bwe.l(pvVar, 21, ave.u5, wueVar);
+        pvVar.setOnItemClickListener(new t(this, (byte) 10));
+        pvVar.setOnScrollListener(new x(this, (byte) 24));
+        FrameLayout.LayoutParams e = g2i.e(-1, 60, 51);
+        ((ViewGroup.MarginLayoutParams) e).height += this.d.W.c;
+        addView(frameLayout, e);
+        d0();
     }
 
-    public final float a() {
-        float groupHeightUnit;
-        p72 p72Var = this.z.T;
-        groupHeightUnit = p72Var.getGroupHeightUnit();
-        return p72Var.getPreviewScale() * nm.V1(this.g, this.e, this.j.getInterpolation(Math.min(1.0f, (SystemClock.elapsedRealtime() - this.c) / 200.0f))) * groupHeightUnit;
+    /* JADX INFO: Access modifiers changed from: private */
+    public int getCurrentTop() {
+        pv pvVar = this.O;
+        if (pvVar.getChildCount() == 0) {
+            return -1000;
+        }
+        int i = 0;
+        View childAt = pvVar.getChildAt(0);
+        bb9 bb9Var = (bb9) pvVar.J(childAt);
+        if (bb9Var == null) {
+            return -1000;
+        }
+        int paddingTop = pvVar.getPaddingTop();
+        if (bb9Var.b() == 0 && childAt.getTop() >= 0) {
+            i = childAt.getTop();
+        }
+        return paddingTop - i;
     }
 
-    public final void b(j72 j72Var, boolean z) {
-        ArrayList arrayList;
-        this.k = j72Var;
-        if (j72Var == null) {
+    @Override // g12
+    public final void L(int i, int i2) {
+        int i3;
+        s12 s12Var = this.d;
+        if (s12Var.B2.J() > pm.M(20.0f)) {
+            i3 = pm.M(8.0f);
+            s12Var.M = false;
+        } else {
+            i3 = s12Var.l() ? (int) (i2 / 3.5f) : (i2 / 5) << 1;
+            s12Var.M = true;
+        }
+        this.O.y1(0, i3 + s12Var.W.c, 0, this.f);
+    }
+
+    @Override // ka4
+    public final void Q(int i, float f, float f2, la4 la4Var) {
+        if (i == 0) {
+            this.V.setFadeAlpha(f);
+        }
+    }
+
+    @Override // g12
+    public final void T(g12 g12Var) {
+        this.P.g1(0, 0);
+    }
+
+    @Override // g12
+    public final void V() {
+        this.O.E0(0);
+    }
+
+    @Override // tue
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(ave.O7));
+        hashSet.add(Integer.valueOf(ave.N7));
+        hashSet.add(Integer.valueOf(ave.M7));
+        hashSet.add(Integer.valueOf(ave.L7));
+        hashSet.add(Integer.valueOf(ave.K7));
+        hashSet.add(Integer.valueOf(ave.J7));
+        hashSet.add(Integer.valueOf(ave.I7));
+        hashSet.add(Integer.valueOf(ave.D7));
+        hashSet.add(Integer.valueOf(ave.k5));
+        hashSet.add(Integer.valueOf(ave.X6));
+        hashSet.add(Integer.valueOf(ave.c6));
+    }
+
+    public final void d0() {
+        this.T.setVisibility(this.O.getAdapter().b() == 2 ? 0 : 8);
+        e0();
+    }
+
+    public final void e0() {
+        View childAt;
+        j44 j44Var = this.T;
+        if (j44Var.getVisibility() != 0 || (childAt = this.O.getChildAt(0)) == null) {
             return;
         }
-        HashMap hashMap = (HashMap) j72Var.g;
-        j72Var.a();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = elapsedRealtime - this.c;
-        long j2 = 200;
-        if (j < 200) {
-            float f = j / 200.0f;
-            this.g = nm.V1(this.g, this.e, f);
-            this.f = nm.V1(this.f, this.d, f);
+        j44Var.setTranslationY((childAt.getTop() + (j44Var.getMeasuredHeight() - getMeasuredHeight())) / 2);
+    }
+
+    @Override // g12
+    public int getCurrentItemTop() {
+        pv pvVar = this.O;
+        if (pvVar.getChildCount() <= 0) {
+            return ConnectionsManager.DEFAULT_DATACENTER_ID;
+        }
+        View childAt = pvVar.getChildAt(0);
+        bb9 bb9Var = (bb9) pvVar.J(childAt);
+        int top = (childAt.getTop() - this.d.W.c) - pm.M(8.0f);
+        int i = (top <= 0 || bb9Var == null || bb9Var.b() != 0) ? 0 : top;
+        zn0 zn0Var = this.M;
+        if (top < 0 || bb9Var == null || bb9Var.b() != 0) {
+            zn0Var.a(true, true);
+            top = i;
         } else {
-            this.g = this.e;
-            this.f = this.d;
+            zn0Var.a(false, true);
         }
-        this.d = j72Var.b / 1000.0f;
-        this.e = j72Var.a;
-        this.c = z ? elapsedRealtime : 0L;
-        this.i = 0L;
-        ArrayList arrayList2 = new ArrayList(hashMap.keySet());
-        int size = arrayList2.size();
-        int i = 0;
-        while (true) {
-            m72 m72Var = null;
-            arrayList = this.h;
-            if (i >= size) {
-                break;
-            }
-            bw6 bw6Var = (bw6) arrayList2.get(i);
-            ub7 ub7Var = (ub7) hashMap.get(bw6Var);
-            long j3 = j2;
-            int i2 = i;
-            this.i = Math.max(this.i, bw6Var.N);
-            int size2 = arrayList.size();
-            int i3 = 0;
-            while (true) {
-                if (i3 >= size2) {
-                    break;
-                }
-                m72 m72Var2 = (m72) arrayList.get(i3);
-                if (m72Var2.b == bw6Var) {
-                    m72Var = m72Var2;
-                    break;
-                }
-                i3++;
-            }
-            if (m72Var == null) {
-                m72 m72Var3 = new m72(this);
-                m72Var3.f(bw6Var);
-                m72Var3.d(j72Var, ub7Var, z);
-                arrayList.add(m72Var3);
-            } else {
-                m72Var.d(j72Var, ub7Var, z);
-            }
-            i = i2 + 1;
-            j2 = j3;
+        this.N.setTranslationY(top);
+        return pm.M(12.0f) + top;
+    }
+
+    @Override // g12
+    public int getFirstOffset() {
+        return pm.M(4.0f) + getListTopPadding();
+    }
+
+    @Override // g12
+    public int getListTopPadding() {
+        return this.O.getPaddingTop();
+    }
+
+    @Override // g12
+    public int getSelectedItemsCount() {
+        return 0;
+    }
+
+    @Override // g12
+    public ArrayList<dwe> getThemeDescriptions() {
+        ArrayList<dwe> arrayList = new ArrayList<>();
+        arrayList.add(new dwe(this.T, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (cwe) null, ave.W6));
+        arrayList.add(new dwe(this.T, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (cwe) null, ave.b6));
+        int i = ave.k5;
+        arrayList.add(new dwe(this.O, 0, new Class[]{m72.class}, new String[]{"nameTextView"}, (Drawable[]) null, (cwe) null, i));
+        return arrayList;
+    }
+
+    @Override // g12
+    public final void j(ArrayList arrayList) {
+        arrayList.add(this.T);
+        super.j(arrayList);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        e0();
+    }
+
+    @Override // g12
+    public final boolean s() {
+        return this.U.h();
+    }
+
+    @Override // android.view.View
+    public void setTranslationY(float f) {
+        super.setTranslationY(f);
+        this.d.d.invalidate();
+    }
+
+    public void setupBlurredSearchField(en0 en0Var) {
+        k12 k12Var = this.U;
+        if (k12Var != null) {
+            k12Var.setupBlurredBackground(en0Var.c(k12Var, u3h.a(this.c), false));
         }
-        long j4 = j2;
-        int size3 = arrayList.size();
-        int i4 = 0;
-        while (i4 < size3) {
-            m72 m72Var4 = (m72) arrayList.get(i4);
-            if (!hashMap.containsKey(m72Var4.b)) {
-                if (m72Var4.k > 0.0f || m72Var4.h + j4 > elapsedRealtime) {
-                    m72Var4.d(null, null, z);
-                } else {
-                    jza jzaVar = m72Var4.s;
-                    if (jzaVar != null) {
-                        jzaVar.b(m72Var4.O.z);
-                        m72Var4.s = null;
-                    }
-                    arrayList.remove(i4);
-                    i4--;
-                    size3--;
-                }
-            }
-            i4++;
-        }
-        this.z.invalidate();
+    }
+
+    @Override // tue
+    public final void updateColors() {
+    }
+
+    @Override // g12
+    public final void w() {
+    }
+
+    @Override // ka4
+    public final void G0(float f, int i) {
+    }
+
+    @Override // ss7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
     }
 }

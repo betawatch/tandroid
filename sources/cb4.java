@@ -1,64 +1,131 @@
 // default package
 
-import android.os.SystemClock;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Typeface;
+import android.graphics.drawable.BitmapDrawable;
+import android.view.View;
+import j$.util.Objects;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class cb4 extends Exception {
-    public static final fj9 b;
-    public final int a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class cb4 extends zef {
+    public static final /* synthetic */ int b = 0;
 
     static {
-        vu5 vu5Var = new vu5(4);
-        vu5Var.E("ERROR_CODE_FAILED_RUNTIME_CHECK", 1001);
-        vu5Var.E("ERROR_CODE_IO_UNSPECIFIED", 2000);
-        vu5Var.E("ERROR_CODE_IO_NETWORK_CONNECTION_FAILED", 2001);
-        vu5Var.E("ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT", 2002);
-        vu5Var.E("ERROR_CODE_IO_INVALID_HTTP_CONTENT_TYPE", 2003);
-        vu5Var.E("ERROR_CODE_IO_BAD_HTTP_STATUS", 2004);
-        vu5Var.E("ERROR_CODE_IO_FILE_NOT_FOUND", 2005);
-        vu5Var.E("ERROR_CODE_IO_NO_PERMISSION", 2006);
-        vu5Var.E("ERROR_CODE_IO_CLEARTEXT_NOT_PERMITTED", 2007);
-        vu5Var.E("ERROR_CODE_IO_READ_POSITION_OUT_OF_RANGE", 2008);
-        vu5Var.E("ERROR_CODE_DECODER_INIT_FAILED", 3001);
-        vu5Var.E("ERROR_CODE_DECODING_FAILED", 3002);
-        vu5Var.E("ERROR_CODE_DECODING_FORMAT_UNSUPPORTED", 3003);
-        vu5Var.E("ERROR_CODE_ENCODER_INIT_FAILED", 4001);
-        vu5Var.E("ERROR_CODE_ENCODING_FAILED", 4002);
-        vu5Var.E("ERROR_CODE_ENCODING_FORMAT_UNSUPPORTED", 4003);
-        vu5Var.E("ERROR_CODE_VIDEO_FRAME_PROCESSING_FAILED", 5001);
-        vu5Var.E("ERROR_CODE_AUDIO_PROCESSING_FAILED", 6001);
-        vu5Var.E("ERROR_CODE_MUXING_FAILED", 7001);
-        vu5Var.E("ERROR_CODE_MUXING_TIMEOUT", 7002);
-        vu5Var.E("ERROR_CODE_MUXING_APPEND", 7003);
-        b = vu5Var.D();
+        zef.h(new cb4());
     }
 
-    public cb4(String str, Throwable th, int i, int i2) {
-        super(str, th);
-        this.a = i;
-        SystemClock.elapsedRealtime();
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // zef
+    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
+        boolean z2;
+        TLRPC.Document document;
+        TLRPC.Photo photo;
+        boolean z3;
+        tq5 tq5Var;
+        int i;
+        gb4 gb4Var = (gb4) view;
+        gb4Var.Q = z;
+        Bitmap bitmap = null;
+        gb4Var.setHost(pgfVar instanceof eb4 ? (eb4) pgfVar : null);
+        gb4Var.setScrimHidden(false);
+        gb4Var.setAlpha(1.0f);
+        gb4Var.setCollapse(0.0f);
+        sq7 sq7Var = (sq7) affVar.H;
+        fb4 fb4Var = (fb4) affVar.I;
+        ImageReceiver imageReceiver = gb4Var.b;
+        boolean z4 = gb4Var.M == sq7Var;
+        gb4Var.M = sq7Var;
+        gb4Var.N = fb4Var;
+        if (!z4) {
+            cwc cwcVar = sq7Var.b;
+            nd0 nd0Var = new nd0((wue) null);
+            nd0Var.j(sq7Var.a, sq7Var.c, null, null);
+            TLRPC.Photo photo2 = cwcVar.photo;
+            TLRPC.PhotoSize y = photo2 != null ? le4.y(photo2.sizes, pm.M(48.0f), true, null, true) : null;
+            if (y != null) {
+                TLRPC.PhotoSize y2 = le4.y(cwcVar.photo.sizes, 40, false, null, false);
+                z2 = true;
+                imageReceiver.X(tq5.j(y, cwcVar.photo), "48_48", (y2 == null || y2 == y) ? null : tq5.j(y2, cwcVar.photo), "48_48_b", nd0Var, 0L, null, cwcVar, 0);
+            } else {
+                z2 = true;
+                imageReceiver.e0(nd0Var);
+            }
+            mfc mfcVar = cwcVar.media;
+            ImageReceiver imageReceiver2 = gb4Var.c;
+            if (mfcVar != null) {
+                photo = mfcVar.photo;
+                document = mfcVar.document;
+            } else {
+                document = null;
+                photo = null;
+            }
+            ArrayList<TLRPC.PhotoSize> arrayList = photo != null ? photo.sizes : document != null ? document.thumbs : null;
+            TLRPC.PhotoSize y3 = arrayList != null ? le4.y(arrayList, pm.b1(false), false, null, false) : null;
+            if (y3 == null || (y3 instanceof TLRPC.TL_photoStrippedSize)) {
+                imageReceiver2.e0(null);
+                z3 = false;
+            } else {
+                int i2 = y3.w;
+                int i3 = y3.h;
+                if (document != null) {
+                    ArrayList<jvb> arrayList2 = document.attributes;
+                    int size = arrayList2.size();
+                    int i4 = 0;
+                    while (i4 < size) {
+                        jvb jvbVar = arrayList2.get(i4);
+                        i4++;
+                        jvb jvbVar2 = jvbVar;
+                        if ((jvbVar2 instanceof qvb) || (jvbVar2 instanceof ovb)) {
+                            int i5 = jvbVar2.w;
+                            if (i5 > 0 && (i = jvbVar2.h) > 0) {
+                                i3 = i;
+                                i2 = i5;
+                            }
+                        }
+                    }
+                }
+                gb4Var.O = (i2 <= 0 || i3 <= 0) ? 1.5f : i2 / i3;
+                BitmapDrawable i6 = sq5.i(arrayList);
+                TLRPC.PhotoSize y4 = le4.y(arrayList, 40, false, null, false);
+                tq5 j = photo != null ? tq5.j(y3, photo) : tq5.d(y3, document);
+                if (y4 == null || y4 == y3) {
+                    tq5Var = null;
+                } else {
+                    tq5Var = photo != null ? tq5.j(y4, photo) : tq5.d(y4, document);
+                }
+                imageReceiver2.X(j, null, tq5Var, "b", i6, 0L, null, cwcVar, 0);
+                z3 = z2;
+                bitmap = null;
+            }
+            gb4Var.P = z3;
+            gb4Var.U = bitmap;
+        }
+        gb4Var.e.setTypeface(fb4Var.d ? pm.o() : Typeface.DEFAULT);
+        sq7Var.getClass();
+        gb4Var.d0 = new CharSequence[0];
+        gb4Var.setContentDescription(fb4Var.c + ", " + sq7Var.c + ", " + sq7Var.d);
+        gb4Var.p();
+        gb4Var.requestLayout();
+        gb4Var.invalidate();
     }
 
-    public static cb4 a(int i, Throwable th) {
-        return new cb4("Asset loader error", th, i, 0);
+    @Override // zef
+    public final boolean c(aff affVar, aff affVar2) {
+        return affVar.H == affVar2.H && Objects.equals(affVar.I, affVar2.I) && affVar.j == affVar2.j;
     }
 
-    public static cb4 b(p40 p40Var, String str) {
-        StringBuilder p = nu8.p("Audio error: ", str, ", audioFormat=");
-        p.append(p40Var.a);
-        return new cb4(p.toString(), p40Var, 6001, 0);
+    @Override // zef
+    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
+        return new gb4(context, wueVar);
     }
 
-    public static cb4 c(Exception exc, int i, i64 i64Var) {
-        return new cb4("Codec exception: " + i64Var, exc, i, 0);
-    }
-
-    public static cb4 d(Exception exc) {
-        return exc instanceof RuntimeException ? new cb4("Unexpected runtime error", exc, 1001, 0) : new cb4("Unexpected error", exc, 1000, 0);
-    }
-
-    public static cb4 e(hef hefVar) {
-        return new cb4("Video frame processing error", hefVar, 5001, 0);
+    @Override // zef
+    public final boolean e(aff affVar, aff affVar2) {
+        return affVar.d == affVar2.d;
     }
 }

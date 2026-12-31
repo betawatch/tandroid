@@ -1,22 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class gyg {
-    public static final Object a(jz2 jz2Var, Object obj, Object obj2, lx4 lx4Var, wy2 wy2Var) {
-        Object c = ojg.c(jz2Var, obj2);
-        try {
-            e0b e0bVar = new e0b(wy2Var, jz2Var);
-            k6f.a(2, lx4Var);
-            Object invoke = lx4Var.invoke(obj, e0bVar);
-            ojg.a(jz2Var, c);
-            if (invoke == sz2.a) {
-                wy2Var.getClass();
-            }
-            return invoke;
-        } catch (Throwable th) {
-            ojg.a(jz2Var, c);
-            throw th;
+public final class gyg implements lw7 {
+    public static final gyg a = new gyg();
+
+    static {
+        emg.o(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, new xjg(1)), 2)), 3)));
+    }
+
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

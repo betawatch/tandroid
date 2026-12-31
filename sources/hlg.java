@@ -1,51 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import android.util.Log;
+
 /* loaded from: classes.dex */
-public final class hlg extends nig {
-    public static final hlg r = new hlg(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
+public final class hlg extends yjg {
+    public final /* synthetic */ byte i;
 
-    public hlg(int i, Object[] objArr) {
-        super((byte) 1);
-        this.h = objArr;
-        this.n = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ hlg(qqf qqfVar, String str, Object obj, byte b) {
+        super(qqfVar, str, obj);
+        this.i = b;
     }
 
-    @Override // nig, afg
-    public final int c(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // afg
-    public final int g() {
-        return this.n;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        ldi.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override // afg
-    public final int h() {
-        return 0;
-    }
-
-    @Override // afg
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    @Override // yjg
+    public final /* synthetic */ Object d(String str) {
+        switch (this.i) {
+            case 0:
+                if (vui.c.matcher(str).matches()) {
+                    return Boolean.TRUE;
+                }
+                if (vui.d.matcher(str).matches()) {
+                    return Boolean.FALSE;
+                }
+                String str2 = this.b;
+                StringBuilder sb = new StringBuilder(str.length() + str2.length() + 28);
+                sb.append("Invalid boolean value for ");
+                sb.append(str2);
+                sb.append(": ");
+                sb.append(str);
+                Log.e("PhenotypeFlag", sb.toString());
+                return null;
+            default:
+                return str;
+        }
     }
 }

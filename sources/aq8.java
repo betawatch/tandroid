@@ -1,15 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class aq8 {
-    public final long a;
-    public final int b;
-    public final long c;
-
-    public aq8(long j, int i, long j2) {
-        this.a = j;
-        this.b = i;
-        this.c = j2;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class aq8 extends kr8 {
+    @Override // kr8, z08
+    public final void setOffset(float f) {
+        setAutoPlayEnabled(f == 0.0f);
+        super.setOffset(f);
     }
 }

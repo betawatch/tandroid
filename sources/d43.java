@@ -1,9 +1,69 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public interface d43 {
-    void onResult(Object obj);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class d43 {
+    public boolean a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public boolean h;
+    public int i;
+    public float j;
+    public float k;
+    public float l;
+    public float m;
 
-    void r(Object obj);
+    /* renamed from: a, reason: merged with bridge method [inline-methods] */
+    public final d43 clone() {
+        d43 d43Var = new d43();
+        d43Var.a = this.a;
+        d43Var.b = this.b;
+        d43Var.c = this.c;
+        d43Var.d = this.d;
+        d43Var.e = this.e;
+        d43Var.f = this.f;
+        d43Var.g = this.g;
+        d43Var.h = this.h;
+        d43Var.i = this.i;
+        d43Var.j = this.j;
+        d43Var.k = this.k;
+        d43Var.l = this.l;
+        d43Var.m = this.m;
+        return d43Var;
+    }
+
+    public final void b(boolean z, float f, float f2, float f3, int i, float f4, float f5, float f6, float f7, float f8, float f9, float f10, boolean z2) {
+        this.a = z;
+        this.b = f;
+        this.c = f2;
+        this.f = f4;
+        this.g = f3;
+        this.i = i;
+        while (true) {
+            int i2 = this.i;
+            if (i2 >= 0) {
+                break;
+            } else {
+                this.i = i2 + 360;
+            }
+        }
+        while (true) {
+            int i3 = this.i;
+            if (i3 < 360) {
+                this.j = f7;
+                this.k = f8;
+                this.d = f9;
+                this.e = f10;
+                this.l = f5;
+                this.m = f6;
+                this.h = z2;
+                return;
+            }
+            this.i = i3 - 360;
+        }
+    }
 }

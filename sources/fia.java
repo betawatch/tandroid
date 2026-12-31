@@ -1,295 +1,201 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.concurrent.atomic.AtomicInteger;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class fia implements wy, vy {
-    public static final et4 A;
-    public static final et4 B;
-    public final gj9 a;
-    public final rv5 b;
-    public final uk9 c;
-    public final uy d;
-    public final k1f e;
-    public final krb f;
-    public final HashMap g;
-    public final HashMap h;
-    public final dv5 i;
-    public final AtomicInteger j;
-    public final AtomicInteger k;
-    public boolean l;
-    public int m;
-    public wy n;
-    public boolean o;
-    public boolean p;
-    public boolean q;
-    public int r;
-    public int s;
-    public et4 t;
-    public et4 u;
-    public volatile boolean v;
-    public volatile long w;
-    public volatile long x;
-    public volatile boolean y;
-    public volatile boolean z;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class fia extends Drawable {
+    public long a = 0;
+    public final float[] b = {0.0f, -0.5f};
+    public final Drawable c;
+    public final Drawable d;
+    public final Drawable e;
+    public final byte f;
 
-    static {
-        dt4 dt4Var = new dt4();
-        dt4Var.s = xn7.n("audio/mp4a-latm");
-        dt4Var.O = 44100;
-        dt4Var.M = 2;
-        A = new et4(dt4Var);
-        dt4 dt4Var2 = new dt4();
-        dt4Var2.z = 16;
-        dt4Var2.A = 16;
-        dt4Var2.s = xn7.n("image/raw");
-        dt4Var2.K = xn2.i;
-        B = new et4(dt4Var2);
+    /* JADX WARN: Multi-variable type inference failed */
+    public fia(Context context, int i) {
+        this.f = i;
+        if (i == 4) {
+            this.c = c50.e(context, R.drawable.filled_extend_location);
+            this.d = c50.e(context, R.drawable.smallanimationpinleft);
+            this.e = c50.e(context, R.drawable.smallanimationpinright);
+        } else if (i == 5) {
+            this.c = c50.e(context, R.drawable.filled_stop_location);
+            this.d = c50.e(context, R.drawable.smallanimationpinleft);
+            this.e = c50.e(context, R.drawable.smallanimationpinright);
+        } else if (i == 1) {
+            this.c = c50.e(context, R.drawable.smallanimationpin);
+            this.d = c50.e(context, R.drawable.smallanimationpinleft);
+            this.e = c50.e(context, R.drawable.smallanimationpinright);
+        } else {
+            this.c = c50.e(context, R.drawable.animationpin);
+            this.d = c50.e(context, R.drawable.animationpinleft);
+            this.e = c50.e(context, R.drawable.animationpinright);
+        }
     }
 
-    public fia(ly3 ly3Var, kc3 kc3Var, uy uyVar, k1f k1fVar, Looper looper) {
-        rv5 rv5Var = ly3Var.b;
-        this.b = rv5Var;
-        gj9 gj9Var = ly3Var.a;
-        byte b = 4;
-        if (!rv5Var.contains(-2)) {
-            dv5 dv5Var = new dv5(4);
-            yr4 listIterator = gj9Var.listIterator(0);
-            while (listIterator.hasNext()) {
-                ky3 ky3Var = (ky3) listIterator.next();
-                if (ky3.d(ky3Var.a)) {
-                    dv5Var.c(ky3Var);
+    /* JADX WARN: Removed duplicated region for block: B:20:0x016d  */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x016f  */
+    @Override // android.graphics.drawable.Drawable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void draw(Canvas canvas) {
+        float[] fArr;
+        int M;
+        int M2;
+        int M3;
+        int M4;
+        int h;
+        int i;
+        int i2;
+        int M5;
+        Drawable drawable = this.c;
+        int intrinsicWidth = drawable.getIntrinsicWidth();
+        int intrinsicHeight = drawable.getIntrinsicHeight();
+        byte b = 3;
+        byte b2 = 5;
+        byte b3 = 1;
+        byte b4 = 2;
+        byte b5 = this.f;
+        byte b6 = 4;
+        int M6 = (b5 == 4 || b5 == 5) ? pm.M(24.0f) : b5 == 3 ? pm.M(44.0f) : b5 == 2 ? pm.M(32.0f) : b5 == 1 ? pm.M(30.0f) : pm.M(120.0f);
+        int intrinsicHeight2 = ((getIntrinsicHeight() - M6) / 2) + getBounds().top;
+        int intrinsicWidth2 = ((getIntrinsicWidth() - M6) / 2) + getBounds().left;
+        int i3 = intrinsicWidth + intrinsicWidth2;
+        drawable.setBounds(intrinsicWidth2, intrinsicHeight2, i3, intrinsicHeight2 + intrinsicHeight);
+        drawable.draw(canvas);
+        int i4 = 0;
+        while (true) {
+            fArr = this.b;
+            if (i4 >= b4) {
+                break;
+            }
+            float f = fArr[i4];
+            if (f >= 0.0f) {
+                float f2 = (f * 0.5f) + 0.5f;
+                if (b5 == b6 || b5 == b2) {
+                    M = pm.M(2.5f * f2);
+                    M2 = pm.M(f2 * 6.5f);
+                    int M7 = pm.M(fArr[i4] * 6.0f);
+                    M3 = (pm.M(3.0f) + intrinsicWidth2) - M7;
+                    M4 = ((intrinsicHeight / 2) + intrinsicHeight2) - pm.M(2.0f);
+                    h = vp1.h(3.0f, i3, M7);
                 } else {
-                    jy3 a = ky3Var.a();
-                    a.b = ky3Var.b || !rv5Var.contains(1);
-                    a.c = ky3Var.c || !rv5Var.contains(2);
-                    dv5Var.c(new ky3(a));
+                    if (b5 == b) {
+                        M5 = pm.M(5.0f * f2);
+                        M2 = pm.M(f2 * 18.0f);
+                        int M8 = pm.M(fArr[i4] * 15.0f);
+                        M3 = (pm.M(2.0f) + intrinsicWidth2) - M8;
+                        M4 = ((intrinsicHeight / 2) + intrinsicHeight2) - pm.M(7.0f);
+                        i2 = vp1.h(2.0f, i3, M8);
+                    } else if (b5 == b4) {
+                        M5 = pm.M(5.0f * f2);
+                        M2 = pm.M(f2 * 18.0f);
+                        int M9 = pm.M(fArr[i4] * 15.0f);
+                        M3 = (pm.M(2.0f) + intrinsicWidth2) - M9;
+                        M4 = (intrinsicHeight / 2) + intrinsicHeight2;
+                        i2 = vp1.h(2.0f, i3, M9);
+                    } else if (b5 == b3) {
+                        M = pm.M(2.5f * f2);
+                        M2 = pm.M(f2 * 6.5f);
+                        int M10 = pm.M(fArr[i4] * 6.0f);
+                        M3 = (pm.M(7.0f) + intrinsicWidth2) - M10;
+                        M4 = (intrinsicHeight / 2) + intrinsicHeight2;
+                        h = vp1.h(7.0f, i3, M10);
+                    } else {
+                        M5 = pm.M(5.0f * f2);
+                        M2 = pm.M(f2 * 18.0f);
+                        int M11 = pm.M(fArr[i4] * 15.0f);
+                        M3 = (pm.M(42.0f) + intrinsicWidth2) - M11;
+                        M4 = ((intrinsicHeight / 2) + intrinsicHeight2) - pm.M(7.0f);
+                        i2 = vp1.h(42.0f, i3, M11);
+                    }
+                    i = M5;
+                    float f3 = fArr[i4];
+                    int z = (int) ((f3 >= 0.5f ? f3 / 0.5f : of4.z(f3, 0.5f, 0.5f, 1.0f)) * 255.0f);
+                    Drawable drawable2 = this.d;
+                    drawable2.setAlpha(z);
+                    int i5 = M4 - M2;
+                    int i6 = M4 + M2;
+                    drawable2.setBounds(M3 - i, i5, M3 + i, i6);
+                    drawable2.draw(canvas);
+                    Drawable drawable3 = this.e;
+                    drawable3.setAlpha(z);
+                    drawable3.setBounds(i2 - i, i5, i2 + i, i6);
+                    drawable3.draw(canvas);
                 }
+                int i7 = h;
+                i = M;
+                i2 = i7;
+                float f32 = fArr[i4];
+                int z2 = (int) ((f32 >= 0.5f ? f32 / 0.5f : of4.z(f32, 0.5f, 0.5f, 1.0f)) * 255.0f);
+                Drawable drawable22 = this.d;
+                drawable22.setAlpha(z2);
+                int i52 = M4 - M2;
+                int i62 = M4 + M2;
+                drawable22.setBounds(M3 - i, i52, M3 + i, i62);
+                drawable22.draw(canvas);
+                Drawable drawable32 = this.e;
+                drawable32.setAlpha(z2);
+                drawable32.setBounds(i2 - i, i52, i2 + i, i62);
+                drawable32.draw(canvas);
             }
-            gj9Var = dv5Var.g();
+            i4++;
+            b = 3;
+            b2 = 5;
+            b3 = 1;
+            b4 = 2;
+            b6 = 4;
         }
-        this.a = gj9Var;
-        uk9 uk9Var = new uk9(this, kc3Var, b);
-        this.c = uk9Var;
-        this.d = uyVar;
-        this.e = k1fVar;
-        this.f = new krb(new Handler(looper, null));
-        this.g = new HashMap();
-        this.h = new HashMap();
-        this.i = new dv5(4);
-        this.j = new AtomicInteger();
-        this.k = new AtomicInteger();
-        this.l = true;
-        this.n = uk9Var.n0((ky3) gj9Var.get(0), looper, this, uyVar);
-    }
-
-    @Override // vy
-    public final void a(cb4 cb4Var) {
-        this.e.a(cb4Var);
-    }
-
-    @Override // wy
-    public final int b(i50 i50Var) {
-        int b = this.n.b(i50Var);
-        int i = this.a.d;
-        if (i == 1 || b == 0) {
-            return b;
+        long currentTimeMillis = System.currentTimeMillis();
+        long j = currentTimeMillis - this.a;
+        this.a = currentTimeMillis;
+        if (j > 16) {
+            j = 16;
         }
-        int b0 = lbf.b0(this.m, i);
-        if (b == 2) {
-            b0 += i50Var.a / i;
-        }
-        i50Var.a = b0;
-        return 2;
-    }
-
-    @Override // vy
-    public final void c(int i) {
-        this.j.set(i);
-        this.k.set(i);
-    }
-
-    @Override // wy
-    public final jv5 e() {
-        return this.n.e();
-    }
-
-    @Override // vy
-    public final void f(long j) {
-        wyh.c(this.m, "Could not retrieve required duration for EditedMediaItem %s", j != -9223372036854775807L || j());
-        this.x = ((ky3) this.a.get(this.m)).b(j);
-        this.w = j;
-        if (this.a.d == 1) {
-            this.e.getClass();
-        }
-    }
-
-    @Override // vy
-    public final boolean g(int i, et4 et4Var) {
-        boolean z;
-        boolean z2;
-        boolean z3 = l4i.b(et4Var.t) == 1;
-        LinkedHashMap linkedHashMap = nb3.a;
-        synchronized (nb3.class) {
-        }
-        if (z3) {
-            this.t = et4Var;
-        } else {
-            this.u = et4Var;
-        }
-        if (!this.l) {
-            boolean z4 = z3 ? this.p : this.q;
-            if (z4) {
-                return z4;
+        for (int i8 = 0; i8 < 2; i8++) {
+            if (fArr[i8] >= 1.0f) {
+                fArr[i8] = 0.0f;
             }
-            wyh.f((i & 1) != 0);
-            return z4;
-        }
-        if (this.j.get() == 1) {
-            boolean z5 = this.b.contains(1) && !z3;
-            if (this.b.contains(2) && z3) {
-                z2 = true;
-                z = z5;
-            } else {
-                z2 = false;
-                z = z5;
+            float f4 = (j / 1300.0f) + fArr[i8];
+            fArr[i8] = f4;
+            if (f4 > 1.0f) {
+                fArr[i8] = 1.0f;
             }
-        } else {
-            z = false;
-            z2 = false;
         }
-        if (!this.o) {
-            this.e.c(this.j.get() + ((z || z2) ? 1 : 0));
-            this.o = true;
-        }
-        boolean g = this.e.g(i, et4Var);
-        if (z3) {
-            this.p = g;
-        } else {
-            this.q = g;
-        }
-        if (z) {
-            this.e.g(2, A);
-            this.p = true;
-        }
-        if (z2) {
-            this.e.g(2, B);
-            this.q = true;
-        }
-        return g;
+        invalidateSelf();
     }
 
-    public final void h() {
-        int i = this.r;
-        gj9 gj9Var = this.a;
-        int i2 = gj9Var.d * i;
-        int i3 = this.m;
-        if (i2 + i3 >= this.s) {
-            jv5 e = this.n.e();
-            this.i.c(new eb4(this.w, this.t, this.u, (String) e.get(1), (String) e.get(2)));
-            this.s++;
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        byte b = this.f;
+        return (b == 4 || b == 5) ? pm.M(42.0f) : b == 3 ? pm.M(100.0f) : b == 2 ? pm.M(74.0f) : b == 1 ? pm.M(40.0f) : pm.M(180.0f);
     }
 
-    public final void i(Bitmap bitmap) {
-        eia eiaVar = (eia) this.g.get(2);
-        eiaVar.getClass();
-        if (eiaVar.a.e(bitmap, new kv2(30.0f, 0, this.w).a()) != 1) {
-            this.f.g(new t8a((Object) this, (Object) bitmap, (byte) 11), 10L);
-        } else {
-            eiaVar.f();
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        byte b = this.f;
+        return (b == 4 || b == 5) ? pm.M(42.0f) : b == 3 ? pm.M(100.0f) : b == 2 ? pm.M(74.0f) : b == 1 ? pm.M(40.0f) : pm.M(120.0f);
     }
 
-    public final boolean j() {
-        return this.m == this.a.d - 1;
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    public final void k(int i, et4 et4Var) {
-        l28 l28Var = (l28) this.h.get(Integer.valueOf(i));
-        if (l28Var == null) {
-            return;
-        }
-        ky3 ky3Var = (ky3) this.a.get(this.m);
-        long j = this.w;
-        if (ky3.d(ky3Var.a) && i == 1) {
-            et4Var = null;
-        }
-        l28Var.c(ky3Var, j, et4Var, j());
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.c.setColorFilter(colorFilter);
+        this.d.setColorFilter(colorFilter);
+        this.e.setColorFilter(colorFilter);
     }
 
-    @Override // vy
-    /* renamed from: l, reason: merged with bridge method [inline-methods] */
-    public final eia d(et4 et4Var) {
-        eia eiaVar;
-        int b = l4i.b(et4Var.t);
-        lbf.M(b);
-        LinkedHashMap linkedHashMap = nb3.a;
-        synchronized (nb3.class) {
-        }
-        if (this.l) {
-            if (b == 2) {
-                this.z = true;
-            } else {
-                this.y = true;
-            }
-            q2a d = this.e.d(et4Var);
-            if (d == null) {
-                return null;
-            }
-            eiaVar = new eia(this, d, b);
-            this.g.put(Integer.valueOf(b), eiaVar);
-            if (this.j.get() == 1) {
-                if (this.b.contains(1) && b == 2) {
-                    k1f k1fVar = this.e;
-                    dt4 a = A.a();
-                    a.s = xn7.n("audio/raw");
-                    a.P = 2;
-                    q2a d2 = k1fVar.d(new et4(a));
-                    d2.getClass();
-                    this.g.put(1, new eia(this, d2, 1));
-                } else if (this.b.contains(2) && b == 1) {
-                    q2a d3 = this.e.d(B);
-                    d3.getClass();
-                    this.g.put(2, new eia(this, d3, 2));
-                }
-            }
-        } else {
-            String str = b == 1 ? "The preceding MediaItem does not contain any audio track. If the sequence starts with an item without audio track (like images), followed by items with audio tracks, then EditedMediaItemSequence.Builder.experimentalSetForceAudioTrack() needs to be set to true." : "The preceding MediaItem does not contain any video track. If the sequence starts with an item without video track (audio only), followed by items with video tracks, then EditedMediaItemSequence.Builder.experimentalSetForceVideoTrack() needs to be set to true.";
-            eiaVar = (eia) this.g.get(Integer.valueOf(b));
-            wyh.l(eiaVar, str);
-        }
-        k(b, et4Var);
-        if (this.j.get() == 1 && this.g.size() == 2) {
-            if (b == 1) {
-                k(2, B);
-                this.k.incrementAndGet();
-                this.f.f(new l8a(this, (byte) 14));
-                return eiaVar;
-            }
-            k(1, null);
-        }
-        return eiaVar;
-    }
-
-    @Override // wy
-    public final void release() {
-        this.n.release();
-        this.v = true;
-    }
-
-    @Override // wy
-    public final void start() {
-        this.n.start();
-        if (this.a.d <= 1) {
-            return;
-        }
-        this.e.getClass();
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
     }
 }

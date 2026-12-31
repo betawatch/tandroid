@@ -1,39 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import java.util.Collections;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class rj0 {
-    public static final byte[] e = new byte[1792];
-    public final CharSequence a;
-    public final int b;
-    public int c;
-    public char d;
+public final /* synthetic */ class rj0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wj0 b;
 
-    static {
-        for (int i = 0; i < 1792; i++) {
-            e[i] = Character.getDirectionality(i);
-        }
+    public /* synthetic */ rj0(wj0 wj0Var, byte b) {
+        this.a = b;
+        this.b = wj0Var;
     }
 
-    public rj0(CharSequence charSequence) {
-        this.a = charSequence;
-        this.b = charSequence.length();
-    }
-
-    public final byte a() {
-        int i = this.c - 1;
-        CharSequence charSequence = this.a;
-        char charAt = charSequence.charAt(i);
-        this.d = charAt;
-        boolean isLowSurrogate = Character.isLowSurrogate(charAt);
-        int i2 = this.c;
-        if (isLowSurrogate) {
-            int codePointBefore = Character.codePointBefore(charSequence, i2);
-            this.c -= Character.charCount(codePointBefore);
-            return Character.getDirectionality(codePointBefore);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        wj0 wj0Var = this.b;
+        switch (b) {
+            case 0:
+                wj0Var.getClass();
+                try {
+                    wj0Var.o(Collections.singletonList(wj0.k), new sj0(wj0Var, (byte) 0));
+                    break;
+                } catch (Exception e) {
+                    qe4.g(e, true);
+                    return;
+                }
+            default:
+                wj0Var.q();
+                break;
         }
-        this.c = i2 - 1;
-        char c = this.d;
-        return c < 1792 ? e[c] : Character.getDirectionality(c);
     }
 }

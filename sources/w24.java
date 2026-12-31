@@ -1,77 +1,78 @@
 // default package
 
-import android.os.SystemClock;
-import android.util.Pair;
-import org.telegram.tgnet.ResultCallback;
-import org.telegram.tgnet.TLRPC;
+import android.os.Handler;
+import android.view.MotionEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class w24 implements ubf {
+public final class w24 implements View.OnTouchListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ w24(Object obj, long j, byte b) {
+    public /* synthetic */ w24(Object obj, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = j;
+        this.b = obj;
     }
 
-    @Override // ubf
-    public final void a(Object obj) {
-        int i;
-        long j;
+    @Override // android.view.View.OnTouchListener
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
         byte b = this.a;
-        long j2 = this.b;
-        Object obj2 = this.c;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                ResultCallback resultCallback = (ResultCallback) obj2;
-                kwf kwfVar = (kwf) obj;
-                if (resultCallback != null) {
-                    resultCallback.onComplete(new Pair(Long.valueOf(j2), kwfVar));
+                w34 w34Var = ((z24) obj).J;
+                if (motionEvent.getAction() != 0) {
+                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                        w34Var.f = false;
+                        break;
+                    }
+                } else {
+                    w34Var.f = true;
                     break;
                 }
                 break;
             case 1:
-                mcb mcbVar = (mcb) obj2;
-                ied iedVar = (ied) obj;
-                if (iedVar != null) {
-                    ex7.f(t9f.w0).d(new l3a((Object) mcbVar, (Object) iedVar, this.b, (byte) 5));
+                w34 w34Var2 = ((o14) obj).K;
+                if (motionEvent.getAction() != 0) {
+                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                        w34Var2.f = false;
+                        break;
+                    }
+                } else {
+                    w34Var2.f = true;
                     break;
                 }
                 break;
             case 2:
-                sjb sjbVar = (sjb) obj2;
-                g9d g9dVar = (g9d) obj;
-                ze zeVar = sjbVar.K;
-                if (zeVar != null) {
-                    zeVar.b(350L);
-                    sjbVar.K = null;
-                }
-                if (g9dVar != null && !g9dVar.participants.isEmpty()) {
-                    uyb uybVar = new uyb();
-                    while (i < g9dVar.participants.size()) {
-                        TLRPC.ChannelParticipant channelParticipant = g9dVar.participants.get(i);
-                        TLRPC.TL_chatParticipant tL_chatParticipant = new TLRPC.TL_chatParticipant();
-                        ukc ukcVar = channelParticipant.peer;
-                        if (ukcVar != null) {
-                            j = gj3.n(ukcVar);
-                            i = j < 0 ? i + 1 : 0;
-                        } else {
-                            j = channelParticipant.user_id;
-                        }
-                        tL_chatParticipant.user_id = j;
-                        uybVar.participants.add(tL_chatParticipant);
+                w34 w34Var3 = ((s34) obj).U;
+                if (motionEvent.getAction() != 0) {
+                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                        w34Var3.f = false;
+                        break;
                     }
-                    sjbVar.e(j2, uybVar);
+                } else {
+                    w34Var3.f = true;
                     break;
                 }
                 break;
             default:
-                nm.i3(new lkf((sof) obj2, (String) obj, (byte) 6), Math.max(0L, (j2 + 1200) - SystemClock.uptimeMillis()));
+                db6 db6Var = (db6) obj;
+                bb6 bb6Var = db6Var.K;
+                Handler handler = db6Var.O;
+                br brVar = db6Var.S;
+                int action = motionEvent.getAction();
+                int x = (int) motionEvent.getX();
+                int y = (int) motionEvent.getY();
+                if (action == 0 && brVar != null && brVar.isShowing() && x >= 0 && x < brVar.getWidth() && y >= 0 && y < brVar.getHeight()) {
+                    handler.postDelayed(bb6Var, 250L);
+                    break;
+                } else if (action == 1) {
+                    handler.removeCallbacks(bb6Var);
+                    break;
+                }
                 break;
         }
+        return false;
     }
 }

@@ -3,11 +3,11 @@ package j$.util.stream;
 import j$.util.Spliterator;
 import java.util.concurrent.CountedCompleter;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
 public final class u0 extends CountedCompleter {
     public Spliterator a;
-    public final n5 b;
+    public final p5 b;
     public final a c;
     public long d;
 
@@ -29,11 +29,11 @@ public final class u0 extends CountedCompleter {
             j = d.e(estimateSize);
             this.d = j;
         }
-        boolean n = b7.SHORT_CIRCUIT.n(this.c.f);
-        n5 n5Var = this.b;
+        boolean n = e7.SHORT_CIRCUIT.n(this.c.f);
+        p5 p5Var = this.b;
         boolean z = false;
         while (true) {
-            if (n && n5Var.q()) {
+            if (n && p5Var.q()) {
                 break;
             }
             if (estimateSize <= j || (trySplit = spliterator.trySplit()) == null) {
@@ -52,14 +52,14 @@ public final class u0 extends CountedCompleter {
             this = u0Var;
             estimateSize = spliterator.estimateSize();
         }
-        this.c.z(spliterator, n5Var);
+        this.c.z(spliterator, p5Var);
         this.a = null;
         this.propagateCompletion();
     }
 
-    public u0(a aVar, Spliterator spliterator, n5 n5Var) {
+    public u0(a aVar, Spliterator spliterator, p5 p5Var) {
         super(null);
-        this.b = n5Var;
+        this.b = p5Var;
         this.c = aVar;
         this.a = spliterator;
         this.d = 0L;

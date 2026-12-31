@@ -10,56 +10,56 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class y0 extends FrameLayout implements rle {
+public final class y0 extends FrameLayout implements tue {
     public final int a;
-    public final ule b;
+    public final wue b;
     public int c;
     public boolean d;
-    public srb e;
+    public ikb e;
     public boolean f;
-    public final cg0 h;
+    public final wf0 h;
     public final TextView n;
     public float r;
 
-    public y0(int i, ule uleVar, Context context) {
+    public y0(int i, wue wueVar, Context context) {
         super(context);
         this.d = true;
         this.a = i;
-        this.b = uleVar;
+        this.b = wueVar;
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setClipToPadding(false);
         linearLayout.setOrientation(1);
-        addView(linearLayout, euh.d(-2, -2.0f, 17, 0.0f, 2.0f, 0.0f, 2.0f));
-        cg0 cg0Var = new cg0(context);
-        this.h = cg0Var;
-        ex7.i(cg0Var);
-        linearLayout.addView(cg0Var, euh.t(24, 24, 49, 0, 4, 0, 0));
+        addView(linearLayout, g2i.d(-2, -2.0f, 17, 0.0f, 2.0f, 0.0f, 2.0f));
+        wf0 wf0Var = new wf0(context);
+        this.h = wf0Var;
+        ws7.i(wf0Var);
+        linearLayout.addView(wf0Var, g2i.t(24, 24, 49, 0, 4, 0, 0));
         TextView textView = new TextView(context);
         this.n = textView;
-        textView.setTypeface(nm.o());
+        textView.setTypeface(pm.o());
         textView.setTextSize(1, 12.0f);
         textView.setGravity(17);
         textView.setSingleLine();
-        linearLayout.addView(textView, euh.t(-2, -2, 49, 0, 2, 0, 0));
-        u0i.b(this, 0.05f, 1.5f);
+        linearLayout.addView(textView, g2i.t(-2, -2, 49, 0, 2, 0, 0));
+        u8i.b(this, 0.05f, 1.5f);
         b(true, 0.0f);
     }
 
     public final void a(String str, CharSequence charSequence, Long l) {
         int i;
         this.f = true;
-        cg0 cg0Var = this.h;
-        cg0Var.setColorFilter(null);
-        cg0Var.setImageDrawable(oz3.g(str));
+        wf0 wf0Var = this.h;
+        wf0Var.setColorFilter(null);
+        wf0Var.setImageDrawable(wx3.g(str));
         this.n.setText(charSequence);
         int i2 = this.a;
         byte b = 0;
         if (ConnectionsManager.getInstance(i2).isTestBackend()) {
             i = 0;
             while (i < 4) {
-                if (t9f.h(i).o() && !ConnectionsManager.getInstance(i).isTestBackend()) {
+                if (zhf.h(i).o() && !ConnectionsManager.getInstance(i).isTestBackend()) {
                     break;
                 } else {
                     i++;
@@ -68,49 +68,49 @@ public final class y0 extends FrameLayout implements rle {
         }
         i = i2;
         if (l != null) {
-            cg0Var.setAnimatedEmojiDrawable(new cn(9, i2, l.longValue()));
+            wf0Var.setAnimatedEmojiDrawable(new en(9, i2, l.longValue()));
         } else {
             if (TextUtils.isEmpty(str)) {
                 return;
             }
-            yac yacVar = new yac();
-            yacVar.short_name = "RestrictedEmoji";
-            zz6.e0(i).n0(yacVar, null, false, false, new x0(this, str, b));
+            c7c c7cVar = new c7c();
+            c7cVar.short_name = "RestrictedEmoji";
+            cw6.e0(i).n0(c7cVar, null, false, false, new x0(this, str, b));
         }
     }
 
-    @Override // rle
+    @Override // tue
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(yle.A6));
-        hashSet.add(Integer.valueOf(yle.xi));
-        hashSet.add(Integer.valueOf(yle.c6));
+        hashSet.add(Integer.valueOf(ave.A6));
+        hashSet.add(Integer.valueOf(ave.xi));
+        hashSet.add(Integer.valueOf(ave.c6));
     }
 
     public final void b(boolean z, float f) {
         if (z || Math.abs(f - this.r) >= 0.01f) {
             this.r = f;
-            int i = yle.A6;
-            ule uleVar = this.b;
-            int u0 = yle.u0(i, uleVar);
-            int i2 = yle.xi;
-            int f2 = so2.f(f, u0, yle.u0(i2, uleVar));
-            int f3 = so2.f(f, yle.u0(i, uleVar), yle.u0(i2, uleVar));
+            int i = ave.A6;
+            wue wueVar = this.b;
+            int u0 = ave.u0(i, wueVar);
+            int i2 = ave.xi;
+            int f2 = en2.f(f, u0, ave.u0(i2, wueVar));
+            int f3 = en2.f(f, ave.u0(i, wueVar), ave.u0(i2, wueVar));
             PorterDuffColorFilter porterDuffColorFilter = !this.f ? new PorterDuffColorFilter(f2, PorterDuff.Mode.SRC_IN) : null;
-            cg0 cg0Var = this.h;
-            cg0Var.setColorFilter(porterDuffColorFilter);
-            cg0Var.setEmojiColorFilter(new PorterDuffColorFilter(f2, PorterDuff.Mode.SRC_IN));
-            cg0Var.invalidate();
+            wf0 wf0Var = this.h;
+            wf0Var.setColorFilter(porterDuffColorFilter);
+            wf0Var.setEmojiColorFilter(new PorterDuffColorFilter(f2, PorterDuff.Mode.SRC_IN));
+            wf0Var.invalidate();
             this.n.setTextColor(f3);
         }
     }
 
-    @Override // rle
+    @Override // tue
     public final void updateColors() {
         b(true, this.r);
         boolean z = this.d;
-        ule uleVar = this.b;
-        int q1 = z ? yle.q1(0.1f, yle.u0(yle.xi, uleVar)) : yle.u0(yle.c6, uleVar);
+        wue wueVar = this.b;
+        int q1 = z ? ave.q1(0.1f, ave.u0(ave.xi, wueVar)) : ave.u0(ave.c6, wueVar);
         int i = this.c;
-        setBackground(yle.W(q1, i, i));
+        setBackground(ave.W(q1, i, i));
     }
 }

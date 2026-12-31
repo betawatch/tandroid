@@ -1,37 +1,46 @@
 // default package
 
-import java.util.Iterator;
+import android.content.Context;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class fkg extends ygg {
-    public final transient lkg h;
-    public final transient ikg n;
+public final class fkg extends w45 {
+    public final Context F;
 
-    public fkg(lkg lkgVar, ikg ikgVar) {
-        super((byte) 0);
-        this.h = lkgVar;
-        this.n = ikgVar;
+    public fkg(xf4 xf4Var, c55 c55Var, d55 d55Var, Context context, Looper looper) {
+        super(45, xf4Var, c55Var, d55Var, context, looper);
+        this.F = context;
     }
 
-    @Override // afg
-    public final int c(Object[] objArr) {
-        return this.n.c(objArr);
+    @Override // bi0
+    public final /* bridge */ /* synthetic */ IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.safetynet.internal.ISafetyNetService");
+        return queryLocalInterface instanceof qph ? (qph) queryLocalInterface : new qph(iBinder);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.h.get(obj) != null;
+    @Override // bi0
+    public final int i() {
+        return 12200000;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return this.n.listIterator(0);
+    @Override // bi0
+    public final String l() {
+        return "com.google.android.gms.safetynet.internal.ISafetyNetService";
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        this.h.getClass();
-        return 1;
+    @Override // bi0
+    public final String n() {
+        return "com.google.android.gms.safetynet.service.START";
+    }
+
+    @Override // bi0
+    public final boolean x() {
+        return true;
     }
 }

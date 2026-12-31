@@ -1,45 +1,47 @@
 // default package
 
-import com.google.android.gms.tasks.OnFailureListener;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class vc1 implements OnFailureListener {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class vc1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ xc1 b;
+    public final /* synthetic */ eeb b;
 
-    public /* synthetic */ vc1(xc1 xc1Var, byte b) {
+    public /* synthetic */ vc1(eeb eebVar, byte b) {
         this.a = b;
-        this.b = xc1Var;
+        this.b = eebVar;
     }
 
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        String str = "MSG_NULL";
-        xc1 xc1Var = this.b;
+        eeb eebVar = this.b;
         switch (b) {
             case 0:
-                ug4.e("CaptchaController: getTasksClient failure", exc);
-                StringBuilder sb = new StringBuilder("RECAPTCHA_FAILED_GETCLIENT_EXCEPTION_");
-                if (exc == null) {
-                    str = "NULL";
-                } else if (exc.getMessage() != null) {
-                    str = exc.getMessage().replaceAll(" ", "_").toUpperCase();
-                }
-                sb.append(str);
-                xc1Var.a(sb.toString());
+                eebVar.n();
+                break;
+            case 1:
+                eebVar.N0 = false;
+                eebVar.O0 = TLObject.FLAG_31;
+                eebVar.invalidate();
+                eebVar.V0.setVisibility(0);
+                eebVar.W0.setVisibility(0);
                 break;
             default:
-                ug4.e("CaptchaController: executeTask failure", exc);
-                StringBuilder sb2 = new StringBuilder("RECAPTCHA_FAILED_TASK_EXCEPTION_");
-                if (exc == null) {
-                    str = "NULL";
-                } else if (exc.getMessage() != null) {
-                    str = exc.getMessage().replaceAll(" ", "_").toUpperCase();
+                neb nebVar = eebVar.V1;
+                deb debVar = nebVar.b1;
+                if (debVar != null) {
+                    debVar.S = false;
+                    debVar.b();
+                    deb debVar2 = nebVar.b1;
+                    debVar2.m(0L);
+                    oze ozeVar = debVar2.J;
+                    if (ozeVar != null) {
+                        ozeVar.setProgress(0L);
+                        break;
+                    }
                 }
-                sb2.append(str);
-                xc1Var.a(sb2.toString());
                 break;
         }
     }

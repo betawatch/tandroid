@@ -1,227 +1,54 @@
 // default package
 
-import android.text.TextUtils;
-import android.util.SparseArray;
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLitePreparedStatement;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final /* synthetic */ class yk7 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ cn7 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ Object h;
+public final class yk7 implements gj7 {
+    public final long a;
+    public final long b;
+    public final long c;
+    public final long d;
+    public final long e;
 
-    public /* synthetic */ yk7(cn7 cn7Var, int i, int i2, int i3, long[] jArr, boolean z) {
-        this.b = cn7Var;
-        this.c = i;
-        this.e = i2;
-        this.f = i3;
-        this.h = jArr;
-        this.d = z;
+    public yk7(long j, long j2, long j3, long j4, long j5) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
+        this.d = j4;
+        this.e = j5;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:56:0x0194  */
-    /* JADX WARN: Removed duplicated region for block: B:58:0x0199  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x019e  */
-    /* JADX WARN: Removed duplicated region for block: B:63:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:68:0x01a7  */
-    /* JADX WARN: Removed duplicated region for block: B:70:0x01ac  */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x01b1  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        SQLitePreparedStatement sQLitePreparedStatement;
-        SQLiteCursor sQLiteCursor;
-        SQLiteDatabase sQLiteDatabase;
-        SQLiteDatabase sQLiteDatabase2;
-        SQLiteCursor queryFinalized;
-        long j;
-        byte b = this.a;
-        Object obj = this.h;
-        switch (b) {
-            case 0:
-                this.b.F0(this.c, this.e, this.f, (long[]) obj, this.d);
-                return;
-            default:
-                cn7 cn7Var = this.b;
-                int i = this.c;
-                ArrayList arrayList = (ArrayList) obj;
-                boolean z = this.d;
-                int i2 = this.f;
-                try {
-                    long E = gj3.E(i);
-                    SparseArray sparseArray = new SparseArray();
-                    ArrayList arrayList2 = new ArrayList();
-                    StringBuilder sb = new StringBuilder();
-                    int i3 = this.e;
-                    int i4 = 0;
-                    if (arrayList == null) {
-                        SQLiteDatabase sQLiteDatabase3 = cn7Var.b;
-                        Locale locale = Locale.US;
-                        queryFinalized = sQLiteDatabase3.queryFinalized("SELECT mid, ttl FROM messages_v2 WHERE uid = " + E + " AND out = " + (z ? 1 : 0) + " AND read_state > 0 AND ttl > 0 AND date <= " + i3 + " AND send_state = 0 AND media != 1", new Object[0]);
-                    } else {
-                        String join = TextUtils.join(",", arrayList);
-                        SQLiteDatabase sQLiteDatabase4 = cn7Var.b;
-                        Locale locale2 = Locale.US;
-                        queryFinalized = sQLiteDatabase4.queryFinalized("SELECT m.mid, m.ttl FROM messages_v2 as m INNER JOIN randoms_v2 as r ON m.mid = r.mid AND m.uid = r.uid WHERE r.random_id IN (" + join + ")", new Object[0]);
-                    }
-                    int i5 = Integer.MAX_VALUE;
-                    while (queryFinalized.next()) {
-                        try {
-                            int intValue = queryFinalized.intValue(1);
-                            int intValue2 = queryFinalized.intValue(i4);
-                            if (arrayList != null) {
-                                arrayList2.add(Integer.valueOf(intValue2));
-                            }
-                            if (intValue > 0) {
-                                int max = Math.max(i3, i2) + intValue;
-                                i5 = Math.min(i5, max);
-                                ArrayList arrayList3 = (ArrayList) sparseArray.get(max);
-                                if (arrayList3 == null) {
-                                    arrayList3 = new ArrayList();
-                                    sparseArray.put(max, arrayList3);
-                                }
-                                if (sb.length() != 0) {
-                                    sb.append(",");
-                                }
-                                sb.append(intValue2);
-                                arrayList3.add(Integer.valueOf(intValue2));
-                            }
-                            i4 = 0;
-                        } catch (Exception e) {
-                            e = e;
-                            sQLiteCursor = queryFinalized;
-                            sQLitePreparedStatement = null;
-                            try {
-                                cn7Var.p(e, true);
-                                sQLiteDatabase2 = cn7Var.b;
-                                if (sQLiteDatabase2 != null) {
-                                    sQLiteDatabase2.commitTransaction();
-                                }
-                                if (sQLitePreparedStatement != null) {
-                                    sQLitePreparedStatement.dispose();
-                                }
-                                if (sQLiteCursor == null) {
-                                    sQLiteCursor.dispose();
-                                    return;
-                                }
-                                return;
-                            } catch (Throwable th) {
-                                th = th;
-                                sQLiteDatabase = cn7Var.b;
-                                if (sQLiteDatabase != null) {
-                                    sQLiteDatabase.commitTransaction();
-                                }
-                                if (sQLitePreparedStatement != null) {
-                                    sQLitePreparedStatement.dispose();
-                                }
-                                if (sQLiteCursor != null) {
-                                    sQLiteCursor.dispose();
-                                }
-                                throw th;
-                            }
-                        } catch (Throwable th2) {
-                            th = th2;
-                            sQLiteCursor = queryFinalized;
-                            sQLitePreparedStatement = null;
-                            sQLiteDatabase = cn7Var.b;
-                            if (sQLiteDatabase != null) {
-                            }
-                            if (sQLitePreparedStatement != null) {
-                            }
-                            if (sQLiteCursor != null) {
-                            }
-                            throw th;
-                        }
-                    }
-                    queryFinalized.dispose();
-                    if (arrayList != null) {
-                        j = E;
-                        nm.h3(new im7(cn7Var, j, arrayList2, (byte) 3));
-                    } else {
-                        j = E;
-                    }
-                    if (sparseArray.size() != 0) {
-                        cn7Var.b.beginTransaction();
-                        SQLitePreparedStatement executeFast = cn7Var.b.executeFast("REPLACE INTO enc_tasks_v4 VALUES(?, ?, ?, ?)");
-                        for (int i6 = 0; i6 < sparseArray.size(); i6++) {
-                            try {
-                                int keyAt = sparseArray.keyAt(i6);
-                                ArrayList arrayList4 = (ArrayList) sparseArray.get(keyAt);
-                                for (int i7 = 0; i7 < arrayList4.size(); i7++) {
-                                    executeFast.requery();
-                                    executeFast.bindInteger(1, ((Integer) arrayList4.get(i7)).intValue());
-                                    executeFast.bindLong(2, j);
-                                    executeFast.bindInteger(3, keyAt);
-                                    executeFast.bindInteger(4, 0);
-                                    executeFast.step();
-                                }
-                            } catch (Exception e2) {
-                                e = e2;
-                                sQLitePreparedStatement = executeFast;
-                                sQLiteCursor = null;
-                                cn7Var.p(e, true);
-                                sQLiteDatabase2 = cn7Var.b;
-                                if (sQLiteDatabase2 != null) {
-                                }
-                                if (sQLitePreparedStatement != null) {
-                                }
-                                if (sQLiteCursor == null) {
-                                }
-                            } catch (Throwable th3) {
-                                th = th3;
-                                sQLitePreparedStatement = executeFast;
-                                sQLiteCursor = null;
-                                sQLiteDatabase = cn7Var.b;
-                                if (sQLiteDatabase != null) {
-                                }
-                                if (sQLitePreparedStatement != null) {
-                                }
-                                if (sQLiteCursor != null) {
-                                }
-                                throw th;
-                            }
-                        }
-                        executeFast.dispose();
-                        cn7Var.b.commitTransaction();
-                        SQLiteDatabase sQLiteDatabase5 = cn7Var.b;
-                        Locale locale3 = Locale.US;
-                        sQLiteDatabase5.executeFast("UPDATE messages_v2 SET ttl = 0 WHERE mid IN(" + sb.toString() + ") AND uid = " + j).stepThis().dispose();
-                        cn7Var.getMessagesController().n0(i5, j, sparseArray);
-                    }
-                    SQLiteDatabase sQLiteDatabase6 = cn7Var.b;
-                    if (sQLiteDatabase6 != null) {
-                        sQLiteDatabase6.commitTransaction();
-                        return;
-                    }
-                    return;
-                } catch (Exception e3) {
-                    e = e3;
-                    sQLitePreparedStatement = null;
-                } catch (Throwable th4) {
-                    th = th4;
-                    sQLitePreparedStatement = null;
-                }
+    @Override // gj7
+    public final qq4 a() {
+        return null;
+    }
+
+    @Override // gj7
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && yk7.class == obj.getClass()) {
+            yk7 yk7Var = (yk7) obj;
+            if (this.a == yk7Var.a && this.b == yk7Var.b && this.c == yk7Var.c && this.d == yk7Var.d && this.e == yk7Var.e) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ yk7(cn7 cn7Var, int i, ArrayList arrayList, int i2, int i3, int i4) {
-        this.b = cn7Var;
-        this.c = i;
-        this.h = arrayList;
-        this.d = i2;
-        this.e = i3;
-        this.f = i4;
+    public final int hashCode() {
+        return of4.h(this.e) + ((of4.h(this.d) + ((of4.h(this.c) + ((of4.h(this.b) + ((of4.h(this.a) + 527) * 31)) * 31)) * 31)) * 31);
+    }
+
+    public final String toString() {
+        return "Motion photo metadata: photoStartPosition=" + this.a + ", photoSize=" + this.b + ", photoPresentationTimestampUs=" + this.c + ", videoStartPosition=" + this.d + ", videoSize=" + this.e;
+    }
+
+    @Override // gj7
+    public final void b(cx6 cx6Var) {
     }
 }

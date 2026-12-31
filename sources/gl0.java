@@ -1,48 +1,137 @@
 // default package
 
-import android.os.Build;
-import android.text.TextUtils;
+import android.content.SharedPreferences;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.HashSet;
+import java.util.Set;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
 public final class gl0 {
-    public String a = null;
-    public String b = null;
-    public String c = null;
-    public byte d = 0;
+    public static volatile gl0[] f = new gl0[4];
+    public static final Object[] g = new Object[4];
+    public final int a;
+    public long b;
+    public r7g c;
+    public final Set d;
+    public boolean e;
 
-    public final gl0 a() {
-        if (TextUtils.isEmpty(this.a)) {
-            ej6.j("Title must be set and non-empty.");
-            return null;
+    static {
+        for (int i = 0; i < 4; i++) {
+            g[i] = new Object();
         }
-        if (!lug.c(this.d)) {
-            StringBuilder sb = new StringBuilder("Authenticator combination is unsupported on API ");
-            sb.append(Build.VERSION.SDK_INT);
-            sb.append(": ");
-            byte b = this.d;
-            sb.append(b != 15 ? b != 255 ? b != 32768 ? b != 32783 ? b != 33023 ? String.valueOf((int) b) : "BIOMETRIC_WEAK | DEVICE_CREDENTIAL" : "BIOMETRIC_STRONG | DEVICE_CREDENTIAL" : "DEVICE_CREDENTIAL" : "BIOMETRIC_WEAK" : "BIOMETRIC_STRONG");
-            throw new IllegalArgumentException(sb.toString());
+    }
+
+    public gl0(int i) {
+        gl0 gl0Var;
+        Exception exc;
+        fl0 fl0Var;
+        this.a = i;
+        SharedPreferences sharedPreferences = gg7.w1(i).d4;
+        this.b = sharedPreferences.getLong("bday_check", 0L);
+        fl0 fl0Var2 = null;
+        String string = sharedPreferences.getString("bday_contacts", null);
+        if (string != null) {
+            try {
+                SerializedData serializedData = new SerializedData(Utilities.w(string));
+                int readInt32 = serializedData.readInt32(true);
+                if (readInt32 != 290452237) {
+                    try {
+                        int i2 = fl0.b;
+                    } catch (Exception e) {
+                        exc = e;
+                        gl0Var = this;
+                        qe4.g(exc, true);
+                        gl0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
+                    }
+                } else {
+                    try {
+                        fl0Var2 = new fl0();
+                    } catch (Exception e2) {
+                        gl0Var = this;
+                        exc = e2;
+                        qe4.g(exc, true);
+                        gl0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
+                    }
+                }
+                fl0Var = (fl0) TLObject.TLdeserialize((Class<fl0>) fl0.class, fl0Var2, (InputSerializedData) serializedData, readInt32, true);
+            } catch (Exception e3) {
+                e = e3;
+                gl0Var = this;
+            }
+            if (fl0Var != null && !fl0Var.a.isEmpty()) {
+                ArrayList arrayList = new ArrayList();
+                for (int i3 = 0; i3 < fl0Var.a.size(); i3++) {
+                    arrayList.add(Long.valueOf(((kub) fl0Var.a.get(i3)).contact_id));
+                }
+                gl0Var = this;
+                try {
+                    wi7.c0(i).a.b(new jt6((Object) gl0Var, i, (Object) arrayList, (Object) fl0Var, (byte) 6));
+                } catch (Exception e4) {
+                    e = e4;
+                    exc = e;
+                    qe4.g(exc, true);
+                    gl0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
+                }
+                gl0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
+            }
         }
-        byte b2 = this.d;
-        boolean b3 = b2 != 0 ? lug.b(b2) : false;
-        if (TextUtils.isEmpty(this.c) && !b3) {
-            ej6.j("Negative text must be set and non-empty.");
-            return null;
+        gl0Var = this;
+        gl0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
+    }
+
+    public static gl0 a(int i) {
+        gl0 gl0Var;
+        gl0 gl0Var2 = f[i];
+        if (gl0Var2 != null) {
+            return gl0Var2;
         }
-        if (!TextUtils.isEmpty(this.c) && b3) {
-            ej6.j("Negative text must not be set if device credential authentication is allowed.");
-            return null;
+        synchronized (g[i]) {
+            gl0Var = f[i];
+            if (gl0Var == null) {
+                gl0[] gl0VarArr = f;
+                gl0 gl0Var3 = new gl0(i);
+                gl0VarArr[i] = gl0Var3;
+                gl0Var = gl0Var3;
+            }
         }
-        String str = this.a;
-        String str2 = this.b;
-        String str3 = this.c;
-        byte b4 = this.d;
-        gl0 gl0Var = new gl0();
-        gl0Var.a = str;
-        gl0Var.b = str2;
-        gl0Var.c = str3;
-        gl0Var.d = b4;
         return gl0Var;
+    }
+
+    public static boolean d(elb elbVar) {
+        if (elbVar == null) {
+            return false;
+        }
+        Calendar calendar = Calendar.getInstance();
+        return elbVar.day == calendar.get(5) && elbVar.month == calendar.get(2) + 1;
+    }
+
+    public static boolean e(t8d t8dVar) {
+        return (t8dVar == null || !d(t8dVar.birthday) || iif.c(t8dVar)) ? false : true;
+    }
+
+    public final r7g b() {
+        r7g r7gVar = this.c;
+        if (r7gVar == null) {
+            return null;
+        }
+        if (this.d.contains((String) r7gVar.a)) {
+            return null;
+        }
+        return this.c;
+    }
+
+    public final boolean c(long j) {
+        r7g r7gVar = this.c;
+        if (r7gVar != null && r7gVar.j(j)) {
+            return true;
+        }
+        t8d c2 = gg7.w1(this.a).c2(j);
+        return (c2 == null || !d(c2.birthday) || iif.c(c2)) ? false : true;
     }
 }

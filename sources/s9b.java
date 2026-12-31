@@ -1,27 +1,43 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.ui.ProfileActivity;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class s9b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t9b b;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class s9b extends ProfileActivity {
-    public final /* synthetic */ boolean q7;
-    public final /* synthetic */ cab r7;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public s9b(cab cabVar, Bundle bundle, boolean z) {
-        super(bundle, null);
-        this.r7 = cabVar;
-        this.q7 = z;
+    public /* synthetic */ s9b(t9b t9bVar, byte b) {
+        this.a = b;
+        this.b = t9bVar;
     }
 
-    @Override // org.telegram.ui.ProfileActivity, org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        if (this.q7) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        t9b t9bVar = this.b;
+        switch (b) {
+            case 0:
+                u9b u9bVar = t9bVar.v;
+                u9bVar.s = 0;
+                u9bVar.requestLayout();
+                v9b v9bVar = u9bVar.O;
+                v9bVar.L(v9bVar.getWidth(), v9bVar.getHeight());
+                v9bVar.requestLayout();
+                break;
+            case 1:
+                u9b u9bVar2 = t9bVar.v;
+                u9bVar2.s = 0;
+                u9bVar2.requestLayout();
+                v9b v9bVar2 = u9bVar2.O;
+                v9bVar2.L(v9bVar2.getWidth(), v9bVar2.getHeight());
+                v9bVar2.requestLayout();
+                break;
+            case 2:
+                t9bVar.v.post(new s9b(t9bVar, (byte) 3));
+                break;
+            default:
+                t9bVar.v.y = true;
+                break;
         }
-        this.r7.show();
     }
 }

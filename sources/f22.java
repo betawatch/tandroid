@@ -1,88 +1,104 @@
 // default package
 
-import android.content.Intent;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class f22 implements s42 {
-    public final /* synthetic */ w22 a;
+public final /* synthetic */ class f22 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
 
-    public f22(w22 w22Var) {
-        this.a = w22Var;
+    public /* synthetic */ f22(int i, hp2 hp2Var) {
+        this.a = (byte) 7;
+        this.b = i;
+        this.c = hp2Var;
     }
 
-    @Override // s42
-    public final void E() {
-        w22 w22Var = this.a;
-        s42 s42Var = w22Var.b1;
-        if (s42Var != null) {
-            s42Var.E();
-            return;
-        }
-        Object obj = w22Var.n1;
-        if (obj instanceof s42) {
-            ((s42) obj).E();
-            return;
-        }
-        if (obj instanceof mb8) {
-            mb8 mb8Var = (mb8) obj;
-            try {
-                Intent intent = new Intent("android.intent.action.GET_CONTENT");
-                intent.putExtra("android.intent.extra.ALLOW_MULTIPLE", true);
-                intent.setType("*/*");
-                mb8Var.startActivityForResult(intent, 21);
-            } catch (Exception e) {
-                ug4.g(e, true);
-            }
+    /* JADX WARN: Removed duplicated region for block: B:39:0x00ab  */
+    @Override // org.telegram.tgnet.RequestDelegate
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run(TLObject tLObject, jxb jxbVar) {
+        z77 z77Var;
+        byte b = this.a;
+        int i = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                pm.h3(new rg7(obj, (Object) tLObject, i, (byte) 14));
+                break;
+            case 1:
+                pm.h3(new jt6(obj, (Object) jxbVar, (Object) tLObject, this.b, (byte) 17));
+                break;
+            case 2:
+                pm.h3(new jt6(obj, (Object) jxbVar, (Object) tLObject, this.b, (byte) 0));
+                break;
+            case 3:
+                pm.h3(new t85(obj, (Object) tLObject, i, (byte) 11));
+                break;
+            case 4:
+                pm.h3(new lw8(obj, (Object) tLObject, i, (byte) 13));
+                break;
+            case 5:
+                zxa zxaVar = (zxa) obj;
+                if (tLObject instanceof pnd) {
+                    pnd pndVar = (pnd) tLObject;
+                    for (int i2 = 0; i2 < pndVar.messages.size(); i2++) {
+                        fac facVar = pndVar.messages.get(i2);
+                        if (facVar != null && facVar.id == i) {
+                            gac gacVar = facVar.action;
+                            if ((gacVar instanceof hdc) || (gacVar instanceof ldc)) {
+                                z77Var = new z77(zxaVar.a, facVar, false, false);
+                                z77Var.b6();
+                                if (z77Var == null) {
+                                    pm.h3(new lea((Object) zxaVar, (Object) tLObject, (Object) z77Var, (byte) 16));
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+                z77Var = null;
+                if (z77Var == null) {
+                }
+                break;
+            case 6:
+                pm.h3(new lw8(obj, i, (Object) tLObject, (byte) 17));
+                break;
+            case 7:
+                pm.h3(new lw8((Object) tLObject, i, obj, (byte) 22));
+                break;
+            case 8:
+                l8b l8bVar = (l8b) obj;
+                if (tLObject instanceof itd) {
+                    ArrayList arrayList = new ArrayList();
+                    itd itdVar = (itd) tLObject;
+                    for (int i3 = 0; i3 < itdVar.stories.size(); i3++) {
+                        arrayList.add(l8bVar.y(itdVar.stories.get(i3)));
+                    }
+                    pm.h3(new mga(l8bVar, arrayList, itdVar, i));
+                    break;
+                } else {
+                    pm.h3(new i8b(l8bVar, (byte) 0));
+                    break;
+                }
+            case 9:
+                ((VoIPService) obj).lambda$startScreenCapture$63(i, tLObject, jxbVar);
+                break;
+            default:
+                pm.h3(new i0f(obj, i, (Object) tLObject, (byte) 12));
+                break;
         }
     }
 
-    @Override // s42
-    public final void a0() {
-        this.a.J0(true);
-    }
-
-    @Override // s42
-    public final void m(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
-        w22 w22Var = this.a;
-        s42 s42Var = w22Var.b1;
-        if (s42Var != null) {
-            s42Var.m(arrayList, str, arrayList2, arrayList3, z, i, j, z2, j2);
-            return;
-        }
-        Object obj = w22Var.n1;
-        if (obj instanceof s42) {
-            ((s42) obj).m(arrayList, str, arrayList2, arrayList3, z, i, j, z2, j2);
-            return;
-        }
-        if (obj instanceof mb8) {
-            mb8 mb8Var = (mb8) obj;
-            ArrayList arrayList4 = new ArrayList();
-            int size = arrayList.size();
-            for (int i2 = 0; i2 < size; i2++) {
-                nha nhaVar = new nha();
-                nhaVar.c = (String) arrayList.get(i2);
-                arrayList4.add(nhaVar);
-            }
-            mb8Var.R1(arrayList4);
-        }
-    }
-
-    @Override // s42
-    public final void o(ArrayList arrayList, boolean z, int i, long j) {
-        w22 w22Var = this.a;
-        s42 s42Var = w22Var.b1;
-        if (s42Var != null) {
-            s42Var.o(arrayList, z, i, j);
-            return;
-        }
-        e eVar = w22Var.n1;
-        if (eVar instanceof yv1) {
-            ((yv1) eVar).o(arrayList, z, i, j);
-        } else if (eVar instanceof mb8) {
-            ((mb8) eVar).R1(arrayList);
-        }
+    public /* synthetic */ f22(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 }

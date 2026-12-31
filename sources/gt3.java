@@ -1,42 +1,80 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class gt3 implements e79 {
-    public static final Object c = new Object();
-    public volatile e79 a;
-    public volatile Object b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import j$.util.Objects;
+import java.util.Arrays;
+import java.util.UUID;
 
-    public static e79 a(e79 e79Var) {
-        if (e79Var instanceof gt3) {
-            return e79Var;
-        }
-        gt3 gt3Var = new gt3();
-        gt3Var.b = c;
-        gt3Var.a = e79Var;
-        return gt3Var;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class gt3 implements Parcelable {
+    public static final Parcelable.Creator<gt3> CREATOR = new m41((byte) 16);
+    public int a;
+    public final UUID b;
+    public final String c;
+    public final String d;
+    public final byte[] e;
+
+    public gt3(Parcel parcel) {
+        this.b = new UUID(parcel.readLong(), parcel.readLong());
+        this.c = parcel.readString();
+        String readString = parcel.readString();
+        String str = pjf.a;
+        this.d = readString;
+        this.e = parcel.createByteArray();
     }
 
-    @Override // e79
-    public final Object get() {
-        Object obj;
-        Object obj2 = this.b;
-        Object obj3 = c;
-        if (obj2 != obj3) {
-            return obj2;
+    public final boolean a(UUID uuid) {
+        UUID uuid2 = w61.b;
+        UUID uuid3 = this.b;
+        return uuid2.equals(uuid3) || uuid.equals(uuid3);
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof gt3)) {
+            return false;
         }
-        synchronized (this) {
-            obj = this.b;
-            if (obj == obj3) {
-                obj = this.a.get();
-                Object obj4 = this.b;
-                if (obj4 != obj3 && obj4 != obj) {
-                    throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
-                }
-                this.b = obj;
-                this.a = null;
-            }
+        if (obj == this) {
+            return true;
         }
-        return obj;
+        gt3 gt3Var = (gt3) obj;
+        return Objects.equals(this.c, gt3Var.c) && Objects.equals(this.d, gt3Var.d) && Objects.equals(this.b, gt3Var.b) && Arrays.equals(this.e, gt3Var.e);
+    }
+
+    public final int hashCode() {
+        int i = this.a;
+        if (i != 0) {
+            return i;
+        }
+        int hashCode = this.b.hashCode() * 31;
+        String str = this.c;
+        int hashCode2 = Arrays.hashCode(this.e) + os2.k((hashCode + (str == null ? 0 : str.hashCode())) * 31, 31, this.d);
+        this.a = hashCode2;
+        return hashCode2;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        UUID uuid = this.b;
+        parcel.writeLong(uuid.getMostSignificantBits());
+        parcel.writeLong(uuid.getLeastSignificantBits());
+        parcel.writeString(this.c);
+        parcel.writeString(this.d);
+        parcel.writeByteArray(this.e);
+    }
+
+    public gt3(UUID uuid, String str, String str2, byte[] bArr) {
+        uuid.getClass();
+        this.b = uuid;
+        this.c = str;
+        str2.getClass();
+        this.d = rj7.n(str2);
+        this.e = bArr;
     }
 }

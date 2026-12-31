@@ -1,100 +1,124 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.view.View;
+import j$.util.Objects;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class l89 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ n89 b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class l89 {
+    public final ImageReceiver a;
+    public en b;
+    public p99 e;
+    public View f;
+    public boolean g;
+    public boolean i;
+    public int j;
+    public PorterDuffColorFilter k;
+    public final Rect c = new Rect();
+    public final int d = zhf.w0;
+    public float h = 1.0f;
 
-    public /* synthetic */ l89(n89 n89Var, byte b) {
-        this.a = b;
-        this.b = n89Var;
+    public l89(View view) {
+        this.f = view;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.a = imageReceiver;
+        imageReceiver.C1 = true;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        n89 n89Var = this.b;
-        switch (b) {
-            case 0:
-                n89Var.p = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                yi3 yi3Var = n89Var.H;
-                if (yi3Var != null) {
-                    yi3Var.invalidate();
-                    break;
-                }
-                break;
-            case 1:
-                n89Var.o = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                yi3 yi3Var2 = n89Var.H;
-                if (yi3Var2 != null) {
-                    yi3Var2.invalidate();
-                    break;
-                }
-                break;
-            case 2:
-                n89Var.x = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                yi3 yi3Var3 = n89Var.H;
-                if (yi3Var3 != null) {
-                    yi3Var3.invalidate();
-                    break;
-                }
-                break;
-            case 3:
-                n89Var.getClass();
-                n89Var.e(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                yi3 yi3Var4 = n89Var.H;
-                if (yi3Var4 != null) {
-                    yi3Var4.invalidate();
-                    break;
-                }
-                break;
-            case 4:
-                n89Var.getClass();
-                n89Var.D = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                n89Var.F = true;
-                yi3 yi3Var5 = n89Var.H;
-                if (yi3Var5 != null) {
-                    yi3Var5.invalidate();
-                    break;
-                }
-                break;
-            case 5:
-                n89Var.getClass();
-                n89Var.D = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                n89Var.F = false;
-                yi3 yi3Var6 = n89Var.H;
-                if (yi3Var6 != null) {
-                    yi3Var6.invalidate();
-                    break;
-                }
-                break;
-            case 6:
-                n89Var.v = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                yi3 yi3Var7 = n89Var.H;
-                if (yi3Var7 != null) {
-                    yi3Var7.invalidate();
-                }
-                sn0 sn0Var = n89Var.I;
-                if (sn0Var != null) {
-                    sn0Var.invalidate();
-                    break;
-                }
-                break;
-            default:
-                n89Var.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                yi3 yi3Var8 = n89Var.H;
-                if (yi3Var8 != null) {
-                    yi3Var8.invalidate();
-                }
-                sn0 sn0Var2 = n89Var.I;
-                if (sn0Var2 != null) {
-                    sn0Var2.invalidate();
-                    break;
-                }
-                break;
+    public final void a(Canvas canvas) {
+        en enVar = this.b;
+        Rect rect = this.c;
+        if (enVar != null) {
+            vm vmVar = enVar.k;
+            if (vmVar != null) {
+                vmVar.o0((int) (rect.width() * 0.1f));
+            }
+            this.b.setColorFilter(this.k);
+            this.b.setBounds(rect);
+            this.b.setAlpha((int) (this.h * 255.0f));
+            this.b.draw(canvas);
+            return;
         }
+        float f = rect.left;
+        float f2 = rect.top;
+        float width = rect.width();
+        float height = rect.height();
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.g0(f, f2, width, height);
+        imageReceiver.setAlpha(this.h);
+        imageReceiver.g(canvas);
+    }
+
+    public final void b(boolean z) {
+        this.g = z;
+        ImageReceiver imageReceiver = this.a;
+        if (z) {
+            imageReceiver.H();
+            en enVar = this.b;
+            if (enVar != null) {
+                enVar.b(this.f);
+                return;
+            }
+            return;
+        }
+        imageReceiver.J();
+        en enVar2 = this.b;
+        if (enVar2 != null) {
+            enVar2.o(this.f);
+        }
+    }
+
+    public final void c(Rect rect) {
+        this.c.set(rect);
+    }
+
+    public final void d(int i) {
+        if (this.j != i) {
+            this.j = i;
+            this.k = new PorterDuffColorFilter(this.j, PorterDuff.Mode.SRC_ATOP);
+            View view = this.f;
+            if (view != null) {
+                view.invalidate();
+            }
+        }
+    }
+
+    public final void e(p99 p99Var) {
+        if (Objects.equals(this.e, p99Var)) {
+            return;
+        }
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.f();
+        en enVar = this.b;
+        if (enVar != null) {
+            enVar.o(this.f);
+            this.b = null;
+        }
+        this.e = p99Var;
+        boolean z = this.i;
+        String str = z ? "60_60_firstframe" : "60_60";
+        if (p99Var.f != null) {
+            blb blbVar = (blb) cw6.e0(this.d).r.get(p99Var.f);
+            if (blbVar != null) {
+                imageReceiver.X(tq5.c(blbVar.select_animation), str, null, null, lr3.f(blbVar.select_animation, ave.g6, 0.2f, null), 0L, "tgs", p99Var, 0);
+                return;
+            }
+            return;
+        }
+        en enVar2 = new en(z ? 13 : 1, zhf.w0, p99Var.g);
+        this.b = enVar2;
+        if (this.g) {
+            enVar2.b(this.f);
+        }
+        en enVar3 = this.b;
+        this.j = -16777216;
+        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(-16777216, PorterDuff.Mode.SRC_ATOP);
+        this.k = porterDuffColorFilter;
+        enVar3.setColorFilter(porterDuffColorFilter);
     }
 }

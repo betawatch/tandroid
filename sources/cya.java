@@ -1,241 +1,155 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.a;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class cya {
-    public final int a;
-    public final int b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final aya i;
-    public int j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
-    public int o;
-    public int p;
-    public double q;
+public final class cya extends View {
+    public final bya a;
+    public float b;
+    public float c;
+    public Drawable d;
 
-    public cya(int i, int i2, float f, float f2, int i3, boolean z) {
-        this.a = i;
-        this.b = i2;
-        this.c = f;
-        this.d = f2;
-        this.e = i / i3;
-        this.f = i / 400;
-        int i4 = i / 65;
-        this.g = i4;
-        this.h = i4 << 1;
-        this.i = z ? new zxa(this) : new bya(this);
+    public cya(int i, wue wueVar, Context context) {
+        super(context);
+        bya byaVar = new bya(i, wueVar, this);
+        this.a = byaVar;
+        byaVar.y.setCallback(this);
+        ws7.i(this);
     }
 
-    public final void a(int i, int i2) {
-        aya ayaVar = this.i;
-        ayaVar.i(i2);
-        Object b = ayaVar.b();
-        int i3 = this.b;
-        System.arraycopy(b, i * i3, ayaVar.h(), this.k * i3, i3 * i2);
-        this.k += i2;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void b() {
-        float f;
-        int i;
-        double d;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        long j;
-        long j2;
-        int i9;
-        int i10 = this.k;
-        float f2 = this.c;
-        float f3 = this.d;
-        double d2 = f2 / f3;
-        float f4 = this.e * f3;
-        int i11 = this.a;
-        int i12 = 1;
-        aya ayaVar = this.i;
-        int i13 = this.b;
-        if (d2 > 1.0000100135803223d || d2 < 0.9999899864196777d) {
-            int i14 = this.j;
-            int i15 = this.h;
-            if (i14 >= i15) {
-                int i16 = 0;
-                while (true) {
-                    int i17 = this.o;
-                    if (i17 > 0) {
-                        int min = Math.min(i15, i17);
-                        a(i16, min);
-                        this.o -= min;
-                        i16 += min;
-                        f = f4;
-                        d = d2;
-                        i4 = i12;
-                        i2 = i15;
-                    } else {
-                        int i18 = i11 > 4000 ? i11 / 4000 : i12;
-                        int i19 = this.g;
-                        int i20 = this.f;
-                        if (i13 == i12 && i18 == i12) {
-                            i = ayaVar.f(i16, i20, i19);
-                            f = f4;
-                        } else {
-                            ayaVar.e(i16, i18);
-                            f = f4;
-                            int q = ayaVar.q(i20 / i18, i19 / i18);
-                            if (i18 != i12) {
-                                int i21 = q * i18;
-                                int i22 = i18 << 2;
-                                int i23 = i21 - i22;
-                                int i24 = i21 + i22;
-                                if (i23 >= i20) {
-                                    i20 = i23;
-                                }
-                                if (i24 <= i19) {
-                                    i19 = i24;
-                                }
-                                if (i13 == i12) {
-                                    i = ayaVar.f(i16, i20, i19);
-                                } else {
-                                    ayaVar.e(i16, i12);
-                                    i = ayaVar.q(i20, i19);
-                                }
-                            } else {
-                                i = q;
-                            }
-                        }
-                        int i25 = ayaVar.j() ? this.p : i;
-                        ayaVar.g();
-                        this.p = i;
-                        double d3 = this.q;
-                        if (d2 > 1.0d) {
-                            if (d2 >= 2.0d) {
-                                i5 = i12;
-                                double d4 = (i25 / (d2 - 1.0d)) + d3;
-                                i6 = (int) Math.round(d4);
-                                d = d2;
-                                this.q = d4 - i6;
-                                ayaVar = ayaVar;
-                            } else {
-                                d = d2;
-                                i5 = i12;
-                                double d5 = (((2.0d - d) * i25) / (d - 1.0d)) + d3;
-                                int round = (int) Math.round(d5);
-                                this.o = round;
-                                this.q = d5 - round;
-                                i6 = i25;
-                            }
-                            ayaVar.i(i6);
-                            int i26 = i15;
-                            int i27 = i6;
-                            ayaVar.m(i27, this.b, this.k, i16, i16 + i25);
-                            this.k += i27;
-                            i16 = i25 + i27 + i16;
-                            i2 = i26;
-                            i4 = i5;
-                        } else {
-                            d = d2;
-                            int i28 = i12;
-                            i2 = i15;
-                            if (d < 0.5d) {
-                                double d6 = ((i25 * d) / (1.0d - d)) + d3;
-                                i3 = (int) Math.round(d6);
-                                this.q = d6 - i3;
-                            } else {
-                                double d7 = ((((2.0d * d) - 1.0d) * i25) / (1.0d - d)) + d3;
-                                int round2 = (int) Math.round(d7);
-                                this.o = round2;
-                                this.q = d7 - round2;
-                                i3 = i25;
-                            }
-                            int i29 = i25 + i3;
-                            ayaVar.i(i29);
-                            i4 = i28;
-                            System.arraycopy(ayaVar.b(), i16 * i13, ayaVar.h(), this.k * i13, i25 * i13);
-                            int i30 = i16;
-                            ayaVar.m(i3, this.b, this.k + i25, i25 + i16, i30);
-                            this.k += i29;
-                            i16 = i30 + i3;
-                        }
-                    }
-                    if (i16 + i2 > i14) {
-                        break;
-                    }
-                    i15 = i2;
-                    f4 = f;
-                    i12 = i4;
-                    d2 = d;
-                }
-                int i31 = this.j - i16;
-                System.arraycopy(ayaVar.b(), i16 * i13, ayaVar.b(), 0, i31 * i13);
-                this.j = i31;
-                if (f != 1.0f || this.k == i10) {
-                }
-                long j3 = (long) (i11 / f);
-                long j4 = i11;
-                while (j3 != 0 && j4 != 0 && j3 % 2 == 0 && j4 % 2 == 0) {
-                    j3 /= 2;
-                    j4 /= 2;
-                }
-                int i32 = this.k - i10;
-                ayaVar.n(i32);
-                System.arraycopy(ayaVar.h(), i10 * i13, ayaVar.l(), this.l * i13, i32 * i13);
-                this.k = i10;
-                this.l += i32;
-                int i33 = 0;
-                while (true) {
-                    i7 = this.l - 1;
-                    if (i33 >= i7) {
-                        break;
-                    }
-                    while (true) {
-                        i8 = this.m + 1;
-                        j = i8;
-                        long j5 = j * j3;
-                        j2 = this.n;
-                        i9 = i4;
-                        if (j5 <= j2 * j4) {
-                            break;
-                        }
-                        ayaVar.i(i9);
-                        ayaVar.k(j4, i33, j3);
-                        this.n += i9;
-                        this.k += i9;
-                    }
-                    this.m = i8;
-                    if (j == j4) {
-                        this.m = 0;
-                        wyh.q(j2 == j3 ? i9 : 0);
-                        this.n = 0;
-                    }
-                    i33++;
-                    i4 = i9;
-                }
-                if (i7 != 0) {
-                    System.arraycopy(ayaVar.l(), i7 * i13, ayaVar.l(), 0, (this.l - i7) * i13);
-                    this.l -= i7;
-                    return;
-                }
-                return;
+    public final void a(nxc nxcVar, long j, TLRPC.TL_textWithEntities tL_textWithEntities, String str, boolean z) {
+        bya byaVar = this.a;
+        cn cnVar = byaVar.e;
+        a25 a25Var = byaVar.j;
+        ImageReceiver imageReceiver = byaVar.d;
+        byaVar.N = false;
+        byaVar.Q = null;
+        byaVar.R = null;
+        byaVar.p = false;
+        byaVar.k = (twc) l0b.i(nxcVar.attributes, twc.class);
+        byaVar.l = (zwc) l0b.i(nxcVar.attributes, zwc.class);
+        vwc vwcVar = byaVar.m;
+        byaVar.m = (vwc) l0b.i(nxcVar.attributes, vwc.class);
+        Paint paint = byaVar.f;
+        byaVar.h = null;
+        paint.setShader(null);
+        zwc zwcVar = byaVar.l;
+        if (zwcVar != null) {
+            cnVar.i(zwcVar.document, false);
+        } else {
+            cnVar.g(null, false);
+        }
+        vwc vwcVar2 = byaVar.m;
+        if (vwcVar2 != null && (vwcVar == null || vwcVar.document.id != vwcVar2.document.id)) {
+            imageReceiver.M(0);
+            imageReceiver.e();
+            imageReceiver.L(0);
+            n2b.n1(imageReceiver, byaVar.m.document, ws7.u1);
+        }
+        boolean z2 = nxcVar.burned;
+        byaVar.L = z2;
+        if (z2) {
+            a25Var.f(ave.u0(ave.k7, byaVar.c));
+            byaVar.M = bwe.b;
+            a25Var.h(11, rf6.M0(2131749759, null), true);
+        } else {
+            a25Var.e(byaVar.k, true, false);
+            a25Var.h(11, rf6.M0(2131749760, null), true);
+        }
+        if (byaVar.S) {
+            imageReceiver.H();
+            cnVar.a();
+            byaVar.y.d.H();
+        }
+        byaVar.O = c50.z(64.0f, (pm.q.y - a.getCurrentActionBarHeight()) - pm.m, (int) (pm.S1() ? pm.S0() * 0.6f : (pm.q.x * 0.62f) - pm.M(34.0f)));
+        if (!pm.S1()) {
+            byaVar.O = (int) (byaVar.O * 1.2f);
+        }
+        byaVar.O -= pm.M(8.0f);
+        byaVar.m(nxcVar, j, tL_textWithEntities, str);
+        la4 la4Var = byaVar.T;
+        if (z) {
+            int round = Math.round(la4Var.h ? la4Var.g : la4Var.f);
+            int i = byaVar.O;
+            if (round != i) {
+                la4Var.a(i);
             }
         } else {
-            a(0, this.j);
-            this.j = 0;
+            la4Var.c(byaVar.O);
         }
-        f = f4;
-        i4 = 1;
-        if (f != 1.0f) {
-        }
+        requestLayout();
+        invalidate();
+    }
+
+    public bya getLayout() {
+        return this.a;
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.h();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.c();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        bya byaVar = this.a;
+        this.b = (getWidth() - ((int) byaVar.T.f)) / 2.0f;
+        float M = byaVar.T.f + pm.M(8.0f);
+        float width = (getWidth() - M) / 2.0f;
+        float M2 = this.c - pm.M(4.0f);
+        RectF rectF = pm.P;
+        rectF.set(width, M2, M + width, byaVar.P + M2 + pm.M(8.0f));
+        Rect rect = pm.Q;
+        rectF.round(rect);
+        this.d.setBounds(rect);
+        this.d.draw(canvas);
+        canvas.save();
+        canvas.translate(this.b, this.c);
+        byaVar.b(canvas);
+        byaVar.e(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int i3 = (int) this.a.T.f;
+        this.b = (size - i3) / 2.0f;
+        float paddingTop = getPaddingTop();
+        this.c = paddingTop;
+        setMeasuredDimension(size, getPaddingBottom() + ((int) paddingTop) + r4.P);
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return this.a.g(this.b, this.c, motionEvent);
+    }
+
+    public void setLayoutBackground(Drawable drawable) {
+        this.d = drawable;
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return super.verifyDrawable(drawable) || drawable == this.a.y;
     }
 }

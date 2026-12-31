@@ -1,45 +1,54 @@
 // default package
 
-import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final /* synthetic */ class j3a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ n3a b;
+public abstract class j3a extends as2 implements es7 {
+    public static final /* synthetic */ AtomicIntegerFieldUpdater e = AtomicIntegerFieldUpdater.newUpdater(j3a.class, "cleanedAndPointers$volatile");
+    public static final /* synthetic */ long f = jy.a.objectFieldOffset(j3a.class.getDeclaredField("cleanedAndPointers$volatile"));
+    private volatile /* synthetic */ int cleanedAndPointers$volatile;
+    public final long d;
 
-    public /* synthetic */ j3a(n3a n3aVar, byte b) {
-        this.a = b;
-        this.b = n3aVar;
+    public j3a(long j, j3a j3aVar, int i) {
+        super(j3aVar);
+        this.d = j;
+        this.cleanedAndPointers$volatile = i << 16;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        n3a n3aVar = this.b;
-        switch (b) {
-            case 0:
-                n3aVar.o = false;
-                n3aVar.l = false;
-                break;
-            case 1:
-                n3aVar.o = false;
-                break;
-            case 2:
-                n3aVar.k();
-                break;
-            case 3:
-                n3aVar.g(false);
-                break;
-            default:
-                if (!n3aVar.o) {
-                    n3aVar.o = true;
-                    ArrayList arrayList = new ArrayList(n3aVar.j);
-                    cn7 c0 = cn7.c0(n3aVar.a);
-                    c0.a.b(new e49(n3aVar, c0, arrayList, (byte) 20));
-                    break;
-                }
-                break;
+    @Override // as2
+    public final boolean d() {
+        return jy.a.getIntVolatile(this, f) == g() && c() != null;
+    }
+
+    public final boolean f() {
+        return e.addAndGet(this, -65536) == g() && c() != null;
+    }
+
+    public abstract int g();
+
+    public abstract void h(int i, ux2 ux2Var);
+
+    public final void i() {
+        if (e.incrementAndGet(this) == g()) {
+            e();
+        }
+    }
+
+    public final boolean j() {
+        while (true) {
+            Unsafe unsafe = jy.a;
+            long j = f;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile == this.g() && this.c() != null) {
+                return false;
+            }
+            j3a j3aVar = this;
+            if (unsafe.compareAndSwapInt(j3aVar, j, intVolatile, intVolatile + 65536)) {
+                return true;
+            }
+            this = j3aVar;
         }
     }
 }

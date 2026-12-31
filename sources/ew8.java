@@ -1,38 +1,31 @@
 // default package
 
-import android.graphics.Canvas;
-import android.text.TextPaint;
-import android.view.View;
-import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class ew8 extends View implements rle {
-    public TextPaint a;
-    public int b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class ew8 implements zd2 {
+    public final /* synthetic */ jl3 a;
+    public final /* synthetic */ fw8 b;
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float measuredWidth = getMeasuredWidth() / 2.0f;
-        float measuredHeight = getMeasuredHeight() / 2.0f;
-        TextPaint textPaint = this.a;
-        canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, textPaint);
-        hv8.d().f(-nm.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - nm.M(1.5f), hv8.d().e());
-        canvas.drawText("+" + this.b, measuredWidth, (int) (measuredHeight - ((textPaint.ascent() + textPaint.descent()) / 2.0f)), textPaint);
+    public ew8(fw8 fw8Var, jl3 jl3Var) {
+        this.b = fw8Var;
+        this.a = jl3Var;
     }
 
-    @Override // rle
-    public final void updateColors() {
-        try {
-            this.a.setColor(yle.v0(null, yle.U6, false));
-            invalidate();
-        } catch (Exception e) {
-            ug4.g(e, true);
-        }
+    @Override // zd2
+    public final void b(int i, jqb jqbVar, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        ProfileActivity profileActivity = this.b.b;
+        profileActivity.Q1 = true;
+        this.a.removeSelfFromStack();
+        ws7 notificationCenter = profileActivity.getNotificationCenter();
+        int i2 = ws7.s;
+        notificationCenter.n(profileActivity, i2);
+        profileActivity.getNotificationCenter().k(i2, new Object[0]);
     }
 
-    @Override // rle
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // zd2
+    public final void a(s8d s8dVar) {
     }
 }

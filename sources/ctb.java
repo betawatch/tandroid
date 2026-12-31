@@ -1,46 +1,28 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public class ctb extends btb {
-    public static final int constructor = 1984755728;
-    public int flags;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class ctb extends zsb {
+    public ArrayList<qqc> reactions = new ArrayList<>();
 
     @Override // org.telegram.tgnet.TLObject
-    public String getName() {
-        return "botInlineMessageMediaAuto";
+    public final String getName() {
+        return "chatReactionsSome";
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.invert_media = TLObject.hasFlag(readInt32, 8);
-        this.message = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.entities = Vector.deserialize(inputSerializedData, new r67((byte) 28), z);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.reply_markup = TLRPC.ReplyMarkup.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.reactions = Vector.deserialize(inputSerializedData, new nkb((byte) 6), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(constructor);
-        outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeString(this.message);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            Vector.serialize(outputSerializedData, this.entities);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.reply_markup.serializeToStream(outputSerializedData);
-        }
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1713193015);
+        Vector.serialize(outputSerializedData, this.reactions);
     }
 }

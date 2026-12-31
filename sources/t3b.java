@@ -1,100 +1,100 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
+import android.os.Bundle;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class t3b extends Drawable {
-    public Drawable g;
-    public int h;
-    public int i;
-    public final Paint b = new Paint(1);
-    public final Shader[] c = new Shader[2];
-    public final Matrix d = new Matrix();
-    public final sn e = new sn(1.0f, new qwa((Object) this, (byte) 9), 0, 420, i63.h);
-    public final RectF f = new RectF();
-    public final boolean a = true;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class t3b implements hb9, ka4 {
+    public final /* synthetic */ t4b a;
 
-    public final void a(int i, int i2) {
-        if (this.h == i && this.i == i2) {
-            return;
-        }
-        Shader[] shaderArr = this.c;
-        shaderArr[0] = shaderArr[1];
-        if (this.a) {
-            float M = nm.M(340.0f);
-            this.h = i;
-            this.i = i2;
-            shaderArr[1] = new RadialGradient(0.0f, 0.0f, M, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+    public /* synthetic */ t3b(t4b t4bVar) {
+        this.a = t4bVar;
+    }
+
+    @Override // ka4
+    public final void Q(int i, float f, float f2, la4 la4Var) {
+        this.a.A0();
+    }
+
+    @Override // hb9
+    public final boolean f(int i, View view) {
+        final t4b t4bVar = this.a;
+        bf[] bfVarArr = t4bVar.k0;
+        a4b a4bVar = t4bVar.a0;
+        int i2 = a4bVar.M;
+        final byte b = 0;
+        final byte b2 = 1;
+        if (i < i2 || i > a4bVar.N) {
+            int i3 = a4bVar.Y;
+            if (i >= i3 && i <= a4bVar.Z) {
+                ((n4b) t4bVar.U.get(i - i3)).c(t4bVar.a, t4bVar, bfVarArr, true);
+                return true;
+            }
+            int i4 = a4bVar.V;
+            if (i >= i4 && i <= a4bVar.W) {
+                ((n4b) t4bVar.S.get(i - i4)).c(t4bVar.a, t4bVar, bfVarArr, true);
+                return true;
+            }
+            int i5 = a4bVar.b0;
+            if (i >= i5 && i <= a4bVar.c0) {
+                ((n4b) t4bVar.T.get(i - i5)).c(t4bVar.a, t4bVar, bfVarArr, true);
+                return true;
+            }
         } else {
-            this.h = i;
-            this.i = i2;
-            shaderArr[1] = new LinearGradient(0.0f, 0.0f, 100.0f, 0.0f, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        }
-        this.e.f(true, 0.0f);
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        RectF rectF = this.f;
-        rectF.set(bounds);
-        rectF.right = rectF.width() + rectF.left;
-        int i = 0;
-        float f = this.e.f(false, 1.0f);
-        while (true) {
-            Shader[] shaderArr = this.c;
-            if (i >= shaderArr.length) {
-                break;
-            }
-            if (shaderArr[i] != null) {
-                float pow = (float) Math.pow(1.0f - Math.abs(i - f), 0.25d);
-                if (pow > 0.0f) {
-                    Matrix matrix = this.d;
-                    matrix.reset();
-                    if (this.a) {
-                        matrix.postTranslate(rectF.centerX(), nm.M(145.0f));
-                    } else {
-                        matrix.postScale(getBounds().width() / 100.0f, 1.0f);
+            final z77 z77Var = ((r4b) t4bVar.C0.get(i - i2)).b;
+            if (!z77Var.K4()) {
+                wx5 K = wx5.K(t4bVar, view);
+                K.b(R.drawable.msg_stats, rf6.M0(2131742958, null), new Runnable() { // from class: q3b
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b;
+                        z77 z77Var2 = z77Var;
+                        t4b t4bVar2 = t4bVar;
+                        switch (b3) {
+                            case 0:
+                                t4bVar2.presentFragment(new da7(z77Var2));
+                                break;
+                            default:
+                                Bundle bundle = new Bundle();
+                                bundle.putLong("chat_id", t4bVar2.b);
+                                bundle.putInt("message_id", z77Var2.j1());
+                                bundle.putBoolean("need_remove_previous_same_chat_activity", false);
+                                t4bVar2.presentFragment(new wu1(bundle), false);
+                                break;
+                        }
                     }
-                    shaderArr[i].setLocalMatrix(matrix);
-                    Shader shader = shaderArr[i];
-                    Paint paint = this.b;
-                    paint.setShader(shader);
-                    paint.setAlpha((int) (pow * 255.0f));
-                    canvas.drawRoundRect(rectF, 0.0f, 0.0f, paint);
-                }
+                }, false);
+                K.b(R.drawable.msg_msgbubble3, rf6.M0(2131742959, null), new Runnable() { // from class: q3b
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        z77 z77Var2 = z77Var;
+                        t4b t4bVar2 = t4bVar;
+                        switch (b3) {
+                            case 0:
+                                t4bVar2.presentFragment(new da7(z77Var2));
+                                break;
+                            default:
+                                Bundle bundle = new Bundle();
+                                bundle.putLong("chat_id", t4bVar2.b);
+                                bundle.putInt("message_id", z77Var2.j1());
+                                bundle.putBoolean("need_remove_previous_same_chat_activity", false);
+                                t4bVar2.presentFragment(new wu1(bundle), false);
+                                break;
+                        }
+                    }
+                }, false);
+                K.Z(t4bVar.W.c1(view, false));
+                K.c0();
+                return true;
             }
-            i++;
         }
-        if (this.g != null) {
-            canvas.save();
-            canvas.translate(rectF.centerX(), nm.M(145.0f));
-            s0b.a(canvas, 0, this.g, rectF.width(), nm.M(290.0f), 2.0f, 1.0f);
-            canvas.restore();
-        }
+        return false;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // ka4
+    public final void G0(float f, int i) {
     }
 }

@@ -1,32 +1,29 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class qkd extends TLObject {
-    public ArrayList<k2d> users;
-    public ArrayList<vuc> views;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class qkd extends pkd {
+    public int expires;
+    public okd terms_of_service;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "stories.storyViews";
+        return "help.termsOfServiceUpdate";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.views = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
-        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
+        this.expires = inputSerializedData.readInt32(z);
+        this.terms_of_service = okd.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-560009955);
-        Vector.serialize(outputSerializedData, this.views);
-        Vector.serialize(outputSerializedData, this.users);
+        outputSerializedData.writeInt32(686618977);
+        outputSerializedData.writeInt32(this.expires);
+        this.terms_of_service.serializeToStream(outputSerializedData);
     }
 }

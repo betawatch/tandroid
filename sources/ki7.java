@@ -1,154 +1,198 @@
 // default package
 
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.Locale;
+import java.util.concurrent.CountDownLatch;
 import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.SQLite.SQLiteDatabase;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
 public final /* synthetic */ class ki7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mk7 b;
-    public final /* synthetic */ long c;
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object n;
+    public final /* synthetic */ Object r;
 
-    public /* synthetic */ ki7(mk7 mk7Var, long j, byte b) {
-        this.a = b;
-        this.b = mk7Var;
-        this.c = j;
+    public /* synthetic */ ki7(wi7 wi7Var, int i, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i2, CountDownLatch countDownLatch) {
+        this.e = wi7Var;
+        this.b = i;
+        this.f = arrayList;
+        this.h = arrayList2;
+        this.n = arrayList3;
+        this.c = z;
+        this.d = i2;
+        this.r = countDownLatch;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:48:0x00cc, code lost:
-    
-        if (r6 == null) goto L40;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x00df  */
-    /* JADX WARN: Removed duplicated region for block: B:55:? A[SYNTHETIC] */
     @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void run() {
-        Throwable th;
-        SQLiteCursor sQLiteCursor;
-        NativeByteBuffer byteBufferValue;
+        float[] fArr;
         byte b = this.a;
-        byte b2 = 1;
-        long j = this.c;
-        mk7 mk7Var = this.b;
+        Object obj = this.r;
+        Object obj2 = this.n;
+        Object obj3 = this.h;
+        Object obj4 = this.f;
+        int i = this.d;
+        boolean z = this.c;
+        Object obj5 = this.e;
         switch (b) {
             case 0:
-                ex7.f(mk7Var.currentAccount).k(ex7.N5, Long.valueOf(j));
-                return;
-            case 1:
-                ex7.f(mk7Var.currentAccount).k(ex7.N5, Long.valueOf(j));
-                return;
-            case 2:
-                ex7.f(mk7Var.currentAccount).k(ex7.N5, Long.valueOf(j));
-                return;
-            case 3:
-                ex7.f(mk7Var.currentAccount).k(ex7.N5, Long.valueOf(j));
-                return;
-            case 4:
-                ex7.f(mk7Var.currentAccount).k(ex7.N5, Long.valueOf(j));
-                return;
-            case 5:
-                ex7.f(mk7Var.currentAccount).k(ex7.N5, Long.valueOf(j));
-                return;
-            case 6:
-                mk7Var.h3(0, j, true);
-                return;
-            case 7:
-                long j2 = -j;
-                mk7Var.U0.delete(j2);
-                mk7Var.v0.delete(j2);
-                mk7Var.w0.e(j2);
-                mk7Var.x0.delete(j2);
-                mk7Var.y0.e(j2);
-                return;
-            case 8:
-                mk7Var.getNotificationCenter().k(82, Long.valueOf(j));
-                return;
-            case 9:
-                long j3 = this.c;
-                mk7 mk7Var2 = this.b;
-                SQLiteCursor sQLiteCursor2 = null;
-                r1 = null;
-                r1 = null;
-                r1 = null;
-                igd igdVar = null;
+                wi7 wi7Var = (wi7) obj5;
+                int i2 = this.b;
+                ArrayList arrayList = (ArrayList) obj4;
+                ArrayList arrayList2 = (ArrayList) obj3;
+                ArrayList arrayList3 = (ArrayList) obj2;
+                CountDownLatch countDownLatch = (CountDownLatch) obj;
+                SQLiteCursor sQLiteCursor = null;
                 try {
-                    sQLiteCursor = mk7Var2.getMessagesStorage().b.queryFinalized("SELECT data FROM saved_reaction_tags WHERE topic_id = ?", Long.valueOf(j3));
                     try {
-                        try {
-                            if (sQLiteCursor.next() && (byteBufferValue = sQLiteCursor.byteBufferValue(0)) != null) {
-                                igdVar = igd.a(byteBufferValue, byteBufferValue.readInt32(true), true);
+                        ArrayList arrayList4 = new ArrayList();
+                        ArrayList arrayList5 = new ArrayList();
+                        SQLiteDatabase sQLiteDatabase = wi7Var.b;
+                        Locale locale = Locale.US;
+                        SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized("SELECT did FROM shortcut_widget WHERE id = " + i2 + " ORDER BY ord ASC", new Object[0]);
+                        while (queryFinalized.next()) {
+                            try {
+                                long longValue = queryFinalized.longValue(0);
+                                if (longValue != -1) {
+                                    arrayList.add(Long.valueOf(longValue));
+                                    if (arrayList2 != null && arrayList3 != null) {
+                                        if (nth.D(longValue)) {
+                                            arrayList4.add(Long.valueOf(longValue));
+                                        } else {
+                                            arrayList5.add(Long.valueOf(-longValue));
+                                        }
+                                    }
+                                }
+                            } catch (Exception e) {
+                                e = e;
+                                sQLiteCursor = queryFinalized;
+                                wi7Var.p(e, true);
+                                if (sQLiteCursor != null) {
+                                    sQLiteCursor.dispose();
+                                }
+                                countDownLatch.countDown();
+                                return;
+                            } catch (Throwable th) {
+                                th = th;
+                                sQLiteCursor = queryFinalized;
+                                if (sQLiteCursor != null) {
+                                    sQLiteCursor.dispose();
+                                }
+                                countDownLatch.countDown();
+                                throw th;
                             }
-                        } catch (Exception e) {
-                            e = e;
-                            ug4.g(e, true);
-                            break;
                         }
-                    } catch (Throwable th2) {
-                        th = th2;
-                        sQLiteCursor2 = sQLiteCursor;
-                        if (sQLiteCursor2 != null) {
-                            throw th;
+                        queryFinalized.dispose();
+                        if (!z && arrayList.isEmpty()) {
+                            if (i == 0) {
+                                SQLiteCursor queryFinalized2 = wi7Var.b.queryFinalized("SELECT did FROM dialogs WHERE folder_id = 0 ORDER BY pinned DESC, date DESC LIMIT 0,10", new Object[0]);
+                                while (queryFinalized2.next()) {
+                                    long longValue2 = queryFinalized2.longValue(0);
+                                    if (!nth.C(longValue2)) {
+                                        arrayList.add(Long.valueOf(longValue2));
+                                        if (arrayList2 != null && arrayList3 != null) {
+                                            if (nth.D(longValue2)) {
+                                                arrayList4.add(Long.valueOf(longValue2));
+                                            } else {
+                                                arrayList5.add(Long.valueOf(-longValue2));
+                                            }
+                                        }
+                                    }
+                                }
+                                queryFinalized2.dispose();
+                            } else {
+                                SQLiteCursor queryFinalized3 = wi7Var.getMessagesStorage().b.queryFinalized("SELECT did FROM chat_hints WHERE type = 0 ORDER BY rating DESC LIMIT 4", new Object[0]);
+                                while (queryFinalized3.next()) {
+                                    long longValue3 = queryFinalized3.longValue(0);
+                                    arrayList.add(Long.valueOf(longValue3));
+                                    if (arrayList2 != null && arrayList3 != null) {
+                                        if (nth.D(longValue3)) {
+                                            arrayList4.add(Long.valueOf(longValue3));
+                                        } else {
+                                            arrayList5.add(Long.valueOf(-longValue3));
+                                        }
+                                    }
+                                }
+                                queryFinalized3.dispose();
+                            }
                         }
-                        sQLiteCursor2.dispose();
-                        throw th;
+                        if (arrayList2 != null && arrayList3 != null) {
+                            if (!arrayList5.isEmpty()) {
+                                wi7Var.T(TextUtils.join(",", arrayList5), arrayList3);
+                            }
+                            if (!arrayList4.isEmpty()) {
+                                wi7Var.o0(arrayList4, arrayList2, false);
+                            }
+                        }
+                    } catch (Exception e2) {
+                        e = e2;
                     }
-                } catch (Exception e2) {
-                    e = e2;
-                    sQLiteCursor = null;
-                } catch (Throwable th3) {
-                    th = th3;
-                    if (sQLiteCursor2 != null) {
+                    countDownLatch.countDown();
+                    return;
+                } catch (Throwable th2) {
+                    th = th2;
+                }
+                break;
+            default:
+                qab qabVar = (qab) obj5;
+                oh2 oh2Var = (oh2) obj4;
+                boolean[] zArr = (boolean[]) obj3;
+                iab iabVar = (iab) obj2;
+                String[] strArr = (String[]) obj;
+                if (qabVar.i) {
+                    return;
+                }
+                int i3 = qabVar.m;
+                int i4 = this.b;
+                if (i3 == i4 && qabVar.n) {
+                    qabVar.m = -1;
+                }
+                if (z) {
+                    qabVar.g(qab.c(qabVar.y.get()), i);
+                    return;
+                }
+                if (oh2Var != null && !zArr[0] && i == 0) {
+                    new Thread(new a69((Object) qabVar, iabVar.c, (Object) new yq(i4, iabVar, oh2Var), (Object) new mga((Object) qabVar, i4, (Object) iabVar, (Object) oh2Var, (byte) 10), (byte) 14), "StoryCaptions").start();
+                    return;
+                }
+                if (oh2Var != null || strArr[0] != null) {
+                    qabVar.m(i4, iabVar, oh2Var, strArr[0]);
+                    return;
+                }
+                if (i >= 2 || iabVar == null || (fArr = iabVar.a) == null) {
+                    return;
+                }
+                long length = fArr.length / 16;
+                long j = iabVar.c;
+                if (length >= (j - iabVar.b) - 2000) {
+                    if (i == 0) {
+                        new Thread(new a69((Object) qabVar, j, (Object) null, (Object) new y9b(qabVar, i4, i, (byte) 0), (byte) 14), "StoryCaptions").start();
+                        return;
+                    } else {
+                        qabVar.g(i4 + 1, i + 1);
+                        return;
                     }
                 }
-                sQLiteCursor.dispose();
-                nm.h3(new oj6((Object) mk7Var2, (Object) igdVar, j3, (byte) 5));
-                return;
-            case 10:
-                mk7Var.h3(0, j, true);
-                return;
-            case 11:
-                mk7Var.n.remove(Long.valueOf(j));
-                return;
-            case 12:
-                mk7Var.getNotificationCenter().k(28, Long.valueOf(j));
-                return;
-            case 13:
-                mk7Var.getNotificationCenter().k(256, Long.valueOf(j));
-                return;
-            case 14:
-                mk7Var.h3(0, j, true);
-                return;
-            case 15:
-                nm.h3(new ki7(mk7Var, j, (byte) 23));
-                return;
-            case 16:
-                mk7Var.getNotificationCenter().k(ex7.g5, Long.valueOf(j), 0L);
-                return;
-            case 17:
-                nm.h3(new ki7(mk7Var, j, b2));
-                return;
-            case 18:
-                mk7Var.h3(0, j, true);
-                return;
-            case 19:
-                mk7Var.h3(0, j, true);
-                return;
-            case 20:
-                mk7Var.h3(0, j, true);
-                return;
-            case 21:
-                mk7Var.h3(0, j, true);
-                return;
-            case 22:
-                mk7Var.h3(0, j, true);
-                return;
-            default:
-                mk7Var.getNotificationsController().N(j);
                 return;
         }
+    }
+
+    public /* synthetic */ ki7(qab qabVar, int i, boolean z, int i2, oh2 oh2Var, boolean[] zArr, iab iabVar, String[] strArr) {
+        this.e = qabVar;
+        this.b = i;
+        this.c = z;
+        this.d = i2;
+        this.f = oh2Var;
+        this.h = zArr;
+        this.n = iabVar;
+        this.r = strArr;
     }
 }

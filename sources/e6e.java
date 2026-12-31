@@ -5,26 +5,27 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final class e6e extends TLMethod {
-    public g8c peer;
-    public i5c theme;
+    private int flags;
+    public boolean for_you;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
+        return zod.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.setChatTheme";
+        return "feed.getSponsoredMessages";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(135398089);
-        this.peer.serializeToStream(outputSerializedData);
-        this.theme.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-2018568492);
+        int flag = TLObject.setFlag(this.flags, 1, this.for_you);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
     }
 }

@@ -1,75 +1,76 @@
 // default package
 
-import android.webkit.JavascriptInterface;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class qn8 {
-    public final /* synthetic */ pm8 a;
+public final class qn8 extends hc2 {
+    private final Path Ye;
+    public final Paint Ze;
+    public final /* synthetic */ byte[] af;
+    public final /* synthetic */ int bf;
+    public final /* synthetic */ int cf;
+    public final /* synthetic */ sn8 df;
 
-    public qn8(pm8 pm8Var) {
-        this.a = pm8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qn8(sn8 sn8Var, Context context, int i, wue wueVar, byte[] bArr, int i2, int i3) {
+        super(context, i, false, null, wueVar);
+        this.df = sn8Var;
+        this.af = bArr;
+        this.bf = i2;
+        this.cf = i3;
+        this.Ye = new Path();
+        this.Ze = new Paint(1);
     }
 
-    @JavascriptInterface
-    public void onPlayerError(String str) {
-        nm.h3(new yl7(this, Integer.parseInt(str), (byte) 10));
+    @Override // hc2
+    public final void l1(Canvas canvas) {
+        this.Y4 = 0;
+        this.Z4 = this.W4.size() - 1;
+        this.a5 = (-pm.M(7.0f)) * this.df.H;
+        super.l1(canvas);
     }
 
-    @JavascriptInterface
-    public void onPlayerLoaded() {
-        nm.h3(new on8(this, (byte) 0));
-    }
-
-    @JavascriptInterface
-    public void onPlayerNotifyBufferedPosition(float f) {
-        this.a.N = f;
-    }
-
-    @JavascriptInterface
-    public void onPlayerNotifyCurrentPosition(int i) {
-        this.a.M = i * 1000;
-    }
-
-    @JavascriptInterface
-    public void onPlayerNotifyDuration(int i) {
-        pm8 pm8Var = this.a;
-        pm8Var.L = i * 1000;
-        String str = pm8Var.s;
-        if (str != null) {
-            pm8Var.f(str);
-            pm8Var.s = null;
+    @Override // hc2, android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        int e2 = e2(this.af);
+        float d2 = d2(e2);
+        float c2 = c2(e2);
+        RectF rectF = pm.P;
+        rectF.set(getPollButtonsLeft(), d2, getPollButtonsRight(), c2);
+        float f = rectF.top;
+        float M = pm.M(3.0f);
+        sn8 sn8Var = this.df;
+        rectF.top = pm.V1(M, sn8Var.Z ? -pm.M(3.0f) : 0.0f, sn8Var.H) + f;
+        float f2 = rectF.bottom;
+        boolean z = sn8Var.Z;
+        float M2 = pm.M(3.0f);
+        if (!z) {
+            M2 = pm.V1(M2, 0.0f, sn8Var.H);
         }
+        rectF.bottom = f2 + M2;
+        this.Ye.rewind();
+        this.Ye.addRoundRect(rectF, pm.M(8.0f), pm.M(8.0f), Path.Direction.CW);
+        Paint paint = this.Ze;
+        paint.setColor(0);
+        paint.setShadowLayer(pm.M(2.0f), 0.0f, pm.M(0.66f), ave.q1(sn8Var.H * 0.2f, -16777216));
+        canvas.drawRoundRect(rectF, pm.M(8.0f), pm.M(8.0f), paint);
+        canvas.clipPath(this.Ye);
+        f1(canvas);
+        canvas.restore();
     }
 
-    @JavascriptInterface
-    public void onPlayerStateChange(String str) {
-        int i;
-        int parseInt = Integer.parseInt(str);
-        pm8 pm8Var = this.a;
-        boolean z = pm8Var.K;
-        boolean z2 = false;
-        byte b = 1;
-        pm8Var.K = parseInt == 1 || parseInt == 3;
-        pm8Var.a(z);
-        if (parseInt != 0) {
-            if (parseInt != 1) {
-                i = 2;
-                if (parseInt == 2) {
-                    i = 3;
-                } else if (parseInt != 3) {
-                    i = 1;
-                }
-            } else {
-                i = 3;
-            }
-            z2 = true;
-        } else {
-            i = 4;
-        }
-        if (i == 3 && pm8Var.h.getVisibility() != 4) {
-            nm.i3(new on8(this, b), 300L);
-        }
-        nm.h3(new lz6(this, z2, i, b));
+    @Override // hc2, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(this.bf, this.cf);
+    }
+
+    @Override // hc2, android.view.View
+    public final void setPressed(boolean z) {
     }
 }

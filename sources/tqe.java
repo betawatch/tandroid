@@ -1,14 +1,9 @@
 // default package
 
-import java.util.concurrent.CancellationException;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class tqe extends CancellationException {
-    public final transient uqe a;
-
-    public tqe(String str, uqe uqeVar) {
-        super(str);
-        this.a = uqeVar;
+public final class tqe extends k48 {
+    public tqe(String str) {
+        super(str, null, false, 1);
     }
 }

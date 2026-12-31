@@ -1,12 +1,22 @@
 // default package
 
-import java.nio.ShortBuffer;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public interface r50 {
-    public static final jbi m = new jbi(19);
-    public static final jbi o = new jbi(29);
+public final class r50 extends Exception {
+    public final boolean a;
+    public final qq4 b;
 
-    void e(ShortBuffer shortBuffer, int i, ShortBuffer shortBuffer2, int i2, int i3);
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public r50(int i, int i2, int i3, int i4, qq4 qq4Var, boolean z, m20 m20Var) {
+        super(r3.toString(), m20Var);
+        StringBuilder p = os2.p("AudioTrack init failed 0 Config(", i, ", ", i2, ", ");
+        os2.w(p, i3, ", ", i4, ") ");
+        p.append(qq4Var);
+        p.append(z ? " (recoverable)" : "");
+        this.a = z;
+        this.b = qq4Var;
+    }
 }

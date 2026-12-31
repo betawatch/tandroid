@@ -1,38 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class d9a {
-    public static final d9a c = new d9a(0, 0);
-    public final long a;
-    public final long b;
+public final /* synthetic */ class d9a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hba b;
+    public final /* synthetic */ e5d c;
+    public final /* synthetic */ long d;
 
-    public d9a(long j, long j2) {
-        this.a = j;
-        this.b = j2;
+    public /* synthetic */ d9a(hba hbaVar, e5d e5dVar, long j, byte b) {
+        this.a = b;
+        this.b = hbaVar;
+        this.c = e5dVar;
+        this.d = j;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        long j = this.d;
+        e5d e5dVar = this.c;
+        hba hbaVar = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(Integer.valueOf(e5dVar.message.id));
+                hbaVar.getMessagesStorage().k2(-j, arrayList, true, -1, 0, false, null);
+                break;
+            default:
+                ArrayList arrayList2 = new ArrayList();
+                arrayList2.add(Integer.valueOf(e5dVar.message.id));
+                hbaVar.getMessagesStorage().k2(-j, arrayList2, true, -1, 0, false, null);
+                break;
         }
-        if (obj != null && d9a.class == obj.getClass()) {
-            d9a d9aVar = (d9a) obj;
-            if (this.a == d9aVar.a && this.b == d9aVar.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (((int) this.a) * 31) + ((int) this.b);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("[timeUs=");
-        sb.append(this.a);
-        sb.append(", position=");
-        return zt6.r(sb, this.b, "]");
     }
 }

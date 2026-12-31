@@ -1,320 +1,235 @@
 // default package
 
-import android.content.res.ColorStateList;
-import android.content.res.Resources;
-import android.content.res.XmlResourceParser;
-import android.graphics.Color;
-import android.os.Build;
-import android.util.AttributeSet;
-import android.util.StateSet;
-import android.util.TypedValue;
-import android.util.Xml;
-import java.lang.reflect.Array;
-import org.telegram.messenger.beta.R;
-import org.xmlpull.v1.XmlPullParserException;
+import android.content.Context;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import java.util.WeakHashMap;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class ro2 {
-    public static final ThreadLocal a = new ThreadLocal();
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class ro2 extends e implements ka4 {
+    public final zn0 a;
+    public long b;
+    public FrameLayout c;
+    public pgf d;
+    public kz1 e;
+    public LinearLayout f;
+    public k61 h;
+    public k61 n;
+    public r5b r;
+    public lqb s;
+    public np2 w;
+    public int x;
 
-    public static ColorStateList a(Resources resources, XmlResourceParser xmlResourceParser, Resources.Theme theme) {
-        int next;
-        AttributeSet asAttributeSet = Xml.asAttributeSet(xmlResourceParser);
-        do {
-            next = xmlResourceParser.next();
-            if (next == 2) {
-                return b(resources, xmlResourceParser, asAttributeSet, theme);
-            }
-        } while (next != 1);
-        throw new XmlPullParserException("No start tag found");
+    public ro2(Bundle bundle) {
+        super(bundle);
+        this.a = new zn0(0, this, t43.h, 320L, false);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:155:0x02a9  */
-    /* JADX WARN: Removed duplicated region for block: B:158:0x009c  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x0097  */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x00d0  */
-    /* JADX WARN: Removed duplicated region for block: B:76:0x02bb  */
-    /* JADX WARN: Removed duplicated region for block: B:83:0x02ce  */
-    /* JADX WARN: Removed duplicated region for block: B:91:0x012a  */
-    /* JADX WARN: Type inference failed for: r0v0 */
-    /* JADX WARN: Type inference failed for: r0v2, types: [android.content.res.Resources] */
-    /* JADX WARN: Type inference failed for: r0v4 */
-    /* JADX WARN: Type inference failed for: r0v48 */
-    /* JADX WARN: Type inference failed for: r0v5 */
-    /* JADX WARN: Type inference failed for: r1v38, types: [java.lang.Object, java.lang.Object[]] */
-    /* JADX WARN: Type inference failed for: r4v2 */
-    /* JADX WARN: Type inference failed for: r4v3, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r4v4 */
-    /* JADX WARN: Type inference failed for: r4v5 */
-    /* JADX WARN: Type inference failed for: r4v9 */
-    /* JADX WARN: Type inference failed for: r9v19 */
-    /* JADX WARN: Type inference failed for: r9v20 */
-    /* JADX WARN: Type inference failed for: r9v5, types: [android.content.res.TypedArray] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static ColorStateList b(Resources resources, XmlResourceParser xmlResourceParser, AttributeSet attributeSet, Resources.Theme theme) {
-        int depth;
-        int color;
-        float f;
-        int attributeCount;
-        int i;
-        char c;
-        int[] iArr;
-        int i2;
-        int a2;
-        float f2;
-        int i3;
-        TypedValue typedValue;
-        ?? r0 = resources;
-        AttributeSet attributeSet2 = attributeSet;
-        Resources.Theme theme2 = theme;
-        String name = xmlResourceParser.getName();
-        if (!name.equals("selector")) {
-            throw new XmlPullParserException(xmlResourceParser.getPositionDescription() + ": invalid color state list tag " + name);
-        }
-        boolean z = 1;
-        int depth2 = xmlResourceParser.getDepth() + 1;
-        int[][] iArr2 = new int[20][];
-        int[] iArr3 = new int[20];
-        int i4 = 0;
-        int i5 = 0;
-        while (true) {
-            int next = xmlResourceParser.next();
-            if (next == z || ((depth = xmlResourceParser.getDepth()) < depth2 && next == 3)) {
-                break;
+    @Override // ka4
+    public final void Q(int i, float f, float f2, la4 la4Var) {
+        float f3 = 1.0f - f;
+        this.f.setAlpha(f3);
+        this.f.setVisibility(f3 > 0.0f ? 0 : 8);
+        this.r.setAlpha(f);
+        this.r.setVisibility(f > 0.0f ? 0 : 8);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        boolean z = true;
+        z = true;
+        setHasOwnBackground(true);
+        np2 np2Var = new np2(getParentActivity(), this.resourceProvider, j41.b0(this), this.currentAccount, this.b);
+        this.w = np2Var;
+        np2Var.h = new dig(this);
+        np2Var.d();
+        this.w.e();
+        final byte b = 0;
+        this.actionBar.setBackButtonDrawable(new ze0(false));
+        this.actionBar.setAllowOverlayTitle(true);
+        this.actionBar.setActionBarMenuOnItemClick(new tg2(this, (byte) 3));
+        this.actionBar.setTitle(rf6.M0(2131751818, null));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.c = frameLayout;
+        int i = ave.U6;
+        bwe.h(i, null, frameLayout);
+        pgf pgfVar = new pgf(this, new z82(this, (byte) 9), new oo2(this), new wn2(this, (byte) 1));
+        this.d = pgfVar;
+        pgfVar.setClipToPadding(false);
+        pgf pgfVar2 = this.d;
+        pgfVar2.j3.r = false;
+        pgfVar2.z1();
+        this.d.l(new qo2(this, b));
+        this.actionBar.setAdaptiveBackground(this.d);
+        this.c.addView(this.d, g2i.c(-1.0f, -1));
+        kz1 kz1Var = new kz1(context);
+        this.e = kz1Var;
+        kz1Var.setupColorKey(i);
+        this.e.setFadeZoneBottom(pm.M(72.0f));
+        this.e.setFadeHeightBottom(pm.M(24.0f));
+        this.c.addView(this.e, g2i.g());
+        this.c.addView(this.actionBar, g2i.e(-1, -2, 48));
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.f = linearLayout;
+        linearLayout.setOrientation(0);
+        this.f.setPadding(pm.M(7.0f), 0, pm.M(7.0f), pm.M(12.0f));
+        k61 k61Var = new k61(this.resourceProvider, context, true);
+        this.n = k61Var;
+        k61Var.e();
+        k61 k61Var2 = this.n;
+        int f = en2.f(0.125f, getThemedColor(ave.X5), getThemedColor(ave.A6));
+        this.x = f;
+        k61Var2.setColor(f);
+        this.n.setText(rf6.M0(2131751823, null));
+        this.n.f();
+        this.n.setOnClickListener(new View.OnClickListener(this) { // from class: po2
+            public final /* synthetic */ ro2 b;
+
+            {
+                this.b = this;
             }
-            if (next == 2 && depth <= depth2 && xmlResourceParser.getName().equals("item")) {
-                int[] iArr4 = ac9.a;
-                ?? obtainAttributes = theme2 == null ? r0.obtainAttributes(attributeSet2, iArr4) : theme2.obtainStyledAttributes(attributeSet2, iArr4, i4, i4);
-                int resourceId = obtainAttributes.getResourceId(i4, -1);
-                if (resourceId != -1) {
-                    ThreadLocal threadLocal = a;
-                    TypedValue typedValue2 = (TypedValue) threadLocal.get();
-                    if (typedValue2 == null) {
-                        typedValue = new TypedValue();
-                        threadLocal.set(typedValue);
-                    } else {
-                        typedValue = typedValue2;
-                    }
-                    r0.getValue(resourceId, typedValue, z);
-                    int i6 = typedValue.type;
-                    if (i6 < 28 || i6 > 31) {
-                        try {
-                            color = a(r0, r0.getXml(resourceId), theme2).getDefaultColor();
-                        } catch (Exception unused) {
-                            color = obtainAttributes.getColor(i4, -65281);
-                        }
-                        f = !obtainAttributes.hasValue(z) ? obtainAttributes.getFloat(z, 1.0f) : obtainAttributes.hasValue(3) ? obtainAttributes.getFloat(3, 1.0f) : 1.0f;
-                        char c2 = z;
-                        float f3 = (Build.VERSION.SDK_INT >= 31 || !obtainAttributes.hasValue(2)) ? obtainAttributes.getFloat(4, -1.0f) : obtainAttributes.getFloat(2, -1.0f);
-                        obtainAttributes.recycle();
-                        attributeCount = attributeSet2.getAttributeCount();
-                        int[] iArr5 = new int[attributeCount];
-                        i = i4;
-                        int i7 = i;
-                        while (i < attributeCount) {
-                            int attributeNameResource = attributeSet2.getAttributeNameResource(i);
-                            if (attributeNameResource != 16843173 && attributeNameResource != 16843551 && attributeNameResource != R.attr.alpha && attributeNameResource != R.attr.lStar) {
-                                int i8 = i7 + 1;
-                                if (!attributeSet2.getAttributeBooleanValue(i, false)) {
-                                    attributeNameResource = -attributeNameResource;
-                                }
-                                iArr5[i7] = attributeNameResource;
-                                i7 = i8;
-                            }
-                            i++;
-                        }
-                        int[] trimStateSet = StateSet.trimStateSet(iArr5, i7);
-                        float f4 = 0.0f;
-                        float f5 = 100.0f;
-                        c = (f3 >= 0.0f || f3 > 100.0f) ? (char) 0 : c2;
-                        if (f == 1.0f || c != 0) {
-                            int b = mvh.b((int) ((Color.alpha(color) * f) + 0.5f), 0, ex7.d4);
-                            if (c == 0) {
-                                ob1 a3 = ob1.a(color);
-                                float f6 = a3.a;
-                                float f7 = a3.b;
-                                bkf bkfVar = bkf.k;
-                                if (f7 < 1.0d || Math.round(f3) <= 0.0d || Math.round(f3) >= 100.0d) {
-                                    iArr = trimStateSet;
-                                    i2 = depth2;
-                                    a2 = l73.a(f3);
-                                } else {
-                                    float min = f6 < 0.0f ? 0.0f : Math.min(360.0f, f6);
-                                    float f8 = f7;
-                                    char c3 = c2;
-                                    ob1 ob1Var = null;
-                                    while (true) {
-                                        if (Math.abs(f4 - f7) >= 0.4f) {
-                                            float f9 = 1000.0f;
-                                            iArr = trimStateSet;
-                                            float f10 = f5;
-                                            float f11 = 0.0f;
-                                            float f12 = 1000.0f;
-                                            ob1 ob1Var2 = null;
-                                            while (true) {
-                                                if (Math.abs(f11 - f10) <= 0.01f) {
-                                                    i2 = depth2;
-                                                    break;
-                                                }
-                                                float x = oq1.x(f10, f11, 2.0f, f11);
-                                                float f13 = f10;
-                                                int c4 = ob1.b(x, f8, min).c(bkf.k);
-                                                float b2 = l73.b(Color.red(c4));
-                                                float b3 = l73.b(Color.green(c4));
-                                                float b4 = l73.b(Color.blue(c4));
-                                                float[] fArr = l73.d[c2];
-                                                float f14 = (b3 * fArr[c2]) + (b2 * fArr[0]);
-                                                float f15 = fArr[2];
-                                                i2 = depth2;
-                                                float A = h50.A(b4, f15, f14, 100.0f);
-                                                float cbrt = A <= 0.008856452f ? A * 903.2963f : (((float) Math.cbrt(A)) * 116.0f) - 16.0f;
-                                                float abs = Math.abs(f3 - cbrt);
-                                                if (abs < 0.2f) {
-                                                    ob1 a4 = ob1.a(c4);
-                                                    f2 = cbrt;
-                                                    ob1 b5 = ob1.b(a4.c, a4.b, min);
-                                                    float f16 = a4.d - b5.d;
-                                                    float f17 = a4.e - b5.e;
-                                                    float f18 = a4.f - b5.f;
-                                                    float pow = (float) (Math.pow(Math.sqrt((f18 * f18) + (f17 * f17) + (f16 * f16)), 0.63d) * 1.41d);
-                                                    if (pow <= 1.0f) {
-                                                        f12 = pow;
-                                                        f9 = abs;
-                                                        ob1Var2 = a4;
-                                                    }
-                                                } else {
-                                                    f2 = cbrt;
-                                                }
-                                                if (f9 == 0.0f && f12 == 0.0f) {
-                                                    break;
-                                                }
-                                                if (f2 < f3) {
-                                                    f10 = f13;
-                                                    f11 = x;
-                                                } else {
-                                                    f10 = x;
-                                                }
-                                                depth2 = i2;
-                                            }
-                                            ob1 ob1Var3 = ob1Var2;
-                                            if (c3 == 0) {
-                                                if (ob1Var3 == null) {
-                                                    f7 = f8;
-                                                } else {
-                                                    ob1Var = ob1Var3;
-                                                    f4 = f8;
-                                                }
-                                                f8 = oq1.x(f7, f4, 2.0f, f4);
-                                                trimStateSet = iArr;
-                                                depth2 = i2;
-                                                f5 = 100.0f;
-                                            } else {
-                                                if (ob1Var3 != null) {
-                                                    a2 = ob1Var3.c(bkfVar);
-                                                    break;
-                                                }
-                                                f8 = oq1.x(f7, f4, 2.0f, f4);
-                                                trimStateSet = iArr;
-                                                depth2 = i2;
-                                                f5 = 100.0f;
-                                                c3 = 0;
-                                            }
-                                        } else {
-                                            iArr = trimStateSet;
-                                            i2 = depth2;
-                                            a2 = ob1Var == null ? l73.a(f3) : ob1Var.c(bkfVar);
-                                        }
-                                    }
-                                }
-                                color = a2;
-                            } else {
-                                iArr = trimStateSet;
-                                i2 = depth2;
-                            }
-                            color = (color & 16777215) | (b << 24);
-                        } else {
-                            iArr = trimStateSet;
-                            i2 = depth2;
-                        }
-                        i3 = i5 + 1;
-                        if (i3 > iArr3.length) {
-                            int[] iArr6 = new int[i5 <= 4 ? 8 : i5 << 1];
-                            System.arraycopy(iArr3, 0, iArr6, 0, i5);
-                            iArr3 = iArr6;
-                        }
-                        iArr3[i5] = color;
-                        if (i3 > iArr2.length) {
-                            ?? r1 = (Object[]) Array.newInstance(iArr2.getClass().getComponentType(), i5 > 4 ? i5 << 1 : 8);
-                            System.arraycopy(iArr2, 0, r1, 0, i5);
-                            iArr2 = r1;
-                        }
-                        iArr2[i5] = iArr;
-                        iArr2 = iArr2;
-                        attributeSet2 = attributeSet;
-                        theme2 = theme;
-                        i5 = i3;
-                        z = c2;
-                        depth2 = i2;
-                        i4 = 0;
-                        r0 = resources;
-                    }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b2 = b;
+                ro2 ro2Var = this.b;
+                switch (b2) {
+                    case 0:
+                        ro2Var.w.f(false, true);
+                        break;
+                    default:
+                        ro2Var.w.f(true, true);
+                        break;
                 }
-                color = obtainAttributes.getColor(i4, -65281);
-                if (!obtainAttributes.hasValue(z)) {
+            }
+        });
+        this.f.addView(this.n, g2i.q(0, 48, 1.0f, 0, 4, 0, 4, 0));
+        k61 k61Var3 = new k61(this.resourceProvider, context, true);
+        this.h = k61Var3;
+        k61Var3.setText(rf6.M0(2131751825, null));
+        this.h.f();
+        k61 k61Var4 = this.h;
+        final byte b2 = z ? (byte) 1 : (byte) 0;
+        k61Var4.setOnClickListener(new View.OnClickListener(this) { // from class: po2
+            public final /* synthetic */ ro2 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b22 = b2;
+                ro2 ro2Var = this.b;
+                switch (b22) {
+                    case 0:
+                        ro2Var.w.f(false, true);
+                        break;
+                    default:
+                        ro2Var.w.f(true, true);
+                        break;
                 }
-                char c22 = z;
-                if (Build.VERSION.SDK_INT >= 31) {
-                }
-                obtainAttributes.recycle();
-                attributeCount = attributeSet2.getAttributeCount();
-                int[] iArr52 = new int[attributeCount];
-                i = i4;
-                int i72 = i;
-                while (i < attributeCount) {
-                }
-                int[] trimStateSet2 = StateSet.trimStateSet(iArr52, i72);
-                float f42 = 0.0f;
-                float f52 = 100.0f;
-                if (f3 >= 0.0f) {
-                }
-                if (f == 1.0f) {
-                }
-                int b6 = mvh.b((int) ((Color.alpha(color) * f) + 0.5f), 0, ex7.d4);
-                if (c == 0) {
-                }
-                color = (color & 16777215) | (b6 << 24);
-                i3 = i5 + 1;
-                if (i3 > iArr3.length) {
-                }
-                iArr3[i5] = color;
-                if (i3 > iArr2.length) {
-                }
-                iArr2[i5] = iArr;
-                iArr2 = iArr2;
-                attributeSet2 = attributeSet;
-                theme2 = theme;
-                i5 = i3;
-                z = c22;
-                depth2 = i2;
-                i4 = 0;
-                r0 = resources;
+            }
+        });
+        this.f.addView(this.h, g2i.q(0, 48, 1.0f, 0, 4, 0, 4, 0));
+        this.c.addView(this.f, g2i.e(-1, -2, 80));
+        r5b r5bVar = new r5b(getParentActivity(), null, 16, this.resourceProvider);
+        this.r = r5bVar;
+        r5bVar.d.setText(rf6.M0(2131747761, null));
+        this.r.e.setText(rf6.M0(2131747760, null));
+        this.r.setAnimateLayoutChange(true);
+        this.r.setVisibility(8);
+        this.c.addView(this.r, g2i.e(-2, -2, 17));
+        lqb lqbVar = this.s;
+        if (lqbVar != null && lqbVar.requests_pending != 0) {
+            z = false;
+        }
+        this.a.a(z, false);
+        e0(0);
+        FrameLayout frameLayout2 = this.c;
+        oo2 oo2Var = new oo2(this);
+        WeakHashMap weakHashMap = fqf.a;
+        xpf.i(frameLayout2, oo2Var);
+        setBulletinDelegate(new k00((byte) 5));
+        FrameLayout frameLayout3 = this.c;
+        this.fragmentView = frameLayout3;
+        return frameLayout3;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean drawEdgeNavigationBar() {
+        return false;
+    }
+
+    public final void e0(int i) {
+        this.d.setPadding(0, 0, 0, pm.M(60.0f) + i);
+        this.f.setPadding(pm.M(7.0f), 0, pm.M(7.0f), pm.M(12.0f) + i);
+        this.r.setTranslationY((this.d.getPaddingTop() - this.d.getPaddingBottom()) / 2.0f);
+        this.e.setFadeZoneBottom(pm.M(72.0f) + i);
+    }
+
+    public final void f0(aff affVar) {
+        Object obj = affVar.H;
+        if (obj instanceof lo2) {
+            lo2 lo2Var = (lo2) obj;
+            long j = lo2Var.a;
+            iqb O0 = gg7.w1(this.currentAccount).O0(Long.valueOf(-j));
+            s8d b2 = gg7.w1(this.currentAccount).b2(Long.valueOf(j));
+            if (b2 != null) {
+                presentFragment(wu1.ra(b2.id));
+            } else if (gd2.t0(O0) || gd2.j0(O0)) {
+                presentFragment(wu1.ra(-O0.id));
             } else {
-                r0 = resources;
-                attributeSet2 = attributeSet;
-                theme2 = theme;
-                z = z;
-                depth2 = depth2;
-                i4 = 0;
+                new ho2(getParentActivity(), O0, new sa2(this, lo2Var, (byte) 21)).show();
             }
         }
-        int[] iArr7 = new int[i5];
-        int[][] iArr8 = new int[i5][];
-        System.arraycopy(iArr3, 0, iArr7, 0, i5);
-        System.arraycopy(iArr2, 0, iArr8, 0, i5);
-        return new ColorStateList(iArr8, iArr7);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        this.b = this.arguments.getLong("community_id", 0L);
+        getMessagesController().O0(Long.valueOf(this.b));
+        this.s = getMessagesController().P0(this.b);
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        np2 np2Var = this.w;
+        lp2 lp2Var = np2Var.i;
+        if (lp2Var != null) {
+            lp2Var.run();
+        }
+        np2Var.i = null;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onThemeColorsChanged() {
+        try {
+            super.onThemeColorsChanged();
+            int f = en2.f(0.125f, getThemedColor(ave.X5), getThemedColor(ave.A6));
+            k61 k61Var = this.n;
+            if (k61Var == null || f == this.x) {
+                return;
+            }
+            this.x = f;
+            k61Var.setColor(f);
+        } catch (Exception e) {
+            qe4.g(e, true);
+        }
+    }
+
+    @Override // ka4
+    public final void G0(float f, int i) {
     }
 }

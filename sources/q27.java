@@ -1,93 +1,55 @@
 // default package
 
-import android.net.Uri;
-import android.os.Bundle;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.List;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class q27 {
-    public final Bundle a;
+public final /* synthetic */ class q27 implements c37, d37 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ i37 b;
+    public final /* synthetic */ int c;
 
-    public q27(Bundle bundle) {
-        this.a = bundle;
+    public /* synthetic */ q27(i37 i37Var, int i, byte b) {
+        this.a = b;
+        this.b = i37Var;
+        this.c = i;
     }
 
-    public final HashSet a() {
-        Bundle bundle = this.a;
-        return !bundle.containsKey("allowedPackages") ? new HashSet() : new HashSet(bundle.getStringArrayList("allowedPackages"));
+    @Override // d37
+    public final void a(yl8 yl8Var, l07 l07Var, List list) {
+        byte b = this.a;
+        int i = this.c;
+        i37 i37Var = this.b;
+        switch (b) {
+            case 1:
+                yl8Var.Z(i37Var.f(l07Var, yl8Var, i), list);
+                break;
+            case 2:
+                if (list.size() != 1) {
+                    yl8Var.r0(list, i37Var.f(l07Var, yl8Var, i), i37Var.f(l07Var, yl8Var, i + 1));
+                    break;
+                } else {
+                    yl8Var.A0(i37Var.f(l07Var, yl8Var, i), (ww6) list.get(0));
+                    break;
+                }
+            default:
+                yl8Var.Z(i37Var.f(l07Var, yl8Var, i), list);
+                break;
+        }
     }
 
-    public final ArrayList b() {
-        Bundle bundle = this.a;
-        return !bundle.containsKey("controlFilters") ? new ArrayList() : new ArrayList(bundle.getParcelableArrayList("controlFilters"));
-    }
-
-    public final ArrayList c() {
-        Bundle bundle = this.a;
-        return !bundle.containsKey("groupMemberIds") ? new ArrayList() : new ArrayList(bundle.getStringArrayList("groupMemberIds"));
-    }
-
-    public final String d() {
-        return this.a.getString("id");
-    }
-
-    public final boolean e() {
-        return (TextUtils.isEmpty(d()) || TextUtils.isEmpty(this.a.getString("name")) || b().contains(null)) ? false : true;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("MediaRouteDescriptor{ id=");
-        sb.append(d());
-        sb.append(", groupMemberIds=");
-        sb.append(c());
-        sb.append(", name=");
-        Bundle bundle = this.a;
-        sb.append(bundle.getString("name"));
-        sb.append(", description=");
-        sb.append(bundle.getString("status"));
-        sb.append(", iconUri=");
-        String string = bundle.getString("iconUri");
-        sb.append(string == null ? null : Uri.parse(string));
-        sb.append(", isEnabled=");
-        sb.append(bundle.getBoolean("enabled", true));
-        sb.append(", isSystemRoute=");
-        sb.append(bundle.getBoolean("isSystemRoute", false));
-        sb.append(", connectionState=");
-        sb.append(bundle.getInt("connectionState", 0));
-        sb.append(", controlFilters=");
-        sb.append(Arrays.toString(b().toArray()));
-        sb.append(", playbackType=");
-        sb.append(bundle.getInt("playbackType", 1));
-        sb.append(", playbackStream=");
-        sb.append(bundle.getInt("playbackStream", -1));
-        sb.append(", deviceType=");
-        sb.append(bundle.getInt("deviceType"));
-        sb.append(", volume=");
-        sb.append(bundle.getInt("volume"));
-        sb.append(", volumeMax=");
-        sb.append(bundle.getInt("volumeMax"));
-        sb.append(", volumeHandling=");
-        sb.append(bundle.getInt("volumeHandling", 0));
-        sb.append(", presentationDisplayId=");
-        sb.append(bundle.getInt("presentationDisplayId", -1));
-        sb.append(", extras=");
-        sb.append(bundle.getBundle("extras"));
-        sb.append(", isValid=");
-        sb.append(e());
-        sb.append(", minClientVersion=");
-        sb.append(bundle.getInt("minClientVersion", 1));
-        sb.append(", maxClientVersion=");
-        sb.append(bundle.getInt("maxClientVersion", ConnectionsManager.DEFAULT_DATACENTER_ID));
-        sb.append(", isVisibilityPublic=");
-        sb.append(bundle.getBoolean("isVisibilityPublic", true));
-        sb.append(", allowedPackages=");
-        sb.append(Arrays.toString(a().toArray()));
-        sb.append(" }");
-        return sb.toString();
+    @Override // c37
+    public final void g(yl8 yl8Var, l07 l07Var) {
+        byte b = this.a;
+        int i = this.c;
+        i37 i37Var = this.b;
+        switch (b) {
+            case 0:
+                yl8Var.W(i37Var.f(l07Var, yl8Var, i));
+                break;
+            default:
+                yl8Var.O(i37Var.f(l07Var, yl8Var, i));
+                break;
+        }
     }
 }

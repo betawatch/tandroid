@@ -1,19 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class w7h implements s08 {
-    public static final w7h a = new w7h();
-
-    static {
-        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override // s64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class w7h {
+    public static final Object a(ux2 ux2Var, Object obj, Object obj2, vu4 vu4Var, hx2 hx2Var) {
+        Object c = hrg.c(ux2Var, obj2);
+        try {
+            mta mtaVar = new mta(hx2Var, ux2Var);
+            pef.a(2, vu4Var);
+            Object invoke = vu4Var.invoke(obj, mtaVar);
+            hrg.a(ux2Var, c);
+            if (invoke == dy2.a) {
+                hx2Var.getClass();
+            }
+            return invoke;
+        } catch (Throwable th) {
+            hrg.a(ux2Var, c);
+            throw th;
         }
-        throw null;
     }
 }

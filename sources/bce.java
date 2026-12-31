@@ -1,60 +1,53 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final class bce extends TLMethod {
-    public sbc bot;
-    public boolean fallback;
-    public g6c file;
-    public int flags;
-    public g6c video;
-    public TLRPC.VideoSize video_emoji_markup;
-    public double video_start_ts;
+    public qic filter;
+    private int flags;
+    public int offset_date;
+    public int offset_id;
+    public h4c peer;
+    public h4c saved_peer_id;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return pjd.a(inputSerializedData, i, z);
+        vod vodVar;
+        if (343859772 != i) {
+            vodVar = null;
+        } else {
+            vodVar = new vod();
+            vodVar.periods = new ArrayList<>();
+            vodVar.messages = new ArrayList<>();
+            vodVar.chats = new ArrayList<>();
+            vodVar.users = new ArrayList<>();
+        }
+        return (vod) TLObject.TLdeserialize("messages.searchResultsCalendar", vodVar, inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "photos.uploadProfilePhoto";
+        return "messages.getSearchResultsCalendar";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(59286453);
-        int flag = TLObject.setFlag(this.flags, 8, this.fallback);
+        outputSerializedData.writeInt32(1789130429);
+        int flag = TLObject.setFlag(this.flags, 4, this.saved_peer_id != null);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 32, this.bot != null);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 1, this.file != null);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 2, this.video != null);
-        this.flags = flag4;
-        int flag5 = TLObject.setFlag(flag4, 16, this.video_emoji_markup != null);
-        this.flags = flag5;
-        outputSerializedData.writeInt32(flag5);
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.bot.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.file.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.video.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
         if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeDouble(this.video_start_ts);
+            this.saved_peer_id.serializeToStream(outputSerializedData);
         }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.video_emoji_markup.serializeToStream(outputSerializedData);
-        }
+        this.filter.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.offset_id);
+        outputSerializedData.writeInt32(this.offset_date);
     }
 }

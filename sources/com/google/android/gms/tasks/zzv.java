@@ -6,20 +6,20 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-final class zzv extends ba6 {
+final class zzv extends q66 {
     private final List zza;
 
-    private zzv(fa6 fa6Var) {
-        super(fa6Var);
+    private zzv(u66 u66Var) {
+        super(u66Var);
         this.zza = new ArrayList();
         this.mLifecycleFragment.a("TaskOnStopCallback", this);
     }
 
     public static zzv zza(Activity activity) {
         zzv zzvVar;
-        fa6 fragment = ba6.getFragment(activity);
+        u66 fragment = q66.getFragment(activity);
         synchronized (fragment) {
             zzvVar = (zzv) fragment.b(zzv.class, "TaskOnStopCallback");
             if (zzvVar == null) {
@@ -29,7 +29,7 @@ final class zzv extends ba6 {
         return zzvVar;
     }
 
-    @Override // ba6
+    @Override // q66
     public final void onStop() {
         List list = this.zza;
         synchronized (list) {

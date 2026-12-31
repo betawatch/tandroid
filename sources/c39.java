@@ -1,78 +1,100 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class c39 implements yif {
-    public final /* synthetic */ af5 a;
+public final /* synthetic */ class c39 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e39 b;
 
-    public c39(af5 af5Var) {
-        this.a = af5Var;
+    public /* synthetic */ c39(e39 e39Var, byte b) {
+        this.a = b;
+        this.b = e39Var;
     }
 
-    @Override // yif
-    public final void a(int i) {
-        af5 af5Var = this.a;
-        int i2 = af5Var.s1;
-        boolean z = i >= i2;
-        if (i != i2) {
-            af5Var.s1 = i;
-        }
-        vj7 vj7Var = af5Var.W0;
-        if (vj7Var != null) {
-            i39 i39Var = af5Var.H0;
-            vj7Var.b(i - (i39Var != null ? i39Var.j() : 0), z);
-        }
-    }
-
-    @Override // yif
-    public final void b(float f, int i, int i2) {
-        au5 au5Var;
-        af5 af5Var = this.a;
-        af5Var.B(f, i);
-        if (i2 == 0) {
-            int k = af5Var.H0.k(i);
-            af5Var.getCurrentItemView();
-            int childCount = af5Var.getChildCount();
-            for (int i3 = 0; i3 < childCount; i3++) {
-                View childAt = af5Var.getChildAt(i3);
-                if (childAt instanceof cg0) {
-                    i39 i39Var = af5Var.H0;
-                    int k2 = i39Var.k(i39Var.d.indexOf(childAt));
-                    ImageReceiver imageReceiver = ((cg0) childAt).getImageReceiver();
-                    boolean z = imageReceiver.x0;
-                    if (k2 >= 0 && k2 < af5Var.a1.size()) {
-                        if (k2 == k) {
-                            if (!z) {
-                                imageReceiver.x0 = true;
-                                imageReceiver.u0(false);
-                            }
-                            au5 au5Var2 = (au5) af5Var.a1.get(k2);
-                            if (au5Var2 != null) {
-                                pg4 I = pg4.I(af5Var.P0);
-                                TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = au5Var2.f;
-                                if (tL_fileLocationToBeDeprecated != null) {
-                                    pg4.N.b(new c04(I, tL_fileLocationToBeDeprecated, (byte) 22));
-                                }
-                            }
-                        } else if (z) {
-                            rn l = imageReceiver.l();
-                            if (l != null && (au5Var = (au5) af5Var.a1.get(k2)) != null) {
-                                l.y(au5Var.j, false, true);
-                            }
-                            imageReceiver.x0 = false;
-                            imageReceiver.v0();
-                        }
-                    }
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        e39 e39Var = this.b;
+        switch (b) {
+            case 0:
+                e39Var.p = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hh3 hh3Var = e39Var.H;
+                if (hh3Var != null) {
+                    hh3Var.invalidate();
+                    break;
                 }
-            }
+                break;
+            case 1:
+                e39Var.o = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hh3 hh3Var2 = e39Var.H;
+                if (hh3Var2 != null) {
+                    hh3Var2.invalidate();
+                    break;
+                }
+                break;
+            case 2:
+                e39Var.x = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hh3 hh3Var3 = e39Var.H;
+                if (hh3Var3 != null) {
+                    hh3Var3.invalidate();
+                    break;
+                }
+                break;
+            case 3:
+                e39Var.getClass();
+                e39Var.e(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                hh3 hh3Var4 = e39Var.H;
+                if (hh3Var4 != null) {
+                    hh3Var4.invalidate();
+                    break;
+                }
+                break;
+            case 4:
+                e39Var.getClass();
+                e39Var.D = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                e39Var.F = true;
+                hh3 hh3Var5 = e39Var.H;
+                if (hh3Var5 != null) {
+                    hh3Var5.invalidate();
+                    break;
+                }
+                break;
+            case 5:
+                e39Var.getClass();
+                e39Var.D = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                e39Var.F = false;
+                hh3 hh3Var6 = e39Var.H;
+                if (hh3Var6 != null) {
+                    hh3Var6.invalidate();
+                    break;
+                }
+                break;
+            case 6:
+                e39Var.v = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hh3 hh3Var7 = e39Var.H;
+                if (hh3Var7 != null) {
+                    hh3Var7.invalidate();
+                }
+                mn0 mn0Var = e39Var.I;
+                if (mn0Var != null) {
+                    mn0Var.invalidate();
+                    break;
+                }
+                break;
+            default:
+                e39Var.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hh3 hh3Var8 = e39Var.H;
+                if (hh3Var8 != null) {
+                    hh3Var8.invalidate();
+                }
+                mn0 mn0Var2 = e39Var.I;
+                if (mn0Var2 != null) {
+                    mn0Var2.invalidate();
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // yif
-    public final void c(int i) {
     }
 }

@@ -1,31 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class s39 implements lc4, obf {
-    public final /* synthetic */ eqa a;
+public final /* synthetic */ class s39 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ d49 b;
 
-    public /* synthetic */ s39(eqa eqaVar) {
-        this.a = eqaVar;
+    public /* synthetic */ s39(d49 d49Var) {
+        this.b = d49Var;
     }
 
-    @Override // lc4
-    public final void G(int i, float f, float f2, mc4 mc4Var) {
-        this.a.o();
-    }
-
-    @Override // obf
-    public final Object h(Integer num, Object obj) {
-        eqa eqaVar = this.a;
-        eqaVar.j();
-        if (num.intValue() != -1) {
-            return Boolean.FALSE;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        d49 d49Var = this.b;
+        switch (b) {
+            case 0:
+                d49Var.e();
+                break;
+            default:
+                d49Var.e();
+                break;
         }
-        eqaVar.i(new r39(eqaVar, (byte) 1), null);
-        return Boolean.TRUE;
     }
 
-    @Override // lc4
-    public final void V(float f, int i) {
+    public /* synthetic */ s39(d49 d49Var, TLRPC.Document document) {
+        this.b = d49Var;
     }
 }

@@ -1,24 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import org.webrtc.RendererCommon;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class df5 implements gh5, doa {
-    public final /* synthetic */ og5 a;
+public final class df5 implements RendererCommon.RendererEvents {
+    public final /* synthetic */ ef5 a;
 
-    public /* synthetic */ df5(og5 og5Var) {
-        this.a = og5Var;
+    public df5(ef5 ef5Var) {
+        this.a = ef5Var;
     }
 
-    @Override // doa
-    public final boolean m0() {
-        if (!nm.H3()) {
-            return true;
-        }
-        this.a.Y0().k(0L, 33, null, null, null, null);
-        return true;
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFirstFrameRendered() {
+        pm.h3(new u65(this.a, (byte) 14));
     }
 
-    @Override // doa
-    public final void G() {
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+        pm.h3(new u65(this.a, (byte) 14));
     }
 }

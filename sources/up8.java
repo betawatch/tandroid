@@ -1,44 +1,29 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.text.TextUtils;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class up8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xp8 b;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class up8 implements Parcelable {
-    public static final Parcelable.Creator<up8> CREATOR = new y47((byte) 11);
-    public final String a;
-    public final CharSequence b;
-    public final int c;
-    public final Bundle d;
-
-    public up8(Parcel parcel) {
-        String readString = parcel.readString();
-        readString.getClass();
-        this.a = readString;
-        CharSequence charSequence = (CharSequence) TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(parcel);
-        charSequence.getClass();
-        this.b = charSequence;
-        this.c = parcel.readInt();
-        this.d = parcel.readBundle(c57.class.getClassLoader());
+    public /* synthetic */ up8(xp8 xp8Var, byte b) {
+        this.a = b;
+        this.b = xp8Var;
     }
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final String toString() {
-        return "Action:mName='" + ((Object) this.b) + ", mIcon=" + this.c + ", mExtras=" + this.d;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
-        TextUtils.writeToParcel(this.b, parcel, i);
-        parcel.writeInt(this.c);
-        parcel.writeBundle(this.d);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        xp8 xp8Var = this.b;
+        switch (b) {
+            case 0:
+                xp8Var.invalidate();
+                break;
+            default:
+                d79 d79Var = xp8Var.L;
+                d79Var.getAnimatedDrawable().J(0, true, false);
+                d79Var.d();
+                break;
+        }
     }
 }

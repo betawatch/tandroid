@@ -1,29 +1,41 @@
 // default package
 
-import java.util.List;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.RtcError;
-import org.webrtc.RtpSender;
-import org.webrtc.RtpTransceiver;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class s1a implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativePointerCallable {
-    public final /* synthetic */ List a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class s1a extends TLObject {
+    public int a;
+    public TLRPC.TL_decryptedMessageLayer b;
+    public ywb c;
+    public boolean d;
+    public byte e;
 
-    public /* synthetic */ s1a(List list) {
-        this.a = list;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        inputSerializedData.readInt64(z);
+        this.a = inputSerializedData.readInt32(z);
+        this.b = TLRPC.TL_decryptedMessageLayer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (inputSerializedData.readBool(z)) {
+            this.c = ywb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.d = inputSerializedData.readBool(z);
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        RtcError lambda$setCodecPreferences$7;
-        lambda$setCodecPreferences$7 = RtpTransceiver.lambda$setCodecPreferences$7(this.a, j);
-        return lambda$setCodecPreferences$7;
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
-    public final void run(long j) {
-        RtpSender.lambda$setStreams$2(this.a, j);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(TLRPC.TL_message_secret_layer72.constructor);
+        outputSerializedData.writeInt64(0L);
+        outputSerializedData.writeInt32(this.a);
+        this.b.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.c != null);
+        ywb ywbVar = this.c;
+        if (ywbVar != null) {
+            ywbVar.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeBool(this.d);
     }
 }

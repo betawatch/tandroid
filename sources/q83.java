@@ -1,98 +1,134 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class q83 {
-    public final SharedPreferences a;
-    public final en4 b;
-    public final Object c;
-    public TaskCompletionSource d;
-    public boolean e;
-    public boolean f;
-    public Boolean g;
-    public final TaskCompletionSource h;
+public final class q83 extends ajb implements vu4 {
+    public final /* synthetic */ byte a;
+    public byte b;
+    public final /* synthetic */ a93 c;
 
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0078  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x007c  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public q83(en4 en4Var) {
-        Boolean bool;
-        Boolean bool2;
-        PackageManager packageManager;
-        ApplicationInfo applicationInfo;
-        Bundle bundle;
-        Object obj = new Object();
-        this.c = obj;
-        this.d = new TaskCompletionSource();
-        this.e = false;
-        this.f = false;
-        this.h = new TaskCompletionSource();
-        en4Var.a();
-        Context context = en4Var.a;
-        this.b = en4Var;
-        SharedPreferences sharedPreferences = context.getSharedPreferences("com.google.firebase.crashlytics", 0);
-        this.a = sharedPreferences;
-        if (sharedPreferences.contains("firebase_crashlytics_collection_enabled")) {
-            this.f = false;
-            bool = Boolean.valueOf(sharedPreferences.getBoolean("firebase_crashlytics_collection_enabled", true));
-        } else {
-            bool = null;
-        }
-        if (bool == null) {
-            try {
-                packageManager = context.getPackageManager();
-            } catch (PackageManager.NameNotFoundException e) {
-                Log.e("FirebaseCrashlytics", "Could not read data collection permission from manifest", e);
-            }
-            if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(context.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null && bundle.containsKey("firebase_crashlytics_collection_enabled")) {
-                bool2 = Boolean.valueOf(applicationInfo.metaData.getBoolean("firebase_crashlytics_collection_enabled"));
-                if (bool2 != null) {
-                    this.f = false;
-                    bool = null;
-                } else {
-                    this.f = true;
-                    bool = Boolean.valueOf(Boolean.TRUE.equals(bool2));
-                }
-            }
-            bool2 = null;
-            if (bool2 != null) {
-            }
-        }
-        this.g = bool;
-        synchronized (obj) {
-            if (a()) {
-                this.d.trySetResult(null);
-                this.e = true;
-            }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ q83(a93 a93Var, hx2 hx2Var, byte b) {
+        super(2, hx2Var);
+        this.a = b;
+        this.c = a93Var;
+    }
+
+    @Override // ih0
+    public final hx2 create(Object obj, hx2 hx2Var) {
+        byte b = this.a;
+        a93 a93Var = this.c;
+        switch (b) {
+            case 0:
+                return new q83(a93Var, hx2Var, (byte) 0);
+            default:
+                return new q83(a93Var, hx2Var, (byte) 1);
         }
     }
 
-    public final synchronized boolean a() {
-        boolean z;
-        Boolean bool = this.g;
-        if (bool != null) {
-            z = bool.booleanValue();
-        } else {
-            try {
-                z = this.b.h();
-            } catch (IllegalStateException unused) {
-                z = false;
-            }
+    @Override // vu4
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        fgf fgfVar = fgf.a;
+        cy2 cy2Var = (cy2) obj;
+        hx2 hx2Var = (hx2) obj2;
+        switch (b) {
         }
-        String j = h50.j("Crashlytics automatic data collection ", z ? "ENABLED" : "DISABLED", " by ", this.g == null ? "global Firebase setting" : this.f ? "firebase_crashlytics_collection_enabled manifest flag" : "API", ".");
-        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-            Log.d("FirebaseCrashlytics", j, null);
+        return ((q83) create(cy2Var, hx2Var)).invokeSuspend(fgfVar);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x0043, code lost:
+    
+        if (r15 == r3) goto L19;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:18:?, code lost:
+    
+        return r3;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:25:0x003a, code lost:
+    
+        if (r4.f(r14) != r3) goto L17;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:43:0x00a9, code lost:
+    
+        if (r15.o(r0, r14) == r3) goto L42;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:45:0x00ac, code lost:
+    
+        return r3;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:50:0x007d, code lost:
+    
+        if (r15 != r3) goto L36;
+     */
+    @Override // ih0
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        dy2 dy2Var = dy2.a;
+        a93 a93Var = this.c;
+        switch (b) {
+            case 0:
+                byte b2 = this.b;
+                fgf fgfVar = fgf.a;
+                if (b2 == 0) {
+                    x7i.b(obj);
+                    r7g r7gVar = a93Var.i;
+                    this.b = (byte) 1;
+                    Object h = ((cq2) r7gVar.b).h(this);
+                    if (h != dy2Var) {
+                        h = fgfVar;
+                        break;
+                    }
+                } else {
+                    if (b2 != 1) {
+                        if (b2 == 2) {
+                            x7i.b(obj);
+                            return fgfVar;
+                        }
+                        une.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    x7i.b(obj);
+                }
+                to4 d = a93Var.c().d();
+                boolean z = d instanceof iv4;
+                f21 f21Var = f21.b;
+                to4 A = z ? ((iv4) d).A(0, f21Var) : new hj1(d, c44.a, 0, f21Var, (byte) 1);
+                l83 l83Var = new l83(a93Var, (byte) 1);
+                this.b = (byte) 2;
+                break;
+            default:
+                b93 b93Var = a93Var.h;
+                byte b3 = this.b;
+                try {
+                    if (b3 == 0) {
+                        x7i.b(obj);
+                        if (!(b93Var.j() instanceof bk4)) {
+                            this.b = (byte) 1;
+                            break;
+                        } else {
+                            return b93Var.j();
+                        }
+                    } else {
+                        if (b3 != 1) {
+                            if (b3 == 2) {
+                                x7i.b(obj);
+                                return (i3b) obj;
+                            }
+                            une.b("call to 'resume' before 'invoke' with coroutine");
+                            return null;
+                        }
+                        x7i.b(obj);
+                    }
+                    this.b = (byte) 2;
+                    obj = a93Var.g(false, this);
+                    break;
+                } catch (Throwable th) {
+                    return new t99(-1, th);
+                }
         }
-        return z;
     }
 }

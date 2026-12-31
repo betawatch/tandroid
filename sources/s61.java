@@ -1,108 +1,149 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.text.Layout;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.Spanned;
-import android.text.TextUtils;
-import android.view.MotionEvent;
+import java.util.Iterator;
+import java.util.NoSuchElementException;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public class s61 extends od6 {
-    private final Path P;
-    public final RectF Q;
-    public t61 R;
-    public t61 S;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class s61 implements Iterator {
+    public final /* synthetic */ byte a = 4;
+    public int b = 0;
+    public final int c;
+    public final /* synthetic */ Object d;
 
-    public s61(Context context) {
-        super(context, null);
-        this.P = new Path();
-        this.Q = new RectF();
+    public s61(tqg tqgVar) {
+        this.d = tqgVar;
+        this.c = tqgVar.size();
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (this.S == null || getMeasuredWidth() <= 0) {
-            return;
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        switch (this.a) {
+            case 0:
+                if (this.b < this.c) {
+                }
+                break;
+            case 1:
+                if (this.b < this.c) {
+                }
+                break;
+            case 2:
+                if (this.b < this.c) {
+                }
+                break;
+            case 3:
+                if (this.b < this.c) {
+                }
+                break;
+            case 4:
+                if (this.b < this.c) {
+                }
+                break;
+            default:
+                if (this.b < this.c) {
+                }
+                break;
         }
-        SpannableString spannableString = new SpannableString(" btn");
-        spannableString.setSpan(this.S, 1, spannableString.length(), 33);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(TextUtils.ellipsize(getText(), getPaint(), (((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - this.S.a()) - nm.M(4.0f), TextUtils.TruncateAt.END));
-        spannableStringBuilder.append((CharSequence) spannableString);
-        setText(spannableStringBuilder);
-        this.S = null;
+        return false;
     }
 
-    @Override // od6, android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        t61 t61Var;
-        Runnable runnable;
-        t61 t61Var2;
-        Layout layout;
-        int action = motionEvent.getAction();
-        float x = motionEvent.getX() - getPaddingLeft();
-        int y = ((int) motionEvent.getY()) - getPaddingTop();
-        if ((getText() instanceof Spanned) && (layout = getLayout()) != null && y >= 0 && y < layout.getHeight()) {
-            int lineForVertical = layout.getLineForVertical(y);
-            Spanned spanned = (Spanned) getText();
-            t61[] t61VarArr = (t61[]) spanned.getSpans(layout.getLineStart(lineForVertical), layout.getLineEnd(lineForVertical), t61.class);
-            for (int i = 0; i < t61VarArr.length; i++) {
-                t61Var = t61VarArr[i];
-                layout.getSelectionPath(spanned.getSpanStart(t61Var), spanned.getSpanEnd(t61Var), this.P);
-                Path path = this.P;
-                RectF rectF = this.Q;
-                path.computeBounds(rectF, true);
-                if (rectF.contains(x, y)) {
-                    break;
+    @Override // java.util.Iterator
+    public final Object next() {
+        byte b = this.a;
+        int i = this.c;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                int i2 = this.b;
+                if (i2 < i) {
+                    this.b = i2 + 1;
+                    return Byte.valueOf(((v61) obj).m(i2));
                 }
-            }
+                c85.o();
+                return null;
+            case 1:
+                try {
+                    int i3 = this.b;
+                    this.b = i3 + 1;
+                    return Byte.valueOf(((tqg) obj).h(i3));
+                } catch (IndexOutOfBoundsException e) {
+                    throw new NoSuchElementException(e.getMessage());
+                }
+            case 2:
+                int i4 = this.b;
+                if (i4 < i) {
+                    this.b = i4 + 1;
+                    return Byte.valueOf(((l8h) obj).g(i4));
+                }
+                c85.o();
+                return null;
+            case 3:
+                int i5 = this.b;
+                if (i5 < i) {
+                    this.b = i5 + 1;
+                    return Byte.valueOf(((znh) obj).g(i5));
+                }
+                c85.o();
+                return null;
+            case 4:
+                int i6 = this.b;
+                if (i6 < i) {
+                    this.b = i6 + 1;
+                    return Byte.valueOf(((bwh) obj).k(i6));
+                }
+                c85.o();
+                return null;
+            default:
+                int i7 = this.b;
+                if (i7 < i) {
+                    this.b = i7 + 1;
+                    return Byte.valueOf(((cri) obj).g(i7));
+                }
+                c85.o();
+                return null;
         }
-        t61Var = null;
-        if (action == 0) {
-            this.R = t61Var;
-            if (t61Var != null) {
-                m61 m61Var = t61Var.e;
-                if (m61Var == null) {
-                    m61Var = new m61(this);
-                    t61Var.e = m61Var;
-                }
-                m61Var.c(true);
-                return true;
-            }
-        } else if (action == 1 || action == 3) {
-            t61 t61Var3 = this.R;
-            if (t61Var3 != null) {
-                m61 m61Var2 = t61Var3.e;
-                if (m61Var2 == null) {
-                    m61Var2 = new m61(this);
-                    t61Var3.e = m61Var2;
-                }
-                m61Var2.c(false);
-                if (action == 1 && (runnable = this.R.d) != null) {
-                    runnable.run();
-                }
-            }
-            this.R = null;
-        } else if (action == 2 && (t61Var2 = this.R) != null && t61Var2 != t61Var) {
-            m61 m61Var3 = t61Var2.e;
-            if (m61Var3 == null) {
-                m61Var3 = new m61(this);
-                t61Var2.e = m61Var3;
-            }
-            m61Var3.c(false);
-            this.R = null;
-        }
-        return this.R != null || super.onTouchEvent(motionEvent);
     }
 
-    public s61(Context context, ule uleVar) {
-        super(context, uleVar);
-        this.P = new Path();
-        this.Q = new RectF();
+    @Override // java.util.Iterator
+    public final void remove() {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            case 3:
+                throw new UnsupportedOperationException();
+            case 4:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
+    }
+
+    public s61(l8h l8hVar) {
+        this.d = l8hVar;
+        this.c = l8hVar.h();
+    }
+
+    public s61(znh znhVar) {
+        this.d = znhVar;
+        this.c = znhVar.k();
+    }
+
+    public s61(cri criVar) {
+        this.d = criVar;
+        this.c = criVar.h();
+    }
+
+    public s61(bwh bwhVar) {
+        this.d = bwhVar;
+        this.c = bwhVar.g();
+    }
+
+    public s61(v61 v61Var) {
+        this.d = v61Var;
+        this.c = v61Var.size();
     }
 }

@@ -1,180 +1,73 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Shader;
+import android.graphics.Typeface;
+import android.text.Layout;
+import android.text.TextPaint;
+import android.widget.TextView;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class f05 {
-    public final e05 a;
-    public final int[] b;
+public final class f05 extends TextView {
+    public int a;
+    public float b;
+    public Typeface c;
+    public final Paint d;
+    public int e;
 
-    public f05(e05 e05Var, int[] iArr) {
-        if (iArr.length == 0) {
-            s98.d();
-            throw null;
-        }
-        this.a = e05Var;
-        int length = iArr.length;
-        int i = 1;
-        if (length <= 1 || iArr[0] != 0) {
-            this.b = iArr;
+    public f05(Context context) {
+        super(context);
+        this.a = -1;
+        Paint paint = new Paint();
+        this.d = paint;
+        this.e = -1;
+        setSingleLine();
+        setEllipsize(null);
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+    }
+
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        Layout layout = getLayout();
+        if (layout == null || layout.getLineCount() <= 0 || layout.getLineWidth(0) <= ((getWidth() - getPaddingLeft()) - getPaddingRight()) + 0.5f) {
+            super.draw(canvas);
             return;
         }
-        while (i < length && iArr[i] == 0) {
-            i++;
+        int width = getWidth();
+        int height = getHeight();
+        int M = pm.M(18.0f);
+        int i = this.e;
+        Paint paint = this.d;
+        if (i != width) {
+            this.e = width;
+            paint.setShader(new LinearGradient(width - M, 0.0f, width, 0.0f, 0, -16777216, Shader.TileMode.CLAMP));
         }
-        if (i == length) {
-            this.b = new int[]{0};
-            return;
-        }
-        int i2 = length - i;
-        int[] iArr2 = new int[i2];
-        this.b = iArr2;
-        System.arraycopy(iArr, i, iArr2, 0, i2);
+        float f = width;
+        float f2 = height;
+        int saveLayer = canvas.saveLayer(0.0f, 0.0f, f, f2, null);
+        super.draw(canvas);
+        canvas.drawRect(width - M, 0.0f, f, f2, paint);
+        canvas.restoreToCount(saveLayer);
     }
 
-    public final f05 a(f05 f05Var) {
-        e05 e05Var = f05Var.a;
-        e05 e05Var2 = this.a;
-        if (!e05Var2.equals(e05Var)) {
-            ej6.j("GenericGFPolys do not have same GenericGF field");
-            return null;
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        TextPaint paint = getPaint();
+        if (this.a < 0 || this.b != paint.getTextSize() || this.c != paint.getTypeface()) {
+            this.b = paint.getTextSize();
+            this.c = paint.getTypeface();
+            this.a = (int) Math.ceil((paint.measureText("abcdefghijklmnopqrstuvwxyz") / 26.0f) * 11.0f);
         }
-        if (d()) {
-            return f05Var;
+        int paddingRight = getPaddingRight() + getPaddingLeft() + this.a;
+        if (getMeasuredWidth() > paddingRight) {
+            setMeasuredDimension(paddingRight, getMeasuredHeight());
         }
-        if (f05Var.d()) {
-            return this;
-        }
-        int[] iArr = f05Var.b;
-        int[] iArr2 = this.b;
-        if (iArr2.length > iArr.length) {
-            iArr = iArr2;
-            iArr2 = iArr;
-        }
-        int[] iArr3 = new int[iArr.length];
-        int length = iArr.length - iArr2.length;
-        System.arraycopy(iArr, 0, iArr3, 0, length);
-        for (int i = length; i < iArr.length; i++) {
-            iArr3[i] = iArr2[i - length] ^ iArr[i];
-        }
-        return new f05(e05Var2, iArr3);
-    }
-
-    public final int b(int i) {
-        return this.b[(r1.length - 1) - i];
-    }
-
-    public final int c() {
-        return this.b.length - 1;
-    }
-
-    public final boolean d() {
-        return this.b[0] == 0;
-    }
-
-    public final f05 e(int i) {
-        e05 e05Var = this.a;
-        if (i == 0) {
-            return e05Var.c;
-        }
-        if (i == 1) {
-            return this;
-        }
-        int d = e05Var.d(i);
-        int[] iArr = this.b;
-        int length = iArr.length;
-        int[] iArr2 = new int[length];
-        for (int i2 = 0; i2 < length; i2++) {
-            iArr2[i2] = e05Var.f(iArr[i2], d);
-        }
-        return new f05(e05Var, iArr2);
-    }
-
-    public final f05 f(f05 f05Var) {
-        e05 e05Var = f05Var.a;
-        e05 e05Var2 = this.a;
-        if (!e05Var2.equals(e05Var)) {
-            ej6.j("GenericGFPolys do not have same GenericGF field");
-            return null;
-        }
-        if (d() || f05Var.d()) {
-            return e05Var2.c;
-        }
-        int[] iArr = this.b;
-        int length = iArr.length;
-        int[] iArr2 = f05Var.b;
-        int length2 = iArr2.length;
-        int[] iArr3 = new int[(length + length2) - 1];
-        for (int i = 0; i < length; i++) {
-            int i2 = iArr[i];
-            if (i2 != 0) {
-                int d = e05Var2.d(i2);
-                for (int i3 = 0; i3 < length2; i3++) {
-                    int i4 = i + i3;
-                    iArr3[i4] = iArr3[i4] ^ e05Var2.f(iArr2[i3], d);
-                }
-            }
-        }
-        return new f05(e05Var2, iArr3);
-    }
-
-    public final f05 g(int i, int i2) {
-        if (i < 0) {
-            s98.d();
-            return null;
-        }
-        e05 e05Var = this.a;
-        if (i2 == 0) {
-            return e05Var.c;
-        }
-        int d = e05Var.d(i2);
-        int[] iArr = this.b;
-        int length = iArr.length;
-        int[] iArr2 = new int[i + length];
-        for (int i3 = 0; i3 < length; i3++) {
-            iArr2[i3] = e05Var.f(iArr[i3], d);
-        }
-        return new f05(e05Var, iArr2);
-    }
-
-    public final String toString() {
-        if (d()) {
-            return "0";
-        }
-        StringBuilder sb = new StringBuilder(c() << 3);
-        for (int c = c(); c >= 0; c--) {
-            int b = b(c);
-            if (b != 0) {
-                if (b < 0) {
-                    if (c == c()) {
-                        sb.append("-");
-                    } else {
-                        sb.append(" - ");
-                    }
-                    b = -b;
-                } else if (sb.length() > 0) {
-                    sb.append(" + ");
-                }
-                if (c == 0 || b != 1) {
-                    int d = this.a.d(b);
-                    if (d == 0) {
-                        sb.append('1');
-                    } else if (d == 1) {
-                        sb.append('a');
-                    } else {
-                        sb.append("a^");
-                        sb.append(d);
-                    }
-                }
-                if (c != 0) {
-                    if (c == 1) {
-                        sb.append('x');
-                    } else {
-                        sb.append("x^");
-                        sb.append(c);
-                    }
-                }
-            }
-        }
-        return sb.toString();
     }
 }

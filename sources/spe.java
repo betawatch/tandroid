@@ -1,42 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class spe implements y2a {
-    public final y2a a;
-    public final long b;
+import org.telegram.tgnet.TLObject;
 
-    public spe(y2a y2aVar, long j) {
-        this.a = y2aVar;
-        this.b = j;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class spe {
+    public final /* synthetic */ byte a;
+
+    public /* synthetic */ spe(byte b) {
+        this.a = b;
     }
 
-    @Override // y2a
-    public final int a() {
-        return this.a.a();
-    }
-
-    @Override // y2a
-    public final boolean d() {
-        return this.a.d();
-    }
-
-    @Override // y2a
-    public final void e() {
-        this.a.e();
-    }
-
-    @Override // y2a
-    public final int o(long j) {
-        return this.a.o(j - this.b);
-    }
-
-    @Override // y2a
-    public final int p(ey3 ey3Var, xb3 xb3Var, int i) {
-        int p = this.a.p(ey3Var, xb3Var, i);
-        if (p == -4) {
-            xb3Var.e += this.b;
+    public final int a(zpe zpeVar, int i) {
+        switch (this.a) {
+            case 0:
+            case 3:
+            default:
+                return TLObject.FLAG_31;
+            case 1:
+                return 0;
+            case 2:
+                return i;
         }
-        return p;
+    }
+
+    public final int b(zpe zpeVar, int i) {
+        switch (this.a) {
+            case 0:
+                return TLObject.FLAG_31;
+            case 1:
+            case 3:
+            default:
+                return 0;
+            case 2:
+                return i;
+        }
+    }
+
+    public final int c(int i, int i2) {
+        switch (this.a) {
+            case 4:
+                return i2;
+            default:
+                return i;
+        }
     }
 }

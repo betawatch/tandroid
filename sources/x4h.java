@@ -1,17 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class x4h implements s08 {
-    public static final x4h a = new x4h();
-    public static final lf4 b = new lf4("confidence", h50.o(mob.q(leg.class, new edg(1))));
-    public static final lf4 c = new lf4("languageCode", h50.o(mob.q(leg.class, new edg(2))));
+import android.os.Parcel;
+import android.os.ParcelFileDescriptor;
+import android.os.Parcelable;
 
-    @Override // s64
-    public final void a(Object obj, Object obj2) {
-        zrh zrhVar = (zrh) obj;
-        t08 t08Var = (t08) obj2;
-        t08Var.a(b, zrhVar.a);
-        t08Var.a(c, zrhVar.b);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class x4h extends e4 {
+    public static final Parcelable.Creator<x4h> CREATOR = new d3h((byte) 5);
+    public final int a;
+    public final ParcelFileDescriptor b;
+
+    public x4h(int i, ParcelFileDescriptor parcelFileDescriptor) {
+        this.a = i;
+        this.b = parcelFileDescriptor;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        o8i.k(parcel, 3, this.b, i);
+        o8i.s(parcel, r);
     }
 }

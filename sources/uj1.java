@@ -1,60 +1,51 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class uj1 implements TextWatcher {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vj1 b;
+public final /* synthetic */ class uj1 implements te, wjf, jna {
+    public final /* synthetic */ gk1 a;
 
-    public /* synthetic */ uj1(vj1 vj1Var, byte b) {
-        this.a = b;
-        this.b = vj1Var;
+    public /* synthetic */ uj1(gk1 gk1Var) {
+        this.a = gk1Var;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        tj1 tj1Var;
-        switch (this.a) {
-            case 0:
-                vj1 vj1Var = this.b;
-                jva jvaVar = vj1Var.a;
-                if (jvaVar != null && vj1Var.l0 == 0 && (tj1Var = vj1Var.c) != null) {
-                    jvaVar.a(tj1Var.a.length() > 0, true);
-                    break;
-                }
-                break;
+    @Override // jna
+    public final int b() {
+        return this.a.U0;
+    }
+
+    @Override // wjf
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        gk1 gk1Var = this.a;
+        mj1 mj1Var = gk1Var.v1;
+        int i = gk1Var.r0;
+        long j = gk1Var.s0;
+        int i2 = ((aff) obj).d;
+        if (i2 != 1) {
+            if (i2 == 4) {
+                gk1Var.p0.presentFragment(new mh1(j));
+            }
+        } else {
+            if (gk1Var.u0 >= gg7.w1(i).r4.l2.f()) {
+                gk1Var.m1 = !gk1Var.m1;
+                pm.r(mj1Var);
+                pm.i3(mj1Var, 1000L);
+                gk1Var.a1.j3.O(true);
+                return;
+            }
+            if (gk1Var.t0 != null) {
+                z76 z76Var = new z76(30, gk1Var.r0, gk1Var.q0, gk1Var.getContext(), gk1Var.p0);
+                z76Var.o1(j);
+                z76Var.m1(gk1Var.t0, true);
+                gg7.w1(i).I0().G(j, gk1Var.t0, new x0(gk1Var, z76Var, (byte) 18));
+            }
         }
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                vj1 vj1Var = this.b;
-                vj1Var.k0(vj1Var.x.getText().toString());
-                break;
-        }
-    }
-
-    private final void a(Editable editable) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    @Override // te
+    public final void q(bf bfVar, int i) {
+        this.a.p0.presentFragment(new nef(6, null));
     }
 }

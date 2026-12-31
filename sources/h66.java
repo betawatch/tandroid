@@ -1,20 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class h66 {
-    public final n3i a;
-    public final bch b;
-    public final x84 c;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 
-    public h66(bch bchVar, x84 x84Var) {
-        n3i a;
-        this.b = bchVar;
-        this.c = x84Var;
-        bchVar.getClass();
-        synchronized (z4i.class) {
-            a = z4i.a(new b2i("language-id"));
-        }
-        this.a = a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class h66 extends FrameLayout {
+    public TextView a;
+
+    public void setCellHeight(int i) {
+        setLayoutParams(new ViewGroup.LayoutParams(pm.M(54.0f), i));
+    }
+
+    public void setLetter(String str) {
+        this.a.setText(str.toUpperCase());
+    }
+
+    public void setLetterProgress(float f) {
+        TextView textView = this.a;
+        textView.setAlpha(f);
+        float f2 = (0.4f * f) + 0.6f;
+        textView.setScaleX(f2);
+        textView.setScaleY(f2);
+        textView.setTranslationX((1.0f - f) * (-pm.M(10.0f)));
+    }
+
+    public void setLetterTextSize(float f) {
+        this.a.setTextSize(1, f);
     }
 }

@@ -1,36 +1,152 @@
 // default package
 
-import android.view.ViewTreeObserver;
-import android.widget.TextView;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class zfb implements ViewTreeObserver.OnGlobalLayoutListener {
-    public final /* synthetic */ TextView a;
-    public final /* synthetic */ zlb b;
-    public final /* synthetic */ TextView c;
-    public final /* synthetic */ mo9 d;
-
-    public zfb(mo9 mo9Var, TextView textView, zlb zlbVar, TextView textView2) {
-        this.d = mo9Var;
-        this.a = textView;
-        this.b = zlbVar;
-        this.c = textView2;
+/* loaded from: classes.dex */
+public abstract class zfb extends hgb {
+    public static final int e(int i, CharSequence charSequence, String str, boolean z) {
+        String str2;
+        boolean z2;
+        boolean regionMatches;
+        charSequence.getClass();
+        str.getClass();
+        if (!z && (charSequence instanceof String)) {
+            return ((String) charSequence).indexOf(str, i);
+        }
+        int length = charSequence.length();
+        if (i < 0) {
+            i = 0;
+        }
+        int length2 = charSequence.length();
+        if (length > length2) {
+            length = length2;
+        }
+        zu5 zu5Var = new zu5(i, length, 1);
+        boolean z3 = charSequence instanceof String;
+        int i2 = zu5Var.c;
+        int i3 = zu5Var.b;
+        if (z3) {
+            if ((i2 <= 0 || i > i3) && (i2 >= 0 || i3 > i)) {
+                return -1;
+            }
+            int i4 = i;
+            while (true) {
+                String str3 = (String) charSequence;
+                int length3 = str.length();
+                if (z) {
+                    str2 = str;
+                    z2 = z;
+                    regionMatches = str2.regionMatches(z2, 0, str3, i4, length3);
+                } else {
+                    regionMatches = str.regionMatches(0, str3, i4, length3);
+                    str2 = str;
+                    z2 = z;
+                }
+                if (regionMatches) {
+                    return i4;
+                }
+                if (i4 == i3) {
+                    return -1;
+                }
+                i4 += i2;
+                str = str2;
+                z = z2;
+            }
+        } else {
+            if ((i2 <= 0 || i > i3) && (i2 >= 0 || i3 > i)) {
+                return -1;
+            }
+            while (true) {
+                int length4 = str.length();
+                if (i >= 0 && str.length() - length4 >= 0 && i <= charSequence.length() - length4) {
+                    for (int i5 = 0; i5 < length4; i5++) {
+                        if (gmh.a(str.charAt(i5), charSequence.charAt(i + i5), z)) {
+                        }
+                    }
+                    return i;
+                }
+                if (i == i3) {
+                    return -1;
+                }
+                i += i2;
+            }
+        }
     }
 
-    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
-    public final void onGlobalLayout() {
-        int[] iArr = new int[2];
-        TextView textView = this.a;
-        textView.getLocationOnScreen(iArr);
-        int M = nm.M(24.0f) + iArr[1];
-        int measuredHeight = this.b.getMeasuredHeight();
-        mo9 mo9Var = this.d;
-        if (M > measuredHeight) {
-            textView.setLayoutParams(euh.k(0.0f, 13.0f, 0.0f, 0.0f, -2, -2));
-            this.c.setLayoutParams(euh.k(68.0f, 8.0f, 68.0f, 13.0f, -2, -2));
-            mo9Var.requestLayout();
+    public static /* synthetic */ int f(int i, int i2, CharSequence charSequence, String str) {
+        if ((i2 & 2) != 0) {
+            i = 0;
         }
-        mo9Var.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+        return e(i, charSequence, str, false);
+    }
+
+    public static int g(CharSequence charSequence, char c, int i, int i2) {
+        if ((i2 & 2) != 0) {
+            i = 0;
+        }
+        charSequence.getClass();
+        if (charSequence instanceof String) {
+            return ((String) charSequence).indexOf(c, i);
+        }
+        char[] cArr = {c};
+        if (charSequence instanceof String) {
+            return ((String) charSequence).indexOf(cArr[0], i);
+        }
+        if (i < 0) {
+            i = 0;
+        }
+        int length = charSequence.length() - 1;
+        if (i > length) {
+            return -1;
+        }
+        while (!gmh.a(cArr[0], charSequence.charAt(i), false)) {
+            if (i == length) {
+                return -1;
+            }
+            i++;
+        }
+        return i;
+    }
+
+    public static boolean h(CharSequence charSequence) {
+        charSequence.getClass();
+        for (int i = 0; i < charSequence.length(); i++) {
+            char charAt = charSequence.charAt(i);
+            if (!Character.isWhitespace(charAt) && !Character.isSpaceChar(charAt)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static String i(int i, String str) {
+        CharSequence charSequence;
+        str.getClass();
+        if (i < 0) {
+            qf6.j(of4.q(i, "Desired length ", " is less than zero."));
+            return null;
+        }
+        if (i <= str.length()) {
+            charSequence = str.subSequence(0, str.length());
+        } else {
+            StringBuilder sb = new StringBuilder(i);
+            sb.append((CharSequence) str);
+            int length = i - str.length();
+            int i2 = 1;
+            if (1 <= length) {
+                while (true) {
+                    sb.append(' ');
+                    if (i2 == length) {
+                        break;
+                    }
+                    i2++;
+                }
+            }
+            charSequence = sb;
+        }
+        return charSequence.toString();
+    }
+
+    public static String j(String str, String str2, String str3) {
+        int f = f(0, 6, str, str2);
+        return f == -1 ? str3 : str.substring(str2.length() + f, str.length());
     }
 }

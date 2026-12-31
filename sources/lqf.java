@@ -1,48 +1,23 @@
 // default package
 
-import android.text.TextUtils;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class lqf implements ubf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ w61 b;
-    public final /* synthetic */ dz0 c;
-    public final /* synthetic */ ule d;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class lqf {
+    public final rfi a = new rfi();
+    public final LinkedHashMap b = new LinkedHashMap();
+    public final LinkedHashSet c = new LinkedHashSet();
+    public volatile boolean d;
 
-    public /* synthetic */ lqf(w61 w61Var, dz0 dz0Var, ule uleVar, byte b) {
-        this.a = b;
-        this.b = w61Var;
-        this.c = dz0Var;
-        this.d = uleVar;
-    }
-
-    @Override // ubf
-    public final void a(Object obj) {
-        byte b = this.a;
-        ule uleVar = this.d;
-        dz0 dz0Var = this.c;
-        w61 w61Var = this.b;
-        String str = (String) obj;
-        switch (b) {
-            case 0:
-                w61Var.setLoading(false);
-                if (!TextUtils.isEmpty(str)) {
-                    new v41(dz0Var.H, uleVar).f0(str, false);
-                    break;
-                } else {
-                    dz0Var.dismiss();
-                    break;
-                }
-            default:
-                w61Var.setLoading(false);
-                if (str == null) {
-                    dz0Var.dismiss();
-                    break;
-                } else {
-                    new v41(dz0Var.H, uleVar).f0(str, false);
-                    break;
-                }
+    public static void a(AutoCloseable autoCloseable) {
+        if (autoCloseable != null) {
+            try {
+                loa.u(autoCloseable);
+            } catch (Exception e) {
+                une.c(e);
+            }
         }
     }
 }

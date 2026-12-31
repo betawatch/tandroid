@@ -1,24 +1,12 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class pk2 {
+    public final String a;
+    public es8 b;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class pk2 extends c4 {
-    public static final Parcelable.Creator<pk2> CREATOR = new y41((byte) 8);
-    public final boolean a;
-
-    public pk2(boolean z) {
-        this.a = z;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = n0i.r(parcel, 20293);
-        n0i.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        n0i.s(parcel, r);
+    public pk2(String str) {
+        this.a = str;
     }
 }

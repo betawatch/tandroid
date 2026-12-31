@@ -1,196 +1,146 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
+import android.content.Context;
 import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class zha extends View implements rle {
-    public static final yva x;
-    public ImageReceiver a;
-    public sd0 b;
-    public qw9 c;
-    public Paint d;
-    public Paint e;
-    public sza f;
-    public ValueAnimator h;
-    public float n;
-    public boolean r;
-    public boolean s;
-    public int w;
+public final class zha extends qb9 {
+    public final Context c;
+    public boolean d;
+    public boolean e;
+    public ArrayList f;
+    public final /* synthetic */ bia h;
 
-    static {
-        yva yvaVar = new yva(new xha((byte) 0), new xha((byte) 1));
-        yvaVar.c = 100.0f;
-        x = yvaVar;
+    public zha(bia biaVar, Context context) {
+        this.h = biaVar;
+        this.c = context;
     }
 
-    public final void a(boolean z, boolean z2, float f) {
-        if (!z) {
-            this.n = f;
-            invalidate();
-            return;
+    @Override // qb9
+    public final boolean D(rc9 rc9Var) {
+        return rc9Var.f != 1;
+    }
+
+    public final fyb E(int i) {
+        int i2 = i - 1;
+        if (this.d) {
+            i2 = i - 2;
         }
-        sza szaVar = this.f;
-        if (szaVar != null) {
-            szaVar.d();
+        ArrayList arrayList = this.f;
+        if (arrayList == null || i2 < 0 || i2 >= arrayList.size()) {
+            return null;
         }
-        ValueAnimator valueAnimator = this.h;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        this.s = false;
-        this.r = false;
-        float f2 = this.n;
-        if (!z2) {
-            ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(200L);
-            this.h = duration;
-            duration.setInterpolator(i63.f);
-            this.h.addUpdateListener(new f8a(this, (byte) 7));
-            this.h.addListener(new by8((Object) this, (byte) 23));
-            this.h.start();
-            return;
-        }
-        final float f3 = f2 * 100.0f;
-        sza szaVar2 = new sza(this, x);
-        szaVar2.b = f3;
-        szaVar2.c = true;
-        this.f = szaVar2;
-        final boolean z3 = f < this.n;
-        final float f4 = f * 100.0f;
-        this.s = z3;
-        this.r = !z3;
-        tza tzaVar = new tza(f4);
-        tzaVar.i = f4;
-        tzaVar.b(450.0f);
-        tzaVar.a(1.0f);
-        szaVar2.m = tzaVar;
-        this.f.b(new gw3() { // from class: yha
-            @Override // gw3
-            public final void a(sza szaVar3, float f5, float f6) {
-                zha zhaVar = zha.this;
-                boolean z4 = z3;
-                if (z4) {
-                    if (f5 > f3 / 2.0f || !zhaVar.s) {
-                        return;
+        return (fyb) this.f.get(i2);
+    }
+
+    @Override // vb9
+    public final int b() {
+        ArrayList arrayList = this.f;
+        return (arrayList != null ? arrayList.size() + 1 : 0) + (this.d ? 1 : 0);
+    }
+
+    @Override // vb9
+    public final int d(int i) {
+        return i == 0 ? 1 : 0;
+    }
+
+    @Override // vb9
+    public final void t(rc9 rc9Var, int i) {
+        long j;
+        if (rc9Var.f == 0) {
+            kia kiaVar = (kia) rc9Var.a;
+            if (i == 1 && this.d) {
+                kiaVar.setAsNewBotForumTopic(this.e);
+                return;
+            }
+            if (this.f != null) {
+                fyb E = E(i);
+                bia biaVar = this.h;
+                qub qubVar = biaVar.w2;
+                boolean z = E != null && biaVar.O1.h((long) E.id) >= 0;
+                cia ciaVar = kiaVar.b;
+                int i2 = kiaVar.f;
+                wf0 wf0Var = kiaVar.a;
+                TextView textView = kiaVar.c;
+                if (qubVar != null) {
+                    iqb O0 = gg7.w1(i2).O0(Long.valueOf(-qubVar.id));
+                    if (qubVar.id > 0) {
+                        textView.setText(E.title);
+                        j = 0;
+                    } else if (O0 == null) {
+                        j = 0;
+                        textView.setText("");
+                    } else if (O0.monoforum) {
+                        j = 0;
+                        textView.setText(gg7.w1(i2).E1(nth.n(E.from_id), false));
+                    } else {
+                        j = 0;
+                        textView.setText(E.title);
                     }
-                } else if (f5 < f4 / 2.0f || !zhaVar.r) {
-                    return;
+                    if (gd2.p0(O0)) {
+                        wf0Var.setAnimatedEmojiDrawable(null);
+                        wf0Var.setImageDrawable(null);
+                        long n = nth.n(E.from_id);
+                        if (nth.D(n)) {
+                            s8d b2 = gg7.w1(i2).b2(Long.valueOf(n));
+                            bwe.X(textView, ave.d5, kiaVar.h);
+                            ciaVar.p(b2);
+                            if (b2 != null) {
+                                textView.setText(uv2.m(0, b2.first_name, b2.last_name));
+                            } else {
+                                textView.setText("");
+                            }
+                            wf0Var.g(b2, ciaVar);
+                            wf0Var.setRoundRadius(pm.M(28.0f));
+                        } else {
+                            iqb O02 = gg7.w1(i2).O0(Long.valueOf(n));
+                            if (O02 != null) {
+                                textView.setText(O02.title);
+                            } else {
+                                textView.setText("");
+                            }
+                            ciaVar.o(O02);
+                            wf0Var.g(O0, ciaVar);
+                        }
+                    } else if (E.icon_emoji_id != j) {
+                        wf0Var.setImageDrawable(null);
+                        wf0Var.setAnimatedEmojiDrawable(new en(13, zhf.w0, E.icon_emoji_id));
+                    } else {
+                        wf0Var.setAnimatedEmojiDrawable(null);
+                        uq4 uq4Var = new uq4(E.icon_color);
+                        g66 g66Var = new g66(1, null);
+                        String upperCase = E.title.trim().toUpperCase();
+                        g66Var.a(upperCase.length() >= 1 ? upperCase.substring(0, 1) : "");
+                        g66Var.i = 1.8f;
+                        in2 in2Var = new in2(uq4Var, g66Var, 0, 0);
+                        in2Var.x = true;
+                        wf0Var.setImageDrawable(in2Var);
+                    }
+                    wf0Var.setRoundRadius((O0 == null || !O0.forum || z) ? pm.M(28.0f) : pm.M(16.0f));
+                    kiaVar.d = qubVar.id;
+                    kiaVar.e = E.id;
                 }
-                zhaVar.s = !z4;
-                zhaVar.r = z4;
             }
-        });
-        this.f.a(new yx0(this, (byte) 10));
-        this.f.h();
-    }
-
-    @Override // android.view.View
-    public final void drawableStateChanged() {
-        super.drawableStateChanged();
-        this.c.setState(getDrawableState());
-    }
-
-    public float getProgress() {
-        return this.n;
-    }
-
-    @Override // android.view.View
-    public final void jumpDrawablesToCurrentState() {
-        super.jumpDrawablesToCurrentState();
-        this.c.jumpToCurrentState();
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.H();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.J();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Paint paint = this.d;
-        Paint paint2 = this.e;
-        canvas.save();
-        float f = 1.0f;
-        if (this.r) {
-            f = 1.0f - this.n;
-        } else if (this.s) {
-            f = this.n;
         }
-        canvas.scale(f, f, getWidth() / 2.0f, getHeight() / 2.0f);
-        super.onDraw(canvas);
-        this.a.g(canvas);
-        int i = (int) (this.n * 255.0f);
-        paint.setAlpha(i);
-        canvas.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min(getWidth(), getHeight()) / 2.0f, paint);
-        canvas.save();
-        paint2.setAlpha(i);
-        float strokeWidth = paint2.getStrokeWidth() + nm.M(10.0f);
-        canvas.drawLine(strokeWidth, strokeWidth, getWidth() - strokeWidth, getHeight() - strokeWidth, paint2);
-        canvas.drawLine(strokeWidth, getHeight() - strokeWidth, getWidth() - strokeWidth, strokeWidth, paint2);
-        canvas.restore();
-        this.c.setBounds(0, 0, getWidth(), getHeight());
-        this.c.draw(canvas);
-        canvas.restore();
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(getLayoutParams().width, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getLayoutParams().height, TLObject.FLAG_30));
-        this.a.g0(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-    }
-
-    public void setAvatar(TLObject tLObject) {
-        sd0 sd0Var = this.b;
-        setContentDescription(fj6.a0("AccDescrSendAsPeer", null, 2131754770, tLObject instanceof k2d ? faf.k((k2d) tLObject, true) : tLObject instanceof bxb ? ((bxb) tLObject).title : tLObject instanceof lyb ? ((lyb) tLObject).title : ""));
-        sd0Var.n(tLObject);
-        this.a.S(tLObject, sd0Var, null);
-    }
-
-    public void setProgress(float f) {
-        a(true, f != 0.0f, f);
-    }
-
-    @Override // rle
-    public final void updateColors() {
-        this.d.setColor(yle.v0(null, yle.Of, false));
-        this.e.setColor(yle.v0(null, yle.Nf, false));
-        if (this.c != null) {
-            int q1 = yle.q1(0.2f, yle.v0(null, yle.X5, false));
-            if (q1 != this.w) {
-                this.w = q1;
-                yle.G1(this.c, q1, true);
-            }
-            invalidate();
-            return;
+    @Override // vb9
+    public final rc9 x(ViewGroup viewGroup, int i) {
+        View view;
+        Context context = this.c;
+        if (i == 0 || i == 2) {
+            kia kiaVar = new kia(context, this.h.K0);
+            kiaVar.setLayoutParams(new dc9(-1, pm.M(100.0f)));
+            view = kiaVar;
+        } else {
+            view = new View(context);
+            view.setLayoutParams(new dc9(-1, a.getCurrentActionBarHeight()));
         }
-        this.w = yle.q1(0.2f, yle.v0(null, yle.X5, false));
-        int M = nm.M(18.0f);
-        int i = this.w;
-        qw9 h0 = yle.h0(M, M, M, M, 0, i, i);
-        this.c = h0;
-        h0.setCallback(this);
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return super.verifyDrawable(drawable) || this.c == drawable;
-    }
-
-    @Override // rle
-    public final void addColorKeys(HashSet hashSet) {
+        return new bb9(view);
     }
 }

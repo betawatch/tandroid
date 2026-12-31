@@ -1,33 +1,44 @@
 // default package
 
 import android.content.Context;
-import android.util.Log;
+import com.google.android.gms.tasks.Task;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class bbi {
-    public static final ltg a;
-    public static final ltg b;
-    public static Context c;
+public final class bbi {
+    public static xui j;
+    public static final wjg k;
+    public final String a;
+    public final String b;
+    public final iai c;
+    public final yla d;
+    public final Task e;
+    public final Task f;
+    public final String g;
+    public final int h;
+    public final HashMap i = new HashMap();
 
     static {
-        new ltg(rsh.U("0\u0082\u0005È0\u0082\u0003° \u0003\u0002\u0001\u0002\u0002\u0014\u007f¢fú§p\u0085xb±"), (byte) 0);
-        new ltg(rsh.U("0\u0082\u0006\u00040\u0082\u0003ì \u0003\u0002\u0001\u0002\u0002\u0014QÕÛ\u0004÷XçB\u0086<"), (byte) 1);
-        new ltg(rsh.U("0\u0082\u0005È0\u0082\u0003° \u0003\u0002\u0001\u0002\u0002\u0014\u0010\u008ae\bsù/\u008eQí"), (byte) 2);
-        new ltg(rsh.U("0\u0082\u0006\u00040\u0082\u0003ì \u0003\u0002\u0001\u0002\u0002\u0014\u0003£²\u00ad×árÊkì"), (byte) 3);
-        a = new ltg(rsh.U("0\u0082\u0004C0\u0082\u0003+ \u0003\u0002\u0001\u0002\u0002\t\u0000Âà\u0087FdJ0\u008d0"), (byte) 4);
-        b = new ltg(rsh.U("0\u0082\u0004¨0\u0082\u0003\u0090 \u0003\u0002\u0001\u0002\u0002\t\u0000Õ\u0085¸l}ÓNõ0"), (byte) 5);
+        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
+        objArr[0].getClass();
+        objArr[1].getClass();
+        k = new wjg(objArr);
     }
 
-    public static synchronized void a(Context context) {
-        synchronized (bbi.class) {
-            if (c != null) {
-                Log.w("GoogleCertificates", "GoogleCertificates has been initialized already");
-            } else {
-                if (context != null) {
-                    c = context.getApplicationContext();
-                }
-            }
-        }
+    public bbi(Context context, yla ylaVar, iai iaiVar, String str) {
+        this.a = context.getPackageName();
+        this.b = qn2.a(context);
+        this.d = ylaVar;
+        this.c = iaiVar;
+        qci.l();
+        this.g = str;
+        tm6.A();
+        this.e = tm6.E(new gk7(this, (byte) 5));
+        tm6.A();
+        ylaVar.getClass();
+        this.f = tm6.E(new rai(ylaVar, (byte) 0));
+        wjg wjgVar = k;
+        this.h = wjgVar.containsKey(str) ? vu3.d(context, (String) wjgVar.get(str), false) : -1;
     }
 }

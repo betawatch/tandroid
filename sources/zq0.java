@@ -1,177 +1,145 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
+import android.app.DownloadManager;
+import android.database.Cursor;
+import android.net.Uri;
+import android.os.Environment;
 import android.text.TextUtils;
-import android.view.ViewGroup;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import android.util.Pair;
+import java.io.File;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class zq0 extends bh9 {
-    public final /* synthetic */ byte c;
-    public Object d;
-    public Object e;
-    public Object f;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class zq0 {
+    public Long a;
+    public final String b;
+    public final String c;
+    public File d;
+    public final String e;
+    public long f;
+    public long g;
+    public boolean h;
+    public boolean i;
+    public long j;
+    public boolean k;
+    public boolean l;
+    public final Runnable m = new mz(this, 24);
+    public final /* synthetic */ ar0 n;
 
-    public zq0(u32 u32Var, Context context) {
-        this.c = (byte) 2;
-        this.f = u32Var;
-        this.d = new ArrayList();
-        this.e = context;
+    public zq0(ar0 ar0Var, String str, String str2) {
+        this.n = ar0Var;
+        this.b = str;
+        this.c = str2;
+        s8d b2 = gg7.w1(ar0Var.b).b2(Long.valueOf(ar0Var.c));
+        DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str));
+        request.setTitle(iif.r(b2));
+        request.setDescription(TextUtils.isEmpty(str2) ? "Downloading file..." : zo6.o("Downloading ", str2, "..."));
+        request.setNotificationVisibility(0);
+        request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, str2);
+        this.a = Long.valueOf(ar0Var.d.enqueue(request));
     }
 
-    @Override // gh9
-    public final void B(ih9 ih9Var) {
-        switch (this.c) {
-            case 1:
-                ((bh9) this.d).B(new b01(this, ih9Var));
-                break;
-            default:
-                super.B(ih9Var);
-                break;
+    public final void a() {
+        ar0 ar0Var = this.n;
+        ar0Var.getClass();
+        this.i = true;
+        Long l = this.a;
+        if (l != null) {
+            ar0Var.d.remove(l.longValue());
+            this.a = null;
         }
+        ar0Var.e.remove(this);
+        ar0Var.e();
     }
 
-    @Override // bh9
-    public final boolean D(ci9 ci9Var) {
-        switch (this.c) {
-            case 0:
-                return true;
-            case 1:
-                return ((bh9) this.d).D(ci9Var);
-            default:
-                return ci9Var.f == 0;
+    public final Pair b() {
+        if (this.h) {
+            return new Pair(Long.valueOf(this.g), Long.valueOf(this.g));
         }
+        if (this.a == null || this.i) {
+            return new Pair(Long.valueOf(this.f), Long.valueOf(this.g));
+        }
+        if (System.currentTimeMillis() - this.j < 150) {
+            return new Pair(Long.valueOf(this.f), Long.valueOf(this.g));
+        }
+        d();
+        return new Pair(Long.valueOf(this.f), Long.valueOf(this.g));
     }
 
-    public final void E(sp6 sp6Var) {
-        ArrayList arrayList = (ArrayList) this.d;
-        arrayList.clear();
-        ArrayList arrayList2 = (ArrayList) this.e;
-        arrayList2.clear();
-        ArrayList arrayList3 = (ArrayList) this.f;
-        arrayList3.clear();
-        for (int i = 0; i < sp6Var.m(); i++) {
-            wsb wsbVar = (wsb) sp6Var.n(i);
-            for (int i2 = 0; i2 < wsbVar.commands.size(); i2++) {
-                tsb tsbVar = wsbVar.commands.get(i2);
-                if (tsbVar != null && tsbVar.command != null) {
-                    arrayList.add("/" + tsbVar.command);
-                    arrayList2.add(tsbVar.description);
-                    arrayList3.add(Boolean.valueOf(tsbVar.ephemeral));
+    public final boolean c() {
+        return (this.h || this.a == null) ? false : true;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:34:0x00a7, code lost:
+    
+        if (0 == 0) goto L29;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void d() {
+        ar0 ar0Var = this.n;
+        if (this.h || this.i) {
+            return;
+        }
+        Runnable runnable = this.m;
+        pm.r(runnable);
+        this.j = System.currentTimeMillis();
+        DownloadManager.Query query = new DownloadManager.Query();
+        query.setFilterById(this.a.longValue());
+        Cursor cursor = null;
+        try {
+            try {
+                cursor = ar0Var.d.query(query);
+                if (cursor.moveToFirst()) {
+                    int i = cursor.getInt(cursor.getColumnIndex("status"));
+                    if (i == 8) {
+                        File file = new File(Uri.parse(cursor.getString(cursor.getColumnIndex("local_uri"))).getPath());
+                        this.d = file;
+                        this.h = true;
+                        long length = file.length();
+                        this.g = length;
+                        if (length <= 0) {
+                            a();
+                        }
+                        ar0Var.f();
+                    } else if (i == 16) {
+                        a();
+                        cursor.close();
+                        return;
+                    } else {
+                        this.f = cursor.getLong(cursor.getColumnIndex("bytes_so_far"));
+                        this.g = cursor.getLong(cursor.getColumnIndex("total_size"));
+                        pm.i3(runnable, 160L);
+                    }
+                } else if (!this.h) {
+                    a();
                 }
+            } catch (Exception e) {
+                qe4.g(e, true);
             }
-        }
-        f();
-    }
-
-    @Override // gh9
-    public final int b() {
-        switch (this.c) {
-            case 0:
-                return ((ArrayList) this.d).size();
-            case 1:
-                return ((bh9) this.d).b() + 1;
-            default:
-                return ((ArrayList) this.d).size();
+            cursor.close();
+            ar0Var.e();
+        } catch (Throwable th) {
+            if (0 != 0) {
+                cursor.close();
+            }
+            throw th;
         }
     }
 
-    @Override // gh9
-    public final int d(int i) {
-        switch (this.c) {
-            case 1:
-                d01 d01Var = (d01) this.f;
-                if (i == (d01Var.I1 ? b() - 1 : 0)) {
-                    return -1000;
-                }
-                return ((bh9) this.d).d(i - (!d01Var.I1 ? 1 : 0));
-            case 2:
-                return 0;
-            default:
-                return super.d(i);
+    public zq0(ar0 ar0Var, JSONObject jSONObject) {
+        this.n = ar0Var;
+        this.b = jSONObject.optString("url");
+        this.c = jSONObject.optString("file_name");
+        this.g = jSONObject.optLong("size");
+        this.h = jSONObject.optBoolean("done");
+        this.e = jSONObject.optString("mime");
+        String optString = jSONObject.optString("path");
+        if (TextUtils.isEmpty(optString)) {
+            return;
         }
-    }
-
-    @Override // gh9
-    public final void t(ci9 ci9Var, int i) {
-        switch (this.c) {
-            case 0:
-                yq0 yq0Var = (yq0) ci9Var.a;
-                String str = (String) ((ArrayList) this.d).get(i);
-                if (((Boolean) ((ArrayList) this.f).get(i)).booleanValue()) {
-                    to2 to2Var = new to2(R.drawable.mini_ephemeral_hidden_14, 0);
-                    to2Var.a(yle.u6);
-                    to2Var.n = 1;
-                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
-                    spannableStringBuilder.append((CharSequence) " *");
-                    spannableStringBuilder.setSpan(to2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
-                    yq0Var.a.setText(spannableStringBuilder);
-                } else {
-                    yq0Var.a.setText(str);
-                }
-                yq0Var.b.setText((CharSequence) ((ArrayList) this.e).get(i));
-                yq0Var.c = str;
-                break;
-            case 1:
-                d01 d01Var = (d01) this.f;
-                if (i != (d01Var.I1 ? b() - 1 : 0)) {
-                    ((bh9) this.d).t(ci9Var, i - (!d01Var.I1 ? 1 : 0));
-                    break;
-                }
-                break;
-            default:
-                owf owfVar = (owf) ci9Var.a;
-                owfVar.d(1, false, false);
-                owfVar.setSize(((u32) this.f).N);
-                owfVar.e(((ArrayList) this.d).get(i), 1, 0, null);
-                break;
-        }
-    }
-
-    @Override // gh9
-    public final ci9 x(ViewGroup viewGroup, int i) {
-        switch (this.c) {
-            case 0:
-                Context context = viewGroup.getContext();
-                yq0 yq0Var = new yq0(context);
-                yq0Var.setOrientation(0);
-                yq0Var.setPadding(nm.M(16.0f), nm.M(8.0f), nm.M(16.0f), nm.M(8.0f));
-                yb ybVar = new yb(context, (byte) 17);
-                yq0Var.b = ybVar;
-                ex7.i(ybVar);
-                ybVar.setTextSize(1, 16.0f);
-                int i2 = yle.A6;
-                ane.X(ybVar, i2, null);
-                ybVar.setTag(Integer.valueOf(i2));
-                ybVar.setMaxLines(2);
-                ybVar.setEllipsize(TextUtils.TruncateAt.END);
-                yq0Var.addView(ybVar, euh.q(-1, -2, 1.0f, 16, 0, 0, nm.M(8.0f), 0));
-                TextView textView = new TextView(context);
-                yq0Var.a = textView;
-                textView.setTextSize(1, 14.0f);
-                int i3 = yle.s6;
-                ane.X(textView, i3, null);
-                textView.setTag(Integer.valueOf(i3));
-                yq0Var.addView(textView, euh.p(-2, -2, 0.0f, 16));
-                yq0Var.setLayoutParams(new oh9(-1, -2));
-                return new mg9(yq0Var);
-            case 1:
-                return i == -1000 ? new mg9(new ub((d01) this.f, (Context) this.e)) : ((bh9) this.d).x(viewGroup, i);
-            default:
-                t32 t32Var = new t32(this, (Context) this.e);
-                t32Var.b = false;
-                return new mg9(t32Var);
-        }
-    }
-
-    public zq0(d01 d01Var, bh9 bh9Var, Context context) {
-        this.c = (byte) 1;
-        this.f = d01Var;
-        this.d = bh9Var;
-        this.e = context;
+        this.d = new File(optString);
     }
 }

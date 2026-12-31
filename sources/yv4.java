@@ -1,60 +1,102 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.drawable.GradientDrawable;
+import android.content.Context;
+import android.graphics.Paint;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yv4 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bw4 b;
+public final class yv4 extends LinearLayout {
+    public final k61 a;
+    public final k61 b;
+    public final k61 c;
+    public final long d;
 
-    public /* synthetic */ yv4(bw4 bw4Var, byte b) {
-        this.a = b;
-        this.b = bw4Var;
+    public yv4(Context context, int i) {
+        super(context);
+        pwb a = md0.a(i);
+        setOrientation(1);
+        wf0 wf0Var = new wf0(context);
+        wf0Var.setImageDrawable(new a79(R.raw.utyan_gallery, pm.M(110.0f), pm.M(110.0f)));
+        if (!pm.S1()) {
+            addView(wf0Var, g2i.r(ws7.u1, ws7.u1, 49));
+        }
+        TextView k = dd8.k(context, 1, 20.0f);
+        bwe.X(k, ave.A6, null);
+        k.setGravity(1);
+        k.setText(rf6.M0(2131750363, null));
+        k.setTypeface(pm.o());
+        addView(k, g2i.t(-2, -2, 49, 0, 15, 0, 7));
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 14.0f);
+        bwe.X(textView, ave.W6, null);
+        textView.setGravity(1);
+        textView.setText(rf6.M0(zhf.h(i).p() ? 2131750358 : 2131750359, null));
+        textView.setMaxWidth(pm.M(260.0f));
+        textView.setLineSpacing(pm.M(2.0f), 1.0f);
+        addView(textView, g2i.t(-2, -2, 49, 0, 0, 0, 14));
+        k61 k61Var = new k61(null, context, true);
+        this.a = k61Var;
+        k61Var.f();
+        k61Var.i(rf6.M0(2131750362, null), false, true);
+        addView(k61Var, g2i.r(-2, 44, 49));
+        k61 k61Var2 = new k61(null, context, false);
+        this.b = k61Var2;
+        k61Var2.f();
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("c");
+        spannableStringBuilder.setSpan(new fn2(R.drawable.outline_attach_camera_24, 0), 0, 1, 33);
+        spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) rf6.M0(2131750360, null));
+        k61Var2.i(spannableStringBuilder, false, true);
+        addView(k61Var2, g2i.t(-2, 44, 49, 0, 8, 0, 0));
+        k61 k61Var3 = new k61(null, context, false);
+        this.c = k61Var3;
+        k61Var3.f();
+        k61Var3.setVisibility(8);
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("c");
+        ArrayList<Long> arrayList = a.document_id;
+        if (arrayList == null || arrayList.isEmpty()) {
+            this.d = 0L;
+        } else {
+            long longValue = a.document_id.get(0).longValue();
+            this.d = longValue;
+            spannableStringBuilder2.setSpan(new pn(longValue, (Paint.FontMetricsInt) null), 0, 1, 33);
+            spannableStringBuilder2.append((CharSequence) "  ");
+        }
+        spannableStringBuilder2.append((CharSequence) rf6.M0(2131743210, null));
+        k61Var3.i(spannableStringBuilder2, false, true);
+        addView(k61Var3, g2i.t(-2, 44, 49, 0, 1, 0, 0));
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        bw4 bw4Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                bw4Var.R = floatValue;
-                bw4Var.d(so2.f(floatValue, bw4Var.P[2], bw4Var.Q[2]));
-                bw4Var.n.setTextColor(so2.f(bw4Var.R, bw4Var.P[3], bw4Var.Q[3]));
-                int[] iArr = bw4Var.P;
-                int f = so2.f(0.25f, iArr[1], iArr[2]);
-                int[] iArr2 = bw4Var.Q;
-                int f2 = so2.f(bw4Var.R, f, so2.f(0.25f, iArr2[1], iArr2[2]));
-                GradientDrawable gradientDrawable = bw4Var.r;
-                if (gradientDrawable != null) {
-                    gradientDrawable.setColor(f2);
-                }
-                r89[] r89VarArr = bw4Var.I;
-                if (r89VarArr != null) {
-                    for (r89 r89Var : r89VarArr) {
-                        yle.G1(r89Var.getBackground(), f2, false);
-                    }
-                }
-                bw4Var.invalidate();
-                break;
-            case 1:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                bw4Var.y = floatValue2;
-                bw4Var.h.setTranslationY(bw4Var.x + floatValue2);
-                bw4Var.n.setTranslationY(floatValue2);
-                bw4Var.invalidate();
-                break;
-            case 2:
-                bw4Var.b0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                bw4Var.invalidate();
-                break;
-            default:
-                bw4Var.c0 = h50.y((float) Math.pow((r6 * 2.0f) - 2.0f, 2.0d), 0.075f, ((Float) valueAnimator.getAnimatedValue()).floatValue(), 1.0f);
-                bw4Var.invalidate();
-                break;
-        }
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_31);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(pm.M(44.0f), TLObject.FLAG_30);
+        k61 k61Var = this.a;
+        k61Var.setUseWrapContent(true);
+        k61 k61Var2 = this.b;
+        k61Var2.setUseWrapContent(true);
+        k61 k61Var3 = this.c;
+        k61Var3.setUseWrapContent(true);
+        k61Var.measure(makeMeasureSpec, makeMeasureSpec2);
+        k61Var2.measure(makeMeasureSpec, makeMeasureSpec2);
+        k61Var3.measure(makeMeasureSpec, makeMeasureSpec2);
+        k61Var.setUseWrapContent(false);
+        k61Var2.setUseWrapContent(false);
+        k61Var3.setUseWrapContent(false);
+        int max = Math.max(Math.max(k61Var.getMeasuredWidth(), k61Var2.getMeasuredWidth()), k61Var3.getMeasuredWidth());
+        k61Var.getLayoutParams().width = pm.M(80.0f) + max;
+        k61Var2.getLayoutParams().width = pm.M(80.0f) + max;
+        k61Var3.getLayoutParams().width = pm.M(80.0f) + max;
+        super.onMeasure(i, i2);
+    }
+
+    public void setUseAnEmojiVisible(boolean z) {
+        this.c.setVisibility(z ? 0 : 8);
     }
 }

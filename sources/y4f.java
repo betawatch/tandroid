@@ -2,350 +2,362 @@
 
 import android.animation.ValueAnimator;
 import android.content.Context;
-import android.content.res.Configuration;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.util.LongSparseArray;
-import android.view.MotionEvent;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.InsetDrawable;
+import android.os.Bundle;
 import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class y4f extends FrameLayout implements ax7 {
-    public sh9 H;
+public final class y4f extends e {
+    public wu1 H;
     public int I;
-    public boolean J;
-    public boolean K;
-    public boolean L;
-    public boolean M;
-    public boolean N;
-    public long O;
-    public ValueAnimator P;
-    public boolean Q;
-    public boolean R;
-    public final juc S;
-    public final ule T;
-    public float U;
-    public final Paint V;
-    public final int a;
-    public final v4f b;
-    public final juc[] c;
-    public final LongSparseArray d;
-    public final LongSparseArray e;
-    public final View f;
-    public final q4f h;
-    public final qx n;
-    public final r4f r;
-    public final x4f s;
-    public final seb w;
-    public final FrameLayout x;
-    public e y;
+    public ep J;
+    public long a;
+    public long b;
+    public long c;
+    public ure d;
+    public EditTextBoldCursor e;
+    public x4f f;
+    public wf0[] h;
+    public String n;
+    public boolean r;
+    public in2 s;
+    public mf9 w;
+    public fyb x;
+    public uq4 y;
 
-    public y4f(Context context, final v4f v4fVar, juc[] jucVarArr, LongSparseArray longSparseArray, LongSparseArray longSparseArray2, juc jucVar, ule uleVar) {
-        super(context);
-        int i = t9f.w0;
-        this.a = i;
-        this.U = 1.0f;
-        this.V = new Paint();
-        this.b = v4fVar;
-        this.c = jucVarArr;
-        this.d = longSparseArray;
-        this.e = longSparseArray2;
-        this.S = jucVar;
-        this.T = uleVar;
-        x4f x4fVar = new x4f(this, context);
-        this.s = x4fVar;
-        this.w = new seb(context, new ul9(this, v4fVar, (byte) 10), jucVarArr, longSparseArray, longSparseArray2, uleVar);
+    public static y4f m0(long j, long j2) {
+        Bundle i = dd8.i(j, "chat_id");
+        i.putLong("topic_id", j2);
+        y4f y4fVar = new y4f(i);
+        y4fVar.h = new wf0[2];
+        y4fVar.n = "";
+        y4fVar.J = new ep((int[]) null);
+        return y4fVar;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        wf0[] wf0VarArr = this.h;
+        fyb fybVar = this.x;
+        a aVar = this.actionBar;
+        if (fybVar != null) {
+            aVar.setTitle(rf6.M0(2131751139, null));
+        } else {
+            aVar.setTitle(rf6.M0(2131747852, null));
+        }
+        this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        final byte b = 0;
+        this.actionBar.setActionBarMenuOnItemClick(new u4f(this, b));
+        fyb fybVar2 = this.x;
+        a aVar2 = this.actionBar;
+        final byte b2 = 1;
+        if (fybVar2 == null) {
+            aVar2.y().d(1, rf6.M0(2131751676, null));
+        } else {
+            aVar2.y().a(2, R.drawable.ic_ab_done);
+        }
+        a aVar3 = this.actionBar;
+        int i = ave.U6;
+        bwe.h(i, getResourceProvider(), aVar3);
+        this.actionBar.setCastShadows(false);
+        v4f v4fVar = new v4f(context, null);
+        this.fragmentView = v4fVar;
+        bwe.h(i, getResourceProvider(), v4fVar);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        v4fVar.addView(linearLayout);
+        xi5 xi5Var = new xi5(context);
+        fyb fybVar3 = this.x;
+        if (fybVar3 == null || fybVar3.id != 1) {
+            xi5Var.setText(rf6.M0(2131751624, null));
+        } else {
+            xi5Var.setText(rf6.M0(2131751672, null));
+        }
         FrameLayout frameLayout = new FrameLayout(context);
-        this.x = frameLayout;
-        ane.h(yle.b5, uleVar, frameLayout);
-        q4f q4fVar = new q4f(this, context, uleVar);
-        this.h = q4fVar;
-        q4fVar.setHint(fj6.M0(2131745234, null));
-        frameLayout.addView(q4fVar, euh.e(-1, -1, 48));
-        qx qxVar = new qx(this, context, v4fVar);
-        this.n = qxVar;
-        final c99 c99Var = new c99(this, (byte) 29);
-        qxVar.setOnTouchListener(new View.OnTouchListener() { // from class: p4f
-            @Override // android.view.View.OnTouchListener
-            public final boolean onTouch(View view, MotionEvent motionEvent) {
-                c99 c99Var2 = c99Var;
-                return v4fVar.e(y4f.this.n, c99Var2, motionEvent);
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
+        this.e = editTextBoldCursor;
+        editTextBoldCursor.setHintText(rf6.M0(2131751036, null));
+        bwe.A(this.e, ave.Ge, getResourceProvider());
+        bwe.X(this.e, ave.Fe, getResourceProvider());
+        this.e.setPadding(pm.M(0.0f), this.e.getPaddingTop(), pm.M(0.0f), this.e.getPaddingBottom());
+        this.e.setBackground(null);
+        this.e.setSingleLine(true);
+        EditTextBoldCursor editTextBoldCursor2 = this.e;
+        editTextBoldCursor2.setInputType(editTextBoldCursor2.getInputType() | TLObject.FLAG_14);
+        frameLayout.addView(this.e, g2i.d(-1, -1.0f, 0, 51.0f, 4.0f, 21.0f, 4.0f));
+        this.e.addTextChangedListener(new yhb(this, (byte) 3));
+        w4f w4fVar = new w4f(context, b);
+        w4fVar.setOnClickListener(new View.OnClickListener(this) { // from class: r4f
+            public final /* synthetic */ y4f b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b;
+                y4f y4fVar = this.b;
+                switch (b3) {
+                    case 0:
+                        if (y4fVar.b == 0 && y4fVar.x == null) {
+                            uq4 uq4Var = y4fVar.y;
+                            int i2 = uq4Var.e + 1;
+                            uq4Var.e = i2;
+                            int[] iArr = uq4.k;
+                            if (i2 > 5) {
+                                uq4Var.e = 0;
+                                i2 = 0;
+                            }
+                            int[] iArr2 = uq4Var.h;
+                            int i3 = iArr[i2];
+                            uq4Var.i = i3;
+                            uq4Var.h = (int[]) uq4.l.get(i3);
+                            if (ave.I.o()) {
+                                uq4Var.h = new int[]{en2.f(0.2f, uq4Var.h[0], -1), en2.f(0.2f, uq4Var.h[1], -1)};
+                            }
+                            uq4Var.invalidateSelf();
+                            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                            ofFloat.addUpdateListener(new tl(uq4Var, iArr2, (byte) 18));
+                            ofFloat.setDuration(200L);
+                            ofFloat.start();
+                            y4fVar.I = iArr[uq4Var.e];
+                            break;
+                        }
+                        break;
+                    default:
+                        y4fVar.d.setChecked(!r7.d.h);
+                        break;
+                }
             }
         });
-        qxVar.setOverScrollMode(2);
-        qxVar.setClipToPadding(false);
-        qxVar.setItemAnimator(null);
-        qxVar.setLayoutAnimation(null);
-        r4f r4fVar = new r4f(this, nm.M(58.0f), qxVar);
-        this.r = r4fVar;
-        qxVar.setLayoutManager(r4fVar);
-        r4fVar.O = new ts0(this, (byte) 21);
-        qxVar.setOnScrollListener(new aua(this, (byte) 15));
-        qxVar.setAdapter(x4fVar);
-        qxVar.setOnItemClickListener(c99Var);
-        addView(qxVar, euh.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
-        View view = new View(context);
-        this.f = view;
-        ane.h(yle.P5, uleVar, view);
-        view.setAlpha(0.0f);
-        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-1, nm.i1());
-        layoutParams.topMargin = nm.M(58.0f);
-        addView(view, layoutParams);
-        addView(frameLayout, euh.e(-1, 58, 51));
-        d();
-        ex7 f = ex7.f(i);
-        f.b(this, ex7.z0);
-        f.b(this, ex7.B0);
-    }
-
-    private void setShadowVisible(boolean z) {
-        if (this.K != z) {
-            this.K = z;
-            nu8.t(this.f.animate(), z ? 1.0f : 0.0f, 200L);
+        for (int i2 = 0; i2 < 2; i2++) {
+            wf0 wf0Var = new wf0(context);
+            wf0VarArr[i2] = wf0Var;
+            w4fVar.addView(wf0Var, g2i.e(28, 28, 17));
         }
-    }
-
-    public final void a(boolean z) {
-        this.Q = z;
-        if (!z) {
-            ValueAnimator valueAnimator = this.P;
-            if (valueAnimator != null) {
-                valueAnimator.removeAllListeners();
-                this.P.cancel();
-                this.P = null;
-                return;
+        frameLayout.addView(w4fVar, g2i.d(40, 40.0f, 16, 10.0f, 0.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout2 = new LinearLayout(context);
+        linearLayout2.setOrientation(1);
+        linearLayout2.addView(xi5Var);
+        linearLayout2.addView(frameLayout);
+        int M = pm.M(16.0f);
+        int i3 = ave.X5;
+        Drawable b0 = ave.b0(M, getThemedColor(i3));
+        xve M2 = bwe.M(i3);
+        wue resourceProvider = getResourceProvider();
+        linearLayout2.setBackground(b0);
+        bwe.j(linearLayout2, b0, M2, null, resourceProvider);
+        linearLayout.addView(linearLayout2, g2i.t(-1, -2, 48, 9, 1, 9, 0));
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        frameLayout2.setClipChildren(false);
+        fyb fybVar4 = this.x;
+        if (fybVar4 == null || fybVar4.id != 1) {
+            x4f x4fVar = new x4f(this, this, getParentActivity());
+            this.f = x4fVar;
+            x4fVar.setAnimationsEnabled(this.fragmentBeginToShow);
+            this.f.setClipChildren(false);
+            frameLayout2.addView(this.f, g2i.d(-1, -1.0f, 0, 12.0f, 12.0f, 12.0f, 12.0f));
+            in2 d = xq4.d(this.I, "");
+            this.y = (uq4) d.a;
+            this.w = new mf9(context);
+            in2 in2Var = new in2(d, this.w, 0, 0);
+            in2Var.x = true;
+            this.f.setForumIconDrawable(in2Var);
+            this.s = in2Var;
+            mf9 mf9Var = this.w;
+            wf0 wf0Var2 = wf0VarArr[0];
+            ArrayList arrayList = mf9Var.n;
+            if (!arrayList.contains(wf0Var2)) {
+                arrayList.add(wf0Var2);
             }
-            return;
-        }
-        if (getContentTopOffset() <= 0 || this.P != null) {
-            return;
-        }
-        int contentTopOffset = getContentTopOffset();
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.P = ofFloat;
-        ofFloat.addUpdateListener(new u4f(this, contentTopOffset));
-        this.P.addListener(new eza(this, (byte) 23));
-        this.P.setDuration(250L);
-        this.P.setInterpolator(ib.w);
-        this.P.start();
-    }
-
-    public final void b(TLRPC.StickerSet stickerSet, oac oacVar) {
-        if (stickerSet != null) {
-            oacVar = new wac();
-            oacVar.access_hash = stickerSet.access_hash;
-            oacVar.id = stickerSet.id;
-        }
-        oac oacVar2 = oacVar;
-        if (oacVar2 != null) {
-            v4f v4fVar = this.b;
-            v4fVar.getClass();
-            meb mebVar = new meb(getContext(), this.y, oacVar2, null, v4fVar instanceof v34 ? new s4f(this) : null, this.T);
-            mebVar.c2 = false;
-            mebVar.V1 = new t4f(this, oacVar2);
-            this.y.showDialog(mebVar);
-        }
-    }
-
-    public final boolean c() {
-        qx qxVar = this.n;
-        int childCount = qxVar.getChildCount();
-        View view = this.f;
-        FrameLayout frameLayout = this.x;
-        if (childCount <= 0) {
-            int paddingTop = qxVar.getPaddingTop();
-            this.I = paddingTop;
-            qxVar.setTopGlowOffset(paddingTop);
-            frameLayout.setTranslationY(this.I);
-            view.setTranslationY(this.I);
-            setShadowVisible(false);
-            return true;
-        }
-        View childAt = qxVar.getChildAt(0);
-        for (int i = 1; i < qxVar.getChildCount(); i++) {
-            View childAt2 = qxVar.getChildAt(i);
-            if (childAt2.getTop() < childAt.getTop()) {
-                childAt = childAt2;
+            mf9 mf9Var2 = this.w;
+            wf0 wf0Var3 = wf0VarArr[1];
+            ArrayList arrayList2 = mf9Var2.n;
+            if (!arrayList2.contains(wf0Var3)) {
+                arrayList2.add(wf0Var3);
             }
-        }
-        mg9 mg9Var = (mg9) qxVar.J(childAt);
-        int top = childAt.getTop() - nm.M(58.0f);
-        int i2 = (top <= 0 || mg9Var == null || mg9Var.b() != 0) ? 0 : top;
-        setShadowVisible(top < 0);
-        if (this.I == i2) {
-            return false;
-        }
-        this.I = i2;
-        qxVar.setTopGlowOffset(nm.M(58.0f) + i2);
-        frameLayout.setTranslationY(this.I);
-        view.setTranslationY(this.I);
-        return true;
-    }
+            wf0VarArr[0].setImageDrawable(this.s);
+            pm.Y3(wf0VarArr[0], true, 1.0f, true, false);
+            pm.Y3(wf0VarArr[1], false, 1.0f, true, false);
+            this.y.d.add(wf0VarArr[0]);
+            this.y.d.add(wf0VarArr[1]);
+        } else {
+            ImageView m = of4.m(context, R.drawable.msg_filled_general);
+            bwe.s(m, ave.ld, getResourceProvider(), PorterDuff.Mode.MULTIPLY);
+            w4fVar.addView(m, g2i.e(22, 22, 17));
+            frameLayout2.addView(new View(context), g2i.c(8.0f, -1));
+            FrameLayout frameLayout3 = new FrameLayout(context);
+            InsetDrawable b02 = ave.b0(pm.M(16.0f), getThemedColor(i3));
+            xve M3 = bwe.M(i3);
+            wue resourceProvider2 = getResourceProvider();
+            frameLayout3.setBackground(b02);
+            bwe.j(frameLayout3, b02, M3, null, resourceProvider2);
+            ure ureVar = new ure(context);
+            this.d = ureVar;
+            ureVar.getCheckBox().setDrawIconType(0);
+            this.d.d(rf6.M0(2131751138, null), !this.x.hidden, false, false);
+            ure ureVar2 = this.d;
+            int themedColor = getThemedColor(i3);
+            int i4 = ave.c6;
+            bwe.R(ureVar2, ave.X(themedColor, getThemedColor(i4), 16, 16), bwe.M(i3), bwe.M(i4), getResourceProvider());
+            this.d.setOnClickListener(new View.OnClickListener(this) { // from class: r4f
+                public final /* synthetic */ y4f b;
 
-    public final void d() {
-        qx qxVar = this.n;
-        gh9 adapter = qxVar.getAdapter();
-        x4f x4fVar = this.s;
-        if (adapter == x4fVar) {
-            x4fVar.getClass();
-            return;
-        }
-        this.w.getClass();
-        int childCount = qxVar.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = qxVar.getChildAt(i);
-            if (childAt instanceof odb) {
-                odb odbVar = (odb) childAt;
-                odbVar.d();
-                odbVar.e();
-            }
-        }
-    }
-
-    @Override // ax7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = ex7.z0;
-        qx qxVar = this.n;
-        x4f x4fVar = this.s;
-        if (i == i3) {
-            if (((Integer) objArr[0]).intValue() == 0) {
-                if (!this.N) {
-                    x4fVar.G();
-                    return;
+                {
+                    this.b = this;
                 }
-                gh9 adapter = qxVar.getAdapter();
-                if (adapter != null) {
-                    adapter.n(0, adapter.b(), 0);
-                    return;
-                }
-                return;
-            }
-            return;
-        }
-        if (i == ex7.B0) {
-            if (this.O != zz6.e0(this.a).a0()) {
-                this.N = false;
-            }
-            if (!this.N) {
-                x4fVar.G();
-                return;
-            }
-            gh9 adapter2 = qxVar.getAdapter();
-            if (adapter2 != null) {
-                adapter2.n(0, adapter2.b(), 0);
-            }
-        }
-    }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        juc jucVar;
-        int i;
-        int i2;
-        float f = this.U;
-        if (f != 0.0f && (jucVar = this.S) != null) {
-            float f2 = f - 0.0053333333f;
-            this.U = f2;
-            if (f2 < 0.0f) {
-                this.U = 0.0f;
-            } else {
-                invalidate();
-            }
-            Integer num = (Integer) this.s.h.get(jucVar);
-            if (num != null) {
-                int intValue = num.intValue();
-                r4f r4fVar = this.r;
-                View m = r4fVar.m(intValue);
-                if (m != null) {
-                    i = (int) m.getY();
-                    i2 = m.getMeasuredHeight() + ((int) m.getY());
-                } else {
-                    i = -1;
-                    i2 = -1;
-                }
-                View m2 = r4fVar.m(num.intValue() + 1);
-                if (m2 != null) {
-                    if (m == null) {
-                        i = (int) m2.getY();
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    byte b3 = b2;
+                    y4f y4fVar = this.b;
+                    switch (b3) {
+                        case 0:
+                            if (y4fVar.b == 0 && y4fVar.x == null) {
+                                uq4 uq4Var = y4fVar.y;
+                                int i22 = uq4Var.e + 1;
+                                uq4Var.e = i22;
+                                int[] iArr = uq4.k;
+                                if (i22 > 5) {
+                                    uq4Var.e = 0;
+                                    i22 = 0;
+                                }
+                                int[] iArr2 = uq4Var.h;
+                                int i32 = iArr[i22];
+                                uq4Var.i = i32;
+                                uq4Var.h = (int[]) uq4.l.get(i32);
+                                if (ave.I.o()) {
+                                    uq4Var.h = new int[]{en2.f(0.2f, uq4Var.h[0], -1), en2.f(0.2f, uq4Var.h[1], -1)};
+                                }
+                                uq4Var.invalidateSelf();
+                                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                                ofFloat.addUpdateListener(new tl(uq4Var, iArr2, (byte) 18));
+                                ofFloat.setDuration(200L);
+                                ofFloat.start();
+                                y4fVar.I = iArr[uq4Var.e];
+                                break;
+                            }
+                            break;
+                        default:
+                            y4fVar.d.setChecked(!r7.d.h);
+                            break;
                     }
-                    i2 = m2.getMeasuredHeight() + ((int) m2.getY());
                 }
-                if (m != null || m2 != null) {
-                    int v0 = yle.v0(null, yle.xi, false);
-                    Paint paint = this.V;
-                    paint.setColor(v0);
-                    float f3 = this.U;
-                    paint.setAlpha((int) ((f3 < 0.06f ? f3 / 0.06f : 1.0f) * 25.5f));
-                    canvas2 = canvas;
-                    canvas2.drawRect(0.0f, i, getMeasuredWidth(), i2, paint);
-                    super.dispatchDraw(canvas2);
+            });
+            frameLayout3.addView(this.d, g2i.e(-1, 50, ws7.D1));
+            frameLayout2.addView(frameLayout3, g2i.d(-1, 56.0f, 48, 9.0f, 8.0f, 9.0f, 0.0f));
+            hse hseVar = new hse(context);
+            hseVar.setText(rf6.M0(2131751137, null));
+            frameLayout2.addView(hseVar, g2i.d(-1, -2.0f, 48, 0.0f, 58.0f, 0.0f, 0.0f));
+        }
+        linearLayout.addView(frameLayout2, g2i.c(-1.0f, -1));
+        fyb fybVar5 = this.x;
+        if (fybVar5 != null) {
+            this.e.setText(fybVar5.title);
+            n0(Long.valueOf(this.x.icon_emoji_id), true);
+        } else {
+            n0(0L, true);
+        }
+        return this.fragmentView;
+    }
+
+    public final void n0(Long l, boolean z) {
+        wf0[] wf0VarArr = this.h;
+        if (this.f == null || this.w == null) {
+            return;
+        }
+        long longValue = l == null ? 0L : l.longValue();
+        this.f.setSelected(Long.valueOf(longValue));
+        if (this.b != longValue) {
+            byte b = 0;
+            if (!z && longValue != 0 && !getUserConfig().p()) {
+                TLRPC.Document e = en.e(this.currentAccount, l.longValue());
+                if (e != null) {
+                    j41.b0(this).r(e, pm.X2(rf6.M0(2131743277, null)), rf6.M0(2131746566, null), new s4f(this, b)).j();
+                    return;
                 }
+                return;
             }
-        }
-        canvas2 = canvas;
-        super.dispatchDraw(canvas2);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        this.J = false;
-        boolean dispatchTouchEvent = super.dispatchTouchEvent(motionEvent);
-        if (!this.J) {
-            MotionEvent obtain = MotionEvent.obtain(motionEvent);
-            this.n.dispatchTouchEvent(obtain);
-            obtain.recycle();
-        }
-        return dispatchTouchEvent;
-    }
-
-    public int getContentTopOffset() {
-        return this.I;
-    }
-
-    @Override // android.view.View
-    public final void onConfigurationChanged(Configuration configuration) {
-        super.onConfigurationChanged(configuration);
-        this.n.getAdapter().g(r2.b() - 1);
-        this.M = false;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        Integer num;
-        super.onLayout(z, i, i2, i3, i4);
-        if (this.M) {
-            return;
-        }
-        this.M = true;
-        x4f x4fVar = this.s;
-        x4fVar.G();
-        juc jucVar = this.S;
-        if (jucVar == null || (num = (Integer) x4fVar.h.get(jucVar)) == null) {
-            return;
-        }
-        this.r.g1(num.intValue(), nm.M(58.0f) + (-this.n.getPaddingTop()));
-    }
-
-    public void setContentViewPaddingTop(int i) {
-        int M = nm.M(58.0f) + i;
-        qx qxVar = this.n;
-        if (qxVar.getPaddingTop() != M) {
-            this.L = true;
-            qxVar.setPadding(0, M, 0, 0);
-            this.L = false;
+            this.b = longValue;
+            if (longValue != 0) {
+                en enVar = new en(10, this.currentAccount, longValue);
+                enVar.setColorFilter(ave.p3);
+                wf0VarArr[1].setAnimatedEmojiDrawable(enVar);
+                wf0VarArr[1].setImageDrawable(null);
+            } else {
+                g66 g66Var = new g66(1, null);
+                g66Var.a(this.n);
+                this.w.b(g66Var, false);
+                wf0VarArr[1].setImageDrawable(this.s);
+                wf0VarArr[1].setAnimatedEmojiDrawable(null);
+            }
+            wf0 wf0Var = wf0VarArr[0];
+            wf0 wf0Var2 = wf0VarArr[1];
+            wf0VarArr[0] = wf0Var2;
+            wf0VarArr[1] = wf0Var;
+            pm.Y3(wf0Var2, true, 0.5f, true, true);
+            pm.Y3(wf0VarArr[1], false, 0.5f, true, true);
         }
     }
 
-    public void setOnScrollListener(sh9 sh9Var) {
-        this.H = sh9Var;
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        this.a = -this.arguments.getLong("chat_id");
+        long j = this.arguments.getLong("topic_id", 0L);
+        this.c = j;
+        if (j != 0) {
+            fyb g = getMessagesController().m4.g(-this.a, this.c);
+            this.x = g;
+            if (g == null) {
+                return false;
+            }
+            this.I = g.icon_color;
+        } else {
+            this.I = uq4.k[Math.abs(Utilities.b.nextInt() % 6)];
+        }
+        return super.onFragmentCreate();
     }
 
-    public void setParentFragment(e eVar) {
-        this.y = eVar;
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onResume() {
+        super.onResume();
+        this.e.requestFocus();
+        pm.J3(this.e);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        super.onTransitionAnimationEnd(z, z2);
+        if (!z && this.r) {
+            removeSelfFromStack();
+        }
+        this.J.e();
+        x4f x4fVar = this.f;
+        if (x4fVar != null) {
+            x4fVar.setAnimationsEnabled(this.fragmentBeginToShow);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onTransitionAnimationStart(boolean z, boolean z2) {
+        super.onTransitionAnimationStart(z, z2);
+        if (z) {
+            this.J.d();
+        }
     }
 }

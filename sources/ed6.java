@@ -1,146 +1,97 @@
 // default package
 
-import android.graphics.CornerPathEffect;
-import android.graphics.Path;
-import android.os.Build;
-import android.text.Layout;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public class ed6 extends gz2 {
-    public static CornerPathEffect w;
-    public static int x;
-    public Layout h;
-    public int i;
-    public float k;
-    public float l;
-    public final boolean m;
-    public int o;
-    public int p;
-    public float q;
-    public float r;
-    public float t;
-    public float v;
-    public float j = -1.0f;
-    public boolean n = true;
-    public float s = Float.MAX_VALUE;
-    public float u = Float.MAX_VALUE;
+public final class ed6 extends View {
+    public final Drawable a;
+    public final Paint b;
+    public final Paint c;
+    public final un d;
+    public boolean e;
 
-    public ed6(boolean z) {
-        this.m = z;
-        this.c = false;
+    public ed6(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        this.d = new un(this, 0L, 320L, t43.h);
+        u8i.a(this);
+        this.a = context.getResources().getDrawable(R.drawable.media_live_on).mutate();
+        Paint.Style style = Paint.Style.STROKE;
+        paint2.setStyle(style);
+        paint2.setColor(-65536);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        paint.setStyle(style);
+        paint.setColor(-1);
     }
 
-    public static CornerPathEffect c() {
-        if (w == null || x != nm.M(5.0f)) {
-            int M = nm.M(5.0f);
-            x = M;
-            w = new CornerPathEffect(M);
-        }
-        return w;
-    }
-
-    @Override // gz2, android.graphics.Path
-    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
-        Layout layout = this.h;
-        if (layout == null) {
-            f(f, f2, f3, f4, direction);
+    public final void a(boolean z, boolean z2) {
+        if (this.e == z) {
             return;
         }
-        try {
-            float f5 = this.l;
-            float f6 = f2 + f5;
-            float f7 = f4 + f5;
-            float f8 = this.j;
-            if (f8 == -1.0f) {
-                this.j = f6;
-            } else if (f8 != f6) {
-                this.j = f6;
-                this.i++;
+        this.e = z;
+        if (!z2) {
+            this.d.a(z);
+        }
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float e = this.d.e(!this.e);
+        int width = getWidth();
+        Drawable drawable = this.a;
+        drawable.setBounds((width - drawable.getIntrinsicWidth()) / 2, (getHeight() - drawable.getIntrinsicHeight()) / 2, (drawable.getIntrinsicWidth() + getWidth()) / 2, (drawable.getIntrinsicHeight() + getHeight()) / 2);
+        Rect bounds = drawable.getBounds();
+        float width2 = (bounds.width() * 0.325f) + bounds.left;
+        float height = (bounds.height() * 0.152f) + bounds.top;
+        float height2 = bounds.bottom - (bounds.height() * 0.152f);
+        float width3 = bounds.right - (bounds.width() * 0.101f);
+        if (e > 0.0f) {
+            float M = pm.M(4.0f);
+            Paint paint = this.c;
+            paint.setStrokeWidth(M);
+            canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, ws7.d4, 31);
+            drawable.draw(canvas);
+            if (this.e) {
+                canvas.drawLine(width3 - pm.M(4.0f), height2 - pm.M(4.0f), pm.V1(width3 - pm.M(4.0f), pm.M(4.0f) + width2, e), pm.V1(height2 - pm.M(4.0f), pm.M(4.0f) + height, e), paint);
+                canvas2 = canvas;
+            } else {
+                canvas2 = canvas;
+                canvas2.drawLine(width2 + pm.M(4.0f), height + pm.M(4.0f), pm.V1(pm.M(4.0f) + width2, width3 - pm.M(4.0f), e), pm.V1(pm.M(4.0f) + height, height2 - pm.M(4.0f), e), paint);
             }
-            float lineRight = layout.getLineRight(this.i);
-            float lineLeft = this.h.getLineLeft(this.i);
-            if (f < lineRight) {
-                if (f > lineLeft || f3 > lineLeft) {
-                    if (f3 > lineRight) {
-                        f3 = lineRight;
-                    }
-                    if (f < lineLeft) {
-                        f = lineLeft;
-                    }
-                    float f9 = this.k;
-                    float f10 = f + f9;
-                    float f11 = f3 + f9;
-                    if (Build.VERSION.SDK_INT < 28) {
-                        f7 -= f7 != ((float) this.h.getHeight()) ? this.h.getSpacingAdd() : 0.0f;
-                    } else if (f7 - f6 > this.p) {
-                        f7 = this.l + (f7 != ((float) this.h.getHeight()) ? this.h.getLineBottom(this.i) - this.h.getSpacingAdd() : 0.0f);
-                    }
-                    int i = this.o;
-                    if (i < 0) {
-                        f7 += i;
-                    } else if (i > 0) {
-                        f6 += i;
-                    }
-                    if (this.m) {
-                        f(f10 - (nm.M(5.0f) / 2.0f), f6, f11 + (nm.M(5.0f) / 2.0f), f7, direction);
-                    } else {
-                        f(f10, f6, f11, f7, direction);
-                    }
-                }
+            canvas2.restore();
+        } else {
+            canvas2 = canvas;
+            drawable.draw(canvas2);
+        }
+        if (e > 0.0f) {
+            float M2 = pm.M(2.0f);
+            Paint paint2 = this.b;
+            paint2.setStrokeWidth(M2);
+            if (!this.e) {
+                canvas.drawLine(width2, height, pm.V1(width2, width3, e), pm.V1(height, height2, e), paint2);
+            } else {
+                canvas2.drawLine(width3, height2, pm.V1(width3, width2, e), pm.V1(height2, height, e), paint2);
             }
-        } catch (Exception unused) {
         }
     }
 
-    public final void d(Layout layout, int i, float f) {
-        e(layout, i, 0.0f, f);
-    }
-
-    public final void e(Layout layout, int i, float f, float f2) {
-        int lineCount;
-        if (layout == null) {
-            this.h = null;
-            this.i = 0;
-            this.j = -1.0f;
-            this.k = f;
-            this.l = f2;
-            return;
-        }
-        this.h = layout;
-        this.i = layout.getLineForOffset(i);
-        this.j = -1.0f;
-        this.k = f;
-        this.l = f2;
-        if (Build.VERSION.SDK_INT < 28 || (lineCount = layout.getLineCount()) <= 0) {
-            return;
-        }
-        int i2 = lineCount - 1;
-        this.p = layout.getLineBottom(i2) - layout.getLineTop(i2);
-    }
-
-    public final void f(float f, float f2, float f3, float f4, Path.Direction direction) {
-        float f5 = this.r;
-        float f6 = f - f5;
-        float f7 = this.q;
-        float f8 = f2 - f7;
-        float f9 = f3 + f5;
-        float f10 = f4 + f7;
-        this.s = Math.min(this.s, Math.min(f6, f9));
-        this.u = Math.min(this.u, Math.min(f8, f10));
-        this.t = Math.max(this.t, Math.max(f6, f9));
-        this.v = Math.max(this.v, Math.max(f8, f10));
-        super.addRect(f6, f8, f9, f10, direction);
-    }
-
-    @Override // gz2, android.graphics.Path
-    public final void reset() {
-        if (this.n) {
-            super.reset();
-        }
-    }
-
-    public ed6() {
-        this.c = false;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(pm.M(45.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(45.0f), TLObject.FLAG_30));
     }
 }

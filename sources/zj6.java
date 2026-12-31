@@ -1,50 +1,50 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class zj6 extends sh9 {
+public final /* synthetic */ class zj6 implements te {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ lk6 b;
+    public final /* synthetic */ gk6 b;
 
-    public /* synthetic */ zj6(lk6 lk6Var, byte b) {
+    public /* synthetic */ zj6(gk6 gk6Var, byte b) {
         this.a = b;
-        this.b = lk6Var;
+        this.b = gk6Var;
     }
 
-    @Override // sh9
-    public final void a(RecyclerView recyclerView, int i) {
+    @Override // te
+    public final void q(bf bfVar, int i) {
         byte b = this.a;
-        lk6 lk6Var = this.b;
+        gk6 gk6Var = this.b;
         switch (b) {
             case 0:
-                if (i == 1 && lk6Var.x0 && lk6Var.y0) {
-                    nm.x1(lk6Var.getParentActivity().getCurrentFocus());
-                    break;
-                }
+                gk6Var.c(true);
+                gk6Var.U.a2(0, true, null, true);
+                gk6Var.n();
+                break;
+            case 1:
+                gk6Var.U.y0.popup = false;
+                gk6Var.h(null);
+                break;
+            case 2:
+                tl6 tl6Var = gk6Var.U;
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(tl6Var.getParentActivity());
+                String M0 = rf6.M0(2131743611, "TermsOfService");
+                bf bfVar2 = alertDialog$Builder.a;
+                bfVar2.V = M0;
+                bfVar2.X = rf6.M0(2131743390, "TosDecline");
+                alertDialog$Builder.j(rf6.M0(2131744843, "SignUp"), new zj6(gk6Var, (byte) 3));
+                alertDialog$Builder.g(rf6.M0(2131751527, "Decline"), new zj6(gk6Var, (byte) 4));
+                tl6Var.showDialog(bfVar2);
+                break;
+            case 3:
+                gk6Var.U.y0.popup = false;
+                gk6Var.h(null);
                 break;
             default:
-                boolean z = i != 0;
-                lk6Var.Q = z;
-                if (!z && lk6Var.L != null) {
-                    lk6Var.L = null;
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // sh9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        switch (this.a) {
-            case 1:
-                lk6 lk6Var = this.b;
-                lk6Var.V0(false);
-                if (lk6Var.L != null) {
-                    lk6Var.N += i2;
-                    break;
-                }
+                gk6Var.c(true);
+                gk6Var.U.a2(0, true, null, true);
                 break;
         }
     }

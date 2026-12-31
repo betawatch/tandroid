@@ -1,70 +1,199 @@
 // default package
 
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class wbb {
-    public final an a;
-    public wo2 b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public abstract class wbb extends FrameLayout implements wm4 {
+    public final vbb a;
+    public final FrameLayout b;
+    public final TextView c;
+    public final FrameLayout d;
+    public final TextView e;
+    public final FrameLayout f;
+    public final TextView h;
+    public float n;
+    public float r;
+    public int s;
+    public ValueAnimator w;
+    public yjf x;
+    public yjf y;
 
-    public wbb(int i, View view) {
-        this.a = new an(nm.M(i), view);
+    public wbb(Activity activity) {
+        super(activity);
+        vbb vbbVar = new vbb(this, activity);
+        this.a = vbbVar;
+        final byte b = 0;
+        vbbVar.setOrientation(0);
+        FrameLayout frameLayout = new FrameLayout(activity);
+        this.b = frameLayout;
+        TextView textView = new TextView(activity);
+        this.c = textView;
+        final byte b2 = 1;
+        textView.setTextSize(1, 14.0f);
+        textView.setTypeface(pm.o());
+        textView.setTextColor(-1);
+        textView.setText(rf6.M0(2131744045, null));
+        frameLayout.addView(textView, g2i.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
+        vbbVar.addView(frameLayout, g2i.s(-2, -1, ws7.w1, 0.0f, 0.0f, 6.66f, 0.0f));
+        frameLayout.setOnClickListener(new View.OnClickListener(this) { // from class: ubb
+            public final /* synthetic */ wbb b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b;
+                wbb wbbVar = this.b;
+                switch (b3) {
+                    case 0:
+                        wbbVar.b(-1);
+                        break;
+                    case 1:
+                        wbbVar.b(0);
+                        break;
+                    default:
+                        wbbVar.b(1);
+                        break;
+                }
+            }
+        });
+        u8i.a(frameLayout);
+        FrameLayout frameLayout2 = new FrameLayout(activity);
+        this.d = frameLayout2;
+        TextView textView2 = new TextView(activity);
+        this.e = textView2;
+        textView2.setTextSize(1, 14.0f);
+        textView2.setTypeface(pm.o());
+        textView2.setTextColor(-1);
+        textView2.setText(rf6.M0(2131743999, null));
+        frameLayout2.addView(textView2, g2i.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
+        vbbVar.addView(frameLayout2, g2i.s(-2, -1, ws7.w1, 0.0f, 0.0f, 6.66f, 0.0f));
+        frameLayout2.setOnClickListener(new View.OnClickListener(this) { // from class: ubb
+            public final /* synthetic */ wbb b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b2;
+                wbb wbbVar = this.b;
+                switch (b3) {
+                    case 0:
+                        wbbVar.b(-1);
+                        break;
+                    case 1:
+                        wbbVar.b(0);
+                        break;
+                    default:
+                        wbbVar.b(1);
+                        break;
+                }
+            }
+        });
+        u8i.a(frameLayout2);
+        FrameLayout frameLayout3 = new FrameLayout(activity);
+        this.f = frameLayout3;
+        TextView textView3 = new TextView(activity);
+        this.h = textView3;
+        textView3.setTextSize(1, 14.0f);
+        textView3.setTypeface(pm.o());
+        textView3.setTextColor(-1);
+        textView3.setText(rf6.M0(2131743864, null));
+        frameLayout3.addView(textView3, g2i.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
+        vbbVar.addView(frameLayout3, g2i.t(-2, -1, ws7.w1, 0, 0, 0, 0));
+        final byte b3 = 2;
+        frameLayout3.setOnClickListener(new View.OnClickListener(this) { // from class: ubb
+            public final /* synthetic */ wbb b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b32 = b3;
+                wbb wbbVar = this.b;
+                switch (b32) {
+                    case 0:
+                        wbbVar.b(-1);
+                        break;
+                    case 1:
+                        wbbVar.b(0);
+                        break;
+                    default:
+                        wbbVar.b(1);
+                        break;
+                }
+            }
+        });
+        u8i.a(frameLayout3);
+        addView(vbbVar, g2i.e(-2, -1, ws7.x1));
     }
 
-    public final an a(k2d k2dVar, bxb bxbVar, int i, boolean z) {
-        an anVar = this.a;
-        if (bxbVar != null) {
-            if (bxbVar.verified) {
-                wo2 wo2Var = this.b;
-                if (wo2Var == null) {
-                    wo2Var = new wo2(yle.c1, yle.g1);
-                }
-                this.b = wo2Var;
-                anVar.g(wo2Var, z);
-                anVar.k(null);
-                return anVar;
-            }
-            if (gj3.f(bxbVar.emoji_status) != 0) {
-                anVar.j(gj3.f(bxbVar.emoji_status), z);
-                anVar.k(Integer.valueOf(i));
-                return anVar;
+    public final void a(int i) {
+        if (this.s == i) {
+            return;
+        }
+        this.s = i;
+        ValueAnimator valueAnimator = this.w;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.r, i);
+        this.w = ofFloat;
+        ofFloat.addUpdateListener(new fbb(this, (byte) 1));
+        this.w.setDuration(320L);
+        this.w.setInterpolator(t43.h);
+        this.w.start();
+    }
+
+    public final void b(int i) {
+        if (this.s != i) {
+            a(i);
+            yjf yjfVar = this.x;
+            if (yjfVar != null) {
+                yjfVar.a(Integer.valueOf(i));
             }
         }
-        if (k2dVar != null) {
-            if (k2dVar.verified) {
-                wo2 wo2Var2 = this.b;
-                if (wo2Var2 == null) {
-                    wo2Var2 = new wo2(yle.c1, yle.g1);
-                }
-                this.b = wo2Var2;
-                anVar.g(wo2Var2, z);
-                anVar.k(null);
-                return anVar;
-            }
-            if (gj3.f(k2dVar.emoji_status) != 0) {
-                anVar.j(gj3.f(k2dVar.emoji_status), z);
-                anVar.k(Integer.valueOf(i));
-                return anVar;
-            }
-            if (k2dVar.premium) {
-                anVar.g(hv8.d().e, z);
-                anVar.k(Integer.valueOf(i));
-                return anVar;
-            }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (((ldb) this).H.H()) {
+            return false;
         }
-        anVar.g(null, z);
-        anVar.k(null);
-        return anVar;
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    public final an b(TLObject tLObject, int i, boolean z) {
-        return tLObject instanceof k2d ? a((k2d) tLObject, null, i, z) : tLObject instanceof bxb ? a(null, (bxb) tLObject, i, z) : a(null, null, i, z);
+    @Override // android.view.View, wm4
+    public final void invalidate() {
+        super.invalidate();
+        this.a.invalidate();
     }
 
-    public wbb(FrameLayout frameLayout) {
-        this(18, frameLayout);
+    @Override // wm4
+    public void setInvert(float f) {
+        this.n = f;
+        this.c.setTextColor(en2.f(f, -1, -16777216));
+        this.e.setTextColor(en2.f(f, -1, -16777216));
+        this.h.setTextColor(en2.f(f, -1, -16777216));
+    }
+
+    public void setOnSwitchModeListener(yjf yjfVar) {
+        this.x = yjfVar;
+    }
+
+    public void setOnSwitchingModeListener(yjf yjfVar) {
+        this.y = yjfVar;
     }
 }

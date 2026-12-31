@@ -1,47 +1,42 @@
 // default package
 
-import java.util.Comparator;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class xe9 implements Comparator {
-    public long a;
+public final /* synthetic */ class xe9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ye9 b;
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        ye9 ye9Var = (ye9) obj;
-        ye9 ye9Var2 = (ye9) obj2;
-        if (this.a >= 0) {
-            boolean z = ye9Var.l;
-            if (z != ye9Var2.l) {
-                return z ? -1 : 1;
-            }
-            boolean z2 = ye9Var.P;
-            if (z2 != ye9Var2.P) {
-                return z2 ? -1 : 1;
-            }
-            if (z2 && (i3 = ye9Var.j) != (i4 = ye9Var2.j)) {
-                return i3 - i4;
-            }
-            i = ye9Var.a.lastDrawnPosition;
-            i2 = ye9Var2.a.lastDrawnPosition;
-        } else {
-            boolean z3 = ye9Var.l;
-            if (z3 != ye9Var2.l) {
-                return z3 ? -1 : 1;
-            }
-            int i5 = ye9Var.i;
-            int i6 = ye9Var2.i;
-            if (i5 != i6) {
-                return i6 - i5;
-            }
-            i = ye9Var.a.lastDrawnPosition;
-            i2 = ye9Var2.a.lastDrawnPosition;
+    public /* synthetic */ xe9(ye9 ye9Var, byte b) {
+        this.a = b;
+        this.b = ye9Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ye9 ye9Var = this.b;
+        switch (b) {
+            case 0:
+                af9 af9Var = ye9Var.b.d;
+                if (af9Var != null) {
+                    af9Var.postRunnable(af9Var.x);
+                    break;
+                }
+                break;
+            case 1:
+                af9 af9Var2 = ye9Var.b.d;
+                if (af9Var2 != null) {
+                    af9Var2.postRunnable(af9Var2.x);
+                    break;
+                }
+                break;
+            default:
+                cf9 cf9Var = ye9Var.b;
+                af9 af9Var3 = cf9Var.d;
+                af9Var3.getClass();
+                af9Var3.postRunnable(new ze9(af9Var3, (byte) 1));
+                cf9Var.d = null;
+                break;
         }
-        return i - i2;
     }
 }

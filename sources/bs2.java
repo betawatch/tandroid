@@ -1,69 +1,81 @@
 // default package
 
-import java.util.Collections;
-import java.util.HashSet;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public final class bs2 {
-    public String a = null;
-    public final HashSet b;
-    public final HashSet c;
-    public byte d;
-    public boolean e;
-    public qs2 f;
-    public final HashSet g;
+    public final xjb a;
+    public boolean b;
 
-    public bs2(Class cls, Class... clsArr) {
-        HashSet hashSet = new HashSet();
-        this.b = hashSet;
-        this.c = new HashSet();
-        this.d = (byte) 0;
-        this.e = false;
-        this.g = new HashSet();
-        hashSet.add(sa9.a(cls));
-        for (Class cls2 : clsArr) {
-            xyh.a(cls2, "Null interface");
-            this.b.add(sa9.a(cls2));
+    public bs2() {
+        this(xjb.a);
+    }
+
+    public final synchronized void a() {
+        while (!this.b) {
+            this.a.getClass();
+            wait();
         }
     }
 
-    public final void a(ci3 ci3Var) {
-        if (this.b.contains(ci3Var.a)) {
-            ej6.j("Components are not allowed to depend on interfaces they themselves provide.");
+    public final synchronized void b() {
+        boolean z = false;
+        while (!this.b) {
+            try {
+                this.a.getClass();
+                wait();
+            } catch (InterruptedException unused) {
+                z = true;
+            }
+        }
+        if (z) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    public final synchronized boolean c(long j) {
+        if (j <= 0) {
+            return this.b;
+        }
+        this.a.getClass();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j2 = j + elapsedRealtime;
+        if (j2 < elapsedRealtime) {
+            b();
         } else {
-            this.c.add(ci3Var);
+            boolean z = false;
+            while (!this.b && elapsedRealtime < j2) {
+                try {
+                    this.a.getClass();
+                    wait(j2 - elapsedRealtime);
+                } catch (InterruptedException unused) {
+                    z = true;
+                }
+                this.a.getClass();
+                elapsedRealtime = SystemClock.elapsedRealtime();
+            }
+            if (z) {
+                Thread.currentThread().interrupt();
+            }
         }
+        return this.b;
     }
 
-    public final cs2 b() {
-        if (!(this.f != null)) {
-            rfe.b("Missing required property: factory.");
-            return null;
-        }
-        return new cs2(this.a, new HashSet(this.b), new HashSet(this.c), this.d, this.e ? 1 : 0, this.f, this.g);
+    public final synchronized void d() {
+        this.b = false;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void c(int i) {
-        if (this.d == 0) {
-            this.d = i;
-        } else {
-            rfe.b("Instantiation type has already been set.");
+    public final synchronized boolean e() {
+        if (this.b) {
+            return false;
         }
+        this.b = true;
+        notifyAll();
+        return true;
     }
 
-    public bs2(sa9 sa9Var, sa9... sa9VarArr) {
-        HashSet hashSet = new HashSet();
-        this.b = hashSet;
-        this.c = new HashSet();
-        this.d = (byte) 0;
-        this.e = false;
-        this.g = new HashSet();
-        hashSet.add(sa9Var);
-        for (sa9 sa9Var2 : sa9VarArr) {
-            xyh.a(sa9Var2, "Null interface");
-        }
-        Collections.addAll(this.b, sa9VarArr);
+    public bs2(xjb xjbVar) {
+        this.a = xjbVar;
     }
 }

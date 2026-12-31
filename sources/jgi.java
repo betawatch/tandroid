@@ -1,34 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class jgi extends pki {
+public final class jgi extends asi {
     private static final jgi zzb;
     private int zzd;
     private int zze;
-    private int zzf;
-    private w8i zzg;
+    private double zzf;
+    private double zzg;
+    private double zzh;
+    private double zzi;
 
     static {
         jgi jgiVar = new jgi();
         zzb = jgiVar;
-        pki.e(jgi.class, jgiVar);
+        asi.e(jgi.class, jgiVar);
     }
 
-    @Override // pki
-    public final Object h(int i, pki pkiVar) {
+    @Override // asi
+    public final Object h(int i, asi asiVar) {
         int i2 = i - 1;
         if (i2 == 0) {
             return (byte) 1;
         }
         if (i2 == 2) {
-            return new mmi(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဋ\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", ll2.x, "zzf", "zzg"});
+            return new xti(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဋ\u0000\u0002က\u0001\u0003က\u0002\u0004က\u0003\u0005က\u0004", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
         }
         if (i2 == 3) {
             return new jgi();
         }
         if (i2 == 4) {
-            return new pei(zzb);
+            return new fmh(zzb);
         }
         if (i2 != 5) {
             return null;

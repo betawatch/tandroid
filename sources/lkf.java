@@ -1,316 +1,147 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.animation.AnimatorSet;
 import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.media.AudioDeviceInfo;
-import android.media.AudioManager;
-import android.opengl.EGL14;
-import android.opengl.EGLDisplay;
-import android.opengl.EGLSurface;
-import android.opengl.GLES20;
-import android.os.PowerManager;
-import android.os.SystemClock;
-import android.text.SpannableString;
-import android.view.ViewGroup;
-import android.view.ViewPropertyAnimator;
-import android.widget.TextView;
+import android.graphics.Point;
+import android.widget.FrameLayout;
+import java.lang.ref.WeakReference;
 import java.nio.ByteBuffer;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoipAudioManager;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Wallet.c;
+import java.nio.ByteOrder;
+import java.security.MessageDigest;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class lkf implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class lkf implements i24 {
+    public static final long[] d = {128, 64, 32, 16, 8, 4, 2, 1};
+    public boolean a;
+    public int b;
+    public Object c;
 
-    public /* synthetic */ lkf(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public lkf(MessageDigest messageDigest, int i) {
+        ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN);
+        this.c = messageDigest;
+        this.b = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        float[] fArr;
-        PowerManager.WakeLock wakeLock;
-        byte b = 2;
-        byte b2 = 1;
-        switch (this.a) {
-            case 0:
-                okf okfVar = (okf) this.b;
-                t15 t15Var = (t15) this.c;
-                knf knfVar = okfVar.s;
-                llf llfVar = okfVar.w;
-                if (!nu8.B(llfVar) || llfVar.g == null || (fArr = llfVar.k) == null) {
-                    return;
-                }
-                double asin = Math.asin(fArr[2]);
-                if (asin < 1.5707963267948966d && asin > -1.5707963267948966d) {
-                    float[] fArr2 = llfVar.k;
-                    float f = fArr2[1];
-                    float f2 = fArr2[0];
-                }
-                float f3 = llfVar.i[0];
-                float f4 = llfVar.l;
-                int i = (int) (f3 / f4);
-                int i2 = (int) (llfVar.j[0] / f4);
-                GLES20.glBindFramebuffer(36160, llfVar.g[0]);
-                GLES20.glFramebufferTexture2D(36160, 36064, 3553, llfVar.f[0], 0);
-                ByteBuffer allocateDirect = ByteBuffer.allocateDirect((i * i2) << 2);
-                GLES20.glReadPixels(0, 0, i, i2, 6408, 5121, allocateDirect);
-                Bitmap createBitmap = Bitmap.createBitmap(i, i2, Bitmap.Config.ARGB_8888);
-                createBitmap.copyPixelsFromBuffer(allocateDirect);
-                GLES20.glBindFramebuffer(36160, 0);
-                nh5 nh5Var = (nh5) t15Var.b;
-                if (createBitmap == null || createBitmap.getPixel(0, 0) == 0) {
-                    return;
-                }
-                Utilities.stackBlurBitmap(createBitmap, Math.max(7, Math.max(createBitmap.getWidth(), createBitmap.getHeight()) / ex7.J2));
-                nm.h3(new va5(nh5Var, createBitmap, (byte) 6));
-                return;
-            case 1:
-                jlf jlfVar = (jlf) this.b;
-                jlfVar.Y.a(new tkf(jlfVar, (VoIPService) this.c, b2), true);
-                return;
-            case 2:
-                jlf jlfVar2 = (jlf) this.b;
-                ValueAnimator valueAnimator = (ValueAnimator) this.c;
-                amf.W = false;
-                amf.b();
-                ViewPropertyAnimator duration = jlfVar2.O.animate().setDuration(150L);
-                i63 i63Var = i63.f;
-                duration.setInterpolator(i63Var).start();
-                jlfVar2.L.animate().alpha(1.0f).setDuration(150L).setInterpolator(i63Var).start();
-                jlfVar2.M.animate().alpha(1.0f).setDuration(150L).setInterpolator(i63Var).start();
-                jlfVar2.R.animate().alpha(1.0f).setDuration(150L).setInterpolator(i63Var).start();
-                jlfVar2.b0.animate().alpha(1.0f).setDuration(150L).setInterpolator(i63Var).start();
-                jlfVar2.m0.animate().alpha(1.0f).setDuration(150L).setInterpolator(i63Var).start();
-                jlfVar2.k0.animate().alpha(1.0f).setDuration(350L).setInterpolator(i63Var).start();
-                jlfVar2.l0.animate().alpha(1.0f).setDuration(350L).setInterpolator(i63Var).start();
-                jlfVar2.P0.animate().alpha(1.0f).setDuration(350L).setInterpolator(i63Var).start();
-                valueAnimator.addListener(new blf(jlfVar2, b));
-                valueAnimator.setDuration(350L);
-                valueAnimator.setInterpolator(i63Var);
-                valueAnimator.start();
-                return;
-            case 3:
-                ((VoIPService) this.b).lambda$startScreenCapture$61((y1d) this.c);
-                return;
-            case 4:
-                ((VoIPService) this.b).lambda$startGroupCall$24((ayc) this.c);
-                return;
-            case 5:
-                ((VoIPService) this.b).lambda$startConferenceGroupCall$59((tt1) this.c);
-                return;
-            case 6:
-                sof sofVar = (sof) this.b;
-                String str = (String) this.c;
-                sofVar.q0 = false;
-                if (sofVar.c == 0) {
-                    iof iofVar = sofVar.R;
-                    if (iofVar != null) {
-                        iofVar.setBusy(false);
-                        return;
-                    }
-                    return;
-                }
-                if (str == null || str.trim().isEmpty()) {
-                    ug4.b("VoiceLive: field: style failed");
-                    iof iofVar2 = sofVar.R;
-                    if (iofVar2 != null) {
-                        iofVar2.setBusy(false);
-                        return;
-                    }
-                    return;
-                }
-                sofVar.m0 = str.trim();
-                sofVar.n0 = sofVar.a().size();
-                iof iofVar3 = sofVar.R;
-                if (iofVar3 != null) {
-                    iofVar3.setRevertShown(true);
-                    sofVar.R.setRebuildNext(true);
-                }
-                sofVar.p();
-                iof iofVar4 = sofVar.R;
-                if (iofVar4 != null) {
-                    iofVar4.setRebuildNext(false);
-                    sofVar.R.setBusy(false);
-                    return;
-                }
-                return;
-            case 7:
-                sof sofVar2 = (sof) this.b;
-                iof iofVar5 = (iof) this.c;
-                if (sofVar2.c == 0 && sofVar2.R == iofVar5 && iofVar5.T) {
-                    iofVar5.T = false;
-                    iofVar5.h0 = -1;
-                    iofVar5.invalidate();
-                    return;
-                }
-                return;
-            case 8:
-                sof sofVar3 = (sof) this.b;
-                l7 l7Var = (l7) this.c;
-                if (sofVar3.e0 == l7Var) {
-                    nm.J3(l7Var);
-                    return;
-                }
-                return;
-            case 9:
-                ((AudioManager) this.b).setCommunicationDevice((AudioDeviceInfo) this.c);
-                return;
-            case 10:
-                ((VoipAudioManager) this.b).lambda$isBluetoothAndSpeakerOnAsync$4((nbf) this.c);
-                return;
-            case 11:
-                qpf qpfVar = (qpf) this.b;
-                AtomicBoolean atomicBoolean = (AtomicBoolean) this.c;
-                ul9 ul9Var = (ul9) qpfVar.c;
-                if (atomicBoolean.get()) {
-                    new Thread(new lkf(ul9Var, atomicBoolean, (byte) 12), "ExoPlayer:WakeLockManager").start();
-                    return;
-                }
-                return;
-            case 12:
-                ul9 ul9Var2 = (ul9) this.b;
-                AtomicBoolean atomicBoolean2 = (AtomicBoolean) this.c;
-                synchronized (ul9Var2) {
-                    if (atomicBoolean2.get() && (wakeLock = (PowerManager.WakeLock) ul9Var2.c) != null) {
-                        wakeLock.release();
-                    }
-                }
-                return;
-            case 13:
-                nbf nbfVar = (nbf) this.b;
-                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) this.c;
-                nbfVar.a(wallettransaction.comment, Boolean.valueOf(wallettransaction.comment_encrypted));
-                return;
-            case 14:
-                TextView[] textViewArr = (TextView[]) this.b;
-                SpannableString[] spannableStringArr = (SpannableString[]) this.c;
-                if (textViewArr[0] != null) {
-                    if (spannableStringArr[0] == null) {
-                        SpannableString spannableString = new SpannableString(fj6.M0(2131748415, null));
-                        spannableStringArr[0] = spannableString;
-                        spannableString.setSpan(new xh6(nm.M(150.0f), textViewArr[0]), 0, spannableStringArr[0].length(), 33);
-                    }
-                    textViewArr[0].setText(spannableStringArr[0]);
-                    return;
-                }
-                return;
-            case 15:
-                ((rm5) this.b).a(((TL_wallet.walletTransaction[]) this.c)[0]);
-                return;
-            case 16:
-                wrf wrfVar = (wrf) this.b;
-                TL_wallet.nftItem nftitem = (TL_wallet.nftItem) this.c;
-                pvf pvfVar = new pvf();
-                pvfVar.v0(nftitem);
-                wrfVar.presentFragment(pvfVar);
-                return;
-            case 17:
-                kt7[] kt7VarArr = (kt7[]) this.b;
-                kt7VarArr[0].setOnDismissListener(new jk8((k2d) this.c, (byte) 18));
-                kt7VarArr[0].dismiss();
-                return;
-            case 18:
-                ((vy0) this.b).a((Canvas) this.c);
-                return;
-            case 19:
-                ((fsf) this.b).e((Canvas) this.c);
-                return;
-            case 20:
-                ((fsf) this.b).f((Canvas) this.c);
-                return;
-            case 21:
-                ((ViewGroup) this.c).removeView(((qsf) this.b).h);
-                return;
-            case 22:
-                ssf ssfVar = (ssf) this.b;
-                usf usfVar = (usf) this.c;
-                ssfVar.getClass();
-                try {
-                    EGLDisplay eGLDisplay = ssfVar.i;
-                    if (eGLDisplay != EGL14.EGL_NO_DISPLAY) {
-                        EGLSurface eGLSurface = ssfVar.k;
-                        EGL14.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, ssfVar.j);
-                        EGLSurface eGLSurface2 = usfVar.h;
-                        if (eGLSurface2 != EGL14.EGL_NO_SURFACE) {
-                            EGL14.eglDestroySurface(ssfVar.i, eGLSurface2);
-                        }
-                        usfVar.h = EGL14.EGL_NO_SURFACE;
-                        if (ssfVar.f.length == 0) {
-                            ssfVar.b();
-                        }
-                    }
-                    return;
-                } finally {
-                    usfVar.b.release();
-                }
-            case 23:
-                ((ubf) this.b).a((TL_wallet.walletTransaction) this.c);
-                return;
-            case 24:
-                auf aufVar = (auf) this.b;
-                l2d l2dVar = (l2d) this.c;
-                if (aufVar.e1 || l2dVar == null) {
-                    return;
-                }
-                aufVar.G1 = SystemClock.elapsedRealtime();
-                TL_wallet.card cardVar = l2dVar.wallet_card;
-                if (cardVar == null) {
-                    cardVar = new TL_wallet.card();
-                }
-                aufVar.d(cardVar);
-                return;
-            case 25:
-                euf eufVar = (euf) this.b;
-                e eVar = (e) this.c;
-                if (eVar instanceof wrf) {
-                    eufVar.getClass();
-                    if (v41.a(eVar)) {
-                        v41.b0(eVar).I(R.raw.contact_check, fj6.M0(2131742496, null), fj6.M0(2131742495, null)).j();
-                    }
-                }
-                eufVar.finishFragment();
-                return;
-            case 26:
-                luf lufVar = (luf) this.b;
-                fb5 fb5Var = (fb5) this.c;
-                lufVar.getClass();
-                fb5Var.C();
-                lufVar.a.j3.O(true);
-                return;
-            case 27:
-                luf lufVar2 = (luf) this.b;
-                c cVar = (c) this.c;
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, lufVar2.getResourceProvider(), lufVar2.getParentActivity());
-                alertDialog$Builder.a.V = fj6.M0(2131742539, null);
-                alertDialog$Builder.a.X = fj6.M0(2131742541, null);
-                alertDialog$Builder.g(fj6.M0(2131752532, null), null);
-                alertDialog$Builder.j(fj6.M0(2131742544, null), new wkf(lufVar2, cVar, (byte) 4));
-                alertDialog$Builder.c(-1);
-                alertDialog$Builder.o();
-                return;
-            case 28:
-                ze[] zeVarArr = (ze[]) this.b;
-                Runnable runnable = (Runnable) this.c;
-                zeVarArr[0].dismiss();
-                runnable.run();
-                return;
-            default:
-                ((ViewGroup) this.c).removeView(((tvf) this.b).h);
-                return;
+    public static long b(int i, boolean z, byte[] bArr) {
+        long j = bArr[0] & 255;
+        if (z) {
+            j &= ~d[i - 1];
         }
+        for (int i2 = 1; i2 < i; i2++) {
+            j = (j << 8) | (bArr[i2] & 255);
+        }
+        return j;
+    }
+
+    public final boolean a() {
+        p34 p34Var;
+        ux1 ux1Var;
+        ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) this.c;
+        if (chatActivityEnterView.p4) {
+            return (chatActivityEnterView.r4 || (ux1Var = chatActivityEnterView.I0) == null || ux1Var.length() <= 0) && (p34Var = chatActivityEnterView.Y0.C0) != null && p34Var.b() > 0 && !chatActivityEnterView.c4;
+        }
+        return false;
+    }
+
+    public final boolean c(Bitmap bitmap) {
+        if (!this.a) {
+            return true;
+        }
+        WeakReference weakReference = (WeakReference) this.c;
+        if ((weakReference != null ? (Bitmap) weakReference.get() : null) == bitmap) {
+            return ((bitmap == null || bitmap.isRecycled()) ? 0 : bitmap.getGenerationId()) != this.b;
+        }
+        return true;
+    }
+
+    public final void d() {
+        ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) this.c;
+        cqa cqaVar = chatActivityEnterView.e2;
+        if (a()) {
+            AnimatorSet animatorSet = chatActivityEnterView.t4;
+            if (animatorSet != null) {
+                animatorSet.cancel();
+            }
+            chatActivityEnterView.w4 = true;
+            this.a = chatActivityEnterView.r4;
+            chatActivityEnterView.r4 = true;
+            ws7.e().k(ws7.l1, 1);
+            int height = ((((cqaVar.getHeight() - pm.m) - pm.n) - pm.M(6.0f)) - a.getCurrentActionBarHeight()) - chatActivityEnterView.getHeight();
+            chatActivityEnterView.v4 = height;
+            if (chatActivityEnterView.J2 == 2) {
+                int M = pm.M(175.0f);
+                Point point = pm.q;
+                chatActivityEnterView.v4 = Math.min(height, M + (point.x > point.y ? chatActivityEnterView.q3 : chatActivityEnterView.p3));
+            }
+            if (chatActivityEnterView.d9 == null) {
+                chatActivityEnterView.Y0.getLayoutParams().height = chatActivityEnterView.v4;
+            }
+            chatActivityEnterView.Y0.setLayerType(2, null);
+            cqaVar.requestLayout();
+            if (chatActivityEnterView.l6) {
+                cqaVar.setForeground(new ac1(chatActivityEnterView));
+            }
+            this.b = (int) chatActivityEnterView.getTranslationY();
+            vy1 vy1Var = chatActivityEnterView.R3;
+            if (vy1Var != null) {
+                vy1Var.E0();
+            }
+        }
+    }
+
+    public final long e(ec3 ec3Var, boolean z, boolean z2, int i) {
+        int i2;
+        byte[] bArr = (byte[]) this.c;
+        if (!this.a) {
+            if (!ec3Var.e(bArr, 0, 1, z)) {
+                return -1L;
+            }
+            int i3 = bArr[0] & 255;
+            int i4 = 0;
+            while (true) {
+                if (i4 >= 8) {
+                    i2 = -1;
+                    break;
+                }
+                if ((d[i4] & i3) != 0) {
+                    i2 = i4 + 1;
+                    break;
+                }
+                i4++;
+            }
+            this.b = i2;
+            if (i2 == -1) {
+                une.b("No valid varint length mask found");
+                return 0L;
+            }
+            this.a = true;
+        }
+        int i5 = this.b;
+        if (i5 > i) {
+            this.a = false;
+            return -2L;
+        }
+        if (i5 != 1) {
+            ec3Var.e(bArr, 1, i5 - 1, false);
+        }
+        this.a = false;
+        return b(this.b, z2, bArr);
+    }
+
+    public final void f(Bitmap bitmap) {
+        this.c = bitmap != null ? new WeakReference(bitmap) : null;
+        this.b = (bitmap == null || bitmap.isRecycled()) ? 0 : bitmap.getGenerationId();
+        this.a = true;
+    }
+
+    public /* synthetic */ lkf(FrameLayout frameLayout) {
+        this.c = frameLayout;
+    }
+
+    public lkf() {
+        this.c = new byte[8];
     }
 }

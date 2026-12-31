@@ -1,17 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public abstract class arh {
-    public static final rqh a = new rqh();
-    public static final rqh b;
-
-    static {
-        rqh rqhVar = null;
-        try {
-            rqhVar = (rqh) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+    public static final fx2 a(ux2 ux2Var) {
+        if (ux2Var.get(fk7.c) == null) {
+            ux2Var = ux2Var.plus(new zy5());
         }
-        b = rqhVar;
+        return new fx2(ux2Var);
+    }
+
+    public static final Object b(vu4 vu4Var, hx2 hx2Var) {
+        ky9 ky9Var = new ky9(hx2Var, hx2Var.getContext());
+        return bei.a(ky9Var, ky9Var, vu4Var);
     }
 }

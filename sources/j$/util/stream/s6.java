@@ -1,42 +1,143 @@
 package j$.util.stream;
 
 import j$.util.DesugarArrays;
+import j$.util.Objects;
+import j$.util.Spliterator;
+import java.util.Comparator;
 import java.util.function.Consumer;
-import java.util.function.IntConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class s6 extends w6 implements j$.util.x0 {
-    public final /* synthetic */ t6 g;
+public final class s6 implements Spliterator {
+    public int a;
+    public final int b;
+    public int c;
+    public final int d;
+    public Object[] e;
+    public final /* synthetic */ b7 f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public s6(t6 t6Var, int i, int i2, int i3, int i4) {
-        super(t6Var, i, i2, i3, i4);
-        this.g = t6Var;
-    }
-
-    @Override // j$.util.stream.w6
-    public final void a(int i, Object obj, Object obj2) {
-        ((IntConsumer) obj2).accept(((int[]) obj)[i]);
-    }
-
-    @Override // j$.util.stream.w6
-    public final j$.util.d1 b(Object obj, int i, int i2) {
-        return DesugarArrays.b((int[]) obj, i, i2 + i);
-    }
-
-    @Override // j$.util.stream.w6
-    public final j$.util.d1 c(int i, int i2, int i3, int i4) {
-        return new s6(this.g, i, i2, i3, i4);
+    public s6(b7 b7Var, int i, int i2, int i3, int i4) {
+        this.f = b7Var;
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        Object[][] objArr = b7Var.f;
+        this.e = objArr == null ? b7Var.e : objArr[i];
     }
 
     @Override // j$.util.Spliterator
-    public final /* synthetic */ void forEachRemaining(Consumer consumer) {
-        j$.time.a.i(this, consumer);
+    public final int characteristics() {
+        return 16464;
     }
 
     @Override // j$.util.Spliterator
-    public final /* synthetic */ boolean tryAdvance(Consumer consumer) {
-        return j$.time.a.z(this, consumer);
+    public final long estimateSize() {
+        int i = this.a;
+        int i2 = this.d;
+        int i3 = this.b;
+        if (i == i3) {
+            return i2 - this.c;
+        }
+        long[] jArr = this.f.d;
+        return ((jArr[i3] + i2) - jArr[i]) - this.c;
+    }
+
+    @Override // j$.util.Spliterator
+    public final void forEachRemaining(Consumer consumer) {
+        b7 b7Var;
+        Objects.requireNonNull(consumer);
+        int i = this.a;
+        int i2 = this.d;
+        int i3 = this.b;
+        if (i < i3 || (i == i3 && this.c < i2)) {
+            int i4 = this.c;
+            while (true) {
+                b7Var = this.f;
+                if (i >= i3) {
+                    break;
+                }
+                Object[] objArr = b7Var.f[i];
+                while (i4 < objArr.length) {
+                    consumer.accept(objArr[i4]);
+                    i4++;
+                }
+                i++;
+                i4 = 0;
+            }
+            Object[] objArr2 = this.a == i3 ? this.e : b7Var.f[i3];
+            while (i4 < i2) {
+                consumer.accept(objArr2[i4]);
+                i4++;
+            }
+            this.a = i3;
+            this.c = i2;
+        }
+    }
+
+    @Override // j$.util.Spliterator
+    public final Comparator getComparator() {
+        throw new IllegalStateException();
+    }
+
+    @Override // j$.util.Spliterator
+    public final /* synthetic */ long getExactSizeIfKnown() {
+        return j$.time.a.m(this);
+    }
+
+    @Override // j$.util.Spliterator
+    public final /* synthetic */ boolean hasCharacteristics(int i) {
+        return j$.time.a.o(this, i);
+    }
+
+    @Override // j$.util.Spliterator
+    public final boolean tryAdvance(Consumer consumer) {
+        Objects.requireNonNull(consumer);
+        int i = this.a;
+        int i2 = this.b;
+        if (i >= i2 && (i != i2 || this.c >= this.d)) {
+            return false;
+        }
+        Object[] objArr = this.e;
+        int i3 = this.c;
+        this.c = i3 + 1;
+        consumer.accept(objArr[i3]);
+        if (this.c == this.e.length) {
+            this.c = 0;
+            int i4 = this.a + 1;
+            this.a = i4;
+            Object[][] objArr2 = this.f.f;
+            if (objArr2 != null && i4 <= i2) {
+                this.e = objArr2[i4];
+            }
+        }
+        return true;
+    }
+
+    @Override // j$.util.Spliterator
+    public final Spliterator trySplit() {
+        int i = this.a;
+        int i2 = this.b;
+        if (i < i2) {
+            int i3 = i2 - 1;
+            int i4 = this.c;
+            b7 b7Var = this.f;
+            s6 s6Var = new s6(b7Var, i, i3, i4, b7Var.f[i3].length);
+            this.a = i2;
+            this.c = 0;
+            this.e = b7Var.f[i2];
+            return s6Var;
+        }
+        if (i != i2) {
+            return null;
+        }
+        int i5 = this.c;
+        int i6 = (this.d - i5) / 2;
+        if (i6 == 0) {
+            return null;
+        }
+        j$.util.i1 a = DesugarArrays.a(this.e, i5, i5 + i6);
+        this.c += i6;
+        return a;
     }
 }

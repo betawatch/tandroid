@@ -1,29 +1,25 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.os.Bundle;
+import android.util.Log;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class pd9 extends sh9 {
-    public final /* synthetic */ xb6 a;
-    public final /* synthetic */ vd9 b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class pd9 {
+    public final /* synthetic */ qd9 a;
 
-    public pd9(vd9 vd9Var, xb6 xb6Var) {
-        this.b = vd9Var;
-        this.a = xb6Var;
+    public pd9(qd9 qd9Var) {
+        this.a = qd9Var;
     }
 
-    @Override // sh9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        int loadCount;
-        vd9 vd9Var = this.b;
-        if (vd9Var.x && vd9Var.y && !vd9Var.w) {
-            int M0 = this.a.M0();
-            int b = vd9Var.f.b() - 1;
-            loadCount = vd9Var.getLoadCount();
-            if (M0 >= b - loadCount) {
-                vd9Var.c();
-            }
-        }
+    public static void a(String str, Bundle bundle) {
+        Log.d("MediaRouteProviderProxy", "Error: " + str + ", data: " + bundle);
+    }
+
+    public final void b(Bundle bundle) {
+        String string = bundle.getString("groupableTitle");
+        qd9 qd9Var = this.a;
+        qd9Var.g = string;
+        qd9Var.h = bundle.getString("transferableTitle");
     }
 }

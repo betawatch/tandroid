@@ -1,25 +1,33 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class hq2 extends u6f {
-    public static final /* synthetic */ int b = 0;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class hq2 {
+    public static final hq2 a;
+    public static final /* synthetic */ hq2[] b;
+
+    /* JADX INFO: Fake field, exist only in values array */
+    hq2 EF0;
 
     static {
-        u6f.h(new hq2());
+        hq2 hq2Var = new hq2("NOT_SET", 0);
+        hq2 hq2Var2 = new hq2("EVENT_OVERRIDE", 1);
+        a = hq2Var2;
+        b = new hq2[]{hq2Var, hq2Var2};
+        SparseArray sparseArray = new SparseArray();
+        sparseArray.put(0, hq2Var);
+        sparseArray.put(5, hq2Var2);
     }
 
-    @Override // u6f
-    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
-        long j = v6fVar.C;
-        ((iq2) view).a((int) j, (int) (j >>> 32), v6fVar.k, v6fVar.m, v6fVar.o, v6fVar.r);
+    public static hq2 valueOf(String str) {
+        return (hq2) Enum.valueOf(hq2.class, str);
     }
 
-    @Override // u6f
-    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
-        return new iq2(uleVar, context, false);
+    public static hq2[] values() {
+        return (hq2[]) b.clone();
     }
 }

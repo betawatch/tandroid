@@ -1,38 +1,22 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class hy4 extends by4 {
+    public static final /* synthetic */ int b = 0;
+    public static final /* synthetic */ int c = 0;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class hy4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ly4 b;
-
-    public /* synthetic */ hy4(ly4 ly4Var, byte b) {
-        this.a = b;
-        this.b = ly4Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        ValueAnimator valueAnimator;
-        byte b = this.a;
-        ly4 ly4Var = this.b;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = ly4Var.h0;
-                if ((animatorSet != null && animatorSet.isRunning()) || ((valueAnimator = ly4Var.g0) != null && valueAnimator.isRunning())) {
-                    ly4Var.j(ly4Var.P);
-                    break;
-                } else {
-                    ly4Var.n();
-                    break;
-                }
-                break;
-            default:
-                ly4Var.l();
-                break;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public hy4(h1 h1Var, String str) {
+        super(str, r2);
+        String concat = "androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/".concat(h1Var.a);
+        if (concat.length() > 0) {
+            return;
         }
+        qf6.j("type must not be empty");
+        throw null;
     }
 }

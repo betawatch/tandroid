@@ -1,19 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class d19 extends lk6 {
-    public final /* synthetic */ byte a1;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class d19 {
+    public final int a;
+    public final boolean b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ d19(int i, byte b) {
-        super(i);
-        this.a1 = b;
+    public d19(int i, boolean z) {
+        this.a = i;
+        this.b = z;
     }
 
-    @Override // lk6
-    public final boolean r0() {
-        byte b = this.a1;
-        return true;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || d19.class != obj.getClass()) {
+            return false;
+        }
+        d19 d19Var = (d19) obj;
+        return this.a == d19Var.a && this.b == d19Var.b;
+    }
+
+    public final int hashCode() {
+        return (this.a * 31) + (this.b ? 1 : 0);
     }
 }

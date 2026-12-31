@@ -1,30 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
+import android.app.Application;
+import android.content.Context;
+import android.util.Log;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
 public final class ol4 {
-    public long a;
-    public int b;
+    public final rk4 a;
+    public final rea b;
 
-    public ol4(int i, long j) {
-        this.a = j;
-        this.b = i;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public ol4(rk4 rk4Var, rea reaVar, ux2 ux2Var, pea peaVar) {
+        rk4Var.getClass();
+        reaVar.getClass();
+        ux2Var.getClass();
+        peaVar.getClass();
+        this.a = rk4Var;
+        this.b = reaVar;
+        Log.d("FirebaseSessions", "Initializing Firebase Sessions 3.0.8.");
+        rk4Var.a();
+        Context applicationContext = rk4Var.a.getApplicationContext();
+        if (applicationContext instanceof Application) {
+            ((Application) applicationContext).registerActivityLifecycleCallbacks(peaVar);
+            w4h.b(arh.a(ux2Var), new nl4(this, peaVar, null, (byte) 0));
+        } else {
+            Log.e("FirebaseSessions", "Failed to register lifecycle callbacks, unexpected context " + applicationContext.getClass() + '.');
         }
-        if (obj != null && ol4.class == obj.getClass()) {
-            ol4 ol4Var = (ol4) obj;
-            if (this.a == ol4Var.a && this.b == ol4Var.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.b;
     }
 }

@@ -1,47 +1,53 @@
 // default package
 
-import android.view.animation.Animation;
-import android.view.animation.Transformation;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class vq4 extends Animation {
+public final /* synthetic */ class vq4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ cr4 e;
+    public final /* synthetic */ l6f b;
 
-    public /* synthetic */ vq4(cr4 cr4Var, float f, float f2, int i, byte b) {
+    public /* synthetic */ vq4(l6f l6fVar, byte b) {
         this.a = b;
-        this.e = cr4Var;
-        this.b = f;
-        this.c = f2;
-        this.d = i;
+        this.b = l6fVar;
     }
 
-    @Override // android.view.animation.Animation
-    public final void applyTransformation(float f, Transformation transformation) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        int i = this.d;
-        cr4 cr4Var = this.e;
-        float f2 = this.c;
-        float f3 = this.b;
+        l6f l6fVar = this.b;
         switch (b) {
             case 0:
-                float z = sh4.z(f2, f3, f, f3);
-                cr4Var.getClass();
-                cr4Var.i.setX(z + (cr4Var.f.getWidth() - i));
-                float f4 = 1.0f - f;
-                cr4Var.l.setAlpha(f4);
-                cr4Var.j.setAlpha(f4);
+                if (l6fVar.getParentLayout() != null) {
+                    l6fVar.L = true;
+                    Bundle bundle = new Bundle();
+                    bundle.putLong("chat_id", l6fVar.a);
+                    wu1 wu1Var = new wu1(bundle);
+                    wu1Var.Sa = true;
+                    l6fVar.presentFragment(wu1Var);
+                    break;
+                }
+                break;
+            case 1:
+                l6fVar.F0();
+                l6fVar.K0();
+                break;
+            case 2:
+                l6fVar.F0();
+                break;
+            case 3:
+                l6fVar.a1(true);
+                break;
+            case 4:
+                l6fVar.E0 = null;
+                l6fVar.h1(true, false);
+                break;
+            case 5:
+                l6fVar.finishPreviewFragment();
                 break;
             default:
-                float z2 = sh4.z(f2, f3, f, f3);
-                cr4Var.getClass();
-                cr4Var.i.setX(z2 + (cr4Var.f.getWidth() - i));
-                cr4Var.l.setAlpha(f);
-                cr4Var.j.setAlpha(f);
+                l6fVar.R.postOnAnimation(new vq4(l6fVar, (byte) 2));
                 break;
         }
     }

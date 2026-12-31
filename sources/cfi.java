@@ -1,26 +1,22 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public abstract class cfi {
+    public abstract void a();
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class cfi implements do9 {
-    public final Status a;
-    public final ht b;
-    public final String c;
-    public final String d;
-    public final boolean e;
-
-    public cfi(Status status, ht htVar, String str, String str2, boolean z) {
-        this.a = status;
-        this.b = htVar;
-        this.c = str;
-        this.d = str2;
-        this.e = z;
+    public boolean b() {
+        return false;
     }
 
-    @Override // do9
-    public final Status a() {
-        return this.a;
+    public abstract boolean c();
+
+    public abstract void e(boolean z);
+
+    public abstract void f();
+
+    public abstract void g();
+
+    public void d() {
     }
 }

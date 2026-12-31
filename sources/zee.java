@@ -7,39 +7,38 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
 public final class zee extends TLMethod {
-    private int flags;
-    public boolean force;
-    public ArrayList<sbc> id = new ArrayList<>();
-    public ArrayList<String> addresses = new ArrayList<>();
+    public boolean add_to_recent;
+    public boolean big;
+    public int flags;
+    public int msg_id;
+    public h4c peer;
+    public ArrayList<qqc> reaction;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        gmd gmdVar;
-        if (-1836156075 != i) {
-            gmdVar = null;
-        } else {
-            gmdVar = new gmd();
-            gmdVar.addresses = new ArrayList<>();
-            gmdVar.users = new ArrayList<>();
-        }
-        return (gmd) TLObject.TLdeserialize("wallet.userAddresses", gmdVar, inputSerializedData, i, z);
+        return g8d.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "wallet.getUserAddresses";
+        return "messages.sendReaction";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1383456733);
-        int flag = TLObject.setFlag(this.flags, 1, this.force);
+        outputSerializedData.writeInt32(-754091820);
+        int flag = TLObject.setFlag(this.flags, 2, this.big);
         this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        Vector.serialize(outputSerializedData, this.id);
-        Vector.serializeString(outputSerializedData, this.addresses);
+        int flag2 = TLObject.setFlag(flag, 4, this.add_to_recent);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            Vector.serialize(outputSerializedData, this.reaction);
+        }
     }
 }

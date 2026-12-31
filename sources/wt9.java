@@ -1,158 +1,185 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.SpannableStringBuilder;
-import android.text.Spanned;
-import android.text.style.ReplacementSpan;
+import android.graphics.Path;
+import android.graphics.PointF;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.view.TextureView;
 import android.view.View;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class wt9 extends ReplacementSpan {
-    public final ut9 a;
-    public final TL_iv.textButton b;
-    public final RectF c = new RectF();
-    public float d;
-    public boolean e;
-    public int f;
-    public View h;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class wt9 extends p54 {
+    public final Bitmap A0;
+    public final Rect B0;
+    public final Rect C0;
+    public float D0;
+    private final Path E0;
+    public boolean F0;
+    public boolean G0;
+    public final un H0;
+    public final int v0;
+    public boolean w0;
+    public final un x0;
+    public final xpa y0;
+    public final TextureView z0;
 
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0046  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x004d  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public wt9(xu9 xu9Var, int i, TL_iv.textButton textbutton, Boolean bool) {
-        boolean z;
-        boolean z2;
-        this.b = textbutton;
-        TL_iv.RichText richText = textbutton.text;
-        if (richText instanceof TL_iv.textConcat) {
-            TL_iv.textConcat textconcat = (TL_iv.textConcat) richText;
-            if (!textconcat.texts.isEmpty()) {
-                boolean z3 = textconcat.texts.get(0) instanceof TL_iv.textCustomEmoji;
-                z2 = h50.g(1, textconcat.texts) instanceof TL_iv.textCustomEmoji;
-                z = z3;
-                poc pocVar = textbutton.style;
-                boolean z4 = pocVar == null && pocVar.link;
-                SpannableStringBuilder l = xu9Var.l(textbutton.text, !z4 ? xu9.Q(512, 0) : xu9.Q(16, 13));
-                TL_keyboard.InlineButtonType inlineButtonType = textbutton.type;
-                ut9 ut9Var = new ut9(xu9Var, i, l, null, inlineButtonType, textbutton.style, inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeDisabled, z, z2, z4, true, bool, new um9(this, (byte) 9));
-                this.a = ut9Var;
-                ut9Var.e = ut9Var.h();
-            }
+    public wt9(Context context, PointF pointF, xpa xpaVar, String str) {
+        super(context, pointF);
+        this.v0 = -1;
+        this.w0 = false;
+        Rect rect = new Rect();
+        this.B0 = rect;
+        this.C0 = new Rect();
+        this.D0 = 1.0f;
+        this.E0 = new Path();
+        this.F0 = true;
+        this.G0 = true;
+        t43 t43Var = t43.h;
+        this.H0 = new un(this, 0L, 350L, t43Var);
+        new Paint(1).setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+        setRotation(0.0f);
+        setScale(1.0f);
+        this.y0 = xpaVar;
+        Bitmap decodeFile = BitmapFactory.decodeFile(str);
+        this.A0 = decodeFile;
+        if (decodeFile != null) {
+            this.D0 = decodeFile.getWidth() / decodeFile.getHeight();
+            rect.set(0, 0, decodeFile.getWidth(), decodeFile.getHeight());
         }
-        z = false;
-        z2 = false;
-        poc pocVar2 = textbutton.style;
-        if (pocVar2 == null) {
-        }
-        SpannableStringBuilder l2 = xu9Var.l(textbutton.text, !z4 ? xu9.Q(512, 0) : xu9.Q(16, 13));
-        TL_keyboard.InlineButtonType inlineButtonType2 = textbutton.type;
-        ut9 ut9Var2 = new ut9(xu9Var, i, l2, null, inlineButtonType2, textbutton.style, inlineButtonType2 instanceof TL_keyboard.TL_inlineButtonTypeDisabled, z, z2, z4, true, bool, new um9(this, (byte) 9));
-        this.a = ut9Var2;
-        ut9Var2.e = ut9Var2.h();
+        TextureView textureView = new TextureView(context);
+        this.z0 = textureView;
+        addView(textureView, g2i.c(-1.0f, -1));
+        this.x0 = new un(this, 0L, 500L, t43Var);
+        k();
+        setWillNotDraw(false);
     }
 
-    public final void a(View view) {
-        this.h = view;
-        this.a.a.k(view);
+    @Override // p54
+    public final o54 a() {
+        return new n89(this, getContext());
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float f2;
-        ut9 ut9Var = this.a;
-        int i6 = ut9Var.a.s;
-        int i7 = (i6 <= 0 || this.f <= 0) ? 0 : 1;
-        if (i7 == 0 && i6 > 0 && (charSequence instanceof Spanned)) {
-            uu9[] uu9VarArr = (uu9[]) ((Spanned) charSequence).getSpans(i, i2, uu9.class);
-            int length = uu9VarArr.length;
-            int i8 = 0;
-            while (true) {
-                if (i8 >= length) {
-                    break;
-                }
-                if ((uu9VarArr[i8].b & 15) == 14) {
-                    i7 = 1;
-                    break;
-                }
-                i8++;
-            }
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        Rect rect;
+        Bitmap bitmap;
+        if (!this.F0) {
+            return false;
         }
-        if (i7 != 0) {
-            f2 = (i3 + i5) / 2.0f;
-        } else {
-            Paint.FontMetricsInt fontMetricsInt = paint.getFontMetricsInt();
-            f2 = ((fontMetricsInt.ascent + fontMetricsInt.descent) / 2.0f) + i4;
+        if (view != this.z0) {
+            return super.drawChild(canvas, view, j);
         }
         canvas.save();
-        int round = Math.round(f + (ut9Var.s ? 0 : nm.M(1.0f)));
-        int ceil = (int) Math.ceil((f2 - (ut9Var.c() / 2.0f)) + (i7 ^ 1));
-        float f3 = round;
-        float f4 = ceil;
-        this.c.set(f3, f4, round + ut9Var.e, ut9Var.c() + ceil);
-        canvas.translate(f3, f4);
-        ut9Var.a(canvas);
+        float e = this.x0.e(this.w0);
+        canvas.scale(1.0f - (e * 2.0f), 1.0f, getMeasuredWidth() / 2.0f, 0.0f);
+        canvas.skew(0.0f, of4.g(1.0f, e, 4.0f * e, 0.25f));
+        float e2 = this.H0.e(this.G0);
+        float width = (view.getWidth() / 2.0f) + view.getX();
+        float height = (view.getHeight() / 2.0f) + view.getY();
+        float min = Math.min(view.getWidth() / 2.0f, view.getHeight() / 2.0f);
+        Rect rect2 = this.B0;
+        Rect rect3 = this.C0;
+        Bitmap bitmap2 = this.A0;
+        if (e2 < 1.0f) {
+            bitmap = bitmap2;
+            rect = rect3;
+            canvas.saveLayerAlpha(view.getX(), view.getY(), view.getX() + view.getWidth(), view.getY() + view.getHeight(), 128, 31);
+            this.E0.rewind();
+            this.E0.addCircle(width, height, min, Path.Direction.CW);
+            canvas.clipPath(this.E0);
+            if (bitmap != null) {
+                rect.set(0, 0, view.getWidth(), view.getHeight());
+                canvas.drawBitmap(bitmap, rect2, rect, (Paint) null);
+            }
+            super.drawChild(canvas, view, j);
+            canvas.restore();
+        } else {
+            rect = rect3;
+            bitmap = bitmap2;
+        }
+        canvas.save();
+        this.E0.rewind();
+        this.E0.addCircle(width, height, min * e2, Path.Direction.CW);
+        canvas.clipPath(this.E0);
+        if (bitmap != null) {
+            rect.set(0, 0, view.getWidth(), view.getHeight());
+            canvas.drawBitmap(bitmap, rect2, rect, (Paint) null);
+        }
+        boolean drawChild = ((getParent() instanceof i54) && ((i54) getParent()).a) ? true : super.drawChild(canvas, view, j);
         canvas.restore();
+        canvas.restore();
+        return drawChild;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        boolean z = this.e && fontMetricsInt != null;
-        if (z) {
-            i3 = fontMetricsInt.top;
-            i4 = fontMetricsInt.ascent;
-            i5 = fontMetricsInt.descent;
-            i6 = fontMetricsInt.bottom;
-            i7 = fontMetricsInt.leading;
-        } else {
-            i3 = 0;
-            i4 = 0;
-            i5 = 0;
-            i6 = 0;
-            i7 = 0;
+    public int getAnchor() {
+        return this.v0;
+    }
+
+    public xpa getBaseSize() {
+        return this.y0;
+    }
+
+    @Override // p54
+    public pa9 getSelectionBounds() {
+        ViewGroup viewGroup = (ViewGroup) getParent();
+        if (viewGroup == null) {
+            return new pa9();
         }
-        int M = nm.M(8.0f);
-        int M2 = nm.M(10.0f);
-        ut9 ut9Var = this.a;
-        if (fontMetricsInt != null && ut9Var.s) {
-            float f = this.d;
-            int i8 = (int) (((-M2) - M) * f);
-            fontMetricsInt.top = i8;
-            int i9 = (int) ((M2 - M) * f);
-            fontMetricsInt.bottom = i9;
-            fontMetricsInt.ascent = i8;
-            fontMetricsInt.descent = i9;
-            fontMetricsInt.leading = 0;
+        float scaleX = viewGroup.getScaleX();
+        float M = (pm.M(64.0f) / scaleX) + (getScale() * getMeasuredWidth());
+        float M2 = (pm.M(64.0f) / scaleX) + (getScale() * getMeasuredHeight());
+        float g = loa.g(M, 2.0f, getPositionX(), scaleX);
+        return new pa9(g, loa.g(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + g) - g, M2 * scaleX);
+    }
+
+    @Override // p54
+    public final void k() {
+        xpa xpaVar = this.y0;
+        float f = xpaVar.a / 2.0f;
+        float f2 = xpaVar.b / 2.0f;
+        setX(getPositionX() - f);
+        setY(getPositionY() - f2);
+        m();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        TextureView textureView = this.z0;
+        if (textureView != null) {
+            int measuredHeight = ((i4 - i2) - textureView.getMeasuredHeight()) / 2;
+            int measuredWidth = ((i3 - i) - textureView.getMeasuredWidth()) / 2;
+            textureView.layout(measuredWidth, measuredHeight, textureView.getMeasuredWidth() + measuredWidth, textureView.getMeasuredHeight() + measuredHeight);
         }
-        if (z) {
-            fontMetricsInt.top = i3;
-            fontMetricsInt.ascent = i4;
-            fontMetricsInt.descent = i5;
-            fontMetricsInt.bottom = i6;
-            fontMetricsInt.leading = i7;
-            int i10 = this.f;
-            int i11 = i5 - i4;
-            if (i10 > i11) {
-                int i12 = i10 - i11;
-                int i13 = (i12 + 1) / 2;
-                int i14 = i4 - i13;
-                fontMetricsInt.ascent = i14;
-                fontMetricsInt.descent = i5 + (i12 - i13);
-                fontMetricsInt.top = Math.min(i3, i14);
-                fontMetricsInt.bottom = Math.max(fontMetricsInt.bottom, fontMetricsInt.descent);
-            }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        xpa xpaVar = this.y0;
+        int i3 = (int) xpaVar.a;
+        int i4 = (int) xpaVar.b;
+        TextureView textureView = this.z0;
+        if (textureView != null) {
+            float f = this.D0;
+            int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(f >= 1.0f ? (int) (f * i4) : i3, TLObject.FLAG_30);
+            float f2 = this.D0;
+            textureView.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(f2 >= 1.0f ? i4 : (int) (i3 / f2), TLObject.FLAG_30));
         }
-        return ut9Var.e + (ut9Var.s ? 0 : nm.M(1.0f) << 1);
+        setMeasuredDimension(i3, i4);
+    }
+
+    public void setDraw(boolean z) {
+        if (this.F0 != z) {
+            this.F0 = z;
+            invalidate();
+        }
     }
 }

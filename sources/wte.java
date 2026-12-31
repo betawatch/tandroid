@@ -1,38 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public enum wte extends wue {
-    public wte() {
-        super("CommentEndDash", 47);
-    }
+import android.content.ClipData;
+import android.content.Context;
+import android.text.Editable;
+import android.text.Selection;
+import android.text.Spanned;
+import android.util.Log;
+import android.view.View;
+import android.widget.TextView;
 
-    @Override // wue
-    public final void c(gse gseVar, yl1 yl1Var) {
-        wre wreVar = gseVar.n;
-        char d = yl1Var.d();
-        vte vteVar = wue.n0;
-        if (d == 0) {
-            gseVar.m(this);
-            StringBuilder sb = wreVar.e;
-            sb.append('-');
-            sb.append((char) 65533);
-            gseVar.c = vteVar;
-            return;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class wte {
+    public static kw2 a(View view, kw2 kw2Var) {
+        CharSequence coerceToStyledText;
+        if (Log.isLoggable("ReceiveContent", 3)) {
+            Log.d("ReceiveContent", "onReceive: " + kw2Var);
         }
-        if (d == '-') {
-            gseVar.c = wue.p0;
-            return;
+        jw2 jw2Var = kw2Var.a;
+        if (jw2Var.f() == 2) {
+            return kw2Var;
         }
-        if (d == 65535) {
-            gseVar.l(this);
-            gseVar.i();
-            gseVar.c = wue.a;
-        } else {
-            StringBuilder sb2 = wreVar.e;
-            sb2.append('-');
-            sb2.append(d);
-            gseVar.c = vteVar;
+        ClipData b = jw2Var.b();
+        int a = jw2Var.a();
+        TextView textView = (TextView) view;
+        Editable editable = (Editable) textView.getText();
+        Context context = textView.getContext();
+        boolean z = false;
+        for (int i = 0; i < b.getItemCount(); i++) {
+            ClipData.Item itemAt = b.getItemAt(i);
+            if ((a & 1) != 0) {
+                coerceToStyledText = itemAt.coerceToText(context);
+                if (coerceToStyledText instanceof Spanned) {
+                    coerceToStyledText = coerceToStyledText.toString();
+                }
+            } else {
+                coerceToStyledText = itemAt.coerceToStyledText(context);
+            }
+            if (coerceToStyledText != null) {
+                if (z) {
+                    editable.insert(Selection.getSelectionEnd(editable), "\n");
+                    editable.insert(Selection.getSelectionEnd(editable), coerceToStyledText);
+                } else {
+                    int selectionStart = Selection.getSelectionStart(editable);
+                    int selectionEnd = Selection.getSelectionEnd(editable);
+                    int max = Math.max(0, Math.min(selectionStart, selectionEnd));
+                    int max2 = Math.max(0, Math.max(selectionStart, selectionEnd));
+                    Selection.setSelection(editable, max2);
+                    editable.replace(max, max2, coerceToStyledText);
+                    z = true;
+                }
+            }
         }
+        return null;
     }
 }

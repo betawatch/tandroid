@@ -1,24 +1,122 @@
 // default package
 
-import java.io.Serializable;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.util.TreeMap;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public enum gli {
-    b(Void.class, null),
-    c(Integer.class, 0),
-    d(Long.class, 0L),
-    e(Float.class, Float.valueOf(0.0f)),
-    f(Double.class, Double.valueOf(0.0d)),
-    h(Boolean.class, Boolean.FALSE),
-    n(String.class, ""),
-    r(rji.class, rji.c),
-    s(Integer.class, null),
-    w(Object.class, null);
+public abstract class gli {
+    public static final bth a(qth qthVar) {
+        try {
+            hlf e = qthVar.e();
+            if (e == null) {
+                throw new yrh("Parser being asked to parse an empty input stream");
+            }
+            try {
+                byte b = e.b;
+                byte b2 = e.a;
+                int i = 0;
+                if (b2 == Byte.MIN_VALUE) {
+                    long a = qthVar.a();
+                    if (a > 1000) {
+                        throw new yrh("Parser being asked to read a large CBOR array");
+                    }
+                    b(b, a);
+                    bth[] bthVarArr = new bth[(int) a];
+                    while (i < a) {
+                        bthVarArr[i] = a(qthVar);
+                        i++;
+                    }
+                    return new grh(mvg.B(bthVarArr));
+                }
+                if (b2 != -96) {
+                    if (b2 == -64) {
+                        throw new yrh("Tags are currently unsupported");
+                    }
+                    if (b2 == -32) {
+                        return new lrh(qthVar.f());
+                    }
+                    if (b2 == 0 || b2 == 32) {
+                        long b3 = qthVar.b();
+                        b(b, b3 > 0 ? b3 : ~b3);
+                        return new dsh(b3);
+                    }
+                    if (b2 == 64) {
+                        qthVar.l((byte) 64);
+                        byte[] n = qthVar.n();
+                        int length = n.length;
+                        b(b, length);
+                        return new mrh(znh.o(length, n));
+                    }
+                    if (b2 != 96) {
+                        throw new yrh("Unidentifiable major type: " + ((b2 >> 5) & 7));
+                    }
+                    qthVar.l((byte) 96);
+                    String str = new String(qthVar.n(), StandardCharsets.UTF_8);
+                    b(b, str.length());
+                    return new qsh(str);
+                }
+                long d = qthVar.d();
+                if (d > 1000) {
+                    throw new yrh("Parser being asked to read a large CBOR map");
+                }
+                b(b, d);
+                int i2 = (int) d;
+                rpg[] rpgVarArr = new rpg[i2];
+                bth bthVar = null;
+                int i3 = 0;
+                while (i3 < d) {
+                    bth a2 = a(qthVar);
+                    if (bthVar != null && a2.compareTo(bthVar) <= 0) {
+                        throw new el2("Keys in CBOR Map not in strictly ascending natural order:\nPrevious key: " + bthVar.toString() + "\nCurrent key: " + a2.toString());
+                    }
+                    rpgVarArr[i3] = new rpg(a2, a(qthVar), (byte) 4);
+                    i3++;
+                    bthVar = a2;
+                }
+                TreeMap treeMap = new TreeMap();
+                while (i < i2) {
+                    rpg rpgVar = rpgVarArr[i];
+                    if (treeMap.containsKey((bth) rpgVar.b)) {
+                        throw new el2("Attempted to add duplicate key to canonical CBOR Map.");
+                    }
+                    treeMap.put((bth) rpgVar.b, (bth) rpgVar.c);
+                    i++;
+                }
+                return new msh(bxg.c(treeMap));
+            } catch (IOException | RuntimeException e2) {
+                throw new yrh(e2);
+            }
+        } catch (IOException e3) {
+            throw new yrh(e3);
+        }
+    }
 
-    public final Class a;
-
-    gli(Class cls, Serializable serializable) {
-        this.a = cls;
+    public static final void b(byte b, long j) {
+        switch (b) {
+            case 24:
+                if (j < 24) {
+                    throw new el2(qp8.n(j, "Integer value ", " after add info could have been represented in 0 additional bytes, but used 1"));
+                }
+                return;
+            case 25:
+                if (j < 256) {
+                    throw new el2(qp8.n(j, "Integer value ", " after add info could have been represented in 0-1 additional bytes, but used 2"));
+                }
+                return;
+            case 26:
+                if (j < 65536) {
+                    throw new el2(qp8.n(j, "Integer value ", " after add info could have been represented in 0-2 additional bytes, but used 4"));
+                }
+                return;
+            case 27:
+                if (j < 4294967296L) {
+                    throw new el2(qp8.n(j, "Integer value ", " after add info could have been represented in 0-4 additional bytes, but used 8"));
+                }
+                return;
+            default:
+                return;
+        }
     }
 }

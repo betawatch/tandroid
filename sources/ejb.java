@@ -1,112 +1,418 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.TextView;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class ejb {
+    public char a;
+    public String b;
+    public int c;
+    public int d;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class ejb extends dz0 implements ax7 {
-    public final int k1;
-    public ArrayList l1;
-    public final g8c m1;
-    public final ch9 n1;
-    public final vc o1;
-    public final TextView p1;
-
-    public ejb(Context context, final int i, boolean z, g8c g8cVar, final ubf ubfVar, final ule uleVar) {
-        super(1, uleVar, context, false);
-        D();
-        mk7.w1(i).S1().T();
-        this.k1 = i;
-        this.l1 = mk7.w1(i).S1().T;
-        this.m1 = g8cVar;
-        this.b = new fq0(this, context, uleVar);
-        ch9 ch9Var = new ch9(context, uleVar);
-        this.n1 = ch9Var;
-        int i2 = this.v0;
-        ch9Var.setPadding(i2, 0, i2, 0);
-        vc vcVar = new vc(this, (byte) 19);
-        this.o1 = vcVar;
-        ch9Var.setAdapter(vcVar);
-        ch9Var.setLayoutManager(new xb6());
-        this.b.addView(ch9Var, euh.e(-1, -1, ex7.D1));
-        ch9Var.setOnItemClickListener(new qg9() { // from class: djb
-            @Override // qg9
-            public final void f(int i3, View view) {
-                if (i3 <= 1) {
-                    return;
-                }
-                ejb ejbVar = ejb.this;
-                g8c g8cVar2 = (g8c) ejbVar.l1.get(i3 - 2);
-                long j = g8cVar2.channel_id;
-                ubf ubfVar2 = ubfVar;
-                if (j == 0 && g8cVar2.chat_id == 0) {
-                    ubfVar2.a(g8cVar2);
-                    ejbVar.dismiss();
-                    return;
-                }
-                Context context2 = ejbVar.getContext();
-                ule uleVar2 = uleVar;
-                ze zeVar = new ze(3, uleVar2, context2);
-                zeVar.r(200L);
-                mk7.w1(i).S1().j(gj3.m(g8cVar2), new wy6(zeVar, ubfVar2, g8cVar2, (byte) 19), true, uleVar2);
-                ejbVar.dismiss();
-            }
-        });
-        ch9Var.setOnScrollListener(new aua(this, (byte) 8));
-        TextView textView = new TextView(getContext());
-        this.p1 = textView;
-        ane.X(textView, yle.A6, uleVar);
-        textView.setTextSize(1, 20.0f);
-        textView.setPadding(nm.M(22.0f) + this.v0, nm.M(2.0f), nm.M(22.0f) + this.v0, nm.M(14.0f));
-        ane.h(yle.b5, uleVar, textView);
-        textView.setTypeface(nm.o());
-        textView.setText(fj6.M0(z ? 2131743933 : 2131743934, null));
-        this.b.addView(textView, euh.c(-2.0f, -1));
+    public static void c(char c) {
+        throw new RuntimeException("Unexpected char '" + c + "'.");
     }
 
-    @Override // ax7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ex7.f3) {
-            this.l1 = mk7.w1(this.k1).S1().T;
-            this.o1.f();
+    /* JADX WARN: Code restructure failed: missing block: B:118:0x0058, code lost:
+    
+        r15 = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:48:0x0085, code lost:
+    
+        if (r15 == false) goto L111;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:93:0x00ea, code lost:
+    
+        r3 = r2;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:112:0x003e  */
+    /* JADX WARN: Removed duplicated region for block: B:114:0x0043  */
+    /* JADX WARN: Removed duplicated region for block: B:119:? A[LOOP:6: B:113:0x0041->B:119:?, LOOP_END, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0122  */
+    /* JADX WARN: Removed duplicated region for block: B:120:0x004d  */
+    /* JADX WARN: Removed duplicated region for block: B:121:0x0060  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x013d A[ADDED_TO_REGION, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:28:0x002d A[LOOP:1: B:28:0x002d->B:34:?, LOOP_START] */
+    /* JADX WARN: Removed duplicated region for block: B:39:0x0069  */
+    /* JADX WARN: Removed duplicated region for block: B:50:0x00a4 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:52:0x00ed  */
+    /* JADX WARN: Removed duplicated region for block: B:55:0x00f1  */
+    /* JADX WARN: Removed duplicated region for block: B:58:0x00f6 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:61:0x00fc  */
+    /* JADX WARN: Removed duplicated region for block: B:64:0x0104  */
+    /* JADX WARN: Removed duplicated region for block: B:76:0x00ae  */
+    /* JADX WARN: Removed duplicated region for block: B:7:0x0029  */
+    /* JADX WARN: Removed duplicated region for block: B:80:0x00c5 A[PHI: r4 r6
+      0x00c5: PHI (r4v2 boolean) = (r4v1 boolean), (r4v0 boolean) binds: [B:97:0x00be, B:77:0x00b0] A[DONT_GENERATE, DONT_INLINE]
+      0x00c5: PHI (r6v10 char) = (r6v9 char), (r6v8 char) binds: [B:97:0x00be, B:77:0x00b0] A[DONT_GENERATE, DONT_INLINE]] */
+    /* JADX WARN: Removed duplicated region for block: B:98:0x00c1  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final float a() {
+        boolean z;
+        char b;
+        int i;
+        int i2;
+        char c;
+        int i3;
+        char c2;
+        char b2;
+        int i4;
+        int i5;
+        char charAt;
+        d();
+        char c3 = this.a;
+        int i6 = 0;
+        boolean z2 = true;
+        if (c3 == '+') {
+            z = true;
+        } else if (c3 != '-') {
+            b = c3;
+            z = true;
+            float f = 0.0f;
+            switch (b) {
+                case '.':
+                    i = 0;
+                    i2 = 0;
+                    boolean z3 = false;
+                    c = b;
+                    i3 = 0;
+                    if (c == '.') {
+                        c = b();
+                        this.a = c;
+                        switch (c) {
+                            case '0':
+                                if (i3 == 0) {
+                                    while (true) {
+                                        c2 = b();
+                                        this.a = c2;
+                                        i--;
+                                        switch (c2) {
+                                        }
+                                    }
+                                }
+                                break;
+                            case '1':
+                            case '2':
+                            case ws7.n0 /* 51 */:
+                            case ws7.o0 /* 52 */:
+                            case ws7.p0 /* 53 */:
+                            case ws7.q0 /* 54 */:
+                            case ws7.r0 /* 55 */:
+                            case '8':
+                            case ws7.t0 /* 57 */:
+                                while (true) {
+                                    if (i3 < 9) {
+                                        i3++;
+                                        i--;
+                                        i2 = (this.a - '0') + (i2 * 10);
+                                    }
+                                    c2 = b();
+                                    this.a = c2;
+                                    switch (c2) {
+                                    }
+                                    if (c2 != 'E' || c2 == 'e') {
+                                        b2 = b();
+                                        this.a = b2;
+                                        if (b2 != '+') {
+                                            if (b2 != '-') {
+                                                switch (b2) {
+                                                    case '0':
+                                                    case '1':
+                                                    case '2':
+                                                    case ws7.n0 /* 51 */:
+                                                    case ws7.o0 /* 52 */:
+                                                    case ws7.p0 /* 53 */:
+                                                    case ws7.q0 /* 54 */:
+                                                    case ws7.r0 /* 55 */:
+                                                    case '8':
+                                                    case ws7.t0 /* 57 */:
+                                                        switch (b2) {
+                                                            case '0':
+                                                                while (true) {
+                                                                    char b3 = b();
+                                                                    this.a = b3;
+                                                                    switch (b3) {
+                                                                    }
+                                                                }
+                                                                break;
+                                                            case '1':
+                                                            case '2':
+                                                            case ws7.n0 /* 51 */:
+                                                            case ws7.o0 /* 52 */:
+                                                            case ws7.p0 /* 53 */:
+                                                            case ws7.q0 /* 54 */:
+                                                            case ws7.r0 /* 55 */:
+                                                            case '8':
+                                                            case ws7.t0 /* 57 */:
+                                                                int i7 = 0;
+                                                                while (true) {
+                                                                    if (i6 < 3) {
+                                                                        i6++;
+                                                                        i7 = (this.a - '0') + (i7 * 10);
+                                                                    }
+                                                                    char b4 = b();
+                                                                    this.a = b4;
+                                                                    switch (b4) {
+                                                                    }
+                                                                }
+                                                                break;
+                                                        }
+                                                    default:
+                                                        c(b2);
+                                                        throw null;
+                                                }
+                                            } else {
+                                                z2 = false;
+                                            }
+                                        }
+                                        b2 = b();
+                                        this.a = b2;
+                                        switch (b2) {
+                                            case '0':
+                                            case '1':
+                                            case '2':
+                                            case ws7.n0 /* 51 */:
+                                            case ws7.o0 /* 52 */:
+                                            case ws7.p0 /* 53 */:
+                                            case ws7.q0 /* 54 */:
+                                            case ws7.r0 /* 55 */:
+                                            case '8':
+                                            case ws7.t0 /* 57 */:
+                                                break;
+                                            default:
+                                                c(b2);
+                                                throw null;
+                                        }
+                                    }
+                                    if (!z2) {
+                                        i6 = -i6;
+                                    }
+                                    i4 = i6 + i;
+                                    if (!z) {
+                                        i2 = -i2;
+                                    }
+                                    if (i4 >= -125 && i2 != 0) {
+                                        if (i4 < 128) {
+                                            f = i2 > 0 ? Float.POSITIVE_INFINITY : Float.NEGATIVE_INFINITY;
+                                        } else if (i4 == 0) {
+                                            f = i2;
+                                        } else {
+                                            if (i2 >= 67108864) {
+                                                i2++;
+                                            }
+                                            double d = i2;
+                                            double[] dArr = jjb.a;
+                                            f = (float) (i4 > 0 ? d * dArr[i4] : d / dArr[-i4]);
+                                        }
+                                    }
+                                    while (true) {
+                                        i5 = this.c;
+                                        if (i5 >= this.d && ((charAt = this.b.charAt(i5)) == '\t' || charAt == '\n' || charAt == ' ' || charAt == ',')) {
+                                            this.a = b();
+                                        }
+                                    }
+                                    return f;
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (!z3) {
+                                    c(c);
+                                    throw null;
+                                }
+                                break;
+                        }
+                    }
+                    c2 = c;
+                    if (c2 != 'E') {
+                    }
+                    b2 = b();
+                    this.a = b2;
+                    if (b2 != '+') {
+                    }
+                    b2 = b();
+                    this.a = b2;
+                    switch (b2) {
+                    }
+                    if (!z2) {
+                    }
+                    i4 = i6 + i;
+                    if (!z) {
+                    }
+                    if (i4 >= -125) {
+                        if (i4 < 128) {
+                        }
+                    }
+                    while (true) {
+                        i5 = this.c;
+                        if (i5 >= this.d) {
+                        }
+                        this.a = b();
+                    }
+                    return f;
+                case '/':
+                default:
+                    f = Float.NaN;
+                    while (true) {
+                        i5 = this.c;
+                        if (i5 >= this.d) {
+                        }
+                        this.a = b();
+                    }
+                    return f;
+                case '0':
+                    while (true) {
+                        char b5 = b();
+                        this.a = b5;
+                        if (b5 != '.' && b5 != 'E' && b5 != 'e') {
+                            switch (b5) {
+                                case '0':
+                                case '1':
+                                case '2':
+                                case ws7.n0 /* 51 */:
+                                case ws7.o0 /* 52 */:
+                                case ws7.p0 /* 53 */:
+                                case ws7.q0 /* 54 */:
+                                case ws7.r0 /* 55 */:
+                                case '8':
+                                case ws7.t0 /* 57 */:
+                                    break;
+                                default:
+                                    while (true) {
+                                        i5 = this.c;
+                                        if (i5 >= this.d) {
+                                        }
+                                        this.a = b();
+                                    }
+                                    return f;
+                            }
+                        }
+                    }
+                    i3 = 0;
+                    i = 0;
+                    i2 = 0;
+                    while (true) {
+                        if (i3 >= 9) {
+                            i3++;
+                            i2 = (i2 * 10) + (this.a - '0');
+                        } else {
+                            i++;
+                        }
+                        c = b();
+                        this.a = c;
+                        switch (c) {
+                        }
+                        if (c == '.') {
+                        }
+                        c2 = c;
+                        if (c2 != 'E') {
+                        }
+                        b2 = b();
+                        this.a = b2;
+                        if (b2 != '+') {
+                        }
+                        b2 = b();
+                        this.a = b2;
+                        switch (b2) {
+                        }
+                        if (!z2) {
+                        }
+                        i4 = i6 + i;
+                        if (!z) {
+                        }
+                        if (i4 >= -125) {
+                        }
+                        while (true) {
+                            i5 = this.c;
+                            if (i5 >= this.d) {
+                            }
+                            this.a = b();
+                        }
+                        return f;
+                    }
+                    break;
+                case '1':
+                case '2':
+                case ws7.n0 /* 51 */:
+                case ws7.o0 /* 52 */:
+                case ws7.p0 /* 53 */:
+                case ws7.q0 /* 54 */:
+                case ws7.r0 /* 55 */:
+                case '8':
+                case ws7.t0 /* 57 */:
+                    i3 = 0;
+                    i = 0;
+                    i2 = 0;
+                    while (true) {
+                        if (i3 >= 9) {
+                        }
+                        c = b();
+                        this.a = c;
+                        switch (c) {
+                        }
+                        if (c == '.') {
+                        }
+                        c2 = c;
+                        if (c2 != 'E') {
+                        }
+                        b2 = b();
+                        this.a = b2;
+                        if (b2 != '+') {
+                        }
+                        b2 = b();
+                        this.a = b2;
+                        switch (b2) {
+                        }
+                        if (!z2) {
+                        }
+                        i4 = i6 + i;
+                        if (!z) {
+                        }
+                        if (i4 >= -125) {
+                        }
+                        while (true) {
+                            i5 = this.c;
+                            if (i5 >= this.d) {
+                            }
+                            this.a = b();
+                        }
+                        return f;
+                        break;
+                    }
+                    break;
+            }
+        } else {
+            z = false;
+        }
+        b = b();
+        this.a = b;
+        float f2 = 0.0f;
+        switch (b) {
         }
     }
 
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        ex7.f(this.k1).b(this, ex7.f3);
-    }
-
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ex7.f(this.k1).n(this, ex7.f3);
-    }
-
-    @Override // dz0
-    public final boolean z() {
-        return z0() > ((float) ((int) (((float) nm.q.y) * 0.5f)));
-    }
-
-    public final float z0() {
-        int U;
-        float measuredHeight = this.b.getMeasuredHeight();
-        int i = 0;
-        while (true) {
-            ch9 ch9Var = this.n1;
-            if (i >= ch9Var.getChildCount()) {
-                return measuredHeight;
-            }
-            View childAt = ch9Var.getChildAt(i);
-            if (childAt != null && (U = RecyclerView.U(childAt)) != -1 && U > 0) {
-                measuredHeight = Math.min(nm.V1(measuredHeight, childAt.getY(), childAt.getAlpha()), measuredHeight);
-            }
+    public final char b() {
+        int i = this.c;
+        int i2 = this.d;
+        if (i < i2) {
             i++;
+            this.c = i;
+        }
+        if (i == i2) {
+            return (char) 0;
+        }
+        return this.b.charAt(i);
+    }
+
+    public final void d() {
+        while (true) {
+            int i = this.c;
+            if (i >= this.d || !Character.isWhitespace(this.b.charAt(i))) {
+                return;
+            } else {
+                this.a = b();
+            }
         }
     }
 }

@@ -1,42 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class x99 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ba9 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
 
-    public /* synthetic */ x99(ba9 ba9Var, byte b) {
-        this.a = b;
-        this.b = ba9Var;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class x99 extends FrameLayout implements tue {
+    public final wf0 a;
+    public final rw b;
+    public final Paint c;
+    public iqb d;
+    public final nd0 e;
+
+    public x99(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.e = new nd0((wue) null);
+        wf0 wf0Var = new wf0(getContext());
+        this.a = wf0Var;
+        wf0Var.setRoundRadius(pm.M(30.0f));
+        rw rwVar = new rw(context);
+        Paint paint2 = new Paint(1);
+        rwVar.b = paint2;
+        rwVar.c = rwVar.getContext().getDrawable(R.drawable.mini_boost_remove);
+        int i = ave.b5;
+        paint2.setColor(ave.v0(null, i, false));
+        this.b = rwVar;
+        rwVar.setAlpha(0.0f);
+        addView(wf0Var, g2i.d(-1, -1.0f, 0, 5.0f, 5.0f, 5.0f, 5.0f));
+        addView(rwVar, g2i.d(28, 28.0f, 85, 0.0f, 0.0f, 0.0f, 3.0f));
+        paint.setColor(ave.v0(null, i, false));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ba9 ba9Var = this.b;
-        switch (b) {
-            case 0:
-                if (ba9Var.h == null && ba9Var.d != null && !ba9Var.isFinished && ba9Var.getParentActivity() != null) {
-                    ba9Var.o0(ba9Var.d.H0(), 0.0f, true);
-                    ba9Var.h.setVisibility(4);
-                    h24 h24Var = ba9Var.y;
-                    if (h24Var != null) {
-                        h24Var.setVisibility(4);
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                h24 h24Var2 = ba9Var.y;
-                if (h24Var2 != null) {
-                    h24Var2.invalidate();
-                }
-                ba9Var.v0();
-                break;
-            default:
-                ba9Var.t0();
-                break;
-        }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (getMeasuredHeight() / 2.0f) - pm.M(2.0f), this.c);
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // tue
+    public final void updateColors() {
+        this.c.setColor(ave.v0(null, ave.b5, false));
+        invalidate();
+    }
+
+    @Override // tue
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

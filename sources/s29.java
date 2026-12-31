@@ -1,53 +1,72 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.os.Build;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class s29 implements v65, e65 {
-    public final kn0 a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class s29 extends e4 {
+    public static final Parcelable.Creator<s29> CREATOR = new pig(24);
+    public final String a;
+    public final String b;
+    public final znh c;
+    public final y60 d;
+    public final x60 e;
+    public final z60 f;
+    public final v60 h;
+    public final String n;
 
-    public s29(kn0 kn0Var) {
-        this.a = kn0Var;
+    public s29(String str, String str2, byte[] bArr, y60 y60Var, x60 x60Var, z60 z60Var, v60 v60Var, String str3) {
+        znh o = bArr == null ? null : znh.o(bArr.length, bArr);
+        boolean z = false;
+        z6i.a("Must provide a response object.", (y60Var != null && x60Var == null && z60Var == null) || (y60Var == null && x60Var != null && z60Var == null) || (y60Var == null && x60Var == null && z60Var != null));
+        if (z60Var != null || (str != null && o != null)) {
+            z = true;
+        }
+        z6i.a("Must provide id and rawId if not an error response.", z);
+        this.a = str;
+        this.b = str2;
+        this.c = o;
+        this.d = y60Var;
+        this.e = x60Var;
+        this.f = z60Var;
+        this.h = v60Var;
+        this.n = str3;
     }
 
-    @Override // e65
-    public final int a() {
-        return ((e65) b()).a();
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof s29)) {
+            return false;
+        }
+        s29 s29Var = (s29) obj;
+        return t5i.a(this.a, s29Var.a) && t5i.a(this.b, s29Var.b) && t5i.a(this.c, s29Var.c) && t5i.a(this.d, s29Var.d) && t5i.a(this.e, s29Var.e) && t5i.a(this.f, s29Var.f) && t5i.a(this.h, s29Var.h) && t5i.a(this.n, s29Var.n);
     }
 
-    public final v65 b() {
-        u65 f = d65.f();
-        boolean z = f.a;
-        kn0 kn0Var = this.a;
-        return !z ? kn0Var.c : (!f.b || Build.VERSION.SDK_INT < 33) ? kn0Var.b : kn0Var.a;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.e, this.d, this.f, this.h, this.n});
     }
 
-    @Override // e65
-    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
-        ((e65) b()).d(f, f2, i, canvas, rectF);
+    public final String toString() {
+        znh znhVar = this.c;
+        String b = u2h.b(znhVar == null ? null : znhVar.p());
+        String valueOf = String.valueOf(this.d);
+        String valueOf2 = String.valueOf(this.e);
+        String valueOf3 = String.valueOf(this.f);
+        String valueOf4 = String.valueOf(this.h);
+        StringBuilder o = loa.o("PublicKeyCredential{\n id='", this.a, "', \n type='", this.b, "', \n rawId=");
+        dd8.r(o, b, ", \n registerResponse=", valueOf, ", \n signResponse=");
+        dd8.r(o, valueOf2, ", \n errorResponse=", valueOf3, ", \n extensionsClientOutputs=");
+        o.append(valueOf4);
+        o.append(", \n authenticatorAttachment='");
+        o.append(this.n);
+        o.append("'}");
+        return o.toString();
     }
 
-    @Override // e65
-    public final int e() {
-        return ((e65) b()).e();
-    }
-
-    @Override // e65
-    public final int f() {
-        return ((e65) b()).f();
-    }
-
-    @Override // e65
-    public final boolean h() {
-        v65 b = b();
-        return (b instanceof e65) && ((e65) b).h();
-    }
-
-    @Override // v65
-    public final void n(float f, float f2, float f3, float f4, Canvas canvas) {
-        b().n(f, f2, f3, f4, canvas);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        wvh.a.b();
+        throw null;
     }
 }

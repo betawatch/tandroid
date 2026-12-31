@@ -1,63 +1,50 @@
 // default package
 
-import org.telegram.ui.PasscodeActivity;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class y88 implements Runnable {
+public final /* synthetic */ class y88 implements rjf {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ PasscodeActivity b;
+    public final /* synthetic */ nxc b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ ss7 d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public /* synthetic */ y88(PasscodeActivity passcodeActivity, byte b) {
+    public /* synthetic */ y88(ss7 ss7Var, Object obj, nxc nxcVar, long j, Object obj2, byte b) {
         this.a = b;
-        this.b = passcodeActivity;
+        this.d = ss7Var;
+        this.e = obj;
+        this.b = nxcVar;
+        this.c = j;
+        this.f = obj2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // rjf
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        PasscodeActivity passcodeActivity = this.b;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        ss7 ss7Var = this.d;
         switch (b) {
             case 0:
-                passcodeActivity.n.postDelayed(passcodeActivity.W, 3000L);
-                passcodeActivity.V = true;
-                break;
-            case 1:
-                nj4 nj4Var = passcodeActivity.Z;
-                if (nj4Var != null) {
-                    nm.h3(nj4Var);
-                    passcodeActivity.Z = null;
-                }
-                passcodeActivity.finishFragment();
-                break;
-            case 2:
-                passcodeActivity.presentFragment(new PasscodeActivity(0), true);
-                xc6 xc6Var = passcodeActivity.Y;
-                if (xc6Var != null) {
-                    nm.h3(xc6Var);
-                    passcodeActivity.Y = null;
-                    break;
-                }
-                break;
-            case 3:
-                nm.i3(new y88(passcodeActivity, (byte) 4), passcodeActivity.y0() ? 150L : 1000L);
-                break;
-            case 4:
-                if (passcodeActivity.y0()) {
-                    for (im2 im2Var : passcodeActivity.n.f) {
-                        im2Var.B(0.0f);
-                    }
-                    break;
-                } else {
-                    passcodeActivity.f.a(0.0f);
-                    break;
-                }
-            case 5:
-                passcodeActivity.V = false;
-                nm.W3(passcodeActivity.r, false);
+                ((w98) ss7Var).P0((boolean[]) obj4, this.b, this.c, (v88) obj3, (dxa) obj, (t11) obj2);
                 break;
             default:
-                passcodeActivity.F0();
+                zxa zxaVar = (zxa) ss7Var;
+                q05 q05Var = (q05) obj3;
+                ((t11) obj4).b();
+                if (((Boolean) obj).booleanValue()) {
+                    mwa mwaVar = zxaVar.O2;
+                    if (mwaVar != null) {
+                        mwaVar.a(this.b, this.c, q05Var != null);
+                    }
+                    if (q05Var != null) {
+                        pm.h3(new i05(q05Var, (byte) 3));
+                        zxaVar.P0 = true;
+                    }
+                    zxaVar.dismiss();
+                    break;
+                }
                 break;
         }
     }

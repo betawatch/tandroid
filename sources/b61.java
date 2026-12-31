@@ -1,40 +1,34 @@
 // default package
 
-import android.content.DialogInterface;
-import android.view.KeyEvent;
-import android.view.View;
-import org.telegram.messenger.voip.VoIPService;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class b61 implements DialogInterface.OnShowListener {
+public final /* synthetic */ class b61 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ KeyEvent.Callback b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ d61 b;
+    public final /* synthetic */ c61 c;
 
-    public /* synthetic */ b61(KeyEvent.Callback callback, Object obj, byte b) {
+    public /* synthetic */ b61(d61 d61Var, c61 c61Var, byte b) {
         this.a = b;
-        this.b = callback;
-        this.c = obj;
+        this.b = d61Var;
+        this.c = c61Var;
     }
 
-    @Override // android.content.DialogInterface.OnShowListener
-    public final void onShow(DialogInterface dialogInterface) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.c;
-        KeyEvent.Callback callback = this.b;
+        byte b2 = 1;
+        c61 c61Var = this.c;
+        d61 d61Var = this.b;
         switch (b) {
             case 0:
-                View view = (View) callback;
-                c61 c61Var = (c61) obj;
-                if (view != null) {
-                    view.clearFocus();
-                }
-                c61Var.requestFocus();
-                nm.J3(c61Var);
+                d61Var.a.post(new b61(d61Var, c61Var, b2));
                 break;
             default:
-                VoIPService.lambda$toggleSpeakerphoneOrShowRouteSheet$91((dz0) callback, (Integer) obj, dialogInterface);
+                d61Var.f0 = false;
+                s82 s82Var = d61Var.a;
+                s82Var.getMessageObject().N0 = true;
+                c61Var.f.clear();
+                s82Var.invalidate();
                 break;
         }
     }

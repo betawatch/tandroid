@@ -1,27 +1,15 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class ssh extends c4 {
-    public static final Parcelable.Creator<ssh> CREATOR = new mnh((byte) 17);
-    public Bundle a;
-    public tc4[] b;
-    public int c;
-    public yu2 d;
+public final class ssh {
+    public final Long a;
+    public final kuh b;
+    public final Boolean c;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.b(parcel, 1, this.a);
-        n0i.o(parcel, 2, this.b, i);
-        int i2 = this.c;
-        n0i.q(parcel, 3, 4);
-        parcel.writeInt(i2);
-        n0i.k(parcel, 4, this.d, i);
-        n0i.s(parcel, r);
+    public /* synthetic */ ssh(qqf qqfVar) {
+        this.a = (Long) qqfVar.b;
+        this.b = (kuh) qqfVar.c;
+        this.c = (Boolean) qqfVar.d;
     }
 }

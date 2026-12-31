@@ -1,67 +1,82 @@
 // default package
 
-import java.net.Inet4Address;
-import java.net.Inet6Address;
-import java.net.InetAddress;
-import java.net.InetSocketAddress;
-import java.net.Socket;
-import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
-import javax.net.SocketFactory;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class wxa {
-    public final SocketFactory a;
-    public final sa b;
-    public final short c;
-    public final int d;
-    public final short e;
+public final class wxa extends yp2 {
+    public final k61 c;
+    public final Paint d;
+    private final Path e;
+    public final long f;
+    public float h;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public wxa(SocketFactory socketFactory, sa saVar, int i, int i2, int i3) {
-        this.a = socketFactory;
-        this.b = saVar;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
+    public wxa(k61 k61Var, int i) {
+        super(k61Var);
+        Paint paint = new Paint(1);
+        this.d = paint;
+        Path path = new Path();
+        this.e = path;
+        this.f = System.currentTimeMillis();
+        this.h = 1.0f;
+        this.c = k61Var;
+        ((Paint) this.b).setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setColor(i);
+        path.rewind();
+        path.moveTo(-pm.O(2.91f), pm.O(1.08f));
+        path.lineTo(0.0f, -pm.O(1.08f));
+        path.lineTo(pm.O(2.91f), pm.O(1.08f));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final Socket a(InetAddress[] inetAddressArr) {
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Paint paint = (Paint) this.b;
+        paint.setAlpha((int) (this.h * 255.0f));
+        canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), getBounds().width() / 2.0f, paint);
+        float currentTimeMillis = ((System.currentTimeMillis() - this.f) % 400) / 400.0f;
+        Paint paint2 = this.d;
+        int alpha = paint2.getAlpha();
+        paint2.setAlpha((int) (alpha * this.h));
+        paint2.setStrokeWidth(pm.O(1.33f));
+        canvas.save();
+        loa.r(vp1.e(1.166f, 2.0f, pm.O(2.16f) * 3.0f), 2.0f, getBounds().centerY(), getBounds().centerX(), canvas);
         int i = 0;
-        zzf zzfVar = new zzf((byte) 17, (boolean) (0 == true ? 1 : 0));
-        ArrayList arrayList = new ArrayList(inetAddressArr.length);
-        ne neVar = null;
-        int i2 = 0;
-        for (InetAddress inetAddress : inetAddressArr) {
-            int i3 = this.d;
-            if ((i3 != 2 || (inetAddress instanceof Inet4Address)) && (i3 != 3 || (inetAddress instanceof Inet6Address))) {
-                int i4 = i2 + this.e;
-                ne neVar2 = new ne(i4, (byte) 16);
-                arrayList.add(new vxa(zzfVar, this.a, new InetSocketAddress(inetAddress, this.b.b), this.c, neVar, neVar2));
-                neVar = neVar2;
-                i2 = i4;
-            }
-        }
-        zzfVar.c = arrayList;
-        zzfVar.b = new CountDownLatch(((ArrayList) zzfVar.c).size());
-        ArrayList arrayList2 = (ArrayList) zzfVar.c;
-        int size = arrayList2.size();
-        while (i < size) {
-            Object obj = arrayList2.get(i);
+        while (i < 4) {
+            float f = i == 0 ? 1.0f - currentTimeMillis : i == 3 ? currentTimeMillis : 1.0f;
+            paint2.setAlpha((int) (f * 255.0f * this.h));
+            canvas.save();
+            float V1 = pm.V1(0.5f, 1.0f, f);
+            canvas.scale(V1, V1);
+            canvas.drawPath(this.e, paint2);
+            canvas.restore();
+            canvas.translate(0.0f, pm.O(3.3260002f) * f);
             i++;
-            ((vxa) obj).start();
         }
-        ((CountDownLatch) zzfVar.b).await();
-        Socket socket = (Socket) zzfVar.d;
-        if (socket != null) {
-            return socket;
+        canvas.restore();
+        paint2.setAlpha(alpha);
+        k61 k61Var = this.c;
+        if (k61Var != null) {
+            k61Var.invalidate();
         }
-        Exception exc = (Exception) zzfVar.e;
-        if (exc != null) {
-            throw exc;
-        }
-        throw new f0g(44, "No viable interface to connect");
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return pm.M(18.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return pm.M(18.0f);
+    }
+
+    @Override // yp2, android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.h = i / 255.0f;
     }
 }

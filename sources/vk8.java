@@ -1,89 +1,157 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
-import org.telegram.ui.LocalTranslate.LocalTranslate;
-import org.telegram.ui.PhotoViewer;
+import android.view.View;
+import android.view.animation.AnimationUtils;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class vk8 implements ki8 {
-    public final /* synthetic */ PhotoViewer a;
+public final class vk8 extends Drawable {
+    public final Paint a;
+    public final int b;
+    public boolean c;
+    public float d;
+    public long e;
+    public View f;
+    public int g = ws7.d4;
+    public float h = 300.0f;
 
-    public /* synthetic */ vk8(PhotoViewer photoViewer) {
-        this.a = photoViewer;
+    public vk8(int i) {
+        this.b = pm.M(i);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(-1);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x0059, code lost:
-    
-        if (r0.C() != null) goto L33;
-     */
+    public final void a(boolean z, boolean z2) {
+        if (this.c != z) {
+            this.c = z;
+            if (!z2) {
+                this.d = z ? 1.0f : 0.0f;
+            }
+            this.e = AnimationUtils.currentAnimationTimeMillis();
+            invalidateSelf();
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0062  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x009e  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x00e3  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x00a8  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x0067  */
+    @Override // android.graphics.drawable.Drawable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void a() {
-        uhb uhbVar;
-        Drawable[] drawableArr = PhotoViewer.m9;
-        PhotoViewer photoViewer = this.a;
-        if (photoViewer.s7 == null) {
-            return;
+    public final void draw(Canvas canvas) {
+        int i;
+        Canvas canvas2;
+        k78 k78Var;
+        long currentAnimationTimeMillis = AnimationUtils.currentAnimationTimeMillis();
+        long j = currentAnimationTimeMillis - this.e;
+        this.e = currentAnimationTimeMillis;
+        if (j > 18) {
+            j = 16;
         }
-        bgf bgfVar = photoViewer.o7;
-        boolean z = true;
-        boolean z2 = (bgfVar == null || (uhbVar = bgfVar.b) == null || uhbVar.f == null) ? false : true;
-        boolean z3 = z2 && bgfVar.d;
-        photoViewer.s0.R(ex7.J1, z2);
-        photoViewer.t7.a(z3, true);
-        photoViewer.s7.setSubtext(fj6.M0(z3 ? 2131743000 : 2131743001, null));
-        if (z3) {
-            bgf bgfVar2 = photoViewer.o7;
-            if (bgfVar2.d) {
-                if (LocalTranslate.h()) {
-                    uhb uhbVar2 = bgfVar2.b;
-                    if (uhbVar2 != null) {
+        boolean z = this.c;
+        if (z) {
+            float f = this.d;
+            if (f < 1.0f) {
+                float f2 = (j / this.h) + f;
+                this.d = f2;
+                if (f2 >= 1.0f) {
+                    this.d = 1.0f;
+                } else {
+                    View view = this.f;
+                    if (view != null) {
+                        view.invalidate();
                     }
+                    invalidateSelf();
+                }
+                Rect bounds = getBounds();
+                i = this.g;
+                if (i != 255) {
+                    canvas.save();
+                    canvas2 = canvas;
+                } else {
+                    canvas2 = canvas;
+                    canvas2.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, i, 31);
+                }
+                canvas2.translate(of4.A(1.0f, this.d, pm.M(1.0f), bounds.centerX()), bounds.centerY());
+                float f3 = this.d * 500.0f;
+                float interpolation = f3 >= 100.0f ? t43.j.getInterpolation(f3 / 100.0f) * (-5.0f) : f3 < 484.0f ? (t43.j.getInterpolation((f3 - 100.0f) / 384.0f) * 95.0f) - 5.0f : 90.0f;
+                int i2 = this.b;
+                canvas2.scale((i2 * 1.45f) / pm.M(28.0f), (i2 * 1.5f) / pm.M(28.0f));
+                canvas2.rotate(interpolation);
+                k78Var = ave.r3;
+                if (k78Var != null) {
+                    Paint paint = this.a;
+                    k78Var.b(canvas2, paint, f3);
+                    canvas2.scale(1.0f, -1.0f);
+                    ave.r3.b(canvas2, paint, f3);
+                }
+                canvas2.restore();
+            }
+        }
+        if (!z) {
+            float f4 = this.d;
+            if (f4 > 0.0f) {
+                float f5 = f4 - (j / this.h);
+                this.d = f5;
+                if (f5 <= 0.0f) {
+                    this.d = 0.0f;
+                } else {
+                    View view2 = this.f;
+                    if (view2 != null) {
+                        view2.invalidate();
+                    }
+                    invalidateSelf();
                 }
             }
         }
-        z = false;
-        photoViewer.s0.R(ex7.M1, z);
-        if (z) {
-            bgf bgfVar3 = photoViewer.o7;
-            bgfVar3.getClass();
-            String d = bgf.d();
-            uhb uhbVar3 = bgfVar3.b;
-            String C = uhbVar3 == null ? null : uhbVar3.C();
-            if (d == null || d.equals(C)) {
-                d = null;
-            }
-            photoViewer.u7.setSubtext(d != null ? h2f.B0(h2f.H0(d, null, null)) : fj6.M0(2131743001, null));
+        Rect bounds2 = getBounds();
+        i = this.g;
+        if (i != 255) {
         }
-        photoViewer.J2();
+        canvas2.translate(of4.A(1.0f, this.d, pm.M(1.0f), bounds2.centerX()), bounds2.centerY());
+        float f32 = this.d * 500.0f;
+        if (f32 >= 100.0f) {
+        }
+        int i22 = this.b;
+        canvas2.scale((i22 * 1.45f) / pm.M(28.0f), (i22 * 1.5f) / pm.M(28.0f));
+        canvas2.rotate(interpolation);
+        k78Var = ave.r3;
+        if (k78Var != null) {
+        }
+        canvas2.restore();
     }
 
-    public final void b(boolean z) {
-        boolean z2 = !z;
-        Drawable[] drawableArr = PhotoViewer.m9;
-        PhotoViewer photoViewer = this.a;
-        if (photoViewer.Z0.isClickable() != z2) {
-            photoViewer.Z0.setClickable(z2);
-            photoViewer.Z0.setVisibility(0);
-            photoViewer.Z0.clearAnimation();
-            photoViewer.Z0.animate().alpha(!z ? 1.0f : 0.0f).setInterpolator(i63.f).setDuration(150L).withEndAction(new f18((Object) photoViewer, z2, (byte) 3));
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return this.b;
     }
 
-    public final void c() {
-        PhotoViewer photoViewer = this.a;
-        yff yffVar = photoViewer.J2;
-        if (yffVar == null) {
-            return;
-        }
-        yffVar.o0((long) (yffVar.U() * photoViewer.K8));
-        photoViewer.J2.f0();
-        photoViewer.g8.setProgress(photoViewer.K8);
-        photoViewer.n();
-        zh8 zh8Var = new zh8(this, (byte) 10);
-        photoViewer.L2 = zh8Var;
-        nm.i3(zh8Var, 860L);
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return this.b;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.g = i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

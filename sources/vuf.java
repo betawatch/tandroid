@@ -1,45 +1,34 @@
 // default package
 
-import android.view.ViewTreeObserver;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import java.util.ArrayList;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class vuf implements ViewTreeObserver.OnWindowFocusChangeListener {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class vuf implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ i8f b;
+    public final /* synthetic */ TLObject b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ Runnable e;
 
-    public /* synthetic */ vuf(i8f i8fVar, byte b) {
+    public /* synthetic */ vuf(TLObject tLObject, ArrayList arrayList, ArrayList arrayList2, Runnable runnable, byte b) {
         this.a = b;
-        this.b = i8fVar;
+        this.b = tLObject;
+        this.c = arrayList;
+        this.d = arrayList2;
+        this.e = runnable;
     }
 
-    @Override // android.view.ViewTreeObserver.OnWindowFocusChangeListener
-    public final void onWindowFocusChanged(boolean z) {
-        EditTextBoldCursor editTextBoldCursor;
-        EditTextBoldCursor editTextBoldCursor2;
-        byte b = this.a;
-        i8f i8fVar = this.b;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
             case 0:
-                gvf gvfVar = (gvf) i8fVar;
-                Runnable runnable = gvfVar.N;
-                if (z && gvfVar.M && (editTextBoldCursor = gvfVar.L) != null) {
-                    editTextBoldCursor.removeCallbacks(runnable);
-                    gvfVar.L.post(runnable);
-                    break;
-                }
+                VoIPService.lambda$startConferenceGroupCall$51(this.b, this.c, this.d, this.e);
                 break;
             default:
-                xvf xvfVar = (xvf) i8fVar;
-                if (z) {
-                    wvf wvfVar = xvfVar.Y;
-                    if (xvfVar.X && (editTextBoldCursor2 = xvfVar.h) != null) {
-                        editTextBoldCursor2.removeCallbacks(wvfVar);
-                        xvfVar.h.post(wvfVar);
-                        break;
-                    }
-                }
+                VoIPService.lambda$startConferenceGroupCall$43(this.b, this.c, this.d, this.e);
                 break;
         }
     }

@@ -1,49 +1,24 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public abstract class xrc extends TLObject {
-    public String name;
-    public dsc rarity;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class xrc extends urc {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "textAutoPhone";
+    }
 
-    public static xrc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject stargiftattributebackdrop_layer202;
-        switch (i) {
-            case TL_stars.starGiftAttributeBackdrop_layer202.constructor /* -1809377438 */:
-                stargiftattributebackdrop_layer202 = new TL_stars.starGiftAttributeBackdrop_layer202();
-                break;
-            case jsc.constructor /* -1624963868 */:
-                stargiftattributebackdrop_layer202 = new jsc();
-                break;
-            case -1070837941:
-                stargiftattributebackdrop_layer202 = new osc();
-                break;
-            case -650279524:
-                stargiftattributebackdrop_layer202 = new ksc();
-                break;
-            case -524291476:
-                stargiftattributebackdrop_layer202 = new nsc();
-                break;
-            case 330104601:
-                stargiftattributebackdrop_layer202 = new qsc();
-                break;
-            case 970559507:
-                stargiftattributebackdrop_layer202 = new msc();
-                break;
-            case 1315997162:
-                stargiftattributebackdrop_layer202 = new psc();
-                break;
-            case 1448235490:
-                stargiftattributebackdrop_layer202 = new lsc();
-                break;
-            default:
-                stargiftattributebackdrop_layer202 = null;
-                break;
-        }
-        return (xrc) TLObject.TLdeserialize("StarGiftAttribute", stargiftattributebackdrop_layer202, inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.text = urc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(616720265);
+        this.text.serializeToStream(outputSerializedData);
     }
 }

@@ -1,27 +1,22 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class t77 implements m77 {
-    public final nt6 a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class t77 {
+    public int a;
+    public int b;
+    public int c;
     public int d;
-    public boolean e;
-    public final ArrayList c = new ArrayList();
-    public final Object b = new Object();
-
-    public t77(ri0 ri0Var, boolean z) {
-        this.a = new nt6(ri0Var, z);
-    }
-
-    @Override // m77
-    public final Object a() {
-        return this.b;
-    }
-
-    @Override // m77
-    public final dqe b() {
-        return this.a.o;
-    }
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public boolean l;
+    public hc2 m;
+    public float n;
+    public boolean o;
+    public boolean p;
 }

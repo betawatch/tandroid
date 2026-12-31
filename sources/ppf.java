@@ -1,224 +1,79 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
-import android.os.PowerManager;
-import android.os.SystemClock;
-import android.os.WorkSource;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicInteger;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class ppf {
-    public static volatile ScheduledExecutorService n;
-    public static final Object o = new Object();
-    public final Object a;
-    public final PowerManager.WakeLock b;
-    public int c;
-    public ScheduledFuture d;
-    public long e;
-    public final HashSet f;
-    public boolean g;
-    public jhg h;
-    public final d5i i;
-    public final String j;
-    public final HashMap k;
-    public final AtomicInteger l;
-    public final ScheduledExecutorService m;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class ppf extends View implements wm4 {
+    public Paint a;
+    public Paint b;
+    public wo c;
+    public boolean d;
+    public un e;
 
-    public ppf(Context context) {
-        String packageName = context.getPackageName();
-        this.a = new Object();
-        this.c = 0;
-        this.f = new HashSet();
-        this.g = true;
-        this.i = d5i.c;
-        this.k = new HashMap();
-        this.l = new AtomicInteger(0);
-        ryh.g("wake:com.google.firebase.iid.WakeLockHolder", "WakeLock: wakeLockName must not be empty");
-        context.getApplicationContext();
-        WorkSource workSource = null;
-        this.h = null;
-        if ("com.google.android.gms".equals(context.getPackageName())) {
-            this.j = "wake:com.google.firebase.iid.WakeLockHolder";
-        } else {
-            this.j = "*gcore*:wake:com.google.firebase.iid.WakeLockHolder";
+    public final void a(long j, boolean z) {
+        long j2 = j % 60;
+        long j3 = (j - j2) / 60;
+        StringBuilder sb = new StringBuilder(5);
+        if (j3 < 10) {
+            sb.append('0');
         }
-        PowerManager powerManager = (PowerManager) context.getSystemService("power");
-        if (powerManager == null) {
-            StringBuilder sb = new StringBuilder(29);
-            sb.append((CharSequence) "expected a non-null reference", 0, 29);
-            throw new wr2(sb.toString());
+        sb.append(j3);
+        sb.append(':');
+        if (j2 < 10) {
+            sb.append('0');
         }
-        this.b = powerManager.newWakeLock(1, "wake:com.google.firebase.iid.WakeLockHolder");
-        if (u4g.b(context)) {
-            int i = hnb.a;
-            packageName = (packageName == null || packageName.trim().isEmpty()) ? context.getPackageName() : packageName;
-            if (context.getPackageManager() != null && packageName != null) {
-                try {
-                    ApplicationInfo applicationInfo = v4g.a(context).a.getPackageManager().getApplicationInfo(packageName, 0);
-                    if (applicationInfo == null) {
-                        Log.e("WorkSourceUtil", "Could not get applicationInfo from package: ".concat(packageName));
-                    } else {
-                        int i2 = applicationInfo.uid;
-                        workSource = new WorkSource();
-                        u4g.a(workSource, i2, packageName);
-                    }
-                } catch (PackageManager.NameNotFoundException unused) {
-                    Log.e("WorkSourceUtil", "Could not find package: ".concat(packageName));
-                }
-            }
-            if (workSource != null) {
-                try {
-                    this.b.setWorkSource(workSource);
-                } catch (ArrayIndexOutOfBoundsException | IllegalArgumentException e) {
-                    Log.wtf("WakeLock", e.toString());
-                }
-            }
-        }
-        ScheduledExecutorService scheduledExecutorService = n;
-        if (scheduledExecutorService == null) {
-            synchronized (o) {
-                scheduledExecutorService = n;
-                if (scheduledExecutorService == null) {
-                    scheduledExecutorService = Executors.unconfigurableScheduledExecutorService(Executors.newScheduledThreadPool(1));
-                    n = scheduledExecutorService;
-                }
-            }
-        }
-        this.m = scheduledExecutorService;
+        sb.append(j2);
+        this.c.t(sb, z, true);
     }
 
-    public final void a() {
-        this.l.incrementAndGet();
-        synchronized (this.a) {
-            if (!b()) {
-                this.h = jhg.a;
-                this.b.acquire();
-                this.i.getClass();
-                SystemClock.elapsedRealtime();
-            }
-            byte b = 1;
-            this.c++;
-            dng dngVar = (dng) this.k.get(null);
-            if (dngVar == null) {
-                dngVar = new dng();
-                this.k.put(null, dngVar);
-            }
-            dngVar.a++;
-            this.i.getClass();
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            long j = Long.MAX_VALUE - elapsedRealtime > 60000 ? elapsedRealtime + 60000 : Long.MAX_VALUE;
-            if (j > this.e) {
-                this.e = j;
-                ScheduledFuture scheduledFuture = this.d;
-                if (scheduledFuture != null) {
-                    scheduledFuture.cancel(false);
-                }
-                this.d = this.m.schedule(new o9g(this, b), 60000L, TimeUnit.MILLISECONDS);
-            }
+    public final void b(boolean z, boolean z2) {
+        this.d = z;
+        if (!z2) {
+            this.e.f(true, z ? 1.0f : 0.0f);
         }
+        invalidate();
     }
 
-    public final boolean b() {
-        boolean z;
-        synchronized (this.a) {
-            z = this.c > 0;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Paint paint = this.b;
+        wo woVar = this.c;
+        super.onDraw(canvas);
+        float f = this.e.f(false, this.d ? 1.0f : 0.0f);
+        float M = pm.M(12.66f) * f;
+        float c = woVar.c() + M;
+        RectF rectF = pm.P;
+        rectF.set(((getWidth() - c) / 2.0f) - pm.M(8.0f), pm.M(18.0f), ((getWidth() + c) / 2.0f) + pm.M(8.0f), pm.M(40.0f));
+        canvas.drawRoundRect(rectF, pm.M(18.0f), pm.M(18.0f), this.a);
+        if (f > 0.0f) {
+            paint.setAlpha((int) (Utilities.i((((float) Math.sin(((System.currentTimeMillis() % 2000) / 1000.0f) * 3.141592653589793d)) / 4.0f) + 0.75f, 1.0f, 0.0f) * 255.0f));
+            invalidate();
+            canvas.drawCircle(rectF.left + pm.M(10.66f), rectF.centerY(), pm.M(4.0f) * f, paint);
         }
-        return z;
+        woVar.setBounds((int) (rectF.left + M), ((int) rectF.top) - pm.M(1.0f), (int) rectF.right, (int) rectF.bottom);
+        woVar.draw(canvas);
     }
 
-    public final void c() {
-        if (this.l.decrementAndGet() < 0) {
-            Log.e("WakeLock", String.valueOf(this.j).concat(" release without a matched acquire!"));
-        }
-        synchronized (this.a) {
-            if (this.k.containsKey(null)) {
-                dng dngVar = (dng) this.k.get(null);
-                if (dngVar != null) {
-                    int i = dngVar.a - 1;
-                    dngVar.a = i;
-                    if (i == 0) {
-                        this.k.remove(null);
-                    }
-                }
-            } else {
-                Log.w("WakeLock", String.valueOf(this.j).concat(" counter does not exist"));
-            }
-            e();
-        }
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(45.0f), TLObject.FLAG_30));
     }
 
-    public final void d() {
-        HashSet hashSet = this.f;
-        if (hashSet.isEmpty()) {
-            return;
-        }
-        ArrayList arrayList = new ArrayList(hashSet);
-        hashSet.clear();
-        if (arrayList.size() <= 0) {
-            return;
-        }
-        arrayList.get(0).getClass();
-        cze.e();
+    @Override // wm4
+    public void setInvert(float f) {
+        this.a.setColor(en2.f(f, 1056964608, TLObject.FLAG_28));
+        this.c.u(en2.f(f, -1, -16777216));
     }
 
-    public final void e() {
-        synchronized (this.a) {
-            if (b()) {
-                if (this.g) {
-                    int i = this.c - 1;
-                    this.c = i;
-                    if (i > 0) {
-                        return;
-                    }
-                } else {
-                    this.c = 0;
-                }
-                d();
-                Iterator it = this.k.values().iterator();
-                while (it.hasNext()) {
-                    ((dng) it.next()).a = 0;
-                }
-                this.k.clear();
-                ScheduledFuture scheduledFuture = this.d;
-                if (scheduledFuture != null) {
-                    scheduledFuture.cancel(false);
-                    this.d = null;
-                    this.e = 0L;
-                }
-                try {
-                    if (this.b.isHeld()) {
-                        try {
-                            this.b.release();
-                        } catch (RuntimeException e) {
-                            if (!e.getClass().equals(RuntimeException.class)) {
-                                throw e;
-                            }
-                            Log.e("WakeLock", String.valueOf(this.j).concat(" failed to release!"), e);
-                            if (this.h != null) {
-                                this.h = null;
-                            }
-                        }
-                    } else {
-                        Log.e("WakeLock", String.valueOf(this.j).concat(" should be held!"));
-                    }
-                } finally {
-                    if (this.h != null) {
-                        this.h = null;
-                    }
-                }
-            }
-        }
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return this.c == drawable || super.verifyDrawable(drawable);
     }
 }

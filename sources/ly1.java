@@ -1,120 +1,68 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.messenger.beta.R;
+import android.text.TextUtils;
+import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class ly1 extends wha {
-    public final /* synthetic */ ChatActivityEnterView I;
+public final class ly1 implements Runnable {
+    public final /* synthetic */ z77 a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ TL_keyboard.KeyboardButtonProto c;
+    public final /* synthetic */ z77 d;
+    public final /* synthetic */ s8d e;
+    public final /* synthetic */ ChatActivityEnterView f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ly1(ChatActivityEnterView chatActivityEnterView, final Context context, final yv1 yv1Var, mk7 mk7Var, final boolean z, ukc ukcVar, i9d i9dVar, final ag agVar, ule uleVar) {
-        super(context);
-        this.I = chatActivityEnterView;
-        this.b = true;
-        this.c = (short) 150;
-        this.f = -1L;
-        this.j = new cp((int[]) null);
-        e();
-        this.A = new ArrayList();
-        this.H = new ArrayList();
-        this.s = ukcVar;
-        this.t = i9dVar;
-        tx5 tx5Var = new tx5((byte) 26, context, this);
-        this.u = tx5Var;
-        tx5Var.setLayoutParams(euh.c(-2.0f, -2));
-        setContentView(tx5Var);
-        setWidth(-2);
-        setHeight(-2);
-        setBackgroundDrawable(null);
-        Drawable mutate = context.getDrawable(R.drawable.popup_fixed_alert4).mutate();
-        ane.x(tx5Var, mutate, yle.A8, uleVar, PorterDuff.Mode.MULTIPLY);
-        tx5Var.setBackground(mutate);
-        Rect rect = new Rect();
-        mutate.getPadding(rect);
-        tx5Var.setPadding(rect.left, rect.top, rect.right, rect.bottom);
-        int width = (int) ((yv1Var == null ? nm.q.x : yv1Var.q1.getWidth()) * 0.75f);
-        sha shaVar = new sha(context, width, nm.M(450.0f));
-        this.p = shaVar;
-        shaVar.setOrientation(1);
-        TextView textView = new TextView(context);
-        this.q = textView;
-        ane.X(textView, yle.g5, uleVar);
-        textView.setTextSize(1, 16.0f);
-        textView.setText(fj6.M0(2131745123, null));
-        textView.setTypeface(nm.o(), 1);
-        int M = nm.M(18.0f);
-        textView.setPadding(M, nm.M(12.0f), M, nm.M(12.0f));
-        shaVar.addView(textView);
-        FrameLayout frameLayout = new FrameLayout(context);
-        final ArrayList<kqc> arrayList = i9dVar.peers;
-        ch9 ch9Var = new ch9(context, null);
-        this.w = ch9Var;
-        xb6 xb6Var = new xb6();
-        this.x = xb6Var;
-        ch9Var.setLayoutManager(xb6Var);
-        ch9Var.setAdapter(new tha(uleVar, arrayList, mk7Var, width, ukcVar));
-        ch9Var.l(new xd7(this, (byte) 27));
-        ch9Var.setOnItemClickListener(new qg9(arrayList, context, yv1Var, z, agVar) { // from class: rha
-            public final /* synthetic */ List b;
-            public final /* synthetic */ Context c;
-            public final /* synthetic */ yv1 d;
-            public final /* synthetic */ ag e;
-
-            {
-                this.e = agVar;
-            }
-
-            @Override // qg9
-            public final void f(int i, View view) {
-                ly1.this.k(this.b, this.c, this.d, this.e, view, i);
-            }
-        });
-        ch9Var.setOverScrollMode(2);
-        frameLayout.addView(ch9Var);
-        View view = new View(context);
-        this.v = view;
-        Drawable drawable = context.getDrawable(R.drawable.header_shadow);
-        drawable.setAlpha(ex7.i2);
-        view.setBackground(drawable);
-        view.setAlpha(0.0f);
-        frameLayout.addView(view, euh.c(4.0f, -1));
-        shaVar.addView(frameLayout, euh.c(-2.0f, -1));
-        tx5Var.addView(shaVar);
+    public ly1(ChatActivityEnterView chatActivityEnterView, z77 z77Var, long j, TL_keyboard.KeyboardButtonProto keyboardButtonProto, z77 z77Var2, s8d s8dVar) {
+        this.f = chatActivityEnterView;
+        this.a = z77Var;
+        this.b = j;
+        this.c = keyboardButtonProto;
+        this.d = z77Var2;
+        this.e = s8dVar;
     }
 
-    @Override // wha, m8, android.widget.PopupWindow
-    public final void dismiss() {
-        ArrayList arrayList = this.A;
-        ChatActivityEnterView chatActivityEnterView = this.I;
-        if (chatActivityEnterView.u0 != this) {
-            super.dismiss();
+    @Override // java.lang.Runnable
+    public final void run() {
+        ChatActivityEnterView chatActivityEnterView = this.f;
+        wu1 wu1Var = chatActivityEnterView.H3;
+        if (chatActivityEnterView.e2.J() > pm.M(20.0f) || chatActivityEnterView.a1()) {
+            chatActivityEnterView.R0(false);
+            pm.x1(chatActivityEnterView);
+            pm.i3(this, 150L);
             return;
         }
-        chatActivityEnterView.u0 = null;
-        int i = 0;
-        if (!this.r) {
-            l(new sza[0]);
-            chatActivityEnterView.t0.a(true, true, 0.0f);
-            return;
+        if (wu1Var != null) {
+            int i = chatActivityEnterView.U;
+            long j = this.a.k.dialog_id;
+            TL_keyboard.KeyboardButtonProto keyboardButtonProto = this.c;
+            String text = keyboardButtonProto.getText();
+            String url = keyboardButtonProto.getUrl();
+            boolean c = jvd.c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class);
+            z77 z77Var = this.d;
+            m8g b = m8g.b(i, j, this.b, text, url, c ? 1 : 0, z77Var != null ? z77Var.k.id : 0, wu1Var == null ? 0L : wu1Var.t7(), null, false, null, null, 0, false, false);
+            LaunchActivity launchActivity = LaunchActivity.N1;
+            if (launchActivity != null && launchActivity.P() != null && LaunchActivity.N1.P().m(b) != null) {
+                sq0 sq0Var = chatActivityEnterView.p0;
+                if (sq0Var != null) {
+                    sq0Var.setOpened(false);
+                    return;
+                }
+                return;
+            }
+            s8d s8dVar = this.e;
+            String I1 = s8dVar == null ? null : gg7.w1(chatActivityEnterView.U).I1(s8dVar.restriction_reason);
+            if (!TextUtils.isEmpty(I1)) {
+                gg7.w1(chatActivityEnterView.U);
+                gg7.k5(I1, wu1Var);
+            } else {
+                cy0 cy0Var = new cy0(chatActivityEnterView.getContext(), chatActivityEnterView.N4);
+                cy0Var.p0 = chatActivityEnterView.G3;
+                cy0Var.x(wu1Var, b);
+                cy0Var.show();
+            }
         }
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((sza) obj).d();
-        }
-        arrayList.clear();
-        super.dismiss();
     }
 }

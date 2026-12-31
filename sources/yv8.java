@@ -1,248 +1,151 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Path;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class yv8 extends LinearLayout {
-    public final TextView a;
-    public final TextView b;
-    public final FrameLayout c;
-    public final zc4 d;
-    public final wv8 e;
-    public boolean f;
-    public boolean h;
-    public final /* synthetic */ PremiumPreviewFragment n;
+public final class yv8 extends ei8 {
+    public final /* synthetic */ ProfileActivity a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yv8(PremiumPreviewFragment premiumPreviewFragment, Context context) {
-        super(context);
-        this.n = premiumPreviewFragment;
-        setOrientation(1);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.c = frameLayout;
-        boolean z = premiumPreviewFragment.k0;
-        int i = z ? ex7.E2 : ex7.T2;
-        addView(frameLayout, euh.r(i, i, 1));
-        boolean z2 = false;
-        zc4 zc4Var = new zc4(this, context, premiumPreviewFragment.l0 ? 1 : 0, z ? 1 : 0, context);
-        this.d = zc4Var;
-        frameLayout.addView(zc4Var, euh.c(-1.0f, -1));
-        frameLayout.setClipChildren(false);
-        setClipChildren(false);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setTextSize(1, 22.0f);
-        textView.setTypeface(nm.o());
-        textView.setGravity(1);
-        addView(textView, euh.q(-2, -2, 0.0f, 1, 16, z ? 8 : 20, 16, 0));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        textView2.setTextSize(1, 14.0f);
-        textView2.setLineSpacing(nm.M(2.0f), 1.0f);
-        textView2.setGravity(1);
-        addView(textView2, euh.q(-1, -2, 0.0f, 1, 16, 7, 16, 0));
-        wv8 wv8Var = new wv8(this, context);
-        this.e = wv8Var;
-        wv8Var.setOverScrollMode(2);
-        wv8Var.setLayoutManager(new xb6());
-        wv8Var.setAdapter(new n82(this, context, z2, (byte) 18));
-        wv8Var.setOnItemClickListener(new el4(this, (byte) 24));
-        wv8Var.setSelectorTransformer(new tw0(this, new Path(), new float[8], (byte) 2));
-        setClipChildren(false);
-        setClipToPadding(false);
-        addView(wv8Var, euh.k(12.0f, 16.0f, 12.0f, 4.0f, -1, -2));
-        a();
-        b();
+    public yv8(ProfileActivity profileActivity) {
+        this.a = profileActivity;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:107:0x00c0, code lost:
-    
-        if (j$.util.Objects.equals(r5, (r7 == null || (r7 = r7.transaction) == null) ? null : r7.replaceAll("^(.*?)(?:\\.\\.\\d*|)$", "$1")) != false) goto L46;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:108:0x00cc, code lost:
-    
-        r2.clear();
-        r1.f = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:113:0x00ca, code lost:
-    
-        if (r5.a.months == 12) goto L50;
-     */
+    @Override // ei8, ki8
+    public final void F() {
+        this.a.i0.getImageReceiver().t0(true, true);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x0073  */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x00a2  */
+    /* JADX WARN: Removed duplicated region for block: B:56:0x00f3  */
+    /* JADX WARN: Removed duplicated region for block: B:59:0x0115  */
+    /* JADX WARN: Removed duplicated region for block: B:62:0x012c  */
+    /* JADX WARN: Removed duplicated region for block: B:71:0x012e  */
+    /* JADX WARN: Removed duplicated region for block: B:72:0x0118  */
+    /* JADX WARN: Removed duplicated region for block: B:73:0x00f6  */
+    /* JADX WARN: Type inference failed for: r12v8, types: [wf0] */
+    @Override // ei8, ki8
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void a() {
+    public final li8 M(z77 z77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        boolean z3;
+        fc5 fc5Var;
+        int i2;
+        boolean z4;
         long j;
-        PremiumPreviewFragment premiumPreviewFragment = this.n;
-        ArrayList arrayList = premiumPreviewFragment.d;
-        arrayList.clear();
-        premiumPreviewFragment.e = -1;
-        premiumPreviewFragment.f = null;
-        if (premiumPreviewFragment.getMediaDataController().H != null) {
-            ArrayList<vmc> arrayList2 = premiumPreviewFragment.getMediaDataController().H.period_options;
-            int size = arrayList2.size();
-            int i = 0;
-            j = 0;
-            while (i < size) {
-                vmc vmcVar = arrayList2.get(i);
-                i++;
-                vmc vmcVar2 = vmcVar;
-                if (premiumPreviewFragment.getUserConfig().p() && !vmcVar2.can_purchase_upgrade && !vmcVar2.current) {
-                }
-                aw8 aw8Var = new aw8(vmcVar2);
-                arrayList.add(aw8Var);
-                if (premiumPreviewFragment.n0 && vmcVar2.months == 12) {
-                    premiumPreviewFragment.e = arrayList.size() - 1;
-                }
-                if (vmcVar2.current) {
-                    premiumPreviewFragment.f = aw8Var;
-                }
-                if (z21.b() && aw8Var.i() > j) {
-                    j = aw8Var.i();
-                }
-            }
-        } else {
-            j = 0;
-        }
-        if (z21.b() && premiumPreviewFragment.getUserConfig().p()) {
-            arrayList.clear();
-            premiumPreviewFragment.f = null;
-        } else {
-            if (!z21.b() && premiumPreviewFragment.f != null) {
-                String str = ck0.h().e;
-                vmc vmcVar3 = premiumPreviewFragment.f.a;
-            }
-            aw8 aw8Var2 = premiumPreviewFragment.f;
-            if (aw8Var2 != null) {
-            }
-        }
-        if (z21.b()) {
-            int size2 = arrayList.size();
-            int i2 = 0;
-            while (i2 < size2) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                ((aw8) obj).e = j;
-            }
-        } else if (ck0.h().j() && ck0.l != null) {
-            int size3 = arrayList.size();
-            boolean z = false;
-            int i3 = 0;
-            long j2 = 0;
-            while (i3 < size3) {
-                Object obj2 = arrayList.get(i3);
-                i3++;
-                aw8 aw8Var3 = (aw8) obj2;
-                aw8Var3.f = ck0.l;
-                if (aw8Var3.i() > j2) {
-                    j2 = aw8Var3.i();
-                }
-                aw8Var3.a();
-                if (aw8Var3.g != null) {
-                    z = true;
-                }
-            }
-            if (z) {
-                int i4 = 0;
-                while (i4 < arrayList.size()) {
-                    aw8 aw8Var4 = (aw8) arrayList.get(i4);
-                    aw8Var4.a();
-                    if (aw8Var4.g == null) {
-                        arrayList.remove(i4);
-                        i4--;
+        fc5 fc5Var2;
+        fc5 fc5Var3;
+        dy8 dy8Var;
+        TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated;
+        if (fileLocation != null) {
+            ProfileActivity profileActivity = this.a;
+            if (profileActivity.b0.getScaleX() <= 0.96f || !z2) {
+                if (profileActivity.h1 != 0) {
+                    TLRPC.FileLocation fileLocation2 = null;
+                    boolean z5 = false;
+                    z3 = fileLocation2 == null && fileLocation2.local_id == fileLocation.local_id && fileLocation2.volume_id == fileLocation.volume_id && fileLocation2.dc_id == fileLocation.dc_id;
+                    fc5Var = profileActivity.r0;
+                    if (fc5Var != null) {
+                        int realCount = fc5Var.getRealCount();
+                        i2 = 0;
+                        while (i2 < realCount) {
+                            tq5 G = profileActivity.r0.G(i2);
+                            if (G != null && (tL_fileLocationToBeDeprecated = G.f) != null && tL_fileLocationToBeDeprecated.local_id == fileLocation.local_id && tL_fileLocationToBeDeprecated.volume_id == fileLocation.volume_id && G.a == fileLocation.dc_id) {
+                                z3 = true;
+                                break;
+                            }
+                            i2++;
+                        }
                     }
-                    i4++;
+                    i2 = -1;
+                    if (z3) {
+                        ov8 ov8Var = profileActivity.i0;
+                        if (i2 >= 0 && (fc5Var2 = profileActivity.r0) != null && fc5Var2.getVisibility() == 0) {
+                            if (i2 != profileActivity.r0.getRealPosition() && (dy8Var = (fc5Var3 = profileActivity.r0).H0) != null) {
+                                fc5Var3.x(dy8Var.j() + i2, false);
+                            }
+                            ?? currentItemView = profileActivity.r0.getCurrentItemView();
+                            if (currentItemView != 0) {
+                                ov8Var = currentItemView;
+                                z4 = true;
+                                int[] iArr = new int[2];
+                                ov8Var.getLocationInWindow(iArr);
+                                li8 li8Var = new li8();
+                                li8Var.b = iArr[0];
+                                li8Var.c = iArr[1];
+                                li8Var.d = ov8Var;
+                                ImageReceiver imageReceiver = ov8Var.getImageReceiver();
+                                li8Var.a = imageReceiver;
+                                j = profileActivity.h1;
+                                if (j == 0) {
+                                    li8Var.f = j;
+                                } else {
+                                    long j2 = profileActivity.i1;
+                                    if (j2 != 0) {
+                                        li8Var.f = -j2;
+                                    }
+                                }
+                                li8Var.e = imageReceiver.o();
+                                li8Var.g = -1L;
+                                li8Var.h = ov8Var.getImageReceiver().y();
+                                li8Var.k = !z4 ? 1.0f : profileActivity.b0.getScaleX();
+                                li8Var.p = profileActivity.h1 != profileActivity.getUserConfig().n;
+                                if (!z4 && profileActivity.b0.getScaleX() > 0.96f) {
+                                    z5 = true;
+                                }
+                                li8Var.r = z5;
+                                li8Var.s = z4;
+                                return li8Var;
+                            }
+                        }
+                        z4 = false;
+                        int[] iArr2 = new int[2];
+                        ov8Var.getLocationInWindow(iArr2);
+                        li8 li8Var2 = new li8();
+                        li8Var2.b = iArr2[0];
+                        li8Var2.c = iArr2[1];
+                        li8Var2.d = ov8Var;
+                        ImageReceiver imageReceiver2 = ov8Var.getImageReceiver();
+                        li8Var2.a = imageReceiver2;
+                        j = profileActivity.h1;
+                        if (j == 0) {
+                        }
+                        li8Var2.e = imageReceiver2.o();
+                        li8Var2.g = -1L;
+                        li8Var2.h = ov8Var.getImageReceiver().y();
+                        li8Var2.k = !z4 ? 1.0f : profileActivity.b0.getScaleX();
+                        li8Var2.p = profileActivity.h1 != profileActivity.getUserConfig().n;
+                        if (!z4) {
+                            z5 = true;
+                        }
+                        li8Var2.r = z5;
+                        li8Var2.s = z4;
+                        return li8Var2;
+                    }
+                } else {
+                    TLRPC.FileLocation fileLocation22 = null;
+                    boolean z52 = false;
+                    if (fileLocation22 == null) {
+                    }
+                    fc5Var = profileActivity.r0;
+                    if (fc5Var != null) {
+                    }
+                    i2 = -1;
+                    if (z3) {
+                    }
                 }
-            }
-            int size4 = arrayList.size();
-            int i5 = 0;
-            while (i5 < size4) {
-                Object obj3 = arrayList.get(i5);
-                i5++;
-                ((aw8) obj3).e = j2;
             }
         }
-        if (premiumPreviewFragment.e == -1) {
-            int i6 = 0;
-            while (true) {
-                if (i6 >= arrayList.size()) {
-                    break;
-                }
-                if (((aw8) arrayList.get(i6)).a.months == 12) {
-                    premiumPreviewFragment.e = i6;
-                    break;
-                }
-                i6++;
-            }
-            if (premiumPreviewFragment.e == -1) {
-                premiumPreviewFragment.e = 0;
-            }
-        }
-        premiumPreviewFragment.G0(false);
-        this.e.getAdapter().f();
+        return null;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:30:0x00e1  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b() {
-        boolean z;
-        boolean z2;
-        wv8 wv8Var;
-        PremiumPreviewFragment premiumPreviewFragment = this.n;
-        boolean z3 = premiumPreviewFragment.k0;
-        TextView textView = this.a;
-        TextView textView2 = this.b;
-        if (!z3) {
-            textView.setText(fj6.M0(premiumPreviewFragment.t0 ? 2131743643 : 2131743646, null));
-            textView2.setText(nm.X2(fj6.M0((premiumPreviewFragment.getUserConfig().p() || premiumPreviewFragment.t0) ? 2131743644 : 2131743642, null)));
-        } else if (z3) {
-            textView.setText(fj6.M0(premiumPreviewFragment.t0 ? 2131743643 : 2131743667, null));
-            textView2.setText(nm.X2(fj6.M0((premiumPreviewFragment.getUserConfig().p() || premiumPreviewFragment.t0) ? 2131743665 : 2131743662, null)));
-        }
-        textView2.getLayoutParams().width = Math.min(nm.q.x - nm.M(42.0f), an5.a(textView2.getText(), textView2.getPaint()));
-        if (!premiumPreviewFragment.t0) {
-            boolean z4 = z21.a;
-            if (premiumPreviewFragment.d.size() > 1) {
-                z = false;
-                z2 = this.f;
-                wv8Var = this.e;
-                if (z2 || !z) {
-                    wv8Var.setVisibility(z ? 8 : 0);
-                    this.f = true;
-                } else if (wv8Var.getVisibility() == 0 && z && this.h == z) {
-                    ValueAnimator duration = ValueAnimator.ofFloat(1.0f, 0.0f).setDuration(250L);
-                    byte b = 5;
-                    duration.addUpdateListener(new tl(this, wv8Var, duration, b));
-                    duration.addListener(new wa8((Object) this, (Object) wv8Var, b));
-                    duration.setInterpolator(i63.f);
-                    duration.start();
-                }
-                this.h = !z;
-            }
-        }
-        z = true;
-        z2 = this.f;
-        wv8Var = this.e;
-        if (z2) {
-        }
-        wv8Var.setVisibility(z ? 8 : 0);
-        this.f = true;
-        this.h = !z;
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return true;
+    @Override // ei8, ki8
+    public final void g(String str, String str2, boolean z) {
+        this.a.u0.p(str, str2, z);
     }
 }

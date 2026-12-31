@@ -1,30 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import java.util.List;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class r84 {
-    public final double a;
-    public double b;
-    public double c;
+public interface r84 {
+    boolean a(int i, long j);
 
-    public r84(double d) {
-        this.a = d != 0.0d ? Math.exp((-0.6931471805599453d) / d) : 0.0d;
-    }
+    void b(long j, long j2, long j3, List list, lq6[] lq6VarArr);
 
-    public final double a() {
-        double d = this.a;
-        if (d != 0.0d) {
-            double pow = 1.0d - Math.pow(d, this.c);
-            if (pow != 0.0d) {
-                return this.b / pow;
-            }
-        }
-        return this.b;
-    }
+    i8f c();
 
-    public final void b(double d, double d2) {
-        double pow = Math.pow(this.a, d);
-        this.b = (pow * this.b) + ((1.0d - pow) * d2);
-        this.c += d;
-    }
+    int d();
+
+    int e(qq4 qq4Var);
+
+    void enable();
+
+    void f();
+
+    boolean g(long j, ai2 ai2Var, List list);
+
+    void h(boolean z);
+
+    qq4 i(int i);
+
+    int j(int i);
+
+    int k(long j, List list);
+
+    void l();
+
+    int length();
+
+    int m();
+
+    qq4 n();
+
+    int o();
+
+    boolean p(int i, long j);
+
+    void q(float f);
+
+    Object r();
+
+    void s();
+
+    void t();
+
+    int u(int i);
 }

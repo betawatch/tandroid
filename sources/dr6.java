@@ -1,39 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import org.telegram.tgnet.tl.TL_stories;
+import android.os.Trace;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class dr6 extends cg0 {
-    public final /* synthetic */ ule K;
-    public final /* synthetic */ fr6 L;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class dr6 implements apf {
+    public final /* synthetic */ oq6 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ gr6 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dr6(fr6 fr6Var, Context context, ule uleVar) {
-        super(context);
-        this.L = fr6Var;
-        this.K = uleVar;
+    public dr6(gr6 gr6Var, oq6 oq6Var, int i, long j) {
+        this.c = gr6Var;
+        this.a = oq6Var;
+        this.b = i;
     }
 
-    @Override // cg0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        fr6 fr6Var = this.L;
-        jgb jgbVar = fr6Var.R;
-        if (fr6Var.r == null) {
-            super.onDraw(canvas);
-            return;
-        }
-        float M = nm.M(1.0f);
-        jgbVar.F.set(M, M, getMeasuredWidth() - r2, getMeasuredHeight() - r2);
-        jgbVar.a = false;
-        jgbVar.b = false;
-        jgbVar.v = true;
-        jgbVar.o = false;
-        jgbVar.J = this.K;
-        TL_stories.StoryItem storyItem = fr6Var.r;
-        jgbVar.d = storyItem;
-        mgb.h(storyItem.dialogId, canvas, this.a, jgbVar);
+    @Override // apf
+    public final void a(long j) {
+        this.c.S0(this.a, this.b, j);
+    }
+
+    @Override // apf
+    public final void b() {
+        Trace.beginSection("dropVideoBuffer");
+        this.a.c(this.b);
+        Trace.endSection();
+        this.c.Y0(0, 1);
     }
 }

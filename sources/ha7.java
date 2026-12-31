@@ -1,47 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
-import android.util.Log;
-import android.widget.PopupWindow;
-import java.lang.reflect.Method;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class ha7 {
+    public final wk a;
+    public final long b;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class ha7 extends re6 implements s97 {
-    public static final Method X;
-    public kq6 W;
-
-    static {
-        try {
-            if (Build.VERSION.SDK_INT <= 28) {
-                X = PopupWindow.class.getDeclaredMethod("setTouchModal", Boolean.TYPE);
-            }
-        } catch (NoSuchMethodException unused) {
-            Log.i("MenuPopupWindow", "Could not find method setTouchModal() on PopupWindow. Oh well.");
-        }
+    public ha7(wk wkVar, long j) {
+        this.a = wkVar;
+        this.b = j;
     }
 
-    @Override // s97
-    public final void c(p97 p97Var, t97 t97Var) {
-        kq6 kq6Var = this.W;
-        if (kq6Var != null) {
-            kq6Var.c(p97Var, t97Var);
-        }
+    public static ha7 a() {
+        return new ha7(wk.h(0L, xk.a), 0L);
     }
 
-    @Override // s97
-    public final void k(p97 p97Var, t97 t97Var) {
-        kq6 kq6Var = this.W;
-        if (kq6Var != null) {
-            kq6Var.k(p97Var, t97Var);
-        }
+    public static ha7 b(b1d b1dVar) {
+        return b1dVar == null ? a() : new ha7(wk.m(b1dVar.price), b1dVar.schedule_date);
     }
 
-    @Override // re6
-    public final lv3 q(Context context, boolean z) {
-        ga7 ga7Var = new ga7(context, z);
-        ga7Var.setHoverListener(this);
-        return ga7Var;
+    public final b1d c() {
+        b1d b1dVar = new b1d();
+        wk wkVar = this.a;
+        if (wkVar != null && !wkVar.l()) {
+            b1dVar.price = wkVar.q();
+        }
+        long j = this.b;
+        if (j > 0) {
+            b1dVar.schedule_date = (int) j;
+            b1dVar.flags |= 1;
+        }
+        return b1dVar;
     }
 }

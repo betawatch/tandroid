@@ -6,15 +6,15 @@ import java.nio.ByteBuffer;
 import java.util.ArrayDeque;
 import java.util.List;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-final class ExperimentalFfmpegVideoDecoder extends vva {
+final class ExperimentalFfmpegVideoDecoder extends epa {
     public final String r;
     public long s;
     public volatile int t;
     public final ArrayDeque u;
 
-    /* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+    /* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
     private static final class PendingInput {
         public final ByteBuffer a;
         public final long b;
@@ -25,15 +25,15 @@ final class ExperimentalFfmpegVideoDecoder extends vva {
         }
     }
 
-    public ExperimentalFfmpegVideoDecoder(int i, int i2, int i3, int i4, et4 et4Var) {
-        super(new xb3[i], new VideoDecoderOutputBuffer[i2]);
+    public ExperimentalFfmpegVideoDecoder(int i, int i2, int i3, int i4, qq4 qq4Var) {
+        super(new ia3[i], new VideoDecoderOutputBuffer[i2]);
         byte[] bArr;
         this.u = new ArrayDeque();
         String str = FfmpegLibrary.a;
-        String a = FfmpegLibrary.a(et4Var.t);
+        String a = FfmpegLibrary.a(qq4Var.t);
         a.getClass();
         this.r = a;
-        List list = et4Var.w;
+        List list = qq4Var.w;
         int i5 = 0;
         for (int i6 = 0; i6 < list.size(); i6++) {
             i5 += ((byte[]) list.get(i6)).length;
@@ -47,7 +47,7 @@ final class ExperimentalFfmpegVideoDecoder extends vva {
         } else {
             bArr = null;
         }
-        long ffmpegInitialize = ffmpegInitialize(this.r, bArr, i4, et4Var.G, et4Var.A, et4Var.B);
+        long ffmpegInitialize = ffmpegInitialize(this.r, bArr, i4, qq4Var.G, qq4Var.A, qq4Var.B);
         this.s = ffmpegInitialize;
         if (ffmpegInitialize == 0) {
             throw new FfmpegDecoderException("Failed to initialize decoder.");
@@ -67,34 +67,34 @@ final class ExperimentalFfmpegVideoDecoder extends vva {
 
     private native int ffmpegSendPacket(long j, ByteBuffer byteBuffer, int i, long j2);
 
-    @Override // vva
-    public final xb3 f() {
-        return new xb3(2, FfmpegLibrary.b());
+    @Override // epa
+    public final ia3 f() {
+        return new ia3(2, FfmpegLibrary.b());
     }
 
-    @Override // vva
-    public final zb3 g() {
-        return new VideoDecoderOutputBuffer(new yb3() { // from class: androidx.media3.decoder.ffmpeg.a
-            @Override // yb3
-            public final void a(zb3 zb3Var) {
-                ExperimentalFfmpegVideoDecoder.this.o((VideoDecoderOutputBuffer) zb3Var);
+    @Override // epa
+    public final ka3 g() {
+        return new VideoDecoderOutputBuffer(new ja3() { // from class: androidx.media3.decoder.ffmpeg.a
+            @Override // ja3
+            public final void a(ka3 ka3Var) {
+                ExperimentalFfmpegVideoDecoder.this.o((VideoDecoderOutputBuffer) ka3Var);
             }
         });
     }
 
-    @Override // sb3
+    @Override // da3
     public final String getName() {
         return "ffmpeg" + FfmpegLibrary.c() + "-" + this.r;
     }
 
-    @Override // vva
-    public final vb3 h(Throwable th) {
+    @Override // epa
+    public final ga3 h(Throwable th) {
         return new FfmpegDecoderException("Unexpected decode error", th);
     }
 
-    @Override // vva
-    public final vb3 i(xb3 xb3Var, zb3 zb3Var, boolean z) {
-        VideoDecoderOutputBuffer videoDecoderOutputBuffer = (VideoDecoderOutputBuffer) zb3Var;
+    @Override // epa
+    public final ga3 i(ia3 ia3Var, ka3 ka3Var, boolean z) {
+        VideoDecoderOutputBuffer videoDecoderOutputBuffer = (VideoDecoderOutputBuffer) ka3Var;
         if (z) {
             long ffmpegReset = ffmpegReset(this.s);
             this.s = ffmpegReset;
@@ -103,9 +103,9 @@ final class ExperimentalFfmpegVideoDecoder extends vva {
             }
             this.u.clear();
         }
-        ByteBuffer byteBuffer = xb3Var.c;
-        String str = lbf.a;
-        boolean l = l(xb3Var.e);
+        ByteBuffer byteBuffer = ia3Var.c;
+        String str = pjf.a;
+        boolean l = l(ia3Var.e);
         boolean z2 = !l;
         while (!this.u.isEmpty()) {
             PendingInput pendingInput = (PendingInput) this.u.peek();
@@ -120,17 +120,17 @@ final class ExperimentalFfmpegVideoDecoder extends vva {
                 return new FfmpegDecoderException("ffmpegDecode error: (see logcat)");
             }
         }
-        int ffmpegSendPacket2 = ffmpegSendPacket(this.s, byteBuffer, byteBuffer.limit(), xb3Var.e);
+        int ffmpegSendPacket2 = ffmpegSendPacket(this.s, byteBuffer, byteBuffer.limit(), ia3Var.e);
         if (ffmpegSendPacket2 == -3) {
             ArrayDeque arrayDeque = this.u;
-            long j2 = xb3Var.e;
+            long j2 = ia3Var.e;
             byteBuffer.position(0);
             ByteBuffer allocateDirect = ByteBuffer.allocateDirect(byteBuffer.limit());
             allocateDirect.put(byteBuffer);
             allocateDirect.flip();
             arrayDeque.addLast(new PendingInput(j2, allocateDirect));
             if (l) {
-                videoDecoderOutputBuffer.init(xb3Var.e, this.t, null);
+                videoDecoderOutputBuffer.init(ia3Var.e, this.t, null);
             }
             int ffmpegReceiveFrame = ffmpegReceiveFrame(this.s, this.t, videoDecoderOutputBuffer, z2);
             if (ffmpegReceiveFrame == -2) {
@@ -141,7 +141,7 @@ final class ExperimentalFfmpegVideoDecoder extends vva {
                 return null;
             }
             if (l) {
-                videoDecoderOutputBuffer.format = xb3Var.a;
+                videoDecoderOutputBuffer.format = ia3Var.a;
                 return null;
             }
         } else {
@@ -153,7 +153,7 @@ final class ExperimentalFfmpegVideoDecoder extends vva {
                 return new FfmpegDecoderException("ffmpegDecode error: (see logcat)");
             }
             if (l) {
-                videoDecoderOutputBuffer.init(xb3Var.e, this.t, null);
+                videoDecoderOutputBuffer.init(ia3Var.e, this.t, null);
             }
             int ffmpegReceiveFrame2 = ffmpegReceiveFrame(this.s, this.t, videoDecoderOutputBuffer, z2);
             if (ffmpegReceiveFrame2 == -2) {
@@ -163,7 +163,7 @@ final class ExperimentalFfmpegVideoDecoder extends vva {
                 videoDecoderOutputBuffer.shouldBeSkipped = true;
             }
             if (l) {
-                videoDecoderOutputBuffer.format = xb3Var.a;
+                videoDecoderOutputBuffer.format = ia3Var.a;
             }
         }
         return null;
@@ -175,11 +175,11 @@ final class ExperimentalFfmpegVideoDecoder extends vva {
         }
         int ffmpegRenderFrame = ffmpegRenderFrame(this.s, surface, videoDecoderOutputBuffer, videoDecoderOutputBuffer.width, videoDecoderOutputBuffer.height);
         if (ffmpegRenderFrame == -2 || ffmpegRenderFrame == -4) {
-            throw new FfmpegDecoderException(mob.j(ffmpegRenderFrame, "Buffer render error: "));
+            throw new FfmpegDecoderException(loa.k(ffmpegRenderFrame, "Buffer render error: "));
         }
     }
 
-    @Override // vva, sb3
+    @Override // epa, da3
     public final void release() {
         super.release();
         ffmpegRelease(this.s);

@@ -1,19 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.os.CancellationSignal;
-import java.util.concurrent.Executor;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public interface h43 {
-    boolean isAvailableOnDevice();
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class h43 extends AnimatorListenerAdapter {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ k43 e;
 
-    void onCreateCredential(Context context, y23 y23Var, CancellationSignal cancellationSignal, Executor executor, d43 d43Var);
+    public h43(k43 k43Var, boolean z, boolean z2, boolean z3, boolean z4) {
+        this.e = k43Var;
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
+        this.d = z4;
+    }
 
-    void onGetCredential(Context context, lw8 lw8Var, CancellationSignal cancellationSignal, Executor executor, d43 d43Var);
-
-    void onGetCredential(Context context, t05 t05Var, CancellationSignal cancellationSignal, Executor executor, d43 d43Var);
-
-    void onPrepareCredential(t05 t05Var, CancellationSignal cancellationSignal, Executor executor, d43 d43Var);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        k43 k43Var = this.e;
+        k43Var.J = false;
+        if (this.a) {
+            return;
+        }
+        k43Var.d(this.b, this.c, this.d, true);
+    }
 }

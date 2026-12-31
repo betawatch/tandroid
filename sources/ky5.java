@@ -1,23 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class ky5 implements e46 {
-    public static final ky5 a = new ky5();
-    public static final vw8 b = new vw8("kotlin.Int", uw8.d);
+public abstract class ky5 {
+    public static final Integer a;
 
-    @Override // e46
-    public final void b(d50 d50Var, Object obj) {
-        d50Var.d(((Number) obj).intValue());
-    }
-
-    @Override // e46
-    public final Object c(cmi cmiVar) {
-        return Integer.valueOf(cmiVar.d());
-    }
-
-    @Override // e46
-    public final oia d() {
-        return b;
+    static {
+        Integer num;
+        Object obj;
+        Integer num2 = null;
+        try {
+            obj = Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
+        } catch (Throwable unused) {
+        }
+        if (obj instanceof Integer) {
+            num = (Integer) obj;
+            if (num != null && num.intValue() > 0) {
+                num2 = num;
+            }
+            a = num2;
+        }
+        num = null;
+        if (num != null) {
+            num2 = num;
+        }
+        a = num2;
     }
 }

@@ -1,69 +1,73 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.FrameLayout;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nw1 implements ubf {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ boolean f;
-    public final /* synthetic */ String g;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object i;
-    public final /* synthetic */ Object j;
+public final class nw1 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ FrameLayout c;
 
-    public /* synthetic */ nw1(tz1 tz1Var, Object obj, bw6 bw6Var, boolean z, int i, int i2, boolean z2, String str, Object obj2) {
-        this.h = tz1Var;
-        this.b = obj;
-        this.i = bw6Var;
-        this.c = z;
-        this.d = i;
-        this.e = i2;
-        this.f = z2;
-        this.g = str;
-        this.j = obj2;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ nw1(FrameLayout frameLayout, int i, byte b) {
+        this.a = b;
+        this.c = frameLayout;
+        this.b = i;
     }
 
-    @Override // ubf
-    public final void a(Object obj) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        Object obj2 = this.i;
-        Object obj3 = this.h;
+        byte b2 = this.b;
+        FrameLayout frameLayout = this.c;
         switch (b) {
             case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj3;
-                float f = ChatActivityEnterView.s9;
-                yw1 yw1Var = new yw1(chatActivityEnterView, (TLRPC.Document) obj2, this.g, (yb7) this.j, this.c, this.d, this.e, this.b, (Long) obj, this.f);
-                if (!chatActivityEnterView.m2(yw1Var)) {
-                    yw1Var.run();
-                    break;
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) frameLayout;
+                if (b2 == 0) {
+                    chatActivityEnterView.s3 = 0;
                 }
+                chatActivityEnterView.Z0 = null;
+                chatActivityEnterView.z2.setTranslationY(0.0f);
+                chatActivityEnterView.z2.setVisibility(8);
+                chatActivityEnterView.C4.e();
+                vy1 vy1Var = chatActivityEnterView.R3;
+                if (vy1Var != null) {
+                    vy1Var.v(0.0f);
+                }
+                chatActivityEnterView.requestLayout();
+                break;
+            case 1:
+                s24 s24Var = (s24) frameLayout;
+                s24Var.r.setVisibility(b2 == 1 ? 0 : 8);
+                s24Var.h.setVisibility(b2 == 2 ? 0 : 8);
+                s24Var.n.setVisibility(b2 != 3 ? 8 : 0);
                 break;
             default:
-                tz1 tz1Var = (tz1) obj3;
-                yw1 yw1Var2 = new yw1(tz1Var, this.b, (bw6) obj2, this.c, this.d, this.e, this.f, (Long) obj, this.g, this.j);
-                if (!tz1Var.a.m2(yw1Var2)) {
-                    yw1Var2.run();
-                    break;
+                vf5 vf5Var = (vf5) frameLayout;
+                if (!vf5Var.c()) {
+                    vf5Var.b(b2);
                 }
+                vf5Var.h0 = null;
                 break;
         }
     }
 
-    public /* synthetic */ nw1(ChatActivityEnterView chatActivityEnterView, TLRPC.Document document, String str, yb7 yb7Var, boolean z, int i, int i2, Object obj, boolean z2) {
-        this.h = chatActivityEnterView;
-        this.i = document;
-        this.g = str;
-        this.j = yb7Var;
-        this.c = z;
-        this.d = i;
-        this.e = i2;
-        this.b = obj;
-        this.f = z2;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 1:
+                s24 s24Var = (s24) this.c;
+                s24Var.r.setVisibility(0);
+                s24Var.h.setVisibility(0);
+                s24Var.n.setVisibility(0);
+                break;
+            default:
+                super.onAnimationStart(animator);
+                break;
+        }
     }
 }

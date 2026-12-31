@@ -4,34 +4,45 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class f3c extends TLObject {
-    public byte[] hash;
-    public int limit;
-    public long offset;
-
-    public static f3c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (f3c) TLObject.TLdeserialize("fileHash", -207944868 != i ? null : new f3c(), inputSerializedData, i, z);
-    }
+public class f3c extends v2c {
+    public w4c id;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "fileHash";
+        return "inputMediaPhoto";
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.offset = inputSerializedData.readInt64(z);
-        this.limit = inputSerializedData.readInt32(z);
-        this.hash = inputSerializedData.readByteArray(z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.spoiler = TLObject.hasFlag(readInt32, 2);
+        this.live_photo = TLObject.hasFlag(this.flags, 4);
+        this.id = w4c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.ttl_seconds = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.video = c1c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-207944868);
-        outputSerializedData.writeInt64(this.offset);
-        outputSerializedData.writeInt32(this.limit);
-        outputSerializedData.writeByteArray(this.hash);
+        outputSerializedData.writeInt32(-475053004);
+        int flag = TLObject.setFlag(this.flags, 2, this.spoiler);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 4, this.video != null);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.id.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.ttl_seconds);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.video.serializeToStream(outputSerializedData);
+        }
     }
 }

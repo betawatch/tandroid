@@ -1,11 +1,151 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class pif {
-    public final zc a;
+import android.view.View;
+import java.util.HashSet;
 
-    public pif(zc zcVar) {
-        this.a = zcVar;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class pif implements gb9, ib9 {
+    public final /* synthetic */ qif a;
+
+    public /* synthetic */ pif(qif qifVar) {
+        this.a = qifVar;
+    }
+
+    @Override // gb9
+    public final void e(float f, float f2, int i, View view) {
+        long j;
+        qif qifVar = this.a;
+        os0 os0Var = qifVar.X1;
+        yl7 yl7Var = qifVar.T1;
+        HashSet hashSet = qifVar.a2;
+        if (view instanceof rre) {
+            ib5 ib5Var = qifVar.q2;
+            if (ib5Var != null) {
+                ib5Var.run();
+                qifVar.dismiss();
+                return;
+            }
+            return;
+        }
+        if (view instanceof b7a) {
+            b7a b7aVar = (b7a) view;
+            s8d user = b7aVar.getUser();
+            iqb chat = b7aVar.getChat();
+            if (user != null) {
+                j = user.id;
+            } else if (chat == null) {
+                return;
+            } else {
+                j = -chat.id;
+            }
+            boolean z = false;
+            byte b = 1;
+            if (hashSet.isEmpty()) {
+                hashSet.add(Long.valueOf(j));
+                rjf rjfVar = qifVar.s2;
+                if (rjfVar != null) {
+                    xg2 xg2Var = qifVar.W1;
+                    if (xg2Var != null && xg2Var.a.q) {
+                        z = true;
+                    }
+                    rjfVar.a(Boolean.valueOf(z), hashSet);
+                    qifVar.s2 = null;
+                }
+                qifVar.dismiss();
+                return;
+            }
+            boolean z2 = !hashSet.isEmpty();
+            if (hashSet.contains(Long.valueOf(j))) {
+                hashSet.remove(Long.valueOf(j));
+            } else {
+                hashSet.add(Long.valueOf(j));
+                qifVar.g2.put(Long.valueOf(j), user);
+            }
+            if (hashSet.size() == qifVar.X0() + 1) {
+                hashSet.remove(Long.valueOf(j));
+                qifVar.Z0();
+                return;
+            }
+            boolean isEmpty = hashSet.isEmpty();
+            boolean z3 = !isEmpty;
+            if (z2 != z3) {
+                os0Var.setVisibility(0);
+                os0Var.animate().alpha(!isEmpty ? 1.0f : 0.0f).translationY(isEmpty ? pm.M(12.0f) : 0.0f).setInterpolator(t43.h).setDuration(320L).withEndAction(isEmpty ? new jif(qifVar, b) : null).start();
+                j6a j6aVar = qifVar.i2;
+                boolean z4 = !z3;
+                if (j6aVar.H != z4) {
+                    j6aVar.H = z4;
+                    pm.e0(j6aVar.f, new h6a(z4));
+                }
+            }
+            qifVar.U0();
+            yl7Var.b(true, hashSet, new jif(qifVar, (byte) 2), null);
+            qifVar.c1(true, true);
+            qifVar.V0();
+        }
+    }
+
+    @Override // gb9
+    public final boolean u(View view) {
+        return false;
+    }
+
+    public /* synthetic */ pif(qif qifVar, i63 i63Var, int i) {
+        this.a = qifVar;
+    }
+
+    @Override // ib9
+    public final void g() {
+    }
+
+    @Override // ib9
+    public final void h(float f) {
+    }
+
+    @Override // gb9
+    public final void o(View view, float f, float f2) {
+    }
+
+    @Override // ib9
+    public final boolean e(float f, float f2, int i, View view) {
+        qif qifVar = this.a;
+        os0 os0Var = qifVar.X1;
+        HashSet hashSet = qifVar.a2;
+        if (!(view instanceof b7a)) {
+            return false;
+        }
+        b7a b7aVar = (b7a) view;
+        s8d user = b7aVar.getUser();
+        long j = user != null ? user.id : -b7aVar.getChat().id;
+        boolean z = !hashSet.isEmpty();
+        if (hashSet.contains(Long.valueOf(j))) {
+            hashSet.remove(Long.valueOf(j));
+        } else {
+            hashSet.add(Long.valueOf(j));
+            qifVar.g2.put(Long.valueOf(j), user);
+        }
+        if (hashSet.size() == qifVar.X0() + 1) {
+            hashSet.remove(Long.valueOf(j));
+            qifVar.Z0();
+            return true;
+        }
+        boolean isEmpty = hashSet.isEmpty();
+        boolean z2 = !isEmpty;
+        if (z != z2) {
+            os0Var.setVisibility(0);
+            os0Var.animate().alpha(!isEmpty ? 1.0f : 0.0f).translationY(isEmpty ? pm.M(12.0f) : 0.0f).setInterpolator(t43.h).setDuration(320L).withEndAction(isEmpty ? new jif(qifVar, (byte) 6) : null).start();
+            j6a j6aVar = qifVar.i2;
+            boolean z3 = !z2;
+            if (j6aVar.H != z3) {
+                j6aVar.H = z3;
+                pm.e0(j6aVar.f, new h6a(z3));
+            }
+        }
+        qifVar.U0();
+        qifVar.T1.b(true, hashSet, new jif(qifVar, (byte) 8), null);
+        qifVar.c1(true, true);
+        qifVar.V0();
+        return true;
     }
 }

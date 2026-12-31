@@ -1,54 +1,61 @@
 // default package
 
-import java.util.Arrays;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class mz4 {
-    public final byte a;
-    public final int b;
-    public final String c;
-    public final py4 d;
-    public py4[] e;
-    public int f;
-    public int g = -1;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class mz4 extends FrameLayout {
+    public final gz4 a;
+    public final iz4 b;
+    public final /* synthetic */ nz4 c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public mz4(int i, int i2, String str, py4 py4Var, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = str;
-        this.d = py4Var;
-        this.e = new py4[Math.max(1, i3)];
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mz4(nz4 nz4Var, Context context) {
+        super(context);
+        int i = nz4Var.y1;
+        this.c = nz4Var;
+        int i2 = nz4.U1;
+        gz4 gz4Var = new gz4(context, nz4Var.K0);
+        this.a = gz4Var;
+        addView(gz4Var, g2i.d(18, 18.0f, 19, 20.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 16.0f);
+        textView.setTextColor(nz4Var.x1);
+        textView.setText(rf6.M0(2131745193, null));
+        addView(textView, g2i.d(-2, -2.0f, 19, 54.0f, 0.0f, 0.0f, 0.0f));
+        byte b = nz4Var.k1;
+        if (b != 0 && nz4Var.o1 != Integer.MAX_VALUE) {
+            gz4Var.setVisibility(8);
+            textView.setVisibility(8);
+        }
+        TextView textView2 = new TextView(context);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setTextColor(i);
+        textView2.setGravity(16);
+        textView2.setPadding(pm.M(8.0f), 0, pm.M(14.0f), 0);
+        textView2.setText(rf6.M0(2131745666, null));
+        textView2.setOnClickListener(new dg3(this, (byte) 28));
+        addView(textView2, g2i.d(-2, -1.0f, 5, 0.0f, 0.0f, 6.0f, 0.0f));
+        textView2.setVisibility(b == 0 ? 0 : 8);
+        iz4 iz4Var = this.b;
+        if (iz4Var != null) {
+            iz4Var.b(nz4Var.w1, false);
+            return;
+        }
+        iz4 iz4Var2 = new iz4(i);
+        this.b = iz4Var2;
+        iz4Var2.b(nz4Var.w1, false);
+        this.b.setBounds(0, 0, pm.M(18.0f), pm.M(18.0f));
+        textView2.setCompoundDrawables(null, null, this.b, null);
+        textView2.setCompoundDrawablePadding(pm.M(2.0f));
     }
 
-    public final void a(py4 py4Var) {
-        if (py4Var.c && this.g < 0) {
-            this.g = this.f;
-        }
-        int i = this.f;
-        py4[] py4VarArr = this.e;
-        if (i == py4VarArr.length) {
-            py4VarArr = (py4[]) Arrays.copyOf(py4VarArr, i << 1);
-            this.e = py4VarArr;
-        }
-        int i2 = this.f;
-        this.f = i2 + 1;
-        py4VarArr[i2] = py4Var;
-    }
-
-    public final my4 b(boolean z) {
-        py4[] py4VarArr;
-        int i;
-        int i2;
-        if (!z || (i = this.g) <= 0 || i >= (i2 = this.f)) {
-            int i3 = this.f;
-            py4[] py4VarArr2 = this.e;
-            py4VarArr = i3 == py4VarArr2.length ? py4VarArr2 : (py4[]) Arrays.copyOf(py4VarArr2, i3);
-        } else {
-            py4[] py4VarArr3 = this.e;
-            py4VarArr = oz4.e(py4VarArr3, i, py4VarArr3, i, i2);
-        }
-        return new my4(this.a, this.b, this.c, this.d, py4VarArr);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 }

@@ -1,39 +1,34 @@
 // default package
 
-import java.io.File;
-import java.util.LinkedHashSet;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class u93 extends y56 implements vw4 {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ pa3 c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class u93 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ w93 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ u93(pa3 pa3Var, byte b) {
-        super(0);
-        this.b = b;
-        this.c = pa3Var;
+    public /* synthetic */ u93(w93 w93Var, byte b) {
+        this.a = b;
+        this.b = w93Var;
     }
 
-    @Override // vw4
-    public final Object invoke() {
-        switch (this.b) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, jxb jxbVar) {
+        byte b = this.a;
+        byte b2 = 1;
+        w93 w93Var = this.b;
+        switch (b) {
             case 0:
-                return ((zh4) this.c.j.getValue()).c;
+                q6e q6eVar = new q6e();
+                q6eVar.suggestion = "VALIDATE_PASSWORD";
+                q6eVar.peer = new p4c();
+                w93Var.getConnectionsManager().sendRequest(q6eVar, new u93(w93Var, b2));
+                break;
             default:
-                wh4 wh4Var = this.c.a;
-                File canonicalFile = ((File) wh4Var.c.invoke()).getCanonicalFile();
-                synchronized (wh4.e) {
-                    String absolutePath = canonicalFile.getAbsolutePath();
-                    LinkedHashSet linkedHashSet = wh4.d;
-                    if (linkedHashSet.contains(absolutePath)) {
-                        throw new IllegalStateException(("There are multiple DataStores active for the same file: " + absolutePath + ". You should either maintain your DataStore as a singleton or confirm that there is no two DataStore's active on the same file (by confirming that the scope is cancelled).").toString());
-                    }
-                    absolutePath.getClass();
-                    linkedHashSet.add(absolutePath);
-                }
-                return new zh4(canonicalFile, wh4Var.a, (oy5) wh4Var.b.invoke(canonicalFile), new vh4(canonicalFile, (byte) 0));
+                w93Var.getMessagesController().c3(true);
+                break;
         }
     }
 }

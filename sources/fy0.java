@@ -1,93 +1,58 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class fy0 extends hx0 {
-    public final /* synthetic */ byte X0;
-    public final /* synthetic */ Object Y0;
+public final /* synthetic */ class fy0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sy0 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ fy0(Object obj, Context context, ule uleVar, int i, byte b) {
-        super(i, uleVar, context, true);
-        this.X0 = b;
-        this.Y0 = obj;
+    public /* synthetic */ fy0(sy0 sy0Var, byte b) {
+        this.a = b;
+        this.b = sy0Var;
     }
 
-    @Override // hx0
-    public final void B(boolean z, String str) {
-        switch (this.X0) {
-            case 0:
-                ny0 ny0Var = (ny0) this.Y0;
-                Paint paint = ny0Var.U;
-                if (z) {
-                    ny0Var.i();
-                    ny0Var.c1.a(ny0Var.o() ? ny0Var.A0.e : faf.r(mk7.w1(ny0Var.L).b2(Long.valueOf(ny0Var.M))), str);
-                    ny0Var.c1.b(nm.B(paint.getColor()) <= 0.721f, false);
-                    ny0Var.c1.setBackgroundColor(paint.getColor());
-                    ny0Var.b1 = str;
-                }
-                lx lxVar = ny0Var.c1;
-                ny0Var.a1 = z;
-                nm.Y3(lxVar, z, 1.0f, true, false);
-                invalidate();
-                break;
-        }
-    }
-
-    @Override // hx0
-    public final void H(dx0 dx0Var) {
-        byte b = this.X0;
-        Object obj = this.Y0;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        sy0 sy0Var = this.b;
         switch (b) {
             case 0:
-                ny0 ny0Var = (ny0) obj;
-                ny0Var.x.setWebView(dx0Var);
-                qt0 qt0Var = ny0Var.G0;
-                if (qt0Var != null) {
-                    qt0Var.k = dx0Var;
-                }
-                ny0Var.r0.setWebView(dx0Var);
-                ny0Var.K();
+                jy0 jy0Var = sy0Var.c;
+                pm.F2(jy0Var);
+                sy0Var.i1.getLayoutContainer().addView(jy0Var);
                 break;
-            default:
-                ((q32) obj).a0.setWebView(dx0Var);
-                break;
-        }
-    }
-
-    @Override // hx0
-    public final void I(dx0 dx0Var) {
-        switch (this.X0) {
-            case 0:
-                ny0 ny0Var = (ny0) this.Y0;
-                qt0 qt0Var = ny0Var.G0;
-                if (qt0Var != null && qt0Var.k == dx0Var) {
-                    qt0Var.k = null;
-                    qt0Var.b();
-                }
-                ny0Var.r0.setWebView(null);
-                break;
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.X0) {
             case 1:
-                if (motionEvent.getAction() == 0) {
-                    q32 q32Var = (q32) this.Y0;
-                    if (!q32Var.f0) {
-                        q32Var.f0 = true;
-                        q32Var.M.O();
-                    }
+                sy0Var.dismiss();
+                break;
+            case 2:
+                try {
+                    sy0Var.C();
+                    break;
+                } catch (Exception e) {
+                    qe4.g(e, true);
+                    return;
                 }
-                return super.dispatchTouchEvent(motionEvent);
+            case 3:
+                sy0Var.dismiss();
+                e T = LaunchActivity.T();
+                if (T != null) {
+                    T.presentFragment(new PremiumPreviewFragment(0, "create_bot"));
+                    break;
+                }
+                break;
+            case 4:
+                sy0Var.dismiss();
+                ws7.f(zhf.w0).k(ws7.W2, new Object[0]);
+                pm.i3(new uj6((byte) 20), 220L);
+                break;
             default:
-                return super.dispatchTouchEvent(motionEvent);
+                sy0Var.e0 = true;
+                sy0Var.f0 = true;
+                break;
         }
     }
 }

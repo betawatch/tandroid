@@ -1,30 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class f64 implements y2a {
-    @Override // y2a
-    public final int a() {
-        return 0;
+public abstract class f64 extends xx2 {
+    public static final /* synthetic */ int f = 0;
+    public long c;
+    public boolean d;
+    public wt e;
+
+    public final void i(boolean z) {
+        long j = this.c - (z ? 4294967296L : 1L);
+        this.c = j;
+        if (j > 0 || !this.d) {
+            return;
+        }
+        shutdown();
     }
 
-    @Override // y2a
-    public final boolean d() {
+    public final void j(boolean z) {
+        this.c = (z ? 4294967296L : 1L) + this.c;
+        if (z) {
+            return;
+        }
+        this.d = true;
+    }
+
+    public abstract long l();
+
+    public final boolean m() {
+        wt wtVar = this.e;
+        if (wtVar == null) {
+            return false;
+        }
+        ar3 ar3Var = (ar3) (wtVar.isEmpty() ? null : wtVar.removeFirst());
+        if (ar3Var == null) {
+            return false;
+        }
+        ar3Var.run();
         return true;
     }
 
-    @Override // y2a
-    public final int o(long j) {
-        return 0;
-    }
-
-    @Override // y2a
-    public final int p(ey3 ey3Var, xb3 xb3Var, int i) {
-        xb3Var.setFlags(4);
-        return -4;
-    }
-
-    @Override // y2a
-    public final void e() {
-    }
+    public abstract void shutdown();
 }

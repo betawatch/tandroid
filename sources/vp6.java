@@ -1,61 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class vp6 extends rt4 {
-    public final /* synthetic */ byte f;
+public final class vp6 {
+    public long a;
+    public int b;
+    public int c;
+    public Object d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ vp6(dqe dqeVar, byte b) {
-        super(dqeVar);
-        this.f = b;
-    }
-
-    @Override // rt4, dqe
-    public final int e(int i, int i2, boolean z) {
-        switch (this.f) {
-            case 0:
-                dqe dqeVar = this.e;
-                int e = dqeVar.e(i, i2, z);
-                return e == -1 ? dqeVar.a(z) : e;
-            default:
-                return super.e(i, i2, z);
+    public final long a() {
+        int i;
+        long j = this.a;
+        if (j == -1 || j == 0) {
+            return -9223372036854775807L;
         }
-    }
-
-    @Override // rt4, dqe
-    public final aqe f(int i, aqe aqeVar, boolean z) {
-        switch (this.f) {
-            case 1:
-                super.f(i, aqeVar, z);
-                aqeVar.f = true;
-                return aqeVar;
-            default:
-                return super.f(i, aqeVar, z);
+        ql7 ql7Var = (ql7) this.d;
+        long j2 = j * ql7Var.g;
+        if (this.b != -1 && (i = this.c) != -1) {
+            j2 -= r5 + i;
         }
-    }
-
-    @Override // rt4, dqe
-    public final int k(int i, int i2, boolean z) {
-        switch (this.f) {
-            case 0:
-                dqe dqeVar = this.e;
-                int k = dqeVar.k(i, i2, z);
-                return k == -1 ? dqeVar.c(z) : k;
-            default:
-                return super.k(i, i2, z);
+        if (j2 > 0) {
+            return pjf.e0(ql7Var.d, j2 - 1);
         }
-    }
-
-    @Override // rt4, dqe
-    public final cqe m(int i, cqe cqeVar, long j) {
-        switch (this.f) {
-            case 1:
-                super.m(i, cqeVar, j);
-                cqeVar.j = true;
-                return cqeVar;
-            default:
-                return super.m(i, cqeVar, j);
-        }
+        return -9223372036854775807L;
     }
 }

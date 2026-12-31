@@ -1,29 +1,38 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class doe extends noa {
-    public final /* synthetic */ sv8 T2;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class doe extends TLMethod {
+    public String bg_nft_address;
+    private int flags;
+    public ArrayList<h8c> stickers;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public doe(sv8 sv8Var, Activity activity, String str, String str2) {
-        super(activity, null, str, false, str2, false, null);
-        this.T2 = sv8Var;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return oud.a(inputSerializedData, i, z);
     }
 
-    @Override // noa
-    public final void H0(sp6 sp6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (z) {
-            int m = sp6Var.m();
-            ooe ooeVar = (ooe) this.T2.b;
-            if (m == 1) {
-                ooeVar.q0.m(((g0c) sp6Var.n(0)).id, Integer.valueOf(i), 61);
-            } else {
-                ooeVar.q0.k(0L, 61, Integer.valueOf(i), Integer.valueOf(sp6Var.m()), null, null);
-            }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "wallet.setCardStickers";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(109382060);
+        int flag = TLObject.setFlag(this.flags, 1, this.bg_nft_address != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        Vector.serialize(outputSerializedData, this.stickers);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.bg_nft_address);
         }
     }
 }

@@ -1,27 +1,16 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
+import android.os.IBinder;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class d1h extends c4 {
-    public static final Parcelable.Creator<d1h> CREATOR = new pvg((byte) 23);
-    public final int a;
-    public final ArrayList b;
-
-    public d1h(int i, ArrayList arrayList) {
-        this.a = i;
-        this.b = arrayList;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        n0i.p(parcel, 3, this.b);
-        n0i.s(parcel, r);
+public abstract class d1h extends vog implements o6h {
+    public static o6h asInterface(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.flags.IFlagProvider");
+        return queryLocalInterface instanceof o6h ? (o6h) queryLocalInterface : new xug(iBinder);
     }
 }

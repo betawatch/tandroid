@@ -1,26 +1,36 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.HashSet;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class muf extends c4 {
-    public static final Parcelable.Creator<muf> CREATOR = new w5i((byte) 9);
-    public String a;
-    public String b;
-    public rpe c;
-    public n9f d;
-    public n9f e;
+public final /* synthetic */ class muf implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ HashSet c;
+    public final /* synthetic */ String d;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.l(parcel, 2, this.a);
-        n0i.l(parcel, 3, this.b);
-        n0i.k(parcel, 4, this.c, i);
-        n0i.k(parcel, 5, this.d, i);
-        n0i.k(parcel, 6, this.e, i);
-        n0i.s(parcel, r);
+    public /* synthetic */ muf(VoIPService voIPService, HashSet hashSet, String str, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = hashSet;
+        this.d = str;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.d;
+        HashSet hashSet = this.c;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$startConferenceGroupCall$45(hashSet, str);
+                break;
+            default:
+                voIPService.lambda$startConferenceGroupCall$53(hashSet, str);
+                break;
+        }
     }
 }

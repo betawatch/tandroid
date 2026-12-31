@@ -1,35 +1,49 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final class o5e extends TLMethod {
-    public boolean exclude_featured;
+    public boolean bots;
+    public boolean broadcasts;
     private int flags;
-    public long hash;
+    public int limit;
     public String q;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ved.a(inputSerializedData, i, z);
+        fid fidVar;
+        if (-1290580579 != i) {
+            fidVar = null;
+        } else {
+            fidVar = new fid();
+            fidVar.my_results = new ArrayList<>();
+            fidVar.results = new ArrayList<>();
+            fidVar.chats = new ArrayList<>();
+            fidVar.users = new ArrayList<>();
+        }
+        return (fid) TLObject.TLdeserialize("contacts.found", fidVar, inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.searchStickerSets";
+        return "contacts.search";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(896555914);
-        int flag = TLObject.setFlag(this.flags, 1, this.exclude_featured);
+        outputSerializedData.writeInt32(99978511);
+        int flag = TLObject.setFlag(this.flags, 1, this.broadcasts);
         this.flags = flag;
-        outputSerializedData.writeInt32(flag);
+        int flag2 = TLObject.setFlag(flag, 2, this.bots);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
         outputSerializedData.writeString(this.q);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

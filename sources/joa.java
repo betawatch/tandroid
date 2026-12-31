@@ -1,59 +1,237 @@
 // default package
 
-import android.content.Context;
+import android.content.SharedPreferences;
+import android.util.Base64;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class joa extends to3 {
-    public final /* synthetic */ koa n;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class joa {
+    public static final String[] j = {"AUTH_KEY_UNREGISTERED", "SESSION_REVOKED", "USER_DEACTIVATED", "BAD_REQUEST", "UNAUTHORIZED", "INTERNAL"};
+    public final int a;
+    public boolean b;
+    public final ArrayList c;
+    public int d;
+    public int e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public Object i;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public joa(koa koaVar, Context context, int i, ule uleVar) {
-        super(i, uleVar, context, true, true);
-        this.n = koaVar;
+    public joa(int i, boolean z) {
+        this.c = new ArrayList();
+        this.i = new ArrayList();
+        this.d = 1;
+        this.e = 10;
+        this.a = i;
+        this.b = z;
     }
 
-    @Override // to3, gh9
-    public final void t(ci9 ci9Var, int i) {
-        bxb bxbVar;
-        um5 um5Var = (um5) ci9Var.a;
-        noa noaVar = this.n.O;
-        k2d k2dVar = null;
-        if (noaVar.b2 || noaVar.c2) {
-            int i2 = yle.Wg;
-            int i3 = yle.Og;
-            ane.X(um5Var.b, i2, null);
-            um5Var.L = i3;
-            um5Var.w.b(yle.v5, i3, yle.w5);
+    public static String h(jxb jxbVar) {
+        String str;
+        if (jxbVar == null || (str = jxbVar.text) == null) {
+            return null;
         }
-        mvc mvcVar = (mvc) zz6.e0(noaVar.a).m1.get(i);
-        ukc ukcVar = mvcVar.peer;
-        long j = ukcVar.user_id;
-        if (j != 0) {
-            k2dVar = mk7.w1(noaVar.a).b2(Long.valueOf(mvcVar.peer.user_id));
-            bxbVar = null;
-        } else {
-            long j2 = ukcVar.channel_id;
-            if (j2 != 0) {
-                j = -j2;
-                bxbVar = mk7.w1(noaVar.a).O0(Long.valueOf(mvcVar.peer.channel_id));
-            } else {
-                long j3 = ukcVar.chat_id;
-                if (j3 != 0) {
-                    j = -j3;
-                    bxbVar = mk7.w1(noaVar.a).O0(Long.valueOf(mvcVar.peer.chat_id));
-                } else {
-                    bxbVar = null;
-                    j = 0;
-                }
+        int i = 0;
+        boolean z = str.matches("FLOOD_WAIT_[0-9]{1,9}") || str.matches("(SIM_BIND|PHONE_CODE)_[A-Z0-9_]{1,25}");
+        while (!z) {
+            if (i >= 6) {
+                return "other";
+            }
+            z = j[i].equals(str);
+            i++;
+        }
+        return "error:".concat(str);
+    }
+
+    public final void a(g6c g6cVar) {
+        if (this.g || !f()) {
+            return;
+        }
+        d(g6cVar);
+        l();
+    }
+
+    public final void b() {
+        this.c.clear();
+        this.h = false;
+        this.b = true;
+        i().edit().remove("queue").remove("flush").apply();
+    }
+
+    public final void c() {
+        long currentTimeMillis = System.currentTimeMillis();
+        ArrayList arrayList = this.c;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            long j2 = currentTimeMillis - ((ioa) arrayList.get(size)).a;
+            if (j2 > 2592000000L || j2 < -2592000000L) {
+                arrayList.remove(size);
             }
         }
-        boolean z = j == um5Var.getDialogId();
-        um5Var.setTag(Long.valueOf(j));
-        um5Var.a(j, true, k2dVar != null ? faf.k(k2dVar, true) : bxbVar != null ? bxbVar.title : "");
-        boolean z2 = noaVar.O1.h(j) >= 0;
-        if (um5Var.x) {
-            um5Var.w.a(z2, z);
+    }
+
+    public final void d(g6c g6cVar) {
+        String str;
+        e();
+        c();
+        ioa ioaVar = new ioa(System.currentTimeMillis(), g6cVar);
+        ArrayList arrayList = this.c;
+        arrayList.add(ioaVar);
+        while (arrayList.size() > 20) {
+            arrayList.remove(0);
         }
+        String str2 = g6cVar.trigger;
+        if (!"foreground".equals(str2) && !"resume".equals(str2) && !"background".equals(str2)) {
+            this.h = true;
+        }
+        j();
+        StringBuilder sb = new StringBuilder("queued ");
+        sb.append(g6cVar.trigger);
+        String str3 = "";
+        if (g6cVar.ui_event != null) {
+            str = "/" + g6cVar.ui_event;
+        } else {
+            str = "";
+        }
+        sb.append(str);
+        if (g6cVar.reason != null) {
+            str3 = " reason=" + g6cVar.reason;
+        }
+        sb.append(str3);
+        sb.append(", pending ");
+        sb.append(arrayList.size());
+        g(sb.toString());
+    }
+
+    public final void e() {
+        g6c g6cVar;
+        ArrayList arrayList = this.c;
+        if (this.b) {
+            return;
+        }
+        this.b = true;
+        this.h = i().getBoolean("flush", false);
+        SerializedData serializedData = null;
+        String string = i().getString("queue", null);
+        if (string == null) {
+            return;
+        }
+        try {
+            SerializedData serializedData2 = new SerializedData(Base64.decode(string, 0));
+            try {
+                int readInt32 = serializedData2.readInt32(true);
+                for (int i = 0; i < readInt32; i++) {
+                    long readInt64 = serializedData2.readInt64(true);
+                    int readInt322 = serializedData2.readInt32(true);
+                    if (-900221194 != readInt322) {
+                        int i2 = g6c.a;
+                        g6cVar = null;
+                    } else {
+                        g6cVar = new g6c();
+                    }
+                    g6c g6cVar2 = (g6c) TLObject.TLdeserialize("inputSimBindDiagnosticEvent", g6cVar, (InputSerializedData) serializedData2, readInt322, true);
+                    if (g6cVar2 != null) {
+                        arrayList.add(new ioa(readInt64, g6cVar2));
+                    }
+                }
+                serializedData2.cleanup();
+            } catch (Throwable th) {
+                th = th;
+                serializedData = serializedData2;
+                try {
+                    qe4.g(th, true);
+                    arrayList.clear();
+                    c();
+                } finally {
+                    if (serializedData != null) {
+                        serializedData.cleanup();
+                    }
+                }
+            }
+        } catch (Throwable th2) {
+            th = th2;
+        }
+        c();
+    }
+
+    public final boolean f() {
+        return gg7.w1(this.a).r4.B.f;
+    }
+
+    public final void g(String str) {
+        if (n21.a) {
+            qe4.b("simbind" + this.a + " diag: " + str);
+        }
+    }
+
+    public final SharedPreferences i() {
+        return vp1.l(new StringBuilder("simbind_diag"), this.a, a.b, 0);
+    }
+
+    public final void j() {
+        ArrayList arrayList = this.c;
+        int i = 0;
+        if (arrayList.isEmpty()) {
+            this.h = false;
+            i().edit().remove("queue").remove("flush").apply();
+            return;
+        }
+        SerializedData serializedData = new SerializedData();
+        serializedData.writeInt32(arrayList.size());
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ioa ioaVar = (ioa) obj;
+            serializedData.writeInt64(ioaVar.a);
+            ioaVar.b.serializeToStream(serializedData);
+        }
+        i().edit().putString("queue", Base64.encodeToString(serializedData.toByteArray(), 2)).putBoolean("flush", this.h).apply();
+        serializedData.cleanup();
+    }
+
+    public final boolean k(lea leaVar) {
+        c();
+        ArrayList arrayList = this.c;
+        if (arrayList.isEmpty()) {
+            return false;
+        }
+        nxd nxdVar = new nxd();
+        nxdVar.events = new ArrayList<>();
+        HashSet hashSet = new HashSet();
+        for (int i = 0; i < arrayList.size() && i < 20; i++) {
+            nxdVar.events.add(((ioa) arrayList.get(i)).b);
+            hashSet.add(((ioa) arrayList.get(i)).b.event_id);
+        }
+        this.f = true;
+        g("upload " + nxdVar.events.size());
+        ConnectionsManager.getInstance(this.a).sendRequest(nxdVar, new z78((Object) this, (Object) hashSet, (Object) leaVar, (byte) 18), 2);
+        return true;
+    }
+
+    public final void l() {
+        int currentTime;
+        if (this.f || this.g || !f()) {
+            return;
+        }
+        e();
+        ArrayList arrayList = this.c;
+        if (arrayList.isEmpty() || (currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime()) < this.e || currentTime < this.d) {
+            return;
+        }
+        if (this.h || arrayList.size() >= 20 || System.currentTimeMillis() - ((ioa) arrayList.get(0)).a >= 86400000) {
+            k(null);
+        }
+    }
+
+    public joa(int i) {
+        this.c = new ArrayList();
+        this.a = i;
     }
 }

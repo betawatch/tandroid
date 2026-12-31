@@ -1,36 +1,90 @@
 // default package
 
 import android.app.Activity;
-import android.graphics.Rect;
-import android.view.View;
-import androidx.core.widget.NestedScrollView;
-import org.telegram.ui.ActionBar.a;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.widget.FrameLayout;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class oh8 extends NestedScrollView {
-    public View c0;
-    public final /* synthetic */ rh8 d0;
+public final class oh8 extends j26 {
+    public boolean X1;
+    public final /* synthetic */ PhotoViewer Y1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oh8(rh8 rh8Var, Activity activity) {
-        super(activity);
-        this.d0 = rh8Var;
+    public oh8(PhotoViewer photoViewer, Context context, Activity activity, int i, Bitmap bitmap, Bitmap bitmap2, int i2, ArrayList arrayList, wr6 wr6Var, ef8 ef8Var, wue wueVar) {
+        super(context, activity, i, bitmap, bitmap2, i2, arrayList, wr6Var, ef8Var, wueVar);
+        this.Y1 = photoViewer;
     }
 
-    @Override // androidx.core.widget.NestedScrollView
-    public final int c(Rect rect) {
-        if (this.c0 == null || this.d0.m1.getTop() != getPaddingTop()) {
-            return 0;
+    @Override // j26
+    public final FrameLayout getCaptionsBulletinContainer() {
+        return this.Y1.i0;
+    }
+
+    @Override // j26
+    public final long getCaptionsTrimEnd() {
+        sg8 sg8Var = this.Y1.g8;
+        if (sg8Var == null) {
+            return 0L;
         }
-        int c = super.c(rect);
-        int currentActionBarHeight = a.getCurrentActionBarHeight() - (((this.c0.getTop() - getScrollY()) + rect.top) + c);
-        return currentActionBarHeight > 0 ? nu8.C(10.0f, currentActionBarHeight, c) : c;
+        return (long) (sg8Var.getRightProgress() * r3.y0());
     }
 
-    @Override // androidx.core.widget.NestedScrollView, android.view.ViewGroup, android.view.ViewParent
-    public final void requestChildFocus(View view, View view2) {
-        this.c0 = view2;
-        super.requestChildFocus(view, view2);
+    @Override // j26
+    public final long getCaptionsTrimStart() {
+        sg8 sg8Var = this.Y1.g8;
+        if (sg8Var == null) {
+            return 0L;
+        }
+        return (long) (sg8Var.getLeftProgress() * r3.y0());
+    }
+
+    @Override // j26
+    public final File getCaptionsVideoFile() {
+        int i;
+        PhotoViewer photoViewer = this.Y1;
+        if (!photoViewer.v1 || photoViewer.g5 == null || (i = photoViewer.g2) == 1 || i == 11) {
+            return null;
+        }
+        return new File(photoViewer.g5);
+    }
+
+    @Override // j26
+    public final long getCaptionsVideoPosition() {
+        bof bofVar = this.Y1.J2;
+        if (bofVar != null) {
+            return bofVar.S();
+        }
+        return 0L;
+    }
+
+    @Override // j26
+    public final int getPKeyboardHeight() {
+        d16 d16Var = this.Y1.O1;
+        if (d16Var != null) {
+            return d16Var.l;
+        }
+        return 0;
+    }
+
+    @Override // j26
+    public final void k0(boolean z) {
+        PhotoViewer photoViewer = this.Y1;
+        if (photoViewer.J2 != null) {
+            photoViewer.K2 = false;
+            photoViewer.n();
+            if (z) {
+                photoViewer.J2.f0();
+            } else {
+                if (photoViewer.T0()) {
+                    return;
+                }
+                photoViewer.J2.g0();
+            }
+        }
     }
 }

@@ -1,51 +1,37 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final class vbe extends TLMethod {
-    public y6c call;
-    private int flags;
-    public Boolean join_muted;
-    public Boolean messages_enabled;
-    public boolean reset_invite_hash;
-    public Long send_paid_messages_stars;
+    public long hash;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
+        ood oodVar;
+        if (i != -2069878259) {
+            oodVar = i != -402498398 ? null : new qod();
+        } else {
+            pod podVar = new pod();
+            podVar.gifs = new ArrayList<>();
+            oodVar = podVar;
+        }
+        return (ood) TLObject.TLdeserialize("messages.SavedGifs", oodVar, inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "phone.toggleGroupCallSettings";
+        return "messages.getSavedGifs";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1757179150);
-        int flag = TLObject.setFlag(this.flags, 2, this.reset_invite_hash);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 1, this.join_muted != null);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.messages_enabled != null);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 8, this.send_paid_messages_stars != null);
-        this.flags = flag4;
-        outputSerializedData.writeInt32(flag4);
-        this.call.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeBool(this.join_muted.booleanValue());
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeBool(this.messages_enabled.booleanValue());
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            outputSerializedData.writeInt64(this.send_paid_messages_stars.longValue());
-        }
+        outputSerializedData.writeInt32(1559270965);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

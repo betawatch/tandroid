@@ -1,16 +1,7 @@
 // default package
 
-import java.util.Map;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class cp5 extends ap5 {
-    public final int c;
-    public final Map d;
-
-    public cp5(int i, l93 l93Var, Map map) {
-        super(mob.j(i, "Response code: "), l93Var, 2004);
-        this.c = i;
-        this.d = map;
-    }
+public interface cp5 {
+    boolean d(int i, int i2, int i3, int i4, int i5);
 }

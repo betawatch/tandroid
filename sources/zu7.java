@@ -1,22 +1,33 @@
 // default package
 
-import java.util.ArrayList;
+import java.util.function.ToDoubleFunction;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class zu7 {
-    public final int a;
-    public final boolean b;
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public int e = 1;
-    public int f = 10;
-    public boolean g;
-    public boolean h;
-    public boolean i;
+public final /* synthetic */ class zu7 implements ToDoubleFunction {
+    public final /* synthetic */ byte a;
 
-    public zu7(int i, boolean z) {
-        this.a = i;
-        this.b = z;
+    public /* synthetic */ zu7(byte b) {
+        this.a = b;
+    }
+
+    @Override // java.util.function.ToDoubleFunction
+    public final double applyAsDouble(Object obj) {
+        switch (this.a) {
+            case 0:
+                return ((v1d) obj).rating;
+            case 1:
+                return ((v1d) obj).rating;
+            case 2:
+                return ((v1d) obj).rating;
+            case 3:
+                return iua.V0((twc) obj);
+            case 4:
+                return iua.V0((zwc) obj);
+            case 5:
+                return iua.V0((vwc) obj);
+            default:
+                return ((wof) obj).a;
+        }
     }
 }

@@ -1,31 +1,26 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class led extends ked {
-    public o2c invite;
-    public ArrayList<k2d> users;
+public abstract class led extends TLObject {
+    public umc current_algo;
+    public String email_unconfirmed_pattern;
+    public boolean has_password;
+    public boolean has_recovery;
+    public boolean has_secure_values;
+    public String hint;
+    public String login_email_pattern;
+    public umc new_algo;
+    public vtc new_secure_algo;
+    public int pending_reset_date;
+    public byte[] secure_random;
+    public byte[] srp_B;
+    public long srp_id;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "messages.exportedChatInvite";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.invite = o2c.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(410107472);
-        this.invite.serializeToStream(outputSerializedData);
-        Vector.serialize(outputSerializedData, this.users);
+    public static led a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (led) TLObject.TLdeserialize("account.Password", i != -1787080453 ? i != 408623183 ? null : new ped() : new oed(), inputSerializedData, i, z);
     }
 }

@@ -1,126 +1,190 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
+import android.view.View;
+import android.widget.LinearLayout;
 import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes3.dex */
-public final class zo2 extends FrameLayout {
-    public final ImageView a;
-    public final uo b;
-    public final Paint c;
-    public final Paint d;
-    public boolean e;
-    public int f;
-    public float h;
-    public ValueAnimator n;
+public final class zo2 extends dp2 {
+    public final /* synthetic */ byte h;
+    public final /* synthetic */ fp2 n;
 
-    public zo2(Context context, bn0 bn0Var) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        this.h = 1.0f;
-        u0i.a(this);
-        uo uoVar = new uo(false, true, true);
-        this.b = uoVar;
-        uoVar.u(-9866632);
-        uoVar.w(nm.M(9.0f));
-        uoVar.setCallback(this);
-        uoVar.x(nm.r1("fonts/num.otf"));
-        uoVar.K = true;
-        paint.setColor(-14670806);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        FrameLayout frameLayout = new FrameLayout(context);
-        xnb xnbVar = new xnb();
-        xnbVar.a = bn0Var;
-        xnbVar.a();
-        xnbVar.g.setColor(-14670806);
-        xnbVar.invalidateSelf();
-        xnbVar.f = nm.M(1.0f);
-        frameLayout.setBackground(xnbVar);
-        addView(frameLayout, euh.e(40, 40, 17));
-        ImageView l = sh4.l(context, R.drawable.menu_comments);
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-        l.setColorFilter(new PorterDuffColorFilter(-2960428, mode));
-        frameLayout.addView(l, euh.e(20, 20, 17));
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        imageView.setImageResource(R.drawable.menu_comments_arrow);
-        imageView.setColorFilter(new PorterDuffColorFilter(-2960428, mode));
-        frameLayout.addView(imageView, euh.e(20, 20, 17));
-        imageView.setPivotX(nm.M(10.27f));
-        imageView.setPivotY(nm.M(9.58f));
-    }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zo2(fp2 fp2Var, Context context, byte b) {
+        super(fp2Var, context);
+        this.h = b;
+        byte b2 = 5;
+        final byte b3 = 0;
+        byte b4 = 3;
+        switch (b) {
+            case 1:
+                this.n = fp2Var;
+                super(fp2Var, context);
+                pgf pgfVar = new pgf(context, fp2Var.a, 0, false, new uo2(fp2Var, b2), new vo2(fp2Var, b2), null, fp2Var.K0);
+                this.d = pgfVar;
+                pgfVar.z1();
+                pgf pgfVar2 = this.d;
+                pgfVar2.j3.r = false;
+                pgfVar2.setClipToPadding(false);
+                this.d.setPadding(0, 0, 0, pm.M(60.0f) + pm.n);
+                this.d.l(new qo2(this, b4));
+                this.c.addView(this.d, 0, g2i.c(-1.0f, -1));
+                a aVar = new a(context, fp2Var.K0);
+                this.a = aVar;
+                aVar.setOccupyStatusBar(false);
+                a aVar2 = this.a;
+                int i = ave.A6;
+                bwe.l(aVar2, 5, i, fp2Var.K0);
+                bwe.l(this.a, 3, ave.t8, fp2Var.K0);
+                this.a.setBackButtonImage(R.drawable.ic_ab_back);
+                bwe.l(this.a, 1, ave.s8, fp2Var.K0);
+                this.a.setTitle(rf6.M0(2131751809, null));
+                this.a.getTitleTextView().setTranslationX(-pm.M(18.0f));
+                this.a.setActionBarMenuOnItemClick(new tg2(this, (byte) 6));
+                this.c.addView(this.a, g2i.e(-1, 56, 48));
+                LinearLayout j = dd8.j(context, 0);
+                j.setPadding(pm.M(7.0f), 0, pm.M(7.0f), pm.M(12.0f));
+                k61 k61Var = new k61(fp2Var.K0, context, true);
+                k61Var.e();
+                int i2 = ave.X5;
+                k61Var.setColor(en2.f(0.125f, ave.u0(i2, fp2Var.K0), ave.u0(i, fp2Var.K0)));
+                k61Var.setText(rf6.M0(2131751823, null));
+                k61Var.f();
+                if (k61Var.getBackground() != null) {
+                    Drawable background = k61Var.getBackground();
+                    wue wueVar = fp2Var.K0;
+                    k61Var.setBackground(background);
+                    wve o = bwe.o(k61Var, true);
+                    o.d = background;
+                    o.e = null;
+                    o.f = null;
+                    if (background != null) {
+                        vve vveVar = new vve();
+                        o.e = vveVar;
+                        vveVar.c(i2, i, 3, 0.125f, wueVar);
+                        vveVar.g = bwe.t(background);
+                    }
+                }
+                k61Var.setOnClickListener(new View.OnClickListener(this) { // from class: ep2
+                    public final /* synthetic */ zo2 b;
 
-    public final void a(boolean z, boolean z2) {
-        if (z2 && this.e == z) {
-            return;
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // android.view.View.OnClickListener
+                    public final void onClick(View view) {
+                        byte b5 = b3;
+                        zo2 zo2Var = this.b;
+                        switch (b5) {
+                            case 0:
+                                zo2Var.n.F1.f(false, true);
+                                break;
+                            default:
+                                zo2Var.n.F1.f(true, true);
+                                break;
+                        }
+                    }
+                });
+                j.addView(k61Var, g2i.q(0, 48, 1.0f, 0, 4, 0, 4, 0));
+                final byte b5 = 1;
+                k61 k61Var2 = new k61(fp2Var.K0, context, true);
+                k61Var2.setText(rf6.M0(2131751825, null));
+                k61Var2.f();
+                k61Var2.setOnClickListener(new View.OnClickListener(this) { // from class: ep2
+                    public final /* synthetic */ zo2 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // android.view.View.OnClickListener
+                    public final void onClick(View view) {
+                        byte b52 = b5;
+                        zo2 zo2Var = this.b;
+                        switch (b52) {
+                            case 0:
+                                zo2Var.n.F1.f(false, true);
+                                break;
+                            default:
+                                zo2Var.n.F1.f(true, true);
+                                break;
+                        }
+                    }
+                });
+                j.addView(k61Var2, g2i.q(0, 48, 1.0f, 0, 4, 0, 4, 0));
+                this.c.addView(j, g2i.f(-2.0f, -1, 80, 0, 0, 0, pm.n));
+                a();
+                break;
+            default:
+                this.n = fp2Var;
+                pm.F2(this.b);
+                pgf pgfVar3 = new pgf(context, fp2Var.a, 0, false, new uo2(fp2Var, b4), new vo2(fp2Var, (byte) 2), null, fp2Var.K0);
+                this.d = pgfVar3;
+                pgfVar3.z1();
+                pgf pgfVar4 = this.d;
+                pgfVar4.j3.r = false;
+                pgfVar4.setClipToPadding(false);
+                this.d.setPadding(0, 0, 0, pm.M(60.0f) + pm.n);
+                this.c.addView(fp2Var.z1, g2i.g());
+                this.c.addView(this.d, 0, g2i.c(-1.0f, -1));
+                this.c.addView(fp2Var.B1, g2i.g());
+                a aVar3 = new a(context, fp2Var.K0);
+                this.a = aVar3;
+                aVar3.setOccupyStatusBar(false);
+                bwe.l(this.a, 5, ave.A6, fp2Var.K0);
+                bwe.l(this.a, 3, ave.t8, fp2Var.K0);
+                a aVar4 = this.a;
+                boolean z = fp2Var.G1;
+                aVar4.setBackButtonImage(z ? R.drawable.ic_ab_close : R.drawable.ic_ab_back);
+                bwe.l(this.a, 1, ave.s8, fp2Var.K0);
+                this.a.setTitle(rf6.M0(2131751911, null));
+                this.a.getTitleTextView().setTranslationX(-pm.M(18.0f));
+                this.a.setActionBarMenuOnItemClick(new tg2(this, (byte) 4));
+                this.c.addView(this.a, g2i.e(-1, 56, 48));
+                this.c.addView(fp2Var.x1, g2i.d(-1, 40.0f, 48, 11.0f, 0.0f, 11.0f, 0.0f));
+                t6 y = this.a.y();
+                y.setGlassMode(true);
+                y.setTranslationX(-pm.M(7.0f));
+                y.a(3, R.drawable.outline_header_search);
+                k61 k61Var3 = new k61(fp2Var.K0, getContext(), true);
+                fp2Var.r1 = k61Var3;
+                k61Var3.f();
+                fp2Var.r1.setText(rf6.M0(2131747363, null));
+                fp2Var.r1.setOnClickListener(new d81(this, (byte) 21));
+                if (z) {
+                    fp2Var.r1.setVisibility(8);
+                }
+                this.c.addView(fp2Var.r1, g2i.f(48.0f, -1, 80, pm.M(12.0f), 0, pm.M(12.0f), pm.M(12.0f) + pm.n));
+                a();
+                break;
         }
-        this.e = z;
-        ImageView imageView = this.a;
-        if (z2) {
-            nu8.u(imageView.animate().rotation(z ? 0.0f : 180.0f), i63.h, 420L);
-        } else {
-            imageView.setRotation(z ? 0.0f : 180.0f);
+    }
+
+    @Override // dp2
+    public final float b() {
+        switch (this.h) {
+            case 0:
+                return qwh.a(this.n.l1.e) * super.b();
+            default:
+                return super.b();
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), ex7.d4, 31);
-        super.dispatchDraw(canvas);
-        float f = this.h;
-        uo uoVar = this.b;
-        float i = uoVar.i() * f;
-        float max = Math.max(nm.M(12.0f), uoVar.c() + nm.M(6.0f));
-        canvas.save();
-        RectF rectF = nm.P;
-        rectF.set(getWidth() - max, 0.0f, getWidth(), nm.M(13.0f));
-        canvas.scale(i, i, rectF.centerX(), rectF.centerY());
-        rectF.inset(-nm.M(2.0f), -nm.M(2.0f));
-        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.d);
-        rectF.set(getWidth() - max, 0.0f, getWidth(), nm.M(13.0f));
-        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.c);
-        canvas.translate(((max - uoVar.c()) / 2.0f) + rectF.left, nm.M(7.0f));
-        uoVar.draw(canvas);
-        canvas.restore();
-        canvas.restore();
-    }
-
-    public void setCount(int i) {
-        this.b.t(i <= 0 ? "" : fj6.E(i, ','), true, true);
-        if (this.f != i) {
-            ValueAnimator valueAnimator = this.n;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.n = null;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.n = ofFloat;
-            ofFloat.addUpdateListener(new jt1(this, (byte) 18));
-            this.n.addListener(new dh2((Object) this, (byte) 4));
-            h50.p(2.5f, this.n);
-            this.n.setDuration(200L);
-            this.n.start();
-            this.f = i;
+    @Override // dp2
+    public final void c() {
+        switch (this.h) {
+            case 0:
+                super.c();
+                this.n.x1.setTranslationY(Math.max(pm.M(8.0f) + pm.m, b() + pm.M(4.0f)));
+                break;
+            default:
+                super.c();
+                break;
         }
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.b || super.verifyDrawable(drawable);
     }
 }

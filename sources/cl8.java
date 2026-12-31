@@ -1,30 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cl8 implements ubf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hl8 b;
-    public final /* synthetic */ boolean c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class cl8 implements apf {
+    public final /* synthetic */ hl8 a;
 
-    public /* synthetic */ cl8(hl8 hl8Var, boolean z, byte b) {
-        this.a = b;
-        this.b = hl8Var;
-        this.c = z;
+    public cl8(hl8 hl8Var) {
+        this.a = hl8Var;
     }
 
-    @Override // ubf
-    public final void a(Object obj) {
-        byte b = this.a;
-        boolean z = this.c;
-        hl8 hl8Var = this.b;
-        switch (b) {
-            case 0:
-                v41.F(hl8Var.b.i0, z).j();
-                break;
-            default:
-                v41.F(hl8Var.b.i0, z).j();
-                break;
-        }
+    @Override // apf
+    public final void a(long j) {
+        dnf dnfVar = this.a.p;
+        dnfVar.getClass();
+        dnfVar.l(j);
+    }
+
+    @Override // apf
+    public final void b() {
+        dnf dnfVar = this.a.p;
+        dnfVar.getClass();
+        dnfVar.l(-2L);
     }
 }

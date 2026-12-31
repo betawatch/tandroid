@@ -1,34 +1,34 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class sz5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wz5 b;
+    public final /* synthetic */ uld c;
+    public final /* synthetic */ long d;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class sz5 extends ClickableSpan {
-    public final /* synthetic */ dz0[] a;
-    public final /* synthetic */ myb b;
-
-    public sz5(dz0[] dz0VarArr, myb mybVar) {
-        this.a = dz0VarArr;
-        this.b = mybVar;
+    public /* synthetic */ sz5(wz5 wz5Var, uld uldVar, long j, byte b) {
+        this.a = b;
+        this.b = wz5Var;
+        this.c = uldVar;
+        this.d = j;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        this.a[0].dismiss();
-        e T = LaunchActivity.T();
-        if (T != null) {
-            T.presentFragment(ProfileActivity.m3(this.b.user_id));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        uld uldVar = this.c;
+        wz5 wz5Var = this.b;
+        switch (b) {
+            case 0:
+                gg7.w1(wz5Var.a).o4(uldVar.users, false);
+                pr0.b(wz5Var.a).c(this.d, uldVar.bot_id, uldVar.query_id, false);
+                break;
+            default:
+                gg7.w1(wz5Var.a).o4(uldVar.users, false);
+                pr0.b(wz5Var.a).c(this.d, uldVar.bot_id, uldVar.query_id, false);
+                break;
         }
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
     }
 }

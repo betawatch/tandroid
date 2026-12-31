@@ -1,44 +1,29 @@
 // default package
 
-import android.view.View;
-import android.view.ViewPropertyAnimator;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class hm4 extends wr {
+    public static final hm4 e;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class hm4 extends re3 {
-    @Override // re3
-    public final void D(ci9 ci9Var) {
-        View view = ci9Var.a;
-        ViewPropertyAnimator animate = view.animate();
-        this.A.add(ci9Var);
-        animate.setDuration(this.d).alpha(0.0f).scaleX(0.0f).scaleY(0.0f).setListener(new d22(this, ci9Var, animate, view, (byte) 3)).start();
-    }
-
-    @Override // re3
-    public final long K(long j, long j2, long j3) {
-        return 0L;
-    }
-
-    @Override // re3
-    public final long L() {
-        return 0L;
-    }
-
-    @Override // lh9
-    public final long h() {
-        return 220L;
-    }
-
-    @Override // lh9
-    public final long j() {
-        return 220L;
-    }
-
-    @Override // re3, zva
-    public final void p(ci9 ci9Var) {
-        super.p(ci9Var);
-        View view = ci9Var.a;
-        view.setScaleX(0.0f);
-        view.setScaleY(0.0f);
+    static {
+        int[] iArr = new int[ws7.K4];
+        int i = 0;
+        while (i < 144) {
+            iArr[i] = 8;
+            i++;
+        }
+        while (i < 256) {
+            iArr[i] = 9;
+            i++;
+        }
+        while (i < 280) {
+            iArr[i] = 7;
+            i++;
+        }
+        while (i < 288) {
+            iArr[i] = 8;
+            i++;
+        }
+        e = new hm4(iArr);
     }
 }

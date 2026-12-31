@@ -1,31 +1,116 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class qa3 {
-    public static final a23 b = new a23();
-    public static final String c = a("hts/cahyiseot-agolai.o/1frlglgc/aclg", "tp:/rsltcrprsp.ogepscmv/ieo/eaybtho");
-    public static final String d = a("AzSBpY4F0rHiHFdinTvM", "IayrSTFL9eJ69YeSUO2");
-    public static final kp2 e = new kp2((byte) 19);
-    public final ql9 a;
+public final /* synthetic */ class qa3 implements mb6 {
+    public final /* synthetic */ byte a;
 
-    public qa3(ql9 ql9Var) {
-        this.a = ql9Var;
+    public /* synthetic */ qa3(cl clVar) {
+        this.a = (byte) 13;
     }
 
-    public static String a(String str, String str2) {
-        int length = str.length() - str2.length();
-        if (length < 0 || length > 1) {
-            ej6.j("Invalid input received");
-            return null;
+    @Override // mb6
+    public final void invoke(Object obj) {
+        dl dlVar = (dl) obj;
+        switch (this.a) {
+            case 0:
+                dlVar.getClass();
+                break;
+            case 1:
+                dlVar.getClass();
+                break;
+            case 2:
+                dlVar.getClass();
+                break;
+            case 3:
+                dlVar.getClass();
+                break;
+            case 4:
+                dlVar.getClass();
+                break;
+            case 5:
+                dlVar.getClass();
+                break;
+            case 6:
+                dlVar.getClass();
+                break;
+            case 7:
+                dlVar.getClass();
+                break;
+            case 8:
+                dlVar.getClass();
+                break;
+            case 9:
+                dlVar.getClass();
+                break;
+            case 10:
+                dlVar.getClass();
+                break;
+            case 11:
+                dlVar.getClass();
+                break;
+            case 12:
+                dlVar.getClass();
+                break;
+            case 13:
+                dlVar.getClass();
+                break;
+            case 14:
+                dlVar.getClass();
+                break;
+            case 15:
+                dlVar.getClass();
+                break;
+            case 16:
+                dlVar.getClass();
+                break;
+            case 17:
+                dlVar.getClass();
+                break;
+            case 18:
+                dlVar.getClass();
+                break;
+            case 19:
+                dlVar.getClass();
+                break;
+            case 20:
+                dlVar.getClass();
+                break;
+            case 21:
+                dlVar.getClass();
+                break;
+            case 22:
+                dlVar.getClass();
+                break;
+            case 23:
+                dlVar.getClass();
+                break;
+            case 24:
+                dlVar.getClass();
+                break;
+            case 25:
+                dlVar.getClass();
+                break;
+            case 26:
+                dlVar.getClass();
+                break;
+            case 27:
+                dlVar.getClass();
+                break;
+            case 28:
+                dlVar.getClass();
+                break;
+            default:
+                dlVar.getClass();
+                break;
         }
-        StringBuilder sb = new StringBuilder(str2.length() + str.length());
-        for (int i = 0; i < str.length(); i++) {
-            sb.append(str.charAt(i));
-            if (str2.length() > i) {
-                sb.append(str2.charAt(i));
-            }
-        }
-        return sb.toString();
+    }
+
+    public /* synthetic */ qa3(cl clVar, int i, byte b) {
+        this.a = b;
+    }
+
+    public /* synthetic */ qa3(cl clVar, String str, long j, long j2) {
+        this.a = (byte) 10;
     }
 }

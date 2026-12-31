@@ -1,59 +1,35 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class ug2 extends aa2 {
-    public x4b H0;
+public final class ug2 extends mi2 {
+    public final /* synthetic */ byte i = 1;
 
-    @Override // aa2, pm1
-    public ImageReceiver getAvatarImage() {
-        return null;
+    public /* synthetic */ ug2(float f, float f2, int i) {
+        super(f, f2, i);
     }
 
-    @Override // aa2, pm1, er5
-    public float getCheckBoxTranslation() {
-        return 0.0f;
-    }
-
-    @Override // aa2, pm1
-    public ub7 getCurrentPosition() {
-        return null;
-    }
-
-    @Override // pm1
-    public vb2 getItemType() {
-        return vb2.K;
-    }
-
-    @Override // aa2, pm1
-    public int getLayoutHeight() {
-        return getMeasuredHeight();
-    }
-
-    @Override // aa2, pm1, er5
-    public float getSlidingOffsetX() {
-        return 0.0f;
-    }
-
-    @Override // aa2
-    public final o8 k0(dc7 dc7Var, boolean z) {
-        x4b x4bVar = this.H0;
-        if (x4bVar == null) {
-            x4bVar = new x4b(getCurrentAccount(), getResourcesProvider(), this);
-            this.H0 = x4bVar;
+    @Override // mi2, android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        switch (this.i) {
+            case 0:
+                return (int) ((this.b * 2.0f) + this.a);
+            default:
+                return pm.M(26.0f);
         }
-        x4bVar.a(dc7Var, !z);
-        return this.H0;
     }
 
-    @Override // aa2, pm1
-    public final void u(dc7 dc7Var, boolean z, boolean z2) {
-        x4b x4bVar;
-        if (!z && (x4bVar = this.H0) != null) {
-            x4bVar.a(null, false);
+    @Override // mi2, android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        switch (this.i) {
+            case 0:
+                return (int) ((this.b * 2.0f) + this.a);
+            default:
+                return pm.M(26.0f);
         }
-        super.u(dc7Var, z, z2);
+    }
+
+    public /* synthetic */ ug2(int i) {
+        super(i);
     }
 }

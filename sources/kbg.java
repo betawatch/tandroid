@@ -1,36 +1,60 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class kbg implements IInterface {
-    public final IBinder a;
+public class kbg extends jbg {
+    public ut5 o;
+    public ut5 p;
+    public ut5 q;
 
-    public kbg(IBinder iBinder) {
-        this.a = iBinder;
+    public kbg(qbg qbgVar, WindowInsets windowInsets) {
+        super(qbgVar, windowInsets);
+        this.o = null;
+        this.p = null;
+        this.q = null;
     }
 
-    public final void a(ntg ntgVar, z05 z05Var) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("com.google.android.gms.common.internal.IGmsServiceBroker");
-            obtain.writeStrongBinder(ntgVar);
-            obtain.writeInt(1);
-            w5i.a(z05Var, obtain, 0);
-            this.a.transact(46, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
+    @Override // nbg
+    public ut5 h() {
+        ut5 ut5Var = this.p;
+        if (ut5Var != null) {
+            return ut5Var;
         }
+        ut5 c = ut5.c(this.c.getMandatorySystemGestureInsets());
+        this.p = c;
+        return c;
     }
 
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this.a;
+    @Override // nbg
+    public ut5 j() {
+        ut5 ut5Var = this.o;
+        if (ut5Var != null) {
+            return ut5Var;
+        }
+        ut5 c = ut5.c(this.c.getSystemGestureInsets());
+        this.o = c;
+        return c;
+    }
+
+    @Override // nbg
+    public ut5 l() {
+        ut5 ut5Var = this.q;
+        if (ut5Var != null) {
+            return ut5Var;
+        }
+        ut5 c = ut5.c(this.c.getTappableElementInsets());
+        this.q = c;
+        return c;
+    }
+
+    @Override // hbg, nbg
+    public qbg m(int i, int i2, int i3, int i4) {
+        return qbg.h(null, this.c.inset(i, i2, i3, i4));
+    }
+
+    @Override // ibg, nbg
+    public void s(ut5 ut5Var) {
     }
 }

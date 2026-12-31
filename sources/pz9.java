@@ -1,44 +1,53 @@
 // default package
 
-import java.io.File;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
+import org.telegram.SQLite.SQLiteCursor;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class pz9 {
-    public static final HashMap a = new HashMap();
-    public static final HashSet b = new HashSet();
-    public static final HashMap c = new HashMap();
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class pz9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sz9 b;
 
-    public static int a(long j) {
-        long[] jArr = (long[]) a.get(Long.valueOf(j));
-        if (jArr != null) {
-            return (int) jArr[0];
-        }
-        return 0;
+    public /* synthetic */ pz9(sz9 sz9Var, byte b) {
+        this.a = b;
+        this.b = sz9Var;
     }
 
-    public static void b(long j, File file, Runnable runnable) {
-        if (a.containsKey(Long.valueOf(j))) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        sz9 sz9Var = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    SQLiteCursor queryFinalized = wi7.c0(sz9Var.m).b.queryFinalized("SELECT id, date FROM hashtag_recent_v2 WHERE 1", new Object[0]);
+                    ArrayList arrayList = new ArrayList();
+                    HashMap hashMap = new HashMap();
+                    while (queryFinalized.next()) {
+                        qz9 qz9Var = new qz9();
+                        qz9Var.a = queryFinalized.stringValue(0);
+                        qz9Var.b = queryFinalized.intValue(1);
+                        arrayList.add(qz9Var);
+                        hashMap.put(qz9Var.a, qz9Var);
+                    }
+                    queryFinalized.dispose();
+                    Collections.sort(arrayList, new mx9((byte) 2));
+                    pm.h3(new yy8(sz9Var, arrayList, hashMap, (byte) 21));
+                    break;
+                } catch (Exception e) {
+                    qe4.g(e, true);
+                    return;
+                }
+            default:
+                try {
+                    wi7.c0(sz9Var.m).b.executeFast("DELETE FROM hashtag_recent_v2 WHERE 1").stepThis().dispose();
+                    break;
+                } catch (Exception e2) {
+                    qe4.g(e2, true);
+                }
         }
-        HashMap hashMap = c;
-        ArrayList arrayList = (ArrayList) hashMap.get(Long.valueOf(j));
-        if (arrayList == null) {
-            Long valueOf = Long.valueOf(j);
-            ArrayList arrayList2 = new ArrayList();
-            hashMap.put(valueOf, arrayList2);
-            arrayList = arrayList2;
-        }
-        if (!arrayList.contains(runnable)) {
-            arrayList.add(runnable);
-        }
-        if (file == null || !b.add(Long.valueOf(j))) {
-            return;
-        }
-        Utilities.e.b(new xy9(file, j, (byte) 1));
     }
 }

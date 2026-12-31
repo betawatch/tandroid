@@ -1,7 +1,7 @@
 package j$.util;
 
 import j$.util.stream.Stream;
-import j$.util.stream.w3;
+import j$.util.stream.j8;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.RandomAccess;
@@ -9,14 +9,14 @@ import java.util.function.Consumer;
 import java.util.function.IntFunction;
 import java.util.function.Predicate;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
 public interface Collection<E> {
 
-    /* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+    /* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
     public final /* synthetic */ class -CC {
         public static Stream $default$parallelStream(java.util.Collection collection) {
-            return w3.a0(-EL.c(collection), true);
+            return j8.a(-EL.c(collection), true);
         }
 
         public static boolean $default$removeIf(java.util.Collection collection, Predicate predicate) {
@@ -33,11 +33,11 @@ public interface Collection<E> {
         }
 
         public static Stream $default$stream(java.util.Collection collection) {
-            return w3.a0(-EL.c(collection), false);
+            return j8.a(-EL.c(collection), false);
         }
     }
 
-    /* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+    /* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
     public final /* synthetic */ class -EL {
         public static void a(java.util.Collection collection, Consumer consumer) {
             if (collection instanceof Collection) {

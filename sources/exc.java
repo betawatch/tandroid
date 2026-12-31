@@ -2,30 +2,26 @@
 
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class exc extends rvc {
-    public ArrayList<Integer> messages;
-    public int shortcut_id;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "updateDeleteQuickReplyMessages";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.shortcut_id = inputSerializedData.readInt32(z);
-        this.messages = Vector.deserializeInt(inputSerializedData, z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1450174413);
-        outputSerializedData.writeInt32(this.shortcut_id);
-        Vector.serializeInt(outputSerializedData, this.messages);
+public abstract class exc extends TLObject {
+    public static exc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        exc excVar;
+        if (i == -1758614593) {
+            excVar = new gxc();
+        } else if (i == -30197422) {
+            excVar = new hxc();
+        } else if (i != 1998212710) {
+            excVar = null;
+        } else {
+            fxc fxcVar = new fxc();
+            fxcVar.bid_levels = new ArrayList<>();
+            fxcVar.top_bidders = new ArrayList<>();
+            fxcVar.rounds = new ArrayList<>();
+            excVar = fxcVar;
+        }
+        return (exc) TLObject.TLdeserialize("StarGiftAuctionState", excVar, inputSerializedData, i, z);
     }
 }

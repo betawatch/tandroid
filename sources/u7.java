@@ -1,161 +1,29 @@
 // default package
 
-import android.view.ViewGroup;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class u7 extends op4 {
-    public final /* synthetic */ byte e;
-    public final /* synthetic */ ViewGroup f;
+public final class u7 extends wo {
+    public final /* synthetic */ byte e0;
+    public final /* synthetic */ y7 f0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ u7(ViewGroup viewGroup, byte b) {
-        super(false);
-        this.e = b;
-        this.f = viewGroup;
+    public /* synthetic */ u7(y7 y7Var, byte b) {
+        super(false, true, true);
+        this.e0 = b;
+        this.f0 = y7Var;
     }
 
-    @Override // u8a
-    public final CharSequence d() {
-        byte b = this.e;
-        ViewGroup viewGroup = this.f;
+    @Override // android.graphics.drawable.Drawable
+    public final void invalidateSelf() {
+        byte b = this.e0;
+        y7 y7Var = this.f0;
         switch (b) {
             case 0:
-                return vya.a(((v7) viewGroup).getSpeed()) + "x  " + fj6.M0(2131754754, null);
-            case 1:
-            default:
-                return super.d();
-            case 2:
-                v8a v8aVar = ((w8a) viewGroup).y;
-                if (v8aVar != null) {
-                    return v8aVar.getContentDescription();
-                }
-                return null;
-        }
-    }
-
-    @Override // op4
-    public final float h() {
-        switch (this.e) {
-            case 0:
-                return 0.2f;
-            case 1:
-            default:
-                return super.h();
-            case 2:
-                int f0 = ((w8a) this.f).y.f0();
-                if (f0 > 0) {
-                    return 1.0f / f0;
-                }
-                return 0.05f;
-        }
-    }
-
-    @Override // op4
-    public final float i() {
-        switch (this.e) {
-            case 0:
-                return 3.0f;
-            default:
-                return super.i();
-        }
-    }
-
-    @Override // op4
-    public final float j() {
-        switch (this.e) {
-            case 0:
-                return 0.2f;
-            default:
-                return super.j();
-        }
-    }
-
-    @Override // op4
-    public final float k() {
-        float f;
-        int i;
-        int i2;
-        byte b = this.e;
-        ViewGroup viewGroup = this.f;
-        switch (b) {
-            case 0:
-                return ((v7) viewGroup).getSpeed();
-            case 1:
-                pd2 pd2Var = (pd2) viewGroup;
-                ed2 ed2Var = pd2Var.J4;
-                if (pd2Var.W5.W3()) {
-                    f = ed2Var.b;
-                    i = ed2Var.f;
-                    i2 = s8a.E;
-                } else {
-                    if (!dc7.f5(pd2Var.W5.k)) {
-                        if (pd2Var.W5.u4()) {
-                            return pd2Var.W5.b0;
-                        }
-                        return 0.0f;
-                    }
-                    if (pd2Var.I4) {
-                        z8a z8aVar = pd2Var.K4;
-                        return z8aVar.a / z8aVar.g;
-                    }
-                    f = ed2Var.b;
-                    i = ed2Var.f;
-                    i2 = s8a.E;
-                }
-                return f / (i - i2);
-            default:
-                return ((w8a) viewGroup).getProgress();
-        }
-    }
-
-    @Override // op4
-    public final void l(float f) {
-        byte b = this.e;
-        ViewGroup viewGroup = this.f;
-        switch (b) {
-            case 0:
-                ((v7) viewGroup).e(true, f);
-                break;
-            case 1:
-                pd2 pd2Var = (pd2) viewGroup;
-                z8a z8aVar = pd2Var.K4;
-                ed2 ed2Var = pd2Var.J4;
-                if (pd2Var.W5.W3()) {
-                    ed2Var.g(f);
-                } else if (dc7.f5(pd2Var.W5.k)) {
-                    if (pd2Var.I4) {
-                        z8aVar.g(false, f);
-                    } else {
-                        ed2Var.g(f);
-                    }
-                } else if (pd2Var.W5.u4()) {
-                    if (pd2Var.I4) {
-                        if (z8aVar != null) {
-                            z8aVar.g(false, f);
-                        }
-                    } else if (ed2Var != null) {
-                        ed2Var.g(f);
-                    }
-                    pd2Var.W5.b0 = f;
-                }
-                pd2Var.g(f);
-                pd2Var.invalidate();
+                y7Var.invalidate();
                 break;
             default:
-                w8a w8aVar = (w8a) viewGroup;
-                w8aVar.x = true;
-                w8aVar.setProgress(f);
-                w8aVar.f(true, f);
-                w8aVar.x = false;
+                y7Var.invalidate();
                 break;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u7(w8a w8aVar, boolean z) {
-        super(z);
-        this.e = (byte) 2;
-        this.f = w8aVar;
     }
 }

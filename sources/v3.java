@@ -1,14 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import java.util.concurrent.CancellationException;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public final class v3 {
-    public static final v3 b = new v3(new i2("Failure occurred while trying to finish a future.", (byte) 1));
-    public final Throwable a;
+    public static final v3 c;
+    public static final v3 d;
+    public final boolean a;
+    public final CancellationException b;
 
-    public v3(Throwable th) {
-        boolean z = b4.d;
-        th.getClass();
-        this.a = th;
+    static {
+        if (d4.d) {
+            d = null;
+            c = null;
+        } else {
+            d = new v3(false, null);
+            c = new v3(true, null);
+        }
+    }
+
+    public v3(boolean z, CancellationException cancellationException) {
+        this.a = z;
+        this.b = cancellationException;
     }
 }

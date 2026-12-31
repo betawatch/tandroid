@@ -1,41 +1,17 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class i21 extends hv4 implements vu4 {
+    public static final i21 a = new i21(2, j21.class, "createSegment", "createSegment(JLkotlinx/coroutines/channels/ChannelSegment;)Lkotlinx/coroutines/channels/ChannelSegment;", 1);
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class i21 extends o21 {
-    @Override // o21
-    public final float a() {
-        return 1.0f;
-    }
-
-    @Override // o21
-    public final float c() {
-        return 1.0f;
-    }
-
-    @Override // o21
-    public final int d() {
-        return R.raw.photo_blur;
-    }
-
-    @Override // o21
-    public final float f() {
-        return 0.35f;
-    }
-
-    @Override // o21
-    public final String h(int i) {
-        if (i == 0) {
-            return "blitWithMaskBlurer";
-        }
-        if (i == 1) {
-            return "compositeWithMaskBlurer";
-        }
-        if (i != 2) {
-            return null;
-        }
-        return "brush";
+    @Override // vu4
+    public final Object invoke(Object obj, Object obj2) {
+        long longValue = ((Number) obj).longValue();
+        nk1 nk1Var = (nk1) obj2;
+        nk1 nk1Var2 = j21.a;
+        h21 h21Var = nk1Var.g;
+        h21Var.getClass();
+        return new nk1(longValue, nk1Var, h21Var, 0);
     }
 }

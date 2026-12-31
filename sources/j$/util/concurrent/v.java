@@ -5,7 +5,7 @@ import java.util.Comparator;
 import java.util.function.Consumer;
 import java.util.function.DoubleConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
 public final class v implements u0 {
     public long a;
@@ -20,7 +20,7 @@ public final class v implements u0 {
         this.d = d2;
     }
 
-    @Override // j$.util.u0, j$.util.d1, j$.util.Spliterator
+    @Override // j$.util.u0, j$.util.c1, j$.util.Spliterator
     /* renamed from: a, reason: merged with bridge method [inline-methods] */
     public final v trySplit() {
         long j = this.a;
@@ -42,7 +42,7 @@ public final class v implements u0 {
         return this.b - this.a;
     }
 
-    @Override // j$.util.d1
+    @Override // j$.util.c1
     public final void forEachRemaining(DoubleConsumer doubleConsumer) {
         doubleConsumer.getClass();
         long j = this.a;
@@ -72,7 +72,7 @@ public final class v implements u0 {
         return j$.time.a.o(this, i);
     }
 
-    @Override // j$.util.d1
+    @Override // j$.util.c1
     public final boolean tryAdvance(DoubleConsumer doubleConsumer) {
         doubleConsumer.getClass();
         long j = this.a;

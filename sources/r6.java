@@ -1,416 +1,80 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.InetSocketAddress;
+import java.net.Socket;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.a;
+import java.util.logging.Level;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public class r6 extends LinearLayout {
-    public boolean a;
-    public final a b;
-    public boolean c;
-    public boolean d;
-    public ArrayList e;
-    public Runnable f;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class r6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public Object c;
+    public final /* synthetic */ Object d;
 
-    public r6(Context context, a aVar) {
-        super(context);
-        this.a = true;
-        setOrientation(0);
-        this.b = aVar;
+    public /* synthetic */ r6(Object obj, Object obj2, boolean z, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.c = obj2;
+        this.b = z;
     }
 
-    public final r7 a(int i, int i2) {
-        boolean z = this.c;
-        a aVar = this.b;
-        return b(i, i2, null, z ? aVar.u0 : aVar.t0, null, nm.M(48.0f), null, null);
-    }
-
-    public final r7 b(int i, int i2, String str, int i3, Drawable drawable, int i4, String str2, ule uleVar) {
-        ArrayList arrayList = this.e;
-        if (arrayList == null) {
-            arrayList = new ArrayList();
-            this.e = arrayList;
-        }
-        arrayList.add(Integer.valueOf(i));
-        return e(-1, i, i2, str, i3, drawable, i4, str2, uleVar);
-    }
-
-    public final r7 c(int i, Drawable drawable) {
-        boolean z = this.c;
-        a aVar = this.b;
-        return b(i, 0, null, z ? aVar.u0 : aVar.t0, drawable, nm.M(48.0f), null, null);
-    }
-
-    public final r7 d(int i, String str) {
-        boolean z = this.c;
-        a aVar = this.b;
-        return b(i, 0, str, z ? aVar.u0 : aVar.t0, null, 0, str, null);
-    }
-
-    public final r7 e(int i, int i2, int i3, String str, int i4, Drawable drawable, int i5, String str2, ule uleVar) {
-        Context context = getContext();
-        boolean z = this.c;
-        a aVar = this.b;
-        r7 r7Var = new r7(context, this, i4, z ? aVar.w0 : aVar.v0, str != null, uleVar);
-        r7Var.setTag(Integer.valueOf(i2));
-        if (str != null) {
-            r7Var.I.setText(str);
-            LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(i5 != 0 ? i5 : -2, -1);
-            int M = nm.M(14.0f);
-            layoutParams.rightMargin = M;
-            layoutParams.leftMargin = M;
-            addView(r7Var, i, layoutParams);
-        } else {
-            lc9 lc9Var = r7Var.y;
-            if (drawable != null) {
-                if (drawable instanceof ic9) {
-                    lc9Var.setAnimation((ic9) drawable);
-                } else {
-                    lc9Var.setImageDrawable(drawable);
-                }
-            } else if (i3 != 0) {
-                lc9Var.setImageResource(i3);
-            }
-            addView(r7Var, i, new LinearLayout.LayoutParams(i5, -1));
-        }
-        r7Var.setOnClickListener(new j1(this, (byte) 3));
-        if (str2 != null) {
-            r7Var.setContentDescription(str2);
-        }
-        return r7Var;
-    }
-
-    public final r7 f(int i, int i2, int i3) {
-        boolean z = this.c;
-        a aVar = this.b;
-        return b(i, i2, null, z ? aVar.u0 : aVar.t0, null, i3, null, null);
-    }
-
-    public final r7 g(int i, int i2, int i3, String str) {
-        boolean z = this.c;
-        a aVar = this.b;
-        return b(i, i2, null, z ? aVar.u0 : aVar.t0, null, i3, str, null);
-    }
-
-    public int getClosingSearchFieldWidth() {
-        int childCount = getChildCount();
+    @Override // java.lang.Runnable
+    public final void run() {
         int i = 0;
-        for (int i2 = 0; i2 < childCount; i2++) {
-            View childAt = getChildAt(i2);
-            if (childAt instanceof r7) {
-                r7 r7Var = (r7) childAt;
-                if (r7Var.v() && r7Var.w() && !r7Var.x()) {
-                    View searchContainer = r7Var.getSearchContainer();
-                    while (true) {
-                        if (searchContainer == null) {
-                            break;
+        switch (this.a) {
+            case 0:
+                ActionBarLayout actionBarLayout = (ActionBarLayout) this.d;
+                if (actionBarLayout.e == this) {
+                    actionBarLayout.e = null;
+                    ((e) this.c).onTransitionAnimationStart(true, false);
+                    actionBarLayout.g0(true, true, this.b);
+                    break;
+                }
+                break;
+            case 1:
+                jb2 jb2Var = (jb2) this.d;
+                ArrayList arrayList = (ArrayList) this.c;
+                int size = arrayList.size();
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    zc3 zc3Var = (zc3) obj;
+                    jb2Var.S(zc3Var.a, zc3Var, this.b);
+                }
+                arrayList.clear();
+                jb2Var.u.remove(arrayList);
+                break;
+            default:
+                try {
+                    ((io7) this.d).a.bind(new InetSocketAddress(61578));
+                    this.b = true;
+                    do {
+                        try {
+                            Socket accept = ((io7) this.d).a.accept();
+                            accept.setSoTimeout(5000);
+                            InputStream inputStream = accept.getInputStream();
+                            io7 io7Var = (io7) this.d;
+                            io7Var.c.D(new do7(io7Var, inputStream, accept));
+                        } catch (IOException e) {
+                            io7.d.log(Level.FINE, "Communication with the client broken", (Throwable) e);
                         }
-                        if (searchContainer.getParent() != this) {
-                            searchContainer = searchContainer.getParent() instanceof View ? (View) searchContainer.getParent() : null;
-                        } else if (searchContainer.getVisibility() != 8) {
-                            int measuredWidth = searchContainer.getMeasuredWidth() + i;
-                            if (searchContainer.getLayoutParams() instanceof ViewGroup.MarginLayoutParams) {
-                                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) searchContainer.getLayoutParams();
-                                i = marginLayoutParams.leftMargin + marginLayoutParams.rightMargin + measuredWidth;
-                            } else {
-                                i = measuredWidth;
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        return i;
-    }
-
-    public int getItemsWidth() {
-        int childCount = getChildCount();
-        float f = Float.POSITIVE_INFINITY;
-        float f2 = Float.NEGATIVE_INFINITY;
-        boolean z = false;
-        for (int i = 0; i < childCount; i++) {
-            View childAt = getChildAt(i);
-            if ((childAt instanceof r7) && childAt.getVisibility() == 0) {
-                float x = childAt.getX();
-                f = Math.min(f, x);
-                f2 = Math.max(f2, childAt.getWidth() + x);
-                z = true;
-            }
-        }
-        if (z) {
-            return (int) (f2 - f);
-        }
-        return 0;
-    }
-
-    public int getVisibleItemsMeasuredWidth() {
-        int childCount = getChildCount();
-        int i = 0;
-        for (int i2 = 0; i2 < childCount; i2++) {
-            View childAt = getChildAt(i2);
-            if ((childAt instanceof r7) && childAt.getVisibility() != 8) {
-                i = childAt.getMeasuredWidth() + i;
-            }
-        }
-        return i;
-    }
-
-    public int getVisibleItemsMeasuredWidthWithAlpha() {
-        int childCount = getChildCount();
-        float f = 0.0f;
-        for (int i = 0; i < childCount; i++) {
-            View childAt = getChildAt(i);
-            if ((childAt instanceof r7) && childAt.getVisibility() == 0) {
-                f = (childAt.getAlpha() * childAt.getMeasuredWidth()) + f;
-            }
-        }
-        return (int) f;
-    }
-
-    public final void h(boolean z) {
-        int childCount = getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = getChildAt(i);
-            if (childAt instanceof r7) {
-                r7 r7Var = (r7) childAt;
-                if (r7Var.v() && r7Var.w()) {
-                    n7 n7Var = r7Var.L;
-                    if (n7Var == null || n7Var.b()) {
-                        this.b.H(false);
-                        r7Var.U(z);
-                        return;
-                    }
+                    } while (!((io7) this.d).a.isClosed());
+                } catch (IOException e2) {
+                    this.c = e2;
                     return;
                 }
-            }
         }
     }
 
-    public final r7 i(int i) {
-        View findViewWithTag = findViewWithTag(Integer.valueOf(i));
-        if (findViewWithTag instanceof r7) {
-            return (r7) findViewWithTag;
-        }
-        return null;
-    }
-
-    public final int j() {
-        int childCount = getChildCount();
-        int i = 0;
-        for (int i2 = 0; i2 < childCount; i2++) {
-            View childAt = getChildAt(i2);
-            if (childAt instanceof r7) {
-                i = childAt.getMeasuredWidth() + i;
-            }
-        }
-        return i;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final q6 k(int i, int i2, int i3, Drawable drawable, int i4, ule uleVar) {
-        ArrayList arrayList = this.e;
-        if (arrayList == null) {
-            arrayList = new ArrayList();
-            this.e = arrayList;
-        }
-        arrayList.add(Integer.valueOf(i));
-        q6 q6Var = new q6();
-        q6Var.i = 1.0f;
-        q6Var.l = (byte) 8;
-        q6Var.a = this;
-        q6Var.b = i;
-        q6Var.c = i2;
-        q6Var.e = i3;
-        q6Var.f = drawable;
-        q6Var.g = i4;
-        q6Var.h = uleVar;
-        return q6Var;
-    }
-
-    public final q6 l(ule uleVar) {
-        boolean z = this.c;
-        a aVar = this.b;
-        return k(32, R.drawable.call, z ? aVar.u0 : aVar.t0, null, nm.M(48.0f), uleVar);
-    }
-
-    public final q6 m(Drawable drawable, ule uleVar) {
-        boolean z = this.c;
-        a aVar = this.b;
-        return k(14, 0, z ? aVar.u0 : aVar.t0, drawable, nm.M(48.0f), uleVar);
-    }
-
-    public final void n(int i) {
-        c6 c6Var = this.b.y0;
-        if (c6Var != null) {
-            c6Var.b(i);
-        }
-    }
-
-    public final boolean o() {
-        int childCount = getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = getChildAt(i);
-            if (childAt instanceof r7) {
-                r7 r7Var = (r7) childAt;
-                if (r7Var.getSearchContainer() != null && r7Var.getSearchContainer().getVisibility() == 0) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        Runnable runnable = this.f;
-        if (runnable != null) {
-            runnable.run();
-        }
-        a aVar = this.b;
-        if (aVar != null) {
-            aVar.s();
-        }
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (this.d) {
-            int childCount = getChildCount();
-            for (int i3 = 0; i3 < childCount; i3++) {
-                View childAt = getChildAt(i3);
-                if (childAt instanceof r7) {
-                    ViewGroup.LayoutParams layoutParams = childAt.getLayoutParams();
-                    if (layoutParams instanceof ViewGroup.MarginLayoutParams) {
-                        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) layoutParams;
-                        marginLayoutParams.leftMargin = -nm.M(5.0f);
-                        marginLayoutParams.rightMargin = -nm.M(5.0f);
-                    }
-                }
-            }
-        }
-        super.onMeasure(i, i2);
-    }
-
-    public final void p(int i, int i2) {
-        r7 i3 = i(i);
-        if (i3 != null) {
-            i3.setVisibility(i2);
-        }
-    }
-
-    public final void q(float f) {
-        int childCount = getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = getChildAt(i);
-            if (childAt instanceof r7) {
-                ((r7) childAt).setTransitionOffset(f);
-            }
-        }
-    }
-
-    public final void r() {
-        int childCount = getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = getChildAt(i);
-            if (childAt instanceof r7) {
-                boolean z = this.c;
-                a aVar = this.b;
-                childAt.setBackgroundDrawable(yle.d0(z ? aVar.u0 : aVar.t0, 1, -1));
-            }
-        }
-    }
-
-    public final void s() {
-        int childCount = getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = getChildAt(i);
-            if (childAt instanceof r7) {
-                r7 r7Var = (r7) childAt;
-                boolean z = this.c;
-                a aVar = this.b;
-                r7Var.setIconColor(z ? aVar.w0 : aVar.v0);
-            }
-        }
-    }
-
-    @Override // android.view.View
-    public void setEnabled(boolean z) {
-        super.setEnabled(z);
-        int childCount = getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            getChildAt(i).setEnabled(z);
-        }
-    }
-
-    public void setFilter(lm4 lm4Var) {
-        int childCount = getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = getChildAt(i);
-            if (childAt instanceof r7) {
-                r7 r7Var = (r7) childAt;
-                if (r7Var.v()) {
-                    r7Var.k0.add(lm4Var);
-                    if (r7Var.J.getTag() != null) {
-                        r7Var.l0 = r4.size() - 1;
-                    }
-                    r7Var.F();
-                    return;
-                }
-            }
-        }
-    }
-
-    public void setGlassMode(boolean z) {
-        this.d = z;
-    }
-
-    public void setOnLayoutListener(Runnable runnable) {
-        this.f = runnable;
-    }
-
-    public void setPopupItemsSelectorColor(int i) {
-        int childCount = getChildCount();
-        for (int i2 = 0; i2 < childCount; i2++) {
-            View childAt = getChildAt(i2);
-            if (childAt instanceof r7) {
-                ((r7) childAt).setPopupItemsSelectorColor(i);
-            }
-        }
-    }
-
-    public void setSearchCursorColor(int i) {
-        int childCount = getChildCount();
-        for (int i2 = 0; i2 < childCount; i2++) {
-            View childAt = getChildAt(i2);
-            if (childAt instanceof r7) {
-                r7 r7Var = (r7) childAt;
-                if (r7Var.v()) {
-                    r7Var.getSearchField().setCursorColor(i);
-                    return;
-                }
-            }
-        }
-    }
-
-    public void setSearchFieldText(String str) {
-        int childCount = getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = getChildAt(i);
-            if (childAt instanceof r7) {
-                r7 r7Var = (r7) childAt;
-                if (r7Var.v()) {
-                    r7Var.Q(str, false);
-                    r7Var.getSearchField().setSelection(str.length());
-                }
-            }
-        }
+    public r6(io7 io7Var) {
+        this.a = (byte) 2;
+        this.d = io7Var;
+        this.b = false;
     }
 }

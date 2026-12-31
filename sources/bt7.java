@@ -1,17 +1,12 @@
 // default package
 
-import android.view.View;
+import android.app.Notification;
+import android.graphics.drawable.Icon;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public interface bt7 {
-    void k(int i, View view);
-
-    void m(View view, int i, int i2, int i3, int i4, int i5);
-
-    boolean n(View view, View view2, int i, int i2);
-
-    void q(View view, View view2, int i, int i2);
-
-    void r(View view, int i, int i2, int[] iArr, int i3);
+public abstract class bt7 {
+    public static void a(Notification.BigPictureStyle bigPictureStyle, Icon icon) {
+        bigPictureStyle.bigLargeIcon(icon);
+    }
 }

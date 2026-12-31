@@ -1,89 +1,172 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import java.util.regex.Pattern;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class ba extends c4 {
-    public static final Parcelable.Creator<ba> CREATOR = new mfg((byte) 19);
-    public final long a;
-    public final String b;
-    public final long c;
-    public final boolean d;
-    public final String[] e;
-    public final boolean f;
-    public final boolean h;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class ba extends Drawable {
+    public final /* synthetic */ byte a;
+    public int b;
+    public Object c;
 
-    public ba(long j, String str, long j2, boolean z, String[] strArr, boolean z2, boolean z3) {
-        this.a = j;
-        this.b = str;
-        this.c = j2;
-        this.d = z;
-        this.e = strArr;
-        this.f = z2;
-        this.h = z3;
+    public ba(byte b) {
+        this.a = b;
+        switch (b) {
+            case 3:
+                break;
+            default:
+                this.b = ws7.d4;
+                break;
+        }
     }
 
-    public final JSONObject b() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            jSONObject.put("id", this.b);
-            long j = this.a;
-            Pattern pattern = hf1.a;
-            jSONObject.put("position", j / 1000.0d);
-            jSONObject.put("isWatched", this.d);
-            jSONObject.put("isEmbedded", this.f);
-            jSONObject.put("duration", this.c / 1000.0d);
-            jSONObject.put("expanded", this.h);
-            String[] strArr = this.e;
-            if (strArr != null) {
-                JSONArray jSONArray = new JSONArray();
-                for (String str : strArr) {
-                    jSONArray.put(str);
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+            case 1:
+                break;
+            case 2:
+                id8 id8Var = (id8) this.c;
+                Drawable drawable = ave.L4;
+                Rect bounds = getBounds();
+                int intrinsicWidth = drawable.getIntrinsicWidth();
+                if (intrinsicWidth > 0 && !bounds.isEmpty()) {
+                    float f = intrinsicWidth;
+                    float min = Math.min(1.0f, ((bounds.width() * 0.4f) * id8Var.e0) / f) / id8Var.e0;
+                    int i = intrinsicWidth / 2;
+                    int centerX = bounds.centerX() - i;
+                    int centerY = bounds.centerY() - i;
+                    drawable.setBounds(centerX, centerY, centerX + intrinsicWidth, intrinsicWidth + centerY);
+                    drawable.setAlpha(this.b);
+                    canvas.save();
+                    float f2 = f / 2.0f;
+                    canvas.scale(min, min, centerX + f2, centerY + f2);
+                    drawable.draw(canvas);
+                    canvas.restore();
+                    break;
                 }
-                jSONObject.put("breakClipIds", jSONArray);
-            }
-        } catch (JSONException unused) {
+                break;
+            default:
+                canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), Math.min(getBounds().width(), getBounds().height()) / 2.0f, (Paint) this.c);
+                break;
         }
-        return jSONObject;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.graphics.drawable.Drawable
+    public final int getAlpha() {
+        switch (this.a) {
+            case 0:
+                return this.b;
+            case 1:
+                return this.b;
+            default:
+                return super.getAlpha();
         }
-        if (!(obj instanceof ba)) {
-            return false;
-        }
-        ba baVar = (ba) obj;
-        return hf1.d(this.b, baVar.b) && this.a == baVar.a && this.c == baVar.c && this.d == baVar.d && Arrays.equals(this.e, baVar.e) && this.f == baVar.f && this.h == baVar.h;
     }
 
-    public final int hashCode() {
-        return this.b.hashCode();
+    @Override // android.graphics.drawable.Drawable
+    public final ColorFilter getColorFilter() {
+        switch (this.a) {
+            case 0:
+                return (ColorFilter) this.c;
+            default:
+                return super.getColorFilter();
+        }
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.q(parcel, 2, 8);
-        parcel.writeLong(this.a);
-        n0i.l(parcel, 3, this.b);
-        n0i.q(parcel, 4, 8);
-        parcel.writeLong(this.c);
-        n0i.q(parcel, 5, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        n0i.m(parcel, 6, this.e);
-        n0i.q(parcel, 7, 4);
-        parcel.writeInt(this.f ? 1 : 0);
-        n0i.q(parcel, 8, 4);
-        parcel.writeInt(this.h ? 1 : 0);
-        n0i.s(parcel, r);
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
+            case 3:
+                return this.b;
+            default:
+                return super.getIntrinsicHeight();
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+            case 3:
+                return this.b;
+            default:
+                return super.getIntrinsicWidth();
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        switch (this.a) {
+            case 0:
+                return -1;
+            case 1:
+            case 2:
+                return -3;
+            default:
+                return -2;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        switch (this.a) {
+            case 0:
+                this.b = i;
+                break;
+            case 1:
+                if (this.b != i) {
+                    this.b = i;
+                    ((jz) this.c).run();
+                    break;
+                }
+                break;
+            case 2:
+                this.b = i;
+                break;
+            default:
+                ((Paint) this.c).setAlpha(i);
+                break;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        switch (this.a) {
+            case 0:
+                this.c = colorFilter;
+                break;
+        }
+    }
+
+    public ba(id8 id8Var) {
+        this.a = (byte) 2;
+        this.c = id8Var;
+        this.b = ws7.d4;
+    }
+
+    public ba(jz jzVar) {
+        this.a = (byte) 1;
+        this.b = ws7.d4;
+        this.c = jzVar;
+    }
+
+    private final void a(Canvas canvas) {
+    }
+
+    private final void b(Canvas canvas) {
+    }
+
+    private final void c(ColorFilter colorFilter) {
+    }
+
+    private final void d(ColorFilter colorFilter) {
+    }
+
+    private final void e(ColorFilter colorFilter) {
     }
 }

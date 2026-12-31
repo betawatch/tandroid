@@ -1,66 +1,11 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class g8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ m8 b;
-
-    public /* synthetic */ g8(m8 m8Var, byte b) {
-        this.a = b;
-        this.b = m8Var;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout;
-        byte b = this.a;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = null;
-        m8 m8Var = this.b;
-        switch (b) {
-            case 0:
-                m8Var.a = null;
-                ViewGroup viewGroup = (ViewGroup) m8Var.getContentView();
-                if (viewGroup instanceof ActionBarPopupWindow$ActionBarPopupWindowLayout) {
-                    actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) viewGroup;
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.n = false;
-                } else {
-                    for (int i = 0; i < viewGroup.getChildCount(); i++) {
-                        if (viewGroup.getChildAt(i) instanceof ActionBarPopupWindow$ActionBarPopupWindowLayout) {
-                            actionBarPopupWindow$ActionBarPopupWindowLayout2 = (ActionBarPopupWindow$ActionBarPopupWindowLayout) viewGroup.getChildAt(i);
-                            actionBarPopupWindow$ActionBarPopupWindowLayout2.n = false;
-                        }
-                    }
-                    actionBarPopupWindow$ActionBarPopupWindowLayout = actionBarPopupWindow$ActionBarPopupWindowLayout2;
-                }
-                int itemsCount = actionBarPopupWindow$ActionBarPopupWindowLayout.getItemsCount();
-                for (int i2 = 0; i2 < itemsCount; i2++) {
-                    View childAt = actionBarPopupWindow$ActionBarPopupWindowLayout.P.getChildAt(i2);
-                    if (!(childAt instanceof j8)) {
-                        childAt.setAlpha(childAt.isEnabled() ? 1.0f : 0.5f);
-                    }
-                }
-                break;
-            default:
-                m8Var.a = null;
-                m8Var.d = false;
-                m8Var.setFocusable(false);
-                try {
-                    super/*android.widget.PopupWindow*/.dismiss();
-                } catch (Exception unused) {
-                }
-                m8Var.j();
-                if (m8Var.e) {
-                    m8Var.j.e();
-                    break;
-                }
-                break;
-        }
+public final /* synthetic */ class g8 implements ViewTreeObserver.OnScrollChangedListener {
+    @Override // android.view.ViewTreeObserver.OnScrollChangedListener
+    public final void onScrollChanged() {
     }
 }

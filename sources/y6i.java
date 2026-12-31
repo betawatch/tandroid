@@ -1,31 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class y6i {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final hlg e;
-    public final String f;
-    public final Boolean g;
-    public final Boolean h;
-    public final Boolean i;
-    public final Integer j;
-    public final Integer k;
+public final class y6i implements lw7 {
+    public static final y6i a = new y6i();
 
-    public /* synthetic */ y6i(odf odfVar) {
-        this.a = odfVar.a;
-        this.b = (String) odfVar.b;
-        this.c = (String) odfVar.c;
-        this.d = (String) odfVar.d;
-        this.e = (hlg) odfVar.e;
-        this.f = (String) odfVar.f;
-        this.g = (Boolean) odfVar.g;
-        this.h = (Boolean) odfVar.h;
-        this.i = (Boolean) odfVar.i;
-        this.j = (Integer) odfVar.j;
-        this.k = (Integer) odfVar.k;
+    static {
+        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)), 3)));
+    }
+
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

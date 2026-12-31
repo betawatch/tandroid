@@ -1,33 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lpa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lra b;
-    public final /* synthetic */ int c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class lpa extends y0f {
+    public final short c;
+    public final short d;
 
-    public /* synthetic */ lpa(lra lraVar, int i, byte b) {
-        this.a = b;
-        this.b = lraVar;
-        this.c = i;
+    public lpa(y0f y0fVar, int i, int i2) {
+        super(y0fVar);
+        this.c = (short) i;
+        this.d = (short) i2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        lra lraVar = this.b;
-        switch (b) {
-            case 0:
-                lraVar.h.scrollBy(0, i);
-                break;
-            case 1:
-                lraVar.h.scrollBy(0, i);
-                break;
-            default:
-                lraVar.h.scrollBy(0, i);
-                break;
-        }
+    @Override // y0f
+    public final void a(hl0 hl0Var, byte[] bArr) {
+        hl0Var.b(this.c, this.d);
+    }
+
+    public final String toString() {
+        short s = this.d;
+        return "<" + Integer.toBinaryString((this.c & ((1 << s) - 1)) | (1 << s) | (1 << s)).substring(1) + '>';
     }
 }

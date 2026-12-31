@@ -1,46 +1,47 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.view.View;
-import java.util.HashSet;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes3.dex */
-public final class mp9 extends View implements rle {
-    public final ule a;
-    public final Paint b;
-    public nm0 c;
+public final class mp9 extends zef {
+    public static final /* synthetic */ int b = 0;
 
-    public mp9(Context context, ule uleVar) {
-        super(context);
-        this.b = new Paint();
-        this.a = uleVar;
-        updateColors();
+    static {
+        zef.h(new mp9());
     }
 
-    @Override // rle
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(yle.ol));
+    @Override // zef
+    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
+        urc urcVar;
+        np9 np9Var = (np9) view;
+        hm0 hm0Var = (hm0) affVar.H;
+        vl9 vl9Var = (vl9) affVar.I;
+        gk9 gk9Var = np9Var.r;
+        np9Var.a = hm0Var;
+        np9Var.s = vl9Var;
+        np9Var.g(pm.M(16.0f), pm.M(1.0f), pm.M(16.0f), pm.M(8.0f));
+        np9Var.c(hm0Var);
+        if (vl9Var != null) {
+            urcVar = (urc) vl9Var.a.x3.get(Long.valueOf(hm0Var.t));
+        } else {
+            urcVar = null;
+        }
+        if (String.valueOf(gk9Var.getText()).equals(eq9.l(urcVar))) {
+            return;
+        }
+        gk9Var.setTextSilently(wx3.m(eq9.r(urcVar, null, true), gk9Var.getPaint().getFontMetricsInt(), false, null, 0));
+        gk9Var.f();
     }
 
-    public nm0 getRow() {
-        return this.c;
+    @Override // zef
+    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
+        return new np9(context, wueVar);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.drawRect(0.0f, nm.M(6.0f), getMeasuredWidth(), nm.M(6.0f) + 1, this.b);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), nm.M(6.0f) + 1);
-    }
-
-    @Override // rle
-    public final void updateColors() {
-        this.b.setColor(yle.u0(yle.ol, this.a));
+    @Override // zef
+    public final boolean f() {
+        return false;
     }
 }

@@ -1,582 +1,666 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Typeface;
-import android.os.Build;
-import android.os.SystemClock;
-import android.os.Vibrator;
-import android.provider.Settings;
-import android.text.TextUtils;
-import android.util.Property;
-import android.view.View;
-import android.view.ViewConfiguration;
-import android.view.WindowManager;
-import android.view.animation.OvershootInterpolator;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.util.SparseArray;
 import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.voip.VoIPService;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class th5 implements ax7 {
-    public static th5 i0 = null;
-    public static boolean j0 = true;
-    public boolean H;
-    public boolean I;
-    public boolean K;
-    public int N;
-    public int O;
-    public int R;
-    public int S;
-    public float T;
-    public float U;
-    public float V;
-    public float W;
-    public final qh5 X;
-    public final qh5 Y;
-    public final xh5 Z;
-    public final rh5 a;
-    public final lc9 a0;
-    public final ie b;
-    public boolean b0;
-    public final u91 c;
-    public boolean c0;
-    public final FrameLayout d;
-    public boolean d0;
-    public final t91 e;
-    public AnimatorSet e0;
-    public final vh5 f;
-    public final int h;
-    public ValueAnimator h0;
-    public WindowManager n;
-    public boolean r;
-    public WindowManager.LayoutParams s;
-    public final ie0 w;
-    public final ic9 x;
-    public boolean y;
-    public float J = 0.0f;
-    public final int[] L = new int[2];
-    public final float[] M = new float[2];
-    public float P = -1.0f;
-    public float Q = -1.0f;
-    public boolean f0 = false;
-    public float g0 = 0.0f;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class th5 implements hx3 {
+    public final q3a a;
+    public final boolean b;
+    public final boolean c;
+    public long g;
+    public String i;
+    public m8f j;
+    public sh5 k;
+    public boolean l;
+    public boolean n;
+    public final boolean[] h = new boolean[3];
+    public final un7 d = new un7(7);
+    public final un7 e = new un7(8);
+    public final un7 f = new un7(6);
+    public long m = -9223372036854775807L;
+    public final h48 o = new h48();
 
-    public th5(final Context context, int i) {
-        final byte b = 2;
-        final byte b2 = 0;
-        this.X = new qh5(this, b2);
-        final byte b3 = 1;
-        this.Y = new qh5(this, b3);
-        this.h = i;
-        rh5 rh5Var = new rh5(this, context, ViewConfiguration.get(context).getScaledTouchSlop());
-        this.a = rh5Var;
-        rh5Var.setAlpha(0.7f);
-        xh5 xh5Var = new xh5(context, i);
-        this.Z = xh5Var;
-        rh5Var.addView(xh5Var, euh.e(-1, -1, 17));
-        ie0 ie0Var = new ie0(context, true);
-        this.w = ie0Var;
-        ie0Var.setStyle(5);
-        ie0Var.setCentered(true);
-        ie0Var.setVisibility(8);
-        ie0Var.setDelegate(new s45(this, (byte) 16));
-        h(false);
-        rh5Var.addView(ie0Var, euh.e(ex7.s1, 36, 49));
-        ie ieVar = new ie((byte) 26, context, (Object) this);
-        this.b = ieVar;
-        u91 u91Var = new u91(this, context);
-        this.c = u91Var;
-        ieVar.addView(u91Var);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.d = frameLayout;
-        lc9 lc9Var = new lc9(context);
-        this.a0 = lc9Var;
-        lc9Var.setScaleType(ImageView.ScaleType.CENTER);
-        ic9 ic9Var = new ic9(R.raw.group_pip_delete_icon, nm.M(40.0f), nm.M(40.0f), true, null);
-        this.x = ic9Var;
-        ic9Var.h = true;
-        lc9Var.setAnimation(ic9Var);
-        lc9Var.setColorFilter(-1);
-        frameLayout.addView(lc9Var, euh.d(40, 40.0f, 17, 0.0f, 0.0f, 0.0f, 25.0f));
-        t91 t91Var = new t91(this, context, b);
-        this.e = t91Var;
-        t91Var.setOnClickListener(new t35(this, (byte) 4));
-        t91Var.setClipChildren(false);
-        final vh5 vh5Var = new vh5(context);
-        vh5Var.f = new RectF();
-        Paint paint = new Paint(1);
-        vh5Var.h = paint;
-        vh5Var.x = true;
-        vh5Var.setOrientation(1);
-        vh5Var.y = i;
-        paint.setAlpha(234);
-        a6 a6Var = new a6(context, (byte) 20);
-        a6Var.setPadding(nm.M(8.0f), nm.M(8.0f), nm.M(8.0f), nm.M(8.0f));
-        cg0 cg0Var = new cg0(context);
-        vh5Var.e = cg0Var;
-        cg0Var.setRoundRadius(nm.M(22.0f));
-        a6Var.addView(cg0Var, euh.c(44.0f, 44));
-        int M = nm.M(6.0f);
-        int p = so2.p(-1, 76);
-        a6Var.setBackground(yle.h0(M, M, M, M, 0, p, p));
-        a6Var.setOnClickListener(new t35(vh5Var, (byte) 5));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        TextView textView = new TextView(context);
-        vh5Var.a = textView;
-        textView.setTextColor(-1);
-        textView.setTextSize(15.0f);
-        textView.setMaxLines(2);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setTypeface(nm.o());
-        TextView l = y69.l(linearLayout, textView, euh.o(-1, -2), context);
-        vh5Var.b = l;
-        l.setTextSize(12.0f);
-        l.setTextColor(so2.p(-1, ex7.i2));
-        linearLayout.addView(l, euh.o(-1, -2));
-        a6Var.addView(linearLayout, euh.d(-1, -2.0f, 16, 55.0f, 0.0f, 0.0f, 0.0f));
-        vh5Var.addView(a6Var, euh.t(-1, -2, 0, 10, 10, 10, 10));
-        hnf hnfVar = new hnf(context, 44.0f);
-        vh5Var.c = hnfVar;
-        hnfVar.setTextSize(12);
-        hnfVar.setOnClickListener(new View.OnClickListener() { // from class: uh5
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b4 = b2;
-                Context context2 = context;
-                vh5 vh5Var2 = vh5Var;
-                switch (b4) {
-                    case 0:
-                        if (VoIPService.getSharedInstance() != null) {
-                            VoIPService.getSharedInstance().toggleSpeakerphoneOrShowRouteSheet(vh5Var2.getContext(), Settings.canDrawOverlays(context2));
-                            break;
-                        }
-                        break;
-                    case 1:
-                        if (VoIPService.getSharedInstance() != null) {
-                            if (!VoIPService.getSharedInstance().mutedByAdmin()) {
-                                VoIPService.getSharedInstance().setMicMute(!VoIPService.getSharedInstance().isMicMute(), false, true);
-                                break;
-                            } else {
-                                TextView[] textViewArr = vh5Var2.d.h;
-                                nm.E3(textViewArr[0]);
-                                nm.E3(textViewArr[1]);
-                                try {
-                                    Vibrator vibrator = (Vibrator) context2.getSystemService("vibrator");
-                                    if (vibrator != null) {
-                                        vibrator.vibrate(200L);
-                                        break;
+    public th5(q3a q3aVar, boolean z, boolean z2) {
+        this.a = q3aVar;
+        this.b = z;
+        this.c = z2;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:28:0x01b4, code lost:
+    
+        if (r3.j == r4.j) goto L42;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:32:0x01be, code lost:
+    
+        if (r8 != 0) goto L46;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:39:0x01d0, code lost:
+    
+        if (r3.n == r4.n) goto L53;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:46:0x01e1, code lost:
+    
+        if (r3.p == r4.p) goto L60;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:51:0x01ef, code lost:
+    
+        if (r3.l == r4.l) goto L74;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:65:0x024b, code lost:
+    
+        if (r3 != 1) goto L90;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:11:0x017a  */
+    /* JADX WARN: Removed duplicated region for block: B:54:0x022c  */
+    /* JADX WARN: Removed duplicated region for block: B:63:0x0248  */
+    /* JADX WARN: Removed duplicated region for block: B:69:0x025a  */
+    /* JADX WARN: Removed duplicated region for block: B:72:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:74:0x024f  */
+    /* JADX WARN: Removed duplicated region for block: B:76:0x023f  */
+    /* JADX WARN: Removed duplicated region for block: B:82:0x0209  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0158  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(int i, int i2, long j, long j2) {
+        int i3;
+        boolean z;
+        un7 un7Var;
+        sh5 sh5Var;
+        boolean z2;
+        long j3;
+        boolean z3;
+        int i4;
+        boolean z4;
+        boolean z5;
+        boolean z6;
+        int i5;
+        dx4 dx4Var = this.a.d;
+        if (!this.l || this.k.c) {
+            un7 un7Var2 = this.d;
+            un7Var2.b(i2);
+            un7 un7Var3 = this.e;
+            un7Var3.b(i2);
+            boolean z7 = this.l;
+            boolean z8 = un7Var2.c;
+            if (z7) {
+                i3 = 2;
+                z = false;
+                if (z8) {
+                    co7 k = jpg.k(3, un7Var2.e, un7Var2.d);
+                    dx4Var.o(k.s);
+                    this.k.d.append(k.d, k);
+                    un7Var2.c();
+                } else if (un7Var3.c) {
+                    xv4 xv4Var = new xv4(un7Var3.d, 4, un7Var3.e);
+                    int i6 = xv4Var.i();
+                    int i7 = xv4Var.i();
+                    xv4Var.m();
+                    this.k.e.append(i6, new bo7(i6, i7, xv4Var.g()));
+                    un7Var3.c();
+                }
+            } else if (z8 && un7Var3.c) {
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(Arrays.copyOf(un7Var2.d, un7Var2.e));
+                arrayList.add(Arrays.copyOf(un7Var3.d, un7Var3.e));
+                co7 k2 = jpg.k(3, un7Var2.e, un7Var2.d);
+                int i8 = k2.s;
+                xv4 xv4Var2 = new xv4(un7Var3.d, 4, un7Var3.e);
+                int i9 = xv4Var2.i();
+                int i10 = xv4Var2.i();
+                xv4Var2.m();
+                i3 = 2;
+                bo7 bo7Var = new bo7(i9, i10, xv4Var2.g());
+                int i11 = k2.a;
+                int i12 = k2.b;
+                z = false;
+                int i13 = k2.c;
+                byte[] bArr = zk2.a;
+                String format = String.format("avc1.%02X%02X%02X", Integer.valueOf(i11), Integer.valueOf(i12), Integer.valueOf(i13));
+                m8f m8fVar = this.j;
+                pq4 pq4Var = new pq4();
+                pq4Var.a = this.i;
+                pq4Var.r = rj7.n("video/mp2t");
+                pq4Var.s = rj7.n("video/avc");
+                pq4Var.k = format;
+                pq4Var.z = k2.e;
+                pq4Var.A = k2.f;
+                pq4Var.K = new jm2(k2.p, k2.q, k2.r, null, k2.h + 8, k2.i + 8);
+                pq4Var.H = k2.g;
+                pq4Var.v = arrayList;
+                pq4Var.u = i8;
+                loa.t(pq4Var, m8fVar);
+                this.l = true;
+                dx4Var.o(i8);
+                this.k.d.append(k2.d, k2);
+                this.k.e.append(i9, bo7Var);
+                un7Var2.c();
+                un7Var3.c();
+            }
+            un7Var = this.f;
+            if (un7Var.b(i2)) {
+                int m = jpg.m(un7Var.e, un7Var.d);
+                byte[] bArr2 = un7Var.d;
+                h48 h48Var = this.o;
+                h48Var.L(m, bArr2);
+                h48Var.N(4);
+                dx4Var.a(j2, h48Var);
+            }
+            sh5Var = this.k;
+            z2 = this.l;
+            if (sh5Var.i != 9) {
+                if (sh5Var.c) {
+                    rh5 rh5Var = sh5Var.n;
+                    rh5 rh5Var2 = sh5Var.m;
+                    if (rh5Var.a) {
+                        if (rh5Var2.a) {
+                            co7 co7Var = rh5Var.c;
+                            co7Var.getClass();
+                            co7 co7Var2 = rh5Var2.c;
+                            co7Var2.getClass();
+                            int i14 = co7Var2.m;
+                            if (rh5Var.f == rh5Var2.f) {
+                                if (rh5Var.g == rh5Var2.g) {
+                                    if (rh5Var.h == rh5Var2.h) {
+                                        if (rh5Var.i) {
+                                            if (rh5Var2.i) {
+                                            }
+                                        }
+                                        int i15 = rh5Var.d;
+                                        int i16 = rh5Var2.d;
+                                        if (i15 != i16) {
+                                            if (i15 != 0) {
+                                            }
+                                        }
+                                        int i17 = co7Var.m;
+                                        if (i17 == 0) {
+                                            if (i14 == 0) {
+                                                if (rh5Var.m == rh5Var2.m) {
+                                                }
+                                            }
+                                        }
+                                        if (i17 == 1) {
+                                            if (i14 == 1) {
+                                                if (rh5Var.o == rh5Var2.o) {
+                                                }
+                                            }
+                                        }
+                                        boolean z9 = rh5Var.k;
+                                        if (z9 == rh5Var2.k) {
+                                            if (z9) {
+                                            }
+                                        }
                                     }
-                                } catch (Exception e) {
-                                    ug4.g(e, true);
-                                    return;
                                 }
                             }
                         }
-                        break;
-                    default:
-                        og5.h1(vh5Var2.getContext(), new rh1(context2, (byte) 3), Settings.canDrawOverlays(context2), false);
-                        break;
+                    }
+                }
+                if (sh5Var.b) {
+                    rh5 rh5Var3 = sh5Var.n;
+                    z3 = rh5Var3.b && ((i5 = rh5Var3.e) == 7 || i5 == i3);
+                } else {
+                    z3 = sh5Var.s;
+                }
+                boolean z10 = sh5Var.r;
+                i4 = sh5Var.i;
+                if (i4 != 5) {
+                    z6 = z3 ? true : true;
+                    z4 = false;
+                    z5 = z10 | z4;
+                    sh5Var.r = z5;
+                    sh5Var.i = 24;
+                    if (z5) {
+                        return;
+                    }
+                    this.n = false;
+                    return;
+                }
+                z4 = z6;
+                z5 = z10 | z4;
+                sh5Var.r = z5;
+                sh5Var.i = 24;
+                if (z5) {
                 }
             }
-        });
-        hnfVar.setCheckable(true);
-        hnfVar.a(so2.p(-1, 38), so2.p(-1, 76));
-        hnf hnfVar2 = new hnf(context, 44.0f);
-        vh5Var.d = hnfVar2;
-        hnfVar2.setTextSize(12);
-        hnfVar2.setOnClickListener(new View.OnClickListener() { // from class: uh5
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b4 = b3;
-                Context context2 = context;
-                vh5 vh5Var2 = vh5Var;
-                switch (b4) {
-                    case 0:
-                        if (VoIPService.getSharedInstance() != null) {
-                            VoIPService.getSharedInstance().toggleSpeakerphoneOrShowRouteSheet(vh5Var2.getContext(), Settings.canDrawOverlays(context2));
-                            break;
+            if (z2 && sh5Var.o) {
+                long j4 = sh5Var.j;
+                int i18 = i + ((int) (j - j4));
+                j3 = sh5Var.q;
+                if (j3 != -9223372036854775807L) {
+                    long j5 = sh5Var.p;
+                    if (j4 != j5) {
+                        sh5Var.a.a(j3, sh5Var.r ? 1 : 0, (int) (j4 - j5), i18, null);
+                    }
+                }
+            }
+            sh5Var.p = sh5Var.j;
+            sh5Var.q = sh5Var.l;
+            sh5Var.r = z;
+            sh5Var.o = true;
+            if (sh5Var.b) {
+            }
+            boolean z102 = sh5Var.r;
+            i4 = sh5Var.i;
+            if (i4 != 5) {
+            }
+            z4 = z6;
+            z5 = z102 | z4;
+            sh5Var.r = z5;
+            sh5Var.i = 24;
+            if (z5) {
+            }
+        }
+        i3 = 2;
+        z = false;
+        un7Var = this.f;
+        if (un7Var.b(i2)) {
+        }
+        sh5Var = this.k;
+        z2 = this.l;
+        if (sh5Var.i != 9) {
+        }
+        if (z2) {
+            long j42 = sh5Var.j;
+            int i182 = i + ((int) (j - j42));
+            j3 = sh5Var.q;
+            if (j3 != -9223372036854775807L) {
+            }
+        }
+        sh5Var.p = sh5Var.j;
+        sh5Var.q = sh5Var.l;
+        sh5Var.r = z;
+        sh5Var.o = true;
+        if (sh5Var.b) {
+        }
+        boolean z1022 = sh5Var.r;
+        i4 = sh5Var.i;
+        if (i4 != 5) {
+        }
+        z4 = z6;
+        z5 = z1022 | z4;
+        sh5Var.r = z5;
+        sh5Var.i = 24;
+        if (z5) {
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:46:0x00f0  */
+    /* JADX WARN: Removed duplicated region for block: B:48:0x00f5  */
+    /* JADX WARN: Removed duplicated region for block: B:53:0x0105  */
+    /* JADX WARN: Removed duplicated region for block: B:68:0x0124  */
+    /* JADX WARN: Removed duplicated region for block: B:84:0x0100  */
+    /* JADX WARN: Removed duplicated region for block: B:85:0x00f2  */
+    /* JADX WARN: Type inference failed for: r2v2, types: [byte[], java.io.Serializable] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(int i, int i2, byte[] bArr) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int j;
+        int i7;
+        if (!this.l || this.k.c) {
+            this.d.a(i, i2, bArr);
+            this.e.a(i, i2, bArr);
+        }
+        this.f.a(i, i2, bArr);
+        sh5 sh5Var = this.k;
+        SparseArray sparseArray = sh5Var.e;
+        xv4 xv4Var = sh5Var.f;
+        if (sh5Var.k) {
+            int i8 = i2 - i;
+            byte[] bArr2 = sh5Var.g;
+            int length = bArr2.length;
+            int i9 = sh5Var.h + i8;
+            if (length < i9) {
+                bArr2 = Arrays.copyOf(bArr2, i9 << 1);
+                sh5Var.g = bArr2;
+            }
+            System.arraycopy(bArr, i, bArr2, sh5Var.h, i8);
+            int i10 = sh5Var.h + i8;
+            sh5Var.h = i10;
+            xv4Var.e = sh5Var.g;
+            xv4Var.b = 0;
+            xv4Var.c = 0;
+            xv4Var.a = i10;
+            xv4Var.d = 0;
+            xv4Var.c();
+            if (xv4Var.d(8)) {
+                xv4Var.m();
+                int h = xv4Var.h(2);
+                xv4Var.n(5);
+                if (xv4Var.e()) {
+                    xv4Var.i();
+                    if (xv4Var.e()) {
+                        int i11 = xv4Var.i();
+                        if (!sh5Var.c) {
+                            sh5Var.k = false;
+                            rh5 rh5Var = sh5Var.n;
+                            rh5Var.e = i11;
+                            rh5Var.b = true;
+                            return;
                         }
-                        break;
-                    case 1:
-                        if (VoIPService.getSharedInstance() != null) {
-                            if (!VoIPService.getSharedInstance().mutedByAdmin()) {
-                                VoIPService.getSharedInstance().setMicMute(!VoIPService.getSharedInstance().isMicMute(), false, true);
-                                break;
-                            } else {
-                                TextView[] textViewArr = vh5Var2.d.h;
-                                nm.E3(textViewArr[0]);
-                                nm.E3(textViewArr[1]);
-                                try {
-                                    Vibrator vibrator = (Vibrator) context2.getSystemService("vibrator");
-                                    if (vibrator != null) {
-                                        vibrator.vibrate(200L);
-                                        break;
-                                    }
-                                } catch (Exception e) {
-                                    ug4.g(e, true);
+                        if (xv4Var.e()) {
+                            int i12 = xv4Var.i();
+                            if (sparseArray.indexOfKey(i12) < 0) {
+                                sh5Var.k = false;
+                                return;
+                            }
+                            bo7 bo7Var = (bo7) sparseArray.get(i12);
+                            SparseArray sparseArray2 = sh5Var.d;
+                            int i13 = bo7Var.a;
+                            boolean z5 = bo7Var.b;
+                            co7 co7Var = (co7) sparseArray2.get(i13);
+                            boolean z6 = co7Var.j;
+                            int i14 = co7Var.n;
+                            int i15 = co7Var.l;
+                            if (z6) {
+                                if (!xv4Var.d(2)) {
                                     return;
+                                } else {
+                                    xv4Var.n(2);
                                 }
                             }
-                        }
-                        break;
-                    default:
-                        og5.h1(vh5Var2.getContext(), new rh1(context2, (byte) 3), Settings.canDrawOverlays(context2), false);
-                        break;
-                }
-            }
-        });
-        hnf hnfVar3 = new hnf(context, 44.0f);
-        hnfVar3.setTextSize(12);
-        hnfVar3.c(R.drawable.calls_decline, -1, -3257782, 0.3f, false, fj6.M0(2131742774, null), false, false);
-        hnfVar3.setOnClickListener(new View.OnClickListener() { // from class: uh5
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b4 = b;
-                Context context2 = context;
-                vh5 vh5Var2 = vh5Var;
-                switch (b4) {
-                    case 0:
-                        if (VoIPService.getSharedInstance() != null) {
-                            VoIPService.getSharedInstance().toggleSpeakerphoneOrShowRouteSheet(vh5Var2.getContext(), Settings.canDrawOverlays(context2));
-                            break;
-                        }
-                        break;
-                    case 1:
-                        if (VoIPService.getSharedInstance() != null) {
-                            if (!VoIPService.getSharedInstance().mutedByAdmin()) {
-                                VoIPService.getSharedInstance().setMicMute(!VoIPService.getSharedInstance().isMicMute(), false, true);
-                                break;
-                            } else {
-                                TextView[] textViewArr = vh5Var2.d.h;
-                                nm.E3(textViewArr[0]);
-                                nm.E3(textViewArr[1]);
-                                try {
-                                    Vibrator vibrator = (Vibrator) context2.getSystemService("vibrator");
-                                    if (vibrator != null) {
-                                        vibrator.vibrate(200L);
-                                        break;
+                            if (xv4Var.d(i15)) {
+                                int h2 = xv4Var.h(i15);
+                                if (co7Var.k) {
+                                    z = false;
+                                    z2 = false;
+                                } else {
+                                    if (!xv4Var.d(1)) {
+                                        return;
                                     }
-                                } catch (Exception e) {
-                                    ug4.g(e, true);
-                                    return;
+                                    z = xv4Var.g();
+                                    if (z) {
+                                        if (xv4Var.d(1)) {
+                                            z2 = xv4Var.g();
+                                            z3 = true;
+                                            z4 = sh5Var.i != 5;
+                                            if (z4) {
+                                                i3 = 0;
+                                            } else if (!xv4Var.e()) {
+                                                return;
+                                            } else {
+                                                i3 = xv4Var.i();
+                                            }
+                                            i4 = co7Var.m;
+                                            if (i4 != 0) {
+                                                if (!xv4Var.d(i14)) {
+                                                    return;
+                                                }
+                                                i5 = xv4Var.h(i14);
+                                                if (z5 && !z) {
+                                                    if (xv4Var.e()) {
+                                                        i7 = xv4Var.j();
+                                                        i6 = 0;
+                                                        j = 0;
+                                                        rh5 rh5Var2 = sh5Var.n;
+                                                        rh5Var2.c = co7Var;
+                                                        rh5Var2.d = h;
+                                                        rh5Var2.e = i11;
+                                                        rh5Var2.f = h2;
+                                                        rh5Var2.g = i12;
+                                                        rh5Var2.h = z;
+                                                        rh5Var2.i = z3;
+                                                        rh5Var2.j = z2;
+                                                        rh5Var2.k = z4;
+                                                        rh5Var2.l = i3;
+                                                        rh5Var2.m = i5;
+                                                        rh5Var2.n = i7;
+                                                        rh5Var2.o = i6;
+                                                        rh5Var2.p = j;
+                                                        rh5Var2.a = true;
+                                                        rh5Var2.b = true;
+                                                        sh5Var.k = false;
+                                                    }
+                                                    return;
+                                                }
+                                            } else {
+                                                if (i4 == 1 && !co7Var.o) {
+                                                    if (xv4Var.e()) {
+                                                        int j2 = xv4Var.j();
+                                                        if (!z5 || z) {
+                                                            i6 = j2;
+                                                            i5 = 0;
+                                                            i7 = 0;
+                                                            j = 0;
+                                                            rh5 rh5Var22 = sh5Var.n;
+                                                            rh5Var22.c = co7Var;
+                                                            rh5Var22.d = h;
+                                                            rh5Var22.e = i11;
+                                                            rh5Var22.f = h2;
+                                                            rh5Var22.g = i12;
+                                                            rh5Var22.h = z;
+                                                            rh5Var22.i = z3;
+                                                            rh5Var22.j = z2;
+                                                            rh5Var22.k = z4;
+                                                            rh5Var22.l = i3;
+                                                            rh5Var22.m = i5;
+                                                            rh5Var22.n = i7;
+                                                            rh5Var22.o = i6;
+                                                            rh5Var22.p = j;
+                                                            rh5Var22.a = true;
+                                                            rh5Var22.b = true;
+                                                            sh5Var.k = false;
+                                                        }
+                                                        if (xv4Var.e()) {
+                                                            j = xv4Var.j();
+                                                            i7 = 0;
+                                                            i6 = j2;
+                                                            i5 = 0;
+                                                            rh5 rh5Var222 = sh5Var.n;
+                                                            rh5Var222.c = co7Var;
+                                                            rh5Var222.d = h;
+                                                            rh5Var222.e = i11;
+                                                            rh5Var222.f = h2;
+                                                            rh5Var222.g = i12;
+                                                            rh5Var222.h = z;
+                                                            rh5Var222.i = z3;
+                                                            rh5Var222.j = z2;
+                                                            rh5Var222.k = z4;
+                                                            rh5Var222.l = i3;
+                                                            rh5Var222.m = i5;
+                                                            rh5Var222.n = i7;
+                                                            rh5Var222.o = i6;
+                                                            rh5Var222.p = j;
+                                                            rh5Var222.a = true;
+                                                            rh5Var222.b = true;
+                                                            sh5Var.k = false;
+                                                        }
+                                                        return;
+                                                    }
+                                                    return;
+                                                }
+                                                i5 = 0;
+                                            }
+                                            i6 = 0;
+                                            i7 = 0;
+                                            j = 0;
+                                            rh5 rh5Var2222 = sh5Var.n;
+                                            rh5Var2222.c = co7Var;
+                                            rh5Var2222.d = h;
+                                            rh5Var2222.e = i11;
+                                            rh5Var2222.f = h2;
+                                            rh5Var2222.g = i12;
+                                            rh5Var2222.h = z;
+                                            rh5Var2222.i = z3;
+                                            rh5Var2222.j = z2;
+                                            rh5Var2222.k = z4;
+                                            rh5Var2222.l = i3;
+                                            rh5Var2222.m = i5;
+                                            rh5Var2222.n = i7;
+                                            rh5Var2222.o = i6;
+                                            rh5Var2222.p = j;
+                                            rh5Var2222.a = true;
+                                            rh5Var2222.b = true;
+                                            sh5Var.k = false;
+                                        }
+                                        return;
+                                    }
+                                    z2 = false;
                                 }
+                                z3 = z2;
+                                if (sh5Var.i != 5) {
+                                }
+                                if (z4) {
+                                }
+                                i4 = co7Var.m;
+                                if (i4 != 0) {
+                                }
+                                i6 = 0;
+                                i7 = 0;
+                                j = 0;
+                                rh5 rh5Var22222 = sh5Var.n;
+                                rh5Var22222.c = co7Var;
+                                rh5Var22222.d = h;
+                                rh5Var22222.e = i11;
+                                rh5Var22222.f = h2;
+                                rh5Var22222.g = i12;
+                                rh5Var22222.h = z;
+                                rh5Var22222.i = z3;
+                                rh5Var22222.j = z2;
+                                rh5Var22222.k = z4;
+                                rh5Var22222.l = i3;
+                                rh5Var22222.m = i5;
+                                rh5Var22222.n = i7;
+                                rh5Var22222.o = i6;
+                                rh5Var22222.p = j;
+                                rh5Var22222.a = true;
+                                rh5Var22222.b = true;
+                                sh5Var.k = false;
                             }
                         }
-                        break;
-                    default:
-                        og5.h1(vh5Var2.getContext(), new rh1(context2, (byte) 3), Settings.canDrawOverlays(context2), false);
-                        break;
+                    }
                 }
             }
-        });
-        hkf hkfVar = new hkf(context);
-        hkfVar.setChildSize(68);
-        hkfVar.setUseStartPadding(false);
-        hkfVar.addView(hnfVar, euh.c(63.0f, 68));
-        hkfVar.addView(hnfVar2, euh.c(63.0f, 68));
-        hkfVar.addView(hnfVar3, euh.c(63.0f, 68));
-        vh5Var.setWillNotDraw(false);
-        vh5Var.addView(hkfVar, euh.t(-1, -2, 0, 6, 0, 6, 0));
-        this.f = vh5Var;
-        t91Var.addView(vh5Var, euh.c(-2.0f, -2));
-    }
-
-    public static WindowManager.LayoutParams b(Context context) {
-        WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
-        layoutParams.height = nm.M(105.0f);
-        layoutParams.width = nm.M(105.0f);
-        layoutParams.gravity = 51;
-        layoutParams.format = -3;
-        if (!Settings.canDrawOverlays(context)) {
-            layoutParams.type = 99;
-        } else if (Build.VERSION.SDK_INT >= 26) {
-            layoutParams.type = 2038;
-        } else {
-            layoutParams.type = 2003;
-        }
-        layoutParams.flags = 520;
-        return layoutParams;
-    }
-
-    public static void c() {
-        th5 th5Var = i0;
-        if (th5Var != null) {
-            th5Var.f(false);
-            th5 th5Var2 = i0;
-            WindowManager windowManager = th5Var2.n;
-            rh5 rh5Var = th5Var2.a;
-            rh5Var.animate().scaleX(0.5f).scaleY(0.5f).alpha(0.0f).setListener(new oh5(rh5Var, th5Var2.b, th5Var2.d, windowManager, th5Var2.e)).start();
-            i0.e();
-            i0 = null;
-            ix0.f();
-            ex7.e().k(ex7.G2, new Object[0]);
         }
     }
 
-    public static boolean d() {
-        VoIPService sharedInstance;
-        if (h1a.e() || i0 != null) {
-            return true;
-        }
-        if (!a.J || (sharedInstance = VoIPService.getSharedInstance()) == null || sharedInstance.groupCall == null || sharedInstance.isHangingUp() || j0) {
-            return false;
-        }
-        return a.y || !og5.s5;
-    }
-
-    public static void k(Context context) {
-        th5 th5Var;
-        ix0 ix0Var;
-        ix0.h();
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        boolean z = (sharedInstance == null || sharedInstance.groupCall == null || sharedInstance.isHangingUp()) ? false : true;
-        Context context2 = a.b;
-        Typeface typeface = nm.a;
-        boolean canDrawOverlays = Settings.canDrawOverlays(context2);
-        Activity X = nm.X(context);
-        boolean z2 = !h1a.e() && (!canDrawOverlays ? !z || j0 || X == null || a.y || og5.s5 || nm.J1(X) || !((ix0Var = ix0.e) == null || ((zh5) ix0Var.c) == null) : !z || j0 || (!a.y && og5.s5));
-        if (z2 && (th5Var = i0) != null && th5Var.r != canDrawOverlays) {
-            c();
-        }
-        if (!z2) {
-            th5 th5Var2 = i0;
-            if (th5Var2 != null && !th5Var2.r) {
-                th5Var2.a.setVisibility(8);
-            }
-            c();
-            return;
-        }
-        int account = sharedInstance.getAccount();
-        if (i0 == null) {
-            boolean canDrawOverlays2 = Settings.canDrawOverlays(a.b);
-            Activity X2 = nm.X(context);
-            if (canDrawOverlays2 || X2 != null) {
-                th5 th5Var3 = new th5(context, account);
-                i0 = th5Var3;
-                th5Var3.r = canDrawOverlays2;
-                WindowManager windowManager = canDrawOverlays2 ? (WindowManager) a.b.getSystemService("window") : X2.getWindowManager();
-                i0.n = windowManager;
-                WindowManager.LayoutParams b = b(context);
-                b.width = -1;
-                b.height = -1;
-                b.dimAmount = 0.25f;
-                b.flags = 522;
-                windowManager.addView(i0.e, b);
-                i0.e.setVisibility(8);
-                WindowManager.LayoutParams b2 = b(context);
-                b2.gravity = 81;
-                b2.width = nm.M(100.0f);
-                b2.height = nm.M(150.0f);
-                windowManager.addView(i0.b, b2);
-                WindowManager.LayoutParams b3 = b(context);
-                th5 th5Var4 = i0;
-                th5Var4.s = b3;
-                windowManager.addView(th5Var4.a, b3);
-                WindowManager.LayoutParams b4 = b(context);
-                b4.gravity = 81;
-                b4.width = nm.M(100.0f);
-                b4.height = nm.M(150.0f);
-                windowManager.addView(i0.d, b4);
-                i0.b.setVisibility(8);
-                i0.a.setScaleX(0.5f);
-                i0.a.setScaleY(0.5f);
-                i0.a.setAlpha(0.0f);
-                i0.a.animate().alpha(0.7f).scaleY(1.0f).scaleX(1.0f).setDuration(350L).setInterpolator(new OvershootInterpolator()).start();
-                ex7.f(i0.h).a(i0, ex7.x2);
-                ex7.e().a(i0, ex7.X4);
-                ex7.e().a(i0, ex7.E2);
-                ix0.f();
-            }
-        }
-        th5 th5Var5 = i0;
-        if (th5Var5 != null) {
-            ie0 ie0Var = th5Var5.w;
-            if (ie0Var.getTag() == null) {
-                ie0Var.animate().setListener(null).cancel();
-                if (ie0Var.getVisibility() != 0) {
-                    ie0Var.setVisibility(0);
-                    ie0Var.setAlpha(0.0f);
-                    ie0Var.setScaleX(0.5f);
-                    ie0Var.setScaleY(0.5f);
-                }
-                ie0Var.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(150L).start();
-                ie0Var.setTag(1);
-            }
-        }
-    }
-
-    public final void a() {
-        boolean z = this.c0 || this.y;
-        if (this.d0 != z) {
-            this.d0 = z;
-            rh5 rh5Var = this.a;
-            if (z) {
-                rh5Var.animate().alpha(1.0f).start();
-            } else {
-                rh5Var.animate().alpha(0.7f).start();
-            }
-            this.Z.setPressedState(z);
-        }
-    }
-
-    @Override // ax7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ex7.x2 || i == ex7.X4) {
-            h(true);
-        } else if (i == ex7.E2) {
-            k(a.b);
-        }
-    }
-
-    public final void e() {
-        ex7.f(this.h).n(this, ex7.x2);
-        ex7.e().n(this, ex7.X4);
-        ex7.e().n(this, ex7.G2);
-        ex7.e().n(this, ex7.E2);
-    }
-
-    public final void f(boolean z) {
-        if (z != this.y) {
-            this.y = z;
-            t91 t91Var = this.e;
-            t91Var.animate().setListener(null).cancel();
-            boolean z2 = this.y;
-            vh5 vh5Var = this.f;
-            if (z2) {
-                if (t91Var.getVisibility() != 0) {
-                    t91Var.setVisibility(0);
-                    t91Var.setAlpha(0.0f);
-                    vh5Var.setScaleX(0.7f);
-                    vh5Var.setScaleY(0.7f);
-                }
-                t91Var.getViewTreeObserver().addOnPreDrawListener(new hb(this, (byte) 4));
-                t91Var.animate().alpha(1.0f).setDuration(150L).start();
-                vh5Var.animate().scaleX(1.0f).scaleY(1.0f).setDuration(150L).start();
-            } else {
-                vh5Var.animate().scaleX(0.7f).scaleY(0.7f).setDuration(150L).start();
-                t91Var.animate().alpha(0.0f).setDuration(150L).setListener(new ph5(this, (byte) 1)).start();
-            }
-        }
-        a();
-    }
-
-    public final void g(boolean z) {
-        if (this.H != z) {
-            this.H = z;
-            AnimatorSet animatorSet = this.e0;
-            if (animatorSet != null) {
-                animatorSet.removeAllListeners();
-                this.e0.cancel();
-            }
-            byte b = 0;
-            u91 u91Var = this.c;
-            if (!z) {
-                AnimatorSet animatorSet2 = new AnimatorSet();
-                this.e0 = animatorSet2;
-                animatorSet2.playTogether(ObjectAnimator.ofFloat(u91Var, (Property<u91, Float>) View.ALPHA, u91Var.getAlpha(), 0.0f), ObjectAnimator.ofFloat(u91Var, (Property<u91, Float>) View.SCALE_X, u91Var.getScaleX(), 0.5f), ObjectAnimator.ofFloat(u91Var, (Property<u91, Float>) View.SCALE_Y, u91Var.getScaleY(), 0.5f));
-                this.e0.addListener(new ph5(this, b));
-                this.e0.setDuration(150L);
-                this.e0.start();
+    @Override // hx3
+    public final void c(h48 h48Var) {
+        int i;
+        this.j.getClass();
+        String str = pjf.a;
+        int i2 = h48Var.b;
+        int i3 = h48Var.c;
+        byte[] bArr = h48Var.a;
+        this.g += h48Var.a();
+        this.j.e(h48Var.a(), h48Var);
+        while (true) {
+            int b = jpg.b(bArr, i2, i3, this.h);
+            if (b == i3) {
+                b(i2, i3, bArr);
                 return;
             }
-            ie ieVar = this.b;
-            if (ieVar.getVisibility() != 0) {
-                ieVar.setVisibility(0);
-                u91Var.setAlpha(0.0f);
-                u91Var.setScaleX(0.5f);
-                u91Var.setScaleY(0.5f);
-                this.x.I(0);
-            }
-            AnimatorSet animatorSet3 = new AnimatorSet();
-            this.e0 = animatorSet3;
-            animatorSet3.playTogether(ObjectAnimator.ofFloat(u91Var, (Property<u91, Float>) View.ALPHA, u91Var.getAlpha(), 1.0f), ObjectAnimator.ofFloat(u91Var, (Property<u91, Float>) View.SCALE_X, u91Var.getScaleX(), 1.0f), ObjectAnimator.ofFloat(u91Var, (Property<u91, Float>) View.SCALE_Y, u91Var.getScaleY(), 1.0f));
-            this.e0.setDuration(150L).start();
-        }
-    }
-
-    public final void h(boolean z) {
-        ie0 ie0Var = this.w;
-        he0 he0Var = ie0Var.a;
-        if (he0Var.f != null) {
-            he0Var.g = true;
-            return;
-        }
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        oe2 oe2Var = sharedInstance != null ? sharedInstance.groupCall : null;
-        int i = 0;
-        int i2 = this.h;
-        if (oe2Var == null) {
-            while (i < 3) {
-                ie0Var.b(i, i2, null);
-                i++;
-            }
-            ie0Var.a(z);
-            return;
-        }
-        ArrayList arrayList = oe2Var.e;
-        long selfId = sharedInstance.getSelfId();
-        int size = arrayList.size();
-        int i3 = 0;
-        while (i < 2) {
-            if (i3 < size) {
-                u3c u3cVar = (u3c) arrayList.get(i3);
-                if (dc7.G1(u3cVar.peer) != selfId && SystemClock.uptimeMillis() - u3cVar.lastSpeakTime <= 500) {
-                    ie0Var.b(i, i2, u3cVar);
-                }
-                i3++;
+            int i4 = bArr[b + 3] & 31;
+            if (b <= 0 || bArr[b - 1] != 0) {
+                i = 3;
             } else {
-                ie0Var.b(i, i2, null);
+                b--;
+                i = 4;
             }
-            i++;
-            i3++;
-        }
-        ie0Var.b(2, i2, null);
-        ie0Var.a(z);
-    }
-
-    public final void i() {
-        float max = Math.max(this.s.x, -nm.M(36.0f));
-        int i = nm.q.x;
-        rh5 rh5Var = this.a;
-        float min = Math.min(max, nm.M(36.0f) + (i - rh5Var.getMeasuredWidth()));
-        ie0 ie0Var = this.w;
-        if (min < 0.0f) {
-            ie0Var.setTranslationX(Math.abs(min) / 3.0f);
-        } else if (min > i - rh5Var.getMeasuredWidth()) {
-            ie0Var.setTranslationX((-Math.abs(min - (i - rh5Var.getMeasuredWidth()))) / 3.0f);
-        } else {
-            ie0Var.setTranslationX(0.0f);
+            int i5 = b;
+            int i6 = i;
+            int i7 = i5 - i2;
+            if (i7 > 0) {
+                b(i2, i5, bArr);
+            }
+            int i8 = i3 - i5;
+            long j = this.g - i8;
+            a(i8, i7 < 0 ? -i7 : 0, j, this.m);
+            i(j, i4, this.m);
+            i2 = i5 + i6;
         }
     }
 
-    public final void j() {
-        float f = this.S - this.V;
-        ie ieVar = this.b;
-        float measuredWidth = (ieVar.getMeasuredWidth() / 2.0f) + f;
-        rh5 rh5Var = this.a;
-        float measuredHeight = (((ieVar.getMeasuredHeight() / 2.0f) + (this.R - this.W)) - (rh5Var.getMeasuredHeight() / 2.0f)) - nm.M(25.0f);
-        WindowManager.LayoutParams layoutParams = this.s;
-        float f2 = this.T;
-        float f3 = this.g0;
-        float f4 = 1.0f - f3;
-        layoutParams.x = (int) (((measuredWidth - (rh5Var.getMeasuredWidth() / 2.0f)) * f3) + (f2 * f4));
-        layoutParams.y = (int) ((measuredHeight * f3) + (f4 * this.U));
-        i();
-        if (rh5Var.getParent() != null) {
-            this.n.updateViewLayout(rh5Var, this.s);
+    @Override // hx3
+    public final void d() {
+        this.g = 0L;
+        this.n = false;
+        this.m = -9223372036854775807L;
+        jpg.a(this.h);
+        this.d.c();
+        this.e.c();
+        this.f.c();
+        this.a.d.d(0);
+        sh5 sh5Var = this.k;
+        if (sh5Var != null) {
+            sh5Var.k = false;
+            sh5Var.o = false;
+            rh5 rh5Var = sh5Var.n;
+            rh5Var.b = false;
+            rh5Var.a = false;
         }
+    }
+
+    @Override // hx3
+    public final void f() {
+        this.j.getClass();
+        String str = pjf.a;
+        this.a.d.d(0);
+        a(0, 0, this.g, this.m);
+        i(this.g, 9, this.m);
+        a(0, 0, this.g, this.m);
+    }
+
+    @Override // hx3
+    public final void g(int i, long j) {
+        this.m = j;
+        this.n |= (i & 2) != 0;
+    }
+
+    @Override // hx3
+    public final void h(y94 y94Var, mdf mdfVar) {
+        mdfVar.a();
+        mdfVar.b();
+        this.i = mdfVar.e;
+        mdfVar.b();
+        m8f D1 = y94Var.D1(mdfVar.d, 2);
+        this.j = D1;
+        this.k = new sh5(D1, this.b, this.c);
+        this.a.b(y94Var, mdfVar);
+    }
+
+    public final void i(long j, int i, long j2) {
+        if (!this.l || this.k.c) {
+            this.d.d(i);
+            this.e.d(i);
+        }
+        this.f.d(i);
+        sh5 sh5Var = this.k;
+        boolean z = this.n;
+        sh5Var.i = i;
+        sh5Var.l = j2;
+        sh5Var.j = j;
+        sh5Var.s = z;
+        if (!sh5Var.b || i != 1) {
+            if (!sh5Var.c) {
+                return;
+            }
+            if (i != 5 && i != 1 && i != 2) {
+                return;
+            }
+        }
+        rh5 rh5Var = sh5Var.m;
+        sh5Var.m = sh5Var.n;
+        sh5Var.n = rh5Var;
+        rh5Var.b = false;
+        rh5Var.a = false;
+        sh5Var.h = 0;
+        sh5Var.k = true;
+    }
+
+    @Override // hx3
+    public final void e() {
     }
 }

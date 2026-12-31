@@ -1,43 +1,30 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vk6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zk6 b;
-    public final /* synthetic */ ArrayList c;
+public final class vk6 extends ik2 {
+    public final /* synthetic */ byte h;
+    public final /* synthetic */ yk6 n;
 
-    public /* synthetic */ vk6(zk6 zk6Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = zk6Var;
-        this.c = arrayList;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ vk6(yk6 yk6Var, Context context, byte b) {
+        super(context);
+        this.h = b;
+        this.n = yk6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.c;
-        zk6 zk6Var = this.b;
+    @Override // ik2
+    public final void a() {
+        byte b = this.h;
+        yk6 yk6Var = this.n;
         switch (b) {
             case 0:
-                ArrayList arrayList2 = zk6Var.b;
-                arrayList2.addAll(arrayList);
-                for (int i = 0; i < arrayList2.size(); i++) {
-                    yk6 yk6Var = (yk6) arrayList2.get(i);
-                    zk6Var.a.k(yk6Var.a, yk6Var);
-                }
-                nm.h3(new vk6(zk6Var, arrayList, (byte) 1));
+                yk6Var.h(null);
                 break;
             default:
-                zk6Var.M.addAll(arrayList);
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    yk6 yk6Var2 = (yk6) arrayList.get(i2);
-                    zk6Var.N.k(yk6Var2.a, yk6Var2);
-                }
-                zk6.q();
-                ex7.e().k(ex7.M4, new Object[0]);
+                yk6Var.h(null);
                 break;
         }
     }

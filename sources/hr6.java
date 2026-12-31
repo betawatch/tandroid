@@ -1,36 +1,111 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.hardware.Sensor;
+import android.hardware.SensorManager;
+import android.os.PowerManager;
+import android.telephony.TelephonyManager;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
 public final /* synthetic */ class hr6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ sr6 b;
-    public final /* synthetic */ o2c c;
-    public final /* synthetic */ TLRPC.TL_error d;
-    public final /* synthetic */ TLObject e;
-    public final /* synthetic */ boolean f;
+    public final /* synthetic */ MediaController b;
 
-    public /* synthetic */ hr6(sr6 sr6Var, o2c o2cVar, TLRPC.TL_error tL_error, TLObject tLObject, boolean z, byte b) {
+    public /* synthetic */ hr6(MediaController mediaController, byte b) {
         this.a = b;
-        this.b = sr6Var;
-        this.c = o2cVar;
-        this.d = tL_error;
-        this.e = tLObject;
-        this.f = z;
+        this.b = mediaController;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        MediaController mediaController = this.b;
+        switch (b) {
             case 0:
-                this.b.p0(this.c, this.d, this.e, this.f);
+                ConcurrentHashMap concurrentHashMap = MediaController.N1;
+                try {
+                    mediaController.t0 = gg7.g1().getFloat("playbackSpeed", 1.0f);
+                    mediaController.u0 = gg7.g1().getFloat("musicPlaybackSpeed", 1.0f);
+                    mediaController.v0 = gg7.g1().getFloat("fastPlaybackSpeed", 1.8f);
+                    mediaController.w0 = gg7.g1().getFloat("fastMusicPlaybackSpeed", 1.8f);
+                    SensorManager sensorManager = (SensorManager) a.b.getSystemService("sensor");
+                    mediaController.c = sensorManager;
+                    mediaController.h = sensorManager.getDefaultSensor(10);
+                    Sensor defaultSensor = mediaController.c.getDefaultSensor(9);
+                    mediaController.n = defaultSensor;
+                    if (mediaController.h == null || defaultSensor == null) {
+                        if (n21.a) {
+                            qe4.b("gravity or linear sensor not found");
+                        }
+                        mediaController.f = mediaController.c.getDefaultSensor(1);
+                        mediaController.h = null;
+                        mediaController.n = null;
+                    }
+                    mediaController.e = mediaController.c.getDefaultSensor(8);
+                    mediaController.d = ((PowerManager) a.b.getSystemService("power")).newWakeLock(32, "telegram:proximity_lock");
+                } catch (Exception e) {
+                    qe4.g(e, true);
+                }
+                try {
+                    rr6 rr6Var = new rr6(mediaController);
+                    TelephonyManager telephonyManager = (TelephonyManager) a.b.getSystemService("phone");
+                    if (telephonyManager != null) {
+                        telephonyManager.listen(rr6Var, 32);
+                        break;
+                    }
+                } catch (Exception e2) {
+                    qe4.g(e2, true);
+                    return;
+                }
+                break;
+            case 1:
+                ConcurrentHashMap concurrentHashMap2 = MediaController.N1;
+                for (int i = 0; i < 4; i++) {
+                    ws7.f(i).a(mediaController, ws7.a2);
+                    ws7.f(i).a(mediaController, ws7.T1);
+                    ws7.f(i).a(mediaController, 1);
+                    ws7.f(i).a(mediaController, 7);
+                    ws7.f(i).a(mediaController, 44);
+                    ws7.f(i).a(mediaController, 76);
+                    ws7.f(i).a(mediaController, 35);
+                    ws7.f(i).a(mediaController, ws7.a4);
+                    ws7.e().a(mediaController, ws7.Q4);
+                }
+                break;
+            case 2:
+                ConcurrentHashMap concurrentHashMap3 = MediaController.N1;
+                Sensor sensor = mediaController.h;
+                if (sensor != null) {
+                    mediaController.c.unregisterListener(mediaController, sensor);
+                }
+                Sensor sensor2 = mediaController.n;
+                if (sensor2 != null) {
+                    mediaController.c.unregisterListener(mediaController, sensor2);
+                }
+                Sensor sensor3 = mediaController.f;
+                if (sensor3 != null) {
+                    mediaController.c.unregisterListener(mediaController, sensor3);
+                }
+                mediaController.c.unregisterListener(mediaController, mediaController.e);
                 break;
             default:
-                sr6 sr6Var = this.b;
-                sr6Var.getNotificationCenter().d(new hr6(sr6Var, this.c, this.d, this.e, this.f, (byte) 0));
+                ConcurrentHashMap concurrentHashMap4 = MediaController.N1;
+                Sensor sensor4 = mediaController.n;
+                if (sensor4 != null) {
+                    mediaController.c.registerListener(mediaController, sensor4, 30000);
+                }
+                Sensor sensor5 = mediaController.h;
+                if (sensor5 != null) {
+                    mediaController.c.registerListener(mediaController, sensor5, 30000);
+                }
+                Sensor sensor6 = mediaController.f;
+                if (sensor6 != null) {
+                    mediaController.c.registerListener(mediaController, sensor6, 30000);
+                }
+                mediaController.c.registerListener(mediaController, mediaController.e, 3);
                 break;
         }
     }

@@ -1,41 +1,48 @@
 // default package
 
-import java.util.Set;
+import android.os.Build;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public final class oc0 {
-    public final long a;
-    public final long b;
-    public final Set c;
+    public final boolean a;
 
-    public oc0(long j, long j2, Set set) {
-        this.a = j;
-        this.b = j2;
-        this.c = set;
+    public oc0(boolean z) {
+        String str = Build.VERSION.RELEASE;
+        String str2 = Build.VERSION.CODENAME;
+        if (str == null) {
+            scg.i("Null osRelease");
+            throw null;
+        }
+        if (str2 != null) {
+            this.a = z;
+        } else {
+            scg.i("Null osCodeName");
+            throw null;
+        }
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof oc0) {
-            oc0 oc0Var = (oc0) obj;
-            if (this.a == oc0Var.a && this.b == oc0Var.b && this.c.equals(oc0Var.c)) {
-                return true;
-            }
+        if (!(obj instanceof oc0)) {
+            return false;
         }
-        return false;
+        oc0 oc0Var = (oc0) obj;
+        String str = Build.VERSION.RELEASE;
+        if (!str.equals(str)) {
+            return false;
+        }
+        String str2 = Build.VERSION.CODENAME;
+        return str2.equals(str2) && this.a == oc0Var.a;
     }
 
     public final int hashCode() {
-        long j = this.a;
-        int i = (((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003;
-        long j2 = this.b;
-        return ((i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.c.hashCode();
+        return ((((Build.VERSION.RELEASE.hashCode() ^ 1000003) * 1000003) ^ Build.VERSION.CODENAME.hashCode()) * 1000003) ^ (this.a ? 1231 : 1237);
     }
 
     public final String toString() {
-        return "ConfigValue{delta=" + this.a + ", maxAllowedDelay=" + this.b + ", flags=" + this.c + "}";
+        return "OsData{osRelease=" + Build.VERSION.RELEASE + ", osCodeName=" + Build.VERSION.CODENAME + ", isRooted=" + this.a + "}";
     }
 }

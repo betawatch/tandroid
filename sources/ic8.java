@@ -1,52 +1,31 @@
 // default package
 
-import org.telegram.ui.m;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class ic8 implements ss7 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ yjf b;
+    public final /* synthetic */ ss7[] c;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ic8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ m b;
-
-    public /* synthetic */ ic8(m mVar, byte b) {
-        this.a = b;
-        this.b = mVar;
+    public ic8(int i, yjf yjfVar, ss7[] ss7VarArr) {
+        this.a = i;
+        this.b = yjfVar;
+        this.c = ss7VarArr;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        m mVar = this.b;
-        switch (b) {
-            case 0:
-                mVar.f[0].requestFocus();
-                nm.J3(mVar.f[0]);
-                break;
-            case 1:
-                if (mVar.h0 != null) {
-                    mVar.I0();
-                    mVar.h0 = null;
-                    break;
+    @Override // ss7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3 = ws7.y5;
+        if (i == i3) {
+            int intValue = ((Integer) objArr[0]).intValue();
+            int[] iArr = (int[]) objArr[2];
+            if (intValue == this.a) {
+                yjf yjfVar = this.b;
+                if (yjfVar != null) {
+                    yjfVar.a(iArr);
                 }
-                break;
-            case 2:
-                mVar.q0();
-                break;
-            default:
-                mVar.getMessagesController().h4 = null;
-                if (mVar.j1 == 3 && !mVar.isFinishing()) {
-                    mVar.j1 = 4;
-                    gd8 gd8Var = mVar.d1;
-                    if (gd8Var != null) {
-                        gd8Var.d(4);
-                    }
-                    mVar.finishFragment();
-                    break;
-                } else if (mVar.j1 == 1 && !mVar.isFinishing()) {
-                    mVar.finishFragment();
-                    break;
-                }
-                break;
+                ws7.e().n(this.c[0], i3);
+            }
         }
     }
 }

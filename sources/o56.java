@@ -1,82 +1,93 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.window.BackEvent;
+import android.window.OnBackAnimationCallback;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class o56 extends h74 {
-    public final Paint h;
-    public long n;
-    public float r;
-    public float s;
-    public final /* synthetic */ jm8 w;
+public final class o56 implements OnBackAnimationCallback {
+    public boolean b;
+    public boolean e;
+    public final /* synthetic */ LaunchActivity f;
+    public final ep a = new ep((int[]) null);
+    public boolean c = false;
+    public boolean d = false;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o56(jm8 jm8Var, Context context, zd3 zd3Var) {
-        super(context, zd3Var);
-        this.w = jm8Var;
-        Paint paint = new Paint();
-        this.h = paint;
-        setWillNotDraw(false);
-        paint.setStrokeWidth(nm.M(2.0f));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setColor(-1);
+    public o56(LaunchActivity launchActivity) {
+        this.f = launchActivity;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int i;
-        int i2;
-        Canvas canvas2;
-        super.onDraw(canvas);
-        long min = Math.min(16L, System.currentTimeMillis() - this.n);
-        this.n = System.currentTimeMillis();
-        jm8 jm8Var = this.w;
-        o74 o74Var = jm8Var.w0;
-        if (o74Var == null || o74Var.r || !o74Var.n) {
-            i = 0;
-            i2 = 0;
-        } else {
-            i = o74Var.getStickyX();
-            i2 = jm8Var.w0.getStickyY();
+    public final void onBackCancelled() {
+        ActionBarLayout actionBarLayout;
+        this.c = false;
+        this.d = false;
+        if (this.b) {
+            this.a.e();
+            this.b = false;
         }
-        float f = this.r;
-        if (i != 0) {
-            if (f != 1.0f) {
-                this.r = zt6.B(min, 150.0f, f, 1.0f);
-                invalidate();
+        if (pm.S1() || (actionBarLayout = this.f.s0) == null || !actionBarLayout.m1) {
+            return;
+        }
+        actionBarLayout.m1 = false;
+        actionBarLayout.d(true);
+    }
+
+    public final void onBackInvoked() {
+        this.d = true;
+        if (this.b) {
+            this.a.e();
+            this.b = false;
+        }
+        boolean S1 = pm.S1();
+        LaunchActivity launchActivity = this.f;
+        if (S1) {
+            launchActivity.onBackPressed();
+            return;
+        }
+        if (launchActivity.e0(true)) {
+            ActionBarLayout actionBarLayout = launchActivity.s0;
+            if (actionBarLayout == null) {
+                launchActivity.onBackPressed();
+            } else if (!actionBarLayout.m1) {
+                actionBarLayout.F();
+            } else {
+                actionBarLayout.m1 = false;
+                actionBarLayout.d(false);
             }
-        } else if (f != 0.0f) {
-            this.r = oq1.v(min, 150.0f, f, 0.0f);
-            invalidate();
         }
-        float f2 = this.s;
-        if (i2 != 0) {
-            if (f2 != 1.0f) {
-                this.s = zt6.B(min, 150.0f, f2, 1.0f);
-                invalidate();
+    }
+
+    public final void onBackProgressed(BackEvent backEvent) {
+        ActionBarLayout actionBarLayout;
+        ActionBarLayout actionBarLayout2;
+        if (this.c && this.d) {
+            return;
+        }
+        float progress = backEvent.getProgress();
+        boolean z = this.e;
+        LaunchActivity launchActivity = this.f;
+        if (!z && progress > 0.015f) {
+            this.e = true;
+            if (!pm.S1() && launchActivity.e0(false) && (actionBarLayout2 = launchActivity.s0) != null && actionBarLayout2.G(backEvent.getTouchX(), backEvent.getTouchY()) && !this.b) {
+                this.a.d();
+                this.b = true;
             }
-        } else if (f2 != 0.0f) {
-            this.s = oq1.v(min, 150.0f, f2, 0.0f);
-            invalidate();
         }
-        float f3 = this.s;
-        Paint paint = this.h;
-        if (f3 != 0.0f) {
-            paint.setAlpha((int) (f3 * 255.0f));
-            float measuredHeight = getMeasuredHeight() / 2.0f;
-            canvas2 = canvas;
-            canvas2.drawLine(0.0f, measuredHeight, getMeasuredWidth(), measuredHeight, paint);
-        } else {
-            canvas2 = canvas;
+        float max = Math.max(0.0f, progress - 0.015f) / 0.985f;
+        if (pm.S1() || (actionBarLayout = launchActivity.s0) == null || !actionBarLayout.m1) {
+            return;
         }
-        float f4 = this.r;
-        if (f4 != 0.0f) {
-            paint.setAlpha((int) (f4 * 255.0f));
-            float measuredWidth = getMeasuredWidth() / 2.0f;
-            canvas2.drawLine(measuredWidth, 0.0f, measuredWidth, getMeasuredHeight(), paint);
-        }
+        float interpolation = t43.l.getInterpolation(max) * pm.M(56.0f);
+        actionBarLayout.o1 = max > 0.0f;
+        actionBarLayout.s.setTranslationX(interpolation);
+        actionBarLayout.setInnerTranslationX(interpolation);
+    }
+
+    public final void onBackStarted(BackEvent backEvent) {
+        this.c = true;
+        this.d = false;
+        this.e = false;
     }
 }

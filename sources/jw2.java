@@ -1,43 +1,16 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.ContactsActivity;
+import android.content.ClipData;
+import android.view.ContentInfo;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class jw2 extends sh9 {
-    public boolean a;
-    public boolean b;
-    public final /* synthetic */ ContactsActivity c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public interface jw2 {
+    int a();
 
-    public jw2(ContactsActivity contactsActivity) {
-        this.c = contactsActivity;
-    }
+    ClipData b();
 
-    @Override // sh9
-    public final void a(RecyclerView recyclerView, int i) {
-        if (i != 1) {
-            this.b = false;
-            return;
-        }
-        ContactsActivity contactsActivity = this.c;
-        if (contactsActivity.H && contactsActivity.y) {
-            nm.x1(contactsActivity.getParentActivity().getCurrentFocus());
-        }
-        this.b = true;
-    }
+    ContentInfo e();
 
-    @Override // sh9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        ContactsActivity contactsActivity = this.c;
-        if (contactsActivity.s == null || contactsActivity.H) {
-            return;
-        }
-        boolean z = i2 > 0;
-        if (i2 != 0 && this.a && (z || this.b)) {
-            contactsActivity.w = !z;
-            contactsActivity.m0();
-        }
-        this.a = true;
-    }
+    int f();
 }

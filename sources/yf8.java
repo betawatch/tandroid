@@ -1,33 +1,53 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
+import android.animation.AnimatorSet;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class yf8 extends yib {
-    public final /* synthetic */ lmb L;
-    public final /* synthetic */ tg8 M;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class yf8 implements Runnable {
+    public final /* synthetic */ PhotoViewer a;
+    public final /* synthetic */ View b;
+    public final /* synthetic */ bh8 c;
+    public final /* synthetic */ float d;
+    public final /* synthetic */ float e;
+    public final /* synthetic */ AnimatorSet f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yf8(tg8 tg8Var, Context context, ag8 ag8Var, y73 y73Var, lmb lmbVar) {
-        super(context, ag8Var, y73Var);
-        this.M = tg8Var;
-        this.L = lmbVar;
+    public /* synthetic */ yf8(PhotoViewer photoViewer, View view, bh8 bh8Var, float f, float f2, AnimatorSet animatorSet) {
+        this.a = photoViewer;
+        this.b = view;
+        this.c = bh8Var;
+        this.d = f;
+        this.e = f2;
+        this.f = animatorSet;
     }
 
-    @Override // yib
-    public final void b(boolean z) {
-        pg8 pg8Var = this.M.u1;
-        if (pg8Var != null) {
-            lmb lmbVar = ((cmb) pg8Var).d;
-            lmbVar.l1 = z;
-            lmbVar.U();
+    @Override // java.lang.Runnable
+    public final void run() {
+        Drawable[] drawableArr = PhotoViewer.m9;
+        View view = this.b;
+        bh8 bh8Var = this.c;
+        view.setOutlineProvider(bh8Var);
+        view.setClipToOutline(true);
+        PhotoViewer photoViewer = this.a;
+        photoViewer.A3.setOutlineProvider(bh8Var);
+        photoViewer.A3.setClipToOutline(true);
+        fi8 fi8Var = photoViewer.I2;
+        if (fi8Var != null) {
+            fi8Var.setOutlineProvider(bh8Var);
+            photoViewer.I2.setClipToOutline(true);
         }
-    }
-
-    @Override // yib
-    public final Bitmap getPlayingBitmap() {
-        return this.M.getPlayingBitmap();
+        photoViewer.A3.setTranslationY(this.d);
+        float f = this.e;
+        view.setTranslationY(f);
+        fi8 fi8Var2 = photoViewer.I2;
+        if (fi8Var2 != null) {
+            fi8Var2.setTranslationY(f);
+        }
+        photoViewer.a6 = 0.0f;
+        photoViewer.i0.invalidate();
+        this.f.start();
     }
 }

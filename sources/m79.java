@@ -1,98 +1,48 @@
 // default package
 
-import android.os.SystemClock;
-import org.telegram.tgnet.RequestTimeDelegate;
+import java.io.InputStream;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class m79 implements RequestTimeDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zoa b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class m79 extends q61 {
+    public final long d;
 
-    public /* synthetic */ m79(zoa zoaVar, byte b) {
-        this.a = b;
-        this.b = zoaVar;
+    public m79(InputStream inputStream, long j, long j2) {
+        super(inputStream, j);
+        this.d = j + j2;
     }
 
-    @Override // org.telegram.tgnet.RequestTimeDelegate
-    public final void run(final long j) {
-        byte b = this.a;
-        final zoa zoaVar = this.b;
-        switch (b) {
-            case 0:
-                final byte b2 = 0;
-                nm.h3(new Runnable() { // from class: n79
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        long j2 = j;
-                        zoa zoaVar2 = zoaVar;
-                        switch (b3) {
-                            case 0:
-                                zoaVar2.e = SystemClock.elapsedRealtime();
-                                zoaVar2.c = false;
-                                if (j2 == -1) {
-                                    zoaVar2.d = false;
-                                    zoaVar2.b = 0L;
-                                } else {
-                                    zoaVar2.b = j2;
-                                    zoaVar2.d = true;
-                                }
-                                ex7.e().k(ex7.K4, zoaVar2);
-                                break;
-                            default:
-                                zoaVar2.e = SystemClock.elapsedRealtime();
-                                zoaVar2.c = false;
-                                if (j2 == -1) {
-                                    zoaVar2.d = false;
-                                    zoaVar2.b = 0L;
-                                } else {
-                                    zoaVar2.b = j2;
-                                    zoaVar2.d = true;
-                                }
-                                ex7.e().k(ex7.K4, zoaVar2);
-                                break;
-                        }
-                    }
-                });
-                break;
-            default:
-                final byte b3 = 1;
-                nm.h3(new Runnable() { // from class: n79
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        long j2 = j;
-                        zoa zoaVar2 = zoaVar;
-                        switch (b32) {
-                            case 0:
-                                zoaVar2.e = SystemClock.elapsedRealtime();
-                                zoaVar2.c = false;
-                                if (j2 == -1) {
-                                    zoaVar2.d = false;
-                                    zoaVar2.b = 0L;
-                                } else {
-                                    zoaVar2.b = j2;
-                                    zoaVar2.d = true;
-                                }
-                                ex7.e().k(ex7.K4, zoaVar2);
-                                break;
-                            default:
-                                zoaVar2.e = SystemClock.elapsedRealtime();
-                                zoaVar2.c = false;
-                                if (j2 == -1) {
-                                    zoaVar2.d = false;
-                                    zoaVar2.b = 0L;
-                                } else {
-                                    zoaVar2.b = j2;
-                                    zoaVar2.d = true;
-                                }
-                                ex7.e().k(ex7.K4, zoaVar2);
-                                break;
-                        }
-                    }
-                });
-                break;
+    public final long f() {
+        return this.d - this.b;
+    }
+
+    @Override // q61, java.io.FilterInputStream, java.io.InputStream
+    public final int read(byte[] bArr, int i, int i2) {
+        long j = this.b;
+        long j2 = i2 + j;
+        long j3 = this.d;
+        if (j2 <= j3 || (i2 = (int) (j3 - j)) != 0) {
+            return super.read(bArr, i, i2);
         }
+        return -1;
+    }
+
+    @Override // q61, java.io.FilterInputStream, java.io.InputStream
+    public final long skip(long j) {
+        long j2 = this.b;
+        long j3 = j2 + j;
+        long j4 = this.d;
+        if (j3 > j4) {
+            j = (int) (j4 - j2);
+        }
+        return super.skip(j);
+    }
+
+    @Override // q61, java.io.FilterInputStream, java.io.InputStream
+    public final int read() {
+        if (this.b == this.d) {
+            return -1;
+        }
+        return super.read();
     }
 }

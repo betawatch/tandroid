@@ -1,56 +1,44 @@
 // default package
 
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class s6f extends MetricAffectingSpan {
-    public Typeface a;
-    public int b;
-    public int c;
+public final /* synthetic */ class s6f implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b7f b;
 
-    public s6f() {
-        Typeface typeface = Typeface.DEFAULT;
-        this.c = -1;
-        this.a = typeface;
+    public /* synthetic */ s6f(b7f b7fVar, byte b) {
+        this.a = b;
+        this.b = b7fVar;
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        int i = this.c;
-        if (i >= 0) {
-            this.b = yle.v0(null, i, false);
+    @Override // java.lang.Runnable
+    public final void run() {
+        l86 l86Var;
+        byte b = this.a;
+        b7f b7fVar = this.b;
+        switch (b) {
+            case 0:
+                b7fVar.S = null;
+                b7fVar.j();
+                break;
+            default:
+                long j = b7fVar.b;
+                if (!b7fVar.d && b7fVar.y > 0.0f && (l86Var = (l86) b7fVar.r.getLayoutManager()) != null && l86Var.M0() >= ((ArrayList) b7fVar.s.d).size() - 3) {
+                    if (!b7fVar.i()) {
+                        r5f r5fVar = gg7.w1(b7fVar.a).m4;
+                        long j2 = -j;
+                        if (!r5fVar.f(j2)) {
+                            r5fVar.p(j2);
+                            break;
+                        }
+                    } else {
+                        b7fVar.j();
+                        break;
+                    }
+                }
+                break;
         }
-        Typeface typeface = this.a;
-        if (typeface != null) {
-            textPaint.setTypeface(typeface);
-        }
-        int i2 = this.b;
-        if (i2 != 0) {
-            textPaint.setColor(i2);
-        }
-        textPaint.setFlags(textPaint.getFlags() | 128);
-    }
-
-    @Override // android.text.style.MetricAffectingSpan
-    public final void updateMeasureState(TextPaint textPaint) {
-        Typeface typeface = this.a;
-        if (typeface != null) {
-            textPaint.setTypeface(typeface);
-        }
-        textPaint.setFlags(textPaint.getFlags() | 128);
-    }
-
-    public s6f(Typeface typeface) {
-        this.c = -1;
-        this.a = typeface;
-    }
-
-    public s6f(Typeface typeface, int i) {
-        this.c = -1;
-        this.a = typeface;
-        this.b = i;
     }
 }

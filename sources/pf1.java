@@ -1,244 +1,125 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class pf1 {
-    public final /* synthetic */ byte a;
-    public byte[] b;
-    public int c;
-    public int d;
-    public int e;
+import java.io.Serializable;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
 
-    public pf1(int i, int i2) {
-        this.a = (byte) 0;
-        this.c = i;
-        this.d = i2;
-        this.b = new byte[(i2 << 1) - 1];
-        this.e = 0;
-    }
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class pf1 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Serializable f;
+    public final /* synthetic */ TLObject h;
+    public final /* synthetic */ Object n;
+    public final /* synthetic */ Object r;
 
-    public final void a() {
-        int i;
-        int i2 = this.c;
-        wyh.q(i2 >= 0 && (i2 < (i = this.e) || (i2 == i && this.d == 0)));
-    }
-
-    public final int b() {
-        return ((this.e - this.c) << 3) - this.d;
-    }
-
-    public final void c() {
-        if (this.d == 0) {
-            return;
-        }
-        this.d = 0;
-        this.c++;
-        a();
-    }
-
-    public final int d() {
-        wyh.q(this.d == 0);
-        return this.c;
-    }
-
-    public final boolean e() {
-        switch (this.a) {
-            case 1:
-                boolean z = (this.b[this.c] & (128 >> this.d)) != 0;
-                m();
-                return z;
-            default:
-                boolean z2 = (((this.b[this.d] & 255) >> this.e) & 1) == 1;
-                n(1);
-                return z2;
-        }
-    }
-
-    public final int f(int i) {
-        switch (this.a) {
-            case 1:
-                if (i == 0) {
-                    return 0;
-                }
-                this.d += i;
-                int i2 = 0;
-                while (true) {
-                    int i3 = this.d;
-                    if (i3 <= 8) {
-                        byte[] bArr = this.b;
-                        int i4 = this.c;
-                        int i5 = (i2 | ((bArr[i4] & 255) >> (8 - i3))) & ((-1) >>> (32 - i));
-                        if (i3 == 8) {
-                            this.d = 0;
-                            this.c = i4 + 1;
-                        }
-                        a();
-                        return i5;
-                    }
-                    int i6 = i3 - 8;
-                    this.d = i6;
-                    byte[] bArr2 = this.b;
-                    int i7 = this.c;
-                    this.c = i7 + 1;
-                    i2 |= (bArr2[i7] & 255) << i6;
-                }
-            default:
-                int i8 = this.d;
-                int min = Math.min(i, 8 - this.e);
-                byte[] bArr3 = this.b;
-                int i9 = i8 + 1;
-                int i10 = ((bArr3[i8] & 255) >> this.e) & (ex7.d4 >> (8 - min));
-                while (min < i) {
-                    i10 |= (bArr3[i9] & 255) << min;
-                    min += 8;
-                    i9++;
-                }
-                int i11 = i10 & ((-1) >>> (32 - i));
-                n(i);
-                return i11;
-        }
-    }
-
-    public final void g(int i, byte[] bArr) {
-        int i2 = i >> 3;
-        for (int i3 = 0; i3 < i2; i3++) {
-            byte[] bArr2 = this.b;
-            int i4 = this.c;
-            int i5 = i4 + 1;
-            this.c = i5;
-            byte b = bArr2[i4];
-            int i6 = this.d;
-            byte b2 = (byte) (b << i6);
-            bArr[i3] = b2;
-            bArr[i3] = (byte) (b2 | ((bArr2[i5] & 255) >> (8 - i6)));
-        }
-        int i7 = i & 7;
-        if (i7 == 0) {
-            return;
-        }
-        byte b3 = (byte) (bArr[i2] & (ex7.d4 >> i7));
-        bArr[i2] = b3;
-        int i8 = this.d;
-        if (i8 + i7 > 8) {
-            byte[] bArr3 = this.b;
-            int i9 = this.c;
-            this.c = i9 + 1;
-            bArr[i2] = (byte) (b3 | ((bArr3[i9] & 255) << i8));
-            i8 -= 8;
-            this.d = i8;
-        }
-        int i10 = i8 + i7;
-        this.d = i10;
-        byte[] bArr4 = this.b;
-        int i11 = this.c;
-        bArr[i2] = (byte) (bArr[i2] | ((byte) (((bArr4[i11] & 255) >> (8 - i10)) << (8 - i7))));
-        if (i10 == 8) {
-            this.d = 0;
-            this.c = i11 + 1;
-        }
-        a();
-    }
-
-    public final long h(int i) {
-        if (i <= 32) {
-            int f = f(i);
-            String str = lbf.a;
-            return f & 4294967295L;
-        }
-        int f2 = f(i - 32);
-        int f3 = f(32);
-        String str2 = lbf.a;
-        return ((f2 & 4294967295L) << 32) | (f3 & 4294967295L);
-    }
-
-    public final void i(int i, byte[] bArr) {
-        wyh.q(this.d == 0);
-        System.arraycopy(this.b, this.c, bArr, 0, i);
-        this.c += i;
-        a();
-    }
-
-    public final void j(int i, byte[] bArr) {
-        this.b = bArr;
-        this.c = 0;
-        this.d = 0;
-        this.e = i;
-    }
-
-    public final void k(r88 r88Var) {
-        j(r88Var.c, r88Var.a);
-        l(r88Var.b << 3);
-    }
-
-    public final void l(int i) {
-        int i2 = i / 8;
-        this.c = i2;
-        this.d = i - (i2 << 3);
-        a();
-    }
-
-    public final void m() {
-        int i = this.d + 1;
+    public /* synthetic */ pf1(qf1 qf1Var, String str, TLObject tLObject, int i, boolean z, jxb jxbVar, sad sadVar, boolean z2) {
+        this.e = qf1Var;
+        this.f = str;
+        this.h = tLObject;
         this.d = i;
-        if (i == 8) {
-            this.d = 0;
-            this.c++;
-        }
-        a();
+        this.b = z;
+        this.n = jxbVar;
+        this.r = sadVar;
+        this.c = z2;
     }
 
-    public final void n(int i) {
-        int i2;
-        switch (this.a) {
-            case 1:
-                int i3 = i / 8;
-                int i4 = this.c + i3;
-                this.c = i4;
-                int i5 = (i - (i3 << 3)) + this.d;
-                this.d = i5;
-                if (i5 > 7) {
-                    this.c = i4 + 1;
-                    this.d = i5 - 8;
+    @Override // java.lang.Runnable
+    public final void run() {
+        int i;
+        byte b = this.a;
+        Object obj = this.r;
+        Object obj2 = this.n;
+        TLObject tLObject = this.h;
+        Serializable serializable = this.f;
+        Object obj3 = this.e;
+        switch (b) {
+            case 0:
+                qf1 qf1Var = (qf1) obj3;
+                jxb jxbVar = (jxb) obj2;
+                sad sadVar = (sad) obj;
+                yf1 yf1Var = (yf1) qf1Var.b;
+                ArrayList arrayList = yf1Var.x;
+                ArrayList arrayList2 = yf1Var.w;
+                arrayList.remove((String) serializable);
+                boolean d = loa.d(flb.b, tLObject);
+                int i2 = this.d;
+                boolean z = this.b;
+                sad sadVar2 = null;
+                if (d) {
+                    yf1Var.u0(i2, z, false);
+                } else {
+                    boolean z2 = this.c;
+                    if (jxbVar == null || !"USERNAMES_ACTIVE_TOO_MUCH".equals(jxbVar.text)) {
+                        yf1Var.v0(sadVar, z2, true);
+                    } else {
+                        sadVar.active = z;
+                        yf1Var.u0(i2, z, false);
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, yf1Var.getResourceProvider(), yf1Var.getParentActivity());
+                        String M0 = rf6.M0(2131743085, null);
+                        bf bfVar = alertDialog$Builder.a;
+                        bfVar.V = M0;
+                        bfVar.X = rf6.M0(2131743086, null);
+                        alertDialog$Builder.j(rf6.M0(2131747363, null), new li((Object) qf1Var, (Object) sadVar, z2, (byte) 4));
+                        alertDialog$Builder.o();
+                    }
                 }
-                a();
+                i = ((e) yf1Var).currentAccount;
+                s8d b2 = gg7.w1(i).b2(Long.valueOf(yf1Var.m0()));
+                yf1Var.getMessagesController().N5(sadVar.username, b2, sadVar.active);
+                if (yf1Var.y != 0 && arrayList2 != null) {
+                    int size = arrayList2.size();
+                    int i3 = 0;
+                    while (i3 < size) {
+                        Object obj4 = arrayList2.get(i3);
+                        i3++;
+                        if (((sad) obj4).active) {
+                            break;
+                        }
+                    }
+                    int size2 = arrayList2.size();
+                    int i4 = 0;
+                    while (true) {
+                        if (i4 < size2) {
+                            Object obj5 = arrayList2.get(i4);
+                            i4++;
+                            sad sadVar3 = (sad) obj5;
+                            if (sadVar3.editable) {
+                                sadVar2 = sadVar3;
+                            }
+                        }
+                    }
+                    if (sadVar2 != null) {
+                        yf1Var.v0(sadVar2, true, false);
+                        yf1Var.getMessagesController().N5(sadVar2.username, b2, sadVar2.active);
+                        break;
+                    }
+                }
                 break;
             default:
-                int i6 = i / 8;
-                int i7 = this.d + i6;
-                this.d = i7;
-                int i8 = (i - (i6 << 3)) + this.e;
-                this.e = i8;
-                if (i8 > 7) {
-                    i7++;
-                    this.d = i7;
-                    i8 -= 8;
-                    this.e = i8;
-                }
-                wyh.q(i7 >= 0 && (i7 < (i2 = this.c) || (i7 == i2 && i8 == 0)));
+                hba hbaVar = (hba) obj3;
+                wi7 messagesStorage = hbaVar.getMessagesStorage();
+                boolean z3 = this.b;
+                messagesStorage.p1((ArrayList) serializable, true, false, false, 0, false, !z3 ? 1 : 0, 0L);
+                pm.h3(new vp7(hbaVar, this.c, (fac) tLObject, (ArrayList) obj2, z3, (ArrayList) obj, this.d));
                 break;
         }
     }
 
-    public final void o(int i) {
-        wyh.q(this.d == 0);
-        this.c += i;
-        a();
-    }
-
-    public pf1(byte[] bArr) {
-        this.a = (byte) 2;
-        this.b = bArr;
-        this.c = bArr.length;
-    }
-
-    public pf1(int i, byte[] bArr) {
-        this.a = (byte) 1;
-        this.b = bArr;
-        this.e = i;
-    }
-
-    public pf1() {
-        this.a = (byte) 1;
-        this.b = lbf.b;
+    public /* synthetic */ pf1(hba hbaVar, ArrayList arrayList, boolean z, boolean z2, fac facVar, ArrayList arrayList2, ArrayList arrayList3, int i) {
+        this.e = hbaVar;
+        this.f = arrayList;
+        this.b = z;
+        this.c = z2;
+        this.h = facVar;
+        this.n = arrayList2;
+        this.r = arrayList3;
+        this.d = i;
     }
 }

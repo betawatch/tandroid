@@ -1,50 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class p3b extends View {
-    public final Paint a;
-    public final sn b;
-    public final sn c;
-    public float d;
-    public float e;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class p3b implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t4b b;
 
-    public p3b(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        byte b = 8;
-        qwa qwaVar = new qwa(this, b);
-        i63 i63Var = i63.h;
-        this.b = new sn(qwaVar, 420L, i63Var, 0);
-        this.c = new sn(new qwa(this, b), 420L, i63Var, 0);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
+    public /* synthetic */ p3b(t4b t4bVar, byte b) {
+        this.a = b;
+        this.b = t4bVar;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float f = this.b.f(false, this.d);
-        float e = this.c.e(this.d > 0.0f);
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        float f2 = this.e;
-        RectF rectF = nm.P;
-        rectF.set(width - f2, height - f2, width + f2, height + f2);
-        int q1 = yle.q1(0.25f, -1);
-        Paint paint = this.a;
-        paint.setColor(q1);
-        canvas.drawArc(rectF, 135.0f, 270.0f, false, paint);
-        if (e > 0.0f) {
-            paint.setColor(yle.q1(e, -1));
-            canvas.drawArc(rectF, 135.0f, f * 270.0f, false, paint);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, jxb jxbVar) {
+        byte b = this.a;
+        t4b t4bVar = this.b;
+        switch (b) {
+            case 0:
+                t4bVar.p0(tLObject);
+                break;
+            default:
+                t4bVar.q0(tLObject);
+                break;
         }
     }
 }

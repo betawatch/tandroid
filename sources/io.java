@@ -1,63 +1,39 @@
 // default package
 
-import android.animation.ObjectAnimator;
-import android.graphics.drawable.AnimationDrawable;
+import android.graphics.drawable.Animatable;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class io extends hsg {
-    public final ObjectAnimator a;
-    public final boolean b;
+public final class io extends zzg {
+    public final /* synthetic */ byte a;
+    public final Animatable b;
 
-    public io(AnimationDrawable animationDrawable, boolean z, boolean z2) {
-        int i;
-        int numberOfFrames = animationDrawable.getNumberOfFrames() - 1;
-        if (z) {
-            i = numberOfFrames;
-            numberOfFrames = 0;
-        } else {
-            i = 0;
-        }
-        jo joVar = new jo();
-        int numberOfFrames2 = animationDrawable.getNumberOfFrames();
-        joVar.b = numberOfFrames2;
-        int[] iArr = joVar.a;
-        if (iArr == null || iArr.length < numberOfFrames2) {
-            iArr = new int[numberOfFrames2];
-            joVar.a = iArr;
-        }
-        int i2 = 0;
-        for (int i3 = 0; i3 < numberOfFrames2; i3++) {
-            int duration = animationDrawable.getDuration(z ? (numberOfFrames2 - i3) - 1 : i3);
-            iArr[i3] = duration;
-            i2 += duration;
-        }
-        joVar.c = i2;
-        ObjectAnimator ofInt = ObjectAnimator.ofInt(animationDrawable, "currentIndex", i, numberOfFrames);
-        pr2.a(ofInt, true);
-        ofInt.setDuration(joVar.c);
-        ofInt.setInterpolator(joVar);
-        this.b = z2;
-        this.a = ofInt;
+    public /* synthetic */ io(Animatable animatable, byte b) {
+        this.a = b;
+        this.b = animatable;
     }
 
-    @Override // hsg
-    public final boolean a() {
-        return this.b;
-    }
-
-    @Override // hsg
-    public final void b() {
-        this.a.reverse();
-    }
-
-    @Override // hsg
+    @Override // zzg
     public final void c() {
-        this.a.start();
+        switch (this.a) {
+            case 0:
+                this.b.start();
+                break;
+            default:
+                ((bp) this.b).start();
+                break;
+        }
     }
 
-    @Override // hsg
+    @Override // zzg
     public final void d() {
-        this.a.cancel();
+        switch (this.a) {
+            case 0:
+                this.b.stop();
+                break;
+            default:
+                ((bp) this.b).stop();
+                break;
+        }
     }
 }

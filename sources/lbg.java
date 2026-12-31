@@ -1,46 +1,39 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
-import android.os.UserManager;
+import android.view.View;
+import android.view.WindowInsets;
 
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class lbg {
-    public static volatile UserManager a;
-    public static volatile boolean b;
+public class lbg extends kbg {
+    public static final qbg r;
 
     static {
-        b = !(Build.VERSION.SDK_INT >= 24);
+        WindowInsets windowInsets;
+        windowInsets = WindowInsets.CONSUMED;
+        r = qbg.h(null, windowInsets);
     }
 
-    public static boolean a(Context context) {
-        if (Build.VERSION.SDK_INT < 24) {
-            return false;
-        }
-        boolean z = b;
-        if (!z) {
-            UserManager userManager = a;
-            if (userManager == null) {
-                synchronized (lbg.class) {
-                    userManager = a;
-                    if (userManager == null) {
-                        UserManager userManager2 = (UserManager) context.getSystemService(UserManager.class);
-                        a = userManager2;
-                        if (userManager2 == null) {
-                            b = true;
-                            z = true;
-                        } else {
-                            userManager = userManager2;
-                        }
-                    }
-                }
-            }
-            z = userManager.isUserUnlocked();
-            b = z;
-            if (z) {
-                a = null;
-            }
-        }
-        return !z;
+    public lbg(qbg qbgVar, WindowInsets windowInsets) {
+        super(qbgVar, windowInsets);
+    }
+
+    @Override // hbg, nbg
+    public ut5 f(int i) {
+        return ut5.c(this.c.getInsets(obg.a(i)));
+    }
+
+    @Override // hbg, nbg
+    public ut5 g(int i) {
+        return ut5.c(this.c.getInsetsIgnoringVisibility(obg.a(i)));
+    }
+
+    @Override // hbg, nbg
+    public boolean p(int i) {
+        return this.c.isVisible(obg.a(i));
+    }
+
+    @Override // hbg, nbg
+    public final void d(View view) {
     }
 }

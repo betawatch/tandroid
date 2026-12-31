@@ -1,22 +1,30 @@
 // default package
 
-import java.util.Iterator;
+import android.text.TextUtils;
+import org.telegram.messenger.voip.GroupCallMessage;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class as4 implements Iterable {
-    public final String toString() {
-        Iterator it = iterator();
-        StringBuilder sb = new StringBuilder("[");
-        boolean z = true;
-        while (it.hasNext()) {
-            if (!z) {
-                sb.append(", ");
-            }
-            sb.append(it.next());
-            z = false;
-        }
-        sb.append(']');
-        return sb.toString();
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class as4 implements pg3 {
+    public final c6 a;
+    public final ce5 b;
+
+    public as4(c6 c6Var, GroupCallMessage groupCallMessage) {
+        ce5 ce5Var = new ce5(c6Var.getContext());
+        this.b = ce5Var;
+        ce5Var.setBackgroundColor(en2.p(-16777216, 34));
+        ysa ysaVar = ce5Var.w;
+        ysaVar.setMaxLines(1);
+        ysaVar.setSingleLine(true);
+        ysaVar.setEllipsize(TextUtils.TruncateAt.END);
+        ce5Var.set(groupCallMessage);
+        ce5Var.setAlpha(0.0f);
+        this.a = c6Var;
+        c6Var.addView(ce5Var);
+    }
+
+    @Override // pg3
+    public final void a() {
+        this.a.removeView(this.b);
     }
 }

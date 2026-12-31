@@ -1,147 +1,115 @@
 // default package
 
-import android.os.SystemClock;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.messenger.voip.VideoCapturerDevice;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.LaunchActivity;
-import org.webrtc.RendererCommon;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import org.telegram.messenger.a;
+import org.telegram.messenger.camera.CameraController;
+import org.telegram.messenger.camera.CameraView;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class fb1 extends ViewGroup {
-    public final eb1 H;
-    public final FrameLayout a;
-    public final enf b;
-    public final int c;
-    public final int d;
-    public boolean e;
-    public boolean f;
-    public boolean h;
-    public float n;
-    public volatile long r;
-    public volatile int s;
-    public volatile int w;
-    public volatile boolean x;
-    public final db1 y;
+public final /* synthetic */ class fb1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nb1 b;
 
-    public fb1(LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.c = nm.M(6.0f);
-        this.d = nm.M(6.0f);
-        this.h = true;
-        this.y = new db1(this, (byte) 0);
-        this.H = new eb1(this, (byte) 0);
-        FrameLayout frameLayout = new FrameLayout(launchActivity);
-        this.a = frameLayout;
-        frameLayout.setBackgroundColor(-14999773);
-        frameLayout.setOutlineProvider(new cn0(this, (byte) 2));
-        frameLayout.setClipToOutline(true);
-        frameLayout.setElevation(nm.M(2.0f));
-        enf enfVar = new enf(launchActivity, false, true, false, false);
-        this.b = enfVar;
-        RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FILL;
-        dnf dnfVar = enfVar.d;
-        dnfVar.setScalingType(scalingType);
-        dnfVar.setEnableHardwareScaler(true);
-        dnfVar.setMirror(true);
-        enfVar.e0 = (byte) 0;
-        View view = enfVar.h;
-        if (view != null) {
-            view.setVisibility(8);
-        }
-        frameLayout.addView(enfVar);
-        frameLayout.setAlpha(0.0f);
-        frameLayout.setScaleX(0.6f);
-        frameLayout.setScaleY(0.6f);
-        frameLayout.setVisibility(4);
-        addView(frameLayout);
+    public /* synthetic */ fb1(nb1 nb1Var, byte b) {
+        this.a = b;
+        this.b = nb1Var;
     }
 
-    public final void a() {
-        if (this.e) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 1;
+        byte b3 = 0;
+        nb1 nb1Var = this.b;
+        switch (b) {
+            case 0:
+                CameraView cameraView = nb1Var.d;
+                if (cameraView != null && cameraView.getCameraSession() != null) {
+                    CameraController.getInstance().stopPreview(nb1Var.d.getCameraSession());
+                }
+                pm.h3(new fb1(nb1Var, (byte) 5));
+                break;
+            case 1:
+                float f = nb1Var.d0;
+                float f2 = nb1Var.S ? 1.0f : 0.0f;
+                nb1Var.e0 = f2;
+                if (f != f2) {
+                    ValueAnimator valueAnimator = nb1Var.c0;
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
+                    }
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(nb1Var.d0, nb1Var.e0);
+                    nb1Var.c0 = ofFloat;
+                    ofFloat.addUpdateListener(new gb1(nb1Var, b3));
+                    nb1Var.c0.setDuration((long) (Math.abs(nb1Var.d0 - nb1Var.e0) * 300.0f));
+                    nb1Var.c0.setInterpolator(t43.f);
+                    nb1Var.c0.start();
+                    ata ataVar = nb1Var.f0;
+                    if (ataVar != null) {
+                        ataVar.d();
+                    }
+                    boolean z = nb1Var.S;
+                    float f3 = nb1Var.g0;
+                    if (!z) {
+                        f3 = 1.0f - f3;
+                    }
+                    ata ataVar2 = new ata(new dn4(f3 * 500.0f));
+                    nb1Var.f0 = ataVar2;
+                    ataVar2.b(new hb1(nb1Var, b3));
+                    nb1Var.f0.m = new bta(500.0f);
+                    nb1Var.f0.m.a(1.0f);
+                    nb1Var.f0.m.b(500.0f);
+                    nb1Var.f0.h();
+                    break;
+                }
+                break;
+            case 2:
+                if (!nb1Var.isFinishing()) {
+                    nb1Var.W = null;
+                    nb1Var.S = false;
+                    nb1Var.i0.run();
+                    if (!nb1Var.S) {
+                        pm.i3(new fb1(nb1Var, b2), 500L);
+                        break;
+                    }
+                }
+                break;
+            case 3:
+                CameraView cameraView2 = nb1Var.d;
+                if (cameraView2 != null) {
+                    nb1Var.o0(cameraView2.getTextureView().getBitmap());
+                    break;
+                }
+                break;
+            case 4:
+                nb1Var.finishFragment();
+                break;
+            case 5:
+                mb1 mb1Var = nb1Var.R;
+                if (mb1Var != null) {
+                    mb1Var.C(nb1Var.W);
+                }
+                nb1Var.finishFragment();
+                break;
+            case 6:
+                nb1Var.k0();
+                break;
+            case 7:
+                nb1Var.Z = new fx6((byte) 15);
+                Context context = a.b;
+                i5i i5iVar = new i5i();
+                i5iVar.a = 256;
+                nb1Var.a0 = new tg0(new bpg(context, i5iVar));
+                break;
+            default:
+                if (nb1Var.h.getTag() != null) {
+                    nb1Var.h.setTag(null);
+                    nb1Var.h.animate().setDuration(200L).alpha(0.0f).setInterpolator(t43.f).start();
+                    break;
+                }
+                break;
         }
-        this.e = true;
-        this.b.d.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), null);
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance != null) {
-            sharedInstance.addExtraLocalSink(this.H);
-        }
-        c();
-    }
-
-    public final void b() {
-        if (this.e) {
-            this.e = false;
-            VoIPService sharedInstance = VoIPService.getSharedInstance();
-            if (sharedInstance != null) {
-                sharedInstance.removeExtraLocalSink(this.H);
-            }
-            nm.r(this.y);
-            this.x = false;
-            this.b.d.e();
-        }
-    }
-
-    public final void c() {
-        if (this.e) {
-            VoIPService sharedInstance = VoIPService.getSharedInstance();
-            boolean z = (sharedInstance == null || sharedInstance.getVideoState(false) != 2 || sharedInstance.isScreencast()) ? false : true;
-            boolean z2 = SystemClock.elapsedRealtime() - this.r < 1000;
-            if (sharedInstance != null && this.h != sharedInstance.isFrontFaceCamera()) {
-                boolean isFrontFaceCamera = sharedInstance.isFrontFaceCamera();
-                this.h = isFrontFaceCamera;
-                this.b.d.setMirror(isFrontFaceCamera);
-            }
-            int i = this.s;
-            int i2 = this.w;
-            float f = (i <= 0 || i2 <= 0) ? 0.0f : i / i2;
-            if (f > 0.0f && Math.abs(f - this.n) > 0.01f) {
-                this.n = f;
-                requestLayout();
-            }
-            boolean z3 = z && z2;
-            FrameLayout frameLayout = this.a;
-            if (this.f == z3) {
-                return;
-            }
-            this.f = z3;
-            frameLayout.animate().cancel();
-            if (!z3) {
-                frameLayout.animate().alpha(0.0f).scaleX(0.6f).scaleY(0.6f).setDuration(180L).setInterpolator(i63.g).withEndAction(new db1(this, (byte) 1)).start();
-            } else {
-                frameLayout.setVisibility(0);
-                frameLayout.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(220L).setInterpolator(i63.h).withEndAction(null).start();
-            }
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5 = this.c;
-        int i6 = (i3 - i) - i5;
-        FrameLayout frameLayout = this.a;
-        frameLayout.layout(i6 - frameLayout.getMeasuredWidth(), i5, i6, frameLayout.getMeasuredHeight() + i5);
-        frameLayout.setPivotX(frameLayout.getMeasuredWidth());
-        frameLayout.setPivotY(0.0f);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        float f = this.n;
-        if (f <= 0.0f) {
-            f = 0.75f;
-        }
-        float sqrt = (float) Math.sqrt(((0.1f * r6) * r7) / f);
-        float f2 = f * sqrt;
-        float min = Math.min(1.0f, Math.min((size * 0.42f) / Math.max(1.0f, f2), (size2 * 0.42f) / Math.max(1.0f, sqrt)));
-        this.a.measure(View.MeasureSpec.makeMeasureSpec(Math.max(1, Math.round(f2 * min)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(Math.max(1, Math.round(sqrt * min)), TLObject.FLAG_30));
     }
 }

@@ -1,36 +1,46 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import java.util.HashSet;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class jb8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sb8 b;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class jb8 extends View implements rle {
-    public Paint a;
-    public Paint b;
-    public float c;
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float measuredWidth = (int) (getMeasuredWidth() * this.c);
-        canvas.drawRect(0.0f, 0.0f, measuredWidth, getMeasuredHeight(), this.b);
-        canvas.drawRect(measuredWidth, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.a);
+    public /* synthetic */ jb8(sb8 sb8Var, byte b) {
+        this.a = b;
+        this.b = sb8Var;
     }
 
-    @Override // rle
-    public final void updateColors() {
-        try {
-            this.a.setColor(yle.v0(null, yle.Pi, false));
-            this.b.setColor(yle.v0(null, yle.Qi, false));
-            invalidate();
-        } catch (Exception e) {
-            ug4.g(e, true);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        sb8 sb8Var = this.b;
+        switch (b) {
+            case 0:
+                xb8 xb8Var = sb8Var.x;
+                tb8 tb8Var = xb8Var.u1;
+                if (tb8Var != null) {
+                    efb efbVar = ((web) tb8Var).d;
+                    efbVar.c1 = false;
+                    efbVar.U();
+                }
+                xb8Var.W0(false);
+                xb8Var.L2 = true;
+                xb8Var.o0.E(true);
+                break;
+            case 1:
+                xb8 xb8Var2 = sb8Var.x;
+                xb8Var2.x3 = true;
+                xb8Var2.setActive(false);
+                break;
+            case 2:
+                xb8 xb8Var3 = sb8Var.x;
+                xb8Var3.x3 = true;
+                xb8Var3.setActive(false);
+                break;
+            default:
+                ((web) sb8Var.x.u1).g(false);
+                break;
         }
-    }
-
-    @Override // rle
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

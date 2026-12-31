@@ -1,32 +1,74 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.view.View;
+import android.view.Window;
+import android.view.WindowInsetsController;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class tbg extends c4 {
-    public static final Parcelable.Creator<tbg> CREATOR = new zag((byte) 11);
-    public final long a;
+public class tbg extends cfi {
+    public final WindowInsetsController a;
+    public final Window b;
 
-    public tbg(long j) {
-        this.a = j;
+    public tbg(Window window, ina inaVar) {
+        this.a = window.getInsetsController();
+        this.b = window;
     }
 
-    public final boolean equals(Object obj) {
-        return (obj instanceof tbg) && this.a == ((tbg) obj).a;
+    @Override // cfi
+    public final void a() {
+        this.a.hide(519);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Long.valueOf(this.a)});
+    @Override // cfi
+    public boolean b() {
+        this.a.setSystemBarsAppearance(0, 0);
+        return (this.a.getSystemBarsAppearance() & 16) != 0;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.q(parcel, 1, 8);
-        parcel.writeLong(this.a);
-        n0i.s(parcel, r);
+    @Override // cfi
+    public boolean c() {
+        this.a.setSystemBarsAppearance(0, 0);
+        return (this.a.getSystemBarsAppearance() & 8) != 0;
+    }
+
+    @Override // cfi
+    public final void d() {
+        i(16);
+        this.a.setSystemBarsAppearance(0, 16);
+    }
+
+    @Override // cfi
+    public final void e(boolean z) {
+        if (z) {
+            h(TLObject.FLAG_13);
+            this.a.setSystemBarsAppearance(8, 8);
+        } else {
+            i(TLObject.FLAG_13);
+            this.a.setSystemBarsAppearance(0, 8);
+        }
+    }
+
+    @Override // cfi
+    public void f() {
+        this.b.getDecorView().setTag(356039078, 2);
+        i(2048);
+        h(TLObject.FLAG_12);
+    }
+
+    @Override // cfi
+    public final void g() {
+        this.a.show(519);
+    }
+
+    public final void h(int i) {
+        View decorView = this.b.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
+    }
+
+    public final void i(int i) {
+        View decorView = this.b.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
     }
 }

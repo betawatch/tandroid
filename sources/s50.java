@@ -1,47 +1,29 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.channels.WritableByteChannel;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class s50 extends d4 {
-    public int f;
-    public byte h;
-    public long n;
+public interface s50 {
+    void A0(ojh ojhVar);
 
-    @Override // a2, g01
-    public final void getBox(WritableByteChannel writableByteChannel) {
-        writableByteChannel.write(e());
-        ByteBuffer allocate = ByteBuffer.allocate(28);
-        allocate.position(6);
-        fth.d(1, allocate);
-        fth.d(0, allocate);
-        fth.d(0, allocate);
-        allocate.putInt(0);
-        fth.d(this.f, allocate);
-        fth.d(this.h, allocate);
-        fth.d(0, allocate);
-        fth.d(0, allocate);
-        boolean equals = this.e.equals("mlpa");
-        long j = this.n;
-        if (equals) {
-            allocate.putInt((int) j);
-        } else {
-            allocate.putInt((int) (j << 16));
-        }
-        writableByteChannel.write((ByteBuffer) allocate.rewind());
-        d(writableByteChannel);
-    }
+    void E();
 
-    @Override // a2, g01
-    public final long getSize() {
-        long b = b();
-        return 28 + b + (b + 36 >= 4294967296L ? 16 : 8);
-    }
+    void H0();
 
-    @Override // yi0
-    public final String toString() {
-        return "AudioSampleEntry{bytesPerSample=0, bytesPerFrame=0, bytesPerPacket=0, samplesPerPacket=0, packetSize=0, compressionId=0, soundVersion=0, sampleRate=" + this.n + ", sampleSize=" + ((int) this.h) + ", channelCount=" + this.f + ", boxes=" + this.b + '}';
-    }
+    void I();
+
+    void V0(Exception exc);
+
+    void V1();
+
+    void d(int i);
+
+    void f2(long j, int i, long j2);
+
+    void h(boolean z);
+
+    void j(long j);
+
+    void l1();
+
+    void z1(ojh ojhVar);
 }

@@ -1,76 +1,64 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Arrays;
+import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class o48 extends umb {
-    public static final byte[] o = {79, 112, 117, 115, 72, 101, 97, 100};
-    public static final byte[] p = {79, 112, 117, 115, 84, 97, 103, 115};
-    public boolean n;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class o48 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PasscodeActivity b;
 
-    public static boolean e(r88 r88Var, byte[] bArr) {
-        if (r88Var.a() < bArr.length) {
-            return false;
-        }
-        int i = r88Var.b;
-        byte[] bArr2 = new byte[bArr.length];
-        r88Var.k(0, bArr.length, bArr2);
-        r88Var.N(i);
-        return Arrays.equals(bArr2, bArr);
+    public /* synthetic */ o48(PasscodeActivity passcodeActivity, byte b) {
+        this.a = b;
+        this.b = passcodeActivity;
     }
 
-    @Override // umb
-    public final long b(r88 r88Var) {
-        byte[] bArr = r88Var.a;
-        return (this.i * pxh.b(bArr[0], bArr.length > 1 ? bArr[1] : (byte) 0)) / 1000000;
-    }
-
-    @Override // umb
-    public final boolean c(r88 r88Var, long j, ul9 ul9Var) {
-        if (e(r88Var, o)) {
-            byte[] copyOf = Arrays.copyOf(r88Var.a, r88Var.c);
-            int i = copyOf[9] & 255;
-            ArrayList a = pxh.a(copyOf);
-            if (((et4) ul9Var.b) == null) {
-                dt4 dt4Var = new dt4();
-                dt4Var.r = xn7.n("audio/ogg");
-                dt4Var.s = xn7.n("audio/opus");
-                dt4Var.M = i;
-                dt4Var.O = 48000;
-                dt4Var.v = a;
-                ul9Var.b = new et4(dt4Var);
-                return true;
-            }
-        } else {
-            boolean e = e(r88Var, p);
-            et4 et4Var = (et4) ul9Var.b;
-            if (!e) {
-                et4Var.getClass();
-                return false;
-            }
-            et4Var.getClass();
-            if (!this.n) {
-                this.n = true;
-                r88Var.O(8);
-                on7 a2 = mpf.a(fv5.r(b6i.b(r88Var, false, false).a));
-                if (a2 != null) {
-                    dt4 a3 = ((et4) ul9Var.b).a();
-                    a3.l = a2.b(((et4) ul9Var.b).m);
-                    ul9Var.b = new et4(a3);
-                    return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        PasscodeActivity passcodeActivity = this.b;
+        switch (b) {
+            case 0:
+                passcodeActivity.n.postDelayed(passcodeActivity.W, 3000L);
+                passcodeActivity.V = true;
+                break;
+            case 1:
+                hh4 hh4Var = passcodeActivity.Z;
+                if (hh4Var != null) {
+                    pm.h3(hh4Var);
+                    passcodeActivity.Z = null;
                 }
-            }
-        }
-        return true;
-    }
-
-    @Override // umb
-    public final void d(boolean z) {
-        super.d(z);
-        if (z) {
-            this.n = false;
+                passcodeActivity.finishFragment();
+                break;
+            case 2:
+                passcodeActivity.presentFragment(new PasscodeActivity(0), true);
+                j96 j96Var = passcodeActivity.Y;
+                if (j96Var != null) {
+                    pm.h3(j96Var);
+                    passcodeActivity.Y = null;
+                    break;
+                }
+                break;
+            case 3:
+                pm.i3(new o48(passcodeActivity, (byte) 4), passcodeActivity.x0() ? 150L : 1000L);
+                break;
+            case 4:
+                if (passcodeActivity.x0()) {
+                    for (vk2 vk2Var : passcodeActivity.n.f) {
+                        vk2Var.B(0.0f);
+                    }
+                    break;
+                } else {
+                    passcodeActivity.f.a(0.0f);
+                    break;
+                }
+            case 5:
+                passcodeActivity.V = false;
+                pm.W3(passcodeActivity.r, false);
+                break;
+            default:
+                passcodeActivity.E0();
+                break;
         }
     }
 }

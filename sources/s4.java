@@ -1,122 +1,185 @@
 // default package
 
-import android.R;
 import android.os.Build;
+import android.os.Bundle;
+import android.text.Spanned;
+import android.text.style.ClickableSpan;
+import android.util.SparseArray;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
-import org.telegram.tgnet.TLObject;
+import android.view.accessibility.AccessibilityNodeProvider;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.WeakHashMap;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class s4 {
-    public static final s4 e;
-    public static final s4 f;
-    public static final s4 g;
-    public static final s4 h;
-    public static final s4 i;
-    public static final s4 j;
-    public final Object a;
-    public final int b;
-    public final Class c;
-    public final jx3 d;
+public final class s4 extends View.AccessibilityDelegate {
+    public final t4 a;
 
-    static {
-        new s4(1, (String) null);
-        new s4(2, (String) null);
-        new s4(4, (String) null);
-        new s4(8, (String) null);
-        e = new s4(16, (String) null);
-        new s4(32, (String) null);
-        new s4(64, (String) null);
-        new s4(128, (String) null);
-        new s4(y4.class, 256);
-        new s4(y4.class, 512);
-        new s4(z4.class, 1024);
-        new s4(z4.class, 2048);
-        f = new s4(TLObject.FLAG_12, (String) null);
-        g = new s4(TLObject.FLAG_13, (String) null);
-        new s4(TLObject.FLAG_14, (String) null);
-        new s4(32768, (String) null);
-        new s4(65536, (String) null);
-        new s4(d5.class, 131072);
-        new s4(262144, (String) null);
-        new s4(TLObject.FLAG_19, (String) null);
-        new s4(TLObject.FLAG_20, (String) null);
-        new s4(e5.class, TLObject.FLAG_21);
-        new s4(AccessibilityNodeInfo.AccessibilityAction.ACTION_SHOW_ON_SCREEN, R.id.accessibilityActionShowOnScreen, null, null, null);
-        new s4(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_TO_POSITION, R.id.accessibilityActionScrollToPosition, null, null, b5.class);
-        h = new s4(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_UP, R.id.accessibilityActionScrollUp, null, null, null);
-        new s4(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_LEFT, R.id.accessibilityActionScrollLeft, null, null, null);
-        i = new s4(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_DOWN, R.id.accessibilityActionScrollDown, null, null, null);
-        new s4(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_RIGHT, R.id.accessibilityActionScrollRight, null, null, null);
-        int i2 = Build.VERSION.SDK_INT;
-        new s4(i2 >= 29 ? AccessibilityNodeInfo.AccessibilityAction.ACTION_PAGE_UP : null, R.id.accessibilityActionPageUp, null, null, null);
-        new s4(i2 >= 29 ? AccessibilityNodeInfo.AccessibilityAction.ACTION_PAGE_DOWN : null, R.id.accessibilityActionPageDown, null, null, null);
-        new s4(i2 >= 29 ? AccessibilityNodeInfo.AccessibilityAction.ACTION_PAGE_LEFT : null, R.id.accessibilityActionPageLeft, null, null, null);
-        new s4(i2 >= 29 ? AccessibilityNodeInfo.AccessibilityAction.ACTION_PAGE_RIGHT : null, R.id.accessibilityActionPageRight, null, null, null);
-        new s4(AccessibilityNodeInfo.AccessibilityAction.ACTION_CONTEXT_CLICK, R.id.accessibilityActionContextClick, null, null, null);
-        j = new s4(i2 >= 24 ? AccessibilityNodeInfo.AccessibilityAction.ACTION_SET_PROGRESS : null, R.id.accessibilityActionSetProgress, null, null, c5.class);
-        new s4(i2 >= 26 ? AccessibilityNodeInfo.AccessibilityAction.ACTION_MOVE_WINDOW : null, R.id.accessibilityActionMoveWindow, null, null, a5.class);
-        new s4(i2 >= 28 ? AccessibilityNodeInfo.AccessibilityAction.ACTION_SHOW_TOOLTIP : null, R.id.accessibilityActionShowTooltip, null, null, null);
-        new s4(i2 >= 28 ? AccessibilityNodeInfo.AccessibilityAction.ACTION_HIDE_TOOLTIP : null, R.id.accessibilityActionHideTooltip, null, null, null);
-        new s4(i2 >= 30 ? AccessibilityNodeInfo.AccessibilityAction.ACTION_PRESS_AND_HOLD : null, R.id.accessibilityActionPressAndHold, null, null, null);
-        new s4(i2 >= 30 ? AccessibilityNodeInfo.AccessibilityAction.ACTION_IME_ENTER : null, R.id.accessibilityActionImeEnter, null, null, null);
-        new s4(i2 >= 32 ? AccessibilityNodeInfo.AccessibilityAction.ACTION_DRAG_START : null, R.id.accessibilityActionDragStart, null, null, null);
-        new s4(i2 >= 32 ? AccessibilityNodeInfo.AccessibilityAction.ACTION_DRAG_DROP : null, R.id.accessibilityActionDragDrop, null, null, null);
-        new s4(i2 >= 32 ? AccessibilityNodeInfo.AccessibilityAction.ACTION_DRAG_CANCEL : null, R.id.accessibilityActionDragCancel, null, null, null);
-        new s4(i2 >= 33 ? AccessibilityNodeInfo.AccessibilityAction.ACTION_SHOW_TEXT_SUGGESTIONS : null, R.id.accessibilityActionShowTextSuggestions, null, null, null);
-        new s4(i2 >= 34 ? u4.i() : null, R.id.accessibilityActionScrollInDirection, null, null, null);
+    public s4(t4 t4Var) {
+        this.a = t4Var;
     }
 
-    public s4(Object obj, int i2, String str, jx3 jx3Var, Class cls) {
-        this.b = i2;
-        this.d = jx3Var;
-        if (obj == null) {
-            this.a = new AccessibilityNodeInfo.AccessibilityAction(i2, str);
+    @Override // android.view.View.AccessibilityDelegate
+    public final boolean dispatchPopulateAccessibilityEvent(View view, AccessibilityEvent accessibilityEvent) {
+        return this.a.a.dispatchPopulateAccessibilityEvent(view, accessibilityEvent);
+    }
+
+    @Override // android.view.View.AccessibilityDelegate
+    public final AccessibilityNodeProvider getAccessibilityNodeProvider(View view) {
+        tm6 a = this.a.a(view);
+        if (a != null) {
+            return (AccessibilityNodeProvider) a.b;
+        }
+        return null;
+    }
+
+    @Override // android.view.View.AccessibilityDelegate
+    public final void onInitializeAccessibilityEvent(View view, AccessibilityEvent accessibilityEvent) {
+        this.a.b(view, accessibilityEvent);
+    }
+
+    @Override // android.view.View.AccessibilityDelegate
+    public final void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
+        Object tag;
+        Object tag2;
+        Object tag3;
+        Object obj;
+        int i;
+        x4 x4Var = new x4(accessibilityNodeInfo);
+        WeakHashMap weakHashMap = fqf.a;
+        if (Build.VERSION.SDK_INT >= 28) {
+            tag = Boolean.valueOf(aqf.c(view));
         } else {
-            this.a = obj;
-        }
-        this.c = cls;
-    }
-
-    public final int a() {
-        return ((AccessibilityNodeInfo.AccessibilityAction) this.a).getId();
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == null || !(obj instanceof s4)) {
-            return false;
-        }
-        Object obj2 = ((s4) obj).a;
-        Object obj3 = this.a;
-        return obj3 == null ? obj2 == null : obj3.equals(obj2);
-    }
-
-    public final int hashCode() {
-        Object obj = this.a;
-        if (obj != null) {
-            return obj.hashCode();
-        }
-        return 0;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("AccessibilityActionCompat: ");
-        String e2 = v4.e(this.b);
-        if (e2.equals("ACTION_UNKNOWN")) {
-            Object obj = this.a;
-            if (((AccessibilityNodeInfo.AccessibilityAction) obj).getLabel() != null) {
-                e2 = ((AccessibilityNodeInfo.AccessibilityAction) obj).getLabel().toString();
+            tag = view.getTag(R.id.tag_screen_reader_focusable);
+            if (!Boolean.class.isInstance(tag)) {
+                tag = null;
             }
         }
-        sb.append(e2);
-        return sb.toString();
+        Boolean bool = (Boolean) tag;
+        x4Var.n(bool != null && bool.booleanValue());
+        if (Build.VERSION.SDK_INT >= 28) {
+            tag2 = Boolean.valueOf(aqf.b(view));
+        } else {
+            tag2 = view.getTag(R.id.tag_accessibility_heading);
+            if (!Boolean.class.isInstance(tag2)) {
+                tag2 = null;
+            }
+        }
+        Boolean bool2 = (Boolean) tag2;
+        x4Var.k(bool2 != null && bool2.booleanValue());
+        int i2 = Build.VERSION.SDK_INT;
+        if (i2 >= 28) {
+            tag3 = aqf.a(view);
+        } else {
+            tag3 = view.getTag(R.id.tag_accessibility_pane_title);
+            if (!CharSequence.class.isInstance(tag3)) {
+                tag3 = null;
+            }
+        }
+        x4Var.m((CharSequence) tag3);
+        if (i2 >= 30) {
+            obj = cqf.b(view);
+        } else {
+            Object tag4 = view.getTag(R.id.tag_state_description);
+            obj = CharSequence.class.isInstance(tag4) ? tag4 : null;
+        }
+        CharSequence charSequence = (CharSequence) obj;
+        if (i2 >= 30) {
+            bna.w(accessibilityNodeInfo, charSequence);
+        } else {
+            accessibilityNodeInfo.getExtras().putCharSequence("androidx.view.accessibility.AccessibilityNodeInfoCompat.STATE_DESCRIPTION_KEY", charSequence);
+        }
+        this.a.c(view, x4Var);
+        CharSequence text = accessibilityNodeInfo.getText();
+        if (i2 < 26) {
+            accessibilityNodeInfo.getExtras().remove("androidx.view.accessibility.AccessibilityNodeInfoCompat.SPANS_START_KEY");
+            accessibilityNodeInfo.getExtras().remove("androidx.view.accessibility.AccessibilityNodeInfoCompat.SPANS_END_KEY");
+            accessibilityNodeInfo.getExtras().remove("androidx.view.accessibility.AccessibilityNodeInfoCompat.SPANS_FLAGS_KEY");
+            accessibilityNodeInfo.getExtras().remove("androidx.view.accessibility.AccessibilityNodeInfoCompat.SPANS_ID_KEY");
+            SparseArray sparseArray = (SparseArray) view.getTag(R.id.tag_accessibility_clickable_spans);
+            if (sparseArray != null) {
+                ArrayList arrayList = new ArrayList();
+                for (int i3 = 0; i3 < sparseArray.size(); i3++) {
+                    if (((WeakReference) sparseArray.valueAt(i3)).get() == null) {
+                        arrayList.add(Integer.valueOf(i3));
+                    }
+                }
+                for (int i4 = 0; i4 < arrayList.size(); i4++) {
+                    sparseArray.remove(((Integer) arrayList.get(i4)).intValue());
+                }
+            }
+            ClickableSpan[] clickableSpanArr = text instanceof Spanned ? (ClickableSpan[]) ((Spanned) text).getSpans(0, text.length(), ClickableSpan.class) : null;
+            if (clickableSpanArr != null && clickableSpanArr.length > 0) {
+                accessibilityNodeInfo.getExtras().putInt("androidx.view.accessibility.AccessibilityNodeInfoCompat.SPANS_ACTION_ID_KEY", R.id.accessibility_action_clickable_span);
+                SparseArray sparseArray2 = (SparseArray) view.getTag(R.id.tag_accessibility_clickable_spans);
+                if (sparseArray2 == null) {
+                    sparseArray2 = new SparseArray();
+                    view.setTag(R.id.tag_accessibility_clickable_spans, sparseArray2);
+                }
+                for (int i5 = 0; i5 < clickableSpanArr.length; i5++) {
+                    ClickableSpan clickableSpan = clickableSpanArr[i5];
+                    int i6 = 0;
+                    while (true) {
+                        if (i6 >= sparseArray2.size()) {
+                            i = x4.c;
+                            x4.c = i + 1;
+                            break;
+                        } else {
+                            if (clickableSpan.equals((ClickableSpan) ((WeakReference) sparseArray2.valueAt(i6)).get())) {
+                                i = sparseArray2.keyAt(i6);
+                                break;
+                            }
+                            i6++;
+                        }
+                    }
+                    sparseArray2.put(i, new WeakReference(clickableSpanArr[i5]));
+                    ClickableSpan clickableSpan2 = clickableSpanArr[i5];
+                    Spanned spanned = (Spanned) text;
+                    x4Var.c("androidx.view.accessibility.AccessibilityNodeInfoCompat.SPANS_START_KEY").add(Integer.valueOf(spanned.getSpanStart(clickableSpan2)));
+                    x4Var.c("androidx.view.accessibility.AccessibilityNodeInfoCompat.SPANS_END_KEY").add(Integer.valueOf(spanned.getSpanEnd(clickableSpan2)));
+                    x4Var.c("androidx.view.accessibility.AccessibilityNodeInfoCompat.SPANS_FLAGS_KEY").add(Integer.valueOf(spanned.getSpanFlags(clickableSpan2)));
+                    x4Var.c("androidx.view.accessibility.AccessibilityNodeInfoCompat.SPANS_ID_KEY").add(Integer.valueOf(i));
+                }
+            }
+        }
+        List list = (List) view.getTag(R.id.tag_accessibility_actions);
+        if (list == null) {
+            list = Collections.EMPTY_LIST;
+        }
+        for (int i7 = 0; i7 < list.size(); i7++) {
+            x4Var.b((u4) list.get(i7));
+        }
     }
 
-    public s4(Class cls, int i2) {
-        this(null, i2, null, null, cls);
+    @Override // android.view.View.AccessibilityDelegate
+    public final void onPopulateAccessibilityEvent(View view, AccessibilityEvent accessibilityEvent) {
+        this.a.a.onPopulateAccessibilityEvent(view, accessibilityEvent);
     }
 
-    public s4(int i2, String str) {
-        this(null, i2, str, null, null);
+    @Override // android.view.View.AccessibilityDelegate
+    public final boolean onRequestSendAccessibilityEvent(ViewGroup viewGroup, View view, AccessibilityEvent accessibilityEvent) {
+        return this.a.a.onRequestSendAccessibilityEvent(viewGroup, view, accessibilityEvent);
+    }
+
+    @Override // android.view.View.AccessibilityDelegate
+    public final boolean performAccessibilityAction(View view, int i, Bundle bundle) {
+        return this.a.d(view, i, bundle);
+    }
+
+    @Override // android.view.View.AccessibilityDelegate
+    public final void sendAccessibilityEvent(View view, int i) {
+        this.a.a.sendAccessibilityEvent(view, i);
+    }
+
+    @Override // android.view.View.AccessibilityDelegate
+    public final void sendAccessibilityEventUnchecked(View view, AccessibilityEvent accessibilityEvent) {
+        this.a.a.sendAccessibilityEventUnchecked(view, accessibilityEvent);
     }
 }

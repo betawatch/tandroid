@@ -1,35 +1,54 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.ui.Wallet.WalletEngine2;
+import android.app.Activity;
+import android.text.TextUtils;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.LinearLayout;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.messenger.voip.VoIPServiceState;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ktf implements Runnable {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class ktf extends LinearLayout {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ AtomicBoolean b;
-    public final /* synthetic */ nbf c;
+    public final /* synthetic */ mtf b;
 
-    public /* synthetic */ ktf(AtomicBoolean atomicBoolean, nbf nbfVar, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ktf(mtf mtfVar, Activity activity, byte b) {
+        super(activity);
         this.a = b;
-        this.b = atomicBoolean;
-        this.c = nbfVar;
+        this.b = mtfVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         byte b = this.a;
-        nbf nbfVar = this.c;
-        AtomicBoolean atomicBoolean = this.b;
+        mtf mtfVar = this.b;
         switch (b) {
             case 0:
-                WalletEngine2.lambda$emulateSend$20(atomicBoolean, nbfVar);
-                break;
-            case 1:
-                WalletEngine2.lambda$emulateSendNFT$24(atomicBoolean, nbfVar);
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setVisibleToUser(mtfVar.E0);
                 break;
             default:
-                WalletEngine2.lambda$emulateSendNFT$25(atomicBoolean, nbfVar);
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                VoIPServiceState sharedState = VoIPService.getSharedState();
+                CharSequence text = mtfVar.I.getText();
+                if (sharedState != null && !TextUtils.isEmpty(text)) {
+                    StringBuilder sb = new StringBuilder(text);
+                    sb.append(", ");
+                    if (sharedState.getPrivateCall() == null || !sharedState.getPrivateCall().video) {
+                        sb.append(rf6.M0(2131742708, null));
+                    } else {
+                        sb.append(rf6.M0(2131742705, null));
+                    }
+                    long callDuration = sharedState.getCallDuration();
+                    if (callDuration > 0) {
+                        sb.append(", ");
+                        sb.append(rf6.z((int) (callDuration / 1000)));
+                    }
+                    accessibilityNodeInfo.setText(sb);
+                    break;
+                }
                 break;
         }
     }

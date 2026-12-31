@@ -1,45 +1,30 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.ui.ActionBar.e;
+import android.content.DialogInterface;
+import android.widget.EditText;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ng implements re {
+public final /* synthetic */ class ng implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ e c;
+    public final /* synthetic */ EditText b;
 
-    public /* synthetic */ ng(byte b, String str, e eVar) {
+    public /* synthetic */ ng(EditText editText, byte b) {
         this.a = b;
-        this.b = str;
-        this.c = eVar;
+        this.b = editText;
     }
 
-    @Override // re
-    public final void u(ze zeVar, int i) {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        e eVar = this.c;
-        String str = this.b;
+        EditText editText = this.b;
         switch (b) {
             case 0:
-                try {
-                    Intent intent = new Intent("android.intent.action.VIEW", Uri.fromParts("sms", str, null));
-                    intent.putExtra("sms_body", jx2.r(eVar.getCurrentAccount()).s(1));
-                    eVar.getParentActivity().startActivityForResult(intent, 500);
-                    break;
-                } catch (Exception e) {
-                    ug4.g(e, true);
-                    return;
-                }
+                pm.x1(editText);
+                break;
             default:
-                try {
-                    eVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", Uri.parse("market://details?id=" + str)), 500);
-                    break;
-                } catch (Exception e2) {
-                    ug4.g(e2, true);
-                }
+                pm.x1(editText);
+                break;
         }
     }
 }

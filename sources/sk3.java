@@ -1,57 +1,78 @@
 // default package
 
-import java.util.Collections;
+import android.app.Activity;
+import android.graphics.Canvas;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sk3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ an3 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ boolean d;
+public final class sk3 extends l1a {
+    public final f65 d1;
+    public final f65 e1;
+    public final /* synthetic */ jl3 f1;
 
-    public /* synthetic */ sk3(an3 an3Var, long j, boolean z, byte b) {
-        this.a = b;
-        this.b = an3Var;
-        this.c = j;
-        this.d = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sk3(jl3 jl3Var, Activity activity, jl3 jl3Var2, int i, int i2, int i3, long j, rk3 rk3Var) {
+        super(activity, jl3Var2, i, i2, i3, j, rk3Var);
+        this.f1 = jl3Var;
+        this.d1 = new f65(2);
+        this.e1 = new f65(8);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        String str;
-        bxb bxbVar;
-        byte b = this.a;
-        boolean z = this.d;
-        long j = this.c;
-        an3 an3Var = this.b;
-        switch (b) {
-            case 0:
-                an3 an3Var2 = this.b;
-                xfb S1 = an3Var2.getMessagesController().S1();
-                long j2 = this.c;
-                boolean z2 = this.d;
-                S1.l0(j2, z2, false);
-                c57 c57Var = new c57((byte) 10, false);
-                c57Var.b = new sk3(an3Var2, j2, z2, (byte) 1);
-                c57Var.c = new sk3(an3Var2, j2, z2, (byte) 2);
-                if (j2 >= 0) {
-                    k2d b2 = an3Var2.getMessagesController().b2(Long.valueOf(j2));
-                    str = jx2.m(15, b2.first_name, null);
-                    bxbVar = b2;
-                } else {
-                    bxb O0 = an3Var2.getMessagesController().O0(Long.valueOf(-j2));
-                    str = O0.title;
-                    bxbVar = O0;
-                }
-                an3Var2.W = v41.Y().V(Collections.singletonList(bxbVar), an3Var2.N3() ? nm.X2(fj6.a0("StoriesMovedToDialogs", null, 2131744178, str)) : nm.X2(fj6.a0("StoriesMovedToContacts", null, 2131744179, jx2.m(15, str, null))), null, c57Var).j();
-                break;
-            case 1:
-                an3Var.getMessagesController().S1().l0(j, !z, false);
-                break;
-            default:
-                an3Var.getMessagesController().S1().l0(j, z, true);
-                break;
+    public final void T() {
+        j35 j35Var;
+        j35Var = ((e) this.f1).glassEngine;
+        j35Var.g++;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        a aVar;
+        super.dispatchDraw(canvas);
+        jl3 jl3Var = this.f1;
+        if (jl3Var.e0 != null || jl3Var.d3 != 0) {
+            int M = pm.M(54.0f);
+            aVar = ((e) jl3Var).actionBar;
+            int M2 = ((pm.M(jl3Var.a) + aVar.getMeasuredHeight()) - pm.M(2.0f)) - (jl3Var.d3 != 0 ? M : 0);
+            ml3 ml3Var = jl3Var.O1;
+            int c = M2 + (ml3Var != null ? (int) ml3Var.c(pm.M(7.0f)) : 0);
+            int q1 = ave.q1(0.7f, jl3Var.getThemedColor(ave.X5));
+            f65 f65Var = this.d1;
+            f65Var.b(q1);
+            f65Var.c(c, 0);
+            f65Var.setBounds(0, 0, getMeasuredWidth(), c + M);
+            f65Var.draw(canvas);
         }
+        if (jl3Var.p4 > pm.M(32.0f)) {
+            int q12 = ave.q1(0.9f, jl3Var.getThemedColor(ave.X5));
+            f65 f65Var2 = this.e1;
+            f65Var2.b(q12);
+            f65Var2.setBounds(0, getMeasuredHeight() - jl3Var.p4, getMeasuredWidth(), getMeasuredHeight());
+            f65Var2.draw(canvas);
+        }
+    }
+
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        j35 j35Var;
+        super.setAlpha(f);
+        j35Var = ((e) this.f1).glassEngine;
+        j35Var.g();
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        f0a f0aVar = this.f1.d0;
+        if (f0aVar != null) {
+            f0aVar.setTranslationY(f);
+        }
+    }
+
+    @Override // urf
+    public final void w(int i) {
+        to0 to0Var = this.c0;
+        this.f1.K5(to0Var != null && to0Var.h(i) == 2);
     }
 }

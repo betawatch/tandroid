@@ -1,27 +1,122 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class dcb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xd1 b;
+import android.graphics.drawable.BitmapDrawable;
+import android.text.TextUtils;
 
-    public /* synthetic */ dcb(xd1 xd1Var, byte b) {
-        this.a = b;
-        this.b = xd1Var;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class dcb extends na {
+    public byte c;
+    public BitmapDrawable d;
+    public CharSequence e;
+    public CharSequence f;
+    public s8d g;
+    public iqb h;
+    public byte i;
+    public int j;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public boolean n;
+    public int o;
+    public int p;
+    public byte q;
+
+    public dcb(int i, boolean z) {
+        super(i, z);
+        this.p = -1;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        xd1 xd1Var = this.b;
-        switch (b) {
-            case 0:
-                xd1Var.c();
-                break;
-            default:
-                xd1Var.c();
-                break;
+    /* JADX WARN: Multi-variable type inference failed */
+    public static dcb b(String str, CharSequence charSequence, int i) {
+        dcb dcbVar = new dcb(9, false);
+        dcbVar.e = str;
+        dcbVar.f = charSequence;
+        dcbVar.q = i;
+        return dcbVar;
+    }
+
+    public static dcb c() {
+        return new dcb(0, false);
+    }
+
+    public static dcb d() {
+        dcb dcbVar = new dcb(-1, false);
+        dcbVar.o = -1;
+        return dcbVar;
+    }
+
+    public static dcb e() {
+        return new dcb(1, false);
+    }
+
+    public static dcb f() {
+        return new dcb(2, false);
+    }
+
+    public static dcb g(CharSequence charSequence) {
+        dcb dcbVar = new dcb(6, false);
+        dcbVar.e = charSequence;
+        return dcbVar;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static dcb h(int i, int i2, boolean z) {
+        dcb dcbVar = new dcb(3, false);
+        dcbVar.i = i;
+        dcbVar.k = z;
+        dcbVar.j = i2;
+        return dcbVar;
+    }
+
+    public static dcb i(s8d s8dVar, boolean z, boolean z2) {
+        dcb dcbVar = new dcb(3, true);
+        dcbVar.g = s8dVar;
+        dcbVar.k = z;
+        dcbVar.l = z2;
+        return dcbVar;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || dcb.class != obj.getClass()) {
+            return false;
+        }
+        dcb dcbVar = (dcb) obj;
+        int i = this.a;
+        if (i != dcbVar.a) {
+            return false;
+        }
+        if (i == -1 && (this.o != dcbVar.o || this.p != dcbVar.p)) {
+            return false;
+        }
+        if (i == 3 && (this.g != dcbVar.g || this.h != dcbVar.h || this.i != dcbVar.i || this.j != dcbVar.j || this.k != dcbVar.k || this.m != dcbVar.m || this.n != dcbVar.n)) {
+            return false;
+        }
+        if (i == 0 && this.c != dcbVar.c) {
+            return false;
+        }
+        if (i == 2 && !TextUtils.equals(this.e, dcbVar.e)) {
+            return false;
+        }
+        if (this.a == 8 && !TextUtils.equals(this.e, dcbVar.e)) {
+            return false;
+        }
+        int i2 = this.a;
+        if ((i2 == 4 || i2 == 11) && !(TextUtils.equals(this.e, dcbVar.e) && TextUtils.equals(this.f, dcbVar.f))) {
+            return false;
+        }
+        if (this.a == 6 && (!TextUtils.equals(this.e, dcbVar.e) || this.c != dcbVar.c)) {
+            return false;
+        }
+        if (this.a == 7 && (this.c != dcbVar.c || !TextUtils.equals(this.e, dcbVar.e) || this.k != dcbVar.k)) {
+            return false;
+        }
+        if (this.a != 9 || (this.q == dcbVar.q && this.d == dcbVar.d && TextUtils.equals(this.e, dcbVar.e) && TextUtils.equals(this.f, dcbVar.f))) {
+            return this.a != 10 || this.q == dcbVar.q;
+        }
+        return false;
     }
 }

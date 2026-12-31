@@ -1,136 +1,161 @@
 // default package
 
-import android.content.Context;
-import android.net.ConnectivityManager;
-import android.net.NetworkInfo;
-import android.os.PowerManager;
-import android.util.Log;
-import java.io.IOException;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class wye implements Runnable {
-    public static final Object f = new Object();
-    public static Boolean h;
-    public static Boolean n;
-    public final Context a;
-    public final nn7 b;
-    public final PowerManager.WakeLock c;
-    public final uye d;
-    public final long e;
+public final class wye {
+    public static final String g;
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public Object a;
+    public Object b;
+    public int c;
+    public long d;
+    public long e;
+    public boolean f;
 
-    public wye(uye uyeVar, Context context, nn7 nn7Var, long j) {
-        this.d = uyeVar;
-        this.a = context;
-        this.e = j;
-        this.b = nn7Var;
-        this.c = ((PowerManager) context.getSystemService("power")).newWakeLock(1, "wake:com.google.firebase.messaging");
+    static {
+        String str = pjf.a;
+        g = "0";
+        h = "1";
+        i = "2";
+        j = "3";
+        k = "4";
+        l = "5";
+        m = "6";
     }
 
-    public static boolean a(Context context) {
-        boolean booleanValue;
-        synchronized (f) {
-            Boolean bool = n;
-            Boolean valueOf = Boolean.valueOf(bool == null ? b(context, "android.permission.ACCESS_NETWORK_STATE", bool) : bool.booleanValue());
-            n = valueOf;
-            booleanValue = valueOf.booleanValue();
-        }
-        return booleanValue;
+    public wye() {
+        ha haVar = ha.c;
     }
 
-    public static boolean b(Context context, String str, Boolean bool) {
-        if (bool != null) {
-            return bool.booleanValue();
+    public final long a(int i2, int i3) {
+        fa a = ha.c.a(i2);
+        if (a.a != -1) {
+            return a.e[i3];
         }
-        boolean z = context.checkCallingOrSelfPermission(str) == 0;
-        if (!z && Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "Missing Permission: " + str + ". This permission should normally be included by the manifest merger, but may needed to be manually added to your manifest");
-        }
-        return z;
+        return -9223372036854775807L;
     }
 
-    public static boolean c(Context context) {
-        boolean booleanValue;
-        synchronized (f) {
-            Boolean bool = h;
-            Boolean valueOf = Boolean.valueOf(bool == null ? b(context, "android.permission.WAKE_LOCK", bool) : bool.booleanValue());
-            h = valueOf;
-            booleanValue = valueOf.booleanValue();
-        }
-        return booleanValue;
-    }
-
-    public final synchronized boolean d() {
-        boolean z;
-        ConnectivityManager connectivityManager = (ConnectivityManager) this.a.getSystemService("connectivity");
-        NetworkInfo activeNetworkInfo = connectivityManager != null ? connectivityManager.getActiveNetworkInfo() : null;
-        if (activeNetworkInfo != null) {
-            z = activeNetworkInfo.isConnected();
-        }
-        return z;
-    }
-
-    /* JADX WARN: Finally extract failed */
-    @Override // java.lang.Runnable
-    public final void run() {
-        uye uyeVar = this.d;
-        Context context = this.a;
-        boolean c = c(context);
-        PowerManager.WakeLock wakeLock = this.c;
-        if (c) {
-            wakeLock.acquire(180000L);
-        }
-        try {
-            try {
-                try {
-                    uyeVar.c(true);
-                    if (!this.b.e()) {
-                        uyeVar.c(false);
-                        if (!c(context)) {
-                            return;
-                        }
-                    } else {
-                        if (!a(context) || d()) {
-                            if (uyeVar.d()) {
-                                uyeVar.c(false);
-                            } else {
-                                uyeVar.e(this.e);
-                            }
-                            if (c(context)) {
-                                wakeLock.release();
-                                return;
-                            }
-                            return;
-                        }
-                        new vye(this, this).a();
-                        if (!c(context)) {
-                            return;
-                        }
-                    }
-                    try {
-                        wakeLock.release();
-                    } catch (RuntimeException unused) {
-                        Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
-                    }
-                } catch (IOException e) {
-                    Log.e("FirebaseMessaging", "Failed to sync topics. Won't retry sync. " + e.getMessage());
-                    uyeVar.c(false);
-                    if (c(context)) {
-                        wakeLock.release();
-                    }
+    public final int b(long j2) {
+        fa a;
+        int i2;
+        ha haVar = ha.c;
+        long j3 = this.d;
+        int i3 = haVar.a;
+        if (j2 != Long.MIN_VALUE && (j3 == -9223372036854775807L || j2 < j3)) {
+            int i4 = 0;
+            while (i4 < i3) {
+                haVar.a(i4).getClass();
+                haVar.a(i4).getClass();
+                if (0 > j2 && ((i2 = (a = haVar.a(i4)).a) == -1 || a.a(-1) < i2)) {
+                    break;
                 }
-            } catch (Throwable th) {
-                if (c(context)) {
-                    try {
-                        wakeLock.release();
-                    } catch (RuntimeException unused2) {
-                        Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
-                    }
-                }
-                throw th;
+                i4++;
             }
-        } catch (RuntimeException unused3) {
-            Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
+            if (i4 < i3) {
+                if (j3 != -9223372036854775807L) {
+                    haVar.a(i4).getClass();
+                    if (0 <= j3) {
+                    }
+                }
+                return i4;
+            }
         }
+        return -1;
+    }
+
+    public final int c(long j2) {
+        int i2;
+        ha haVar = ha.c;
+        int i3 = haVar.a;
+        int i4 = i3 - 1;
+        if (i4 == i3 - 1) {
+            haVar.a(i4).getClass();
+        }
+        while (i4 >= 0 && j2 != Long.MIN_VALUE) {
+            haVar.a(i4).getClass();
+            if (j2 >= 0) {
+                break;
+            }
+            i4--;
+        }
+        if (i4 >= 0) {
+            fa a = haVar.a(i4);
+            int i5 = a.a;
+            if (i5 != -1) {
+                while (i2 < i5) {
+                    int i6 = a.d[i2];
+                    i2 = (i6 == 0 || i6 == 1) ? 0 : i2 + 1;
+                }
+            }
+            return i4;
+        }
+        return -1;
+    }
+
+    public final long d(int i2) {
+        ha.c.a(i2).getClass();
+        return 0L;
+    }
+
+    public final int e(int i2) {
+        return ha.c.a(i2).a(-1);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || !wye.class.equals(obj.getClass())) {
+            return false;
+        }
+        wye wyeVar = (wye) obj;
+        if (!Objects.equals(this.a, wyeVar.a) || !Objects.equals(this.b, wyeVar.b) || this.c != wyeVar.c || this.d != wyeVar.d || this.e != wyeVar.e || this.f != wyeVar.f) {
+            return false;
+        }
+        ha haVar = ha.c;
+        return haVar.equals(haVar);
+    }
+
+    public final boolean f(int i2) {
+        ha haVar = ha.c;
+        int i3 = haVar.a;
+        if (i2 != i3 - 1 || i2 != i3 - 1) {
+            return false;
+        }
+        haVar.a(i2).getClass();
+        return false;
+    }
+
+    public final boolean g(int i2) {
+        ha.c.a(i2).getClass();
+        return false;
+    }
+
+    public final void h(Object obj, Object obj2, int i2, long j2, long j3, boolean z) {
+        ha haVar = ha.c;
+        this.a = obj;
+        this.b = obj2;
+        this.c = i2;
+        this.d = j2;
+        this.e = j3;
+        this.f = z;
+    }
+
+    public final int hashCode() {
+        Object obj = this.a;
+        int hashCode = (ws7.t3 + (obj == null ? 0 : obj.hashCode())) * 31;
+        Object obj2 = this.b;
+        int hashCode2 = (((hashCode + (obj2 != null ? obj2.hashCode() : 0)) * 31) + this.c) * 31;
+        long j2 = this.d;
+        int i2 = (hashCode2 + ((int) (j2 ^ (j2 >>> 32)))) * 31;
+        long j3 = this.e;
+        return ha.c.hashCode() + ((((i2 + ((int) (j3 ^ (j3 >>> 32)))) * 31) + (this.f ? 1 : 0)) * 31);
     }
 }

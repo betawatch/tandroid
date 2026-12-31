@@ -1,27 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import j$.util.Objects;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class ada extends u6f {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class ada {
+    public static final ada b = new ada(new HashSet());
+    public static final String c;
+    public final hs5 a;
 
     static {
-        u6f.h(new ada());
+        String str = pjf.a;
+        c = "0";
     }
 
-    @Override // u6f
-    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
-        bda bdaVar = (bda) view;
-        bdaVar.setUser((k2d) v6fVar.H);
-        bdaVar.c(v6fVar.e, false);
-        bdaVar.setDivider(z);
+    public ada(HashSet hashSet) {
+        this.a = hs5.q(hashSet);
     }
 
-    @Override // u6f
-    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
-        return new bda(context, true, false, uleVar, false);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof ada) {
+            return this.a.equals(((ada) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a);
     }
 }

@@ -3,168 +3,58 @@
 import j$.util.Objects;
 import java.util.AbstractMap;
 import java.util.Collection;
-import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Map;
-import java.util.Set;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class c3 extends gla {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ AbstractMap c;
+public final class c3 implements Iterator {
+    public final Iterator a;
+    public Object b = null;
+    public Collection c = null;
+    public Iterator d = iy5.a;
+    public final /* synthetic */ a3 e;
+    public final /* synthetic */ byte f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ c3(AbstractMap abstractMap, byte b) {
-        super((byte) 0);
-        this.b = b;
-        this.c = abstractMap;
+    public c3(a3 a3Var, byte b) {
+        this.f = b;
+        this.e = a3Var;
+        this.a = a3Var.e.entrySet().iterator();
     }
 
-    public final boolean c(Object obj) {
-        Object obj2;
-        if (!(obj instanceof Map.Entry)) {
-            return false;
-        }
-        Map.Entry entry = (Map.Entry) obj;
-        Object key = entry.getKey();
-        Map g = g();
-        g.getClass();
-        try {
-            obj2 = g.get(key);
-        } catch (ClassCastException | NullPointerException unused) {
-            obj2 = null;
-        }
-        if (jxh.a(obj2, entry.getValue())) {
-            return obj2 != null || g().containsKey(key);
-        }
-        return false;
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.a.hasNext() || this.d.hasNext();
     }
 
-    @Override // gla, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final void clear() {
-        g().clear();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        switch (this.b) {
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (!this.d.hasNext()) {
+            Map.Entry entry = (Map.Entry) this.a.next();
+            this.b = entry.getKey();
+            Collection collection = (Collection) entry.getValue();
+            this.c = collection;
+            this.d = collection.iterator();
+        }
+        Object obj = this.b;
+        Object next = this.d.next();
+        switch (this.f) {
             case 0:
-                Set entrySet = ((e3) this.c).d.entrySet();
-                entrySet.getClass();
-                try {
-                    return entrySet.contains(obj);
-                } catch (ClassCastException | NullPointerException unused) {
-                    return false;
-                }
+                return next;
             default:
-                return c(obj);
+                return new AbstractMap.SimpleImmutableEntry(obj, next);
         }
     }
 
-    public final Map g() {
-        byte b = this.b;
-        AbstractMap abstractMap = this.c;
-        switch (b) {
-            case 0:
-                return (e3) abstractMap;
-            default:
-                return (us6) abstractMap;
+    @Override // java.util.Iterator
+    public final void remove() {
+        this.d.remove();
+        Collection collection = this.c;
+        Objects.requireNonNull(collection);
+        if (collection.isEmpty()) {
+            this.a.remove();
         }
-    }
-
-    public final boolean h(Object obj) {
-        if (contains(obj) && (obj instanceof Map.Entry)) {
-            return g().keySet().remove(((Map.Entry) obj).getKey());
-        }
-        return false;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean isEmpty() {
-        return g().isEmpty();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        byte b = this.b;
-        AbstractMap abstractMap = this.c;
-        switch (b) {
-            case 0:
-                return new d3((e3) abstractMap);
-            default:
-                us6 us6Var = (us6) abstractMap;
-                Iterator it = us6Var.a.entrySet().iterator();
-                ts6 ts6Var = us6Var.b;
-                ts6Var.getClass();
-                return new q16(it, new rs6(ts6Var));
-        }
-    }
-
-    @Override // gla, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean remove(Object obj) {
-        Object obj2;
-        switch (this.b) {
-            case 0:
-                if (!contains(obj)) {
-                    return false;
-                }
-                Map.Entry entry = (Map.Entry) obj;
-                Objects.requireNonNull(entry);
-                z2 z2Var = (z2) ((e3) this.c).e;
-                Object key = entry.getKey();
-                Map map = z2Var.e;
-                map.getClass();
-                try {
-                    obj2 = map.remove(key);
-                } catch (ClassCastException | NullPointerException unused) {
-                    obj2 = null;
-                }
-                Collection collection = (Collection) obj2;
-                if (collection != null) {
-                    int size = collection.size();
-                    collection.clear();
-                    z2Var.f -= size;
-                }
-                return true;
-            default:
-                return h(obj);
-        }
-    }
-
-    @Override // gla, java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean removeAll(Collection collection) {
-        try {
-            collection.getClass();
-            return super.removeAll(collection);
-        } catch (UnsupportedOperationException unused) {
-            Iterator it = collection.iterator();
-            boolean z = false;
-            while (it.hasNext()) {
-                z |= this.remove(it.next());
-            }
-            return z;
-        }
-    }
-
-    @Override // gla, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean retainAll(Collection collection) {
-        try {
-            collection.getClass();
-            return super.retainAll(collection);
-        } catch (UnsupportedOperationException unused) {
-            HashSet hashSet = new HashSet(zuh.a(collection.size()));
-            for (Object obj : collection) {
-                if (this.contains(obj) && (obj instanceof Map.Entry)) {
-                    hashSet.add(((Map.Entry) obj).getKey());
-                }
-            }
-            return this.g().keySet().retainAll(hashSet);
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return g().size();
+        a3 a3Var = this.e;
+        a3Var.f--;
     }
 }

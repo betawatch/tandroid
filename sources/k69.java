@@ -1,28 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
 public final class k69 {
-    public final int a;
-    public final boolean b;
-
-    public k69(int i, boolean z) {
-        this.a = i;
-        this.b = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || k69.class != obj.getClass()) {
-            return false;
-        }
-        k69 k69Var = (k69) obj;
-        return this.a == k69Var.a && this.b == k69Var.b;
-    }
-
-    public final int hashCode() {
-        return (this.a * 31) + (this.b ? 1 : 0);
-    }
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public boolean e;
+    public boolean f;
+    public float g;
+    public float h;
+    public int i;
+    public kte j;
+    public float k;
+    public float l;
 }

@@ -1,25 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class p1f implements d66, c66 {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ nbf c;
-
-    public /* synthetic */ p1f(nbf nbfVar, String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = nbfVar;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public enum p1f extends s3f {
+    public p1f() {
+        super("ScriptDataEscapeStartDash", 20);
     }
 
-    @Override // d66
-    public final void a(String str) {
-        h2f.z0(this.a, str, this.b, this.c);
-    }
-
-    @Override // c66
-    public final void l(Exception exc) {
-        h2f.z0(this.a, "en", this.b, this.c);
+    @Override // s3f
+    public final void c(c1f c1fVar, fl1 fl1Var) {
+        if (!fl1Var.m('-')) {
+            c1fVar.c = s3f.f;
+        } else {
+            c1fVar.f('-');
+            c1fVar.a(s3f.Q);
+        }
     }
 }

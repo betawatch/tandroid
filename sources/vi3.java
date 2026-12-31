@@ -1,289 +1,142 @@
 // default package
 
-import android.text.TextUtils;
-import j$.util.Objects;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.content.Context;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class vi3 {
-    public long a;
-    public long b;
-    public boolean c;
-    public boolean d;
-    public long e;
-    public int f;
-    public Integer g;
-    public int h;
-    public int i;
-    public boolean j;
-    public boolean k;
-    public float l;
-    public boolean m;
-    public int n;
-    public boolean o = false;
-    public long p;
-    public final /* synthetic */ yi3 q;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class vi3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object n;
+    public final /* synthetic */ Object r;
 
-    public vi3(yi3 yi3Var) {
-        this.q = yi3Var;
+    public /* synthetic */ vi3(jl3 jl3Var, bf bfVar, TLObject tLObject, s8d s8dVar, iqb iqbVar, long j, jxb jxbVar, o7e o7eVar) {
+        this.a = (byte) 0;
+        this.c = jl3Var;
+        this.d = bfVar;
+        this.e = tLObject;
+        this.f = s8dVar;
+        this.h = iqbVar;
+        this.b = j;
+        this.n = jxbVar;
+        this.r = o7eVar;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:50:0x010c, code lost:
-    
-        if (mk7.w1(r2).m4.f(-r1.K0) != false) goto L58;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:60:0x014b, code lost:
-    
-        if (android.text.TextUtils.isEmpty(r5.message) != false) goto L71;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:102:0x0242  */
-    /* JADX WARN: Removed duplicated region for block: B:106:0x020c  */
-    /* JADX WARN: Removed duplicated region for block: B:117:0x023a  */
-    /* JADX WARN: Removed duplicated region for block: B:118:0x023d  */
-    /* JADX WARN: Removed duplicated region for block: B:123:0x0187  */
-    /* JADX WARN: Removed duplicated region for block: B:130:0x014f  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x00e8  */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x0113  */
-    /* JADX WARN: Removed duplicated region for block: B:63:0x0184  */
-    /* JADX WARN: Removed duplicated region for block: B:66:0x019d  */
-    /* JADX WARN: Removed duplicated region for block: B:73:0x01b9  */
-    /* JADX WARN: Removed duplicated region for block: B:98:0x01ff  */
-    /* JADX WARN: Type inference failed for: r5v11, types: [int] */
-    /* JADX WARN: Type inference failed for: r5v12 */
-    /* JADX WARN: Type inference failed for: r5v18 */
-    /* JADX WARN: Type inference failed for: r5v19 */
-    /* JADX WARN: Type inference failed for: r5v6 */
-    /* JADX WARN: Type inference failed for: r5v7, types: [int] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean a() {
-        Integer num;
-        int i;
-        long j;
-        boolean z;
-        boolean z2;
-        d1c U;
-        ?? r5;
-        boolean z3;
-        boolean F;
-        boolean z4;
-        int topicId;
-        int topicId2;
-        int topicId3;
-        int topicId4;
-        yi3 yi3Var = this.q;
-        int i2 = yi3Var.I0;
-        g0c g0cVar = (g0c) mk7.w1(i2).W.f(yi3Var.K0);
-        if (g0cVar == null) {
-            if (yi3Var.m1 == 3) {
-                long j2 = this.a;
-                long j3 = yi3Var.K0;
-                if (j2 != j3) {
-                    this.a = j3;
-                    return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.r;
+        Object obj2 = this.n;
+        Object obj3 = this.h;
+        Object obj4 = this.f;
+        Object obj5 = this.e;
+        Object obj6 = this.d;
+        Object obj7 = this.c;
+        switch (b) {
+            case 0:
+                ((jl3) obj7).a4((bf) obj6, (TLObject) obj5, (s8d) obj4, (iqb) obj3, this.b, (jxb) obj2, (o7e) obj);
+                break;
+            case 1:
+                Context context = (Context) obj6;
+                wue wueVar = (wue) obj5;
+                bg9 bg9Var = new bg9(context, wueVar, this.b, (byte[]) obj4);
+                bg9Var.E0((nhd) obj7);
+                bg9Var.t1 = new hm2((Runnable) obj3, (j41) obj2, context, wueVar, (Runnable) obj, (byte) 14);
+                bg9Var.show();
+                break;
+            case 2:
+                zxa zxaVar = (zxa) obj7;
+                nxc nxcVar = (nxc) obj3;
+                jxb jxbVar = (jxb) obj2;
+                CharSequence charSequence = (CharSequence) obj;
+                zxaVar.getClass();
+                byte b2 = 0;
+                ((t11) obj4).c(false);
+                ((bf) obj6).dismiss();
+                if (!(((TLObject) obj5) instanceof pqd)) {
+                    if (jxbVar != null) {
+                        if (!"BALANCE_TOO_LOW".equalsIgnoreCase(jxbVar.text)) {
+                            zxaVar.j().f0(jxbVar, false);
+                            break;
+                        } else {
+                            new c2b(zxaVar.getContext(), zxaVar.K0, this.b, 16, null, new jua((Object) zxaVar, (Object) charSequence, (byte) 3), 0L).show();
+                            break;
+                        }
+                    }
+                } else {
+                    int i = 0;
+                    while (i < nxcVar.attributes.size()) {
+                        if (nxcVar.attributes.get(i) instanceof xwc) {
+                            nxcVar.attributes.remove(i);
+                            i--;
+                        }
+                        i++;
+                    }
+                    etc etcVar = zxaVar.C2;
+                    zxaVar.o2(nxcVar, etcVar != null ? etcVar.refunded : false, null, null);
+                    pm.h3(new jua(zxaVar, nxcVar, b2));
+                    break;
                 }
-            }
-            return false;
-        }
-        dc7 dc7Var = yi3Var.i1;
-        int hashCode = dc7Var == null ? 0 : yi3Var.i1.hashCode() + dc7Var.j1();
-        long j4 = g0cVar.read_inbox_max_id + (g0cVar.read_outbox_max_id << 8) + ((g0cVar.unread_count + (g0cVar.unread_mark ? -1 : 0)) << 16) + (g0cVar.unread_reactions_count > 0 ? 262144 : 0) + (g0cVar.unread_mentions_count > 0 ? TLObject.FLAG_19 : 0) + (g0cVar.unread_poll_votes_count > 0 ? TLObject.FLAG_21 : 0);
-        if (yi3Var.X()) {
-            mk7.w1(i2).m4.i(-yi3Var.K0);
-            int[] iArr = wwe.w;
-            if (iArr[2] > 0) {
-                j4 |= 1048576;
-            }
-            if (iArr[4] > 0) {
-                j4 |= 4194304;
-            }
-        }
-        if (!yi3Var.X() && (yi3Var.Q0 || yi3Var.S)) {
-            mk7 w1 = mk7.w1(i2);
-            long j5 = yi3Var.K0;
-            topicId3 = yi3Var.getTopicId();
-            if (!TextUtils.isEmpty(w1.G1(j5, topicId3, true))) {
-                mk7 w12 = mk7.w1(i2);
-                long j6 = yi3Var.K0;
-                topicId4 = yi3Var.getTopicId();
-                num = w12.H1(j6, topicId4);
-                int measuredWidth = yi3Var.getMeasuredWidth() + (yi3Var.getMeasuredHeight() << 16);
-                if (yi3Var.X()) {
-                    ArrayList m = mk7.w1(i2).m4.m(-yi3Var.K0);
-                    i = m == null ? -1 : m.size();
-                    if (i == -1) {
-                    }
-                    if (!yi3Var.S) {
-                        j = j4;
-                        z = false;
-                        if (yi3Var.Q0) {
-                            z2 = zz6.e0(i2).V(yi3Var.K0, 0L) != null;
-                            U = !z2 ? zz6.e0(i2).U(yi3Var.K0, 0L) : null;
-                            if (U == null) {
-                            }
-                            bxb bxbVar = yi3Var.k2;
-                            if (bxbVar == null) {
-                            }
-                            F = mk7.w1(i2).o4.F(yi3Var.K0);
-                            if (this.h != measuredWidth) {
-                            }
-                            if (this.a != yi3Var.K0) {
-                            }
-                            if (num != null) {
-                            }
-                            this.a = yi3Var.K0;
-                            this.b = hashCode;
-                            this.d = g0cVar.isFolder;
-                            this.e = j;
-                            this.g = num;
-                            this.h = measuredWidth;
-                            this.f = r5;
-                            this.i = i;
-                            this.j = yi3Var.E3;
-                            this.k = z3;
-                            this.c = F;
-                            return true;
-                        }
-                        z2 = false;
-                        U = null;
-                        if (U == null) {
-                        }
-                        bxb bxbVar2 = yi3Var.k2;
-                        if (bxbVar2 == null) {
-                        }
-                        F = mk7.w1(i2).o4.F(yi3Var.K0);
-                        if (this.h != measuredWidth) {
-                        }
-                        if (this.a != yi3Var.K0) {
-                        }
-                        if (num != null) {
-                        }
-                        this.a = yi3Var.K0;
-                        this.b = hashCode;
-                        this.d = g0cVar.isFolder;
-                        this.e = j;
-                        this.g = num;
-                        this.h = measuredWidth;
-                        this.f = r5;
-                        this.i = i;
-                        this.j = yi3Var.E3;
-                        this.k = z3;
-                        this.c = F;
-                        return true;
-                    }
-                    zz6 e0 = zz6.e0(i2);
-                    long j7 = yi3Var.K0;
-                    topicId = yi3Var.getTopicId();
-                    z = false;
-                    z2 = e0.V(j7, (long) topicId) != null;
-                    if (z2) {
-                        j = j4;
-                        U = null;
-                    } else {
-                        zz6 e02 = zz6.e0(i2);
-                        long j8 = yi3Var.K0;
-                        topicId2 = yi3Var.getTopicId();
-                        j = j4;
-                        U = e02.U(j8, topicId2);
-                    }
-                    if (U != null) {
-                    }
-                    if (U == null) {
-                        r5 = z;
-                    } else {
-                        int hashCode2 = U.message.hashCode();
-                        k9c k9cVar = U.reply_to;
-                        r5 = (k9cVar != null ? k9cVar.reply_to_msg_id << 16 : z) + hashCode2;
-                    }
-                    bxb bxbVar22 = yi3Var.k2;
-                    z3 = (bxbVar22 == null && bxbVar22.call_active && bxbVar22.call_not_empty) ? true : z;
-                    F = mk7.w1(i2).o4.F(yi3Var.K0);
-                    if (this.h != measuredWidth && this.b == hashCode && this.c == F && this.a == yi3Var.K0 && this.d == g0cVar.isFolder && this.e == j && Objects.equals(this.g, num) && this.i == i && r5 == this.f && this.j == yi3Var.E3 && this.k == z3 && yi3Var.o2 == z2) {
-                        return z;
-                    }
-                    if (this.a != yi3Var.K0) {
-                        this.l = num == null ? 0.0f : 1.0f;
-                        this.o = z;
-                    } else if (!Objects.equals(this.g, num) || this.o) {
-                        if (this.o) {
-                            if (this.b != hashCode) {
-                                z4 = false;
-                                this.o = false;
-                                if (this.b == hashCode) {
-                                    this.m = z4;
-                                } else {
-                                    this.m = true;
-                                }
-                            }
-                        } else if (num == null) {
-                            this.o = true;
-                            this.p = System.currentTimeMillis();
-                        }
-                        z4 = false;
-                        if (this.b == hashCode) {
-                        }
-                    }
-                    if (num != null) {
-                        this.n = num.intValue();
-                    }
-                    this.a = yi3Var.K0;
-                    this.b = hashCode;
-                    this.d = g0cVar.isFolder;
-                    this.e = j;
-                    this.g = num;
-                    this.h = measuredWidth;
-                    this.f = r5;
-                    this.i = i;
-                    this.j = yi3Var.E3;
-                    this.k = z3;
-                    this.c = F;
-                    return true;
-                }
-                i = 0;
-                if (!yi3Var.S) {
-                }
-            }
-        }
-        num = null;
-        int measuredWidth2 = yi3Var.getMeasuredWidth() + (yi3Var.getMeasuredHeight() << 16);
-        if (yi3Var.X()) {
-        }
-        i = 0;
-        if (!yi3Var.S) {
+                break;
+            case 3:
+                ecf ecfVar = (ecf) obj7;
+                z77 z77Var = (z77) obj6;
+                d31 d31Var = (d31) obj2;
+                ecfVar.getClass();
+                fac facVar = z77Var.k;
+                facVar.translatedToLanguage = (String) obj5;
+                facVar.translatedText = paf.L0((TLRPC.TL_textWithEntities) obj4, (TLRPC.TL_textWithEntities) obj3);
+                ecfVar.getMessagesStorage().e2(d31Var.a, z77Var.k);
+                ecfVar.V.remove(d31Var);
+                pm.i3((uf8) obj, Math.max(0L, 400 - (System.currentTimeMillis() - this.b)));
+                break;
+            default:
+                ((WalletEngine2) obj7).lambda$prepareSend$53((byte[]) obj6, (String) obj5, this.b, (byte[]) obj4, (byte[]) obj3, (String) obj2, (tjf) obj);
+                break;
         }
     }
 
-    public final void b() {
-        boolean z = this.o;
-        yi3 yi3Var = this.q;
-        if (z) {
-            if (System.currentTimeMillis() - this.p > 100) {
-                this.o = false;
-            }
-            yi3Var.invalidate();
-            return;
-        }
-        Integer num = this.g;
-        if (num != null && yi3Var.j3 != null) {
-            float f = this.l;
-            if (f != 1.0f) {
-                this.l = f + 0.08f;
-                yi3Var.invalidate();
-                this.l = Utilities.i(this.l, 1.0f, 0.0f);
-            }
-        }
-        if (num == null) {
-            float f2 = this.l;
-            if (f2 != 0.0f) {
-                this.l = f2 - 0.08f;
-                yi3Var.invalidate();
-            }
-        }
-        this.l = Utilities.i(this.l, 1.0f, 0.0f);
+    public /* synthetic */ vi3(zxa zxaVar, t11 t11Var, bf bfVar, TLObject tLObject, nxc nxcVar, jxb jxbVar, long j, CharSequence charSequence) {
+        this.a = (byte) 2;
+        this.c = zxaVar;
+        this.f = t11Var;
+        this.d = bfVar;
+        this.e = tLObject;
+        this.h = nxcVar;
+        this.n = jxbVar;
+        this.b = j;
+        this.r = charSequence;
+    }
+
+    public /* synthetic */ vi3(ecf ecfVar, z77 z77Var, String str, TLRPC.TL_textWithEntities tL_textWithEntities, TLRPC.TL_textWithEntities tL_textWithEntities2, d31 d31Var, uf8 uf8Var, long j) {
+        this.a = (byte) 3;
+        this.c = ecfVar;
+        this.d = z77Var;
+        this.e = str;
+        this.f = tL_textWithEntities;
+        this.h = tL_textWithEntities2;
+        this.n = d31Var;
+        this.r = uf8Var;
+        this.b = j;
+    }
+
+    public /* synthetic */ vi3(Object obj, Object obj2, Object obj3, long j, byte[] bArr, Object obj4, Object obj5, Object obj6, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.b = j;
+        this.f = bArr;
+        this.h = obj4;
+        this.n = obj5;
+        this.r = obj6;
     }
 }

@@ -1,99 +1,82 @@
 // default package
 
-import android.net.Uri;
-import java.util.Map;
+import j$.util.Collection;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class fs5 implements i93 {
-    public final i93 a;
-    public final int b;
-    public final i69 c;
-    public final byte[] d;
-    public int e;
+public abstract class fs5 extends rr5 implements Collection, java.util.Collection {
+    public static final /* synthetic */ int d = 0;
+    public transient wd9 b;
+    public transient hs5 c;
 
-    public fs5(i93 i93Var, int i, i69 i69Var) {
-        wyh.f(i > 0);
-        this.a = i93Var;
-        this.b = i;
-        this.c = i69Var;
-        this.d = new byte[1];
-        this.e = i;
+    @Override // rr5
+    public final vr5 c() {
+        wd9 wd9Var = this.b;
+        if (wd9Var != null) {
+            return wd9Var;
+        }
+        vr5 c = super.c();
+        this.b = (wd9) c;
+        return c;
     }
 
-    @Override // i93
-    public final void addTransferListener(b1f b1fVar) {
-        b1fVar.getClass();
-        this.a.addTransferListener(b1fVar);
-    }
-
-    @Override // i93
-    public final void close() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // i93
-    public final Map getResponseHeaders() {
-        return this.a.getResponseHeaders();
-    }
-
-    @Override // i93
-    public final Uri getUri() {
-        return this.a.getUri();
-    }
-
-    @Override // i93
-    public final long open(o93 o93Var) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // a93
-    public final int read(byte[] bArr, int i, int i2) {
-        int i3 = this.e;
-        i93 i93Var = this.a;
-        if (i3 == 0) {
-            byte[] bArr2 = this.d;
-            int i4 = 0;
-            if (i93Var.read(bArr2, 0, 1) != -1) {
-                int i5 = (bArr2[0] & ex7.d4) << 4;
-                if (i5 != 0) {
-                    byte[] bArr3 = new byte[i5];
-                    int i6 = i5;
-                    while (i6 > 0) {
-                        int read = i93Var.read(bArr3, i4, i6);
-                        if (read != -1) {
-                            i4 += read;
-                            i6 -= read;
-                        }
-                    }
-                    while (true) {
-                        if (i5 <= 0) {
-                            break;
-                        }
-                        if (bArr3[i5 - 1] == 0) {
-                            i5--;
-                        } else {
-                            r88 r88Var = new r88(i5, bArr3);
-                            i69 i69Var = this.c;
-                            long max = !i69Var.y ? i69Var.s : Math.max(i69Var.H.o(true), i69Var.s);
-                            int a = r88Var.a();
-                            e0f e0fVar = i69Var.x;
-                            e0fVar.getClass();
-                            e0fVar.e(a, r88Var);
-                            e0fVar.a(max, 1, a, 0, null);
-                            i69Var.y = true;
-                        }
-                    }
-                }
-                i3 = this.b;
-                this.e = i3;
+    @Override // java.util.Collection
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof fs5)) {
+            return false;
+        }
+        fs5 fs5Var = (fs5) obj;
+        ce9 ce9Var = (ce9) this;
+        if (ce9Var.size() != fs5Var.size() || p().size() != fs5Var.p().size()) {
+            return false;
+        }
+        for (hw7 hw7Var : fs5Var.p()) {
+            if (ce9Var.e.b(hw7Var.a) != hw7Var.a()) {
+                return false;
             }
-            return -1;
         }
-        int read2 = i93Var.read(bArr, i, Math.min(i3, i2));
-        if (read2 != -1) {
-            this.e -= read2;
+        return true;
+    }
+
+    @Override // rr5
+    public final int g(int i, Object[] objArr) {
+        vgf it = p().iterator();
+        while (it.hasNext()) {
+            hw7 hw7Var = (hw7) it.next();
+            Arrays.fill(objArr, i, hw7Var.a() + i, hw7Var.a);
+            i += hw7Var.a();
         }
-        return read2;
+        return i;
+    }
+
+    @Override // java.util.Collection
+    public final int hashCode() {
+        return d9i.c(p());
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
+    /* renamed from: n, reason: merged with bridge method [inline-methods] */
+    public final vgf iterator() {
+        return new cs5(p().iterator());
+    }
+
+    public abstract hs5 o();
+
+    public final hs5 p() {
+        hs5 hs5Var = this.c;
+        if (hs5Var == null) {
+            hs5Var = isEmpty() ? de9.s : new es5(this, (byte) 0);
+            this.c = hs5Var;
+        }
+        return hs5Var;
+    }
+
+    @Override // java.util.AbstractCollection
+    public final String toString() {
+        return p().toString();
     }
 }

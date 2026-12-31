@@ -1,22 +1,29 @@
 // default package
 
-import java.util.concurrent.CancellationException;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class oc1 extends wo {
+    public final /* synthetic */ byte e0;
+    public final /* synthetic */ pc1 f0;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class oc1 extends vr2 {
-    public static final /* synthetic */ long c = ny.a.objectFieldOffset(oc1.class.getDeclaredField("_resumed$volatile"));
-    private volatile /* synthetic */ int _resumed$volatile;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ oc1(pc1 pc1Var, byte b) {
+        super(true, false, false);
+        this.e0 = b;
+        this.f0 = pc1Var;
+    }
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public oc1(mc1 mc1Var, Throwable th, boolean z) {
-        super(th, z);
-        if (th == null) {
-            th = new CancellationException("Continuation " + mc1Var + " was cancelled normally");
+    @Override // android.graphics.drawable.Drawable
+    public final void invalidateSelf() {
+        byte b = this.e0;
+        pc1 pc1Var = this.f0;
+        switch (b) {
+            case 0:
+                pc1Var.invalidateSelf();
+                break;
+            default:
+                pc1Var.invalidateSelf();
+                break;
         }
-        this._resumed$volatile = 0;
     }
 }

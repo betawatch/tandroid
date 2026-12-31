@@ -1,30 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class p68 implements Runnable {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class p68 implements te {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wkb b;
+    public final /* synthetic */ t68 b;
 
-    public /* synthetic */ p68(wkb wkbVar, byte b) {
+    public /* synthetic */ p68(t68 t68Var, byte b) {
         this.a = b;
-        this.b = wkbVar;
+        this.b = t68Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // te
+    public final void q(bf bfVar, int i) {
         byte b = this.a;
-        wkb wkbVar = this.b;
+        t68 t68Var = this.b;
         switch (b) {
             case 0:
-                g78 g78Var = wkbVar.U1;
-                if (g78Var != null) {
-                    g78Var.E0();
-                    break;
-                }
+                t68Var.c(true);
+                t68Var.U.V1(null, 0, true);
                 break;
             default:
-                wkbVar.k2.t1.setVisibility(8);
+                t68Var.c(true);
+                t68Var.U.finishFragment();
                 break;
         }
     }

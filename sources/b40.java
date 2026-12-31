@@ -1,24 +1,36 @@
 // default package
 
-import android.app.Activity;
-import android.view.MotionEvent;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class b40 extends w8a {
-    public final /* synthetic */ j40 q0;
+public final /* synthetic */ class b40 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d40 b;
+    public final /* synthetic */ String c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b40(j40 j40Var, Activity activity, ule uleVar) {
-        super(uleVar, activity, false);
-        this.q0 = j40Var;
+    public /* synthetic */ b40(d40 d40Var, String str, byte b) {
+        this.a = b;
+        this.b = d40Var;
+        this.c = str;
     }
 
-    @Override // w8a
-    public final boolean d(MotionEvent motionEvent) {
-        if (this.q0.z2 != 0) {
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                d40 d40Var = this.b;
+                String str = this.c;
+                d40Var.f = null;
+                pm.h3(new b40(d40Var, str, (byte) 1));
+                break;
+            default:
+                d40 d40Var2 = this.b;
+                String str2 = this.c;
+                d40Var2.getClass();
+                Utilities.g.b(new c40(d40Var2, str2, new ArrayList(d40Var2.n.p2)));
+                break;
         }
-        return super.d(motionEvent);
     }
 }

@@ -1,42 +1,48 @@
 // default package
 
-import android.app.Activity;
-import android.app.AlertDialog;
-import android.app.Dialog;
-import android.app.DialogFragment;
-import android.content.DialogInterface;
-import android.os.Bundle;
+import android.media.MediaFormat;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public class z74 extends DialogFragment {
-    public AlertDialog a;
-    public DialogInterface.OnCancelListener b;
-    public AlertDialog c;
+public final class z74 implements jmf, vl8 {
+    public jmf a;
+    public z74 b;
 
-    @Override // android.app.DialogFragment, android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        DialogInterface.OnCancelListener onCancelListener = this.b;
-        if (onCancelListener != null) {
-            onCancelListener.onCancel(dialogInterface);
+    @Override // jmf
+    public final void a(long j, long j2, qq4 qq4Var, MediaFormat mediaFormat) {
+        jmf jmfVar = this.a;
+        if (jmfVar != null) {
+            jmfVar.a(j, j2, qq4Var, mediaFormat);
         }
     }
 
-    @Override // android.app.DialogFragment
-    public final Dialog onCreateDialog(Bundle bundle) {
-        AlertDialog alertDialog = this.a;
-        if (alertDialog != null) {
-            return alertDialog;
+    public final void b() {
+        z74 z74Var = this.b;
+        if (z74Var != null) {
+            z74Var.b();
         }
-        setShowsDialog(false);
-        AlertDialog alertDialog2 = this.c;
-        if (alertDialog2 != null) {
-            return alertDialog2;
+    }
+
+    public final void c() {
+        z74 z74Var = this.b;
+        if (z74Var != null) {
+            z74Var.c();
         }
-        Activity activity = getActivity();
-        ryh.h(activity);
-        AlertDialog create = new AlertDialog.Builder(activity).create();
-        this.c = create;
-        return create;
+    }
+
+    @Override // vl8
+    public final void d(int i, Object obj) {
+        if (i == 7) {
+            this.a = (jmf) obj;
+            return;
+        }
+        if (i == 8) {
+            this.b = (z74) obj;
+        } else {
+            if (i != 10000 || obj == null) {
+                return;
+            }
+            v8f.e();
+        }
     }
 }

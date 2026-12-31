@@ -1,7 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class hfg extends h5g implements qfg {
-    public static final /* synthetic */ int b = 0;
+public final class hfg extends e4 {
+    public static final Parcelable.Creator<hfg> CREATOR = new veg((byte) 4);
+    public final int a;
+    public final String b;
+    public final long c;
+    public final int d;
+    public final boolean e;
+
+    public hfg(int i, int i2, long j, String str, boolean z) {
+        this.a = i;
+        this.b = str;
+        this.c = j;
+        this.d = i2;
+        this.e = z;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        o8i.l(parcel, 2, this.b);
+        o8i.q(parcel, 3, 8);
+        parcel.writeLong(this.c);
+        o8i.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        o8i.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        o8i.s(parcel, r);
+    }
 }

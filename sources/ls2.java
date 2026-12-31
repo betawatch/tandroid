@@ -1,56 +1,31 @@
 // default package
 
-import android.app.Activity;
-import android.os.Bundle;
-import android.view.KeyEvent;
-import android.view.View;
+import android.content.SharedPreferences;
+import java.util.concurrent.CopyOnWriteArrayList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class ls2 extends Activity implements ha6, m46 {
-    public final ja6 a = new ja6(this);
+public abstract class ls2 {
+    public final String a;
+    public String b;
+    public final CopyOnWriteArrayList c = new CopyOnWriteArrayList();
 
-    @Override // android.app.Activity, android.view.Window.Callback
-    public boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        keyEvent.getClass();
-        View decorView = getWindow().getDecorView();
-        decorView.getClass();
-        if (cif.d(decorView, keyEvent)) {
-            return true;
-        }
-        return uth.a(this, decorView, this, keyEvent);
+    public ls2(String str) {
+        this.a = str;
     }
 
-    @Override // android.app.Activity, android.view.Window.Callback
-    public final boolean dispatchKeyShortcutEvent(KeyEvent keyEvent) {
-        keyEvent.getClass();
-        View decorView = getWindow().getDecorView();
-        decorView.getClass();
-        if (cif.d(decorView, keyEvent)) {
-            return true;
-        }
-        return super.dispatchKeyShortcutEvent(keyEvent);
+    public final void a(Runnable runnable) {
+        this.c.addIfAbsent(runnable);
     }
 
-    @Override // m46
-    public final boolean i(KeyEvent keyEvent) {
-        keyEvent.getClass();
-        return super.dispatchKeyEvent(keyEvent);
-    }
+    public abstract boolean b(SharedPreferences.Editor editor, u8c u8cVar);
 
-    @Override // android.app.Activity
-    public void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        int i = pl9.b;
-        nl9.b(this);
-    }
+    public abstract boolean c(SharedPreferences.Editor editor);
 
-    @Override // android.app.Activity
-    public void onSaveInstanceState(Bundle bundle) {
-        bundle.getClass();
-        ja6 ja6Var = this.a;
-        ja6Var.d("setCurrentState");
-        ja6Var.f(y96.c);
-        super.onSaveInstanceState(bundle);
+    public abstract void d(SharedPreferences sharedPreferences);
+
+    public final String e() {
+        String str = this.b;
+        return str != null ? str : this.a;
     }
 }

@@ -1,33 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class uli implements xli {
-    public final xli[] a;
-
-    public uli(xli... xliVarArr) {
-        this.a = xliVarArr;
-    }
-
-    @Override // xli
-    public final mmi zzb(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            xli xliVar = this.a[i];
-            if (xliVar.zzc(cls)) {
-                return xliVar.zzb(cls);
+public abstract class uli {
+    public static void a(byte b, byte b2, byte b3, byte b4, char[] cArr, int i) {
+        if (!d(b2)) {
+            if ((((b2 + 112) + (b << 28)) >> 30) == 0 && !d(b3) && !d(b4)) {
+                int i2 = ((b & 7) << 18) | ((b2 & 63) << 12) | ((b3 & 63) << 6) | (b4 & 63);
+                cArr[i] = (char) ((i2 >>> 10) + 55232);
+                cArr[i + 1] = (char) ((i2 & 1023) + 56320);
+                return;
             }
         }
-        xwf.c("No factory is available for message type: ".concat(cls.getName()));
-        return null;
+        throw p2i.c();
     }
 
-    @Override // xli
-    public final boolean zzc(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            if (this.a[i].zzc(cls)) {
-                return true;
-            }
+    public static void b(byte b, byte b2, byte b3, char[] cArr, int i) {
+        if (d(b2) || ((b == -32 && b2 < -96) || ((b == -19 && b2 >= -96) || d(b3)))) {
+            throw p2i.c();
         }
-        return false;
+        cArr[i] = (char) (((b & 15) << 12) | ((b2 & 63) << 6) | (b3 & 63));
+    }
+
+    public static void c(byte b, byte b2, char[] cArr, int i) {
+        if (b < -62 || d(b2)) {
+            throw p2i.c();
+        }
+        cArr[i] = (char) (((b & 31) << 6) | (b2 & 63));
+    }
+
+    public static boolean d(byte b) {
+        return b > -65;
     }
 }

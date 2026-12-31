@@ -1,48 +1,42 @@
 // default package
 
-import android.content.SharedPreferences;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import android.view.View;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
 public final class hn4 {
-    public final qe1 a;
+    public final so4 a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public boolean e = true;
+    public boolean f;
+    public long g;
 
-    public hn4(qe1 qe1Var) {
-        this.a = qe1Var;
+    public hn4(so4 so4Var) {
+        this.a = so4Var;
     }
 
     public final void a() {
-        qe1 qe1Var = this.a;
-        Boolean bool = Boolean.TRUE;
-        q83 q83Var = (q83) qe1Var.b;
-        synchronized (q83Var) {
-            q83Var.f = false;
-            q83Var.g = bool;
-            SharedPreferences.Editor edit = q83Var.a.edit();
-            edit.putBoolean("firebase_crashlytics_collection_enabled", true);
-            edit.apply();
-            synchronized (q83Var.c) {
-                try {
-                    boolean a = q83Var.a();
-                    boolean z = q83Var.e;
-                    if (a) {
-                        if (!z) {
-                            q83Var.d.trySetResult(null);
-                            q83Var.e = true;
-                        }
-                    } else if (z) {
-                        q83Var.d = new TaskCompletionSource();
-                        q83Var.e = false;
-                    }
-                } finally {
+        if (this.f) {
+            boolean z = this.b;
+            so4 so4Var = this.a;
+            if (z || this.c || this.d || !this.e) {
+                qo4 qo4Var = so4Var.b;
+                if (qo4Var.e()) {
+                    qo4Var.G = true;
+                    qo4Var.x.start();
+                    qo4Var.D.setEmpty();
+                    return;
                 }
+                return;
             }
+            View view = so4Var.a;
+            fo4 fo4Var = so4Var.l;
+            view.removeOnLayoutChangeListener(fo4Var);
+            so4Var.a.addOnLayoutChangeListener(fo4Var);
+            so4Var.c();
+            this.g = System.currentTimeMillis();
         }
-    }
-
-    public final void b(String str, String str2) {
-        qe1 qe1Var = this.a;
-        ((e23) ((d57) qe1Var.n).b).a(new ex2(qe1Var, str, str2, (byte) 1));
     }
 }

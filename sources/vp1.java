@@ -1,97 +1,130 @@
 // default package
 
-import android.app.Activity;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicReference;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LocalTranslate.LocalTranslate;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vp1 implements d66, tm7 {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object n;
-    public final /* synthetic */ Object r;
-
-    public /* synthetic */ vp1(yv1 yv1Var, String[] strArr, String str, String str2, boolean z, boolean z2, a8 a8Var, AtomicBoolean atomicBoolean, AtomicReference atomicReference) {
-        this.d = yv1Var;
-        this.e = strArr;
-        this.a = str;
-        this.f = str2;
-        this.b = z;
-        this.c = z2;
-        this.h = a8Var;
-        this.n = atomicBoolean;
-        this.r = atomicReference;
+public abstract /* synthetic */ class vp1 {
+    public static boolean a(z77 z77Var) {
+        return z77Var != null && z77.E0(z77Var.k) == 1271266957;
     }
 
-    @Override // d66
-    public final void a(String str) {
-        bxb bxbVar;
-        boolean z;
-        yv1 yv1Var = (yv1) this.d;
-        String[] strArr = (String[]) this.e;
-        String str2 = (String) this.f;
-        a8 a8Var = (a8) this.h;
-        AtomicBoolean atomicBoolean = (AtomicBoolean) this.n;
-        AtomicReference atomicReference = (AtomicReference) this.r;
-        strArr[0] = str;
-        if (str != null) {
-            String str3 = this.a;
-            if ((!str.equals(str3) || !strArr[0].equals(str2) || strArr[0].equals("und")) && (((this.b && !zn9.k0().contains(strArr[0])) || ((((bxbVar = yv1Var.e) != null && (bxbVar.has_link || qe2.t0(bxbVar))) || yv1Var.A5.k.fwd_from != null) && ("uk".equals(strArr[0]) || "ru".equals(strArr[0])))) && (!(z = this.c) || LocalTranslate.i(strArr[0]) != null))) {
-                a8Var.setVisibility(0);
-                if (z) {
-                    String str4 = strArr[0];
-                    if (!str4.equals(str3)) {
-                        str2 = str3;
-                    }
-                    yv1Var.ec(a8Var, str4, str2);
-                }
-            }
-        }
-        atomicBoolean.set(false);
-        if (atomicReference.get() != null) {
-            ((Runnable) atomicReference.get()).run();
-            atomicReference.set(null);
-        }
+    public static gs2 b() {
+        return new gs2();
     }
 
-    @Override // tm7
-    public final void n(boolean z) {
-        Activity activity = (Activity) this.d;
-        bxb bxbVar = (bxb) this.e;
-        k2d k2dVar = (k2d) this.f;
-        g8c g8cVar = (g8c) this.h;
-        e eVar = (e) this.n;
-        j5 j5Var = (j5) this.r;
-        String str = this.a;
-        boolean z2 = this.b;
-        boolean z3 = this.c;
-        if (z || str == null) {
-            ulf.b(k2dVar, bxbVar, str, g8cVar, !z, z2, z3, false, activity, eVar, j5Var, false, false, false);
-            return;
-        }
-        slf slfVar = new slf(activity, bxbVar, k2dVar, bxbVar, str, g8cVar, z2, z3, activity, eVar, j5Var);
-        if (eVar != null) {
-            eVar.showDialog(slfVar);
-        }
+    public static js2 c() {
+        js2 js2Var = new js2();
+        js2Var.e = -1.7976931348623157E308d;
+        js2Var.f = Double.MAX_VALUE;
+        return js2Var;
     }
 
-    public /* synthetic */ vp1(String str, Activity activity, bxb bxbVar, k2d k2dVar, g8c g8cVar, boolean z, boolean z2, e eVar, j5 j5Var) {
-        this.a = str;
-        this.d = activity;
-        this.e = bxbVar;
-        this.f = k2dVar;
-        this.h = g8cVar;
-        this.b = z;
-        this.c = z2;
-        this.n = eVar;
-        this.r = j5Var;
+    public static ms2 d() {
+        return new ms2();
+    }
+
+    public static float e(float f, float f2, float f3) {
+        return (pm.O(f) * f2) + f3;
+    }
+
+    public static float f(float f, float f2, float f3, float f4) {
+        return f4 - ((f * f2) * f3);
+    }
+
+    public static float g(float f, float f2, float f3, float f4, float f5) {
+        return (((f * f2) + f3) * f4) + f5;
+    }
+
+    public static int h(float f, int i, int i2) {
+        return (i - pm.M(f)) + i2;
+    }
+
+    public static int i(int i, int i2, int i3, int i4) {
+        return ((i - i2) * i3) + i4;
+    }
+
+    public static int j(int i, int i2, Drawable drawable) {
+        return (drawable.getIntrinsicHeight() / i) + i2;
+    }
+
+    public static bta k(float f, float f2, float f3) {
+        bta btaVar = new bta(f);
+        btaVar.b(f2);
+        btaVar.a(f3);
+        return btaVar;
+    }
+
+    public static SharedPreferences l(StringBuilder sb, int i, Context context, int i2) {
+        sb.append(i);
+        return context.getSharedPreferences(sb.toString(), i2);
+    }
+
+    public static Integer m(int i, ArrayList arrayList, int i2, ArrayList arrayList2, int i3) {
+        arrayList.add(rf6.M0(i, null));
+        arrayList2.add(Integer.valueOf(i2));
+        return Integer.valueOf(i3);
+    }
+
+    public static Object n(int i, List list) {
+        return list.get(list.size() - i);
+    }
+
+    public static String o(int i, String str) {
+        return i + str;
+    }
+
+    public static void p(int i, HashMap hashMap, String str, int i2, String str2) {
+        hashMap.put(str, Integer.valueOf(i));
+        hashMap.put(str2, Integer.valueOf(i2));
+    }
+
+    public static void q(sca scaVar) {
+        ng9.a().getClass();
+        ng9.b(scaVar);
+    }
+
+    public static void r(Paint paint, Paint.Style style, float f) {
+        paint.setStyle(style);
+        paint.setStrokeWidth(pm.O(f));
+    }
+
+    public static void s(String str, String str2, String str3) {
+        log.g(str3, str + str2);
+    }
+
+    public static /* synthetic */ boolean t(kyb kybVar) {
+        return kybVar != null;
+    }
+
+    public static boolean u(String str) {
+        return new File(str).exists();
+    }
+
+    public static float v(float f, float f2, float f3, float f4) {
+        return Math.max(f4, f3 - (f / f2));
+    }
+
+    public static int w(int i, int i2, Drawable drawable) {
+        return (drawable.getIntrinsicWidth() / i) + i2;
+    }
+
+    public static float x(float f, float f2, float f3, float f4) {
+        return ((f - f2) / f3) + f4;
+    }
+
+    public static int y(int i, int i2, Drawable drawable) {
+        return i2 - (drawable.getIntrinsicHeight() / i);
+    }
+
+    public static int z(int i, int i2, Drawable drawable) {
+        return i2 - (drawable.getIntrinsicWidth() / i);
     }
 }

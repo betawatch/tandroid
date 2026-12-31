@@ -3,35 +3,35 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class cod extends TLMethod {
-    public long hash;
+public final class cod extends bod {
+    public ArrayList<iqb> chats;
+    public ArrayList<fac> messages;
+    public ArrayList<pqc> quick_replies;
+    public ArrayList<s8d> users;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -842824308) {
-            tLObject = i != 471437699 ? null : new m7d();
-        } else {
-            l7d l7dVar = new l7d();
-            l7dVar.wallpapers = new ArrayList<>();
-            tLObject = l7dVar;
-        }
-        return (k7d) TLObject.TLdeserialize("account.WallPapers", tLObject, inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.quickReplies";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "account.getWallPapers";
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.quick_replies = Vector.deserialize(inputSerializedData, new zgc((byte) 25), z);
+        this.messages = Vector.deserialize(inputSerializedData, new nkb((byte) 11), z);
+        this.chats = Vector.deserialize(inputSerializedData, new zgc((byte) 27), z);
+        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(127302966);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(-963811691);
+        Vector.serialize(outputSerializedData, this.quick_replies);
+        Vector.serialize(outputSerializedData, this.messages);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

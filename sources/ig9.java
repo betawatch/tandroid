@@ -1,53 +1,38 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
+import j$.util.DesugarCollections;
+import java.math.RoundingMode;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class ig9 extends Drawable {
-    public final Paint a = new Paint(1);
-    public final /* synthetic */ View b;
-    final /* synthetic */ Path c;
-    public final /* synthetic */ RectF d;
-    public final /* synthetic */ ch9 e;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public abstract class ig9 {
+    public final qq4 a;
+    public final vr5 b;
+    public final long c;
+    public final List d;
+    public final n79 e;
 
-    public ig9(ch9 ch9Var, View view, Path path, RectF rectF) {
-        this.e = ch9Var;
-        this.b = view;
-        this.c = path;
-        this.d = rectF;
+    public ig9(qq4 qq4Var, vr5 vr5Var, p3a p3aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
+        a7i.f(!vr5Var.isEmpty());
+        this.a = qq4Var;
+        this.b = vr5.q(vr5Var);
+        this.d = DesugarCollections.unmodifiableList(arrayList);
+        this.e = p3aVar.b(this);
+        long j = p3aVar.c;
+        long j2 = p3aVar.b;
+        String str = pjf.a;
+        this.c = pjf.g0(j, 1000000L, j2, RoundingMode.DOWN);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        View view = this.b;
-        canvas.translate(-view.getX(), -view.getY());
-        canvas.clipPath(this.c);
-        int u0 = yle.u0(yle.X5, this.e.r2);
-        Paint paint = this.a;
-        paint.setColor(so2.p(u0, paint.getAlpha()));
-        canvas.drawRect(this.d, paint);
-        canvas.restore();
+    public String b() {
+        return null;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
+    public abstract v63 c();
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public n79 d() {
+        return null;
     }
 }

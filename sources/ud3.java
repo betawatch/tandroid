@@ -1,135 +1,115 @@
 // default package
 
+import android.content.ContentResolver;
 import android.net.Uri;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.HashMap;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class ud3 implements ac4 {
-    public static final int[] e = {5, 4, 12, 8, 3, 10, 9, 11, 6, 2, 0, 1, 7, 16, 15, 14, 17, 18, 19, 20, 21};
-    public static final gj2 f = new gj2(new ic3((byte) 17));
-    public static final gj2 h = new gj2(new ic3((byte) 18));
-    public gj9 a;
-    public yji b = new yji(18);
-    public boolean c;
-    public boolean d;
+public final class ud3 implements ylg {
+    public final String a;
 
-    public final void a(int i, ArrayList arrayList) {
-        switch (i) {
-            case 0:
-                arrayList.add(new f4());
-                break;
-            case 1:
-                arrayList.add(new h4());
-                break;
-            case 2:
-                arrayList.add(new mb(1));
-                break;
-            case 3:
-                arrayList.add(new wk(1));
-                break;
-            case 4:
-                xb4 J = f.J(0);
-                if (J == null) {
-                    arrayList.add(new xo4());
-                    break;
-                } else {
-                    arrayList.add(J);
-                    break;
-                }
-            case 5:
-                arrayList.add(new bs4());
-                break;
-            case 6:
-                arrayList.add(new xt6(this.b, 0));
-                break;
-            case 7:
-                arrayList.add(new hp7(1));
-                break;
-            case 8:
-                yji yjiVar = this.b;
-                int g = 512 | iw4.g(3);
-                yr4 yr4Var = fv5.b;
-                arrayList.add(new iw4(yjiVar, g, null, gj9.e, null));
-                arrayList.add(new pp7(this.b, 0 | ex7.p2));
-                break;
-            case 9:
-                arrayList.add(new n18());
-                break;
-            case 10:
-                arrayList.add(new z79());
-                break;
-            case 11:
-                if (this.a == null) {
-                    yr4 yr4Var2 = fv5.b;
-                    this.a = gj9.e;
-                }
-                arrayList.add(new e5f(1, 0, this.b, new bre(0L), new ne(0, this.a, (byte) 5)));
-                break;
-            case 12:
-                txf txfVar = new txf();
-                txfVar.c = (byte) 0;
-                txfVar.d = -1L;
-                txfVar.f = -1;
-                txfVar.g = -1L;
-                arrayList.add(txfVar);
-                break;
-            case 14:
-                arrayList.add(new mm5(this.c ? 1 : 0, (byte) 1));
-                break;
-            case 15:
-                xb4 J2 = h.J(new Object[0]);
-                if (J2 != null) {
-                    arrayList.add(J2);
-                    break;
-                }
-                break;
-            case 16:
-                arrayList.add(new re0(0, this.b));
-                break;
-            case 17:
-                arrayList.add(new zn0((byte) 1));
-                break;
-            case 18:
-                arrayList.add(new ue0((byte) 1));
-                break;
-            case 19:
-                arrayList.add(new zn0((byte) 0));
-                break;
-            case 20:
-                arrayList.add(new mm5(this.d ? 1 : 0, (byte) 0));
-                break;
-            case 21:
-                arrayList.add(new ue0((byte) 0));
-                break;
+    public /* synthetic */ ud3(String str) {
+        this.a = str;
+    }
+
+    public static void a(oh2 oh2Var, rfa rfaVar) {
+        String str = rfaVar.a;
+        if (str != null) {
+            oh2Var.A("X-CRASHLYTICS-GOOGLE-APP-ID", str);
+        }
+        oh2Var.A("X-CRASHLYTICS-API-CLIENT-TYPE", "android");
+        oh2Var.A("X-CRASHLYTICS-API-CLIENT-VERSION", "20.1.1");
+        oh2Var.A("Accept", "application/json");
+        oh2Var.A("X-CRASHLYTICS-DEVICE-MODEL", rfaVar.b);
+        String str2 = rfaVar.c;
+        if (str2 != null) {
+            oh2Var.A("X-CRASHLYTICS-OS-BUILD-VERSION", str2);
+        }
+        String str3 = rfaVar.d;
+        if (str3 != null) {
+            oh2Var.A("X-CRASHLYTICS-OS-DISPLAY-VERSION", str3);
+        }
+        String str4 = rfaVar.e.c().a;
+        if (str4 != null) {
+            oh2Var.A("X-CRASHLYTICS-INSTALLATION-ID", str4);
         }
     }
 
-    public final synchronized void b() {
+    public static HashMap b(rfa rfaVar) {
+        HashMap hashMap = new HashMap();
+        hashMap.put("build_version", rfaVar.h);
+        hashMap.put("display_version", rfaVar.g);
+        hashMap.put("source", Integer.toString(rfaVar.i));
+        String str = rfaVar.f;
+        if (!TextUtils.isEmpty(str)) {
+            hashMap.put("instance", str);
+        }
+        return hashMap;
     }
 
-    @Override // ac4
-    public final synchronized xb4[] i(Uri uri, Map map) {
-        ArrayList arrayList;
-        int[] iArr = e;
-        arrayList = new ArrayList(21);
-        List list = (List) map.get("Content-Type");
-        int a = ooh.a((list == null || list.isEmpty()) ? null : (String) list.get(0));
-        if (a != -1) {
-            a(a, arrayList);
-        }
-        int b = ooh.b(uri);
-        if (b != -1 && b != a) {
-            a(b, arrayList);
-        }
-        for (int i = 0; i < 21; i++) {
-            int i2 = iArr[i];
-            if (i2 != a && i2 != b) {
-                a(i2, arrayList);
+    public final JSONObject c(am5 am5Var) {
+        int i = am5Var.b;
+        qci qciVar = qci.d;
+        qciVar.h("Settings response code was: " + i);
+        String str = this.a;
+        if (i == 200 || i == 201 || i == 202 || i == 203) {
+            String str2 = am5Var.c;
+            try {
+                return new JSONObject(str2);
+            } catch (Exception e) {
+                qciVar.j("Failed to parse settings JSON from ".concat(str), e);
+                qciVar.j("Settings response " + str2, null);
+                return null;
             }
         }
-        return (xb4[]) arrayList.toArray(new xb4[0]);
+        String str3 = "Settings request failed; (status: " + i + ") from " + str;
+        if (qciVar.e(6)) {
+            Log.e("FirebaseCrashlytics", str3, null);
+        }
+        return null;
+    }
+
+    @Override // ylg
+    public final Object zzp() {
+        Object obj;
+        boolean z;
+        String str = this.a;
+        ContentResolver contentResolver = yjg.g.getContentResolver();
+        Uri uri = vui.a;
+        synchronized (vui.class) {
+            vui.c(contentResolver);
+            obj = vui.k;
+        }
+        HashMap hashMap = vui.g;
+        Boolean bool = Boolean.FALSE;
+        Boolean bool2 = (Boolean) vui.a(hashMap, str, bool);
+        if (bool2 != null) {
+            z = bool2.booleanValue();
+        } else {
+            String b = vui.b(contentResolver, str);
+            boolean z2 = false;
+            if (b != null && !b.equals("")) {
+                if (vui.c.matcher(b).matches()) {
+                    bool = Boolean.TRUE;
+                    z2 = true;
+                } else if (!vui.d.matcher(b).matches()) {
+                    Log.w("Gservices", c50.j("attempt to read gservices key ", str, " (value \"", b, "\") as boolean"));
+                }
+                vui.e(obj, hashMap, str, bool);
+                z = z2;
+            }
+            bool = bool2;
+            vui.e(obj, hashMap, str, bool);
+            z = z2;
+        }
+        return Boolean.valueOf(z);
+    }
+
+    public ud3(String str, bj5 bj5Var) {
+        this.a = str;
     }
 }

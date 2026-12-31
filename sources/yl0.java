@@ -1,17 +1,13 @@
 // default package
 
-import android.graphics.Bitmap;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
 public final class yl0 {
-    public final Bitmap a;
-    public final kw4 b;
-    public final kv2 c;
+    public final int a;
+    public int b;
+    public int c;
 
-    public yl0(Bitmap bitmap, kw4 kw4Var, kv2 kv2Var) {
-        this.a = bitmap;
-        this.b = kw4Var;
-        this.c = kv2Var;
+    public yl0(int i) {
+        this.a = i;
     }
 }

@@ -1,104 +1,72 @@
 // default package
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.Wallet.c;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.os.Build;
+import android.widget.FrameLayout;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class kc5 implements nbf {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ TLObject g;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object i;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class kc5 extends FrameLayout {
+    public final RectF a;
+    public final RectF b;
+    public final RectF c;
+    public final Paint d;
+    public final /* synthetic */ rd5 e;
 
-    public /* synthetic */ kc5(uc5 uc5Var, ac5 ac5Var, dmd dmdVar, kvc kvcVar, String str, byte[] bArr, long j, int i) {
-        this.d = uc5Var;
-        this.e = ac5Var;
-        this.f = dmdVar;
-        this.g = kvcVar;
-        this.h = str;
-        this.i = bArr;
-        this.c = j;
-        this.b = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kc5(rd5 rd5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.e = rd5Var;
+        this.a = new RectF();
+        this.b = new RectF();
+        this.c = new RectF();
+        this.d = new Paint(1);
     }
 
-    @Override // nbf
-    public final void a(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                uc5 uc5Var = (uc5) this.d;
-                ac5 ac5Var = (ac5) this.e;
-                dmd dmdVar = (dmd) this.f;
-                kvc kvcVar = (kvc) this.g;
-                String str = (String) this.h;
-                byte[] bArr = (byte[]) this.i;
-                long j = this.c;
-                int i = this.b;
-                pa5 pa5Var = (pa5) obj;
-                String str2 = (String) obj2;
-                uc5Var.getClass();
-                if (pa5Var != null && str2 == null) {
-                    pa5 b = pa5Var.b();
-                    Utilities.e.b(new wt0(uc5Var, dmdVar, kvcVar, b, str, bArr, new kg2(b, ac5Var, (byte) 25), j, i));
-                    break;
-                } else {
-                    uc5Var.h = false;
-                    if (str2 == null) {
-                        str2 = "Recovery phrase is unavailable";
-                    }
-                    ac5Var.a(null, str2);
-                    break;
-                }
-            default:
-                v4b v4bVar = (v4b) this.d;
-                o1b o1bVar = (o1b) this.e;
-                c cVar = (c) this.f;
-                int i2 = this.b;
-                long j2 = this.c;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) this.g;
-                wq2 wq2Var = (wq2) this.h;
-                wy6 wy6Var = (wy6) this.i;
-                lid lidVar = (lid) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (lidVar != null) {
-                    if (cVar.C() >= lidVar.amount) {
-                        cVar.j(mk7.w1(i2).b2(Long.valueOf(j2)), cVar.g(tL_starGiftUnique), lidVar, new yn9(v4bVar, o1bVar, (byte) 15), new oh1(v4bVar, wq2Var, tL_starGiftUnique, wy6Var, i2, j2));
-                        break;
-                    } else {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, v4bVar.K0, v4bVar.getContext());
-                        alertDialog$Builder.a.V = fj6.M0(2131742473, null);
-                        alertDialog$Builder.a.X = fj6.V(null, null, 2131742472, c.t(lidVar.amount, false));
-                        alertDialog$Builder.g(fj6.M0(2131742471, null), null);
-                        alertDialog$Builder.j(fj6.M0(2131742315, null), new oi(v4bVar, i2, (byte) 22));
-                        alertDialog$Builder.o();
-                        o1bVar.run();
-                        break;
-                    }
-                } else {
-                    v4bVar.U0().g0(tL_error, false);
-                    o1bVar.run();
-                    break;
-                }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        rd5 rd5Var = this.e;
+        c6 c6Var = rd5Var.x1;
+        float y = c6Var.getY() + c6Var.getMeasuredHeight();
+        la4 la4Var = rd5Var.p5;
+        float f = y - la4Var.f;
+        float measuredWidth = getMeasuredWidth();
+        float measuredHeight = getMeasuredHeight();
+        RectF rectF = this.a;
+        rectF.set(0.0f, f, measuredWidth, measuredHeight);
+        float y2 = c6Var.getY() + c6Var.getMeasuredHeight();
+        float measuredWidth2 = getMeasuredWidth();
+        float measuredHeight2 = getMeasuredHeight();
+        RectF rectF2 = this.b;
+        rectF2.set(0.0f, y2, measuredWidth2, measuredHeight2);
+        float y3 = (c6Var.getY() + c6Var.getMeasuredHeight()) - la4Var.f;
+        float measuredWidth3 = getMeasuredWidth();
+        float y4 = c6Var.getY() + c6Var.getMeasuredHeight();
+        RectF rectF3 = this.c;
+        rectF3.set(0.0f, y3, measuredWidth3, y4);
+        int i = Build.VERSION.SDK_INT;
+        Paint paint = this.d;
+        if (i < 29 || rd5Var.F4 == null || !canvas.isHardwareAccelerated()) {
+            paint.setColor(-14933463);
+            canvas.drawRect(rectF3, paint);
+            paint.setColor(en2.l(234881023, -14933463));
+            canvas.drawRect(rectF2, paint);
+        } else {
+            paint.setColor(-14933463);
+            canvas.drawRect(rectF, paint);
+            canvas.save();
+            canvas.clipRect(rectF);
+            canvas.translate(-getX(), -getY());
+            float f2 = rd5Var.G4;
+            canvas.scale(f2, f2);
+            canvas.drawRenderNode(rd5Var.F4);
+            canvas.restore();
+            paint.setColor(234881023);
+            canvas.drawRect(rectF2, paint);
         }
-    }
-
-    public /* synthetic */ kc5(v4b v4bVar, o1b o1bVar, c cVar, int i, long j, TL_stars.TL_starGiftUnique tL_starGiftUnique, wq2 wq2Var, wy6 wy6Var) {
-        this.d = v4bVar;
-        this.e = o1bVar;
-        this.f = cVar;
-        this.b = i;
-        this.c = j;
-        this.g = tL_starGiftUnique;
-        this.h = wq2Var;
-        this.i = wy6Var;
+        super.dispatchDraw(canvas);
     }
 }

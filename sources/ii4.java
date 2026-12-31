@@ -1,795 +1,335 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.util.SparseArray;
-import android.util.SparseIntArray;
-import java.io.File;
-import java.io.FileDescriptor;
-import java.io.RandomAccessFile;
-import java.security.MessageDigest;
-import java.security.SecureRandom;
-import java.util.ArrayList;
-import java.util.Set;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class ii4 {
-    public byte[] A;
-    public final boolean B;
-    public int C;
-    public boolean D;
-    public boolean E;
-    public String F;
-    public long G;
-    public int H;
-    public RandomAccessFile I;
-    public boolean J;
-    public int K;
-    public SharedPreferences L;
-    public final int M;
-    public int N;
-    public long O;
-    public boolean P;
-    public long S;
-    public volatile boolean T;
-    public boolean U;
-    public final int a;
-    public boolean b;
-    public boolean c;
-    public int d;
-    public int e;
-    public boolean i;
-    public ArrayList j;
-    public int k;
-    public final String l;
-    public byte m;
-    public byte[] n;
-    public i64 o;
-    public int r;
-    public long s;
-    public long t;
-    public int u;
-    public long v;
-    public long w;
-    public int x;
-    public byte[] y;
-    public byte[] z;
-    public byte f = 4;
-    public final int[] g = new int[8];
-    public int h = 65536;
-    public final SparseIntArray p = new SparseIntArray();
-    public final ArrayList q = new ArrayList();
-    public final SparseArray Q = new SparseArray();
-    public final boolean[] R = {false, false};
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class ii4 extends ad3 {
+    public final /* synthetic */ qi4 F;
 
-    public ii4(int i, int i2, long j, String str, boolean z) {
-        this.a = i;
-        this.l = str;
-        this.B = z;
-        this.G = j;
-        this.M = i2;
-        this.P = (j == 0 || z) ? false : true;
+    public ii4(qi4 qi4Var) {
+        this.F = qi4Var;
     }
 
-    public final void a() {
-        if (!this.P) {
-            long j = this.t;
-            long j2 = this.h;
-            this.u = (int) (((j + j2) - 1) / j2);
-            return;
-        }
-        boolean z = this.D;
-        long j3 = this.t;
-        int i = this.h;
-        if (z) {
-            long j4 = i;
-            this.u = ((int) ((((j3 - j4) + j4) - 1) / j4)) + 1;
-        } else {
-            long j5 = i;
-            this.u = ((int) ((((j3 - 1024) + j5) - 1) / j5)) + 1;
-        }
-    }
-
-    public final void b() {
-        SharedPreferences sharedPreferences = this.L;
-        if (sharedPreferences == null) {
-            sharedPreferences = a.b.getSharedPreferences("uploadinfo", 0);
-            this.L = sharedPreferences;
-        }
-        sharedPreferences.edit().remove(this.F + "_time").remove(this.F + "_size").remove(this.F + "_uploaded").remove(this.F + "_id").remove(this.F + "_iv").remove(this.F + "_key").remove(this.F + "_ivc").commit();
-        try {
-            RandomAccessFile randomAccessFile = this.I;
-            if (randomAccessFile != null) {
-                randomAccessFile.close();
-                this.I = null;
+    @Override // ad3
+    public final void C(rc9 rc9Var, zc3 zc3Var) {
+        super.C(rc9Var, zc3Var);
+        View view = rc9Var.a;
+        if (view instanceof oi4) {
+            oi4 oi4Var = (oi4) view;
+            if (oi4Var.x) {
+                ValueAnimator valueAnimator = oi4Var.a;
+                if (valueAnimator != null) {
+                    valueAnimator.removeAllListeners();
+                    oi4Var.a.removeAllUpdateListeners();
+                    oi4Var.a.cancel();
+                }
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                ofFloat.addUpdateListener(new hi4(oi4Var, (byte) 0));
+                ofFloat.addListener(new qg4(oi4Var, (byte) 1));
+                oi4Var.a = ofFloat;
+                ofFloat.setDuration(this.e);
+                ofFloat.start();
             }
-        } catch (Exception e) {
-            ug4.g(e, true);
-        }
-        String str = this.l;
-        if (str == null) {
-            Set set = v80.a;
-        } else {
-            v80.a.remove(str);
         }
     }
 
-    public final void c() {
-        if (this.m != 0) {
-            return;
+    @Override // ad3, ac9
+    public final void f(rc9 rc9Var) {
+        super.f(rc9Var);
+        View view = rc9Var.a;
+        view.setTranslationX(0.0f);
+        if (view instanceof oi4) {
+            ((oi4) view).a();
         }
-        this.m = (byte) 1;
-        String str = this.l;
-        if (str == null) {
-            Set set = v80.a;
-        } else {
-            v80.a.add(str);
-        }
-        Utilities.d.b(new ei4(this, (byte) 0));
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:243:0x0239, code lost:
+    @Override // ad3, ac9
+    public final void m() {
+        boolean isEmpty = this.p.isEmpty();
+        boolean isEmpty2 = this.r.isEmpty();
+        boolean isEmpty3 = this.s.isEmpty();
+        boolean isEmpty4 = this.q.isEmpty();
+        if (!isEmpty || !isEmpty2 || !isEmpty4 || !isEmpty3) {
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.1f);
+            ofFloat.addUpdateListener(new nb4(this, (byte) 7));
+            ofFloat.setDuration(this.e);
+            ofFloat.start();
+        }
+        super.m();
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:76:0x0326, code lost:
     
-        if (r0 < (r11 - 5400.0f)) goto L93;
+        if (r1.getMeasuredWidth() != r1.n0) goto L100;
      */
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:166:0x0229 A[Catch: Exception -> 0x0492, TryCatch #3 {Exception -> 0x0492, blocks: (B:95:0x0019, B:99:0x004b, B:101:0x0054, B:102:0x005d, B:106:0x0068, B:107:0x006a, B:109:0x0087, B:111:0x0091, B:112:0x00a0, B:116:0x00b3, B:119:0x00cb, B:121:0x00cf, B:123:0x00d2, B:124:0x00d4, B:127:0x00dc, B:130:0x00f7, B:132:0x00fb, B:133:0x0105, B:135:0x0109, B:137:0x0113, B:140:0x0130, B:142:0x0165, B:144:0x0169, B:146:0x016f, B:148:0x0175, B:150:0x01c4, B:153:0x01fc, B:156:0x020e, B:158:0x0211, B:160:0x0214, B:164:0x0223, B:166:0x0229, B:173:0x0242, B:176:0x024f, B:178:0x025c, B:180:0x0266, B:182:0x026a, B:183:0x0270, B:185:0x027b, B:187:0x0284, B:191:0x028e, B:193:0x0294, B:195:0x02ab, B:197:0x0282, B:204:0x02fc, B:205:0x0319, B:207:0x0325, B:209:0x0329, B:211:0x032f, B:213:0x0368, B:215:0x0374, B:217:0x037a, B:218:0x038d, B:219:0x0386, B:13:0x03a5, B:19:0x03b7, B:21:0x03c2, B:22:0x03cd, B:26:0x03dc, B:28:0x03e0, B:32:0x03f1, B:34:0x03f5, B:36:0x03fb, B:43:0x0417, B:45:0x041d, B:49:0x044d, B:51:0x0460, B:52:0x0467, B:55:0x047f, B:57:0x0483, B:83:0x0463, B:88:0x0406, B:92:0x03c7, B:229:0x0365, B:230:0x02b3, B:232:0x02bc, B:234:0x02d8, B:236:0x02e0, B:238:0x02e3, B:240:0x02e8, B:242:0x0230, B:249:0x00a9, B:254:0x0057, B:255:0x0393, B:256:0x039a, B:259:0x0045, B:97:0x0027, B:221:0x0334, B:224:0x0350), top: B:94:0x0019, inners: #1, #2 }] */
-    /* JADX WARN: Removed duplicated region for block: B:203:0x02fa  */
-    /* JADX WARN: Removed duplicated region for block: B:215:0x0374 A[Catch: Exception -> 0x0492, TryCatch #3 {Exception -> 0x0492, blocks: (B:95:0x0019, B:99:0x004b, B:101:0x0054, B:102:0x005d, B:106:0x0068, B:107:0x006a, B:109:0x0087, B:111:0x0091, B:112:0x00a0, B:116:0x00b3, B:119:0x00cb, B:121:0x00cf, B:123:0x00d2, B:124:0x00d4, B:127:0x00dc, B:130:0x00f7, B:132:0x00fb, B:133:0x0105, B:135:0x0109, B:137:0x0113, B:140:0x0130, B:142:0x0165, B:144:0x0169, B:146:0x016f, B:148:0x0175, B:150:0x01c4, B:153:0x01fc, B:156:0x020e, B:158:0x0211, B:160:0x0214, B:164:0x0223, B:166:0x0229, B:173:0x0242, B:176:0x024f, B:178:0x025c, B:180:0x0266, B:182:0x026a, B:183:0x0270, B:185:0x027b, B:187:0x0284, B:191:0x028e, B:193:0x0294, B:195:0x02ab, B:197:0x0282, B:204:0x02fc, B:205:0x0319, B:207:0x0325, B:209:0x0329, B:211:0x032f, B:213:0x0368, B:215:0x0374, B:217:0x037a, B:218:0x038d, B:219:0x0386, B:13:0x03a5, B:19:0x03b7, B:21:0x03c2, B:22:0x03cd, B:26:0x03dc, B:28:0x03e0, B:32:0x03f1, B:34:0x03f5, B:36:0x03fb, B:43:0x0417, B:45:0x041d, B:49:0x044d, B:51:0x0460, B:52:0x0467, B:55:0x047f, B:57:0x0483, B:83:0x0463, B:88:0x0406, B:92:0x03c7, B:229:0x0365, B:230:0x02b3, B:232:0x02bc, B:234:0x02d8, B:236:0x02e0, B:238:0x02e3, B:240:0x02e8, B:242:0x0230, B:249:0x00a9, B:254:0x0057, B:255:0x0393, B:256:0x039a, B:259:0x0045, B:97:0x0027, B:221:0x0334, B:224:0x0350), top: B:94:0x0019, inners: #1, #2 }] */
-    /* JADX WARN: Removed duplicated region for block: B:220:0x0334 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:242:0x0230 A[Catch: Exception -> 0x0492, TryCatch #3 {Exception -> 0x0492, blocks: (B:95:0x0019, B:99:0x004b, B:101:0x0054, B:102:0x005d, B:106:0x0068, B:107:0x006a, B:109:0x0087, B:111:0x0091, B:112:0x00a0, B:116:0x00b3, B:119:0x00cb, B:121:0x00cf, B:123:0x00d2, B:124:0x00d4, B:127:0x00dc, B:130:0x00f7, B:132:0x00fb, B:133:0x0105, B:135:0x0109, B:137:0x0113, B:140:0x0130, B:142:0x0165, B:144:0x0169, B:146:0x016f, B:148:0x0175, B:150:0x01c4, B:153:0x01fc, B:156:0x020e, B:158:0x0211, B:160:0x0214, B:164:0x0223, B:166:0x0229, B:173:0x0242, B:176:0x024f, B:178:0x025c, B:180:0x0266, B:182:0x026a, B:183:0x0270, B:185:0x027b, B:187:0x0284, B:191:0x028e, B:193:0x0294, B:195:0x02ab, B:197:0x0282, B:204:0x02fc, B:205:0x0319, B:207:0x0325, B:209:0x0329, B:211:0x032f, B:213:0x0368, B:215:0x0374, B:217:0x037a, B:218:0x038d, B:219:0x0386, B:13:0x03a5, B:19:0x03b7, B:21:0x03c2, B:22:0x03cd, B:26:0x03dc, B:28:0x03e0, B:32:0x03f1, B:34:0x03f5, B:36:0x03fb, B:43:0x0417, B:45:0x041d, B:49:0x044d, B:51:0x0460, B:52:0x0467, B:55:0x047f, B:57:0x0483, B:83:0x0463, B:88:0x0406, B:92:0x03c7, B:229:0x0365, B:230:0x02b3, B:232:0x02bc, B:234:0x02d8, B:236:0x02e0, B:238:0x02e3, B:240:0x02e8, B:242:0x0230, B:249:0x00a9, B:254:0x0057, B:255:0x0393, B:256:0x039a, B:259:0x0045, B:97:0x0027, B:221:0x0334, B:224:0x0350), top: B:94:0x0019, inners: #1, #2 }] */
+    /* JADX WARN: Type inference failed for: r2v1 */
+    /* JADX WARN: Type inference failed for: r2v18 */
+    /* JADX WARN: Type inference failed for: r4v3 */
+    /* JADX WARN: Type inference failed for: r4v35 */
+    /* JADX WARN: Type inference failed for: r4v4, types: [boolean, int] */
+    @Override // ad3, ipa
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void d() {
+    public final boolean r(rc9 rc9Var, n59 n59Var, int i, int i2, int i3, int i4) {
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        ?? r4;
         boolean z;
-        RandomAccessFile randomAccessFile;
+        int i9;
         String str;
-        int i;
+        int i10;
         boolean z2;
-        File file;
         boolean z3;
-        int i2;
-        int i3;
         boolean z4;
-        byte[] bArr;
         boolean z5;
+        CharSequence charSequence;
+        CharSequence charSequence2;
         boolean z6;
         boolean z7;
         boolean z8;
-        int read;
-        final byte[] bArr2;
-        final int i4;
-        jee jeeVar;
-        byte b;
-        int i5;
-        int i6;
-        int i7 = 1;
-        if (this.m == 1) {
-            try {
-                this.J = true;
-                randomAccessFile = this.I;
-                str = this.l;
-                i = this.a;
-                z2 = this.B;
-            } catch (Exception e) {
-                e = e;
-                z = true;
-            }
-            if (randomAccessFile == null) {
-                try {
-                    file = new File(str);
-                    this.I = new RandomAccessFile(file, "r");
-                    try {
-                        z3 = nm.K1(null, ((Integer) FileDescriptor.class.getDeclaredMethod("getInt$", null).invoke(this.I.getFD(), null)).intValue());
-                    } catch (Throwable th) {
-                        ug4.g(th, true);
-                        z3 = false;
-                    }
-                } catch (Exception e2) {
-                    e = e2;
-                    z = true;
-                }
-                if (z3) {
-                    throw new Exception("trying to upload internal file");
-                }
-                i2 = i;
-                long j = this.G;
-                if (j != 0) {
-                    this.t = j;
-                } else {
-                    j = file.length();
-                    this.t = j;
-                }
-                if (!this.E && j > 10485760) {
-                    this.D = true;
-                }
-                long f = mk7.w1(i2).r4.F3.f();
-                if (t9f.h(j5.a(i2).a).p()) {
-                    i3 = 1024;
-                    if (this.t > 2097152000) {
-                        f = mk7.w1(i2).r4.G3.f();
-                    }
-                } else {
-                    i3 = 1024;
-                }
-                z4 = z2;
-                long j2 = f << 10;
-                int max = (int) Math.max(this.i ? 32L : this.D ? 512L : 128L, ((this.t + j2) - 1) / j2);
-                this.h = max;
-                if (i3 % max != 0) {
-                    max = 64;
-                    while (this.h > max) {
-                        max <<= 1;
-                    }
-                    this.h = max;
-                }
-                this.e = Math.max(1, (this.i ? 32 : TLObject.FLAG_13) / max);
-                this.f = t9f.h(j5.a(i2).a).p() ? (byte) 8 : (byte) 4;
-                if (z4) {
-                    this.j = new ArrayList(this.e);
-                    for (int i8 = 0; i8 < this.e; i8++) {
-                        this.j.add(new byte[32]);
-                    }
-                }
-                this.h <<= 10;
-                a();
-                this.n = new byte[this.h];
-                StringBuilder sb = new StringBuilder();
-                sb.append(str);
-                sb.append(z4 ? "enc" : "");
-                this.F = Utilities.a(sb.toString());
-                long j3 = this.L.getLong(this.F + "_size", 0L);
-                this.H = (int) (System.currentTimeMillis() / 1000);
-                if (!this.P && !this.c && this.G == 0 && j3 == this.t) {
-                    this.s = this.L.getLong(this.F + "_id", 0L);
-                    int i9 = this.L.getInt(this.F + "_time", 0);
-                    long j4 = this.L.getLong(this.F + "_uploaded", 0L);
-                    if (z4) {
-                        String string = this.L.getString(this.F + "_iv", null);
-                        String string2 = this.L.getString(this.F + "_key", null);
-                        if (string != null && string2 != null) {
-                            this.y = Utilities.w(string2);
-                            byte[] w = Utilities.w(string);
-                            this.z = w;
-                            byte[] bArr3 = this.y;
-                            if (bArr3 != null && w != null && bArr3.length == 32 && w.length == 32) {
-                                byte[] bArr4 = new byte[32];
-                                this.A = bArr4;
-                                System.arraycopy(w, 0, bArr4, 0, 32);
-                            }
-                        }
-                        z6 = true;
-                        if (!z6 && i9 != 0) {
-                            z7 = this.D;
-                            int i10 = this.H;
-                            if (!z7) {
-                                if (i9 < i10 - 86400) {
-                                    i9 = 0;
-                                }
-                                if (i9 == 0) {
-                                    z8 = z6;
-                                } else if (j4 > 0) {
-                                    this.v = j4;
-                                    this.r = (int) (j4 / this.h);
-                                    if (!z7) {
-                                        int i11 = 0;
-                                        while (true) {
-                                            z8 = z6;
-                                            if (i11 >= this.v / this.h) {
-                                                break;
-                                            }
-                                            int read2 = this.I.read(this.n);
-                                            int i12 = (!z4 || read2 % 16 == 0) ? 0 : 16 - (read2 % 16);
-                                            int i13 = read2 + i12;
-                                            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(i13);
-                                            if (read2 != this.h || this.u == this.r + 1) {
-                                                this.b = true;
-                                            }
-                                            nativeByteBuffer.writeBytes(this.n, 0, read2);
-                                            if (z4) {
-                                                for (int i14 = 0; i14 < i12; i14++) {
-                                                    nativeByteBuffer.writeByte(0);
-                                                }
-                                                Utilities.c(nativeByteBuffer.buffer, this.y, this.A, true, true, 0, i13);
-                                            }
-                                            nativeByteBuffer.reuse();
-                                            i11++;
-                                            z6 = z8;
-                                        }
-                                    } else {
-                                        z8 = z6;
-                                        this.I.seek(j4);
-                                        if (z4) {
-                                            bArr = null;
-                                            String string3 = this.L.getString(this.F + "_ivc", null);
-                                            if (string3 != null) {
-                                                byte[] w2 = Utilities.w(string3);
-                                                this.A = w2;
-                                                if (w2 == null || w2.length != 32) {
-                                                    this.v = 0L;
-                                                    this.r = 0;
-                                                }
-                                                z5 = z8;
-                                                if (z5) {
-                                                    if (z4) {
-                                                        byte[] bArr5 = new byte[32];
-                                                        this.z = bArr5;
-                                                        this.y = new byte[32];
-                                                        this.A = new byte[32];
-                                                        SecureRandom secureRandom = Utilities.b;
-                                                        secureRandom.nextBytes(bArr5);
-                                                        secureRandom.nextBytes(this.y);
-                                                        System.arraycopy(this.z, 0, this.A, 0, 32);
-                                                    }
-                                                    this.s = Utilities.b.nextLong();
-                                                    if (!this.c && !this.P && this.G == 0) {
-                                                        f();
-                                                    }
-                                                }
-                                                if (z4) {
-                                                    try {
-                                                        MessageDigest messageDigest = MessageDigest.getInstance("MD5");
-                                                        byte[] bArr6 = new byte[64];
-                                                        System.arraycopy(this.y, 0, bArr6, 0, 32);
-                                                        System.arraycopy(this.z, 0, bArr6, 32, 32);
-                                                        byte[] digest = messageDigest.digest(bArr6);
-                                                        for (int i15 = 0; i15 < 4; i15++) {
-                                                            this.C |= ((digest[i15] ^ digest[i15 + 4]) & ex7.d4) << (i15 << 3);
-                                                        }
-                                                    } catch (Exception e3) {
-                                                        ug4.g(e3, true);
-                                                    }
-                                                }
-                                                this.w = this.v;
-                                                this.N = this.r;
-                                                if (this.P) {
-                                                    boolean z9 = this.D;
-                                                    RandomAccessFile randomAccessFile2 = this.I;
-                                                    if (z9) {
-                                                        randomAccessFile2.seek(this.h);
-                                                        this.v = this.h;
-                                                    } else {
-                                                        randomAccessFile2.seek(1024L);
-                                                        this.v = 1024L;
-                                                    }
-                                                    this.r = 1;
-                                                }
-                                            } else {
-                                                this.v = 0L;
-                                                this.r = 0;
-                                            }
-                                            z5 = true;
-                                            if (z5) {
-                                            }
-                                            if (z4) {
-                                            }
-                                            this.w = this.v;
-                                            this.N = this.r;
-                                            if (this.P) {
-                                            }
-                                        }
-                                    }
-                                }
-                                bArr = null;
-                                z5 = z8;
-                                if (z5) {
-                                }
-                                if (z4) {
-                                }
-                                this.w = this.v;
-                                this.N = this.r;
-                                if (this.P) {
-                                }
-                            }
-                            e = e;
-                            z = true;
-                            ug4.g(e, z);
-                            this.m = (byte) 4;
-                            this.o.j();
-                            b();
-                            return;
-                        }
-                    }
-                    z6 = false;
-                    if (!z6) {
-                        z7 = this.D;
-                        int i102 = this.H;
-                        if (!z7) {
-                        }
-                        e = e;
-                        z = true;
-                        ug4.g(e, z);
-                        this.m = (byte) 4;
-                        this.o.j();
-                        b();
-                        return;
-                    }
-                }
-                bArr = null;
-                z5 = true;
-                if (z5) {
-                }
-                if (z4) {
-                }
-                this.w = this.v;
-                this.N = this.r;
-                if (this.P) {
-                }
+        int i11;
+        int i12;
+        View view = rc9Var.a;
+        if (!(view instanceof oi4)) {
+            return super.r(rc9Var, n59Var, i, i2, i3, i4);
+        }
+        int translationX = i + ((int) view.getTranslationX());
+        int translationY = i2 + ((int) view.getTranslationY());
+        R(rc9Var);
+        int i13 = i3 - translationX;
+        int i14 = i4 - translationY;
+        if (i13 != 0) {
+            view.setTranslationX(-i13);
+        }
+        if (i14 != 0) {
+            view.setTranslationY(-i14);
+        }
+        oi4 oi4Var = (oi4) view;
+        qi4 qi4Var = oi4Var.q0;
+        TextPaint textPaint = qi4Var.b;
+        TextPaint textPaint2 = qi4Var.c;
+        int i15 = oi4Var.b.d;
+        int i16 = oi4Var.M;
+        if (i15 != i16) {
+            oi4Var.L = true;
+            oi4Var.N = i16;
+            oi4Var.j0 = oi4Var.h0;
+            oi4Var.k0 = oi4Var.i0;
+            if (i16 <= 0 || i15 <= 0) {
+                i5 = translationX;
+                i6 = translationY;
+                i7 = i13;
+                z7 = true;
+                z8 = false;
             } else {
-                i2 = i;
-                bArr = null;
-                z4 = z2;
-            }
-            if (this.G == 0 || this.v + this.h <= this.O) {
-                boolean z10 = this.c;
-                RandomAccessFile randomAccessFile3 = this.I;
-                if (z10) {
-                    randomAccessFile3.seek(0L);
-                    boolean z11 = this.D;
-                    RandomAccessFile randomAccessFile4 = this.I;
-                    byte[] bArr7 = this.n;
-                    read = z11 ? randomAccessFile4.read(bArr7) : randomAccessFile4.read(bArr7, 0, 1024);
-                    this.r = 0;
-                } else {
-                    read = randomAccessFile3.read(this.n);
-                }
-                if (read == -1) {
-                    return;
-                }
-                int i16 = (!z4 || read % 16 == 0) ? 0 : 16 - (read % 16);
-                int i17 = read + i16;
-                NativeByteBuffer nativeByteBuffer2 = new NativeByteBuffer(i17);
-                if (this.c || read != this.h || (this.G == 0 && this.u == this.r + 1)) {
-                    if (this.P) {
-                        this.c = true;
-                        this.P = false;
-                    } else {
-                        this.b = true;
-                    }
-                }
-                nativeByteBuffer2.writeBytes(this.n, 0, read);
-                if (z4) {
-                    for (int i18 = 0; i18 < i16; i18++) {
-                        nativeByteBuffer2.writeByte(0);
-                    }
-                    Utilities.c(nativeByteBuffer2.buffer, this.y, this.A, true, true, 0, i17);
-                    byte[] bArr8 = (byte[]) this.j.get(0);
-                    System.arraycopy(this.A, 0, bArr8, 0, 32);
-                    this.j.remove(0);
-                    bArr2 = bArr8;
-                } else {
-                    bArr2 = bArr;
-                }
-                if (this.D) {
-                    iee ieeVar = new iee();
-                    i4 = this.r;
-                    ieeVar.file_part = i4;
-                    ieeVar.file_id = this.s;
-                    if (this.G != 0) {
-                        ieeVar.file_total_parts = -1;
-                    } else {
-                        ieeVar.file_total_parts = this.u;
-                    }
-                    ieeVar.bytes = nativeByteBuffer2;
-                    jeeVar = ieeVar;
-                } else {
-                    jee jeeVar2 = new jee();
-                    i4 = this.r;
-                    jeeVar2.file_part = i4;
-                    jeeVar2.file_id = this.s;
-                    jeeVar2.bytes = nativeByteBuffer2;
-                    jeeVar = jeeVar2;
-                }
-                jee jeeVar3 = jeeVar;
-                if (this.b && this.c) {
-                    this.c = false;
-                    this.r = this.u - 1;
-                    this.I.seek(this.t);
-                }
-                this.v += read;
-                this.r++;
-                this.K++;
-                final int i19 = this.k;
-                this.k = i19 + 1;
-                final long j5 = i4 + read;
-                final int objectSize = jeeVar3.getObjectSize() + 4;
-                final int i20 = this.d;
-                boolean z12 = this.i;
-                int[] iArr = this.g;
-                if (z12) {
-                    i5 = 1;
-                    b = 0;
-                    i6 = 4;
-                } else {
-                    int i21 = i19 % this.f;
-                    int i22 = 1;
-                    b = 0;
-                    while (true) {
-                        byte b2 = this.f;
-                        if (i22 >= b2) {
-                            break;
-                        }
-                        int i23 = (i19 + i22) % b2;
-                        int i24 = i7;
-                        if (iArr[i23] < iArr[i21]) {
-                            i21 = i23;
-                        }
-                        i22++;
-                        i7 = i24;
-                    }
-                    i5 = i7;
-                    i6 = (i21 << 16) | 4;
-                }
-                final int i25 = i6 >> 16;
-                iArr[i25] = iArr[i25] + 1;
-                System.currentTimeMillis();
-                final int[] iArr2 = new int[i5];
-                final int i26 = read;
-                iArr2[b] = ConnectionsManager.getInstance(i2).sendRequest(jeeVar3, new RequestDelegate() { // from class: fi4
-                    /* JADX WARN: Removed duplicated region for block: B:107:0x02e9  */
-                    /* JADX WARN: Removed duplicated region for block: B:13:0x00c4  */
-                    /* JADX WARN: Removed duplicated region for block: B:16:0x00e1  */
-                    @Override // org.telegram.tgnet.RequestDelegate
-                    /*
-                        Code decompiled incorrectly, please refer to instructions dump.
-                    */
-                    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                        int[] iArr3;
-                        byte b3;
-                        byte b4;
-                        int i27;
-                        byte[] bArr9;
-                        ii4 ii4Var;
-                        byte b5;
-                        byte b6;
-                        d6c d6cVar;
-                        g6c p6cVar;
-                        ii4 ii4Var2 = ii4.this;
-                        int i28 = i20;
-                        int i29 = i25;
-                        int[] iArr4 = iArr2;
-                        int i30 = objectSize;
-                        byte[] bArr10 = bArr2;
-                        int i31 = i19;
-                        int i32 = i26;
-                        int i33 = i4;
-                        long j6 = j5;
-                        int i34 = ii4Var2.M;
-                        SparseArray sparseArray = ii4Var2.Q;
-                        String str2 = ii4Var2.l;
-                        int i35 = ii4Var2.a;
-                        if (i28 != ii4Var2.d) {
-                            return;
-                        }
-                        int[] iArr5 = ii4Var2.g;
-                        iArr5[i29] = iArr5[i29] - 1;
-                        if (z21.a) {
-                            ug4.b("debug_uploading:  response reqId " + iArr4[0] + " time" + str2);
-                        }
-                        int f2 = tLObject != null ? tLObject.networkType : a.f();
-                        if (i34 == 50331648) {
-                            iArr3 = iArr4;
-                            ubb.c(i35).h(f2, 3, i30);
-                            b3 = 3;
+                String valueOf = String.valueOf(i16);
+                String valueOf2 = String.valueOf(oi4Var.b.d);
+                if (valueOf.length() == valueOf2.length()) {
+                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(valueOf);
+                    SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(valueOf2);
+                    SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(valueOf2);
+                    int i17 = 0;
+                    while (i17 < valueOf.length()) {
+                        int i18 = translationX;
+                        if (valueOf.charAt(i17) == valueOf2.charAt(i17)) {
+                            int i19 = i17 + 1;
+                            i11 = translationY;
+                            spannableStringBuilder.setSpan(new ny2((byte) 1), i17, i19, 0);
+                            i12 = i13;
+                            spannableStringBuilder2.setSpan(new ny2((byte) 1), i17, i19, 0);
                         } else {
-                            iArr3 = iArr4;
-                            b3 = 3;
-                            if (i34 != 33554432) {
-                                if (i34 == 16777216) {
-                                    ubb.c(i35).h(f2, 4, i30);
-                                    b4 = 4;
-                                } else {
-                                    b4 = 4;
-                                    if (i34 == 67108864) {
-                                        if (str2 == null || !(str2.toLowerCase().endsWith("mp3") || str2.toLowerCase().endsWith("m4a"))) {
-                                            ubb.c(i35).h(f2, 5, i30);
-                                        } else {
-                                            ubb.c(i35).h(f2, 7, i30);
-                                        }
-                                    }
-                                }
-                                if (bArr10 != null) {
-                                    ii4Var2.j.add(bArr10);
-                                }
-                                ii4Var2.p.delete(i31);
-                                nm.h3(new gi4(ii4Var2, iArr3, (byte) 1));
-                                if (mob.d(psb.b, tLObject)) {
-                                    ii4Var2.m = b4;
-                                    ii4Var2.o.j();
-                                    ii4Var2.b();
-                                    return;
-                                }
-                                if (ii4Var2.m == 1) {
-                                    ii4Var2.w += i32;
-                                    long j7 = ii4Var2.G;
-                                    long max2 = j7 != 0 ? Math.max(ii4Var2.O, j7) : ii4Var2.t;
-                                    i64 i64Var = ii4Var2.o;
-                                    long j8 = ii4Var2.w;
-                                    ne neVar = ((pg4) i64Var.e).I;
-                                    if (neVar != null) {
-                                        ii4Var = ii4Var2;
-                                        i27 = i35;
-                                        bArr9 = bArr10;
-                                        b5 = b3;
-                                        neVar.z(ii4Var, (String) i64Var.d, j8, max2, i64Var.b);
-                                    } else {
-                                        i27 = i35;
-                                        bArr9 = bArr10;
-                                        ii4Var = ii4Var2;
-                                        b5 = b3;
-                                    }
-                                    int i36 = ii4Var.K - 1;
-                                    ii4Var.K = i36;
-                                    if (!ii4Var.b || i36 != 0 || ii4Var.m != 1) {
-                                        ii4 ii4Var3 = ii4Var;
-                                        if (i36 < ii4Var3.e) {
-                                            if (ii4Var3.G == 0 && !ii4Var3.P && !ii4Var3.c) {
-                                                if (ii4Var3.x >= 4) {
-                                                    ii4Var3.x = 0;
-                                                }
-                                                int i37 = ii4Var3.N;
-                                                if (i33 == i37) {
-                                                    ii4Var3.N = i37 + 1;
-                                                    long j9 = j6;
-                                                    byte[] bArr11 = bArr9;
-                                                    while (true) {
-                                                        hi4 hi4Var = (hi4) sparseArray.get(ii4Var3.N);
-                                                        if (hi4Var == null) {
-                                                            break;
-                                                        }
-                                                        j9 = hi4Var.a;
-                                                        bArr11 = hi4Var.b;
-                                                        sparseArray.remove(ii4Var3.N);
-                                                        ii4Var3.N++;
-                                                    }
-                                                    if (!ii4Var3.D ? ii4Var3.x == 0 : j9 % 1048576 == 0) {
-                                                        SharedPreferences.Editor edit = ii4Var3.L.edit();
-                                                        edit.putLong(h50.k(new StringBuilder(), ii4Var3.F, "_uploaded"), j9);
-                                                        if (ii4Var3.B) {
-                                                            edit.putString(h50.k(new StringBuilder(), ii4Var3.F, "_ivc"), Utilities.f(bArr11));
-                                                        }
-                                                        edit.commit();
-                                                    }
-                                                } else {
-                                                    hi4 hi4Var2 = new hi4();
-                                                    hi4Var2.a = j6;
-                                                    if (bArr9 != null) {
-                                                        byte[] bArr12 = new byte[32];
-                                                        hi4Var2.b = bArr12;
-                                                        System.arraycopy(bArr9, 0, bArr12, 0, 32);
-                                                    }
-                                                    sparseArray.put(i33, hi4Var2);
-                                                }
-                                                ii4Var3.x++;
-                                            }
-                                            ii4Var3.e();
-                                            return;
-                                        }
-                                        return;
-                                    }
-                                    ii4Var.m = b5;
-                                    byte[] bArr13 = ii4Var.y;
-                                    boolean z13 = ii4Var.D;
-                                    if (bArr13 == null) {
-                                        if (z13) {
-                                            p6cVar = new q6c();
-                                        } else {
-                                            p6cVar = new p6c();
-                                            p6cVar.md5_checksum = "";
-                                        }
-                                        g6c g6cVar = p6cVar;
-                                        g6cVar.parts = ii4Var.r;
-                                        g6cVar.id = ii4Var.s;
-                                        g6cVar.name = str2.substring(str2.lastIndexOf("/") + 1);
-                                        ii4 ii4Var4 = ii4Var;
-                                        i64 i64Var2 = ii4Var4.o;
-                                        i64Var2.getClass();
-                                        b6 = b5;
-                                        pg4.N.b(new cg7(i64Var2, i64Var2.b, (String) i64Var2.d, i64Var2.c, g6cVar, (b6c) null, (byte[]) null, (byte[]) null, ii4Var4));
-                                        ii4Var4.b();
-                                    } else {
-                                        ii4 ii4Var5 = ii4Var;
-                                        b6 = b5;
-                                        if (z13) {
-                                            d6cVar = new d6c((byte) 0);
-                                        } else {
-                                            d6cVar = new d6c((byte) 1);
-                                            d6cVar.md5_checksum = "";
-                                        }
-                                        d6c d6cVar2 = d6cVar;
-                                        d6cVar2.parts = ii4Var5.r;
-                                        d6cVar2.id = ii4Var5.s;
-                                        d6cVar2.key_fingerprint = ii4Var5.C;
-                                        i64 i64Var3 = ii4Var5.o;
-                                        byte[] bArr14 = ii4Var5.y;
-                                        byte[] bArr15 = ii4Var5.z;
-                                        i64Var3.getClass();
-                                        pg4.N.b(new cg7(i64Var3, i64Var3.b, (String) i64Var3.d, i64Var3.c, (g6c) null, d6cVar2, bArr14, bArr15, ii4Var5));
-                                        ii4Var5.b();
-                                    }
-                                    if (i34 == 50331648) {
-                                        ubb.c(i27).i(a.f(), b6, 1);
-                                        return;
-                                    }
-                                    if (i34 == 33554432) {
-                                        ubb.c(i27).i(a.f(), 2, 1);
-                                        return;
-                                    }
-                                    if (i34 == 16777216) {
-                                        ubb.c(i27).i(a.f(), 4, 1);
-                                        return;
-                                    }
-                                    if (i34 == 67108864) {
-                                        if (str2 == null || !(str2.toLowerCase().endsWith("mp3") || str2.toLowerCase().endsWith("m4a"))) {
-                                            ubb.c(i27).i(a.f(), 5, 1);
-                                            return;
-                                        } else {
-                                            ubb.c(i27).i(a.f(), 7, 1);
-                                            return;
-                                        }
-                                    }
-                                    return;
-                                }
-                                return;
-                            }
-                            ubb.c(i35).h(f2, 2, i30);
+                            i11 = translationY;
+                            i12 = i13;
+                            spannableStringBuilder3.setSpan(new ny2((byte) 1), i17, i17 + 1, 0);
                         }
-                        b4 = 4;
-                        if (bArr10 != null) {
-                        }
-                        ii4Var2.p.delete(i31);
-                        nm.h3(new gi4(ii4Var2, iArr3, (byte) 1));
-                        if (mob.d(psb.b, tLObject)) {
-                        }
+                        i17++;
+                        i13 = i12;
+                        translationY = i11;
+                        translationX = i18;
                     }
-                }, null, new uu3((Object) this, (byte) 21), this.E ? (byte) 4 : b, ConnectionsManager.DEFAULT_DATACENTER_ID, i6, true);
-                if (z21.a) {
-                    StringBuilder sb2 = new StringBuilder("debug_uploading:  send reqId ");
-                    sb2.append(iArr2[b]);
-                    sb2.append(" ");
-                    sb2.append(str);
-                    sb2.append(" file_part=");
-                    sb2.append(i4);
-                    sb2.append(" isBig=");
-                    sb2.append(this.D);
-                    sb2.append(" file_id=");
-                    nu8.r(this.s, sb2);
+                    i5 = translationX;
+                    i6 = translationY;
+                    i7 = i13;
+                    z8 = false;
+                    int ceil = (int) Math.ceil(ave.I0.measureText(valueOf));
+                    Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
+                    z7 = true;
+                    oi4Var.P = new StaticLayout(spannableStringBuilder, textPaint2, ceil, alignment, 1.0f, 0.0f, false);
+                    oi4Var.Q = new StaticLayout(spannableStringBuilder3, textPaint2, ceil, alignment, 1.0f, 0.0f, false);
+                    oi4Var.O = new StaticLayout(spannableStringBuilder2, textPaint2, ceil, alignment, 1.0f, 0.0f, false);
+                } else {
+                    i5 = translationX;
+                    i6 = translationY;
+                    i7 = i13;
+                    z7 = true;
+                    z8 = false;
+                    int ceil2 = (int) Math.ceil(ave.I0.measureText(valueOf));
+                    Layout.Alignment alignment2 = Layout.Alignment.ALIGN_CENTER;
+                    oi4Var.P = new StaticLayout(valueOf, textPaint2, ceil2, alignment2, 1.0f, 0.0f, false);
+                    oi4Var.O = new StaticLayout(valueOf2, textPaint2, (int) Math.ceil(ave.I0.measureText(valueOf2)), alignment2, 1.0f, 0.0f, false);
                 }
-                this.p.put(i19, iArr2[b]);
-                nm.h3(new gi4(this, iArr2, b));
             }
+            z = z7;
+            i8 = z7;
+            r4 = z8;
+        } else {
+            i5 = translationX;
+            i6 = translationY;
+            i7 = i13;
+            i8 = 1;
+            r4 = 0;
+            z = false;
         }
+        int i20 = oi4Var.b.d;
+        if (i20 > 0) {
+            Object[] objArr = new Object[i8];
+            objArr[r4] = Integer.valueOf(i20);
+            str = String.format("%d", objArr);
+            i9 = Math.max(pm.M(7.333f), (int) Math.ceil(textPaint2.measureText(str))) + pm.M(10.0f);
+        } else {
+            i9 = r4;
+            str = null;
+        }
+        int i21 = oi4Var.b.c;
+        if (i9 != 0) {
+            i10 = pm.M((str != null ? 1.0f : qi4Var.x) * 6.0f) + i9;
+        } else {
+            i10 = r4;
+        }
+        int i22 = i10 + i21;
+        float measuredWidth = (oi4Var.getMeasuredWidth() - i22) / 2;
+        float f = oi4Var.I;
+        if (measuredWidth != f) {
+            oi4Var.K = i8;
+            oi4Var.J = f;
+            z2 = i8;
+        } else {
+            z2 = z;
+        }
+        CharSequence charSequence3 = oi4Var.R;
+        if (charSequence3 == null || oi4Var.b.b.equals(charSequence3)) {
+            z3 = r4;
+            z4 = z2;
+        } else {
+            if (oi4Var.R.length() > oi4Var.b.b.length()) {
+                charSequence = oi4Var.R;
+                charSequence2 = oi4Var.b.b;
+                z6 = i8;
+            } else {
+                charSequence = oi4Var.b.b;
+                charSequence2 = oi4Var.R;
+                z6 = r4;
+            }
+            int t = pm.t(charSequence, charSequence2);
+            if (t >= 0) {
+                CharSequence m = wx3.m(charSequence, textPaint.getFontMetricsInt(), r4, null, r4);
+                CharSequence charSequence4 = charSequence2;
+                SpannableStringBuilder spannableStringBuilder4 = new SpannableStringBuilder(m);
+                SpannableStringBuilder spannableStringBuilder5 = new SpannableStringBuilder(m);
+                if (t != 0) {
+                    spannableStringBuilder5.setSpan(new ny2(i8), r4, t, r4);
+                }
+                if (charSequence4.length() + t != charSequence.length()) {
+                    spannableStringBuilder5.setSpan(new ny2(i8), charSequence4.length() + t, charSequence.length(), r4);
+                }
+                spannableStringBuilder4.setSpan(new ny2(i8), t, charSequence4.length() + t, r4);
+                boolean z9 = z6;
+                int M = pm.M(400.0f);
+                Layout.Alignment alignment3 = Layout.Alignment.ALIGN_NORMAL;
+                z3 = r4;
+                StaticLayout staticLayout = new StaticLayout(spannableStringBuilder4, textPaint, M, alignment3, 1.0f, 0.0f, false);
+                oi4Var.T = staticLayout;
+                if (oi4Var.p0) {
+                    int i23 = oi4Var.b.g ? 26 : z3 ? 1 : 0;
+                    ln lnVar = oi4Var.S;
+                    Layout[] layoutArr = new Layout[i8];
+                    layoutArr[z3 ? 1 : 0] = staticLayout;
+                    oi4Var.S = pn.update(i23, oi4Var, lnVar, layoutArr);
+                }
+                StaticLayout staticLayout2 = new StaticLayout(spannableStringBuilder5, textPaint, pm.M(400.0f), alignment3, 1.0f, 0.0f, false);
+                oi4Var.a0 = staticLayout2;
+                if (oi4Var.p0) {
+                    int i24 = oi4Var.b.g ? 26 : z3 ? 1 : 0;
+                    ln lnVar2 = oi4Var.W;
+                    Layout[] layoutArr2 = new Layout[i8];
+                    layoutArr2[z3 ? 1 : 0] = staticLayout2;
+                    oi4Var.W = pn.update(i24, oi4Var, lnVar2, layoutArr2);
+                }
+                oi4Var.b0 = i8;
+                oi4Var.c0 = z9;
+                oi4Var.e0 = t == 0 ? 0.0f : -oi4Var.a0.getPrimaryHorizontal(t);
+                oi4Var.g0 = oi4Var.f0;
+                oi4Var.V = null;
+                pn.release(oi4Var, oi4Var.U);
+            } else {
+                z3 = r4;
+                CharSequence charSequence5 = oi4Var.b.b;
+                int M2 = pm.M(400.0f);
+                Layout.Alignment alignment4 = Layout.Alignment.ALIGN_NORMAL;
+                StaticLayout staticLayout3 = new StaticLayout(charSequence5, textPaint, M2, alignment4, 1.0f, 0.0f, false);
+                oi4Var.T = staticLayout3;
+                if (oi4Var.p0) {
+                    int i25 = oi4Var.b.g ? 26 : z3 ? 1 : 0;
+                    ln lnVar3 = oi4Var.S;
+                    Layout[] layoutArr3 = new Layout[i8];
+                    layoutArr3[z3 ? 1 : 0] = staticLayout3;
+                    oi4Var.S = pn.update(i25, oi4Var, lnVar3, layoutArr3);
+                }
+                StaticLayout staticLayout4 = new StaticLayout(oi4Var.R, textPaint, pm.M(400.0f), alignment4, 1.0f, 0.0f, false);
+                oi4Var.V = staticLayout4;
+                if (oi4Var.p0) {
+                    int i26 = oi4Var.b.g ? 26 : z3 ? 1 : 0;
+                    ln lnVar4 = oi4Var.U;
+                    Layout[] layoutArr4 = new Layout[i8];
+                    layoutArr4[z3 ? 1 : 0] = staticLayout4;
+                    oi4Var.U = pn.update(i26, oi4Var, lnVar4, layoutArr4);
+                }
+                oi4Var.a0 = null;
+                pn.release(oi4Var, oi4Var.W);
+                oi4Var.b0 = i8;
+                oi4Var.e0 = 0.0f;
+                oi4Var.g0 = oi4Var.f0;
+            }
+            z4 = i8;
+        }
+        if (i22 == oi4Var.l0) {
+            z5 = z4;
+        }
+        oi4Var.d0 = i8;
+        oi4Var.m0 = oi4Var.l0;
+        z5 = i8;
+        if (z5) {
+            oi4Var.y = 0.0f;
+            oi4Var.x = i8;
+            qi4 qi4Var2 = this.F;
+            qi4Var2.J.invalidate();
+            qi4Var2.invalidate();
+        }
+        if (i7 == 0 && i14 == 0 && !z5) {
+            v(rc9Var);
+            return z3;
+        }
+        boolean z10 = i8;
+        this.r.add(new zc3(rc9Var, i5, i6, i3, i4));
+        return z10;
     }
 
-    public final void e() {
-        int i;
-        while (this.m == 1 && (i = this.K) < this.e) {
-            d();
-            if (this.K == i) {
-                return;
-            }
+    @Override // ipa
+    public final void x(rc9 rc9Var) {
+        rc9Var.a.setTranslationX(0.0f);
+        View view = rc9Var.a;
+        if (view instanceof oi4) {
+            ((oi4) view).a();
         }
-    }
-
-    public final void f() {
-        SharedPreferences.Editor edit = this.L.edit();
-        edit.putInt(h50.k(new StringBuilder(), this.F, "_time"), this.H);
-        edit.putLong(h50.k(new StringBuilder(), this.F, "_size"), this.t);
-        edit.putLong(h50.k(new StringBuilder(), this.F, "_id"), this.s);
-        edit.remove(this.F + "_uploaded");
-        if (this.B) {
-            edit.putString(h50.k(new StringBuilder(), this.F, "_iv"), Utilities.f(this.z));
-            edit.putString(h50.k(new StringBuilder(), this.F, "_ivc"), Utilities.f(this.A));
-            edit.putString(h50.k(new StringBuilder(), this.F, "_key"), Utilities.f(this.y));
-        }
-        edit.commit();
     }
 }

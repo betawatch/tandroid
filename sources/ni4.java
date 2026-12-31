@@ -1,165 +1,55 @@
 // default package
 
-import android.util.SparseArray;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import android.view.View;
-import android.view.ViewGroup;
-import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public class ni4 extends xb6 {
-    public final SparseArray I;
-    public int J;
-    public int K;
-    public int L;
-    public int M;
-    public final ch9 N;
-    public boolean O;
-    public boolean P;
-    public final boolean Q;
-    public boolean R;
-    public int S;
-    public final boolean T;
+public final class ni4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ View d;
 
-    public ni4(int i, int i2, ch9 ch9Var) {
-        super(1, false);
-        this.I = new SparseArray();
-        this.J = -1;
-        this.P = true;
-        this.Q = true;
-        this.T = true;
-        this.N = ch9Var;
-        this.M = i;
+    public ni4(b3b b3bVar, float f, int i) {
+        this.a = (byte) 1;
+        this.d = b3bVar;
+        this.b = f;
+        this.c = i;
     }
 
-    @Override // nh9
-    public final void O(View view) {
-        if (this.T) {
-            ch9 ch9Var = this.N;
-            View I = ch9Var.I(view);
-            if ((I == null ? null : ch9Var.W(I)).b() == A() - 1) {
-                ((ViewGroup.MarginLayoutParams) ((oh9) view.getLayoutParams())).height = Math.max(this.J, 0);
-            }
-        }
-        super.O(view);
-    }
-
-    @Override // nh9
-    public final void P() {
-        this.I.clear();
-        o1();
-    }
-
-    @Override // nh9
-    public final void U(RecyclerView recyclerView, int i, int i2) {
-        o1();
-    }
-
-    @Override // nh9
-    public final void V(RecyclerView recyclerView) {
-        this.I.clear();
-        o1();
-    }
-
-    @Override // nh9
-    public final void W(RecyclerView recyclerView, int i, int i2) {
-        o1();
-    }
-
-    @Override // nh9
-    public final void X(RecyclerView recyclerView, int i, int i2) {
-        o1();
-    }
-
-    @Override // nh9
-    public final void Y() {
-        o1();
-    }
-
-    @Override // nh9
-    public final void Z(RecyclerView recyclerView, int i, int i2, Object obj) {
-        o1();
-        o1();
-    }
-
-    @Override // nh9
-    public final void c0(jj2 jj2Var, zh9 zh9Var, int i, int i2) {
-        int i3 = this.K;
-        this.L = View.MeasureSpec.getSize(i);
-        int size = View.MeasureSpec.getSize(i2);
-        this.K = size;
-        if (i3 != size) {
-            o1();
-        }
-        super.c0(jj2Var, zh9Var, i, i2);
-    }
-
-    @Override // xb6, nh9
-    public final boolean e() {
-        return this.Q;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void o1() {
-        ch9 ch9Var;
-        gh9 adapter;
-        if (this.K <= 0 || (adapter = (ch9Var = this.N).getAdapter()) == null) {
-            return;
-        }
-        int b = adapter.b() - 1;
-        int i = 0;
-        int i2 = 0;
-        for (int i3 = this.O; i3 < b; i3++) {
-            int d = adapter.d(i3);
-            SparseArray sparseArray = this.I;
-            ci9 ci9Var = (ci9) sparseArray.get(d, null);
-            if (ci9Var == null) {
-                ci9Var = adapter.a(ch9Var, d);
-                View view = ci9Var.a;
-                sparseArray.put(d, ci9Var);
-                if (view.getLayoutParams() == null) {
-                    view.setLayoutParams(n());
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        float f = this.b;
+        int i = this.c;
+        View view = this.d;
+        switch (b) {
+            case 0:
+                oi4 oi4Var = (oi4) view;
+                oi4Var.b(i == 5 ? 0.0f : -f, i + 1);
+                oi4Var.H = 0.0f;
+                oi4Var.invalidate();
+                break;
+            case 1:
+                b3b b3bVar = (b3b) view;
+                b3bVar.g0 = f;
+                if (b3bVar.getValue() != i) {
+                    b3bVar.e(b3bVar.getValue());
                 }
-            }
-            View view2 = ci9Var.a;
-            if (this.P) {
-                adapter.t(ci9Var, i3);
-            }
-            oh9 oh9Var = (oh9) view2.getLayoutParams();
-            view2.measure(nh9.s(d(), this.L, this.k, D() + C() + ((ViewGroup.MarginLayoutParams) oh9Var).leftMargin + ((ViewGroup.MarginLayoutParams) oh9Var).rightMargin, ((ViewGroup.MarginLayoutParams) oh9Var).width), nh9.s(this.Q, this.K, this.l, B() + E() + ((ViewGroup.MarginLayoutParams) oh9Var).topMargin + ((ViewGroup.MarginLayoutParams) oh9Var).bottomMargin, ((ViewGroup.MarginLayoutParams) oh9Var).height));
-            i += view2.getMeasuredHeight();
-            if (i3 == 0) {
-                i2 = view2.getMeasuredHeight();
-            }
-            boolean z = this.R;
-            int i4 = this.K;
-            if (!z) {
-                if (i >= i4) {
-                    break;
-                }
-            } else {
-                if (i >= i4 + i2) {
-                    break;
-                }
-            }
-        }
-        boolean z2 = this.R;
-        int i5 = this.S;
-        int i6 = this.K - i;
-        if (z2) {
-            this.J = Math.max(i5, ((i6 - this.M) - ch9Var.getPaddingBottom()) + i2);
-        } else {
-            this.J = Math.max(i5, (i6 - this.M) - ch9Var.getPaddingBottom());
+                b3bVar.invalidate();
+                break;
+            default:
+                ((j6g) view).c(i, f, false);
+                break;
         }
     }
 
-    public ni4(int i, ch9 ch9Var) {
-        this.I = new SparseArray();
-        this.J = -1;
-        this.P = true;
-        this.Q = true;
-        this.T = true;
-        this.N = ch9Var;
-        this.M = i;
+    public /* synthetic */ ni4(View view, int i, float f, byte b) {
+        this.a = b;
+        this.d = view;
+        this.c = i;
+        this.b = f;
     }
 }

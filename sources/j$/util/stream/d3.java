@@ -6,10 +6,10 @@ import java.util.Arrays;
 import java.util.function.Consumer;
 import java.util.function.IntConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
 public final class d3 extends c3 implements x1 {
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final void accept(int i) {
         int i2 = this.b;
         int[] iArr = this.a;
@@ -36,7 +36,7 @@ public final class d3 extends c3 implements x1 {
         return null;
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final void end() {
         int i = this.b;
         int[] iArr = this.a;
@@ -46,7 +46,7 @@ public final class d3 extends c3 implements x1 {
         j$.time.g.h("End size %d is less than fixed size %d", new Object[]{Integer.valueOf(i), Integer.valueOf(iArr.length)});
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final void n(long j) {
         int[] iArr = this.a;
         if (j == iArr.length) {
@@ -56,12 +56,12 @@ public final class d3 extends c3 implements x1 {
         }
     }
 
-    @Override // j$.util.stream.l5
+    @Override // j$.util.stream.n5
     public final /* synthetic */ void o(Integer num) {
-        w3.g(this, num);
+        x3.g(this, num);
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final boolean q() {
         return false;
     }
@@ -76,9 +76,9 @@ public final class d3 extends c3 implements x1 {
         return IntConsumer$-CC.$default$andThen(this, intConsumer);
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final /* synthetic */ void accept(long j) {
-        w3.l();
+        x3.l();
         throw null;
     }
 
@@ -88,9 +88,9 @@ public final class d3 extends c3 implements x1 {
         o((Integer) obj);
     }
 
-    @Override // j$.util.stream.n5, j$.util.stream.k5, java.util.function.DoubleConsumer
+    @Override // j$.util.stream.p5
     public final /* synthetic */ void accept(double d) {
-        w3.d();
+        x3.d();
         throw null;
     }
 

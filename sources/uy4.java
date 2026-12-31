@@ -1,33 +1,19 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.graphics.Canvas;
+import android.graphics.RenderNode;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class uy4 extends sh9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dz4 b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class uy4 {
+    public final RenderNode a = yu1.o();
 
-    public /* synthetic */ uy4(dz4 dz4Var, byte b) {
-        this.a = b;
-        this.b = dz4Var;
+    public final Canvas a(int i, int i2) {
+        this.a.setPosition(0, 0, i, i2);
+        return this.a.beginRecording(i, i2);
     }
 
-    @Override // sh9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        byte b = this.a;
-        dz4 dz4Var = this.b;
-        switch (b) {
-            case 0:
-                dz4Var.invalidate();
-                break;
-            default:
-                r7 r7Var = dz4Var.K;
-                if (dz4Var.n.M1 && r7Var != null && r7Var.getSearchField() != null) {
-                    nm.x1(r7Var.getSearchContainer());
-                    break;
-                }
-                break;
-        }
+    public final void b() {
+        this.a.endRecording();
     }
 }

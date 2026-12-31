@@ -1,39 +1,104 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.Context;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.View;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class qib implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uib b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class qib extends ActionMode {
+    public final Context a;
+    public final i9 b;
 
-    public /* synthetic */ qib(uib uibVar, byte b) {
-        this.a = b;
-        this.b = uibVar;
+    public qib(Context context, i9 i9Var) {
+        this.a = context;
+        this.b = i9Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        uib uibVar = this.b;
-        switch (b) {
-            case 0:
-                o3e o3eVar = new o3e();
-                o3eVar.message = uibVar.S1.d.getText().toString();
-                uibVar.c2 = ConnectionsManager.getInstance(uibVar.a).sendRequest(o3eVar, new dra(uibVar, (byte) 11));
-                break;
-            case 1:
-                uibVar.Y0();
-                break;
-            default:
-                qx3 qx3Var = uibVar.S1;
-                if (uibVar.isShowing()) {
-                    qx3Var.d.requestFocus();
-                    nm.J3(qx3Var.d);
-                    break;
-                }
-                break;
-        }
+    @Override // android.view.ActionMode
+    public final void finish() {
+        this.b.b();
+    }
+
+    @Override // android.view.ActionMode
+    public final View getCustomView() {
+        return this.b.c();
+    }
+
+    @Override // android.view.ActionMode
+    public final Menu getMenu() {
+        return new n67(this.a, this.b.d());
+    }
+
+    @Override // android.view.ActionMode
+    public final MenuInflater getMenuInflater() {
+        return this.b.e();
+    }
+
+    @Override // android.view.ActionMode
+    public final CharSequence getSubtitle() {
+        return this.b.g();
+    }
+
+    @Override // android.view.ActionMode
+    public final Object getTag() {
+        return this.b.b;
+    }
+
+    @Override // android.view.ActionMode
+    public final CharSequence getTitle() {
+        return this.b.h();
+    }
+
+    @Override // android.view.ActionMode
+    public final boolean getTitleOptionalHint() {
+        return this.b.a;
+    }
+
+    @Override // android.view.ActionMode
+    public final void invalidate() {
+        this.b.i();
+    }
+
+    @Override // android.view.ActionMode
+    public final boolean isTitleOptional() {
+        return this.b.j();
+    }
+
+    @Override // android.view.ActionMode
+    public final void setCustomView(View view) {
+        this.b.m(view);
+    }
+
+    @Override // android.view.ActionMode
+    public final void setSubtitle(CharSequence charSequence) {
+        this.b.o(charSequence);
+    }
+
+    @Override // android.view.ActionMode
+    public final void setTag(Object obj) {
+        this.b.b = obj;
+    }
+
+    @Override // android.view.ActionMode
+    public final void setTitle(CharSequence charSequence) {
+        this.b.r(charSequence);
+    }
+
+    @Override // android.view.ActionMode
+    public final void setTitleOptionalHint(boolean z) {
+        this.b.s(z);
+    }
+
+    @Override // android.view.ActionMode
+    public final void setSubtitle(int i) {
+        this.b.n(i);
+    }
+
+    @Override // android.view.ActionMode
+    public final void setTitle(int i) {
+        this.b.q(i);
     }
 }

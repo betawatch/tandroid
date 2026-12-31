@@ -1,198 +1,136 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import java.util.HashSet;
-import java.util.Iterator;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.b;
-import org.telegram.ui.Wallet.c;
+import java.util.WeakHashMap;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class qa5 implements nbf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b b;
-    public final /* synthetic */ wee c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class qa5 extends FrameLayout implements tue {
+    public static final /* synthetic */ int h = 0;
+    public final on a;
+    public final ek b;
+    public final FrameLayout.LayoutParams c;
+    public final wue d;
+    public int e;
+    public boolean f;
 
-    public /* synthetic */ qa5(b bVar, wee weeVar, byte b) {
-        this.a = b;
-        this.b = bVar;
-        this.c = weeVar;
+    public qa5(int i, wue wueVar, Context context) {
+        super(context);
+        this.e = 32;
+        this.d = wueVar;
+        bwe.h(ave.Y6, wueVar, this);
+        on onVar = new on(getContext());
+        this.a = onVar;
+        boolean z = true;
+        onVar.setTextSize(1, 14.0f);
+        onVar.setTypeface(pm.o());
+        int i2 = ave.Z6;
+        bwe.X(onVar, i2, wueVar);
+        onVar.setGravity((rf6.a0 ? 5 : 3) | 16);
+        float f = i;
+        addView(onVar, g2i.d(-1, -1.0f, (rf6.a0 ? 5 : 3) | 48, f, 0.0f, f, 0.0f));
+        ek ekVar = new ek(getContext(), z, z, z, (byte) 2);
+        this.b = ekVar;
+        ekVar.setPadding(pm.M(2.0f), 0, pm.M(2.0f), 0);
+        ekVar.b(0.9f, 420L, t43.h);
+        ekVar.setTextSize(pm.M(14.0f));
+        bwe.U(ekVar, i2, wueVar);
+        ekVar.setGravity(rf6.a0 ? 3 : 5);
+        FrameLayout.LayoutParams d = g2i.d(-2, -1.0f, (rf6.a0 ? 3 : 5) | 48, f, 0.0f, f, 0.0f);
+        this.c = d;
+        addView(ekVar, d);
+        WeakHashMap weakHashMap = fqf.a;
+        new tpf(R.id.tag_accessibility_heading, Boolean.class, 0, 28, (byte) 2).a(this, Boolean.TRUE);
     }
 
-    @Override // nbf
-    public final void a(Object obj, Object obj2) {
-        boolean z;
-        byte b = this.a;
-        wee weeVar = this.c;
-        b bVar = this.b;
-        switch (b) {
-            case 0:
-                fmd fmdVar = (fmd) obj;
-                int i = bVar.n.a;
-                bVar.m = -1;
-                int i2 = 0;
-                bVar.l = false;
-                if (fmdVar != null) {
-                    mk7.w1(i).o4(fmdVar.users, false);
-                    mk7.w1(i).h4(fmdVar.chats, false);
-                    int size = fmdVar.transactions.size();
-                    c.q(fmdVar.transactions);
-                    ArrayList<TL_wallet.walletTransaction> arrayList = fmdVar.transactions;
-                    int size2 = arrayList.size();
-                    while (i2 < size2) {
-                        TL_wallet.walletTransaction wallettransaction = arrayList.get(i2);
-                        i2++;
-                        TL_wallet.walletTransaction wallettransaction2 = wallettransaction;
-                        if (wallettransaction2 != null) {
-                            TL_wallet.walletTransaction c = bVar.c(wallettransaction2);
-                            bVar.e(wallettransaction2);
-                            if (c != null) {
-                                c.set(wallettransaction2);
-                                if (!TextUtils.equals(c.id, wallettransaction2.id)) {
-                                    c.id = wallettransaction2.id;
-                                }
-                            } else {
-                                bVar.b.add(wallettransaction2);
-                            }
-                        }
-                    }
-                    String str = fmdVar.next_offset;
-                    bVar.h = str;
-                    if (size < weeVar.limit || TextUtils.isEmpty(str)) {
-                        bVar.i = true;
-                    }
-                } else {
-                    bVar.i = true;
-                }
-                bVar.l();
-                bVar.j();
-                break;
-            default:
-                HashMap hashMap = bVar.f;
-                HashSet hashSet = bVar.d;
-                fmd fmdVar2 = (fmd) obj;
-                ArrayList arrayList2 = bVar.b;
-                c cVar = bVar.n;
-                int i3 = cVar.a;
-                m95 m95Var = cVar.J;
-                bVar.k = -1;
-                bVar.j = false;
-                if (fmdVar2 != null) {
-                    mk7.w1(i3).o4(fmdVar2.users, false);
-                    mk7.w1(i3).h4(fmdVar2.chats, false);
-                    int size3 = fmdVar2.transactions.size();
-                    c.q(fmdVar2.transactions);
-                    ArrayList<TL_wallet.walletTransaction> arrayList3 = fmdVar2.transactions;
-                    int size4 = arrayList3.size();
-                    int i4 = 0;
-                    while (true) {
-                        if (i4 < size4) {
-                            TL_wallet.walletTransaction wallettransaction3 = arrayList3.get(i4);
-                            i4++;
-                            if (bVar.c(wallettransaction3) != null) {
-                                boolean z2 = false;
-                                for (int size5 = fmdVar2.transactions.size() - 1; size5 >= 0; size5--) {
-                                    TL_wallet.walletTransaction wallettransaction4 = fmdVar2.transactions.get(size5);
-                                    TL_wallet.walletTransaction c2 = bVar.c(wallettransaction4);
-                                    bVar.e(wallettransaction4);
-                                    if (c2 != null) {
-                                        boolean A0 = c.A0(c2);
-                                        boolean z3 = c2.set(wallettransaction4);
-                                        if (!TextUtils.equals(c2.id, wallettransaction4.id)) {
-                                            c2.id = wallettransaction4.id;
-                                            z3 = true;
-                                        }
-                                        if (z3) {
-                                            z2 = true;
-                                        }
-                                        if (!A0 && c.A0(c2)) {
-                                            nm.r(m95Var);
-                                            nm.i3(m95Var, 300L);
-                                        }
-                                    } else {
-                                        arrayList2.add(0, wallettransaction4);
-                                        if (c.A0(wallettransaction4)) {
-                                            nm.r(m95Var);
-                                            nm.i3(m95Var, 300L);
-                                        }
-                                        z2 = true;
-                                    }
-                                }
-                                z = z2;
-                            }
-                        } else {
-                            boolean z4 = !arrayList2.isEmpty() || bVar.i;
-                            boolean z5 = bVar.l;
-                            if (z5) {
-                                bVar.a();
-                            }
-                            ArrayList arrayList4 = new ArrayList();
-                            int size6 = arrayList2.size();
-                            int i5 = 0;
-                            while (i5 < size6) {
-                                Object obj3 = arrayList2.get(i5);
-                                i5++;
-                                TL_wallet.walletTransaction wallettransaction5 = (TL_wallet.walletTransaction) obj3;
-                                Iterator it = hashSet.iterator();
-                                while (true) {
-                                    if (!it.hasNext()) {
-                                        break;
-                                    } else if (hashMap.get((String) it.next()) == wallettransaction5) {
-                                        arrayList4.add(wallettransaction5);
-                                    }
-                                }
-                            }
-                            ArrayList<TL_wallet.walletTransaction> arrayList5 = fmdVar2.transactions;
-                            int size7 = arrayList5.size();
-                            int i6 = 0;
-                            while (i6 < size7) {
-                                TL_wallet.walletTransaction wallettransaction6 = arrayList5.get(i6);
-                                i6++;
-                                TL_wallet.walletTransaction wallettransaction7 = wallettransaction6;
-                                bVar.e(wallettransaction7);
-                                if (z4 && c.A0(wallettransaction7)) {
-                                    nm.r(m95Var);
-                                    nm.i3(m95Var, 300L);
-                                }
-                            }
-                            arrayList2.clear();
-                            arrayList2.addAll(fmdVar2.transactions);
-                            int size8 = arrayList4.size();
-                            int i7 = 0;
-                            while (i7 < size8) {
-                                Object obj4 = arrayList4.get(i7);
-                                i7++;
-                                TL_wallet.walletTransaction wallettransaction8 = (TL_wallet.walletTransaction) obj4;
-                                Iterator it2 = hashSet.iterator();
-                                while (true) {
-                                    if (!it2.hasNext()) {
-                                        break;
-                                    } else if (hashMap.get((String) it2.next()) == wallettransaction8) {
-                                        bVar.g(wallettransaction8);
-                                    }
-                                }
-                            }
-                            String str2 = fmdVar2.next_offset;
-                            bVar.h = str2;
-                            bVar.i = size3 < weeVar.limit || TextUtils.isEmpty(str2);
-                            if (z5) {
-                                bVar.i();
-                            }
-                            z = true;
-                        }
-                    }
-                } else {
-                    z = false;
-                }
-                if (z) {
-                    bVar.l();
-                    bVar.j();
-                    break;
-                }
-                break;
-        }
+    public final void a(CharSequence charSequence, View.OnClickListener onClickListener) {
+        ek ekVar = this.b;
+        ekVar.c(charSequence, true, true);
+        ekVar.setOnClickListener(onClickListener);
+        ekVar.setVisibility(0);
+    }
+
+    public final void b(CharSequence charSequence, CharSequence charSequence2, View.OnClickListener onClickListener) {
+        this.a.setText(charSequence);
+        ek ekVar = this.b;
+        ekVar.c(charSequence2, false, true);
+        ekVar.setOnClickListener(onClickListener);
+        ekVar.setVisibility(0);
+    }
+
+    public CharSequence getText() {
+        return this.a.getText();
+    }
+
+    public TextView getTextView() {
+        return this.a;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(this.e), TLObject.FLAG_30));
+    }
+
+    public void setLayerHeight(int i) {
+        this.e = i;
+        requestLayout();
+    }
+
+    public void setNoBackground(boolean z) {
+        this.f = z;
+        updateColors();
+    }
+
+    public void setRightText(CharSequence charSequence) {
+        ek ekVar = this.b;
+        ekVar.c(charSequence, true, true);
+        ekVar.setVisibility(0);
+    }
+
+    public void setRightTextMargin(int i) {
+        float f = i;
+        int M = pm.M(f);
+        FrameLayout.LayoutParams layoutParams = this.c;
+        layoutParams.leftMargin = M;
+        layoutParams.rightMargin = pm.M(f);
+        this.b.setLayoutParams(layoutParams);
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.a.setText(charSequence);
+        ek ekVar = this.b;
+        ekVar.setVisibility(8);
+        ekVar.setOnClickListener(null);
+    }
+
+    public void setTextColor(int i) {
+        on onVar = this.a;
+        wue wueVar = this.d;
+        bwe.X(onVar, i, wueVar);
+        bwe.U(this.b, i, wueVar);
+    }
+
+    @Override // tue
+    public final void updateColors() {
+        boolean z = this.f;
+        wue wueVar = this.d;
+        setBackgroundColor(z ? 0 : ave.u0(ave.Y6, wueVar));
+        int i = ave.Z6;
+        this.a.setTextColor(ave.u0(i, wueVar));
+        this.b.setTextColor(ave.u0(i, wueVar));
+    }
+
+    @Override // tue
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    public qa5(Context context, wue wueVar) {
+        this(16, wueVar, context);
     }
 }

@@ -1,24 +1,23 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public abstract class tpc extends TLObject {
-    /* JADX WARN: Multi-variable type inference failed */
-    public static tpc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        upc upcVar;
-        if (i == -2103600678) {
-            upcVar = new upc();
-        } else if (i != 41187252) {
-            upcVar = null;
-        } else {
-            vpc vpcVar = new vpc();
-            vpcVar.types = new ArrayList<>();
-            upcVar = vpcVar;
+public final class tpc extends spc {
+    @Override // spc, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z) & (-9);
+        this.flags = readInt32;
+        this.current = TLObject.hasFlag(readInt32, 2);
+        this.can_purchase_upgrade = TLObject.hasFlag(this.flags, 4);
+        this.months = inputSerializedData.readInt32(z);
+        this.currency = inputSerializedData.readString(z);
+        this.amount = inputSerializedData.readInt64(z);
+        this.bot_url = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.store_product = inputSerializedData.readString(z);
         }
-        return (tpc) TLObject.TLdeserialize("SecureRequiredType", upcVar, inputSerializedData, i, z);
     }
 }

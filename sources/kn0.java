@@ -1,98 +1,74 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import java.lang.ref.WeakReference;
-import java.util.Iterator;
+import android.graphics.Color;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public class kn0 {
-    public final v65 a;
-    public final v65 b;
-    public final v65 c;
-    public int d;
-    public int e;
-    public oi9 f;
-    public oi9 g;
-    public tjf h;
-    public ViewGroup i;
-    public d65 j;
-    public boolean k;
+public final class kn0 extends hn0 {
+    public final /* synthetic */ wue s;
 
-    public kn0(v65 v65Var, v65 v65Var2, v65 v65Var3) {
-        this.a = v65Var;
-        this.b = v65Var2;
-        this.c = v65Var3;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kn0(wue wueVar, wue wueVar2) {
+        super(wueVar);
+        this.s = wueVar2;
     }
 
-    public final in0 a(View view) {
-        return c(view, null, false);
+    @Override // hn0, um0
+    public final int C0() {
+        int a = a(this.d);
+        wue wueVar = this.s;
+        if (!ave.h1(wueVar) || Color.alpha(ave.u0(ave.qa, wueVar)) == 0) {
+            return a;
+        }
+        return 0;
     }
 
-    public final in0 b(View view, an0 an0Var) {
-        return c(view, an0Var, false);
+    @Override // hn0, um0
+    public final int a0() {
+        int a = a(this.c);
+        wue wueVar = this.s;
+        if (!ave.h1(wueVar) || Color.alpha(ave.u0(ave.qa, wueVar)) == 0) {
+            return a;
+        }
+        return 0;
     }
 
-    public in0 c(View view, an0 an0Var, boolean z) {
-        in0 in0Var;
-        v65 v65Var = this.c;
-        v65 v65Var2 = this.a;
-        v65 v65Var3 = this.b;
-        if (v65Var2 == v65Var3 && v65Var3 == v65Var) {
-            in0Var = v65Var2 instanceof jn0 ? ((jn0) v65Var2).b() : new in0(v65Var2, v65Var2, v65Var2);
-        } else {
-            in0 in0Var2 = new in0(v65Var2, v65Var3, v65Var);
-            if (v65Var2 instanceof jn0) {
-                ((jn0) v65Var2).c(in0Var2);
-            }
-            if (v65Var3 != v65Var2 && (v65Var3 instanceof jn0)) {
-                ((jn0) v65Var3).c(in0Var2);
-            }
-            if (v65Var != v65Var2 && v65Var != v65Var3 && (v65Var instanceof jn0)) {
-                ((jn0) v65Var).c(in0Var2);
-            }
-            in0Var = in0Var2;
-        }
-        if (this.k && !in0Var.b0) {
-            in0Var.b0 = true;
-            in0Var.e0 = true;
-        }
-        in0Var.q(an0Var);
-        int i = this.d;
-        int i2 = this.e;
-        in0Var.O = i;
-        in0Var.P = i2;
-        oi9 oi9Var = this.g;
-        if (oi9Var != null && view != null) {
-            oi9Var.add(view);
-        }
-        d65 d65Var = this.j;
-        if (d65Var != null && view != null) {
-            d65Var.c.add(new c65(view, in0Var));
-        }
-        if (this.h != null && this.i != null && view != null) {
-            this.h.d(view, this.i, new n(in0Var, new WeakReference(view), (byte) 17), z);
-        }
-        oi9 oi9Var2 = this.f;
-        if (oi9Var2 != null) {
-            oi9Var2.add(in0Var);
-        }
-        return in0Var;
+    @Override // hn0
+    public final float b() {
+        return ave.h1(this.s) ? pm.O(1.0f) : this.r;
     }
 
-    public final void d() {
-        oi9 oi9Var = this.g;
-        if (oi9Var != null) {
-            Iterator it = oi9Var.iterator();
-            while (it.hasNext()) {
-                ((View) it.next()).invalidate();
-            }
-        }
+    @Override // hn0
+    public final float c() {
+        return ave.h1(this.s) ? pm.O(2.25f) : this.n;
     }
 
-    public final void e(tjf tjfVar, ViewGroup viewGroup) {
-        this.h = tjfVar;
-        this.i = viewGroup;
+    @Override // hn0, um0
+    public final float c1() {
+        return pm.O(0.6f);
+    }
+
+    @Override // hn0, um0
+    public final int f1() {
+        wue wueVar = this.s;
+        if (ave.h1(wueVar)) {
+            return ave.u0(ave.sa, wueVar);
+        }
+        return 0;
+    }
+
+    @Override // hn0, um0
+    public final int o1() {
+        wue wueVar = this.s;
+        return ave.h1(wueVar) ? ave.u0(ave.ra, wueVar) : a(this.b);
+    }
+
+    @Override // hn0, um0
+    public final int y0() {
+        wue wueVar = this.s;
+        if (ave.h1(wueVar)) {
+            return ave.u0(ave.qa, wueVar);
+        }
+        return 0;
     }
 }

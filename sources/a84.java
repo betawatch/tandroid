@@ -1,51 +1,25 @@
 // default package
 
-import java.util.UUID;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class a84 implements zu3 {
-    public final yu3 a;
+public final class a84 implements p37 {
+    public final Object a;
+    public final sp6 b;
+    public zye c;
 
-    public a84(yu3 yu3Var) {
-        this.a = yu3Var;
+    public a84(Object obj, sp6 sp6Var) {
+        this.a = obj;
+        this.b = sp6Var;
+        this.c = sp6Var.o;
     }
 
-    @Override // zu3
-    public final UUID a() {
-        return i71.b;
-    }
-
-    @Override // zu3
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // zu3
-    public final int e() {
-        return 1;
-    }
-
-    @Override // zu3
-    public final boolean f(String str) {
-        return false;
-    }
-
-    @Override // zu3
-    public final yu3 g() {
+    @Override // p37
+    public final Object a() {
         return this.a;
     }
 
-    @Override // zu3
-    public final qw4 h() {
-        return null;
-    }
-
-    @Override // zu3
-    public final void c(cv3 cv3Var) {
-    }
-
-    @Override // zu3
-    public final void d(cv3 cv3Var) {
+    @Override // p37
+    public final zye b() {
+        return this.c;
     }
 }

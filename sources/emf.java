@@ -1,113 +1,164 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
+import android.media.metrics.LogSessionId;
+import android.util.Pair;
+import android.view.Surface;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final /* synthetic */ class emf implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
+public final class emf {
+    public final wk2 a;
+    public final qq4 b;
+    public final wd9 c;
+    public final vr5 d;
+    public final n9f e;
+    public final hm2 f;
+    public final String g;
+    public final int h;
+    public final LogSessionId i;
+    public xib j;
+    public volatile gb3 k;
+    public volatile int l;
+    public volatile boolean m;
 
-    public /* synthetic */ emf(VoIPService voIPService, byte b) {
-        this.a = b;
-        this.b = voIPService;
+    public emf(wk2 wk2Var, qq4 qq4Var, wd9 wd9Var, vr5 vr5Var, n9f n9fVar, hm2 hm2Var, LogSessionId logSessionId) {
+        String str;
+        jm2 jm2Var = qq4Var.L;
+        a7i.f(jm2Var != null);
+        this.a = wk2Var;
+        this.b = qq4Var;
+        this.c = wd9Var;
+        this.d = vr5Var;
+        this.e = n9fVar;
+        this.f = hm2Var;
+        this.i = logSessionId;
+        String str2 = qq4Var.t;
+        str2.getClass();
+        String str3 = "video/hevc";
+        if (n9fVar != null && (str = n9fVar.c) != null) {
+            str2 = str;
+        } else if (rj7.k(str2)) {
+            str2 = "video/hevc";
+        }
+        int i = n9fVar != null ? n9fVar.d : 0;
+        if (i == 0 && jm2.h(jm2Var) && x44.f(str2, jm2Var).isEmpty()) {
+            if (x44.f("video/hevc", jm2Var).isEmpty()) {
+                i = 2;
+            }
+            Pair create = Pair.create(str3, Integer.valueOf(i));
+            this.g = (String) create.first;
+            this.h = ((Integer) create.second).intValue();
+        }
+        str3 = str2;
+        Pair create2 = Pair.create(str3, Integer.valueOf(i));
+        this.g = (String) create2.first;
+        this.h = ((Integer) create2.second).intValue();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.lambda$endConnectionServiceCall$124();
-                break;
-            case 1:
-                voIPService.lambda$onCallUpdated$19();
-                break;
-            case 2:
-                voIPService.lambda$onCallUpdated$20();
-                break;
-            case 3:
-                voIPService.lambda$onCallUpdated$21();
-                break;
-            case 4:
-                voIPService.lambda$playStartRecordSound$117();
-                break;
-            case 5:
-                voIPService.lambda$playAllowTalkSound$118();
-                break;
-            case 6:
-                voIPService.lambda$getConnectionAndStartCall$103();
-                break;
-            case 7:
-                voIPService.lambda$callFailed$112();
-                break;
-            case 8:
-                voIPService.lambda$callFailed$113();
-                break;
-            case 9:
-                voIPService.lambda$onGroupCallUpdated$16();
-                break;
-            case 10:
-                voIPService.lambda$callEnded$120();
-                break;
-            case 11:
-                voIPService.lambda$callEnded$121();
-                break;
-            case 12:
-                voIPService.lambda$callEnded$122();
-                break;
-            case 13:
-                voIPService.lambda$setMicMute$0();
-                break;
-            case 14:
-                voIPService.lambda$callEnded$123();
-                break;
-            case 15:
-                voIPService.lambda$switchToSpeaker$89();
-                break;
-            case 16:
-                voIPService.lambda$convertToConferenceCall$33();
-                break;
-            case 17:
-                voIPService.updateBroadcastVideoRequests();
-                break;
-            case 18:
-                voIPService.lambda$initiateActualEncryptedCall$81();
-                break;
-            case 19:
-                voIPService.lambda$loadResources$106();
-                break;
-            case 20:
-                voIPService.lambda$setupCaptureDevice$14();
-                break;
-            case 21:
-                voIPService.lambda$startOutgoingCall$8();
-                break;
-            case 22:
-                voIPService.lambda$onStartCommand$2();
-                break;
-            case 23:
-                voIPService.lambda$onStartCommand$3();
-                break;
-            case 24:
-                voIPService.lambda$createFirstGroupInstance$69();
-                break;
-            case 25:
-                voIPService.lambda$declineIncomingCall$101();
-                break;
-            case 26:
-                voIPService.callFailed();
-                break;
-            case 27:
-                voIPService.lambda$startGroupCheckShortpoll$68();
-                break;
-            case 28:
-                voIPService.lambda$onDestroy$96();
-                break;
-            default:
-                voIPService.lambda$startConnectingSound$86();
-                break;
+    public final xib a(int i, int i2) {
+        jm2 jm2Var;
+        if (this.m) {
+            return null;
+        }
+        xib xibVar = this.j;
+        if (xibVar != null) {
+            return xibVar;
+        }
+        if (i < i2) {
+            this.l = 90;
+            i2 = i;
+            i = i2;
+        }
+        if (this.b.G % ws7.J2 == this.l % ws7.J2) {
+            this.l = this.b.G;
+        }
+        if (!this.c.contains(Integer.valueOf(this.l))) {
+            int i3 = (this.l + ws7.J2) % 360;
+            if (this.c.contains(Integer.valueOf(i3))) {
+                this.l = i3;
+            } else {
+                this.l = ((Integer) this.c.get(0)).intValue();
+                int i4 = i2;
+                i2 = i;
+                i = i4;
+            }
+        }
+        pq4 pq4Var = new pq4();
+        pq4Var.z = i;
+        pq4Var.A = i2;
+        pq4Var.F = 0;
+        pq4Var.a(this.b.F);
+        pq4Var.s = rj7.n(this.g);
+        qq4 qq4Var = this.b;
+        if (jm2.h(qq4Var.L) && this.h != 0) {
+            jm2Var = jm2.h;
+        } else if (jm2.i.equals(qq4Var.L)) {
+            jm2Var = jm2.h;
+        } else {
+            jm2Var = qq4Var.L;
+            jm2Var.getClass();
+        }
+        pq4Var.K = jm2Var;
+        qq4 qq4Var2 = new qq4(pq4Var);
+        wk2 wk2Var = this.a;
+        pq4 a = qq4Var2.a();
+        a.s = rj7.n(vw9.i(qq4Var2, this.d));
+        this.k = wk2Var.g(new qq4(a), this.i);
+        qq4 qq4Var3 = this.k.c;
+        n9f n9fVar = this.e;
+        if (n9fVar != null) {
+            hm2 hm2Var = this.f;
+            boolean z = this.l != 0;
+            int i5 = this.h;
+            wr a2 = n9fVar.a();
+            if (n9fVar.d != i5) {
+                a2.b = i5;
+            }
+            if (!Objects.equals(qq4Var2.t, qq4Var3.t)) {
+                a2.t(qq4Var3.t);
+            }
+            if (z) {
+                int i6 = qq4Var2.A;
+                int i7 = qq4Var3.A;
+                if (i6 != i7) {
+                    a2.a = i7;
+                }
+            } else {
+                int i8 = qq4Var2.B;
+                int i9 = qq4Var3.B;
+                if (i8 != i9) {
+                    a2.a = i9;
+                }
+            }
+            hm2Var.H(a2.e());
+        }
+        Surface surface = this.k.e;
+        surface.getClass();
+        this.j = new xib(surface, qq4Var3.A, qq4Var3.B, this.l, true);
+        if (this.m) {
+            this.k.i();
+        }
+        return this.j;
+    }
+
+    public final void b() {
+        if (this.k != null) {
+            gb3 gb3Var = this.k;
+            if (!gb3Var.i.get()) {
+                try {
+                    Thread.sleep(100L);
+                } catch (InterruptedException unused) {
+                    Thread.currentThread().interrupt();
+                }
+            }
+            y93.a(gb3Var.g, gb3Var.h);
+            try {
+                gb3Var.d.signalEndOfInputStream();
+            } catch (RuntimeException e) {
+                log.c("DefaultCodec", "MediaCodec error", e);
+                throw gb3Var.b(e);
+            }
         }
     }
 }

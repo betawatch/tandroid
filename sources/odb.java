@@ -1,243 +1,295 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.SpannableStringBuilder;
+import android.app.Activity;
+import android.graphics.Bitmap;
+import android.os.Build;
 import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+import org.telegram.messenger.camera.CameraController;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class odb extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final TextView c;
-    public final ImageView d;
-    public boolean e;
-    public CharSequence f;
-    public int h;
-    public int n;
-    public CharSequence r;
-    public int s;
-    public final ule w;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class odb implements ja9 {
+    public final /* synthetic */ neb a;
 
-    public odb(Context context, boolean z, boolean z2, ule uleVar, boolean z3) {
-        super(context);
-        ViewGroup.LayoutParams d;
-        int q1;
-        int i;
-        wme K;
-        wme K2;
-        ViewGroup.LayoutParams d2;
-        this.w = uleVar;
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        linearLayout.setGravity(17);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        ane.Y(textView, z3 ? ane.g(yle.Fl, ex7.i2) : ane.M(yle.Ff), uleVar);
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(nm.o());
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setSingleLine(true);
+    public odb(neb nebVar) {
+        this.a = nebVar;
+    }
+
+    public final void a() {
+        bbb a;
+        neb nebVar = this.a;
+        ArrayList<bbb> content = nebVar.E0.getContent();
+        int i = 0;
+        if (content.size() == 1) {
+            a = content.get(0);
+            nebVar.O1 = a;
+        } else {
+            a = bbb.a(nebVar.E0.getLayout(), nebVar.E0.getContent());
+            nebVar.O1 = a;
+        }
+        if (a != null && a.K) {
+            i = 1;
+        }
+        nebVar.S1 = i;
+        ldb ldbVar = nebVar.U0;
+        if (ldbVar != null) {
+            ldbVar.a(i);
+        }
+        ra1.a(nebVar.c, nebVar.O1);
+        nebVar.J(1, true);
+    }
+
+    public final void b() {
+        ArrayList arrayList;
+        neb nebVar = this.a;
+        tdb tdbVar = nebVar.F0;
+        if (tdbVar == null || nebVar.W1 || nebVar.T1 || !tdbVar.isInited()) {
+            return;
+        }
+        neb nebVar2 = this.a;
+        if (nebVar2.j0 == 0) {
+            wj5 wj5Var = nebVar2.q1;
+            if (wj5Var != null) {
+                wj5Var.f(true);
+            }
+            if (this.a.q0() && (arrayList = this.a.y2) != null && !arrayList.isEmpty()) {
+                neb nebVar3 = this.a;
+                a.b.getSharedPreferences("camera", 0).edit().putString("flashMode", (String) nebVar3.y2.get(nebVar3.x2)).commit();
+            }
+            this.a.F0.switchCamera();
+            gg7.g1().edit().putBoolean("stories_camera", this.a.F0.isFrontface()).apply();
+            boolean q0 = this.a.q0();
+            xm4 xm4Var = this.a.s;
+            if (q0) {
+                xm4Var.c(null);
+            } else {
+                xm4Var.d();
+            }
+        }
+    }
+
+    public final void c() {
+        boolean z;
+        boolean z2;
+        neb nebVar = this.a;
+        if (nebVar.j0 != 0 || nebVar.T1 || nebVar.U1) {
+            return;
+        }
+        Activity activity = nebVar.b;
+        if (activity != null) {
+            if (Build.VERSION.SDK_INT >= 33) {
+                z2 = (activity.checkSelfPermission("android.permission.READ_MEDIA_IMAGES") == 0 && activity.checkSelfPermission("android.permission.READ_MEDIA_VIDEO") == 0) ? false : true;
+                if (z2) {
+                    activity.requestPermissions(new String[]{"android.permission.READ_MEDIA_IMAGES", "android.permission.READ_MEDIA_VIDEO"}, ws7.y1);
+                }
+            } else {
+                z2 = activity.checkSelfPermission("android.permission.READ_EXTERNAL_STORAGE") != 0;
+                if (z2) {
+                    activity.requestPermissions(new String[]{"android.permission.READ_EXTERNAL_STORAGE"}, ws7.y1);
+                }
+            }
+            z = !z2;
+        } else {
+            z = true;
+        }
         if (z) {
-            textView.setGravity(17);
-            textView.setTextAlignment(4);
+            nebVar.d(true);
         }
-        if (z2) {
-            d = euh.i(-2.0f, -2.0f, 8388659, z ? 5.0f : 15.0f, 5.0f, z ? 15.0f : 25.0f, 0.0f);
-        } else {
-            d = euh.d(-2, -2.0f, 51, z ? 5.0f : 15.0f, 5.0f, z ? 15.0f : 25.0f, 0.0f);
-        }
-        addView(linearLayout, d);
-        TextView l = y69.l(linearLayout, textView, euh.p(-2, -2, 1.0f, 16), context);
-        this.c = l;
-        ane.Y(l, z3 ? ane.g(yle.Fl, ex7.i2) : ane.M(yle.Ff), uleVar);
-        l.setTextSize(1, 11.0f);
-        l.setTypeface(nm.o());
-        l.setEllipsize(truncateAt);
-        l.setPadding(nm.M(6.0f), 0, nm.M(6.33f), 0);
-        int M = nm.M(9.0f);
-        if (z3) {
-            int i2 = yle.Fl;
-            i = so2.p(yle.u0(i2, uleVar), 12);
-            q1 = so2.p(yle.u0(i2, uleVar), 20);
-        } else {
-            int i3 = yle.Ff;
-            int q12 = yle.q1(0.1f, yle.u0(i3, uleVar));
-            q1 = yle.q1(0.24f, yle.u0(i3, uleVar));
-            i = q12;
-        }
-        qw9 h0 = yle.h0(M, M, M, M, i, q1, q1);
-        if (z3) {
-            int i4 = yle.Fl;
-            K = ane.g(i4, 12);
-            K2 = ane.g(i4, 20);
-        } else {
-            int i5 = yle.Ff;
-            K = ane.K(0.1f, i5);
-            K2 = ane.K(0.24f, i5);
-        }
-        l.setBackground(h0);
-        ane.j(l, h0, K, K2, uleVar);
-        l.setGravity(17);
-        l.setSingleLine(true);
-        u0i.a(l);
-        linearLayout.addView(l, euh.q(-2, -2, 0.0f, 16, 5, 1, 0, 0));
-        l.setVisibility(8);
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        ane.Y(textView2, z3 ? ane.g(yle.Fl, ex7.i2) : ane.M(yle.Ff), uleVar);
-        textView2.setTextSize(1, 12.0f);
-        textView2.setEllipsize(truncateAt);
-        textView2.setSingleLine(true);
-        textView2.setVisibility(4);
-        addView(textView2, z2 ? euh.i(-2.0f, -2.0f, 8388661, 12.0f, 6.0f, 17.0f, 0.0f) : euh.d(-2, -2.0f, 53, 12.0f, 6.0f, 17.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        wme g = z3 ? ane.g(yle.Fl, ex7.i2) : ane.M(yle.Hf);
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        int i6 = g.a;
-        int i7 = g.b;
-        byte b = g.c;
-        float f = g.d;
-        int P = ane.P(i6, i7, b, f, uleVar);
-        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(P, mode);
-        imageView.setColorFilter(porterDuffColorFilter);
-        ane.N(imageView, 5, i6, i7, b, f, uleVar, P, porterDuffColorFilter).h = mode;
-        int i8 = yle.c6;
-        qw9 d0 = yle.d0(yle.u0(i8, uleVar), 3, -1);
-        wme M2 = ane.M(i8);
-        imageView.setBackground(d0);
-        ane.j(imageView, d0, null, M2, uleVar);
-        if (z2) {
-            d2 = euh.i(24.0f, 24.0f, 8388661, 0.0f, 0.0f, z ? 0.0f : 10.0f, 0.0f);
-        } else {
-            d2 = euh.d(24, 24.0f, 53, 0.0f, 0.0f, z ? 0.0f : 10.0f, 0.0f);
-        }
-        imageView.setTranslationY(nm.M(4.0f));
-        addView(imageView, d2);
-    }
-
-    public final void a(int i, CharSequence charSequence) {
-        b(charSequence, i, null, 0, 0);
-    }
-
-    public final void b(CharSequence charSequence, int i, String str, int i2, int i3) {
-        this.f = charSequence;
-        this.h = i2;
-        this.n = i3;
-        TextView textView = this.a;
-        ImageView imageView = this.d;
-        if (charSequence == null) {
-            this.e = true;
-            textView.setText("");
-            imageView.setVisibility(4);
-        } else {
-            this.e = false;
-            if (i3 != 0) {
-                d();
-            } else {
-                textView.setText(oz3.m(charSequence, textView.getPaint().getFontMetricsInt(), false, null, 0));
-            }
-            if (i != 0) {
-                imageView.setImageResource(i);
-                imageView.setContentDescription(str);
-                imageView.setVisibility(0);
-            } else {
-                imageView.setVisibility(4);
-            }
-        }
-        this.c.setVisibility(8);
-    }
-
-    public final void c(int i, CharSequence charSequence) {
-        this.r = charSequence;
-        this.s = i;
-        this.b.setVisibility(charSequence != null ? 0 : 8);
-        e();
     }
 
     public final void d() {
-        if (this.f == null || this.n <= 0) {
+        tdb tdbVar;
+        neb nebVar = this.a;
+        if (nebVar.T1 || nebVar.W1 || nebVar.j0 != 0 || (tdbVar = nebVar.F0) == null || !tdbVar.isInited()) {
             return;
         }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.f);
-        try {
-            bt4 bt4Var = new bt4(yle.Gf, this.w);
-            int i = this.h;
-            spannableStringBuilder.setSpan(bt4Var, i, this.n + i, 33);
-        } catch (Exception unused) {
-        }
-        TextView textView = this.a;
-        textView.setText(oz3.m(spannableStringBuilder, textView.getPaint().getFontMetricsInt(), false, null, 0));
-    }
-
-    public final void e() {
-        ule uleVar = this.w;
-        if (this.r != null) {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.r);
+        nebVar.a1.f(true);
+        File file = nebVar.K1;
+        if (file != null) {
             try {
-                spannableStringBuilder.setSpan(new ndb(yle.Gf, uleVar), 0, this.s, 33);
-                spannableStringBuilder.setSpan(new ndb(yle.Ff, uleVar), this.s, this.r.length(), 33);
+                file.delete();
             } catch (Exception unused) {
             }
-            this.b.setText(spannableStringBuilder);
+            nebVar.K1 = null;
         }
-    }
-
-    public TextView getTextView() {
-        return this.a;
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        this.a.invalidate();
-        super.invalidate();
-    }
-
-    @Override // android.view.ViewGroup
-    public final void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
-        if (view == this.b) {
-            i2 = y69.v(16.0f, this.a.getMeasuredWidth(), i2);
+        n39 n39Var = nebVar.G0;
+        if (n39Var != null) {
+            n39Var.f(true);
         }
-        super.measureChildWithMargins(view, i, i2, i3, i4);
+        nebVar.K1 = bbb.w(nebVar.c, "jpg");
+        nebVar.T1 = true;
+        nebVar.n();
+        byte b = 0;
+        nebVar.g2 = false;
+        if (nebVar.F0.isFrontface() && nebVar.x2 == 1) {
+            nebVar.o();
+        }
+        if (!nebVar.q0()) {
+            h(null);
+            return;
+        }
+        xm4 xm4Var = nebVar.s;
+        pk9 pk9Var = new pk9(this, (byte) 22);
+        xm4Var.h(xm4Var.p);
+        xm4Var.e(1.0f, 320L, new sm4(xm4Var, pk9Var, b));
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (this.e) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), 1073741825);
+    public final void e(boolean z) {
+        neb nebVar = this.a;
+        if (nebVar.V1 || !nebVar.U1) {
+            return;
+        }
+        nebVar.V1 = true;
+        pm.i3(new mdb(this, (byte) 0), z ? 0L : 400L);
+    }
+
+    public final void f(Runnable runnable, boolean z) {
+        tdb tdbVar;
+        neb nebVar = this.a;
+        if (nebVar.U1 || nebVar.V1 || nebVar.W1 || nebVar.j0 != 0 || (tdbVar = nebVar.F0) == null || tdbVar.getCameraSession() == null) {
+            return;
+        }
+        wj5 wj5Var = nebVar.p1;
+        if (wj5Var != null) {
+            wj5Var.f(true);
+        }
+        wj5 wj5Var2 = nebVar.q1;
+        if (wj5Var2 != null) {
+            wj5Var2.f(true);
+        }
+        nebVar.a1.f(true);
+        nebVar.U1 = true;
+        n39 n39Var = nebVar.G0;
+        if (n39Var != null) {
+            n39Var.f(true);
+        }
+        File file = nebVar.K1;
+        if (file != null) {
+            try {
+                file.delete();
+            } catch (Exception unused) {
+            }
+            nebVar.K1 = null;
+        }
+        nebVar.K1 = bbb.w(nebVar.c, "mp4");
+        nebVar.n();
+        nebVar.g2 = false;
+        if (nebVar.F0.isFrontface() && nebVar.x2 == 1) {
+            nebVar.o();
+        }
+        if (nebVar.q0()) {
+            nebVar.s.c(new ndb(this, z, runnable));
         } else {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(27.0f), TLObject.FLAG_30));
+            g(runnable, z);
         }
     }
 
-    public void setEdit(View.OnClickListener onClickListener) {
-        TextView textView = this.c;
-        textView.setVisibility(0);
-        textView.setText(fj6.M0(2131751180, null));
-        textView.setOnClickListener(onClickListener);
+    public final void g(Runnable runnable, boolean z) {
+        neb nebVar = this.a;
+        if (nebVar.F0 != null) {
+            CameraController.getInstance().recordVideo(nebVar.F0.getCameraSessionObject(), nebVar.K1, false, new i9b(this, (byte) 2), new ndb(this, runnable, z), nebVar.F0, true);
+            if (nebVar.S1 != 1) {
+                nebVar.S1 = 1;
+                nebVar.M0.a(false, true);
+                nebVar.i0(nebVar.S1 == 1, true);
+                nebVar.U0.a(nebVar.S1);
+                ka9 ka9Var = nebVar.S0;
+                boolean z2 = nebVar.S1 == 1;
+                ka9Var.r0 = -1.0f;
+                ka9Var.s0 = z2;
+                ka9Var.invalidate();
+            }
+        }
     }
 
-    public void setHeaderOnClick(View.OnClickListener onClickListener) {
-        this.a.setOnClickListener(onClickListener);
-    }
-
-    public void setOnIconClickListener(View.OnClickListener onClickListener) {
-        this.d.setOnClickListener(onClickListener);
-    }
-
-    public void setTitleColor(int i) {
-        this.a.setTextColor(i);
+    /* JADX WARN: Removed duplicated region for block: B:22:0x007a  */
+    /* JADX WARN: Removed duplicated region for block: B:28:0x009b  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void h(yjf yjfVar) {
+        boolean z;
+        FileOutputStream fileOutputStream;
+        neb nebVar = this.a;
+        int i = nebVar.c;
+        byte b = 1;
+        if (!nebVar.q0()) {
+            nebVar.F0.startTakePictureAnimation(true);
+        }
+        if ((nebVar.F0.isDual() && TextUtils.equals(nebVar.F0.getCameraSession().getCurrentFlashMode(), "off")) || nebVar.E0.i()) {
+            if (!nebVar.E0.i()) {
+                nebVar.F0.pauseAsTakingPicture();
+            }
+            Bitmap bitmap = nebVar.F0.getTextureView().getBitmap();
+            try {
+                fileOutputStream = new FileOutputStream(nebVar.K1.getAbsoluteFile());
+                try {
+                    bitmap.compress(Bitmap.CompressFormat.JPEG, 100, fileOutputStream);
+                } finally {
+                }
+            } catch (Exception e) {
+                e = e;
+                z = false;
+            }
+            try {
+                fileOutputStream.close();
+                z = true;
+            } catch (Exception e2) {
+                e = e2;
+                z = true;
+                qe4.g(e, true);
+                bitmap.recycle();
+                if (z) {
+                }
+            }
+            bitmap.recycle();
+        } else {
+            z = false;
+        }
+        if (z) {
+            n39 n39Var = nebVar.G0;
+            if (n39Var != null) {
+                n39Var.f(true);
+            }
+            nebVar.T1 = CameraController.getInstance().takePicture(nebVar.K1, true, nebVar.F0.getCameraSessionObject(), new li9(this, yjfVar, (byte) 23));
+            return;
+        }
+        nebVar.T1 = false;
+        n39 n39Var2 = nebVar.G0;
+        if (n39Var2 != null) {
+            n39Var2.f(false);
+        }
+        bbb m = bbb.m(nebVar.K1, 0);
+        m.J0 = nebVar.z0;
+        m.K0 = nebVar.A0;
+        if (!nebVar.E0.i()) {
+            nebVar.O1 = m;
+            ra1.a(i, m);
+            nebVar.P1 = false;
+            if (yjfVar != null) {
+                yjfVar.a(new mdb(this, b));
+                return;
+            } else {
+                nebVar.J(1, true);
+                return;
+            }
+        }
+        nebVar.K1 = null;
+        if (nebVar.E0.l(m)) {
+            bbb a = bbb.a(nebVar.E0.getLayout(), nebVar.E0.getContent());
+            nebVar.O1 = a;
+            ra1.a(i, a);
+            nebVar.P1 = false;
+            if (yjfVar != null) {
+                yjfVar.a(null);
+            }
+        } else if (yjfVar != null) {
+            yjfVar.a(null);
+        }
+        nebVar.m0(true);
     }
 }

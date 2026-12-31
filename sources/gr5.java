@@ -1,27 +1,23 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class gr5 {
-    public static final gr5 a;
-    public static final gr5 b;
-    public static final /* synthetic */ gr5[] c;
+public interface gr5 {
+    boolean A();
 
-    static {
-        gr5 gr5Var = new gr5("BACK", 0);
-        a = gr5Var;
-        gr5 gr5Var2 = new gr5("MENU", 1);
-        b = gr5Var2;
-        c = new gr5[]{gr5Var, gr5Var2};
-    }
+    void D(k1c k1cVar, k1c k1cVar2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, dbd dbdVar);
 
-    public static gr5 valueOf(String str) {
-        return (gr5) Enum.valueOf(gr5.class, str);
-    }
+    void M(float f);
 
-    public static gr5[] values() {
-        return (gr5[]) c.clone();
-    }
+    void V(boolean z, boolean z2);
+
+    void b0();
+
+    boolean e();
+
+    li8 getCloseIntoObject();
+
+    String getInitialSearchString();
 }

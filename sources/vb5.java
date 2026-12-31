@@ -1,47 +1,44 @@
 // default package
 
-import j$.util.function.Predicate$-CC;
-import java.util.function.Predicate;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class vb5 extends mq {
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ rd5 d;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class vb5 implements Predicate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lvc b;
-
-    public /* synthetic */ vb5(lvc lvcVar, byte b) {
-        this.a = b;
-        this.b = lvcVar;
+    public /* synthetic */ vb5(rd5 rd5Var, byte b) {
+        this.c = b;
+        this.d = rd5Var;
     }
 
-    public final /* synthetic */ Predicate and(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$-CC.$default$and(this, predicate);
-    }
-
-    public final /* synthetic */ Predicate negate() {
-        byte b = this.a;
-        return Predicate$-CC.$default$negate(this);
-    }
-
-    public final /* synthetic */ Predicate or(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$-CC.$default$or(this, predicate);
-    }
-
-    @Override // java.util.function.Predicate
-    public final boolean test(Object obj) {
-        lvc lvcVar = (lvc) obj;
-        switch (this.a) {
+    @Override // mq
+    public final int i(int i) {
+        md5 md5Var;
+        int i2;
+        int i3;
+        byte b = this.c;
+        rd5 rd5Var = this.d;
+        switch (b) {
             case 0:
-                if (lvcVar.id == this.b.id) {
+                int i4 = rd5.t5 ? 6 : 2;
+                if (rd5.u5 || i < (i2 = (md5Var = rd5Var.H1).K) || i >= (i3 = md5Var.L)) {
+                    return i4;
                 }
-                break;
+                int i5 = i3 - i2;
+                int i6 = (i != i3 - 1 || (!rd5.t5 && i5 % 2 == 0)) ? 1 : 2;
+                if (!rd5.t5) {
+                    return i6;
+                }
+                if (i5 == 1) {
+                    return 6;
+                }
+                return i5 == 2 ? 3 : 2;
             default:
-                if (lvcVar.id == this.b.id) {
+                int size = rd5Var.f4.e.size();
+                if (size <= 1 || size == 2) {
+                    return 6;
                 }
-                break;
+                return (size != 3 || i == 0 || i == 1) ? 3 : 6;
         }
-        return false;
     }
 }

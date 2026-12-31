@@ -1,27 +1,32 @@
 // default package
 
-import java.io.FileInputStream;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class eh4 implements yjf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yh4 b;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class eh4 extends xy2 {
-    public Object a;
-    public FileInputStream b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ fh4 d;
-    public int e;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public eh4(fh4 fh4Var, xy2 xy2Var) {
-        super(xy2Var);
-        this.d = fh4Var;
+    public /* synthetic */ eh4(yh4 yh4Var, byte b) {
+        this.a = b;
+        this.b = yh4Var;
     }
 
-    @Override // oh0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return fh4.a(this.d, this);
+    @Override // yjf
+    public final void a(Object obj) {
+        byte b = this.a;
+        yh4 yh4Var = this.b;
+        switch (b) {
+            case 0:
+                yh4Var.finishFragment();
+                break;
+            case 1:
+            case 3:
+                yh4Var.z0((oxb) obj);
+                break;
+            case 2:
+            default:
+                yh4Var.y0((oxb) obj);
+                break;
+        }
     }
 }

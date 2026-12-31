@@ -1,29 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class ib0 extends q13 {
-    public final String a;
+public final class ib0 {
+    public int a;
+    public String b;
+    public String c;
+    public boolean d;
+    public byte e;
 
-    public ib0(String str) {
-        this.a = str;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final jb0 a() {
+        String str;
+        String str2;
+        if (this.e == 3 && (str = this.b) != null && (str2 = this.c) != null) {
+            return new jb0(this.a, str, str2, this.d);
         }
-        if (!(obj instanceof q13)) {
-            return false;
+        StringBuilder sb = new StringBuilder();
+        if ((this.e & 1) == 0) {
+            sb.append(" platform");
         }
-        return this.a.equals(((ib0) ((q13) obj)).a);
-    }
-
-    public final int hashCode() {
-        return 1000003 ^ this.a.hashCode();
-    }
-
-    public final String toString() {
-        return h50.k(new StringBuilder("Log{content="), this.a, "}");
+        if (this.b == null) {
+            sb.append(" version");
+        }
+        if (this.c == null) {
+            sb.append(" buildVersion");
+        }
+        if ((this.e & 2) == 0) {
+            sb.append(" jailbroken");
+        }
+        une.b(os2.o("Missing required properties:", sb));
+        return null;
     }
 }

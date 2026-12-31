@@ -1,36 +1,34 @@
 // default package
 
-import org.telegram.ui.LaunchActivity;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class e76 implements ubf {
+public final /* synthetic */ class e76 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ oea b;
+    public final /* synthetic */ h76 b;
+    public final /* synthetic */ g76 c;
 
-    public /* synthetic */ e76(oea oeaVar, byte b) {
+    public /* synthetic */ e76(h76 h76Var, g76 g76Var, byte b) {
         this.a = b;
-        this.b = oeaVar;
+        this.b = h76Var;
+        this.c = g76Var;
     }
 
-    @Override // ubf
-    public final void a(Object obj) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        oea oeaVar = this.b;
-        String str = (String) obj;
+        g76 g76Var = this.c;
+        h76 h76Var = this.b;
         switch (b) {
             case 0:
-                String str2 = LaunchActivity.I1;
-                if (oeaVar != null && "paid".equals(str)) {
-                    oeaVar.run();
-                    break;
-                }
+                g76Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                h76Var.invalidate();
                 break;
             default:
-                if (oeaVar != null && "paid".equals(str)) {
-                    oeaVar.run();
-                    break;
-                }
+                h76Var.getClass();
+                g76Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                h76Var.invalidate();
                 break;
         }
     }

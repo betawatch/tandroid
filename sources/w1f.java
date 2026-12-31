@@ -1,22 +1,14 @@
 // default package
 
-import android.app.Activity;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class w1f extends h2f {
-    public final /* synthetic */ Runnable f2;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w1f(Activity activity, String str, String str2, CharSequence charSequence, ArrayList arrayList, g8c g8cVar, int i, boolean z, Runnable runnable) {
-        super(activity, str, str2, charSequence, arrayList, g8cVar, i, z, null);
-        this.f2 = runnable;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public enum w1f extends s3f {
+    public w1f() {
+        super("ScriptDataDoubleEscapeStart", 27);
     }
 
-    @Override // h2f, dz0, android.app.Dialog, android.content.DialogInterface, zh0
-    public final void dismiss() {
-        super.dismiss();
-        this.f2.run();
+    @Override // s3f
+    public final void c(c1f c1fVar, fl1 fl1Var) {
+        s3f.a(c1fVar, fl1Var, s3f.V, s3f.O);
     }
 }

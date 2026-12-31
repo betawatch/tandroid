@@ -1,107 +1,104 @@
 // default package
 
-import android.view.TextureView;
+import android.view.KeyEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.HashMap;
-import org.telegram.messenger.a;
+import android.webkit.WebChromeClient;
+import android.widget.FrameLayout;
 import org.telegram.ui.h;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class zv implements szf {
-    public final /* synthetic */ h a;
+public final class zv extends WebChromeClient {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ KeyEvent.Callback b;
 
-    public zv(h hVar) {
-        this.a = hVar;
+    public /* synthetic */ zv(KeyEvent.Callback callback, byte b) {
+        this.a = b;
+        this.b = callback;
     }
 
-    @Override // szf
-    public final TextureView b(View view, boolean z, float f, int i, boolean z2) {
-        h hVar = this.a;
-        l lVar = hVar.y;
-        if (z) {
-            lVar.V.addView(lVar.U, euh.c(-1.0f, -1));
-            lVar.V.setVisibility(0);
-            lVar.V.a(f, i);
-            lVar.J0 = hVar.b;
-            lVar.T.addView(view, euh.c(-1.0f, -1));
-            lVar.T.setVisibility(0);
-        } else {
-            lVar.V.removeView(lVar.U);
-            lVar.J0 = null;
-            lVar.V.setVisibility(8);
-            lVar.T.setVisibility(4);
-        }
-        return lVar.U;
-    }
-
-    @Override // szf
-    public final void d(float f) {
-        this.a.y.V.a(f, 0);
-    }
-
-    @Override // szf
-    public final void e() {
-        this.a.a.setVisibility(0);
-        this.a.b.setVisibility(4);
-        this.a.b.g(null, null, null, null, false);
-        HashMap hashMap = new HashMap();
-        hashMap.put("Referer", a.b.getPackageName());
-        h hVar = this.a;
-        hVar.a.loadUrl(hVar.w.url, hashMap);
-    }
-
-    @Override // szf
-    public final TextureView f(View view, boolean z, int i, int i2, boolean z2) {
-        return null;
-    }
-
-    @Override // szf
-    public final void g(vzf vzfVar, boolean z) {
-        l lVar = this.a.y;
-        if (!z) {
-            if (lVar.I0 == vzfVar) {
-                lVar.I0 = null;
-            }
-            try {
-                lVar.P.getWindow().clearFlags(128);
-                return;
-            } catch (Exception e) {
-                ug4.g(e, true);
-                return;
-            }
-        }
-        vzf vzfVar2 = lVar.I0;
-        if (vzfVar2 != null && vzfVar2 != vzfVar) {
-            vzfVar2.a.f0();
-            vzfVar2.n();
-            vzfVar2.j0.d(true, true);
-        }
-        lVar.I0 = vzfVar;
-        try {
-            lVar.P.getWindow().addFlags(128);
-        } catch (Exception e2) {
-            ug4.g(e2, true);
+    @Override // android.webkit.WebChromeClient
+    public final void onHideCustomView() {
+        byte b = this.a;
+        KeyEvent.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                super.onHideCustomView();
+                l lVar = ((h) callback).y;
+                if (lVar.S != null) {
+                    lVar.T.setVisibility(4);
+                    lVar.T.removeView(lVar.S);
+                    WebChromeClient.CustomViewCallback customViewCallback = lVar.W;
+                    if (customViewCallback != null && !customViewCallback.getClass().getName().contains(".chromium.")) {
+                        lVar.W.onCustomViewHidden();
+                    }
+                    lVar.S = null;
+                    break;
+                }
+                break;
+            default:
+                super.onHideCustomView();
+                px3 px3Var = (px3) callback;
+                FrameLayout frameLayout = px3Var.n1;
+                if (px3Var.m1 != null) {
+                    px3Var.b.setVisibility(0);
+                    frameLayout.setVisibility(4);
+                    frameLayout.removeView(px3Var.m1);
+                    WebChromeClient.CustomViewCallback customViewCallback2 = px3Var.o1;
+                    if (customViewCallback2 != null && !customViewCallback2.getClass().getName().contains(".chromium.")) {
+                        px3Var.o1.onCustomViewHidden();
+                    }
+                    px3Var.m1 = null;
+                    break;
+                }
+                break;
         }
     }
 
-    @Override // szf
-    public final ViewGroup h() {
-        return null;
+    @Override // android.webkit.WebChromeClient
+    public final void onShowCustomView(View view, WebChromeClient.CustomViewCallback customViewCallback) {
+        byte b = this.a;
+        KeyEvent.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                l lVar = ((h) callback).y;
+                if (lVar.S == null) {
+                    lVar.S = view;
+                    lVar.W = customViewCallback;
+                    pm.i3(new b1(this, (byte) 24), 100L);
+                    break;
+                } else {
+                    customViewCallback.onCustomViewHidden();
+                    break;
+                }
+            default:
+                px3 px3Var = (px3) callback;
+                FrameLayout frameLayout = px3Var.n1;
+                if (px3Var.m1 == null && !px3Var.C0()) {
+                    px3Var.A0();
+                    px3Var.m1 = view;
+                    px3Var.b.setVisibility(4);
+                    frameLayout.setVisibility(0);
+                    frameLayout.addView(view, g2i.c(-1.0f, -1));
+                    px3Var.o1 = customViewCallback;
+                    break;
+                } else {
+                    customViewCallback.onCustomViewHidden();
+                    break;
+                }
+        }
     }
 
-    @Override // szf
-    public final boolean i() {
-        return false;
-    }
-
-    @Override // szf
-    public final void c() {
-    }
-
-    @Override // szf
-    public final void a(boolean z, ozf ozfVar, float f, boolean z2) {
+    @Override // android.webkit.WebChromeClient
+    public final void onShowCustomView(View view, int i, WebChromeClient.CustomViewCallback customViewCallback) {
+        switch (this.a) {
+            case 0:
+                onShowCustomView(view, customViewCallback);
+                break;
+            default:
+                onShowCustomView(view, customViewCallback);
+                break;
+        }
     }
 }

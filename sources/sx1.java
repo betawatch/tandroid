@@ -1,84 +1,49 @@
 // default package
 
-import android.util.Property;
+import android.content.Context;
+import android.graphics.Paint;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class sx1 extends Property {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ChatActivityEnterView b;
+public final class sx1 extends oq0 {
+    public boolean s;
+    public final /* synthetic */ ChatActivityEnterView w;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sx1(ChatActivityEnterView chatActivityEnterView, byte b) {
-        super(Float.class, "attach_scale");
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = chatActivityEnterView;
-                super(Float.class, "emoji_button_alpha");
-                break;
-            case 2:
-                this.b = chatActivityEnterView;
-                super(Float.class, "attach_layout_translation_x");
-                break;
-            case 3:
-                this.b = chatActivityEnterView;
-                super(Float.class, "message_text_translation_x");
-                break;
-            case 4:
-                this.b = chatActivityEnterView;
-                super(Float.class, "emoji_button_scale");
-                break;
-            default:
-                this.b = chatActivityEnterView;
-                break;
+    public sx1(ChatActivityEnterView chatActivityEnterView, Context context) {
+        super(context);
+        this.w = chatActivityEnterView;
+        this.a = null;
+        Paint paint = new Paint(1);
+        this.d = paint;
+        this.f = true;
+        this.b = new n59((byte) 3);
+        pv pvVar = new pv((byte) 1, context, (Object) this);
+        this.c = pvVar;
+        pvVar.setOverScrollMode(2);
+        pvVar.setClipToPadding(false);
+        pvVar.setClipToOutline(true);
+        pvVar.l(new x(this, (byte) 8));
+        addView(pvVar);
+        paint.setColor(ave.v0(null, ave.rj, false));
+        cn0 cn0Var = this.r;
+        if (cn0Var != null) {
+            cn0Var.updateColors();
         }
+        invalidate();
+        setClipChildren(false);
+        this.s = false;
     }
 
-    @Override // android.util.Property
-    public final Object get(Object obj) {
-        byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        switch (b) {
-            case 0:
-                return Float.valueOf(chatActivityEnterView.I);
-            case 1:
-                return Float.valueOf(chatActivityEnterView.n);
-            case 2:
-                return Float.valueOf(chatActivityEnterView.y);
-            case 3:
-                return Float.valueOf(chatActivityEnterView.K);
-            default:
-                return Float.valueOf(chatActivityEnterView.h);
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.s) {
+            return;
         }
-    }
-
-    @Override // android.util.Property
-    public final void set(Object obj, Object obj2) {
-        byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        switch (b) {
-            case 0:
-                chatActivityEnterView.I = ((Float) obj2).floatValue();
-                chatActivityEnterView.z2();
-                break;
-            case 1:
-                chatActivityEnterView.n = ((Float) obj2).floatValue();
-                chatActivityEnterView.E2();
-                break;
-            case 2:
-                chatActivityEnterView.y = ((Float) obj2).floatValue();
-                chatActivityEnterView.z2();
-                break;
-            case 3:
-                chatActivityEnterView.K = ((Float) obj2).floatValue();
-                chatActivityEnterView.I2();
-                break;
-            default:
-                chatActivityEnterView.h = ((Float) obj2).floatValue();
-                chatActivityEnterView.E2();
-                break;
-        }
+        this.s = true;
+        float f = ChatActivityEnterView.s9;
+        this.w.C2();
     }
 }

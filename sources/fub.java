@@ -4,35 +4,39 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
 public final class fub extends TLObject {
-    public int no_activity_days;
-    public iub recipients;
-    public int shortcut_id;
-
-    public static fub a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (fub) TLObject.TLdeserialize("businessGreetingMessage", -451302485 != i ? null : new fub(), inputSerializedData, i, z);
-    }
+    public static final /* synthetic */ int a = 0;
+    public int date;
+    private int flags;
+    public bnc peer;
+    public long requested_by;
+    public boolean visible;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "businessGreetingMessage";
+        return "communityPeerRequest";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.shortcut_id = inputSerializedData.readInt32(z);
         int readInt32 = inputSerializedData.readInt32(z);
-        this.recipients = (iub) TLObject.TLdeserialize("businessRecipients", 554733559 != readInt32 ? null : new iub(), inputSerializedData, readInt32, z);
-        this.no_activity_days = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.visible = TLObject.hasFlag(readInt32, 1);
+        this.peer = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.requested_by = inputSerializedData.readInt64(z);
+        this.date = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-451302485);
-        outputSerializedData.writeInt32(this.shortcut_id);
-        this.recipients.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.no_activity_days);
+        outputSerializedData.writeInt32(2078997125);
+        int flag = TLObject.setFlag(this.flags, 1, this.visible);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.requested_by);
+        outputSerializedData.writeInt32(this.date);
     }
 }

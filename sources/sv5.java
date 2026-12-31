@@ -1,25 +1,29 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class sv5 extends c4 {
-    public static final Parcelable.Creator<sv5> CREATOR = new y41((byte) 22);
-    public final Bundle a;
+public class sv5 extends IOException {
+    public boolean a;
 
-    public sv5(Bundle bundle) {
-        bundle.getClass();
-        this.a = bundle;
+    public static sv5 a() {
+        return new sv5("Protocol message had invalid UTF-8.");
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = n0i.r(parcel, 20293);
-        n0i.b(parcel, 1, this.a);
-        n0i.s(parcel, r);
+    public static rv5 b() {
+        return new rv5("Protocol message tag had invalid wire type.");
+    }
+
+    public static sv5 c() {
+        return new sv5("CodedInputStream encountered a malformed varint.");
+    }
+
+    public static sv5 d() {
+        return new sv5("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+    }
+
+    public static sv5 e() {
+        return new sv5("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
     }
 }

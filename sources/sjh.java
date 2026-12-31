@@ -1,107 +1,38 @@
 // default package
 
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Iterator;
+import java.io.Serializable;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class sjh extends nlh {
-    public final org a;
+public final class sjh extends hki implements Serializable {
+    public final MessageDigest a;
     public final int b;
+    public final boolean c;
+    public final String d;
 
-    public sjh(org orgVar) {
-        orgVar.getClass();
-        this.a = orgVar;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            org orgVar2 = this.a;
-            if (i >= orgVar2.s) {
-                break;
+    public sjh() {
+        boolean z;
+        try {
+            MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
+            this.a = messageDigest;
+            this.b = messageDigest.getDigestLength();
+            this.d = "Hashing.sha256()";
+            try {
+                messageDigest.clone();
+                z = true;
+            } catch (CloneNotSupportedException unused) {
+                z = false;
             }
-            int a = ((nlh) orgVar2.get(i)).a();
-            if (i2 < a) {
-                i2 = a;
-            }
-            i++;
+            this.c = z;
+        } catch (NoSuchAlgorithmException e) {
+            xi7.j(e);
+            throw null;
         }
-        int i3 = i2 + 1;
-        this.b = i3;
-        if (i3 > 8) {
-            throw new rm2("Exceeded cutoff limit for max depth of cbor value");
-        }
-    }
-
-    @Override // nlh
-    public final int a() {
-        return this.b;
-    }
-
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        org orgVar = this.a;
-        int i = orgVar.s;
-        nlh nlhVar = (nlh) obj;
-        int zza = nlhVar.zza();
-        int c = nlh.c(Byte.MIN_VALUE);
-        if (c != zza) {
-            return c - nlhVar.zza();
-        }
-        org orgVar2 = ((sjh) nlhVar).a;
-        int i2 = orgVar2.s;
-        if (i != i2) {
-            return i - i2;
-        }
-        for (int i3 = 0; i3 < i; i3++) {
-            int compareTo = ((nlh) orgVar.get(i3)).compareTo((nlh) orgVar2.get(i3));
-            if (compareTo != 0) {
-                return compareTo;
-            }
-        }
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || sjh.class != obj.getClass()) {
-            return false;
-        }
-        return this.a.equals(((sjh) obj).a);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(nlh.c(Byte.MIN_VALUE)), this.a});
     }
 
     public final String toString() {
-        org orgVar = this.a;
-        if (orgVar.isEmpty()) {
-            return "[]";
-        }
-        ArrayList arrayList = new ArrayList();
-        int i = orgVar.s;
-        for (int i2 = 0; i2 < i; i2++) {
-            arrayList.add(((nlh) orgVar.get(i2)).toString().replace("\n", "\n  "));
-        }
-        StringBuilder sb = new StringBuilder("[\n  ");
-        Iterator it = arrayList.iterator();
-        try {
-            if (it.hasNext()) {
-                sb.append(vgf.a(it.next()));
-                while (it.hasNext()) {
-                    sb.append((CharSequence) ",\n  ");
-                    sb.append(vgf.a(it.next()));
-                }
-            }
-            sb.append("\n]");
-            return sb.toString();
-        } catch (IOException e) {
-            dn7.j(e);
-            return null;
-        }
+        return this.d;
     }
 }

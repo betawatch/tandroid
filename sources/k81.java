@@ -1,18 +1,20 @@
 // default package
 
-import android.content.Context;
-import android.view.ViewGroup;
+import java.io.File;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class k81 extends h81 {
-    public final /* synthetic */ t81 d;
+public final class k81 {
+    public final File a;
+    public long b;
+    public long c;
+    public byte d;
+    public rs5 e;
+    public z77 f;
+    public int g;
+    public int h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k81(t81 t81Var, Context context) {
-        super(context);
-        this.d = t81Var;
-        ((ViewGroup.MarginLayoutParams) this.a.getLayoutParams()).topMargin = nm.M(5.0f);
-        this.a.setOnClickListener(new j1(this, (byte) 29));
+    public k81(File file) {
+        this.a = file;
     }
 }

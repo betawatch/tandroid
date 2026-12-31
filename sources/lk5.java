@@ -1,6 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public interface lk5 {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class lk5 extends ok5 {
+    public final boolean x;
+    public final boolean y;
+
+    public lk5(String str, nk5 nk5Var, long j, int i, long j2, ht3 ht3Var, String str2, String str3, long j3, long j4, boolean z, boolean z2, boolean z3) {
+        super(str, nk5Var, j, i, j2, ht3Var, str2, str3, j3, j4, z);
+        this.x = z2;
+        this.y = z3;
+    }
 }

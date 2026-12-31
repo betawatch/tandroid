@@ -5,18 +5,18 @@ import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class d0 extends bh9 {
+public final class d0 extends qb9 {
     public Context c;
     public ArrayList d;
 
-    @Override // bh9
-    public final boolean D(ci9 ci9Var) {
+    @Override // qb9
+    public final boolean D(rc9 rc9Var) {
         return true;
     }
 
-    @Override // gh9
+    @Override // vb9
     public final int b() {
         ArrayList arrayList = this.d;
         if (arrayList.isEmpty()) {
@@ -25,35 +25,35 @@ public final class d0 extends bh9 {
         return arrayList.size() + 1;
     }
 
-    @Override // gh9
+    @Override // vb9
     public final int d(int i) {
         return i == 0 ? 1 : 0;
     }
 
-    @Override // gh9
-    public final void t(ci9 ci9Var, int i) {
-        if (ci9Var.f == 0) {
-            cne cneVar = (cne) ((ArrayList) this.d.get(i - 1)).get(0);
-            int c = cneVar.e == yle.ye ? 0 : cneVar.c();
-            wie wieVar = (wie) ci9Var.a;
-            wieVar.a.setText(y3i.c(cneVar.e));
-            wieVar.b = c;
-            wieVar.setWillNotDraw(c == 0);
-            wieVar.invalidate();
+    @Override // vb9
+    public final void t(rc9 rc9Var, int i) {
+        if (rc9Var.f == 0) {
+            dwe dweVar = (dwe) ((ArrayList) this.d.get(i - 1)).get(0);
+            int c = dweVar.e == ave.ye ? 0 : dweVar.c();
+            yre yreVar = (yre) rc9Var.a;
+            yreVar.a.setText(vci.c(dweVar.e));
+            yreVar.b = c;
+            yreVar.setWillNotDraw(c == 0);
+            yreVar.invalidate();
         }
     }
 
-    @Override // gh9
-    public final ci9 x(ViewGroup viewGroup, int i) {
-        View wieVar;
+    @Override // vb9
+    public final rc9 x(ViewGroup viewGroup, int i) {
+        View yreVar;
         Context context = this.c;
         if (i != 0) {
-            wieVar = new View(context);
-            wieVar.setLayoutParams(new oh9(-1, nm.M(56.0f)));
+            yreVar = new View(context);
+            yreVar.setLayoutParams(new dc9(-1, pm.M(56.0f)));
         } else {
-            wieVar = new wie(context);
-            wieVar.setLayoutParams(new oh9(-1, -2));
+            yreVar = new yre(context);
+            yreVar.setLayoutParams(new dc9(-1, -2));
         }
-        return new mg9(wieVar);
+        return new bb9(yreVar);
     }
 }

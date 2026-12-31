@@ -1,141 +1,84 @@
 // default package
 
-import android.database.Cursor;
-import android.database.sqlite.SQLiteDatabase;
-import android.database.sqlite.SQLiteDatabaseLockedException;
-import android.os.SystemClock;
-import android.util.Base64;
-import j$.util.Objects;
-import java.io.Closeable;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Iterator;
+import android.app.Activity;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class a2a implements Closeable {
-    public static final w64 f = new w64("proto");
-    public final g4a a;
-    public final jl2 b;
-    public final jl2 c;
-    public final ub0 d;
-    public final e79 e;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class a2a extends FrameLayout {
+    public static final /* synthetic */ int H = 0;
+    public final Paint a;
+    public final Paint b;
+    public final RectF c;
+    public final xze d;
+    public boolean e;
+    public long f;
+    public long h;
+    public final a79 n;
+    public final TextPaint r;
+    public StaticLayout s;
+    public float w;
+    public float x;
+    public final /* synthetic */ SecretMediaViewer y;
 
-    public a2a(jl2 jl2Var, jl2 jl2Var2, ub0 ub0Var, g4a g4aVar, e79 e79Var) {
-        this.a = g4aVar;
-        this.b = jl2Var;
-        this.c = jl2Var2;
-        this.d = ub0Var;
-        this.e = e79Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a2a(SecretMediaViewer secretMediaViewer, Activity activity) {
+        super(activity);
+        this.y = secretMediaViewer;
+        this.c = new RectF();
+        this.d = new xze();
+        this.r = new TextPaint(1);
+        setWillNotDraw(false);
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setStrokeWidth(pm.M(1.5f));
+        paint.setColor(-1644826);
+        Paint.Cap cap = Paint.Cap.ROUND;
+        paint.setStrokeCap(cap);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        Paint paint2 = new Paint(1);
+        this.a = paint2;
+        paint2.setStyle(style);
+        paint2.setStrokeCap(cap);
+        paint2.setColor(-1644826);
+        paint2.setStrokeWidth(pm.M(2.0f));
+        new Paint(1).setColor(2130706432);
+        a79 a79Var = new a79(R.raw.fire_on, pm.M(16.0f), pm.M(16.0f));
+        this.n = a79Var;
+        a79Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        a79Var.N(this);
+        a79Var.start();
     }
 
-    public static Long b(SQLiteDatabase sQLiteDatabase, vc0 vc0Var) {
-        StringBuilder sb = new StringBuilder("backend_name = ? and priority = ?");
-        ArrayList arrayList = new ArrayList(Arrays.asList(vc0Var.a, String.valueOf(xw8.a(vc0Var.c))));
-        byte[] bArr = vc0Var.b;
-        if (bArr != null) {
-            sb.append(" and extras = ?");
-            arrayList.add(Base64.encodeToString(bArr, 0));
-        } else {
-            sb.append(" and extras is null");
-        }
-        Cursor query = sQLiteDatabase.query("transport_contexts", new String[]{"_id"}, sb.toString(), (String[]) arrayList.toArray(new String[0]), null, null, null);
-        try {
-            return !query.moveToNext() ? null : Long.valueOf(query.getLong(0));
-        } finally {
-            query.close();
-        }
+    /*  JADX ERROR: NullPointerException in pass: LoopRegionVisitor
+        java.lang.NullPointerException
+        */
+    @Override // android.view.View
+    public final void onDraw(android.graphics.Canvas r15) {
+        /*
+            Method dump skipped, instructions count: 213
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: a2a.onDraw(android.graphics.Canvas):void");
     }
 
-    public static String j(Iterable iterable) {
-        StringBuilder sb = new StringBuilder("(");
-        Iterator it = iterable.iterator();
-        while (it.hasNext()) {
-            sb.append(((ic0) it.next()).a);
-            if (it.hasNext()) {
-                sb.append(',');
-            }
-        }
-        sb.append(')');
-        return sb.toString();
-    }
-
-    public static Object l(Cursor cursor, y1a y1aVar) {
-        try {
-            return y1aVar.apply(cursor);
-        } finally {
-            cursor.close();
-        }
-    }
-
-    public final SQLiteDatabase a() {
-        g4a g4aVar = this.a;
-        Objects.requireNonNull(g4aVar);
-        jl2 jl2Var = this.c;
-        long f2 = jl2Var.f();
-        while (true) {
-            try {
-                return g4aVar.getWritableDatabase();
-            } catch (SQLiteDatabaseLockedException e) {
-                if (jl2Var.f() >= this.d.c + f2) {
-                    throw new erb("Timed out while trying to open db.", e);
-                }
-                SystemClock.sleep(50L);
-            }
-        }
-    }
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        this.a.close();
-    }
-
-    public final Object d(y1a y1aVar) {
-        SQLiteDatabase a = a();
-        a.beginTransaction();
-        try {
-            Object apply = y1aVar.apply(a);
-            a.setTransactionSuccessful();
-            return apply;
-        } finally {
-            a.endTransaction();
-        }
-    }
-
-    public final ArrayList e(SQLiteDatabase sQLiteDatabase, vc0 vc0Var, int i) {
-        ArrayList arrayList = new ArrayList();
-        Long b = b(sQLiteDatabase, vc0Var);
-        if (b == null) {
-            return arrayList;
-        }
-        l(sQLiteDatabase.query("events", new String[]{"_id", "transport_name", "timestamp_ms", "uptime_ms", "payload_encoding", "payload", "code", "inline", "product_id", "pseudonymous_id", "experiment_ids_clear_blob", "experiment_ids_encrypted_blob"}, "context_id = ?", new String[]{b.toString()}, null, null, null, String.valueOf(i)), new ue8((Object) this, (Object) arrayList, (Object) vc0Var, (byte) 9));
-        return arrayList;
-    }
-
-    public final void f(long j, tl6 tl6Var, String str) {
-        d(new hu0((Object) str, (Object) tl6Var, j, (byte) 8));
-    }
-
-    public final Object i(frb frbVar) {
-        SQLiteDatabase a = a();
-        jl2 jl2Var = this.c;
-        long f2 = jl2Var.f();
-        while (true) {
-            try {
-                a.beginTransaction();
-                try {
-                    Object h = frbVar.h();
-                    a.setTransactionSuccessful();
-                    return h;
-                } finally {
-                    a.endTransaction();
-                }
-            } catch (SQLiteDatabaseLockedException e) {
-                if (jl2Var.f() >= this.d.c + f2) {
-                    throw new erb("Timed out while trying to acquire the lock.", e);
-                }
-                SystemClock.sleep(50L);
-            }
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        float measuredWidth = getMeasuredWidth() - pm.M(35.0f);
+        float measuredHeight = getMeasuredHeight() / 2.0f;
+        float O = pm.O(10.5f);
+        this.c.set(measuredWidth - O, measuredHeight - O, measuredWidth + O, O + measuredHeight);
+        setPivotX(measuredWidth);
+        setPivotY(measuredHeight);
     }
 }

@@ -1,151 +1,328 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import android.view.ViewTreeObserver;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class dd extends FrameLayout {
-    public final ule a;
-    public final cg0 b;
-    public final sd0 c;
-    public final an d;
-    public final TextView e;
-    public final TextView f;
-    public final ImageView h;
-    public final ImageView n;
-    public boolean r;
+public final class dd implements y57 {
+    public final zc H;
+    public String I;
+    public final ArrayList J;
+    public String K;
+    public String L;
+    public boolean M;
+    public boolean N;
+    public int O;
+    public String P;
+    public final ArrayList Q;
+    public String R;
+    public boolean S;
+    public final ArrayList T;
+    public final b1 U;
+    public final ArrayList V;
+    public final int a;
+    public final View b;
+    public final yoa c;
+    public final wue d;
+    public final hm2 e;
+    public final ActionBarPopupWindow$ActionBarPopupWindowLayout f;
+    public boolean h;
+    public Drawable n;
+    public final int[] r = new int[2];
+    public int s = TLObject.FLAG_31;
+    public final gc w = new gc(this, 0);
+    public ViewTreeObserver x;
+    public final oc y;
 
-    public dd(int i, ule uleVar, Context context) {
-        super(context);
-        sd0 sd0Var = new sd0((ule) null);
-        this.c = sd0Var;
-        this.a = uleVar;
-        cg0 cg0Var = new cg0(context);
-        this.b = cg0Var;
-        cg0Var.setRoundRadius(nm.M(8.0f));
-        sd0Var.r = nm.M(8.0f);
-        addView(cg0Var, euh.d(28, 28.0f, (fj6.a0 ? 5 : 3) | 16, 15.0f, 0.0f, 15.0f, 0.0f));
-        an anVar = new an(nm.M(28.0f), 7, cg0Var, false);
-        this.d = anVar;
-        anVar.y = Integer.valueOf(i);
-        LinearLayout j = y69.j(context, 1);
-        TextView textView = new TextView(context);
-        this.e = textView;
-        textView.setTextSize(1, 16.0f);
-        textView.setTextColor(yle.u0(yle.A6, uleVar));
-        textView.setSingleLine();
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setGravity(fj6.a0 ? 5 : 3);
-        j.addView(textView, euh.o(-1, -2));
-        TextView textView2 = new TextView(context);
-        this.f = textView2;
-        textView2.setTextSize(1, 13.0f);
-        textView2.setTextColor(yle.u0(yle.s6, uleVar));
-        textView2.setSingleLine();
-        textView2.setEllipsize(truncateAt);
-        textView2.setGravity(fj6.a0 ? 5 : 3);
-        j.addView(textView2, euh.k(0.0f, 2.0f, 0.0f, 0.0f, -1, -2));
-        boolean z = fj6.a0;
-        addView(j, euh.d(-1, -2.0f, 23, z ? 56.0f : 61.0f, 0.0f, z ? 61.0f : 56.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.h = imageView;
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        imageView.setImageResource(R.drawable.checkbig);
-        int u0 = yle.u0(yle.vi, uleVar);
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-        imageView.setColorFilter(new PorterDuffColorFilter(u0, mode));
-        addView(imageView, euh.d(24, 24.0f, (fj6.a0 ? 3 : 5) | 16, 18.0f, 0.0f, 18.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        this.n = imageView2;
-        imageView2.setScaleType(scaleType);
-        imageView2.setImageResource(R.drawable.msg_arrowright);
-        imageView2.setColorFilter(new PorterDuffColorFilter(yle.u0(yle.g6, uleVar), mode));
-        if (fj6.a0) {
-            imageView2.setScaleX(-1.0f);
-        }
-        addView(imageView2, euh.d(24, 24.0f, (fj6.a0 ? 3 : 5) | 16, 14.0f, 0.0f, 14.0f, 0.0f));
-        setWillNotDraw(false);
+    public dd(int i, View view, hm2 hm2Var, wue wueVar) {
+        this.a = i;
+        this.b = view;
+        this.e = hm2Var;
+        this.c = (yoa) hm2Var.b;
+        this.d = wueVar;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(0, 4, wueVar, view.getContext());
+        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.J = new ArrayList();
+        this.K = "";
+        this.O = -1;
+        this.Q = new ArrayList();
+        this.T = new ArrayList();
+        this.U = new b1(this, (byte) 8);
+        this.V = new ArrayList();
+        this.y = oc.c(i);
+        zc zcVar = new zc(this, view.getContext());
+        this.H = zcVar;
+        actionBarPopupWindow$ActionBarPopupWindowLayout.a(zcVar, g2i.o(ws7.m4, -2));
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:13:0x005b  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0065  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x005d  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(t7d t7dVar, String str, boolean z, boolean z2, boolean z3, boolean z4) {
-        if (t7dVar != null) {
-            str = t7dVar.title;
-        }
-        String str2 = str;
-        this.e.setText(str2);
-        TextView textView = this.f;
-        if (t7dVar == null) {
-            textView.setText("");
-        } else if (z || !t7dVar.models_searchable) {
-            textView.setText(t7dVar.vendor);
-        } else {
-            textView.setText(fj6.M0(2131754274, null));
-        }
-        cg0 cg0Var = this.b;
-        an anVar = this.d;
-        if (t7dVar != null) {
-            long j = t7dVar.icon_emoji_id;
-            if (j != 0) {
-                anVar.j(j, false);
-                cg0Var.setImageDrawable(anVar);
-                this.h.setVisibility(!z2 ? 0 : 8);
-                this.n.setVisibility(z3 ? 0 : 8);
-                this.r = z4;
-                invalidate();
+    public static tfd e(String str, ArrayList arrayList) {
+        for (int i = 0; i < arrayList.size(); i++) {
+            if (TextUtils.equals(((tfd) arrayList.get(i)).id, str)) {
+                return (tfd) arrayList.get(i);
             }
         }
-        anVar.i(null, false);
-        long hashCode = str2 != null ? str2.hashCode() : 0L;
-        sd0 sd0Var = this.c;
-        sd0Var.j(hashCode, str2, null, null);
-        cg0Var.setImageDrawable(sd0Var);
-        this.h.setVisibility(!z2 ? 0 : 8);
-        this.n.setVisibility(z3 ? 0 : 8);
-        this.r = z4;
-        invalidate();
+        return null;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.d.a();
+    @Override // y57
+    public final boolean a() {
+        return false;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.d.b();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.r) {
-            canvas.drawLine(fj6.a0 ? 0.0f : nm.M(61.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (fj6.a0 ? nm.M(61.0f) : 0), getMeasuredHeight() - 1, yle.V0(this.a));
+    @Override // y57
+    public final void b(yoa yoaVar, t7 t7Var) {
+        boolean z;
+        boolean z2 = this.h;
+        boolean z3 = yoaVar != null;
+        this.h = z3;
+        float f = z3 ? 0.0f : 1.0f;
+        View view = this.b;
+        view.setAlpha(f);
+        int i = wc.h;
+        if (ave.q1(0.06f, ave.u0(ave.Fe, this.d)) != 0 && (z = this.h) != z2) {
+            if (z) {
+                this.n = view.getBackground();
+                view.setBackground(null);
+            } else {
+                Drawable drawable = this.n;
+                if (drawable != null) {
+                    view.setBackground(drawable);
+                    this.n = null;
+                }
+            }
         }
+        ViewTreeObserver viewTreeObserver = this.x;
+        gc gcVar = this.w;
+        if (viewTreeObserver != null) {
+            if (viewTreeObserver.isAlive()) {
+                this.x.removeOnPreDrawListener(gcVar);
+            }
+            this.x = null;
+        }
+        if (this.h) {
+            int[] iArr = this.r;
+            view.getLocationInWindow(iArr);
+            this.s = iArr[1];
+            ViewTreeObserver viewTreeObserver2 = view.getViewTreeObserver();
+            this.x = viewTreeObserver2;
+            viewTreeObserver2.addOnPreDrawListener(gcVar);
+        }
+        if (this.h) {
+            return;
+        }
+        zc zcVar = this.H;
+        if (zcVar.a.isFocused()) {
+            pm.x1(zcVar.a);
+        }
+        zcVar.a.clearFocus();
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(60.0f) + (this.r ? 1 : 0), TLObject.FLAG_30));
+    @Override // y57
+    public final boolean c(t7 t7Var, RectF rectF) {
+        View view = this.b;
+        rectF.set(0.0f, 0.0f, view.getWidth(), view.getHeight());
+        return true;
+    }
+
+    @Override // y57
+    public final boolean d() {
+        return true;
+    }
+
+    @Override // y57
+    public final boolean f() {
+        return false;
+    }
+
+    @Override // y57
+    public final boolean g(t7 t7Var) {
+        return false;
+    }
+
+    @Override // y57
+    public final int getButtonsGlassBackgroundColor() {
+        return ((ar1) this.e.f).j();
+    }
+
+    @Override // y57
+    public final um0 getButtonsGlassColorProvider() {
+        return (ar1) this.e.f;
+    }
+
+    @Override // y57
+    public final int getMenuAnchorTint() {
+        int i = wc.h;
+        return ave.q1(0.06f, ave.u0(ave.Fe, this.d));
+    }
+
+    @Override // y57
+    public final int getMenuDimAlpha() {
+        return 51;
+    }
+
+    @Override // y57
+    public final int getMenuExtraBelow() {
+        return 0;
+    }
+
+    @Override // y57
+    public final um0 getMenuGlassColorProvider() {
+        return (um0) this.e.e;
+    }
+
+    @Override // y57
+    public final View getMenuHostView() {
+        return this.b;
+    }
+
+    @Override // y57
+    public final int getMenuLiftedClipTop() {
+        return 0;
+    }
+
+    @Override // y57
+    public final View getMenuLiftedView() {
+        return null;
+    }
+
+    @Override // y57
+    public final int getMenuMaxHeight() {
+        return 0;
+    }
+
+    @Override // y57
+    public final wue getMenuResourcesProvider() {
+        return this.d;
+    }
+
+    @Override // y57
+    public final int getMenuRise() {
+        return 0;
+    }
+
+    @Override // y57
+    public final int getMenuShiftX() {
+        return 0;
+    }
+
+    @Override // y57
+    public final int getMenuShiftY() {
+        return 0;
+    }
+
+    @Override // y57
+    public final View getMenuView() {
+        return this.b;
+    }
+
+    @Override // y57
+    public final yoa getOpenMenuOverlay() {
+        if (this.h) {
+            return this.c;
+        }
+        return null;
+    }
+
+    @Override // y57
+    public final boolean h() {
+        return true;
+    }
+
+    @Override // y57
+    public final boolean i() {
+        return false;
+    }
+
+    @Override // y57
+    public final /* synthetic */ float j(RectF rectF) {
+        zo6.b(this, rectF);
+        return 0.0f;
+    }
+
+    @Override // y57
+    public final boolean k() {
+        return true;
+    }
+
+    @Override // y57
+    public final boolean l(t7 t7Var) {
+        return true;
+    }
+
+    @Override // y57
+    public final cn0 m(yoa yoaVar) {
+        hm2 hm2Var = this.e;
+        cn0 c = ((en0) hm2Var.c).c(yoaVar, null, false);
+        c.q((um0) hm2Var.e);
+        qp8.s(c, pm.M(22.0f), 6.0f);
+        return c;
+    }
+
+    @Override // y57
+    public final boolean n() {
+        return false;
+    }
+
+    public final void o(boolean z) {
+        String str;
+        zc zcVar = this.H;
+        byte b = 0;
+        if (z) {
+            pm.r(this.U);
+            if (this.O >= 0) {
+                ConnectionsManager.getInstance(this.a).cancelRequest(this.O, true);
+                this.O = -1;
+            }
+            ArrayList arrayList = this.J;
+            arrayList.clear();
+            this.L = null;
+            this.M = false;
+            this.N = false;
+            if (TextUtils.isEmpty(this.K)) {
+                ArrayList arrayList2 = this.Q;
+                if (!arrayList2.isEmpty()) {
+                    arrayList.addAll(arrayList2);
+                    this.L = this.R;
+                    this.M = this.S;
+                    zcVar.c();
+                    return;
+                }
+            }
+        }
+        if (this.N || this.M || (str = this.I) == null) {
+            return;
+        }
+        this.N = true;
+        String str2 = this.K;
+        String str3 = this.L;
+        ye2 ye2Var = new ye2((Object) this, (Object) str2, (byte) 2);
+        oc ocVar = this.y;
+        ocVar.getClass();
+        tzd tzdVar = new tzd();
+        tzdVar.provider = str;
+        if (TextUtils.isEmpty(str2)) {
+            str2 = null;
+        }
+        tzdVar.query = str2;
+        tzdVar.offset = TextUtils.isEmpty(str3) ? null : str3;
+        tzdVar.limit = 20;
+        this.O = ConnectionsManager.getInstance(ocVar.a).sendRequestTyped(tzdVar, new mc(b), ye2Var);
+        zcVar.c();
+    }
+
+    @Override // y57
+    public final void setMenuGlassFrostedProgress(float f) {
+        h45 h45Var = (h45) this.e.d;
+        if (h45Var != null) {
+            h45Var.l(f);
+        }
     }
 }

@@ -1,160 +1,77 @@
 // default package
 
-import android.os.SystemClock;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewConfiguration;
+import android.graphics.Bitmap;
+import java.util.Map;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class ot4 implements View.OnTouchListener, View.OnAttachStateChangeListener {
-    public final float a;
-    public final int b;
-    public final int c;
-    public final View d;
-    public nt4 e;
-    public nt4 f;
-    public boolean h;
-    public int n;
-    public final int[] r = new int[2];
+public final /* synthetic */ class ot4 implements ru4 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public ot4(View view) {
-        this.d = view;
-        view.setLongClickable(true);
-        view.addOnAttachStateChangeListener(this);
-        this.a = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
-        int tapTimeout = ViewConfiguration.getTapTimeout();
-        this.b = tapTimeout;
-        this.c = (ViewConfiguration.getLongPressTimeout() + tapTimeout) / 2;
+    public /* synthetic */ ot4(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void a() {
-        nt4 nt4Var = this.f;
-        View view = this.d;
-        if (nt4Var != null) {
-            view.removeCallbacks(nt4Var);
-        }
-        nt4 nt4Var2 = this.e;
-        if (nt4Var2 != null) {
-            view.removeCallbacks(nt4Var2);
-        }
-    }
-
-    public abstract vta b();
-
-    public abstract boolean c();
-
-    public boolean d() {
-        vta b = b();
-        if (b == null || !b.a()) {
-            return true;
-        }
-        b.dismiss();
-        return true;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x0057, code lost:
-    
-        if (r14 != false) goto L21;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:35:0x0076, code lost:
-    
-        if (r4 != 3) goto L53;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x00f4  */
-    @Override // android.view.View.OnTouchListener
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        boolean z;
-        lv3 f;
-        boolean z2 = this.h;
-        View view2 = this.d;
-        if (z2) {
-            vta b = b();
-            if (b != null && b.a() && (f = b.f()) != null && f.isShown()) {
-                MotionEvent obtainNoHistory = MotionEvent.obtainNoHistory(motionEvent);
-                int[] iArr = this.r;
-                view2.getLocationOnScreen(iArr);
-                obtainNoHistory.offsetLocation(iArr[0], iArr[1]);
-                f.getLocationOnScreen(iArr);
-                obtainNoHistory.offsetLocation(-iArr[0], -iArr[1]);
-                boolean b2 = f.b(this.n, obtainNoHistory);
-                obtainNoHistory.recycle();
-                int actionMasked = motionEvent.getActionMasked();
-                boolean z3 = (actionMasked == 1 || actionMasked == 3) ? false : true;
-                if (b2) {
+    @Override // ru4
+    public final Object apply(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                st4 st4Var = (st4) obj2;
+                e8f e8fVar = (e8f) obj;
+                if (e8fVar == null) {
+                    return null;
                 }
-            }
-            if (d()) {
-                z = false;
-            }
-            z = true;
-        } else {
-            if (view2.isEnabled()) {
-                int actionMasked2 = motionEvent.getActionMasked();
-                if (actionMasked2 != 0) {
-                    if (actionMasked2 != 1) {
-                        if (actionMasked2 == 2) {
-                            int findPointerIndex = motionEvent.findPointerIndex(this.n);
-                            if (findPointerIndex >= 0) {
-                                float x = motionEvent.getX(findPointerIndex);
-                                float y = motionEvent.getY(findPointerIndex);
-                                float f2 = this.a;
-                                float f3 = -f2;
-                                if (x < f3 || y < f3 || x >= (view2.getRight() - view2.getLeft()) + f2 || y >= (view2.getBottom() - view2.getTop()) + f2) {
-                                    a();
-                                    view2.getParent().requestDisallowInterceptTouchEvent(true);
-                                    if (c()) {
-                                        z = true;
-                                        if (z) {
-                                            long uptimeMillis = SystemClock.uptimeMillis();
-                                            MotionEvent obtain = MotionEvent.obtain(uptimeMillis, uptimeMillis, 3, 0.0f, 0.0f, 0);
-                                            view2.onTouchEvent(obtain);
-                                            obtain.recycle();
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    a();
-                } else {
-                    this.n = motionEvent.getPointerId(0);
-                    nt4 nt4Var = this.e;
-                    if (nt4Var == null) {
-                        nt4Var = new nt4(this, (byte) 0);
-                        this.e = nt4Var;
-                    }
-                    view2.postDelayed(nt4Var, this.b);
-                    nt4 nt4Var2 = this.f;
-                    if (nt4Var2 == null) {
-                        nt4Var2 = new nt4(this, (byte) 1);
-                        this.f = nt4Var2;
-                    }
-                    view2.postDelayed(nt4Var2, this.c);
+                if ((st4Var.b & 2048) == 0 || !zk2.f(e8fVar.g)) {
+                    return e8fVar;
                 }
-            }
-            z = false;
-            if (z) {
-            }
+                return null;
+            case 1:
+                q56 q56Var = (q56) obj2;
+                Map.Entry entry = (Map.Entry) obj;
+                q56Var.getClass();
+                entry.getClass();
+                return new xo6(entry, q56Var);
+            case 2:
+                jl7 jl7Var = (jl7) obj2;
+                e8f e8fVar2 = (e8f) obj;
+                if (e8fVar2 == null) {
+                    return null;
+                }
+                if ((jl7Var.b & 1024) == 0 || !zk2.f(e8fVar2.g)) {
+                    return e8fVar2;
+                }
+                return null;
+            case 3:
+                Bitmap bitmap = (Bitmap) obj;
+                int height = bitmap.getHeight();
+                int width = bitmap.getWidth();
+                sr5 sr5Var = (sr5) ((xc9) obj2).c;
+                if (!sr5Var.a(Math.max(height, width))) {
+                    return bitmap;
+                }
+                if (sr5Var.a(height)) {
+                    height--;
+                }
+                if (sr5Var.a(width)) {
+                    width--;
+                }
+                return rz.r(Bitmap.createScaledBitmap(bitmap, width, height, true));
+            default:
+                Bitmap bitmap2 = (Bitmap) obj;
+                int width2 = bitmap2.getWidth();
+                int i = ((pe) obj2).b;
+                if (width2 > i || bitmap2.getHeight() > i) {
+                    float f = i;
+                    float width3 = bitmap2.getWidth();
+                    float height2 = bitmap2.getHeight();
+                    float min = Math.min(f / width3, f / height2);
+                    bitmap2 = Bitmap.createScaledBitmap(bitmap2, (int) (width3 * min), (int) (height2 * min), true);
+                }
+                return rz.r(bitmap2);
         }
-        this.h = z;
-        return z || z2;
-    }
-
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        this.h = false;
-        this.n = -1;
-        nt4 nt4Var = this.e;
-        if (nt4Var != null) {
-            this.d.removeCallbacks(nt4Var);
-        }
-    }
-
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
     }
 }

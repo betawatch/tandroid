@@ -1,47 +1,133 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
+import android.app.BroadcastOptions;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Looper;
+import android.os.Message;
+import android.os.Messenger;
+import android.os.RemoteException;
+import android.util.Log;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class bu9 extends tt9 {
-    public final Paint c0;
+public final class bu9 {
+    public static int h;
+    public static PendingIntent i;
+    public static final Pattern j = Pattern.compile("\\|ID\\|([^|]+)\\|:?+(.*)");
+    public final Context b;
+    public final eui c;
+    public final ScheduledThreadPoolExecutor d;
+    public Messenger f;
+    public u0h g;
+    public final zoa a = new zoa(0);
+    public final Messenger e = new Messenger(new uui(this, Looper.getMainLooper()));
 
-    public bu9(xu9 xu9Var, Rect rect, int i) {
-        super(xu9Var, rect, i);
-        this.c0 = new Paint(1);
+    public bu9(Context context) {
+        this.b = context;
+        this.c = new eui(context);
+        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = new ScheduledThreadPoolExecutor(1, new yv7("fcm-rpc-timeout-executor"));
+        scheduledThreadPoolExecutor.setKeepAliveTime(60L, TimeUnit.SECONDS);
+        scheduledThreadPoolExecutor.allowCoreThreadTimeOut(true);
+        this.d = scheduledThreadPoolExecutor;
     }
 
-    @Override // tt9
-    public final int J() {
-        Rect rect = this.b;
-        return nm.M(12.0f) + rect.top + rect.bottom;
+    public static synchronized void a(Context context, Intent intent) {
+        synchronized (bu9.class) {
+            PendingIntent pendingIntent = i;
+            if (pendingIntent == null) {
+                Intent intent2 = new Intent();
+                intent2.setPackage("com.google.example.invalidpackage");
+                pendingIntent = PendingIntent.getBroadcast(context, 0, intent2, loi.a);
+                i = pendingIntent;
+            }
+            intent.putExtra("app", pendingIntent);
+        }
     }
 
-    @Override // tt9
-    public final int L() {
-        return nm.M(32.0f);
+    public static synchronized String c() {
+        String num;
+        synchronized (bu9.class) {
+            int i2 = h;
+            h = i2 + 1;
+            num = Integer.toString(i2);
+        }
+        return num;
     }
 
-    @Override // tt9
-    public final void X(Canvas canvas) {
-        xu9 xu9Var = this.a;
-        int i = xu9Var.C;
-        int i2 = xu9Var.S;
-        int i3 = i + i2 + xu9Var.T;
-        Rect rect = this.b;
-        int i4 = rect.left;
-        int i5 = ((i3 - i4) - rect.right) / 2;
-        float f = (((r1 - i5) / 2.0f) - i2) + i4;
-        float M = (nm.M(12.0f) - nm.M(1.0f)) / 2.0f;
-        int u0 = yle.u0(xu9Var.D() ? yle.fl : yle.el, xu9Var.D);
-        Paint paint = this.c0;
-        paint.setColor(u0);
-        RectF rectF = nm.P;
-        rectF.set(f, M, i5 + f, nm.M(1.0f) + M);
-        canvas.drawRoundRect(rectF, nm.M(0.5f), nm.M(0.5f), paint);
+    public final void b(String str, Bundle bundle) {
+        zoa zoaVar = this.a;
+        synchronized (zoaVar) {
+            TaskCompletionSource taskCompletionSource = (TaskCompletionSource) zoaVar.remove(str);
+            if (taskCompletionSource != null) {
+                taskCompletionSource.setResult(bundle);
+                return;
+            }
+            StringBuilder sb = new StringBuilder(String.valueOf(str).length() + 21);
+            sb.append("Missing callback for ");
+            sb.append(str);
+            Log.w("Rpc", sb.toString());
+        }
+    }
+
+    public final Task d(Bundle bundle) {
+        String c = c();
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+        zoa zoaVar = this.a;
+        synchronized (zoaVar) {
+            zoaVar.put(c, taskCompletionSource);
+        }
+        Intent intent = new Intent();
+        intent.setPackage("com.google.android.gms");
+        if (this.c.a() == 2) {
+            intent.setAction("com.google.iid.TOKEN_REQUEST");
+        } else {
+            intent.setAction("com.google.android.c2dm.intent.REGISTER");
+        }
+        intent.putExtras(bundle);
+        a(this.b, intent);
+        byte b = 5;
+        intent.putExtra("kid", zo6.q("|ID|", c, "|", new StringBuilder(String.valueOf(c).length() + 5)));
+        if (Log.isLoggable("Rpc", 3)) {
+            Log.d("Rpc", "Sending ".concat(String.valueOf(intent.getExtras())));
+        }
+        intent.putExtra("google.messenger", this.e);
+        if (this.f != null || this.g != null) {
+            Message obtain = Message.obtain();
+            obtain.obj = intent;
+            try {
+                Messenger messenger = this.f;
+                if (messenger != null) {
+                    messenger.send(obtain);
+                } else {
+                    this.g.a.send(obtain);
+                }
+            } catch (RemoteException unused) {
+                if (Log.isLoggable("Rpc", 3)) {
+                    Log.d("Rpc", "Messenger failed, fallback to startService");
+                }
+            }
+            taskCompletionSource.getTask().addOnCompleteListener(nq3.d, new qqf(this, c, this.d.schedule(new cgg(taskCompletionSource, (byte) 4), 30L, TimeUnit.SECONDS), b));
+            return taskCompletionSource.getTask();
+        }
+        int a = this.c.a();
+        Context context = this.b;
+        if (a != 2) {
+            context.startService(intent);
+        } else if (Build.VERSION.SDK_INT < 34) {
+            context.sendBroadcast(intent);
+        } else {
+            context.sendBroadcast(intent, null, BroadcastOptions.makeBasic().setShareIdentityEnabled(true).toBundle());
+        }
+        taskCompletionSource.getTask().addOnCompleteListener(nq3.d, new qqf(this, c, this.d.schedule(new cgg(taskCompletionSource, (byte) 4), 30L, TimeUnit.SECONDS), b));
+        return taskCompletionSource.getTask();
     }
 }

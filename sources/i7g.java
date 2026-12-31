@@ -1,42 +1,30 @@
 // default package
 
-import android.os.Looper;
-import java.lang.ref.WeakReference;
-import java.util.concurrent.locks.ReentrantLock;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class i7g implements fi0 {
-    public final WeakReference a;
-    public final mp b;
-    public final boolean c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class i7g extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ j7g b;
 
-    public i7g(n7g n7gVar, mp mpVar, boolean z) {
-        this.a = new WeakReference(n7gVar);
-        this.b = mpVar;
-        this.c = z;
+    public /* synthetic */ i7g(j7g j7gVar, byte b) {
+        this.a = b;
+        this.b = j7gVar;
     }
 
-    @Override // fi0
-    public final void a(wu2 wu2Var) {
-        n7g n7gVar = (n7g) this.a.get();
-        if (n7gVar == null) {
-            return;
-        }
-        ReentrantLock reentrantLock = n7gVar.b;
-        ryh.j("onReportServiceBinding must be called on the GoogleApiClient handler thread", Looper.myLooper() == n7gVar.a.o.h);
-        reentrantLock.lock();
-        try {
-            if (n7gVar.j(0)) {
-                if (!wu2Var.d()) {
-                    n7gVar.c(wu2Var, this.b, this.c);
-                }
-                if (n7gVar.k()) {
-                    n7gVar.a();
-                }
-            }
-        } finally {
-            reentrantLock.unlock();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        j7g j7gVar = this.b;
+        switch (b) {
+            case 0:
+                j7gVar.H = null;
+                break;
+            default:
+                j7gVar.H = null;
+                break;
         }
     }
 }

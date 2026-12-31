@@ -1,51 +1,158 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class eo9 {
-    public static final eo9 a;
-    public static final eo9 b;
-    public static final eo9 c;
-    public static final eo9 d;
-    public static final eo9 e;
-    public static final eo9 f;
-    public static final /* synthetic */ eo9[] h;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.style.ReplacementSpan;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    eo9 EF0;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class eo9 extends ReplacementSpan {
+    public final co9 a;
+    public final TL_iv.textButton b;
+    public final RectF c = new RectF();
+    public float d;
+    public boolean e;
+    public int f;
+    public View h;
 
-    static {
-        eo9 eo9Var = new eo9("OTHER", 0);
-        eo9 eo9Var2 = new eo9("ORIENTATION", 1);
-        eo9 eo9Var3 = new eo9("BYTE_SEGMENTS", 2);
-        a = eo9Var3;
-        eo9 eo9Var4 = new eo9("ERROR_CORRECTION_LEVEL", 3);
-        b = eo9Var4;
-        eo9 eo9Var5 = new eo9("ERRORS_CORRECTED", 4);
-        c = eo9Var5;
-        eo9 eo9Var6 = new eo9("ERASURES_CORRECTED", 5);
-        eo9 eo9Var7 = new eo9("ISSUE_NUMBER", 6);
-        eo9 eo9Var8 = new eo9("SUGGESTED_PRICE", 7);
-        eo9 eo9Var9 = new eo9("POSSIBLE_COUNTRY", 8);
-        eo9 eo9Var10 = new eo9("UPC_EAN_EXTENSION", 9);
-        eo9 eo9Var11 = new eo9("PDF417_EXTRA_METADATA", 10);
-        eo9 eo9Var12 = new eo9("READER_INIT", 11);
-        eo9 eo9Var13 = new eo9("STRUCTURED_APPEND_SEQUENCE", 12);
-        d = eo9Var13;
-        eo9 eo9Var14 = new eo9("STRUCTURED_APPEND_PARITY", 13);
-        e = eo9Var14;
-        eo9 eo9Var15 = new eo9("SYMBOLOGY_IDENTIFIER", 14);
-        f = eo9Var15;
-        h = new eo9[]{eo9Var, eo9Var2, eo9Var3, eo9Var4, eo9Var5, eo9Var6, eo9Var7, eo9Var8, eo9Var9, eo9Var10, eo9Var11, eo9Var12, eo9Var13, eo9Var14, eo9Var15};
+    /* JADX WARN: Removed duplicated region for block: B:12:0x0046  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x004d  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public eo9(fp9 fp9Var, int i, TL_iv.textButton textbutton, Boolean bool) {
+        boolean z;
+        boolean z2;
+        this.b = textbutton;
+        urc urcVar = textbutton.text;
+        if (urcVar instanceof dsc) {
+            dsc dscVar = (dsc) urcVar;
+            if (!dscVar.texts.isEmpty()) {
+                boolean z3 = dscVar.texts.get(0) instanceof esc;
+                z2 = c50.g(1, dscVar.texts) instanceof esc;
+                z = z3;
+                src srcVar = textbutton.style;
+                boolean z4 = srcVar == null && srcVar.link;
+                SpannableStringBuilder l = fp9Var.l(textbutton.text, !z4 ? fp9.Q(512, 0) : fp9.Q(16, 13));
+                TL_keyboard.InlineButtonType inlineButtonType = textbutton.type;
+                co9 co9Var = new co9(fp9Var, i, l, null, inlineButtonType, textbutton.style, inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeDisabled, z, z2, z4, true, bool, new jj9(this, (byte) 6));
+                this.a = co9Var;
+                co9Var.e = co9Var.h();
+            }
+        }
+        z = false;
+        z2 = false;
+        src srcVar2 = textbutton.style;
+        if (srcVar2 == null) {
+        }
+        SpannableStringBuilder l2 = fp9Var.l(textbutton.text, !z4 ? fp9.Q(512, 0) : fp9.Q(16, 13));
+        TL_keyboard.InlineButtonType inlineButtonType2 = textbutton.type;
+        co9 co9Var2 = new co9(fp9Var, i, l2, null, inlineButtonType2, textbutton.style, inlineButtonType2 instanceof TL_keyboard.TL_inlineButtonTypeDisabled, z, z2, z4, true, bool, new jj9(this, (byte) 6));
+        this.a = co9Var2;
+        co9Var2.e = co9Var2.h();
     }
 
-    public static eo9 valueOf(String str) {
-        return (eo9) Enum.valueOf(eo9.class, str);
+    public final void a(View view) {
+        this.h = view;
+        this.a.a.k(view);
     }
 
-    public static eo9[] values() {
-        return (eo9[]) h.clone();
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float f2;
+        co9 co9Var = this.a;
+        int i6 = co9Var.a.s;
+        int i7 = (i6 <= 0 || this.f <= 0) ? 0 : 1;
+        if (i7 == 0 && i6 > 0 && (charSequence instanceof Spanned)) {
+            cp9[] cp9VarArr = (cp9[]) ((Spanned) charSequence).getSpans(i, i2, cp9.class);
+            int length = cp9VarArr.length;
+            int i8 = 0;
+            while (true) {
+                if (i8 >= length) {
+                    break;
+                }
+                if ((cp9VarArr[i8].b & 15) == 14) {
+                    i7 = 1;
+                    break;
+                }
+                i8++;
+            }
+        }
+        if (i7 != 0) {
+            f2 = (i3 + i5) / 2.0f;
+        } else {
+            Paint.FontMetricsInt fontMetricsInt = paint.getFontMetricsInt();
+            f2 = ((fontMetricsInt.ascent + fontMetricsInt.descent) / 2.0f) + i4;
+        }
+        canvas.save();
+        int round = Math.round(f + (co9Var.s ? 0 : pm.M(1.0f)));
+        int ceil = (int) Math.ceil((f2 - (co9Var.c() / 2.0f)) + (i7 ^ 1));
+        float f3 = round;
+        float f4 = ceil;
+        this.c.set(f3, f4, round + co9Var.e, co9Var.c() + ceil);
+        canvas.translate(f3, f4);
+        co9Var.a(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        boolean z = this.e && fontMetricsInt != null;
+        if (z) {
+            i3 = fontMetricsInt.top;
+            i4 = fontMetricsInt.ascent;
+            i5 = fontMetricsInt.descent;
+            i6 = fontMetricsInt.bottom;
+            i7 = fontMetricsInt.leading;
+        } else {
+            i3 = 0;
+            i4 = 0;
+            i5 = 0;
+            i6 = 0;
+            i7 = 0;
+        }
+        int M = pm.M(8.0f);
+        int M2 = pm.M(10.0f);
+        co9 co9Var = this.a;
+        if (fontMetricsInt != null && co9Var.s) {
+            float f = this.d;
+            int i8 = (int) (((-M2) - M) * f);
+            fontMetricsInt.top = i8;
+            int i9 = (int) ((M2 - M) * f);
+            fontMetricsInt.bottom = i9;
+            fontMetricsInt.ascent = i8;
+            fontMetricsInt.descent = i9;
+            fontMetricsInt.leading = 0;
+        }
+        if (z) {
+            fontMetricsInt.top = i3;
+            fontMetricsInt.ascent = i4;
+            fontMetricsInt.descent = i5;
+            fontMetricsInt.bottom = i6;
+            fontMetricsInt.leading = i7;
+            int i10 = this.f;
+            int i11 = i5 - i4;
+            if (i10 > i11) {
+                int i12 = i10 - i11;
+                int i13 = (i12 + 1) / 2;
+                int i14 = i4 - i13;
+                fontMetricsInt.ascent = i14;
+                fontMetricsInt.descent = i5 + (i12 - i13);
+                fontMetricsInt.top = Math.min(i3, i14);
+                fontMetricsInt.bottom = Math.max(fontMetricsInt.bottom, fontMetricsInt.descent);
+            }
+        }
+        return co9Var.e + (co9Var.s ? 0 : pm.M(1.0f) << 1);
     }
 }

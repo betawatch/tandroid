@@ -1,14 +1,28 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public abstract class m16 extends k16 {
-    public byte e;
+public final /* synthetic */ class m16 implements au2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ oh8 b;
 
-    @Override // k16
-    public final int f(RecyclerView recyclerView, ci9 ci9Var) {
-        return k16.m(ci9Var.f == 3 ? (byte) 0 : ((feb) this).e, 0);
+    public /* synthetic */ m16(oh8 oh8Var, byte b) {
+        this.a = b;
+        this.b = oh8Var;
+    }
+
+    @Override // au2
+    public final void accept(Object obj) {
+        byte b = this.a;
+        oh8 oh8Var = this.b;
+        Integer num = (Integer) obj;
+        switch (b) {
+            case 0:
+                oh8Var.g0(num);
+                break;
+            default:
+                oh8Var.f0(num);
+                break;
+        }
     }
 }

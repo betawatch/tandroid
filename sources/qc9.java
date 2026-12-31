@@ -1,80 +1,217 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.RadioButton;
+import android.view.animation.Interpolator;
+import android.widget.OverScroller;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.Arrays;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class qc9 extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final RadioButton c;
-    public byte d;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class qc9 implements Runnable {
+    public int a;
+    public int b;
+    public OverScroller c;
+    public Interpolator d;
+    public boolean e;
+    public boolean f;
+    public final /* synthetic */ RecyclerView h;
 
-    public qc9(Context context, ule uleVar) {
-        super(context);
-        this.d = (byte) 50;
-        RadioButton radioButton = new RadioButton(context);
-        this.c = radioButton;
-        radioButton.setSize(nm.M(20.0f));
-        ane.O(radioButton, yle.x5, yle.y5, uleVar);
-        boolean z = fj6.a0;
-        addView(radioButton, euh.d(22, 22.0f, (z ? 5 : 3) | 48, z ? 0 : 18, 14.0f, z ? 18 : 0, 0.0f));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        ane.X(textView, yle.d5, uleVar);
-        nu8.x(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        textView.setGravity((fj6.a0 ? 5 : 3) | 16);
-        boolean z2 = fj6.a0;
-        addView(textView, euh.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 21 : 51, 13.0f, z2 ? 51 : 21, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        ane.X(textView2, yle.s6, uleVar);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setGravity((fj6.a0 ? 5 : 3) | 16);
-        textView2.setVisibility(8);
-        boolean z3 = fj6.a0;
-        addView(textView2, euh.d(-2, -2.0f, (z3 ? 5 : 3) | 48, z3 ? 21 : 51, 37.0f, z3 ? 51 : 21, 0.0f));
+    public qc9(RecyclerView recyclerView) {
+        this.h = recyclerView;
+        bh3 bh3Var = RecyclerView.V0;
+        this.d = bh3Var;
+        this.e = false;
+        this.f = false;
+        this.c = new OverScroller(recyclerView.getContext(), bh3Var);
     }
 
-    public final void a(int i, int i2) {
-        this.c.b(i, i2);
+    public final void a() {
+        if (this.e) {
+            this.f = true;
+            return;
+        }
+        RecyclerView recyclerView = this.h;
+        recyclerView.removeCallbacks(this);
+        WeakHashMap weakHashMap = fqf.a;
+        recyclerView.postOnAnimation(this);
     }
 
-    public final void b(CharSequence charSequence, boolean z) {
-        this.a.setText(charSequence);
-        this.b.setVisibility(8);
-        this.c.a(z, false);
+    public final void b(int i, int i2, int i3, Interpolator interpolator) {
+        RecyclerView recyclerView = this.h;
+        if (i3 == Integer.MIN_VALUE) {
+            int abs = Math.abs(i);
+            int abs2 = Math.abs(i2);
+            boolean z = abs > abs2;
+            float width = z ? recyclerView.getWidth() : recyclerView.getHeight();
+            if (!z) {
+                abs = abs2;
+            }
+            i3 = Math.min((int) (((abs / width) + 1.0f) * 300.0f), 2000);
+        }
+        int i4 = i3;
+        if (interpolator == null) {
+            interpolator = RecyclerView.V0;
+        }
+        if (this.d != interpolator) {
+            this.d = interpolator;
+            this.c = new OverScroller(recyclerView.getContext(), interpolator);
+        }
+        this.b = 0;
+        this.a = 0;
+        recyclerView.setScrollState(2);
+        this.c.startScroll(0, 0, i, i2, i4);
+        a();
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.c.f);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        int i;
+        int i2;
         int i3;
-        TextView textView = this.b;
-        if (textView.getVisibility() == 0) {
-            textView.measure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i) - nm.M(72.0f), TLObject.FLAG_30), i2);
+        int i4;
+        boolean awakenScrollBars;
+        RecyclerView recyclerView = this.h;
+        int[] iArr = recyclerView.N0;
+        if (recyclerView.y == null) {
+            recyclerView.S0 = true;
+            recyclerView.removeCallbacks(this);
+            this.c.abortAnimation();
+            return;
         }
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30);
-        int M = nm.M(this.d);
-        if (textView.getVisibility() == 0) {
-            i3 = textView.getMeasuredHeight() + nm.M(4.0f);
+        this.f = false;
+        this.e = true;
+        recyclerView.s();
+        OverScroller overScroller = this.c;
+        recyclerView.T0 = true;
+        if (overScroller.computeScrollOffset()) {
+            int currX = overScroller.getCurrX();
+            int currY = overScroller.getCurrY();
+            int i5 = currX - this.a;
+            int i6 = currY - this.b;
+            this.a = currX;
+            this.b = currY;
+            int[] iArr2 = recyclerView.N0;
+            iArr2[0] = 0;
+            iArr2[1] = 0;
+            if (recyclerView.y(i5, i6, 1, iArr2, null)) {
+                i = i5 - iArr[0];
+                i2 = i6 - iArr[1];
+            } else {
+                i = i5;
+                i2 = i6;
+            }
+            if (recyclerView.getOverScrollMode() != 2) {
+                recyclerView.r(i, i2);
+            }
+            if (recyclerView.x != null) {
+                iArr[0] = 0;
+                iArr[1] = 0;
+                recyclerView.A0(i, i2, iArr);
+                i3 = iArr[0];
+                i4 = iArr[1];
+                i -= i3;
+                i2 -= i4;
+                nc9 nc9Var = recyclerView.y.e;
+                if (nc9Var != null && !nc9Var.d && nc9Var.e) {
+                    int b = recyclerView.y0.b();
+                    if (b == 0) {
+                        nc9Var.h();
+                    } else if (nc9Var.a >= b) {
+                        nc9Var.a = b - 1;
+                        nc9Var.c(i3, i4);
+                    } else {
+                        nc9Var.c(i3, i4);
+                    }
+                }
+            } else {
+                i3 = 0;
+                i4 = 0;
+            }
+            if (!recyclerView.H.isEmpty()) {
+                recyclerView.invalidate();
+            }
+            int[] iArr3 = recyclerView.N0;
+            iArr3[0] = 0;
+            iArr3[1] = 0;
+            recyclerView.z(i3, i4, i, i2, null, 1, iArr3);
+            int i7 = i - iArr[0];
+            int i8 = i2 - iArr[1];
+            if (i3 != 0 || i4 != 0) {
+                recyclerView.A(i3, i4);
+            }
+            awakenScrollBars = recyclerView.awakenScrollBars();
+            if (!awakenScrollBars) {
+                recyclerView.invalidate();
+            }
+            boolean z = overScroller.isFinished() || (((overScroller.getCurrX() == overScroller.getFinalX()) || i7 != 0) && ((overScroller.getCurrY() == overScroller.getFinalY()) || i8 != 0));
+            nc9 nc9Var2 = recyclerView.y.e;
+            if ((nc9Var2 == null || !nc9Var2.d) && z) {
+                if (recyclerView.getOverScrollMode() != 2) {
+                    int currVelocity = (int) overScroller.getCurrVelocity();
+                    int i9 = i7 < 0 ? -currVelocity : i7 > 0 ? currVelocity : 0;
+                    if (i8 < 0) {
+                        currVelocity = -currVelocity;
+                    } else if (i8 <= 0) {
+                        currVelocity = 0;
+                    }
+                    Integer num = recyclerView.M0;
+                    if (num == null || num.intValue() != 0) {
+                        if (i9 < 0) {
+                            recyclerView.C();
+                            if (recyclerView.c0.isFinished()) {
+                                recyclerView.c0.onAbsorb(-i9);
+                            }
+                        } else if (i9 > 0) {
+                            recyclerView.D();
+                            if (recyclerView.e0.isFinished()) {
+                                recyclerView.e0.onAbsorb(i9);
+                            }
+                        }
+                        if (currVelocity < 0) {
+                            recyclerView.E();
+                            if (recyclerView.d0.isFinished()) {
+                                recyclerView.d0.onAbsorb(-currVelocity);
+                            }
+                        } else if (currVelocity > 0) {
+                            recyclerView.B();
+                            if (recyclerView.f0.isFinished()) {
+                                recyclerView.f0.onAbsorb(currVelocity);
+                            }
+                        }
+                        if (i9 != 0 || currVelocity != 0) {
+                            WeakHashMap weakHashMap = fqf.a;
+                            recyclerView.postInvalidateOnAnimation();
+                        }
+                    }
+                }
+                ep epVar = recyclerView.x0;
+                int[] iArr4 = epVar.b;
+                if (iArr4 != null) {
+                    Arrays.fill(iArr4, -1);
+                }
+                epVar.e = 0;
+            } else {
+                a();
+                fx4 fx4Var = recyclerView.w0;
+                if (fx4Var != null) {
+                    fx4Var.a(recyclerView, i3, i4);
+                }
+            }
+        }
+        recyclerView.T0 = false;
+        nc9 nc9Var3 = recyclerView.y.e;
+        if (nc9Var3 != null && nc9Var3.d) {
+            nc9Var3.c(0, 0);
+        }
+        this.e = false;
+        if (!this.f) {
+            recyclerView.setScrollState(0);
+            recyclerView.H0(1);
         } else {
-            i3 = 0;
+            recyclerView.removeCallbacks(this);
+            WeakHashMap weakHashMap2 = fqf.a;
+            recyclerView.postOnAnimation(this);
         }
-        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(M + i3, TLObject.FLAG_30));
     }
 }

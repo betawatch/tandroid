@@ -1,32 +1,43 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class wa0 {
-    public ya0 a;
-    public List b;
-    public List c;
-    public Boolean d;
-    public n13 e;
-    public List f;
-    public int g;
-    public byte h;
+public final class wa0 extends uz2 {
+    public final String a;
+    public final String b;
+    public final long c;
 
-    public final xa0 a() {
-        ya0 ya0Var;
-        if (this.h == 1 && (ya0Var = this.a) != null) {
-            return new xa0(ya0Var, this.b, this.c, this.d, this.e, this.f, this.g);
+    public wa0(long j, String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        this.c = j;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        StringBuilder sb = new StringBuilder();
-        if (this.a == null) {
-            sb.append(" execution");
+        if (obj instanceof uz2) {
+            wa0 wa0Var = (wa0) ((uz2) obj);
+            if (this.a.equals(wa0Var.a) && this.b.equals(wa0Var.b) && this.c == wa0Var.c) {
+                return true;
+            }
         }
-        if ((this.h & 1) == 0) {
-            sb.append(" uiOrientation");
-        }
-        rfe.b(eu2.o("Missing required properties:", sb));
-        return null;
+        return false;
+    }
+
+    public final int hashCode() {
+        int hashCode = (((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003;
+        long j = this.c;
+        return hashCode ^ ((int) ((j >>> 32) ^ j));
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("Signal{name=");
+        sb.append(this.a);
+        sb.append(", code=");
+        sb.append(this.b);
+        sb.append(", address=");
+        return zo6.r(sb, this.c, "}");
     }
 }

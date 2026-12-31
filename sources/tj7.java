@@ -1,158 +1,45 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final /* synthetic */ class tj7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vj7 b;
+public final class tj7 {
+    public final dk7 a;
+    public final int b;
+    public final int c;
+    public final byte d;
+    public final tj7 e;
+    public final int f;
 
-    public /* synthetic */ tj7(vj7 vj7Var, byte b) {
-        this.a = b;
-        this.b = vj7Var;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:62:0x015e  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        int i;
-        int readInt32;
-        byte b = this.a;
-        SQLiteCursor sQLiteCursor = null;
-        r1 = null;
-        SQLitePreparedStatement sQLitePreparedStatement = null;
-        r1 = null;
-        SQLiteCursor sQLiteCursor2 = null;
-        int i2 = 0;
-        vj7 vj7Var = this.b;
-        switch (b) {
-            case 0:
-                long j = vj7Var.a;
-                SQLiteDatabase sQLiteDatabase = vj7Var.h.getMessagesStorage().b;
-                HashMap hashMap = new HashMap();
-                try {
-                    try {
-                        Locale locale = Locale.US;
-                        SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized("SELECT count FROM dialog_photos_count WHERE uid = " + j, new Object[0]);
-                        try {
-                            try {
-                                i = queryFinalized.next() ? queryFinalized.intValue(0) : 0;
-                                try {
-                                    queryFinalized.dispose();
-                                    try {
-                                        SQLiteCursor queryFinalized2 = sQLiteDatabase.queryFinalized("SELECT num, data FROM dialog_photos WHERE uid = " + j, new Object[0]);
-                                        while (queryFinalized2.next()) {
-                                            try {
-                                                try {
-                                                    int intValue = queryFinalized2.intValue(0);
-                                                    NativeByteBuffer byteBufferValue = queryFinalized2.byteBufferValue(1);
-                                                    TLRPC.Photo TLdeserialize = (byteBufferValue == null || (readInt32 = byteBufferValue.readInt32(false)) == 1450380236) ? null : TLRPC.Photo.TLdeserialize(byteBufferValue, readInt32, false);
-                                                    if (TLdeserialize != null) {
-                                                        int max = Math.max(intValue + 1, i);
-                                                        try {
-                                                            hashMap.put(Integer.valueOf(intValue), TLdeserialize);
-                                                            i = max;
-                                                        } catch (Exception unused) {
-                                                            sQLiteCursor2 = queryFinalized2;
-                                                            i2 = max;
-                                                            if (sQLiteCursor2 != null) {
-                                                            }
-                                                            i = i2;
-                                                            nm.h3(new nb5((Object) vj7Var, Math.max(i, hashMap.size()), (Object) hashMap, (byte) 15));
-                                                            return;
-                                                        }
-                                                    }
-                                                } catch (Exception unused2) {
-                                                    sQLiteCursor2 = queryFinalized2;
-                                                    i2 = i;
-                                                    if (sQLiteCursor2 != null) {
-                                                        sQLiteCursor2.dispose();
-                                                    }
-                                                    i = i2;
-                                                    nm.h3(new nb5((Object) vj7Var, Math.max(i, hashMap.size()), (Object) hashMap, (byte) 15));
-                                                    return;
-                                                }
-                                            } catch (Throwable th) {
-                                                th = th;
-                                                sQLiteCursor = queryFinalized2;
-                                                if (sQLiteCursor != null) {
-                                                    sQLiteCursor.dispose();
-                                                }
-                                                throw th;
-                                            }
-                                        }
-                                        queryFinalized2.dispose();
-                                    } catch (Exception unused3) {
-                                    }
-                                } catch (Exception unused4) {
-                                    sQLiteCursor2 = queryFinalized;
-                                }
-                            } catch (Throwable th2) {
-                                th = th2;
-                                sQLiteCursor = queryFinalized;
-                            }
-                        } catch (Exception unused5) {
-                            sQLiteCursor2 = queryFinalized;
-                        }
-                    } catch (Exception unused6) {
-                    }
-                    nm.h3(new nb5((Object) vj7Var, Math.max(i, hashMap.size()), (Object) hashMap, (byte) 15));
-                    return;
-                } catch (Throwable th3) {
-                    th = th3;
-                }
-                break;
-            default:
-                ArrayList arrayList = vj7Var.b;
-                long j2 = vj7Var.a;
-                SQLiteDatabase sQLiteDatabase2 = vj7Var.h.getMessagesStorage().b;
-                try {
-                    sQLiteDatabase2.executeFast("DELETE FROM dialog_photos WHERE uid = " + j2).stepThis().dispose();
-                    sQLiteDatabase2.executeFast("DELETE FROM dialog_photos_count WHERE uid = " + j2).stepThis().dispose();
-                    sQLiteDatabase2.executeFast("REPLACE INTO dialog_photos_count VALUES(" + j2 + ", " + arrayList.size() + ")").stepThis().dispose();
-                    sQLitePreparedStatement = sQLiteDatabase2.executeFast("REPLACE INTO dialog_photos VALUES(?, ?, ?, ?)");
-                    for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                        TLRPC.Photo photo = (TLRPC.Photo) arrayList.get(i3);
-                        if (photo != null) {
-                            if (photo.file_reference == null) {
-                                photo.file_reference = new byte[0];
-                            }
-                            sQLitePreparedStatement.requery();
-                            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(photo.getObjectSize());
-                            photo.serializeToStream(nativeByteBuffer);
-                            sQLitePreparedStatement.bindLong(1, j2);
-                            sQLitePreparedStatement.bindLong(2, photo.id);
-                            sQLitePreparedStatement.bindInteger(3, i3);
-                            sQLitePreparedStatement.bindByteBuffer(4, nativeByteBuffer);
-                            sQLitePreparedStatement.step();
-                            nativeByteBuffer.reuse();
-                        }
-                    }
-                    sQLitePreparedStatement.dispose();
-                    return;
-                } catch (Exception unused7) {
-                    if (sQLitePreparedStatement != null) {
-                        sQLitePreparedStatement.dispose();
-                        return;
-                    }
-                    return;
-                } catch (Throwable th4) {
-                    if (sQLitePreparedStatement != null) {
-                        sQLitePreparedStatement.dispose();
-                    }
-                    throw th4;
-                }
+    /* JADX WARN: Multi-variable type inference failed */
+    public tj7(gk4 gk4Var, dk7 dk7Var, int i, int i2, int i3, tj7 tj7Var, ilf ilfVar) {
+        this.a = dk7Var;
+        this.b = i;
+        dk7 dk7Var2 = dk7.h;
+        int i4 = (dk7Var == dk7Var2 || tj7Var == null) ? i2 : tj7Var.c;
+        this.c = i4;
+        this.d = i3;
+        this.e = tj7Var;
+        boolean z = false;
+        int i5 = tj7Var != null ? tj7Var.f : 0;
+        if ((dk7Var == dk7Var2 && tj7Var == null && i4 != 0) || (tj7Var != null && i4 != tj7Var.c)) {
+            z = true;
         }
+        i5 = (tj7Var == null || dk7Var != tj7Var.a || z) ? i5 + dk7Var.a(ilfVar) + 4 : i5;
+        int ordinal = dk7Var.ordinal();
+        if (ordinal != 1) {
+            if (ordinal == 2) {
+                i5 += i3 != 1 ? 11 : 6;
+            } else if (ordinal == 4) {
+                i5 += ((String) gk4Var.c).substring(i, i3 + i).getBytes(((xu3) gk4Var.d).a[i2].charset()).length << 3;
+                if (z) {
+                    i5 += 12;
+                }
+            } else if (ordinal == 6) {
+                i5 += 13;
+            }
+        } else {
+            i5 += i3 != 1 ? i3 == 2 ? 7 : 10 : 4;
+        }
+        this.f = i5;
     }
 }

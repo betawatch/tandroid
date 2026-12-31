@@ -1,279 +1,164 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.graphics.RectF;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Stack;
-import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class mza {
-    public static mza l;
-    public final ks3 a = new ks3("SpoilerEffectBitmapFactory", 3);
-    public final ne[] b = new ne[kza.C.length];
-    public final uk9[] c = new uk9[2];
-    public int d = 0;
-    public Bitmap e;
-    public Canvas f;
-    public Paint g;
-    public long h;
-    public ArrayList i;
-    public boolean j;
-    public final int k;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class mza implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ TLObject h;
+    public final /* synthetic */ TLObject n;
+    public final /* synthetic */ Object r;
 
-    public mza() {
-        boolean z = false;
-        int M = nm.M(apa.o() == 2 ? 150.0f : 100.0f);
-        Point point = nm.q;
-        int min = (int) Math.min(Math.min(point.x, point.y) * 0.5f, M);
-        this.k = min < nm.M(80.0f) ? nm.M(80.0f) : min;
-        int i = 0;
-        while (true) {
-            ne[] neVarArr = this.b;
-            if (i >= neVarArr.length) {
-                return;
-            }
-            ne neVar = new ne((byte) 17, z);
-            neVar.c = new float[64];
-            neVar.b = 0;
-            neVarArr[i] = neVar;
-            i++;
+    public /* synthetic */ mza(l0b l0bVar, boolean[] zArr, fwc fwcVar, boolean z, boolean z2, long j, TLRPC.TL_textWithEntities tL_textWithEntities, k8a k8aVar) {
+        this.e = l0bVar;
+        this.f = zArr;
+        this.h = fwcVar;
+        this.b = z;
+        this.d = z2;
+        this.c = j;
+        this.n = tL_textWithEntities;
+        this.r = k8aVar;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:27:0x0081  */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x008f  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        int i;
+        int i2;
+        e0d e0dVar;
+        c2c c2cVar;
+        byte b = this.a;
+        Object obj = this.r;
+        TLObject tLObject = this.n;
+        TLObject tLObject2 = this.h;
+        Object obj2 = this.f;
+        Object obj3 = this.e;
+        int i3 = 0;
+        switch (b) {
+            case 0:
+                ((boolean[]) obj2)[0] = true;
+                ((l0b) obj3).g((fwc) tLObject2, this.b, this.d, this.c, (TLRPC.TL_textWithEntities) tLObject, (k8a) obj);
+                break;
+            default:
+                neb nebVar = (neb) obj3;
+                TLObject tLObject3 = (TLObject) obj2;
+                wme wmeVar = (wme) tLObject2;
+                jxb jxbVar = (jxb) tLObject;
+                jva jvaVar = (jva) obj;
+                j63 j63Var = nebVar.a;
+                int i4 = nebVar.c;
+                if (!(tLObject3 instanceof g8d)) {
+                    if (jxbVar != null) {
+                        if (!jxbVar.text.startsWith("STORY_LIVE_ALREADY_")) {
+                            tcb tcbVar = nebVar.u0;
+                            if (tcbVar != null) {
+                                new j41(tcbVar.c, j63Var).f0(jxbVar, true);
+                                jvaVar.run();
+                                break;
+                            }
+                        } else {
+                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, j63Var, nebVar.b);
+                            String M0 = rf6.M0(2131748462, null);
+                            bf bfVar = alertDialog$Builder.a;
+                            bfVar.V = M0;
+                            bfVar.X = rf6.M0(2131748463, null);
+                            c50.v(null, 2131747363, alertDialog$Builder, null);
+                            break;
+                        }
+                    }
+                } else {
+                    g8d g8dVar = (g8d) tLObject3;
+                    gg7.w1(i4).d4(g8dVar, false);
+                    tdb tdbVar = nebVar.F0;
+                    if (tdbVar != null) {
+                        tdbVar.destroy(true, null);
+                    }
+                    ArrayList z0 = gg7.z0(g8dVar, o7d.class);
+                    int size = z0.size();
+                    int i5 = 0;
+                    while (true) {
+                        if (i5 < size) {
+                            Object obj4 = z0.get(i5);
+                            i5++;
+                            o7d o7dVar = (o7d) obj4;
+                            i = i3;
+                            if (o7dVar.random_id == wmeVar.random_id) {
+                                i2 = o7dVar.id;
+                            } else {
+                                i3 = i;
+                            }
+                        } else {
+                            i = i3;
+                            i2 = -1;
+                        }
+                    }
+                    ArrayList z02 = gg7.z0(g8dVar, m7d.class);
+                    int size2 = z02.size();
+                    int i6 = i;
+                    while (i6 < size2) {
+                        Object obj5 = z02.get(i6);
+                        i6++;
+                        e0d e0dVar2 = ((m7d) obj5).story;
+                        if (e0dVar2 != null && (e0dVar2.id == i2 || i2 == -1)) {
+                            e0dVar = e0dVar2;
+                            if (e0dVar != null) {
+                                mfc mfcVar = e0dVar.media;
+                                if (mfcVar instanceof ngc) {
+                                    c2cVar = ((ngc) mfcVar).call;
+                                    if (c2cVar != null) {
+                                        id6 id6Var = id6.Q;
+                                        if (id6Var != null) {
+                                            id6Var.h();
+                                            if (id6.Q != null) {
+                                                id6.Q = null;
+                                                ws7 f = ws7.f(i4);
+                                                Object[] objArr = new Object[1];
+                                                objArr[i] = Long.valueOf(id6.Q.j());
+                                                f.k(ws7.H2, objArr);
+                                            }
+                                        }
+                                        pm.i3(new fj3(nebVar, this.b, e0dVar, this.c, c2cVar, this.d), 100L);
+                                        break;
+                                    }
+                                }
+                            }
+                            c2cVar = null;
+                            if (c2cVar != null) {
+                            }
+                        }
+                    }
+                    e0dVar = null;
+                    if (e0dVar != null) {
+                    }
+                    c2cVar = null;
+                    if (c2cVar != null) {
+                    }
+                }
+                break;
         }
     }
 
-    public final void a(Canvas canvas) {
-        ArrayList arrayList;
-        int i;
-        int[] iArr;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        c5g c5gVar;
-        int i7;
-        int i8;
-        mza mzaVar = this;
-        ne[] neVarArr = mzaVar.b;
-        int i9 = 0;
-        for (ne neVar : neVarArr) {
-            neVar.b = 0;
-        }
-        int i10 = 0;
-        while (true) {
-            arrayList = mzaVar.i;
-            if (i10 >= 100) {
-                break;
-            }
-            kza kzaVar = (kza) arrayList.get(i10);
-            float[][] fArr = kza.D;
-            int[] iArr2 = kzaVar.f;
-            float[] fArr2 = kzaVar.e;
-            int length = neVarArr.length;
-            float[] fArr3 = kza.C;
-            if (length != fArr3.length) {
-                i = i10;
-                i2 = i9;
-            } else {
-                long currentTimeMillis = System.currentTimeMillis();
-                int min = (int) Math.min(currentTimeMillis - kzaVar.j, 34L);
-                kzaVar.j = currentTimeMillis;
-                ArrayList arrayList2 = kzaVar.h;
-                Stack stack = kzaVar.c;
-                int i11 = kzaVar.d;
-                int length2 = fArr3.length;
-                Rect bounds = kzaVar.getBounds();
-                float f = bounds.left;
-                float f2 = bounds.top;
-                float width = bounds.width();
-                float height = bounds.height();
-                RectF rectF = kzaVar.z;
-                i = i10;
-                float f3 = rectF.left;
-                float f4 = rectF.top;
-                float f5 = rectF.right;
-                float f6 = rectF.bottom;
-                float f7 = min;
-                float f8 = f7 / 500.0f;
-                int size = arrayList2.size();
-                int i12 = 0;
-                while (i12 < size) {
-                    int i13 = size;
-                    gza gzaVar = (gza) arrayList2.get(i12);
-                    float f9 = width;
-                    float[][] fArr4 = fArr;
-                    float min2 = Math.min(gzaVar.g + f7, gzaVar.f);
-                    gzaVar.g = min2;
-                    float f10 = gzaVar.a;
-                    float f11 = gzaVar.b;
-                    boolean z = f10 < f3 || f10 > f5 || f11 < f4 || f11 > f6;
-                    if (min2 >= gzaVar.f || z) {
-                        if (stack.size() < i11) {
-                            stack.push(gzaVar);
-                        }
-                        int i14 = i13 - 1;
-                        if (i12 != i14) {
-                            arrayList2.set(i12, (gza) arrayList2.get(i14));
-                        }
-                        arrayList2.remove(i14);
-                        size = i13 - 1;
-                        i12--;
-                    } else {
-                        float f12 = gzaVar.e * f8;
-                        gzaVar.a = (gzaVar.c * f12) + f10;
-                        gzaVar.b = (gzaVar.d * f12) + f11;
-                        size = i13;
-                    }
-                    i12++;
-                    width = f9;
-                    fArr = fArr4;
-                }
-                float f13 = width;
-                float[][] fArr5 = fArr;
-                int size2 = arrayList2.size();
-                if (size2 < i11) {
-                    int i15 = i11 - size2;
-                    int i16 = 14;
-                    float f14 = -1.0f;
-                    Arrays.fill(fArr2, 0, Math.min(i15, 14), -1.0f);
-                    int i17 = 0;
-                    int i18 = 0;
-                    while (i17 < i15) {
-                        float f15 = fArr2[i18];
-                        if (f15 == f14) {
-                            f15 = Utilities.c.nextFloat();
-                            fArr2[i18] = f15;
-                        }
-                        int i19 = i18 + 1;
-                        if (i19 == i16) {
-                            i19 = 0;
-                        }
-                        gza gzaVar2 = !stack.isEmpty() ? (gza) stack.pop() : new gza();
-                        int i20 = 0;
-                        while (true) {
-                            c5gVar = Utilities.c;
-                            i7 = i17;
-                            gzaVar2.a = (c5gVar.nextFloat() * f13) + f;
-                            float nextFloat = (c5gVar.nextFloat() * height) + f2;
-                            gzaVar2.b = nextFloat;
-                            int i21 = i20 + 1;
-                            i8 = i19;
-                            float f16 = gzaVar2.a;
-                            if ((f16 < f3 || f16 > f5 || nextFloat < f4 || nextFloat > f6) && i21 < 4) {
-                                i19 = i8;
-                                i20 = i21;
-                                i17 = i7;
-                            }
-                        }
-                        double d = ((f15 * 3.141592653589793d) * 2.0d) - 3.141592653589793d;
-                        gzaVar2.c = (float) Math.cos(d);
-                        gzaVar2.d = (float) Math.sin(d);
-                        gzaVar2.g = 0.0f;
-                        gzaVar2.f = c5gVar.nextInt(2000) + 1000;
-                        gzaVar2.e = (f15 * 6.0f) + 4.0f;
-                        gzaVar2.h = c5gVar.nextInt(length2);
-                        arrayList2.add(gzaVar2);
-                        i17 = i7 + 1;
-                        i18 = i8;
-                        iArr2 = iArr2;
-                        i16 = 14;
-                        f14 = -1.0f;
-                    }
-                    iArr = iArr2;
-                    size2 = arrayList2.size();
-                } else {
-                    iArr = iArr2;
-                }
-                for (int i22 = 0; i22 < length2; i22++) {
-                    iArr[i22] = 0;
-                }
-                int i23 = kzaVar.x;
-                int i24 = 0;
-                while (i24 < size2) {
-                    gza gzaVar3 = (gza) arrayList2.get(i24);
-                    float f17 = gzaVar3.a;
-                    float f18 = gzaVar3.b;
-                    int i25 = gzaVar3.h;
-                    float[] fArr6 = fArr5[i25];
-                    int i26 = iArr[i25];
-                    int i27 = i26 + 1;
-                    if (i27 >= fArr6.length) {
-                        i3 = size2;
-                    } else {
-                        fArr6[i26] = f17;
-                        fArr6[i27] = f18;
-                        int i28 = i26 + 2;
-                        float f19 = kzaVar.b[i25];
-                        if (f17 < f19 && (i6 = i26 + 3) < fArr6.length) {
-                            fArr6[i28] = i23 + f17;
-                            fArr6[i6] = f18;
-                            i28 = i26 + 4;
-                        }
-                        float f20 = i23;
-                        float f21 = f20 - f19;
-                        if (f17 > f21) {
-                            int i29 = i28 + 1;
-                            i3 = size2;
-                            if (i29 < fArr6.length) {
-                                fArr6[i28] = f17 - f20;
-                                fArr6[i29] = f18;
-                                i28 += 2;
-                            }
-                        } else {
-                            i3 = size2;
-                        }
-                        if (f18 < f19 && (i5 = i28 + 1) < fArr6.length) {
-                            fArr6[i28] = f17;
-                            fArr6[i5] = f18 + f20;
-                            i28 += 2;
-                        }
-                        if (f18 > f21 && (i4 = i28 + 1) < fArr6.length) {
-                            fArr6[i28] = f17;
-                            fArr6[i4] = f18 - f20;
-                            i28 += 2;
-                        }
-                        iArr[i25] = i28;
-                    }
-                    i24++;
-                    size2 = i3;
-                }
-                for (int i30 = 0; i30 < length2; i30++) {
-                    ne neVar2 = neVarArr[i30];
-                    float[] fArr7 = fArr5[i30];
-                    int i31 = iArr[i30];
-                    int i32 = neVar2.b + i31;
-                    float[] fArr8 = (float[]) neVar2.c;
-                    if (i32 > fArr8.length) {
-                        fArr8 = Arrays.copyOf((float[]) neVar2.c, Math.max(i32, fArr8.length << 1));
-                        neVar2.c = fArr8;
-                    }
-                    System.arraycopy(fArr7, 0, fArr8, neVar2.b, i31);
-                    neVar2.b += i31;
-                }
-                i2 = 0;
-            }
-            i10 = i + 1;
-            mzaVar = this;
-            i9 = i2;
-        }
-        kza kzaVar2 = (kza) arrayList.get(i9);
-        kzaVar2.getClass();
-        float[] fArr9 = kza.C;
-        if (neVarArr.length == fArr9.length) {
-            for (int i33 = 0; i33 < fArr9.length; i33++) {
-                ne neVar3 = neVarArr[i33];
-                Paint paint = kzaVar2.a[i33];
-                int i34 = neVar3.b;
-                if (i34 > 0) {
-                    canvas.drawPoints((float[]) neVar3.c, 0, i34, paint);
-                }
-            }
-        }
+    public /* synthetic */ mza(neb nebVar, TLObject tLObject, wme wmeVar, boolean z, long j, boolean z2, jxb jxbVar, jva jvaVar) {
+        this.e = nebVar;
+        this.f = tLObject;
+        this.h = wmeVar;
+        this.b = z;
+        this.c = j;
+        this.d = z2;
+        this.n = jxbVar;
+        this.r = jvaVar;
     }
 }

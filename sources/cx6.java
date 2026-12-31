@@ -1,35 +1,66 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.net.Uri;
+import android.os.Bundle;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final /* synthetic */ class cx6 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ ph0 d;
+public final class cx6 {
+    public CharSequence A;
+    public CharSequence B;
+    public CharSequence C;
+    public Integer D;
+    public Integer E;
+    public CharSequence F;
+    public CharSequence G;
+    public CharSequence H;
+    public Integer I;
+    public Bundle J;
+    public vr5 K;
+    public CharSequence a;
+    public CharSequence b;
+    public CharSequence c;
+    public CharSequence d;
+    public CharSequence e;
+    public CharSequence f;
+    public CharSequence g;
+    public Long h;
+    public s79 i;
+    public s79 j;
+    public byte[] k;
+    public r41 l;
+    public Integer m;
+    public Uri n;
+    public Integer o;
+    public Integer p;
+    public Integer q;
+    public Boolean r;
+    public Boolean s;
+    public Integer t;
+    public Integer u;
+    public Integer v;
+    public Integer w;
+    public Integer x;
+    public Integer y;
+    public CharSequence z;
 
-    public /* synthetic */ cx6(ph0 ph0Var, boolean z, long j, byte b) {
-        this.a = b;
-        this.d = ph0Var;
-        this.b = z;
-        this.c = j;
+    public cx6() {
+        mp4 mp4Var = vr5.b;
+        this.K = wd9.e;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        ph0 ph0Var = this.d;
-        switch (b) {
-            case 0:
-                nm.h3(new c81((zz6) ph0Var, tLObject, this.b, this.c, (byte) 4));
-                break;
-            default:
-                nm.h3(new c81((mk7) ph0Var, tLObject, this.b, this.c, (byte) 6));
-                break;
+    public final void a(int i, byte[] bArr) {
+        if (this.k == null || i == 3 || !Objects.equals(this.m, 3)) {
+            this.k = (byte[]) bArr.clone();
+            this.l = null;
+            this.m = Integer.valueOf(i);
         }
+    }
+
+    public final void b(byte[] bArr, Integer num) {
+        this.k = bArr == null ? null : (byte[]) bArr.clone();
+        this.l = null;
+        this.m = num;
     }
 }

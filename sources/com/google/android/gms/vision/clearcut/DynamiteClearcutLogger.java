@@ -9,11 +9,11 @@ import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public class DynamiteClearcutLogger {
     private static final ExecutorService zza;
-    private lhg zzb = new lhg();
+    private apg zzb = new apg();
     private VisionClearcutLogger zzc;
 
     static {
@@ -27,21 +27,21 @@ public class DynamiteClearcutLogger {
         this.zzc = new VisionClearcutLogger(context);
     }
 
-    public final void zza(int i, v7h v7hVar) {
+    public final void zza(int i, jfh jfhVar) {
         if (i == 3) {
-            lhg lhgVar = this.zzb;
-            synchronized (lhgVar.a) {
+            apg apgVar = this.zzb;
+            synchronized (apgVar.a) {
                 long currentTimeMillis = System.currentTimeMillis();
-                if (lhgVar.b + 30000 > currentTimeMillis) {
+                if (apgVar.b + 30000 > currentTimeMillis) {
                     if (Log.isLoggable("Vision", 2)) {
                         Log.v("Vision", "Skipping image analysis log due to rate limiting");
                         return;
                     }
                     return;
                 }
-                lhgVar.b = currentTimeMillis;
+                apgVar.b = currentTimeMillis;
             }
         }
-        zza.execute(new vr((Object) this, i, (Object) v7hVar, (byte) 5));
+        zza.execute(new xr((Object) this, i, (Object) jfhVar, (byte) 5));
     }
 }

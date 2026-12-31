@@ -3,36 +3,31 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class cgd extends agd {
-    public ArrayList<bxb> chats;
-    public ArrayList<roc> dialogs;
-    public ArrayList<TLRPC.Message> messages;
-    public ArrayList<k2d> users;
+public final class cgd extends bgd {
+    public long hash;
+    public ArrayList<ikb> tones = new ArrayList<>();
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.savedDialogs";
+        return "aicompose.tones";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.dialogs = Vector.deserialize(inputSerializedData, new bgd((byte) 0), z);
-        this.messages = Vector.deserialize(inputSerializedData, new nfe((byte) 22), z);
-        this.chats = Vector.deserialize(inputSerializedData, new nfe((byte) 12), z);
-        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
+        this.hash = inputSerializedData.readInt64(z);
+        this.tones = Vector.deserialize(inputSerializedData, new ddd((byte) 16), z);
+        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-130358751);
-        Vector.serialize(outputSerializedData, this.dialogs);
-        Vector.serialize(outputSerializedData, this.messages);
-        Vector.serialize(outputSerializedData, this.chats);
+        outputSerializedData.writeInt32(1822232318);
+        outputSerializedData.writeInt64(this.hash);
+        Vector.serialize(outputSerializedData, this.tones);
         Vector.serialize(outputSerializedData, this.users);
     }
 }

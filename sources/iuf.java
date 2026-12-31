@@ -1,82 +1,41 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
+import java.util.HashSet;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class iuf implements ubf {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class iuf implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ luf b;
-    public final /* synthetic */ e21 c;
+    public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ HashSet d;
+    public final /* synthetic */ AtomicInteger e;
+    public final /* synthetic */ int f;
+    public final /* synthetic */ String g;
 
-    public /* synthetic */ iuf(luf lufVar, e21 e21Var, byte b) {
+    public /* synthetic */ iuf(VoIPService voIPService, long j, HashSet hashSet, AtomicInteger atomicInteger, int i, String str, byte b) {
         this.a = b;
-        this.b = lufVar;
-        this.c = e21Var;
+        this.b = voIPService;
+        this.c = j;
+        this.d = hashSet;
+        this.e = atomicInteger;
+        this.f = i;
+        this.g = str;
     }
 
-    @Override // ubf
-    public final void a(Object obj) {
-        byte b = this.a;
-        e21 e21Var = this.c;
-        luf lufVar = this.b;
-        String str = (String) obj;
-        switch (b) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, jxb jxbVar) {
+        switch (this.a) {
             case 0:
-                e21Var.c(false);
-                if (str == null) {
-                    lr5 parentLayout = lufVar.getParentLayout();
-                    if (parentLayout != null) {
-                        ArrayList arrayList = new ArrayList(parentLayout.getFragmentStack());
-                        int size = arrayList.size();
-                        int i = 0;
-                        while (i < size) {
-                            Object obj2 = arrayList.get(i);
-                            i++;
-                            e eVar = (e) obj2;
-                            if ((eVar instanceof pvf) || (eVar instanceof suf) || (eVar instanceof dwf) || (eVar instanceof luf)) {
-                                ((ActionBarLayout) parentLayout).c0(eVar, false);
-                            }
-                        }
-                        lufVar.finishFragment();
-                        break;
-                    } else {
-                        lufVar.finishFragment();
-                        break;
-                    }
-                } else {
-                    v41.b0(lufVar).f0(str, false);
-                    break;
-                }
+                this.b.lambda$startConferenceGroupCall$46(this.c, this.d, this.e, this.f, this.g, tLObject, jxbVar);
                 break;
             default:
-                e21Var.c(false);
-                lr5 parentLayout2 = lufVar.getParentLayout();
-                if (parentLayout2 != null) {
-                    ArrayList arrayList2 = new ArrayList(parentLayout2.getFragmentStack());
-                    int size2 = arrayList2.size();
-                    int i2 = 0;
-                    while (i2 < size2) {
-                        Object obj3 = arrayList2.get(i2);
-                        i2++;
-                        e eVar2 = (e) obj3;
-                        if ((eVar2 instanceof pvf) || (eVar2 instanceof suf) || (eVar2 instanceof dwf)) {
-                            ((ActionBarLayout) parentLayout2).c0(eVar2, false);
-                        }
-                    }
-                }
-                if (str == null) {
-                    o41 I = v41.b0(lufVar).I(R.raw.contact_check, fj6.M0(2131742600, null), fj6.M0(2131742598, null));
-                    I.j = 5000;
-                    I.j();
-                    break;
-                } else {
-                    v41.b0(lufVar).f0(str, false);
-                    break;
-                }
+                this.b.lambda$startConferenceGroupCall$54(this.c, this.d, this.e, this.f, this.g, tLObject, jxbVar);
+                break;
         }
     }
 }

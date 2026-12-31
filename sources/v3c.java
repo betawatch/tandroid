@@ -1,51 +1,40 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class v3c extends TLObject {
-    public int audio_source;
-    public String endpoint;
-    public int flags;
-    public boolean paused;
-    public ArrayList<w3c> source_groups = new ArrayList<>();
+public final class v3c extends u3c {
+    public final /* synthetic */ byte a;
 
-    public static v3c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (v3c) TLObject.TLdeserialize("groupCallParticipantVideo", 1735736008 != i ? null : new v3c(), inputSerializedData, i, z);
+    public /* synthetic */ v3c(byte b) {
+        this.a = b;
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "groupCallParticipantVideo";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.paused = TLObject.hasFlag(readInt32, 1);
-        this.endpoint = inputSerializedData.readString(z);
-        this.source_groups = Vector.deserialize(inputSerializedData, new xrb((byte) 7), z);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.audio_source = inputSerializedData.readInt32(z);
+        switch (this.a) {
+            case 0:
+                return "inputNotifyBroadcasts";
+            case 1:
+                return "inputNotifyChats";
+            default:
+                return "inputNotifyUsers";
         }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1735736008);
-        int flag = TLObject.setFlag(this.flags, 1, this.paused);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeString(this.endpoint);
-        Vector.serialize(outputSerializedData, this.source_groups);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt32(this.audio_source);
+        switch (this.a) {
+            case 0:
+                outputSerializedData.writeInt32(-1311015810);
+                break;
+            case 1:
+                outputSerializedData.writeInt32(1251338318);
+                break;
+            default:
+                outputSerializedData.writeInt32(423314455);
+                break;
         }
     }
 }

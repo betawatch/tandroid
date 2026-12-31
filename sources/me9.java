@@ -1,21 +1,25 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public interface me9 {
-    void B(View view, af9 af9Var, boolean z, boolean z2);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class me9 extends ix2 {
+    public on7 a;
+    public /* synthetic */ Object b;
+    public final /* synthetic */ ne9 c;
+    public int d;
 
-    boolean J();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public me9(ne9 ne9Var, ix2 ix2Var) {
+        super(ix2Var);
+        this.c = ne9Var;
+    }
 
-    boolean L();
-
-    void a0(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z);
-
-    void b0();
-
-    boolean n0();
+    @Override // ih0
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.d |= TLObject.FLAG_31;
+        return this.c.a(this);
+    }
 }

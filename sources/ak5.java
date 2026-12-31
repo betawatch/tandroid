@@ -1,45 +1,42 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import java.util.Arrays;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class ak5 implements TextWatcher {
-    public final /* synthetic */ bk5 a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class ak5 extends ai2 {
+    public byte[] s;
+    public volatile boolean w;
+    public byte[] x;
 
-    public ak5(bk5 bk5Var) {
-        this.a = bk5Var;
+    @Override // zd6
+    public final void a() {
+        try {
+            this.r.open(this.b);
+            int i = 0;
+            int i2 = 0;
+            while (i != -1 && !this.w) {
+                byte[] bArr = this.s;
+                if (bArr.length < i2 + TLObject.FLAG_14) {
+                    bArr = Arrays.copyOf(bArr, bArr.length + TLObject.FLAG_14);
+                    this.s = bArr;
+                }
+                i = this.r.read(bArr, i2, TLObject.FLAG_14);
+                if (i != -1) {
+                    i2 += i;
+                }
+            }
+            if (!this.w) {
+                this.x = Arrays.copyOf(this.s, i2);
+            }
+        } finally {
+            fsh.a(this.r);
+        }
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        String trim = editable.toString().trim();
-        bk5 bk5Var = this.a;
-        ek5 ek5Var = bk5Var.h;
-        if (bk5Var.c != 0) {
-            ek5Var.getConnectionsManager().cancelRequest(bk5Var.c, true);
-            bk5Var.c = 0;
-        }
-        va5 va5Var = bk5Var.d;
-        if (va5Var != null) {
-            nm.r(va5Var);
-        }
-        bk5Var.e = null;
-        if (trim.isEmpty()) {
-            ek5Var.q0(null);
-            return;
-        }
-        va5 va5Var2 = new va5(this, trim, (byte) 10);
-        bk5Var.d = va5Var2;
-        nm.i3(va5Var2, 300L);
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // zd6
+    public final void b() {
+        this.w = true;
     }
 }

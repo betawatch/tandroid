@@ -1,14 +1,39 @@
 // default package
 
-import android.os.IBinder;
+import java.util.Set;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class mr5 implements or5 {
-    public IBinder a;
+public final class mr5 extends yq {
+    public final vd9 H() {
+        if (this.b == 0) {
+            return vd9.r;
+        }
+        return new vd9(this.b, (Object[]) this.c);
+    }
 
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this.a;
+    public final void J(Object obj, Object obj2) {
+        super.y(obj, obj2);
+    }
+
+    public final void K(Set set) {
+        super.z(set);
+    }
+
+    @Override // yq
+    public final zr5 g() {
+        throw new UnsupportedOperationException("Not supported for bimaps");
+    }
+
+    @Override // yq
+    public final yq y(Object obj, Object obj2) {
+        super.y(obj, obj2);
+        return this;
+    }
+
+    @Override // yq
+    public final yq z(Set set) {
+        super.z(set);
+        return this;
     }
 }

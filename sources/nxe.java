@@ -1,35 +1,102 @@
 // default package
 
-import android.os.Build;
-import androidx.recyclerview.widget.RecyclerView;
+import android.graphics.RecordingCanvas;
+import android.graphics.RectF;
+import android.graphics.RenderNode;
+import android.text.Layout;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class nxe extends sh9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xxe b;
+public final class nxe {
+    public final RenderNode[] a = new RenderNode[10];
+    public final RectF[] b = new RectF[10];
+    public final RectF c = new RectF();
+    public int d;
+    public Layout e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public boolean l;
+    public final /* synthetic */ oxe m;
 
-    public /* synthetic */ nxe(xxe xxeVar, byte b) {
-        this.a = b;
-        this.b = xxeVar;
+    public nxe(oxe oxeVar) {
+        this.m = oxeVar;
+        for (int i = 0; i < 10; i++) {
+            this.a[i] = yu1.t();
+            this.b[i] = new RectF();
+        }
     }
 
-    @Override // sh9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        ju3 ju3Var;
-        byte b = this.a;
-        xxe xxeVar = this.b;
-        switch (b) {
-            case 0:
-                xxeVar.H0();
-                break;
-            default:
-                if (Build.VERSION.SDK_INT >= 31 && (ju3Var = xxeVar.l1) != null) {
-                    ju3Var.f(i, i2);
-                    xxeVar.G0();
-                    break;
+    public final void a(hc2 hc2Var) {
+        int width = hc2Var.getWidth();
+        int height = hc2Var.getHeight();
+        this.h = hc2Var.getLeft();
+        this.i = hc2Var.getTop();
+        this.l = !oia.B0 || hc2Var.getMessageObject().c4();
+        for (int i = 0; i < 10; i++) {
+            RenderNode renderNode = this.a[i];
+            renderNode.setPosition(0, 0, width, height);
+            RecordingCanvas beginRecording = renderNode.beginRecording(width, height);
+            hc2Var.P6 = this.m.a[i];
+            if (i == 0 || i == 7) {
+                hc2Var.N0(beginRecording, true, false);
+            } else {
+                try {
+                    hc2Var.draw(beginRecording);
+                } catch (Throwable th) {
+                    hc2Var.P6 = 511;
+                    renderNode.endRecording();
+                    throw th;
                 }
-                break;
+            }
+            hc2Var.P6 = 511;
+            renderNode.endRecording();
+            RectF rectF = this.b[i];
+            switch (i) {
+                case 0:
+                    if (hc2Var.U1(false) != null) {
+                        rectF.set(hc2Var.U1(false).getBounds());
+                        break;
+                    } else {
+                        rectF.setEmpty();
+                        break;
+                    }
+                case 1:
+                    rectF.set(hc2Var.Q6.a);
+                    break;
+                case 2:
+                    rectF.set(hc2Var.Q6.b);
+                    this.e = hc2Var.Q6.h;
+                    break;
+                case 3:
+                    rectF.set(hc2Var.Q6.c);
+                    break;
+                case 4:
+                    rectF.set(hc2Var.Q6.d);
+                    break;
+                case 5:
+                    this.j = Float.isNaN(hc2Var.Q6.i.x) ? hc2Var.r0 : hc2Var.Q6.i.x;
+                    this.k = Float.isNaN(hc2Var.Q6.i.y) ? hc2Var.x0 : hc2Var.Q6.i.y;
+                    break;
+                case 6:
+                    rectF.set(hc2Var.Q6.e);
+                    break;
+                case 8:
+                    this.c.set(hc2Var.Q6.f);
+                    this.d = hc2Var.Q6.g;
+                    break;
+            }
         }
+    }
+
+    public final void b(int i) {
+        float primaryHorizontal = this.e.getPrimaryHorizontal(0);
+        float primaryHorizontal2 = this.e.getPrimaryHorizontal(i);
+        float lineLeft = this.b[2].left - this.e.getLineLeft(0);
+        this.f = Math.min(primaryHorizontal, primaryHorizontal2) + lineLeft;
+        this.g = Math.max(primaryHorizontal, primaryHorizontal2) + lineLeft;
     }
 }

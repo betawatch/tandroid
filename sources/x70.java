@@ -1,17 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class x70 implements s08 {
+public final class x70 implements lw7 {
     public static final x70 a = new x70();
-    public static final lf4 b = lf4.c("filename");
-    public static final lf4 c = lf4.c("contents");
+    public static final hd4 b = hd4.c("arch");
+    public static final hd4 c = hd4.c("model");
+    public static final hd4 d = hd4.c("cores");
+    public static final hd4 e = hd4.c("ram");
+    public static final hd4 f = hd4.c("diskSpace");
+    public static final hd4 g = hd4.c("simulator");
+    public static final hd4 h = hd4.c("state");
+    public static final hd4 i = hd4.c("manufacturer");
+    public static final hd4 j = hd4.c("modelClass");
 
-    @Override // s64
+    @Override // u44
     public final void a(Object obj, Object obj2) {
-        a13 a13Var = (a13) obj;
-        t08 t08Var = (t08) obj2;
-        t08Var.a(b, ((la0) a13Var).a);
-        t08Var.a(c, ((la0) a13Var).b);
+        rz2 rz2Var = (rz2) obj;
+        mw7 mw7Var = (mw7) obj2;
+        mw7Var.e(b, ((oa0) rz2Var).a);
+        oa0 oa0Var = (oa0) rz2Var;
+        mw7Var.a(c, oa0Var.b);
+        mw7Var.e(d, oa0Var.c);
+        mw7Var.g(e, oa0Var.d);
+        mw7Var.g(f, oa0Var.e);
+        mw7Var.d(g, oa0Var.f);
+        mw7Var.e(h, oa0Var.g);
+        mw7Var.a(i, oa0Var.h);
+        mw7Var.a(j, oa0Var.i);
     }
 }

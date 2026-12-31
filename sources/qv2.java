@@ -1,34 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class qv2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cw2 b;
+import java.text.CollationKey;
+import java.text.Collator;
 
-    public /* synthetic */ qv2(cw2 cw2Var, byte b) {
-        this.a = b;
-        this.b = cw2Var;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class qv2 extends Collator {
+    @Override // java.text.Collator
+    public final int compare(String str, String str2) {
+        if (str == null || str2 == null) {
+            return 0;
+        }
+        return str.compareTo(str2);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        cw2 cw2Var = this.b;
-        switch (b) {
-            case 0:
-                cw2Var.m0();
-                break;
-            case 1:
-                if (cw2Var.N) {
-                    cw2Var.d.d.requestFocus();
-                    nm.J3(cw2Var.d.d);
-                    break;
-                }
-                break;
-            default:
-                cw2Var.presentFragment(yv1.ra(cw2Var.L), true);
-                break;
-        }
+    @Override // java.text.Collator
+    public final CollationKey getCollationKey(String str) {
+        return null;
+    }
+
+    @Override // java.text.Collator
+    public final int hashCode() {
+        return 0;
     }
 }

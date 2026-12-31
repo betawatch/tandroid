@@ -1,327 +1,183 @@
 // default package
 
-import java.io.EOFException;
-import java.util.List;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class mb implements xb4 {
-    public final int a;
-    public final nb b;
-    public final r88 c;
-    public final r88 d;
-    public final pf1 e;
-    public zb4 f;
-    public long g;
-    public long h;
-    public int i;
-    public boolean j;
-    public boolean k;
-    public boolean l;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class mb extends sz0 {
+    public kgf R1;
+    public wpb S1;
+    public ArrayList T1;
+    public bm6 U1;
+    public final boolean V1;
+    public final os0 W1;
+    public boolean X1;
+    public boolean Y1;
+    public boolean Z1;
+    public dg1 a2;
+    public int b2;
 
-    public mb(int i) {
-        this.a = (i & 2) != 0 ? i | 1 : i;
-        this.b = new nb(0, null, "audio/mp4a-latm", true);
-        this.c = new r88(2048);
-        this.i = -1;
-        this.h = -1L;
-        r88 r88Var = new r88(10);
-        this.d = r88Var;
-        byte[] bArr = r88Var.a;
-        this.e = new pf1(bArr.length, bArr);
+    public mb(e eVar, wpb wpbVar, bm6 bm6Var, boolean z) {
+        super(eVar.getContext(), eVar, false, true, 2, eVar.getResourceProvider());
+        this.S1 = new wpb();
+        this.X1 = false;
+        this.Y1 = false;
+        this.Z1 = false;
+        this.t1 = 0.35f;
+        D();
+        int i = ave.c5;
+        int u0 = ave.u0(i, this.K0);
+        this.b2 = u0;
+        o0(u0);
+        P0();
+        this.w1 = true;
+        wpb wpbVar2 = this.S1;
+        if (wpbVar != null) {
+            wpbVar2.join = wpbVar.join;
+            wpbVar2.leave = wpbVar.leave;
+            wpbVar2.edit_rank = wpbVar.edit_rank;
+            wpbVar2.invite = wpbVar.invite;
+            wpbVar2.ban = wpbVar.ban;
+            wpbVar2.unban = wpbVar.unban;
+            wpbVar2.kick = wpbVar.kick;
+            wpbVar2.unkick = wpbVar.unkick;
+            wpbVar2.promote = wpbVar.promote;
+            wpbVar2.demote = wpbVar.demote;
+            wpbVar2.info = wpbVar.info;
+            wpbVar2.settings = wpbVar.settings;
+            wpbVar2.pinned = wpbVar.pinned;
+            wpbVar2.edit = wpbVar.edit;
+            wpbVar2.delete = wpbVar.delete;
+            wpbVar2.group_call = wpbVar.group_call;
+            wpbVar2.invites = wpbVar.invites;
+        } else {
+            wpbVar2.join = true;
+            wpbVar2.leave = true;
+            wpbVar2.edit_rank = true;
+            wpbVar2.invite = true;
+            wpbVar2.ban = true;
+            wpbVar2.unban = true;
+            wpbVar2.kick = true;
+            wpbVar2.unkick = true;
+            wpbVar2.promote = true;
+            wpbVar2.demote = true;
+            wpbVar2.info = true;
+            wpbVar2.settings = true;
+            wpbVar2.pinned = true;
+            wpbVar2.edit = true;
+            wpbVar2.delete = true;
+            wpbVar2.group_call = true;
+            wpbVar2.invites = true;
+        }
+        if (bm6Var != null) {
+            this.U1 = bm6Var.clone();
+        }
+        this.V1 = z;
+        this.R1.O(false);
+        ad3 ad3Var = new ad3();
+        ad3Var.m = false;
+        ad3Var.C = false;
+        ad3Var.o(t43.h);
+        ad3Var.n(350L);
+        this.m1.setItemAnimator(ad3Var);
+        this.m1.setOnItemClickListener(new l0(this, (byte) 5));
+        os0 os0Var = new os0(getContext(), this.K0, (rb9) null);
+        this.W1 = os0Var;
+        os0Var.setClickable(true);
+        os0Var.setOrientation(1);
+        os0Var.setPadding(pm.M(10.0f), pm.M(10.0f), pm.M(10.0f), pm.M(10.0f));
+        bwe.h(i, this.K0, os0Var);
+        k61 k61Var = new k61(this.K0, getContext(), true);
+        k61Var.f();
+        k61Var.i(rf6.M0(2131750926, null), false, true);
+        k61Var.setOnClickListener(new j1(this, (byte) 6));
+        os0Var.addView(k61Var, g2i.r(-1, 48, 87));
+        ViewGroup viewGroup = this.b;
+        int i2 = this.v0;
+        viewGroup.addView(os0Var, g2i.f(-2.0f, -1, 87, i2, 0, i2, 0));
+        rb9 rb9Var = this.m1;
+        int i3 = this.v0;
+        rb9Var.setPadding(i3, 0, i3, pm.M(68.0f));
+        this.m1.z1();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x00c5  */
-    /* JADX WARN: Removed duplicated region for block: B:13:0x00ce  */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x0126 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:35:0x0128  */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x00c7  */
-    /* JADX WARN: Removed duplicated region for block: B:77:0x00a8  */
-    /* JADX WARN: Removed duplicated region for block: B:79:0x00af  */
-    @Override // xb4
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int b(yb4 yb4Var, p31 p31Var) {
-        long j;
-        int i;
-        int i2;
-        long j2;
-        long j3;
-        boolean z;
-        boolean z2;
-        nb nbVar;
-        boolean z3;
-        this.f.getClass();
-        long j4 = ((td3) yb4Var).c;
-        int i3 = this.a;
-        int i4 = i3 & 2;
-        int i5 = 0;
-        if (i4 != 0 || ((i3 & 1) != 0 && j4 != -1)) {
-            pf1 pf1Var = this.e;
-            r88 r88Var = this.d;
-            if (!this.j) {
-                this.i = -1;
-                td3 td3Var = (td3) yb4Var;
-                td3Var.f = 0;
-                j = 0;
-                if (td3Var.d == 0) {
-                    g(td3Var);
-                }
-                i = 0;
-                while (true) {
-                    try {
-                        try {
-                            td3 td3Var2 = (td3) yb4Var;
-                            if (!td3Var2.i(r88Var.a, i5, 2, true)) {
-                                break;
-                            }
-                            r88Var.N(i5);
-                            if (((r88Var.H() & 65526) == 65520 ? 1 : i5) != 0) {
-                                if (!td3Var2.i(r88Var.a, i5, 4, true)) {
-                                    break;
-                                }
-                                pf1Var.l(14);
-                                int f = pf1Var.f(13);
-                                if (f > 6) {
-                                    j3 = j + f;
-                                    i++;
-                                    if (i == 1000) {
-                                        break;
-                                    }
-                                    try {
-                                        if (!td3Var2.a(f - 6, true)) {
-                                            break;
-                                        }
-                                        j = j3;
-                                        i5 = 0;
-                                    } catch (EOFException unused) {
-                                    }
-                                } else {
-                                    j2 = j;
-                                    try {
-                                        this.j = true;
-                                        throw u88.a("Malformed ADTS stream", null);
-                                    } catch (EOFException unused2) {
-                                        j = j2;
-                                        td3Var.f = 0;
-                                        if (i <= 0) {
-                                        }
-                                        this.j = true;
-                                        r88 r88Var2 = this.c;
-                                        int read = ((td3) yb4Var).read(r88Var2.a, 0, 2048);
-                                        if (read == i2) {
-                                        }
-                                        z2 = this.l;
-                                        nb nbVar2 = this.b;
-                                        if (!z2) {
-                                        }
-                                        nbVar = nbVar2;
-                                        z3 = true;
-                                        if (z) {
-                                        }
-                                    }
-                                }
-                            } else {
-                                i = i5;
-                                break;
-                            }
-                        } catch (EOFException unused3) {
-                        }
-                    } catch (EOFException unused4) {
-                    }
-                }
-                td3Var.f = 0;
-                if (i <= 0) {
-                    this.i = (int) (j / i);
-                    i2 = -1;
-                } else {
-                    i2 = -1;
-                    this.i = -1;
-                }
-                this.j = true;
-                r88 r88Var22 = this.c;
-                int read2 = ((td3) yb4Var).read(r88Var22.a, 0, 2048);
-                z = read2 == i2;
-                z2 = this.l;
-                nb nbVar22 = this.b;
-                if (!z2) {
-                    boolean z4 = (i3 & 1) != 0 && this.i > 0;
-                    if (!z4 || nbVar22.s != -9223372036854775807L || z) {
-                        if (z4) {
-                            long j5 = nbVar22.s;
-                            if (j5 != -9223372036854775807L) {
-                                zb4 zb4Var = this.f;
-                                boolean z5 = i4 != 0;
-                                int i6 = this.i;
-                                nbVar = nbVar22;
-                                zb4Var.h1(new iv2(j4, this.h, (int) (((i6 << 3) * 1000000) / j5), i6, z5, true));
-                                z3 = true;
-                                this.l = true;
-                                if (z) {
-                                    return -1;
-                                }
-                                r88Var22.N(0);
-                                r88Var22.M(read2);
-                                if (!this.k) {
-                                    nbVar.u = this.g;
-                                    this.k = z3;
-                                }
-                                nbVar.e(r88Var22);
-                                return 0;
-                            }
-                        }
-                        nbVar = nbVar22;
-                        this.f.h1(new pe0(-9223372036854775807L));
-                        z3 = true;
-                        this.l = true;
-                        if (z) {
-                        }
-                    }
-                }
-                nbVar = nbVar22;
-                z3 = true;
-                if (z) {
-                }
-            }
-        }
-        i2 = -1;
-        r88 r88Var222 = this.c;
-        int read22 = ((td3) yb4Var).read(r88Var222.a, 0, 2048);
-        if (read22 == i2) {
-        }
-        z2 = this.l;
-        nb nbVar222 = this.b;
-        if (!z2) {
-        }
-        nbVar = nbVar222;
-        z3 = true;
-        if (z) {
-        }
-        j = j3;
-        td3Var.f = 0;
-        if (i <= 0) {
-        }
-        this.j = true;
-        r88 r88Var2222 = this.c;
-        int read222 = ((td3) yb4Var).read(r88Var2222.a, 0, 2048);
-        if (read222 == i2) {
-        }
-        z2 = this.l;
-        nb nbVar2222 = this.b;
-        if (!z2) {
-        }
-        nbVar = nbVar2222;
-        z3 = true;
-        if (z) {
-        }
-        j2 = j;
-        j = j2;
-        td3Var.f = 0;
-        if (i <= 0) {
-        }
-        this.j = true;
-        r88 r88Var22222 = this.c;
-        int read2222 = ((td3) yb4Var).read(r88Var22222.a, 0, 2048);
-        if (read2222 == i2) {
-        }
-        z2 = this.l;
-        nb nbVar22222 = this.b;
-        if (!z2) {
-        }
-        nbVar = nbVar22222;
-        z3 = true;
-        if (z) {
-        }
+    @Override // sz0
+    public final qb9 B0(rb9 rb9Var) {
+        kgf kgfVar = new kgf(rb9Var, getContext(), this.a, 0, true, new d(this, (byte) 6), this.K0);
+        this.R1 = kgfVar;
+        return kgfVar;
     }
 
-    @Override // xb4
-    public final boolean c(yb4 yb4Var) {
-        td3 td3Var = (td3) yb4Var;
-        int g = g(td3Var);
-        int i = g;
-        int i2 = 0;
-        int i3 = 0;
-        do {
-            r88 r88Var = this.d;
-            td3Var.i(r88Var.a, 0, 2, false);
-            r88Var.N(0);
-            if ((r88Var.H() & 65526) == 65520) {
-                i2++;
-                if (i2 >= 4 && i3 > 188) {
-                    return true;
-                }
-                td3Var.i(r88Var.a, 0, 4, false);
-                pf1 pf1Var = this.e;
-                pf1Var.l(14);
-                int f = pf1Var.f(13);
-                if (f <= 6) {
-                    i++;
-                    td3Var.f = 0;
-                    td3Var.a(i, false);
-                } else {
-                    td3Var.a(f - 6, false);
-                    i3 += f;
-                }
-            } else {
+    @Override // sz0
+    public final CharSequence E0() {
+        return rf6.M0(2131751002, null);
+    }
+
+    public final String U0(int i) {
+        wpb wpbVar = this.S1;
+        if (i == 0) {
+            StringBuilder sb = new StringBuilder();
+            int i2 = (wpbVar.promote || wpbVar.demote) ? 1 : 0;
+            boolean z = this.V1;
+            sb.append(i2 + ((z && (wpbVar.kick || wpbVar.ban || wpbVar.unkick || wpbVar.unban)) ? 1 : 0) + ((wpbVar.invite || wpbVar.join) ? 1 : 0) + (wpbVar.leave ? 1 : 0) + (wpbVar.edit_rank ? 1 : 0));
+            sb.append("/");
+            sb.append(z ? 5 : 3);
+            return sb.toString();
+        }
+        if (i != 1) {
+            return ((wpbVar.delete ? 1 : 0) + (wpbVar.edit ? 1 : 0) + (wpbVar.pinned ? 1 : 0)) + "/3";
+        }
+        StringBuilder sb2 = new StringBuilder();
+        sb2.append(((wpbVar.info || wpbVar.settings) ? 1 : 0) + (wpbVar.invites ? 1 : 0) + (wpbVar.group_call ? 1 : 0));
+        sb2.append("/3");
+        return sb2.toString();
+    }
+
+    public final void V0(ArrayList arrayList) {
+        this.T1 = arrayList;
+        if (arrayList != null && this.U1 == null) {
+            this.U1 = new bm6();
+            ArrayList arrayList2 = this.T1;
+            int size = arrayList2.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList2.get(i);
                 i++;
-                td3Var.f = 0;
-                td3Var.a(i, false);
+                long n = nth.n(((TLRPC.ChannelParticipant) obj).peer);
+                this.U1.k(n, gg7.w1(this.a).b2(Long.valueOf(n)));
             }
-            i2 = 0;
-            i3 = 0;
-        } while (i - g < 8192);
-        return false;
+        }
+        kgf kgfVar = this.R1;
+        if (kgfVar != null) {
+            kgfVar.O(true);
+        }
     }
 
-    @Override // xb4
-    public final void d(long j, long j2) {
-        this.k = false;
-        this.b.g();
-        this.g = j2;
+    @Override // sy0
+    public final void j0(float f) {
+        super.j0(f);
+        this.W1.setTranslationY(-f);
     }
 
-    @Override // xb4
-    public final List e() {
-        yr4 yr4Var = fv5.b;
-        return gj9.e;
-    }
-
-    @Override // xb4
-    public final void f(zb4 zb4Var) {
-        this.f = zb4Var;
-        this.b.k(zb4Var, new g5f(0, 1));
-        zb4Var.z0();
-    }
-
-    public final int g(td3 td3Var) {
-        int i = 0;
-        while (true) {
-            r88 r88Var = this.d;
-            td3Var.i(r88Var.a, 0, 10, false);
-            r88Var.N(0);
-            if (r88Var.D() != 4801587) {
-                break;
+    @Override // sy0
+    public final void l0() {
+        try {
+            super.l0();
+            int u0 = ave.u0(ave.c5, this.K0);
+            if (u0 != this.b2) {
+                this.b2 = u0;
+                o0(u0);
             }
-            r88Var.O(3);
-            int z = r88Var.z();
-            i += z + 10;
-            td3Var.a(z, false);
+        } catch (Exception e) {
+            qe4.g(e, true);
         }
-        td3Var.f = 0;
-        td3Var.a(i, false);
-        if (this.h == -1) {
-            this.h = i;
-        }
-        return i;
     }
 
-    @Override // xb4
-    public final xb4 a() {
-        return this;
-    }
-
-    @Override // xb4
-    public final void release() {
+    @Override // sz0, sy0
+    public final boolean z() {
+        return !this.m1.canScrollVertically(-1);
     }
 }

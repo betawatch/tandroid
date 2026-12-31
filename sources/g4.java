@@ -1,562 +1,93 @@
 // default package
 
-import j$.util.Objects;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.ExecutionException;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class g4 implements zy3 {
-    public final /* synthetic */ byte a;
-    public final pf1 b;
-    public final r88 c;
-    public final String d;
-    public final int e;
-    public final String f;
-    public String g;
-    public e0f h;
-    public byte i;
-    public int j;
-    public boolean k;
-    public long l;
-    public et4 m;
-    public int n;
-    public long o;
+public final class g4 extends lp4 implements Runnable {
+    public ib6 n;
+    public Object r;
 
-    public g4(String str, int i, String str2, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                pf1 pf1Var = new pf1(16, new byte[16]);
-                this.b = pf1Var;
-                this.c = new r88(pf1Var.b);
-                this.i = (byte) 0;
-                this.j = 0;
-                this.k = false;
-                this.o = -9223372036854775807L;
-                this.d = str;
-                this.e = i;
-                this.f = str2;
-                break;
-            default:
-                pf1 pf1Var2 = new pf1(128, new byte[128]);
-                this.b = pf1Var2;
-                this.c = new r88(pf1Var2.b);
-                this.i = (byte) 0;
-                this.o = -9223372036854775807L;
-                this.d = str;
-                this.e = i;
-                this.f = str2;
-                break;
-        }
+    public static g4 p(ib6 ib6Var, ru4 ru4Var) {
+        g4 g4Var = new g4();
+        ib6Var.getClass();
+        g4Var.n = ib6Var;
+        g4Var.r = ru4Var;
+        ib6Var.b(g4Var, mq3.a);
+        return g4Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:144:0x0365  */
-    /* JADX WARN: Removed duplicated region for block: B:153:0x0381  */
-    /* JADX WARN: Removed duplicated region for block: B:158:0x03a7  */
-    /* JADX WARN: Removed duplicated region for block: B:210:0x03d8  */
-    @Override // zy3
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void e(r88 r88Var) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
+    @Override // o2
+    public final void f() {
+        ib6 ib6Var = this.n;
+        boolean z = false;
+        if ((ib6Var != null) & (this.a instanceof h2)) {
+            Object obj = this.a;
+            if ((obj instanceof h2) && ((h2) obj).a) {
+                z = true;
+            }
+            ib6Var.cancel(z);
+        }
+        this.n = null;
+        this.r = null;
+    }
+
+    @Override // o2
+    public final String l() {
         String str;
-        int i6;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        int i11;
-        int i12;
-        int i13;
-        int i14;
-        int i15;
-        int i16;
-        int i17;
-        long j;
-        r88 r88Var2 = r88Var;
-        byte b = this.a;
-        int i18 = this.e;
-        String str2 = this.d;
-        String str3 = this.f;
-        pf1 pf1Var = this.b;
-        long j2 = -9223372036854775807L;
-        byte b2 = 0;
-        byte b3 = 1;
-        int i19 = 2;
-        r88 r88Var3 = this.c;
-        int i20 = 16;
-        switch (b) {
-            case 0:
-                this.h.getClass();
-                while (r88Var2.a() > 0) {
-                    int i21 = this.i;
-                    if (i21 == 0) {
-                        while (true) {
-                            if (r88Var.a() <= 0) {
-                                r88Var2 = r88Var;
-                                b2 = 0;
-                                b3 = 1;
-                                i19 = 2;
-                            } else if (this.k) {
-                                int A = r88Var.A();
-                                if (A == 119) {
-                                    this.k = false;
-                                    b3 = 1;
-                                    this.i = (byte) 1;
-                                    byte[] bArr = r88Var3.a;
-                                    bArr[0] = 11;
-                                    bArr[1] = 119;
-                                    this.j = 2;
-                                    r88Var2 = r88Var;
-                                    i19 = 2;
-                                    b2 = 0;
-                                } else {
-                                    this.k = A == 11;
-                                }
-                            } else {
-                                this.k = r88Var.A() == 11;
-                            }
-                        }
-                    } else if (i21 == b3) {
-                        byte[] bArr2 = r88Var3.a;
-                        int min = Math.min(r88Var2.a(), 128 - this.j);
-                        r88Var2.k(this.j, min, bArr2);
-                        int i22 = this.j + min;
-                        this.j = i22;
-                        if (i22 == 128) {
-                            pf1Var.l(b2);
-                            int[] iArr = gh3.e;
-                            int[] iArr2 = gh3.c;
-                            int i23 = (pf1Var.c << 3) + pf1Var.d;
-                            pf1Var.n(40);
-                            byte b4 = pf1Var.f(5) > 10 ? b3 : (byte) 0;
-                            pf1Var.l(i23);
-                            if (b4 != 0) {
-                                pf1Var.n(i20);
-                                int f = pf1Var.f(i19);
-                                int i24 = f != 0 ? f != b3 ? f != i19 ? -1 : i19 : b3 : 0;
-                                pf1Var.n(3);
-                                i4 = (pf1Var.f(11) + b3) << b3;
-                                int f2 = pf1Var.f(i19);
-                                if (f2 == 3) {
-                                    i6 = gh3.d[pf1Var.f(i19)];
-                                    i7 = 3;
-                                    i8 = 6;
-                                } else {
-                                    int f3 = pf1Var.f(i19);
-                                    int i25 = gh3.b[f3];
-                                    i6 = iArr2[f2];
-                                    i7 = f3;
-                                    i8 = i25;
-                                }
-                                i3 = i8 << 8;
-                                int i26 = (i4 * i6) / (i8 << 5);
-                                int f4 = pf1Var.f(3);
-                                boolean e = pf1Var.e();
-                                i2 = iArr[f4] + (e ? 1 : 0);
-                                pf1Var.n(10);
-                                if (pf1Var.e()) {
-                                    pf1Var.n(8);
-                                }
-                                if (f4 == 0) {
-                                    pf1Var.n(5);
-                                    if (pf1Var.e()) {
-                                        pf1Var.n(8);
-                                    }
-                                }
-                                if (i24 == 1 && pf1Var.e()) {
-                                    pf1Var.n(16);
-                                }
-                                if (pf1Var.e()) {
-                                    if (f4 > 2) {
-                                        pf1Var.n(2);
-                                    }
-                                    if ((f4 & 1) == 0 || f4 <= 2) {
-                                        i13 = 6;
-                                    } else {
-                                        i13 = 6;
-                                        pf1Var.n(6);
-                                    }
-                                    if ((f4 & 4) != 0) {
-                                        pf1Var.n(i13);
-                                    }
-                                    if (e && pf1Var.e()) {
-                                        pf1Var.n(5);
-                                    }
-                                    if (i24 == 0) {
-                                        if (pf1Var.e()) {
-                                            i14 = 6;
-                                            pf1Var.n(6);
-                                        } else {
-                                            i14 = 6;
-                                        }
-                                        if (f4 == 0 && pf1Var.e()) {
-                                            pf1Var.n(i14);
-                                        }
-                                        if (pf1Var.e()) {
-                                            pf1Var.n(i14);
-                                        }
-                                        int f5 = pf1Var.f(2);
-                                        if (f5 == 1) {
-                                            pf1Var.n(5);
-                                        } else if (f5 == 2) {
-                                            pf1Var.n(12);
-                                        } else if (f5 == 3) {
-                                            int f6 = pf1Var.f(5);
-                                            if (pf1Var.e()) {
-                                                pf1Var.n(5);
-                                                if (pf1Var.e()) {
-                                                    i16 = 4;
-                                                    pf1Var.n(4);
-                                                } else {
-                                                    i16 = 4;
-                                                }
-                                                if (pf1Var.e()) {
-                                                    pf1Var.n(i16);
-                                                }
-                                                if (pf1Var.e()) {
-                                                    pf1Var.n(i16);
-                                                }
-                                                if (pf1Var.e()) {
-                                                    pf1Var.n(i16);
-                                                }
-                                                if (pf1Var.e()) {
-                                                    pf1Var.n(i16);
-                                                }
-                                                if (pf1Var.e()) {
-                                                    pf1Var.n(i16);
-                                                }
-                                                if (pf1Var.e()) {
-                                                    pf1Var.n(i16);
-                                                }
-                                                if (pf1Var.e()) {
-                                                    if (pf1Var.e()) {
-                                                        pf1Var.n(i16);
-                                                    }
-                                                    if (pf1Var.e()) {
-                                                        pf1Var.n(i16);
-                                                    }
-                                                }
-                                            }
-                                            if (pf1Var.e()) {
-                                                pf1Var.n(5);
-                                                if (pf1Var.e()) {
-                                                    pf1Var.n(7);
-                                                    if (pf1Var.e()) {
-                                                        pf1Var.n(8);
-                                                    }
-                                                }
-                                            }
-                                            i15 = 2;
-                                            pf1Var.n((f6 + 2) << 3);
-                                            pf1Var.c();
-                                            if (f4 < i15) {
-                                                if (pf1Var.e()) {
-                                                    pf1Var.n(14);
-                                                }
-                                                if (f4 == 0 && pf1Var.e()) {
-                                                    pf1Var.n(14);
-                                                }
-                                            }
-                                            if (pf1Var.e()) {
-                                                i9 = i7;
-                                                if (i9 == 0) {
-                                                    pf1Var.n(5);
-                                                } else {
-                                                    int i27 = 0;
-                                                    while (i27 < i8) {
-                                                        if (pf1Var.e()) {
-                                                            i17 = i27;
-                                                            pf1Var.n(5);
-                                                        } else {
-                                                            i17 = i27;
-                                                        }
-                                                        i27 = i17 + 1;
-                                                    }
-                                                }
-                                                if (pf1Var.e()) {
-                                                    i10 = 3;
-                                                } else {
-                                                    pf1Var.n(5);
-                                                    if (f4 == 2) {
-                                                        pf1Var.n(4);
-                                                    }
-                                                    if (f4 >= 6) {
-                                                        pf1Var.n(2);
-                                                    }
-                                                    if (pf1Var.e()) {
-                                                        i12 = 8;
-                                                        pf1Var.n(8);
-                                                    } else {
-                                                        i12 = 8;
-                                                    }
-                                                    if (f4 == 0 && pf1Var.e()) {
-                                                        pf1Var.n(i12);
-                                                    }
-                                                    i10 = 3;
-                                                    if (f2 < 3) {
-                                                        pf1Var.m();
-                                                    }
-                                                }
-                                                if (i24 == 0 && i9 != i10) {
-                                                    pf1Var.m();
-                                                }
-                                                if (i24 == 2 || !(i9 == i10 || pf1Var.e())) {
-                                                    i11 = 6;
-                                                } else {
-                                                    i11 = 6;
-                                                    pf1Var.n(6);
-                                                }
-                                                str = (!pf1Var.e() && pf1Var.f(i11) == 1 && pf1Var.f(8) == 1) ? "audio/eac3-joc" : "audio/eac3";
-                                                i5 = i26;
-                                            }
-                                        }
-                                        i15 = 2;
-                                        if (f4 < i15) {
-                                        }
-                                        if (pf1Var.e()) {
-                                        }
-                                    }
-                                }
-                                i9 = i7;
-                                if (pf1Var.e()) {
-                                }
-                                if (i24 == 0) {
-                                    pf1Var.m();
-                                }
-                                if (i24 == 2) {
-                                }
-                                i11 = 6;
-                                if (!pf1Var.e()) {
-                                }
-                                i5 = i26;
-                            } else {
-                                pf1Var.n(32);
-                                int f7 = pf1Var.f(2);
-                                String str4 = f7 == 3 ? null : "audio/ac3";
-                                int f8 = pf1Var.f(6);
-                                int i28 = gh3.f[f8 / 2] * 1000;
-                                int a = gh3.a(f7, f8);
-                                pf1Var.n(8);
-                                int f9 = pf1Var.f(3);
-                                if ((f9 & 1) == 0 || f9 == 1) {
-                                    i = 2;
-                                } else {
-                                    i = 2;
-                                    pf1Var.n(2);
-                                }
-                                if ((f9 & 4) != 0) {
-                                    pf1Var.n(i);
-                                }
-                                if (f9 == i) {
-                                    pf1Var.n(i);
-                                }
-                                int i29 = f7 < 3 ? iArr2[f7] : -1;
-                                i2 = iArr[f9] + (pf1Var.e() ? 1 : 0);
-                                i3 = 1536;
-                                i4 = a;
-                                i5 = i28;
-                                str = str4;
-                                i6 = i29;
-                            }
-                            int i30 = i3;
-                            et4 et4Var = this.m;
-                            if (et4Var == null || i2 != et4Var.N || i6 != et4Var.P || !Objects.equals(str, et4Var.t)) {
-                                dt4 dt4Var = new dt4();
-                                dt4Var.a = this.g;
-                                dt4Var.r = xn7.n(str3);
-                                dt4Var.s = xn7.n(str);
-                                dt4Var.M = i2;
-                                dt4Var.O = i6;
-                                dt4Var.d = str2;
-                                dt4Var.f = i18;
-                                dt4Var.j = i5;
-                                if ("audio/ac3".equals(str)) {
-                                    dt4Var.i = i5;
-                                }
-                                et4 et4Var2 = new et4(dt4Var);
-                                this.m = et4Var2;
-                                this.h.g(et4Var2);
-                            }
-                            this.n = i4;
-                            this.l = (i30 * 1000000) / this.m.P;
-                            r88Var3.N(0);
-                            this.h.e(128, r88Var3);
-                            this.i = (byte) 2;
-                            r88Var2 = r88Var;
-                            i19 = 2;
-                            b2 = 0;
-                            b3 = 1;
-                        } else {
-                            r88Var2 = r88Var;
-                        }
-                    } else if (i21 == i19) {
-                        int min2 = Math.min(r88Var2.a(), this.n - this.j);
-                        this.h.e(min2, r88Var2);
-                        int i31 = this.j + min2;
-                        this.j = i31;
-                        if (i31 == this.n) {
-                            wyh.q(this.o != -9223372036854775807L ? b3 : b2);
-                            this.h.a(this.o, 1, this.n, 0, null);
-                            this.o += this.l;
-                            this.i = b2;
-                        }
+        ib6 ib6Var = this.n;
+        Object obj = this.r;
+        String l = super.l();
+        if (ib6Var != null) {
+            str = "inputFuture=[" + ib6Var + "], ";
+        } else {
+            str = "";
+        }
+        if (obj == null) {
+            if (l != null) {
+                return str.concat(l);
+            }
+            return null;
+        }
+        return str + "function=[" + obj + "]";
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        ib6 ib6Var = this.n;
+        Object obj = this.r;
+        if (((this.a instanceof h2) | (ib6Var == null)) || (obj == null)) {
+            return;
+        }
+        this.n = null;
+        if (ib6Var.isCancelled()) {
+            o(ib6Var);
+            return;
+        }
+        try {
+            try {
+                Object apply = ((ru4) obj).apply(hyh.a(ib6Var));
+                this.r = null;
+                m(apply);
+            } catch (Throwable th) {
+                try {
+                    if (th instanceof InterruptedException) {
+                        Thread.currentThread().interrupt();
                     }
-                    i20 = 16;
+                    n(th);
+                } finally {
+                    this.r = null;
                 }
-                break;
-            default:
-                this.h.getClass();
-                while (r88Var2.a() > 0) {
-                    byte b5 = this.i;
-                    if (b5 == 0) {
-                        j = j2;
-                        while (r88Var2.a() > 0) {
-                            if (this.k) {
-                                int A2 = r88Var2.A();
-                                this.k = A2 == 172;
-                                if (A2 == 64 || A2 == 65) {
-                                    Object[] objArr = A2 == 65;
-                                    this.i = (byte) 1;
-                                    byte[] bArr3 = r88Var3.a;
-                                    bArr3[0] = -84;
-                                    bArr3[1] = (byte) (objArr == true ? 65 : 64);
-                                    this.j = 2;
-                                }
-                            } else {
-                                this.k = r88Var2.A() == 172;
-                            }
-                        }
-                    } else if (b5 == 1) {
-                        j = j2;
-                        byte[] bArr4 = r88Var3.a;
-                        int min3 = Math.min(r88Var2.a(), 16 - this.j);
-                        r88Var2.k(this.j, min3, bArr4);
-                        int i32 = this.j + min3;
-                        this.j = i32;
-                        if (i32 == 16) {
-                            pf1Var.l(0);
-                            j4 e2 = ps7.e(pf1Var);
-                            char c = e2.a;
-                            et4 et4Var3 = this.m;
-                            if (et4Var3 == null || 2 != et4Var3.N || c != et4Var3.P || !"audio/ac4".equals(et4Var3.t)) {
-                                dt4 dt4Var2 = new dt4();
-                                dt4Var2.a = this.g;
-                                dt4Var2.r = xn7.n(str3);
-                                dt4Var2.s = xn7.n("audio/ac4");
-                                dt4Var2.M = 2;
-                                dt4Var2.O = c;
-                                dt4Var2.d = str2;
-                                dt4Var2.f = i18;
-                                et4 et4Var4 = new et4(dt4Var2);
-                                this.m = et4Var4;
-                                this.h.g(et4Var4);
-                            }
-                            this.n = e2.b;
-                            this.l = (e2.c * 1000000) / this.m.P;
-                            r88Var3.N(0);
-                            this.h.e(16, r88Var3);
-                            this.i = (byte) 2;
-                        }
-                    } else if (b5 == 2) {
-                        int min4 = Math.min(r88Var2.a(), this.n - this.j);
-                        this.h.e(min4, r88Var2);
-                        int i33 = this.j + min4;
-                        this.j = i33;
-                        if (i33 == this.n) {
-                            wyh.q(this.o != j2);
-                            j = j2;
-                            this.h.a(this.o, 1, this.n, 0, null);
-                            this.o += this.l;
-                            this.i = (byte) 0;
-                        }
-                    }
-                    j2 = j;
-                }
-                break;
+            }
+        } catch (Error e) {
+            n(e);
+        } catch (CancellationException unused) {
+            cancel(false);
+        } catch (ExecutionException e2) {
+            n(e2.getCause());
+        } catch (Exception e3) {
+            n(e3);
         }
-    }
-
-    @Override // zy3
-    public final void g() {
-        switch (this.a) {
-            case 0:
-                this.i = (byte) 0;
-                this.j = 0;
-                this.k = false;
-                this.o = -9223372036854775807L;
-                break;
-            default:
-                this.i = (byte) 0;
-                this.j = 0;
-                this.k = false;
-                this.o = -9223372036854775807L;
-                break;
-        }
-    }
-
-    @Override // zy3
-    public final void h() {
-        byte b = this.a;
-    }
-
-    @Override // zy3
-    public final void i() {
-        byte b = this.a;
-    }
-
-    @Override // zy3
-    public final void j(int i, long j) {
-        switch (this.a) {
-            case 0:
-                this.o = j;
-                break;
-            default:
-                this.o = j;
-                break;
-        }
-    }
-
-    @Override // zy3
-    public final void k(zb4 zb4Var, g5f g5fVar) {
-        switch (this.a) {
-            case 0:
-                g5fVar.a();
-                g5fVar.b();
-                this.g = g5fVar.e;
-                g5fVar.b();
-                this.h = zb4Var.Z0(g5fVar.d, 1);
-                break;
-            default:
-                g5fVar.a();
-                g5fVar.b();
-                this.g = g5fVar.e;
-                g5fVar.b();
-                this.h = zb4Var.Z0(g5fVar.d, 1);
-                break;
-        }
-    }
-
-    private final void a() {
-    }
-
-    private final void b() {
-    }
-
-    private final void c() {
-    }
-
-    private final void d() {
-    }
-
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public g4(String str) {
-        this(null, 0, str, (byte) 0);
-        this.a = (byte) 0;
     }
 }

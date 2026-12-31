@@ -1,29 +1,26 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class rmd extends TLMethod {
-    public String code;
-
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
-    }
-
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "account.confirmPasswordEmail";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1881204448);
-        outputSerializedData.writeString(this.code);
+public abstract class rmd extends TLObject {
+    /* JADX WARN: Multi-variable type inference failed */
+    public static rmd a(InputSerializedData inputSerializedData, int i, boolean z) {
+        smd smdVar;
+        if (i == 410107472) {
+            smd smdVar2 = new smd();
+            smdVar2.users = new ArrayList<>();
+            smdVar = smdVar2;
+        } else if (i != 572915951) {
+            smdVar = null;
+        } else {
+            tmd tmdVar = new tmd();
+            tmdVar.users = new ArrayList<>();
+            smdVar = tmdVar;
+        }
+        return (rmd) TLObject.TLdeserialize("messages.ExportedChatInvite", smdVar, inputSerializedData, i, z);
     }
 }

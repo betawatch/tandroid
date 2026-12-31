@@ -2,7 +2,7 @@ package com.google.android.recaptcha.internal;
 
 import java.lang.reflect.Field;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public final class zzkj implements zzjt {
     public static final zzkj zza = new zzkj();
@@ -13,7 +13,7 @@ public final class zzkj implements zzjt {
     @Override // com.google.android.recaptcha.internal.zzjt
     public final void zza(int i, zziz zzizVar, zzzt... zzztVarArr) {
         if (zzztVarArr.length != 3) {
-            i3g.e(4, 3, null);
+            scg.d(4, 3, null);
             return;
         }
         Object zza2 = zzizVar.zzc().zza(zzztVarArr[0]);
@@ -22,13 +22,13 @@ public final class zzkj implements zzjt {
         }
         Field field = (Field) zza2;
         if (field == null) {
-            i3g.e(4, 5, null);
+            scg.d(4, 5, null);
             return;
         }
         try {
             field.set(zzizVar.zzc().zza(zzztVarArr[1]), zzizVar.zzc().zza(zzztVarArr[2]));
         } catch (Exception e) {
-            i3g.e(6, 11, e);
+            scg.d(6, 11, e);
         }
     }
 }

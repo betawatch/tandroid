@@ -1,36 +1,93 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class k2b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p b;
-    public final /* synthetic */ s61[] c;
-    public final /* synthetic */ ejd d;
-    public final /* synthetic */ String e;
+import android.content.Context;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import org.telegram.ui.Wallet.c;
 
-    public /* synthetic */ k2b(p pVar, s61[] s61VarArr, ejd ejdVar, String str, byte b) {
-        this.a = b;
-        this.b = pVar;
-        this.c = s61VarArr;
-        this.d = ejdVar;
-        this.e = str;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class k2b extends FrameLayout implements ss7 {
+    public final pgf a;
+    public final wue b;
+    public final int c;
+    public final int d;
+    public final boolean e;
+    public final long f;
+    public final i2b h;
+    public a9f n;
+    public String r;
+
+    public k2b(Context context, boolean z, long j, int i, int i2, int i3, wue wueVar) {
+        super(context);
+        this.d = i;
+        this.e = z;
+        this.c = i2;
+        this.f = j;
+        this.b = wueVar;
+        this.h = new i2b(i2, i, j, z);
+        pgf pgfVar = new pgf(context, i2, i3, true, new j2b(this, (byte) 0), new uv9(this, (byte) 22), null, wueVar);
+        this.a = pgfVar;
+        addView(pgfVar, g2i.c(-1.0f, -1));
+        pgfVar.setOnScrollListener(new pma(this, (byte) 6));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.e;
-        ejd ejdVar = this.d;
-        s61[] s61VarArr = this.c;
-        p pVar = this.b;
-        switch (b) {
-            case 0:
-                pVar.a(s61VarArr[0], fj6.a0(null, null, 2131749239, ck0.h().e(ejdVar.floor_price, ejdVar.currency), str));
-                break;
-            default:
-                pVar.a(s61VarArr[0], fj6.a0(null, null, 2131749247, ck0.h().e(ejdVar.average_price, ejdVar.currency), str));
-                break;
+    @Override // ss7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3 = ws7.F3;
+        pgf pgfVar = this.a;
+        if (i == i3) {
+            pgfVar.j3.O(true);
+            if (pgfVar.canScrollVertically(1)) {
+                for (int i4 = 0; i4 < pgfVar.getChildCount(); i4++) {
+                    if (!(pgfVar.getChildAt(i4) instanceof zm4)) {
+                    }
+                }
+                return;
+            }
+            this.h.run();
+            return;
+        }
+        if (i == ws7.J3) {
+            if (((Long) objArr[0]).longValue() == this.f) {
+                pgfVar.j3.O(true);
+            }
+        } else {
+            if (i != ws7.i4 || this.n == null || TextUtils.equals(this.r, c.F(this.c).A())) {
+                return;
+            }
+            pgfVar.j3.O(true);
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        long j = this.f;
+        int i = this.c;
+        if (j != 0) {
+            ws7.f(i).b(this, ws7.J3);
+        } else {
+            ws7.f(i).b(this, ws7.F3);
+            if (this.e) {
+                ws7.f(i).b(this, ws7.i4);
+            }
+        }
+        this.a.j3.O(false);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        long j = this.f;
+        int i = this.c;
+        if (j != 0) {
+            ws7.f(i).n(this, ws7.J3);
+            return;
+        }
+        ws7.f(i).n(this, ws7.F3);
+        if (this.e) {
+            ws7.f(i).n(this, ws7.i4);
         }
     }
 }

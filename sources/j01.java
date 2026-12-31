@@ -1,94 +1,68 @@
 // default package
 
-import android.os.SystemClock;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.os.Bundle;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class j01 implements r18 {
-    public long a;
-    public long b;
-    public Object c;
-    public Object d;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public abstract class j01 extends FrameLayout {
+    public final byte a;
+    public final ImageView b;
+    public final ImageView c;
+    public final i01 d;
 
-    public j01(long j, int i) {
-        wyh.q(((tk) this.c) == null);
-        this.a = j;
-        this.b = j + i;
+    public j01(Context context) {
+        super(context);
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        addView(imageView, g2i.d(24, 24.0f, 51, 17.0f, 12.0f, 0.0f, 0.0f));
+        i01 i01Var = new i01(context, true, null, (byte) 0);
+        this.d = i01Var;
+        i01Var.setReportChanges(true);
+        i01Var.setDelegate(new tq9(this, (byte) 13));
+        i01Var.setImportantForAccessibility(2);
+        addView(i01Var, g2i.d(-1, 38.0f, 51, 54.0f, 5.0f, 54.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.c = imageView2;
+        addView(imageView2, g2i.d(24, 24.0f, 53, 0.0f, 12.0f, 17.0f, 0.0f));
+        imageView.setImageResource(R.drawable.msg_brightness_low);
+        imageView2.setImageResource(R.drawable.msg_brightness_high);
+        this.a = (byte) 48;
     }
 
-    @Override // r18
-    public final void M0(long j) {
-        long[] jArr = (long[]) ((kf4) this.d).b;
-        this.b = jArr[lbf.f(jArr, j, true)];
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        int i = ave.g6;
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        bwe.s(this.b, i, null, mode);
+        bwe.s(this.c, i, null, mode);
     }
 
-    @Override // r18
-    public final b9a U() {
-        wyh.q(this.a != -1);
-        return new pe0((zo4) this.c, this.a, (byte) 1);
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        this.d.getSeekBarAccessibilityDelegate().e(this, accessibilityNodeInfo);
     }
 
-    public final we4 a(int i, long j) {
-        boolean z = j != 0 && j == this.a;
-        for (int i2 : (int[]) this.d) {
-            z |= i2 == i;
-        }
-        we4 we4Var = (we4) this.c;
-        return new we4(we4Var.a, we4Var.b, z ? "opened" : "neighbour");
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(this.a), TLObject.FLAG_30));
     }
 
-    public final void b(Exception exc) {
-        boolean z;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (((Exception) this.c) == null) {
-            this.c = exc;
-        }
-        if (this.a == -9223372036854775807L) {
-            ((p60) ((sc3) this.d).r).getClass();
-            synchronized (n60.s) {
-                z = n60.u > 0;
-            }
-            if (!z) {
-                this.a = 200 + elapsedRealtime;
-            }
-        }
-        long j = this.a;
-        if (j == -9223372036854775807L || elapsedRealtime < j) {
-            this.b = elapsedRealtime + 50;
-            return;
-        }
-        Exception exc2 = (Exception) this.c;
-        if (exc2 != exc) {
-            exc2.addSuppressed(exc);
-        }
-        Exception exc3 = (Exception) this.c;
-        this.c = null;
-        this.a = -9223372036854775807L;
-        this.b = -9223372036854775807L;
-        throw exc3;
+    @Override // android.view.View
+    public final boolean performAccessibilityAction(int i, Bundle bundle) {
+        return super.performAccessibilityAction(i, bundle) || this.d.getSeekBarAccessibilityDelegate().g(this, i, bundle);
     }
 
-    @Override // r18
-    public final long i(td3 td3Var) {
-        long j = this.b;
-        if (j < 0) {
-            return -1L;
-        }
-        long j2 = -(j + 2);
-        this.b = -1L;
-        return j2;
-    }
-
-    public /* synthetic */ j01(Object obj, Object obj2, long j, long j2) {
-        this.c = obj;
-        this.d = obj2;
-        this.a = j;
-        this.b = j2;
-    }
-
-    public j01(sc3 sc3Var) {
-        this.d = sc3Var;
-        this.a = -9223372036854775807L;
-        this.b = -9223372036854775807L;
+    public void setProgress(float f) {
+        this.d.setProgress(f);
     }
 }

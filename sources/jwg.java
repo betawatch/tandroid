@@ -1,9 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class jwg {
-    public static final void a(int i) {
-        new Integer(i);
+public final class jwg {
+    static {
+        int i = qsg.a;
+        Class cls = jsg.a;
+        if (cls != null) {
+            try {
+                return;
+            } catch (Exception unused) {
+            }
+        }
+        int i2 = qsg.a;
     }
 }

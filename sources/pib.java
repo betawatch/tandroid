@@ -1,29 +1,39 @@
 // default package
 
-import android.view.View;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class pib implements nib {
+    public final Object a = new Object();
+    public volatile nib b;
+    public Object c;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class pib implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uib b;
-
-    public /* synthetic */ pib(uib uibVar, byte b) {
-        this.a = b;
-        this.b = uibVar;
+    public pib(nib nibVar) {
+        this.b = nibVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        uib uibVar = this.b;
-        switch (b) {
-            case 0:
-                uibVar.V0();
-                break;
-            default:
-                uibVar.Y0();
-                break;
+    @Override // nib
+    public final Object get() {
+        if (this.b != null) {
+            synchronized (this.a) {
+                if (this.b != null) {
+                    Object obj = this.b.get();
+                    this.c = obj;
+                    this.b = null;
+                    return obj;
+                }
+            }
         }
+        return this.c;
+    }
+
+    public final String toString() {
+        Object obj = this.b;
+        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
+        if (obj == null) {
+            obj = "<supplier that returned " + this.c + ">";
+        }
+        sb.append(obj);
+        sb.append(")");
+        return sb.toString();
     }
 }

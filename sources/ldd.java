@@ -1,24 +1,53 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public abstract class ldd extends TLObject {
-    /* JADX WARN: Multi-variable type inference failed */
-    public static ldd a(InputSerializedData inputSerializedData, int i, boolean z) {
-        mdd mddVar;
-        if (i == 1146512295) {
-            mddVar = new mdd();
-        } else if (i != 1640638931) {
-            mddVar = null;
-        } else {
-            ndd nddVar = new ndd();
-            nddVar.users = new ArrayList<>();
-            mddVar = nddVar;
+public final class ldd extends edd {
+    @Override // edd, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z) & (-28673);
+        this.id = inputSerializedData.readInt64(z);
+        this.url = inputSerializedData.readString(z);
+        this.display_url = inputSerializedData.readString(z);
+        this.hash = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.type = inputSerializedData.readString(z);
         }
-        return (ldd) TLObject.TLdeserialize("messages.ChatInviteJoinResult", mddVar, inputSerializedData, i, z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.site_name = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.title = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.description = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.embed_url = inputSerializedData.readString(z);
+            this.embed_type = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.embed_width = inputSerializedData.readInt32(z);
+            this.embed_height = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 128)) {
+            this.duration = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 256)) {
+            this.author = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 512)) {
+            this.document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 1024)) {
+            this.cached_page = vjc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
     }
 }

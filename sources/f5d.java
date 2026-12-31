@@ -2,32 +2,28 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public class f5d extends d5d {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class f5d extends a2d {
+    public cxb message;
+    public int qts;
+
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "webPageEmpty";
+        return "updateNewEncryptedMessage";
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.id = inputSerializedData.readInt64(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.url = inputSerializedData.readString(z);
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.message = cxb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.qts = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(555358088);
-        outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeInt64(this.id);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.url);
-        }
+        outputSerializedData.writeInt32(314359194);
+        this.message.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.qts);
     }
 }

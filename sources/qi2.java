@@ -1,13 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class qi2 extends ff9 {
-    public static final qi2 c;
+import android.content.Context;
 
-    static {
-        qi2 qi2Var = new qi2();
-        c = qi2Var;
-        qi2Var.setStackTrace(ff9.b);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public abstract class qi2 extends erf {
+    public pi2 A0;
+
+    public qi2(Context context) {
+        super(context);
+        b(new oi2((ey8) this, (byte) 0));
+    }
+
+    public void setAdapter(pi2 pi2Var) {
+        this.A0 = pi2Var;
+        super.setAdapter((y08) pi2Var);
+        if (pi2Var != null) {
+            x(pi2Var.j(), false);
+        }
+    }
+
+    @Override // erf
+    @Deprecated
+    public void setAdapter(y08 y08Var) {
+        if (y08Var instanceof pi2) {
+            setAdapter((pi2) y08Var);
+        } else {
+            h58.d();
+        }
     }
 }

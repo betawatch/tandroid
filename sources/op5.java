@@ -1,45 +1,45 @@
 // default package
 
-import android.os.IBinder;
-import android.os.Parcel;
+import android.graphics.Bitmap;
+import android.os.Build;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class op5 implements qp5 {
-    public IBinder a;
+public final class op5 implements jv4 {
+    public final /* synthetic */ pp5 a;
 
-    public final boolean a(n73 n73Var) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("android.support.customtabs.ICustomTabsService");
-            obtain.writeStrongBinder(n73Var);
-            this.a.transact(3, obtain, obtain2, 0);
-            obtain2.readException();
-            return obtain2.readInt() != 0;
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
+    public op5(pp5 pp5Var) {
+        this.a = pp5Var;
+    }
+
+    @Override // jv4
+    public final void o(Throwable th) {
+        this.a.d.a(b94.a(2000, th));
+    }
+
+    @Override // jv4
+    public final void onSuccess(Object obj) {
+        qq4 qq4Var;
+        Bitmap bitmap = (Bitmap) obj;
+        this.a.i = (byte) 50;
+        pq4 pq4Var = new pq4();
+        pq4Var.A = bitmap.getHeight();
+        pq4Var.z = bitmap.getWidth();
+        pq4Var.s = rj7.n("image/raw");
+        pq4Var.K = jm2.i;
+        qq4 qq4Var2 = new qq4(pq4Var);
+        if (this.a.e && Build.VERSION.SDK_INT >= 34 && bitmap.hasGainmap()) {
+            pq4 a = qq4Var2.a();
+            a.s = rj7.n("image/jpeg_r");
+            qq4Var = new qq4(a);
+        } else {
+            qq4Var = qq4Var2;
         }
-    }
-
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this.a;
-    }
-
-    public final boolean b() {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
         try {
-            obtain.writeInterfaceToken("android.support.customtabs.ICustomTabsService");
-            obtain.writeLong(0L);
-            this.a.transact(2, obtain, obtain2, 0);
-            obtain2.readException();
-            return obtain2.readInt() != 0;
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
+            this.a.d.g(2, qq4Var2);
+            this.a.f.submit(new ih4((Object) this, (Object) bitmap, (Object) qq4Var, (byte) 26));
+        } catch (RuntimeException e) {
+            this.a.d.a(b94.a(1000, e));
         }
     }
 }

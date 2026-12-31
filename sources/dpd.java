@@ -1,30 +1,26 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class dpd extends TLMethod {
-    public String email;
-    public o1c purpose;
+public abstract class dpd extends TLObject {
+    public rzc set;
+    public ArrayList<qzc> packs = new ArrayList<>();
+    public ArrayList<pzc> keywords = new ArrayList<>();
+    public ArrayList<TLRPC.Document> documents = new ArrayList<>();
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (d7d) TLObject.TLdeserialize("account.sentEmailCode", -2128640689 != i ? null : new d7d(), inputSerializedData, i, z);
-    }
-
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "account.sendVerifyEmailCode";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1730136133);
-        this.purpose.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.email);
+    public static dpd a(InputSerializedData inputSerializedData, int i, boolean z) {
+        dpd jpdVar;
+        if (i != -1240849242) {
+            jpdVar = i != -738646805 ? i != 1846886166 ? null : new hpd() : new ipd();
+        } else {
+            jpdVar = new jpd();
+            jpdVar.keywords = new ArrayList<>();
+        }
+        return (dpd) TLObject.TLdeserialize("messages.StickerSet", jpdVar, inputSerializedData, i, z);
     }
 }

@@ -1,78 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.animation.LinearInterpolator;
-import android.widget.LinearLayout;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class ig6 extends LinearLayout {
-    public w9b a;
-    final Path b;
-    public final Paint c;
-    public long d;
-    public final sn e;
-    public final /* synthetic */ lg6 f;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ig6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vg6 b;
+    public final /* synthetic */ gn5 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ig6(lg6 lg6Var, Context context) {
-        super(context);
-        this.f = lg6Var;
-        this.b = new Path();
-        this.c = new Paint(1);
-        this.d = 0L;
-        this.e = new sn(this, 0L, 1000L, new LinearInterpolator());
+    public /* synthetic */ ig6(vg6 vg6Var, gn5 gn5Var, byte b) {
+        this.a = b;
+        this.b = vg6Var;
+        this.c = gn5Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        this.b.rewind();
-        RectF rectF = nm.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        this.b.addRoundRect(rectF, nm.M(13.0f), nm.M(13.0f), Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.b);
-        lg6 lg6Var = this.f;
-        ng6 ng6Var = lg6Var.f;
-        if (ng6Var != null) {
-            int b = tm5.b(ng6Var.a, ng6Var.b(), 3);
-            ng6 ng6Var2 = lg6Var.f;
-            int b2 = tm5.b(ng6Var2.a, ng6Var2.b(), 5);
-            canvas.drawColor(b);
-            long j = this.d;
-            ng6 ng6Var3 = lg6Var.f;
-            long j2 = ng6Var3.b;
-            sn snVar = this.e;
-            if (j != j2) {
-                snVar.f(true, ng6Var3.a());
-            }
-            float f = snVar.f(false, lg6Var.f.a());
-            this.d = lg6Var.f.b;
-            Paint paint = this.c;
-            paint.setColor(b2);
-            paint.setAlpha(ex7.K1);
-            canvas2 = canvas;
-            canvas2.drawRect(getWidth() * f, 0.0f, getWidth(), getHeight(), paint);
-        } else {
-            canvas2 = canvas;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                vg6 vg6Var = this.b;
+                gn5 gn5Var = this.c;
+                if (vg6Var.K != null && vg6Var.getParentActivity() != null) {
+                    try {
+                        ((hm2) gn5Var).B();
+                        ((wii) a.j()).initializeMaps(a.b);
+                        ((hm2) vg6Var.K).t(new lx(vg6Var, (byte) 9));
+                        vg6Var.A0 = true;
+                        if (vg6Var.B0) {
+                            ((hm2) vg6Var.K).G();
+                            break;
+                        }
+                    } catch (Exception e) {
+                        qe4.g(e, true);
+                        return;
+                    }
+                }
+                break;
+            default:
+                vg6 vg6Var2 = this.b;
+                gn5 gn5Var2 = this.c;
+                try {
+                    ((hm2) gn5Var2).B();
+                } catch (Exception unused) {
+                }
+                pm.h3(new ig6(vg6Var2, gn5Var2, (byte) 0));
+                break;
         }
-        w9b w9bVar = this.a;
-        if (w9bVar == null) {
-            w9bVar = new w9b(1, ex7.Y3);
-            this.a = w9bVar;
-        }
-        w9bVar.f(0, 0, getWidth(), getHeight());
-        w9b w9bVar2 = this.a;
-        w9bVar2.h = 30.0f;
-        w9bVar2.d();
-        this.a.b(canvas2, -1, 0.85f);
-        invalidate();
-        canvas2.restore();
-        super.dispatchDraw(canvas2);
     }
 }

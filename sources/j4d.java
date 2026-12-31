@@ -1,49 +1,37 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLParseException;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class j4d extends f4d {
-    public d4d shape;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class j4d extends a2d {
+    public ArrayList<byte[]> blocks;
+    public c2c call;
+    public int next_offset;
+    public int sub_chain_id;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "videoMessageTrackEventDataShape";
+        return "updateGroupCallChainBlocks";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        d4d d4dVar;
-        int readInt32 = inputSerializedData.readInt32(z);
-        switch (readInt32) {
-            case -613324265:
-                d4dVar = d4d.b;
-                break;
-            case -405400550:
-                d4dVar = d4d.d;
-                break;
-            case -350921608:
-                d4dVar = d4d.a;
-                break;
-            case 1065266307:
-                d4dVar = d4d.c;
-                break;
-            default:
-                d4dVar = null;
-                break;
-        }
-        if (d4dVar == null) {
-            TLParseException.doThrowOrLog(inputSerializedData, "VideoMessageShape", readInt32, z);
-        }
-        this.shape = d4dVar;
+        this.call = c2c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.sub_chain_id = inputSerializedData.readInt32(z);
+        this.blocks = Vector.deserializeByteArray(inputSerializedData, z);
+        this.next_offset = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(395493234);
-        this.shape.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1535694705);
+        this.call.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.sub_chain_id);
+        Vector.serializeByteArray(outputSerializedData, this.blocks);
+        outputSerializedData.writeInt32(this.next_offset);
     }
 }

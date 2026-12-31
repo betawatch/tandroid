@@ -2,17 +2,17 @@ package j$.util.stream;
 
 import j$.util.Spliterator;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class m extends j5 {
+public final class m extends l5 {
     public final /* synthetic */ byte b = 2;
     public boolean c;
     public Object d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m(k8 k8Var, n5 n5Var) {
-        super(n5Var);
-        this.d = k8Var;
+    public m(o8 o8Var, p5 p5Var) {
+        super(p5Var);
+        this.d = o8Var;
         this.c = true;
     }
 
@@ -20,7 +20,7 @@ public final class m extends j5 {
     /* renamed from: accept */
     public final void x(Object obj) {
         byte b = this.b;
-        n5 n5Var = this.a;
+        p5 p5Var = this.a;
         switch (b) {
             case 0:
                 if (obj == null) {
@@ -29,13 +29,13 @@ public final class m extends j5 {
                     }
                     this.c = true;
                     this.d = null;
-                    n5Var.x((n5) null);
+                    p5Var.x((p5) null);
                     return;
                 }
                 Object obj2 = this.d;
                 if (obj2 == null || !obj.equals(obj2)) {
                     this.d = obj;
-                    n5Var.x((n5) obj);
+                    p5Var.x((p5) obj);
                     return;
                 }
                 return;
@@ -45,10 +45,10 @@ public final class m extends j5 {
                     try {
                         if (this.c) {
                             Spliterator spliterator = ((Stream) stream.sequential()).spliterator();
-                            while (!n5Var.q() && spliterator.tryAdvance(n5Var)) {
+                            while (!p5Var.q() && spliterator.tryAdvance(p5Var)) {
                             }
                         } else {
-                            ((Stream) stream.sequential()).forEach(n5Var);
+                            ((Stream) stream.sequential()).forEach(p5Var);
                         }
                     } catch (Throwable th) {
                         try {
@@ -66,10 +66,10 @@ public final class m extends j5 {
                 return;
             default:
                 if (this.c) {
-                    boolean test = ((k8) this.d).m.test(obj);
+                    boolean test = ((o8) this.d).m.test(obj);
                     this.c = test;
                     if (test) {
-                        n5Var.x((n5) obj);
+                        p5Var.x((p5) obj);
                         return;
                     }
                     return;
@@ -78,7 +78,7 @@ public final class m extends j5 {
         }
     }
 
-    @Override // j$.util.stream.j5, j$.util.stream.n5
+    @Override // j$.util.stream.l5, j$.util.stream.p5
     public final void end() {
         switch (this.b) {
             case 0:
@@ -92,7 +92,7 @@ public final class m extends j5 {
         }
     }
 
-    @Override // j$.util.stream.j5, j$.util.stream.n5
+    @Override // j$.util.stream.l5, j$.util.stream.p5
     public final void n(long j) {
         switch (this.b) {
             case 0:
@@ -109,7 +109,7 @@ public final class m extends j5 {
         }
     }
 
-    @Override // j$.util.stream.j5, j$.util.stream.n5
+    @Override // j$.util.stream.l5, j$.util.stream.p5
     public final boolean q() {
         switch (this.b) {
             case 1:
@@ -122,13 +122,13 @@ public final class m extends j5 {
         }
     }
 
-    public /* synthetic */ m(n5 n5Var) {
-        super(n5Var);
+    public /* synthetic */ m(p5 p5Var) {
+        super(p5Var);
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m(s sVar, n5 n5Var) {
-        super(n5Var);
+    public m(s sVar, p5 p5Var) {
+        super(p5Var);
         this.d = sVar;
     }
 }

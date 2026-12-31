@@ -1,42 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wm1 implements mbf {
+public final /* synthetic */ class wm1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ yv1 b;
+    public final /* synthetic */ ny9 b;
 
-    public /* synthetic */ wm1(yv1 yv1Var, byte b) {
+    public /* synthetic */ wm1(ny9 ny9Var, byte b) {
         this.a = b;
-        this.b = yv1Var;
+        this.b = ny9Var;
     }
 
-    @Override // mbf
-    public final Object run() {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        yv1 yv1Var = this.b;
+        ny9 ny9Var = this.b;
         switch (b) {
             case 0:
-                return yv1Var.getSimpleMenuOverlay();
-            default:
-                if (tuh.e(65536) && hle.c()) {
-                    hle hleVar = yv1Var.C0;
-                    if (hleVar == null || hleVar.e) {
-                        if (yv1Var.getParentActivity() != null && hle.c() && yv1Var.E0 != null && yv1Var.q1 != null) {
-                            hle hleVar2 = yv1Var.C0;
-                            if (hleVar2 != null) {
-                                nm.F2(hleVar2);
-                            }
-                            hle hleVar3 = new hle(yv1Var.getParentActivity(), new oj1(yv1Var, r1, (byte) 5));
-                            yv1Var.C0 = hleVar3;
-                            hle[] hleVarArr = {hleVar3};
-                            qu1 qu1Var = yv1Var.q1;
-                            qu1Var.addView(hleVar3, qu1Var.indexOfChild(yv1Var.E0) + 1, euh.c(-1.0f, -1));
-                        }
-                    }
-                    return yv1Var.C0;
+                if (!ny9Var.Q) {
+                    ny9Var.Q = true;
+                    ny9Var.a(new wm1(ny9Var, (byte) 2), false);
+                    ny9Var.s.invalidate();
+                    break;
                 }
-                return null;
+                break;
+            case 1:
+                ny9Var.dismiss();
+                break;
+            case 2:
+                ny9Var.getClass();
+                pm.h3(new wm1(ny9Var, (byte) 4));
+                break;
+            case 3:
+                pm.h3(new wm1(ny9Var, (byte) 5));
+                break;
+            case 4:
+                ny9Var.c();
+                break;
+            default:
+                ny9Var.b();
+                break;
         }
     }
 }

@@ -1,71 +1,31 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class f62 implements ok, sg9, d5g {
+public final /* synthetic */ class f62 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ChatAttachAlertPhotoLayout b;
+    public final /* synthetic */ j62 b;
 
-    public /* synthetic */ f62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, byte b) {
+    public /* synthetic */ f62(j62 j62Var, byte b) {
         this.a = b;
-        this.b = chatAttachAlertPhotoLayout;
+        this.b = j62Var;
     }
 
-    @Override // ok
-    public final void C(int i, int i2, boolean z) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
+        j62 j62Var = this.b;
         switch (b) {
             case 0:
-                boolean z2 = ChatAttachAlertPhotoLayout.T1;
-                w22 w22Var = chatAttachAlertPhotoLayout.d;
-                w22Var.B();
-                w22Var.g3.r1(7, false, z, i, 0, 0L, w22Var.w0(), false, 0L);
+                j62Var.K = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                j62Var.invalidate();
                 break;
             default:
-                boolean z3 = ChatAttachAlertPhotoLayout.T1;
-                w22 w22Var2 = chatAttachAlertPhotoLayout.d;
-                w22Var2.B();
-                w22Var2.g3.r1(4, true, z, i, 0, 0L, w22Var2.w0(), false, 0L);
+                j62Var.K = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                j62Var.invalidate();
                 break;
         }
-    }
-
-    @Override // d5g
-    public final void b(float f) {
-        boolean z = ChatAttachAlertPhotoLayout.T1;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
-        c72 c72Var = chatAttachAlertPhotoLayout.h0;
-        if (c72Var != null) {
-            chatAttachAlertPhotoLayout.Q0 = f;
-            c72Var.setZoom(f);
-        }
-        chatAttachAlertPhotoLayout.S0(true);
-    }
-
-    @Override // sg9
-    public final boolean f(int i, View view) {
-        boolean z = ChatAttachAlertPhotoLayout.T1;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
-        w22 w22Var = chatAttachAlertPhotoLayout.d;
-        if (!w22Var.f2) {
-            if (i == 0 && chatAttachAlertPhotoLayout.o1 == chatAttachAlertPhotoLayout.p1) {
-                q22 q22Var = w22Var.g3;
-                if (q22Var != null) {
-                    q22Var.r1(0, false, true, 0, 0, 0L, w22Var.w0(), false, 0L);
-                }
-                return true;
-            }
-            if (view instanceof ei8) {
-                gi9 gi9Var = chatAttachAlertPhotoLayout.a0;
-                boolean z2 = !((ei8) view).d();
-                chatAttachAlertPhotoLayout.c0 = z2;
-                gi9Var.d(i, view, z2);
-            }
-        }
-        return false;
     }
 }

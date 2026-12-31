@@ -1,83 +1,58 @@
 // default package
 
-import android.webkit.ValueCallback;
-import android.webkit.WebView;
-import java.io.File;
+import android.content.Context;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.InsetDrawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.View;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.web.a;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class yyf implements ValueCallback {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+public final class yyf extends mrf {
+    public final /* synthetic */ ArrayList a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ wue c;
+    public final /* synthetic */ Rect d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ ep7[] f;
 
-    public /* synthetic */ yyf(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
+    public yyf(ArrayList arrayList, Context context, wue wueVar, Rect rect, int i, ep7[] ep7VarArr) {
+        this.a = arrayList;
+        this.b = context;
+        this.c = wueVar;
+        this.d = rect;
+        this.e = i;
+        this.f = ep7VarArr;
     }
 
-    @Override // android.webkit.ValueCallback
-    public final void onReceiveValue(Object obj) {
-        switch (this.a) {
-            case 0:
-                fzf fzfVar = (fzf) this.b;
-                dx0 dx0Var = (dx0) this.c;
-                File file = (File) this.d;
-                dx0Var.saveWebArchive(file.getAbsolutePath(), false, new yyf(fzfVar, dx0Var, file, (a) this.e, (byte) 1));
-                return;
-            case 1:
-                fzf fzfVar2 = (fzf) this.b;
-                dx0 dx0Var2 = (dx0) this.c;
-                File file2 = (File) this.d;
-                a aVar = (a) this.e;
-                dx0Var2.evaluateJavascript(nm.z2(null, R.raw.open_collapsed).replace("$OPEN$", "false"), new mw0());
-                try {
-                    zia ziaVar = new zia(file2);
-                    fzfVar2.b = ziaVar;
-                    if (!((ArrayList) ziaVar.c).isEmpty()) {
-                        aVar.a(((gq6) ((ArrayList) fzfVar2.b.c).get(0)).a());
-                        return;
-                    }
-                } catch (Exception e) {
-                    ug4.g(e, true);
-                }
-                aVar.a(null);
-                return;
-            default:
-                d0g d0gVar = (d0g) this.b;
-                def defVar = (def) this.c;
-                WebView webView = (WebView) this.d;
-                g26 g26Var = (g26) this.e;
-                String str = (String) obj;
-                nm.r(defVar);
-                synchronized (d0gVar.a) {
-                    if (d0gVar.u || d0gVar.o != webView || d0gVar.p != g26Var || d0gVar.r) {
-                        return;
-                    }
-                    if (!"true".equals(str)) {
-                        ug4.d("WEB proxy: Base64 bridge installation failed; transport stopped");
-                        d0gVar.q();
-                        return;
-                    } else {
-                        if (!d0gVar.j(webView)) {
-                            d0gVar.h();
-                            return;
-                        }
-                        d0gVar.s = false;
-                        d0gVar.r = true;
-                        ug4.b("WEB proxy: Base64 bridge ready");
-                        d0gVar.n(16, 0, new byte[]{1});
-                        return;
-                    }
-                }
-        }
+    @Override // mrf
+    public final void b(View view, int i, int i2) {
+        FrameLayout frameLayout = (FrameLayout) view;
+        frameLayout.removeAllViews();
+        frameLayout.addView(wzf.r0(this.b, this.e, (TL_wallet.walletTransaction) this.a.get(i), null, null, null, null, this.c, this.f, true), g2i.c(-2.0f, -1));
+    }
+
+    @Override // mrf
+    public final View d(int i) {
+        FrameLayout frameLayout = new FrameLayout(this.b);
+        int M = pm.M(20.0f);
+        int i2 = ave.X5;
+        wue wueVar = this.c;
+        ShapeDrawable a0 = ave.a0(M, 0, ave.u0(i2, wueVar));
+        Rect rect = this.d;
+        InsetDrawable insetDrawable = new InsetDrawable((Drawable) a0, rect.left, 0, rect.right, 0);
+        xve M2 = bwe.M(i2);
+        frameLayout.setBackground(insetDrawable);
+        bwe.j(frameLayout, insetDrawable, M2, null, wueVar);
+        return frameLayout;
+    }
+
+    @Override // mrf
+    public final int e() {
+        return this.a.size();
     }
 }

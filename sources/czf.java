@@ -1,42 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class czf implements ubf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dzf b;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-    public /* synthetic */ czf(dzf dzfVar, byte b) {
-        this.a = b;
-        this.b = dzfVar;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class czf implements TextWatcher {
+    public final /* synthetic */ String[] a;
+    public final /* synthetic */ psf b;
+    public final /* synthetic */ Runnable[] c;
+    public final /* synthetic */ ul0 d;
+
+    public czf(String[] strArr, psf psfVar, Runnable[] runnableArr, ul0 ul0Var) {
+        this.a = strArr;
+        this.b = psfVar;
+        this.c = runnableArr;
+        this.d = ul0Var;
     }
 
-    @Override // ubf
-    public final void a(Object obj) {
-        byte b = this.a;
-        dzf dzfVar = this.b;
-        fzf fzfVar = (fzf) obj;
-        switch (b) {
-            case 0:
-                dzfVar.l = null;
-                dzfVar.i = true;
-                e5d e5dVar = dzfVar.j;
-                if (e5dVar != null) {
-                    fzf.o(e5dVar);
-                }
-                dzfVar.j = fzfVar.c;
-                dzfVar.c();
-                break;
-            default:
-                dzfVar.l = null;
-                dzfVar.i = true;
-                e5d e5dVar2 = dzfVar.j;
-                if (e5dVar2 != null) {
-                    fzf.o(e5dVar2);
-                }
-                dzfVar.j = fzfVar.c;
-                dzfVar.c();
-                break;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        this.a[0] = editable.toString();
+        this.b.run();
+        Runnable[] runnableArr = this.c;
+        Runnable runnable = runnableArr[0];
+        if (runnable != null) {
+            runnable.run();
+            runnableArr[0] = null;
         }
+        ul0 ul0Var = this.d;
+        pm.r(ul0Var);
+        pm.i3(ul0Var, 1000L);
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

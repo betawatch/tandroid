@@ -1,30 +1,22 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Shader;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes3.dex */
-public final class jd extends fd {
-    public final rma n;
-    public int r;
+public final class jd extends hd {
+    public int n;
+    public boolean r;
 
-    public jd(String str) {
-        super(str);
-        this.n = new rma(Shader.TileMode.CLAMP);
-        this.r = -1;
-    }
-
-    @Override // exf
-    public final void Z(Canvas canvas, rwf rwfVar) {
-        d(rwfVar);
-        c("shaderGradient", this.n, rwfVar.h, rwfVar.c, b(rwfVar));
-        int alpha = Color.alpha(rwfVar.l);
-        if (alpha != this.r) {
-            this.r = alpha;
-            this.b.setFloatUniform("strength", alpha / 255.0f);
+    @Override // x4g
+    public final void o0(Canvas canvas, l4g l4gVar) {
+        d(l4gVar);
+        int b = l4gVar.b();
+        if (!this.r || this.n != b) {
+            this.r = true;
+            this.n = b;
+            this.b.setColorUniform("color", b);
         }
-        a(canvas, rwfVar);
+        a(canvas, l4gVar);
     }
 }

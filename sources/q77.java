@@ -1,31 +1,31 @@
 // default package
 
-import android.util.Pair;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class q77 implements Runnable {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class q77 implements bn {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ r77 b;
-    public final /* synthetic */ Pair c;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ q77(r77 r77Var, Pair pair, byte b) {
+    public /* synthetic */ q77(Object obj, byte b) {
         this.a = b;
-        this.b = r77Var;
-        this.c = pair;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // bn
+    public final void a(TLRPC.Document document) {
         byte b = this.a;
-        Pair pair = this.c;
-        r77 r77Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                r77Var.b.i.J(((Integer) pair.first).intValue(), (h77) pair.second);
+                pm.h3(new a27((z77) obj, document, (byte) 4));
+                break;
+            case 1:
+                pm.h3(new s39((d49) obj, document));
                 break;
             default:
-                r77Var.b.i.z(((Integer) pair.first).intValue(), (h77) pair.second);
+                pm.h3(new jua(obj, (Object) document, (byte) 22));
                 break;
         }
     }

@@ -1,204 +1,175 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import java.util.Calendar;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.m;
+import android.content.Context;
+import android.os.Bundle;
+import android.text.TextPaint;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class dd8 implements TextWatcher {
-    public int a = -1;
-    public boolean b;
-    public int c;
-    public final /* synthetic */ m d;
-
-    public dd8(m mVar) {
-        this.d = mVar;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public abstract /* synthetic */ class dd8 {
+    public static /* synthetic */ String A(int i) {
+        return i != 1 ? i != 2 ? i != 3 ? i != 4 ? "null" : "ERROR" : "CANCELLED" : "AUDIO_REMOVED" : "TRIMMED";
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:47:0x0155  */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x0161  */
-    /* JADX WARN: Removed duplicated region for block: B:55:0x016f  */
-    /* JADX WARN: Removed duplicated region for block: B:59:0x018a  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x0175  */
-    @Override // android.text.TextWatcher
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void afterTextChanged(Editable editable) {
-        int i;
-        int i2;
-        int i3;
-        d03 d03Var;
-        m mVar = this.d;
-        if (mVar.s0) {
-            return;
+    public static /* synthetic */ String B(int i) {
+        switch (i) {
+            case 1:
+                return "IDLE";
+            case 2:
+                return "STARTING";
+            case 3:
+                return "RECORDING";
+            case 4:
+                return "PAUSING";
+            case 5:
+                return "PREVIEWING";
+            case 6:
+                return "RESUMING";
+            case 7:
+                return "FINISHING";
+            case 8:
+                return "COMPLETED";
+            case 9:
+                return "ERROR";
+            case 10:
+                return "RELEASED";
+            default:
+                return "null";
         }
-        boolean z = true;
-        EditTextBoldCursor editTextBoldCursor = mVar.f[1];
-        int selectionStart = editTextBoldCursor.getSelectionStart();
-        String obj = editTextBoldCursor.getText().toString();
-        if (this.a == 3) {
-            obj = obj.substring(0, this.c).concat(obj.substring(this.c + 1));
-            selectionStart--;
-        }
-        StringBuilder sb = new StringBuilder(obj.length());
-        int i4 = 0;
-        while (i4 < obj.length()) {
-            int i5 = i4 + 1;
-            String substring = obj.substring(i4, i5);
-            if ("0123456789".contains(substring)) {
-                sb.append(substring);
-            }
-            i4 = i5;
-        }
-        mVar.s0 = true;
-        ane.X(mVar.f[1], yle.A6, mVar.c1);
-        if (sb.length() > 4) {
-            sb.setLength(4);
-        }
-        if (sb.length() < 2) {
-            this.b = false;
-        }
-        if (!this.b) {
-            if (sb.length() == 1) {
-                int intValue = Utilities.A(sb.toString()).intValue();
-                if (intValue != 1 && intValue != 0) {
-                    sb.insert(0, "0");
-                    selectionStart++;
-                }
-            } else if (sb.length() == 2) {
-                int intValue2 = Utilities.A(sb.toString()).intValue();
-                if (intValue2 > 12 || intValue2 == 0) {
-                    ane.X(mVar.f[1], yle.j7, mVar.c1);
-                } else {
-                    z = false;
-                }
-                selectionStart++;
-                if (!z) {
-                }
-                if (sb.length() == 2) {
-                }
-                selectionStart++;
-                editTextBoldCursor.setText(sb);
-                if (selectionStart >= 0) {
-                }
-                mVar.s0 = false;
-            }
-            z = false;
-            if (!z) {
-            }
-            if (sb.length() == 2) {
-            }
-            selectionStart++;
-            editTextBoldCursor.setText(sb);
-            if (selectionStart >= 0) {
-            }
-            mVar.s0 = false;
-        }
-        int i6 = sb.length() > 2 ? 2 : 1;
-        String[] strArr = new String[i6];
-        strArr[0] = sb.substring(0, 2);
-        if (i6 == 2) {
-            strArr[1] = sb.substring(2);
-        }
-        if (sb.length() == 4 && i6 == 2) {
-            int intValue3 = Utilities.A(strArr[0]).intValue();
-            int intValue4 = Utilities.A(strArr[1]).intValue() + 2000;
-            Calendar calendar = Calendar.getInstance();
-            i = ((e) mVar).currentAccount;
-            if (t9f.h(i).d().startsWith("7") || ((d03Var = mVar.E0) != null && d03Var.c.equals("7"))) {
-                i2 = 2022;
-                i3 = 1;
-            } else {
-                i2 = calendar.get(1);
-                i3 = calendar.get(2) + 1;
-            }
-            if (intValue4 < i2 || (intValue4 == i2 && intValue3 < i3)) {
-                ane.X(mVar.f[1], yle.j7, mVar.c1);
-                if (!z) {
-                }
-                if (sb.length() == 2) {
-                }
-                selectionStart++;
-                editTextBoldCursor.setText(sb);
-                if (selectionStart >= 0) {
-                }
-                mVar.s0 = false;
-            }
-            z = false;
-            if (!z) {
-            }
-            if (sb.length() == 2) {
-            }
-            selectionStart++;
-            editTextBoldCursor.setText(sb);
-            if (selectionStart >= 0) {
-            }
-            mVar.s0 = false;
-        }
-        int intValue5 = Utilities.A(strArr[0]).intValue();
-        if (intValue5 > 12 || intValue5 == 0) {
-            ane.X(mVar.f[1], yle.j7, mVar.c1);
-            if (!z && sb.length() == 4) {
-                mVar.f[mVar.m0 ? (char) 2 : (char) 3].requestFocus();
-            }
-            if (sb.length() == 2) {
-                if (sb.length() > 2 && sb.charAt(2) != '/') {
-                    sb.insert(2, '/');
-                }
-                editTextBoldCursor.setText(sb);
-                if (selectionStart >= 0) {
-                    editTextBoldCursor.setSelection(Math.min(selectionStart, editTextBoldCursor.length()));
-                }
-                mVar.s0 = false;
-            }
-            sb.append('/');
-            selectionStart++;
-            editTextBoldCursor.setText(sb);
-            if (selectionStart >= 0) {
-            }
-            mVar.s0 = false;
-        }
-        z = false;
-        if (!z) {
-            mVar.f[mVar.m0 ? (char) 2 : (char) 3].requestFocus();
-        }
-        if (sb.length() == 2) {
-        }
-        selectionStart++;
-        editTextBoldCursor.setText(sb);
-        if (selectionStart >= 0) {
-        }
-        mVar.s0 = false;
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        if (i2 == 0 && i3 == 1) {
-            this.b = TextUtils.indexOf((CharSequence) this.d.f[1].getText(), '/') != -1;
-            this.a = 1;
-            return;
+    public static void a(RecyclerView recyclerView) {
+        recyclerView.I0();
+        cc9 layoutManager = recyclerView.getLayoutManager();
+        if (layoutManager instanceof l86) {
+            ((l86) layoutManager).g1(0, 0);
+        } else {
+            recyclerView.B0(0);
         }
-        if (i2 != 1 || i3 != 0) {
-            this.a = -1;
-            return;
-        }
-        if (charSequence.charAt(i) != '/' || i <= 0) {
-            this.a = 2;
-            return;
-        }
-        this.b = false;
-        this.a = 3;
-        this.c = i - 1;
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public static int b(int i, int i2, int i3, int i4) {
+        return i | i2 | i3 | 128 | i4;
+    }
+
+    public static boolean c(int i, boolean z) {
+        int i2 = i & 7;
+        if (i2 != 4) {
+            return z && i2 == 3;
+        }
+        return true;
+    }
+
+    public static float d(float f, float f2, float f3, float f4) {
+        return Math.min(f4, (f / f2) + f3);
+    }
+
+    public static int e(float f, int i, int i2) {
+        return i2 - (i - pm.M(f));
+    }
+
+    public static int f(int i, int i2, int i3, int i4) {
+        return ((i * i2) / i3) + i4;
+    }
+
+    public static sy0 g(int i, wue wueVar, Context context, boolean z) {
+        sy0 sy0Var = new sy0(i, wueVar, context, z);
+        sy0Var.D();
+        return sy0Var;
+    }
+
+    public static Bundle h(int i, String str) {
+        Bundle bundle = new Bundle();
+        bundle.putInt(str, i);
+        return bundle;
+    }
+
+    public static Bundle i(long j, String str) {
+        Bundle bundle = new Bundle();
+        bundle.putLong(str, j);
+        return bundle;
+    }
+
+    public static LinearLayout j(Context context, int i) {
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(i);
+        return linearLayout;
+    }
+
+    public static TextView k(Context context, int i, float f) {
+        TextView textView = new TextView(context);
+        textView.setTextSize(i, f);
+        return textView;
+    }
+
+    public static TextView l(LinearLayout linearLayout, TextView textView, LinearLayout.LayoutParams layoutParams, Context context) {
+        linearLayout.addView(textView, layoutParams);
+        return new TextView(context);
+    }
+
+    public static void m(int i, String str, ArrayList arrayList) {
+        arrayList.add(new mg9(i, str));
+    }
+
+    public static void n(TextPaint textPaint, float f) {
+        textPaint.setTextSize(f);
+        textPaint.setTypeface(pm.o());
+    }
+
+    public static void o(TextView textView, int i, String str, int i2) {
+        textView.setGravity(i);
+        textView.setText(rf6.M0(i2, str));
+    }
+
+    public static void p(String str, String str2, int i, Object[] objArr, TextView textView) {
+        textView.setText(pm.X2(rf6.a0(str, str2, i, objArr)));
+    }
+
+    public static void q(String str, StringBuilder sb) {
+        sb.append(str);
+        qe4.b(sb.toString());
+    }
+
+    public static void r(StringBuilder sb, String str, String str2, String str3, String str4) {
+        sb.append(str);
+        sb.append(str2);
+        sb.append(str3);
+        sb.append(str4);
+    }
+
+    public static /* synthetic */ boolean s(n3c n3cVar) {
+        return n3cVar != null;
+    }
+
+    public static boolean t(String str, String str2, String str3) {
+        return str3.contains(str + str2);
+    }
+
+    public static float u(float f, float f2, float f3, float f4) {
+        return f4 - ((f - f2) * f3);
+    }
+
+    public static int v(float f, int i, int i2) {
+        return pm.M(f) + i + i2;
+    }
+
+    public static int w(int i, int i2, int i3, int i4) {
+        return Math.max(i4, Math.min(Math.max(i, i2), i3));
+    }
+
+    public static int x(float f, int i, int i2) {
+        return (pm.M(f) * i) + i2;
+    }
+
+    public static int y(int i, int i2, int i3, int i4) {
+        return Math.max(i4, Math.min(Math.min(i, i2), i3));
+    }
+
+    public static /* synthetic */ String z(int i) {
+        return i != 1 ? i != 2 ? i != 3 ? "null" : "SCREEN" : "TORCH" : "NONE";
     }
 }

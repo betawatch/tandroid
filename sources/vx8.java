@@ -1,121 +1,128 @@
 // default package
 
-import android.app.Dialog;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.PrivacySettingsActivity;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vx8 implements re {
+public final /* synthetic */ class vx8 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ PrivacySettingsActivity b;
+    public final /* synthetic */ wx8 b;
 
-    public /* synthetic */ vx8(PrivacySettingsActivity privacySettingsActivity, byte b) {
+    public /* synthetic */ vx8(wx8 wx8Var, byte b) {
         this.a = b;
-        this.b = privacySettingsActivity;
+        this.b = wx8Var;
     }
 
-    public final void a() {
-        int i;
-        byte b = this.a;
-        PrivacySettingsActivity privacySettingsActivity = this.b;
-        switch (b) {
-            case 2:
-                n82 n82Var = privacySettingsActivity.a;
-                if (n82Var != null && (i = privacySettingsActivity.s) >= 0) {
-                    n82Var.g(i);
-                    break;
-                }
-                break;
-            default:
-                privacySettingsActivity.L0();
-                break;
-        }
-    }
-
-    @Override // re
-    public final void u(ze zeVar, int i) {
-        String M0;
-        byte b = this.a;
-        byte b2 = 2;
-        PrivacySettingsActivity privacySettingsActivity = this.b;
-        byte b3 = 1;
-        switch (b) {
+    /* JADX WARN: Code restructure failed: missing block: B:28:0x0075, code lost:
+    
+        if (r2.getHeight() == r4.b.getHeight()) goto L41;
+     */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        byte b;
+        tz8[] tz8VarArr;
+        byte b2 = this.a;
+        wx8 wx8Var = this.b;
+        switch (b2) {
             case 0:
-                privacySettingsActivity.getClass();
-                try {
-                    Dialog dialog = privacySettingsActivity.visibleDialog;
-                    if (dialog != null) {
-                        dialog.dismiss();
+                synchronized (wx8Var.b) {
+                    tz8[] tz8VarArr2 = wx8Var.c;
+                    tz8 tz8Var = tz8VarArr2[0];
+                    tz8[] tz8VarArr3 = wx8Var.d;
+                    b = 2;
+                    tz8VarArr = new tz8[]{tz8Var, tz8VarArr3[0], tz8VarArr2[1], tz8VarArr3[1], tz8VarArr2[2], tz8VarArr3[2]};
+                }
+                boolean z = false;
+                for (int i = 0; i < 6; i += 2) {
+                    tz8 tz8Var2 = tz8VarArr[i];
+                    tz8 tz8Var3 = tz8VarArr[i + 1];
+                    if (tz8Var2 != null && !tz8Var2.c && tz8Var2.f) {
+                        tz8Var2.e = true;
+                        if (tz8Var3 != null) {
+                            Bitmap bitmap = tz8Var3.b;
+                            if (!tz8Var3.d) {
+                                if (bitmap.getWidth() == tz8Var2.b.getWidth()) {
+                                    break;
+                                }
+                            }
+                        }
+                        if (tz8Var3 != null) {
+                            tz8Var3.a();
+                        }
+                        tz8Var3 = new tz8();
+                        Bitmap createBitmap = Bitmap.createBitmap(tz8Var2.b.getWidth(), tz8Var2.b.getHeight(), Bitmap.Config.ARGB_8888);
+                        tz8Var3.b = createBitmap;
+                        tz8Var3.a = new Canvas(createBitmap);
+                        synchronized (wx8Var.b) {
+                            tz8[] tz8VarArr4 = wx8Var.d;
+                            int i2 = 0;
+                            while (true) {
+                                tz8[] tz8VarArr5 = wx8Var.c;
+                                if (i2 >= tz8VarArr5.length) {
+                                    i2 = 0;
+                                } else if (tz8VarArr5[i2] != tz8Var2) {
+                                    i2++;
+                                }
+                            }
+                            tz8VarArr4[i2] = tz8Var3;
+                        }
+                        Bitmap bitmap2 = tz8Var2.b;
+                        Utilities.stackBlurBitmap(bitmap2, Math.max(10, bitmap2.getWidth() / ws7.J2));
+                        synchronized (wx8Var.b) {
+                            if (!tz8Var3.d) {
+                                tz8Var3.f = false;
+                                tz8Var3.b.eraseColor(0);
+                            }
+                            tz8Var3.a.drawBitmap(bitmap2, 0.0f, 0.0f, (Paint) null);
+                            tz8Var3.f = true;
+                            Bitmap bitmap3 = tz8Var3.b;
+                            int i3 = 0;
+                            while (true) {
+                                tz8[] tz8VarArr6 = wx8Var.c;
+                                if (i3 >= tz8VarArr6.length) {
+                                    i3 = 0;
+                                } else if (tz8VarArr6[i3] != tz8Var2) {
+                                    i3++;
+                                }
+                            }
+                            wx8Var.a(i3, bitmap3);
+                        }
+                        if (!tz8Var2.d) {
+                            tz8Var2.f = false;
+                            tz8Var2.b.eraseColor(0);
+                        }
+                        tz8Var2.e = false;
+                        if (!tz8Var2.d && tz8Var2.c) {
+                            tz8Var2.d = true;
+                            tz8Var2.b.recycle();
+                        }
+                        z = true;
                     }
-                } catch (Exception e) {
-                    ug4.g(e, true);
                 }
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(privacySettingsActivity.getParentActivity());
-                String M02 = fj6.M0(2131746327, "PrivacyPaymentsClearAlertTitle");
-                ze zeVar2 = alertDialog$Builder.a;
-                zeVar2.V = M02;
-                zeVar2.X = fj6.M0(2131746329, "PrivacyPaymentsClearAlert");
-                alertDialog$Builder.j(fj6.M0(2131752022, "ClearButton"), new vx8(privacySettingsActivity, b3));
-                alertDialog$Builder.g(fj6.M0(2131752532, "Cancel"), null);
-                privacySettingsActivity.showDialog(zeVar2);
-                privacySettingsActivity.showDialog(zeVar2);
-                TextView textView = (TextView) zeVar2.d(-1);
-                if (textView != null) {
-                    ane.X(textView, yle.k7, null);
-                    break;
+                if (z && wx8Var.e && wx8Var.h != null) {
+                    wx8Var.postInvalidateOnAnimation();
                 }
-                break;
+                if (wx8Var.e && (wx8Var.J || wx8Var.L)) {
+                    pm.h3(new vx8(wx8Var, b));
+                    return;
+                } else {
+                    wx8Var.e = false;
+                    return;
+                }
             case 1:
-                privacySettingsActivity.getClass();
-                u7e u7eVar = new u7e();
-                boolean[] zArr = privacySettingsActivity.d0;
-                u7eVar.credentials = zArr[1];
-                u7eVar.info = zArr[0];
-                privacySettingsActivity.getUserConfig().y = null;
-                privacySettingsActivity.getUserConfig().u(false);
-                privacySettingsActivity.getConnectionsManager().sendRequest(u7eVar, new bg1(b2));
-                if (zArr[0]) {
-                    M0 = zArr[1] ? fj6.M0(2131746325, "PrivacyPaymentsPaymentShippingCleared") : fj6.M0(2131746324, "PrivacyPaymentsShippingInfoCleared");
-                } else if (zArr[1]) {
-                    M0 = fj6.M0(2131746326, "PrivacyPaymentsPaymentInfoCleared");
-                }
-                v41.b0(privacySettingsActivity).Q(R.raw.chats_infotip, 36, M0).j();
-                break;
-            case 2:
-            case 3:
+                wx8Var.L = true;
+                wx8Var.postInvalidateOnAnimation();
+                return;
             default:
-                ze o = new AlertDialog$Builder(3, null, privacySettingsActivity.getParentActivity()).o();
-                privacySettingsActivity.c = o;
-                o.m0 = false;
-                if (privacySettingsActivity.W != privacySettingsActivity.X) {
-                    t9f userConfig = privacySettingsActivity.getUserConfig();
-                    boolean z = privacySettingsActivity.X;
-                    userConfig.Y = z;
-                    privacySettingsActivity.W = z;
-                    privacySettingsActivity.getUserConfig().u(false);
-                }
-                jx2 contactsController = privacySettingsActivity.getContactsController();
-                ux8 ux8Var = new ux8(privacySettingsActivity, b3);
-                contactsController.K();
-                xvd xvdVar = new xvd();
-                int size = contactsController.i0.size();
-                for (int i2 = 0; i2 < size; i2++) {
-                    xvdVar.id.add(contactsController.getMessagesController().s1(((zzb) contactsController.i0.get(i2)).user_id));
-                }
-                contactsController.getConnectionsManager().sendRequest(xvdVar, new wm(contactsController, ux8Var, (byte) 26));
-                break;
-            case 4:
-                privacySettingsActivity.getClass();
-                kp6 kp6Var = new kp6();
-                ux8 ux8Var2 = new ux8(privacySettingsActivity, b2);
-                kp6Var.J = (byte) 3;
-                kp6Var.a = 12;
-                kp6Var.j0 = ux8Var2;
-                privacySettingsActivity.presentFragment(kp6Var);
-                break;
+                wx8Var.b();
+                uz8.a.postRunnable(wx8Var.s);
+                return;
         }
     }
 }

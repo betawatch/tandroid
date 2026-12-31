@@ -1,49 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class qp7 implements mn7 {
-    public final float a;
-    public final float b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class qp7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rq7 b;
+    public final /* synthetic */ int c;
 
-    public qp7(float f, float f2) {
-        wyh.e("Invalid latitude or longitude", f >= -90.0f && f <= 90.0f && f2 >= -180.0f && f2 <= 180.0f);
-        this.a = f;
-        this.b = f2;
+    public /* synthetic */ qp7(rq7 rq7Var, int i, byte b) {
+        this.a = b;
+        this.b = rq7Var;
+        this.c = i;
     }
 
-    @Override // mn7
-    public final et4 a() {
-        return null;
-    }
-
-    @Override // mn7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        mq7 mq7Var;
+        byte b = this.a;
+        int i = this.c;
+        rq7 rq7Var = this.b;
+        switch (b) {
+            case 0:
+                rq7Var.e2(i);
+                break;
+            case 1:
+                if (!rq7Var.h && (mq7Var = rq7Var.b[i].h) != null) {
+                    mq7Var.post(new qp7(rq7Var, i, (byte) 2));
+                    break;
+                }
+                break;
+            case 2:
+                rq7Var.H1(i);
+                break;
+            case 3:
+                rq7Var.J1(i);
+                rq7Var.H1(i);
+                rq7Var.e2(i);
+                break;
+            default:
+                rq7Var.J1(i);
+                rq7Var.H1(i);
+                rq7Var.m2();
+                rq7Var.j2(i, false);
+                break;
         }
-        if (obj != null && qp7.class == obj.getClass()) {
-            qp7 qp7Var = (qp7) obj;
-            if (this.a == qp7Var.a && this.b == qp7Var.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Float.valueOf(this.b).hashCode() + ((Float.valueOf(this.a).hashCode() + 527) * 31);
-    }
-
-    public final String toString() {
-        return "xyz: latitude=" + this.a + ", longitude=" + this.b;
-    }
-
-    @Override // mn7
-    public final void b(a17 a17Var) {
     }
 }

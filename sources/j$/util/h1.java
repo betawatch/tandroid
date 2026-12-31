@@ -2,63 +2,63 @@ package j$.util;
 
 import java.util.NoSuchElementException;
 import java.util.function.Consumer;
-import java.util.function.LongConsumer;
+import java.util.function.DoubleConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class h1 implements p0, LongConsumer, y {
+public final class h1 implements h0, DoubleConsumer, y {
     public boolean a = false;
-    public long b;
-    public final /* synthetic */ a1 c;
+    public double b;
+    public final /* synthetic */ u0 c;
 
-    public h1(a1 a1Var) {
-        this.c = a1Var;
+    public h1(u0 u0Var) {
+        this.c = u0Var;
     }
 
-    @Override // java.util.function.LongConsumer
-    public final void accept(long j) {
+    @Override // java.util.function.DoubleConsumer
+    public final void accept(double d) {
         this.a = true;
-        this.b = j;
+        this.b = d;
     }
 
-    public final /* synthetic */ LongConsumer andThen(LongConsumer longConsumer) {
-        return j$.time.a.c(this, longConsumer);
+    public final /* synthetic */ DoubleConsumer andThen(DoubleConsumer doubleConsumer) {
+        return j$.time.a.b(this, doubleConsumer);
     }
 
-    @Override // j$.util.p0, java.util.Iterator, j$.util.y
+    @Override // j$.util.h0, java.util.Iterator, j$.util.y
     public final void forEachRemaining(Consumer consumer) {
-        if (consumer instanceof LongConsumer) {
-            forEachRemaining((LongConsumer) consumer);
+        if (consumer instanceof DoubleConsumer) {
+            forEachRemaining((DoubleConsumer) consumer);
             return;
         }
         Objects.requireNonNull(consumer);
-        if (u1.a) {
-            u1.a(h1.class, "{0} calling PrimitiveIterator.OfLong.forEachRemainingLong(action::accept)");
+        if (t1.a) {
+            t1.a(h1.class, "{0} calling PrimitiveIterator.OfDouble.forEachRemainingDouble(action::accept)");
             throw null;
         }
         Objects.requireNonNull(consumer);
-        forEachRemaining((LongConsumer) new m0(consumer, (byte) 0));
+        forEachRemaining((DoubleConsumer) new e0(consumer, (byte) 0));
     }
 
     @Override // java.util.Iterator
     public final boolean hasNext() {
         if (!this.a) {
-            this.c.tryAdvance((LongConsumer) this);
+            this.c.tryAdvance((DoubleConsumer) this);
         }
         return this.a;
     }
 
     @Override // java.util.Iterator
-    public final Long next() {
-        if (!u1.a) {
-            return Long.valueOf(nextLong());
+    public final Double next() {
+        if (!t1.a) {
+            return Double.valueOf(nextDouble());
         }
-        u1.a(h1.class, "{0} calling PrimitiveIterator.OfLong.nextLong()");
+        t1.a(h1.class, "{0} calling PrimitiveIterator.OfDouble.nextLong()");
         throw null;
     }
 
-    @Override // j$.util.p0
-    public final long nextLong() {
+    @Override // j$.util.h0
+    public final double nextDouble() {
         if (!this.a && !hasNext()) {
             throw new NoSuchElementException();
         }
@@ -67,10 +67,10 @@ public final class h1 implements p0, LongConsumer, y {
     }
 
     @Override // j$.util.q0
-    public final void forEachRemaining(LongConsumer longConsumer) {
-        Objects.requireNonNull(longConsumer);
+    public final void forEachRemaining(DoubleConsumer doubleConsumer) {
+        Objects.requireNonNull(doubleConsumer);
         while (hasNext()) {
-            longConsumer.accept(nextLong());
+            doubleConsumer.accept(nextDouble());
         }
     }
 }

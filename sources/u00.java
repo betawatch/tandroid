@@ -1,26 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import android.content.Context;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class u00 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ e10 b;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ wue c;
+    public final /* synthetic */ fwc d;
 
-    public /* synthetic */ u00(e10 e10Var, byte b) {
+    public /* synthetic */ u00(Context context, wue wueVar, fwc fwcVar, byte b) {
         this.a = b;
-        this.b = e10Var;
+        this.b = context;
+        this.c = wueVar;
+        this.d = fwcVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        e10 e10Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                e10Var.onBackPressed();
+                a10.X0(this.d, this.c, this.b);
                 break;
             default:
-                e10Var.W0();
+                a10.X0(this.d, this.c, this.b);
                 break;
         }
     }

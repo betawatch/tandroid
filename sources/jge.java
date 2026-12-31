@@ -1,53 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.TableLayout;
-import android.widget.TextView;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class jge extends TableLayout {
-    public final /* synthetic */ ule a;
-    public final /* synthetic */ lge b;
+public final class jge extends TLMethod {
+    public String business_connection_id;
+    private int flags;
+    public v2c media;
+    public h4c peer;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jge(lge lgeVar, Context context, ule uleVar) {
-        super(context);
-        this.b = lgeVar;
-        this.a = uleVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return mfc.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Path path;
-        Path path2;
-        Path path3;
-        lge lgeVar = this.b;
-        RectF rectF = lgeVar.w;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        path = lgeVar.s;
-        path.rewind();
-        path2 = lgeVar.s;
-        path2.addRoundRect(rectF, nm.M(6.0f), nm.M(6.0f), Path.Direction.CW);
-        super.dispatchDraw(canvas);
-        Paint paint = lgeVar.r;
-        paint.setColor(so2.f(0.1f, yle.u0(yle.X6, this.a), -1));
-        paint.setStrokeWidth(nm.M(1.0f));
-        float height = getHeight() / (lgeVar.H.getVisibility() == 0 ? 5.0f : 4.0f);
-        for (int i = 1; i <= 4; i++) {
-            float f = height * i;
-            canvas.drawLine(0.0f, f, getWidth(), f, paint);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.uploadMedia";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(345405816);
+        int flag = TLObject.setFlag(this.flags, 1, this.business_connection_id != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.business_connection_id);
         }
-        boolean z = fj6.a0;
-        TextView textView = lgeVar.e;
-        float right = z ? textView.getRight() : textView.getLeft();
-        canvas.drawLine(right, 0.0f, right, getHeight(), paint);
-        paint.setStrokeWidth(nm.M(2.0f));
-        path3 = lgeVar.s;
-        canvas.drawPath(path3, paint);
+        this.peer.serializeToStream(outputSerializedData);
+        this.media.serializeToStream(outputSerializedData);
     }
 }

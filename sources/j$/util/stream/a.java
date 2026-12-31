@@ -5,7 +5,7 @@ import j$.util.Spliterator;
 import java.util.function.IntFunction;
 import java.util.function.Supplier;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
 public abstract class a implements BaseStream {
     public final a a;
@@ -27,8 +27,8 @@ public abstract class a implements BaseStream {
         aVar.h = true;
         aVar.d = this;
         this.b = aVar;
-        this.c = b7.h & i;
-        this.f = b7.j(i, aVar.f);
+        this.c = e7.h & i;
+        this.f = e7.j(i, aVar.f);
         a aVar2 = aVar.a;
         this.a = aVar2;
         if (L()) {
@@ -37,13 +37,13 @@ public abstract class a implements BaseStream {
         this.e = aVar.e + 1;
     }
 
-    public final boolean A(Spliterator spliterator, n5 n5Var) {
+    public final boolean A(Spliterator spliterator, p5 p5Var) {
         while (this.e > 0) {
             this = this.b;
         }
-        n5Var.n(spliterator.getExactSizeIfKnown());
-        boolean G = this.G(spliterator, n5Var);
-        n5Var.end();
+        p5Var.n(spliterator.getExactSizeIfKnown());
+        boolean G = this.G(spliterator, p5Var);
+        p5Var.end();
         return G;
     }
 
@@ -56,12 +56,12 @@ public abstract class a implements BaseStream {
         return I.build();
     }
 
-    public final Object C(h8 h8Var) {
+    public final Object C(l8 l8Var) {
         if (this.h) {
             throw new IllegalStateException("stream has already been operated upon or closed");
         }
         this.h = true;
-        return this.a.k ? h8Var.b(this, N(h8Var.c())) : h8Var.a(this, N(h8Var.c()));
+        return this.a.k ? l8Var.b(this, N(l8Var.c())) : l8Var.a(this, N(l8Var.c()));
     }
 
     public final h2 D(IntFunction intFunction) {
@@ -78,33 +78,33 @@ public abstract class a implements BaseStream {
     }
 
     public h2 E(a aVar, Spliterator spliterator, boolean z, IntFunction intFunction) {
-        return w3.B(aVar, spliterator, z);
+        return x3.z(aVar, spliterator, z);
     }
 
     public final long F(Spliterator spliterator) {
-        if (b7.SIZED.n(this.f)) {
+        if (e7.SIZED.n(this.f)) {
             return spliterator.getExactSizeIfKnown();
         }
         return -1L;
     }
 
-    public boolean G(Spliterator spliterator, n5 n5Var) {
+    public boolean G(Spliterator spliterator, p5 p5Var) {
         boolean q;
         do {
-            q = n5Var.q();
+            q = p5Var.q();
             if (q) {
                 break;
             }
-        } while (spliterator.tryAdvance(n5Var));
+        } while (spliterator.tryAdvance(p5Var));
         return q;
     }
 
-    public c7 H() {
-        return c7.DOUBLE_VALUE;
+    public f7 H() {
+        return f7.DOUBLE_VALUE;
     }
 
     public z1 I(long j, IntFunction intFunction) {
-        return w3.F(j);
+        return x3.D(j);
     }
 
     public h2 J(a aVar, Spliterator spliterator, IntFunction intFunction) {
@@ -119,7 +119,7 @@ public abstract class a implements BaseStream {
         throw new UnsupportedOperationException();
     }
 
-    public n5 M(int i, n5 n5Var) {
+    public p5 M(int i, p5 p5Var) {
         throw new UnsupportedOperationException();
     }
 
@@ -143,29 +143,29 @@ public abstract class a implements BaseStream {
                 }
                 int i5 = aVar2.c;
                 if (aVar2.L()) {
-                    if (b7.SHORT_CIRCUIT.n(i5)) {
-                        i5 &= ~b7.u;
+                    if (e7.SHORT_CIRCUIT.n(i5)) {
+                        i5 &= ~e7.u;
                     }
                     spliterator2 = aVar2.K(aVar, spliterator2);
                     if (spliterator2.hasCharacteristics(64)) {
-                        i2 = i5 & (~b7.t);
-                        i3 = b7.s;
+                        i2 = i5 & (~e7.t);
+                        i3 = e7.s;
                     } else {
-                        i2 = i5 & (~b7.s);
-                        i3 = b7.t;
+                        i2 = i5 & (~e7.s);
+                        i3 = e7.t;
                     }
                     i5 = i2 | i3;
                     i4 = 0;
                 }
                 aVar2.e = i4;
-                aVar2.f = b7.j(i5, aVar.f);
+                aVar2.f = e7.j(i5, aVar.f);
                 aVar = aVar2;
                 i4++;
             }
             spliterator = spliterator2;
         }
         if (i != 0) {
-            this.f = b7.j(i, this.f);
+            this.f = e7.j(i, this.f);
         }
         return spliterator;
     }
@@ -188,21 +188,21 @@ public abstract class a implements BaseStream {
     }
 
     public Spliterator P(a aVar, Supplier supplier, boolean z) {
-        return new m7(aVar, supplier, z);
+        return new p7(aVar, supplier, z);
     }
 
-    public final n5 Q(Spliterator spliterator, n5 n5Var) {
-        z(spliterator, R((n5) Objects.requireNonNull(n5Var)));
-        return n5Var;
+    public final p5 Q(Spliterator spliterator, p5 p5Var) {
+        z(spliterator, R((p5) Objects.requireNonNull(p5Var)));
+        return p5Var;
     }
 
-    public final n5 R(n5 n5Var) {
-        Objects.requireNonNull(n5Var);
+    public final p5 R(p5 p5Var) {
+        Objects.requireNonNull(p5Var);
         while (this.e > 0) {
-            n5Var = this.M(this.b.f, n5Var);
+            p5Var = this.M(this.b.f, p5Var);
             this = this.b;
         }
-        return n5Var;
+        return p5Var;
     }
 
     public final Spliterator S(Spliterator spliterator) {
@@ -235,7 +235,7 @@ public abstract class a implements BaseStream {
         a aVar = this.a;
         Runnable runnable2 = aVar.j;
         if (runnable2 != null) {
-            runnable = new g8(runnable2, runnable);
+            runnable = new k8(runnable2, runnable);
         }
         aVar.j = runnable;
         return this;
@@ -271,24 +271,24 @@ public abstract class a implements BaseStream {
         return spliterator;
     }
 
-    public final void z(Spliterator spliterator, n5 n5Var) {
-        Objects.requireNonNull(n5Var);
-        if (b7.SHORT_CIRCUIT.n(this.f)) {
-            A(spliterator, n5Var);
+    public final void z(Spliterator spliterator, p5 p5Var) {
+        Objects.requireNonNull(p5Var);
+        if (e7.SHORT_CIRCUIT.n(this.f)) {
+            A(spliterator, p5Var);
             return;
         }
-        n5Var.n(spliterator.getExactSizeIfKnown());
-        spliterator.forEachRemaining(n5Var);
-        n5Var.end();
+        p5Var.n(spliterator.getExactSizeIfKnown());
+        spliterator.forEachRemaining(p5Var);
+        p5Var.end();
     }
 
     public a(Spliterator spliterator, int i, boolean z) {
         this.b = null;
         this.g = spliterator;
         this.a = this;
-        int i2 = i & b7.g;
+        int i2 = i & e7.g;
         this.c = i2;
-        this.f = (~(i2 << 1)) & b7.l;
+        this.f = (~(i2 << 1)) & e7.l;
         this.e = 0;
         this.k = z;
     }

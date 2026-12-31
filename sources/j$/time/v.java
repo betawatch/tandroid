@@ -10,13 +10,13 @@ import j$.util.stream.Stream;
 import j$.util.stream.d0;
 import j$.util.stream.e0;
 import j$.util.stream.f0;
-import j$.util.stream.f8;
+import j$.util.stream.i8;
 import j$.util.stream.m1;
-import j$.util.stream.m7;
 import j$.util.stream.n1;
-import j$.util.stream.n5;
-import j$.util.stream.o7;
-import j$.util.stream.q7;
+import j$.util.stream.p5;
+import j$.util.stream.p7;
+import j$.util.stream.r7;
+import j$.util.stream.t7;
 import java.util.Map;
 import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
@@ -27,7 +27,7 @@ import java.util.function.Predicate;
 import java.util.function.Supplier;
 import java.util.stream.DoubleStream;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
 public final class v implements j$.time.temporal.l, Consumer, Predicate, Supplier, DoubleFunction, Function, LongFunction, BooleanSupplier {
     public final /* synthetic */ byte a;
@@ -45,7 +45,7 @@ public final class v implements j$.time.temporal.l, Consumer, Predicate, Supplie
                 ((Consumer) this.b).accept(new j$.util.q((Map.Entry) obj));
                 break;
             default:
-                ((n5) this.b).accept((n5) obj);
+                ((p5) this.b).accept((p5) obj);
                 break;
         }
     }
@@ -119,17 +119,17 @@ public final class v implements j$.time.temporal.l, Consumer, Predicate, Supplie
         Object obj = this.b;
         switch (b) {
             case 9:
-                m7 m7Var = (m7) obj;
-                return m7Var.d.tryAdvance(m7Var.e);
+                p7 p7Var = (p7) obj;
+                return p7Var.d.tryAdvance(p7Var.e);
             case 10:
-                o7 o7Var = (o7) obj;
-                return o7Var.d.tryAdvance(o7Var.e);
+                r7 r7Var = (r7) obj;
+                return r7Var.d.tryAdvance(r7Var.e);
             case 11:
-                q7 q7Var = (q7) obj;
-                return q7Var.d.tryAdvance(q7Var.e);
+                t7 t7Var = (t7) obj;
+                return t7Var.d.tryAdvance(t7Var.e);
             default:
-                f8 f8Var = (f8) obj;
-                return f8Var.d.tryAdvance(f8Var.e);
+                i8 i8Var = (i8) obj;
+                return i8Var.d.tryAdvance(i8Var.e);
         }
     }
 

@@ -1,161 +1,36 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import org.telegram.tgnet.TLObject;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class xh3 {
-    public final byte a;
-    public String b;
-    public final ArrayList c;
-    public final boolean[] d;
-    public boolean[] e;
-    public boolean f;
-    public final int g;
-    public int h;
-    public int i;
-    public final /* synthetic */ yh3 j;
+public final /* synthetic */ class xh3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ji3 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public xh3(yh3 yh3Var, int i, ArrayList arrayList) {
-        this.j = yh3Var;
-        this.a = i;
-        int size = arrayList.size();
-        this.g = size;
-        this.i = 0;
-        if (size > 0) {
-            this.c = arrayList;
-            this.d = new boolean[size];
-            this.f = true;
-            i();
-        }
+    public /* synthetic */ xh3(ji3 ji3Var, byte b) {
+        this.a = b;
+        this.b = ji3Var;
     }
 
-    public final boolean a() {
-        boolean[] zArr;
-        for (int i = 0; i < this.g; i++) {
-            if (!this.d[i] || ((zArr = this.e) != null && !zArr[i])) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public final void b(xbf xbfVar) {
-        for (int i = 0; i < this.g; i++) {
-            boolean[] zArr = this.e;
-            if (zArr == null || zArr[i]) {
-                xbfVar.b(i, (TLObject) this.c.get(i));
-            }
-        }
-    }
-
-    public final void c(xbf xbfVar) {
-        boolean[] zArr;
-        for (int i = 0; i < this.g; i++) {
-            if (this.d[i] && ((zArr = this.e) == null || zArr[i])) {
-                xbfVar.b(i, (TLObject) this.c.get(i));
-            }
-        }
-    }
-
-    public final boolean d() {
-        return (this.e != null ? this.h : this.g) > 1;
-    }
-
-    public final boolean e() {
-        return (this.e != null ? this.h : this.g) > 0;
-    }
-
-    public final void f() {
-        boolean[] zArr;
-        boolean[] zArr2;
-        boolean z = false;
-        int i = 0;
-        while (true) {
-            int i2 = this.g;
-            zArr = this.d;
-            if (i >= i2) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ji3 ji3Var = this.b;
+        switch (b) {
+            case 0:
+                ji3Var.p(true, false);
                 break;
-            }
-            if (!zArr[i] || ((zArr2 = this.e) != null && !zArr2[i])) {
-                i++;
-            }
-        }
-        z = true;
-        Arrays.fill(zArr, !z);
-        h();
-        this.j.R1.O(true);
-    }
-
-    public final void g(int i) {
-        boolean[] zArr = this.e;
-        if (zArr == null || zArr[i]) {
-            boolean[] zArr2 = this.d;
-            boolean z = zArr2[i];
-            zArr2[i] = !z;
-            int i2 = this.i;
-            if (z) {
-                this.i = i2 - 1;
-            } else {
-                this.i = i2 + 1;
-            }
-            this.j.R1.O(true);
-        }
-    }
-
-    public final void h() {
-        this.i = 0;
-        this.h = 0;
-        for (int i = 0; i < this.g; i++) {
-            boolean[] zArr = this.e;
-            boolean[] zArr2 = this.d;
-            if (zArr == null) {
-                if (zArr2[i]) {
-                    this.i++;
+            case 1:
+                wj5 wj5Var = ji3Var.N;
+                if (wj5Var != null) {
+                    wj5Var.f(true);
                 }
-            } else if (zArr[i]) {
-                this.h++;
-                if (zArr2[i]) {
-                    this.i++;
-                }
-            }
-        }
-    }
-
-    public final void i() {
-        TLObject tLObject;
-        int i = this.g;
-        if (i != 0) {
-            for (int i2 = 0; i2 < i; i2++) {
-                boolean[] zArr = this.e;
-                if (zArr == null || zArr[i2]) {
-                    tLObject = (TLObject) this.c.get(i2);
-                    break;
-                }
-            }
-            tLObject = null;
-            String l = tLObject instanceof k2d ? faf.l((k2d) tLObject) : jx2.p(tLObject);
-            byte b = this.a;
-            if (b == 0) {
-                this.b = fj6.M0(2131751425, null);
-                return;
-            }
-            if (b == 1) {
-                this.b = d() ? fj6.M0(2131751505, null) : fj6.a0(null, null, 2131751510, l);
-                return;
-            }
-            if (b == 3) {
-                this.b = d() ? fj6.M0(2131751500, null) : fj6.a0(null, null, 2131751501, l);
-            } else if (b == 2) {
-                if (this.j.a2) {
-                    this.b = d() ? fj6.M0(2131751423, null) : fj6.a0(null, null, 2131751424, l);
-                } else {
-                    this.b = d() ? fj6.M0(2131751490, null) : fj6.a0(null, null, 2131751491, l);
-                }
-            }
+                ji3Var.i0.presentFragment(new PremiumPreviewFragment(0, "stories"));
+                break;
+            default:
+                ji3Var.c();
+                break;
         }
     }
 }

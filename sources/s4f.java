@@ -1,28 +1,30 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class s4f implements jeb {
-    public final /* synthetic */ y4f a;
+public final /* synthetic */ class s4f implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ y4f b;
 
-    public s4f(y4f y4fVar) {
-        this.a = y4fVar;
+    public /* synthetic */ s4f(y4f y4fVar, byte b) {
+        this.a = b;
+        this.b = y4fVar;
     }
 
-    @Override // jeb
-    public final boolean b() {
-        return this.a.b.a();
-    }
-
-    @Override // jeb
-    public final void d(TLRPC.Document document, String str, Object obj, yb7 yb7Var, boolean z, boolean z2, int i, int i2) {
-        this.a.b.f(i, obj, document, z2);
-    }
-
-    @Override // jeb
-    public final boolean e() {
-        return this.a.b.c();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        y4f y4fVar = this.b;
+        switch (b) {
+            case 0:
+                new gq8((e) y4fVar, 11, false).show();
+                break;
+            default:
+                y4fVar.e.requestFocus();
+                pm.J3(y4fVar.e);
+                break;
+        }
     }
 }

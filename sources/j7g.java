@@ -1,82 +1,307 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.util.Log;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.util.Property;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class j7g extends u7g {
-    public final /* synthetic */ byte b = 0;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class j7g extends FrameLayout {
+    public static final /* synthetic */ int M = 0;
+    public AnimatorSet H;
+    public int I;
+    public int J;
+    public final b5g K;
+    public final /* synthetic */ n7g L;
+    public final ImageReceiver a;
+    public boolean b;
+    public final TextPaint c;
+    public StaticLayout d;
+    public StaticLayout e;
+    public final Paint f;
+    public final Paint h;
+    public final Paint n;
+    public int r;
+    public int s;
+    public int w;
+    public int x;
+    public boolean y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public j7g(k7g k7gVar, t7g t7gVar, wu2 wu2Var) {
-        super(t7gVar);
-        this.c = wu2Var;
-        this.d = k7gVar;
+    public j7g(n7g n7gVar, Activity activity) {
+        super(activity);
+        this.L = n7gVar;
+        this.y = true;
+        this.K = new b5g(this, (byte) 5);
+        setWillNotDraw(false);
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        textPaint.setColor(-1);
+        textPaint.setTextSize(pm.M(12.0f));
+        Paint paint = new Paint(1);
+        this.f = paint;
+        paint.setColor(-15095832);
+        Paint paint2 = new Paint();
+        this.h = paint2;
+        paint2.setColor(-6975081);
+        Paint paint3 = new Paint(1);
+        this.n = paint3;
+        paint3.setColor(-1);
+        this.a = new ImageReceiver(this);
     }
 
-    @Override // u7g
     public final void a() {
-        lp5 ekiVar;
-        byte b = this.b;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                ((k7g) obj).c.g((wu2) obj2);
-                break;
-            default:
-                n7g n7gVar = (n7g) obj2;
-                g9g g9gVar = (g9g) obj;
-                if (n7gVar.j(0)) {
-                    wu2 wu2Var = g9gVar.b;
-                    if (!wu2Var.d()) {
-                        if (n7gVar.x && !wu2Var.b()) {
-                            n7gVar.f();
-                            n7gVar.a();
-                            break;
-                        } else {
-                            n7gVar.g(wu2Var);
-                            break;
-                        }
-                    } else {
-                        r9g r9gVar = g9gVar.c;
-                        ryh.h(r9gVar);
-                        wu2 wu2Var2 = r9gVar.c;
-                        if (!wu2Var2.d()) {
-                            Log.wtf("GACConnecting", "Sign-in succeeded with resolve account failure: ".concat(String.valueOf(wu2Var2)), new Exception());
-                            n7gVar.g(wu2Var2);
-                            break;
-                        } else {
-                            n7gVar.H = true;
-                            IBinder iBinder = r9gVar.b;
-                            if (iBinder == null) {
-                                ekiVar = null;
-                            } else {
-                                int i = f5.b;
-                                IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
-                                ekiVar = queryLocalInterface instanceof lp5 ? (lp5) queryLocalInterface : new eki(iBinder, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
-                            }
-                            ryh.h(ekiVar);
-                            n7gVar.I = ekiVar;
-                            n7gVar.J = r9gVar.d;
-                            n7gVar.K = r9gVar.e;
-                            n7gVar.a();
-                            break;
-                        }
-                    }
-                }
-                break;
+        b5g b5gVar = this.K;
+        pm.r(b5gVar);
+        if (this.y && this.L.a.c0()) {
+            pm.i3(b5gVar, 3000L);
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public j7g(l7g l7gVar, n7g n7gVar, n7g n7gVar2, g9g g9gVar) {
-        super(n7gVar);
-        this.c = n7gVar2;
-        this.d = g9gVar;
+    public final void b(int i) {
+        if (this.s == i || i < 0 || this.L.L) {
+            return;
+        }
+        this.s = i;
+        StaticLayout staticLayout = new StaticLayout(pm.h0(this.s, false, false), this.c, pm.M(1000.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.d = staticLayout;
+        if (staticLayout.getLineCount() > 0) {
+            this.r = (int) Math.ceil(this.d.getLineWidth(0));
+        }
+        invalidate();
+    }
+
+    public final void c(int i) {
+        if (this.b || i < 0 || this.L.L) {
+            return;
+        }
+        this.w = i;
+        this.e = new StaticLayout(pm.h0(this.w, false, false), this.c, pm.M(1000.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        invalidate();
+    }
+
+    public final void d(boolean z, boolean z2) {
+        if (this.y == z) {
+            return;
+        }
+        this.y = z;
+        AnimatorSet animatorSet = this.H;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+        }
+        boolean z3 = this.y;
+        Property property = View.ALPHA;
+        if (z3) {
+            if (z2) {
+                AnimatorSet animatorSet2 = new AnimatorSet();
+                this.H = animatorSet2;
+                animatorSet2.playTogether(ObjectAnimator.ofFloat(this, (Property<j7g, Float>) property, 1.0f));
+                this.H.setDuration(150L);
+                this.H.addListener(new i7g(this, (byte) 0));
+                this.H.start();
+            } else {
+                setAlpha(1.0f);
+            }
+        } else if (z2) {
+            AnimatorSet animatorSet3 = new AnimatorSet();
+            this.H = animatorSet3;
+            animatorSet3.playTogether(ObjectAnimator.ofFloat(this, (Property<j7g, Float>) property, 0.0f));
+            this.H.setDuration(150L);
+            this.H.addListener(new i7g(this, (byte) 1));
+            this.H.start();
+        } else {
+            setAlpha(0.0f);
+        }
+        a();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int M2;
+        int M3;
+        Canvas canvas2;
+        int i;
+        n7g n7gVar = this.L;
+        if (n7gVar.T) {
+            if (n7gVar.Q && n7gVar.R != 0.0f) {
+                long currentTimeMillis = System.currentTimeMillis();
+                long j = currentTimeMillis - n7gVar.P;
+                n7gVar.P = currentTimeMillis;
+                float f = n7gVar.R - (j / 150.0f);
+                n7gVar.R = f;
+                if (f < 0.0f) {
+                    n7gVar.R = 0.0f;
+                }
+                invalidate();
+            }
+            float f2 = n7gVar.R;
+            ImageReceiver imageReceiver = this.a;
+            imageReceiver.setAlpha(f2);
+            imageReceiver.g(canvas);
+        }
+        if (n7gVar.a.d == null || n7gVar.L) {
+            return;
+        }
+        int measuredWidth = getMeasuredWidth();
+        int measuredHeight = getMeasuredHeight();
+        if (!n7gVar.b0) {
+            if (this.d != null) {
+                canvas.save();
+                canvas.translate((measuredWidth - pm.M(58.0f)) - this.r, measuredHeight - pm.M((n7gVar.a0 ? 6 : 10) + 29));
+                this.d.draw(canvas);
+                canvas.restore();
+            }
+            if (this.e != null) {
+                canvas.save();
+                canvas.translate(pm.M(18.0f), measuredHeight - pm.M((n7gVar.a0 ? 6 : 10) + 29));
+                this.e.draw(canvas);
+                canvas.restore();
+            }
+        }
+        if (this.s != 0) {
+            int i2 = 0;
+            if (n7gVar.b0) {
+                M2 = measuredHeight - pm.M(3.0f);
+                M3 = pm.M(7.0f);
+            } else if (n7gVar.a0) {
+                M2 = measuredHeight - pm.M(29.0f);
+                i2 = pm.M(36.0f) + this.r;
+                measuredWidth = (measuredWidth - pm.M(76.0f)) - this.r;
+                M3 = pm.M(28.0f);
+            } else {
+                M2 = measuredHeight - pm.M(13.0f);
+                M3 = pm.M(12.0f);
+            }
+            int i3 = measuredHeight - M3;
+            boolean z = n7gVar.a0;
+            Paint paint = this.h;
+            if (z) {
+                canvas.drawRect(i2, M2, measuredWidth, pm.M(3.0f) + M2, paint);
+                canvas2 = canvas;
+            } else {
+                canvas2 = canvas;
+            }
+            int i4 = this.b ? this.J : ((int) ((this.w / this.s) * (measuredWidth - i2))) + i2;
+            int i5 = this.x;
+            if (i5 != 0 && (i = this.s) != 0) {
+                float f3 = i2;
+                float f4 = M2;
+                float B = c50.B(i5, i, measuredWidth - i2, f3);
+                float M4 = pm.M(3.0f) + M2;
+                if (n7gVar.a0) {
+                    paint = this.n;
+                }
+                canvas2.drawRect(f3, f4, B, M4, paint);
+            }
+            float f5 = i4;
+            float M5 = pm.M(3.0f) + M2;
+            Paint paint2 = this.f;
+            canvas2.drawRect(i2, M2, f5, M5, paint2);
+            if (n7gVar.b0) {
+                return;
+            }
+            canvas2.drawCircle(f5, i3, pm.M(this.b ? 7.0f : 5.0f), paint2);
+        }
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() != 0) {
+            return super.onInterceptTouchEvent(motionEvent);
+        }
+        if (this.y) {
+            onTouchEvent(motionEvent);
+            return this.b;
+        }
+        d(true, true);
+        return true;
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int measuredWidth;
+        int measuredHeight;
+        int i;
+        int i2;
+        n7g n7gVar = this.L;
+        bof bofVar = n7gVar.a;
+        if (n7gVar.a0) {
+            i = pm.M(36.0f) + this.r;
+            measuredWidth = (getMeasuredWidth() - pm.M(76.0f)) - this.r;
+            measuredHeight = getMeasuredHeight() - pm.M(28.0f);
+        } else {
+            measuredWidth = getMeasuredWidth();
+            measuredHeight = getMeasuredHeight() - pm.M(12.0f);
+            i = 0;
+        }
+        int i3 = this.s;
+        if (i3 != 0) {
+            i2 = (int) ((this.w / i3) * (measuredWidth - i));
+        } else {
+            i2 = 0;
+        }
+        int i4 = i2 + i;
+        int action = motionEvent.getAction();
+        b5g b5gVar = this.K;
+        if (action == 0) {
+            if (!this.y || n7gVar.b0 || n7gVar.L) {
+                d(true, true);
+            } else if (this.s != 0) {
+                int x = (int) motionEvent.getX();
+                int y = (int) motionEvent.getY();
+                if (x >= i4 - pm.M(10.0f) && x <= pm.M(10.0f) + i4 && y >= measuredHeight - pm.M(10.0f) && y <= pm.M(10.0f) + measuredHeight) {
+                    this.b = true;
+                    this.I = x;
+                    this.J = i4;
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                    invalidate();
+                }
+            }
+            pm.r(b5gVar);
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            if (n7gVar.x && bofVar.c0()) {
+                pm.i3(b5gVar, 3000L);
+            }
+            if (this.b) {
+                this.b = false;
+                if (n7gVar.x) {
+                    int i5 = (int) (((this.J - i) / (measuredWidth - i)) * this.s);
+                    this.w = i5;
+                    bofVar.p0(i5 * 1000, false);
+                }
+            }
+        } else if (motionEvent.getAction() == 2 && this.b) {
+            int x2 = (int) motionEvent.getX();
+            int i6 = this.J - (this.I - x2);
+            this.J = i6;
+            this.I = x2;
+            if (i6 < i) {
+                this.J = i;
+                i6 = i;
+            } else if (i6 > measuredWidth) {
+                this.J = measuredWidth;
+                i6 = measuredWidth;
+            }
+            c((int) (((i6 - i) / (measuredWidth - i)) * this.s * 1000));
+            invalidate();
+        }
+        super.onTouchEvent(motionEvent);
+        return true;
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final void requestDisallowInterceptTouchEvent(boolean z) {
+        super.requestDisallowInterceptTouchEvent(z);
+        a();
     }
 }

@@ -1,9 +1,24 @@
 // default package
 
-import java.io.Serializable;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class ib1 extends nb1 {
+    public final /* synthetic */ jb1 l0;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class ib1 implements Serializable {
-    public static final ib1 a = new ib1();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ib1(jb1 jb1Var, int i) {
+        super(i);
+        this.l0 = jb1Var;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void finishFragment() {
+        setFinishing(true);
+        this.l0.dismiss();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void removeSelfFromStack() {
+        this.l0.dismiss();
+    }
 }

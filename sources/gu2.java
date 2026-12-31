@@ -1,91 +1,68 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.util.function.IntSupplier;
+import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class gu2 extends bu2 {
-    public final IntSupplier d;
-    public final int e;
-    public final int f;
-    public final Integer g;
-    public final int h;
-    public volatile boolean i;
-    public volatile int j;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gu2 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
 
-    public gu2(String str, IntSupplier intSupplier, int i, int i2, Integer num, int i3) {
-        super(str);
-        this.d = intSupplier;
-        this.e = i;
-        this.f = i2;
-        this.g = num;
-        this.h = i3;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ gu2(nu2 nu2Var, TLRPC.FileLocation fileLocation, k1c k1cVar, TLObject tLObject, TLRPC.FileLocation fileLocation2, int i) {
+        this.c = nu2Var;
+        this.d = fileLocation;
+        this.f = k1cVar;
+        this.h = tLObject;
+        this.e = fileLocation2;
+        this.b = i;
     }
 
-    @Override // bu2
-    public final boolean b(SharedPreferences.Editor editor, pcc pccVar) {
-        double d;
-        if (pccVar instanceof tcc) {
-            d = ((tcc) pccVar).value;
-        } else {
-            if (this.g == null) {
-                return false;
-            }
-            if (!(pccVar instanceof rcc)) {
-                return c(editor);
-            }
-            d = ((rcc) pccVar).value ? r0.intValue() : 0.0d;
-        }
-        if (d != Math.rint(d) || d < -2.147483648E9d || d > 2.147483647E9d) {
-            return false;
-        }
-        int max = Math.max(this.e, Math.min(this.f, (int) d));
-        if (max == f()) {
-            return false;
-        }
-        this.j = max;
-        this.i = true;
-        editor.putInt(e(), max);
-        return true;
-    }
-
-    @Override // bu2
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.h == 2 && this.i) {
-            int i = this.j;
-            this.i = false;
-            editor.remove(e());
-            if (i != f()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // bu2
-    public final void d(SharedPreferences sharedPreferences) {
-        try {
-            if (!sharedPreferences.contains(e())) {
-                this.i = false;
-                return;
-            }
-            this.j = Math.max(this.e, Math.min(this.f, sharedPreferences.getInt(e(), 0)));
-            this.i = true;
-        } catch (ClassCastException e) {
-            ug4.g(e, true);
-            this.i = false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.h;
+        Object obj2 = this.f;
+        Object obj3 = this.e;
+        Object obj4 = this.d;
+        Object obj5 = this.c;
+        switch (b) {
+            case 0:
+                ((nu2) obj5).n0((TLRPC.FileLocation) obj4, (k1c) obj2, (TLObject) obj, (TLRPC.FileLocation) obj3, this.b);
+                break;
+            default:
+                cw6 cw6Var = (cw6) obj5;
+                boolean[] zArr = (boolean[]) obj4;
+                ArrayList arrayList = (ArrayList) obj3;
+                Context context = (Context) obj2;
+                e eVar = (e) obj;
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        cw6Var.l2(context, 0, eVar, null, true, (TLObject) arrayList.get(i), ((dpd) arrayList.get(i)).set, null, this.b, false);
+                    }
+                    break;
+                }
+                break;
         }
     }
 
-    public final int f() {
-        if (this.i) {
-            return this.j;
-        }
-        return Math.max(this.e, Math.min(this.f, this.d.getAsInt()));
-    }
-
-    public final String toString() {
-        return this.a + "=" + f();
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ gu2(cw6 cw6Var, boolean[] zArr, ArrayList arrayList, Context context, e eVar, int i) {
+        this.c = cw6Var;
+        this.d = zArr;
+        this.e = arrayList;
+        this.f = context;
+        this.h = eVar;
+        this.b = i;
     }
 }

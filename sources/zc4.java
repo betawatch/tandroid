@@ -1,94 +1,66 @@
 // default package
 
-import android.content.Context;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class zc4 extends ly4 {
-    public final /* synthetic */ byte m0;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class zc4 {
+    public final uc4 a;
+    public final long c;
+    public long d;
+    public long e;
+    public long f;
+    public long g;
+    public boolean h;
+    public float j;
+    public float k;
+    public float m;
+    public float n;
+    public float o;
+    public long p;
+    public final /* synthetic */ ad4 q;
+    public final long b = ad4.g.nextLong();
+    public final ArrayList i = new ArrayList();
+    public float l = Float.MAX_VALUE;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zc4(yv8 yv8Var, Context context, int i, int i2, Context context2) {
-        super(context, i, i2);
-        this.m0 = (byte) 4;
+    public zc4(ad4 ad4Var, uc4 uc4Var, long j) {
+        this.q = ad4Var;
+        this.a = uc4Var;
+        this.p = j;
+        this.f = j;
+        this.c = j;
+        b(uc4Var, j);
     }
 
-    @Override // ly4
-    public final void g() {
-        switch (this.m0) {
-            case 4:
-                boolean z = z21.a;
-                break;
+    public final void a(long j) {
+        long j2 = this.f;
+        if (j2 < 0 || this.h) {
+            return;
         }
+        this.d = (j - j2) + this.d;
+        this.e = Math.max(0L, Math.min(j, this.q.f + 15000) - this.f) + this.e;
+        this.f = j;
     }
 
-    @Override // ly4
-    public final void n() {
-        switch (this.m0) {
-            case 5:
-                break;
-            default:
-                super.n();
-                break;
+    public final void b(uc4 uc4Var, long j) {
+        float f = uc4Var.g;
+        float f2 = uc4Var.f;
+        float f3 = this.m;
+        if (f3 > 0.0f && (f2 > this.o || f < this.n)) {
+            if (j - this.p >= 300) {
+                this.i.add(new float[]{this.l, f3});
+            }
+            this.l = Float.MAX_VALUE;
+            this.m = 0.0f;
+            this.p = j;
         }
-    }
-
-    @Override // ly4, android.view.TextureView, android.view.View
-    public final void onAttachedToWindow() {
-        switch (this.m0) {
-            case 0:
-                super.onAttachedToWindow();
-                setPaused(false);
-                break;
-            case 1:
-                super.onAttachedToWindow();
-                setPaused(false);
-                break;
-            case 2:
-                super.onAttachedToWindow();
-                setPaused(false);
-                break;
-            case 3:
-                super.onAttachedToWindow();
-                setPaused(false);
-                break;
-            default:
-                super.onAttachedToWindow();
-                break;
-        }
-    }
-
-    @Override // ly4, android.view.View
-    public final void onDetachedFromWindow() {
-        switch (this.m0) {
-            case 0:
-                super.onDetachedFromWindow();
-                setPaused(true);
-                break;
-            case 1:
-                super.onDetachedFromWindow();
-                setPaused(true);
-                break;
-            case 2:
-                super.onDetachedFromWindow();
-                setPaused(true);
-                break;
-            case 3:
-                super.onDetachedFromWindow();
-                setPaused(true);
-                break;
-            default:
-                super.onDetachedFromWindow();
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ zc4(Context context, int i, int i2, byte b) {
-        super(context, i, i2);
-        this.m0 = b;
-    }
-
-    private final void p() {
+        float f4 = this.l;
+        this.n = f2;
+        this.l = Math.min(f4, f2);
+        float f5 = this.m;
+        this.o = f;
+        this.m = Math.max(f5, f);
+        this.j = uc4Var.h;
+        this.k = uc4Var.i;
     }
 }

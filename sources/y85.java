@@ -1,330 +1,381 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.Layout;
-import android.text.Spanned;
-import android.text.style.ClickableSpan;
-import android.view.MotionEvent;
+import android.content.Context;
+import android.net.Uri;
+import android.os.Handler;
+import android.os.HandlerThread;
+import android.os.Looper;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
+import android.widget.LinearLayout;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.concurrent.CountDownLatch;
+import org.json.JSONArray;
 import org.telegram.messenger.Utilities;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.messenger.a;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class y85 extends et7 {
-    public boolean g0;
-    public boolean h0;
-    public boolean i0;
-    public boolean j0;
-    public final Paint k0;
-    public Boolean l0;
-    public final /* synthetic */ z85 m0;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class y85 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object n;
+    public final /* synthetic */ Object r;
+    public final /* synthetic */ Object s;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y85(z85 z85Var, Activity activity) {
-        super(activity);
-        this.m0 = z85Var;
-        new Paint(1);
-        this.k0 = new Paint(1);
+    public /* synthetic */ y85(hs1 hs1Var, boolean[] zArr, String str, LinearLayout linearLayout, ArrayList arrayList, String str2, ecf ecfVar, o8 o8Var, ArrayList arrayList2) {
+        this.a = (byte) 5;
+        this.b = hs1Var;
+        this.h = zArr;
+        this.c = str;
+        this.e = linearLayout;
+        this.d = arrayList;
+        this.n = str2;
+        this.r = ecfVar;
+        this.s = o8Var;
+        this.f = arrayList2;
     }
 
-    private void setLightStatusBar(int i) {
-        boolean z = nm.B(i) >= 0.721f;
-        Boolean bool = this.l0;
-        if (bool == null || bool.booleanValue() != z) {
-            View view = this.m0.fragmentView;
-            this.l0 = Boolean.valueOf(z);
-            nm.r3(view, z);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        a aVar;
-        ule uleVar;
-        lr5 lr5Var;
-        a aVar2;
-        z85 z85Var = this.m0;
-        Paint paint = z85Var.O;
-        ys0 ys0Var = z85Var.H;
-        if (!z85Var.f) {
-            boolean z = z85Var.h;
-            float f = z85Var.n;
-            if (z) {
-                float f2 = f + 0.016f;
-                z85Var.n = f2;
-                if (f2 > 3.0f) {
-                    z85Var.h = false;
-                }
-            } else {
-                float f3 = f - 0.016f;
-                z85Var.n = f3;
-                if (f3 < 1.0f) {
-                    z85Var.h = true;
-                }
-            }
-        }
-        z85Var.r = (z85Var.c.getLayoutManager() != null ? z85Var.c.getLayoutManager().m(0) : null) == null ? 0 : Math.round(z85Var.y0() + r3.getBottom());
-        FrameLayout x0 = z85Var.x0();
-        int M = nm.M(16.0f) + x0.getBottom();
-        float f4 = 1.0f - ((z85Var.r - M) / (z85Var.N - M));
-        z85Var.w = f4;
-        z85Var.w = Utilities.i(f4, 1.0f, 0.0f);
-        int M2 = nm.M(16.0f) + x0.getBottom();
-        int i = z85Var.r;
-        if (i < M2) {
-            z85Var.r = M2;
-            i = M2;
-        }
-        float f5 = z85Var.y;
-        z85Var.y = 0.0f;
-        if (i < nm.M(30.0f) + M2) {
-            z85Var.y = ((nm.M(30.0f) + M2) - z85Var.r) / nm.M(30.0f);
-        }
-        if (z85Var.L) {
-            z85Var.y = 1.0f;
-            z85Var.w = 1.0f;
-        }
-        if (f5 != z85Var.y) {
-            z85Var.c.invalidate();
-        }
-        z85Var.B0(z85Var.w);
-        int measuredHeight = x0.getMeasuredHeight();
-        int i2 = z85Var.r;
-        int measuredHeight2 = ys0Var.getMeasuredHeight();
-        od6 od6Var = (od6) ys0Var.c;
-        FrameLayout frameLayout = (FrameLayout) ys0Var.e;
-        TextView textView = (TextView) ys0Var.b;
-        FrameLayout frameLayout2 = (FrameLayout) ys0Var.d;
-        float max = Math.max((((((measuredHeight - z85Var.M) - textView.getMeasuredHeight()) / 2.0f) + z85Var.M) - ys0Var.getTop()) - textView.getTop(), nm.M(16.0f) + (i2 - ((measuredHeight2 + measuredHeight) - z85Var.M)));
-        ys0Var.setTranslationY(max);
-        frameLayout2.setTranslationY(((-max) / 4.0f) + nm.M(16.0f) + nm.M(16.0f));
-        float f6 = z85Var.w;
-        float z2 = sh4.z(1.0f, f6, 0.4f, 0.6f);
-        float f7 = 1.0f - (f6 > 0.5f ? (f6 - 0.5f) / 0.5f : 0.0f);
-        frameLayout2.setScaleX(z2);
-        frameLayout2.setScaleY(z2);
-        frameLayout2.setAlpha(f7);
-        frameLayout.setAlpha(f7);
-        od6Var.setAlpha(f7);
-        if (z85Var.H0()) {
-            int i3 = f7 > 0.0f ? 0 : 4;
-            frameLayout2.setVisibility(i3);
-            frameLayout.setVisibility(i3);
-            od6Var.setVisibility(i3);
-        }
-        z85Var.e.setAlpha(1.0f - z85Var.w);
-        z85Var.e.setTranslationY((frameLayout2.getY() + ys0Var.getY()) - nm.M(30.0f));
-        float M3 = nm.M(72.0f) - textView.getLeft();
-        float f8 = z85Var.w;
-        textView.setTranslationX(z85Var.H0() ? 0.0f : (1.0f - i63.h.getInterpolation(1.0f - (f8 > 0.3f ? (f8 - 0.3f) / 0.7f : 0.0f))) * M3);
-        if (!z85Var.f) {
-            invalidate();
-        }
-        z85Var.a.d(0, (-getMeasuredWidth()) * 0.1f * z85Var.n, 0, getMeasuredWidth(), 0.0f, getMeasuredHeight());
-        if (z85Var.Q) {
-            int themedColor = z85Var.getThemedColor(yle.U6);
-            Paint paint2 = this.k0;
-            paint2.setColor(themedColor);
-            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint2);
-        } else {
-            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), z85Var.a.f);
-        }
-        int f9 = so2.f(f7, z85Var.getThemedColor(yle.d5), z85Var.getThemedColor(z85Var.Q ? yle.A6 : yle.Ck));
-        aVar = ((e) z85Var).actionBar;
-        if (aVar != null) {
-            aVar2 = ((e) z85Var).actionBar;
-            aVar2.getBackButton().setColorFilter(f9);
-        }
-        textView.setTextColor(f9);
-        paint.setAlpha((int) ((1.0f - f7) * 255.0f));
-        z85Var.A0(paint.getAlpha() > 0);
-        int i4 = yle.Bk;
-        uleVar = ((e) z85Var).resourceProvider;
-        setLightStatusBar(yle.s(yle.u0(i4, uleVar), paint.getColor()));
-        if (!z85Var.H0()) {
-            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), x0.getMeasuredHeight(), paint);
-        }
-        super.dispatchDraw(canvas);
-        if (f7 > 0.01f || !z85Var.v0()) {
-            return;
-        }
-        lr5Var = ((e) z85Var).parentLayout;
-        ((ActionBarLayout) lr5Var).o(canvas, ex7.d4, x0.getMeasuredHeight());
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        a aVar;
-        Layout layout;
-        float f;
-        a aVar2;
-        z85 z85Var = this.m0;
-        if (z85Var.H0()) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        aVar = ((e) z85Var).actionBar;
-        if (aVar != null) {
-            aVar2 = ((e) z85Var).actionBar;
-            ImageView backButton = aVar2.getBackButton();
-            if (backButton != null && backButton.getVisibility() == 0) {
-                if (motionEvent.getAction() == 0) {
-                    RectF rectF = nm.P;
-                    if (tjf.c(backButton, this, rectF) && rectF.contains(motionEvent.getX(), motionEvent.getY())) {
-                        this.j0 = true;
-                    }
-                }
-                if (this.j0) {
-                    boolean dispatchTouchEvent = super.dispatchTouchEvent(motionEvent);
-                    if (motionEvent.getAction() != 1 && motionEvent.getAction() != 3) {
-                        return dispatchTouchEvent;
-                    }
-                    this.j0 = false;
-                    return dispatchTouchEvent;
-                }
-            }
-        }
-        ys0 ys0Var = z85Var.H;
-        float x = ys0Var.getX();
-        FrameLayout frameLayout = (FrameLayout) ys0Var.e;
-        FrameLayout frameLayout2 = (FrameLayout) ys0Var.d;
-        od6 od6Var = (od6) ys0Var.c;
-        float x2 = od6Var.getX() + x;
-        float y = od6Var.getY() + ys0Var.getY();
-        RectF rectF2 = nm.P;
-        rectF2.set(x2, y, od6Var.getMeasuredWidth() + x2, od6Var.getMeasuredHeight() + y);
-        if ((!rectF2.contains(motionEvent.getX(), motionEvent.getY()) && !this.h0) || z85Var.c.M1 || (layout = od6Var.getLayout()) == null) {
-            f = 1.0f;
-        } else {
-            CharSequence text = layout.getText();
-            f = 1.0f;
-            if (text instanceof Spanned) {
-                Spanned spanned = (Spanned) text;
-                ClickableSpan[] clickableSpanArr = (ClickableSpan[]) spanned.getSpans(0, spanned.length(), ClickableSpan.class);
-                if (clickableSpanArr != null && clickableSpanArr.length > 0 && z85Var.y < 1.0f) {
-                    motionEvent.offsetLocation(-x2, -y);
-                    if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2) {
-                        this.h0 = true;
-                    } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                        this.h0 = false;
-                    }
-                    od6Var.dispatchTouchEvent(motionEvent);
-                    return true;
-                }
-            }
-        }
-        float x3 = frameLayout2.getX() + ys0Var.getX();
-        float y2 = frameLayout2.getY() + ys0Var.getY();
-        boolean isClickable = frameLayout2.isClickable();
-        rectF2.set(x3, y2, frameLayout2.getMeasuredWidth() + x3, frameLayout2.getMeasuredHeight() + y2);
-        if ((rectF2.contains(motionEvent.getX(), motionEvent.getY()) || this.g0) && !z85Var.c.M1 && isClickable && z85Var.y < f) {
-            motionEvent.offsetLocation(-x3, -y2);
-            if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2) {
-                this.g0 = true;
-            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                this.g0 = false;
-            }
-            frameLayout2.dispatchTouchEvent(motionEvent);
-            return true;
-        }
-        float x4 = frameLayout.getX() + ys0Var.getX();
-        float y3 = frameLayout.getY() + ys0Var.getY();
-        rectF2.set(x4, y3, frameLayout.getMeasuredWidth() + x4, frameLayout.getMeasuredHeight() + y3);
-        if ((rectF2.contains(motionEvent.getX(), motionEvent.getY()) || this.i0) && !z85Var.c.M1 && z85Var.y < f) {
-            motionEvent.offsetLocation(-x4, -y3);
-            if (motionEvent.getAction() == 0) {
-                this.i0 = true;
-            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                this.i0 = false;
-            }
-            frameLayout.dispatchTouchEvent(motionEvent);
-            if (this.i0) {
-                return true;
-            }
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        z85 z85Var = this.m0;
-        if (view != z85Var.z0() || z85Var.H0()) {
-            return super.drawChild(canvas, view, j);
-        }
-        canvas.save();
-        canvas.clipRect(0, z85Var.x0().getBottom(), getMeasuredWidth(), getMeasuredHeight());
-        super.drawChild(canvas, view, j);
-        canvas.restore();
-        return true;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:11:0x0037  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0043  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0068  */
-    /* JADX WARN: Removed duplicated region for block: B:20:? A[RETURN, SYNTHETIC] */
-    @Override // et7, android.widget.FrameLayout, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onMeasure(int i, int i2) {
-        lr5 lr5Var;
-        int i3;
-        int i4;
-        xb6 xb6Var;
-        lr5 lr5Var2;
-        z85 z85Var = this.m0;
-        ys0 ys0Var = z85Var.H;
-        z85Var.L = View.MeasureSpec.getSize(i) > View.MeasureSpec.getSize(i2);
-        lr5Var = ((e) z85Var).parentLayout;
-        if (lr5Var != null) {
-            lr5Var2 = ((e) z85Var).parentLayout;
-            if (((ActionBarLayout) lr5Var2).W0) {
-                i3 = 0;
-                z85Var.M = i3;
-                ys0Var.measure(i, 0);
-                ViewGroup.LayoutParams layoutParams = z85Var.e.getLayoutParams();
-                i4 = z85Var.I;
-                if (i4 <= 0) {
-                    i4 = ys0Var.getMeasuredHeight();
-                }
-                layoutParams.height = i4;
-                xb6Var = z85Var.J;
-                if (xb6Var instanceof ni4) {
-                    ni4 ni4Var = (ni4) xb6Var;
-                    ni4Var.M = z85Var.x0().getMeasuredHeight();
-                    ni4Var.o1();
-                    ((ni4) z85Var.J).S = 0;
-                }
-                super.onMeasure(i, i2);
-                if (((getMeasuredWidth() + getMeasuredHeight()) << 16) == 0) {
-                    z85Var.E0();
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // java.lang.Runnable
+    public final void run() {
+        String str;
+        sw6 sw6Var;
+        boolean z;
+        View view;
+        String A0;
+        boolean z2 = false;
+        switch (this.a) {
+            case 0:
+                aa5 aa5Var = (aa5) this.b;
+                v75 v75Var = (v75) this.h;
+                u1d u1dVar = (u1d) this.e;
+                String str2 = (String) this.c;
+                byte[] bArr = (byte[]) this.d;
+                JSONArray jSONArray = (JSONArray) this.n;
+                r8d r8dVar = (r8d) this.r;
+                evd evdVar = (evd) this.s;
+                ye2 ye2Var = (ye2) this.f;
+                aa5Var.getClass();
+                try {
+                    pm.h3(new vb7((Object) aa5Var, str2, (Object) bArr, (Object) aa5.s(v75Var, u1dVar, str2, bArr, jSONArray, r8dVar.domain, null, evdVar, aa5Var.f.getCurrentTime()), (Object) ye2Var, (Object) u1dVar, (byte) 16));
+                    break;
+                } catch (Exception e) {
+                    ye2Var.a(null, aa5.h("prepare OAuth connect", e));
                     return;
                 }
-                return;
-            }
+            case 1:
+                final aa5 aa5Var2 = (aa5) this.b;
+                final String str3 = (String) this.c;
+                final byte[] bArr2 = (byte[]) this.d;
+                final u1d u1dVar2 = (u1d) this.e;
+                String str4 = (String) ((r7g) this.s).a;
+                final ye2 ye2Var2 = (ye2) this.f;
+                final v75 v75Var2 = (v75) this.h;
+                final JSONArray jSONArray2 = (JSONArray) this.n;
+                final r8d r8dVar2 = (r8d) this.r;
+                c cVar = aa5Var2.b;
+                if (!TextUtils.equals(str3, cVar.A()) || !Arrays.equals(bArr2, cVar.G()) || ((str = u1dVar2.client_id) != null && !str4.equalsIgnoreCase(str))) {
+                    ye2Var2.a(null, "Wallet or TON Connect session changed. Open the request again.");
+                    break;
+                } else {
+                    koe koeVar = new koe();
+                    koeVar.session_id = u1dVar2.id;
+                    koeVar.client_id = str4;
+                    aa5Var2.f.sendRequestTyped(koeVar, new mc((byte) 0), new rjf() { // from class: t95
+                        @Override // rjf
+                        public final void a(Object obj, Object obj2) {
+                            aa5 aa5Var3 = aa5.this;
+                            ye2 ye2Var3 = ye2Var2;
+                            v75 v75Var3 = v75Var2;
+                            u1d u1dVar3 = u1dVar2;
+                            String str5 = str3;
+                            byte[] bArr3 = bArr2;
+                            JSONArray jSONArray3 = jSONArray2;
+                            r8d r8dVar3 = r8dVar2;
+                            evd evdVar2 = (evd) obj;
+                            jxb jxbVar = (jxb) obj2;
+                            aa5Var3.getClass();
+                            if (jxbVar != null || evdVar2 == null) {
+                                ye2Var3.a(null, aa5.z(jxbVar, "registerKey"));
+                            } else {
+                                Utilities.e.b(new y85(aa5Var3, v75Var3, u1dVar3, str5, bArr3, jSONArray3, r8dVar3, evdVar2, ye2Var3, (byte) 0));
+                            }
+                        }
+                    });
+                    break;
+                }
+                break;
+            case 2:
+                NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = (NotificationsCustomSettingsActivity) this.b;
+                ArrayList arrayList = (ArrayList) this.h;
+                ArrayList arrayList2 = (ArrayList) this.e;
+                ArrayList arrayList3 = (ArrayList) this.c;
+                ArrayList arrayList4 = (ArrayList) this.d;
+                ArrayList arrayList5 = (ArrayList) this.n;
+                ArrayList arrayList6 = (ArrayList) this.r;
+                ArrayList arrayList7 = (ArrayList) this.s;
+                ArrayList arrayList8 = (ArrayList) this.f;
+                notificationsCustomSettingsActivity.getMessagesController().o4(arrayList, true);
+                notificationsCustomSettingsActivity.getMessagesController().h4(arrayList2, true);
+                notificationsCustomSettingsActivity.getMessagesController().l4(arrayList3);
+                int i = notificationsCustomSettingsActivity.s;
+                if (i == 1) {
+                    notificationsCustomSettingsActivity.x = arrayList4;
+                } else if (i == 0) {
+                    notificationsCustomSettingsActivity.x = arrayList5;
+                } else if (i == 3) {
+                    notificationsCustomSettingsActivity.x = arrayList6;
+                    notificationsCustomSettingsActivity.w = arrayList7;
+                } else {
+                    notificationsCustomSettingsActivity.x = arrayList8;
+                }
+                notificationsCustomSettingsActivity.x0(true);
+                break;
+            case 3:
+                r8d r8dVar3 = (r8d) this.r;
+                sy0 sy0Var = (sy0) this.b;
+                sy0[] sy0VarArr = (sy0[]) this.h;
+                Context context = (Context) this.e;
+                int[] iArr = (int[]) this.c;
+                wue wueVar = (wue) this.d;
+                boolean[] zArr = (boolean[]) this.n;
+                v7c[] v7cVarArr = (v7c[]) this.s;
+                rg rgVar = (rg) this.f;
+                if (!r8dVar3.request_wallet) {
+                    gw7.a = sy0Var;
+                    sy0Var.show();
+                    break;
+                } else {
+                    ep7 D = aa5.D(context, iArr[0], null, r8dVar3, wueVar, new o95(sy0VarArr, zArr, v7cVarArr, r8dVar3, sy0Var, rgVar, (byte) 5), new dr7(sy0VarArr, zArr, (byte) 12));
+                    sy0VarArr[0] = D;
+                    gw7.a = D;
+                    break;
+                }
+            case 4:
+                File file = (File) this.b;
+                st9 st9Var = (st9) this.h;
+                r9f[] r9fVarArr = (r9f[]) this.e;
+                HandlerThread handlerThread = (HandlerThread) this.c;
+                boolean[] zArr2 = (boolean[]) this.d;
+                CountDownLatch countDownLatch = (CountDownLatch) this.n;
+                File file2 = (File) this.r;
+                Handler handler = (Handler) this.s;
+                rr9 rr9Var = (rr9) this.f;
+                try {
+                    Uri fromFile = Uri.fromFile(file);
+                    ww6 ww6Var = ww6.g;
+                    lw6 lw6Var = new lw6();
+                    ow6 ow6Var = new ow6();
+                    List list = Collections.EMPTY_LIST;
+                    mp4 mp4Var = vr5.b;
+                    wd9 wd9Var = wd9.e;
+                    qw6 qw6Var = new qw6();
+                    tw6 tw6Var = tw6.d;
+                    a7i.q(ow6Var.b == null || ow6Var.a != null);
+                    if (fromFile != null) {
+                        sw6Var = new sw6(fromFile, null, ow6Var.a != null ? new pw6(ow6Var) : null, null, list, null, wd9Var, -9223372036854775807L);
+                    } else {
+                        sw6Var = null;
+                    }
+                    ww6 ww6Var2 = new ww6("", new nw6(lw6Var), sw6Var, new rw6(qw6Var), ex6.M, tw6Var);
+                    sw3 sw3Var = new sw3();
+                    sw3Var.a = ww6Var2;
+                    sw6 sw6Var2 = ww6Var2.b;
+                    sw3Var.d = sw6Var2 == null ? -9223372036854775807L : pjf.X(sw6Var2.h);
+                    sw3Var.e = -2147483647;
+                    sw3Var.f = ax3.c;
+                    sw3Var.g = bj5.d;
+                    mp4 mp4Var2 = vr5.b;
+                    sw3Var.h = wd9.e;
+                    sw3Var.f = new ax3(Collections.EMPTY_LIST, Collections.singletonList(new qr9(st9Var, 0L, true)));
+                    tw3 tw3Var = new tw3(sw3Var);
+                    p9f p9fVar = new p9f(a.b);
+                    Looper looper = handlerThread.getLooper();
+                    p9fVar.l = looper;
+                    pb6 pb6Var = p9fVar.g;
+                    xjb xjbVar = pb6Var.a;
+                    nb6 nb6Var = pb6Var.d;
+                    a7i.q(xjbVar != null || nb6Var == null);
+                    p9fVar.g = new pb6(pb6Var.e, looper, looper.getThread(), xjbVar, nb6Var, pb6Var.j);
+                    String n = rj7.n("video/avc");
+                    a7i.h(rj7.m(n), "Not a video MIME type: %s", n);
+                    p9fVar.b = n;
+                    p9fVar.g.a(new sr9(zArr2, countDownLatch));
+                    r9f a = p9fVar.a();
+                    r9fVarArr[0] = a;
+                    a.e(tw3Var, file2.getAbsolutePath());
+                    handler.post(rr9Var);
+                    break;
+                } catch (Exception e2) {
+                    qe4.g(e2, true);
+                    countDownLatch.countDown();
+                    return;
+                }
+            default:
+                final hs1 hs1Var = (hs1) this.b;
+                boolean[] zArr3 = (boolean[]) this.h;
+                String str5 = (String) this.c;
+                LinearLayout linearLayout = (LinearLayout) this.e;
+                ArrayList arrayList9 = (ArrayList) this.d;
+                String str6 = (String) this.n;
+                final ecf ecfVar = (ecf) this.r;
+                final o8 o8Var = (o8) this.s;
+                ArrayList arrayList10 = (ArrayList) this.f;
+                if (!zArr3[0]) {
+                    if (str5 != null && (A0 = paf.A0(paf.H0(str5, null, null))) != null) {
+                        c8 c8Var = new c8(2, hs1Var.d, hs1Var.getContext(), false, false);
+                        c8Var.setChecked(true);
+                        c8Var.setText(A0);
+                        linearLayout.addView(c8Var);
+                    }
+                    int size = arrayList9.size();
+                    int i2 = 0;
+                    while (i2 < size) {
+                        int i3 = i2 + 1;
+                        xbf xbfVar = (xbf) arrayList9.get(i2);
+                        final String str7 = xbfVar.a;
+                        if (TextUtils.equals(str7, str6)) {
+                            i2 = i3;
+                        } else {
+                            c8 c8Var2 = new c8(2, hs1Var.d, hs1Var.getContext(), false, false);
+                            if (str5 == null || !str5.equals(str7)) {
+                                z = z2 ? 1 : 0;
+                            } else {
+                                z = z2 ? 1 : 0;
+                                z2 = true;
+                            }
+                            c8Var2.setChecked(z2);
+                            c8Var2.setText(xbfVar.b);
+                            if (z2) {
+                                view = c8Var2;
+                            } else {
+                                view = c8Var2;
+                                final byte b = 0;
+                                view.setOnClickListener(new View.OnClickListener() { // from class: abf
+                                    @Override // android.view.View.OnClickListener
+                                    public final void onClick(View view2) {
+                                        byte b2 = b;
+                                        o8 o8Var2 = o8Var;
+                                        String str8 = str7;
+                                        ecf ecfVar2 = ecfVar;
+                                        hs1 hs1Var2 = hs1Var;
+                                        switch (b2) {
+                                            case 0:
+                                                ecfVar2.S(hs1Var2.b, str8);
+                                                o8Var2.d(true);
+                                                hs1Var2.b();
+                                                break;
+                                            default:
+                                                ecfVar2.S(hs1Var2.b, str8);
+                                                o8Var2.d(true);
+                                                hs1Var2.b();
+                                                break;
+                                        }
+                                    }
+                                });
+                            }
+                            linearLayout.addView(view);
+                            i2 = i3;
+                            z2 = z;
+                        }
+                    }
+                    int i4 = z2 ? 1 : 0;
+                    linearLayout.addView(new l8(hs1Var.getContext(), hs1Var.d), g2i.o(-1, 8));
+                    int size2 = arrayList10.size();
+                    int i5 = i4;
+                    while (i5 < size2) {
+                        Object obj = arrayList10.get(i5);
+                        i5++;
+                        xbf xbfVar2 = (xbf) obj;
+                        final String str8 = xbfVar2.a;
+                        if (!TextUtils.equals(str8, str6)) {
+                            boolean z3 = (str5 == null || !str5.equals(str8)) ? i4 : 1;
+                            c8 c8Var3 = new c8(2, hs1Var.d, hs1Var.getContext(), false, false);
+                            c8Var3.setChecked(z3);
+                            c8Var3.setText(xbfVar2.b);
+                            if (z3 == 0) {
+                                final byte b2 = 1;
+                                c8Var3.setOnClickListener(new View.OnClickListener() { // from class: abf
+                                    @Override // android.view.View.OnClickListener
+                                    public final void onClick(View view2) {
+                                        byte b22 = b2;
+                                        o8 o8Var2 = o8Var;
+                                        String str82 = str8;
+                                        ecf ecfVar2 = ecfVar;
+                                        hs1 hs1Var2 = hs1Var;
+                                        switch (b22) {
+                                            case 0:
+                                                ecfVar2.S(hs1Var2.b, str82);
+                                                o8Var2.d(true);
+                                                hs1Var2.b();
+                                                break;
+                                            default:
+                                                ecfVar2.S(hs1Var2.b, str82);
+                                                o8Var2.d(true);
+                                                hs1Var2.b();
+                                                break;
+                                        }
+                                    }
+                                });
+                            }
+                            linearLayout.addView(c8Var3);
+                        }
+                    }
+                    zArr3[i4] = true;
+                    break;
+                }
+                break;
         }
-        i3 = nm.m;
-        z85Var.M = i3;
-        ys0Var.measure(i, 0);
-        ViewGroup.LayoutParams layoutParams2 = z85Var.e.getLayoutParams();
-        i4 = z85Var.I;
-        if (i4 <= 0) {
-        }
-        layoutParams2.height = i4;
-        xb6Var = z85Var.J;
-        if (xb6Var instanceof ni4) {
-        }
-        super.onMeasure(i, i2);
-        if (((getMeasuredWidth() + getMeasuredHeight()) << 16) == 0) {
-        }
+    }
+
+    public /* synthetic */ y85(aa5 aa5Var, String str, byte[] bArr, u1d u1dVar, r7g r7gVar, ye2 ye2Var, v75 v75Var, JSONArray jSONArray, r8d r8dVar) {
+        this.a = (byte) 1;
+        this.b = aa5Var;
+        this.c = str;
+        this.d = bArr;
+        this.e = u1dVar;
+        this.s = r7gVar;
+        this.f = ye2Var;
+        this.h = v75Var;
+        this.n = jSONArray;
+        this.r = r8dVar;
+    }
+
+    public /* synthetic */ y85(r8d r8dVar, sy0 sy0Var, sy0[] sy0VarArr, Context context, int[] iArr, wue wueVar, boolean[] zArr, v7c[] v7cVarArr, rg rgVar) {
+        this.a = (byte) 3;
+        this.r = r8dVar;
+        this.b = sy0Var;
+        this.h = sy0VarArr;
+        this.e = context;
+        this.c = iArr;
+        this.d = wueVar;
+        this.n = zArr;
+        this.s = v7cVarArr;
+        this.f = rgVar;
+    }
+
+    public /* synthetic */ y85(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, Object obj7, Object obj8, Object obj9, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.h = obj2;
+        this.e = obj3;
+        this.c = obj4;
+        this.d = obj5;
+        this.n = obj6;
+        this.r = obj7;
+        this.s = obj8;
+        this.f = obj9;
     }
 }

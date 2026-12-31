@@ -1,151 +1,113 @@
 // default package
 
-import java.io.ByteArrayOutputStream;
-import java.nio.ByteBuffer;
-import java.util.zip.Deflater;
-import java.util.zip.DeflaterOutputStream;
+import android.content.Context;
+import android.graphics.PointF;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class yg8 extends g0g {
-    public static final byte[] e = {0, 0, -1, -1};
-    public int c;
-    public ne d;
+public final class yg8 extends nc9 {
+    public final float k;
+    public final LinearInterpolator i = new LinearInterpolator();
+    public final DecelerateInterpolator j = new DecelerateInterpolator(1.5f);
+    public int l = 0;
+    public int m = 0;
 
-    /* JADX WARN: Removed duplicated region for block: B:25:0x00ba  */
+    public yg8(Context context) {
+        this.k = 25.0f / context.getResources().getDisplayMetrics().densityDpi;
+    }
+
+    @Override // nc9
+    public final PointF a(int i) {
+        cc9 cc9Var = this.c;
+        if (cc9Var instanceof l86) {
+            return ((l86) cc9Var).D0(i);
+        }
+        return null;
+    }
+
+    @Override // nc9
+    public final void d(int i, int i2, mc9 mc9Var) {
+        if (this.b.y.r() == 0) {
+            h();
+            return;
+        }
+        int i3 = this.l;
+        int i4 = i3 - i;
+        if (i3 * i4 <= 0) {
+            i4 = 0;
+        }
+        this.l = i4;
+        int i5 = this.m;
+        int i6 = i5 - i2;
+        int i7 = i5 * i6 > 0 ? i6 : 0;
+        this.m = i7;
+        if (i4 == 0 && i7 == 0) {
+            PointF a = a(this.a);
+            if (a == null || (a.x == 0.0f && a.y == 0.0f)) {
+                mc9Var.d = this.a;
+                h();
+            } else {
+                nc9.b(a);
+                this.l = (int) (a.x * 10000.0f);
+                this.m = (int) (a.y * 10000.0f);
+                mc9Var.b((int) (this.l * 1.2f), (int) (this.m * 1.2f), (int) (((int) Math.ceil(10000.0f * this.k)) * 1.2f), this.i);
+            }
+        }
+    }
+
+    @Override // nc9
+    public final void f() {
+        this.m = 0;
+        this.l = 0;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x0038, code lost:
+    
+        if (r4 >= 0) goto L13;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x005d  */
+    /* JADX WARN: Removed duplicated region for block: B:17:? A[RETURN, SYNTHETIC] */
+    @Override // nc9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static byte[] a(byte[] bArr) {
-        boolean J;
-        boolean z;
+    public final void g(View view, mc9 mc9Var) {
         int i;
-        int i2;
-        ne neVar = new ne(bArr.length + 1, (byte) 3);
-        neVar.P(bArr);
-        int[] iArr = new int[1];
-        boolean[] zArr = new boolean[1];
-        do {
-            J = neVar.J(iArr[0]);
-            int i3 = iArr[0];
-            iArr[0] = i3 + 1;
-            if (J) {
-                int i4 = i3 / 8;
-                ((ByteBuffer) neVar.c).put(i4, (byte) (neVar.E(i4) & (~(1 << (i3 % 8)))));
-            }
-            int Q = neVar.Q(iArr, 2);
-            if (Q == 0) {
-                int i5 = ((iArr[0] + 7) & (-8)) / 8;
-                int E = (neVar.E(i5) & 255) + ((neVar.E(i5 + 1) & 255) << 8);
-                iArr[0] = ((i5 + 4) + E) << 3;
-                if (E == 0) {
-                    z = true;
-                    i = neVar.b;
-                    i2 = iArr[0];
-                    if (i <= i2 / 8) {
-                        J = true;
-                    }
-                    if (J && z) {
-                        zArr[0] = true;
-                    }
+        int ceil;
+        cc9 cc9Var = this.c;
+        if (cc9Var != null && cc9Var.d()) {
+            dc9 dc9Var = (dc9) view.getLayoutParams();
+            int w = cc9.w(view) - ((ViewGroup.MarginLayoutParams) dc9Var).leftMargin;
+            int x = cc9.x(view) + ((ViewGroup.MarginLayoutParams) dc9Var).rightMargin;
+            int C = cc9Var.C();
+            int D = cc9Var.m - cc9Var.D();
+            if (w <= C || x >= D) {
+                int i2 = x - w;
+                int i3 = (D - C) - i2;
+                int i4 = i2 + i3;
+                i = i3 - w;
+                if (i <= 0) {
+                    i = i4 - x;
                 }
-            } else if (Q == 1) {
-                uo4 uo4Var = uo4.e;
-                po4 po4Var = po4.e;
-                while (true) {
-                    int q = uo4Var.q(neVar, iArr);
-                    if (q == 256) {
-                        break;
-                    }
-                    if (q < 0 || q > 255) {
-                        gh3.e(neVar, iArr, q);
-                        gh3.c(neVar, iArr, po4Var);
-                    }
+                ceil = (int) Math.ceil(((int) Math.ceil(Math.abs(i) * this.k)) / 0.3356d);
+                if (Math.max(ws7.J2, ceil) <= 0) {
+                    mc9Var.b(-i, 0, Math.max(400, ceil), this.j);
+                    return;
                 }
-            } else {
-                if (Q != 2) {
-                    throw new y50(String.format("[%s] Bad compression type '11' at the bit index '%d'.", yg8.class.getSimpleName(), Integer.valueOf(iArr[0])));
-                }
-                ur[] urVarArr = new ur[2];
-                gh3.d(neVar, iArr, urVarArr);
-                ur urVar = urVarArr[0];
-                ur urVar2 = urVarArr[1];
-                while (true) {
-                    int q2 = urVar.q(neVar, iArr);
-                    if (q2 == 256) {
-                        break;
-                    }
-                    if (q2 < 0 || q2 > 255) {
-                        gh3.e(neVar, iArr, q2);
-                        gh3.c(neVar, iArr, urVar2);
-                    }
-                }
+                return;
             }
-            z = false;
-            i = neVar.b;
-            i2 = iArr[0];
-            if (i <= i2 / 8) {
-            }
-            if (J) {
-                zArr[0] = true;
-            }
-        } while (!J);
-        if (zArr[0]) {
-            return neVar.V(0, nu8.h(i2, 1, 8, -3));
         }
-        int i6 = i2 % 8;
-        if (i6 == 0 || i6 == 6 || i6 == 7) {
-            neVar.O(0);
-        }
-        int i7 = iArr[0];
-        iArr[0] = i7 + 3;
-        return neVar.V(0, ((i7 + 2) / 8) + 1);
-    }
-
-    public final byte[] b(byte[] bArr) {
-        int i = this.c;
-        if (i != 32768 && bArr.length >= i) {
-            return bArr;
-        }
-        try {
-            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-            Deflater deflater = new Deflater(-1, true);
-            DeflaterOutputStream deflaterOutputStream = new DeflaterOutputStream(byteArrayOutputStream, deflater);
-            deflaterOutputStream.write(bArr, 0, bArr.length);
-            deflaterOutputStream.close();
-            deflater.end();
-            return a(byteArrayOutputStream.toByteArray());
-        } catch (Exception e2) {
-            throw new f0g(42, h50.i("Failed to compress the message: ", e2.getMessage()), e2);
+        i = 0;
+        ceil = (int) Math.ceil(((int) Math.ceil(Math.abs(i) * this.k)) / 0.3356d);
+        if (Math.max(ws7.J2, ceil) <= 0) {
         }
     }
 
-    public final byte[] c(byte[] bArr) {
-        ne neVar = new ne(bArr.length + 4, (byte) 3);
-        neVar.P(bArr);
-        neVar.P(e);
-        ne neVar2 = this.d;
-        if (neVar2 == null) {
-            neVar2 = new ne(0, (byte) 3);
-            this.d = neVar2;
-        }
-        int i = neVar2.b;
-        try {
-            fh3.a(neVar, neVar2);
-            ne neVar3 = this.d;
-            byte[] V = neVar3.V(i, neVar3.b);
-            ne neVar4 = this.d;
-            if (((ByteBuffer) neVar4.c).capacity() > 0) {
-                int i2 = neVar4.b;
-                byte[] V2 = neVar4.V(i2, i2);
-                ByteBuffer wrap = ByteBuffer.wrap(V2);
-                neVar4.c = wrap;
-                wrap.position(V2.length);
-                neVar4.b = V2.length;
-            }
-            return V;
-        } catch (Exception e2) {
-            throw new f0g(43, h50.i("Failed to decompress the message: ", e2.getMessage()), e2);
-        }
+    @Override // nc9
+    public final void e() {
     }
 }

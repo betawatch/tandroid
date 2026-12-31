@@ -1,131 +1,110 @@
 // default package
 
-import java.util.Locale;
+import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Build;
+import java.util.ArrayList;
+import org.telegram.messenger.FilesMigrationService;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class yc0 {
-    public final byte a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final String e;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class yc0 extends sy0 {
+    public final /* synthetic */ byte k1 = 1;
+    public e l1;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public yc0(int i, int i2, int i3, int i4, String str) {
-        this.a = i;
-        this.e = str;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yc0(ld0 ld0Var, Activity activity) {
+        super(activity, true);
+        this.l1 = ld0Var;
     }
 
-    public static String a(int i, int i2, int i3, boolean z) {
-        StringBuilder m = mob.m(i, "av01.", ".");
-        Object[] objArr = {Integer.valueOf(i2)};
-        String str = lbf.a;
-        Locale locale = Locale.US;
-        m.append(String.format(locale, "%02d", objArr));
-        m.append(z ? "H" : "M");
-        m.append(".");
-        m.append(String.format(locale, "%02d", Integer.valueOf(i3)));
-        return m.toString();
-    }
-
-    public static yc0 b(byte[] bArr) {
-        try {
-            pf1 pf1Var = new pf1(bArr.length, bArr);
-            pf1Var.m();
-            int f = pf1Var.f(7);
-            if (f != 1) {
-                tgg.g("Av1Config", "Unsupported av1C version: " + f);
-                return null;
-            }
-            int f2 = pf1Var.f(3);
-            int f3 = pf1Var.f(5);
-            boolean e = pf1Var.e();
-            int i = pf1Var.e() ? pf1Var.e() ? 12 : 10 : 8;
-            pf1Var.n(13);
-            String a = a(f2, f3, i, e);
-            if (pf1Var.b() <= 0) {
-                return new yc0(i, a);
-            }
-            pf1Var.m();
-            int f4 = pf1Var.f(4);
-            if (f4 != 1) {
-                tgg.f("Av1Config", "Unsupported obu_type: " + f4);
-                return new yc0(i, a);
-            }
-            if (pf1Var.e()) {
-                tgg.f("Av1Config", "Unsupported obu_extension_flag");
-                return new yc0(i, a);
-            }
-            boolean e2 = pf1Var.e();
-            pf1Var.m();
-            if (e2 && pf1Var.f(8) > 127) {
-                tgg.f("Av1Config", "Excessive obu_size");
-                return new yc0(i, a);
-            }
-            int f5 = pf1Var.f(3);
-            pf1Var.m();
-            if (pf1Var.e()) {
-                tgg.f("Av1Config", "Unsupported reduced_still_picture_header");
-                return new yc0(i, a);
-            }
-            if (pf1Var.e()) {
-                tgg.f("Av1Config", "Unsupported timing_info_present_flag");
-                return new yc0(i, a);
-            }
-            if (pf1Var.e()) {
-                tgg.f("Av1Config", "Unsupported initial_display_delay_present_flag");
-                return new yc0(i, a);
-            }
-            int f6 = pf1Var.f(5);
-            boolean z = false;
-            for (int i2 = 0; i2 <= f6; i2++) {
-                pf1Var.n(12);
-                if (pf1Var.f(5) > 7) {
-                    pf1Var.m();
-                }
-            }
-            int f7 = pf1Var.f(4);
-            int f8 = pf1Var.f(4);
-            pf1Var.n(f7 + 1);
-            pf1Var.n(f8 + 1);
-            if (pf1Var.e()) {
-                pf1Var.n(7);
-            }
-            pf1Var.n(7);
-            boolean e3 = pf1Var.e();
-            if (e3) {
-                pf1Var.n(2);
-            }
-            if ((pf1Var.e() ? 2 : pf1Var.f(1)) > 0 && !pf1Var.e()) {
-                pf1Var.n(1);
-            }
-            if (e3) {
-                pf1Var.n(3);
-            }
-            pf1Var.n(3);
-            boolean e4 = pf1Var.e();
-            if (f5 == 2 && e4) {
-                pf1Var.m();
-            }
-            if (f5 != 1 && pf1Var.e()) {
-                z = true;
-            }
-            if (!pf1Var.e()) {
-                return new yc0(i, a);
-            }
-            int f9 = pf1Var.f(8);
-            int f10 = pf1Var.f(8);
-            return new yc0(i, xn2.i(f9), ((z || f9 != 1 || f10 != 13 || pf1Var.f(8) != 0) ? pf1Var.f(1) : 1) == 1 ? 1 : 2, xn2.j(f10), a);
-        } catch (RuntimeException e5) {
-            throw u88.a("Error parsing AV1 config", e5);
+    @Override // sy0
+    public final boolean A() {
+        switch (this.k1) {
+            case 1:
+                return false;
+            default:
+                return super.A();
         }
     }
 
-    public yc0(int i, String str) {
-        this(i, -1, -1, -1, str);
+    @Override // sy0
+    public final void C() {
+        switch (this.k1) {
+            case 0:
+                super.C();
+                ld0 ld0Var = (ld0) this.l1;
+                pm.a3(ld0Var.getParentActivity(), ld0Var.getClassGuid());
+                ld0Var.U = null;
+                break;
+            default:
+                super.C();
+                break;
+        }
+    }
+
+    @Override // sy0, android.app.Dialog, android.content.DialogInterface, th0
+    public final void dismiss() {
+        switch (this.k1) {
+            case 0:
+                super.dismiss();
+                ld0 ld0Var = (ld0) this.l1;
+                ld0Var.M.I1(ld0Var.h0);
+                ld0Var.f = true;
+                ld0Var.fragmentView.invalidate();
+                ld0Var.e.animate().setListener(new g0(this, (byte) 18)).alpha(0.0f).setDuration(200L).start();
+                break;
+            default:
+                super.dismiss();
+                FilesMigrationService.e = null;
+                break;
+        }
+    }
+
+    public final void y0() {
+        Activity parentActivity = ((jl3) this.l1).getParentActivity();
+        boolean z = false;
+        boolean z2 = parentActivity.checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") == 0;
+        int i = Build.VERSION.SDK_INT;
+        if ((i >= 33 && parentActivity.checkSelfPermission("android.permission.READ_MEDIA_IMAGES") == 0 && parentActivity.checkSelfPermission("android.permission.READ_MEDIA_VIDEO") == 0 && parentActivity.checkSelfPermission("android.permission.READ_MEDIA_AUDIO") == 0) || (i < 33 && parentActivity.checkSelfPermission("android.permission.READ_EXTERNAL_STORAGE") == 0)) {
+            z = true;
+        }
+        if (z && z2) {
+            boolean z3 = FilesMigrationService.c;
+            a.b.startService(new Intent(a.b, (Class<?>) FilesMigrationService.class));
+            dismiss();
+            return;
+        }
+        ArrayList arrayList = new ArrayList();
+        if (!z) {
+            if (i >= 33) {
+                arrayList.add("android.permission.READ_MEDIA_IMAGES");
+                arrayList.add("android.permission.READ_MEDIA_VIDEO");
+                arrayList.add("android.permission.READ_MEDIA_AUDIO");
+            } else {
+                arrayList.add("android.permission.READ_EXTERNAL_STORAGE");
+            }
+        }
+        if (!z2) {
+            arrayList.add("android.permission.WRITE_EXTERNAL_STORAGE");
+        }
+        parentActivity.requestPermissions((String[]) arrayList.toArray(new String[arrayList.size()]), 4);
+    }
+
+    @Override // sy0
+    public final boolean z() {
+        switch (this.k1) {
+            case 1:
+                return false;
+            default:
+                return super.z();
+        }
+    }
+
+    public /* synthetic */ yc0(Context context, boolean z) {
+        super(context, z);
     }
 }

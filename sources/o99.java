@@ -1,50 +1,57 @@
 // default package
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class o99 implements ax7 {
-    public final int a;
-    public final TLRPC.Document b;
-    public final int c;
-    public final ca5 d;
-    public boolean e;
-    public boolean f;
-    public boolean h;
+public final class o99 extends n99 {
+    public final /* synthetic */ q99 g0;
 
-    public o99(int i, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, int i2, ca5 ca5Var) {
-        this.a = i;
-        this.b = document;
-        this.c = i2;
-        this.d = ca5Var;
-        ex7.f(i).a(this, ex7.a2);
-        pg4.I(i);
-        if (!pg4.M(document, null, true, true).exists()) {
-            pg4.I(i).a0(document, tL_starGiftUnique, 3, 1);
-        }
-        a();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public o99(q99 q99Var, n99 n99Var, rqc rqcVar, boolean z) {
+        super(n99Var, q99Var.l, q99Var.w, rqcVar, z, q99Var.y);
+        this.g0 = q99Var;
     }
 
-    public final void a() {
-        if (this.e || this.f) {
-            return;
-        }
-        pg4.I(this.a);
-        if (pg4.M(this.b, null, true, true).exists()) {
-            this.f = true;
-            ex7.f(this.a).n(this, ex7.a2);
-            pg4.I(this.a);
-            Utilities.e.b(new n99(this, pg4.M(this.b, null, true, true), (byte) 0));
-        }
+    @Override // n99
+    public final float j() {
+        return this.g0.a;
     }
 
-    @Override // ax7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ex7.a2) {
-            a();
+    @Override // n99
+    public final ImageReceiver k() {
+        return (ImageReceiver) this.g0.E.get(this.r);
+    }
+
+    @Override // n99
+    public final qca l() {
+        return this.g0.K;
+    }
+
+    @Override // n99
+    public final boolean m() {
+        return this.g0.x.c4();
+    }
+
+    @Override // n99
+    public final boolean n() {
+        q99 q99Var = this.g0;
+        int j1 = q99Var.x.j1();
+        long h1 = q99Var.x.h1();
+        l99 l99Var = l99.B;
+        if (l99Var == null) {
+            return false;
         }
+        int i = l99Var.a;
+        if (i != 2 && i != 0) {
+            return false;
+        }
+        long j = l99Var.o;
+        return ((j != 0 && h1 == j) || j1 == l99Var.n) && l99Var.p.equals(this.r);
+    }
+
+    @Override // n99
+    public final void o() {
+        this.g0.E.remove(this.r);
     }
 }

@@ -1,62 +1,100 @@
 // default package
 
-import android.util.LongSparseArray;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.Map;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public abstract class kwg {
-    public static boolean a;
-    public static boolean b;
-    public static ArrayList c;
-    public static LongSparseArray d;
-    public static ArrayList e;
+/* loaded from: classes.dex */
+public abstract class kwg extends ymg {
+    private static Map<Object, kwg> zzjr = new ConcurrentHashMap();
+    protected pbh zzjp;
+    private int zzjq;
 
-    public static ArrayList a(ubf ubfVar) {
-        boolean z;
-        if (ubfVar == null || b) {
-            z = false;
-        } else {
-            ArrayList arrayList = e;
-            if (arrayList == null) {
-                arrayList = new ArrayList();
-                e = arrayList;
+    public kwg() {
+        this.zzex = 0;
+        this.zzjp = pbh.e;
+        this.zzjq = -1;
+    }
+
+    public static Object b(Method method, kwg kwgVar, Object... objArr) {
+        Throwable e;
+        String str;
+        try {
+            return method.invoke(kwgVar, objArr);
+        } catch (IllegalAccessException e2) {
+            e = e2;
+            str = "Couldn't use Java reflection to implement protocol message reflection.";
+            v8f.h(str, e);
+            return null;
+        } catch (InvocationTargetException e3) {
+            e = e3.getCause();
+            if (e instanceof RuntimeException) {
+                throw ((RuntimeException) e);
             }
-            arrayList.add(ubfVar);
-            z = true;
-        }
-        b();
-        if (z) {
+            if (e instanceof Error) {
+                throw ((Error) e);
+            }
+            str = "Unexpected exception thrown by generated accessor method.";
+            v8f.h(str, e);
             return null;
         }
-        return c;
     }
 
-    public static void b() {
-        if (a || b) {
-            return;
-        }
-        a = true;
-        c = new ArrayList();
-        d = new LongSparseArray();
-        Utilities.e.b(new sd((byte) 12));
+    public static void c(Class cls, kwg kwgVar) {
+        zzjr.put(cls, kwgVar);
     }
 
-    public static void c(g21 g21Var) {
-        if (g21Var == null || g21Var.d == null) {
-            return;
+    public static kwg d(Class cls) {
+        kwg kwgVar = zzjr.get(cls);
+        if (kwgVar == null) {
+            try {
+                Class.forName(cls.getName(), true, cls.getClassLoader());
+                kwgVar = zzjr.get(cls);
+            } catch (ClassNotFoundException e) {
+                lq3.e("Class initialization cannot fail.", e);
+                return null;
+            }
         }
-        b();
-        g21 g21Var2 = (g21) d.get(g21Var.a);
-        if (g21Var2 != null) {
-            g21Var2.d = g21Var.d;
-        } else {
-            c.add(g21Var);
-            d.put(g21Var.a, g21Var);
+        if (kwgVar != null) {
+            return kwgVar;
         }
-        byte b2 = 11;
-        nm.r(new sd(b2));
-        nm.i3(new sd(b2), 1000L);
+        String name = cls.getName();
+        throw new IllegalStateException(name.length() != 0 ? "Unable to get default instance for: ".concat(name) : new String("Unable to get default instance for: "));
+    }
+
+    public abstract Object a(int i);
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!((kwg) a(6)).getClass().isInstance(obj)) {
+            return false;
+        }
+        f7h f7hVar = f7h.c;
+        f7hVar.getClass();
+        return f7hVar.a(getClass()).f(this, (kwg) obj);
+    }
+
+    public final int hashCode() {
+        int i = this.zzex;
+        if (i != 0) {
+            return i;
+        }
+        f7h f7hVar = f7h.c;
+        f7hVar.getClass();
+        int e = f7hVar.a(getClass()).e(this);
+        this.zzex = e;
+        return e;
+    }
+
+    public final String toString() {
+        String obj = super.toString();
+        StringBuilder sb = new StringBuilder();
+        sb.append("# ");
+        sb.append(obj);
+        msg.b(this, sb, 0);
+        return sb.toString();
     }
 }

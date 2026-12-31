@@ -1,48 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class aea {
+    public static final aea a;
+    public static final aea b;
+    public static final /* synthetic */ aea[] c;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class aea extends i58 {
-    public final /* synthetic */ lmb c;
-    public final /* synthetic */ Context d;
-    public final /* synthetic */ dea e;
-
-    public aea(dea deaVar, lmb lmbVar, Context context) {
-        this.e = deaVar;
-        this.c = lmbVar;
-        this.d = context;
+    static {
+        aea aeaVar = new aea("CRASHLYTICS", 0);
+        a = aeaVar;
+        aea aeaVar2 = new aea("PERFORMANCE", 1);
+        b = aeaVar2;
+        c = new aea[]{aeaVar, aeaVar2, new aea("MATT_SAYS_HI", 2)};
     }
 
-    @Override // i58
-    public final void a(ajf ajfVar, Object obj) {
-        ajfVar.removeView((View) obj);
-        this.e.K.remove(obj);
+    public static aea valueOf(String str) {
+        return (aea) Enum.valueOf(aea.class, str);
     }
 
-    @Override // i58
-    public final int b() {
-        return this.e.J.size();
-    }
-
-    @Override // i58
-    public final Object e(ajf ajfVar, int i) {
-        dea deaVar = this.e;
-        zda zdaVar = new zda(this, this.c, this.d, deaVar.L, new fq9(this, (byte) 6));
-        zdaVar.setTag(Integer.valueOf(i));
-        zdaVar.setShadowDrawable(deaVar.s);
-        zdaVar.setPadding(0, nm.M(16.0f), 0, 0);
-        zdaVar.f(deaVar.H, (cea) deaVar.J.get(i));
-        zdaVar.setListBottomPadding(deaVar.d);
-        ajfVar.addView(zdaVar);
-        deaVar.K.add(zdaVar);
-        return zdaVar;
-    }
-
-    @Override // i58
-    public final boolean f(View view, Object obj) {
-        return view == obj;
+    public static aea[] values() {
+        return (aea[]) c.clone();
     }
 }

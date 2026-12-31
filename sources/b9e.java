@@ -1,42 +1,31 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public final class b9e extends TLMethod {
-    public int hash;
+    public c1c id;
+    public boolean unfave;
 
-    /* JADX WARN: Multi-variable type inference failed */
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        wid widVar;
-        if (i == -1551326360) {
-            widVar = new wid();
-        } else if (i != 785918357) {
-            widVar = null;
-        } else {
-            vid vidVar = new vid();
-            vidVar.gifts = new ArrayList<>();
-            vidVar.chats = new ArrayList<>();
-            vidVar.users = new ArrayList<>();
-            widVar = vidVar;
-        }
-        return (uid) TLObject.TLdeserialize("payments.StarGifts", widVar, inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "payments.getStarGifts";
+        return "messages.faveSticker";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1000983152);
-        outputSerializedData.writeInt32(this.hash);
+        outputSerializedData.writeInt32(-1174420133);
+        this.id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.unfave);
     }
 }

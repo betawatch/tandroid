@@ -1,28 +1,24 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class tgd extends rgd {
-    @Override // rgd, org.telegram.tgnet.TLObject
+public final class tgd extends ogd {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "auth.sentCodeTypeFlashCall";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z) & (-9);
-        this.flags = readInt32;
-        if (TLObject.hasFlag(readInt32, 1)) {
-            this.posts_between = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.start_delay = inputSerializedData.readInt32(z);
-        }
-        byte b = 4;
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.between_delay = inputSerializedData.readInt32(z);
-        }
-        this.messages = Vector.deserialize(inputSerializedData, new bgd(b), z);
-        this.chats = Vector.deserialize(inputSerializedData, new nfe((byte) 12), z);
-        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
+        this.pattern = inputSerializedData.readString(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1425815847);
+        outputSerializedData.writeString(this.pattern);
     }
 }

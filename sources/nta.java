@@ -1,113 +1,92 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.LocusId;
-import android.content.pm.ShortcutInfo;
-import android.os.Build;
-import android.os.PersistableBundle;
-import android.text.TextUtils;
+import java.lang.reflect.Array;
+import java.util.ArrayList;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class nta {
-    public final ota a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class nta extends ll1 {
+    public long[] l;
+    public long[][] m;
+    public int n;
 
-    public nta(Context context, ShortcutInfo shortcutInfo) {
-        gh8[] gh8VarArr;
-        String string;
-        ota otaVar = new ota();
-        this.a = otaVar;
-        otaVar.a = context;
-        otaVar.b = shortcutInfo.getId();
-        shortcutInfo.getPackage();
-        Intent[] intents = shortcutInfo.getIntents();
-        otaVar.c = (Intent[]) Arrays.copyOf(intents, intents.length);
-        otaVar.d = shortcutInfo.getActivity();
-        otaVar.e = shortcutInfo.getShortLabel();
-        otaVar.f = shortcutInfo.getLongLabel();
-        otaVar.g = shortcutInfo.getDisabledMessage();
-        if (Build.VERSION.SDK_INT >= 28) {
-            shortcutInfo.getDisabledReason();
-        } else {
-            shortcutInfo.isEnabled();
+    public nta(ll1 ll1Var, long j) {
+        this.d = new ArrayList();
+        this.e = 0L;
+        this.f = Long.MAX_VALUE;
+        this.g = 0.0f;
+        this.h = 0.0f;
+        this.i = 0;
+        this.j = 0;
+        int binarySearch = Arrays.binarySearch(ll1Var.a, j);
+        int i = binarySearch - 4;
+        int i2 = binarySearch + 4;
+        if (i < 0) {
+            i2 += -i;
+            i = 0;
         }
-        otaVar.j = shortcutInfo.getCategories();
-        PersistableBundle extras = shortcutInfo.getExtras();
-        ql6 ql6Var = null;
-        if (extras == null || !extras.containsKey("extraPersonCount")) {
-            gh8VarArr = null;
-        } else {
-            int i = extras.getInt("extraPersonCount");
-            gh8VarArr = new gh8[i];
-            int i2 = 0;
-            while (i2 < i) {
-                StringBuilder sb = new StringBuilder("extraPerson_");
-                int i3 = i2 + 1;
-                sb.append(i3);
-                PersistableBundle persistableBundle = extras.getPersistableBundle(sb.toString());
-                String string2 = persistableBundle.getString("name");
-                String string3 = persistableBundle.getString("uri");
-                String string4 = persistableBundle.getString("key");
-                boolean z = persistableBundle.getBoolean("isBot");
-                boolean z2 = persistableBundle.getBoolean("isImportant");
-                gh8 gh8Var = new gh8();
-                gh8Var.a = string2;
-                gh8Var.b = null;
-                gh8Var.c = string3;
-                gh8Var.d = string4;
-                gh8Var.e = z;
-                gh8Var.f = z2;
-                gh8VarArr[i2] = gh8Var;
-                i2 = i3;
+        long[] jArr = ll1Var.a;
+        if (i2 > jArr.length - 1) {
+            i -= i2 - jArr.length;
+            i2 = jArr.length - 1;
+        }
+        i = i < 0 ? 0 : i;
+        int i3 = (i2 - i) + 1;
+        this.a = new long[i3];
+        this.b = new float[i3];
+        this.d = new ArrayList();
+        for (int i4 = 0; i4 < ll1Var.d.size(); i4++) {
+            kl1 kl1Var = new kl1();
+            kl1Var.a = new long[i3];
+            kl1Var.c = ((kl1) ll1Var.d.get(i4)).c;
+            kl1Var.d = ((kl1) ll1Var.d.get(i4)).d;
+            kl1Var.g = ((kl1) ll1Var.d.get(i4)).g;
+            kl1Var.h = ((kl1) ll1Var.d.get(i4)).h;
+            kl1Var.i = ((kl1) ll1Var.d.get(i4)).i;
+            this.d.add(kl1Var);
+        }
+        int i5 = 0;
+        while (i <= i2) {
+            this.a[i5] = ll1Var.a[i];
+            for (int i6 = 0; i6 < this.d.size(); i6++) {
+                ((kl1) this.d.get(i6)).a[i5] = ((kl1) ll1Var.d.get(i6)).a[i];
             }
+            i5++;
+            i++;
         }
-        otaVar.i = gh8VarArr;
-        shortcutInfo.getUserHandle();
-        shortcutInfo.getLastChangedTimestamp();
-        int i4 = Build.VERSION.SDK_INT;
-        if (i4 >= 30) {
-            shortcutInfo.isCached();
-        }
-        shortcutInfo.isDynamic();
-        shortcutInfo.isPinned();
-        shortcutInfo.isDeclaredInManifest();
-        shortcutInfo.isImmutable();
-        shortcutInfo.isEnabled();
-        shortcutInfo.hasKeyFieldsOnly();
-        ota otaVar2 = this.a;
-        if (i4 < 29) {
-            PersistableBundle extras2 = shortcutInfo.getExtras();
-            if (extras2 != null && (string = extras2.getString("extraLocusId")) != null) {
-                ql6Var = new ql6(string);
-            }
-        } else if (shortcutInfo.getLocusId() != null) {
-            LocusId locusId = shortcutInfo.getLocusId();
-            azh.a(locusId, "locusId cannot be null");
-            String id = locusId.getId();
-            if (TextUtils.isEmpty(id)) {
-                ej6.j("id cannot be empty");
-                throw null;
-            }
-            ql6Var = new ql6(id);
-        }
-        otaVar2.k = ql6Var;
-        this.a.m = shortcutInfo.getRank();
-        this.a.n = shortcutInfo.getExtras();
+        this.k = 86400000L;
+        e();
     }
 
-    public final ota a() {
-        ota otaVar = this.a;
-        if (TextUtils.isEmpty(otaVar.e)) {
-            ej6.j("Shortcut must have a non-empty label");
-            return null;
+    @Override // ll1
+    public final void e() {
+        super.e();
+        this.n = 0;
+        int length = this.b.length;
+        int size = this.d.size();
+        int h = loa.h(length, 140.0f, 1);
+        int i = length / h;
+        this.m = (long[][]) Array.newInstance((Class<?>) Long.TYPE, size, i);
+        long[] jArr = new long[size];
+        for (int i2 = 0; i2 < length; i2++) {
+            for (int i3 = 0; i3 < size; i3++) {
+                long j = ((kl1) this.d.get(i3)).a[i2];
+                if (j > jArr[i3]) {
+                    jArr[i3] = j;
+                }
+            }
+            if (i2 % h == 0) {
+                for (int i4 = 0; i4 < size; i4++) {
+                    this.m[i4][this.n] = jArr[i4];
+                    jArr[i4] = 0;
+                }
+                int i5 = this.n + 1;
+                this.n = i5;
+                if (i5 >= i) {
+                    return;
+                }
+            }
         }
-        Intent[] intentArr = otaVar.c;
-        if (intentArr != null && intentArr.length != 0) {
-            return otaVar;
-        }
-        ej6.j("Shortcut must have an intent");
-        return null;
     }
 }

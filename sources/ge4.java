@@ -1,52 +1,34 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.ValueAnimator;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class ge4 extends AnimatorListenerAdapter {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ge4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ le4 b;
+    public final /* synthetic */ TLRPC.Document c;
+    public final /* synthetic */ boolean d;
 
-    public /* synthetic */ ge4(Object obj, int i, Object obj2, byte b) {
+    public /* synthetic */ ge4(le4 le4Var, TLRPC.Document document, boolean z, byte b) {
         this.a = b;
-        this.d = obj;
-        this.b = i;
-        this.c = obj2;
+        this.b = le4Var;
+        this.c = document;
+        this.d = z;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.c;
-        int i = this.b;
-        Object obj2 = this.d;
+        boolean z = this.d;
+        TLRPC.Document document = this.c;
+        le4 le4Var = this.b;
         switch (b) {
             case 0:
-                ne4 ne4Var = (ne4) obj2;
-                ne4Var.K = i;
-                ne4Var.L = 0.0f;
-                ((xy3) obj).run();
-                for (int i2 = 0; i2 < ne4Var.getChildCount(); i2++) {
-                    ne4Var.getChildAt(i2).setAlpha(0.0f);
-                    ne4Var.getChildAt(i2).setTranslationY(nm.M(6.0f));
-                }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ne4Var.N = ofFloat;
-                ofFloat.addUpdateListener(new od4((Object) this, (byte) 3));
-                ofFloat.addListener(new dh2((Object) this, (byte) 28));
-                ofFloat.setDuration(360L);
-                ofFloat.setInterpolator(i63.h);
-                ofFloat.start();
+                le4Var.g0(document, z);
                 break;
             default:
-                wq wqVar = (wq) obj2;
-                ((ch9) wqVar.d).scrollBy(0, i - ((int[]) obj)[0]);
-                wqVar.c = null;
+                le4Var.d0(document, z);
                 break;
         }
     }

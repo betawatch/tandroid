@@ -1,167 +1,115 @@
 // default package
 
-import java.util.Locale;
-import java.util.Map;
-import java.util.regex.Pattern;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Point;
+import android.view.KeyEvent;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class kl2 extends ow5 {
-    public static final Pattern e = ht6.n;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class kl2 extends vb9 {
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ Context d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ KeyEvent.Callback f;
 
-    /* JADX WARN: Removed duplicated region for block: B:27:0x00da  */
-    /* JADX WARN: Removed duplicated region for block: B:52:0x0177  */
-    /* JADX WARN: Removed duplicated region for block: B:74:0x01cf  */
-    @Override // ow5
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final rq6 b() {
-        boolean z;
-        String str;
-        String str2;
-        int i = this.d + 1;
-        this.d = i;
-        ht6 ht6Var = this.a;
-        s01 s01Var = ht6Var.i;
-        if (s01Var == null) {
-            return e("]");
-        }
-        nie nieVar = (nie) s01Var.e;
-        boolean z2 = s01Var.a;
-        if (!s01Var.c) {
-            ht6Var.i = (s01) s01Var.f;
-            return e("]");
-        }
-        ht6Var.g = i;
-        if (ht6Var.d() == '(') {
-            this.d++;
-            d();
-            ht6 ht6Var2 = this.a;
-            int i2 = this.d;
-            ht6Var2.g = i2;
-            int a = ruh.a(i2, ht6Var2.f);
-            if (a == -1) {
-                str = null;
-            } else {
-                char d = ht6Var2.d();
-                String str3 = ht6Var2.f;
-                int i3 = ht6Var2.g;
-                String substring = d == '<' ? str3.substring(i3 + 1, a - 1) : str3.substring(i3, a);
-                ht6Var2.g = a;
-                str = b84.a(substring);
-            }
-            this.d = this.a.g;
-            if (str != null) {
-                d();
-                String str4 = this.c;
-                int i4 = this.d;
-                if (e.matcher(str4.substring(i4 - 1, i4)).matches()) {
-                    ht6 ht6Var3 = this.a;
-                    int i5 = this.d;
-                    ht6Var3.g = i5;
-                    int c = ruh.c(i5, ht6Var3.f);
-                    if (c == -1) {
-                        str2 = null;
-                    } else {
-                        String substring2 = ht6Var3.f.substring(ht6Var3.g + 1, c - 1);
-                        ht6Var3.g = c;
-                        str2 = b84.a(substring2);
-                    }
-                    this.d = this.a.g;
-                    d();
-                } else {
-                    str2 = null;
-                }
-                ht6 ht6Var4 = this.a;
-                ht6Var4.g = this.d;
-                if (ht6Var4.d() == ')') {
-                    this.d++;
-                    z = true;
-                } else {
-                    this.d = i;
-                    z = false;
-                }
-                if (!z) {
-                    int i6 = this.d;
-                    ht6 ht6Var5 = this.a;
-                    ht6Var5.g = i6;
-                    if (i6 < ht6Var5.f.length() && ht6Var5.f.charAt(ht6Var5.g) == '[') {
-                        int i7 = ht6Var5.g + 1;
-                        int b = ruh.b(i7, ht6Var5.f);
-                        int i8 = b - i7;
-                        if (b != -1 && i8 <= 999 && b < ht6Var5.f.length() && ht6Var5.f.charAt(b) == ']') {
-                            ht6Var5.g = b + 1;
-                        }
-                    }
-                    int i9 = this.a.g;
-                    this.d = i9;
-                    int i10 = i9 - i6;
-                    String substring3 = i10 > 2 ? this.c.substring(i6, i10 + i6) : !s01Var.d ? this.c.substring(s01Var.b, i) : null;
-                    if (substring3 != null) {
-                        Pattern pattern = b84.a;
-                        String replaceAll = b84.c.matcher(substring3.substring(1, substring3.length() - 1).trim().toLowerCase(Locale.ROOT)).replaceAll(" ");
-                        ht6 ht6Var6 = this.a;
-                        ht6Var6.getClass();
-                        hd6 hd6Var = (hd6) ((Map) ht6Var6.a.c).get(replaceAll);
-                        if (hd6Var != null) {
-                            str = hd6Var.h;
-                            str2 = hd6Var.i;
-                            z = true;
-                        }
-                    }
-                }
-                if (z) {
-                    this.d = i;
-                    ht6 ht6Var7 = this.a;
-                    ht6Var7.i = (s01) ht6Var7.i.f;
-                    return e("]");
-                }
-                ts5 ts5Var = z2 ? new ts5(str, str2, (byte) 0) : new ts5(str, str2, (byte) 1);
-                rq6 rq6Var = (rq6) nieVar.f;
-                while (rq6Var != null) {
-                    rq6 rq6Var2 = (rq6) rq6Var.f;
-                    ts5Var.b(rq6Var);
-                    rq6Var = rq6Var2;
-                }
-                ai3 ai3Var = (ai3) s01Var.g;
-                ht6 ht6Var8 = this.a;
-                ht6Var8.g = this.d;
-                ht6Var8.e(ai3Var);
-                this.d = this.a.g;
-                rq6 rq6Var3 = (rq6) ts5Var.c;
-                rq6 rq6Var4 = (rq6) ts5Var.d;
-                if (rq6Var3 != rq6Var4) {
-                    xrh.b(rq6Var3, rq6Var4);
-                }
-                nieVar.g();
-                ht6 ht6Var9 = this.a;
-                s01 s01Var2 = (s01) ht6Var9.i.f;
-                ht6Var9.i = s01Var2;
-                if (!z2) {
-                    while (s01Var2 != null) {
-                        if (!s01Var2.a) {
-                            s01Var2.c = false;
-                        }
-                        s01Var2 = (s01) s01Var2.f;
-                    }
-                }
-                return ts5Var;
-            }
-            z = false;
-        } else {
-            z = false;
-            str = null;
-        }
-        str2 = null;
-        if (!z) {
-        }
-        if (z) {
+    public /* synthetic */ kl2(KeyEvent.Callback callback, Context context, Object obj, byte b) {
+        this.c = b;
+        this.f = callback;
+        this.d = context;
+        this.e = obj;
+    }
+
+    @Override // vb9
+    public final int b() {
+        switch (this.c) {
+            case 0:
+                return il2.a().size();
+            default:
+                return ((w97) this.f).Q.size();
         }
     }
 
-    @Override // ow5
-    public final char c() {
-        return ']';
+    @Override // vb9
+    public final void t(rc9 rc9Var, int i) {
+        byte b = this.c;
+        KeyEvent.Callback callback = this.f;
+        int i2 = 0;
+        switch (b) {
+            case 0:
+                ll2 ll2Var = (ll2) rc9Var.a;
+                il2 il2Var = (il2) il2.a().get(i);
+                boolean z = i == ll2Var.s;
+                ll2Var.setDrawable(new jl2(il2Var, false));
+                ll2Var.b(il2Var.equals(((ml2) callback).b), z);
+                ll2Var.s = i;
+                break;
+            default:
+                w97 w97Var = (w97) callback;
+                ArrayList arrayList = w97Var.Q;
+                z77 z77Var = (z77) arrayList.get((b() - 1) - i);
+                hc2 hc2Var = (hc2) rc9Var.a;
+                u77 j = w97Var.j(z77Var);
+                hc2Var.setInvalidatesParent(j != null);
+                hc2Var.O3(z77Var, j, false, false, false);
+                if (!w97Var.S.i() && arrayList.size() >= 10) {
+                    i2 = arrayList.size() % 10;
+                }
+                if (i == i2 && !z77Var.D5()) {
+                    w97Var.T = hc2Var;
+                    Point point = pm.q;
+                    hc2Var.R3(point.x, point.y);
+                    w97Var.U = z77Var.j1();
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // vb9
+    public final rc9 x(ViewGroup viewGroup, int i) {
+        byte b = this.c;
+        Context context = this.d;
+        switch (b) {
+            case 0:
+                ll2 ll2Var = new ll2((Activity) context);
+                ll2Var.setLayoutParams(new dc9(pm.M(46.0f), pm.M(56.0f)));
+                ll2Var.setBackground(ave.d0(553648127, 1, -1));
+                return new bb9(ll2Var);
+            default:
+                w97 w97Var = (w97) this.f;
+                v97 v97Var = new v97(w97Var, context, w97Var.c, (wue) this.e);
+                v97Var.setDelegate(new qci((byte) 23));
+                return new bb9(v97Var);
+        }
+    }
+
+    @Override // vb9
+    public final void y(rc9 rc9Var) {
+        switch (this.c) {
+            case 0:
+                ll2 ll2Var = (ll2) rc9Var.a;
+                ((xm4) this.e).a(ll2Var);
+                int i = ll2Var.s;
+                if (i >= 0 && i < il2.a().size()) {
+                    il2 il2Var = (il2) il2.a().get(ll2Var.s);
+                    ll2Var.setDrawable(new jl2(il2Var, false));
+                    ll2Var.b(il2Var.equals(((ml2) this.f).b), false);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // vb9
+    public final void z(rc9 rc9Var) {
+        switch (this.c) {
+            case 0:
+                xm4 xm4Var = (xm4) this.e;
+                xm4Var.d.remove((ll2) rc9Var.a);
+                break;
+        }
     }
 }

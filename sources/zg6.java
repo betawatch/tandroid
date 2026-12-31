@@ -1,33 +1,43 @@
 // default package
 
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
+import android.location.Location;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class zg6 implements VideoSink {
-    public volatile VideoSink a;
-    public volatile int b;
-    public volatile int c;
-    public final yy5 d = new yy5(this, (byte) 14);
-    public final /* synthetic */ ah6 e;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class zg6 implements au2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ih6 b;
 
-    public zg6(ah6 ah6Var) {
-        this.e = ah6Var;
+    public /* synthetic */ zg6(ih6 ih6Var, byte b) {
+        this.a = b;
+        this.b = ih6Var;
     }
 
-    @Override // org.webrtc.VideoSink
-    public final void onFrame(VideoFrame videoFrame) {
-        int rotatedWidth = videoFrame.getRotatedWidth();
-        int rotatedHeight = videoFrame.getRotatedHeight();
-        if (rotatedWidth != this.b || rotatedHeight != this.c) {
-            this.b = rotatedWidth;
-            this.c = rotatedHeight;
-            nm.h3(this.d);
-        }
-        VideoSink videoSink = this.a;
-        if (videoSink != null) {
-            videoSink.onFrame(videoFrame);
+    @Override // au2
+    public final void accept(Object obj) {
+        byte b = this.a;
+        ih6 ih6Var = this.b;
+        switch (b) {
+            case 0:
+                Integer num = (Integer) obj;
+                ih6Var.getClass();
+                int intValue = num.intValue();
+                boolean z = true;
+                if (intValue == 0) {
+                    Utilities.d.b(new yhf(ih6Var, z, (byte) 26));
+                    break;
+                } else if (intValue == 1) {
+                    Utilities.d.b(new ch6(ih6Var, num, (byte) 0));
+                    break;
+                } else if (intValue == 2) {
+                    Utilities.d.b(new ah6(ih6Var, (byte) 3));
+                    break;
+                }
+                break;
+            default:
+                ih6Var.m((Location) obj);
+                break;
         }
     }
 }

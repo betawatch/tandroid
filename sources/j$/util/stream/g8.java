@@ -1,31 +1,77 @@
 package j$.util.stream;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes4.dex */
-public final class g8 implements Runnable {
-    public final /* synthetic */ Runnable a;
-    public final /* synthetic */ Runnable b;
+import j$.util.Spliterator;
+import java.util.concurrent.atomic.AtomicLong;
 
-    public g8(Runnable runnable, Runnable runnable2) {
-        this.a = runnable;
-        this.b = runnable2;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes4.dex */
+public abstract class g8 {
+    public final Spliterator a;
+    public final boolean b;
+    public final long c;
+    public final AtomicLong d;
+
+    public g8(Spliterator spliterator, long j, long j2) {
+        this.a = spliterator;
+        this.b = j2 < 0;
+        this.c = j2 >= 0 ? j2 : 0L;
+        this.d = new AtomicLong(j2 >= 0 ? j + j2 : j);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        try {
-            this.a.run();
-            this.b.run();
-        } catch (Throwable th) {
-            try {
-                this.b.run();
-            } catch (Throwable th2) {
-                try {
-                    th.addSuppressed(th2);
-                } catch (Throwable unused) {
+    public final long a(long j) {
+        long j2;
+        boolean z;
+        long min;
+        do {
+            j2 = this.d.get();
+            z = this.b;
+            if (j2 != 0) {
+                min = Math.min(j2, j);
+                if (min <= 0) {
+                    break;
                 }
+            } else {
+                if (z) {
+                    return j;
+                }
+                return 0L;
             }
-            throw th;
+        } while (!this.d.compareAndSet(j2, j2 - min));
+        if (z) {
+            return Math.max(j - min, 0L);
         }
+        long j3 = this.c;
+        return j2 > j3 ? Math.max(min - (j2 - j3), 0L) : min;
+    }
+
+    public Spliterator b(Spliterator spliterator) {
+        return new c8((j$.util.z0) spliterator, this);
+    }
+
+    public final f8 c() {
+        return this.d.get() > 0 ? f8.MAYBE_MORE : this.b ? f8.UNLIMITED : f8.NO_MORE;
+    }
+
+    public final int characteristics() {
+        return this.a.characteristics() & (-16465);
+    }
+
+    public final long estimateSize() {
+        return this.a.estimateSize();
+    }
+
+    public final Spliterator trySplit() {
+        Spliterator trySplit;
+        if (this.d.get() == 0 || (trySplit = this.a.trySplit()) == null) {
+            return null;
+        }
+        return b(trySplit);
+    }
+
+    public g8(Spliterator spliterator, g8 g8Var) {
+        this.a = spliterator;
+        this.b = g8Var.b;
+        this.d = g8Var.d;
+        this.c = g8Var.c;
     }
 }

@@ -1,26 +1,42 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class wzg extends c4 {
-    public static final Parcelable.Creator<wzg> CREATOR = new pvg((byte) 20);
-    public final int a;
-    public final String b;
+public final class wzg extends yyg implements Serializable {
+    public final yyg a;
 
-    public wzg(int i, String str) {
-        this.a = i;
-        this.b = str;
+    public wzg(yyg yygVar) {
+        this.a = yygVar;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        n0i.l(parcel, 3, this.b);
-        n0i.s(parcel, r);
+    @Override // yyg
+    public final yyg a() {
+        return this.a;
+    }
+
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj2, obj);
+    }
+
+    @Override // java.util.Comparator
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof wzg) {
+            return this.a.equals(((wzg) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return -this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a.toString().concat(".reverse()");
     }
 }

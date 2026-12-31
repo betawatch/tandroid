@@ -1,31 +1,65 @@
 // default package
 
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnum;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public enum g8d implements TLEnum {
-    a(1948046307),
-    b(577556219),
-    c(116234636),
-    d(-702884114),
-    e(1923290508);
+public abstract class g8d extends TLObject {
+    public long chat_id;
+    public int date;
+    public int flags;
+    public long from_id;
+    public jfc fwd_from;
+    public int id;
+    public boolean media_unread;
+    public boolean mentioned;
+    public String message;
+    public boolean out;
+    public int pts;
+    public int pts_count;
+    public ihc reply_to;
+    public int seq;
+    public int seq_start;
+    public boolean silent;
+    public int ttl_period;
+    public a2d update;
+    public long user_id;
+    public long via_bot_id;
+    public ArrayList<a2d> updates = new ArrayList<>();
+    public ArrayList<s8d> users = new ArrayList<>();
+    public ArrayList<iqb> chats = new ArrayList<>();
+    public ArrayList<fec> entities = new ArrayList<>();
 
-    private final int constructor;
-
-    g8d(int i) {
-        this.constructor = i;
-    }
-
-    @Override // org.telegram.tgnet.TLEnum
-    public final /* synthetic */ boolean is(TLObject tLObject) {
-        return mob.d(this, tLObject);
-    }
-
-    @Override // org.telegram.tgnet.TLEnum
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(this.constructor);
+    public static g8d a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject k8dVar;
+        switch (i) {
+            case -1877614335:
+                k8dVar = new k8d();
+                break;
+            case -484987010:
+                k8dVar = new n8d();
+                break;
+            case 826001400:
+                k8dVar = new j8d();
+                break;
+            case 1299050149:
+                k8dVar = new i8d();
+                break;
+            case 1918567619:
+                k8dVar = new m8d();
+                break;
+            case 1957577280:
+                k8dVar = new l8d();
+                break;
+            case 2027216577:
+                k8dVar = new h8d();
+                break;
+            default:
+                k8dVar = null;
+                break;
+        }
+        return (g8d) TLObject.TLdeserialize("Updates", k8dVar, inputSerializedData, i, z);
     }
 }

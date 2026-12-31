@@ -1,34 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hu7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xu7 b;
-    public final /* synthetic */ tu7 c;
+import android.content.Context;
+import org.telegram.ui.Components.Switch;
 
-    public /* synthetic */ hu7(xu7 xu7Var, tu7 tu7Var, byte b) {
-        this.a = b;
-        this.b = xu7Var;
-        this.c = tu7Var;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class hu7 extends Switch {
+    public final /* synthetic */ iu7 e0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hu7(iu7 iu7Var, Context context, wue wueVar) {
+        super(context, wueVar);
+        this.e0 = iu7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        tu7 tu7Var = this.c;
-        xu7 xu7Var = this.b;
-        switch (b) {
-            case 0:
-                xu7Var.z1(tu7Var);
-                break;
-            default:
-                xu7Var.getClass();
-                tu7Var.K = null;
-                exd exdVar = new exd();
-                exdVar.max_position = tu7Var.J;
-                xu7Var.getConnectionsManager().sendRequest(exdVar, new bu7(xu7Var, (byte) 1));
-                break;
-        }
+    @Override // org.telegram.ui.Components.Switch
+    public final int a(int i) {
+        return this.e0.a(i);
     }
 }

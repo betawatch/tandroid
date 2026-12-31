@@ -1,70 +1,43 @@
 // default package
 
-import java.util.concurrent.CancellationException;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class tr2 {
-    public final Object a;
-    public final ic1 b;
-    public final nx4 c;
-    public final Object d;
-    public final Throwable e;
+public final class tr2 extends g2 {
+    public static final /* synthetic */ lh3 f;
+    public List e;
 
-    public /* synthetic */ tr2(Object obj, ic1 ic1Var, nx4 nx4Var, CancellationException cancellationException, int i) {
-        this(obj, (i & 2) != 0 ? null : ic1Var, (i & 4) != 0 ? null : nx4Var, (Object) null, (i & 16) != 0 ? null : cancellationException);
+    static {
+        ma4 ma4Var = new ma4(tr2.class, "CompositionTimeToSample.java");
+        ma4Var.e(ma4Var.d("getEntries", "com.coremedia.iso.boxes.CompositionTimeToSample", "", "", "java.util.List"));
+        f = ma4Var.e(ma4Var.d("setEntries", "com.coremedia.iso.boxes.CompositionTimeToSample", "java.util.List", "entries", "void"));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r8v2, types: [java.lang.Throwable] */
-    public static tr2 a(tr2 tr2Var, ic1 ic1Var, CancellationException cancellationException, int i) {
-        Object obj = tr2Var.a;
-        if ((i & 2) != 0) {
-            ic1Var = tr2Var.b;
+    @Override // g2, y1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = j7h.a(i1i.g(byteBuffer));
+        this.e = new ArrayList(a);
+        for (int i = 0; i < a; i++) {
+            this.e.add(new sr2(j7h.a(i1i.g(byteBuffer)), byteBuffer.getInt()));
         }
-        ic1 ic1Var2 = ic1Var;
-        nx4 nx4Var = tr2Var.c;
-        Object obj2 = tr2Var.d;
-        CancellationException cancellationException2 = cancellationException;
-        if ((i & 16) != 0) {
-            cancellationException2 = tr2Var.e;
+    }
+
+    @Override // g2, y1
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.e.size());
+        for (sr2 sr2Var : this.e) {
+            byteBuffer.putInt(sr2Var.a);
+            byteBuffer.putInt(sr2Var.b);
         }
-        return new tr2(obj, ic1Var2, nx4Var, obj2, cancellationException2);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof tr2)) {
-            return false;
-        }
-        tr2 tr2Var = (tr2) obj;
-        return vy5.a(this.a, tr2Var.a) && vy5.a(this.b, tr2Var.b) && vy5.a(this.c, tr2Var.c) && vy5.a(this.d, tr2Var.d) && vy5.a(this.e, tr2Var.e);
-    }
-
-    public final int hashCode() {
-        Object obj = this.a;
-        int hashCode = (obj == null ? 0 : obj.hashCode()) * 31;
-        ic1 ic1Var = this.b;
-        int hashCode2 = (hashCode + (ic1Var == null ? 0 : ic1Var.hashCode())) * 31;
-        nx4 nx4Var = this.c;
-        int hashCode3 = (hashCode2 + (nx4Var == null ? 0 : nx4Var.hashCode())) * 31;
-        Object obj2 = this.d;
-        int hashCode4 = (hashCode3 + (obj2 == null ? 0 : obj2.hashCode())) * 31;
-        Throwable th = this.e;
-        return hashCode4 + (th != null ? th.hashCode() : 0);
-    }
-
-    public final String toString() {
-        return "CompletedContinuation(result=" + this.a + ", cancelHandler=" + this.b + ", onCancellation=" + this.c + ", idempotentResume=" + this.d + ", cancelCause=" + this.e + ')';
-    }
-
-    public tr2(Object obj, ic1 ic1Var, nx4 nx4Var, Object obj2, Throwable th) {
-        this.a = obj;
-        this.b = ic1Var;
-        this.c = nx4Var;
-        this.d = obj2;
-        this.e = th;
+    @Override // y1
+    public final long getContentSize() {
+        return (this.e.size() << 3) + 8;
     }
 }

@@ -1,19 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class pe9 extends hba {
-    public final /* synthetic */ re9 e;
+import android.net.Uri;
+import java.net.URL;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pe9(re9 re9Var, oe9 oe9Var) {
-        super(oe9Var);
-        this.e = re9Var;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class pe9 {
+    public final ft a;
+    public final ux2 b;
+
+    public pe9(ft ftVar, ux2 ux2Var) {
+        ftVar.getClass();
+        ux2Var.getClass();
+        this.a = ftVar;
+        this.b = ux2Var;
     }
 
-    @Override // hba, android.widget.PopupWindow
-    public final void dismiss() {
-        super.dismiss();
-        this.e.n = null;
+    public final URL a() {
+        Uri.Builder appendPath = new Uri.Builder().scheme("https").authority("firebase-settings.crashlytics.com").appendPath("spi").appendPath("v2").appendPath("platforms").appendPath("android").appendPath("gmp");
+        ft ftVar = this.a;
+        Uri.Builder appendPath2 = appendPath.appendPath(ftVar.a).appendPath("settings");
+        gl glVar = ftVar.b;
+        return new URL(appendPath2.appendQueryParameter("build_version", glVar.c).appendQueryParameter("display_version", glVar.b).build().toString());
     }
 }

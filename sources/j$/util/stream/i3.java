@@ -6,10 +6,10 @@ import java.util.function.DoubleConsumer;
 import java.util.function.IntConsumer;
 import java.util.function.LongConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public abstract class i3 extends k3 implements j$.util.d1 {
-    @Override // j$.util.d1
+public abstract class i3 extends k3 implements j$.util.c1 {
+    @Override // j$.util.c1
     public final void forEachRemaining(Object obj) {
         if (this.a == null) {
             return;
@@ -21,7 +21,7 @@ public abstract class i3 extends k3 implements j$.util.d1 {
         }
         Spliterator spliterator = this.c;
         if (spliterator != null) {
-            ((j$.util.d1) spliterator).forEachRemaining(obj);
+            ((j$.util.c1) spliterator).forEachRemaining(obj);
             return;
         }
         Deque b = b();
@@ -35,16 +35,16 @@ public abstract class i3 extends k3 implements j$.util.d1 {
         }
     }
 
-    @Override // j$.util.d1
+    @Override // j$.util.c1
     public final boolean tryAdvance(Object obj) {
         g2 g2Var;
         if (!c()) {
             return false;
         }
-        boolean tryAdvance = ((j$.util.d1) this.d).tryAdvance(obj);
+        boolean tryAdvance = ((j$.util.c1) this.d).tryAdvance(obj);
         if (!tryAdvance) {
             if (this.c == null && (g2Var = (g2) k3.a(this.e)) != null) {
-                j$.util.d1 spliterator = g2Var.spliterator();
+                j$.util.c1 spliterator = g2Var.spliterator();
                 this.d = spliterator;
                 return spliterator.tryAdvance(obj);
             }

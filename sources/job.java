@@ -1,33 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class job extends lob {
-    public final lob c;
-    public final lob d;
-    public final double[] e;
-    public final lob[] f;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
 
-    public job(lob lobVar, lob lobVar2, double[] dArr, lob[] lobVarArr) {
-        this.c = lobVar;
-        this.d = lobVar2;
-        this.e = dArr;
-        this.f = lobVarArr;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class job extends tnb {
+    public ArrayList<String> new_value;
+    public ArrayList<String> prev_value;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channelAdminLogEventActionChangeUsernames";
     }
 
-    @Override // lob
-    public final Object c(m25 m25Var) {
-        float f = lob.f(this.c.c(m25Var), 0.0f);
-        lob lobVar = this.d;
-        int i = 0;
-        while (true) {
-            double[] dArr = this.e;
-            if (i >= dArr.length || f < dArr[i]) {
-                break;
-            }
-            lobVar = this.f[i];
-            i++;
-        }
-        return lobVar.c(m25Var);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.prev_value = Vector.deserializeString(inputSerializedData, z);
+        this.new_value = Vector.deserializeString(inputSerializedData, z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-263212119);
+        Vector.serializeString(outputSerializedData, this.prev_value);
+        Vector.serializeString(outputSerializedData, this.new_value);
     }
 }

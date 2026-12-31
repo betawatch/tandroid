@@ -1,46 +1,34 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class u14 extends kq {
-    public final /* synthetic */ f24 c;
+public final class u14 extends mq {
+    public final /* synthetic */ w34 c;
 
-    public u14(f24 f24Var) {
-        this.c = f24Var;
+    public u14(w34 w34Var) {
+        this.c = w34Var;
     }
 
-    @Override // kq
+    @Override // mq
     public final int i(int i) {
-        TLRPC.StickerSet stickerSet;
-        f24 f24Var = this.c;
-        pd5 pd5Var = f24Var.w1;
-        t14 t14Var = f24Var.n1;
-        qx qxVar = f24Var.p1;
-        if (qxVar.getAdapter() == null || qxVar.getAdapter().d(i) != 1) {
-            return pd5Var.J;
+        w34 w34Var = this.c;
+        s34 s34Var = w34Var.D0;
+        vb9 adapter = w34Var.H0.getAdapter();
+        p34 p34Var = w34Var.C0;
+        if (adapter != p34Var) {
+            if (i == s34Var.y || !(s34Var.r.get(i) == null || (s34Var.r.get(i) instanceof TLRPC.Document))) {
+                return p34Var.d;
+            }
+            return 1;
         }
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            ArrayList[] arrayListArr = t14Var.c;
-            if (i2 >= arrayListArr.length) {
-                break;
-            }
-            int size = arrayListArr[i2].size();
-            if (t14Var.c.length > 1) {
-                size = Math.min(pd5Var.J << 1, size);
-            }
-            i3 += size + 2;
-            if (i < i3) {
-                break;
-            }
-            i2++;
+        if (i == 0) {
+            return p34Var.d;
         }
-        ArrayList arrayList = t14Var.b;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (arrayList == null || i2 >= arrayList.size()) ? null : (TLRPC.TL_messages_stickerSet) t14Var.b.get(i2);
-        return (tL_messages_stickerSet == null || (stickerSet = tL_messages_stickerSet.set) == null || stickerSet.emojis) ? 5 : 8;
+        if (i == p34Var.s || !(p34Var.h.get(i) == null || (p34Var.h.get(i) instanceof TLRPC.Document))) {
+            return p34Var.d;
+        }
+        return 1;
     }
 }

@@ -1,112 +1,49 @@
 // default package
 
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import android.content.IntentSender;
-import android.media.AudioDeviceInfo;
-import android.view.KeyEvent;
-import j$.util.Objects;
-import java.util.concurrent.Executor;
-import org.telegram.messenger.a;
+import android.os.Build;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class gl extends BroadcastReceiver {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class gl {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final pt8 d;
+    public final ArrayList e;
 
-    public /* synthetic */ gl(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public gl(String str, String str2, String str3, pt8 pt8Var, ArrayList arrayList) {
+        String str4 = Build.MANUFACTURER;
+        str2.getClass();
+        str3.getClass();
+        str4.getClass();
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = pt8Var;
+        this.e = arrayList;
     }
 
-    @Override // android.content.BroadcastReceiver
-    public final void onReceive(Context context, Intent intent) {
-        KeyEvent a;
-        switch (this.a) {
-            case 0:
-                hl hlVar = (hl) this.b;
-                hlVar.c.execute(new fl(hlVar, (byte) 2));
-                break;
-            case 1:
-                ((kq) this.b).k();
-                break;
-            case 2:
-                t10 t10Var = (t10) this.b;
-                if (!isInitialStickyBroadcast()) {
-                    t10Var.p(q10.b(context, intent, (n10) t10Var.w, (AudioDeviceInfo) t10Var.s, t10Var.o()));
-                    break;
-                }
-                break;
-            case 3:
-                jp1 jp1Var = new jp1(this, (byte) 25);
-                if (!"android.intent.action.MEDIA_UNMOUNTED".equals(intent.getAction())) {
-                    jp1Var.run();
-                    break;
-                } else {
-                    ((c52) this.b).N.postDelayed(jp1Var, 1000L);
-                    break;
-                }
-            case 4:
-                ((bu3) this.b).g();
-                break;
-            case 5:
-                if (z21.a) {
-                    ug4.b("file system changed");
-                }
-                s45 s45Var = new s45(this, (byte) 27);
-                if (!"android.intent.action.MEDIA_UNMOUNTED".equals(intent.getAction())) {
-                    s45Var.run();
-                    break;
-                } else {
-                    nm.i3(s45Var, 1000L);
-                    break;
-                }
-            case 6:
-                nm.h3(new hz5(this, intent.getStringExtra("mode") != null ? intent.getStringExtra("mode") : "toggle", intent.getStringExtra("style") != null ? intent.getStringExtra("style") : "reveal", (byte) 13));
-                break;
-            case 7:
-                a.d.post(new yy5(this, (byte) 18));
-                break;
-            case 8:
-                if ("android.intent.action.SCREEN_OFF".equals(intent.getAction())) {
-                    ((c27) this.b).dismiss();
-                    break;
-                }
-                break;
-            case 9:
-                if (Objects.equals(intent.getAction(), "android.intent.action.MEDIA_BUTTON") && (a = lkh.a(intent)) != null) {
-                    ((mw6) ((cf3) ((d67) this.b).p.c).b).a.dispatchMediaButtonEvent(a);
-                    break;
-                }
-                break;
-            case 10:
-                ((Executor) ((wx2) this.b).b).execute(new fk7(this, context, (byte) 19));
-                break;
-            case 11:
-                ((ji3) this.b).c();
-                break;
-            case 12:
-                try {
-                    ((IntentSender) this.b).sendIntent(context, 0, null, null, null);
-                    break;
-                } catch (IntentSender.SendIntentException unused) {
-                    return;
-                }
-            default:
-                if ("org.telegram.utils.pip.ACTION".equals(intent.getAction())) {
-                    lrb lrbVar = (lrb) this.b;
-                    po8 po8Var = lrbVar.f;
-                    if (po8Var == null) {
-                        po8Var = lrbVar.e;
-                    }
-                    if (po8Var != null) {
-                        po8Var.a.m0(intent.getIntExtra("action_id", -1));
-                        break;
-                    }
-                }
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof gl)) {
+            return false;
+        }
+        gl glVar = (gl) obj;
+        if (!this.a.equals(glVar.a) || !lv5.a(this.b, glVar.b) || !lv5.a(this.c, glVar.c)) {
+            return false;
+        }
+        String str = Build.MANUFACTURER;
+        return lv5.a(str, str) && this.d.equals(glVar.d) && this.e.equals(glVar.e);
+    }
+
+    public final int hashCode() {
+        return this.e.hashCode() + ((this.d.hashCode() + os2.k(os2.k(os2.k(this.a.hashCode() * 31, 31, this.b), 31, this.c), 31, Build.MANUFACTURER)) * 31);
+    }
+
+    public final String toString() {
+        return "AndroidApplicationInfo(packageName=" + this.a + ", versionName=" + this.b + ", appBuildVersion=" + this.c + ", deviceManufacturer=" + Build.MANUFACTURER + ", currentProcessDetails=" + this.d + ", appProcessDetails=" + this.e + ')';
     }
 }

@@ -1,77 +1,88 @@
 // default package
 
-import android.graphics.Paint;
 import android.graphics.RectF;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
+import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bg1 implements RequestDelegate {
+public final /* synthetic */ class bg1 implements pi7 {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ bg1(byte b) {
+    public /* synthetic */ bg1(Object obj, byte b) {
         this.a = b;
+        this.b = obj;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = 1;
-        byte b2 = 10;
-        switch (this.a) {
+    @Override // pi7
+    public final void a(int i) {
+        gi8 gi8Var;
+        byte b = this.a;
+        xk xkVar = xk.b;
+        xk xkVar2 = xk.a;
+        Object obj = this.b;
+        byte b2 = 1;
+        switch (b) {
             case 0:
-                Paint paint = ng1.L;
+                ((vg1) obj).f1(true);
                 break;
             case 1:
-                int i = nb2.m3;
+                x42 x42Var = (x42) obj;
+                s12 s12Var = x42Var.d;
+                sk.X(s12Var.Q2, s12Var.j0(), s12Var.e0() + 1, new xr0(x42Var, i, b2));
                 break;
             case 2:
+                x05 x05Var = (x05) obj;
+                if (i == 0) {
+                    xkVar = xkVar2;
+                }
+                x05Var.z0(wk.j(0L, xkVar), true, false, true);
+                x05Var.q1.setText("");
                 break;
             case 3:
-                nm.h3(new sd(b2));
+                ((NotificationsCustomSettingsActivity) obj).x0(true);
                 break;
             case 4:
-                nm.h3(new kk1(tL_error, b));
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                Drawable[] drawableArr = PhotoViewer.m9;
+                if (photoViewer.H != null && (gi8Var = photoViewer.i0) != null && i > 0) {
+                    j41.F(gi8Var, true).j();
+                    break;
+                }
                 break;
             case 5:
-                nm.h3(new ah7(tLObject, b));
-                break;
-            case 6:
+                ProfileActivity profileActivity = (ProfileActivity) obj;
                 RectF rectF = ProfileActivity.o7;
-                break;
-            case 7:
-                nm.h3(new sd(b2));
-                break;
-            case 8:
-                nm.h3(new sd(b2));
-                break;
-            case 9:
-                nm.h3(new sd(b2));
-                break;
-            case 10:
-                nm.h3(new sd(b2));
-                break;
-            case 11:
-                nm.h3(new sd(b2));
-                break;
-            case 12:
-                nm.h3(new sd(b2));
-                break;
-            case 13:
-                nm.h3(new sd(b2));
-                break;
-            case 14:
-                VoIPService.lambda$createGroupInstance$71(tLObject, tL_error);
+                if (i != 1) {
+                    profileActivity.getNotificationCenter().k(82, Long.valueOf(profileActivity.h1));
+                    break;
+                } else {
+                    profileActivity.getNotificationCenter().n(profileActivity, 4);
+                    profileActivity.getNotificationCenter().k(4, new Object[0]);
+                    profileActivity.M1 = (byte) 0;
+                    profileActivity.finishFragment();
+                    break;
+                }
+            case 6:
+                exa exaVar = (exa) obj;
+                if (i == 0) {
+                    xkVar = xkVar2;
+                }
+                exaVar.t = xkVar;
+                exaVar.a(true);
                 break;
             default:
-                VoIPService.lambda$callFailed$111(tLObject, tL_error);
-                break;
+                l6f l6fVar = ((y5f) obj).a;
+                if (i != 0) {
+                    l6fVar.finishFragment();
+                    break;
+                } else {
+                    l6fVar.a1(false);
+                    break;
+                }
         }
-    }
-
-    private final void a(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
 }

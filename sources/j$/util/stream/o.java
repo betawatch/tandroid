@@ -10,9 +10,9 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
 import java.util.function.IntFunction;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class o extends d5 {
+public final class o extends f5 {
     public static l2 T(a aVar, Spliterator spliterator) {
         j$.time.format.a aVar2 = new j$.time.format.a((byte) 24);
         j$.time.format.a aVar3 = new j$.time.format.a((byte) 25);
@@ -20,15 +20,15 @@ public final class o extends d5 {
         Objects.requireNonNull(aVar2);
         Objects.requireNonNull(aVar3);
         Objects.requireNonNull(aVar4);
-        return new l2((Collection) new b4(c7.REFERENCE, aVar4, aVar3, aVar2, (byte) 3).b(aVar, spliterator));
+        return new l2((Collection) new c4(f7.REFERENCE, aVar4, aVar3, aVar2, (byte) 3).b(aVar, spliterator));
     }
 
     @Override // j$.util.stream.a
     public final h2 J(a aVar, Spliterator spliterator, IntFunction intFunction) {
-        if (b7.DISTINCT.n(aVar.f)) {
+        if (e7.DISTINCT.n(aVar.f)) {
             return aVar.B(spliterator, false, intFunction);
         }
-        if (b7.ORDERED.n(aVar.f)) {
+        if (e7.ORDERED.n(aVar.f)) {
             return T(aVar, spliterator);
         }
         final AtomicBoolean atomicBoolean = new AtomicBoolean(false);
@@ -62,12 +62,12 @@ public final class o extends d5 {
 
     @Override // j$.util.stream.a
     public final Spliterator K(a aVar, Spliterator spliterator) {
-        return b7.DISTINCT.n(aVar.f) ? aVar.S(spliterator) : b7.ORDERED.n(aVar.f) ? T(aVar, spliterator).spliterator() : new k7(aVar.S(spliterator), new ConcurrentHashMap());
+        return e7.DISTINCT.n(aVar.f) ? aVar.S(spliterator) : e7.ORDERED.n(aVar.f) ? T(aVar, spliterator).spliterator() : new n7(aVar.S(spliterator), new ConcurrentHashMap());
     }
 
     @Override // j$.util.stream.a
-    public final n5 M(int i, n5 n5Var) {
-        Objects.requireNonNull(n5Var);
-        return b7.DISTINCT.n(i) ? n5Var : b7.SORTED.n(i) ? new m(n5Var) : new n(n5Var);
+    public final p5 M(int i, p5 p5Var) {
+        Objects.requireNonNull(p5Var);
+        return e7.DISTINCT.n(i) ? p5Var : e7.SORTED.n(i) ? new m(p5Var) : new n(p5Var);
     }
 }

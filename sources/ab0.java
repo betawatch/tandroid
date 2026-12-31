@@ -1,67 +1,38 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class ab0 extends i13 {
+public final class ab0 extends yz2 {
     public final String a;
-    public final String b;
-    public final List c;
-    public final i13 d;
-    public final int e;
+    public final int b;
+    public final int c;
+    public final boolean d;
 
-    public ab0(String str, String str2, List list, i13 i13Var, int i) {
+    public ab0(int i, int i2, String str, boolean z) {
         this.a = str;
-        this.b = str2;
-        this.c = list;
-        this.d = i13Var;
-        this.e = i;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof i13) {
-            ab0 ab0Var = (ab0) ((i13) obj);
-            if (this.a.equals(ab0Var.a)) {
-                String str = ab0Var.b;
-                String str2 = this.b;
-                if (str2 != null ? str2.equals(str) : str == null) {
-                    if (this.c.equals(ab0Var.c)) {
-                        i13 i13Var = ab0Var.d;
-                        i13 i13Var2 = this.d;
-                        if (i13Var2 != null ? i13Var2.equals(i13Var) : i13Var == null) {
-                            if (this.e == ab0Var.e) {
-                                return true;
-                            }
-                        }
-                    }
-                }
+        if (obj instanceof yz2) {
+            ab0 ab0Var = (ab0) ((yz2) obj);
+            if (this.a.equals(ab0Var.a) && this.b == ab0Var.b && this.c == ab0Var.c && this.d == ab0Var.d) {
+                return true;
             }
         }
         return false;
     }
 
     public final int hashCode() {
-        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
-        String str = this.b;
-        int hashCode2 = (((hashCode ^ (str == null ? 0 : str.hashCode())) * 1000003) ^ this.c.hashCode()) * 1000003;
-        i13 i13Var = this.d;
-        return ((hashCode2 ^ (i13Var != null ? i13Var.hashCode() : 0)) * 1000003) ^ this.e;
+        return ((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c) * 1000003) ^ (this.d ? 1231 : 1237);
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("Exception{type=");
-        sb.append(this.a);
-        sb.append(", reason=");
-        sb.append(this.b);
-        sb.append(", frames=");
-        sb.append(this.c);
-        sb.append(", causedBy=");
-        sb.append(this.d);
-        sb.append(", overflowCount=");
-        return mob.k(sb, this.e, "}");
+        return "ProcessDetails{processName=" + this.a + ", pid=" + this.b + ", importance=" + this.c + ", defaultProcess=" + this.d + "}";
     }
 }

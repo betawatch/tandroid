@@ -1,32 +1,29 @@
 // default package
 
-import android.app.Activity;
-import android.app.FragmentManager;
-import android.os.Build;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class nl9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ om9 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class nl9 {
-    /* JADX WARN: Multi-variable type inference failed */
-    public static void a(Activity activity, x96 x96Var) {
-        x96Var.getClass();
-        if (activity instanceof ha6) {
-            ja6 m = ((ha6) activity).m();
-            if (nu8.B(m)) {
-                m.e(x96Var);
-            }
-        }
+    public /* synthetic */ nl9(om9 om9Var, int i, int i2, byte b) {
+        this.a = b;
+        this.b = om9Var;
+        this.c = i;
+        this.d = i2;
     }
 
-    public static void b(Activity activity) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            a.Companion.getClass();
-            ol9.a(activity);
-        }
-        FragmentManager fragmentManager = activity.getFragmentManager();
-        if (fragmentManager.findFragmentByTag("androidx.lifecycle.LifecycleDispatcher.report_fragment_tag") == null) {
-            fragmentManager.beginTransaction().add(new pl9(), "androidx.lifecycle.LifecycleDispatcher.report_fragment_tag").commit();
-            fragmentManager.executePendingTransactions();
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                this.b.d2(this.c, this.d);
+                break;
+            default:
+                this.b.p4(this.c, this.d);
+                break;
         }
     }
 }

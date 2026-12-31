@@ -1,97 +1,73 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnum;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLParseException;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class lqc extends TLObject {
-    public static lqc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject vqcVar;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public enum lqc implements TLEnum {
+    a(-1422681088),
+    b(-1564412267),
+    c(1296815210),
+    d(-748329831),
+    e(1925597525),
+    f(-1624780178),
+    h(-1181952362),
+    n(-461960914);
+
+    private final int constructor;
+
+    lqc(int i) {
+        this.constructor = i;
+    }
+
+    public static lqc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        lqc lqcVar;
         switch (i) {
-            case -1997373508:
-                vqcVar = new vqc();
+            case -1624780178:
+                lqcVar = f;
                 break;
-            case TLRPC.TL_sendMessageUploadDocumentAction_old.constructor /* -1884362354 */:
-                vqcVar = new TLRPC.TL_sendMessageUploadDocumentAction_old();
+            case -1564412267:
+                lqcVar = b;
                 break;
-            case TLRPC.TL_sendMessageUploadVideoAction_old.constructor /* -1845219337 */:
-                vqcVar = new TLRPC.TL_sendMessageUploadVideoAction_old();
+            case -1422681088:
+                lqcVar = a;
                 break;
-            case TLRPC.TL_sendMessageUploadPhotoAction_old.constructor /* -1727382502 */:
-                vqcVar = new TLRPC.TL_sendMessageUploadPhotoAction_old();
+            case -1181952362:
+                lqcVar = h;
                 break;
-            case -1584933265:
-                vqcVar = new wqc();
+            case -748329831:
+                lqcVar = d;
                 break;
-            case crc.constructor /* -1441998364 */:
-                vqcVar = new crc();
+            case -461960914:
+                lqcVar = n;
                 break;
-            case -1336228175:
-                vqcVar = new oqc();
+            case 1296815210:
+                lqcVar = c;
                 break;
-            case -1234857938:
-                vqcVar = new qqc();
-                break;
-            case TLRPC.TL_sendMessageUploadRoundAction_layer66.constructor /* -1150187996 */:
-                vqcVar = new TLRPC.TL_sendMessageUploadRoundAction_layer66();
-                break;
-            case drc.constructor /* -774682074 */:
-                vqcVar = new drc();
-                break;
-            case -718310409:
-                vqcVar = new uqc();
-                break;
-            case -651419003:
-                vqcVar = new grc();
-                break;
-            case -606432698:
-                vqcVar = new tqc();
-                break;
-            case -580219064:
-                vqcVar = new rqc();
-                break;
-            case TLRPC.TL_sendMessageUploadAudioAction_old.constructor /* -424899985 */:
-                vqcVar = new TLRPC.TL_sendMessageUploadAudioAction_old();
-                break;
-            case frc.constructor /* -378127636 */:
-                vqcVar = new frc();
-                break;
-            case brc.constructor /* -212740181 */:
-                vqcVar = new brc();
-                break;
-            case -67566928:
-                vqcVar = new yqc();
-                break;
-            case -44119819:
-                vqcVar = new mqc();
-                break;
-            case 381645902:
-                vqcVar = new arc();
-                break;
-            case 393186209:
-                vqcVar = new sqc();
-                break;
-            case erc.constructor /* 608050278 */:
-                vqcVar = new erc();
-                break;
-            case 630664139:
-                vqcVar = new pqc();
-                break;
-            case 909162586:
-                vqcVar = new zqc();
-                break;
-            case 1381386387:
-                vqcVar = new xqc();
-                break;
-            case 1653390447:
-                vqcVar = new nqc();
+            case 1925597525:
+                lqcVar = e;
                 break;
             default:
-                vqcVar = null;
+                lqcVar = null;
                 break;
         }
-        return (lqc) TLObject.TLdeserialize("SendMessageAction", vqcVar, inputSerializedData, i, z);
+        if (lqcVar == null) {
+            TLParseException.doThrowOrLog(inputSerializedData, "ProfileTab", i, z);
+        }
+        return lqcVar;
+    }
+
+    @Override // org.telegram.tgnet.TLEnum
+    public final /* synthetic */ boolean is(TLObject tLObject) {
+        return loa.d(this, tLObject);
+    }
+
+    @Override // org.telegram.tgnet.TLEnum
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(this.constructor);
     }
 }

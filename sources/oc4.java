@@ -1,28 +1,33 @@
 // default package
 
-import java.util.Random;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class oc4 extends ThreadLocal {
+public final /* synthetic */ class oc4 implements Runnable {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ vc4 c;
 
-    @Override // java.lang.ThreadLocal
-    public final Object initialValue() {
-        switch (this.a) {
+    public /* synthetic */ oc4(String str, vc4 vc4Var, byte b) {
+        this.a = b;
+        this.b = str;
+        this.c = vc4Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        vc4 vc4Var = this.c;
+        String str = this.b;
+        switch (b) {
             case 0:
-                return new Random();
-            case 1:
-                up5 up5Var = new up5();
-                up5Var.a = new byte[TLObject.FLAG_12];
-                return up5Var;
-            case 2:
-                return Long.valueOf(System.currentTimeMillis() - 1000);
-            case 3:
-                return Boolean.FALSE;
+                sc4.h(str).b(vc4Var);
+                break;
             default:
-                return 0L;
+                yc4 h = sc4.h(str);
+                h.c();
+                h.l = vc4Var;
+                h.d();
+                break;
         }
     }
 }

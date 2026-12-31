@@ -1,36 +1,45 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class h97 extends kq {
-    public final /* synthetic */ l97 c;
+public final /* synthetic */ class h97 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ w97 b;
 
-    public h97(l97 l97Var) {
-        this.c = l97Var;
+    public /* synthetic */ h97(w97 w97Var, byte b) {
+        this.a = b;
+        this.b = w97Var;
     }
 
-    @Override // kq
-    public final int i(int i) {
-        l97 l97Var = this.c;
-        d97 d97Var = l97Var.f;
-        if (i == 0) {
-            return 100;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 0;
+        w97 w97Var = this.b;
+        switch (b) {
+            case 0:
+                w97Var.l();
+                break;
+            case 1:
+                w97Var.getClass();
+                rsa.f(false);
+                rsa rsaVar = w97Var.l0;
+                if (rsaVar != null) {
+                    rsaVar.b(w97Var.I);
+                }
+                pm.h3(new h97(w97Var, b2));
+                break;
+            case 2:
+                rsa.f(false);
+                rsa rsaVar2 = w97Var.l0;
+                if (rsaVar2 != null) {
+                    rsaVar2.b(w97Var.I);
+                }
+                pm.h3(new h97(w97Var, (byte) 3));
+                break;
+            default:
+                w97Var.k();
+                break;
         }
-        int i2 = i - 1;
-        Object J = d97Var.J(i2);
-        if (J instanceof e4c) {
-            return 100;
-        }
-        if (J instanceof TLRPC.Document) {
-            return 20;
-        }
-        if (d97Var.I() != null || d97Var.Y != null) {
-            i = i2;
-        }
-        g97 g97Var = l97Var.d;
-        g97Var.z1();
-        return g97Var.R.get(i);
     }
 }

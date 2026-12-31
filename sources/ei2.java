@@ -1,38 +1,80 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class ei2 implements ax9 {
+    public final fi2 a;
+    public final yw9 b;
+    public final int c;
+    public boolean d;
+    public final /* synthetic */ fi2 e;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ei2 implements re, sbf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ii2 b;
-
-    public /* synthetic */ ei2(ii2 ii2Var, byte b) {
-        this.a = b;
-        this.b = ii2Var;
+    public ei2(fi2 fi2Var, fi2 fi2Var2, yw9 yw9Var, int i) {
+        this.e = fi2Var;
+        this.a = fi2Var2;
+        this.b = yw9Var;
+        this.c = i;
     }
 
-    @Override // sbf
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.b.m0((v6f) obj, (View) obj2);
+    @Override // ax9
+    public final int a() {
+        return 0;
     }
 
-    @Override // re
-    public final void u(ze zeVar, int i) {
-        byte b = this.a;
-        ii2 ii2Var = this.b;
-        switch (b) {
-            case 0:
-                ii2Var.n0();
-                break;
-            case 1:
-                ii2Var.finishFragment();
-                break;
-            default:
-                ii2Var.n0();
-                break;
+    public final void b() {
+        if (this.d) {
+            return;
         }
+        fi2 fi2Var = this.e;
+        yq yqVar = fi2Var.h;
+        int[] iArr = fi2Var.b;
+        int i = this.c;
+        yqVar.j(iArr[i], fi2Var.c[i], 0, null, fi2Var.N);
+        this.d = true;
+    }
+
+    @Override // ax9
+    public final boolean j() {
+        fi2 fi2Var = this.e;
+        return !fi2Var.z() && this.b.A(fi2Var.V);
+    }
+
+    @Override // ax9
+    public final int n(long j) {
+        fi2 fi2Var = this.e;
+        if (fi2Var.z()) {
+            return 0;
+        }
+        boolean z = fi2Var.V;
+        yw9 yw9Var = this.b;
+        int x = yw9Var.x(j, z);
+        ji0 ji0Var = fi2Var.P;
+        if (ji0Var != null) {
+            x = Math.min(x, ji0Var.e(this.c + 1) - yw9Var.v());
+        }
+        yw9Var.L(x);
+        if (x > 0) {
+            b();
+        }
+        return x;
+    }
+
+    @Override // ax9
+    public final int p(oj3 oj3Var, ia3 ia3Var, int i) {
+        fi2 fi2Var = this.e;
+        if (fi2Var.z()) {
+            return -3;
+        }
+        ji0 ji0Var = fi2Var.P;
+        yw9 yw9Var = this.b;
+        if (ji0Var != null && ji0Var.e(this.c + 1) <= yw9Var.v()) {
+            return -3;
+        }
+        b();
+        return yw9Var.F(oj3Var, ia3Var, i, fi2Var.V);
+    }
+
+    @Override // ax9
+    public final void c() {
     }
 }

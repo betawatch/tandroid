@@ -1,70 +1,31 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.LinearGradient;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Shader;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rg5 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ View f;
+public final class rg5 extends FrameLayout {
+    public Drawable a;
+    public TextView b;
 
-    public /* synthetic */ rg5(View view, int i, int i2, int i3, int i4, byte b) {
-        this.a = b;
-        this.f = view;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Drawable drawable = this.a;
+        drawable.setBounds(0, getMeasuredHeight() - pm.M(3.0f), getMeasuredWidth(), getMeasuredHeight());
+        drawable.draw(canvas);
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        int i = this.e;
-        int i2 = this.d;
-        int i3 = this.c;
-        int i4 = this.b;
-        View view = this.f;
-        switch (b) {
-            case 0:
-                sg5 sg5Var = (sg5) view;
-                sg5Var.P = so2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i4, i3);
-                sg5Var.Q = so2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
-                sg5Var.J.setColorFilter(new PorterDuffColorFilter(sg5Var.P, PorterDuff.Mode.MULTIPLY));
-                sg5Var.I.setColor(sg5Var.P);
-                sg5Var.r.setColor(sg5Var.Q);
-                sg5Var.N.d(so2.p(sg5Var.Q, 38));
-                sg5Var.invalidate();
-                break;
-            case 1:
-                nh5 nh5Var = (nh5) view;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nh5Var.E0 = so2.f(floatValue, i4, i3);
-                int f = so2.f(floatValue, i2, i);
-                nh5Var.G0 = f;
-                nh5Var.W.setColor(f);
-                if (nh5Var.V > 0.0f) {
-                    nh5Var.invalidate();
-                    break;
-                }
-                break;
-            default:
-                z9b z9bVar = (z9b) view;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                z9bVar.r = so2.f(floatValue2, i4, i3);
-                z9bVar.s = so2.f(floatValue2, i2, i);
-                z9bVar.H = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{z9bVar.r, z9bVar.s}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-                z9bVar.invalidate();
-                break;
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(40.0f), TLObject.FLAG_30));
+    }
+
+    public void setText(String str) {
+        this.b.setText(str);
     }
 }

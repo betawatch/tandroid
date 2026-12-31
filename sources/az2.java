@@ -1,31 +1,40 @@
 // default package
 
-import androidx.car.app.messaging.model.ConversationItem;
-import androidx.car.app.model.CarIcon;
-import androidx.car.app.model.CarText;
+import j$.util.DesugarCollections;
+import j$.util.Objects;
+import java.io.File;
+import java.io.FilenameFilter;
 import java.util.ArrayList;
-import java.util.List;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class az2 {
-    public final String a;
-    public final CarText b;
-    public final gh8 c;
-    public final CarIcon d;
-    public final boolean e;
-    public List f;
-    public final zy2 g;
-    public final ArrayList h;
+public final /* synthetic */ class az2 implements FilenameFilter {
+    public final /* synthetic */ byte a;
 
-    public az2(ConversationItem conversationItem) {
-        this.a = conversationItem.getId();
-        this.b = conversationItem.getTitle();
-        this.c = conversationItem.getSelf();
-        this.d = conversationItem.getIcon();
-        this.e = conversationItem.isGroupConversation();
-        this.g = conversationItem.getConversationCallbackDelegate();
-        this.f = conversationItem.getMessages();
-        this.h = new ArrayList(conversationItem.getActions());
+    public /* synthetic */ az2(byte b) {
+        this.a = b;
+    }
+
+    @Override // java.io.FilenameFilter
+    public final boolean accept(File file, String str) {
+        switch (this.a) {
+            case 0:
+                return str.startsWith("aqs.");
+            case 1:
+                return str.startsWith(".ae");
+            case 2:
+                Object[] objArr = {"trigger-type-anomaly", "trigger-type-oom"};
+                ArrayList arrayList = new ArrayList(2);
+                for (int i = 0; i < 2; i++) {
+                    Object obj = objArr[i];
+                    Objects.requireNonNull(obj);
+                    arrayList.add(obj);
+                }
+                return DesugarCollections.unmodifiableList(arrayList).contains(str);
+            case 3:
+                return str.startsWith("event");
+            default:
+                return str.startsWith("event") && !str.endsWith("_");
+        }
     }
 }

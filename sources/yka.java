@@ -1,249 +1,88 @@
 // default package
 
+import android.content.Context;
+import android.graphics.drawable.GradientDrawable;
+import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.util.LongSparseArray;
 import android.view.View;
-import android.widget.TableRow;
-import android.widget.TextView;
-import java.util.ArrayList;
+import android.widget.FrameLayout;
 import java.util.HashSet;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.g0;
-import org.telegram.ui.Components.i0;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.SessionsActivity;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yka implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class yka extends FrameLayout implements tue {
+    public final wue a;
+    public final f09 b;
+    public final View c;
 
-    public /* synthetic */ yka(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public yka(int i, Context context, boolean z, wue wueVar, d5a d5aVar) {
+        super(context);
+        this.a = wueVar;
+        f09 f09Var = new f09(context, wueVar);
+        f09Var.I0 = true;
+        this.b = f09Var;
+        int i2 = ave.c6;
+        rq9 d0 = ave.d0(ave.u0(i2, wueVar), 2, -1);
+        xve M = bwe.M(i2);
+        f09Var.setBackground(d0);
+        bwe.j(f09Var, d0, null, M, wueVar);
+        addView(f09Var, g2i.c(-2.0f, -1));
+        View view = new View(context);
+        this.c = view;
+        GradientDrawable.Orientation orientation = GradientDrawable.Orientation.TOP_BOTTOM;
+        int i3 = ave.X5;
+        view.setBackground(new GradientDrawable(orientation, new int[]{ave.q1(0.4f, ave.u0(i3, wueVar)), ave.u0(i3, wueVar)}));
+        addView(view, g2i.c(60.0f, -1));
+        k61 k61Var = new k61(wueVar, context, true);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) rf6.M0(z ? 2131747930 : 2131747928, null));
+        spannableStringBuilder.append((CharSequence) " ");
+        SpannableString spannableString = new SpannableString("l");
+        spannableString.setSpan(new fn2(R.drawable.msg_mini_lock2, 0), 0, 1, 33);
+        spannableStringBuilder.append((CharSequence) spannableString);
+        k61Var.i(spannableStringBuilder, false, true);
+        addView(k61Var, g2i.d(-1, 48.0f, 48, 14.0f, 38.0f, 14.0f, 0.0f));
+        k61Var.setOnClickListener(new nea(d5aVar, (byte) 3));
+        aa6 aa6Var = new aa6(context, wueVar);
+        aa6Var.setTextSize(1, 13.0f);
+        aa6Var.setTextAlignment(4);
+        aa6Var.setGravity(17);
+        bwe.X(aa6Var, ave.A6, wueVar);
+        bwe.G(aa6Var, ave.h6, wueVar);
+        aa6Var.setLineSpacing(pm.M(3.0f), 1.0f);
+        SpannableStringBuilder S2 = pm.S2(rf6.M0(z ? 2131747929 : 2131747927, null), -1, 2, new d5a(d5aVar, (byte) 21), null);
+        SpannableString spannableString2 = new SpannableString(String.valueOf(gg7.w1(i).r4.j2.f()));
+        spannableString2.setSpan(new xef(pm.o()), 0, spannableString2.length(), 33);
+        aa6Var.setText(pm.L2(S2, spannableString2, "%s"));
+        addView(aa6Var, g2i.d(-1, -2.0f, 49, 24.0f, 96.0f, 24.0f, 12.0f));
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        e R;
-        byte b = this.a;
-        byte b2 = 0;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                SessionsActivity sessionsActivity = ((zka) obj).f;
-                if (sessionsActivity.getParentActivity() != null) {
-                    if (sessionsActivity.getParentActivity().checkSelfPermission("android.permission.CAMERA") != 0) {
-                        sessionsActivity.getParentActivity().requestPermissions(new String[]{"android.permission.CAMERA"}, 34);
-                        break;
-                    } else {
-                        cc1.r0(sessionsActivity.getParentActivity(), 2, new xka(sessionsActivity));
-                        break;
-                    }
+    @Override // tue
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(ave.X5));
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(145.0f), TLObject.FLAG_30));
+    }
+
+    @Override // tue
+    public final void updateColors() {
+        wue wueVar = this.a;
+        View view = this.c;
+        if (view != null) {
+            try {
+                if (view.getBackground() instanceof GradientDrawable) {
+                    GradientDrawable gradientDrawable = (GradientDrawable) view.getBackground();
+                    int i = ave.X5;
+                    gradientDrawable.setColors(new int[]{ave.q1(0.4f, ave.u0(i, wueVar)), ave.u0(i, wueVar)});
                 }
-                break;
-            case 1:
-                voa voaVar = (voa) ((xz3) obj).w;
-                ArrayList arrayList = voaVar.s;
-                if (!arrayList.isEmpty()) {
-                    voaVar.r = TextUtils.join(" ", arrayList).toString();
-                    voaVar.n = false;
-                    voaVar.d();
-                    voaVar.x = null;
-                    if (voaVar.b != 0) {
-                        voaVar.b = (byte) 0;
-                        uoa uoaVar = voaVar.L;
-                        if (uoaVar != null) {
-                            ((ik3) uoaVar).g(0);
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 2:
-                e eVar = ((bra) obj).f.k1;
-                if (eVar != null && eVar.getParentLayout() != null) {
-                    ((ActionBarLayout) eVar.getParentLayout()).p();
-                    break;
-                }
-                break;
-            case 3:
-                ((l8a) obj).run();
-                break;
-            case 4:
-                rsa rsaVar = (rsa) obj;
-                if (rsaVar.d != null) {
-                    int intValue = ((Integer) view.getTag()).intValue();
-                    psa psaVar = rsaVar.d;
-                    int i = rsaVar.c[intValue];
-                    dc7 dc7Var = rsaVar.b[intValue];
-                    vl4 vl4Var = ((tl4) ((nk4) psaVar).a).d;
-                    SpannableStringBuilder[] spannableStringBuilderArr = vl4.w0;
-                    vl4Var.e(i, rsaVar, dc7Var, intValue);
-                    break;
-                }
-                break;
-            case 5:
-                ((rua) obj).i0();
-                break;
-            case 6:
-                jva jvaVar = (jva) obj;
-                if (!jvaVar.y.f && jvaVar.H.f) {
-                    if (jvaVar.x.f) {
-                        gva gvaVar = jvaVar.a;
-                        int i2 = jvaVar.b;
-                        c6 c6Var = gvaVar.n0;
-                        if (c6Var != null) {
-                            c6Var.b(i2);
-                            break;
-                        }
-                    } else if (jvaVar.c == iva.b) {
-                        nm.F3(4.0f, jvaVar, null);
-                        break;
-                    }
-                }
-                break;
-            case 7:
-                ((a1b) obj).dismiss();
-                break;
-            case 8:
-                ((TableRow) obj).performClick();
-                break;
-            case 9:
-                ((k2b) obj).run();
-                break;
-            case 10:
-                ((k2b) obj).run();
-                break;
-            case 11:
-                a4b a4bVar = (a4b) obj;
-                new b9b(a4bVar.b, a4bVar.g).show();
-                break;
-            case 12:
-                ((t4b) obj).dismiss();
-                break;
-            case 13:
-                ((o7b) obj).run();
-                break;
-            case 14:
-                if (((z8b) ((ys0) obj).d).e > 0 && (R = LaunchActivity.R()) != null) {
-                    ai0 ai0Var = new ai0();
-                    ai0Var.a = true;
-                    R.showAsSheet(new l9b(), ai0Var);
-                    break;
-                }
-                break;
-            case 15:
-                ((zbb) obj).dismiss();
-                e R2 = LaunchActivity.R();
-                if (R2 != null) {
-                    R2.showDialog(new dv8(R2, 14, false));
-                    break;
-                }
-                break;
-            case 16:
-                ((scb) obj).b.getImageReceiver().u0(false);
-                break;
-            case 17:
-                nm.i3((l8a) obj, 100L);
-                break;
-            case 18:
-                kdb kdbVar = (kdb) obj;
-                TextView textView = kdbVar.I;
-                TextView textView2 = kdbVar.H;
-                uu8 uu8Var = kdbVar.J;
-                if (uu8Var.getVisibility() != 0 || !uu8Var.y.isEnabled()) {
-                    if (textView2.getVisibility() == 0 && textView2.isEnabled()) {
-                        textView2.performClick();
-                        break;
-                    } else if (textView.getVisibility() == 0 && textView.isEnabled()) {
-                        textView.performClick();
-                        break;
-                    }
-                } else {
-                    uu8Var.performClick();
-                    break;
-                }
-                break;
-            case 19:
-                seb sebVar = (seb) obj;
-                LongSparseArray longSparseArray = sebVar.n;
-                yc4 yc4Var = (yc4) view.getParent();
-                juc stickerSet = yc4Var.getStickerSet();
-                if (stickerSet != null && sebVar.h.indexOfKey(stickerSet.set.id) < 0 && longSparseArray.indexOfKey(stickerSet.set.id) < 0) {
-                    if (yc4Var.r) {
-                        longSparseArray.put(stickerSet.set.id, stickerSet);
-                        ((v4f) sebVar.e.b).h(yc4Var.getStickerSet());
-                        break;
-                    } else {
-                        sebVar.F(stickerSet, yc4Var);
-                        break;
-                    }
-                }
-                break;
-            case 20:
-                ((oib) obj).onBackPressed();
-                break;
-            case 21:
-                yib yibVar = (yib) obj;
-                yibVar.onClick(yibVar.b);
-                break;
-            case 22:
-                jjb jjbVar = (jjb) ((m98) obj).h;
-                if (jjbVar != null) {
-                    jjbVar.run();
-                    break;
-                }
-                break;
-            case 23:
-                ulb ulbVar = (ulb) obj;
-                ulbVar.b.x1.animate().alpha(0.0f).setDuration(150L).setListener(new emb(ulbVar, b2)).start();
-                break;
-            case 24:
-                ((vfe) obj).dismiss();
-                break;
-            case 25:
-                y3f y3fVar = (y3f) obj;
-                if (!y3fVar.b0) {
-                    y3fVar.f0.run();
-                }
-                y3fVar.e();
-                break;
-            case 26:
-                g0 g0Var = ((i0) obj).b;
-                g0Var.setText("");
-                nm.J3(g0Var);
-                break;
-            case 27:
-                ((pre) obj).b(true);
-                break;
-            case 28:
-                ((pre) ((ap0) obj).c).b(true);
-                break;
-            default:
-                eve eveVar = (eve) obj;
-                ArrayList arrayList2 = eveVar.f;
-                HashSet hashSet = eveVar.x;
-                if (!hashSet.isEmpty()) {
-                    k2d b22 = eveVar.getMessagesController().b2(Long.valueOf(eveVar.getUserConfig().e()));
-                    ArrayList arrayList3 = new ArrayList();
-                    for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                        if (hashSet.contains(Long.valueOf(((bxb) arrayList2.get(i3)).id))) {
-                            arrayList3.add((bxb) arrayList2.get(i3));
-                        }
-                    }
-                    for (int i4 = 0; i4 < arrayList3.size(); i4++) {
-                        bxb bxbVar = (bxb) arrayList3.get(i4);
-                        eveVar.getMessagesController().f4(bxbVar, false);
-                        eveVar.getMessagesController().e0(bxbVar.id, b22);
-                    }
-                    eveVar.finishFragment();
-                    break;
-                }
-                break;
+            } catch (Exception e) {
+                qe4.g(e, true);
+            }
         }
     }
 }

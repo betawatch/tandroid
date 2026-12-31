@@ -1,22 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class s80 implements s08 {
-    public static final s80 a = new s80();
-    public static final lf4 b = lf4.c("platform");
-    public static final lf4 c = lf4.c("version");
-    public static final lf4 d = lf4.c("buildVersion");
-    public static final lf4 e = lf4.c("jailbroken");
-
-    @Override // s64
-    public final void a(Object obj, Object obj2) {
-        v13 v13Var = (v13) obj;
-        t08 t08Var = (t08) obj2;
-        t08Var.e(b, ((ob0) v13Var).a);
-        ob0 ob0Var = (ob0) v13Var;
-        t08Var.a(c, ob0Var.b);
-        t08Var.a(d, ob0Var.c);
-        t08Var.d(e, ob0Var.d);
-    }
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class s80 extends h79 {
+    public boolean d;
+    public int e;
 }

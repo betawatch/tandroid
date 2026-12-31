@@ -1,381 +1,160 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.res.Resources;
-import android.view.View;
-import com.google.android.gms.cast.CastDevice;
-import com.google.android.gms.cast.MediaInfo;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.android.gms.tasks.Tasks;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Iterator;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
+import android.os.Build;
+import android.telephony.TelephonyManager;
+import android.util.SparseArray;
+import java.net.MalformedURLException;
+import java.net.URL;
+import java.util.Calendar;
+import java.util.HashMap;
 import java.util.Locale;
-import java.util.Set;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.TimeZone;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class ue1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+public final class ue1 implements kcf {
+    public final bn3 a;
+    public final ConnectivityManager b;
+    public final Context c;
+    public final URL d;
+    public final wj2 e;
+    public final wj2 f;
 
-    public ue1(kq6 kq6Var, ve1 ve1Var, t97 t97Var, p97 p97Var) {
-        this.a = (byte) 0;
-        this.e = kq6Var;
-        this.b = ve1Var;
-        this.c = t97Var;
-        this.d = p97Var;
+    public ue1(Context context, wj2 wj2Var, wj2 wj2Var2) {
+        h06 h06Var = new h06();
+        e70 e70Var = e70.a;
+        h06Var.a(ui0.class, e70Var);
+        h06Var.a(v90.class, e70Var);
+        l70 l70Var = l70.a;
+        h06Var.a(ei6.class, l70Var);
+        h06Var.a(ac0.class, l70Var);
+        f70 f70Var = f70.a;
+        h06Var.a(oj2.class, f70Var);
+        h06Var.a(w90.class, f70Var);
+        d70 d70Var = d70.a;
+        h06Var.a(kl.class, d70Var);
+        h06Var.a(t90.class, d70Var);
+        k70 k70Var = k70.a;
+        h06Var.a(bi6.class, k70Var);
+        h06Var.a(zb0.class, k70Var);
+        g70 g70Var = g70.a;
+        h06Var.a(iq2.class, g70Var);
+        h06Var.a(x90.class, g70Var);
+        j70 j70Var = j70.a;
+        h06Var.a(s94.class, j70Var);
+        h06Var.a(sb0.class, j70Var);
+        i70 i70Var = i70.a;
+        h06Var.a(r94.class, i70Var);
+        h06Var.a(rb0.class, i70Var);
+        m70 m70Var = m70.a;
+        h06Var.a(bp7.class, m70Var);
+        h06Var.a(cc0.class, m70Var);
+        h70 h70Var = h70.a;
+        h06Var.a(s84.class, h70Var);
+        h06Var.a(qb0.class, h70Var);
+        h06Var.d = true;
+        this.a = new bn3((Object) h06Var, (byte) 14);
+        this.c = context;
+        this.b = (ConnectivityManager) context.getSystemService("connectivity");
+        this.d = b(y61.c);
+        this.e = wj2Var2;
+        this.f = wj2Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:6:0x0026, code lost:
+    public static URL b(String str) {
+        try {
+            return new URL(str);
+        } catch (MalformedURLException e) {
+            throw new IllegalArgumentException(c50.i("Invalid url: ", str), e);
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:34:0x00a8, code lost:
     
-        if (r2.isEmpty() == false) goto L9;
+        if (((zo7) zo7.a.get(r0)) != null) goto L21;
      */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x00b0  */
+    /* JADX WARN: Removed duplicated region for block: B:28:0x010f  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    private final void a() {
-        String str;
-        mni mniVar;
-        n3i n3iVar = (n3i) this.b;
-        cz czVar = (cz) this.c;
-        enh enhVar = (enh) this.d;
-        String str2 = (String) this.e;
-        zzf zzfVar = (zzf) czVar.c;
-        zzfVar.c = enhVar;
-        vyh vyhVar = (vyh) zzfVar.b;
-        if (vyhVar != null) {
-            str = vyhVar.d;
-            int i = ksh.a;
-            if (str != null) {
+    public final ob0 a(ob0 ob0Var) {
+        int type;
+        int subtype;
+        HashMap hashMap;
+        NetworkInfo activeNetworkInfo = this.b.getActiveNetworkInfo();
+        nb0 c = ob0Var.c();
+        int i = Build.VERSION.SDK_INT;
+        HashMap hashMap2 = (HashMap) c.h;
+        if (hashMap2 == null) {
+            une.b("Property \"autoMetadata\" has not been set");
+            return null;
+        }
+        hashMap2.put("sdk-version", String.valueOf(i));
+        c.a("model", Build.MODEL);
+        c.a("hardware", Build.HARDWARE);
+        c.a("device", Build.DEVICE);
+        c.a("product", Build.PRODUCT);
+        c.a("os-uild", Build.ID);
+        c.a("manufacturer", Build.MANUFACTURER);
+        c.a("fingerprint", Build.FINGERPRINT);
+        Calendar.getInstance();
+        long offset = TimeZone.getDefault().getOffset(Calendar.getInstance().getTimeInMillis()) / 1000;
+        HashMap hashMap3 = (HashMap) c.h;
+        if (hashMap3 == null) {
+            une.b("Property \"autoMetadata\" has not been set");
+            return null;
+        }
+        hashMap3.put("tz-offset", String.valueOf(offset));
+        int i2 = -1;
+        if (activeNetworkInfo == null) {
+            SparseArray sparseArray = ap7.a;
+            type = -1;
+        } else {
+            type = activeNetworkInfo.getType();
+        }
+        HashMap hashMap4 = (HashMap) c.h;
+        if (hashMap4 == null) {
+            une.b("Property \"autoMetadata\" has not been set");
+            return null;
+        }
+        hashMap4.put("net-type", String.valueOf(type));
+        if (activeNetworkInfo != null) {
+            subtype = activeNetworkInfo.getSubtype();
+            if (subtype == -1) {
+                SparseArray sparseArray2 = zo7.a;
+                subtype = 100;
             }
-        }
-        str = "NA";
-        odf odfVar = new odf();
-        odfVar.a = n3iVar.a;
-        odfVar.b = n3iVar.b;
-        synchronized (n3i.class) {
-            mniVar = n3i.j;
-            if (mniVar == null) {
-                hj6 a = mgh.a(Resources.getSystem().getConfiguration());
-                Object[] objArr = new Object[4];
-                int i2 = 0;
-                int i3 = 0;
-                while (i2 < a.a.size()) {
-                    Locale locale = a.a.get(i2);
-                    r75 r75Var = ep2.a;
-                    String languageTag = locale.toLanguageTag();
-                    languageTag.getClass();
-                    int i4 = i3 + 1;
-                    int length = objArr.length;
-                    if (length < i4) {
-                        int i5 = length + (length >> 1) + 1;
-                        if (i5 < i4) {
-                            i5 = Integer.highestOneBit(i3) << 1;
-                        }
-                        if (i5 < 0) {
-                            i5 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                        }
-                        objArr = Arrays.copyOf(objArr, i5);
-                    }
-                    objArr[i3] = languageTag;
-                    i2++;
-                    i3 = i4;
-                }
-                mniVar = dli.m(i3, objArr);
-                n3i.j = mniVar;
+            hashMap = (HashMap) c.h;
+            if (hashMap != null) {
+                une.b("Property \"autoMetadata\" has not been set");
+                return null;
             }
-        }
-        odfVar.e = mniVar;
-        odfVar.h = Boolean.TRUE;
-        odfVar.d = str;
-        odfVar.c = str2;
-        odfVar.f = n3iVar.f.isSuccessful() ? (String) n3iVar.f.getResult() : n3iVar.d.a();
-        odfVar.j = 10;
-        odfVar.k = Integer.valueOf(n3iVar.h);
-        czVar.d = odfVar;
-        n3iVar.c.a(czVar);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:6:0x0026, code lost:
-    
-        if (r2.isEmpty() == false) goto L9;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    private final void b() {
-        String str;
-        hlg hlgVar;
-        v9i v9iVar = (v9i) this.b;
-        cz czVar = (cz) this.c;
-        yyh yyhVar = (yyh) this.d;
-        String str2 = (String) this.e;
-        qq qqVar = (qq) czVar.c;
-        qqVar.b = yyhVar;
-        y6i y6iVar = (y6i) qqVar.a;
-        if (y6iVar != null) {
-            str = y6iVar.d;
-            int i = tgi.a;
-            if (str != null) {
+            hashMap.put("mobile-subtype", String.valueOf(subtype));
+            c.a("country", Locale.getDefault().getCountry());
+            c.a("locale", Locale.getDefault().getLanguage());
+            Context context = this.c;
+            String simOperator = ((TelephonyManager) context.getSystemService("phone")).getSimOperator();
+            if (simOperator == null) {
+                simOperator = "";
             }
-        }
-        str = "NA";
-        odf odfVar = new odf();
-        odfVar.a = v9iVar.a;
-        odfVar.b = v9iVar.b;
-        synchronized (v9i.class) {
-            hlgVar = v9i.k;
-            if (hlgVar == null) {
-                hj6 a = mgh.a(Resources.getSystem().getConfiguration());
-                Object[] objArr = new Object[4];
-                int i2 = 0;
-                int i3 = 0;
-                while (i2 < a.a.size()) {
-                    Locale locale = a.a.get(i2);
-                    r75 r75Var = ep2.a;
-                    String languageTag = locale.toLanguageTag();
-                    languageTag.getClass();
-                    int i4 = i3 + 1;
-                    int length = objArr.length;
-                    if (length < i4) {
-                        int i5 = length + (length >> 1) + 1;
-                        if (i5 < i4) {
-                            i5 = Integer.highestOneBit(i3) << 1;
-                        }
-                        if (i5 < 0) {
-                            i5 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                        }
-                        objArr = Arrays.copyOf(objArr, i5);
-                    }
-                    objArr[i3] = languageTag;
-                    i2++;
-                    i3 = i4;
-                }
-                eig eigVar = nig.f;
-                hlgVar = i3 == 0 ? hlg.r : new hlg(i3, objArr);
-                v9i.k = hlgVar;
+            c.a("mcc_mnc", simOperator);
+            try {
+                i2 = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode;
+            } catch (PackageManager.NameNotFoundException e) {
+                b3i.b("CctTransportBackend", "Unable to find version code for package", e);
             }
+            c.a("application_build", Integer.toString(i2));
+            return c.b();
         }
-        odfVar.e = hlgVar;
-        odfVar.h = Boolean.TRUE;
-        odfVar.d = str;
-        odfVar.c = str2;
-        odfVar.f = v9iVar.f.isSuccessful() ? (String) v9iVar.f.getResult() : v9iVar.d.a();
-        odfVar.j = 10;
-        odfVar.k = Integer.valueOf(v9iVar.h);
-        czVar.d = odfVar;
-        v9iVar.c.a(czVar);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0033, code lost:
-    
-        if (r7.isEmpty() == false) goto L11;
-     */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        byte b;
-        Task task;
-        String str;
-        sjg sjgVar;
-        hka hkaVar = null;
-        int i = 0;
-        switch (this.a) {
-            case 0:
-                we1 we1Var = (we1) ((kq6) this.e).b;
-                t97 t97Var = (t97) this.c;
-                ve1 ve1Var = (ve1) this.b;
-                if (ve1Var != null) {
-                    we1Var.T = true;
-                    ve1Var.b.c(false);
-                    we1Var.T = false;
-                }
-                if (t97Var.isEnabled() && t97Var.hasSubMenu()) {
-                    ((p97) this.d).q(t97Var, null, 4);
-                    return;
-                }
-                return;
-            case 1:
-                h3g.h((View) this.b, (m3g) this.c, (ul9) this.d);
-                ((ValueAnimator) this.e).start();
-                return;
-            case 2:
-                xhg xhgVar = (xhg) this.b;
-                v37 v37Var = (v37) this.c;
-                v37 v37Var2 = (v37) this.d;
-                kb1 kb1Var = (kb1) this.e;
-                xjg xjgVar = xhgVar.a;
-                xjgVar.getClass();
-                zl6 zl6Var = xjg.i;
-                Set set = xjgVar.b;
-                if (new HashSet(set).isEmpty()) {
-                    zl6Var.b("No need to prepare transfer without any callback", new Object[0]);
-                    kb1Var.a();
-                    return;
-                }
-                if (v37Var.l != 1) {
-                    zl6Var.b("No need to prepare transfer when transferring from local", new Object[0]);
-                    kb1Var.a();
-                    return;
-                }
-                sj9 a = xjgVar.a();
-                if (a == null || !a.h()) {
-                    zl6Var.b("No need to prepare transfer when there is no media session", new Object[0]);
-                    kb1Var.a();
-                    return;
-                }
-                zl6Var.b("Prepare route transfer for changing endpoint", new Object[0]);
-                if (v37Var2.l == 0) {
-                    dbi.a(f7i.k0);
-                    b = 1;
-                } else {
-                    b = CastDevice.b(v37Var2.s) == null ? (byte) 3 : (byte) 2;
-                }
-                xjgVar.e = b;
-                xjgVar.g = kb1Var;
-                zl6Var.b("notify transferring with type = %d", Integer.valueOf(b));
-                Iterator it = new HashSet(set).iterator();
-                while (it.hasNext()) {
-                    tsh tshVar = (tsh) it.next();
-                    byte b2 = xjgVar.e;
-                    switch (tshVar.a) {
-                        case 0:
-                            zxh.j.b("onTransferring with type = %d", Integer.valueOf(b2));
-                            zxh zxhVar = (zxh) tshVar.b;
-                            zxhVar.i = true;
-                            zxhVar.c();
-                            s9i b3 = zxhVar.c.b(zxhVar.g);
-                            g9i m = h9i.m(b3.d());
-                            m.c();
-                            h9i.v((h9i) m.b, b2);
-                            b3.e((h9i) m.a());
-                            zxhVar.a.a((u9i) b3.a(), ex7.G3);
-                            break;
-                        default:
-                            so8 so8Var = new so8(10);
-                            vn2 vn2Var = (vn2) tshVar.b;
-                            so8Var.c = Boolean.valueOf(((scg) vn2Var.c).c == 2);
-                            vn2.O(vn2Var, new rni(so8Var));
-                            gni P = vn2Var.P();
-                            ubg ubgVar = new ubg(new z10(b2));
-                            ubgVar.c = P.h;
-                            P.c.add(ubgVar);
-                            break;
-                    }
-                }
-                xjgVar.h = null;
-                ryh.e("Must be called from the main thread.");
-                if (a.w()) {
-                    a.g = new TaskCompletionSource();
-                    sj9.k.b("create SessionState with cached mediaInfo and mediaStatus", new Object[0]);
-                    MediaInfo d = a.d();
-                    v77 e = a.e();
-                    if (d != null && e != null) {
-                        Boolean bool = Boolean.TRUE;
-                        long a2 = a.a();
-                        r17 r17Var = e.P;
-                        double d2 = e.d;
-                        if (Double.compare(d2, 2.0d) > 0 || Double.compare(d2, 0.5d) < 0) {
-                            ej6.j("playbackRate must be between PLAYBACK_RATE_MIN and PLAYBACK_RATE_MAX");
-                            return;
-                        }
-                        hkaVar = new hka(new z07(d, r17Var, bool, a2, d2, e.w, e.I, null, null, null, null, 0L), null);
-                    }
-                    TaskCompletionSource taskCompletionSource = a.g;
-                    if (hkaVar != null) {
-                        taskCompletionSource.setResult(hkaVar);
-                    } else {
-                        taskCompletionSource.setException(new peg());
-                    }
-                    task = a.g.getTask();
-                } else {
-                    task = Tasks.forException(new peg());
-                }
-                task.addOnSuccessListener(new ovf((Object) xjgVar, (byte) 6)).addOnFailureListener(new whe(xjgVar, (byte) 12));
-                xjgVar.c.postDelayed(xjgVar.d, 10000L);
-                return;
-            case 3:
-                a();
-                return;
-            case 4:
-                b();
-                return;
-            default:
-                mki mkiVar = (mki) this.b;
-                cz czVar = (cz) this.c;
-                kbi kbiVar = (kbi) this.d;
-                String str2 = (String) this.e;
-                sve sveVar = (sve) czVar.c;
-                sveVar.c = kbiVar;
-                vii viiVar = (vii) sveVar.b;
-                if (viiVar != null) {
-                    str = viiVar.d;
-                    int i2 = aih.a;
-                    if (str != null) {
-                        break;
-                    }
-                }
-                str = "NA";
-                odf odfVar = new odf();
-                odfVar.a = mkiVar.a;
-                odfVar.b = mkiVar.b;
-                synchronized (mki.class) {
-                    sjgVar = mki.k;
-                    if (sjgVar == null) {
-                        hj6 a3 = mgh.a(Resources.getSystem().getConfiguration());
-                        Object[] objArr = new Object[4];
-                        int i3 = 0;
-                        while (i < a3.a.size()) {
-                            Locale locale = a3.a.get(i);
-                            r75 r75Var = ep2.a;
-                            String languageTag = locale.toLanguageTag();
-                            languageTag.getClass();
-                            int i4 = i3 + 1;
-                            int length = objArr.length;
-                            if (length < i4) {
-                                int i5 = length + (length >> 1) + 1;
-                                if (i5 < i4) {
-                                    i5 = Integer.highestOneBit(i3) << 1;
-                                }
-                                if (i5 < 0) {
-                                    i5 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                                }
-                                objArr = Arrays.copyOf(objArr, i5);
-                            }
-                            objArr[i3] = languageTag;
-                            i++;
-                            i3 = i4;
-                        }
-                        sjgVar = dgg.m(i3, objArr);
-                        mki.k = sjgVar;
-                    }
-                }
-                odfVar.e = sjgVar;
-                odfVar.h = Boolean.TRUE;
-                odfVar.d = str;
-                odfVar.c = str2;
-                odfVar.f = mkiVar.f.isSuccessful() ? (String) mkiVar.f.getResult() : mkiVar.d.a();
-                odfVar.j = 10;
-                odfVar.k = Integer.valueOf(mkiVar.h);
-                czVar.d = odfVar;
-                mkiVar.c.a(czVar);
-                return;
+        SparseArray sparseArray3 = zo7.a;
+        subtype = 0;
+        hashMap = (HashMap) c.h;
+        if (hashMap != null) {
         }
-    }
-
-    public /* synthetic */ ue1(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
     }
 }

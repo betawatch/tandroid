@@ -1,21 +1,29 @@
 package j$.util.stream;
 
-import j$.util.function.Consumer$-CC;
-import java.util.function.Consumer;
+import j$.util.function.IntConsumer$-CC;
+import java.util.function.IntConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class i7 extends j7 implements Consumer {
-    public final Object[] b = new Object[128];
+public final class i7 extends k7 implements IntConsumer {
+    public final int[] c = new int[128];
 
-    @Override // java.util.function.Consumer
-    public final void accept(Object obj) {
-        int i = this.a;
-        this.a = i + 1;
-        this.b[i] = obj;
+    @Override // j$.util.stream.k7
+    public final void a(Object obj, long j) {
+        IntConsumer intConsumer = (IntConsumer) obj;
+        for (int i = 0; i < j; i++) {
+            intConsumer.accept(this.c[i]);
+        }
     }
 
-    public final /* synthetic */ Consumer andThen(Consumer consumer) {
-        return Consumer$-CC.$default$andThen(this, consumer);
+    @Override // java.util.function.IntConsumer
+    public final void accept(int i) {
+        int i2 = this.b;
+        this.b = i2 + 1;
+        this.c[i2] = i;
+    }
+
+    public final /* synthetic */ IntConsumer andThen(IntConsumer intConsumer) {
+        return IntConsumer$-CC.$default$andThen(this, intConsumer);
     }
 }

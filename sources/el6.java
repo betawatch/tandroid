@@ -1,32 +1,47 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
+import android.animation.ValueAnimator;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class el6 extends c4 {
-    public static final Parcelable.Creator<el6> CREATOR = new rli((byte) 15);
-    public final ArrayList a;
-    public final boolean b;
-    public final boolean c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class el6 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ il6 b;
 
-    public el6(ArrayList arrayList, boolean z, boolean z2) {
-        this.a = arrayList;
-        this.b = z;
-        this.c = z2;
+    public /* synthetic */ el6(il6 il6Var, byte b) {
+        this.a = b;
+        this.b = il6Var;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.p(parcel, 1, DesugarCollections.unmodifiableList(this.a));
-        n0i.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        n0i.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        n0i.s(parcel, r);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        il6 il6Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                il6Var.d.setAlpha(floatValue);
+                il6Var.e.setAlpha(floatValue);
+                il6Var.f.setProgress(floatValue);
+                FrameLayout frameLayout = il6Var.x;
+                frameLayout.setAlpha(floatValue);
+                float f = (floatValue * 0.5f) + 0.5f;
+                frameLayout.setScaleX(f);
+                frameLayout.setScaleY(f);
+                break;
+            default:
+                il6Var.getClass();
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                il6Var.f.setProgress(floatValue2);
+                il6Var.d.setAlpha(floatValue2);
+                il6Var.e.setAlpha(floatValue2);
+                FrameLayout frameLayout2 = il6Var.x;
+                frameLayout2.setAlpha(floatValue2);
+                float f2 = (floatValue2 * 0.5f) + 0.5f;
+                frameLayout2.setScaleX(f2);
+                frameLayout2.setScaleY(f2);
+                break;
+        }
     }
 }

@@ -1,117 +1,174 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.tgnet.TLRPC;
+import android.media.MediaRoute2Info;
+import android.media.MediaRouter2;
+import android.os.Bundle;
+import android.os.DeadObjectException;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.os.Messenger;
+import android.os.RemoteException;
+import android.util.Log;
+import android.util.SparseArray;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final /* synthetic */ class xx6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zz6 b;
-    public final /* synthetic */ long c;
+public final class xx6 extends oz6 {
+    public final String f;
+    public final MediaRouter2.RoutingController g;
+    public final Messenger h;
+    public final Messenger i;
+    public final Handler k;
+    public ty6 o;
+    public final /* synthetic */ by6 p;
+    public final SparseArray j = new SparseArray();
+    public final AtomicInteger l = new AtomicInteger(1);
+    public final pt6 m = new pt6(this, 3);
+    public int n = -1;
 
-    public /* synthetic */ xx6(zz6 zz6Var, long j, byte b) {
-        this.a = b;
-        this.b = zz6Var;
-        this.c = j;
+    public xx6(by6 by6Var, MediaRouter2.RoutingController routingController, String str) {
+        this.p = by6Var;
+        this.g = routingController;
+        this.f = str;
+        Messenger n = by6.n(routingController);
+        this.h = n;
+        this.i = n == null ? null : new Messenger(new c1(this));
+        this.k = new Handler(Looper.getMainLooper());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i;
-        byte b = this.a;
-        zz6 zz6Var = this.b;
-        long j = this.c;
-        switch (b) {
-            case 0:
-                sp6 sp6Var = zz6Var.C1;
-                ArrayList arrayList = (ArrayList) sp6Var.f(j);
-                if (arrayList != null) {
-                    for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                        TLRPC.Message message = (TLRPC.Message) arrayList.get(i2);
-                        int i3 = zz6Var.currentAccount;
-                        bn7 a = bn7.a(j, dc7.j2(i3, message, qe2.b0(i3, j), false));
-                        zz6Var.D1.remove(a);
-                        zz6Var.getNotificationCenter().k(72, null, a);
-                    }
-                }
-                sp6Var.l(j);
-                break;
-            case 1:
-                zz6 zz6Var2 = this.b;
-                ArrayList[] arrayListArr = zz6Var2.y0;
-                arrayListArr[0].remove(Long.valueOf(j));
-                zz6Var2.z0[0].remove(Long.valueOf(j));
-                long[] jArr = zz6Var2.t0;
-                ArrayList[] arrayListArr2 = zz6Var2.w0;
-                jArr[0] = zz6Var2.r(arrayListArr2[0], false);
-                zz6Var2.getNotificationCenter().k(65, new Object[0]);
-                zz6Var2.L1(false, arrayListArr2[0], arrayListArr[0], zz6Var2.u0[0], jArr[0], zz6Var2.v0);
-                break;
-            case 2:
-                final long j2 = this.c;
-                int i4 = 0;
-                final zz6 zz6Var3 = this.b;
-                zz6Var3.getClass();
-                double d = 0.0d;
-                try {
-                    SQLiteCursor queryFinalized = zz6Var3.getMessagesStorage().b.queryFinalized(String.format(Locale.US, "SELECT (SELECT mid FROM messages_v2 WHERE uid = %1$d AND out = 1 ORDER BY mid DESC LIMIT 1), (SELECT MAX(+date) FROM messages_v2 WHERE uid = %1$d AND out = 1)", Long.valueOf(j2)), new Object[0]);
-                    if (queryFinalized.next()) {
-                        i4 = queryFinalized.intValue(0);
-                        i = queryFinalized.intValue(1);
-                    } else {
-                        i = 0;
-                    }
-                    queryFinalized.dispose();
-                    if (i4 > 0 && zz6Var3.getUserConfig().H != 0) {
-                        d = i - zz6Var3.getUserConfig().H;
-                    }
-                } catch (Exception e) {
-                    ug4.g(e, true);
-                }
-                final double d2 = d;
-                nm.h3(new Runnable() { // from class: vx6
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        zz6 zz6Var4;
-                        long j3;
-                        mvc mvcVar;
-                        int i5 = 0;
-                        while (true) {
-                            zz6Var4 = zz6.this;
-                            int size = zz6Var4.m1.size();
-                            j3 = j2;
-                            if (i5 >= size) {
-                                mvcVar = null;
-                                break;
-                            }
-                            mvcVar = (mvc) zz6Var4.m1.get(i5);
-                            if (mvcVar.peer.user_id == j3) {
-                                break;
-                            } else {
-                                i5++;
-                            }
-                        }
-                        if (mvcVar == null) {
-                            mvcVar = new mvc();
-                            llc llcVar = new llc();
-                            mvcVar.peer = llcVar;
-                            llcVar.user_id = j3;
-                            zz6Var4.m1.add(mvcVar);
-                        }
-                        mvcVar.rating = Math.exp(d2 / zz6Var4.getMessagesController().X2) + mvcVar.rating;
-                        Collections.sort(zz6Var4.m1, new wf6((byte) 12));
-                        zz6Var4.getMessagesStorage().a.b(new py6(zz6Var4, j3, 0, mvcVar.rating));
-                        zz6Var4.getNotificationCenter().k(ex7.U0, new Object[0]);
-                    }
-                });
-                break;
-            default:
-                zz6Var.t1.l(j);
-                break;
+    @Override // pz6
+    public final void d() {
+        this.g.release();
+    }
+
+    @Override // pz6
+    public final void f(int i) {
+        MediaRouter2.RoutingController routingController = this.g;
+        if (routingController == null) {
+            return;
+        }
+        routingController.setVolume(i);
+        this.n = i;
+        Handler handler = this.k;
+        pt6 pt6Var = this.m;
+        handler.removeCallbacks(pt6Var);
+        handler.postDelayed(pt6Var, 1000L);
+    }
+
+    @Override // pz6
+    public final void i(int i) {
+        MediaRouter2.RoutingController routingController = this.g;
+        if (routingController == null) {
+            return;
+        }
+        int i2 = this.n;
+        if (i2 < 0) {
+            i2 = routingController.getVolume();
+        }
+        int max = Math.max(0, Math.min(i2 + i, this.g.getVolumeMax()));
+        this.n = max;
+        this.g.setVolume(max);
+        Handler handler = this.k;
+        pt6 pt6Var = this.m;
+        handler.removeCallbacks(pt6Var);
+        handler.postDelayed(pt6Var, 1000L);
+    }
+
+    @Override // oz6
+    public final void m(String str) {
+        if (str == null || str.isEmpty()) {
+            Log.w("MR2Provider", "onAddMemberRoute: Ignoring null or empty routeId.");
+            return;
+        }
+        MediaRoute2Info o = this.p.o(str);
+        if (o == null) {
+            Log.w("MR2Provider", "onAddMemberRoute: Specified route not found. routeId=".concat(str));
+        } else {
+            this.g.selectRoute(o);
+        }
+    }
+
+    @Override // oz6
+    public final void n(String str) {
+        if (str == null || str.isEmpty()) {
+            Log.w("MR2Provider", "onRemoveMemberRoute: Ignoring null or empty routeId.");
+            return;
+        }
+        MediaRoute2Info o = this.p.o(str);
+        if (o == null) {
+            Log.w("MR2Provider", "onRemoveMemberRoute: Specified route not found. routeId=".concat(str));
+        } else {
+            this.g.deselectRoute(o);
+        }
+    }
+
+    @Override // oz6
+    public final void o(List list) {
+        if (list == null || list.isEmpty()) {
+            Log.w("MR2Provider", "onUpdateMemberRoutes: Ignoring null or empty routeIds.");
+            return;
+        }
+        String str = (String) list.get(0);
+        by6 by6Var = this.p;
+        MediaRoute2Info o = by6Var.o(str);
+        if (o != null) {
+            by6Var.r.transferTo(o);
+            return;
+        }
+        Log.w("MR2Provider", "onUpdateMemberRoutes: Specified route not found. routeId=" + str);
+    }
+
+    public final String p() {
+        ty6 ty6Var = this.o;
+        return ty6Var != null ? ty6Var.d() : this.g.getId();
+    }
+
+    public final void q(int i, String str) {
+        Messenger messenger;
+        MediaRouter2.RoutingController routingController = this.g;
+        if (routingController == null || routingController.isReleased() || (messenger = this.h) == null) {
+            return;
+        }
+        int andIncrement = this.l.getAndIncrement();
+        Message obtain = Message.obtain();
+        obtain.what = 7;
+        obtain.arg1 = andIncrement;
+        Bundle bundle = new Bundle();
+        bundle.putInt("volume", i);
+        bundle.putString("routeId", str);
+        obtain.setData(bundle);
+        obtain.replyTo = this.i;
+        try {
+            messenger.send(obtain);
+        } catch (DeadObjectException unused) {
+        } catch (RemoteException e) {
+            Log.e("MR2Provider", "Could not send control request to service.", e);
+        }
+    }
+
+    public final void r(int i, String str) {
+        Messenger messenger;
+        MediaRouter2.RoutingController routingController = this.g;
+        if (routingController == null || routingController.isReleased() || (messenger = this.h) == null) {
+            return;
+        }
+        int andIncrement = this.l.getAndIncrement();
+        Message obtain = Message.obtain();
+        obtain.what = 8;
+        obtain.arg1 = andIncrement;
+        Bundle bundle = new Bundle();
+        bundle.putInt("volume", i);
+        bundle.putString("routeId", str);
+        obtain.setData(bundle);
+        obtain.replyTo = this.i;
+        try {
+            messenger.send(obtain);
+        } catch (DeadObjectException unused) {
+        } catch (RemoteException e) {
+            Log.e("MR2Provider", "Could not send control request to service.", e);
         }
     }
 }

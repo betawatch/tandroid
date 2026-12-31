@@ -1,103 +1,46 @@
 // default package
 
-import org.telegram.ui.Dictation.DictationAsr;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class lof implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ xc9 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class lof implements ubf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sof b;
-    public final /* synthetic */ String[] c;
-
-    public /* synthetic */ lof(sof sofVar, String[] strArr, byte b) {
-        this.a = b;
-        this.b = sofVar;
-        this.c = strArr;
+    public /* synthetic */ lof(xc9 xc9Var, int i, long j) {
+        this.b = xc9Var;
+        this.d = i;
+        this.c = j;
     }
 
-    @Override // ubf
-    public final void a(Object obj) {
-        rr3 rr3Var;
-        rr3 rr3Var2;
-        vof vofVar;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        String[] strArr = this.c;
-        sof sofVar = this.b;
-        Integer num = (Integer) obj;
+        int i = this.d;
+        long j = this.c;
+        xc9 xc9Var = this.b;
         switch (b) {
             case 0:
-                if (num.intValue() != 0) {
-                    String str = strArr[num.intValue() - 1];
-                    yp3 j0 = DictationAsr.j0(str);
-                    boolean z = (j0 == null || DictationAsr.N(j0)) ? false : true;
-                    DictationAsr.C0(str);
-                    DictationAsr.E(j0, str);
-                    if (z && sofVar.c == 2 && sofVar.e0 == null && sofVar.m0 == null) {
-                        sofVar.T.clear();
-                        sofVar.p();
-                    }
-                    String M = nq3.M(str);
-                    sofVar.t0 = M;
-                    iof iofVar = sofVar.R;
-                    if (iofVar != null) {
-                        iofVar.setLanguage(M);
-                    }
-                    if (sofVar.c == 2 && (rr3Var = sofVar.f) != null) {
-                        rr3Var.m(str);
-                    }
-                    sofVar.v();
-                    break;
-                } else {
-                    DictationAsr.D0(true);
-                    break;
-                }
+                nof nofVar = (nof) xc9Var.c;
+                String str = pjf.a;
+                ua3 ua3Var = ((y74) nofVar).a.s;
+                cl R = ua3Var.R((k37) ua3Var.d.e);
+                ua3Var.V(R, 1018, new qa3(R, i, j));
                 break;
             default:
-                sofVar.getClass();
-                if (num.intValue() != 0) {
-                    String str2 = strArr[num.intValue() - 1];
-                    yp3 j02 = DictationAsr.j0(str2);
-                    boolean z2 = (j02 == null || DictationAsr.N(j02)) ? false : true;
-                    DictationAsr.C0(str2);
-                    DictationAsr.E(j02, str2);
-                    if (z2 && sofVar.c == 2 && (vofVar = sofVar.h) != null) {
-                        sofVar.n = "";
-                        if (vofVar.V1) {
-                            vofVar.D1 = null;
-                        }
-                        vofVar.q0 = "";
-                        vofVar.E1 = -1;
-                        vofVar.r0 = null;
-                        vofVar.u0.clear();
-                        vofVar.a1 = true;
-                        vofVar.J0 = 0.0f;
-                        vofVar.I0 = 0.0f;
-                        vofVar.K0 = 0.0f;
-                        vofVar.L0 = 0.0f;
-                        vofVar.N0 = -1.0f;
-                        vofVar.M0 = -1.0f;
-                        vofVar.P0 = -1.0f;
-                        vofVar.R0 = false;
-                        vofVar.Y0 = 0L;
-                        vofVar.Z0 = 0.0f;
-                        vofVar.G0 = true;
-                        vofVar.f1 = true;
-                        vofVar.invalidate();
-                    }
-                    vof vofVar2 = sofVar.h;
-                    if (vofVar2 != null) {
-                        vofVar2.setLanguage(nq3.M(str2));
-                    }
-                    if (sofVar.c == 2 && (rr3Var2 = sofVar.f) != null) {
-                        rr3Var2.m(str2);
-                    }
-                    sofVar.v();
-                    break;
-                } else {
-                    DictationAsr.D0(true);
-                    break;
-                }
+                nof nofVar2 = (nof) xc9Var.c;
+                String str2 = pjf.a;
+                ua3 ua3Var2 = ((y74) nofVar2).a.s;
+                cl R2 = ua3Var2.R((k37) ua3Var2.d.e);
+                ua3Var2.V(R2, 1021, new qa3(R2, j, i));
                 break;
         }
+    }
+
+    public /* synthetic */ lof(xc9 xc9Var, long j, int i) {
+        this.b = xc9Var;
+        this.c = j;
+        this.d = i;
     }
 }

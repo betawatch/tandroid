@@ -1,31 +1,50 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public class b5c extends y4c {
-    public int msg_id;
-    public g8c peer;
+public final class b5c extends z4c {
+    public final /* synthetic */ byte b;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "inputChannelFromMessage";
+    public /* synthetic */ b5c(byte b) {
+        this.b = b;
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = g8c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.msg_id = inputSerializedData.readInt32(z);
-        this.channel_id = inputSerializedData.readInt64(z);
+    public final String getName() {
+        switch (this.b) {
+            case 0:
+                return "inputPrivacyValueAllowBots";
+            case 1:
+                return "inputPrivacyValueAllowPremium";
+            case 2:
+                return "inputPrivacyValueDisallowAll";
+            case 3:
+                return "inputPrivacyValueDisallowBots";
+            default:
+                return "inputPrivacyValueDisallowContacts";
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1536380829);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
-        outputSerializedData.writeInt64(this.channel_id);
+        switch (this.b) {
+            case 0:
+                outputSerializedData.writeInt32(1515179237);
+                break;
+            case 1:
+                outputSerializedData.writeInt32(2009975281);
+                break;
+            case 2:
+                outputSerializedData.writeInt32(-697604407);
+                break;
+            case 3:
+                outputSerializedData.writeInt32(-991594219);
+                break;
+            default:
+                outputSerializedData.writeInt32(195371015);
+                break;
+        }
     }
 }

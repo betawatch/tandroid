@@ -1,44 +1,59 @@
 // default package
 
-import org.telegram.messenger.camera.CameraController;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class qkb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ skb b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public class qkb extends mkb {
+    public static final int constructor = -653423106;
 
-    public /* synthetic */ qkb(skb skbVar, byte b) {
-        this.a = b;
-        this.b = skbVar;
+    @Override // org.telegram.tgnet.TLObject
+    public String getName() {
+        return "attachMenuBot";
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        skb skbVar = this.b;
-        switch (b) {
-            case 0:
-                rlb rlbVar = skbVar.a;
-                w89 w89Var = rlbVar.G0;
-                if (w89Var != null) {
-                    w89Var.f(false);
-                }
-                if (rlbVar.U1 && rlbVar.V1 && rlbVar.F0 != null) {
-                    rlbVar.j0(false);
-                    CameraController.getInstance().stopVideoRecording(rlbVar.F0.getCameraSessionRecording(), false, false);
-                    break;
-                }
-                break;
-            case 1:
-                skbVar.a.J(1, true);
-                break;
-            case 2:
-                skbVar.a.J(1, true);
-                break;
-            default:
-                skbVar.a.J(1, true);
-                break;
+    @Override // org.telegram.tgnet.TLObject
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.inactive = TLObject.hasFlag(readInt32, 1);
+        this.has_settings = TLObject.hasFlag(this.flags, 2);
+        this.request_write_access = TLObject.hasFlag(this.flags, 4);
+        this.show_in_attach_menu = TLObject.hasFlag(this.flags, 8);
+        this.show_in_side_menu = TLObject.hasFlag(this.flags, 16);
+        this.side_menu_disclaimer_needed = TLObject.hasFlag(this.flags, 32);
+        this.bot_id = inputSerializedData.readInt64(z);
+        this.short_name = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.peer_types = Vector.deserializeEnum(inputSerializedData, new une((byte) 1), z);
         }
+        this.icons = Vector.deserialize(inputSerializedData, new une((byte) 2), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(constructor);
+        int flag = TLObject.setFlag(this.flags, 1, this.inactive);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.has_settings);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.request_write_access);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 8, this.show_in_attach_menu);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 16, this.show_in_side_menu);
+        this.flags = flag5;
+        int flag6 = TLObject.setFlag(flag5, 32, this.side_menu_disclaimer_needed);
+        this.flags = flag6;
+        outputSerializedData.writeInt32(flag6);
+        outputSerializedData.writeInt64(this.bot_id);
+        outputSerializedData.writeString(this.short_name);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            Vector.serializeEnum(outputSerializedData, this.peer_types);
+        }
+        Vector.serialize(outputSerializedData, this.icons);
     }
 }

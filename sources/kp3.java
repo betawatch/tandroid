@@ -1,58 +1,33 @@
 // default package
 
-import org.telegram.ui.Dictation.DictationAsr;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class kp3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ y0f c;
+    public final /* synthetic */ CountDownLatch b;
 
-    public /* synthetic */ kp3(boolean[] zArr, y0f y0fVar, byte b) {
+    public /* synthetic */ kp3(CountDownLatch countDownLatch, byte b) {
         this.a = b;
-        this.b = zArr;
-        this.c = y0fVar;
+        this.b = countDownLatch;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        CountDownLatch countDownLatch = this.b;
+        switch (b) {
             case 0:
-                boolean[] zArr = this.b;
-                y0f y0fVar = this.c;
-                yp3[] yp3VarArr = DictationAsr.a;
-                if (!zArr[0]) {
-                    y0fVar.a(null, null, true);
+                try {
+                    countDownLatch.await(20000L, TimeUnit.MILLISECONDS);
                     break;
+                } catch (InterruptedException unused) {
+                    return;
                 }
-                break;
-            case 1:
-                boolean[] zArr2 = this.b;
-                y0f y0fVar2 = this.c;
-                yp3[] yp3VarArr2 = DictationAsr.a;
-                if (!zArr2[0]) {
-                    y0fVar2.a(null, null, true);
-                    break;
-                }
-                break;
-            case 2:
-                boolean[] zArr3 = this.b;
-                y0f y0fVar3 = this.c;
-                yp3[] yp3VarArr3 = DictationAsr.a;
-                if (!zArr3[0]) {
-                    y0fVar3.a(null, null, true);
-                    break;
-                }
-                break;
             default:
-                boolean[] zArr4 = this.b;
-                y0f y0fVar4 = this.c;
-                yp3[] yp3VarArr4 = DictationAsr.a;
-                if (!zArr4[0]) {
-                    y0fVar4.a(null, null, true);
-                    break;
-                }
+                countDownLatch.countDown();
                 break;
         }
     }

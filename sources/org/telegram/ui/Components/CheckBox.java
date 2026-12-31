@@ -13,7 +13,7 @@ import android.text.TextPaint;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public class CheckBox extends View {
     public static Paint L;
@@ -62,12 +62,12 @@ public class CheckBox extends View {
             paint5.setColor(-1);
             O.setStyle(style);
         }
-        N.setStrokeWidth(nm.M(28.0f));
-        O.setStrokeWidth(nm.M(2.0f));
+        N.setStrokeWidth(pm.M(28.0f));
+        O.setStrokeWidth(pm.M(2.0f));
         TextPaint textPaint = new TextPaint(1);
         this.b = textPaint;
-        textPaint.setTextSize(nm.M(18.0f));
-        textPaint.setTypeface(nm.o());
+        textPaint.setTextSize(pm.M(18.0f));
+        textPaint.setTypeface(pm.o());
         this.a = context.getResources().getDrawable(i).mutate();
     }
 
@@ -92,7 +92,7 @@ public class CheckBox extends View {
         this.w = z;
         ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, "progress", z ? 1.0f : 0.0f);
         this.s = ofFloat;
-        ofFloat.addListener(new dh2((Object) this, (byte) 1));
+        ofFloat.addListener(new qf2((Object) this, (byte) 1));
         this.s.setDuration(300L);
         this.s.start();
     }
@@ -134,7 +134,7 @@ public class CheckBox extends View {
             return;
         }
         if (this.h || this.r != 0.0f) {
-            N.setStrokeWidth(nm.M(this.H + 6));
+            N.setStrokeWidth(pm.M(this.H + 6));
             this.c.eraseColor(0);
             float measuredWidth = getMeasuredWidth() / 2;
             float f = this.r;
@@ -145,23 +145,23 @@ public class CheckBox extends View {
             }
             if (f >= 0.2f) {
                 if (f < 0.4f) {
-                    M2 = nm.M(2.0f) - (((f - 0.2f) * nm.M(2.0f)) / 0.2f);
+                    M2 = pm.M(2.0f) - (((f - 0.2f) * pm.M(2.0f)) / 0.2f);
                 }
                 if (this.h) {
                     L.setColor(1140850688);
-                    canvas.drawCircle(getMeasuredWidth() / 2, getMeasuredHeight() / 2, measuredWidth - nm.M(1.0f), L);
-                    canvas.drawCircle(getMeasuredWidth() / 2, getMeasuredHeight() / 2, measuredWidth - nm.M(1.0f), O);
+                    canvas.drawCircle(getMeasuredWidth() / 2, getMeasuredHeight() / 2, measuredWidth - pm.M(1.0f), L);
+                    canvas.drawCircle(getMeasuredWidth() / 2, getMeasuredHeight() / 2, measuredWidth - pm.M(1.0f), O);
                 }
                 L.setColor(this.J);
                 if (this.n) {
-                    measuredWidth -= nm.M(2.0f);
+                    measuredWidth -= pm.M(2.0f);
                 }
                 this.e.drawCircle(getMeasuredWidth() / 2, getMeasuredHeight() / 2, measuredWidth, L);
                 this.e.drawCircle(getMeasuredWidth() / 2, getMeasuredHeight() / 2, (1.0f - f2) * measuredWidth, M);
                 canvas.drawBitmap(this.c, 0.0f, 0.0f, (Paint) null);
                 this.d.eraseColor(0);
                 if (this.K == null) {
-                    this.f.drawText(this.K, (getMeasuredWidth() - ((int) Math.ceil(r2.measureText(r0)))) / 2, nm.M(this.H == 40 ? 28.0f : 21.0f), this.b);
+                    this.f.drawText(this.K, (getMeasuredWidth() - ((int) Math.ceil(r2.measureText(r0)))) / 2, pm.M(this.H == 40 ? 28.0f : 21.0f), this.b);
                 } else {
                     Drawable drawable = this.a;
                     int intrinsicWidth = drawable.getIntrinsicWidth();
@@ -172,10 +172,10 @@ public class CheckBox extends View {
                     drawable.setBounds(measuredWidth2, measuredHeight + i, intrinsicWidth + measuredWidth2, measuredHeight + intrinsicHeight + i);
                     drawable.draw(this.f);
                 }
-                this.f.drawCircle((getMeasuredWidth() / 2) - nm.M(2.5f), nm.M(4.0f) + (getMeasuredHeight() / 2), (1.0f - f3) * ((nm.M(6.0f) + getMeasuredWidth()) / 2), N);
+                this.f.drawCircle((getMeasuredWidth() / 2) - pm.M(2.5f), pm.M(4.0f) + (getMeasuredHeight() / 2), (1.0f - f3) * ((pm.M(6.0f) + getMeasuredWidth()) / 2), N);
                 canvas.drawBitmap(this.d, 0.0f, 0.0f, (Paint) null);
             }
-            M2 = (nm.M(2.0f) * f) / 0.2f;
+            M2 = (pm.M(2.0f) * f) / 0.2f;
             measuredWidth -= M2;
             if (this.h) {
             }
@@ -188,7 +188,7 @@ public class CheckBox extends View {
             this.d.eraseColor(0);
             if (this.K == null) {
             }
-            this.f.drawCircle((getMeasuredWidth() / 2) - nm.M(2.5f), nm.M(4.0f) + (getMeasuredHeight() / 2), (1.0f - f3) * ((nm.M(6.0f) + getMeasuredWidth()) / 2), N);
+            this.f.drawCircle((getMeasuredWidth() / 2) - pm.M(2.5f), pm.M(4.0f) + (getMeasuredHeight() / 2), (1.0f - f3) * ((pm.M(6.0f) + getMeasuredWidth()) / 2), N);
             canvas.drawBitmap(this.d, 0.0f, 0.0f, (Paint) null);
         }
     }
@@ -250,7 +250,7 @@ public class CheckBox extends View {
     public void setSize(int i) {
         this.H = i;
         if (i == 40) {
-            this.b.setTextSize(nm.M(24.0f));
+            this.b.setTextSize(pm.M(24.0f));
         }
     }
 
@@ -263,12 +263,12 @@ public class CheckBox extends View {
         super.setVisibility(i);
         if (i == 0 && this.c == null) {
             try {
-                int M2 = nm.M(this.H);
-                int M3 = nm.M(this.H);
+                int M2 = pm.M(this.H);
+                int M3 = pm.M(this.H);
                 Bitmap.Config config = Bitmap.Config.ARGB_4444;
                 this.c = Bitmap.createBitmap(M2, M3, config);
                 this.e = new Canvas(this.c);
-                this.d = Bitmap.createBitmap(nm.M(this.H), nm.M(this.H), config);
+                this.d = Bitmap.createBitmap(pm.M(this.H), pm.M(this.H), config);
                 this.f = new Canvas(this.d);
             } catch (Throwable unused) {
             }

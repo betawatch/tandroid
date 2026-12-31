@@ -1,68 +1,89 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class zc1 extends bn0 {
-    public final /* synthetic */ byte s;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class zc1 extends Drawable {
+    public final Paint a;
+    public float b;
+    public float c;
+    public long d;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public final a79 h;
+    public final eeb i;
+    public final /* synthetic */ eeb j;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ zc1(int i, ule uleVar) {
-        super(i, uleVar);
-        this.s = (byte) 2;
+    public zc1(eeb eebVar, eeb eebVar2) {
+        this.j = eebVar;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.c = 1.0f;
+        this.i = eebVar2;
+        a79 a79Var = new a79(R.raw.chat_audio_record_delete_3, pm.M(28.0f), pm.M(28.0f), false, null);
+        this.h = a79Var;
+        a79Var.q0 = true;
+        paint.setColor(-2406842);
+        a79Var.d0 = true;
+        a79Var.M(-2406842, "Cup Red");
+        a79Var.M(-2406842, "Box");
+        a79Var.j();
     }
 
-    @Override // bn0, an0
-    public final int N1() {
-        switch (this.s) {
-            case 2:
-                if (c()) {
-                    return 83886079;
-                }
-                return TLObject.FLAG_29;
-            default:
-                return super.N1();
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        boolean z = this.g;
+        a79 a79Var = this.h;
+        if (z) {
+            a79Var.setAlpha((int) (this.b * 255.0f * this.c));
         }
-    }
-
-    @Override // bn0, an0
-    public final int O0() {
-        switch (this.s) {
-            case 2:
-                if (c()) {
-                    return 301989887;
-                }
-                return TLObject.FLAG_29;
-            default:
-                return super.O0();
+        int i = (int) (this.b * 255.0f * this.c);
+        Paint paint = this.a;
+        paint.setAlpha(i);
+        long currentTimeMillis = System.currentTimeMillis() - this.d;
+        if (this.e || this.g) {
+            float f = (currentTimeMillis / 600.0f) + this.b;
+            this.b = f;
+            if (f >= 1.0f) {
+                this.b = 1.0f;
+                this.e = false;
+            }
+        } else {
+            float f2 = this.b - (currentTimeMillis / 600.0f);
+            this.b = f2;
+            if (f2 <= 0.0f) {
+                this.b = 0.0f;
+                this.e = true;
+            }
         }
-    }
-
-    @Override // bn0
-    public final boolean c() {
-        switch (this.s) {
-            case 0:
-            case 1:
-                return true;
-            default:
-                return super.c();
+        this.d = System.currentTimeMillis();
+        a79Var.setBounds(getBounds());
+        if (this.g) {
+            a79Var.draw(canvas);
         }
-    }
-
-    @Override // bn0, an0
-    public final int k0() {
-        switch (this.s) {
-            case 2:
-                return c() ? 117440511 : 285212672;
-            default:
-                return super.k0();
+        if (!this.g || !a79Var.q()) {
+            canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), pm.M(5.0f), paint);
         }
+        this.j.invalidate();
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ zc1(ule uleVar, int i, float f, byte b) {
-        super(f, i, uleVar);
-        this.s = b;
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.c = i / 255.0f;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

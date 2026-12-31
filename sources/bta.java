@@ -1,97 +1,112 @@
 // default package
 
-import android.util.Log;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class bta extends lqb implements lx4 {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public final /* synthetic */ fta c;
+public final class bta {
+    public double a;
+    public double b;
+    public boolean c;
+    public double d;
+    public double e;
+    public double f;
+    public double g;
+    public double h;
+    public double i;
+    public final r1 j;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ bta(fta ftaVar, wy2 wy2Var, byte b) {
-        super(2, wy2Var);
-        this.a = b;
-        this.c = ftaVar;
+    public bta() {
+        this.a = 38.72983346207417d;
+        this.b = 0.5d;
+        this.c = false;
+        this.i = Double.MAX_VALUE;
+        this.j = new r1();
     }
 
-    @Override // oh0
-    public final wy2 create(Object obj, wy2 wy2Var) {
-        byte b = this.a;
-        fta ftaVar = this.c;
-        switch (b) {
-            case 0:
-                return new bta(ftaVar, wy2Var, (byte) 0);
-            default:
-                return new bta(ftaVar, wy2Var, (byte) 1);
+    public final void a(float f) {
+        if (f < 0.0f) {
+            qf6.j("Damping ratio must be non-negative");
+        } else {
+            this.b = f;
+            this.c = false;
         }
     }
 
-    @Override // lx4
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        a8f a8fVar = a8f.a;
-        rz2 rz2Var = (rz2) obj;
-        wy2 wy2Var = (wy2) obj2;
-        switch (b) {
+    public final void b(float f) {
+        if (f <= 0.0f) {
+            qf6.j("Spring stiffness constant must be positive.");
+        } else {
+            this.a = Math.sqrt(f);
+            this.c = false;
         }
-        return ((bta) create(rz2Var, wy2Var)).invokeSuspend(a8fVar);
     }
 
-    @Override // oh0
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        Object obj2 = a8f.a;
-        Object obj3 = sz2.a;
-        fta ftaVar = this.c;
-        wy2 wy2Var = null;
-        switch (b) {
-            case 0:
-                boolean z = this.b;
-                if (z) {
-                    if (z) {
-                        wzh.b(obj);
-                        return obj2;
-                    }
-                    rfe.b("call to 'resume' before 'invoke' with coroutine");
-                    return null;
-                }
-                wzh.b(obj);
-                kf4 kf4Var = new kf4((Object) ftaVar.e.getData(), (Object) new ata(ftaVar, null), (byte) 3);
-                aa3 aa3Var = new aa3(ftaVar, (byte) 2);
-                this.b = true;
-                return kf4Var.f(aa3Var, this) == obj3 ? obj3 : obj2;
-            default:
-                boolean z2 = this.b;
-                try {
-                    if (!z2) {
-                        wzh.b(obj);
-                        p93 p93Var = ftaVar.e;
-                        dta dtaVar = new dta(ftaVar, wy2Var, (byte) 0);
-                        this.b = true;
-                        if (p93Var.a(dtaVar, this) == obj3) {
-                            obj2 = obj3;
-                        }
-                    } else {
-                        if (!z2) {
-                            rfe.b("call to 'resume' before 'invoke' with coroutine");
-                            return null;
-                        }
-                        wzh.b(obj);
-                    }
-                    return obj2;
-                } catch (Exception e) {
-                    Log.d("FirebaseSessions", "App backgrounded, failed to update data. Message: " + e.getMessage());
-                    oja ojaVar = ftaVar.h;
-                    if (ojaVar == null) {
-                        vy5.f("localSessionData");
-                        throw null;
-                    }
-                    ftaVar.d.getClass();
-                    ftaVar.h = oja.a(ojaVar, null, upe.a(), null, 5);
-                    return obj2;
-                }
+    public final r1 c(double d, double d2, long j) {
+        double sin;
+        double cos;
+        if (!this.c) {
+            if (this.i == Double.MAX_VALUE) {
+                une.b("Error: Final position of the spring must be set before the animation starts");
+                return null;
+            }
+            double d3 = this.b;
+            if (d3 > 1.0d) {
+                double d4 = this.a;
+                this.f = (Math.sqrt((d3 * d3) - 1.0d) * d4) + ((-d3) * d4);
+                double d5 = this.b;
+                double d6 = this.a;
+                this.g = ((-d5) * d6) - (Math.sqrt((d5 * d5) - 1.0d) * d6);
+            } else if (d3 >= 0.0d && d3 < 1.0d) {
+                this.h = Math.sqrt(1.0d - (d3 * d3)) * this.a;
+            }
+            this.c = true;
         }
+        double d7 = j / 1000.0d;
+        double d8 = d - this.i;
+        double d9 = this.b;
+        if (d9 > 1.0d) {
+            double d10 = this.g;
+            double d11 = ((d10 * d8) - d2) / (d10 - this.f);
+            double d12 = d8 - d11;
+            sin = (Math.pow(2.718281828459045d, this.f * d7) * d11) + (Math.pow(2.718281828459045d, d10 * d7) * d12);
+            double d13 = this.g;
+            double pow = Math.pow(2.718281828459045d, d13 * d7) * d12 * d13;
+            double d14 = this.f;
+            cos = (Math.pow(2.718281828459045d, d14 * d7) * d11 * d14) + pow;
+        } else if (d9 == 1.0d) {
+            double d15 = this.a;
+            double d16 = (d15 * d8) + d2;
+            double d17 = (d16 * d7) + d8;
+            double pow2 = Math.pow(2.718281828459045d, (-d15) * d7) * d17;
+            double pow3 = Math.pow(2.718281828459045d, (-this.a) * d7) * d17;
+            double d18 = -this.a;
+            cos = (Math.pow(2.718281828459045d, d18 * d7) * d16) + (pow3 * d18);
+            sin = pow2;
+        } else {
+            double d19 = 1.0d / this.h;
+            double d20 = this.a;
+            double d21 = ((d9 * d20 * d8) + d2) * d19;
+            sin = ((Math.sin(this.h * d7) * d21) + (Math.cos(this.h * d7) * d8)) * Math.pow(2.718281828459045d, (-d9) * d20 * d7);
+            double d22 = this.a;
+            double d23 = this.b;
+            double d24 = (-d22) * sin * d23;
+            double pow4 = Math.pow(2.718281828459045d, (-d23) * d22 * d7);
+            double d25 = this.h;
+            double sin2 = Math.sin(d25 * d7) * (-d25) * d8;
+            double d26 = this.h;
+            cos = (((Math.cos(d26 * d7) * d21 * d26) + sin2) * pow4) + d24;
+        }
+        float f = (float) (sin + this.i);
+        r1 r1Var = this.j;
+        r1Var.a = f;
+        r1Var.b = (float) cos;
+        return r1Var;
+    }
+
+    public bta(float f) {
+        this.a = 38.72983346207417d;
+        this.b = 0.5d;
+        this.c = false;
+        this.j = new r1();
+        this.i = f;
     }
 }

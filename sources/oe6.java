@@ -1,16 +1,33 @@
 // default package
 
-import android.graphics.Rect;
-import android.widget.PopupWindow;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class oe6 implements pe6 {
+    public final /* synthetic */ qe6 a;
+    public final /* synthetic */ se6 b;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class oe6 {
-    public static void a(PopupWindow popupWindow, Rect rect) {
-        popupWindow.setEpicenterBounds(rect);
+    public oe6(qe6 qe6Var, se6 se6Var) {
+        this.a = qe6Var;
+        this.b = se6Var;
     }
 
-    public static void b(PopupWindow popupWindow, boolean z) {
-        popupWindow.setIsClippedToScreen(z);
+    @Override // pe6
+    public final void a(String str) {
+        qe6 qe6Var = this.a;
+        if (str != null) {
+            qe6Var.a(str, true);
+            return;
+        }
+        qe6Var.n = true;
+        if (qe6Var.r) {
+            pm.r(qe6Var);
+        }
+        qe6Var.r = false;
+        this.b.b(null);
+    }
+
+    @Override // pe6
+    public final void b(String str) {
+        this.a.a(str, false);
     }
 }

@@ -1,39 +1,43 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class jn {
-    public ArrayList a;
-    public HashMap b;
-    public ArrayList c;
+public final class jn extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pn b;
 
-    public final void a() {
-        ArrayList arrayList = this.a;
-        for (int i = 0; i < arrayList.size(); i++) {
-            ((in) arrayList.get(i)).d.spanDrawn = false;
-        }
+    public /* synthetic */ jn(pn pnVar, byte b) {
+        this.a = b;
+        this.b = pnVar;
     }
 
-    public final void b(int i) {
-        in inVar = (in) this.a.remove(i);
-        HashMap hashMap = this.b;
-        ln lnVar = (ln) hashMap.get(inVar.c);
-        if (lnVar == null) {
-            gn4.h("!!!");
-            return;
-        }
-        ArrayList arrayList = lnVar.b;
-        arrayList.remove(inVar);
-        if (arrayList.isEmpty()) {
-            hashMap.remove(inVar.c);
-            this.c.remove(lnVar);
-        }
-        cn cnVar = inVar.f;
-        if (cnVar != null) {
-            cnVar.n(inVar);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        Runnable runnable;
+        Runnable runnable2;
+        byte b = this.a;
+        pn pnVar = this.b;
+        switch (b) {
+            case 0:
+                pnVar.scaleAnimator = null;
+                pn.lockPositionChanging = false;
+                break;
+            case 1:
+                pnVar.scaleAnimator = null;
+                runnable = pnVar.removedAction;
+                if (runnable != null) {
+                    runnable2 = pnVar.removedAction;
+                    runnable2.run();
+                    pnVar.removedAction = null;
+                    break;
+                }
+                break;
+            default:
+                pnVar.moveAnimator = null;
+                break;
         }
     }
 }

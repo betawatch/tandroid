@@ -1,45 +1,59 @@
 // default package
 
-import android.content.SharedPreferences;
+import android.content.DialogInterface;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class j5 {
-    public static volatile j5[] b = new j5[4];
-    public int a;
+public final /* synthetic */ class j5 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
 
-    public static j5 a(int i) {
-        j5 j5Var;
-        j5 j5Var2 = b[i];
-        if (j5Var2 != null) {
-            return j5Var2;
+    public /* synthetic */ j5(boolean[] zArr) {
+        this.a = (byte) 1;
+    }
+
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        switch (this.a) {
+            case 0:
+                rzg.a = false;
+                break;
+            case 1:
+                break;
+            case 2:
+                f9i.a.edit().putInt("dismissed_count", f9i.a.getInt("dismissed_count", 0) + 1).apply();
+                break;
+            case 3:
+            case 4:
+                break;
+            case 5:
+                MediaController.Q1 = false;
+                break;
+            case 6:
+                break;
+            default:
+                q9g.i = false;
+                break;
         }
-        synchronized (j5.class) {
-            j5Var = b[i];
-            if (j5Var == null) {
-                j5[] j5VarArr = b;
-                j5 j5Var3 = new j5();
-                j5Var3.a = i;
-                j5VarArr[i] = j5Var3;
-                j5Var = j5Var3;
-            }
-        }
-        return j5Var;
     }
 
-    public final mk7 b() {
-        return mk7.w1(this.a);
+    public /* synthetic */ j5(ud udVar, boolean[] zArr, byte b) {
+        this.a = b;
     }
 
-    public final ex7 c() {
-        return ex7.f(this.a);
+    public /* synthetic */ j5(byte b) {
+        this.a = b;
     }
 
-    public final SharedPreferences d() {
-        return mk7.w1(this.a).c4;
+    private final void a(DialogInterface dialogInterface) {
     }
 
-    public final t9f e() {
-        return t9f.h(this.a);
+    private final void b(DialogInterface dialogInterface) {
+    }
+
+    private final void c(DialogInterface dialogInterface) {
+    }
+
+    private final void d(DialogInterface dialogInterface) {
     }
 }

@@ -1,57 +1,36 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class nq2 implements TextWatcher {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class nq2 implements fu4 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ uq2 b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ nq2(uq2 uq2Var, byte b) {
+    public /* synthetic */ nq2(Object obj, byte b) {
         this.a = b;
-        this.b = uq2Var;
+        this.b = obj;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
+    @Override // fu4
+    public final Object invoke() {
         byte b = this.a;
-        uq2 uq2Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                String obj = editable.toString();
-                boolean isEmpty = TextUtils.isEmpty(uq2Var.K1);
-                uq2Var.K1 = obj;
-                uq2Var.y1.h(0L, uq2Var.n1, 0L, 0L, null, false, obj, isEmpty);
-                break;
+                ((wq2) obj).reportFullyDrawn();
+                return null;
+            case 1:
+                ((sl4) obj).a.await();
+                return fgf.a;
             default:
-                uq2Var.L1 = editable.toString();
-                uq2Var.z1.j3.O(true);
-                break;
+                ((ekf) obj).getClass();
+                UUID randomUUID = UUID.randomUUID();
+                randomUUID.getClass();
+                String uuid = randomUUID.toString();
+                uuid.getClass();
+                return uuid;
         }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

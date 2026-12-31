@@ -1,7 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class qh9 {
-    public abstract boolean a(int i, int i2);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class qh9 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ th9 b;
+    public final /* synthetic */ nxc c;
+    public final /* synthetic */ yjf[] d;
+
+    public /* synthetic */ qh9(th9 th9Var, nxc nxcVar, yjf[] yjfVarArr) {
+        this.b = th9Var;
+        this.c = nxcVar;
+        this.d = yjfVarArr;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        yjf[] yjfVarArr = this.d;
+        nxc nxcVar = this.c;
+        th9 th9Var = this.b;
+        switch (b) {
+            case 0:
+                bp1 bp1Var = th9Var.d2;
+                if (bp1Var != null) {
+                    yjfVarArr[0] = (yjf) bp1Var.a(nxcVar);
+                }
+                th9Var.dismiss();
+                break;
+            default:
+                th9Var.S1.d.t(nxcVar);
+                yjf yjfVar = yjfVarArr[0];
+                if (yjfVar != null) {
+                    yjfVar.a(Boolean.TRUE);
+                    break;
+                }
+                break;
+        }
+    }
+
+    public /* synthetic */ qh9(th9 th9Var, yjf[] yjfVarArr, nxc nxcVar) {
+        this.b = th9Var;
+        this.d = yjfVarArr;
+        this.c = nxcVar;
+    }
 }

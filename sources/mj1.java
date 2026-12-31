@@ -1,63 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import org.telegram.tgnet.ConnectionsManager;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class mj1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ vj1 b;
+    public final /* synthetic */ gk1 b;
 
-    public /* synthetic */ mj1(vj1 vj1Var, byte b) {
+    public /* synthetic */ mj1(gk1 gk1Var, byte b) {
         this.a = b;
-        this.b = vj1Var;
+        this.b = gk1Var;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        vj1 vj1Var = this.b;
+        Object[] objArr = 0;
+        gk1 gk1Var = this.b;
         switch (b) {
             case 0:
-                vj1Var.y = null;
-                vj1Var.H = null;
-                vj1Var.p0 = null;
-                vj1Var.q0 = null;
-                vj1Var.s0 = null;
-                vj1Var.r0 = null;
-                vj1Var.t0 = 0.0d;
-                vj1Var.q0(false, true);
-                vj1Var.e.m(null, null, vj1Var.s, null);
-                vj1Var.h.setAnimation(vj1Var.N);
-                vj1Var.N.I(0);
+                j4h.u(gk1Var.getContext(), rf6.M0(2131748005, null));
                 break;
             case 1:
-                vj1Var.n0 = true;
-                vj1Var.u0();
+                j4h.u(gk1Var.getContext(), rf6.M0(2131747971, null));
                 break;
             case 2:
-                vj1Var.t0(false);
-                nbf nbfVar = vj1Var.x0;
-                if (nbfVar != null) {
-                    nbfVar.a(vj1Var, Long.valueOf(vj1Var.m0));
-                    break;
+                pgf pgfVar = gk1Var.a1;
+                if (pgfVar != null) {
+                    boolean z = gk1Var.i0;
+                    pgfVar.j3.O((gk1Var.U0 != -1) == gk1Var.d1.a());
+                    if (z && gk1Var.U0 != -1) {
+                        gk1Var.a();
+                        break;
+                    }
                 }
                 break;
             case 3:
-                vj1Var.t0(false);
-                nbf nbfVar2 = vj1Var.x0;
-                if (nbfVar2 != null) {
-                    nbfVar2.a(vj1Var, Long.valueOf(vj1Var.m0));
+                int i = gk1Var.r0;
+                pm.r(gk1Var.v1);
+                if (gk1Var.m1 != gk1Var.n1) {
+                    g3e g3eVar = new g3e();
+                    g3eVar.channel = gg7.w1(i).j1(-gk1Var.s0);
+                    g3eVar.restricted = gk1Var.m1;
+                    ConnectionsManager.getInstance(i).sendRequest(g3eVar, new qj1(gk1Var, objArr == true ? 1 : 0));
                     break;
                 }
                 break;
             case 4:
-                vj1Var.t0(true);
+                gk1Var.n1 = gk1Var.m1;
+                break;
+            case 5:
+                gk1Var.b1.setVisibility(8);
+                break;
+            case 6:
+                gk1Var.M0.setLoading(false);
                 break;
             default:
-                vj1Var.n0 = true;
-                if (vj1Var.x.length() > 0) {
-                    vj1Var.k0(vj1Var.x.getText().toString());
-                }
-                vj1Var.u0();
+                gk1Var.b1.setVisibility(8);
                 break;
         }
     }

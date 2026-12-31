@@ -1,284 +1,214 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class i5g implements IInterface {
-    public final /* synthetic */ byte a;
-    public final IBinder b;
-    public final String c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class i5g extends qb9 {
+    public d5g H;
+    public final /* synthetic */ WallpapersListActivity I;
+    public final Context c;
+    public final ArrayList d = new ArrayList();
+    public final HashMap e = new HashMap();
+    public boolean f = true;
+    public String h;
+    public String n;
+    public String r;
+    public int s;
+    public int w;
+    public boolean x;
+    public String y;
 
-    public /* synthetic */ i5g(IBinder iBinder, String str, byte b) {
-        this.a = b;
-        this.b = iBinder;
-        this.c = str;
+    public i5g(WallpapersListActivity wallpapersListActivity, Context context) {
+        this.I = wallpapersListActivity;
+        this.c = context;
     }
 
-    public final Parcel P(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            try {
-                this.b.transact(i, parcel, obtain, 0);
-                obtain.readException();
-                return obtain;
-            } catch (RuntimeException e) {
-                obtain.recycle();
-                throw e;
+    @Override // qb9
+    public final boolean D(rc9 rc9Var) {
+        return rc9Var.f != 2;
+    }
+
+    public final void E(String str, boolean z) {
+        int i;
+        if (str != null && this.n != null) {
+            str = zo6.q(this.n, " ", str, new StringBuilder("#color"));
+        }
+        d5g d5gVar = this.H;
+        if (d5gVar != null) {
+            pm.r(d5gVar);
+            this.H = null;
+        }
+        boolean isEmpty = TextUtils.isEmpty(str);
+        HashMap hashMap = this.e;
+        ArrayList arrayList = this.d;
+        byte b = 1;
+        WallpapersListActivity wallpapersListActivity = this.I;
+        if (isEmpty) {
+            arrayList.clear();
+            hashMap.clear();
+            this.f = true;
+            this.h = null;
+            if (this.s != 0) {
+                i = ((e) wallpapersListActivity).currentAccount;
+                ConnectionsManager.getInstance(i).cancelRequest(this.s, true);
+                this.s = 0;
             }
-        } finally {
-            parcel.recycle();
-        }
-    }
-
-    public final Parcel Q(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            try {
-                this.b.transact(i, parcel, obtain, 0);
-                obtain.readException();
-                return obtain;
-            } catch (RuntimeException e) {
-                obtain.recycle();
-                throw e;
+            wallpapersListActivity.O.c();
+        } else {
+            wallpapersListActivity.O.b();
+            if (z) {
+                arrayList.clear();
+                hashMap.clear();
+                this.f = true;
+                F(str, "", true);
+                this.h = str;
+                f();
+            } else {
+                d5g d5gVar2 = new d5g(this, str, b);
+                this.H = d5gVar2;
+                pm.i3(d5gVar2, 500L);
             }
-        } finally {
-            parcel.recycle();
         }
+        f();
     }
 
-    public final Parcel R() {
-        byte b = this.a;
-        String str = this.c;
-        switch (b) {
-            case 3:
-                Parcel obtain = Parcel.obtain();
-                obtain.writeInterfaceToken(str);
-                return obtain;
-            case 4:
-                Parcel obtain2 = Parcel.obtain();
-                obtain2.writeInterfaceToken(str);
-                return obtain2;
-            case 5:
-                Parcel obtain3 = Parcel.obtain();
-                obtain3.writeInterfaceToken(str);
-                return obtain3;
-            case 6:
-                Parcel obtain4 = Parcel.obtain();
-                obtain4.writeInterfaceToken(str);
-                return obtain4;
-            default:
-                Parcel obtain5 = Parcel.obtain();
-                obtain5.writeInterfaceToken(str);
-                return obtain5;
+    public final void F(String str, String str2, boolean z) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        int i9;
+        int i10 = this.s;
+        WallpapersListActivity wallpapersListActivity = this.I;
+        if (i10 != 0) {
+            i9 = ((e) wallpapersListActivity).currentAccount;
+            ConnectionsManager.getInstance(i9).cancelRequest(this.s, true);
+            this.s = 0;
         }
-    }
-
-    public final Parcel S(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            try {
-                this.b.transact(i, parcel, obtain, 0);
-                obtain.readException();
-                return obtain;
-            } catch (RuntimeException e) {
-                obtain.recycle();
-                throw e;
+        this.y = str;
+        i = ((e) wallpapersListActivity).currentAccount;
+        gg7 w1 = gg7.w1(i);
+        i2 = ((e) wallpapersListActivity).currentAccount;
+        TLObject g2 = w1.g2(gg7.w1(i2).v3);
+        if (!(g2 instanceof s8d)) {
+            if (!z || this.x) {
+                return;
             }
-        } finally {
-            parcel.recycle();
+            this.x = true;
+            n5e n5eVar = new n5e();
+            i7 = ((e) wallpapersListActivity).currentAccount;
+            n5eVar.username = gg7.w1(i7).v3;
+            i8 = ((e) wallpapersListActivity).currentAccount;
+            ConnectionsManager.getInstance(i8).sendRequest(n5eVar, new oka(this, (byte) 25));
+            return;
         }
+        sae saeVar = new sae();
+        saeVar.query = c50.i("#wallpaper ", str);
+        i3 = ((e) wallpapersListActivity).currentAccount;
+        saeVar.bot = gg7.w1(i3).u1((s8d) g2);
+        saeVar.offset = str2;
+        saeVar.peer = new p4c();
+        int i11 = this.w + 1;
+        this.w = i11;
+        i4 = ((e) wallpapersListActivity).currentAccount;
+        this.s = ConnectionsManager.getInstance(i4).sendRequest(saeVar, new f22(this, i11, (byte) 10));
+        i5 = ((e) wallpapersListActivity).currentAccount;
+        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i5);
+        int i12 = this.s;
+        i6 = ((e) wallpapersListActivity).classGuid;
+        connectionsManager.bindRequestToGuid(i12, i6);
     }
 
-    public final Parcel T(Parcel parcel, int i) {
-        byte b = this.a;
-        IBinder iBinder = this.b;
-        switch (b) {
-            case 3:
-                Parcel obtain = Parcel.obtain();
-                try {
-                    try {
-                        iBinder.transact(i, parcel, obtain, 0);
-                        obtain.readException();
-                        return obtain;
-                    } catch (RuntimeException e) {
-                        obtain.recycle();
-                        throw e;
-                    }
-                } finally {
-                }
-            case 7:
-                Parcel obtain2 = Parcel.obtain();
-                try {
-                    try {
-                        iBinder.transact(i, parcel, obtain2, 0);
-                        obtain2.readException();
-                        return obtain2;
-                    } catch (RuntimeException e2) {
-                        obtain2.recycle();
-                        throw e2;
-                    }
-                } finally {
-                }
-            default:
-                Parcel obtain3 = Parcel.obtain();
-                try {
-                    try {
-                        iBinder.transact(i, parcel, obtain3, 0);
-                        obtain3.readException();
-                        return obtain3;
-                    } catch (RuntimeException e3) {
-                        obtain3.recycle();
-                        throw e3;
-                    }
-                } finally {
-                }
+    @Override // vb9
+    public final int b() {
+        if (TextUtils.isEmpty(this.h)) {
+            return 2;
         }
+        return (int) Math.ceil(this.d.size() / this.I.R);
     }
 
-    public final void U(Parcel parcel) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            this.b.transact(3, parcel, obtain, 0);
-            obtain.readException();
-        } finally {
-            parcel.recycle();
-            obtain.recycle();
+    @Override // vb9
+    public final int d(int i) {
+        if (TextUtils.isEmpty(this.h)) {
+            return i == 0 ? 2 : 1;
         }
+        return 0;
     }
 
-    public final void V(Parcel parcel, int i) {
-        Parcel obtain;
-        byte b = this.a;
-        IBinder iBinder = this.b;
-        switch (b) {
-            case 3:
-                obtain = Parcel.obtain();
-                try {
-                    iBinder.transact(i, parcel, obtain, 0);
-                    obtain.readException();
-                    return;
-                } finally {
-                }
-            case 4:
-            default:
-                obtain = Parcel.obtain();
-                try {
-                    iBinder.transact(i, parcel, obtain, 0);
-                    obtain.readException();
-                    return;
-                } finally {
-                }
-            case 5:
-                obtain = Parcel.obtain();
-                try {
-                    iBinder.transact(i, parcel, obtain, 0);
-                    obtain.readException();
-                    return;
-                } finally {
-                }
-            case 6:
-                obtain = Parcel.obtain();
-                try {
-                    iBinder.transact(i, parcel, obtain, 0);
-                    obtain.readException();
-                    return;
-                } finally {
-                }
-            case 7:
-                obtain = Parcel.obtain();
-                try {
-                    iBinder.transact(i, parcel, obtain, 0);
-                    obtain.readException();
-                    return;
-                } finally {
-                }
-        }
-    }
-
-    public final void W(Parcel parcel, int i) {
-        try {
-            this.b.transact(i, parcel, null, 1);
-        } finally {
-            parcel.recycle();
-        }
-    }
-
-    public final Parcel X() {
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        return obtain;
-    }
-
-    public final Parcel Y(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            try {
-                this.b.transact(i, parcel, obtain, 0);
-                obtain.readException();
-                return obtain;
-            } catch (RuntimeException e) {
-                obtain.recycle();
-                throw e;
+    @Override // vb9
+    public final void t(rc9 rc9Var, int i) {
+        int i2 = rc9Var.f;
+        View view = rc9Var.a;
+        if (i2 != 0) {
+            if (i2 == 2) {
+                ((qa5) view).setText(rf6.M0(2131745344, null));
+                return;
             }
-        } finally {
-            parcel.recycle();
+            return;
+        }
+        i4g i4gVar = (i4g) view;
+        WallpapersListActivity wallpapersListActivity = this.I;
+        int i3 = i * wallpapersListActivity.R;
+        ArrayList arrayList = this.d;
+        int ceil = (int) Math.ceil(arrayList.size() / wallpapersListActivity.R);
+        byte b = wallpapersListActivity.R;
+        i4gVar.d(b, i3 == 0, i3 / b == ceil - 1);
+        for (int i4 = 0; i4 < wallpapersListActivity.R; i4++) {
+            int i5 = i3 + i4;
+            i4gVar.e(i5 < arrayList.size() ? arrayList.get(i5) : null, wallpapersListActivity.r ? 1 : 0, i4, "");
         }
     }
 
-    public final Parcel a() {
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        return obtain;
-    }
-
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        byte b = this.a;
-        return this.b;
-    }
-
-    public final void b(Parcel parcel, int i) {
-        try {
-            this.b.transact(i, parcel, null, 1);
-        } finally {
-            parcel.recycle();
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r2v10 */
+    /* JADX WARN: Type inference failed for: r2v9 */
+    /* JADX WARN: Type inference failed for: r3v0, types: [android.view.View, android.view.ViewGroup, androidx.recyclerview.widget.RecyclerView, pve, rb9] */
+    /* JADX WARN: Type inference failed for: r6v5, types: [qa5] */
+    @Override // vb9
+    public final rc9 x(ViewGroup viewGroup, int i) {
+        p22 p22Var;
+        byte b = 2;
+        Context context = this.c;
+        if (i != 0) {
+            p22Var = null;
+            if (i == 1) {
+                ?? pveVar = new pve(context, 0 == true ? 1 : 0, (byte) 14);
+                pveVar.setItemAnimator(null);
+                pveVar.setLayoutAnimation(null);
+                nt ntVar = new nt((byte) 20);
+                pveVar.setPadding(pm.M(7.0f), 0, pm.M(7.0f), 0);
+                pveVar.setClipToPadding(false);
+                ntVar.i1(0);
+                pveVar.setLayoutManager(ntVar);
+                pveVar.setAdapter(new xc(this, (byte) 24));
+                pveVar.setOnItemClickListener(new bef(this, b));
+                p22Var = pveVar;
+            } else if (i == 2) {
+                p22Var = new qa5(context, null);
+            }
+        } else {
+            p22Var = new p22(this, context, b);
+            p22Var.setTag(-33024);
         }
-    }
-
-    public final Parcel c() {
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        return obtain;
-    }
-
-    public final void d(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            this.b.transact(i, parcel, obtain, 0);
-            obtain.readException();
-        } finally {
-            parcel.recycle();
-            obtain.recycle();
+        if (i == 1) {
+            p22Var.setLayoutParams(new dc9(-1, pm.M(60.0f)));
+        } else {
+            p22Var.setLayoutParams(new dc9(-1, -2));
         }
-    }
-
-    public final Parcel e() {
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        return obtain;
-    }
-
-    public final void f(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            this.b.transact(i, parcel, obtain, 0);
-            obtain.readException();
-        } finally {
-            parcel.recycle();
-            obtain.recycle();
-        }
+        return new bb9(p22Var);
     }
 }

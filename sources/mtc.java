@@ -4,48 +4,49 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
 public final class mtc extends TLObject {
-    public static final /* synthetic */ int a = 0;
-    public long amount;
-    public String currency;
-    public boolean extended;
-    private int flags;
-    public boolean loadingStorePrice;
-    public boolean missingStorePrice;
-    public long stars;
-    public String store_product;
+    public int flags;
+    public boolean query_is_free;
+    public int remains;
+    public long stars_amount;
+    public int total_daily;
+    public int wait_till;
+
+    public static mtc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (mtc) TLObject.TLdeserialize("searchPostsFlood", 1040931690 != i ? null : new mtc(), inputSerializedData, i, z);
+    }
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "starsTopupOption";
+        return "searchPostsFlood";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
         int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.extended = TLObject.hasFlag(readInt32, 2);
-        this.stars = inputSerializedData.readInt64(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.store_product = inputSerializedData.readString(z);
+        this.query_is_free = TLObject.hasFlag(readInt32, 1);
+        this.total_daily = inputSerializedData.readInt32(z);
+        this.remains = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.wait_till = inputSerializedData.readInt32(z);
         }
-        this.currency = inputSerializedData.readString(z);
-        this.amount = inputSerializedData.readInt64(z);
+        this.stars_amount = inputSerializedData.readInt64(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(198776256);
-        int flag = TLObject.setFlag(this.flags, 2, this.extended);
+        outputSerializedData.writeInt32(1040931690);
+        int flag = TLObject.setFlag(this.flags, 1, this.query_is_free);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt64(this.stars);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.store_product);
+        outputSerializedData.writeInt32(this.total_daily);
+        outputSerializedData.writeInt32(this.remains);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.wait_till);
         }
-        outputSerializedData.writeString(this.currency);
-        outputSerializedData.writeInt64(this.amount);
+        outputSerializedData.writeInt64(this.stars_amount);
     }
 }

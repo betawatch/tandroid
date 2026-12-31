@@ -1,51 +1,49 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.os.Bundle;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public class dc8 extends c4 {
-    public static final Parcelable.Creator<dc8> CREATOR = new mnh(7);
-    public final int a;
-    public final Float b;
+public final class dc8 extends s79 {
+    public static final String c;
+    public final float b;
 
-    public dc8(int i, Float f) {
-        boolean z = true;
-        if (i != 1 && (f == null || f.floatValue() < 0.0f)) {
-            z = false;
-        }
-        ryh.a("Invalid PatternItem: type=" + i + " length=" + f, z);
-        this.a = i;
+    static {
+        String str = pjf.a;
+        c = "1";
+    }
+
+    public dc8(float f) {
+        a7i.e("percent must be in the range of [0, 100]", f >= 0.0f && f <= 100.0f);
         this.b = f;
     }
 
+    @Override // s79
+    public final boolean b() {
+        return this.b != -1.0f;
+    }
+
+    @Override // s79
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(s79.a, 1);
+        bundle.putFloat(c, this.b);
+        return bundle;
+    }
+
     public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        if (obj instanceof dc8) {
+            return this.b == ((dc8) obj).b;
         }
-        if (!(obj instanceof dc8)) {
-            return false;
-        }
-        dc8 dc8Var = (dc8) obj;
-        return this.a == dc8Var.a && kxh.a(this.b, dc8Var.b);
+        return false;
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), this.b});
+        return Objects.hash(Float.valueOf(this.b));
     }
 
-    public String toString() {
-        return "[PatternItem: type=" + this.a + " length=" + this.b + "]";
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        n0i.e(parcel, 3, this.b);
-        n0i.s(parcel, r);
+    public dc8() {
+        this.b = -1.0f;
     }
 }

@@ -1,9 +1,28 @@
 package j$.util.stream;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes4.dex */
-public abstract class h7 extends j7 {
-    public int b;
+import java.util.function.DoubleConsumer;
 
-    public abstract void a(Object obj, long j);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes4.dex */
+public final class h7 extends k7 implements DoubleConsumer {
+    public final double[] c = new double[128];
+
+    @Override // j$.util.stream.k7
+    public final void a(Object obj, long j) {
+        DoubleConsumer doubleConsumer = (DoubleConsumer) obj;
+        for (int i = 0; i < j; i++) {
+            doubleConsumer.accept(this.c[i]);
+        }
+    }
+
+    @Override // java.util.function.DoubleConsumer
+    public final void accept(double d) {
+        int i = this.b;
+        this.b = i + 1;
+        this.c[i] = d;
+    }
+
+    public final /* synthetic */ DoubleConsumer andThen(DoubleConsumer doubleConsumer) {
+        return j$.time.a.b(this, doubleConsumer);
+    }
 }

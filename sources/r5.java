@@ -1,43 +1,6 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.ActionBar.a;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class r5 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ a b;
-
-    public /* synthetic */ r5(a aVar, byte b) {
-        this.a = b;
-        this.b = aVar;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        Runnable runnable;
-        byte b = this.a;
-        a aVar = this.b;
-        switch (b) {
-            case 0:
-                if (!aVar.r0 && (runnable = aVar.n0) != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
-            default:
-                if (!aVar.N && aVar.r0) {
-                    aVar.t(true);
-                    break;
-                } else {
-                    c6 c6Var = aVar.y0;
-                    if (c6Var != null) {
-                        c6Var.b(-1);
-                        break;
-                    }
-                }
-                break;
-        }
-    }
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public abstract class r5 {
 }

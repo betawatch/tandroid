@@ -1,98 +1,101 @@
 // default package
 
-import java.util.List;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.nio.charset.Charset;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class f7h extends ith {
-    private static final f7h zzl;
-    private static volatile x1i zzm;
-    private int zzc;
-    private String zzd = "";
-    private String zze = "";
-    private fvh zzf;
-    private int zzg;
-    private String zzh;
-    private long zzi;
-    private long zzj;
-    private fvh zzk;
-
-    static {
-        f7h f7hVar = new f7h();
-        zzl = f7hVar;
-        ith.g(f7h.class, f7hVar);
-    }
+public final class f7h {
+    public static final f7h c = new f7h();
+    public final v1h a;
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
 
     public f7h() {
-        p2i p2iVar = p2i.d;
-        this.zzf = p2iVar;
-        this.zzh = "";
-        this.zzk = p2iVar;
+        String[] strArr = {"com.google.protobuf.AndroidProto3SchemaFactory"};
+        v1h v1hVar = null;
+        for (int i = 0; i <= 0; i++) {
+            try {
+                v1hVar = (v1h) Class.forName(strArr[0]).getConstructor(null).newInstance(null);
+            } catch (Throwable unused) {
+                v1hVar = null;
+            }
+            if (v1hVar != null) {
+                break;
+            }
+        }
+        this.a = v1hVar == null ? new v1h() : v1hVar;
     }
 
-    public static e7h m() {
-        return (e7h) ((eth) zzl.d(5));
-    }
-
-    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, x1i] */
-    @Override // ith
-    public final Object d(int i) {
-        x1i x1iVar;
-        switch (j8h.a[i - 1]) {
-            case 1:
-                return new f7h();
-            case 2:
-                return new e7h(zzl);
-            case 3:
-                return new n2i(zzl, "\u0001\b\u0000\u0001\u0001\b\b\u0000\u0002\u0000\u0001ဈ\u0000\u0002ဈ\u0001\u0003\u001a\u0004ဌ\u0002\u0005ဈ\u0003\u0006ဂ\u0004\u0007ဂ\u0005\b\u001b", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", z8h.c, "zzh", "zzi", "zzj", "zzk", t7h.class});
-            case 4:
-                return zzl;
-            case 5:
-                x1i x1iVar2 = zzm;
-                if (x1iVar2 != null) {
-                    return x1iVar2;
+    public final h8h a(Class cls) {
+        b6h b6hVar;
+        g0h g0hVar;
+        vbh vbhVar;
+        ysg ysgVar;
+        k3h k3hVar;
+        h8h n;
+        Class cls2;
+        Charset charset = twg.a;
+        if (cls == null) {
+            scg.i("messageType");
+            return null;
+        }
+        ConcurrentHashMap concurrentHashMap = this.b;
+        h8h h8hVar = (h8h) concurrentHashMap.get(cls);
+        if (h8hVar != null) {
+            return h8hVar;
+        }
+        v1h v1hVar = this.a;
+        v1hVar.getClass();
+        Class cls3 = s8h.a;
+        if (!kwg.class.isAssignableFrom(cls) && (cls2 = s8h.a) != null && !cls2.isAssignableFrom(cls)) {
+            qf6.j("Message classes must extend GeneratedMessage or GeneratedMessageLite");
+            return null;
+        }
+        r7h zzb = v1hVar.a.zzb(cls);
+        if (!((zzb.b.d & 2) == 2)) {
+            if (kwg.class.isAssignableFrom(cls)) {
+                int i = zzb.b.d & 1;
+                b6hVar = i6h.b;
+                if (i == 1) {
+                    g0hVar = g0h.b;
+                    vbhVar = s8h.d;
+                    ysgVar = itg.a;
+                } else {
+                    g0hVar = g0h.b;
+                    vbhVar = s8h.d;
+                    ysgVar = null;
                 }
-                synchronized (f7h.class) {
-                    x1i x1iVar3 = zzm;
-                    x1iVar = x1iVar3;
-                    if (x1iVar3 == null) {
-                        ?? dthVar = new dth();
-                        zzm = dthVar;
-                        x1iVar = dthVar;
+                k3hVar = q3h.b;
+            } else {
+                if ((zzb.b.d & 1) == 1) {
+                    b6hVar = i6h.a;
+                    g0hVar = g0h.a;
+                    vbhVar = s8h.b;
+                    ysgVar = itg.b;
+                    if (ysgVar == null) {
+                        une.b("Protobuf runtime is not correctly loaded.");
+                        return null;
                     }
+                } else {
+                    b6hVar = i6h.a;
+                    g0hVar = g0h.a;
+                    vbhVar = s8h.c;
+                    ysgVar = null;
                 }
-                return x1iVar;
-            case 6:
-                return (byte) 1;
-            default:
-                i3g.b();
-            case 7:
+                k3hVar = q3h.a;
+            }
+            n = y4h.n(zzb, b6hVar, g0hVar, vbhVar, ysgVar, k3hVar);
+        } else if (kwg.class.isAssignableFrom(cls)) {
+            n = new k5h(s8h.d, itg.a, zzb.a);
+        } else {
+            vbh vbhVar2 = s8h.b;
+            ysg ysgVar2 = itg.b;
+            if (ysgVar2 == null) {
+                une.b("Protobuf runtime is not correctly loaded.");
                 return null;
+            }
+            n = new k5h(vbhVar2, ysgVar2, zzb.a);
         }
-    }
-
-    public final void j(long j) {
-        this.zzc |= 16;
-        this.zzi = j;
-    }
-
-    public final void k(List list) {
-        fvh fvhVar = this.zzk;
-        if (!fvhVar.zza()) {
-            int size = fvhVar.size();
-            this.zzk = fvhVar.zza(size == 0 ? 10 : size << 1);
-        }
-        ljh.a(list, this.zzk);
-    }
-
-    public final void l(String str) {
-        str.getClass();
-        this.zzc |= 1;
-        this.zzd = str;
-    }
-
-    public final void n(long j) {
-        this.zzc |= 32;
-        this.zzj = j;
+        h8h h8hVar2 = (h8h) concurrentHashMap.putIfAbsent(cls, n);
+        return h8hVar2 != null ? h8hVar2 : n;
     }
 }

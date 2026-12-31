@@ -1,47 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import android.content.Context;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class cci extends pki {
-    private static final cci zzb;
-    private int zzd;
-    private String zze = "";
-    private String zzf = "";
+public final class cci implements xai {
+    public final w56 a;
+    public final q9i b;
 
-    static {
-        cci cciVar = new cci();
-        zzb = cciVar;
-        pki.e(cci.class, cciVar);
+    public cci(Context context, q9i q9iVar) {
+        this.b = q9iVar;
+        y61 y61Var = y61.e;
+        ocf.b(context);
+        mcf c = ocf.a().c(y61Var);
+        if (y61.d.contains(new y44("json"))) {
+            new w56(new sbi(c, (byte) 0));
+        }
+        this.a = new w56(new sbi(c, (byte) 1));
     }
 
-    public static aci l() {
-        return (aci) zzb.j();
-    }
-
-    public static /* synthetic */ void m(cci cciVar, String str) {
-        str.getClass();
-        cciVar.zzd |= 1;
-        cciVar.zze = str;
-    }
-
-    @Override // pki
-    public final Object h(int i, pki pkiVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new mmi(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
-        }
-        if (i2 == 3) {
-            return new cci();
-        }
-        if (i2 == 4) {
-            return new aci(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    @Override // xai
+    public final void a(yy yyVar) {
+        this.b.getClass();
+        ((ncf) this.a.get()).a(yyVar.b ? mb0.a(yyVar.l()) : new mb0(null, yyVar.l(), xr8.b, null), new v8f((byte) 8));
     }
 }

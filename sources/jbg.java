@@ -1,133 +1,44 @@
 // default package
 
-import android.os.Binder;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.util.Log;
-import com.google.android.gms.common.data.DataHolder;
-import org.telegram.messenger.WearAuthListenerService;
+import android.view.DisplayCutout;
+import android.view.WindowInsets;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class jbg extends h5g {
-    public volatile int b;
-    public final /* synthetic */ WearAuthListenerService c;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jbg(WearAuthListenerService wearAuthListenerService) {
-        super("com.google.android.gms.wearable.internal.IWearableListener", (byte) 12);
-        this.c = wearAuthListenerService;
-        this.b = -1;
+public class jbg extends ibg {
+    public jbg(qbg qbgVar, WindowInsets windowInsets) {
+        super(qbgVar, windowInsets);
     }
 
-    public final boolean T(Runnable runnable, String str, Object obj) {
-        if (Log.isLoggable("WearableLS", 3)) {
-            Log.d("WearableLS", String.format("%s: %s %s", str, this.c.a.toString(), obj));
-        }
-        int callingUid = Binder.getCallingUid();
-        if (callingUid != this.b) {
-            if (orh.a(this.c).b() && w4i.b(callingUid, this.c, "com.google.android.wearable.app.cn")) {
-                this.b = callingUid;
-            } else {
-                if (!w4i.a(this.c, callingUid)) {
-                    Log.e("WearableLS", "Caller is not GooglePlayServices; caller UID: " + callingUid);
-                    return false;
-                }
-                this.b = callingUid;
-            }
-        }
-        synchronized (this.c.f) {
-            WearAuthListenerService wearAuthListenerService = this.c;
-            if (wearAuthListenerService.h) {
-                return false;
-            }
-            wearAuthListenerService.b.post(runnable);
-            return true;
-        }
+    @Override // nbg
+    public qbg a() {
+        return qbg.h(null, this.c.consumeDisplayCutout());
     }
 
-    @Override // h5g
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        q3h q3hVar;
-        byte b = 23;
-        if (i == 13) {
-            fbh fbhVar = (fbh) bng.a(parcel, fbh.CREATOR);
-            IBinder readStrongBinder = parcel.readStrongBinder();
-            if (readStrongBinder == null) {
-                q3hVar = null;
-            } else {
-                IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.wearable.internal.IRpcResponseCallback");
-                q3hVar = queryLocalInterface instanceof q3h ? (q3h) queryLocalInterface : new q3h(readStrongBinder, "com.google.android.gms.wearable.internal.IRpcResponseCallback", (byte) 9);
-            }
-            bng.b(parcel);
-            T(new ay4(this, fbhVar, q3hVar, b), "onRequestReceived", fbhVar);
+    @Override // nbg
+    public cr3 e() {
+        DisplayCutout displayCutout = this.c.getDisplayCutout();
+        if (displayCutout == null) {
+            return null;
+        }
+        return new cr3(displayCutout);
+    }
+
+    @Override // hbg, nbg
+    public boolean equals(Object obj) {
+        if (this == obj) {
             return true;
         }
-        if (i == 14) {
-            bng.b(parcel);
-            return true;
+        if (!(obj instanceof jbg)) {
+            return false;
         }
-        byte b2 = 21;
-        boolean z = false;
-        switch (i) {
-            case 1:
-                DataHolder dataHolder = (DataHolder) bng.a(parcel, DataHolder.CREATOR);
-                bng.b(parcel);
-                Runnable o9gVar = new o9g(this, dataHolder);
-                try {
-                    String valueOf = String.valueOf(dataHolder);
-                    int i2 = dataHolder.n;
-                    StringBuilder sb = new StringBuilder();
-                    sb.append(valueOf);
-                    sb.append(", rows=");
-                    sb.append(i2);
-                    return !T(o9gVar, "onDataItemChanged", sb.toString()) ? true : true;
-                } finally {
-                    dataHolder.close();
-                }
-            case 2:
-                Object obj = (fbh) bng.a(parcel, fbh.CREATOR);
-                bng.b(parcel);
-                T(new trg(this, obj, z, b2), "onMessageReceived", obj);
-                return true;
-            case 3:
-                Object obj2 = (weh) bng.a(parcel, weh.CREATOR);
-                bng.b(parcel);
-                T(new bx((Binder) this, obj2, (byte) 17), "onPeerConnected", obj2);
-                return true;
-            case 4:
-                Object obj3 = (weh) bng.a(parcel, weh.CREATOR);
-                bng.b(parcel);
-                T(new bx((Binder) this, obj3, (byte) 18), "onPeerDisconnected", obj3);
-                return true;
-            case 5:
-                Object createTypedArrayList = parcel.createTypedArrayList(weh.CREATOR);
-                bng.b(parcel);
-                T(new bx((Binder) this, createTypedArrayList, (byte) 19), "onConnectedNodes", createTypedArrayList);
-                return true;
-            case 6:
-                Object obj4 = (g2i) bng.a(parcel, g2i.CREATOR);
-                bng.b(parcel);
-                T(new bx(this, obj4, b2), "onNotificationReceived", obj4);
-                return true;
-            case 7:
-                Object obj5 = (tig) bng.a(parcel, tig.CREATOR);
-                bng.b(parcel);
-                T(new trg(this, obj5, z, b), "onChannelEvent", obj5);
-                return true;
-            case 8:
-                Object obj6 = (seg) bng.a(parcel, seg.CREATOR);
-                bng.b(parcel);
-                T(new bx((Binder) this, obj6, (byte) 20), "onConnectedCapabilityChanged", obj6);
-                return true;
-            case 9:
-                Object obj7 = (onh) bng.a(parcel, onh.CREATOR);
-                bng.b(parcel);
-                T(new bx((Binder) this, obj7, (byte) 22), "onEntityUpdate", obj7);
-                return true;
-            default:
-                return false;
-        }
+        jbg jbgVar = (jbg) obj;
+        return Objects.equals(this.c, jbgVar.c) && Objects.equals(this.g, jbgVar.g) && hbg.B(this.h, jbgVar.h);
+    }
+
+    @Override // nbg
+    public int hashCode() {
+        return this.c.hashCode();
     }
 }

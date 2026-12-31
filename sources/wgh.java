@@ -1,23 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public interface wgh {
-    void a(Object obj, ovf ovfVar);
+public final class wgh implements lw7 {
+    public static final wgh a = new wgh();
 
-    void b(Object obj, byte[] bArr, int i, int i2, qt6 qt6Var);
+    static {
+        emg.o(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, new xjg(1)), 2)), 3)));
+    }
 
-    boolean c(a8h a8hVar, a8h a8hVar2);
-
-    int d(a8h a8hVar);
-
-    boolean e(Object obj);
-
-    int f(a8h a8hVar);
-
-    a8h zze();
-
-    void zzf(Object obj);
-
-    void zzg(Object obj, Object obj2);
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
+    }
 }

@@ -1,27 +1,42 @@
 // default package
 
-import java.io.FileOutputStream;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class ji4 extends xy2 {
-    public FileOutputStream a;
-    public FileOutputStream b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ ki4 d;
-    public int e;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class ji4 extends m86 {
+    public final /* synthetic */ wf2 r;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ji4(ki4 ki4Var, xy2 xy2Var) {
-        super(xy2Var);
-        this.d = ki4Var;
+    public ji4(wf2 wf2Var, Context context) {
+        super(context);
+        this.r = wf2Var;
     }
 
-    @Override // oh0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return this.d.b(null, this);
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x0032, code lost:
+    
+        if ((pm.M(21.0f) + r6.getRight()) > ((qi4) r5.r.J).getMeasuredWidth()) goto L12;
+     */
+    @Override // m86, nc9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void g(View view, mc9 mc9Var) {
+        int j = j(o(), view);
+        if (j > 0 || (j == 0 && view.getLeft() - pm.M(21.0f) < 0)) {
+            j += pm.M(60.0f);
+        } else {
+            if (j >= 0) {
+                if (j == 0) {
+                }
+            }
+            j -= pm.M(60.0f);
+        }
+        int k = k(p(), view);
+        int max = Math.max(ws7.J2, m((int) Math.sqrt((k * k) + (j * j))));
+        if (max > 0) {
+            mc9Var.b(-j, -k, max, this.j);
+        }
     }
 }

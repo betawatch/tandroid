@@ -1,6 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class inh extends c6h {
+public abstract class inh {
+    public static rkh a(int i) {
+        if (i == 0) {
+            return rkh.b;
+        }
+        if (i == 1) {
+            return rkh.c;
+        }
+        if (i == 2) {
+            return rkh.d;
+        }
+        if (i == 3) {
+            return rkh.e;
+        }
+        if (i != 4) {
+            return null;
+        }
+        return rkh.f;
+    }
 }

@@ -1,63 +1,56 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicInteger;
+import android.graphics.Canvas;
+import android.graphics.Picture;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class h9g implements Handler.Callback {
-    public final whe a;
-    public final yi9 n;
-    public final ArrayList b = new ArrayList();
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public volatile boolean e = false;
-    public final AtomicInteger f = new AtomicInteger(0);
-    public boolean h = false;
-    public final Object r = new Object();
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class h9g extends i9g {
+    public final Picture e;
+    public boolean f;
 
-    public h9g(Looper looper, whe wheVar) {
-        this.a = wheVar;
-        this.n = new yi9(looper, this);
+    public h9g(int i, int i2, int i3, int i4) {
+        super(i, i2, i3, i4);
+        this.e = new Picture();
     }
 
-    public final void a(y75 y75Var) {
-        ryh.h(y75Var);
-        synchronized (this.r) {
-            ArrayList arrayList = this.d;
-            if (arrayList.contains(y75Var)) {
-                String valueOf = String.valueOf(y75Var);
-                StringBuilder sb = new StringBuilder(valueOf.length() + 67);
-                sb.append("registerConnectionFailedListener(): listener ");
-                sb.append(valueOf);
-                sb.append(" is already registered");
-                Log.w("GmsClientEvents", sb.toString());
-            } else {
-                arrayList.add(y75Var);
-            }
+    @Override // i9g
+    public final Canvas a() {
+        this.f = true;
+        return this.e.beginRecording(Math.max(1, this.c - this.a), Math.max(1, this.d - this.b));
+    }
+
+    @Override // i9g
+    public final void b() {
+        if (this.f) {
+            d();
         }
     }
 
-    @Override // android.os.Handler.Callback
-    public final boolean handleMessage(Message message) {
-        int i = message.what;
-        if (i != 1) {
-            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 34);
-            sb.append("Don't know how to handle message: ");
-            sb.append(i);
-            Log.wtf("GmsClientEvents", sb.toString(), new Exception());
-            return false;
+    @Override // i9g
+    public final void c(Canvas canvas, float f) {
+        Canvas canvas2;
+        int save;
+        if (this.f || f <= 0.0f) {
+            return;
         }
-        x75 x75Var = (x75) message.obj;
-        synchronized (this.r) {
-            if (this.e && this.a.c() && this.b.contains(x75Var)) {
-                x75Var.onConnected(null);
-            }
+        int i = this.b;
+        int i2 = this.a;
+        if (f < 1.0f) {
+            canvas2 = canvas;
+            save = canvas2.saveLayerAlpha(i2, i, this.c, this.d, Math.round(f * 255.0f));
+        } else {
+            canvas2 = canvas;
+            save = canvas2.save();
         }
-        return true;
+        canvas2.translate(i2, i);
+        canvas2.drawPicture(this.e);
+        canvas2.restoreToCount(save);
+    }
+
+    @Override // i9g
+    public final void d() {
+        this.e.endRecording();
+        this.f = false;
     }
 }

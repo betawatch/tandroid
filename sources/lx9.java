@@ -1,25 +1,45 @@
 // default package
 
-import android.os.SystemClock;
-import java.util.concurrent.atomic.AtomicLong;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class lx9 {
-    public static final AtomicLong c = new AtomicLong(1);
-    public final long a = c.getAndIncrement();
-    public final long b = SystemClock.elapsedRealtime();
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class lx9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ px9 b;
 
-    public final void a(String str, Throwable th) {
-        ug4.d(c() + str + ": " + th);
-        ug4.g(th, true);
+    public /* synthetic */ lx9(px9 px9Var, byte b) {
+        this.a = b;
+        this.b = px9Var;
     }
 
-    public final void b(String str) {
-        ug4.b(c().concat(str));
-    }
-
-    public final String c() {
-        return "RoundVideo[" + this.a + "] t+" + (SystemClock.elapsedRealtime() - this.b) + "ms [" + Thread.currentThread().getName() + "] ";
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        px9 px9Var = this.b;
+        switch (b) {
+            case 0:
+                px9Var.o = false;
+                px9Var.l = false;
+                break;
+            case 1:
+                px9Var.o = false;
+                break;
+            case 2:
+                px9Var.k();
+                break;
+            case 3:
+                px9Var.g(false);
+                break;
+            default:
+                if (!px9Var.o) {
+                    px9Var.o = true;
+                    ArrayList arrayList = new ArrayList(px9Var.j);
+                    wi7 c0 = wi7.c0(px9Var.a);
+                    c0.a.b(new yy8(px9Var, c0, arrayList, (byte) 20));
+                    break;
+                }
+                break;
+        }
     }
 }

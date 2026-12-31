@@ -1,134 +1,17 @@
 // default package
 
-import java.math.RoundingMode;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class lch {
-    public final String a;
-    public final char[] b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final byte[] g;
-    public final boolean h;
+public final class lch implements lw7 {
+    public static final lch a = new lch();
+    public static final hd4 b = new hd4("confidence", c50.o(emg.h(amg.class, new tkg(1))));
+    public static final hd4 c = new hd4("languageCode", c50.o(emg.h(amg.class, new tkg(2))));
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x0060 A[LOOP:0: B:13:0x005c->B:15:0x0060, LOOP_END] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public lch(String str, char[] cArr, byte[] bArr, boolean z) {
-        int numberOfLeadingZeros;
-        int i;
-        this.a = str;
-        cArr.getClass();
-        this.b = cArr;
-        try {
-            int length = cArr.length;
-            RoundingMode roundingMode = RoundingMode.UNNECESSARY;
-            if (length <= 0) {
-                throw new IllegalArgumentException("x (0) must be > 0");
-            }
-            switch (pdh.a[roundingMode.ordinal()]) {
-                case 1:
-                    if (((length - 1) & length) != 0) {
-                        throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
-                    }
-                case 2:
-                case 3:
-                    numberOfLeadingZeros = 31 - Integer.numberOfLeadingZeros(length);
-                    this.d = numberOfLeadingZeros;
-                    int numberOfTrailingZeros = Integer.numberOfTrailingZeros(numberOfLeadingZeros);
-                    int i2 = 1 << (3 - numberOfTrailingZeros);
-                    this.e = i2;
-                    this.f = numberOfLeadingZeros >> numberOfTrailingZeros;
-                    this.c = length - 1;
-                    this.g = bArr;
-                    boolean[] zArr = new boolean[i2];
-                    for (i = 0; i < this.f; i++) {
-                        int i3 = this.d;
-                        RoundingMode roundingMode2 = RoundingMode.CEILING;
-                        zArr[oai.a(i << 3, i3)] = true;
-                    }
-                    this.h = z;
-                    return;
-                case 4:
-                case 5:
-                    numberOfLeadingZeros = 32 - Integer.numberOfLeadingZeros(length - 1);
-                    this.d = numberOfLeadingZeros;
-                    int numberOfTrailingZeros2 = Integer.numberOfTrailingZeros(numberOfLeadingZeros);
-                    int i22 = 1 << (3 - numberOfTrailingZeros2);
-                    this.e = i22;
-                    this.f = numberOfLeadingZeros >> numberOfTrailingZeros2;
-                    this.c = length - 1;
-                    this.g = bArr;
-                    boolean[] zArr2 = new boolean[i22];
-                    while (i < this.f) {
-                    }
-                    this.h = z;
-                    return;
-                case 6:
-                case 7:
-                case 8:
-                    int numberOfLeadingZeros2 = Integer.numberOfLeadingZeros(length);
-                    numberOfLeadingZeros = (31 - numberOfLeadingZeros2) + ((((-1257966797) >>> numberOfLeadingZeros2) - length) >>> 31);
-                    this.d = numberOfLeadingZeros;
-                    int numberOfTrailingZeros22 = Integer.numberOfTrailingZeros(numberOfLeadingZeros);
-                    int i222 = 1 << (3 - numberOfTrailingZeros22);
-                    this.e = i222;
-                    this.f = numberOfLeadingZeros >> numberOfTrailingZeros22;
-                    this.c = length - 1;
-                    this.g = bArr;
-                    boolean[] zArr22 = new boolean[i222];
-                    while (i < this.f) {
-                    }
-                    this.h = z;
-                    return;
-                default:
-                    throw new AssertionError();
-            }
-        } catch (ArithmeticException e) {
-            throw new IllegalArgumentException(mob.j(cArr.length, "Illegal alphabet length "), e);
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof lch)) {
-            return false;
-        }
-        lch lchVar = (lch) obj;
-        return this.h == lchVar.h && Arrays.equals(this.b, lchVar.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(this.b) + (true != this.h ? 1237 : 1231);
-    }
-
-    public final String toString() {
-        return this.a;
-    }
-
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public lch(String str, char[] cArr) {
-        this(str, cArr, r1, false);
-        byte[] bArr = new byte[128];
-        Arrays.fill(bArr, (byte) -1);
-        for (int i = 0; i < cArr.length; i++) {
-            char c = cArr[i];
-            if (!(c < 128)) {
-                ej6.j(r7i.a("Non-ASCII character: %s", Character.valueOf(c)));
-                throw null;
-            }
-            if (!(bArr[c] == -1)) {
-                ej6.j(r7i.a("Duplicate character: %s", Character.valueOf(c)));
-                throw null;
-            }
-            bArr[c] = (byte) i;
-        }
+    @Override // u44
+    public final void a(Object obj, Object obj2) {
+        nzh nzhVar = (nzh) obj;
+        mw7 mw7Var = (mw7) obj2;
+        mw7Var.a(b, nzhVar.a);
+        mw7Var.a(c, nzhVar.b);
     }
 }

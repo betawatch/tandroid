@@ -1,22 +1,149 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.tl.TL_stars;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class h45 extends xea {
-    public final /* synthetic */ x45 t2;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class h45 implements b45, dn0, k35 {
+    public final b45 a;
+    public final b45 b;
+    public final ed9 c = new ed9(0, false);
+    public float d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h45(x45 x45Var, Context context, int i, TL_stars.StarGift starGift, long j, c45 c45Var, boolean z, boolean z2) {
-        super(context, i, starGift, null, j, c45Var, z, z2);
-        this.t2 = x45Var;
+    public h45(b45 b45Var, b45 b45Var2) {
+        this.a = b45Var;
+        this.b = b45Var2;
     }
 
-    @Override // xea
-    public final v41 V0() {
-        x45 x45Var = this.t2;
-        return new v41(x45Var.c, x45Var.K0);
+    public static k35 j(b45 b45Var) {
+        if (b45Var instanceof k35) {
+            k35 k35Var = (k35) b45Var;
+            if (k35Var.i()) {
+                return k35Var;
+            }
+        }
+        return null;
+    }
+
+    @Override // k35
+    public final int a() {
+        return k().a();
+    }
+
+    @Override // dn0
+    public final cn0 b() {
+        cn0 cn0Var = new cn0(this, this, this);
+        c(cn0Var);
+        return cn0Var;
+    }
+
+    @Override // dn0
+    public final void c(cn0 cn0Var) {
+        this.c.add(cn0Var);
+    }
+
+    @Override // k35
+    public final void e(float f, float f2, int i, Canvas canvas, RectF rectF) {
+        float f3;
+        float f4;
+        int i2;
+        Canvas canvas2;
+        RectF rectF2;
+        if (this.d < 1.0f) {
+            f3 = f;
+            f4 = f2;
+            i2 = i;
+            canvas2 = canvas;
+            rectF2 = rectF;
+            j(this.a).e(f3, f4, i2, canvas2, rectF2);
+        } else {
+            f3 = f;
+            f4 = f2;
+            i2 = i;
+            canvas2 = canvas;
+            rectF2 = rectF;
+        }
+        float f5 = this.d;
+        if (f5 > 0.0f) {
+            if (f5 < 1.0f) {
+                canvas2.saveLayerAlpha(null, (int) (f5 * 255.0f));
+            }
+            RectF rectF3 = rectF2;
+            Canvas canvas3 = canvas2;
+            int i3 = i2;
+            j(this.b).e(f3, f4, i3, canvas3, rectF3);
+            if (this.d < 1.0f) {
+                canvas3.restore();
+            }
+        }
+    }
+
+    @Override // b45
+    public final void f(float f, float f2, float f3, float f4, Canvas canvas) {
+        float f5;
+        float f6;
+        float f7;
+        float f8;
+        Canvas canvas2;
+        if (this.d < 1.0f) {
+            this.a.f(f, f2, f3, f4, canvas);
+            f5 = f;
+            canvas2 = canvas;
+            f8 = f4;
+            f7 = f3;
+            f6 = f2;
+        } else {
+            f5 = f;
+            f6 = f2;
+            f7 = f3;
+            f8 = f4;
+            canvas2 = canvas;
+        }
+        float f9 = this.d;
+        if (f9 > 0.0f) {
+            if (f9 < 1.0f) {
+                canvas2.saveLayerAlpha(f5, f6, f7, f8, (int) (f9 * 255.0f));
+            }
+            Canvas canvas3 = canvas2;
+            this.b.f(f5, f6, f7, f8, canvas3);
+            if (this.d < 1.0f) {
+                canvas3.restore();
+            }
+        }
+    }
+
+    @Override // k35
+    public final int g() {
+        return k().g();
+    }
+
+    @Override // k35
+    public final int h() {
+        return k().h();
+    }
+
+    @Override // k35
+    public final boolean i() {
+        return (j(this.a) == null || j(this.b) == null) ? false : true;
+    }
+
+    public final k35 k() {
+        k35 j = j(this.a);
+        k35 j2 = j(this.b);
+        return j.g() <= j2.g() ? j : j2;
+    }
+
+    public final void l(float f) {
+        if (this.d != f) {
+            this.d = f;
+            Iterator it = this.c.iterator();
+            while (it.hasNext()) {
+                cn0 cn0Var = (cn0) it.next();
+                cn0Var.updateColors();
+                cn0Var.invalidateSelf();
+            }
+        }
     }
 }

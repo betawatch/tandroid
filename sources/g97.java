@@ -1,90 +1,186 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class g97 extends ib4 {
-    public final owa X;
-    public final /* synthetic */ l97 Y;
+public final class g97 extends FrameLayout implements tue {
+    public final ArrayList a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final de0 d;
+    public final kpa e;
+    public final int f;
+    public final boolean h;
+    public final zm4 n;
+    public boolean r;
+    public pve s;
+    public int w;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g97(l97 l97Var) {
-        super(100, false);
-        this.Y = l97Var;
-        this.X = new owa();
+    public g97(Context context, int i, z77 z77Var, iqb iqbVar) {
+        super(context);
+        this.a = new ArrayList();
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+        this.f = i;
+        boolean z = z77Var.u4() || z77.f5(z77Var.k);
+        this.h = z;
+        zm4 zm4Var = new zm4(context, null);
+        this.n = zm4Var;
+        zm4Var.e(ave.A8, ave.c6, -1);
+        zm4Var.setViewType(13);
+        zm4Var.setIsSingleCell(false);
+        addView(zm4Var, g2i.c(-1.0f, -2));
+        kpa kpaVar = new kpa(context);
+        this.e = kpaVar;
+        kpaVar.setTextSize(16);
+        kpaVar.setEllipsizeByGradient(true);
+        kpaVar.setRightPadding(pm.M(62.0f));
+        addView(kpaVar, g2i.d(0, -2.0f, 19, 40.0f, 0.0f, 0.0f, 0.0f));
+        de0 de0Var = new de0(context, false);
+        this.d = de0Var;
+        de0Var.setStyle(11);
+        de0Var.setAvatarsTextSize(pm.M(22.0f));
+        addView(de0Var, g2i.d(56, -1.0f, 21, 0.0f, 0.0f, 0.0f, 0.0f));
+        bwe.W(kpaVar, ave.y8, null);
+        yae yaeVar = new yae();
+        yaeVar.msg_id = z77Var.j1();
+        yaeVar.peer = gg7.w1(i).n1(z77.E0(z77Var.k));
+        ImageView imageView = new ImageView(context);
+        addView(imageView, g2i.d(24, 24.0f, 19, 11.0f, 0.0f, 0.0f, 0.0f));
+        Drawable mutate = context.getDrawable(z ? R.drawable.msg_played : R.drawable.msg_seen).mutate();
+        bwe.x(this, mutate, ave.z8, null, PorterDuff.Mode.MULTIPLY);
+        imageView.setImageDrawable(mutate);
+        de0Var.setAlpha(0.0f);
+        kpaVar.setAlpha(0.0f);
+        bnc bncVar = z77Var.k.from_id;
+        ConnectionsManager.getInstance(i).sendRequest(yaeVar, new ai(this, bncVar != null ? bncVar.user_id : 0L, i, iqbVar));
+        int v0 = ave.v0(null, ave.C5, false);
+        this.w = v0;
+        setBackground(ave.W(v0, 6, 0));
+        setEnabled(false);
     }
 
-    @Override // ib4
-    public final owa B1(int i) {
-        TLRPC.PhotoSize y;
-        d97 d97Var = this.Y.f;
-        owa owaVar = this.X;
-        int i2 = 0;
-        owaVar.c = false;
-        if (i == 0) {
-            owaVar.a = this.m;
-            owaVar.b = r0.e.h;
-            owaVar.c = true;
-            return owaVar;
+    public final rb9 a() {
+        pve pveVar = this.s;
+        if (pveVar != null) {
+            return pveVar;
         }
-        int i3 = i - 1;
-        if (d97Var.I() == null && d97Var.Y == null) {
-            i = i3;
-        }
-        owaVar.a = 0.0f;
-        owaVar.b = 0.0f;
-        Object J = d97Var.J(i);
-        if (J instanceof ntb) {
-            ntb ntbVar = (ntb) J;
-            TLRPC.Document document = ntbVar.document;
-            if (document != null) {
-                TLRPC.PhotoSize y2 = pg4.y(document.thumbs, 90, false, null, false);
-                owaVar.a = y2 != null ? y2.w : 100.0f;
-                owaVar.b = y2 != null ? y2.h : 100.0f;
-                while (i2 < ntbVar.document.attributes.size()) {
-                    u0c u0cVar = ntbVar.document.attributes.get(i2);
-                    if ((u0cVar instanceof z0c) || (u0cVar instanceof b1c)) {
-                        owaVar.a = u0cVar.w;
-                        owaVar.b = u0cVar.h;
-                        return owaVar;
-                    }
-                    i2++;
-                }
-            } else if (ntbVar.content != null) {
-                while (i2 < ntbVar.content.attributes.size()) {
-                    u0c u0cVar2 = ntbVar.content.attributes.get(i2);
-                    if ((u0cVar2 instanceof z0c) || (u0cVar2 instanceof b1c)) {
-                        owaVar.a = u0cVar2.w;
-                        owaVar.b = u0cVar2.h;
-                        return owaVar;
-                    }
-                    i2++;
-                }
-            } else if (ntbVar.thumb != null) {
-                while (i2 < ntbVar.thumb.attributes.size()) {
-                    u0c u0cVar3 = ntbVar.thumb.attributes.get(i2);
-                    if ((u0cVar3 instanceof z0c) || (u0cVar3 instanceof b1c)) {
-                        owaVar.a = u0cVar3.w;
-                        owaVar.b = u0cVar3.h;
-                        return owaVar;
-                    }
-                    i2++;
-                }
-            } else {
-                TLRPC.Photo photo = ntbVar.photo;
-                if (photo != null && (y = pg4.y(photo.sizes, nm.b1(false), false, null, false)) != null) {
-                    owaVar.a = y.w;
-                    owaVar.b = y.h;
-                }
+        pve pveVar2 = new pve(getContext(), null, (byte) 9);
+        this.s = pveVar2;
+        getContext();
+        pveVar2.setLayoutManager(new l86());
+        this.s.i(new ys(this, (byte) 11));
+        this.s.setAdapter(new xc(this, (byte) 14));
+        return this.s;
+    }
+
+    public final void b() {
+        de0 de0Var;
+        ArrayList arrayList = this.c;
+        setEnabled(arrayList.size() > 0);
+        int i = 0;
+        while (true) {
+            de0Var = this.d;
+            if (i >= 3) {
+                break;
             }
+            int size = arrayList.size();
+            int i2 = this.f;
+            if (i < size) {
+                de0Var.b(i, i2, (TLObject) arrayList.get(i));
+            } else {
+                de0Var.b(i, i2, null);
+            }
+            i++;
         }
-        return owaVar;
+        if (arrayList.size() == 1) {
+            de0Var.setTranslationX(pm.M(24.0f));
+        } else if (arrayList.size() == 2) {
+            de0Var.setTranslationX(pm.M(12.0f));
+        } else {
+            de0Var.setTranslationX(0.0f);
+        }
+        int M = pm.M((Math.min(2, arrayList.size() - 1) * 12) + 38);
+        kpa kpaVar = this.e;
+        kpaVar.setRightPadding(M);
+        de0Var.a(false);
+        ArrayList arrayList2 = this.a;
+        if (arrayList2.size() == 1 && arrayList.get(0) != null) {
+            kpaVar.l(uv2.p((TLObject) arrayList.get(0)), false);
+        } else if (arrayList2.size() == 0) {
+            kpaVar.l(rf6.M0(2131747660, null), false);
+        } else {
+            kpaVar.l(rf6.G(arrayList2.size(), this.h ? "MessagePlayed" : "MessageSeen", new Object[0]), false);
+        }
+        kpaVar.animate().alpha(1.0f).setDuration(220L).start();
+        de0Var.animate().alpha(1.0f).setDuration(220L).start();
+        zm4 zm4Var = this.n;
+        zm4Var.animate().alpha(0.0f).setDuration(220L).setListener(new ij4(zm4Var)).start();
+        pve pveVar = this.s;
+        if (pveVar != null) {
+            pveVar.getAdapter();
+        }
     }
 
-    @Override // nh9
-    public final int z() {
-        d97 d97Var = this.Y.f;
-        return (d97Var.I() == null && d97Var.Y == null) ? A() : A() - 1;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        View view = (View) getParent();
+        if (view != null && view.getWidth() > 0) {
+            i = View.MeasureSpec.makeMeasureSpec(view.getWidth(), TLObject.FLAG_30);
+        }
+        this.r = true;
+        zm4 zm4Var = this.n;
+        boolean z = zm4Var.getVisibility() == 0;
+        kpa kpaVar = this.e;
+        kpaVar.setVisibility(8);
+        if (z) {
+            zm4Var.setVisibility(8);
+        }
+        super.onMeasure(i, i2);
+        if (z) {
+            zm4Var.getLayoutParams().width = getMeasuredWidth();
+            zm4Var.setVisibility(0);
+        }
+        kpaVar.setVisibility(0);
+        kpaVar.getLayoutParams().width = getMeasuredWidth() - pm.M(40.0f);
+        this.r = false;
+        super.onMeasure(i, i2);
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.r) {
+            return;
+        }
+        super.requestLayout();
+    }
+
+    @Override // tue
+    public final void updateColors() {
+        try {
+            int v0 = ave.v0(null, ave.C5, false);
+            if (getBackground() != null && v0 != this.w) {
+                this.w = v0;
+                ave.G1(getBackground(), v0, true);
+            }
+            invalidate();
+        } catch (Exception e) {
+            qe4.g(e, true);
+        }
+    }
+
+    @Override // tue
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

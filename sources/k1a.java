@@ -1,16 +1,13 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class k1a {
+    public final byte a;
+    public byte b;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class k1a extends st4 {
-    @Override // st4, e0f
-    public final void g(et4 et4Var) {
-        dt4 a = et4Var.a();
-        a.Q = 0;
-        a.R = 0;
-        a.t = TLObject.FLAG_13;
-        super.g(new et4(a));
+    /* JADX WARN: Multi-variable type inference failed */
+    public k1a(int i) {
+        this.a = i;
     }
 }

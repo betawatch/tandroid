@@ -1,14 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class hv4 extends RuntimeException {
-    public final au4 a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hv4(au4 au4Var, String str) {
-        super(str);
-        au4Var.getClass();
-        this.a = au4Var;
+public abstract class hv4 extends gv4 {
+    public hv4(int i, Class cls, String str, String str2, int i2) {
+        super(i, ua1.NO_RECEIVER, cls, str, str2, i2);
     }
 }

@@ -1,17 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class cuh {
-    public final elh a;
-    public final hmh b;
-    public final cth c;
-    public final sth d;
+public final class cuh extends qdh {
+    public final void c(vvh vvhVar) {
+        b();
+        ouh.q((ouh) this.b, (owh) vvhVar.a());
+    }
 
-    public /* synthetic */ cuh(zia ziaVar) {
-        this.a = (elh) ziaVar.b;
-        this.b = (hmh) ziaVar.c;
-        this.c = (cth) ziaVar.d;
-        this.d = (sth) ziaVar.e;
+    public final void d(e4i e4iVar) {
+        b();
+        ouh.s((ouh) this.b, (m4i) e4iVar.a());
     }
 }

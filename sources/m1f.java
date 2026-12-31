@@ -1,17 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class m1f {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float[] g;
-    public float[] h;
-    public float[] i;
-    public float[] j;
-    public float[] k;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public enum m1f extends s3f {
+    public m1f() {
+        super("ScriptDataEndTagName", 18);
+    }
+
+    @Override // s3f
+    public final void c(c1f c1fVar, fl1 fl1Var) {
+        s3f.b(c1fVar, fl1Var, s3f.f);
+    }
 }

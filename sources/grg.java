@@ -2,22 +2,14 @@
 
 import java.io.Serializable;
 
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public enum grg {
-    b(Void.class, null),
-    c(Integer.class, 0),
-    d(Long.class, 0L),
-    e(Float.class, Float.valueOf(0.0f)),
-    f(Double.class, Double.valueOf(0.0d)),
-    h(Boolean.class, Boolean.FALSE),
-    n(String.class, ""),
-    r(cjg.class, cjg.c),
-    s(Integer.class, null),
-    w(Object.class, null);
+public abstract class grg implements Serializable {
+    public Object a() {
+        throw new IllegalStateException("Optional.get() cannot be called on an absent value");
+    }
 
-    public final Class a;
-
-    grg(Class cls, Serializable serializable) {
-        this.a = cls;
+    public boolean b() {
+        return false;
     }
 }

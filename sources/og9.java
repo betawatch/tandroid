@@ -1,66 +1,46 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import java.io.BufferedInputStream;
+import java.io.IOException;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.SerializedData;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class og9 extends mh9 implements np5 {
-    public final vbf a;
-    public final ch9 b;
-    public final int c;
-    public final boolean d;
+public abstract class og9 {
+    public static final long[] a;
 
-    public og9(ch9 ch9Var, vbf vbfVar, int i, boolean z) {
-        this.b = ch9Var;
-        this.a = vbfVar;
-        this.c = i;
-        this.d = z;
-    }
-
-    @Override // np5
-    public final void a(epb epbVar, RectF rectF) {
-        epbVar.b = true;
-    }
-
-    @Override // mh9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, zh9 zh9Var) {
-        int b;
-        if (((Boolean) this.a.a(view)).booleanValue()) {
-            int i = this.c;
-            rect.right = i;
-            rect.left = i;
-            ci9 W = recyclerView.W(view);
-            gh9 adapter = recyclerView.getAdapter();
-            if (W == null || adapter == null || (b = W.b()) == -1) {
-                return;
+    static {
+        try {
+            BufferedInputStream bufferedInputStream = new BufferedInputStream(a.b.getResources().getAssets().open("lottie_meta.bin"));
+            try {
+                int available = bufferedInputStream.available();
+                if (available % 8 != 0) {
+                    throw new IllegalStateException("lottie_meta.bin has invalid size: " + available);
+                }
+                int i = available / 8;
+                long[] jArr = new long[i];
+                SerializedData serializedData = new SerializedData(bufferedInputStream);
+                for (int i2 = 0; i2 < i; i2++) {
+                    jArr[i2] = serializedData.readInt64(true);
+                }
+                bufferedInputStream.close();
+                a = jArr;
+            } catch (Throwable th) {
+                try {
+                    bufferedInputStream.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
+                }
+                throw th;
             }
-            boolean z = b == 0;
-            boolean z2 = b == adapter.b() - 1;
-            if (z) {
-                rect.top = this.d ? i : nm.M(4.0f);
+        } catch (IOException e) {
+            v8f.h("Unable to load lottie_meta.bin", e);
+        } catch (RuntimeException e2) {
+            if (n21.a) {
+                qe4.e("Unable to load lottie_meta.bin", e2);
             }
-            if (z2) {
-                rect.bottom = i;
-            }
-        }
-    }
-
-    @Override // np5
-    public final void e(Canvas canvas, RectF rectF) {
-        canvas.save();
-        canvas.clipRect(rectF);
-        this.b.X0(canvas);
-        canvas.restore();
-    }
-
-    @Override // mh9
-    public final void f(Canvas canvas, RecyclerView recyclerView) {
-        if (recyclerView instanceof ch9) {
-            ((ch9) recyclerView).X0(canvas);
+            throw e2;
         }
     }
 }

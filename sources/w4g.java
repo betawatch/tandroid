@@ -1,78 +1,117 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class w4g extends et2 {
-    public final ri0 k;
+import android.content.Context;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.view.WindowManager;
 
-    public w4g(ri0 ri0Var) {
-        this.k = ri0Var;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class w4g implements SensorEventListener {
+    public final float[] a = new float[3];
+    public final float[] b = new float[3];
+    public int c;
+    public final WindowManager d;
+    public final SensorManager e;
+    public final Sensor f;
+    public boolean h;
+    public v4g n;
+
+    public w4g(Context context) {
+        this.d = (WindowManager) context.getSystemService("window");
+        SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
+        this.e = sensorManager;
+        this.f = sensorManager.getDefaultSensor(1);
     }
 
-    public void A(dqe dqeVar) {
-        n(new vp6(dqeVar, (byte) 0));
+    public static float a(int i, int i2) {
+        float f = i;
+        float M = pm.M(16.0f) << 1;
+        float f2 = (f + M) / f;
+        float f3 = i2;
+        return Math.max(f2, (M + f3) / f3);
     }
 
-    public void B() {
-        y(null, this.k);
+    public final void b(boolean z) {
+        if (this.h != z) {
+            this.h = z;
+            Sensor sensor = this.f;
+            if (sensor != null) {
+                SensorManager sensorManager = this.e;
+                if (z) {
+                    sensorManager.registerListener(this, sensor, 1);
+                } else {
+                    sensorManager.unregisterListener(this);
+                }
+            }
+        }
     }
 
-    @Override // ri0
-    public boolean a(u07 u07Var) {
-        return this.k.a(u07Var);
+    /* JADX WARN: Removed duplicated region for block: B:20:0x00a7  */
+    /* JADX WARN: Removed duplicated region for block: B:23:? A[RETURN, SYNTHETIC] */
+    @Override // android.hardware.SensorEventListener
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onSensorChanged(SensorEvent sensorEvent) {
+        v4g v4gVar;
+        float f;
+        int rotation = this.d.getDefaultDisplay().getRotation();
+        float[] fArr = sensorEvent.values;
+        float f2 = fArr[0] / 9.80665f;
+        float f3 = fArr[1] / 9.80665f;
+        float f4 = fArr[2] / 9.80665f;
+        float f5 = f4 * f4;
+        float atan2 = (float) ((Math.atan2(f2, Math.sqrt((f3 * f3) + f5)) / 3.141592653589793d) * 2.0d);
+        float atan22 = (float) ((Math.atan2(f3, Math.sqrt((f2 * f2) + f5)) / 3.141592653589793d) * 2.0d);
+        if (rotation != 1) {
+            if (rotation == 2) {
+                float f6 = -atan22;
+                atan22 = -atan2;
+                atan2 = f6;
+            } else if (rotation != 3) {
+                atan2 = atan22;
+                atan22 = atan2;
+            } else {
+                atan2 = -atan2;
+            }
+        }
+        int i = this.c;
+        float[] fArr2 = this.a;
+        fArr2[i] = atan2;
+        float[] fArr3 = this.b;
+        fArr3[i] = atan22;
+        this.c = (i + 1) % fArr2.length;
+        float f7 = 0.0f;
+        float f8 = 0.0f;
+        for (int i2 = 0; i2 < fArr2.length; i2++) {
+            f7 += fArr2[i2];
+            f8 += fArr3[i2];
+        }
+        float length = f7 / fArr2.length;
+        float length2 = f8 / fArr2.length;
+        if (length <= 1.0f) {
+            f = length < -1.0f ? -2.0f : 2.0f;
+            int round = Math.round(pm.O(16.0f) * length2);
+            int round2 = Math.round(pm.O(16.0f) * length);
+            v4gVar = this.n;
+            if (v4gVar == null) {
+                v4gVar.i(round, round2);
+                return;
+            }
+            return;
+        }
+        length = f - length;
+        int round3 = Math.round(pm.O(16.0f) * length2);
+        int round22 = Math.round(pm.O(16.0f) * length);
+        v4gVar = this.n;
+        if (v4gVar == null) {
+        }
     }
 
-    @Override // ri0
-    public dqe h() {
-        return this.k.h();
-    }
-
-    @Override // ri0
-    public final u07 i() {
-        return this.k.i();
-    }
-
-    @Override // ri0
-    public boolean j() {
-        return this.k.j();
-    }
-
-    @Override // ri0
-    public final void m(b1f b1fVar) {
-        this.j = lbf.r(null);
-        B();
-    }
-
-    @Override // ri0
-    public void t(u07 u07Var) {
-        this.k.t(u07Var);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // et2
-    public final h77 u(Integer num, h77 h77Var) {
-        return z(h77Var);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // et2
-    public final long v(long j, Integer num) {
-        return j;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // et2
-    public final int w(int i, Integer num) {
-        return i;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // et2
-    public final void x(Integer num, ri0 ri0Var, dqe dqeVar) {
-        A(dqeVar);
-    }
-
-    public h77 z(h77 h77Var) {
-        return h77Var;
+    @Override // android.hardware.SensorEventListener
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

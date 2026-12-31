@@ -1,51 +1,21 @@
 package j$.util.stream;
 
-import java.util.Arrays;
+import java.util.Comparator;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class e6 extends a6 {
-    public v6 c;
+public abstract class e6 extends l5 {
+    public final Comparator b;
+    public boolean c;
 
-    @Override // j$.util.stream.m5, j$.util.stream.n5
-    public final void accept(long j) {
-        this.c.accept(j);
+    public e6(p5 p5Var, Comparator comparator) {
+        super(p5Var);
+        this.b = comparator;
     }
 
-    @Override // j$.util.stream.i5, j$.util.stream.n5
-    public final void end() {
-        long[] jArr = (long[]) this.c.b();
-        Arrays.sort(jArr);
-        long length = jArr.length;
-        n5 n5Var = this.a;
-        n5Var.n(length);
-        int i = 0;
-        if (this.b) {
-            int length2 = jArr.length;
-            while (i < length2) {
-                long j = jArr[i];
-                if (n5Var.q()) {
-                    break;
-                }
-                n5Var.accept(j);
-                i++;
-            }
-        } else {
-            int length3 = jArr.length;
-            while (i < length3) {
-                n5Var.accept(jArr[i]);
-                i++;
-            }
-        }
-        n5Var.end();
-    }
-
-    @Override // j$.util.stream.i5, j$.util.stream.n5
-    public final void n(long j) {
-        if (j < 2147483639) {
-            this.c = j > 0 ? new v6((int) j) : new v6();
-        } else {
-            j$.time.g.c("Stream size exceeds max array size");
-        }
+    @Override // j$.util.stream.l5, j$.util.stream.p5
+    public final boolean q() {
+        this.c = true;
+        return false;
     }
 }

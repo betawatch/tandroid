@@ -1,28 +1,24 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class avd extends TLMethod {
-    public String slug;
+public abstract class avd extends TLObject {
+    public double apr;
+    public long available;
+    public long daily_profit;
+    public boolean deposits_closed;
+    public long earned_total;
+    public int flags;
+    public boolean halted;
+    public long monthly_profit;
+    public long pending_ton;
+    public int round_closes_at;
+    public long staked;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return n9d.TLdeserialize(inputSerializedData, i, z);
-    }
-
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "chatlists.checkChatlistInvite";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1103171583);
-        outputSerializedData.writeString(this.slug);
+    public static avd a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (avd) TLObject.TLdeserialize("wallet.StakingInfo", i != -653652662 ? i != 2012441587 ? null : new cvd() : new bvd(), inputSerializedData, i, z);
     }
 }

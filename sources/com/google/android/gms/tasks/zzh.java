@@ -1,12 +1,15 @@
 package com.google.android.gms.tasks;
 
 import java.util.concurrent.Executor;
+import javax.annotation.Nullable;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 final class zzh implements zzq {
     private final Executor zza;
     private final Object zzb = new Object();
+
+    @Nullable
     private OnCanceledListener zzc;
 
     public zzh(Executor executor, OnCanceledListener onCanceledListener) {

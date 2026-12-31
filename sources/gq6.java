@@ -1,27 +1,40 @@
 // default package
 
-import android.util.Base64InputStream;
-import java.io.BufferedInputStream;
-import java.io.File;
-import java.io.FilterInputStream;
-import java.util.HashMap;
+import android.app.Activity;
+import android.content.SharedPreferences;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class gq6 {
-    public final HashMap a = new HashMap();
-    public File b;
-    public long c;
-    public long d;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gq6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jq6 b;
 
-    public final FilterInputStream a() {
-        BufferedInputStream bufferedInputStream = new BufferedInputStream(new fq6(this.c, this.d, this.b));
-        HashMap hashMap = this.a;
-        hq6 hq6Var = (hq6) hashMap.get("content-transfer-encoding");
-        if ("base64".equals(hq6Var == null ? null : hq6Var.a)) {
-            return new Base64InputStream(bufferedInputStream, 0);
+    public /* synthetic */ gq6(jq6 jq6Var, byte b) {
+        this.a = b;
+        this.b = jq6Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        jq6 jq6Var = this.b;
+        switch (b) {
+            case 0:
+                jq6Var.i0();
+                break;
+            default:
+                Activity parentActivity = jq6Var.getParentActivity();
+                Activity parentActivity2 = jq6Var.getParentActivity();
+                uq3 uq3Var = pga.m;
+                boolean z = parentActivity2.getSharedPreferences("shapedetector_conf", 0).getBoolean("learning", false);
+                SharedPreferences.Editor edit = parentActivity.getSharedPreferences("shapedetector_conf", 0).edit();
+                if (z) {
+                    edit.clear();
+                } else {
+                    edit.putBoolean("learning", true);
+                }
+                edit.apply();
+                break;
         }
-        hq6 hq6Var2 = (hq6) hashMap.get("content-transfer-encoding");
-        return "quoted-printable".equalsIgnoreCase(hq6Var2 != null ? hq6Var2.a : null) ? new iq6(bufferedInputStream, (byte) 0) : bufferedInputStream;
     }
 }

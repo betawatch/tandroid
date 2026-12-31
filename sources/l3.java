@@ -1,63 +1,48 @@
 // default package
 
-import java.util.List;
-import java.util.ListIterator;
+import java.util.Comparator;
+import java.util.SortedMap;
+import java.util.SortedSet;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class l3 extends d3 implements ListIterator {
-    public final /* synthetic */ m3 e;
+public class l3 extends g3 implements SortedSet {
+    public final /* synthetic */ rm7 d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l3(m3 m3Var, int i) {
-        super(m3Var, ((List) m3Var.c).listIterator(i));
-        this.e = m3Var;
+    public l3(rm7 rm7Var, SortedMap sortedMap) {
+        super(rm7Var, sortedMap);
+        this.d = rm7Var;
     }
 
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        m3 m3Var = this.e;
-        boolean isEmpty = m3Var.isEmpty();
-        c().add(obj);
-        ((z2) m3Var.h).f++;
-        if (isEmpty) {
-            m3Var.c();
-        }
+    public SortedMap c() {
+        return (SortedMap) this.b;
     }
 
-    public final ListIterator c() {
-        a();
-        return (ListIterator) this.b;
+    @Override // java.util.SortedSet
+    public final Comparator comparator() {
+        return c().comparator();
     }
 
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return c().hasPrevious();
+    @Override // java.util.SortedSet
+    public final Object first() {
+        return c().firstKey();
     }
 
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return c().nextIndex();
+    public SortedSet headSet(Object obj) {
+        return new l3(this.d, c().headMap(obj));
     }
 
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        return c().previous();
+    @Override // java.util.SortedSet
+    public final Object last() {
+        return c().lastKey();
     }
 
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return c().previousIndex();
+    public SortedSet subSet(Object obj, Object obj2) {
+        return new l3(this.d, c().subMap(obj, obj2));
     }
 
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        c().set(obj);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l3(m3 m3Var) {
-        super(m3Var);
-        this.e = m3Var;
+    public SortedSet tailSet(Object obj) {
+        return new l3(this.d, c().tailMap(obj));
     }
 }

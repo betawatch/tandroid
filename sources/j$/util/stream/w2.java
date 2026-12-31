@@ -5,7 +5,7 @@ import j$.util.Spliterators;
 import java.util.function.Consumer;
 import java.util.function.IntFunction;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
 public final class w2 extends a3 implements b2 {
     @Override // j$.util.stream.a3, j$.util.stream.h2
@@ -15,26 +15,26 @@ public final class w2 extends a3 implements b2 {
 
     @Override // j$.util.stream.g2
     public final Object b() {
-        return w3.g;
+        return x3.g;
     }
 
     @Override // j$.util.stream.a3, j$.util.stream.h2
     public final /* synthetic */ h2 e(long j, long j2, IntFunction intFunction) {
-        return w3.t(this, j, j2);
+        return x3.t(this, j, j2);
     }
 
     @Override // j$.util.stream.h2
     public final /* synthetic */ void f(Object[] objArr, int i) {
-        w3.n(this, (Double[]) objArr, i);
+        x3.n(this, (Double[]) objArr, i);
     }
 
     @Override // j$.util.stream.h2
     public final /* synthetic */ void forEach(Consumer consumer) {
-        w3.q(this, consumer);
+        x3.q(this, consumer);
     }
 
     @Override // j$.util.stream.h2
-    public final j$.util.d1 spliterator() {
+    public final j$.util.c1 spliterator() {
         return Spliterators.d;
     }
 

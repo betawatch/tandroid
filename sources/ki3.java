@@ -1,28 +1,31 @@
 // default package
 
-import java.util.TreeMap;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ki3 implements pi7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jl3 b;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class ki3 {
-    public final String a;
-    public final String b;
-    public final long c;
-    public long d = 0;
-    public int e;
-    public final int f;
-    public final int g;
-    public int[] h;
-    public final TreeMap i;
+    public /* synthetic */ ki3(jl3 jl3Var, byte b) {
+        this.a = b;
+        this.b = jl3Var;
+    }
 
-    public ki3(String str, String str2, long j, int i, int i2, int i3, int[] iArr, TreeMap treeMap) {
-        this.a = str;
-        this.b = str2;
-        this.c = j;
-        this.e = i;
-        this.f = i2;
-        this.g = i3;
-        this.h = iArr;
-        this.i = treeMap;
+    @Override // pi7
+    public final void a(int i) {
+        byte b = this.a;
+        jl3 jl3Var = this.b;
+        switch (b) {
+            case 0:
+                jl3Var.Z1 = i != 0;
+                gg7.h1().edit().putBoolean("askAboutContacts", jl3Var.Z1).apply();
+                jl3Var.J2(false);
+                break;
+            default:
+                jl3Var.Z1 = i != 0;
+                gg7.h1().edit().putBoolean("askAboutContacts", jl3Var.Z1).commit();
+                jl3Var.J2(false);
+                break;
+        }
     }
 }

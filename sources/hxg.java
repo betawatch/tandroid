@@ -1,28 +1,90 @@
 // default package
 
-import java.io.ByteArrayOutputStream;
-import java.io.InputStream;
-import org.telegram.tgnet.TLObject;
+import java.security.AccessController;
+import java.security.PrivilegedActionException;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class hxg {
-    public static void a(InputStream inputStream, ByteArrayOutputStream byteArrayOutputStream) {
-        inputStream.getClass();
-        byte[] bArr = new byte[TLObject.FLAG_13];
-        int read = inputStream.read(bArr);
-        while (read >= 0) {
-            byteArrayOutputStream.write(bArr, 0, read);
-            read = inputStream.read(bArr);
+public final class hxg extends uhi {
+    public static final Unsafe a;
+    public static final long b;
+    public static final long c;
+    public static final long d;
+    public static final long e;
+    public static final long f;
+
+    static {
+        Unsafe unsafe;
+        try {
+            try {
+                unsafe = Unsafe.getUnsafe();
+            } catch (SecurityException unused) {
+                unsafe = (Unsafe) AccessController.doPrivileged(new ahf((byte) 1));
+            }
+            try {
+                c = unsafe.objectFieldOffset(oxg.class.getDeclaredField("c"));
+                b = unsafe.objectFieldOffset(oxg.class.getDeclaredField("b"));
+                d = unsafe.objectFieldOffset(oxg.class.getDeclaredField("a"));
+                e = unsafe.objectFieldOffset(ixg.class.getDeclaredField("a"));
+                f = unsafe.objectFieldOffset(ixg.class.getDeclaredField("b"));
+                a = unsafe;
+            } catch (NoSuchFieldException e2) {
+                une.c(e2);
+            }
+        } catch (PrivilegedActionException e3) {
+            v8f.h("Could not initialize intrinsics", e3.getCause());
         }
     }
 
-    public static final byte[] b(InputStream inputStream) {
-        inputStream.getClass();
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream(Math.max(TLObject.FLAG_13, inputStream.available()));
-        a(inputStream, byteArrayOutputStream);
-        byte[] byteArray = byteArrayOutputStream.toByteArray();
-        byteArray.getClass();
-        return byteArray;
+    @Override // uhi
+    public final axg a(f2h f2hVar) {
+        axg axgVar;
+        axg axgVar2 = axg.d;
+        do {
+            axgVar = f2hVar.b;
+            if (axgVar2 == axgVar) {
+                break;
+            }
+        } while (!e(f2hVar, axgVar, axgVar2));
+        return axgVar;
+    }
+
+    @Override // uhi
+    public final ixg b(f2h f2hVar) {
+        ixg ixgVar;
+        ixg ixgVar2 = ixg.c;
+        do {
+            ixgVar = f2hVar.c;
+            if (ixgVar2 == ixgVar) {
+                break;
+            }
+        } while (!g(f2hVar, ixgVar, ixgVar2));
+        return ixgVar;
+    }
+
+    @Override // uhi
+    public final void c(ixg ixgVar, ixg ixgVar2) {
+        a.putObject(ixgVar, f, ixgVar2);
+    }
+
+    @Override // uhi
+    public final void d(ixg ixgVar, Thread thread) {
+        a.putObject(ixgVar, e, thread);
+    }
+
+    @Override // uhi
+    public final boolean e(f2h f2hVar, axg axgVar, axg axgVar2) {
+        return zhi.a(a, f2hVar, b, axgVar, axgVar2);
+    }
+
+    @Override // uhi
+    public final boolean f(oxg oxgVar, Object obj, Object obj2) {
+        return zhi.a(a, oxgVar, d, obj, obj2);
+    }
+
+    @Override // uhi
+    public final boolean g(oxg oxgVar, ixg ixgVar, ixg ixgVar2) {
+        return zhi.a(a, oxgVar, c, ixgVar, ixgVar2);
     }
 }

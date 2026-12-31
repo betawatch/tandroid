@@ -1,102 +1,20 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Bitmap;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stories;
+import android.animation.ValueAnimator;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class wf8 implements zx5 {
-    public final /* synthetic */ tg8 a;
-
-    public wf8(tg8 tg8Var) {
-        this.a = tg8Var;
-    }
-
-    @Override // zx5
-    public final boolean A() {
-        return false;
-    }
-
-    @Override // zx5
-    public final boolean C() {
-        return false;
-    }
-
-    @Override // zx5
-    public final boolean D(int[] iArr) {
-        return false;
-    }
-
-    @Override // zx5
-    public final void M(bw6 bw6Var, ydf ydfVar, boolean z, int i, boolean z2, long j) {
-        j5 accountInstance;
-        j5 accountInstance2;
-        j5 accountInstance3;
-        tg8 tg8Var = this.a;
-        TL_stories.StoryItem storyItem = tg8Var.s1.a;
-        if (storyItem == null || (storyItem instanceof TL_stories.TL_storyItemSkipped)) {
+public final /* synthetic */ class wf8 implements ValueAnimator.AnimatorUpdateListener {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        h31 h31Var;
+        Drawable[] drawableArr = PhotoViewer.m9;
+        c41 c41Var = c41.x;
+        if (c41Var == null || (h31Var = c41Var.e) == null) {
             return;
         }
-        storyItem.dialogId = tg8Var.f1;
-        if (bw6Var.b) {
-            accountInstance3 = tg8Var.getAccountInstance();
-            String str = bw6Var.I;
-            oha.a0(bw6Var.x, i, tg8Var.f1, 0L, j, 0L, accountInstance3, null, null, null, null, null, null, ydfVar, bw6Var.a, str, null, bw6Var.n, null, storyItem, z, false, bw6Var.M);
-        } else if (bw6Var.h != null) {
-            accountInstance2 = tg8Var.getAccountInstance();
-            oha.Y(accountInstance2, bw6Var.h, bw6Var.c, null, tg8Var.f1, null, null, null, bw6Var.n, bw6Var.r, null, bw6Var.x, null, ydfVar, z, i, false, bw6Var.a, null, 0L, j, 0L, null);
-        } else if (bw6Var.I != null) {
-            accountInstance = tg8Var.getAccountInstance();
-            oha.Y(accountInstance, bw6Var.I, bw6Var.c, null, tg8Var.f1, null, null, null, bw6Var.n, bw6Var.r, null, bw6Var.x, null, ydfVar, z, i, false, bw6Var.a, null, 0L, j, 0L, null);
-        }
-        tg8Var.U(j <= 0);
-    }
-
-    @Override // zx5
-    public final boolean P() {
-        return false;
-    }
-
-    @Override // zx5
-    public final boolean U(int[] iArr) {
-        return false;
-    }
-
-    @Override // zx5
-    public final void b0(ArrayList arrayList) {
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((Bitmap) obj).recycle();
-        }
-    }
-
-    @Override // zx5
-    public final float g() {
-        return 0.0f;
-    }
-
-    @Override // zx5
-    public final int getClassGuid() {
-        return this.a.d2;
-    }
-
-    @Override // zx5
-    public final View getFragmentView() {
-        return this.a;
-    }
-
-    @Override // zx5
-    public final Activity getParentActivity() {
-        return nm.X(this.a.getContext());
-    }
-
-    @Override // zx5
-    public final void v(Bitmap bitmap) {
+        h31Var.updatePosition();
     }
 }

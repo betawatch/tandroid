@@ -1,24 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import java.util.LinkedHashMap;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public enum fn7 implements u69 {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    b(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    c(3);
-
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    fn7(int i) {
-        this.a = i;
+public final class fn7 extends m23 {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fn7(m23 m23Var) {
+        super((byte) 0);
+        m23Var.getClass();
+        ((LinkedHashMap) this.a).putAll((LinkedHashMap) m23Var.a);
     }
 
-    @Override // u69
-    public final int a() {
-        return this.a;
+    @Override // m23
+    public final Object b(l23 l23Var) {
+        return ((LinkedHashMap) this.a).get(l23Var);
+    }
+
+    public fn7() {
+        this(k23.b);
     }
 }

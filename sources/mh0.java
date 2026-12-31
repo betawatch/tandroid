@@ -1,204 +1,123 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
+import java.math.RoundingMode;
 import java.util.Arrays;
-import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
 public final class mh0 {
-    public int a;
-    public boolean b;
-    public int c;
-    public Object d;
-    public Object e;
-    public Object f;
-    public Object g;
-    public Object h;
+    public final String a;
+    public final char[] b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final byte[] g;
+    public final boolean h;
 
-    public mh0(fv fvVar) {
-        this.h = fvVar;
-        uo uoVar = new uo(true, true, true);
-        this.d = uoVar;
-        uo uoVar2 = new uo(true, true, true);
-        this.e = uoVar2;
-        this.f = new sn(fvVar, 0L, 300L, i63.h);
-        this.b = false;
-        uoVar.L = true;
-        uoVar.w(nm.M(18.33f));
-        uoVar.B = 0.6f;
-        uoVar.x(nm.o());
-        uoVar.q(false);
-        uoVar.setCallback(fvVar);
-        uoVar.N = 9999999;
-        uoVar2.L = true;
-        uoVar2.w(nm.M(14.0f));
-        uoVar2.q(false);
-        uoVar2.setCallback(fvVar);
-        uoVar2.N = 9999999;
-        this.g = fvVar.getContext().getResources().getDrawable(R.drawable.warning_sign).mutate();
-    }
-
-    public final void a(long j, long j2, float[] fArr) {
-        int i = this.a;
-        int i2 = this.c;
-        long[] jArr = (long[]) this.e;
-        if (i2 == jArr.length) {
-            int i3 = i2 << 1;
-            this.e = Arrays.copyOf(jArr, i3);
-            this.f = Arrays.copyOf((long[]) this.f, i3);
-            int i4 = i3 * i;
-            this.g = Arrays.copyOf((float[]) this.g, i4);
-            this.h = Arrays.copyOf((float[]) this.h, i4);
-        }
-        float[] fArr2 = new float[Math.max(i, 1)];
-        e(j, fArr2);
-        System.arraycopy(fArr2, 0, (float[]) this.g, this.c * i, i);
-        System.arraycopy(fArr, 0, (float[]) this.h, this.c * i, i);
-        long[] jArr2 = (long[]) this.e;
-        int i5 = this.c;
-        jArr2[i5] = j;
-        ((long[]) this.f)[i5] = j2;
-        this.c = i5 + 1;
-    }
-
-    public final void b(Canvas canvas, float f, float f2, float f3) {
-        Drawable drawable = (Drawable) this.g;
-        fv fvVar = (fv) this.h;
-        RectF rectF = fvVar.a;
-        rectF.set(0.0f, 0.0f, f, f2);
-        canvas.saveLayerAlpha(rectF, (int) (f3 * 255.0f), 31);
-        uo uoVar = (uo) this.d;
-        float i = uoVar.i();
-        uo uoVar2 = (uo) this.e;
-        float i2 = uoVar2.i();
-        TextPaint textPaint = uoVar2.a;
-        float f4 = i2 * i;
-        canvas.save();
-        float f5 = 0.82f * f2;
-        canvas.translate(0.0f, sh4.z(1.0f, fvVar.K, f5, -nm.M(1.0f)));
-        canvas.translate(0.0f, (-nm.M(4.0f)) * f4);
-        float V1 = nm.V1(1.0f, 0.86f, f4) * fvVar.K;
-        canvas.scale(V1, V1, 0.0f, 0.0f);
-        uoVar.o(0.0f, 0.0f, f, f2);
-        uoVar.draw(canvas);
-        canvas.restore();
-        float e = ((sn) this.f).e(this.b);
-        canvas.save();
-        canvas.translate(0.0f, y69.d(1.0f, f4, nm.M(4.0f), (nm.M(14.0f) * f4) + ((1.0f - fvVar.K) * f5 * f4) + (-nm.M(1.0f))));
-        float V12 = nm.V1(1.15f, 0.9f, f4) * fvVar.K;
-        canvas.scale(V12, V12, 0.0f, 0.0f);
-        uoVar2.u(so2.f(e, this.a, yle.v0(null, yle.k7, false)));
-        if (e > 0.0f) {
-            if (this.c != textPaint.getColor()) {
-                int color = textPaint.getColor();
-                this.c = color;
-                drawable.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
+    /* JADX WARN: Removed duplicated region for block: B:13:0x007a A[LOOP:0: B:11:0x0076->B:13:0x007a, LOOP_END] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public mh0(String str, char[] cArr, byte[] bArr, boolean z) {
+        int i;
+        this.a = str;
+        cArr.getClass();
+        this.b = cArr;
+        try {
+            int length = cArr.length;
+            RoundingMode roundingMode = RoundingMode.UNNECESSARY;
+            RoundingMode roundingMode2 = RoundingMode.UNNECESSARY;
+            if (length > 0) {
+                switch (xu5.a[roundingMode2.ordinal()]) {
+                    case 1:
+                        l3i.b((length > 0) & (((length + (-1)) & length) == 0));
+                    case 2:
+                    case 3:
+                        i = 31 - Integer.numberOfLeadingZeros(length);
+                        break;
+                    case 4:
+                    case 5:
+                        i = 32 - Integer.numberOfLeadingZeros(length - 1);
+                        break;
+                    case 6:
+                    case 7:
+                    case 8:
+                        int numberOfLeadingZeros = Integer.numberOfLeadingZeros(length);
+                        i = (31 - numberOfLeadingZeros) + ((~(~(((-1257966797) >>> numberOfLeadingZeros) - length))) >>> 31);
+                        break;
+                    default:
+                        c85.i();
+                        break;
+                }
+                this.d = i;
+                int numberOfTrailingZeros = Integer.numberOfTrailingZeros(i);
+                int i2 = 1 << (3 - numberOfTrailingZeros);
+                this.e = i2;
+                this.f = i >> numberOfTrailingZeros;
+                this.c = cArr.length - 1;
+                this.g = bArr;
+                boolean[] zArr = new boolean[i2];
+                for (int i3 = 0; i3 < this.f; i3++) {
+                    int i4 = this.d;
+                    RoundingMode roundingMode3 = RoundingMode.CEILING;
+                    zArr[b1i.a(i3 << 3, i4)] = true;
+                }
+                this.h = z;
             }
-            drawable.setAlpha((int) (e * 255.0f));
-            drawable.setBounds(0, ((int) (f2 - nm.M(16.0f))) / 2, nm.M(16.0f), ((int) (nm.M(16.0f) + f2)) / 2);
-            drawable.draw(canvas);
-        }
-        uoVar2.o(nm.M(20.0f) * e, 0.0f, f, f2);
-        uoVar2.draw(canvas);
-        canvas.restore();
-        rectF.set(f - nm.M(12.0f), 0.0f, f, f2);
-        fvVar.v0.l(canvas, rectF, 2, 1.0f);
-        canvas.restore();
-    }
-
-    public final Bitmap c(int i, int i2) {
-        Canvas canvas;
-        Paint paint = (Paint) this.g;
-        RectF rectF = (RectF) this.f;
-        int u0 = yle.u0(yle.X5, (ule) this.h);
-        int i3 = (i + i2) << 10;
-        if (i3 != this.a || this.b) {
-            this.b = false;
-            this.a = i3;
-            this.d = Bitmap.createBitmap(i2, i, Bitmap.Config.ARGB_8888);
-            this.e = new Canvas((Bitmap) this.d);
-            rectF.set(0.0f, 0.0f, i2, i);
-            Canvas canvas2 = (Canvas) this.e;
-            this.c = u0;
-            canvas2.drawColor(u0);
-            ((Canvas) this.e).drawRoundRect(rectF, nm.M(6.0f), nm.M(6.0f), paint);
-        } else if (u0 != this.c && (canvas = (Canvas) this.e) != null && ((Bitmap) this.d) != null) {
-            this.c = u0;
-            canvas.drawColor(u0, PorterDuff.Mode.SRC);
-            ((Canvas) this.e).drawRoundRect(rectF, nm.M(6.0f), nm.M(6.0f), paint);
-        }
-        return (Bitmap) this.d;
-    }
-
-    public final void d(float[] fArr) {
-        int i = this.a;
-        int i2 = this.c;
-        if (i2 == 0) {
-            System.arraycopy((float[]) this.d, 0, fArr, 0, i);
-        } else {
-            System.arraycopy((float[]) this.h, (i2 - 1) * i, fArr, 0, i);
-        }
-    }
-
-    public final float[] e(long j, float[] fArr) {
-        int i = this.a;
-        int i2 = this.c - 1;
-        int i3 = -1;
-        int i4 = 0;
-        while (i4 <= i2) {
-            int i5 = (i4 + i2) >>> 1;
-            if (((long[]) this.e)[i5] <= j) {
-                i4 = i5 + 1;
-                i3 = i5;
-            } else {
-                i2 = i5 - 1;
+            qf6.j(of4.q(length, "x (", ") must be > 0"));
+            i = 0;
+            this.d = i;
+            int numberOfTrailingZeros2 = Integer.numberOfTrailingZeros(i);
+            int i22 = 1 << (3 - numberOfTrailingZeros2);
+            this.e = i22;
+            this.f = i >> numberOfTrailingZeros2;
+            this.c = cArr.length - 1;
+            this.g = bArr;
+            boolean[] zArr2 = new boolean[i22];
+            while (i3 < this.f) {
             }
+            this.h = z;
+        } catch (ArithmeticException e) {
+            throw new IllegalArgumentException("Illegal alphabet length " + cArr.length, e);
         }
-        if (i3 < 0) {
-            System.arraycopy((float[]) this.d, 0, fArr, 0, i);
-            return fArr;
-        }
-        long j2 = ((long[]) this.f)[i3];
-        float f = j2 <= 0 ? 1.0f : (j - ((long[]) this.e)[i3]) / j2;
-        float d = this.b ? qz9.d(f, 0.3f, 0.0f, 0.2f) : qz9.d(f, 0.25f, 0.1f, 0.25f);
-        int i6 = i3 * i;
-        for (int i7 = 0; i7 < i; i7++) {
-            int i8 = i6 + i7;
-            float f2 = ((float[]) this.g)[i8];
-            fArr[i7] = sh4.z(((float[]) this.h)[i8], f2, d, f2);
-        }
-        return fArr;
     }
 
-    public mh0(boolean z, float[] fArr) {
-        this.e = new long[4];
-        this.f = new long[4];
-        int length = fArr.length;
-        this.a = length;
-        this.d = fArr;
-        this.b = z;
-        int i = length << 2;
-        this.g = new float[i];
-        this.h = new float[i];
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof mh0)) {
+            return false;
+        }
+        mh0 mh0Var = (mh0) obj;
+        return this.h == mh0Var.h && Arrays.equals(this.b, mh0Var.b);
     }
 
-    public mh0(ule uleVar) {
-        this.f = new RectF();
-        Paint paint = new Paint(1);
-        this.g = paint;
-        this.a = 0;
-        this.b = true;
-        paint.setColor(0);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        this.h = uleVar;
+    public final int hashCode() {
+        return Arrays.hashCode(this.b) + (this.h ? 1231 : 1237);
+    }
+
+    public final String toString() {
+        return this.a;
+    }
+
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public mh0(String str, char[] cArr) {
+        this(str, cArr, r1, false);
+        byte[] bArr = new byte[128];
+        Arrays.fill(bArr, (byte) -1);
+        for (int i = 0; i < cArr.length; i++) {
+            char c = cArr[i];
+            if (!(c < 128)) {
+                qf6.j(pai.a("Non-ASCII character: %s", Character.valueOf(c)));
+                throw null;
+            }
+            if (!(bArr[c] == -1)) {
+                qf6.j(pai.a("Duplicate character: %s", Character.valueOf(c)));
+                throw null;
+            }
+            bArr[c] = (byte) i;
+        }
     }
 }

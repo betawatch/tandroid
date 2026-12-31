@@ -1,64 +1,36 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hs8 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ ns8 b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ TLRPC.PollAnswer d;
-    public final /* synthetic */ e e;
-    public final /* synthetic */ ArrayList f;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class hs8 extends fp5 {
+    public final String b;
+    public final byte[] c;
 
-    public /* synthetic */ hs8(ns8 ns8Var, boolean z, TLRPC.PollAnswer pollAnswer, e eVar, ArrayList arrayList) {
-        this.b = ns8Var;
-        this.c = z;
-        this.d = pollAnswer;
-        this.e = eVar;
-        this.f = arrayList;
+    public hs8(String str, byte[] bArr) {
+        super("PRIV");
+        this.b = str;
+        this.c = bArr;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.f;
-        e eVar = this.e;
-        TLRPC.PollAnswer pollAnswer = this.d;
-        boolean z = this.c;
-        ns8 ns8Var = this.b;
-        switch (b) {
-            case 0:
-                if (z) {
-                    arrayList.remove(pollAnswer);
-                    eVar.getSendMessagesHelper().v0(ns8Var.L, arrayList, null);
-                } else {
-                    eVar.getSendMessagesHelper().v0(ns8Var.L, null, null);
-                }
-                ns8Var.b(true);
-                break;
-            default:
-                if (z) {
-                    arrayList.add(pollAnswer);
-                    eVar.getSendMessagesHelper().v0(ns8Var.L, arrayList, null);
-                } else {
-                    ArrayList arrayList2 = new ArrayList(1);
-                    arrayList2.add(pollAnswer);
-                    eVar.getSendMessagesHelper().v0(ns8Var.L, arrayList2, null);
-                }
-                ns8Var.b(true);
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || hs8.class != obj.getClass()) {
+            return false;
+        }
+        hs8 hs8Var = (hs8) obj;
+        return this.b.equals(hs8Var.b) && Arrays.equals(this.c, hs8Var.c);
     }
 
-    public /* synthetic */ hs8(ns8 ns8Var, boolean z, e eVar, ArrayList arrayList, TLRPC.PollAnswer pollAnswer) {
-        this.b = ns8Var;
-        this.c = z;
-        this.e = eVar;
-        this.f = arrayList;
-        this.d = pollAnswer;
+    public final int hashCode() {
+        return Arrays.hashCode(this.c) + os2.k(527, 31, this.b);
+    }
+
+    @Override // fp5
+    public final String toString() {
+        return this.a + ": owner=" + this.b;
     }
 }

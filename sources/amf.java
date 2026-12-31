@@ -1,359 +1,100 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.graphics.Point;
-import android.graphics.drawable.GradientDrawable;
-import android.os.Build;
-import android.provider.Settings;
-import android.view.View;
-import android.view.WindowManager;
-import android.widget.ImageView;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.voip.VideoCapturerDevice;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.ui.LaunchActivity;
+import android.graphics.SurfaceTexture;
+import java.nio.FloatBuffer;
+import java.util.ArrayList;
+import org.telegram.messenger.video.MediaCodecPlayer;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class amf implements VoIPService.StateListener, ax7 {
-    public static boolean W = false;
-    public static amf X;
-    public static amf Y;
-    public static int Z;
-    public final int I;
-    public final int J;
-    public boolean K;
-    public boolean L;
-    public float M;
-    public float N;
-    public boolean O;
-    public long P;
-    public int Q;
-    public AnimatorSet S;
-    public final daa a;
-    public final zlf b;
-    public WindowManager c;
-    public WindowManager.LayoutParams d;
-    public boolean e;
-    public final int f;
-    public final int h;
-    public final View n;
-    public final enf r;
-    public final enf s;
-    public float w;
-    public ValueAnimator x;
-    public final jib y = new jib(this, 25);
-    public final float[] H = new float[2];
-    public final bx R = new bx(13);
-    public final xlf T = new xlf(this, 0);
-    public final xlf U = new xlf(this, 1);
-    public final ylf V = new ylf();
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class amf extends TLObject {
+    public static final /* synthetic */ int C = 0;
+    public MediaCodecPlayer B;
+    public int a;
+    public boolean b;
+    public boolean c;
+    public String d;
+    public float e = 1.0f;
+    public long f = 0;
+    public boolean i = true;
+    public float j;
+    public float k;
+    public int l;
+    public int m;
+    public long o;
+    public hl2 r;
+    public FloatBuffer s;
+    public FloatBuffer t;
+    public tn u;
+    public float v;
+    public SurfaceTexture z;
 
-    public amf(Context context, int i, int i2, boolean z) {
-        this.f = i;
-        this.h = i2;
-        float f = i2 * 0.4f;
-        int i3 = ((int) ((f * 1.05f) - f)) / 2;
-        this.J = i3;
-        float f2 = i * 0.4f;
-        int i4 = ((int) ((1.05f * f2) - f2)) / 2;
-        this.I = i4;
-        daa daaVar = new daa(this, context, context.getDrawable(R.drawable.calls_pip_outershadow));
-        this.a = daaVar;
-        daaVar.setWillNotDraw(false);
-        daaVar.setPadding(i4, i3, i4, i3);
-        zlf zlfVar = new zlf(this, context);
-        this.b = zlfVar;
-        enf enfVar = new enf(context, false, true);
-        this.s = enfVar;
-        enfVar.e0 = (byte) 3;
-        enf enfVar2 = new enf(context, false, true);
-        this.r = enfVar2;
-        enfVar2.d.setMirror(true);
-        zlfVar.addView(enfVar);
-        zlfVar.addView(enfVar2);
-        zlfVar.setBackgroundColor(-7829368);
-        daaVar.addView(zlfVar);
-        daaVar.setClipChildren(false);
-        daaVar.setClipToPadding(false);
-        if (z) {
-            View view = new View(context);
-            this.n = view;
-            view.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{so2.p(-16777216, 76), 0}));
-            zlfVar.addView(view, -1, nm.M(60.0f));
-            ImageView imageView = new ImageView(context);
-            imageView.setImageResource(R.drawable.pip_close);
-            imageView.setPadding(nm.M(8.0f), nm.M(8.0f), nm.M(8.0f), nm.M(8.0f));
-            imageView.setContentDescription(fj6.M0(2131751964, null));
-            zlfVar.addView(imageView, euh.d(40, 40.0f, 53, 4.0f, 4.0f, 4.0f, 0.0f));
-            ImageView imageView2 = new ImageView(context);
-            imageView2.setImageResource(R.drawable.pip_enlarge);
-            imageView2.setPadding(nm.M(8.0f), nm.M(8.0f), nm.M(8.0f), nm.M(8.0f));
-            imageView2.setContentDescription(fj6.M0(2131747349, null));
-            zlfVar.addView(imageView2, euh.d(40, 40.0f, 51, 4.0f, 4.0f, 4.0f, 0.0f));
-            imageView.setOnClickListener(new z20((byte) 18));
-            imageView2.setOnClickListener(new hge(this, context, (byte) 19));
+    public static ArrayList a(bbb bbbVar) {
+        if (bbbVar == null || bbbVar.T == null) {
+            return null;
         }
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance != null) {
-            sharedInstance.registerStateListener(this);
+        ArrayList arrayList = new ArrayList();
+        for (int i = 0; i < bbbVar.T.size(); i++) {
+            bbb bbbVar2 = (bbb) bbbVar.T.get(i);
+            amf amfVar = new amf();
+            amfVar.e = 1.0f;
+            amfVar.f = 0L;
+            amfVar.i = true;
+            amfVar.b = bbbVar2.K;
+            amfVar.c = bbbVar2.Y;
+            amfVar.d = bbbVar2.L.getAbsolutePath();
+            amfVar.e = bbbVar2.P;
+            amfVar.i = bbbVar2.U;
+            amfVar.f = bbbVar2.X;
+            amfVar.j = bbbVar2.V;
+            amfVar.k = bbbVar2.W;
+            amfVar.l = bbbVar2.k0;
+            amfVar.m = bbbVar2.l0;
+            amfVar.o = bbbVar2.h0;
+            amfVar.r = (hl2) bbbVar.S.e.get(i);
+            arrayList.add(amfVar);
         }
-        g();
+        return arrayList;
     }
 
-    public static void a(LaunchActivity launchActivity) {
-        amf amfVar = X;
-        if (amfVar == null || Y != null || W || amfVar.a.getParent() == null || Settings.canDrawOverlays(launchActivity) == amfVar.e) {
-            return;
-        }
-        int i = amfVar.Q;
-        int i2 = amfVar.f;
-        int i3 = amfVar.h;
-        b();
-        f(launchActivity, i, i2, i3, 0);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.a = readInt32;
+        this.b = (readInt32 & 1) != 0;
+        this.i = (readInt32 & 2) != 0;
+        this.c = (readInt32 & 4) != 0;
+        this.d = inputSerializedData.readString(z);
+        this.e = inputSerializedData.readFloat(z);
+        this.f = inputSerializedData.readInt64(z);
+        this.j = inputSerializedData.readFloat(z);
+        this.k = inputSerializedData.readFloat(z);
+        this.l = inputSerializedData.readInt32(z);
+        this.m = inputSerializedData.readInt32(z);
+        this.o = inputSerializedData.readInt64(z);
     }
 
-    public static void b() {
-        if (W) {
-            return;
-        }
-        amf amfVar = Y;
-        if (amfVar != null) {
-            amfVar.c();
-        }
-        amf amfVar2 = X;
-        if (amfVar2 != null) {
-            amfVar2.c();
-        }
-        Y = null;
-        X = null;
-        bmf.c();
-    }
-
-    public static amf d() {
-        amf amfVar = Y;
-        return amfVar != null ? amfVar : X;
-    }
-
-    public static void f(Activity activity, int i, int i2, int i3, int i4) {
-        if (X != null || VideoCapturerDevice.eglBase == null) {
-            return;
-        }
-        WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
-        float f = i3;
-        float f2 = f * 0.4f;
-        float f3 = i2;
-        float f4 = 0.4f * f3;
-        layoutParams.height = (int) ((f * 0.25f) + ((((int) ((f2 * 1.05f) - f2)) / 2) << 1));
-        layoutParams.width = (int) ((f3 * 0.25f) + ((((int) ((1.05f * f4) - f4)) / 2) << 1));
-        layoutParams.gravity = 51;
-        layoutParams.format = -3;
-        if (!Settings.canDrawOverlays(activity)) {
-            layoutParams.type = 2;
-        } else if (Build.VERSION.SDK_INT >= 26) {
-            layoutParams.type = 2038;
-        } else {
-            layoutParams.type = 2003;
-        }
-        layoutParams.flags = 16778120;
-        amf amfVar = new amf(activity, i2, i3, false);
-        X = amfVar;
-        amfVar.e = Settings.canDrawOverlays(activity);
-        WindowManager windowManager = X.e ? (WindowManager) a.b.getSystemService("window") : (WindowManager) activity.getSystemService("window");
-        amf amfVar2 = X;
-        amfVar2.Q = i;
-        amfVar2.c = windowManager;
-        amfVar2.d = layoutParams;
-        SharedPreferences sharedPreferences = a.b.getSharedPreferences("voippipconfig", 0);
-        float f5 = sharedPreferences.getFloat("relativeX", 1.0f);
-        float f6 = sharedPreferences.getFloat("relativeY", 0.0f);
-        amf amfVar3 = X;
-        amfVar3.getClass();
-        Point point = nm.q;
-        float f7 = point.x;
-        float f8 = point.y;
-        float M = nm.M(16.0f);
-        float M2 = nm.M(16.0f);
-        float M3 = nm.M(60.0f);
-        float M4 = nm.M(16.0f);
-        float f9 = amfVar3.f * 0.25f;
-        float f10 = amfVar3.h * 0.25f;
-        zlf zlfVar = amfVar3.b;
-        if (zlfVar.getMeasuredWidth() != 0) {
-            f9 = zlfVar.getMeasuredWidth();
-        }
-        if (zlfVar.getMeasuredWidth() != 0) {
-            f10 = zlfVar.getMeasuredHeight();
-        }
-        WindowManager.LayoutParams layoutParams2 = amfVar3.d;
-        layoutParams2.x = (int) (((((f7 - M) - M2) - f9) * f5) - (amfVar3.I - M));
-        layoutParams2.y = (int) (((((f8 - M3) - M4) - f10) * f6) - (amfVar3.J - M3));
-        nm.S3(amfVar3.c, amfVar3.a, layoutParams2);
-        ex7.e().a(X, ex7.E2);
-        windowManager.addView(X.a, layoutParams);
-        X.r.d.b(VideoCapturerDevice.eglBase.getEglBaseContext(), null);
-        X.s.d.b(VideoCapturerDevice.eglBase.getEglBaseContext(), X.V);
-        if (i4 == 0) {
-            X.a.setScaleX(0.5f);
-            X.a.setScaleY(0.5f);
-            X.a.setAlpha(0.0f);
-            X.a.animate().alpha(1.0f).scaleY(1.0f).scaleX(1.0f).start();
-            if (VoIPService.getSharedInstance() != null) {
-                VoIPService sharedInstance = VoIPService.getSharedInstance();
-                amf amfVar4 = X;
-                sharedInstance.setSinks(amfVar4.r.d, amfVar4.s.d);
-            }
-        } else if (i4 == 1) {
-            X.a.setAlpha(0.0f);
-            if (VoIPService.getSharedInstance() != null) {
-                VoIPService sharedInstance2 = VoIPService.getSharedInstance();
-                amf amfVar5 = X;
-                sharedInstance2.setBackgroundSinks(amfVar5.r.d, amfVar5.s.d);
-            }
-        }
-        bmf.c();
-    }
-
-    public final void c() {
-        this.r.d.e();
-        this.s.d.e();
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance != null) {
-            sharedInstance.unregisterStateListener(this);
-        }
-        this.a.setVisibility(8);
-        if (this.a.getParent() != null) {
-            zlf zlfVar = this.b;
-            float[] fArr = this.H;
-            int i = zlf.h;
-            zlfVar.getClass();
-            Point point = nm.q;
-            float f = point.x;
-            float f2 = point.y;
-            amf amfVar = zlfVar.f;
-            int i2 = amfVar.d.x;
-            zlf zlfVar2 = amfVar.b;
-            float left = zlfVar2.getLeft() + i2;
-            float f3 = zlfVar.b;
-            fArr[0] = (left - f3) / (((f - f3) - zlfVar.c) - zlfVar2.getMeasuredWidth());
-            float top = zlfVar2.getTop() + amfVar.d.y;
-            float f4 = zlfVar.d;
-            fArr[1] = (top - f4) / (((f2 - f4) - zlfVar.e) - zlfVar2.getMeasuredHeight());
-            fArr[0] = Math.min(1.0f, Math.max(0.0f, fArr[0]));
-            fArr[1] = Math.min(1.0f, Math.max(0.0f, fArr[1]));
-            a.b.getSharedPreferences("voippipconfig", 0).edit().putFloat("relativeX", Math.min(1.0f, Math.max(0.0f, this.H[0]))).putFloat("relativeY", Math.min(1.0f, Math.max(0.0f, this.H[1]))).apply();
-            try {
-                this.c.removeView(this.a);
-            } catch (Throwable th) {
-                ug4.g(th, true);
-            }
-        }
-        ex7.e().n(this, ex7.E2);
-    }
-
-    @Override // ax7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ex7.E2) {
-            b();
-        }
-    }
-
-    public final void e() {
-        VoIPService sharedInstance;
-        if (this.e || jyh.a(a.b) || (sharedInstance = VoIPService.getSharedInstance()) == null || !this.K) {
-            return;
-        }
-        sharedInstance.setVideoState(false, 1);
-    }
-
-    public final void g() {
-        boolean z = this.b.getMeasuredWidth() != 0;
-        boolean z2 = this.L;
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance != null) {
-            this.L = sharedInstance.getRemoteVideoState() == 2;
-            this.K = sharedInstance.getVideoState(false) == 2 || sharedInstance.getVideoState(false) == 1;
-            enf enfVar = this.r;
-            enfVar.d.setMirror(sharedInstance.isFrontFaceCamera());
-            enfVar.setIsScreencast(sharedInstance.isScreencast());
-            enfVar.d(false, 1.0f);
-        }
-        boolean z3 = this.L;
-        if (!z) {
-            this.w = z3 ? 1.0f : 0.0f;
-            return;
-        }
-        if (z2 != z3) {
-            ValueAnimator valueAnimator = this.x;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.w, this.L ? 1.0f : 0.0f);
-            this.x = ofFloat;
-            ofFloat.addUpdateListener(this.y);
-            this.x.setDuration(300L).setInterpolator(i63.f);
-            this.x.start();
-        }
-    }
-
-    @Override // org.telegram.messenger.voip.VoIPService.StateListener
-    public final void onCameraSwitch(boolean z) {
-        g();
-    }
-
-    @Override // org.telegram.messenger.voip.VoIPService.StateListener
-    public final void onMediaStateUpdated(int i, int i2) {
-        bmf.c();
-        g();
-    }
-
-    @Override // org.telegram.messenger.voip.VoIPService.StateListener
-    public final void onScreenOnChange(boolean z) {
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance != null) {
-            if (z) {
-                if (sharedInstance.getVideoState(false) == 1) {
-                    sharedInstance.setVideoState(false, 2);
-                }
-            } else if (this.K) {
-                sharedInstance.setVideoState(false, 1);
-            }
-        }
-    }
-
-    @Override // org.telegram.messenger.voip.VoIPService.StateListener
-    public final void onStateChanged(int i) {
-        if (i == 11 || i == 17 || i == 4 || i == 10) {
-            nm.i3(new uua((byte) 15), 200L);
-        }
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance == null) {
-            b();
-        } else if (i != 3 || sharedInstance.isVideoAvailable()) {
-            g();
-        } else {
-            b();
-        }
-    }
-
-    @Override // org.telegram.messenger.voip.VoIPService.StateListener
-    public final void onAudioSettingsChanged() {
-    }
-
-    @Override // org.telegram.messenger.voip.VoIPService.StateListener
-    public final void onCameraFirstFrameAvailable() {
-    }
-
-    @Override // org.telegram.messenger.voip.VoIPService.StateListener
-    public final void onSignalBarsCountChanged(int i) {
-    }
-
-    @Override // org.telegram.messenger.voip.VoIPService.StateListener
-    public final void onVideoAvailableChange(boolean z) {
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z = this.b;
+        int i = this.a;
+        int i2 = z ? i | 1 : i & (-2);
+        this.a = i2;
+        int i3 = this.i ? i2 | 2 : i2 & (-3);
+        this.a = i3;
+        int i4 = this.c ? i3 | 4 : i3 & (-5);
+        this.a = i4;
+        outputSerializedData.writeInt32(i4);
+        outputSerializedData.writeString(this.d);
+        outputSerializedData.writeFloat(this.e);
+        outputSerializedData.writeInt64(this.f);
+        outputSerializedData.writeFloat(this.j);
+        outputSerializedData.writeFloat(this.k);
+        outputSerializedData.writeInt32(this.l);
+        outputSerializedData.writeInt32(this.m);
+        outputSerializedData.writeInt64(this.o);
     }
 }

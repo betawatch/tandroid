@@ -1,122 +1,101 @@
 // default package
 
-import android.text.TextUtils;
-import android.util.LongSparseArray;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import android.app.Activity;
+import android.content.Context;
+import android.text.InputFilter;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.LinearLayout;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLEnumObject;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class j00 implements nbf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
+public final class j00 extends b3b {
+    public final /* synthetic */ p00 q0;
 
-    public /* synthetic */ j00(mk7 mk7Var, long j, lr0 lr0Var) {
-        this.a = (byte) 4;
-        this.c = mk7Var;
-        this.b = j;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public j00(p00 p00Var, Context context, wue wueVar) {
+        super(context, wueVar);
+        this.q0 = p00Var;
     }
 
-    @Override // nbf
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        long j = this.b;
-        Object obj3 = this.c;
-        switch (b) {
-            case 0:
-                t00 t00Var = (t00) obj3;
-                Boolean bool = (Boolean) obj;
-                String str = (String) obj2;
-                FrameLayout frameLayout = t00Var.e2;
-                t00Var.U1.setLoading(false);
-                t00Var.t2 = false;
-                if (bool != null) {
-                    boolean z = j > 0;
-                    k41 k41Var = new k41(t00Var.getContext(), t00Var.K0);
-                    k41Var.a.setImageResource(R.drawable.filled_gift_sell_24);
-                    String M0 = fj6.M0(z ? 2131750187 : 2131750186, null);
-                    TextView textView = k41Var.b;
-                    textView.setText(M0);
-                    textView.setSingleLine(true);
-                    textView.setTextSize(1, 15.0f);
-                    textView.setMaxLines(1);
-                    textView.setTypeface(nm.o());
-                    String a0 = fj6.a0(null, null, 2131750222, Integer.valueOf(t00Var.f2.d.gifts_per_round));
-                    TextView textView2 = k41Var.c;
-                    textView2.setText(a0);
-                    textView2.setSingleLine(false);
-                    textView2.setMaxLines(5);
-                    t00Var.Y0();
-                    o41.f(frameLayout, k41Var, 2750).j();
-                    h7b.v(t00Var.a, false).n(null, false, true);
-                }
-                if (str != null) {
-                    t00Var.Y0();
-                    new v41(frameLayout, t00Var.K0).Q(R.raw.error, 36, fj6.a0(null, null, 2131743293, str)).j();
-                    break;
-                }
-                break;
-            case 1:
-                e eVar = (e) obj3;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (tL_error == null) {
-                    dr2.d(1, -j, eVar);
-                    break;
-                } else if (!TextUtils.equals("COMMUNITY_REQUEST_CREATED", tL_error.text)) {
-                    v41.b0(eVar).g0(tL_error, false);
-                    break;
-                } else {
-                    dr2.d(2, -j, eVar);
-                    break;
-                }
-            case 2:
-                h15 h15Var = (h15) obj3;
-                hid hidVar = (hid) obj;
-                LongSparseArray longSparseArray = h15Var.e;
-                if (hidVar != null) {
-                    h15Var.getMessagesController().o4(hidVar.users, false);
-                    h15Var.getMessagesController().h4(hidVar.chats, false);
-                    Boolean bool2 = Boolean.FALSE;
-                    long j2 = this.b;
-                    if (!((Boolean) longSparseArray.get(j2, bool2)).booleanValue()) {
-                        longSparseArray.put(j2, Boolean.TRUE);
-                        h15Var.j(j2, new i3f((Object) h15Var, j2, (TLObject) hidVar, (byte) 3));
-                        break;
-                    } else {
-                        h15Var.f(j2, hidVar);
-                        break;
-                    }
-                }
-                break;
-            case 3:
-                LaunchActivity launchActivity = (LaunchActivity) obj3;
-                Long l = (Long) obj2;
-                String str2 = LaunchActivity.I1;
-                if ("paid".equals((String) obj) && l.longValue() != 0) {
-                    nm.h3(new og2((Object) launchActivity, (Object) l, this.b, (byte) 28));
-                    break;
-                }
-                break;
-            default:
-                mk7 mk7Var = (mk7) obj3;
-                if (((TLEnumObject) obj) != null) {
-                    mk7Var.h3(0, j, true);
-                    break;
-                }
-                break;
+    @Override // b3b
+    public final boolean d(float f) {
+        byte b = 0;
+        if (getProgress() <= 0.99d && f <= getMeasuredWidth() * 0.9f) {
+            return false;
         }
+        p00 p00Var = this.q0;
+        Context context = p00Var.getContext();
+        Activity X = pm.X(context);
+        e R = LaunchActivity.R();
+        if (X != null) {
+            X.getCurrentFocus();
+        }
+        View[] viewArr = new View[1];
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, p00Var.K0, context);
+        String M0 = rf6.M0(2131750223, null);
+        bf bfVar = alertDialog$Builder.a;
+        bfVar.V = M0;
+        bfVar.X = rf6.a0(null, null, 2131750222, Integer.valueOf(p00Var.f2.d.gifts_per_round));
+        l00 l00Var = new l00(context, p00Var.K0, c50.e(context, R.drawable.star_small_inner));
+        l00Var.setTextSize(1, 18.0f);
+        bwe.X(l00Var, ave.d5, p00Var.K0);
+        bwe.l(l00Var, 34, ave.Gi, p00Var.K0);
+        l00Var.setHintText(rf6.M0(2131750221, null));
+        l00Var.setFocusable(true);
+        byte b2 = 2;
+        l00Var.setInputType(2);
+        l00Var.setFilters(new InputFilter[]{new InputFilter.LengthFilter(9)});
+        bwe.F(l00Var, ave.e6, ave.f6, ave.j7, p00Var.K0);
+        l00Var.setImeOptions(268435462);
+        l00Var.setBackgroundDrawable(null);
+        l00Var.o1 = pm.M(24.0f);
+        l00Var.setPadding(pm.M(24.0f), pm.M(6.0f), 0, pm.M(6.0f));
+        l00Var.addTextChangedListener(new m00(p00Var, viewArr, b));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.addView(l00Var, g2i.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
+        alertDialog$Builder.b();
+        alertDialog$Builder.n(linearLayout);
+        bfVar.a = pm.M(300.0f);
+        alertDialog$Builder.j(rf6.M0(2131750225, null), new n(p00Var, l00Var, (byte) 15));
+        alertDialog$Builder.g(rf6.M0(2131752532, null), new fz((byte) 1));
+        bf[] bfVarArr = {bfVar};
+        if (R != null) {
+            pm.Z2(X, R.getClassGuid());
+        }
+        bfVarArr[0].setOnDismissListener(new vg(l00Var, R, X, b2));
+        bfVarArr[0].setOnShowListener(new fi(l00Var, (byte) 1));
+        bfVarArr[0].show();
+        View d = bfVarArr[0].d(-1);
+        viewArr[0] = d;
+        d.setAlpha(0.6f);
+        bfVarArr[0].n0 = false;
+        l00Var.setSelection(l00Var.getText().length());
+        return true;
     }
 
-    public /* synthetic */ j00(Object obj, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = j;
+    @Override // b3b, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0 && motionEvent.getY() > getMeasuredHeight() - pm.M(48.0f)) {
+            return false;
+        }
+        super.dispatchTouchEvent(motionEvent);
+        return true;
+    }
+
+    @Override // b3b
+    public final void e(int i) {
+        this.q0.W0(i);
+    }
+
+    @Override // b3b
+    public final void setValue(int i) {
+        super.setValue(i);
+        this.q0.W0(i);
     }
 }

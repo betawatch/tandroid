@@ -1,49 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class bmg implements gog {
-    public final short a;
+public final class bmg extends qp2 {
+    public final /* synthetic */ byte f;
+    public final /* synthetic */ sp2 h;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public bmg(int i) {
-        this.a = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ bmg(sp2 sp2Var, byte b) {
+        super(sp2Var, (char) 0);
+        this.f = b;
+        this.h = sp2Var;
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final Class annotationType() {
-        return gog.class;
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // qp2
+    public final Object b(int i) {
+        byte b = this.f;
+        sp2 sp2Var = this.h;
+        switch (b) {
+            case 0:
+                Object[] objArr = sp2Var.d;
+                objArr.getClass();
+                return objArr[i];
+            case 1:
+                return new ang(sp2Var, i);
+            default:
+                Object[] objArr2 = sp2Var.e;
+                objArr2.getClass();
+                return objArr2[i];
         }
-        if (!(obj instanceof gog)) {
-            return false;
-        }
-        gog gogVar = (gog) obj;
-        return this.a == gogVar.zza() && aog.a.equals(gogVar.zzb());
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (aog.a.hashCode() ^ 2041407134);
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + aog.a + ')';
-    }
-
-    @Override // gog
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override // gog
-    public final aog zzb() {
-        return aog.a;
     }
 }

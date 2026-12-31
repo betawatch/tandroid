@@ -1,40 +1,32 @@
 // default package
 
-import java.util.ArrayList;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class aw6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bw6 b;
+public final class aw6 {
+    public final boolean a;
+    public final String b;
+    public final String c;
 
-    public /* synthetic */ aw6(bw6 bw6Var, byte b) {
-        this.a = b;
-        this.b = bw6Var;
+    public aw6(String str, String str2, boolean z) {
+        this.a = z;
+        this.b = str;
+        this.c = str2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        bw6 bw6Var = this.b;
-        switch (b) {
-            case 0:
-                bw6Var.d();
-                nm.h3(new aw6(bw6Var, (byte) 1));
-                break;
-            default:
-                bw6Var.X = false;
-                bw6Var.Y = false;
-                bw6Var.Z = null;
-                ArrayList arrayList = bw6Var.a0;
-                bw6Var.a0 = null;
-                if (arrayList != null) {
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        ((Runnable) arrayList.get(i)).run();
-                    }
-                    break;
-                }
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || aw6.class != obj.getClass()) {
+            return false;
+        }
+        aw6 aw6Var = (aw6) obj;
+        return this.a == aw6Var.a && Objects.equals(this.b, aw6Var.b) && Objects.equals(this.c, aw6Var.c);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Boolean.valueOf(this.a), this.b, this.c);
     }
 }

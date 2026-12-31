@@ -1,73 +1,48 @@
 // default package
 
-import java.util.Locale;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class obb {
-    public String A;
-    public boolean B;
-    public boolean C;
-    public String D;
-    public String E;
-    public String F;
-    public boolean G;
-    public boolean H;
-    public String a;
-    public String b;
-    public String c;
-    public boolean d;
-    public String e;
-    public String f;
-    public String g;
-    public boolean h;
-    public String i;
-    public String j;
-    public String k;
-    public boolean l;
-    public String m;
-    public String n;
-    public String o;
-    public String p;
-    public String q;
-    public boolean r;
-    public boolean s;
-    public String t;
-    public String u;
-    public String v;
-    public boolean w;
-    public boolean x;
-    public String y;
-    public String z;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class obb extends zef {
+    public static final /* synthetic */ int b = 0;
 
-    public static zia a(wtc wtcVar) {
-        String str;
-        double d = wtcVar.current;
-        double d2 = wtcVar.previous;
-        int i = (int) (d - d2);
-        float abs = d2 == 0.0d ? 0.0f : Math.abs((i / ((float) d2)) * 100.0f);
-        String p0 = nm.p0((int) wtcVar.current, 0);
-        boolean z = true;
-        if (i != 0 && abs != 0.0f) {
-            int i2 = (int) abs;
-            if (abs == i2) {
-                Locale locale = Locale.ENGLISH;
-                str = ((i > 0 ? "+" : "") + nm.p0(i, 0)) + " (" + i2 + "%)";
-            } else {
-                str = String.format(Locale.ENGLISH, "%s (%.1f%s)", (i > 0 ? "+" : "") + nm.p0(i, 0), Float.valueOf(abs), "%");
-            }
+    static {
+        zef.h(new obb());
+    }
+
+    @Override // zef
+    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
+        pbb pbbVar = (pbb) view;
+        Object obj = affVar.H;
+        tcd tcdVar = obj instanceof tcd ? (tcd) obj : null;
+        View.OnClickListener onClickListener = affVar.E;
+        xo xoVar = pbbVar.e;
+        ImageView imageView = pbbVar.b;
+        ImageView imageView2 = pbbVar.c;
+        boolean z2 = (tcdVar == null || (tcdVar instanceof jdd)) ? false : true;
+        imageView.setAlpha(z2 ? 1.0f : 0.0f);
+        imageView.setScaleX(z2 ? 1.0f : 0.4f);
+        imageView.setScaleY(z2 ? 1.0f : 0.4f);
+        imageView2.setAlpha(z2 ? 0.0f : 1.0f);
+        imageView2.setScaleX(z2 ? 0.4f : 1.0f);
+        imageView2.setScaleY(z2 ? 0.4f : 1.0f);
+        xo xoVar2 = pbbVar.d;
+        if (z2) {
+            xoVar2.c(TextUtils.isEmpty(tcdVar.site_name) ? tcdVar.title : tcdVar.site_name, false, true);
+            xoVar.c(tcdVar.description, false, true);
+        } else {
+            xoVar2.c(pbbVar.h, false, true);
+            xoVar.c(pbbVar.n, false, true);
         }
-        boolean z2 = i >= 0;
-        if (i == 0 && wtcVar.current == 0.0d) {
-            z = false;
-        }
-        Boolean valueOf = Boolean.valueOf(z2);
-        Boolean valueOf2 = Boolean.valueOf(z);
-        zia ziaVar = new zia((byte) 18, false);
-        ziaVar.b = p0;
-        ziaVar.e = str;
-        ziaVar.c = valueOf;
-        ziaVar.d = valueOf2;
-        return ziaVar;
+        pbbVar.f.setOnClickListener(onClickListener);
+    }
+
+    @Override // zef
+    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
+        return new pbb(context);
     }
 }

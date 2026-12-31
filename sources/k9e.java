@@ -5,48 +5,24 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
 public final class k9e extends TLMethod {
-    public boolean ascending;
-    private int flags;
-    public boolean inbound;
-    public int limit;
-    public String offset;
-    public boolean outbound;
-    public g8c peer;
-    public String subscription_id;
-    public boolean ton;
+    public int hash;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ajd.TLdeserialize(inputSerializedData, i, z);
+        return cld.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "payments.getStarsTransactions";
+        return "messages.getAvailableEffects";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1775912279);
-        int flag = TLObject.setFlag(this.flags, 1, this.inbound);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.outbound);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.ascending);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 16, this.ton);
-        this.flags = flag4;
-        int flag5 = TLObject.setFlag(flag4, 8, this.subscription_id != null);
-        this.flags = flag5;
-        outputSerializedData.writeInt32(flag5);
-        if (TLObject.hasFlag(this.flags, 8)) {
-            outputSerializedData.writeString(this.subscription_id);
-        }
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.offset);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(-559805895);
+        outputSerializedData.writeInt32(this.hash);
     }
 }

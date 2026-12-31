@@ -1,57 +1,93 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import org.telegram.tgnet.TLRPC;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.io.File;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.VideoEncodingService;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class nr6 extends LinearLayout implements ax7 {
-    public final cg0 a;
-    public final int b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class nr6 implements Runnable {
+    public final /* synthetic */ MediaController a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ is6 d;
+    public final /* synthetic */ File e;
+    public final /* synthetic */ float f;
+    public final /* synthetic */ long h;
+    public final /* synthetic */ boolean n;
+    public final /* synthetic */ long r;
 
-    public nr6(Context context) {
-        super(context);
-        this.b = t9f.w0;
-        setPadding(0, nm.M(12.0f), 0, nm.M(12.0f));
-        setOrientation(1);
-        cg0 cg0Var = new cg0(context);
-        this.a = cg0Var;
-        addView(cg0Var, euh.t(ex7.o1, ex7.o1, 49, 0, 2, 0, 0));
+    public /* synthetic */ nr6(MediaController mediaController, boolean z, boolean z2, is6 is6Var, File file, float f, long j, boolean z3, long j2) {
+        this.a = mediaController;
+        this.b = z;
+        this.c = z2;
+        this.d = is6Var;
+        this.e = file;
+        this.f = f;
+        this.h = j;
+        this.n = z3;
+        this.r = j2;
     }
 
-    public final void a() {
-        int i = this.b;
-        TLRPC.TL_messages_stickerSet r0 = zz6.e0(i).r0("tg_placeholders_android");
-        if (r0 == null) {
-            r0 = zz6.e0(i).p0("tg_placeholders_android");
+    @Override // java.lang.Runnable
+    public final void run() {
+        VideoEncodingService videoEncodingService;
+        char c;
+        MediaController mediaController = this.a;
+        boolean z = this.b;
+        boolean z2 = this.c;
+        is6 is6Var = this.d;
+        File file = this.e;
+        float f = this.f;
+        long j = this.h;
+        boolean z3 = this.n;
+        long j2 = this.r;
+        ConcurrentHashMap concurrentHashMap = MediaController.N1;
+        if (z || z2) {
+            boolean z4 = is6Var.b.W;
+            synchronized (mediaController.b) {
+                is6Var.b.W = false;
+            }
+            mediaController.f0.remove(is6Var);
+            mediaController.d0.remove(is6Var);
+            mediaController.e(z4 || z);
+            if (is6Var.d && (videoEncodingService = VideoEncodingService.e) != null && videoEncodingService.b == is6Var) {
+                is6 is6Var2 = MediaController.x().e0;
+                VideoEncodingService videoEncodingService2 = VideoEncodingService.e;
+                if (is6Var2 != null) {
+                    videoEncodingService2.a(is6Var2);
+                } else {
+                    videoEncodingService2.stopSelf();
+                }
+            }
+            mediaController.x0();
         }
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = r0;
-        if (tL_messages_stickerSet == null || tL_messages_stickerSet.documents.size() < 4) {
-            zz6.e0(i).f1("tg_placeholders_android", false, tL_messages_stickerSet == null);
+        if (z) {
+            ws7.f(is6Var.c).k(ws7.e2, is6Var.a, file.toString(), Float.valueOf(f), Long.valueOf(j));
+            return;
+        }
+        if (z3) {
+            c = 1;
+            ws7.f(is6Var.c).k(ws7.c2, is6Var.a, file.toString(), Float.valueOf(f), Long.valueOf(j));
         } else {
-            TLRPC.Document document = tL_messages_stickerSet.documents.get(3);
-            this.a.o(au5.b(document), "104_104", "tgs", bt3.f(document, yle.U6, 1.0f, null), tL_messages_stickerSet);
+            c = 1;
         }
-    }
-
-    @Override // ax7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ex7.A0 && "tg_placeholders_android".equals((String) objArr[0])) {
-            a();
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
-        ex7.f(this.b).b(this, ex7.A0);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ex7.f(this.b).n(this, ex7.A0);
+        ws7 f2 = ws7.f(is6Var.c);
+        int i = ws7.d2;
+        z77 z77Var = is6Var.a;
+        String file2 = file.toString();
+        Long valueOf = Long.valueOf(j2);
+        Long valueOf2 = Long.valueOf(z2 ? file.length() : 0L);
+        Float valueOf3 = Float.valueOf(f);
+        Long valueOf4 = Long.valueOf(j);
+        Object[] objArr = new Object[6];
+        objArr[0] = z77Var;
+        objArr[c] = file2;
+        objArr[2] = valueOf;
+        objArr[3] = valueOf2;
+        objArr[4] = valueOf3;
+        objArr[5] = valueOf4;
+        f2.k(i, objArr);
     }
 }

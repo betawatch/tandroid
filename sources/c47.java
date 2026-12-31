@@ -1,23 +1,36 @@
 // default package
 
-import android.media.MediaRouter;
+import org.webrtc.AudioTrack;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class c47 extends MediaRouter.VolumeCallback {
-    public final b47 a;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class c47 implements NativeLifecycleLock.NativePointerCallable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ MediaStream b;
+    public final /* synthetic */ AudioTrack c;
 
-    public c47(b47 b47Var) {
-        this.a = b47Var;
+    public /* synthetic */ c47(MediaStream mediaStream, AudioTrack audioTrack, byte b) {
+        this.a = b;
+        this.b = mediaStream;
+        this.c = audioTrack;
     }
 
-    @Override // android.media.MediaRouter.VolumeCallback
-    public final void onVolumeSetRequest(MediaRouter.RouteInfo routeInfo, int i) {
-        this.a.a(routeInfo, i);
-    }
-
-    @Override // android.media.MediaRouter.VolumeCallback
-    public final void onVolumeUpdateRequest(MediaRouter.RouteInfo routeInfo, int i) {
-        this.a.b(routeInfo, i);
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        Boolean lambda$addTrack$1;
+        Boolean lambda$removeTrack$7;
+        byte b = this.a;
+        AudioTrack audioTrack = this.c;
+        MediaStream mediaStream = this.b;
+        switch (b) {
+            case 0:
+                lambda$addTrack$1 = mediaStream.lambda$addTrack$1(audioTrack, j);
+                return lambda$addTrack$1;
+            default:
+                lambda$removeTrack$7 = mediaStream.lambda$removeTrack$7(audioTrack, j);
+                return lambda$removeTrack$7;
+        }
     }
 }

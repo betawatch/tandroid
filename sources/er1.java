@@ -1,82 +1,92 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Rect;
+import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import android.widget.ImageView;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class er1 implements tg9 {
-    public final /* synthetic */ yv1 a;
+public final class er1 implements View.OnTouchListener {
+    public View a;
+    public o8 b;
+    public final Rect c = new Rect();
+    public boolean d;
+    public boolean e;
+    public final ux4 f;
+    public final int[] h;
+    public View n;
+    public float r;
+    public float s;
+    public final /* synthetic */ ImageView w;
+    public final /* synthetic */ wu1 x;
 
-    public er1(yv1 yv1Var) {
-        this.a = yv1Var;
+    public er1(wu1 wu1Var, ImageView imageView) {
+        this.x = wu1Var;
+        this.w = imageView;
+        ux4 ux4Var = new ux4((Context) null, new ej4(this, (byte) 13));
+        this.f = ux4Var;
+        this.h = new int[2];
+        ux4Var.v = true;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:34:0x008c  */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x007b  */
-    @Override // tg9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean e(float f, float f2, int i, View view) {
-        boolean z;
-        boolean z2;
-        a aVar;
+    @Override // android.view.View.OnTouchListener
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
         View view2;
-        boolean z3;
-        yv1 yv1Var = this.a;
-        ru1 ru1Var = yv1Var.D9;
-        if ((ru1Var == null || !ru1Var.z) && !yv1Var.J7()) {
-            z = ((e) yv1Var).inPreviewMode;
-            if (!z && !yv1Var.yb) {
-                yv1Var.W4 = true;
-                if (view instanceof pm1) {
-                    pm1 pm1Var = (pm1) view;
-                    dc7 messageObject = pm1Var.getMessageObject();
-                    if (messageObject != null) {
-                        if (!(messageObject.k.action instanceof sgc) && pm1Var.getMessageObject().D != 21 && !pm1Var.getMessageObject().l5() && pm1Var.getMessageObject().D != 30) {
-                            z2 = false;
-                            aVar = ((e) yv1Var).actionBar;
-                            if (!aVar.D() || (yv1Var.m8() && !z2)) {
-                                view2 = view;
-                                yv1Var.cb(view2, f, f2, view2 instanceof pd2 ? !((pd2) view2).Q2(f) : false);
-                                z3 = true;
-                            } else {
-                                z3 = yv1Var.f6(view, false, true, f, f2, true, true, false);
-                                view2 = view;
-                            }
-                            if (view2 instanceof pd2) {
-                                pd2 pd2Var = (pd2) view2;
-                                if (pd2Var.getMessageObject() != null && pd2Var.getMessageObject().D != 27) {
-                                    yv1Var.Xc(i);
-                                    return true;
-                                }
-                            }
-                            return z3;
-                        }
+        this.a = view;
+        if (motionEvent.getAction() == 0) {
+            this.r = motionEvent.getX();
+            this.s = motionEvent.getY();
+            this.e = false;
+        }
+        this.f.a(motionEvent);
+        if (this.b != null && !this.d && motionEvent.getAction() == 2) {
+            View view3 = this.a;
+            int[] iArr = this.h;
+            view3.getLocationOnScreen(iArr);
+            float x = motionEvent.getX() + iArr[0];
+            float y = motionEvent.getY() + iArr[1];
+            this.b.getContentView().getLocationOnScreen(iArr);
+            float f = x - iArr[0];
+            float f2 = y - iArr[1];
+            this.n = null;
+            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) this.b.getContentView();
+            for (int i = 0; i < actionBarPopupWindow$ActionBarPopupWindowLayout.getItemsCount(); i++) {
+                View childAt = actionBarPopupWindow$ActionBarPopupWindowLayout.P.getChildAt(i);
+                Rect rect = this.c;
+                childAt.getHitRect(rect);
+                childAt.getTag();
+                if (childAt.getVisibility() == 0 && childAt.isClickable()) {
+                    if (rect.contains((int) f, (int) f2)) {
+                        childAt.setPressed(true);
+                        childAt.setSelected(true);
+                        childAt.drawableHotspotChanged(f, f2 - childAt.getTop());
+                        this.n = childAt;
+                    } else {
+                        childAt.setPressed(false);
+                        childAt.setSelected(false);
                     }
                 }
-                z2 = true;
-                aVar = ((e) yv1Var).actionBar;
-                if (aVar.D()) {
-                }
-                view2 = view;
-                yv1Var.cb(view2, f, f2, view2 instanceof pd2 ? !((pd2) view2).Q2(f) : false);
-                z3 = true;
-                if (view2 instanceof pd2) {
-                }
-                return z3;
             }
         }
-        return false;
-    }
-
-    @Override // tg9
-    public final void j() {
-    }
-
-    @Override // tg9
-    public final void p(float f) {
+        if ((motionEvent.getAction() == 2 && Math.abs(motionEvent.getX() - this.r) > pm.e * 2.0f) || Math.abs(motionEvent.getY() - this.s) > pm.e * 2.0f) {
+            this.e = true;
+            this.a.setPressed(false);
+            this.a.setSelected(false);
+        }
+        if (motionEvent.getAction() == 1 && !this.d && !this.e) {
+            View view4 = this.n;
+            if (view4 != null) {
+                view4.callOnClick();
+                this.d = true;
+                return true;
+            }
+            if (this.b == null && (view2 = this.a) != null) {
+                view2.callOnClick();
+            }
+        }
+        return true;
     }
 }

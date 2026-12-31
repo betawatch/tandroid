@@ -1,40 +1,51 @@
 // default package
 
 import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
-import java.util.ArrayList;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class rmi {
-    public static final zl6 a = new zl6("MediaSessionUtils", null);
+public final class rmi extends e4 {
+    public static final Parcelable.Creator<rmi> CREATOR = new kdi((byte) 19);
+    public final long a;
+    public final znh b;
+    public final znh c;
+    public final znh d;
 
-    public static ArrayList a(dzg dzgVar) {
-        try {
-            Parcel T = dzgVar.T(dzgVar.R(), 3);
-            ArrayList createTypedArrayList = T.createTypedArrayList(qw7.CREATOR);
-            T.recycle();
-            return createTypedArrayList;
-        } catch (RemoteException e) {
-            Object[] objArr = {"getNotificationActions", dzg.class.getSimpleName()};
-            zl6 zl6Var = a;
-            Log.e(zl6Var.a, zl6Var.d("Unable to call %s on %s.", objArr), e);
-            return null;
-        }
+    public rmi(long j, byte[] bArr, byte[] bArr2, byte[] bArr3) {
+        z6i.h(bArr);
+        znh o = znh.o(bArr.length, bArr);
+        z6i.h(bArr2);
+        znh o2 = znh.o(bArr2.length, bArr2);
+        z6i.h(bArr3);
+        znh o3 = znh.o(bArr3.length, bArr3);
+        this.a = j;
+        this.b = o;
+        this.c = o2;
+        this.d = o3;
     }
 
-    public static int[] b(dzg dzgVar) {
-        try {
-            Parcel T = dzgVar.T(dzgVar.R(), 4);
-            int[] createIntArray = T.createIntArray();
-            T.recycle();
-            return createIntArray;
-        } catch (RemoteException e) {
-            Object[] objArr = {"getCompactViewActionIndices", dzg.class.getSimpleName()};
-            zl6 zl6Var = a;
-            Log.e(zl6Var.a, zl6Var.d("Unable to call %s on %s.", objArr), e);
-            return null;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof rmi)) {
+            return false;
         }
+        rmi rmiVar = (rmi) obj;
+        return this.a == rmiVar.a && t5i.a(this.b, rmiVar.b) && t5i.a(this.c, rmiVar.c) && t5i.a(this.d, rmiVar.d);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), this.b, this.c, this.d});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.q(parcel, 1, 8);
+        parcel.writeLong(this.a);
+        o8i.c(parcel, 2, this.b.p());
+        o8i.c(parcel, 3, this.c.p());
+        o8i.c(parcel, 4, this.d.p());
+        o8i.s(parcel, r);
     }
 }

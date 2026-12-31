@@ -1,55 +1,89 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class yk4 extends AnimatorListenerAdapter {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class yk4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ View d;
+    public final /* synthetic */ zk4 b;
 
-    public yk4(z9b z9bVar, float f, int i) {
-        this.a = (byte) 1;
-        this.d = z9bVar;
-        this.b = f;
-        this.c = i;
+    public /* synthetic */ yk4(zk4 zk4Var, byte b) {
+        this.a = b;
+        this.b = zk4Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    /* JADX WARN: Removed duplicated region for block: B:26:0x004f  */
+    /* JADX WARN: Removed duplicated region for block: B:29:0x0058  */
+    /* JADX WARN: Removed duplicated region for block: B:32:0x0061  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        fc0 a0;
+        fc0 j;
+        int i;
         byte b = this.a;
-        float f = this.b;
-        int i = this.c;
-        View view = this.d;
+        zk4 zk4Var = this.b;
         switch (b) {
             case 0:
-                zk4 zk4Var = (zk4) view;
-                zk4Var.b(i == 5 ? 0.0f : -f, i + 1);
-                zk4Var.H = 0.0f;
-                zk4Var.invalidate();
-                break;
+                zk4Var.c();
+                return;
             case 1:
-                z9b z9bVar = (z9b) view;
-                z9bVar.g0 = f;
-                if (z9bVar.getValue() != i) {
-                    z9bVar.e(z9bVar.getValue());
-                }
-                z9bVar.invalidate();
-                break;
+                zk4Var.c();
+                return;
             default:
-                ((ryf) view).c(i, f, false);
-                break;
+                synchronized (zk4.l) {
+                    rk4 rk4Var = zk4Var.a;
+                    rk4Var.a();
+                    e17 b2 = e17.b(rk4Var.a);
+                    try {
+                        a0 = zk4Var.c.a0();
+                    } finally {
+                        if (b2 != null) {
+                            b2.A();
+                        }
+                    }
+                }
+                try {
+                    int i2 = a0.b;
+                    if (!(i2 == 5)) {
+                        if (!(i2 == 3)) {
+                            if (zk4Var.d.a(a0)) {
+                                j = zk4Var.d(a0);
+                                zk4Var.g(j);
+                                zk4Var.b(a0, j);
+                                if (j.b == 4) {
+                                    zk4Var.m(j.a);
+                                }
+                                i = j.b;
+                                if (i != 5) {
+                                    zk4Var.k(new bl4());
+                                    return;
+                                } else if (i == 2 || i == 1) {
+                                    zk4Var.k(new IOException("Installation ID could not be validated with the Firebase servers (maybe it was deleted). Firebase Installations will need to create a new Installation ID and auth token. Please retry your last request."));
+                                    return;
+                                } else {
+                                    zk4Var.l(j);
+                                    return;
+                                }
+                            }
+                            return;
+                        }
+                    }
+                    j = zk4Var.j(a0);
+                    zk4Var.g(j);
+                    zk4Var.b(a0, j);
+                    if (j.b == 4) {
+                    }
+                    i = j.b;
+                    if (i != 5) {
+                    }
+                } catch (bl4 e) {
+                    zk4Var.k(e);
+                    return;
+                }
         }
-    }
-
-    public /* synthetic */ yk4(View view, int i, float f, byte b) {
-        this.a = b;
-        this.d = view;
-        this.c = i;
-        this.b = f;
     }
 }

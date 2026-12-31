@@ -1,49 +1,48 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
 public final class fee extends TLMethod {
-    public boolean cdn_supported;
-    private int flags;
-    public int limit;
-    public h6c location;
-    public long offset;
-    public boolean precise;
+    public int button_id;
+    public int flags;
+    public String in_app_origin;
+    public int msg_id;
+    public h4c peer;
+    public String url;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        ild ildVar;
-        if (i != -242427324) {
-            ildVar = i != 157948117 ? null : new jld();
-        } else {
-            kld kldVar = new kld();
-            kldVar.file_hashes = new ArrayList<>();
-            ildVar = kldVar;
-        }
-        return (ild) TLObject.TLdeserialize("upload.File", ildVar, inputSerializedData, i, z);
+        return o8d.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "upload.getFile";
+        return "messages.requestUrlAuth";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1101843010);
-        int flag = TLObject.setFlag(this.flags, 1, this.precise);
+        outputSerializedData.writeInt32(-1991456356);
+        int flag = TLObject.setFlag(this.flags, 4, this.url != null);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.cdn_supported);
+        int flag2 = TLObject.setFlag(flag, 8, this.in_app_origin != null);
         this.flags = flag2;
         outputSerializedData.writeInt32(flag2);
-        this.location.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.offset);
-        outputSerializedData.writeInt32(this.limit);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.peer.serializeToStream(outputSerializedData);
+            outputSerializedData.writeInt32(this.msg_id);
+            outputSerializedData.writeInt32(this.button_id);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.url);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeString(this.in_app_origin);
+        }
     }
 }

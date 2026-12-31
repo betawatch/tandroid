@@ -1,35 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class jne implements ubf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ooe b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ jne(ooe ooeVar, byte b) {
-        this.a = b;
-        this.b = ooeVar;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class jne extends TLMethod {
+    public NativeByteBuffer bytes;
+    public long file_id;
+    public int file_part;
+    public int file_total_parts;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
-    @Override // ubf
-    public final void a(Object obj) {
-        byte b = this.a;
-        ooe ooeVar = this.b;
-        switch (b) {
-            case 0:
-                ooeVar.s1 = ((Float) obj).floatValue();
-                ooeVar.C0.invalidate();
-                ooeVar.f1();
-                break;
-            case 1:
-                ooeVar.a2 = (ujd) obj;
-                ooeVar.Z1 = true;
-                ooeVar.v1(true);
-                ooeVar.Y1 = false;
-                break;
-            default:
-                ooeVar.g1((ki1) obj);
-                break;
+    @Override // org.telegram.tgnet.TLObject
+    public final void freeResources() {
+        NativeByteBuffer nativeByteBuffer;
+        if (this.disableFree || (nativeByteBuffer = this.bytes) == null) {
+            return;
         }
+        nativeByteBuffer.reuse();
+        this.bytes = null;
+    }
+
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "upload.saveBigFilePart";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-562337987);
+        outputSerializedData.writeInt64(this.file_id);
+        outputSerializedData.writeInt32(this.file_part);
+        outputSerializedData.writeInt32(this.file_total_parts);
+        outputSerializedData.writeByteBuffer(this.bytes);
     }
 }

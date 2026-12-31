@@ -1,22 +1,70 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.Components.RadioButton;
+import android.text.StaticLayout;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class fc2 extends RadioButton {
-    public final /* synthetic */ gc2 y;
+public final class fc2 {
+    public StaticLayout A;
+    public ln B;
+    public int C;
+    public int D;
+    public final /* synthetic */ hc2 E;
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public float e;
+    public int f;
+    public float g;
+    public float h;
+    public boolean i;
+    public int j;
+    public boolean k;
+    public boolean l;
+    public float m;
+    public float n;
+    public boolean o;
+    public StaticLayout p;
+    public ore q;
+    public ln r;
+    public toc s;
+    public p1d t;
+    public boolean u;
+    public int v;
+    public rq9 w;
+    public um8 x;
+    public nd0 y;
+    public ImageReceiver z;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fc2(gc2 gc2Var, Context context) {
-        super(context);
-        this.y = gc2Var;
+    public fc2(hc2 hc2Var) {
+        this.E = hc2Var;
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        this.y.invalidate();
+    public final void a() {
+        ImageReceiver imageReceiver = this.z;
+        if (imageReceiver != null) {
+            imageReceiver.H();
+        }
+        um8 um8Var = this.x;
+        if (um8Var != null) {
+            um8Var.b.a();
+            um8Var.c.H();
+            um8Var.I.d();
+        }
+    }
+
+    public final void b() {
+        ImageReceiver imageReceiver = this.z;
+        if (imageReceiver != null) {
+            imageReceiver.J();
+        }
+        um8 um8Var = this.x;
+        if (um8Var != null) {
+            um8Var.b.b();
+            um8Var.c.J();
+            um8Var.I.e();
+        }
     }
 }

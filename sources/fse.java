@@ -1,48 +1,25 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class fse extends c4 {
-    public static final Parcelable.Creator<fse> CREATOR = new mfg((byte) 9);
-    public final dse a;
-    public final String b;
+public final class fse {
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public final int a;
+    public final int b;
+    public final int c;
 
     static {
-        new fse("supported", null);
-        new fse("not-supported", null);
+        String str = pjf.a;
+        d = "0";
+        e = "1";
+        f = "2";
     }
 
-    public fse(String str, String str2) {
-        ryh.h(str);
-        try {
-            this.a = dse.a(str);
-            this.b = str2;
-        } catch (ese e) {
-            throw new IllegalArgumentException(e);
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof fse)) {
-            return false;
-        }
-        fse fseVar = (fse) obj;
-        return n7i.a(this.a, fseVar.a) && n7i.a(this.b, fseVar.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.l(parcel, 2, this.a.a);
-        n0i.l(parcel, 3, this.b);
-        n0i.s(parcel, r);
+    public fse(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

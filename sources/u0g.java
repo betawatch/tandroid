@@ -1,29 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import android.opengl.EGL14;
+import android.opengl.EGLSurface;
+import android.view.Surface;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class u0g extends c6 {
-    public final /* synthetic */ w0g a;
+public final class u0g {
+    public final v0g a;
+    public final Surface b;
+    public volatile boolean d;
+    public volatile t0g e;
+    public int f;
+    public int g;
+    public boolean i;
+    public boolean j;
+    public volatile boolean c = true;
+    public EGLSurface h = EGL14.EGL_NO_SURFACE;
+    public int k = -1;
+    public float l = -1.0f;
 
-    public u0g(w0g w0gVar) {
-        this.a = w0gVar;
-    }
-
-    @Override // c6
-    public final void b(int i) {
-        w0g w0gVar = this.a;
-        dc7 dc7Var = w0gVar.n;
-        if (i == -1) {
-            w0gVar.finishFragment();
-            return;
-        }
-        if (i != 1) {
-            if (i == 2) {
-                w0g.i0(w0gVar.d, dc7Var, w0gVar.getParentActivity(), w0gVar.r, w0gVar.e);
-            }
-        } else if (dc7Var != null) {
-            dc7Var.k.with_my_score = false;
-            w0gVar.showDialog(noa.C0(w0gVar.getParentActivity(), dc7Var, null, false, w0gVar.h));
-        }
+    public u0g(v0g v0gVar, Surface surface, int i) {
+        this.a = v0gVar;
+        this.b = surface;
+        this.g = i;
+        this.f = i;
     }
 }

@@ -1,25 +1,14 @@
 // default package
 
-import java.util.regex.Pattern;
+import android.os.Build;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class vo5 extends ow5 {
-    public static final Pattern e = Pattern.compile("^(?:<[A-Za-z][A-Za-z0-9-]*(?:\\s+[a-zA-Z_:][a-zA-Z0-9:._-]*(?:\\s*=\\s*(?:[^\"'=<>`\\x00-\\x20]+|'[^']*'|\"[^\"]*\"))?)*\\s*/?>|</[A-Za-z][A-Za-z0-9-]*\\s*[>]|<!---->|<!--(?:-?[^>-])(?:-?[^-])*-->|[<][?].*?[?][>]|<![A-Z]+\\s+[^>]*>|<!\\[CDATA\\[[\\s\\S]*?\\]\\]>)", 2);
+public abstract class vo5 {
+    public static final hs5 a;
 
-    @Override // ow5
-    public final rq6 b() {
-        String a = a(e);
-        if (a == null) {
-            return null;
-        }
-        sl2 sl2Var = new sl2((byte) 1);
-        sl2Var.h = a;
-        return sl2Var;
-    }
-
-    @Override // ow5
-    public final char c() {
-        return '<';
+    static {
+        Integer valueOf = Integer.valueOf(ws7.a4);
+        a = Build.VERSION.SDK_INT < 32 ? hs5.p(4, 12, valueOf, 6396, 4) : hs5.t(12, valueOf, 6396, 4, 3145980, 82172, 737532, 9126140, 33904892, 202070268, 744444, 67108860, 743676, 3152124, 88316, 81980, 205215996, 3890172);
     }
 }

@@ -3,30 +3,30 @@ package com.google.android.recaptcha.internal;
 import com.google.android.play.core.integrity.StandardIntegrityException;
 import com.google.android.play.core.integrity.StandardIntegrityManager;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-final class zzbd extends lqb implements lx4 {
+final class zzbd extends ajb implements vu4 {
     long zza;
     boolean zzb;
     int zzc;
     final /* synthetic */ zzbo zzd;
-    final /* synthetic */ mi9 zze;
+    final /* synthetic */ cd9 zze;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzbd(zzbo zzboVar, mi9 mi9Var, wy2 wy2Var) {
-        super(2, wy2Var);
+    public zzbd(zzbo zzboVar, cd9 cd9Var, hx2 hx2Var) {
+        super(2, hx2Var);
         this.zzd = zzboVar;
-        this.zze = mi9Var;
+        this.zze = cd9Var;
     }
 
-    @Override // oh0
-    public final wy2 create(Object obj, wy2 wy2Var) {
-        return new zzbd(this.zzd, this.zze, wy2Var);
+    @Override // ih0
+    public final hx2 create(Object obj, hx2 hx2Var) {
+        return new zzbd(this.zzd, this.zze, hx2Var);
     }
 
-    @Override // lx4
+    @Override // vu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzbd) create((rz2) obj, (wy2) obj2)).invokeSuspend(a8f.a);
+        return ((zzbd) create((cy2) obj, (hx2) obj2)).invokeSuspend(fgf.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:12:0x0079, code lost:
@@ -35,7 +35,7 @@ final class zzbd extends lqb implements lx4 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:31:0x0074, code lost:
     
-        if (qkh.a(r4, r7) != r3) goto L6;
+        if (cth.a(r4, r7) != r3) goto L6;
      */
     /* JADX WARN: Code restructure failed: missing block: B:9:0x002c, code lost:
     
@@ -45,7 +45,7 @@ final class zzbd extends lqb implements lx4 {
     /* JADX WARN: Removed duplicated region for block: B:8:0x0022 A[Catch: Exception -> 0x0042, TRY_ENTER, TryCatch #0 {Exception -> 0x0042, blocks: (B:8:0x0022, B:10:0x002e, B:38:0x0016), top: B:37:0x0016 }] */
     /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:11:0x0040 -> B:7:0x0020). Please report as a decompilation issue!!! */
     /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:31:0x0074 -> B:5:0x0011). Please report as a decompilation issue!!! */
-    @Override // oh0
+    @Override // ih0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -55,9 +55,9 @@ final class zzbd extends lqb implements lx4 {
         boolean z2;
         int errorCode;
         int i = this.zzc;
-        sz2 sz2Var = sz2.a;
+        dy2 dy2Var = dy2.a;
         if (i == 0) {
-            wzh.b(obj);
+            x7i.b(obj);
             j = 1000;
             z = true;
             if (!z) {
@@ -65,11 +65,11 @@ final class zzbd extends lqb implements lx4 {
         } else if (i != 1) {
             z2 = this.zzb;
             j = this.zza;
-            wzh.b(obj);
+            x7i.b(obj);
             z = z2;
             j <<= 1;
             if (!z) {
-                return a8f.a;
+                return fgf.a;
             }
             zzbo zzboVar = this.zzd;
             this.zza = j;
@@ -78,7 +78,7 @@ final class zzbd extends lqb implements lx4 {
         } else {
             j = this.zza;
             try {
-                wzh.b(obj);
+                x7i.b(obj);
             } catch (Exception e) {
                 this.zze.a = e;
                 z2 = (e instanceof StandardIntegrityException) && ((errorCode = ((StandardIntegrityException) e).getErrorCode()) == -100 || errorCode == -18 || errorCode == -12 || errorCode == -8 || errorCode == -3);
@@ -90,7 +90,7 @@ final class zzbd extends lqb implements lx4 {
                 this.zzc = 2;
             }
             zzbo zzboVar2 = this.zzd;
-            ((sr2) zzboVar2.zzf()).B((StandardIntegrityManager.StandardIntegrityTokenProvider) obj);
+            ((cq2) zzboVar2.zzf()).B((StandardIntegrityManager.StandardIntegrityTokenProvider) obj);
             zzboVar2.zzc = zzbp.zzc;
             z = false;
             if (!z) {

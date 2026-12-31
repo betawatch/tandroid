@@ -1,43 +1,50 @@
 // default package
 
-import org.telegram.ui.PasscodeActivity;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class z88 implements Runnable {
+public final /* synthetic */ class z88 implements lx7, te {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ PasscodeActivity b;
-    public final /* synthetic */ boolean c;
+    public final /* synthetic */ w98 b;
 
-    public /* synthetic */ z88(PasscodeActivity passcodeActivity, boolean z, byte b) {
+    public /* synthetic */ z88(w98 w98Var, byte b) {
         this.a = b;
-        this.b = passcodeActivity;
-        this.c = z;
+        this.b = w98Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // lx7
+    public final qbg V0(View view, qbg qbgVar) {
+        ut5 J0 = pm.J0(qbgVar, false);
+        w98 w98Var = this.b;
+        w98Var.f0 = J0;
+        m30 m30Var = w98Var.h.b;
+        int i = J0.a;
+        int paddingTop = m30Var.getPaddingTop();
+        ut5 ut5Var = w98Var.f0;
+        m30Var.setPadding(i, paddingTop, ut5Var.c, pm.M(72.0f) + ut5Var.d);
+        m30 m30Var2 = w98Var.n.b;
+        int i2 = w98Var.f0.a;
+        int paddingTop2 = m30Var2.getPaddingTop();
+        ut5 ut5Var2 = w98Var.f0;
+        m30Var2.setPadding(i2, paddingTop2, ut5Var2.c, pm.M(72.0f) + ut5Var2.d);
+        FrameLayout frameLayout = w98Var.T;
+        ut5 ut5Var3 = w98Var.f0;
+        frameLayout.setPadding(ut5Var3.a, 0, ut5Var3.c, ut5Var3.d);
+        return qbg.b;
+    }
+
+    @Override // te
+    public final void q(bf bfVar, int i) {
         byte b = this.a;
-        boolean z = this.c;
-        PasscodeActivity passcodeActivity = this.b;
+        w98 w98Var = this.b;
         switch (b) {
-            case 0:
-                passcodeActivity.getMediaDataController().p();
-                if (z) {
-                    passcodeActivity.presentFragment(new PasscodeActivity(0), true);
-                    xc6 xc6Var = passcodeActivity.Y;
-                    if (xc6Var != null) {
-                        nm.h3(xc6Var);
-                        passcodeActivity.Y = null;
-                    }
-                } else {
-                    passcodeActivity.finishFragment();
-                }
-                ex7.e().k(53, new Object[0]);
+            case 1:
+                w98Var.finishFragment();
                 break;
             default:
-                passcodeActivity.x.e(true, z);
-                nm.r(passcodeActivity.X);
+                w98Var.J0();
                 break;
         }
     }

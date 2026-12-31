@@ -1,15 +1,26 @@
 // default package
 
-import android.view.animation.DecelerateInterpolator;
 import android.view.animation.OvershootInterpolator;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public abstract class hp {
-    public static final DecelerateInterpolator a = new DecelerateInterpolator();
+    public static final OvershootInterpolator a = new OvershootInterpolator(1.9f);
+    public static final fp b = new fp("alpha", (byte) 0);
+    public static final eo c;
+    public static final fp d;
+    public static final fp e;
+    public static final eo f;
+    public static final eo g;
+    public static final eo h;
 
     static {
-        new DecelerateInterpolator(1.78f);
-        new OvershootInterpolator(3.2f);
+        new fp("color", (byte) 1);
+        c = new eo("currentAlpha", (byte) 1);
+        d = new fp("alpha", (byte) 2);
+        e = new fp("alpha", (byte) 3);
+        f = new eo("animationProgress", (byte) 2);
+        g = new eo("animationValue", (byte) 3);
+        h = new eo("clipProgress", (byte) 4);
     }
 }

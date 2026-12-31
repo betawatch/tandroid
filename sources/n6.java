@@ -1,50 +1,131 @@
 // default package
 
 import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.b;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final class n6 implements Runnable {
     public final /* synthetic */ boolean a;
-    public final /* synthetic */ e b;
-    public final /* synthetic */ e c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ ActionBarLayout e;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ ActionBarLayout d;
 
-    public n6(ActionBarLayout actionBarLayout, boolean z, e eVar, e eVar2, boolean z2) {
-        this.e = actionBarLayout;
+    public n6(ActionBarLayout actionBarLayout, boolean z, boolean z2, boolean z3) {
+        this.d = actionBarLayout;
         this.a = z;
-        this.b = eVar;
-        this.c = eVar2;
-        this.d = z2;
+        this.b = z2;
+        this.c = z3;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        ActionBarLayout actionBarLayout = this.e;
-        if (actionBarLayout.d == this) {
-            actionBarLayout.d = null;
-            if (this.a) {
-                e eVar = this.b;
-                if (eVar != null) {
-                    eVar.onTransitionAnimationStart(false, false);
+        ActionBarLayout actionBarLayout = this.d;
+        if (actionBarLayout.N0 != this) {
+            return;
+        }
+        actionBarLayout.N0 = null;
+        boolean z = this.a;
+        if (z) {
+            actionBarLayout.F0 = System.currentTimeMillis();
+        }
+        long nanoTime = System.nanoTime() / 1000000;
+        long j = nanoTime - actionBarLayout.P0;
+        if (j > 40 && z) {
+            j = 0;
+        } else if (j > 18) {
+            j = 18;
+        }
+        actionBarLayout.P0 = nanoTime;
+        boolean z2 = this.c;
+        boolean z3 = this.b;
+        float f = (j / ((z3 && z2) ? 190.0f : 150.0f)) + actionBarLayout.O0;
+        actionBarLayout.O0 = f;
+        if (f > 1.0f) {
+            actionBarLayout.O0 = 1.0f;
+            f = 1.0f;
+        }
+        e eVar = actionBarLayout.L;
+        if (eVar != null) {
+            eVar.onTransitionAnimationProgress(true, f);
+        }
+        e eVar2 = actionBarLayout.M;
+        if (eVar2 != null) {
+            eVar2.onTransitionAnimationProgress(false, actionBarLayout.O0);
+        }
+        e eVar3 = actionBarLayout.M;
+        Integer valueOf = eVar3 != null ? Integer.valueOf(eVar3.getNavigationBarColor()) : null;
+        e eVar4 = actionBarLayout.L;
+        Integer valueOf2 = eVar4 != null ? Integer.valueOf(eVar4.getNavigationBarColor()) : null;
+        e eVar5 = actionBarLayout.M;
+        if (eVar5 != null && eVar5.isSupportEdgeToEdge() && valueOf2 != null) {
+            valueOf = valueOf2;
+        }
+        e eVar6 = actionBarLayout.L;
+        if (eVar6 != null && eVar6.isSupportEdgeToEdge() && valueOf != null) {
+            valueOf2 = valueOf;
+        }
+        if (actionBarLayout.L != null && valueOf != null && valueOf2 != null) {
+            int f2 = en2.f(o3i.a(actionBarLayout.O0 * 4.0f, 0.0f, 1.0f), valueOf.intValue(), valueOf2.intValue());
+            m6 m6Var = actionBarLayout.K;
+            if (m6Var != null && m6Var.sheetsStack != null) {
+                for (int i = 0; i < actionBarLayout.K.sheetsStack.size(); i++) {
+                    th0 th0Var = actionBarLayout.K.sheetsStack.get(i);
+                    if (th0Var.w()) {
+                        f2 = th0Var.e(f2);
+                    }
                 }
-                this.c.onTransitionAnimationStart(true, false);
-                actionBarLayout.g0(true, true, this.d);
-                return;
             }
-            Runnable runnable = actionBarLayout.e;
-            if (runnable != null) {
-                nm.r(runnable);
-                boolean z = actionBarLayout.b1;
-                Runnable runnable2 = actionBarLayout.e;
-                if (z) {
-                    runnable2.run();
-                } else {
-                    nm.i3(runnable2, 200L);
+            actionBarLayout.L.setNavigationBarColor(f2);
+        }
+        float interpolation = z3 ? z2 ? actionBarLayout.Q.getInterpolation(actionBarLayout.O0) : t43.h.getInterpolation(actionBarLayout.O0) : actionBarLayout.P.getInterpolation(actionBarLayout.O0);
+        if (z2) {
+            float a = o3i.a(interpolation, 0.0f, 1.0f);
+            actionBarLayout.s.setAlpha(a);
+            b bVar = actionBarLayout.s;
+            if (z3) {
+                float f3 = (0.3f * interpolation) + 0.7f;
+                bVar.setScaleX(f3);
+                actionBarLayout.s.setScaleY(f3);
+                if (actionBarLayout.N != null) {
+                    float f4 = 1.0f - interpolation;
+                    actionBarLayout.s.setTranslationY(pm.M(40.0f) * f4);
+                    actionBarLayout.N.setTranslationY((-pm.M(70.0f)) * f4);
+                    float f5 = (interpolation * 0.05f) + 0.95f;
+                    actionBarLayout.N.setScaleX(f5);
+                    actionBarLayout.N.setScaleY(f5);
                 }
+                actionBarLayout.r.setAlpha((int) (46.0f * a));
+                ave.p0.setAlpha((int) (a * 255.0f));
+                actionBarLayout.s.invalidate();
+                actionBarLayout.invalidate();
+            } else {
+                bVar.setTranslationX((1.0f - interpolation) * pm.M(48.0f));
             }
+        } else {
+            float f6 = 1.0f - interpolation;
+            float a2 = o3i.a(f6, 0.0f, 1.0f);
+            actionBarLayout.w.setAlpha(a2);
+            b bVar2 = actionBarLayout.w;
+            if (z3) {
+                float f7 = (f6 * 0.1f) + 0.9f;
+                bVar2.setScaleX(f7);
+                actionBarLayout.w.setScaleY(f7);
+                actionBarLayout.r.setAlpha((int) (46.0f * a2));
+                if (actionBarLayout.N == null) {
+                    ave.p0.setAlpha((int) (a2 * 255.0f));
+                }
+                actionBarLayout.s.invalidate();
+                actionBarLayout.invalidate();
+            } else {
+                bVar2.setTranslationX(pm.M(48.0f) * interpolation);
+            }
+        }
+        if (actionBarLayout.O0 < 1.0f) {
+            actionBarLayout.g0(z2, false, z3);
+        } else {
+            actionBarLayout.E(false);
         }
     }
 }

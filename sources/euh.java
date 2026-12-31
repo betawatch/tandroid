@@ -1,170 +1,25 @@
 // default package
 
-import android.view.Gravity;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.RelativeLayout;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public enum euh implements plg {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(1),
+    b(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF31(3);
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public abstract class euh {
-    public static FrameLayout.LayoutParams a(float f, float f2, int i) {
-        return new FrameLayout.LayoutParams(z(f), z(f2), i);
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    euh(int i) {
+        this.a = i;
     }
 
-    public static FrameLayout.LayoutParams b(float f, float f2, int i, float f3, float f4, float f5, float f6) {
-        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(z(f), z(f2), i);
-        layoutParams.setMargins(nm.M(f3), nm.M(f4), nm.M(f5), nm.M(f6));
-        return layoutParams;
-    }
-
-    public static FrameLayout.LayoutParams c(float f, int i) {
-        return new FrameLayout.LayoutParams(z(i), z(f));
-    }
-
-    public static FrameLayout.LayoutParams d(int i, float f, int i2, float f2, float f3, float f4, float f5) {
-        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(z(i), z(f), i2);
-        layoutParams.setMargins(nm.M(f2), nm.M(f3), nm.M(f4), nm.M(f5));
-        return layoutParams;
-    }
-
-    public static FrameLayout.LayoutParams e(int i, int i2, int i3) {
-        return new FrameLayout.LayoutParams(z(i), z(i2), i3);
-    }
-
-    public static FrameLayout.LayoutParams f(float f, int i, int i2, int i3, int i4, int i5, int i6) {
-        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(z(i), z(f), i2);
-        layoutParams.setMargins(i3, i4, i5, i6);
-        return layoutParams;
-    }
-
-    public static FrameLayout.LayoutParams g() {
-        return c(-1.0f, -1);
-    }
-
-    public static FrameLayout.LayoutParams h(float f, float f2, int i) {
-        return new FrameLayout.LayoutParams(z(f), z(f2), Gravity.getAbsoluteGravity(i, fj6.a0 ? 1 : 0));
-    }
-
-    public static FrameLayout.LayoutParams i(float f, float f2, int i, float f3, float f4, float f5, float f6) {
-        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(z(f), z(f2), Gravity.getAbsoluteGravity(i, fj6.a0 ? 1 : 0));
-        layoutParams.leftMargin = nm.M(fj6.a0 ? f5 : f3);
-        layoutParams.topMargin = nm.M(f4);
-        if (!fj6.a0) {
-            f3 = f5;
-        }
-        layoutParams.rightMargin = nm.M(f3);
-        layoutParams.bottomMargin = nm.M(f6);
-        return layoutParams;
-    }
-
-    public static LinearLayout.LayoutParams j(float f, float f2) {
-        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(z(-2.0f), z(20.66f));
-        layoutParams.setMargins(nm.M(f), nm.M(0.0f), nm.M(f2), nm.M(0.0f));
-        layoutParams.gravity = 16;
-        return layoutParams;
-    }
-
-    public static LinearLayout.LayoutParams k(float f, float f2, float f3, float f4, int i, int i2) {
-        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(z(i), z(i2));
-        layoutParams.setMargins(nm.M(f), nm.M(f2), nm.M(f3), nm.M(f4));
-        return layoutParams;
-    }
-
-    public static LinearLayout.LayoutParams l(float f, int i, int i2) {
-        return new LinearLayout.LayoutParams(z(i), z(i2), f);
-    }
-
-    public static LinearLayout.LayoutParams m(float f, int i, int i2, int i3, int i4, int i5) {
-        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(z(i), z(i2), f);
-        layoutParams.setMargins(nm.M(i3), nm.M(0.0f), nm.M(i4), nm.M(i5));
-        return layoutParams;
-    }
-
-    public static LinearLayout.LayoutParams n(float f, int i, int i2, int i3, int i4, int i5, int i6) {
-        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(z(i), z(f));
-        layoutParams.setMargins(nm.M(i3), nm.M(i4), nm.M(i5), nm.M(i6));
-        layoutParams.gravity = i2;
-        return layoutParams;
-    }
-
-    public static LinearLayout.LayoutParams o(int i, int i2) {
-        return new LinearLayout.LayoutParams(z(i), z(i2));
-    }
-
-    public static LinearLayout.LayoutParams p(int i, int i2, float f, int i3) {
-        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(z(i), z(i2), f);
-        layoutParams.gravity = i3;
-        return layoutParams;
-    }
-
-    public static LinearLayout.LayoutParams q(int i, int i2, float f, int i3, int i4, int i5, int i6, int i7) {
-        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(z(i), z(i2), f);
-        layoutParams.setMargins(nm.M(i4), nm.M(i5), nm.M(i6), nm.M(i7));
-        layoutParams.gravity = i3;
-        return layoutParams;
-    }
-
-    public static LinearLayout.LayoutParams r(int i, int i2, int i3) {
-        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(z(i), z(i2));
-        layoutParams.gravity = i3;
-        return layoutParams;
-    }
-
-    public static LinearLayout.LayoutParams s(int i, int i2, int i3, float f, float f2, float f3, float f4) {
-        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(z(i), z(i2));
-        layoutParams.setMargins(nm.M(f), nm.M(f2), nm.M(f3), nm.M(f4));
-        layoutParams.gravity = i3;
-        return layoutParams;
-    }
-
-    public static LinearLayout.LayoutParams t(int i, int i2, int i3, int i4, int i5, int i6, int i7) {
-        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(z(i), z(i2));
-        layoutParams.setMargins(nm.M(i4), nm.M(i5), nm.M(i6), nm.M(i7));
-        layoutParams.gravity = i3;
-        return layoutParams;
-    }
-
-    public static LinearLayout.LayoutParams u(float f, float f2, int i, float f3, float f4, float f5, float f6) {
-        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(z(f), z(f2), Gravity.getAbsoluteGravity(i, fj6.a0 ? 1 : 0));
-        layoutParams.leftMargin = nm.M(fj6.a0 ? f5 : f3);
-        layoutParams.topMargin = nm.M(f4);
-        if (!fj6.a0) {
-            f3 = f5;
-        }
-        layoutParams.rightMargin = nm.M(f3);
-        layoutParams.bottomMargin = nm.M(f6);
-        return layoutParams;
-    }
-
-    public static RelativeLayout.LayoutParams v(int i, float f, int i2, float f2, int i3) {
-        RelativeLayout.LayoutParams layoutParams = new RelativeLayout.LayoutParams(z(f), z(f2));
-        if (i3 >= 0) {
-            layoutParams.addRule(i3);
-        }
-        layoutParams.leftMargin = nm.M(i);
-        layoutParams.topMargin = nm.M(0.0f);
-        layoutParams.rightMargin = nm.M(i2);
-        layoutParams.bottomMargin = nm.M(0.0f);
-        return layoutParams;
-    }
-
-    public static RelativeLayout.LayoutParams w(int i, int i2) {
-        return v(0, i, 0, i2, -1);
-    }
-
-    public static FrameLayout.LayoutParams x(int i, int i2, int i3) {
-        return new FrameLayout.LayoutParams(z(i), z(i2), i3);
-    }
-
-    public static int y() {
-        return fj6.a0 ? 5 : 3;
-    }
-
-    public static int z(float f) {
-        if (f >= 0.0f) {
-            f = nm.M(f);
-        }
-        return (int) f;
+    @Override // plg
+    public final int zza() {
+        return this.a;
     }
 }

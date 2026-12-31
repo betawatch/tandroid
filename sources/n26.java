@@ -1,24 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import java.io.Serializable;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class n26 extends mc1 {
-    public final w26 r;
+public abstract class n26 implements fv4, Serializable {
+    public final byte a;
 
-    public n26(wy2 wy2Var, w26 w26Var) {
-        super(1, wy2Var);
-        this.r = w26Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public n26(int i) {
+        this.a = i;
     }
 
-    @Override // mc1
-    public final Throwable p(w26 w26Var) {
-        Throwable c;
-        Object v = this.r.v();
-        return (!(v instanceof p26) || (c = ((p26) v).c()) == null) ? v instanceof vr2 ? ((vr2) v).a : w26Var.getCancellationException() : c;
+    @Override // fv4
+    public final int getArity() {
+        return this.a;
     }
 
-    @Override // mc1
-    public final String y() {
-        return "AwaitContinuation";
+    public final String toString() {
+        fd9.a.getClass();
+        return gd9.a(this);
     }
 }

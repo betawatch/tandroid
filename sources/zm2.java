@@ -1,64 +1,94 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
+import android.content.Context;
+import android.graphics.Color;
+import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final class zm2 extends FrameLayout {
-    public final qx a;
-    public vm2 b;
-    public ubf c;
-    public float d;
+    public final TextView a;
+    public final wm2 b;
+    public final EditTextBoldCursor c;
+    public byte d;
     public boolean e;
-    public ValueAnimator f;
+    public final /* synthetic */ cn2 f;
 
-    public zm2(Activity activity, jp4 jp4Var) {
-        super(activity);
-        qx qxVar = new qx(this, activity);
-        this.a = qxVar;
-        qxVar.setAdapter(new xm2(this, activity, jp4Var, (byte) 0));
-        qxVar.setLayoutManager(new xb6(0, false));
-        qxVar.setClipToPadding(false);
-        qxVar.setVisibility(8);
-        qxVar.setWillNotDraw(false);
-        qxVar.setOnItemClickListener(new t(this, (byte) 15));
-        addView(qxVar, euh.c(56.0f, -1));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zm2(cn2 cn2Var, Context context) {
+        super(context);
+        this.f = cn2Var;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setTextColor(-1711276033);
+        textView.setTextSize(1, 14.0f);
+        textView.setTypeface(pm.o());
+        addView(textView, g2i.d(-2, -2.0f, 3, 8.0f, 0.0f, 8.0f, 0.0f));
+        wm2 wm2Var = new wm2(cn2Var, context);
+        this.b = wm2Var;
+        addView(wm2Var, g2i.d(-1, -1.0f, 3, 0.0f, 16.0f, 78.0f, 0.0f));
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
+        this.c = editTextBoldCursor;
+        editTextBoldCursor.setTextSize(1, 16.0f);
+        editTextBoldCursor.setBackground(ave.Z(pm.M(10.0f), 436207615));
+        editTextBoldCursor.setPadding(0, 0, 0, 0);
+        editTextBoldCursor.setTextColor(-1);
+        editTextBoldCursor.setGravity(17);
+        editTextBoldCursor.setSingleLine();
+        editTextBoldCursor.setImeOptions(6);
+        editTextBoldCursor.setImeActionLabel(rf6.M0(2131751277, null), 6);
+        byte b = 2;
+        editTextBoldCursor.setInputType(2);
+        editTextBoldCursor.setTypeface(pm.o());
+        editTextBoldCursor.addTextChangedListener(new m00(this));
+        editTextBoldCursor.setOnFocusChangeListener(new au0(this, b));
+        editTextBoldCursor.setOnEditorActionListener(new aj(b));
+        addView(editTextBoldCursor, g2i.e(72, 36, 85));
     }
 
-    public final void a(boolean z, boolean z2) {
-        ValueAnimator valueAnimator = this.f;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void a(int i) {
+        this.d = i;
+        this.b.c = i;
+        TextView textView = this.a;
+        if (i == 0) {
+            textView.setText(rf6.M0(2131747196, null).toUpperCase());
+        } else if (i == 1) {
+            textView.setText(rf6.M0(2131747198, null).toUpperCase());
+        } else if (i == 2) {
+            textView.setText(rf6.M0(2131747199, null).toUpperCase());
         }
-        if (this.e == z) {
-            return;
-        }
-        this.e = z;
-        qx qxVar = this.a;
-        if (!z2) {
-            this.d = z ? 1.0f : 0.0f;
-            qxVar.invalidate();
-            qxVar.setVisibility(z ? 0 : 8);
-            return;
-        }
-        qxVar.setVisibility(0);
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.d, z ? 1.0f : 0.0f);
-        this.f = ofFloat;
-        ofFloat.addUpdateListener(new jt1(this, (byte) 17));
-        this.f.addListener(new y7((Object) this, z, (byte) 20));
-        this.f.setInterpolator(i63.h);
-        this.f.setDuration(340L);
-        this.f.start();
+        b();
     }
 
-    public void setOnLayoutClick(ubf ubfVar) {
-        this.c = ubfVar;
+    public final void b() {
+        this.e = true;
+        wm2 wm2Var = this.b;
+        wm2Var.d = en2.p(wm2Var.e.o1, ws7.d4);
+        wm2Var.a();
+        wm2Var.invalidate();
+        EditTextBoldCursor editTextBoldCursor = this.c;
+        int selectionStart = editTextBoldCursor.getSelectionStart();
+        int selectionEnd = editTextBoldCursor.getSelectionEnd();
+        byte b = this.d;
+        cn2 cn2Var = this.f;
+        if (b == 0) {
+            editTextBoldCursor.setText(String.valueOf(Color.red(cn2Var.o1)));
+        } else if (b == 1) {
+            editTextBoldCursor.setText(String.valueOf(Color.green(cn2Var.o1)));
+        } else if (b == 2) {
+            editTextBoldCursor.setText(String.valueOf(Color.blue(cn2Var.o1)));
+        }
+        editTextBoldCursor.setSelection(selectionStart, selectionEnd);
+        this.e = false;
     }
 
-    public void setSelected(vm2 vm2Var) {
-        this.b = vm2Var;
-        nm.a4(this.a);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(52.0f), TLObject.FLAG_30));
     }
 }

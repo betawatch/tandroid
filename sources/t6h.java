@@ -1,33 +1,28 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.ref.Reference;
-import java.lang.ref.ReferenceQueue;
-import java.util.List;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class t6h extends y9i {
-    public final ul9 a = new ul9((byte) 24);
-
-    @Override // y9i
-    public final void a(Exception exc) {
-        exc.printStackTrace();
-        ul9 ul9Var = this.a;
-        ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) ul9Var.b;
-        ReferenceQueue referenceQueue = (ReferenceQueue) ul9Var.c;
-        for (Reference poll = referenceQueue.poll(); poll != null; poll = referenceQueue.poll()) {
-            concurrentHashMap.remove(poll);
+public final class t6h extends ycg implements kjh {
+    public final p0h Z(nw7 nw7Var, zzh zzhVar) {
+        p0h p0hVar;
+        Parcel R = R();
+        int i = kug.a;
+        R.writeStrongBinder(nw7Var);
+        R.writeInt(1);
+        zzhVar.writeToParcel(R, 0);
+        Parcel T = T(R, 1);
+        IBinder readStrongBinder = T.readStrongBinder();
+        if (readStrongBinder == null) {
+            p0hVar = null;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.vision.label.internal.client.INativeImageLabeler");
+            p0hVar = queryLocalInterface instanceof p0h ? (p0h) queryLocalInterface : new p0h(readStrongBinder, "com.google.android.gms.vision.label.internal.client.INativeImageLabeler", (byte) 7);
         }
-        List<Throwable> list = (List) concurrentHashMap.get(new i6h(exc));
-        if (list == null) {
-            return;
-        }
-        synchronized (list) {
-            for (Throwable th : list) {
-                System.err.print("Suppressed: ");
-                th.printStackTrace();
-            }
-        }
+        T.recycle();
+        return p0hVar;
     }
 }

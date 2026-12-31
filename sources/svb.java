@@ -1,29 +1,58 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class svb extends mub {
-    public long approved_by;
-    public o2c invite;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public abstract class svb extends TLObject {
+    public kzb ai_style;
+    public int date;
+    public long effect;
+    public ArrayList<fec> entities = new ArrayList<>();
+    public int flags;
+    public String message;
+    public boolean no_webpage;
+    public l5c reply_to;
+    public trc rich_message;
+    public b1d suggested_post;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "channelAdminLogEventActionParticipantJoinByRequest";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.invite = o2c.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.approved_by = inputSerializedData.readInt64(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1347021750);
-        this.invite.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.approved_by);
+    public static svb TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject yvbVar;
+        switch (i) {
+            case -1763006997:
+                yvbVar = new yvb();
+                break;
+            case tvb.constructor /* -1666067206 */:
+                yvbVar = new tvb();
+                break;
+            case -1169445179:
+                yvbVar = new vvb((byte) 1);
+                break;
+            case TLRPC.TL_draftMessage_layer165.constructor /* -40996577 */:
+                yvbVar = new TLRPC.TL_draftMessage_layer165();
+                break;
+            case 453805082:
+                yvbVar = new vvb((byte) 0);
+                break;
+            case 583289800:
+                yvbVar = new uvb();
+                break;
+            case 761606687:
+                yvbVar = new xvb();
+                break;
+            case 1070397423:
+                yvbVar = new wvb();
+                break;
+            case 1627271828:
+                yvbVar = new zvb();
+                break;
+            default:
+                yvbVar = null;
+                break;
+        }
+        return (svb) TLObject.TLdeserialize("DraftMessage", yvbVar, inputSerializedData, i, z);
     }
 }

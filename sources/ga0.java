@@ -1,49 +1,41 @@
 // default package
 
-import java.util.List;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class ga0 {
-    public int a;
-    public String b;
-    public int c;
-    public int d;
-    public long e;
-    public long f;
-    public long g;
-    public String h;
-    public List i;
-    public byte j;
+public final class ga0 extends lz2 {
+    public final String a;
+    public final byte[] b;
 
-    public final ha0 a() {
-        String str;
-        if (this.j == 63 && (str = this.b) != null) {
-            return new ha0(this.a, str, this.c, this.d, this.e, this.f, this.g, this.h, this.i);
+    public ga0(String str, byte[] bArr) {
+        this.a = str;
+        this.b = bArr;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        StringBuilder sb = new StringBuilder();
-        if ((this.j & 1) == 0) {
-            sb.append(" pid");
+        if (!(obj instanceof lz2)) {
+            return false;
         }
-        if (this.b == null) {
-            sb.append(" processName");
+        lz2 lz2Var = (lz2) obj;
+        ga0 ga0Var = (ga0) lz2Var;
+        if (!this.a.equals(ga0Var.a)) {
+            return false;
         }
-        if ((this.j & 2) == 0) {
-            sb.append(" reasonCode");
+        if (lz2Var instanceof ga0) {
+            ga0Var = (ga0) lz2Var;
         }
-        if ((this.j & 4) == 0) {
-            sb.append(" importance");
-        }
-        if ((this.j & 8) == 0) {
-            sb.append(" pss");
-        }
-        if ((this.j & 16) == 0) {
-            sb.append(" rss");
-        }
-        if ((this.j & 32) == 0) {
-            sb.append(" timestamp");
-        }
-        rfe.b(eu2.o("Missing required properties:", sb));
-        return null;
+        return Arrays.equals(this.b, ga0Var.b);
+    }
+
+    public final int hashCode() {
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
+    }
+
+    public final String toString() {
+        return "File{filename=" + this.a + ", contents=" + Arrays.toString(this.b) + "}";
     }
 }

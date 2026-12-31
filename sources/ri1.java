@@ -1,20 +1,164 @@
 // default package
 
 import android.app.Activity;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class ri1 extends kb6 {
-    public final /* synthetic */ int R2;
+public final class ri1 extends FrameLayout implements tue {
+    public final int a;
+    public final wue b;
+    public final ArrayList c;
+    public final pve d;
+    public final zm4 e;
+    public boolean f;
+    public final qi1 h;
+    public boolean n;
+    public yjf r;
+    public String s;
+    public ibd w;
+    public final HashMap x;
+    public final HashMap y;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ri1(kj1 kj1Var, Activity activity, int i, int i2, ule uleVar, int i3) {
-        super(i, i2, uleVar, activity, kj1Var);
-        this.R2 = i3;
+    public ri1(int i, wue wueVar, Activity activity) {
+        super(activity);
+        this.c = new ArrayList();
+        this.x = new HashMap();
+        this.y = new HashMap();
+        this.a = i;
+        this.b = wueVar;
+        zm4 zm4Var = new zm4(getContext(), wueVar);
+        this.e = zm4Var;
+        zm4Var.setViewType(14);
+        zm4Var.setVisibility(0);
+        addView(zm4Var, g2i.d(-1, 104.0f, 8388611, 16.0f, 13.0f, 16.0f, 6.0f));
+        pve pveVar = new pve(activity, wueVar, (byte) 2);
+        this.d = pveVar;
+        pveVar.setClipToPadding(false);
+        pveVar.setPadding(pm.M(16.0f), pm.M(13.0f), pm.M(16.0f), pm.M(6.0f));
+        getContext();
+        l86 l86Var = new l86();
+        l86Var.i1(0);
+        pveVar.setLayoutManager(l86Var);
+        pveVar.setAlpha(0.0f);
+        qi1 qi1Var = new qi1(this, i, wueVar);
+        this.h = qi1Var;
+        pveVar.setAdapter(qi1Var);
+        addView(pveVar, g2i.c(130.0f, -1));
+        pveVar.setOnItemClickListener(new t(this, (byte) 9));
+        gf2 e = gf2.e(i);
+        e.k(true);
+        e.k(false);
+        e.j(true);
+        e.j(false);
+        e.o(new pe(this, i, (byte) 4), true);
+        if (this.n) {
+            pm.Y3(zm4Var, false, 1.0f, true, false);
+        } else {
+            pm.Y3(zm4Var, true, 1.0f, true, false);
+        }
     }
 
-    @Override // kb6
-    public final int W0() {
-        return this.R2;
+    public final void a(String str, boolean z) {
+        ArrayList arrayList;
+        int U;
+        this.s = str;
+        int i = -1;
+        int i2 = 0;
+        while (true) {
+            arrayList = this.c;
+            boolean z2 = true;
+            if (i2 >= arrayList.size()) {
+                break;
+            }
+            ve2 ve2Var = (ve2) arrayList.get(i2);
+            if (!TextUtils.equals(this.s, ve2Var.a()) && (!TextUtils.isEmpty(str) || !ve2Var.a.a)) {
+                z2 = false;
+            }
+            ve2Var.d = z2;
+            if (z2) {
+                i = i2;
+            }
+            i2++;
+        }
+        pve pveVar = this.d;
+        if (i >= 0 && !z && (pveVar.getLayoutManager() instanceof l86)) {
+            ((l86) pveVar.getLayoutManager()).g1(i, (pm.q.x - pm.M(83.0f)) / 2);
+        }
+        for (int i3 = 0; i3 < pveVar.getChildCount(); i3++) {
+            View childAt = pveVar.getChildAt(i3);
+            if ((childAt instanceof vxe) && (U = RecyclerView.U(childAt)) >= 0 && U < arrayList.size()) {
+                ((vxe) childAt).h(((ve2) arrayList.get(U)).d, true);
+            }
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    }
+
+    public void setGalleryWallpaper(ibd ibdVar) {
+        this.w = ibdVar;
+        pm.e0(this.d, new oi1(this, (byte) 1));
+        if (this.w != null) {
+            ArrayList arrayList = this.c;
+            if ((arrayList.isEmpty() || ((ve2) arrayList.get(0)).a.a) && this.f) {
+                arrayList.add(0, new ve2(e14.a(this.a)));
+                this.h.f();
+            }
+        }
+    }
+
+    public void setOnEmoticonSelected(yjf yjfVar) {
+        this.r = yjfVar;
+    }
+
+    public void setWithRemovedStub(boolean z) {
+        this.f = z;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v3, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v6 */
+    /* JADX WARN: Type inference failed for: r0v7 */
+    @Override // tue
+    public final void updateColors() {
+        qi1 qi1Var;
+        wue wueVar = this.b;
+        ?? a = wueVar != null ? wueVar.a() : ave.I.o();
+        int i = 0;
+        boolean z = false;
+        while (true) {
+            ArrayList arrayList = this.c;
+            if (i >= arrayList.size()) {
+                break;
+            }
+            ve2 ve2Var = (ve2) arrayList.get(i);
+            if (ve2Var.c != a) {
+                ve2Var.c = a;
+                z = true;
+            }
+            i++;
+        }
+        pve pveVar = this.d;
+        if (pveVar != null) {
+            pm.e0(pveVar, new oi1(this, (byte) 0));
+            if (!z || (qi1Var = this.h) == null) {
+                return;
+            }
+            qi1Var.f();
+        }
+    }
+
+    @Override // tue
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,20 +1,14 @@
 // default package
 
-import android.content.Context;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class sm5 {
+    public int a;
+    public int b;
+    public byte c;
+    public boolean d;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class sm5 extends z9b {
-    public final /* synthetic */ ubf[] q0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sm5(Context context, y73 y73Var, ubf[] ubfVarArr) {
-        super(context, y73Var);
-        this.q0 = ubfVarArr;
-    }
-
-    @Override // z9b
-    public final void e(int i) {
-        this.q0[0].a(Integer.valueOf(i));
+    public final String toString() {
+        return String.format("%s[version=%s, totalTagSize=%d]", sm5.class.getSimpleName(), Integer.valueOf(this.a), Integer.valueOf(this.b));
     }
 }

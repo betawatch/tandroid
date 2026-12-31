@@ -1,21 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class cs7 {
-    public final fv5 a;
-    public final int[] b;
+public final class cs7 extends vh6 implements ps5 {
+    @Override // vh6
+    public final boolean i() {
+        return false;
+    }
 
-    public cs7(gj9 gj9Var, int[] iArr, byte b) {
-        switch (b) {
-            case 1:
-                this.a = fv5.q(gj9Var);
-                this.b = iArr;
-                break;
-            default:
-                this.a = fv5.q(gj9Var);
-                this.b = iArr;
-                break;
-        }
+    @Override // ps5
+    public final boolean isActive() {
+        return true;
+    }
+
+    @Override // vh6
+    public final String toString() {
+        return super.toString();
+    }
+
+    @Override // ps5
+    public final cs7 b() {
+        return this;
     }
 }

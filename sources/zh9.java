@@ -1,35 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class zh9 {
-    public int a;
-    public int b;
-    public int c;
-    public byte d;
-    public int e;
-    public boolean f;
-    public boolean g;
-    public boolean h;
-    public boolean i;
-    public boolean j;
-    public boolean k;
-    public int l;
-    public long m;
-    public int n;
-
-    public final void a(int i) {
-        if ((this.d & i) != 0) {
-            return;
+public final class zh9 extends d4 {
+    public final boolean m(ib6 ib6Var) {
+        x3 x3Var;
+        Object obj = this.a;
+        if (obj == null) {
+            if (ib6Var.isDone()) {
+                if (d4.f.b(this, null, d4.h(ib6Var))) {
+                    d4.e(this);
+                    return true;
+                }
+                return false;
+            }
+            a4 a4Var = new a4(this, ib6Var);
+            if (d4.f.b(this, null, a4Var)) {
+                try {
+                    ib6Var.b(a4Var, oq3.a);
+                    return true;
+                } catch (Throwable th) {
+                    try {
+                        x3Var = new x3(th);
+                    } catch (Throwable unused) {
+                        x3Var = x3.b;
+                    }
+                    d4.f.b(this, a4Var, x3Var);
+                    return true;
+                }
+            }
+            obj = this.a;
         }
-        throw new IllegalStateException("Layout state should be one of " + Integer.toBinaryString(i) + " but it is " + Integer.toBinaryString(this.d));
-    }
-
-    public final int b() {
-        return this.g ? this.b - this.c : this.e;
-    }
-
-    public final String toString() {
-        return "State{mTargetPosition=" + this.a + ", mData=null, mItemCount=" + this.e + ", mIsMeasuring=" + this.i + ", mPreviousLayoutItemCount=" + this.b + ", mDeletedInvisibleItemCountSincePreviousLayout=" + this.c + ", mStructureChanged=" + this.f + ", mInPreLayout=" + this.g + ", mRunSimpleAnimations=" + this.j + ", mRunPredictiveAnimations=" + this.k + '}';
+        if (obj instanceof v3) {
+            ib6Var.cancel(((v3) obj).a);
+        }
+        return false;
     }
 }

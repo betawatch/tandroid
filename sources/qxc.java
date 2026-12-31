@@ -1,26 +1,31 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class qxc extends rvc {
-    public ded info;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "updateEmojiGameInfo";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class qxc extends mxc {
+    @Override // mxc, org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.info = ded.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-73640838);
-        this.info.serializeToStream(outputSerializedData);
+        int readInt32 = inputSerializedData.readInt32(z) & (-32761);
+        this.flags = readInt32;
+        this.limited = TLObject.hasFlag(readInt32, 1);
+        this.sold_out = TLObject.hasFlag(this.flags, 2);
+        this.birthday = TLObject.hasFlag(this.flags, 4);
+        this.id = inputSerializedData.readInt64(z);
+        this.sticker = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.stars = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.availability_remains = inputSerializedData.readInt32(z);
+            this.availability_total = inputSerializedData.readInt32(z);
+        }
+        this.convert_stars = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.first_sale_date = inputSerializedData.readInt32(z);
+            this.last_sale_date = inputSerializedData.readInt32(z);
+        }
+        roe.a(this);
     }
 }

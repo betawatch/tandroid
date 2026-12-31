@@ -1,109 +1,50 @@
 package j$.util.stream;
 
-import j$.util.Objects;
 import j$.util.Spliterator;
-import java.util.Comparator;
+import java.util.function.Consumer;
 import java.util.function.DoubleConsumer;
-import java.util.function.IntConsumer;
-import java.util.function.LongConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public abstract class a8 extends d8 implements j$.util.d1 {
-    public abstract void d(Object obj);
+public final class a8 extends d8 implements j$.util.u0, DoubleConsumer {
+    public double e;
 
-    public h7 e() {
-        return new g7();
+    @Override // java.util.function.DoubleConsumer
+    public final void accept(double d) {
+        this.e = d;
     }
 
-    @Override // j$.util.d1
-    public final void forEachRemaining(Object obj) {
-        Objects.requireNonNull(obj);
-        h7 h7Var = null;
-        while (true) {
-            c8 c = c();
-            if (c == c8.NO_MORE) {
-                return;
-            }
-            c8 c8Var = c8.MAYBE_MORE;
-            Spliterator spliterator = this.a;
-            if (c != c8Var) {
-                ((j$.util.d1) spliterator).forEachRemaining(obj);
-                return;
-            }
-            if (h7Var == null) {
-                h7Var = e();
-            } else {
-                h7Var.b = 0;
-            }
-            long j = 0;
-            while (((j$.util.d1) spliterator).tryAdvance(h7Var)) {
-                j++;
-                if (j >= 128) {
-                    break;
-                }
-            }
-            if (j == 0) {
-                return;
-            } else {
-                h7Var.a(obj, a(j));
-            }
-        }
+    public final /* synthetic */ DoubleConsumer andThen(DoubleConsumer doubleConsumer) {
+        return j$.time.a.b(this, doubleConsumer);
+    }
+
+    @Override // j$.util.stream.g8
+    public final Spliterator b(Spliterator spliterator) {
+        return new a8((j$.util.u0) spliterator, this);
+    }
+
+    @Override // j$.util.stream.d8
+    public final void d(Object obj) {
+        ((DoubleConsumer) obj).accept(this.e);
+    }
+
+    @Override // j$.util.stream.d8
+    public final k7 e() {
+        return new h7();
     }
 
     @Override // j$.util.Spliterator
-    public final Comparator getComparator() {
-        throw new IllegalStateException();
+    public final /* synthetic */ void forEachRemaining(Consumer consumer) {
+        j$.time.a.h(this, consumer);
     }
 
     @Override // j$.util.Spliterator
-    public final /* synthetic */ long getExactSizeIfKnown() {
-        return j$.time.a.m(this);
+    public final /* synthetic */ boolean tryAdvance(Consumer consumer) {
+        return j$.time.a.y(this, consumer);
     }
 
-    @Override // j$.util.Spliterator
-    public final /* synthetic */ boolean hasCharacteristics(int i) {
-        return j$.time.a.o(this, i);
-    }
-
-    @Override // j$.util.d1
-    public final boolean tryAdvance(Object obj) {
-        Objects.requireNonNull(obj);
-        while (c() != c8.NO_MORE && ((j$.util.d1) this.a).tryAdvance(this)) {
-            if (a(1L) == 1) {
-                d(obj);
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // j$.util.stream.d8, j$.util.d1, j$.util.Spliterator
-    public final /* bridge */ /* synthetic */ j$.util.d1 trySplit() {
-        return (j$.util.d1) trySplit();
-    }
-
-    public final /* bridge */ /* synthetic */ boolean tryAdvance(IntConsumer intConsumer) {
-        return tryAdvance((Object) intConsumer);
-    }
-
-    public final /* bridge */ /* synthetic */ boolean tryAdvance(LongConsumer longConsumer) {
-        return tryAdvance((Object) longConsumer);
-    }
-
-    public final /* bridge */ /* synthetic */ boolean tryAdvance(DoubleConsumer doubleConsumer) {
-        return tryAdvance((Object) doubleConsumer);
-    }
-
-    public final /* bridge */ /* synthetic */ void forEachRemaining(IntConsumer intConsumer) {
-        forEachRemaining((Object) intConsumer);
-    }
-
-    public final /* bridge */ /* synthetic */ void forEachRemaining(LongConsumer longConsumer) {
-        forEachRemaining((Object) longConsumer);
-    }
-
-    public final /* bridge */ /* synthetic */ void forEachRemaining(DoubleConsumer doubleConsumer) {
-        forEachRemaining((Object) doubleConsumer);
+    @Override // j$.util.stream.d8, j$.util.stream.g8, j$.util.c1, j$.util.Spliterator
+    public final /* bridge */ /* synthetic */ j$.util.u0 trySplit() {
+        return (j$.util.u0) trySplit();
     }
 }

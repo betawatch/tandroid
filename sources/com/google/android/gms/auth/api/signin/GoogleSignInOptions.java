@@ -14,14 +14,14 @@ import java.util.HashSet;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 @Deprecated
 /* loaded from: classes.dex */
-public class GoogleSignInOptions extends c4 implements jp, ReflectedParcelable {
+public class GoogleSignInOptions extends e4 implements lp, ReflectedParcelable {
     public static final Parcelable.Creator<GoogleSignInOptions> CREATOR;
     public static final Scope H;
     public static final Scope I;
-    public static final b27 J;
+    public static final ey6 J;
     public static final GoogleSignInOptions w;
     public static final Scope x;
     public static final Scope y;
@@ -66,8 +66,8 @@ public class GoogleSignInOptions extends c4 implements jp, ReflectedParcelable {
             }
         }
         new GoogleSignInOptions(3, new ArrayList(hashSet2), null, false, false, false, null, null, hashMap2, null);
-        CREATOR = new f7g((byte) 8);
-        J = new b27((byte) 16);
+        CREATOR = new veg((byte) 8);
+        J = new ey6((byte) 16);
     }
 
     public GoogleSignInOptions(int i, ArrayList arrayList, Account account, boolean z, boolean z2, boolean z3, String str, String str2, HashMap hashMap, String str3) {
@@ -106,8 +106,8 @@ public class GoogleSignInOptions extends c4 implements jp, ReflectedParcelable {
             while (i < size) {
                 Object obj = arrayList.get(i);
                 i++;
-                r85 r85Var = (r85) obj;
-                hashMap.put(Integer.valueOf(r85Var.b), r85Var);
+                w55 w55Var = (w55) obj;
+                hashMap.put(Integer.valueOf(w55Var.b), w55Var);
             }
         }
         return hashMap;
@@ -173,21 +173,21 @@ public class GoogleSignInOptions extends c4 implements jp, ReflectedParcelable {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.q(parcel, 1, 4);
+        int r = o8i.r(parcel, 20293);
+        o8i.q(parcel, 1, 4);
         parcel.writeInt(this.a);
-        n0i.p(parcel, 2, new ArrayList(this.b));
-        n0i.k(parcel, 3, this.c, i);
-        n0i.q(parcel, 4, 4);
+        o8i.p(parcel, 2, new ArrayList(this.b));
+        o8i.k(parcel, 3, this.c, i);
+        o8i.q(parcel, 4, 4);
         parcel.writeInt(this.d ? 1 : 0);
-        n0i.q(parcel, 5, 4);
+        o8i.q(parcel, 5, 4);
         parcel.writeInt(this.e ? 1 : 0);
-        n0i.q(parcel, 6, 4);
+        o8i.q(parcel, 6, 4);
         parcel.writeInt(this.f ? 1 : 0);
-        n0i.l(parcel, 7, this.h);
-        n0i.l(parcel, 8, this.n);
-        n0i.p(parcel, 9, this.r);
-        n0i.l(parcel, 10, this.s);
-        n0i.s(parcel, r);
+        o8i.l(parcel, 7, this.h);
+        o8i.l(parcel, 8, this.n);
+        o8i.p(parcel, 9, this.r);
+        o8i.l(parcel, 10, this.s);
+        o8i.s(parcel, r);
     }
 }

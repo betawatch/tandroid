@@ -1,100 +1,28 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseIntArray;
+import java.nio.charset.CharsetEncoder;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
 public final class sj7 {
-    public static int q = 10;
-    public int a;
-    public String b;
-    public int d;
-    public volatile int e;
-    public int f;
-    public int g;
-    public int m;
-    public boolean n;
-    public final int o;
-    public boolean p;
-    public ArrayList c = new ArrayList();
-    public ArrayList h = new ArrayList();
-    public ArrayList i = new ArrayList();
-    public final LongSparseIntArray j = new LongSparseIntArray();
-    public final ArrayList k = new ArrayList();
-    public final ArrayList l = new ArrayList();
+    public final int a;
+    public final byte b;
+    public final boolean c;
+    public final int d;
+    public final sj7 e;
+    public final int f;
 
-    public sj7() {
-        int i = q;
-        q = i + 1;
-        this.o = i;
-    }
-
-    public final boolean a(j5 j5Var, long j) {
-        g0c g0cVar = (g0c) mk7.w1(j5Var.a).W.f(j);
-        if (g0cVar == null) {
-            return false;
-        }
-        return b(j5Var, j, g0cVar, false);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x0070, code lost:
-    
-        if ((r13 instanceof r0c ? r3.X0(r13) == 0 && !r13.unread_mark && r13.unread_mentions_count == 0 : !r3.w2(r13)) == false) goto L33;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean b(j5 j5Var, long j, g0c g0cVar, boolean z) {
-        bxb O0;
-        int i = j5Var.a;
-        if (!mk7.w1(i).H2(j) && !this.i.contains(Long.valueOf(j))) {
-            if (!this.h.contains(Long.valueOf(j))) {
-                if (g0cVar.folder_id == 0 || (this.g & 128) == 0) {
-                    mk7 w1 = mk7.w1(i);
-                    jx2 r = jx2.r(i);
-                    if ((this.g & 32) == 0 || !w1.t2(g0cVar.id, 0L, null) || g0cVar.unread_mentions_count != 0) {
-                        if (!z && (this.g & 64) != 0) {
-                        }
-                        if (j > 0) {
-                            k2d b2 = w1.b2(Long.valueOf(j));
-                            if (b2 != null) {
-                                if (!b2.bot) {
-                                }
-                            }
-                        } else if (j < 0 && (O0 = w1.O0(Long.valueOf(-j))) != null) {
-                            if (qe2.Y(O0)) {
-                                int i2 = this.g;
-                                int i3 = mk7.B5;
-                                if ((i2 & i3) == i3) {
-                                }
-                            } else if (qe2.X(i, O0) || (!qe2.T(O0) || O0.megagroup ? (this.g & 4) == 0 : (this.g & 8) == 0)) {
-                            }
-                        }
-                    }
-                }
-            }
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean c() {
-        int i = this.g;
-        int i2 = mk7.A5;
-        return (i & 512) > 0;
-    }
-
-    public final boolean d() {
-        return this.a == 0;
-    }
-
-    public final boolean e() {
-        if (!c()) {
-            return false;
-        }
-        int i = this.g;
-        int i2 = mk7.A5;
-        return (i & 1024) > 0;
+    /* JADX WARN: Multi-variable type inference failed */
+    public sj7(String str, int i, int i2, xu3 xu3Var, int i3, sj7 sj7Var) {
+        CharsetEncoder[] charsetEncoderArr = xu3Var.a;
+        this.a = i;
+        this.b = i2;
+        boolean z = i2 == 1 && str.charAt(i) == 65535;
+        this.c = z;
+        this.d = i3;
+        this.e = sj7Var;
+        int length = z ? 1 : i2 == 2 ? str.substring(i, i + 2).getBytes(charsetEncoderArr[i3].charset()).length : String.valueOf(str.charAt(i)).getBytes(charsetEncoderArr[i3].charset()).length;
+        length = (sj7Var != null ? sj7Var.d : 0) != i3 ? length + 3 : length;
+        this.f = sj7Var != null ? length + sj7Var.f : length;
     }
 }

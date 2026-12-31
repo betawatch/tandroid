@@ -1,34 +1,37 @@
 // default package
 
-import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class m9a extends l9a {
-    public final ArrayList j;
+public final /* synthetic */ class m9a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hba b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ List d;
 
-    public m9a(vc9 vc9Var, long j, long j2, long j3, long j4, ArrayList arrayList, long j5, ArrayList arrayList2, long j6, long j7) {
-        super(vc9Var, j, j2, j3, j4, arrayList, j5, j6, j7);
-        this.j = arrayList2;
+    public /* synthetic */ m9a(hba hbaVar, String str, List list, byte b) {
+        this.a = b;
+        this.b = hbaVar;
+        this.c = str;
+        this.d = list;
     }
 
-    @Override // q9a
-    public final q9a a() {
-        return new m9a(this.a, this.b, 0L, this.d, this.e, this.f, this.i, this.j, this.g, this.h);
-    }
-
-    @Override // l9a
-    public final long e(long j) {
-        return this.j.size();
-    }
-
-    @Override // l9a
-    public final vc9 i(rl9 rl9Var, long j) {
-        return (vc9) this.j.get((int) (j - this.d));
-    }
-
-    @Override // l9a
-    public final boolean j() {
-        return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        List list = this.d;
+        String str = this.c;
+        hba hbaVar = this.b;
+        switch (b) {
+            case 0:
+                hbaVar.r.remove(str);
+                list.remove(str);
+                break;
+            default:
+                hbaVar.r.remove(str);
+                list.remove(str);
+                break;
+        }
     }
 }

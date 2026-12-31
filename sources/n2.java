@@ -1,6 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class n2 extends irg {
+public abstract class n2 extends o2 implements m2 {
+    @Override // o2, java.util.concurrent.Future
+    public final boolean isCancelled() {
+        return this.a instanceof h2;
+    }
 }

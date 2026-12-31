@@ -1,40 +1,40 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class yga implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ oha b;
-    public final /* synthetic */ y1d c;
-    public final /* synthetic */ TLRPC.Message d;
-    public final /* synthetic */ boolean e;
+    public final /* synthetic */ bia b;
 
-    public /* synthetic */ yga(oha ohaVar, y1d y1dVar, TLRPC.Message message, boolean z, byte b) {
+    public /* synthetic */ yga(bia biaVar, byte b) {
         this.a = b;
-        this.b = ohaVar;
-        this.c = y1dVar;
-        this.d = message;
-        this.e = z;
+        this.b = biaVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        boolean z = this.e;
-        TLRPC.Message message = this.d;
-        y1d y1dVar = this.c;
-        oha ohaVar = this.b;
+        bia biaVar = this.b;
         switch (b) {
             case 0:
-                ohaVar.getMessagesController().d4(y1dVar, false);
-                nm.h3(new sfa(ohaVar, message, z, (byte) 0));
+                biaVar.u2 = true;
+                vs4 vs4Var = biaVar.s2;
+                vs4Var.r.setText("");
+                pm.J3(vs4Var.r);
                 break;
             default:
-                ohaVar.getMessagesController().d4(y1dVar, false);
-                nm.h3(new sfa(ohaVar, message, z, (byte) 1));
-                break;
+                uj6 uj6Var = new uj6((byte) 26);
+                if (!biaVar.d) {
+                    uj6Var.run();
+                    break;
+                } else {
+                    vs4 vs4Var2 = biaVar.s2;
+                    if (vs4Var2 != null) {
+                        pm.x1(vs4Var2.r);
+                    }
+                    pm.i3(uj6Var, 300L);
+                    break;
+                }
         }
     }
 }

@@ -1,34 +1,173 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class wka implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xka b;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
 
-    public /* synthetic */ wka(xka xkaVar, byte b) {
-        this.a = b;
-        this.b = xkaVar;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public abstract class wka extends FrameLayout {
+    public static final /* synthetic */ int T = 0;
+    public yi8 H;
+    public s2a I;
+    public boolean J;
+    public int K;
+    public boolean L;
+    public float M;
+    public final o12 N;
+    public bb5 O;
+    public boolean P;
+    public final Paint Q;
+    public wue R;
+    public Drawable S;
+    public long a;
+    public boolean b;
+    public ObjectAnimator c;
+    public ad3 d;
+    public jc9 e;
+    public jc9 f;
+    public yja h;
+    public ms0 n;
+    public l32 r;
+    public wja s;
+    public dka w;
+    public vz6 x;
+    public int y;
+
+    public wka(Context context) {
+        super(context);
+        this.N = new o12();
+        this.Q = new Paint();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        String str;
-        byte b = this.a;
-        xka xkaVar = this.b;
-        switch (b) {
-            case 0:
-                String str2 = xkaVar.b.text;
-                if (str2 == null || !str2.equals("AUTH_TOKEN_EXCEPTION")) {
-                    str = fj6.M0(2131751028, null) + "\n" + xkaVar.b.text;
-                } else {
-                    str = fj6.M0(2131754704, null);
-                }
-                qk.r0(xkaVar.c, fj6.M0(2131753848, null), str, null);
-                break;
-            default:
-                qk.r0(xkaVar.c, fj6.M0(2131753848, null), fj6.M0(2131751028, null), null);
-                break;
+    /* JADX INFO: Access modifiers changed from: private */
+    public void setDrawPageBackground(boolean z) {
+        if (this.P != z) {
+            this.P = z;
+            invalidate();
         }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public void setWallpaper(Drawable drawable) {
+        Drawable drawable2 = this.S;
+        if (drawable2 != drawable) {
+            if (drawable2 != null) {
+                drawable2.setCallback(null);
+            }
+            this.S = drawable;
+            if (drawable != null) {
+                drawable.setCallback(this);
+            }
+            invalidate();
+        }
+    }
+
+    public final void c(Canvas canvas) {
+        int min = Math.min(0, this.h.getTop());
+        int max = Math.max(getHeight(), this.h.getBottom());
+        int M = pm.M(2.0f);
+        if (this.S != null) {
+            canvas.save();
+            int i = -M;
+            canvas.clipRect(i, min, getWidth() + M, max);
+            this.S.setBounds(i, min, getWidth() + M, max);
+            this.S.draw(canvas);
+            canvas.restore();
+            return;
+        }
+        if (this.P) {
+            int u0 = ave.u0(ave.U6, this.R);
+            Paint paint = this.Q;
+            paint.setColor(u0);
+            canvas.drawRect(-M, min, getWidth() + M, max, paint);
+        }
+    }
+
+    public final float d() {
+        if (e()) {
+            db5 db5Var = this.O.c;
+            return db5.i(db5Var.a(0), db5Var.a(1), db5Var.G);
+        }
+        int childCount = this.h.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = this.h.getChildAt(i);
+            this.h.getClass();
+            if (RecyclerView.U(childAt) == 0) {
+                return childAt.getTop();
+            }
+        }
+        return Float.NaN;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        c(canvas);
+        super.dispatchDraw(canvas);
+        yi8 yi8Var = this.H;
+        if (yi8Var == null || yi8Var.getVisibility() != 0) {
+            return;
+        }
+        ya9 fastScroll = this.h.getFastScroll();
+        if (fastScroll != null) {
+            float M = pm.M(36.0f) + fastScroll.getScrollBarY();
+            if (this.y == 9) {
+                M += pm.M(64.0f);
+            }
+            int i = this.y;
+            if (i == 8 || tla.A0(i)) {
+                M += pm.M(42.0f);
+            }
+            float measuredWidth = (getMeasuredWidth() - this.H.getMeasuredWidth()) - pm.M(16.0f);
+            this.H.setPivotX(r2.getMeasuredWidth());
+            this.H.setPivotY(0.0f);
+            this.H.setTranslationX(measuredWidth);
+            this.H.setTranslationY(M);
+        }
+        if (fastScroll.getProgress() > 0.85f) {
+            tla.t1(this, null, false);
+        }
+    }
+
+    public final boolean e() {
+        bb5 bb5Var = this.O;
+        return bb5Var != null && bb5Var.g();
+    }
+
+    public final void f(wla wlaVar) {
+        if (e()) {
+            wlaVar.d0 = false;
+            wlaVar.c0 = false;
+            wlaVar.e0 = false;
+            return;
+        }
+        this.h.getClass();
+        int U = RecyclerView.U(wlaVar);
+        int i = this.s.J;
+        wlaVar.e0 = U >= 0 && U < i;
+        int i2 = U % i;
+        wlaVar.c0 = i2 == 0;
+        wlaVar.d0 = i2 == i - 1;
+    }
+
+    public final void g() {
+        int childCount = this.h.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = this.h.getChildAt(i);
+            if (childAt instanceof wla) {
+                f((wla) childAt);
+                childAt.invalidate();
+            }
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.S || super.verifyDrawable(drawable);
     }
 }

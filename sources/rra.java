@@ -1,233 +1,115 @@
 // default package
 
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.media.AudioFormat;
+import android.media.AudioManager;
+import android.media.Spatializer;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import j$.util.Objects;
+import java.util.List;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class rra implements my2 {
-    public final /* synthetic */ TLRPC.TL_messageMediaPoll a;
-    public final /* synthetic */ TLRPC.PollAnswer b;
-    public final /* synthetic */ pd2 c;
-    public final /* synthetic */ wra d;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class rra {
+    public final Spatializer a;
+    public final boolean b;
+    public final Handler c;
+    public final qra d;
 
-    public rra(wra wraVar, TLRPC.TL_messageMediaPoll tL_messageMediaPoll, TLRPC.PollAnswer pollAnswer, pd2 pd2Var) {
-        this.d = wraVar;
-        this.a = tL_messageMediaPoll;
-        this.b = pollAnswer;
-        this.c = pd2Var;
-    }
-
-    @Override // my2
-    public final boolean A0() {
-        return false;
-    }
-
-    @Override // my2
-    public final boolean C1() {
-        return false;
-    }
-
-    @Override // my2
-    public final boolean F0() {
-        return false;
-    }
-
-    @Override // my2
-    public final boolean G() {
-        return false;
-    }
-
-    @Override // my2
-    public final void I1() {
-        ArrayList arrayList = new ArrayList(1);
-        arrayList.add(this.b);
-        oha.B(this.d.a).v0(this.c.getMessageObject(), arrayList, null);
-    }
-
-    @Override // my2
-    public final boolean J0(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // my2
-    public final void M() {
-        oha.B(this.d.a).v0(this.c.getMessageObject(), null, null);
-    }
-
-    @Override // my2
-    public final String Z0(boolean z) {
-        return null;
-    }
-
-    @Override // my2
-    public final long a() {
-        return this.d.c.s.c1;
-    }
-
-    @Override // my2
-    public final boolean a2(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // my2
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // my2
-    public final boolean e() {
-        return false;
-    }
-
-    @Override // my2
-    public final TLRPC.TL_messageMediaPoll g() {
-        return this.a;
-    }
-
-    @Override // my2
-    public final boolean i(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // my2
-    public final boolean i1() {
-        return false;
-    }
-
-    @Override // my2
-    public final Boolean j2(TLRPC.Document document) {
-        return null;
-    }
-
-    @Override // my2
-    public final h16 l1(ViewGroup viewGroup) {
-        return null;
-    }
-
-    @Override // my2
-    public final boolean m() {
-        return false;
-    }
-
-    @Override // my2
-    public final boolean m0() {
-        return true;
-    }
-
-    @Override // my2
-    public final boolean m2() {
-        return true;
-    }
-
-    @Override // my2
-    public final TLRPC.PollAnswer o() {
-        return this.b;
-    }
-
-    @Override // my2
-    public final boolean q() {
-        return true;
-    }
-
-    @Override // my2
-    public final boolean s() {
-        return false;
-    }
-
-    @Override // my2
-    public final boolean v(int i) {
-        return false;
-    }
-
-    @Override // my2
-    public final void y(oac oacVar, boolean z) {
-        wra wraVar = this.d;
-        xra xraVar = wraVar.c;
-        if (oacVar == null || xraVar.s.getContext() == null) {
+    public rra(Context context, Runnable runnable, Boolean bool) {
+        AudioManager e = context == null ? null : f20.e(context);
+        if (e == null || (bool != null && bool.booleanValue())) {
+            this.a = null;
+            this.b = false;
+            this.c = null;
+            this.d = null;
             return;
         }
-        wac wacVar = new wac();
-        wacVar.access_hash = oacVar.access_hash;
-        wacVar.id = oacVar.id;
-        meb mebVar = new meb(xraVar.s.getContext(), xraVar.s.k1, wacVar, null, null, wraVar.b);
-        mebVar.j0 = true;
-        mebVar.h = true;
-        mebVar.b2 = z;
-        mebVar.show();
+        Spatializer spatializer = e.getSpatializer();
+        this.a = spatializer;
+        this.b = spatializer.getImmersiveAudioLevel() != 0;
+        Looper myLooper = Looper.myLooper();
+        myLooper.getClass();
+        Handler handler = new Handler(myLooper);
+        this.c = handler;
+        qra qraVar = new qra(runnable);
+        this.d = qraVar;
+        spatializer.addOnSpatializerStateChangedListener(new f60(handler, (byte) 0), qraVar);
     }
 
-    @Override // my2
-    public final dc7 z0() {
-        return this.c.getMessageObject();
+    public final boolean a(i10 i10Var, qq4 qq4Var) {
+        int i;
+        if (this.a == null || !this.b || !c() || !d()) {
+            return false;
+        }
+        String str = qq4Var.t;
+        int i2 = qq4Var.N;
+        if (Objects.equals(str, "audio/eac3-joc")) {
+            if (i2 == 16) {
+                i = 12;
+            }
+            i = i2;
+        } else if (Objects.equals(str, "audio/iamf")) {
+            if (i2 == -1) {
+                i = 6;
+            }
+            i = i2;
+        } else {
+            if (Objects.equals(str, "audio/ac4") && (i2 == 18 || i2 == 21)) {
+                i = 24;
+            }
+            i = i2;
+        }
+        int i3 = qq4Var.O;
+        if (i3 == -1 || i2 != i) {
+            i3 = pjf.v(i);
+        }
+        if (i3 == 0) {
+            return false;
+        }
+        AudioFormat.Builder channelMask = new AudioFormat.Builder().setEncoding(2).setChannelMask(i3);
+        int i4 = qq4Var.P;
+        if (i4 != -1) {
+            channelMask.setSampleRate(i4);
+        }
+        Spatializer spatializer = this.a;
+        spatializer.getClass();
+        return spatializer.canBeSpatialized(i10Var.b(), channelMask.build());
     }
 
-    @Override // my2
-    public final void U() {
+    public final List b() {
+        if (this.a == null || !this.b || !c() || !d()) {
+            mp4 mp4Var = vr5.b;
+            return wd9.e;
+        }
+        if (Build.VERSION.SDK_INT < 36) {
+            return vr5.u(Integer.valueOf(ws7.a4));
+        }
+        Spatializer spatializer = this.a;
+        spatializer.getClass();
+        return spatializer.getSpatializedChannelMasks();
     }
 
-    @Override // my2
-    public final void U1() {
+    public final boolean c() {
+        Spatializer spatializer = this.a;
+        return spatializer != null && spatializer.isAvailable();
     }
 
-    @Override // my2
-    public final void B(String str) {
+    public final boolean d() {
+        Spatializer spatializer = this.a;
+        return spatializer != null && spatializer.isEnabled();
     }
 
-    @Override // my2
-    public final void C(TLRPC.Document document) {
-    }
-
-    @Override // my2
-    public final void E0(TLRPC.Document document) {
-    }
-
-    @Override // my2
-    public final void I(TLRPC.Document document) {
-    }
-
-    @Override // my2
-    public final void X0(TLRPC.Document document) {
-    }
-
-    @Override // my2
-    public final void c2(String str) {
-    }
-
-    @Override // my2
-    public final void f0(TLRPC.Document document) {
-    }
-
-    @Override // my2
-    public final void h1(TLRPC.Document document) {
-    }
-
-    @Override // my2
-    public final void q1(hha hhaVar) {
-    }
-
-    @Override // my2
-    public final void t0(String str) {
-    }
-
-    @Override // my2
-    public final void i0(TLRPC.StickerSet stickerSet, String str) {
-    }
-
-    @Override // my2
-    public final void w1(Object obj, Object obj2) {
-    }
-
-    @Override // my2
-    public final void H1(CharSequence charSequence, String str, ox1 ox1Var) {
-    }
-
-    @Override // my2
-    public final void p0(Object obj, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override // my2
-    public final void x(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
+    public final void e() {
+        qra qraVar;
+        Handler handler;
+        Spatializer spatializer = this.a;
+        if (spatializer == null || (qraVar = this.d) == null || (handler = this.c) == null) {
+            return;
+        }
+        spatializer.removeOnSpatializerStateChangedListener(qraVar);
+        handler.removeCallbacksAndMessages(null);
     }
 }

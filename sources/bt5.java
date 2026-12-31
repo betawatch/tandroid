@@ -1,11 +1,7 @@
 // default package
 
-import java.io.Closeable;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public interface bt5 extends Closeable, ga6, k48 {
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    @k28(x96.ON_DESTROY)
-    void close();
+public interface bt5 {
+    void a(String str, an6 an6Var);
 }

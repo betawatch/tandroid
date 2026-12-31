@@ -1,159 +1,204 @@
 // default package
 
-import java.util.Locale;
-import java.util.regex.Pattern;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import java.util.Calendar;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.m;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class o88 extends x1 {
-    public final n88 a = new n88();
-    public final id6 b = new id6();
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class o88 implements TextWatcher {
+    public int a = -1;
+    public boolean b;
+    public int c;
+    public final /* synthetic */ m d;
 
-    /* JADX WARN: Code restructure failed: missing block: B:70:0x00fe, code lost:
-    
-        if (r3 != r4) goto L55;
-     */
-    @Override // x1
+    public o88(m mVar) {
+        this.d = mVar;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:47:0x0155  */
+    /* JADX WARN: Removed duplicated region for block: B:51:0x0161  */
+    /* JADX WARN: Removed duplicated region for block: B:55:0x016f  */
+    /* JADX WARN: Removed duplicated region for block: B:59:0x018a  */
+    /* JADX WARN: Removed duplicated region for block: B:62:0x0175  */
+    @Override // android.text.TextWatcher
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void a(CharSequence charSequence) {
-        int b;
+    public final void afterTextChanged(Editable editable) {
         int i;
-        id6 id6Var = this.b;
-        StringBuilder sb = id6Var.b;
-        if (sb.length() != 0) {
-            sb.append('\n');
+        int i2;
+        int i3;
+        oy2 oy2Var;
+        m mVar = this.d;
+        if (mVar.s0) {
+            return;
         }
-        sb.append(charSequence);
-        int i2 = 0;
-        while (i2 < charSequence.length()) {
-            int F = nu8.F(id6Var.a);
-            if (F == 0) {
-                int c = cyh.c(i2, charSequence.length(), charSequence);
-                if (c < charSequence.length() && charSequence.charAt(c) == '[') {
-                    id6Var.a = 2;
-                    id6Var.d = new StringBuilder();
-                    i2 = c + 1;
-                    if (i2 >= charSequence.length()) {
-                        id6Var.d.append('\n');
-                    }
+        boolean z = true;
+        EditTextBoldCursor editTextBoldCursor = mVar.f[1];
+        int selectionStart = editTextBoldCursor.getSelectionStart();
+        String obj = editTextBoldCursor.getText().toString();
+        if (this.a == 3) {
+            obj = obj.substring(0, this.c).concat(obj.substring(this.c + 1));
+            selectionStart--;
+        }
+        StringBuilder sb = new StringBuilder(obj.length());
+        int i4 = 0;
+        while (i4 < obj.length()) {
+            int i5 = i4 + 1;
+            String substring = obj.substring(i4, i5);
+            if ("0123456789".contains(substring)) {
+                sb.append(substring);
+            }
+            i4 = i5;
+        }
+        mVar.s0 = true;
+        bwe.X(mVar.f[1], ave.A6, mVar.c1);
+        if (sb.length() > 4) {
+            sb.setLength(4);
+        }
+        if (sb.length() < 2) {
+            this.b = false;
+        }
+        if (!this.b) {
+            if (sb.length() == 1) {
+                int intValue = Utilities.A(sb.toString()).intValue();
+                if (intValue != 1 && intValue != 0) {
+                    sb.insert(0, "0");
+                    selectionStart++;
                 }
-                i2 = -1;
-            } else if (F == 1) {
-                b = ruh.b(i2, charSequence);
-                if (b != -1) {
-                    id6Var.d.append(charSequence, i2, b);
-                    if (b >= charSequence.length()) {
-                        id6Var.d.append('\n');
-                        i2 = b;
-                    } else if (charSequence.charAt(b) == ']' && (i = b + 1) < charSequence.length() && charSequence.charAt(i) == ':' && id6Var.d.length() <= 999) {
-                        String sb2 = id6Var.d.toString();
-                        Pattern pattern = b84.a;
-                        String replaceAll = b84.c.matcher(sb2.trim().toLowerCase(Locale.ROOT)).replaceAll(" ");
-                        if (!replaceAll.isEmpty()) {
-                            id6Var.e = replaceAll;
-                            id6Var.a = 3;
-                            i2 = cyh.c(b + 2, charSequence.length(), charSequence);
-                        }
-                    }
-                }
-                i2 = -1;
-            } else if (F == 2) {
-                int c2 = cyh.c(i2, charSequence.length(), charSequence);
-                int a = ruh.a(c2, charSequence);
-                if (a != -1) {
-                    id6Var.f = charSequence.charAt(c2) == '<' ? charSequence.subSequence(c2 + 1, a - 1).toString() : charSequence.subSequence(c2, a).toString();
-                    i2 = cyh.c(a, charSequence.length(), charSequence);
-                    if (i2 >= charSequence.length()) {
-                        id6Var.i = true;
-                        sb.setLength(0);
-                    }
-                    id6Var.a = 4;
-                }
-                i2 = -1;
-            } else if (F == 3) {
-                i2 = cyh.c(i2, charSequence.length(), charSequence);
-                if (i2 >= charSequence.length()) {
-                    id6Var.a = 1;
+            } else if (sb.length() == 2) {
+                int intValue2 = Utilities.A(sb.toString()).intValue();
+                if (intValue2 > 12 || intValue2 == 0) {
+                    bwe.X(mVar.f[1], ave.j7, mVar.c1);
                 } else {
-                    id6Var.g = (char) 0;
-                    char charAt = charSequence.charAt(i2);
-                    if (charAt == '\"' || charAt == '\'') {
-                        id6Var.g = charAt;
-                    } else if (charAt == '(') {
-                        id6Var.g = ')';
-                    }
-                    if (id6Var.g != 0) {
-                        id6Var.a = 5;
-                        id6Var.h = new StringBuilder();
-                        i2++;
-                        if (i2 == charSequence.length()) {
-                            id6Var.h.append('\n');
-                        }
-                    } else {
-                        id6Var.a();
-                        id6Var.a = 1;
-                    }
+                    z = false;
                 }
-            } else if (F == 4) {
-                b = ruh.d(charSequence, i2, id6Var.g);
-                if (b != -1) {
-                    id6Var.h.append(charSequence.subSequence(i2, b));
-                    if (b >= charSequence.length()) {
-                        id6Var.h.append('\n');
-                        i2 = b;
-                    } else {
-                        i2 = cyh.c(b + 1, charSequence.length(), charSequence);
-                        if (i2 == charSequence.length()) {
-                            id6Var.i = true;
-                            id6Var.a();
-                            sb.setLength(0);
-                            id6Var.a = 1;
-                        }
-                    }
+                selectionStart++;
+                if (!z) {
                 }
-                i2 = -1;
-            } else if (F == 5) {
-                return;
+                if (sb.length() == 2) {
+                }
+                selectionStart++;
+                editTextBoldCursor.setText(sb);
+                if (selectionStart >= 0) {
+                }
+                mVar.s0 = false;
             }
-            if (i2 == -1) {
-                id6Var.a = 6;
-                return;
+            z = false;
+            if (!z) {
             }
+            if (sb.length() == 2) {
+            }
+            selectionStart++;
+            editTextBoldCursor.setText(sb);
+            if (selectionStart >= 0) {
+            }
+            mVar.s0 = false;
         }
-    }
-
-    @Override // x1
-    public final boolean c() {
-        return true;
-    }
-
-    @Override // x1
-    public final void d() {
-        if (this.b.b.length() == 0) {
-            this.a.g();
+        int i6 = sb.length() > 2 ? 2 : 1;
+        String[] strArr = new String[i6];
+        strArr[0] = sb.substring(0, 2);
+        if (i6 == 2) {
+            strArr[1] = sb.substring(2);
         }
-    }
-
-    @Override // x1
-    public final im0 e() {
-        return this.a;
-    }
-
-    @Override // x1
-    public final void g(lw5 lw5Var) {
-        StringBuilder sb = this.b.b;
-        if (sb.length() > 0) {
-            lw5Var.a(sb.toString(), this.a);
+        if (sb.length() == 4 && i6 == 2) {
+            int intValue3 = Utilities.A(strArr[0]).intValue();
+            int intValue4 = Utilities.A(strArr[1]).intValue() + 2000;
+            Calendar calendar = Calendar.getInstance();
+            i = ((e) mVar).currentAccount;
+            if (zhf.h(i).d().startsWith("7") || ((oy2Var = mVar.E0) != null && oy2Var.c.equals("7"))) {
+                i2 = 2022;
+                i3 = 1;
+            } else {
+                i2 = calendar.get(1);
+                i3 = calendar.get(2) + 1;
+            }
+            if (intValue4 < i2 || (intValue4 == i2 && intValue3 < i3)) {
+                bwe.X(mVar.f[1], ave.j7, mVar.c1);
+                if (!z) {
+                }
+                if (sb.length() == 2) {
+                }
+                selectionStart++;
+                editTextBoldCursor.setText(sb);
+                if (selectionStart >= 0) {
+                }
+                mVar.s0 = false;
+            }
+            z = false;
+            if (!z) {
+            }
+            if (sb.length() == 2) {
+            }
+            selectionStart++;
+            editTextBoldCursor.setText(sb);
+            if (selectionStart >= 0) {
+            }
+            mVar.s0 = false;
         }
+        int intValue5 = Utilities.A(strArr[0]).intValue();
+        if (intValue5 > 12 || intValue5 == 0) {
+            bwe.X(mVar.f[1], ave.j7, mVar.c1);
+            if (!z && sb.length() == 4) {
+                mVar.f[mVar.m0 ? (char) 2 : (char) 3].requestFocus();
+            }
+            if (sb.length() == 2) {
+                if (sb.length() > 2 && sb.charAt(2) != '/') {
+                    sb.insert(2, '/');
+                }
+                editTextBoldCursor.setText(sb);
+                if (selectionStart >= 0) {
+                    editTextBoldCursor.setSelection(Math.min(selectionStart, editTextBoldCursor.length()));
+                }
+                mVar.s0 = false;
+            }
+            sb.append('/');
+            selectionStart++;
+            editTextBoldCursor.setText(sb);
+            if (selectionStart >= 0) {
+            }
+            mVar.s0 = false;
+        }
+        z = false;
+        if (!z) {
+            mVar.f[mVar.m0 ? (char) 2 : (char) 3].requestFocus();
+        }
+        if (sb.length() == 2) {
+        }
+        selectionStart++;
+        editTextBoldCursor.setText(sb);
+        if (selectionStart >= 0) {
+        }
+        mVar.s0 = false;
     }
 
-    @Override // x1
-    public final lm2 h(ct3 ct3Var) {
-        if (ct3Var.h) {
-            return null;
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        if (i2 == 0 && i3 == 1) {
+            this.b = TextUtils.indexOf((CharSequence) this.d.f[1].getText(), '/') != -1;
+            this.a = 1;
+            return;
         }
-        return lm2.a(ct3Var.b);
+        if (i2 != 1 || i3 != 0) {
+            this.a = -1;
+            return;
+        }
+        if (charSequence.charAt(i) != '/' || i <= 0) {
+            this.a = 2;
+            return;
+        }
+        this.b = false;
+        this.a = 3;
+        this.c = i - 1;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

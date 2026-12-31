@@ -1,44 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import android.util.JsonReader;
+import android.util.JsonToken;
+import java.io.BufferedReader;
+import java.io.IOException;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public final class bc0 {
-    public final String a;
-    public final long b;
-    public final long c;
+    public final long a;
 
-    public bc0(long j, long j2, String str) {
-        this.a = str;
-        this.b = j;
-        this.c = j2;
+    public bc0(long j) {
+        this.a = j;
+    }
+
+    public static bc0 a(BufferedReader bufferedReader) {
+        JsonReader jsonReader = new JsonReader(bufferedReader);
+        try {
+            jsonReader.beginObject();
+            while (jsonReader.hasNext()) {
+                if (jsonReader.nextName().equals("nextRequestWaitMillis")) {
+                    return jsonReader.peek() == JsonToken.STRING ? new bc0(Long.parseLong(jsonReader.nextString())) : new bc0(jsonReader.nextLong());
+                }
+                jsonReader.skipValue();
+            }
+            throw new IOException("Response is missing nextRequestWaitMillis field.");
+        } finally {
+            jsonReader.close();
+        }
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof bc0) {
-            bc0 bc0Var = (bc0) obj;
-            if (this.a.equals(bc0Var.a) && this.b == bc0Var.b && this.c == bc0Var.c) {
-                return true;
-            }
-        }
-        return false;
+        return (obj instanceof bc0) && this.a == ((bc0) obj).a;
     }
 
     public final int hashCode() {
-        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
-        long j = this.b;
-        long j2 = this.c;
-        return ((hashCode ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2));
+        long j = this.a;
+        return 1000003 ^ ((int) ((j >>> 32) ^ j));
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("InstallationTokenResult{token=");
-        sb.append(this.a);
-        sb.append(", tokenExpirationTimestamp=");
-        sb.append(this.b);
-        sb.append(", tokenCreationTimestamp=");
-        return zt6.r(sb, this.c, "}");
+        return zo6.r(new StringBuilder("LogResponse{nextRequestWaitMillis="), this.a, "}");
     }
 }

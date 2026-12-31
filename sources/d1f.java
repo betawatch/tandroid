@@ -1,51 +1,63 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class d1f {
-    public final int a;
-    public final String b;
-    public final String c;
-    public final int d;
-
-    public d1f(int i, int i2, String str, String str2) {
-        this.a = i;
-        this.b = str;
-        this.c = str2;
-        this.d = i2;
+public enum d1f extends s3f {
+    public d1f() {
+        super("TagName", 9);
     }
 
-    public final ur a() {
-        ur urVar = new ur();
-        urVar.a = this.a;
-        urVar.c = this.b;
-        urVar.d = this.c;
-        urVar.b = this.d;
-        return urVar;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x0034, code lost:
+    
+        r0 = fl1.c(r2, r14.h, r0, r3 - r0);
+     */
+    @Override // s3f
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void c(c1f c1fVar, fl1 fl1Var) {
+        char c;
+        fl1Var.b();
+        int i = fl1Var.e;
+        int i2 = fl1Var.c;
+        char[] cArr = fl1Var.a;
+        while (true) {
+            int i3 = fl1Var.e;
+            if (i3 >= i2 || (c = cArr[i3]) == '\t' || c == '\n' || c == '\r' || c == '\f' || c == ' ' || c == '/' || c == '>' || c == 0) {
+                break;
+            } else {
+                fl1Var.e = i3 + 1;
+            }
         }
-        if (!(obj instanceof d1f)) {
-            return false;
+        String str = "";
+        c1fVar.i.y(str);
+        char d = fl1Var.d();
+        if (d == 0) {
+            c1fVar.i.y(s3f.M0);
+            return;
         }
-        d1f d1fVar = (d1f) obj;
-        return this.a == d1fVar.a && Objects.equals(this.b, d1fVar.b) && Objects.equals(this.c, d1fVar.c) && this.d == d1fVar.d;
-    }
-
-    public final int hashCode() {
-        int i = this.a * 31;
-        String str = this.b;
-        int hashCode = (i + (str != null ? str.hashCode() : 0)) * 31;
-        String str2 = this.c;
-        return ((hashCode + (str2 != null ? str2.hashCode() : 0)) * 31) + this.d;
-    }
-
-    public final String toString() {
-        return "TransformationRequest{outputHeight=" + this.a + ", audioMimeType='" + this.b + "', videoMimeType='" + this.c + "', hdrMode=" + this.d + '}';
+        if (d != ' ') {
+            if (d == '/') {
+                c1fVar.c = s3f.i0;
+                return;
+            }
+            n1f n1fVar = s3f.a;
+            if (d == '>') {
+                c1fVar.k();
+                c1fVar.c = n1fVar;
+                return;
+            }
+            if (d == 65535) {
+                c1fVar.l(this);
+                c1fVar.c = n1fVar;
+                return;
+            } else if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                x0f x0fVar = c1fVar.i;
+                x0fVar.getClass();
+                x0fVar.y(String.valueOf(d));
+                return;
+            }
+        }
+        c1fVar.c = s3f.a0;
     }
 }

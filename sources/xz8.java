@@ -1,54 +1,533 @@
 // default package
 
-import android.graphics.RectF;
-import j$.util.function.Consumer$-CC;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.function.Consumer;
-import org.telegram.ui.ProfileActivity;
+import java.util.Arrays;
+import java.util.concurrent.locks.ReentrantLock;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class xz8 implements Consumer {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class xz8 {
+    public static final xz8 x = new xz8();
+    public volatile int b;
+    public int c;
+    public int d;
+    public int e;
+    public wz8 f;
+    public long g;
+    public int h;
+    public int k;
+    public int l;
+    public double m;
+    public double t;
+    public boolean w;
+    public final ReentrantLock a = new ReentrantLock();
+    public double i = Double.NaN;
+    public final float[] j = new float[1024];
+    public final float[] n = new float[1024];
+    public final float[] o = new float[1024];
+    public final float[] p = new float[1024];
+    public final float[] q = new float[512];
+    public final float[] r = new float[512];
+    public final float[] s = new float[512];
+    public final vz8 u = new vz8();
+    public final vz8 v = new vz8();
 
-    public /* synthetic */ xz8(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override // java.util.function.Consumer
-    /* renamed from: accept */
-    public final void x(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                ProfileActivity profileActivity = (ProfileActivity) obj2;
-                RectF rectF = ProfileActivity.o7;
-                HashSet hashSet = profileActivity.w5;
-                ArrayList arrayList = new ArrayList((HashSet) obj);
-                int i = 0;
-                while (i < arrayList.size()) {
-                    if (profileActivity.getMessagesController().m4.g(profileActivity.i1, ((Integer) arrayList.get(i)).intValue()) == null) {
-                        arrayList.remove(i);
-                        i--;
-                    }
-                    i++;
-                }
-                hashSet.clear();
-                hashSet.addAll(arrayList);
-                profileActivity.y4(true);
-                break;
-            default:
-                nm.h3(new o1b(obj2, obj, (byte) 27));
-                break;
+    public xz8() {
+        for (int i = 0; i < 1024; i++) {
+            this.p[i] = (float) (0.5d - (Math.cos((i * 6.283185307179586d) / 1024.0d) * 0.5d));
+        }
+        for (int i2 = 0; i2 < 512; i2++) {
+            double d = (i2 * (-6.283185307179586d)) / 1024.0d;
+            this.q[i2] = (float) Math.cos(d);
+            this.r[i2] = (float) Math.sin(d);
         }
     }
 
-    public final /* synthetic */ Consumer andThen(Consumer consumer) {
-        byte b = this.a;
-        return Consumer$-CC.$default$andThen(this, consumer);
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:145:0x0264  */
+    /* JADX WARN: Removed duplicated region for block: B:147:0x01bf  */
+    /* JADX WARN: Removed duplicated region for block: B:43:0x0146  */
+    /* JADX WARN: Removed duplicated region for block: B:52:0x0238  */
+    /* JADX WARN: Removed duplicated region for block: B:55:0x0288 A[LOOP:5: B:54:0x0286->B:55:0x0288, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:59:0x029b A[LOOP:6: B:58:0x0299->B:59:0x029b, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:63:0x02eb A[LOOP:7: B:62:0x02e9->B:63:0x02eb, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:71:0x0326 A[LOOP:9: B:69:0x0322->B:71:0x0326, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:75:0x035c  */
+    /* JADX WARN: Removed duplicated region for block: B:78:0x035e A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:81:0x0367  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(float f) {
+        float[] fArr;
+        int i;
+        float f2;
+        double[] dArr;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        double d;
+        int i9;
+        int i10;
+        int i11;
+        double d2;
+        double d3;
+        int i12;
+        int i13;
+        double d4;
+        int i14;
+        int i15;
+        double exp;
+        int i16 = this.k;
+        int i17 = 0;
+        int i18 = 1024;
+        float[] fArr2 = this.j;
+        if (i16 < 1024) {
+            this.k = i16 + 1;
+            fArr2[i16] = f;
+        } else {
+            System.arraycopy(fArr2, 1, fArr2, 0, 1023);
+            fArr2[1023] = f;
+        }
+        this.g++;
+        this.m += f * f;
+        int i19 = this.l + 1;
+        this.l = i19;
+        if (i19 >= 512) {
+            this.l = 0;
+            if (this.k == 1024) {
+                int i20 = 0;
+                while (true) {
+                    fArr = this.n;
+                    if (i20 >= 1024) {
+                        break;
+                    }
+                    fArr[Integer.reverse(i20) >>> 22] = fArr2[i20] * this.p[i20];
+                    i20++;
+                }
+                float[] fArr3 = this.o;
+                Arrays.fill(fArr3, 0.0f);
+                int i21 = 2;
+                while (i21 <= i18) {
+                    int i22 = i21 >> 1;
+                    int i23 = i18 / i21;
+                    int i24 = 0;
+                    while (i24 < i18) {
+                        for (int i25 = 0; i25 < i22; i25++) {
+                            int i26 = i24 + i25;
+                            int i27 = i26 + i22;
+                            int i28 = i25 * i23;
+                            float f3 = this.q[i28];
+                            float f4 = this.r[i28];
+                            float f5 = fArr[i27];
+                            float f6 = fArr3[i27];
+                            float f7 = (f5 * f3) - (f6 * f4);
+                            float f8 = (f6 * f3) + (f5 * f4);
+                            fArr[i27] = fArr[i26] - f7;
+                            fArr3[i27] = fArr3[i26] - f8;
+                            fArr[i26] = fArr[i26] + f7;
+                            fArr3[i26] = fArr3[i26] + f8;
+                        }
+                        i24 += i21;
+                        i18 = 1024;
+                    }
+                    i21 <<= 1;
+                    i18 = 1024;
+                }
+                int max = Math.max(1, (int) (153600.0d / this.c));
+                int i29 = 1;
+                float f9 = 0.0f;
+                double d5 = 0.0d;
+                for (int i30 = 512; i29 < i30; i30 = 512) {
+                    float f10 = fArr[i29];
+                    float f11 = fArr3[i29];
+                    float f12 = (f11 * f11) + (f10 * f10);
+                    int i31 = i29;
+                    if (i29 <= max) {
+                        d5 += f12;
+                    }
+                    float log1p = (float) Math.log1p(Math.sqrt(f12));
+                    float[] fArr4 = this.s;
+                    f9 += Math.max(0.0f, log1p - fArr4[i31]);
+                    fArr4[i31] = log1p;
+                    i29 = i31 + 1;
+                }
+                float log10 = (float) (Math.log10(d5 + 1.0E-9d) * 10.0d);
+                float log102 = (float) (Math.log10((this.m / 512.0d) + 1.0E-12d) * 10.0d);
+                wz8 wz8Var = this.f;
+                double d6 = this.g / this.c;
+                double d7 = wz8Var.a;
+                int i32 = wz8Var.b;
+                if (i32 > 0) {
+                    double d8 = d6 - wz8Var.c[i32 - 1];
+                    if (d8 <= 0.5d / d7 || d8 > 0.25d) {
+                        wz8Var.b = 0;
+                        wz8Var.i = 0;
+                        wz8Var.j = false;
+                        wz8Var.p = 0.0f;
+                        wz8Var.o = 0.0f;
+                        wz8Var.q = false;
+                        wz8Var.w = 0;
+                        wz8Var.x = null;
+                        i = 1;
+                        f2 = log102;
+                        wz8Var.z = Double.NEGATIVE_INFINITY;
+                        i32 = 0;
+                        dArr = wz8Var.c;
+                        if (i32 != dArr.length) {
+                            i2 = i;
+                            int i33 = (int) (d7 * 24.0d);
+                            if (i32 > i33 + 256) {
+                                int i34 = i32 - i33;
+                                System.arraycopy(dArr, i34, dArr, 0, i32 - i34);
+                                float[] fArr5 = wz8Var.d;
+                                System.arraycopy(fArr5, i34, fArr5, 0, wz8Var.b - i34);
+                                float[] fArr6 = wz8Var.e;
+                                System.arraycopy(fArr6, i34, fArr6, 0, wz8Var.b - i34);
+                                float[] fArr7 = wz8Var.f;
+                                System.arraycopy(fArr7, i34, fArr7, 0, wz8Var.b - i34);
+                                int min = Math.min(i34, wz8Var.i);
+                                float[] fArr8 = wz8Var.g;
+                                System.arraycopy(fArr8, min, fArr8, 0, wz8Var.i - min);
+                                float[] fArr9 = wz8Var.h;
+                                System.arraycopy(fArr9, min, fArr9, 0, wz8Var.i - min);
+                                wz8Var.i -= min;
+                                wz8Var.b -= i34;
+                            } else {
+                                int i35 = i32 << i2;
+                                wz8Var.c = Arrays.copyOf(dArr, i35);
+                                wz8Var.d = Arrays.copyOf(wz8Var.d, i35);
+                                wz8Var.e = Arrays.copyOf(wz8Var.e, i35);
+                                wz8Var.f = Arrays.copyOf(wz8Var.f, i35);
+                                wz8Var.g = Arrays.copyOf(wz8Var.g, i35);
+                                wz8Var.h = Arrays.copyOf(wz8Var.h, i35);
+                            }
+                        } else {
+                            i2 = i;
+                        }
+                        double[] dArr2 = wz8Var.c;
+                        int i36 = wz8Var.b;
+                        dArr2[i36] = d6;
+                        wz8Var.d[i36] = log10;
+                        wz8Var.e[i36] = f2;
+                        wz8Var.f[i36] = f9;
+                        wz8Var.b = i36 + i2;
+                        wz8Var.f();
+                        if (d6 - wz8Var.z >= 1.0d && (i3 = wz8Var.b) >= 210) {
+                            int max2 = Math.max(0, i3 - ((int) (d7 * 10.0d)));
+                            double d9 = wz8Var.c[i3 - 1];
+                            wz8Var.z = d9;
+                            float[] fArr10 = wz8Var.d;
+                            int i37 = wz8Var.b;
+                            float[] copyOf = Arrays.copyOf(fArr10, i37);
+                            Arrays.sort(copyOf);
+                            float f13 = copyOf[i37 / 10];
+                            float f14 = copyOf[(i37 * 98) / 100];
+                            boolean z = i2;
+                            float[] fArr11 = new float[2];
+                            fArr11[0] = f13;
+                            fArr11[z ? 1 : 0] = f14;
+                            float[] fArr12 = wz8Var.e;
+                            int i38 = wz8Var.b;
+                            float[] copyOf2 = Arrays.copyOf(fArr12, i38);
+                            Arrays.sort(copyOf2);
+                            float f15 = copyOf2[i38 / 10];
+                            float f16 = copyOf2[(i38 * 98) / 100];
+                            float[] fArr13 = new float[2];
+                            fArr13[0] = f15;
+                            fArr13[z ? 1 : 0] = f16;
+                            if (wz8Var.j) {
+                                wz8Var.k = fArr11[0];
+                                wz8Var.l = fArr11[z ? 1 : 0];
+                                wz8Var.m = fArr13[0];
+                                wz8Var.n = fArr13[z ? 1 : 0];
+                                wz8Var.j = z;
+                                wz8Var.f();
+                            } else {
+                                float f17 = wz8Var.k;
+                                wz8Var.k = of4.A(fArr11[0], f17, 0.3f, f17);
+                                float f18 = wz8Var.l;
+                                wz8Var.l = of4.A(fArr11[z ? 1 : 0], f18, 0.3f, f18);
+                                float f19 = wz8Var.m;
+                                wz8Var.m = of4.A(fArr13[0], f19, 0.3f, f19);
+                                float f20 = wz8Var.n;
+                                wz8Var.n = of4.A(fArr13[z ? 1 : 0], f20, 0.3f, f20);
+                            }
+                            float[] fArr14 = wz8Var.f;
+                            i4 = i3 - max2;
+                            int i39 = (int) (d7 * 0.5d);
+                            double[] dArr3 = new double[i4 + 1];
+                            i5 = 0;
+                            while (i5 < i4) {
+                                int i40 = i5 + 1;
+                                dArr3[i40] = dArr3[i5] + fArr14[i5 + max2];
+                                i5 = i40;
+                            }
+                            float[] fArr15 = new float[i4];
+                            i6 = 0;
+                            while (i6 < i4) {
+                                int max3 = Math.max(i17, i6 - i39);
+                                int min2 = Math.min(i4, i6 + i39 + 1);
+                                double d10 = dArr3[min2] - dArr3[max3];
+                                int i41 = min2 - max3;
+                                int i42 = max2;
+                                fArr15[i6] = Math.max(0.0f, fArr14[i42 + i6] - ((float) (d10 / i41)));
+                                i6++;
+                                i17 = i17;
+                                max2 = i42;
+                            }
+                            i7 = i17;
+                            int i43 = max2;
+                            float[] fArr16 = (float[]) fArr15.clone();
+                            Arrays.sort(fArr16);
+                            float max4 = Math.max(fArr16[(i4 * 99) / 100], 1.0E-6f);
+                            for (i8 = i7; i8 < i4; i8++) {
+                                fArr15[i8] = Math.min(fArr15[i8] / max4, 1.5f);
+                            }
+                            wz8Var.x = fArr15;
+                            wz8Var.y = wz8Var.c[i43];
+                            d = 60.0d * d7;
+                            i9 = (int) (d / 180.0d);
+                            i10 = (int) (d / 70.0d);
+                            i11 = i7;
+                            d2 = 0.0d;
+                            while (i9 <= i10 && i9 < i4) {
+                                i14 = i4;
+                                i15 = i7;
+                                double d11 = 0.0d;
+                                while (i15 < i14 - i9) {
+                                    d11 += fArr15[i15] * fArr15[i15 + i9];
+                                    i15++;
+                                    d = d;
+                                }
+                                double d12 = d;
+                                double log = Math.log((d12 / i9) / 120.0d) / 0.6931471805599453d;
+                                exp = Math.exp((-0.5d) * log * log) * d11;
+                                if (exp <= d2) {
+                                    d2 = exp;
+                                    i11 = i9;
+                                }
+                                i9++;
+                                i4 = i14;
+                                d = d12;
+                            }
+                            if (i11 > 0) {
+                                float[] fArr17 = wz8Var.x;
+                                double d13 = i11;
+                                double d14 = i11 - 1;
+                                double d15 = -1.0d;
+                                double d16 = 0.0d;
+                                while (true) {
+                                    d3 = d7;
+                                    int i44 = 1;
+                                    if (d14 > i11 + 1) {
+                                        break;
+                                    }
+                                    double d17 = d15;
+                                    double d18 = 0.0d;
+                                    while (d18 < d14) {
+                                        double d19 = d18;
+                                        double d20 = 0.0d;
+                                        while (true) {
+                                            d4 = d17;
+                                            double d21 = d19;
+                                            if (d21 >= fArr17.length - i44) {
+                                                break;
+                                            }
+                                            d20 += wz8.a(fArr17, d21);
+                                            d19 = d21 + d14;
+                                            d17 = d4;
+                                            i44 = 1;
+                                        }
+                                        if (d20 > d4) {
+                                            d13 = d14;
+                                            d16 = d18;
+                                            d17 = d20;
+                                        } else {
+                                            d17 = d4;
+                                        }
+                                        d18 += 0.5d;
+                                        i44 = 1;
+                                    }
+                                    d14 += 0.01d;
+                                    d7 = d3;
+                                    d15 = d17;
+                                }
+                                double[] dArr4 = new double[2];
+                                dArr4[i7] = d13;
+                                dArr4[1] = d16;
+                                double d22 = dArr4[i7] / d3;
+                                double d23 = wz8Var.y;
+                                double d24 = (dArr4[1] / d3) + d23;
+                                boolean z2 = wz8Var.q;
+                                double max5 = Math.max(d23, d9 - 0.5d);
+                                if (wz8Var.q) {
+                                    int c = wz8Var.c(max5);
+                                    double d25 = wz8Var.s;
+                                    double d26 = c - wz8Var.t;
+                                    double d27 = wz8Var.r;
+                                    double d28 = (d26 * d27) + d25;
+                                    if (Math.abs((d22 / d27) - 1.0d) < 0.04d) {
+                                        double rint = (Math.rint((d28 - d24) / d22) * d22) + d24;
+                                        double d29 = wz8Var.r;
+                                        wz8Var.r = ((d22 - d29) * 0.3d) + d29;
+                                        wz8Var.s = ((rint - d28) * 0.3d) + d28;
+                                        wz8Var.t = c;
+                                        i13 = 0;
+                                        wz8Var.w = 0;
+                                    } else {
+                                        if (wz8Var.w <= 0 || Math.abs((d22 / wz8Var.v) - 1.0d) >= 0.04d) {
+                                            wz8Var.w = 1;
+                                            i12 = 1;
+                                        } else {
+                                            i12 = wz8Var.w + 1;
+                                            wz8Var.w = i12;
+                                        }
+                                        wz8Var.v = d22;
+                                        if (i12 >= 2) {
+                                            wz8Var.s = (Math.floor((max5 - d24) / d22) * d22) + d24;
+                                            wz8Var.r = d22;
+                                            wz8Var.t = c;
+                                            i13 = 0;
+                                            wz8Var.w = 0;
+                                        } else {
+                                            i13 = 0;
+                                        }
+                                    }
+                                } else {
+                                    wz8Var.q = true;
+                                    wz8Var.r = d22;
+                                    wz8Var.s = d24;
+                                    i13 = i7;
+                                    wz8Var.t = i13;
+                                    wz8Var.u = i13;
+                                    wz8Var.w = i13;
+                                }
+                                if (wz8Var.q) {
+                                    float[] fArr18 = new float[4];
+                                    int c2 = wz8Var.c(d9);
+                                    for (int c3 = wz8Var.c(wz8Var.y) + 1; c3 <= c2; c3++) {
+                                        int b = wz8Var.b(((c3 - wz8Var.t) * wz8Var.r) + wz8Var.s);
+                                        if (b >= 0 && b < wz8Var.i) {
+                                            int i45 = ((c3 % 4) + 4) % 4;
+                                            fArr18[i45] = fArr18[i45] + wz8Var.g[b];
+                                        }
+                                    }
+                                    for (int i46 = 1; i46 < 4; i46++) {
+                                        if (fArr18[i46] > fArr18[i13]) {
+                                            i13 = i46;
+                                        }
+                                    }
+                                    if (!z2 || fArr18[i13] > fArr18[wz8Var.u] * 1.15f) {
+                                        wz8Var.u = i13;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                i = 1;
+                f2 = log102;
+                dArr = wz8Var.c;
+                if (i32 != dArr.length) {
+                }
+                double[] dArr22 = wz8Var.c;
+                int i362 = wz8Var.b;
+                dArr22[i362] = d6;
+                wz8Var.d[i362] = log10;
+                wz8Var.e[i362] = f2;
+                wz8Var.f[i362] = f9;
+                wz8Var.b = i362 + i2;
+                wz8Var.f();
+                if (d6 - wz8Var.z >= 1.0d) {
+                    int max22 = Math.max(0, i3 - ((int) (d7 * 10.0d)));
+                    double d92 = wz8Var.c[i3 - 1];
+                    wz8Var.z = d92;
+                    float[] fArr102 = wz8Var.d;
+                    int i372 = wz8Var.b;
+                    float[] copyOf3 = Arrays.copyOf(fArr102, i372);
+                    Arrays.sort(copyOf3);
+                    float f132 = copyOf3[i372 / 10];
+                    float f142 = copyOf3[(i372 * 98) / 100];
+                    boolean z3 = i2;
+                    float[] fArr112 = new float[2];
+                    fArr112[0] = f132;
+                    fArr112[z3 ? 1 : 0] = f142;
+                    float[] fArr122 = wz8Var.e;
+                    int i382 = wz8Var.b;
+                    float[] copyOf22 = Arrays.copyOf(fArr122, i382);
+                    Arrays.sort(copyOf22);
+                    float f152 = copyOf22[i382 / 10];
+                    float f162 = copyOf22[(i382 * 98) / 100];
+                    float[] fArr132 = new float[2];
+                    fArr132[0] = f152;
+                    fArr132[z3 ? 1 : 0] = f162;
+                    if (wz8Var.j) {
+                    }
+                    float[] fArr142 = wz8Var.f;
+                    i4 = i3 - max22;
+                    int i392 = (int) (d7 * 0.5d);
+                    double[] dArr32 = new double[i4 + 1];
+                    i5 = 0;
+                    while (i5 < i4) {
+                    }
+                    float[] fArr152 = new float[i4];
+                    i6 = 0;
+                    while (i6 < i4) {
+                    }
+                    i7 = i17;
+                    int i432 = max22;
+                    float[] fArr162 = (float[]) fArr152.clone();
+                    Arrays.sort(fArr162);
+                    float max42 = Math.max(fArr162[(i4 * 99) / 100], 1.0E-6f);
+                    while (i8 < i4) {
+                    }
+                    wz8Var.x = fArr152;
+                    wz8Var.y = wz8Var.c[i432];
+                    d = 60.0d * d7;
+                    i9 = (int) (d / 180.0d);
+                    i10 = (int) (d / 70.0d);
+                    i11 = i7;
+                    d2 = 0.0d;
+                    while (i9 <= i10) {
+                        i14 = i4;
+                        i15 = i7;
+                        double d112 = 0.0d;
+                        while (i15 < i14 - i9) {
+                        }
+                        double d122 = d;
+                        double log2 = Math.log((d122 / i9) / 120.0d) / 0.6931471805599453d;
+                        exp = Math.exp((-0.5d) * log2 * log2) * d112;
+                        if (exp <= d2) {
+                        }
+                        i9++;
+                        i4 = i14;
+                        d = d122;
+                    }
+                    if (i11 > 0) {
+                    }
+                }
+            }
+            this.m = 0.0d;
+        }
+    }
+
+    public final double b(double d) {
+        int i = 0;
+        double d2 = 0.0d;
+        while (true) {
+            vz8 vz8Var = this.u;
+            if (i >= vz8Var.f) {
+                return d2 * this.t;
+            }
+            double d3 = vz8Var.d[i] - d;
+            if (d3 > 0.0d && d3 < 3.0d) {
+                d2 += Math.sin(d3 * 13.0d) * Math.exp((-d3) / 0.32d) * vz8Var.e[i];
+            }
+            i++;
+        }
     }
 }

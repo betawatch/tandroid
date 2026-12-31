@@ -1,82 +1,39 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import android.animation.LayoutTransition;
+import android.view.View;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class ks1 extends pm1 {
-    public final /* synthetic */ yv1 B0;
+public final class ks1 implements LayoutTransition.TransitionListener {
+    public gc a;
+    public int b;
+    public final /* synthetic */ t6 c;
+    public final /* synthetic */ wu1 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ks1(yv1 yv1Var, ule uleVar, Context context) {
-        super(uleVar, context, false);
-        this.B0 = yv1Var;
+    public ks1(wu1 wu1Var, t6 t6Var) {
+        this.d = wu1Var;
+        this.c = t6Var;
     }
 
-    @Override // pm1, android.view.View
-    public final void onDraw(Canvas canvas) {
-        a aVar;
-        yv1 yv1Var = this.B0;
-        if (yv1Var.a9 == null) {
-            float y = ((yv1Var.E0.getY() + yv1Var.Y9) - getY()) - nm.M(4.0f);
-            aVar = ((e) yv1Var).actionBar;
-            if (aVar.getVisibility() == 0 || yv1Var.Ma != null) {
-                y -= a.getCurrentActionBarHeight() / 2.0f;
-            }
-            if (y <= 0.0f) {
-                super.onDraw(canvas);
-            } else if (y < getMeasuredHeight()) {
-                canvas.save();
-                canvas.clipRect(0.0f, y, getMeasuredWidth(), getMeasuredHeight());
-                super.onDraw(canvas);
-                canvas.restore();
-            }
+    @Override // android.animation.LayoutTransition.TransitionListener
+    public final void endTransition(LayoutTransition layoutTransition, ViewGroup viewGroup, View view, int i) {
+        int i2 = this.b - 1;
+        this.b = i2;
+        if (i2 != 0 || this.a == null) {
+            return;
         }
+        this.c.getViewTreeObserver().removeOnPreDrawListener(this.a);
+        this.a = null;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        a aVar;
-        if (getAlpha() == 0.0f) {
-            return false;
+    @Override // android.animation.LayoutTransition.TransitionListener
+    public final void startTransition(LayoutTransition layoutTransition, ViewGroup viewGroup, View view, int i) {
+        if (this.b == 0 && this.a == null) {
+            this.a = new gc(this, (byte) 3);
+            this.c.getViewTreeObserver().addOnPreDrawListener(this.a);
         }
-        yv1 yv1Var = this.B0;
-        aVar = ((e) yv1Var).actionBar;
-        if (aVar.D() || yv1Var.m8()) {
-            return false;
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override // pm1, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        a aVar;
-        if (getAlpha() == 0.0f) {
-            return false;
-        }
-        yv1 yv1Var = this.B0;
-        aVar = ((e) yv1Var).actionBar;
-        if (aVar.D() || yv1Var.m8()) {
-            return false;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        super.setAlpha(f);
-        setVisibility(f > 0.0f ? 0 : 4);
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            invalidate();
-        }
-        super.setTranslationY(f);
+        this.b++;
     }
 }

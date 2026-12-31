@@ -6,12 +6,12 @@ import java.util.function.Consumer;
 import java.util.function.DoubleConsumer;
 import java.util.function.IntFunction;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class v2 extends r6 implements b2, w1 {
-    @Override // j$.util.stream.k5
+public final class v2 extends u6 implements b2, w1 {
+    @Override // j$.util.stream.m5
     public final /* synthetic */ void C(Double d) {
-        w3.e(this, d);
+        x3.e(this, d);
     }
 
     @Override // j$.util.stream.g2, j$.util.stream.h2
@@ -19,9 +19,9 @@ public final class v2 extends r6 implements b2, w1 {
         throw new IndexOutOfBoundsException();
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final /* synthetic */ void accept(int i) {
-        w3.k();
+        x3.k();
         throw null;
     }
 
@@ -29,34 +29,34 @@ public final class v2 extends r6 implements b2, w1 {
         return Consumer$-CC.$default$andThen(this, consumer);
     }
 
-    @Override // j$.util.stream.x6, j$.util.stream.g2
+    @Override // j$.util.stream.a7, j$.util.stream.g2
     public final Object b() {
         return (double[]) super.b();
     }
 
-    @Override // j$.util.stream.x6, j$.util.stream.g2
+    @Override // j$.util.stream.a7, j$.util.stream.g2
     public final void c(int i, Object obj) {
         super.c(i, (double[]) obj);
     }
 
-    @Override // j$.util.stream.x6, j$.util.stream.g2
+    @Override // j$.util.stream.a7, j$.util.stream.g2
     public final void d(Object obj) {
         super.d((DoubleConsumer) obj);
     }
 
     @Override // j$.util.stream.h2
     public final /* synthetic */ h2 e(long j, long j2, IntFunction intFunction) {
-        return w3.t(this, j, j2);
+        return x3.t(this, j, j2);
     }
 
     @Override // j$.util.stream.h2
     public final /* synthetic */ void f(Object[] objArr, int i) {
-        w3.n(this, (Double[]) objArr, i);
+        x3.n(this, (Double[]) objArr, i);
     }
 
     @Override // j$.util.stream.h2
     public final /* synthetic */ Object[] g(IntFunction intFunction) {
-        return w3.m(this, intFunction);
+        return x3.m(this, intFunction);
     }
 
     @Override // j$.util.stream.h2
@@ -64,25 +64,25 @@ public final class v2 extends r6 implements b2, w1 {
         return 0;
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final void n(long j) {
         clear();
         l(j);
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final boolean q() {
         return false;
     }
 
-    @Override // j$.util.stream.r6
+    @Override // j$.util.stream.u6
     /* renamed from: r */
     public final j$.util.u0 spliterator() {
         return super.spliterator();
     }
 
-    @Override // j$.util.stream.r6, j$.util.stream.x6, java.lang.Iterable, j$.util.stream.h2
-    public final j$.util.d1 spliterator() {
+    @Override // j$.util.stream.u6, j$.util.stream.a7, java.lang.Iterable
+    public final j$.util.c1 spliterator() {
         return super.spliterator();
     }
 
@@ -91,13 +91,13 @@ public final class v2 extends r6 implements b2, w1 {
         return this;
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final /* synthetic */ void accept(long j) {
-        w3.l();
+        x3.l();
         throw null;
     }
 
-    @Override // j$.util.stream.r6, j$.util.stream.x6, java.lang.Iterable, j$.util.stream.h2
+    @Override // j$.util.stream.u6, j$.util.stream.a7, java.lang.Iterable
     public final Spliterator spliterator() {
         return super.spliterator();
     }
@@ -118,7 +118,7 @@ public final class v2 extends r6 implements b2, w1 {
         return this;
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final void end() {
     }
 }

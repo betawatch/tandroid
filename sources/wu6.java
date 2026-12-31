@@ -1,17 +1,33 @@
 // default package
 
-import android.media.MediaCodecInfo;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public interface wu6 {
-    boolean N0();
+public final /* synthetic */ class wu6 implements Runnable {
+    public final /* synthetic */ cw6 a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ byte c;
 
-    MediaCodecInfo d(int i);
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ wu6(cw6 cw6Var, long j, int i) {
+        this.a = cw6Var;
+        this.b = j;
+        this.c = i;
+    }
 
-    boolean m0(String str, MediaCodecInfo.CodecCapabilities codecCapabilities);
-
-    int o0();
-
-    boolean v(String str, String str2, MediaCodecInfo.CodecCapabilities codecCapabilities);
+    @Override // java.lang.Runnable
+    public final void run() {
+        cw6 cw6Var = this.a;
+        long j = this.b;
+        byte b = this.c;
+        try {
+            SQLiteDatabase sQLiteDatabase = cw6Var.getMessagesStorage().b;
+            Locale locale = Locale.US;
+            sQLiteDatabase.executeFast("DELETE FROM chat_hints WHERE did = " + j + " AND type = " + ((int) b)).stepThis().dispose();
+        } catch (Exception e) {
+            qe4.g(e, true);
+        }
+    }
 }

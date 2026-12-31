@@ -1,125 +1,160 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
+import java.util.List;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hj5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jj5 b;
-    public final /* synthetic */ String c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class hj5 implements w94 {
+    public y94 b;
+    public ec3 c;
+    public hh2 d;
+    public jl7 e;
+    public int g;
+    public long h;
+    public int i;
+    public final h48 a = new h48(16);
+    public long j = -1;
+    public byte f = 0;
 
-    public /* synthetic */ hj5(jj5 jj5Var, String str, byte b) {
-        this.a = b;
-        this.b = jj5Var;
-        this.c = str;
+    @Override // w94
+    public final int b(x94 x94Var, d31 d31Var) {
+        while (true) {
+            byte b = this.f;
+            if (b == 0) {
+                int i = this.i;
+                h48 h48Var = this.a;
+                if (i == 0) {
+                    if (!((ec3) x94Var).e(h48Var.a, 0, 8, true)) {
+                        y94 y94Var = this.b;
+                        y94Var.getClass();
+                        y94Var.O0();
+                        this.b.S1(new ke0(-9223372036854775807L));
+                        this.f = (byte) 4;
+                        return -1;
+                    }
+                    this.i = 8;
+                    h48Var.N(0);
+                    this.h = h48Var.C();
+                    this.g = h48Var.m();
+                }
+                long j = this.h;
+                if (j == 1) {
+                    ((ec3) x94Var).e(h48Var.a, 8, 8, false);
+                    this.i += 8;
+                    j = h48Var.G();
+                    this.h = j;
+                }
+                if (this.g == 1836086884) {
+                    long j2 = ((ec3) x94Var).d;
+                    this.j = j2;
+                    long j3 = this.i;
+                    yk7 yk7Var = new yk7(0L, j2 - j3, -9223372036854775807L, j2, j - j3);
+                    y94 y94Var2 = this.b;
+                    y94Var2.getClass();
+                    m8f D1 = y94Var2.D1(1024, 4);
+                    pq4 pq4Var = new pq4();
+                    pq4Var.r = rj7.n("image/heic");
+                    pq4Var.l = new ij7(yk7Var);
+                    loa.t(pq4Var, D1);
+                    this.f = (byte) 2;
+                } else {
+                    this.f = (byte) 1;
+                }
+            } else if (b == 1) {
+                ((ec3) x94Var).j((int) (this.h - this.i), false);
+                this.i = 0;
+                this.f = (byte) 0;
+            } else {
+                if (b != 2) {
+                    if (b != 3) {
+                        if (b == 4) {
+                            return -1;
+                        }
+                        une.a();
+                        return 0;
+                    }
+                    if (this.d == null || x94Var != this.c) {
+                        ec3 ec3Var = (ec3) x94Var;
+                        this.c = ec3Var;
+                        this.d = new hh2(ec3Var, this.j);
+                    }
+                    jl7 jl7Var = this.e;
+                    jl7Var.getClass();
+                    int b2 = jl7Var.b(this.d, d31Var);
+                    if (b2 == 1) {
+                        d31Var.a += this.j;
+                    }
+                    return b2;
+                }
+                if (this.e == null) {
+                    this.e = new jl7(shb.E, 8);
+                }
+                hh2 hh2Var = new hh2((ec3) x94Var, this.j);
+                this.d = hh2Var;
+                if (this.e.c(hh2Var)) {
+                    jl7 jl7Var2 = this.e;
+                    long j4 = this.j;
+                    y94 y94Var3 = this.b;
+                    y94Var3.getClass();
+                    jl7Var2.f(new hh2(j4, y94Var3, (byte) 10));
+                    this.f = (byte) 3;
+                } else {
+                    y94 y94Var4 = this.b;
+                    y94Var4.getClass();
+                    y94Var4.O0();
+                    this.b.S1(new ke0(-9223372036854775807L));
+                    this.f = (byte) 4;
+                }
+            }
+        }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r15v1, types: [fj6] */
-    /* JADX WARN: Type inference failed for: r3v0 */
-    /* JADX WARN: Type inference failed for: r3v2, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r3v4 */
-    /* JADX WARN: Type inference failed for: r9v1 */
-    /* JADX WARN: Type inference failed for: r9v2 */
-    /* JADX WARN: Type inference failed for: r9v5 */
-    /* JADX WARN: Type inference failed for: r9v7 */
-    @Override // java.lang.Runnable
-    public final void run() {
-        String K;
-        String str;
-        ?? r3 = 0;
-        byte b = 1;
-        switch (this.a) {
-            case 0:
-                jj5 jj5Var = this.b;
-                String str2 = this.c;
-                jj5Var.getClass();
-                nm.h3(new hj5(jj5Var, str2, b));
-                break;
-            case 1:
-                jj5 jj5Var2 = this.b;
-                String str3 = this.c;
-                q5a q5aVar = jj5Var2.f;
-                lj5 lj5Var = jj5Var2.M;
-                q5aVar.g(str3, true, lj5Var.S || lj5Var.T, true, false, 0L, false, 0, 0);
-                js3 js3Var = Utilities.g;
-                hj5 hj5Var = new hj5(jj5Var2, str3, (byte) 2);
-                jj5Var2.h = hj5Var;
-                js3Var.b(hj5Var);
-                break;
-            default:
-                jj5 jj5Var3 = this.b;
-                String str4 = this.c;
-                ArrayList arrayList = jj5Var3.r;
-                String lowerCase = str4.trim().toLowerCase();
-                if (!lowerCase.isEmpty()) {
-                    String S0 = fj6.D0().S0(lowerCase, true, false);
-                    if (lowerCase.equals(S0) || S0.isEmpty()) {
-                        S0 = null;
-                    }
-                    int i = (S0 != null ? 1 : 0) + 1;
-                    String[] strArr = new String[i];
-                    strArr[0] = lowerCase;
-                    if (S0 != null) {
-                        strArr[1] = S0;
-                    }
-                    ArrayList arrayList2 = new ArrayList();
-                    ArrayList arrayList3 = new ArrayList();
-                    int i2 = 0;
-                    while (i2 < arrayList.size()) {
-                        TLObject tLObject = (TLObject) arrayList.get(i2);
-                        boolean z = tLObject instanceof k2d;
-                        if (z) {
-                            k2d k2dVar = (k2d) tLObject;
-                            str = jx2.m(r3, k2dVar.first_name, k2dVar.last_name).toLowerCase();
-                            K = faf.p(k2dVar);
-                        } else if (tLObject instanceof bxb) {
-                            bxb bxbVar = (bxb) tLObject;
-                            String str5 = bxbVar.title;
-                            K = qe2.K(bxbVar, r3);
-                            str = str5;
-                        } else {
-                            i2++;
-                            r3 = 0;
-                        }
-                        String S02 = fj6.D0().S0(str, true, r3);
-                        if (str.equals(S02)) {
-                            S02 = null;
-                        }
-                        boolean z2 = r3;
-                        int i3 = r3;
-                        while (true) {
-                            if (i3 < i) {
-                                String str6 = strArr[i3];
-                                ?? r9 = (str.startsWith(str6) || y69.s(" ", str6, str) || (S02 != null && (S02.startsWith(str6) || y69.s(" ", str6, S02)))) ? 1 : (K == null || !K.startsWith(str6)) ? z2 : 2;
-                                if (r9 != 0) {
-                                    if (r9 != 1) {
-                                        arrayList3.add(nm.s0(h50.i("@", K), null, "@" + str6));
-                                    } else if (z) {
-                                        k2d k2dVar2 = (k2d) tLObject;
-                                        arrayList3.add(nm.s0(k2dVar2.first_name, k2dVar2.last_name, str6));
-                                    } else if (tLObject instanceof bxb) {
-                                        arrayList3.add(nm.s0(((bxb) tLObject).title, null, str6));
-                                    }
-                                    arrayList2.add(tLObject);
-                                } else {
-                                    z2 = r9;
-                                    i3++;
-                                }
-                            }
-                        }
-                        i2++;
-                        r3 = 0;
-                    }
-                    nm.h3(new oj4(jj5Var3, arrayList2, arrayList3, (byte) 24));
-                    break;
-                } else {
-                    nm.h3(new oj4(jj5Var3, new ArrayList(), new ArrayList(), (byte) 24));
-                    break;
-                }
+    @Override // w94
+    public final boolean c(x94 x94Var) {
+        return wyh.a((ec3) x94Var, true);
+    }
+
+    @Override // w94
+    public final void d(long j, long j2) {
+        if (j != 0) {
+            if (this.f == 3) {
+                jl7 jl7Var = this.e;
+                jl7Var.getClass();
+                jl7Var.d(j, j2);
+                return;
+            }
+            return;
         }
+        this.f = (byte) 0;
+        this.i = 0;
+        this.j = -1L;
+        if (this.e != null) {
+            this.e = null;
+        }
+    }
+
+    @Override // w94
+    public final List e() {
+        mp4 mp4Var = vr5.b;
+        return wd9.e;
+    }
+
+    @Override // w94
+    public final void f(y94 y94Var) {
+        this.b = y94Var;
+    }
+
+    @Override // w94
+    public final void release() {
+        jl7 jl7Var = this.e;
+        if (jl7Var != null) {
+            jl7Var.getClass();
+            this.e = null;
+        }
+    }
+
+    @Override // w94
+    public final w94 a() {
+        return this;
     }
 }

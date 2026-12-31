@@ -1,21 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class t9 implements e79 {
-    public final Object a;
+import android.content.Intent;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public final Object a() {
-        if (okg.b == null) {
-            okg.b = new y50();
-        }
-        synchronized (okg.a) {
-        }
-        throw new IllegalStateException("Must call PhenotypeContext.setContext() first");
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class t9 implements Parcelable {
+    public static final Parcelable.Creator<t9> CREATOR = new m41(2);
+    public final int a;
+    public final Intent b;
+
+    public t9(Parcel parcel) {
+        this.a = parcel.readInt();
+        this.b = parcel.readInt() == 0 ? null : (Intent) Intent.CREATOR.createFromParcel(parcel);
     }
 
-    @Override // e79
-    public final Object get() {
-        return this.a;
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("ActivityResult{resultCode=");
+        int i = this.a;
+        sb.append(i != -1 ? i != 0 ? String.valueOf(i) : "RESULT_CANCELED" : "RESULT_OK");
+        sb.append(", data=");
+        sb.append(this.b);
+        sb.append('}');
+        return sb.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a);
+        Intent intent = this.b;
+        parcel.writeInt(intent == null ? 0 : 1);
+        if (intent != null) {
+            intent.writeToParcel(parcel, i);
+        }
+    }
+
+    public t9(Intent intent, int i) {
+        this.a = i;
+        this.b = intent;
     }
 }

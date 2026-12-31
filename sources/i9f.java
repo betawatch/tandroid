@@ -1,15 +1,82 @@
 // default package
 
-import android.text.SpannableStringBuilder;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import java.util.HashMap;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class i9f extends w61 {
-    public SpannableStringBuilder p0;
+public final class i9f implements ho3 {
+    public final /* synthetic */ Integer a;
+    public final /* synthetic */ z77 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ long e;
 
-    public void setLvlRequiredState(int i) {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) this.p0).append((CharSequence) fj6.G(i, "ReactionLevelRequiredBtn", new Object[0]));
-        g(spannableStringBuilder, true);
+    public i9f(Integer num, z77 z77Var, int i, long j, long j2) {
+        this.a = num;
+        this.b = z77Var;
+        this.c = i;
+        this.d = j;
+        this.e = j2;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // ho3
+    public final void a(String str, int[] iArr, boolean z) {
+        if (z) {
+            HashMap hashMap = k9f.V;
+            Integer num = this.a;
+            hashMap.remove(num);
+            k9f.U.remove(num);
+        }
+        z77 z77Var = this.b;
+        if (str == null) {
+            k9f.r(z77Var);
+            return;
+        }
+        fac facVar = z77Var.k;
+        if (z) {
+            pm.i3(new yi(z77Var, facVar, str, iArr, this.c, this.d, (byte) 7), Math.max(0L, 350 - (SystemClock.elapsedRealtime() - this.e)));
+            return;
+        }
+        if (TextUtils.isEmpty(str)) {
+            return;
+        }
+        facVar.voiceTranscription = str;
+        facVar.voiceTranscriptionWords = iArr;
+        facVar.voiceTranscriptionLocal = true;
+        facVar.voiceTranscriptionFinal = false;
+        facVar.voiceTranscriptionOpen = true;
+        k9f.u(z77Var);
+        ws7.f(this.c).k(ws7.C1, z77Var, null, null, Boolean.TRUE, Boolean.FALSE);
+    }
+
+    public final void b(boolean z, String str, long j, long j2) {
+        id1 id1Var;
+        z77 z77Var = this.b;
+        Integer valueOf = Integer.valueOf(k9f.v(z77Var));
+        if (!z) {
+            k9f.q(valueOf);
+            return;
+        }
+        if (k9f.U.containsKey(valueOf)) {
+            k9f.W.put(valueOf, z77Var);
+            id1 id1Var2 = k9f.X;
+            if (id1Var2 == null) {
+                e T = LaunchActivity.T();
+                if (T == null || T.getContext() == null) {
+                    return;
+                }
+                id1 id1Var3 = new id1(T, str, new doa((byte) 13));
+                k9f.X = id1Var3;
+                id1Var = id1Var3;
+            } else {
+                id1Var = id1Var2;
+            }
+            id1Var.f(j, j2, true);
+        }
     }
 }

@@ -1,19 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class kpg extends Throwable {
-    public final /* synthetic */ byte a;
+import java.io.Serializable;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ kpg(String str, byte b) {
-        super(str);
-        this.a = b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class kpg extends o3 implements Serializable {
+    public final Object b;
+    public final n3 c;
+
+    public kpg(Object obj, n3 n3Var) {
+        super((byte) 1, false);
+        this.b = obj;
+        this.c = n3Var;
     }
 
-    @Override // java.lang.Throwable
-    public final Throwable fillInStackTrace() {
-        byte b = this.a;
-        return this;
+    @Override // java.util.Map.Entry
+    public final Object getKey() {
+        return this.b;
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getValue() {
+        return this.c;
+    }
+
+    @Override // o3, java.util.Map.Entry
+    public final Object setValue(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

@@ -1,101 +1,28 @@
 // default package
 
-import android.view.KeyEvent;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ExternalActionActivity;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class oa1 implements RequestDelegate {
+public final /* synthetic */ class oa1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object g;
-    public final /* synthetic */ Object h;
+    public final /* synthetic */ qa1 b;
 
-    public /* synthetic */ oa1(int i, y6c y6cVar, String[] strArr, FrameLayout frameLayout, od6 od6Var, dz0 dz0Var, ule uleVar) {
-        this.a = (byte) 0;
-        this.b = i;
-        this.c = y6cVar;
-        this.d = strArr;
-        this.e = frameLayout;
-        this.f = od6Var;
-        this.g = dz0Var;
-        this.h = uleVar;
+    public /* synthetic */ oa1(qa1 qa1Var, byte b) {
+        this.a = b;
+        this.b = qa1Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.h;
-        Object obj2 = this.g;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        Object obj5 = this.d;
-        Object obj6 = this.c;
+        qa1 qa1Var = this.b;
         switch (b) {
             case 0:
-                y6c y6cVar = (y6c) obj6;
-                String[] strArr = (String[]) obj5;
-                FrameLayout frameLayout = (FrameLayout) obj4;
-                od6 od6Var = (od6) obj3;
-                dz0 dz0Var = (dz0) obj2;
-                ule uleVar = (ule) obj;
-                boolean z = tLObject instanceof y1d;
-                int i = this.b;
-                if (z) {
-                    mk7.w1(i).d4((y1d) tLObject, false);
-                }
-                uae uaeVar = new uae();
-                uaeVar.call = y6cVar;
-                ConnectionsManager.getInstance(i).sendRequest(uaeVar, new hp0((Object) strArr, (Object) frameLayout, (Object) od6Var, (Object) dz0Var, (Object) uleVar, (byte) 2));
-                break;
-            case 1:
-                ExternalActionActivity externalActionActivity = (ExternalActionActivity) obj6;
-                int[] iArr = (int[]) obj5;
-                ze zeVar = (ze) obj4;
-                gnd gndVar = (gnd) obj3;
-                String str = (String) obj2;
-                String str2 = (String) obj;
-                ArrayList arrayList = ExternalActionActivity.y;
-                r5d r5dVar = (r5d) tLObject;
-                if (r5dVar == null) {
-                    nm.h3(new ex2(externalActionActivity, zeVar, tL_error, (byte) 22));
-                    break;
-                } else {
-                    rnd rndVar = new rnd();
-                    int i2 = this.b;
-                    iArr[0] = ConnectionsManager.getInstance(i2).sendRequest(rndVar, new oa1(externalActionActivity, zeVar, i2, r5dVar, gndVar, str, str2, (byte) 2));
-                    break;
-                }
-            case 2:
-                String str3 = (String) obj2;
-                String str4 = (String) obj;
-                ArrayList arrayList2 = ExternalActionActivity.y;
-                nm.h3(new am0((ExternalActionActivity) obj6, (ze) obj5, tLObject, this.b, (r5d) obj4, (gnd) obj3, str3, str4));
+                qa1Var.x = false;
+                qa1Var.c();
                 break;
             default:
-                nm.h3(new fz1((uo6) obj6, tLObject, tL_error, (wy8) obj5, this.b, (zy8) obj4, (ebc) obj3, (String) obj2, (o7e) obj));
+                qa1Var.a.setVisibility(4);
                 break;
         }
-    }
-
-    public /* synthetic */ oa1(KeyEvent.Callback callback, Object obj, int i, Object obj2, TLObject tLObject, String str, Object obj3, byte b) {
-        this.a = b;
-        this.c = callback;
-        this.d = obj;
-        this.b = i;
-        this.e = obj2;
-        this.f = tLObject;
-        this.g = str;
-        this.h = obj3;
     }
 }

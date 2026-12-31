@@ -1,148 +1,71 @@
 // default package
 
-import android.content.ContentUris;
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.content.pm.ProviderInfo;
-import android.content.pm.Signature;
-import android.content.res.Resources;
-import android.database.Cursor;
-import android.net.Uri;
-import android.os.Build;
-import android.os.Trace;
+import android.util.Log;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.List;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class ns4 {
-    public static final cq6 a = new cq6(2);
-    public static final b23 b = new b23(21);
+public final class ns4 implements ls4 {
+    public final /* synthetic */ os4 a;
 
-    public static zs4 a(Context context, List list) {
-        zs4 zs4Var;
-        j4i.a("FontProvider.getFontFamilyResult");
-        try {
-            ArrayList arrayList = new ArrayList();
+    public ns4(os4 os4Var) {
+        this.a = os4Var;
+    }
+
+    @Override // ls4
+    public final boolean a(ArrayList arrayList, ArrayList arrayList2) {
+        boolean U;
+        os4 os4Var = this.a;
+        ArrayList arrayList3 = os4Var.n;
+        if (os4.K(2)) {
+            Log.v("FragmentManager", "FragmentManager has the following pending actions inside of prepareBackStackState: " + os4Var.a);
+        }
+        if (os4Var.d.isEmpty()) {
+            Log.i("FragmentManager", "Ignoring call to start back stack pop because the back stack is empty.");
+            U = false;
+        } else {
+            df0 df0Var = (df0) c50.g(1, os4Var.d);
+            os4Var.h = df0Var;
+            ArrayList arrayList4 = df0Var.a;
+            int size = arrayList4.size();
             int i = 0;
-            while (true) {
-                if (i >= list.size()) {
-                    zs4Var = new zs4(arrayList);
-                    break;
-                }
-                os4 os4Var = (os4) list.get(i);
-                ProviderInfo b2 = b(context.getPackageManager(), os4Var, context.getResources());
-                if (b2 == null) {
-                    zs4Var = new zs4();
-                    break;
-                }
-                arrayList.add(c(context, os4Var, b2.authority));
+            while (i < size) {
+                Object obj = arrayList4.get(i);
                 i++;
+                mr4 mr4Var = ((et4) obj).b;
+                if (mr4Var != null) {
+                    mr4Var.y = true;
+                }
             }
-            return zs4Var;
-        } finally {
-            Trace.endSection();
+            U = os4Var.U(arrayList, arrayList2, -1, 0);
         }
-    }
-
-    public static ProviderInfo b(PackageManager packageManager, os4 os4Var, Resources resources) {
-        b23 b23Var = b;
-        cq6 cq6Var = a;
-        j4i.a("FontProvider.getProvider");
-        try {
-            List list = os4Var.d;
-            String str = os4Var.a;
-            String str2 = os4Var.b;
-            if (list == null) {
-                list = mph.b(resources, 0);
+        if (!arrayList3.isEmpty() && arrayList.size() > 0) {
+            ((Boolean) arrayList2.get(arrayList.size() - 1)).getClass();
+            LinkedHashSet linkedHashSet = new LinkedHashSet();
+            int size2 = arrayList.size();
+            int i2 = 0;
+            while (i2 < size2) {
+                Object obj2 = arrayList.get(i2);
+                i2++;
+                linkedHashSet.addAll(os4.F((df0) obj2));
             }
-            ms4 ms4Var = new ms4();
-            ms4Var.a = str;
-            ms4Var.b = str2;
-            ms4Var.c = list;
-            ProviderInfo providerInfo = (ProviderInfo) cq6Var.a(ms4Var);
-            if (providerInfo == null) {
-                providerInfo = packageManager.resolveContentProvider(str, 0);
-                if (providerInfo == null) {
-                    throw new PackageManager.NameNotFoundException("No package found for authority: " + str);
+            int size3 = arrayList3.size();
+            int i3 = 0;
+            while (i3 < size3) {
+                Object obj3 = arrayList3.get(i3);
+                i3++;
+                if (obj3 != null) {
+                    v8f.e();
+                    return false;
                 }
-                if (!providerInfo.packageName.equals(str2)) {
-                    throw new PackageManager.NameNotFoundException("Found content provider " + str + ", but package was not " + str2);
+                Iterator it = linkedHashSet.iterator();
+                if (it.hasNext()) {
+                    throw null;
                 }
-                Signature[] signatureArr = packageManager.getPackageInfo(providerInfo.packageName, 64).signatures;
-                ArrayList arrayList = new ArrayList();
-                for (Signature signature : signatureArr) {
-                    arrayList.add(signature.toByteArray());
-                }
-                Collections.sort(arrayList, b23Var);
-                for (int i = 0; i < list.size(); i++) {
-                    ArrayList arrayList2 = new ArrayList((Collection) list.get(i));
-                    Collections.sort(arrayList2, b23Var);
-                    if (arrayList.size() == arrayList2.size()) {
-                        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                            if (!Arrays.equals((byte[]) arrayList.get(i2), (byte[]) arrayList2.get(i2))) {
-                                break;
-                            }
-                        }
-                        cq6Var.b(ms4Var, providerInfo);
-                    }
-                }
-                Trace.endSection();
-                return null;
             }
-            return providerInfo;
-        } finally {
-            Trace.endSection();
         }
-    }
-
-    /* JADX WARN: Finally extract failed */
-    public static at4[] c(Context context, os4 os4Var, String str) {
-        j4i.a("FontProvider.query");
-        try {
-            ArrayList arrayList = new ArrayList();
-            Uri build = new Uri.Builder().scheme("content").authority(str).build();
-            Uri build2 = new Uri.Builder().scheme("content").authority(str).appendPath("file").build();
-            ls4 cf3Var = Build.VERSION.SDK_INT < 24 ? new cf3(context, build) : new zd3(context, build);
-            Cursor cursor = null;
-            try {
-                String[] strArr = {"_id", "file_id", "font_ttc_index", "font_variation_settings", "font_weight", "font_italic", "result_code"};
-                j4i.a("ContentQueryWrapper.query");
-                try {
-                    cursor = cf3Var.O(build, strArr, new String[]{os4Var.c});
-                    Trace.endSection();
-                    if (cursor != null && cursor.getCount() > 0) {
-                        int columnIndex = cursor.getColumnIndex("result_code");
-                        ArrayList arrayList2 = new ArrayList();
-                        int columnIndex2 = cursor.getColumnIndex("_id");
-                        int columnIndex3 = cursor.getColumnIndex("file_id");
-                        int columnIndex4 = cursor.getColumnIndex("font_ttc_index");
-                        int columnIndex5 = cursor.getColumnIndex("font_weight");
-                        int columnIndex6 = cursor.getColumnIndex("font_italic");
-                        while (cursor.moveToNext()) {
-                            int i = columnIndex != -1 ? cursor.getInt(columnIndex) : 0;
-                            arrayList2.add(new at4(columnIndex3 == -1 ? ContentUris.withAppendedId(build, cursor.getLong(columnIndex2)) : ContentUris.withAppendedId(build2, cursor.getLong(columnIndex3)), columnIndex4 != -1 ? cursor.getInt(columnIndex4) : 0, columnIndex5 != -1 ? cursor.getInt(columnIndex5) : 400, columnIndex6 != -1 && cursor.getInt(columnIndex6) == 1, i));
-                        }
-                        arrayList = arrayList2;
-                    }
-                    if (cursor != null) {
-                        cursor.close();
-                    }
-                    cf3Var.close();
-                    return (at4[]) arrayList.toArray(new at4[0]);
-                } finally {
-                }
-            } catch (Throwable th) {
-                if (cursor != null) {
-                    cursor.close();
-                }
-                cf3Var.close();
-                throw th;
-            }
-        } finally {
-        }
+        return U;
     }
 }

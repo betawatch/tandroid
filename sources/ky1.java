@@ -1,51 +1,26 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
+import android.content.Context;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class ky1 implements ok {
-    public final /* synthetic */ ChatActivityEnterView a;
+public final class ky1 extends bs0 {
+    public final /* synthetic */ ChatActivityEnterView H;
 
-    public /* synthetic */ ky1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ky1(ChatActivityEnterView chatActivityEnterView, Context context, wue wueVar) {
+        super(context, wueVar);
+        this.H = chatActivityEnterView;
     }
 
-    @Override // ok
-    public final void C(int i, int i2, boolean z) {
-        this.a.L1(z, i, i2, 0L, true);
-    }
-
-    public final void a() {
-        AnimatorSet animatorSet;
-        float f = ChatActivityEnterView.s9;
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        if (!chatActivityEnterView.F5 && (animatorSet = chatActivityEnterView.E5) != null) {
-            chatActivityEnterView.F5 = true;
-            chatActivityEnterView.E5 = null;
-            animatorSet.start();
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        ChatActivityEnterView chatActivityEnterView = this.H;
+        if (chatActivityEnterView.Z0 == null || chatActivityEnterView.g4 != 1) {
+            return;
         }
-        ValueAnimator valueAnimator = chatActivityEnterView.I5;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        chatActivityEnterView.K5 = 0.0f;
-        chatActivityEnterView.J5 = 0.0f;
-        lc9 lc9Var = chatActivityEnterView.k1;
-        if (lc9Var != null) {
-            lc9Var.setRotation(0.0f);
-            chatActivityEnterView.k1.setPivotX(r2.getWidth() / 2.0f);
-            chatActivityEnterView.k1.setPivotY(r2.getHeight() / 2.0f);
-            if (chatActivityEnterView.k1.getAnimatedDrawable() == chatActivityEnterView.G5) {
-                chatActivityEnterView.k1.setProgress(0.0f);
-            }
-        }
-        bz1 bz1Var = chatActivityEnterView.D5;
-        chatActivityEnterView.D5 = null;
-        if (bz1Var != null) {
-            bz1Var.run();
-        }
+        chatActivityEnterView.R3.v(f);
     }
 }

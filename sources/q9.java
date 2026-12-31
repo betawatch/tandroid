@@ -1,110 +1,39 @@
 // default package
 
 import android.app.Activity;
-import android.content.res.Configuration;
 import android.os.Build;
-import android.os.Handler;
-import android.os.IBinder;
-import android.os.Looper;
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
-import java.util.List;
+import android.text.TextUtils;
+import java.util.Arrays;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class q9 {
-    public static final Class a;
-    public static final Field b;
-    public static final Field c;
-    public static final Method d;
-    public static final Method e;
-    public static final Method f;
-    public static final Handler g = new Handler(Looper.getMainLooper());
-
-    /* JADX WARN: Can't wrap try/catch for region: R(22:0|1|(2:2|3)|4|5|6|7|8|9|10|(12:33|34|13|(6:29|30|16|(3:24|25|26)|20|21)|15|16|(1:18)|24|25|26|20|21)|12|13|(0)|15|16|(0)|24|25|26|20|21) */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0072  */
-    /* JADX WARN: Removed duplicated region for block: B:29:0x0059 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    static {
-        Class<?> cls;
-        Field field;
-        Field field2;
-        Method declaredMethod;
-        Class cls2;
-        Method declaredMethod2;
-        Class cls3;
-        int i;
-        Method method = null;
-        try {
-            cls = Class.forName("android.app.ActivityThread");
-        } catch (Throwable unused) {
-            cls = null;
-        }
-        a = cls;
-        try {
-            field = Activity.class.getDeclaredField("mMainThread");
-            field.setAccessible(true);
-        } catch (Throwable unused2) {
-            field = null;
-        }
-        b = field;
-        try {
-            field2 = Activity.class.getDeclaredField("mToken");
-            field2.setAccessible(true);
-        } catch (Throwable unused3) {
-            field2 = null;
-        }
-        c = field2;
-        Class cls4 = a;
-        Class<?> cls5 = Boolean.TYPE;
-        if (cls4 != null) {
-            try {
-                declaredMethod = cls4.getDeclaredMethod("performStopActivity", IBinder.class, cls5, String.class);
-                declaredMethod.setAccessible(true);
-            } catch (Throwable unused4) {
+public abstract class q9 extends re {
+    public static void F(Activity activity, String[] strArr, int i) {
+        HashSet hashSet = new HashSet();
+        for (int i2 = 0; i2 < strArr.length; i2++) {
+            if (TextUtils.isEmpty(strArr[i2])) {
+                qf6.j(c50.k(new StringBuilder("Permission request for permissions "), Arrays.toString(strArr), " must not contain null or empty values"));
+                return;
             }
-            d = declaredMethod;
-            cls2 = a;
-            if (cls2 != null) {
-                try {
-                    declaredMethod2 = cls2.getDeclaredMethod("performStopActivity", IBinder.class, cls5);
-                    declaredMethod2.setAccessible(true);
-                } catch (Throwable unused5) {
+            if (Build.VERSION.SDK_INT < 33 && TextUtils.equals(strArr[i2], "android.permission.POST_NOTIFICATIONS")) {
+                hashSet.add(Integer.valueOf(i2));
+            }
+        }
+        int size = hashSet.size();
+        String[] strArr2 = size > 0 ? new String[strArr.length - size] : strArr;
+        if (size > 0) {
+            if (size == strArr.length) {
+                return;
+            }
+            int i3 = 0;
+            for (int i4 = 0; i4 < strArr.length; i4++) {
+                if (!hashSet.contains(Integer.valueOf(i4))) {
+                    strArr2[i3] = strArr[i4];
+                    i3++;
                 }
-                e = declaredMethod2;
-                cls3 = a;
-                i = Build.VERSION.SDK_INT;
-                if ((i != 26 || i == 27) && cls3 != null) {
-                    Method declaredMethod3 = cls3.getDeclaredMethod("requestRelaunchActivity", IBinder.class, List.class, List.class, Integer.TYPE, cls5, Configuration.class, Configuration.class, cls5, cls5);
-                    declaredMethod3.setAccessible(true);
-                    method = declaredMethod3;
-                }
-                f = method;
             }
-            declaredMethod2 = null;
-            e = declaredMethod2;
-            cls3 = a;
-            i = Build.VERSION.SDK_INT;
-            if (i != 26) {
-            }
-            Method declaredMethod32 = cls3.getDeclaredMethod("requestRelaunchActivity", IBinder.class, List.class, List.class, Integer.TYPE, cls5, Configuration.class, Configuration.class, cls5, cls5);
-            declaredMethod32.setAccessible(true);
-            method = declaredMethod32;
-            f = method;
         }
-        declaredMethod = null;
-        d = declaredMethod;
-        cls2 = a;
-        if (cls2 != null) {
-        }
-        declaredMethod2 = null;
-        e = declaredMethod2;
-        cls3 = a;
-        i = Build.VERSION.SDK_INT;
-        if (i != 26) {
-        }
-        Method declaredMethod322 = cls3.getDeclaredMethod("requestRelaunchActivity", IBinder.class, List.class, List.class, Integer.TYPE, cls5, Configuration.class, Configuration.class, cls5, cls5);
-        declaredMethod322.setAccessible(true);
-        method = declaredMethod322;
-        f = method;
+        activity.requestPermissions(strArr, i);
     }
 }

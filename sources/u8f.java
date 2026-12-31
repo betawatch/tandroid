@@ -1,110 +1,271 @@
 // default package
 
-import android.os.Build;
-import android.text.Spannable;
-import android.text.SpannableString;
-import j$.util.stream.IntStream;
-import java.util.stream.IntStream;
+import android.net.Uri;
+import android.os.HandlerThread;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.atomic.AtomicMarkableReference;
+import java.util.concurrent.atomic.AtomicReference;
+import org.telegram.messenger.video.VideoFramesRewinder;
+import org.telegram.ui.Components.UndoView;
+import org.webrtc.VideoFileRenderer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class u8f implements Spannable {
-    public boolean a = false;
-    public Spannable b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class u8f implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public u8f(CharSequence charSequence) {
-        this.b = new SpannableString(charSequence);
+    public /* synthetic */ u8f(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void a() {
-        Spannable spannable = this.b;
-        if (!this.a) {
-            byte b = 29;
-            if ((Build.VERSION.SDK_INT < 28 ? new d5i(b) : new t8f(b)).i(spannable)) {
-                this.b = new SpannableString(spannable);
+    private final void a() {
+        gk4 gk4Var = (gk4) this.b;
+        Map map = null;
+        ((AtomicReference) gk4Var.d).set(null);
+        synchronized (gk4Var) {
+            if (((AtomicMarkableReference) gk4Var.c).isMarked()) {
+                map = ((h16) ((AtomicMarkableReference) gk4Var.c).getReference()).a();
+                AtomicMarkableReference atomicMarkableReference = (AtomicMarkableReference) gk4Var.c;
+                atomicMarkableReference.set((h16) atomicMarkableReference.getReference(), false);
             }
         }
-        this.a = true;
+        if (map != null) {
+            xf4 xf4Var = (xf4) gk4Var.e;
+            ((ej7) xf4Var.b).h((String) xf4Var.a, map, gk4Var.b);
+        }
     }
 
-    @Override // java.lang.CharSequence
-    public final char charAt(int i) {
-        return this.b.charAt(i);
-    }
-
-    @Override // java.lang.CharSequence
-    public final /* synthetic */ IntStream chars() {
-        return IntStream.Wrapper.convert(chars());
-    }
-
-    @Override // java.lang.CharSequence
-    public final /* synthetic */ java.util.stream.IntStream codePoints() {
-        return IntStream.Wrapper.convert(codePoints());
-    }
-
-    @Override // android.text.Spanned
-    public final int getSpanEnd(Object obj) {
-        return this.b.getSpanEnd(obj);
-    }
-
-    @Override // android.text.Spanned
-    public final int getSpanFlags(Object obj) {
-        return this.b.getSpanFlags(obj);
-    }
-
-    @Override // android.text.Spanned
-    public final int getSpanStart(Object obj) {
-        return this.b.getSpanStart(obj);
-    }
-
-    @Override // android.text.Spanned
-    public final Object[] getSpans(int i, int i2, Class cls) {
-        return this.b.getSpans(i, i2, cls);
-    }
-
-    @Override // java.lang.CharSequence
-    public final int length() {
-        return this.b.length();
-    }
-
-    @Override // android.text.Spanned
-    public final int nextSpanTransition(int i, int i2, Class cls) {
-        return this.b.nextSpanTransition(i, i2, cls);
-    }
-
-    @Override // android.text.Spannable
-    public final void removeSpan(Object obj) {
-        a();
-        this.b.removeSpan(obj);
-    }
-
-    @Override // android.text.Spannable
-    public final void setSpan(Object obj, int i, int i2, int i3) {
-        a();
-        this.b.setSpan(obj, i, i2, i3);
-    }
-
-    @Override // java.lang.CharSequence
-    public final CharSequence subSequence(int i, int i2) {
-        return this.b.subSequence(i, i2);
-    }
-
-    @Override // java.lang.CharSequence
-    public final String toString() {
-        return this.b.toString();
-    }
-
-    @Override // java.lang.CharSequence
-    public final j$.util.stream.IntStream chars() {
-        return kj0.b(this.b);
-    }
-
-    @Override // java.lang.CharSequence
-    public final j$.util.stream.IntStream codePoints() {
-        return kj0.c(this.b);
-    }
-
-    public u8f(Spannable spannable) {
-        this.b = spannable;
+    @Override // java.lang.Runnable
+    public final void run() {
+        boolean z;
+        boolean z2 = true;
+        String str = null;
+        switch (this.a) {
+            case 0:
+                ((b9f) this.b).i();
+                return;
+            case 1:
+                ((HandlerThread) this.b).quitSafely();
+                return;
+            case 2:
+                paf pafVar = (paf) this.b;
+                pafVar.S1 = true;
+                x9f x9fVar = pafVar.T1;
+                pafVar.T1 = null;
+                if (x9fVar != null) {
+                    x9fVar.run();
+                    return;
+                }
+                return;
+            case 3:
+                oaf oafVar = (oaf) this.b;
+                oafVar.n = false;
+                View view = oafVar.h;
+                if (view != null) {
+                    oafVar.D(view);
+                    return;
+                }
+                return;
+            case 4:
+                ((yaf) this.b).c.setVisibility(8);
+                return;
+            case 5:
+                ((hs1) this.b).c.presentFragment(new mi9());
+                return;
+            case 6:
+                ecf ecfVar = (ecf) this.b;
+                gg7 gg7Var = ecfVar.n;
+                String string = gg7Var.d4.getString("translating_dialog_languages2", null);
+                if (string != null) {
+                    for (String str2 : string.split(";")) {
+                        String[] split = str2.split("=");
+                        if (split.length >= 2) {
+                            long parseLong = Long.parseLong(split[0]);
+                            String[] split2 = split[1].split(">");
+                            if (split2.length == 2) {
+                                String str3 = split2[0];
+                                String str4 = split2[1];
+                                if (str4.length() <= 0 || str4.charAt(str4.length() - 1) != '!') {
+                                    z = false;
+                                } else {
+                                    str4 = os2.n(1, 0, str4);
+                                    z = true;
+                                }
+                                if ("null".equals(str3)) {
+                                    str3 = null;
+                                }
+                                if ("null".equals(str4)) {
+                                    str4 = null;
+                                }
+                                if (str3 != null) {
+                                    ecfVar.e.put(Long.valueOf(parseLong), str3);
+                                    if (!ecfVar.A(str3)) {
+                                        ecfVar.a.put(parseLong, Boolean.valueOf(!z));
+                                        ecfVar.b.add(Long.valueOf(parseLong));
+                                    }
+                                    if (str4 != null) {
+                                        ecfVar.d.put(Long.valueOf(parseLong), str4);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    Set<String> stringSet = gg7Var.d4.getStringSet("hidden_translation_at", null);
+                    if (stringSet != null) {
+                        Iterator<String> it = stringSet.iterator();
+                        while (it.hasNext()) {
+                            try {
+                                ecfVar.h.add(Long.valueOf(Long.parseLong(it.next())));
+                            } catch (Exception e) {
+                                qe4.g(e, true);
+                            }
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 7:
+                ((fcf) this.b).e();
+                return;
+            case 8:
+                for (fcf fcfVar : ((hcf) this.b).n) {
+                    fcfVar.e();
+                }
+                return;
+            case 9:
+                ((ucf) this.b).requestLayout();
+                return;
+            case 10:
+                ((yef) this.b).f();
+                return;
+            case 11:
+                yff yffVar = ((zff) this.b).a;
+                if (yffVar != null) {
+                    yffVar.p();
+                    return;
+                }
+                return;
+            case 12:
+                UndoView undoView = (UndoView) this.b;
+                int i = UndoView.m0;
+                try {
+                    undoView.f.performHapticFeedback(3, 2);
+                    return;
+                } catch (Exception unused) {
+                    return;
+                }
+            case 13:
+                ugf ugfVar = (ugf) this.b;
+                int i2 = ugf.W1;
+                ugfVar.U0();
+                return;
+            case 14:
+                ((ghf) this.b).invalidateSelf();
+                return;
+            case 15:
+                xf4 xf4Var = (xf4) this.b;
+                synchronized (((AtomicMarkableReference) xf4Var.h)) {
+                    if (((AtomicMarkableReference) xf4Var.h).isMarked()) {
+                        str = (String) ((AtomicMarkableReference) xf4Var.h).getReference();
+                        ((AtomicMarkableReference) xf4Var.h).set(str, false);
+                    } else {
+                        z2 = false;
+                    }
+                }
+                if (z2) {
+                    ((ej7) xf4Var.b).i((String) xf4Var.a, str);
+                    return;
+                }
+                return;
+            case 16:
+                a();
+                return;
+            case 17:
+                ((rlf) this.b).c();
+                return;
+            case 18:
+                ci4 ci4Var = ((xlf) this.b).b;
+                if (ci4Var != null) {
+                    ci4Var.b(false, true, false);
+                    return;
+                }
+                return;
+            case 19:
+                ((VideoFileRenderer) this.b).lambda$release$3();
+                return;
+            case 20:
+                ((ymf) this.b).c();
+                return;
+            case 21:
+                ((VideoFramesRewinder) this.b).lambda$new$2();
+                return;
+            case 22:
+                knf knfVar = (knf) this.b;
+                int i3 = knf.k0;
+                if (knfVar.W != null) {
+                    knfVar.W = null;
+                    knfVar.b();
+                    eu5 eu5Var = knfVar.a0;
+                    knfVar.a0 = null;
+                    if (eu5Var != null) {
+                        eu5Var.run();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 23:
+                ((lnf) this.b).invalidateSelf();
+                return;
+            case 24:
+                ((onf) this.b).setOpen(false);
+                return;
+            case 25:
+                bof bofVar = (bof) this.b;
+                e84 e84Var = bofVar.d;
+                if (e84Var != null) {
+                    e84Var.T0(bofVar.n);
+                    bofVar.d.v1(bofVar.n);
+                    ArrayList arrayList = bofVar.S;
+                    if (arrayList != null) {
+                        bofVar.j0(arrayList, bofVar.T);
+                    } else {
+                        boolean z3 = bofVar.a0;
+                        Uri uri = bofVar.W;
+                        String str5 = bofVar.Y;
+                        if (z3) {
+                            bofVar.k0(uri, str5, bofVar.X, bofVar.Z);
+                        } else {
+                            bofVar.i0(uri, str5);
+                        }
+                    }
+                    bofVar.g0();
+                    return;
+                }
+                return;
+            case 26:
+                bof bofVar2 = (bof) ((dq9) this.b).f;
+                bofVar2.g0.removeCallbacksAndMessages(null);
+                bofVar2.O.t0(false, null);
+                return;
+            case 27:
+                dof dofVar = (dof) this.b;
+                dofVar.j = null;
+                dofVar.c();
+                return;
+            case 28:
+                ((kof) this.b).g = false;
+                return;
+            default:
+                ((sof) this.b).b();
+                return;
+        }
     }
 }

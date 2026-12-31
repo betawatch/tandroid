@@ -1,21 +1,28 @@
 // default package
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import android.view.View;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class fk6 extends m8 {
-    public final /* synthetic */ lk6 p;
+public final class fk6 implements View.OnAttachStateChangeListener {
+    public boolean b;
+    public final /* synthetic */ gk6 d;
+    public long a = System.currentTimeMillis();
+    public final ek6 c = new ek6(this, (byte) 0);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fk6(lk6 lk6Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-        this.p = lk6Var;
+    public fk6(gk6 gk6Var) {
+        this.d = gk6Var;
     }
 
-    @Override // m8, android.widget.PopupWindow
-    public final void dismiss() {
-        d(true);
-        this.p.S0 = null;
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        this.b = true;
+        view.post(this.c);
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        this.b = false;
+        view.removeCallbacks(this.c);
     }
 }

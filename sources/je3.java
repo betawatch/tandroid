@@ -1,29 +1,19 @@
 // default package
 
-import android.animation.ValueAnimator;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final /* synthetic */ class je3 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ re3 b;
+public final class je3 implements Comparable {
+    public final boolean a;
+    public final boolean b;
 
-    public /* synthetic */ je3(re3 re3Var, ci9 ci9Var, byte b) {
-        this.a = b;
-        this.b = re3Var;
+    public je3(int i, qq4 qq4Var) {
+        this.a = (qq4Var.e & 1) != 0;
+        this.b = dd8.c(i, false);
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        re3 re3Var = this.b;
-        switch (b) {
-            case 0:
-                re3Var.Q();
-                break;
-            default:
-                re3Var.M();
-                break;
-        }
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        je3 je3Var = (je3) obj;
+        return wp2.a.d(this.b, je3Var.b).d(this.a, je3Var.a).f();
     }
 }

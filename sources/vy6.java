@@ -1,32 +1,68 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final /* synthetic */ class vy6 implements ubf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zz6 b;
-    public final /* synthetic */ TLRPC.StickerSet c;
+public final class vy6 {
+    public final Bundle a;
+    public rz6 b;
 
-    public /* synthetic */ vy6(zz6 zz6Var, TLRPC.StickerSet stickerSet, byte b) {
-        this.a = b;
-        this.b = zz6Var;
-        this.c = stickerSet;
+    public vy6(rz6 rz6Var, boolean z) {
+        if (rz6Var == null) {
+            qf6.j("selector must not be null");
+            throw null;
+        }
+        Bundle bundle = new Bundle();
+        this.a = bundle;
+        this.b = rz6Var;
+        bundle.putBundle("selector", rz6Var.a);
+        bundle.putBoolean("activeScan", z);
     }
 
-    @Override // ubf
-    public final void a(Object obj) {
-        byte b = this.a;
-        TLRPC.StickerSet stickerSet = this.c;
-        zz6 zz6Var = this.b;
-        switch (b) {
-            case 0:
-                zz6Var.i1(stickerSet.id, false);
-                break;
-            default:
-                zz6Var.j1(stickerSet.id, false);
-                break;
+    public final void a() {
+        if (this.b == null) {
+            rz6 b = rz6.b(this.a.getBundle("selector"));
+            this.b = b;
+            if (b == null) {
+                this.b = rz6.c;
+            }
         }
+    }
+
+    public final boolean b() {
+        return this.a.getBoolean("activeScan");
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof vy6) {
+            vy6 vy6Var = (vy6) obj;
+            a();
+            rz6 rz6Var = this.b;
+            vy6Var.a();
+            if (rz6Var.equals(vy6Var.b) && b() == vy6Var.b()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        a();
+        return this.b.hashCode() ^ (b() ? 1 : 0);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("DiscoveryRequest{ selector=");
+        a();
+        sb.append(this.b);
+        sb.append(", activeScan=");
+        sb.append(b());
+        sb.append(", isValid=");
+        a();
+        this.b.a();
+        sb.append(!r2.b.contains(null));
+        sb.append(" }");
+        return sb.toString();
     }
 }

@@ -1,31 +1,26 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
+import android.app.Activity;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class z0a extends in0 {
-    public final RectF m0;
+public final class z0a extends bm3 {
+    public final /* synthetic */ sk3 o0;
 
-    public z0a(a1a a1aVar) {
-        super(a1aVar, a1aVar, a1aVar);
-        this.m0 = new RectF();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z0a(sk3 sk3Var, rb9 rb9Var, Activity activity, int i, int i2) {
+        super(rb9Var, activity, i, i2, false, null);
+        this.o0 = sk3Var;
     }
 
-    @Override // in0, android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        super.draw(canvas);
-        Rect rect = this.V.m;
-        if (rect.isEmpty() || this.c == 0) {
-            return;
-        }
-        RectF rectF = this.m0;
-        rectF.set(rect);
-        canvas.save();
-        canvas.clipPath(m());
-        p99.c(canvas, rectF, 0.0f, this.c / 255.0f);
-        canvas.restore();
+    @Override // kgf
+    public final void O(boolean z) {
+        ArrayList arrayList;
+        super.O(z);
+        y0a y0aVar = this.o0.r0;
+        y0aVar.e(this.f0 || this.g0 || (arrayList = this.Z) == null || !arrayList.isEmpty(), z);
+        y0aVar.d.setText(rf6.M0(2131747703, null));
+        y0aVar.e.setVisibility(8);
     }
 }

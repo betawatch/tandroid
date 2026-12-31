@@ -1,7 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class xcf extends un9 {
-    public static final /* synthetic */ int a = 0;
+import android.content.Context;
+import android.text.TextUtils;
+import org.telegram.tgnet.ConnectionsManager;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class xcf extends d0a {
+    public final /* synthetic */ edf f;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xcf(edf edfVar, Context context, wue wueVar) {
+        super(context, 14.0f, wueVar);
+        this.f = edfVar;
+    }
+
+    @Override // d0a
+    public final void a(String str) {
+        p7b p7bVar = this.f.w;
+        o7b o7bVar = p7bVar.W;
+        int i = p7bVar.c;
+        if (p7bVar.R != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(p7bVar.R, true);
+            p7bVar.R = 0;
+        }
+        if (p7bVar.S != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(p7bVar.S, true);
+            p7bVar.S = 0;
+        }
+        if (TextUtils.isEmpty(str)) {
+            p7bVar.V = null;
+            p7bVar.J.clear();
+            p7bVar.M.clear();
+            p7bVar.I.clear();
+            p7bVar.e.T(false);
+            p7bVar.f();
+        } else {
+            p7bVar.V = str.toLowerCase();
+        }
+        pm.r(o7bVar);
+        pm.i3(o7bVar, 300L);
+    }
 }

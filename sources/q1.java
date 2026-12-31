@@ -10,7 +10,7 @@ import org.telegram.messenger.a;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final class q1 extends ClickableSpan {
     public final /* synthetic */ byte a;
@@ -25,7 +25,7 @@ public final class q1 extends ClickableSpan {
 
     @Override // android.text.style.ClickableSpan
     public final void onClick(View view) {
-        o41 b;
+        c41 b;
         switch (this.a) {
             case 0:
                 s1 s1Var = (s1) this.c;
@@ -34,75 +34,75 @@ public final class q1 extends ClickableSpan {
             case 1:
                 try {
                     ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", (String) this.b));
-                    if (v41.a((ng1) this.c)) {
-                        v41.j((ng1) this.c).j();
+                    if (j41.a((yf1) this.c)) {
+                        j41.j((yf1) this.c).j();
                         break;
                     }
                 } catch (Exception e) {
-                    ug4.g(e, true);
+                    qe4.g(e, true);
                     return;
                 }
                 break;
             case 2:
-                f21.u(((lg1) this.c).getContext(), "https://fragment.com/username/" + ((String) this.b));
+                j4h.u(((wf1) this.c).getContext(), "https://fragment.com/username/" + ((String) this.b));
                 break;
             case 3:
-                pm1 pm1Var = (pm1) this.c;
-                if (pm1Var.o0 != null) {
-                    pm1Var.b0((CharacterStyle) this.b);
+                wl1 wl1Var = (wl1) this.c;
+                if (wl1Var.o0 != null) {
+                    wl1Var.Z((CharacterStyle) this.b);
                     break;
                 }
                 break;
             case 4:
-                f21.u(((jb2) this.c).getContext(), "https://fragment.com/username/" + ((String) this.b));
+                j4h.u(((ca2) this.c).getContext(), "https://fragment.com/username/" + ((String) this.b));
                 break;
             case 5:
                 CharacterStyle characterStyle = (CharacterStyle) this.b;
-                if (!(characterStyle instanceof tc2)) {
-                    pd2 pd2Var = ((uc2) this.c).a;
-                    id2 id2Var = pd2Var.Eb;
-                    if (id2Var != null) {
-                        id2Var.K(pd2Var, characterStyle, false);
+                if (!(characterStyle instanceof lb2)) {
+                    hc2 hc2Var = ((mb2) this.c).a;
+                    ac2 ac2Var = hc2Var.Eb;
+                    if (ac2Var != null) {
+                        ac2Var.J(hc2Var, characterStyle, false);
                         break;
                     }
                 } else {
-                    ((tc2) characterStyle).onClick(view);
+                    ((lb2) characterStyle).onClick(view);
                     break;
                 }
                 break;
             case 6:
-                ((zw2) this.c).run();
+                ((kv2) this.c).run();
                 break;
             case 7:
                 ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", (String) this.b));
-                v41 b0 = v41.b0(((sx8) this.c).d);
-                String M0 = fj6.M0(2131748557, null);
-                ule resourceProvider = ((sx8) this.c).d.getResourceProvider();
+                j41 b0 = j41.b0(((ts8) this.c).d);
+                String M0 = rf6.M0(2131748557, null);
+                wue resourceProvider = ((ts8) this.c).d.getResourceProvider();
                 b0.getClass();
-                if (nm.H3()) {
-                    v31 v31Var = new v31(b0.X(), resourceProvider);
-                    v31Var.g(R.raw.voip_invite, 36, 36, "Wibe", "Circle");
-                    v31Var.b.setText(M0);
-                    b = b0.b(v31Var, 1500);
+                if (pm.H3()) {
+                    j31 j31Var = new j31(b0.X(), resourceProvider);
+                    j31Var.g(R.raw.voip_invite, 36, 36, "Wibe", "Circle");
+                    j31Var.b.setText(M0);
+                    b = b0.b(j31Var, 1500);
                 } else {
-                    b = new m31();
+                    b = new a31();
                 }
                 b.j();
                 break;
             case 8:
                 try {
                     ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", (String) this.b));
-                    if (v41.a((yoe) this.c)) {
-                        v41.j((yoe) this.c).j();
+                    if (j41.a((uxe) this.c)) {
+                        j41.j((uxe) this.c).j();
                         break;
                     }
                 } catch (Exception e2) {
-                    ug4.g(e2, true);
+                    qe4.g(e2, true);
                     return;
                 }
                 break;
             default:
-                nm.g((String) this.b);
+                pm.g((String) this.b);
                 ((Runnable) this.c).run();
                 break;
         }
@@ -132,7 +132,7 @@ public final class q1 extends ClickableSpan {
             case 6:
                 super.updateDrawState(textPaint);
                 textPaint.setUnderlineText(false);
-                textPaint.setColor(yle.u0(yle.pj, (ule) this.b));
+                textPaint.setColor(ave.u0(ave.pj, (wue) this.b));
                 break;
             case 8:
                 super.updateDrawState(textPaint);

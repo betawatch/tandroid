@@ -1,63 +1,19 @@
 // default package
 
-import android.graphics.Insets;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class ex5 {
-    public static final ex5 e = new ex5(0, 0, 0, 0);
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-
-    public ex5(int i, int i2, int i3, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public abstract class ex5 extends si0 {
+    static {
+        hi6.a(ex5.class);
     }
 
-    public static ex5 a(ex5 ex5Var, ex5 ex5Var2) {
-        return b(Math.max(ex5Var.a, ex5Var2.a), Math.max(ex5Var.b, ex5Var2.b), Math.max(ex5Var.c, ex5Var2.c), Math.max(ex5Var.d, ex5Var2.d));
-    }
-
-    public static ex5 b(int i, int i2, int i3, int i4) {
-        return (i == 0 && i2 == 0 && i3 == 0 && i4 == 0) ? e : new ex5(i, i2, i3, i4);
-    }
-
-    public static ex5 c(Insets insets) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        i = insets.left;
-        i2 = insets.top;
-        i3 = insets.right;
-        i4 = insets.bottom;
-        return b(i, i2, i3, i4);
-    }
-
-    public final Insets d() {
-        return pe.u(this.a, this.b, this.c, this.d);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public static byte[] e(String str) {
+        byte[] bArr = new byte[4];
+        if (str != null) {
+            for (int i = 0; i < Math.min(4, str.length()); i++) {
+                bArr[i] = (byte) str.charAt(i);
+            }
         }
-        if (obj == null || ex5.class != obj.getClass()) {
-            return false;
-        }
-        ex5 ex5Var = (ex5) obj;
-        return this.d == ex5Var.d && this.a == ex5Var.a && this.c == ex5Var.c && this.b == ex5Var.b;
-    }
-
-    public final int hashCode() {
-        return (((((this.a * 31) + this.b) * 31) + this.c) * 31) + this.d;
-    }
-
-    public final String toString() {
-        return "Insets{left=" + this.a + ", top=" + this.b + ", right=" + this.c + ", bottom=" + this.d + '}';
+        return bArr;
     }
 }

@@ -4,7 +4,7 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final class e extends AnimatorListenerAdapter {
     public final /* synthetic */ int a;
@@ -30,17 +30,17 @@ public final class e extends AnimatorListenerAdapter {
             lVar.l0.i();
             lVar.e1.a(lVar.y0[0].getBackgroundColor(), true);
             lVar.f1.a(lVar.y0[1].getBackgroundColor(), true);
-            ay ayVar = lVar.O;
-            if (ayVar != null) {
-                ayVar.z();
+            wx wxVar = lVar.O;
+            if (wxVar != null) {
+                wxVar.z();
             }
             for (int size = arrayList.size() - 1; size > this.a; size--) {
                 arrayList2.add(arrayList.remove(size));
             }
             lVar.T0.Q(lVar.y0[0].b);
-            yje yjeVar = lVar.T0;
-            yjeVar.z0 = lVar.y0[0].d;
-            yjeVar.e(true);
+            ate ateVar = lVar.T0;
+            ateVar.z0 = lVar.y0[0].d;
+            ateVar.e(true);
             lVar.g0(false);
             lVar.d0();
             lVar.y0[1].a();
@@ -50,11 +50,11 @@ public final class e extends AnimatorListenerAdapter {
             while (i < size2) {
                 Object obj = arrayList2.get(i);
                 i++;
-                if (obj instanceof ix) {
-                    ((ix) obj).a();
+                if (obj instanceof ex) {
+                    ((ex) obj).a();
                 }
-                if (obj instanceof d5d) {
-                    fzf.o((d5d) obj);
+                if (obj instanceof tcd) {
+                    x6g.o((tcd) obj);
                 }
             }
         } else {

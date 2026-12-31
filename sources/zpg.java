@@ -1,7 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public abstract class zpg {
-    public static final tc4[] a = {new tc4("app_client", 4), new tc4("carrier_auth", 1), new tc4("wear3_oem_companion", 1), new tc4("wear_consent", 2), new tc4("wear_consent_recordoptin", 1), new tc4("wear_consent_supervised", 1), new tc4("wear_fast_pair_account_key_sync", 1), new tc4("wear_get_related_configs", 1), new tc4("wear_get_node_id", 1), new tc4("wear_retry_connection", 1), new tc4("wear_set_cloud_sync_setting_by_node", 1), new tc4("wear_update_config", 1), new tc4("wear_update_connection_retry_strategy", 1), new tc4("wearable_services", 1)};
+    public static Task a(BasePendingResult basePendingResult, bc8 bc8Var) {
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+        basePendingResult.b(new bhg(basePendingResult, taskCompletionSource, bc8Var));
+        return taskCompletionSource.getTask();
+    }
 }

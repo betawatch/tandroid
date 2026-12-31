@@ -1,73 +1,100 @@
 // default package
 
+import android.content.Context;
+import android.view.MotionEvent;
 import android.view.View;
+import java.util.ArrayList;
+import java.util.Collections;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class ku1 extends ep {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ ju1 c;
+public final class ku1 extends View {
+    public final ArrayList a;
+    public final ArrayList b;
+    public final /* synthetic */ wu1 c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ku1(ju1 ju1Var, byte b) {
-        super("p2", (byte) 0);
-        this.b = b;
-        switch (b) {
-            case 1:
-                this.c = ju1Var;
-                super("progress", (byte) 0);
-                break;
-            case 2:
-                this.c = ju1Var;
-                super("alpha", (byte) 0);
-                break;
-            default:
-                this.c = ju1Var;
-                break;
-        }
+    public ku1(wu1 wu1Var, Context context) {
+        super(context);
+        this.c = wu1Var;
+        this.a = new ArrayList();
+        this.b = new ArrayList();
     }
 
-    @Override // ep
-    public final void c(Object obj, float f) {
-        byte b = this.b;
-        ju1 ju1Var = this.c;
-        switch (b) {
-            case 0:
-                ((yb7) obj).e = f;
-                View view = ju1Var.c.U.fragmentView;
-                if (view != null) {
-                    view.invalidate();
-                    break;
-                }
-                break;
-            case 1:
-                ((yb7) obj).g = f;
-                View view2 = ju1Var.c.U.fragmentView;
-                if (view2 != null) {
-                    view2.invalidate();
-                    break;
-                }
-                break;
-            default:
-                ((yb7) obj).f = f;
-                View view3 = ju1Var.c.U.fragmentView;
-                if (view3 != null) {
-                    view3.invalidate();
-                    break;
-                }
-                break;
-        }
+    public final void a() {
+        ArrayList arrayList = this.a;
+        arrayList.clear();
+        wu1 wu1Var = this.c;
+        arrayList.add(wu1Var.d2);
+        arrayList.add(wu1Var.E0);
+        arrayList.add(wu1Var.d0);
+        arrayList.add(wu1Var.d4);
+        arrayList.add(wu1Var.b2);
+        arrayList.add(wu1Var.q3);
+        arrayList.add(wu1Var.e0);
+        arrayList.add(wu1Var.C1);
+        arrayList.add(wu1Var.Y);
+        arrayList.add(wu1Var.k2);
+        arrayList.removeAll(Collections.singleton(null));
     }
 
-    @Override // android.util.Property
-    public final Object get(Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.valueOf(((yb7) obj).e);
-            case 1:
-                return Float.valueOf(((yb7) obj).g);
-            default:
-                return Float.valueOf(((yb7) obj).f);
+    @Override // android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        wu1 wu1Var = this.c;
+        wu1Var.Id = true;
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((View) obj).setVisibility(0);
+        }
+        arrayList.clear();
+        wu1Var.Id = false;
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        a();
+        wu1 wu1Var = this.c;
+        wu1Var.Id = true;
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            View view = (View) obj;
+            if (view.getVisibility() == 0) {
+                view.setVisibility(8);
+                this.b.add(view);
+            }
+        }
+        wu1Var.Id = false;
+    }
+
+    @Override // android.view.View
+    public void setTranslationX(float f) {
+        super.setTranslationX(f);
+        a();
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            View view = (View) obj;
+            if (view != null) {
+                view.setTranslationX(f);
+            }
         }
     }
 }

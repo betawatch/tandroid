@@ -1,29 +1,32 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class b4d extends TLObject {
-    public ArrayList<e4d> events = new ArrayList<>();
+public final class b4d extends a2d {
+    public int chat_id;
+    public int date;
+    public int max_date;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "videoMessageDisplayMetadata";
+        return "updateEncryptedMessagesRead";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.events = Vector.deserialize(inputSerializedData, new wxc((byte) 6), z);
+        this.chat_id = inputSerializedData.readInt32(z);
+        this.max_date = inputSerializedData.readInt32(z);
+        this.date = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-735180565);
-        Vector.serialize(outputSerializedData, this.events);
+        outputSerializedData.writeInt32(956179895);
+        outputSerializedData.writeInt32(this.chat_id);
+        outputSerializedData.writeInt32(this.max_date);
+        outputSerializedData.writeInt32(this.date);
     }
 }

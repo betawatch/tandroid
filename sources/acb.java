@@ -1,32 +1,109 @@
 // default package
 
-import j$.util.Objects;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class acb {
-    public final String a;
-    public final String b;
-    public final bcb c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class acb extends FrameLayout {
+    public final un a;
+    public float b;
+    private final Path c;
+    public final /* synthetic */ tcb d;
 
-    public acb(String str, String str2, bcb bcbVar) {
-        this.a = str;
-        this.b = str2;
-        this.c = bcbVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public acb(tcb tcbVar, Context context) {
+        super(context);
+        this.d = tcbVar;
+        this.a = new un(250L, this, t43.h);
+        this.c = new Path();
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float paddingTop;
+        float y;
+        tcb tcbVar = this.d;
+        View[] viewPages = tcbVar.k1.getViewPages();
+        float f = 0.0f;
+        this.b = 0.0f;
+        int i = 0;
+        while (i < viewPages.length) {
+            View view = viewPages[i];
+            if (view != null) {
+                ncb ncbVar = (ncb) view;
+                float i2 = Utilities.i(1.0f - Math.abs(ncbVar.getTranslationX() / ncbVar.getMeasuredWidth()), 1.0f, f);
+                float f2 = this.b;
+                rb9 rb9Var = ncbVar.f;
+                FrameLayout frameLayout = ncbVar.e;
+                l86 l86Var = ncbVar.h;
+                float f3 = (l86Var.t || ncbVar.a == 0) ? pm.q.y : f;
+                for (int i3 = 0; i3 < rb9Var.getChildCount(); i3++) {
+                    View childAt = rb9Var.getChildAt(i3);
+                    if (!l86Var.t) {
+                        if (ncbVar.a != 0) {
+                            if ((childAt.getTag() instanceof Integer) && ((Integer) childAt.getTag()).intValue() == 33) {
+                                paddingTop = childAt.getBottom() + frameLayout.getPaddingTop();
+                                y = childAt.getTranslationY();
+                            } else if ((childAt.getTag() instanceof Integer) && ((Integer) childAt.getTag()).intValue() == 35) {
+                                paddingTop = frameLayout.getPaddingTop();
+                                y = childAt.getY();
+                            }
+                            f3 = y + paddingTop;
+                            break;
+                        }
+                        if (!(childAt instanceof mcb)) {
+                            f3 = Math.min(childAt.getY() + frameLayout.getPaddingTop(), f3);
+                        }
+                    } else {
+                        float y2 = childAt.getY() + frameLayout.getPaddingTop();
+                        float alpha = childAt.getAlpha();
+                        if (y2 < f3) {
+                            f3 = pm.V1(f3, y2, alpha);
+                        }
+                    }
+                }
+                this.b = (f3 * i2) + f2;
+                if (ncbVar.getVisibility() == 0) {
+                    ncbVar.k();
+                }
+            }
+            i++;
+            f = 0.0f;
         }
-        if (!(obj instanceof acb)) {
-            return false;
-        }
-        acb acbVar = (acb) obj;
-        return this.a.equals(acbVar.a) && this.b.equals(acbVar.b) && this.c.equals(acbVar.c);
+        float f4 = this.a.f(false, this.b <= ((float) pm.m) ? 1.0f : 0.0f);
+        float max = Math.max(pm.m, this.b) - (pm.m * f4);
+        this.b = max;
+        RectF rectF = pm.P;
+        rectF.set(tcbVar.v0, max, getWidth() - tcbVar.v0, pm.M(8.0f) + getHeight());
+        float Y1 = pm.Y1(f4, pm.M(14.0f), 0);
+        canvas.drawRoundRect(rectF, Y1, Y1, tcbVar.K1);
+        canvas.save();
+        this.c.rewind();
+        this.c.addRoundRect(rectF, Y1, Y1, Path.Direction.CW);
+        canvas.clipPath(this.c);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b, this.c);
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.b) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        this.d.dismiss();
+        return true;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
     }
 }

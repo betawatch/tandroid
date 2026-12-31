@@ -1,76 +1,37 @@
 // default package
 
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.View;
-import java.util.ArrayList;
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class nza extends GestureDetector.SimpleOnGestureListener {
-    public final /* synthetic */ View a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ oza c;
-    public final /* synthetic */ om0 d;
+public final /* synthetic */ class nza implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ProfileActivity b;
 
-    public nza(om0 om0Var, View view, ArrayList arrayList, oza ozaVar) {
-        this.d = om0Var;
-        this.a = view;
-        this.b = arrayList;
-        this.c = ozaVar;
+    public /* synthetic */ nza(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        int x = (int) motionEvent.getX();
-        int y = (int) motionEvent.getY();
-        View view = this.a;
-        int scrollY = view.getScrollY() + y;
-        int paddingLeft = x - view.getPaddingLeft();
-        int paddingTop = scrollY - view.getPaddingTop();
-        om0 om0Var = this.d;
-        int i = paddingLeft - om0Var.b;
-        int i2 = paddingTop - om0Var.c;
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            if (((kza) obj).getBounds().contains(i, i2)) {
-                om0Var.a = true;
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        om0 om0Var = this.d;
-        if (om0Var.a) {
-            View view = this.a;
-            view.playSoundEffect(0);
-            om0Var.a = false;
-            int x = (int) motionEvent.getX();
-            int scrollY = view.getScrollY() + ((int) motionEvent.getY());
-            int paddingLeft = x - view.getPaddingLeft();
-            int paddingTop = scrollY - view.getPaddingTop();
-            int i = paddingLeft - om0Var.b;
-            int i2 = paddingTop - om0Var.c;
-            ArrayList arrayList = this.b;
-            int size = arrayList.size();
-            int i3 = 0;
-            while (i3 < size) {
-                Object obj = arrayList.get(i3);
-                i3++;
-                kza kzaVar = (kza) obj;
-                if (kzaVar.getBounds().contains(i, i2)) {
-                    this.c.i(kzaVar, i, i2);
-                    return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                dv8 dv8Var = profileActivity.R;
+                if (dv8Var != null) {
+                    dv8Var.m1(14);
+                    profileActivity.H3(false);
+                    break;
                 }
-            }
+                break;
+            default:
+                RectF rectF = ProfileActivity.o7;
+                profileActivity.getClass();
+                profileActivity.presentFragment(new yf1(null));
+                break;
         }
-        return false;
     }
 }

@@ -1,75 +1,63 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class smb implements Comparable, Parcelable {
-    public static final Parcelable.Creator<smb> CREATOR = new y47((byte) 20);
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public final int a;
-    public final int b;
-    public final int c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class smb extends pmb {
+    private int flags;
 
-    static {
-        String str = lbf.a;
-        d = "0";
-        e = "1";
-        f = "2";
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "botInlineResult";
     }
 
-    public smb(Parcel parcel) {
-        this.a = parcel.readInt();
-        this.b = parcel.readInt();
-        this.c = parcel.readInt();
-    }
-
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        smb smbVar = (smb) obj;
-        int i = this.a - smbVar.a;
-        return (i == 0 && (i = this.b - smbVar.b) == 0) ? this.c - smbVar.c : i;
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.id = inputSerializedData.readString(z);
+        this.type = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.title = inputSerializedData.readString(z);
         }
-        if (obj != null && smb.class == obj.getClass()) {
-            smb smbVar = (smb) obj;
-            if (this.a == smbVar.a && this.b == smbVar.b && this.c == smbVar.c) {
-                return true;
-            }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.description = inputSerializedData.readString(z);
         }
-        return false;
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.url = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.thumb = ocd.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.content = ocd.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.send_message = amb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
-    public final int hashCode() {
-        return (((this.a * 31) + this.b) * 31) + this.c;
-    }
-
-    public final String toString() {
-        return this.a + "." + this.b + "." + this.c;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a);
-        parcel.writeInt(this.b);
-        parcel.writeInt(this.c);
-    }
-
-    public smb(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(295067450);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeString(this.id);
+        outputSerializedData.writeString(this.type);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.title);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.description);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeString(this.url);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.thumb.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.content.serializeToStream(outputSerializedData);
+        }
+        this.send_message.serializeToStream(outputSerializedData);
     }
 }

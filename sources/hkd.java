@@ -1,17 +1,37 @@
 // default package
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class hkd extends fkd {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public class hkd extends gkd {
+    public static final int constructor = 1395946908;
+
     @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "stories.albumsNotModified";
+    public String getName() {
+        return "help.premiumPromo";
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1448008427);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.status_text = inputSerializedData.readString(z);
+        this.status_entities = Vector.deserialize(inputSerializedData, new u27((byte) 28), z);
+        this.video_sections = Vector.deserializeString(inputSerializedData, z);
+        this.videos = Vector.deserialize(inputSerializedData, new une((byte) 9), z);
+        this.period_options = Vector.deserialize(inputSerializedData, new mid((byte) 7), z);
+        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(constructor);
+        outputSerializedData.writeString(this.status_text);
+        Vector.serialize(outputSerializedData, this.status_entities);
+        Vector.serializeString(outputSerializedData, this.video_sections);
+        Vector.serialize(outputSerializedData, this.videos);
+        Vector.serialize(outputSerializedData, this.period_options);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

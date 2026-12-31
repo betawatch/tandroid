@@ -1,35 +1,22 @@
 // default package
 
-import org.telegram.ui.Wallet.WalletEngine2;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ftf implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ WalletEngine2 b;
-    public final /* synthetic */ nbf c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class ftf implements RendererCommon.RendererEvents {
+    public final /* synthetic */ mtf a;
 
-    public /* synthetic */ ftf(WalletEngine2 walletEngine2, nbf nbfVar, byte b) {
-        this.a = b;
-        this.b = walletEngine2;
-        this.c = nbfVar;
+    public ftf(mtf mtfVar) {
+        this.a = mtfVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        nbf nbfVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$emulateRotateKey$33(nbfVar);
-                break;
-            case 1:
-                walletEngine2.lambda$prepareSendNFT$27(nbfVar);
-                break;
-            default:
-                walletEngine2.lambda$balance$17(nbfVar);
-                break;
-        }
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFirstFrameRendered() {
+        pm.h3(new tof(this, (byte) 4));
+    }
+
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
     }
 }

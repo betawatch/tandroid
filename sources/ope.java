@@ -1,79 +1,185 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ope implements d05 {
-    public static final ope a;
-    private static final oia descriptor;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import android.widget.TableRow;
+import android.widget.TextView;
 
-    static {
-        ope opeVar = new ope();
-        a = opeVar;
-        yq8 yq8Var = new yq8("com.google.firebase.sessions.Time", opeVar, 3);
-        yq8Var.j("ms", false);
-        yq8Var.j("us", true);
-        yq8Var.j("seconds", true);
-        descriptor = yq8Var;
-    }
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class ope extends FrameLayout {
+    public final TableRow H;
+    public final TextView a;
+    public final TextView b;
+    public final TextView c;
+    public final TextView d;
+    public final TextView e;
+    public final wf0 f;
+    public final wf0 h;
+    public final wue n;
+    public final Paint r;
+    private final Path s;
+    public final RectF w;
+    public final FrameLayout x;
+    public final FrameLayout y;
 
-    @Override // d05
-    public final e46[] a() {
-        rp6 rp6Var = rp6.a;
-        return new e46[]{rp6Var, rp6Var, rp6Var};
-    }
-
-    @Override // e46
-    public final void b(d50 d50Var, Object obj) {
-        qpe qpeVar = (qpe) obj;
-        qpeVar.getClass();
-        oia oiaVar = descriptor;
-        d50 a2 = d50Var.a(oiaVar);
-        long j = qpeVar.a;
-        long j2 = qpeVar.c;
-        long j3 = qpeVar.b;
-        a2.f(oiaVar, 0, j);
-        if (a2.p(oiaVar) || j3 != j * 1000) {
-            a2.f(oiaVar, 1, j3);
+    public ope(Context context, wue wueVar) {
+        super(context);
+        float f;
+        int i;
+        float f2;
+        int i2;
+        boolean z;
+        Paint paint = new Paint();
+        this.r = paint;
+        this.s = new Path();
+        this.w = new RectF();
+        paint.setStyle(Paint.Style.STROKE);
+        this.n = wueVar;
+        TextView b = b(rf6.M0(2131753478, null), false);
+        TextView b2 = b(rf6.M0(2131753134, null), false);
+        TextView b3 = b(rf6.M0(2131753456, null), false);
+        TextView b4 = b(rf6.M0(2131753277, null), false);
+        TextView b5 = b(rf6.M0(2131753495, null), false);
+        TextView b6 = b(null, true);
+        this.a = b6;
+        TextView b7 = b(null, true);
+        this.b = b7;
+        TextView b8 = b(null, false);
+        this.c = b8;
+        TextView b9 = b(null, true);
+        this.d = b9;
+        TextView b10 = b(null, false);
+        this.e = b10;
+        wf0 wf0Var = new wf0(context);
+        this.f = wf0Var;
+        wf0Var.setRoundRadius(pm.M(12.0f));
+        wf0 wf0Var2 = new wf0(context);
+        this.h = wf0Var2;
+        wf0Var2.setRoundRadius(pm.M(12.0f));
+        TableRow tableRow = new TableRow(context);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.x = frameLayout;
+        boolean z2 = rf6.a0;
+        if (z2) {
+            i = 5;
+            f = 0.0f;
+        } else {
+            f = 12.0f;
+            i = 3;
         }
-        if (a2.p(oiaVar) || j2 != j / 1000) {
-            a2.f(oiaVar, 2, j2);
+        frameLayout.addView(wf0Var, g2i.d(24, 24.0f, i, f, 0.0f, z2 ? 12.0f : 0.0f, 0.0f));
+        boolean z3 = rf6.a0;
+        frameLayout.addView(b6, g2i.d(-2, -2.0f, (z3 ? 5 : 3) | 16, z3 ? 0.0f : 29.0f, 0.0f, z3 ? 29.0f : 0.0f, 0.0f));
+        TableRow.LayoutParams layoutParams = new TableRow.LayoutParams(-2, -2, rf6.a0 ? 1.0f : 0.0f);
+        layoutParams.gravity = 16;
+        if (rf6.a0) {
+            tableRow.addView(frameLayout, layoutParams);
+            tableRow.addView(b, new TableRow.LayoutParams(-2, -2));
+        } else {
+            tableRow.addView(b, new TableRow.LayoutParams(-2, -2));
+            tableRow.addView(frameLayout, layoutParams);
         }
-        a2.l(oiaVar);
+        frameLayout.setPadding(0, pm.M(6.0f), 0, pm.M(6.0f));
+        TableRow tableRow2 = new TableRow(context);
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        this.y = frameLayout2;
+        boolean z4 = rf6.a0;
+        if (z4) {
+            i2 = 5;
+            f2 = 0.0f;
+        } else {
+            f2 = 12.0f;
+            i2 = 3;
+        }
+        frameLayout2.addView(wf0Var2, g2i.d(24, 24.0f, i2, f2, 0.0f, z4 ? 12.0f : 0.0f, 0.0f));
+        boolean z5 = rf6.a0;
+        frameLayout2.addView(b7, g2i.d(-2, -2.0f, (z5 ? 5 : 3) | 16, z5 ? 0.0f : 29.0f, 0.0f, z5 ? 29.0f : 0.0f, 0.0f));
+        TableRow.LayoutParams layoutParams2 = new TableRow.LayoutParams(-2, -2, rf6.a0 ? 1.0f : 0.0f);
+        layoutParams2.gravity = 16;
+        if (rf6.a0) {
+            tableRow2.addView(frameLayout2, layoutParams2);
+            tableRow2.addView(b2, new TableRow.LayoutParams(-2, -2));
+        } else {
+            tableRow2.addView(b2, new TableRow.LayoutParams(-2, -2));
+            tableRow2.addView(frameLayout2, layoutParams2);
+        }
+        frameLayout2.setPadding(0, pm.M(6.0f), 0, pm.M(6.0f));
+        TableRow tableRow3 = new TableRow(context);
+        if (rf6.a0) {
+            tableRow3.addView(b8, new TableRow.LayoutParams(-2, -2, 1.0f));
+            tableRow3.addView(b3, new TableRow.LayoutParams(-2, -2));
+        } else {
+            tableRow3.addView(b3, new TableRow.LayoutParams(-2, -2));
+            tableRow3.addView(b8, new TableRow.LayoutParams(-2, -2));
+        }
+        TableRow tableRow4 = new TableRow(context);
+        this.H = tableRow4;
+        if (rf6.a0) {
+            tableRow4.addView(b9, new TableRow.LayoutParams(-2, -2, 1.0f));
+            tableRow4.addView(b4, new TableRow.LayoutParams(-2, -2));
+        } else {
+            tableRow4.addView(b4, new TableRow.LayoutParams(-2, -2));
+            tableRow4.addView(b9, new TableRow.LayoutParams(-2, -2));
+        }
+        TableRow tableRow5 = new TableRow(context);
+        if (rf6.a0) {
+            tableRow5.addView(b10, new TableRow.LayoutParams(-2, -2, 1.0f));
+            tableRow5.addView(b5, new TableRow.LayoutParams(-2, -2));
+        } else {
+            tableRow5.addView(b5, new TableRow.LayoutParams(-2, -2));
+            tableRow5.addView(b10, new TableRow.LayoutParams(-2, -2));
+        }
+        mpe mpeVar = new mpe(this, context, wueVar);
+        mpeVar.addView(tableRow);
+        mpeVar.addView(tableRow2);
+        mpeVar.addView(tableRow3);
+        mpeVar.addView(tableRow4);
+        mpeVar.addView(tableRow5);
+        if (rf6.a0) {
+            z = true;
+            mpeVar.setColumnShrinkable(0, true);
+        } else {
+            z = true;
+            mpeVar.setColumnShrinkable(1, true);
+        }
+        addView(mpeVar, g2i.c(-2.0f, -1));
+        mpeVar.setOutlineProvider(new jk((byte) 19));
+        mpeVar.setClipToOutline(z);
+        setPaddingRelative(pm.M(14.0f), pm.M(18.0f), pm.M(14.0f), 0);
     }
 
-    @Override // e46
-    public final Object c(cmi cmiVar) {
-        oia oiaVar = descriptor;
-        cmi a2 = cmiVar.a(oiaVar);
-        int i = 0;
-        long j = 0;
-        long j2 = 0;
-        long j3 = 0;
-        boolean z = true;
-        while (z) {
-            int c = a2.c(oiaVar);
-            if (c == -1) {
-                z = false;
-            } else if (c == 0) {
-                j = a2.h(oiaVar, 0);
-                i |= 1;
-            } else if (c == 1) {
-                j2 = a2.h(oiaVar, 1);
-                i |= 2;
-            } else {
-                if (c != 2) {
-                    throw new v36(c);
-                }
-                j3 = a2.h(oiaVar, 2);
-                i |= 4;
-            }
+    public final TextView b(String str, boolean z) {
+        TextView textView;
+        int i;
+        wue wueVar = this.n;
+        if (z) {
+            textView = new aa6(getContext(), wueVar);
+            bwe.G(textView, ave.D6, wueVar);
+            i = ave.g5;
+        } else {
+            textView = new TextView(getContext());
+            i = ave.d5;
         }
-        a2.o(oiaVar);
-        return new qpe(i, j, j2, j3);
-    }
-
-    @Override // e46
-    public final oia d() {
-        return descriptor;
+        bwe.X(textView, i, wueVar);
+        textView.setTextSize(1, 14.0f);
+        if (!z) {
+            textView.setGravity(rf6.a0 ? 5 : 3);
+        }
+        if (str == null) {
+            textView.setSingleLine(true);
+            textView.setEllipsize(TextUtils.TruncateAt.END);
+            textView.setPadding(pm.M(14.0f), 0, pm.M(14.0f), 0);
+            return textView;
+        }
+        textView.setTypeface(pm.o());
+        textView.setText(str);
+        bwe.h(ave.Y6, wueVar, textView);
+        textView.setPadding(pm.M(rf6.a0 ? 32.0f : 12.0f), pm.M(11.0f), pm.M(rf6.a0 ? 12.0f : 32.0f), pm.M(11.0f));
+        return textView;
     }
 }

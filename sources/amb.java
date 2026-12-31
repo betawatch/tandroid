@@ -1,96 +1,87 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.View;
-import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class amb extends hp5 {
-    public final /* synthetic */ lmb d;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public abstract class amb extends TLObject {
+    public String address;
+    public ArrayList<fec> entities = new ArrayList<>();
+    public String first_name;
+    public lyb geo;
+    public int heading;
+    public boolean invert_media;
+    public String last_name;
+    public String message;
+    public boolean no_webpage;
+    public int period;
+    public String phone_number;
+    public String provider;
+    public int proximity_notification_radius;
+    public TLRPC.ReplyMarkup reply_markup;
+    public trc rich_message;
+    public String title;
+    public String vcard;
+    public String venue_id;
+    public String venue_type;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public amb(lmb lmbVar, Context context) {
-        super(context);
-        this.d = lmbVar;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        lmb lmbVar = this.d;
-        tg8 currentPeerView = lmbVar.r0.getCurrentPeerView();
-        dea deaVar = lmbVar.x;
-        if (deaVar != null && currentPeerView != null) {
-            ag8 ag8Var = currentPeerView.G0;
-            deaVar.setOffset(lmbVar.i0);
-            float f = lmbVar.x.f;
-            bmb bmbVar = lmbVar.r0;
-            if (f == 1.0f) {
-                bmbVar.setVisibility(4);
-            } else {
-                bmbVar.setVisibility(0);
-            }
-            lmbVar.r0.B();
-            float top = ag8Var.getTop() + currentPeerView.getTop();
-            float f2 = lmbVar.x.f;
-            getMeasuredHeight();
-            getMeasuredHeight();
-            if (ag8Var.getMeasuredHeight() > 0) {
-                lmbVar.t1 = ag8Var.getMeasuredHeight();
-            }
-            float V1 = nm.V1(1.0f, lmbVar.x.n / lmbVar.t1, f2);
-            lmbVar.r0.setPivotY(top);
-            lmbVar.r0.setPivotX(getMeasuredWidth() / 2.0f);
-            lmbVar.r0.setScaleX(V1);
-            lmbVar.r0.setScaleY(V1);
-            currentPeerView.z2 = true;
-            if (lmbVar.i0 == 0.0f) {
-                currentPeerView.M0(0.0f, 0.0f, null);
-            } else {
-                currentPeerView.M0(f2, V1, lmbVar.x.getCrossfadeToImage());
-            }
-            currentPeerView.invalidate();
-            currentPeerView.c1.b = (int) nm.V1(10.0f, 6.0f / r6, lmbVar.x.f);
-            ag8Var.invalidateOutline();
-            lmbVar.r0.setTranslationY((lmbVar.x.b - top) * f2);
+    public static amb a(InputSerializedData inputSerializedData, int i, boolean z) {
+        amb lmbVar;
+        amb embVar;
+        switch (i) {
+            case -2137335386:
+                lmbVar = new lmb();
+                break;
+            case -1970903652:
+                lmbVar = new jmb();
+                break;
+            case -1937807902:
+                lmbVar = new nmb();
+                break;
+            case -1222451611:
+                lmbVar = new gmb();
+                break;
+            case -1163823052:
+                lmbVar = new omb();
+                break;
+            case 85477117:
+                lmbVar = new fmb();
+                break;
+            case 174161531:
+                lmbVar = new mmb();
+                break;
+            case 175419739:
+                lmbVar = new cmb();
+                break;
+            case 416402882:
+                lmbVar = new dmb();
+                break;
+            case 894081801:
+                lmbVar = new imb();
+                break;
+            case 904770772:
+                embVar = new emb();
+                embVar.vcard = "";
+                lmbVar = embVar;
+                break;
+            case 982505656:
+                lmbVar = new hmb();
+                break;
+            case 1130767150:
+                embVar = new kmb();
+                embVar.venue_type = "";
+                lmbVar = embVar;
+                break;
+            case 1984755728:
+                lmbVar = new bmb();
+                break;
+            default:
+                lmbVar = null;
+                break;
         }
-        if (currentPeerView != null) {
-            lmbVar.g1.setTranslationY(((currentPeerView.G0.getY() + currentPeerView.getY()) - lmbVar.g1.getTop()) - nm.M(4.0f));
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i2);
-        lmb lmbVar = this.d;
-        if (!lmbVar.b || lmbVar.c) {
-            View rootView = getRootView();
-            Rect rect = nm.Q;
-            getWindowVisibleDisplayFrame(rect);
-            int i3 = 0;
-            if (rect.bottom != 0 || rect.top != 0) {
-                i3 = Math.max(0, ((rootView.getHeight() - (rect.top != 0 ? nm.m : 0)) - nm.s1(rootView)) - (rect.bottom - rect.top));
-            }
-            lmbVar.g(i3);
-            size += lmbVar.t0;
-        }
-        int size2 = View.MeasureSpec.getSize(i);
-        int i4 = (int) ((size2 * 16.0f) / 9.0f);
-        bmb bmbVar = lmbVar.r0;
-        if (size > i4) {
-            bmbVar.getLayoutParams().width = -1;
-            size = i4;
-        } else {
-            int i5 = (int) ((size / 16.0f) * 9.0f);
-            bmbVar.getLayoutParams().width = i5;
-            size2 = i5;
-        }
-        lmbVar.C0.getLayoutParams().height = size + 1;
-        lmbVar.C0.getLayoutParams().width = size2;
-        ((FrameLayout.LayoutParams) lmbVar.C0.getLayoutParams()).topMargin = nm.m;
-        super.onMeasure(i, i2);
+        return (amb) TLObject.TLdeserialize("BotInlineMessage", lmbVar, inputSerializedData, i, z);
     }
 }

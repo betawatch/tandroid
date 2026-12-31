@@ -1,177 +1,105 @@
 // default package
 
-import android.os.Binder;
-import android.os.Bundle;
-import android.os.Trace;
-import android.util.SparseIntArray;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.LaunchActivity;
+import android.view.TextureView;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class bx implements Runnable {
-    public static final /* synthetic */ bx b = new bx(14);
+public final class bx extends VideoPlayerHolderBase {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public bx(q8b q8bVar, int i) {
-        this.a = (byte) 1;
+    public /* synthetic */ bx(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
+    public final boolean needRepeat() {
         switch (this.a) {
             case 0:
+                return true;
             case 1:
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-                return;
-            case 6:
-                ArrayList arrayList = ls3.j;
-                if (arrayList == null || arrayList.isEmpty()) {
-                    ls3.j = null;
-                    return;
-                }
-                ArrayList arrayList2 = ls3.j;
-                ls3.j = null;
-                if (ls3.k == null) {
-                    int max = Math.max(1, Runtime.getRuntime().availableProcessors());
-                    ls3 ls3Var = new ls3();
-                    ls3Var.a = new ArrayList(10);
-                    ls3Var.b = new SparseIntArray();
-                    ls3Var.c = new ArrayList(10);
-                    ls3Var.i = new o1(ls3Var, (byte) 28);
-                    ls3Var.d = max;
-                    ls3Var.f = Utilities.b.nextInt();
-                    ls3.k = ls3Var;
-                }
-                Utilities.e.b(new kg(arrayList2, (byte) 4));
-                return;
-            case 7:
-                try {
-                    int i = tze.a;
-                    Trace.beginSection("EmojiCompat.EmojiCompatInitializer.run");
-                    if (d14.j != null) {
-                        d14.a().c();
-                    }
-                    Trace.endSection();
-                    return;
-                } catch (Throwable th) {
-                    int i2 = tze.a;
-                    Trace.endSection();
-                    throw th;
-                }
-            case 8:
-                return;
-            case 9:
-                ConcurrentHashMap concurrentHashMap = MediaController.N1;
-                return;
-            case 10:
-                Utilities.b.nextInt();
-                b95[] b95VarArr = mgb.a;
-                ex7.f(t9f.w0).k(2, 0);
-                nm.i3(mgb.o, 1000L);
-                LaunchActivity.R().getFragmentView();
-                return;
-            case 11:
-                yle.j = false;
-                yle.l(false);
-                return;
-            case 12:
-                yle.k = false;
-                yle.l(true);
-                return;
-            case 13:
-                amf amfVar = amf.X;
-                if (amfVar != null) {
-                    zlf zlfVar = amfVar.b;
-                    int i3 = zlf.h;
-                    nm.r(zlfVar.f.R);
-                    return;
-                }
-                return;
-            case 14:
-            case 15:
-            case 16:
-            case 17:
-            case 18:
-            case 19:
-            case 20:
-            case 21:
+                return !((ql2) this.b).p.r0;
             default:
-                return;
+                return super.needRepeat();
         }
     }
 
-    public /* synthetic */ bx(n73 n73Var, String str, Bundle bundle, byte b2) {
-        this.a = b2;
+    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
+    public final void onRenderedFirstFrame() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                cx cxVar = (cx) obj;
+                super.onRenderedFirstFrame();
+                if (!this.firstFrameRendered) {
+                    this.firstFrameRendered = true;
+                    cxVar.n.setAlpha(1.0f);
+                    wlc wlcVar = cxVar.P;
+                    if (wlcVar != null) {
+                        gm5 gm5Var = cxVar.a;
+                        bm6 bm6Var = gm5Var.H;
+                        long j = wlcVar.video_id;
+                        dx a = dx.a(gm5Var.x, cxVar);
+                        cxVar.c(a);
+                        bm6Var.k(j, a);
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                ql2 ql2Var = (ql2) obj;
+                ql2Var.f = true;
+                ql2Var.p.invalidate();
+                break;
+            default:
+                sof sofVar = (sof) obj;
+                TextureView textureView = sofVar.R;
+                if (textureView != null && !sofVar.N) {
+                    textureView.setAlpha(0.0f);
+                    textureView.animate().alpha(1.0f).setListener(new msa(this, (byte) 28)).setDuration(200L);
+                    break;
+                }
+                break;
+        }
     }
 
-    public /* synthetic */ bx(Binder binder, Object obj, byte b2) {
-        this.a = b2;
+    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
+    public final void onStateChanged(boolean z, int i) {
+        switch (this.a) {
+            case 2:
+                sof sofVar = (sof) this.b;
+                bx bxVar = sofVar.P;
+                if (bxVar != null) {
+                    if (i != 4) {
+                        if (i == 1) {
+                            bxVar.play();
+                            break;
+                        }
+                    } else {
+                        bxVar.seekTo(0L);
+                        sofVar.P.play();
+                        break;
+                    }
+                }
+                break;
+            default:
+                super.onStateChanged(z, i);
+                break;
+        }
     }
 
-    public /* synthetic */ bx(Object obj, byte b2) {
-        this.a = b2;
-    }
-
-    public /* synthetic */ bx(byte b2) {
-        this.a = b2;
-    }
-
-    public bx(n73 n73Var, int i, Bundle bundle) {
-        this.a = (byte) 2;
-    }
-
-    private final void a() {
-    }
-
-    private final void b() {
-    }
-
-    private final void c() {
-    }
-
-    private final void d() {
-    }
-
-    private final void e() {
-    }
-
-    private final void f() {
-    }
-
-    private final void g() {
-    }
-
-    private final /* synthetic */ void h() {
-    }
-
-    private final void i() {
-    }
-
-    private final void j() {
-    }
-
-    private final void k() {
-    }
-
-    private final void l() {
-    }
-
-    private final void m() {
-    }
-
-    private final void n() {
-    }
-
-    private final void o() {
-    }
-
-    private final void p() {
+    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
+    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
+        switch (this.a) {
+            case 1:
+                pm.h3(new pl2(this, i, i2, i3, (byte) 0));
+                break;
+            default:
+                super.onVideoSizeChanged(i, i2, i3, f);
+                break;
+        }
     }
 }

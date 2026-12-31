@@ -1,19 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class sxg implements s08 {
-    public static final sxg a = new sxg();
+public final class sxg {
+    public static final sxg a;
+    public static final /* synthetic */ sxg[] b;
 
     static {
-        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)), 3)), 4)), 5)), 6)));
+        sxg sxgVar = new sxg("DEFAULT", 0);
+        a = sxgVar;
+        b = new sxg[]{sxgVar, new sxg("SIGNED", 1), new sxg("FIXED", 2)};
     }
 
-    @Override // s64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static sxg[] values() {
+        return (sxg[]) b.clone();
     }
 }

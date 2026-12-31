@@ -1,35 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class gsh extends a8h {
-    private static final gsh zzb;
-    private int zzd;
-    private int zze;
+public final class gsh implements lw7 {
+    public static final gsh a = new gsh();
 
     static {
-        gsh gshVar = new gsh();
-        zzb = gshVar;
-        a8h.k(gsh.class, gshVar);
+        emg.o(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, new rwg(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    @Override // a8h
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new qgh(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", wwg.g});
-        }
-        if (i2 == 3) {
-            return new gsh();
-        }
-        if (i2 == 4) {
-            return new cvg(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
         throw null;
     }

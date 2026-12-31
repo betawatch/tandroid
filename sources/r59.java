@@ -1,75 +1,82 @@
 // default package
 
-import android.graphics.RectF;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.Stories.ProfileStoriesView;
+import android.util.Log;
+import java.io.File;
+import java.io.IOException;
+import java.nio.charset.Charset;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class r59 {
-    public final int a;
-    public final ImageReceiver b;
-    public int c;
-    public boolean d;
-    public float e;
-    public final sn f;
-    public final sn g;
-    public final sn h;
-    public float i;
-    public float j;
-    public float k;
-    public final boolean l;
-    public final RectF m;
-    public final RectF n;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class r59 implements re4 {
+    public static final Charset c = Charset.forName("UTF-8");
+    public final File a;
+    public q59 b;
 
-    public r59(ProfileStoriesView profileStoriesView, TL_stories.StoryItem storyItem) {
-        TLRPC.Photo photo;
-        ArrayList<TLRPC.PhotoSize> arrayList;
-        sd0 sd0Var = new sd0((ule) null);
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.b = imageReceiver;
-        this.c = 0;
-        this.d = false;
-        this.e = 1.0f;
-        i63 i63Var = i63.h;
-        this.f = new sn(420L, profileStoriesView, i63Var);
-        this.g = new sn(420L, profileStoriesView, i63Var);
-        this.h = new sn(420L, profileStoriesView, i63Var);
-        this.m = new RectF();
-        this.n = new RectF();
-        this.a = storyItem.id;
-        imageReceiver.o0(nm.M(200.0f));
-        imageReceiver.n0(profileStoriesView);
-        this.l = storyItem.media instanceof TLRPC.TL_messageMediaVideoStream;
-        if (profileStoriesView.y) {
-            imageReceiver.H();
-        }
-        b95[] b95VarArr = mgb.a;
-        TLRPC.MessageMedia messageMedia = storyItem.media;
-        if (messageMedia instanceof TLRPC.TL_messageMediaVideoStream) {
-            TLObject f2 = mk7.w1(imageReceiver.d).f2(storyItem.dialogId);
-            sd0Var.n(f2);
-            imageReceiver.S(f2, sd0Var, null);
-            return;
-        }
-        if (messageMedia != null) {
-            TLRPC.Document document = messageMedia.document;
-            if (document != null) {
-                imageReceiver.X(au5.c(pg4.y(document.thumbs, nm.M(25.0f), false, null, true), storyItem.media.document), "25_25", null, null, zt5.i(storyItem.media.document.thumbs), 0L, null, storyItem, 0);
-                return;
+    public r59(File file) {
+        this.a = file;
+    }
+
+    @Override // re4
+    public final void b() {
+        rn2.b(this.b, "There was a problem closing the Crashlytics log file.");
+        this.b = null;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:18:0x006f  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x007c  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x0084 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0071  */
+    @Override // re4
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final String c() {
+        wg0 wg0Var;
+        byte[] bArr;
+        File file = this.a;
+        if (file.exists()) {
+            if (this.b == null) {
+                try {
+                    this.b = new q59(file);
+                } catch (IOException e) {
+                    Log.e("FirebaseCrashlytics", "Could not open log file: " + file, e);
+                }
             }
-            photo = messageMedia.photo;
-        } else {
-            photo = null;
+            q59 q59Var = this.b;
+            if (q59Var != null) {
+                int[] iArr = {0};
+                int i = 16;
+                if (q59Var.c != 0) {
+                    n59 n59Var = q59Var.e;
+                    int i2 = n59Var.b;
+                    int i3 = q59Var.d.b;
+                    int i4 = n59Var.c;
+                    i = i2 >= i3 ? 16 + (i2 - i3) + 4 + i4 : (((i2 + 4) + i4) + q59Var.b) - i3;
+                }
+                byte[] bArr2 = new byte[i];
+                try {
+                    q59Var.a(new k49(bArr2, iArr, (byte) 1));
+                } catch (IOException e2) {
+                    Log.e("FirebaseCrashlytics", "A problem occurred while reading the Crashlytics log file.", e2);
+                }
+                wg0Var = new wg0(iArr[0], bArr2);
+                if (wg0Var != null) {
+                    bArr = null;
+                } else {
+                    int i5 = wg0Var.b;
+                    bArr = new byte[i5];
+                    System.arraycopy(wg0Var.a, 0, bArr, 0, i5);
+                }
+                if (bArr == null) {
+                    return new String(bArr, c);
+                }
+                return null;
+            }
         }
-        if (photo == null || (arrayList = photo.sizes) == null) {
-            imageReceiver.f();
-        } else {
-            imageReceiver.W(null, null, au5.i(pg4.y(arrayList, nm.M(25.0f), false, null, true), photo), "25_25", null, null, zt5.i(photo.sizes), 0L, null, storyItem, 0);
+        wg0Var = null;
+        if (wg0Var != null) {
+        }
+        if (bArr == null) {
         }
     }
 }

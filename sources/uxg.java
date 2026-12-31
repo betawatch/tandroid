@@ -1,16 +1,30 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public abstract class uxg {
-    public static String a(String str) {
-        List list = null;
-        if (str != null) {
-            return i2i.a(new i2i(str, list));
+public final class uxg extends vgf {
+    public static final Object c = new Object();
+    public Object b;
+
+    public uxg(Object obj) {
+        super((byte) 10);
+        this.b = obj;
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.b != c;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        Object obj = this.b;
+        Object obj2 = c;
+        if (obj != obj2) {
+            this.b = obj2;
+            return obj;
         }
-        ej6.j("applicationId cannot be null");
+        c85.o();
         return null;
     }
 }

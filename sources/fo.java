@@ -1,56 +1,90 @@
 // default package
 
+import android.animation.ObjectAnimator;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import java.util.ArrayList;
-import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class fo extends np4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class fo {
+    public static final eo h = new eo("progress", (byte) 0);
+    public final TextPaint c;
+    public ObjectAnimator d;
+    public final hc2 g;
+    public final ArrayList a = new ArrayList();
+    public final ArrayList b = new ArrayList();
+    public float e = 0.0f;
+    public int f = 1;
 
-    public /* synthetic */ fo(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public fo(hc2 hc2Var, TextPaint textPaint) {
+        this.c = textPaint;
+        this.g = hc2Var;
     }
 
-    @Override // np4
-    public final float a(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                Integer num = (Integer) obj;
-                int intValue = num.intValue();
-                ArrayList arrayList = ((AnimatedPhoneNumberEditText) obj2).a2;
-                if (intValue < arrayList.size()) {
-                    return ((Float) arrayList.get(num.intValue())).floatValue() * 100.0f;
-                }
-                return 0.0f;
-            default:
-                return ((pp4) obj2).a;
+    public final int a() {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        float f = 0.0f;
+        for (int i = 0; i < size; i++) {
+            f += ((StaticLayout) arrayList.get(i)).getLineWidth(0);
         }
+        return (int) Math.ceil(f);
     }
 
-    @Override // np4
-    public final void b(Object obj, float f) {
-        byte b = this.a;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                Integer num = (Integer) obj;
-                int intValue = num.intValue();
-                AnimatedPhoneNumberEditText animatedPhoneNumberEditText = (AnimatedPhoneNumberEditText) obj2;
-                ArrayList arrayList = animatedPhoneNumberEditText.a2;
-                if (intValue < arrayList.size()) {
-                    arrayList.set(num.intValue(), Float.valueOf(f / 100.0f));
-                    animatedPhoneNumberEditText.invalidate();
-                    break;
+    public final void b(int i, boolean z) {
+        float f;
+        ArrayList arrayList;
+        int i2 = this.f;
+        ArrayList arrayList2 = this.a;
+        if (i2 != i || arrayList2.isEmpty()) {
+            ObjectAnimator objectAnimator = this.d;
+            if (objectAnimator != null) {
+                objectAnimator.cancel();
+                this.d = null;
+            }
+            ArrayList arrayList3 = this.b;
+            arrayList3.clear();
+            arrayList3.addAll(arrayList2);
+            arrayList2.clear();
+            Locale locale = Locale.US;
+            String valueOf = String.valueOf(this.f);
+            String valueOf2 = String.valueOf(i);
+            boolean z2 = i > this.f;
+            this.f = i;
+            float f2 = 0.0f;
+            this.e = 0.0f;
+            int i3 = 0;
+            while (i3 < valueOf2.length()) {
+                int i4 = i3 + 1;
+                String substring = valueOf2.substring(i3, i4);
+                String substring2 = (arrayList3.isEmpty() || i3 >= valueOf.length()) ? null : valueOf.substring(i3, i4);
+                if (substring2 == null || !substring2.equals(substring)) {
+                    f = f2;
+                    arrayList = arrayList3;
+                    arrayList2.add(new StaticLayout(substring, this.c, (int) Math.ceil(r14.measureText(substring)), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false));
+                } else {
+                    arrayList2.add((StaticLayout) arrayList3.get(i3));
+                    arrayList3.set(i3, null);
+                    f = f2;
+                    arrayList = arrayList3;
                 }
-                break;
-            default:
-                ((pp4) obj2).a = f;
-                break;
+                f2 = f;
+                i3 = i4;
+                arrayList3 = arrayList;
+            }
+            float f3 = f2;
+            ArrayList arrayList4 = arrayList3;
+            if (z && !arrayList4.isEmpty()) {
+                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, h, z2 ? -1.0f : 1.0f, f3);
+                this.d = ofFloat;
+                ofFloat.setDuration(150L);
+                this.d.addListener(new g0(this, (byte) 9));
+                this.d.start();
+            }
+            this.g.invalidate();
         }
     }
 }

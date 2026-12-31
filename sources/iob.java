@@ -1,38 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class iob extends lob {
-    public final lob c;
-    public final Object[][] d;
-    public final lob[] e;
-    public final lob f;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-    public iob(lob lobVar, Object[][] objArr, lob[] lobVarArr, lob lobVar2) {
-        this.c = lobVar;
-        this.d = objArr;
-        this.e = lobVarArr;
-        this.f = lobVar2;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class iob extends tnb {
+    public String new_value;
+    public String prev_value;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channelAdminLogEventActionChangeUsername";
     }
 
-    @Override // lob
-    public final Object c(m25 m25Var) {
-        Object c = this.c.c(m25Var);
-        if (c != null) {
-            int i = 0;
-            while (true) {
-                Object[][] objArr = this.d;
-                if (i >= objArr.length) {
-                    break;
-                }
-                for (Object obj : objArr[i]) {
-                    if (lob.b(c, obj)) {
-                        return this.e[i].c(m25Var);
-                    }
-                }
-                i++;
-            }
-        }
-        return this.f.c(m25Var);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.prev_value = inputSerializedData.readString(z);
+        this.new_value = inputSerializedData.readString(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1783299128);
+        outputSerializedData.writeString(this.prev_value);
+        outputSerializedData.writeString(this.new_value);
     }
 }

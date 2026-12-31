@@ -1,34 +1,30 @@
 // default package
 
-import android.content.DialogInterface;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class lkb implements DialogInterface.OnDismissListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rlb b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class lkb extends ikb {
+    public String tone;
 
-    public /* synthetic */ lkb(rlb rlbVar, byte b) {
-        this.a = b;
-        this.b = rlbVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "aiComposeToneDefault";
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        rlb rlbVar = this.b;
-        switch (b) {
-            case 0:
-                rlbVar.b1.x(3, false);
-                rlbVar.u0 = null;
-                break;
-            default:
-                hlb hlbVar = rlbVar.b1;
-                if (hlbVar != null) {
-                    hlbVar.x(4, false);
-                    break;
-                }
-                break;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.tone = inputSerializedData.readString(z);
+        this.emoji_id = inputSerializedData.readInt64(z);
+        this.title = inputSerializedData.readString(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1683135468);
+        outputSerializedData.writeString(this.tone);
+        outputSerializedData.writeInt64(this.emoji_id);
+        outputSerializedData.writeString(this.title);
     }
 }

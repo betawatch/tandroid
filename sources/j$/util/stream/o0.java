@@ -3,9 +3,9 @@ package j$.util.stream;
 import j$.util.Spliterator;
 import java.util.function.DoubleConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class o0 extends s0 implements k5 {
+public final class o0 extends s0 implements m5 {
     public final DoubleConsumer b;
 
     public o0(DoubleConsumer doubleConsumer, boolean z) {
@@ -13,18 +13,18 @@ public final class o0 extends s0 implements k5 {
         this.b = doubleConsumer;
     }
 
-    @Override // j$.util.stream.k5
+    @Override // j$.util.stream.m5
     public final /* synthetic */ void C(Double d) {
-        w3.e(this, d);
+        x3.e(this, d);
     }
 
-    @Override // j$.util.stream.h8
+    @Override // j$.util.stream.l8
     public final Object a(a aVar, Spliterator spliterator) {
         aVar.Q(spliterator, this);
         return null;
     }
 
-    @Override // j$.util.stream.s0, j$.util.stream.n5, j$.util.stream.k5, java.util.function.DoubleConsumer
+    @Override // j$.util.stream.s0, j$.util.stream.p5
     public final void accept(double d) {
         this.b.accept(d);
     }
@@ -33,7 +33,7 @@ public final class o0 extends s0 implements k5 {
         return j$.time.a.b(this, doubleConsumer);
     }
 
-    @Override // j$.util.stream.h8
+    @Override // j$.util.stream.l8
     public final /* bridge */ /* synthetic */ Object b(a aVar, Spliterator spliterator) {
         d(aVar, spliterator);
         return null;

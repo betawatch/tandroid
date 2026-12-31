@@ -1,33 +1,32 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
 public final class uae extends TLMethod {
-    public y6c call;
-    public boolean can_self_unmute;
-    private int flags;
+    public ArrayList<Long> roots;
+    public int version;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (hjd) TLObject.TLdeserialize("phone.exportedGroupCallInvite", 541839704 != i ? null : new hjd(), inputSerializedData, i, z);
+        return Vector.TLDeserialize(inputSerializedData, i, z, new une((byte) 9));
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "phone.exportGroupCallInvite";
+        return "messages.getMapPacks";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-425040769);
-        int flag = TLObject.setFlag(this.flags, 1, this.can_self_unmute);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.call.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-530863222);
+        outputSerializedData.writeInt32(this.version);
+        Vector.serializeLong(outputSerializedData, this.roots);
     }
 }

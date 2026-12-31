@@ -1,63 +1,53 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.view.ViewGroup;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class v5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ a b;
+public final class v5 extends t6 {
+    public final /* synthetic */ a h;
 
-    public /* synthetic */ v5(a aVar, byte b) {
-        this.a = b;
-        this.b = aVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public v5(a aVar, Context context, a aVar2) {
+        super(context, aVar2);
+        this.h = aVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 0:
-                a aVar = this.b;
-                AnimatorSet animatorSet = aVar.T;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    aVar.T = null;
-                    break;
-                }
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        a aVar = this.h;
+        Paint paint = aVar.Q0;
+        Rect rect = aVar.R0;
+        if (aVar.P0 && this.a && aVar.x != 0) {
+            rect.set(0, 0, getMeasuredWidth(), getMeasuredHeight());
+            paint.setColor(aVar.x);
+            aVar.O0.b(canvas, 0.0f, rect, paint);
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        super.setAlpha(f);
+        a aVar = this.h;
+        aVar.invalidate();
+        Runnable runnable = aVar.h1;
+        if (runnable != null) {
+            runnable.run();
         }
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        a aVar = this.b;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = aVar.T;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    aVar.T = null;
-                    aVar.J.setVisibility(4);
-                    break;
-                }
-                break;
-            default:
-                bwa bwaVar = aVar.n[1];
-                if (bwaVar != null && bwaVar.getParent() != null) {
-                    ((ViewGroup) aVar.n[1].getParent()).removeView(aVar.n[1]);
-                }
-                aVar.S0.J(aVar.n[1]);
-                aVar.n[1] = null;
-                aVar.m1 = false;
-                Object[] objArr = aVar.k0;
-                aVar.T((String) objArr[0], ((Integer) objArr[1]).intValue(), (Runnable) aVar.k0[2]);
-                break;
+    @Override // android.view.View
+    public final void setBackgroundColor(int i) {
+        a aVar = this.h;
+        aVar.x = i;
+        if (aVar.P0) {
+            return;
         }
+        super.setBackgroundColor(i);
     }
 }

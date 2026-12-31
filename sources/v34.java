@@ -1,69 +1,163 @@
 // default package
 
-import android.view.MotionEvent;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.os.SystemClock;
+import android.util.Property;
+import android.view.View;
+import android.view.ViewConfiguration;
+import android.widget.FrameLayout;
+import android.widget.HorizontalScrollView;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class v34 extends v4f {
-    public final /* synthetic */ u54 b;
+public class v34 extends hc9 {
+    public final byte a;
+    public boolean b;
+    public final /* synthetic */ w34 c;
 
-    public v34(u54 u54Var) {
-        this.b = u54Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public v34(w34 w34Var, int i) {
+        this.c = w34Var;
+        this.a = i;
     }
 
-    @Override // v4f
-    public final boolean a() {
-        return this.b.x1.b();
-    }
-
-    @Override // v4f
-    public final String[] b() {
-        return this.b.a1;
-    }
-
-    @Override // v4f
-    public final boolean c() {
-        return this.b.x1.e();
-    }
-
-    @Override // v4f
-    public final boolean d(qx qxVar, MotionEvent motionEvent) {
-        oy2 e = oy2.e();
-        u54 u54Var = this.b;
-        u54Var.getMeasuredHeight();
-        return e.h(motionEvent, qxVar, u54Var.j2, u54Var.d2);
-    }
-
-    @Override // v4f
-    public final boolean e(qx qxVar, c99 c99Var, MotionEvent motionEvent) {
-        oy2 e = oy2.e();
-        u54 u54Var = this.b;
-        u54Var.getMeasuredHeight();
-        return e.i(motionEvent, qxVar, c99Var, u54Var.j2, u54Var.d2);
-    }
-
-    @Override // v4f
-    public final void f(int i, Object obj, TLRPC.Document document, boolean z) {
-        this.b.x1.w(null, document, null, obj, null, z, i);
-    }
-
-    @Override // v4f
-    public final void g(juc jucVar, boolean z) {
-        u54 u54Var = this.b;
-        u54Var.x1.m(jucVar);
-        if (z) {
-            u54Var.Y(true);
+    @Override // hc9
+    public void a(RecyclerView recyclerView, int i) {
+        ObjectAnimator objectAnimator;
+        o14 o14Var;
+        int i2;
+        final w34 w34Var = this.c;
+        ObjectAnimator[] objectAnimatorArr = w34Var.V0;
+        nc9 nc9Var = recyclerView.getLayoutManager().e;
+        if (nc9Var != null && nc9Var.e) {
+            this.b = true;
+            return;
         }
+        final byte b = this.a;
+        if (i != 0) {
+            if (i == 1) {
+                if (w34Var.N0) {
+                    w34Var.N0 = false;
+                }
+                if (b == 0) {
+                    o14Var = w34Var.K0;
+                } else if (b == 1) {
+                    o14Var = w34Var.c0;
+                } else {
+                    if (b != 2) {
+                        qf6.j(loa.k(b, "Unexpected argument: "));
+                        return;
+                    }
+                    o14Var = w34Var.s0;
+                }
+                if (o14Var != null) {
+                    o14Var.a();
+                }
+                this.b = false;
+            }
+            if (!this.b && (objectAnimator = objectAnimatorArr[b]) != null && objectAnimator.isRunning()) {
+                objectAnimatorArr[b].cancel();
+            }
+            if (b == 0) {
+                if (w34Var.X0 == null) {
+                    z14 z14Var = new z14(w34Var, w34Var.g1, w34Var.x1.a(), w34Var.x1.d(), (byte) 0);
+                    w34Var.X0 = z14Var;
+                    z14Var.a();
+                }
+                w34Var.X0.b();
+                return;
+            }
+            return;
+        }
+        if (!this.b) {
+            int[] iArr = w34Var.U0;
+            a34 a34Var = w34Var.x1;
+            if ((a34Var == null || !a34Var.y()) && b != 0) {
+                float O = pm.O(b == 1 ? 36.0f : 48.0f);
+                float f = iArr[b] / (-O);
+                if (f <= 0.0f || f >= 1.0f) {
+                    rb9 v = w34Var.v(b);
+                    int M = pm.M(b == 1 ? 38.0f : 48.0f);
+                    rc9 N = v.N(0);
+                    if (N != null) {
+                        int bottom = N.a.getBottom();
+                        int i3 = iArr[b];
+                        float f2 = (bottom - (M + i3)) / w34Var.f1;
+                        if (f2 > 0.0f || f2 < 1.0f) {
+                            w34Var.e(b, i3, f2 > 0.5f);
+                        }
+                    }
+                } else {
+                    HorizontalScrollView w = w34Var.w(b);
+                    if (f > 0.5f) {
+                        i2 = (int) (-Math.ceil(O));
+                        w34Var.e(b, i2, false);
+                    } else {
+                        i2 = 0;
+                    }
+                    if (b == 1) {
+                        w34Var.i(i2);
+                    }
+                    ObjectAnimator objectAnimator2 = objectAnimatorArr[b];
+                    if (objectAnimator2 == null) {
+                        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(w, (Property<HorizontalScrollView, Float>) View.TRANSLATION_Y, w.getTranslationY(), i2);
+                        objectAnimatorArr[b] = ofFloat;
+                        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: l14
+                            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+                            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                                w34.this.U0[b] = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                            }
+                        });
+                        objectAnimatorArr[b].setDuration(200L);
+                    } else {
+                        objectAnimator2.setFloatValues(w.getTranslationY(), i2);
+                    }
+                    objectAnimatorArr[b].start();
+                }
+            }
+        }
+        if (w34Var.N0) {
+            w34Var.N0 = false;
+        }
+        this.b = false;
     }
 
-    @Override // v4f
-    public final void h(juc jucVar) {
-        this.b.x1.z(jucVar);
-    }
-
-    @Override // v4f
-    public final void i(String[] strArr) {
-        this.b.a1 = strArr;
+    @Override // hc9
+    public void b(RecyclerView recyclerView, int i, int i2) {
+        w34 w34Var = this.c;
+        byte b = this.a;
+        w34Var.m(b);
+        w34Var.o(b, i2);
+        if (b == 0) {
+            w34Var.n(false);
+        } else if (b == 1) {
+            w34Var.h(false);
+        } else if (b == 2) {
+            w34Var.k(false);
+        }
+        if (this.b) {
+            return;
+        }
+        float f = i2;
+        FrameLayout frameLayout = w34Var.n;
+        if (SystemClock.elapsedRealtime() - w34Var.F2 >= ViewConfiguration.getTapTimeout()) {
+            w34Var.L += f;
+            int M = w34Var.h.getCurrentItem() == 0 ? pm.M(38.0f) : pm.M(48.0f);
+            float f2 = w34Var.L;
+            if (f2 >= M) {
+                w34Var.K(false);
+                return;
+            }
+            if (f2 <= (-M)) {
+                w34Var.K(true);
+            } else {
+                if ((frameLayout.getTag() != null || w34Var.L >= 0.0f) && (frameLayout.getTag() == null || w34Var.L <= 0.0f)) {
+                    return;
+                }
+                w34Var.L = 0.0f;
+            }
+        }
     }
 }

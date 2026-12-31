@@ -1,51 +1,66 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class du1 implements Runnable {
+public final /* synthetic */ class du1 implements vjf {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ dc7 b;
+    public final /* synthetic */ neb b;
+    public final /* synthetic */ View c;
+    public final /* synthetic */ sy0 d;
 
-    public /* synthetic */ du1(oha ohaVar, dc7 dc7Var) {
-        this.a = (byte) 2;
-        this.b = dc7Var;
+    public /* synthetic */ du1(sy0 sy0Var, neb nebVar, View view, byte b) {
+        this.a = b;
+        this.d = sy0Var;
+        this.b = nebVar;
+        this.c = view;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        TLRPC.Message message;
+    @Override // vjf
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
         byte b = this.a;
-        dc7 dc7Var = this.b;
+        heb hebVar = null;
+        View view = this.c;
+        neb nebVar = this.b;
+        sy0 sy0Var = this.d;
         switch (b) {
             case 0:
-                dc7Var.q = false;
-                break;
-            case 1:
-                a1f.f(dc7Var);
-                break;
-            case 2:
-                if (dc7Var != null && (message = dc7Var.k) != null) {
-                    message.reqId = 0;
-                    break;
+                fu1 fu1Var = (fu1) sy0Var;
+                Runnable runnable = (Runnable) obj2;
+                Long l = (Long) obj4;
+                if (((Boolean) obj3).booleanValue()) {
+                    pm.h3(new xi1(fu1Var, l, (byte) 24));
+                    fu1Var.dismiss();
+                    nebVar.Y(null);
+                } else {
+                    if ((view instanceof eia) && view.isAttachedToWindow()) {
+                        hebVar = jeb.b((eia) view);
+                    }
+                    nebVar.Y(hebVar);
                 }
-                break;
-            case 3:
-                r60 r60Var = (r60) yle.Y4.remove(dc7Var);
-                if (r60Var != null) {
-                    r60Var.i = null;
-                    break;
-                }
+                pm.h3(runnable);
                 break;
             default:
-                ex7.f(dc7Var.K1).k(ex7.C1, dc7Var);
+                zxa zxaVar = (zxa) sy0Var;
+                Runnable runnable2 = (Runnable) obj2;
+                Long l2 = (Long) obj4;
+                if (((Boolean) obj3).booleanValue()) {
+                    pm.h3(new jua((Object) zxaVar, (Object) l2, (byte) 2));
+                    nebVar.Y(null);
+                    v vVar = zxaVar.a3;
+                    if (vVar != null) {
+                        vVar.dismiss();
+                        zxaVar.a3 = null;
+                    }
+                } else {
+                    if ((view instanceof eia) && view.isAttachedToWindow()) {
+                        hebVar = jeb.b((eia) view);
+                    }
+                    nebVar.Y(hebVar);
+                }
+                pm.h3(runnable2);
                 break;
         }
-    }
-
-    public /* synthetic */ du1(dc7 dc7Var, byte b) {
-        this.a = b;
-        this.b = dc7Var;
     }
 }

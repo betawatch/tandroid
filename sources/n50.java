@@ -1,277 +1,47 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import java.nio.ByteBuffer;
+import java.nio.channels.WritableByteChannel;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final /* synthetic */ class n50 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ Object e;
+public final class n50 extends f4 {
+    public int f;
+    public byte h;
+    public long n;
 
-    public /* synthetic */ n50(int i, long j, long j2, String str) {
-        this.a = (byte) 2;
-        this.b = i;
-        this.e = str;
-        this.c = j;
-        this.d = j2;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:72:0x022e  */
-    /* JADX WARN: Removed duplicated region for block: B:74:0x0231 A[Catch: Exception -> 0x0289, TryCatch #0 {Exception -> 0x0289, blocks: (B:13:0x003a, B:16:0x0093, B:18:0x00d0, B:20:0x00d6, B:25:0x00de, B:31:0x00ed, B:35:0x00fa, B:37:0x00fe, B:39:0x0130, B:40:0x0139, B:42:0x0146, B:43:0x0137, B:47:0x014a, B:49:0x015b, B:51:0x016e, B:53:0x017a, B:54:0x018b, B:57:0x0198, B:59:0x019c, B:62:0x0237, B:63:0x019f, B:65:0x01a3, B:68:0x01af, B:70:0x022a, B:74:0x0231, B:76:0x0235, B:81:0x01c0, B:83:0x01cd, B:85:0x01da, B:88:0x01e9, B:89:0x01f6, B:91:0x01fb, B:94:0x020c, B:97:0x0219, B:98:0x0222, B:100:0x0245, B:102:0x024d, B:104:0x0271, B:107:0x027b, B:110:0x00b6), top: B:12:0x003a }] */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        SQLiteCursor queryFinalized;
-        long j;
-        long j2;
-        int i;
-        int i2;
-        long j3;
-        byte b = this.a;
-        int i3 = 0;
-        int i4 = 2;
-        long j4 = this.d;
-        long j5 = this.c;
-        int i5 = this.b;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                q50 q50Var = (q50) ((c57) obj).c;
-                String str = lbf.a;
-                jc3 jc3Var = ((z94) q50Var).a.s;
-                al U = jc3Var.U();
-                jc3Var.V(U, 1011, new ic3(U, this.b, this.c, this.d));
-                break;
-            case 1:
-                jc3 jc3Var2 = ((ig0) obj).b;
-                qq qqVar = jc3Var2.d;
-                al R = jc3Var2.R(((fv5) qqVar.b).isEmpty() ? null : (h77) gth.c((fv5) qqVar.b));
-                jc3Var2.V(R, 1006, new ch(R, this.b, this.c, this.d));
-                break;
-            case 2:
-                ex7.f(i5).k(ex7.Z1, (String) obj, Long.valueOf(j5), Long.valueOf(j4));
-                break;
-            case 3:
-                zz6 zz6Var = (zz6) obj;
-                zz6Var.getClass();
-                try {
-                    int[] iArr = new int[9];
-                    iArr[0] = -1;
-                    iArr[1] = -1;
-                    iArr[2] = -1;
-                    iArr[3] = -1;
-                    iArr[4] = -1;
-                    iArr[5] = -1;
-                    iArr[6] = -1;
-                    iArr[7] = -1;
-                    iArr[8] = -1;
-                    int i6 = 8;
-                    int[] iArr2 = new int[9];
-                    iArr2[0] = -1;
-                    iArr2[1] = -1;
-                    iArr2[2] = -1;
-                    iArr2[3] = -1;
-                    iArr2[4] = -1;
-                    iArr2[5] = -1;
-                    iArr2[6] = -1;
-                    iArr2[7] = -1;
-                    iArr2[8] = -1;
-                    int i7 = 7;
-                    int[] iArr3 = new int[9];
-                    iArr3[0] = 0;
-                    iArr3[1] = 0;
-                    iArr3[2] = 0;
-                    iArr3[3] = 0;
-                    iArr3[4] = 0;
-                    iArr3[5] = 0;
-                    iArr3[6] = 0;
-                    iArr3[7] = 0;
-                    iArr3[8] = 0;
-                    long j6 = this.c;
-                    int i8 = 4;
-                    long j7 = this.d;
-                    if (j6 != 0) {
-                        SQLiteDatabase sQLiteDatabase = zz6Var.getMessagesStorage().b;
-                        Locale locale = Locale.US;
-                        queryFinalized = sQLiteDatabase.queryFinalized("SELECT type, count, old FROM media_counts_topics WHERE uid = " + j7 + " AND topic_id = " + j6, new Object[0]);
-                    } else {
-                        SQLiteDatabase sQLiteDatabase2 = zz6Var.getMessagesStorage().b;
-                        Locale locale2 = Locale.US;
-                        queryFinalized = sQLiteDatabase2.queryFinalized("SELECT type, count, old FROM media_counts_v2 WHERE uid = " + j7, new Object[0]);
-                    }
-                    while (queryFinalized.next()) {
-                        int intValue = queryFinalized.intValue(0);
-                        if (intValue >= 0 && intValue < 9) {
-                            int intValue2 = queryFinalized.intValue(1);
-                            iArr[intValue] = intValue2;
-                            iArr2[intValue] = intValue2;
-                            iArr3[intValue] = queryFinalized.intValue(2);
-                        }
-                    }
-                    queryFinalized.dispose();
-                    if (!gj3.B(j7)) {
-                        z2e z2eVar = new z2e();
-                        z2eVar.peer = zz6Var.getMessagesController().n1(j7);
-                        if (j6 != 0) {
-                            if (j7 == zz6Var.getUserConfig().e()) {
-                                z2eVar.saved_peer_id = zz6Var.getMessagesController().n1(j6);
-                                z2eVar.flags |= 4;
-                            } else {
-                                z2eVar.top_msg_id = (int) j6;
-                                z2eVar.flags |= 1;
-                            }
-                        }
-                        int i9 = 0;
-                        boolean z = false;
-                        while (i9 < 9) {
-                            if (z2eVar.peer == null) {
-                                iArr[i9] = i3;
-                            } else if (iArr[i9] == -1 || iArr3[i9] == 1) {
-                                if (i9 == 0) {
-                                    i = i3;
-                                    z2eVar.filters.add(new yic());
-                                } else {
-                                    i = i3;
-                                    if (i9 == 1) {
-                                        z2eVar.filters.add(new uic());
-                                    } else if (i9 == i4) {
-                                        z2eVar.filters.add(new bjc());
-                                    } else if (i9 == 3) {
-                                        z2eVar.filters.add(new cjc());
-                                    } else if (i9 == i8) {
-                                        z2eVar.filters.add(new wic());
-                                    } else {
-                                        ArrayList<sic> arrayList = z2eVar.filters;
-                                        if (i9 == 6) {
-                                            i2 = i4;
-                                            arrayList.add(new zic());
-                                        } else {
-                                            i2 = i4;
-                                            if (i9 == i7) {
-                                                arrayList.add(new djc());
-                                            } else if (i9 == i6) {
-                                                arrayList.add(new ajc());
-                                            } else {
-                                                arrayList.add(new vic());
-                                            }
-                                        }
-                                        if (iArr[i9] != -1) {
-                                            z = true;
-                                        } else if (iArr3[i9] == 1) {
-                                            iArr[i9] = -1;
-                                        }
-                                        i9++;
-                                        i4 = i2;
-                                        i3 = i;
-                                        i6 = 8;
-                                        i7 = 7;
-                                        i8 = 4;
-                                    }
-                                }
-                                i2 = i4;
-                                if (iArr[i9] != -1) {
-                                }
-                                i9++;
-                                i4 = i2;
-                                i3 = i;
-                                i6 = 8;
-                                i7 = 7;
-                                i8 = 4;
-                            }
-                            i = i3;
-                            i2 = i4;
-                            i9++;
-                            i4 = i2;
-                            i3 = i;
-                            i6 = 8;
-                            i7 = 7;
-                            i8 = 4;
-                        }
-                        if (z2eVar.filters.isEmpty()) {
-                            j = j7;
-                            j2 = j6;
-                        } else {
-                            ConnectionsManager connectionsManager = zz6Var.getConnectionsManager();
-                            ex6 ex6Var = new ex6(zz6Var, iArr, j7, j6, (byte) 0);
-                            zz6Var = zz6Var;
-                            j = j7;
-                            j2 = j6;
-                            zz6Var.getConnectionsManager().bindRequestToGuid(connectionsManager.sendRequest(z2eVar, ex6Var), i5);
-                        }
-                        if (!z || zz6Var.getConnectionsManager().getConnectionState() != 3) {
-                            nm.h3(new dx6(zz6Var, j, j2, iArr2, (byte) 1));
-                            break;
-                        }
-                    } else {
-                        int i10 = 0;
-                        while (i10 < 9) {
-                            if (iArr[i10] == -1) {
-                                SQLiteDatabase sQLiteDatabase3 = zz6Var.getMessagesStorage().b;
-                                Locale locale3 = Locale.US;
-                                SQLiteCursor queryFinalized2 = sQLiteDatabase3.queryFinalized("SELECT COUNT(mid) FROM media_v4 WHERE uid = " + j7 + " AND type = " + i10 + " LIMIT 1", new Object[0]);
-                                if (queryFinalized2.next()) {
-                                    iArr[i10] = queryFinalized2.intValue(0);
-                                } else {
-                                    iArr[i10] = 0;
-                                }
-                                queryFinalized2.dispose();
-                                j3 = j6;
-                                long j8 = j7;
-                                zz6Var.M1(i10, iArr[i10], j8, j3);
-                                j7 = j8;
-                            } else {
-                                j3 = j6;
-                            }
-                            i10++;
-                            j6 = j3;
-                        }
-                        nm.h3(new dx6(zz6Var, j7, j6, iArr, (byte) 0));
-                        break;
-                    }
-                } catch (Exception e) {
-                    ug4.g(e, true);
-                    return;
-                }
-                break;
-            case 4:
-                ((mk7) obj).p0(this.c, this.b, this.d);
-                break;
-            default:
-                wwe wweVar = (wwe) obj;
-                long j9 = -j5;
-                TLRPC.TL_forumTopic g = wweVar.g(j9, j4);
-                if (g != null) {
-                    g.unread_mentions_count = i5;
-                    wweVar.z(j9, true);
-                    break;
-                }
-                break;
+    @Override // a2, vz0
+    public final void getBox(WritableByteChannel writableByteChannel) {
+        writableByteChannel.write(e());
+        ByteBuffer allocate = ByteBuffer.allocate(28);
+        allocate.position(6);
+        l1i.d(1, allocate);
+        l1i.d(0, allocate);
+        l1i.d(0, allocate);
+        allocate.putInt(0);
+        l1i.d(this.f, allocate);
+        l1i.d(this.h, allocate);
+        l1i.d(0, allocate);
+        l1i.d(0, allocate);
+        boolean equals = this.e.equals("mlpa");
+        long j = this.n;
+        if (equals) {
+            allocate.putInt((int) j);
+        } else {
+            allocate.putInt((int) (j << 16));
         }
+        writableByteChannel.write((ByteBuffer) allocate.rewind());
+        d(writableByteChannel);
     }
 
-    public /* synthetic */ n50(ph0 ph0Var, long j, long j2, int i, byte b) {
-        this.a = b;
-        this.e = ph0Var;
-        this.c = j;
-        this.d = j2;
-        this.b = i;
+    @Override // a2, vz0
+    public final long getSize() {
+        long b = b();
+        return 28 + b + (b + 36 >= 4294967296L ? 16 : 8);
     }
 
-    public /* synthetic */ n50(Object obj, int i, long j, long j2, byte b) {
-        this.a = b;
-        this.e = obj;
-        this.b = i;
-        this.c = j;
-        this.d = j2;
+    @Override // si0
+    public final String toString() {
+        return "AudioSampleEntry{bytesPerSample=0, bytesPerFrame=0, bytesPerPacket=0, samplesPerPacket=0, packetSize=0, compressionId=0, soundVersion=0, sampleRate=" + this.n + ", sampleSize=" + ((int) this.h) + ", channelCount=" + this.f + ", boxes=" + this.b + '}';
     }
 }

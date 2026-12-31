@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import java.io.Serializable;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class r1i implements s08 {
-    public static final r1i a = new r1i();
-
-    static {
-        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)));
-    }
-
-    @Override // s64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class r1i {
+    public static final Object a(in7 in7Var, hp8 hp8Var, Serializable serializable) {
+        in7Var.getClass();
+        hp8Var.getClass();
+        Object obj = in7Var.a.get(hp8Var);
+        if (obj instanceof byte[]) {
+            byte[] bArr = (byte[]) obj;
+            obj = Arrays.copyOf(bArr, bArr.length);
         }
-        throw null;
+        return obj == null ? serializable : obj;
     }
 }

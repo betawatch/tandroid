@@ -1,17 +1,16 @@
 // default package
 
-import org.telegram.tgnet.OutputSerializedData;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class fed extends ded {
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "messages.emojiGameUnavailable";
-    }
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public abstract class fed extends TLObject {
+    public long hash;
+    public ArrayList<rwb> statuses = new ArrayList<>();
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1508266805);
+    public static fed a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (fed) TLObject.TLdeserialize("account.EmojiStatuses", i != -1866176559 ? i != -796072379 ? null : new hed() : new ged(), inputSerializedData, i, z);
     }
 }

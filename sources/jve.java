@@ -1,21 +1,42 @@
 // default package
 
-import android.view.ViewGroup;
+import android.content.Intent;
+import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class jve extends ViewGroup.MarginLayoutParams {
-    public int a;
-    public byte b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class jve implements cb9, te {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ThemeActivity b;
 
-    public jve(jve jveVar) {
-        super((ViewGroup.MarginLayoutParams) jveVar);
-        this.a = 0;
-        this.a = jveVar.a;
+    public /* synthetic */ jve(ThemeActivity themeActivity, byte b) {
+        this.a = b;
+        this.b = themeActivity;
     }
 
-    public jve(ViewGroup.LayoutParams layoutParams) {
-        super(layoutParams);
-        this.a = 0;
+    @Override // te
+    public final void q(bf bfVar, int i) {
+        byte b = this.a;
+        ThemeActivity themeActivity = this.b;
+        switch (b) {
+            case 1:
+                sk.T(themeActivity, 0, null, null);
+                break;
+            default:
+                if (themeActivity.getParentActivity() != null) {
+                    try {
+                        themeActivity.getParentActivity().startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
+                        break;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
+                break;
+        }
+    }
+
+    @Override // cb9
+    public final int run() {
+        return this.b.I0();
     }
 }

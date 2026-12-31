@@ -1,40 +1,36 @@
 // default package
 
-import java.io.FileOutputStream;
-import java.io.OutputStream;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class i7f implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ z7f b;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class i7f extends OutputStream {
-    public final FileOutputStream a;
-
-    public i7f(FileOutputStream fileOutputStream) {
-        this.a = fileOutputStream;
+    public /* synthetic */ i7f(z7f z7fVar, byte b) {
+        this.a = b;
+        this.b = z7fVar;
     }
 
-    @Override // java.io.OutputStream, java.io.Flushable
-    public final void flush() {
-        this.a.flush();
-    }
-
-    @Override // java.io.OutputStream
-    public final void write(byte[] bArr) {
-        bArr.getClass();
-        this.a.write(bArr);
-    }
-
-    @Override // java.io.OutputStream
-    public final void write(int i) {
-        this.a.write(i);
-    }
-
-    @Override // java.io.OutputStream
-    public final void write(byte[] bArr, int i, int i2) {
-        bArr.getClass();
-        this.a.write(bArr, i, i2);
-    }
-
-    @Override // java.io.OutputStream, java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        z7f z7fVar = this.b;
+        switch (b) {
+            case 0:
+                if (z7fVar.i()) {
+                    z7fVar.j();
+                    break;
+                }
+                break;
+            default:
+                q7f q7fVar = z7fVar.N;
+                q7fVar.I1(true);
+                o7f o7fVar = z7fVar.y;
+                o7fVar.I1(true);
+                z7fVar.Q.a(true, true);
+                pm.a4(o7fVar);
+                pm.a4(q7fVar);
+                break;
+        }
     }
 }

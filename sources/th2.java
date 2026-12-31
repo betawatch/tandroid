@@ -1,47 +1,117 @@
 // default package
 
-import java.util.ArrayList;
+import android.util.Log;
+import com.google.android.gms.cast.MediaError;
+import com.google.android.gms.cast.MediaInfo;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class th2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uh2 b;
-    public final /* synthetic */ String c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class th2 extends he9 {
+    public final ie9 a;
+    public final tda b;
+    public final oe1 c;
+    public zh2 d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
 
-    public /* synthetic */ th2(uh2 uh2Var, String str, byte b) {
-        this.a = b;
-        this.b = uh2Var;
-        this.c = str;
+    public th2(oe1 oe1Var, tda tdaVar, ie9 ie9Var) {
+        this.c = oe1Var;
+        this.b = tdaVar;
+        this.a = ie9Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        qp1 qp1Var;
-        byte b = 1;
-        switch (this.a) {
-            case 0:
-                uh2 uh2Var = this.b;
-                uh2Var.getClass();
-                nm.h3(new th2(uh2Var, this.c, b));
-                break;
-            default:
-                uh2 uh2Var2 = this.b;
-                uh2Var2.n = null;
-                vh2 vh2Var = uh2Var2.H;
-                bxb bxbVar = vh2Var.n;
-                int i = vh2Var.h1;
-                ArrayList arrayList = (qe2.T(bxbVar) || vh2Var.r == null) ? null : new ArrayList(vh2Var.r.participants.participants);
-                ArrayList arrayList2 = i == 1 ? new ArrayList(vh2Var.getContactsController().i0) : null;
-                String str = this.c;
-                if (arrayList == null && arrayList2 == null) {
-                    uh2Var2.s = false;
-                    qp1Var = null;
-                } else {
-                    qp1Var = new qp1(uh2Var2, str, arrayList, arrayList2, (byte) 11);
+    @Override // he9
+    public final void a() {
+        Log.d("CAST_CLIENT", "onAdBreakStatusUpdated " + this.c.a());
+    }
+
+    @Override // he9
+    public final void b(MediaError mediaError) {
+        StringBuilder sb = new StringBuilder("onMediaError ");
+        sb.append(this.c.a());
+        sb.append(" ");
+        Integer num = mediaError.c;
+        sb.append(num);
+        sb.append(" ");
+        sb.append(mediaError.b);
+        Log.d("CAST_CLIENT", sb.toString());
+        this.e = num != null ? num.intValue() : -1;
+    }
+
+    @Override // he9
+    public final void c() {
+        Log.d("CAST_CLIENT", "onMetadataUpdated " + this.c.a());
+    }
+
+    @Override // he9
+    public final void d() {
+        Log.d("CAST_CLIENT", "onPreloadStatusUpdated " + this.c.a());
+    }
+
+    @Override // he9
+    public final void e() {
+        Log.d("CAST_CLIENT", "onQueueStatusUpdated " + this.c.a());
+    }
+
+    @Override // he9
+    public final void f() {
+        Log.d("CAST_CLIENT", "onSendingRemoteMediaRequest " + this.c.a());
+    }
+
+    @Override // he9
+    public final void g() {
+        Log.d("CAST_CLIENT", "onStatusUpdated " + this.c.a());
+        int b = this.a.b();
+        if (b != this.f) {
+            Log.d("CAST_CLIENT", "idleReason " + b);
+            this.f = b;
+            if (b == 2) {
+                this.b.b(true);
+                return;
+            }
+            if (b == 4) {
+                int i = this.e;
+                if (i == 104) {
+                    q(true);
+                } else if (i == 102) {
+                    q(false);
                 }
-                uh2Var2.h.h(str, i != 0, false, true, false, false, qe2.T(vh2Var.n) ? vh2Var.Q : 0L, false, vh2Var.R, 1, 0L, qp1Var);
-                break;
+            }
         }
+    }
+
+    public final void p() {
+        this.e = -1;
+        if (this.d == null) {
+            this.d = null;
+            return;
+        }
+        String h = wh2.h();
+        yh2 b = this.g < this.d.a.size() ? this.d.b(this.g) : wh2.l;
+        bx6 bx6Var = new bx6(new MediaInfo(wh2.i(h, b.d).concat("?index=" + this.g + "&attempt=" + this.h), 1, b.a, b.b, -1L, null, null, null, null, null, null, null, -1L, null, null, null, null), null, Boolean.TRUE, -1L, 1.0d, null, null, null, null, null, null, 0L);
+        z6i.e("Must be called from the main thread.");
+        ie9 ie9Var = this.a;
+        if (ie9Var.w()) {
+            ie9.x(new gng(ie9Var, bx6Var, (byte) 1));
+        } else {
+            ie9.t();
+        }
+    }
+
+    public final void q(boolean z) {
+        if (z) {
+            this.g++;
+        } else {
+            int i = this.h + 1;
+            this.h = i;
+            if (i > 3) {
+                this.h = 0;
+                this.g++;
+            }
+        }
+        Log.e("CAST_CLIENT", "next attempt " + this.e + " " + this.g + " " + this.h);
+        p();
     }
 }

@@ -1,146 +1,302 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.Wallet.c;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.animation.DecelerateInterpolator;
+import java.io.File;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class k08 implements ubf {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ ule d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ TLObject f;
-    public final /* synthetic */ Object g;
-    public final /* synthetic */ Object h;
+public final class k08 extends ra9 implements js3 {
+    public static final Paint L;
+    public static final Paint M;
+    public static final TextPaint N;
+    public static final TextPaint O;
+    public static final TextPaint P;
+    public static final TextPaint Q;
+    public static final TextPaint R;
+    public static final TextPaint S;
+    public static final DecelerateInterpolator T;
+    public String H;
+    public String I;
+    public String J;
+    public String K;
+    public long a;
+    public float b;
+    public float c;
+    public long d;
+    public float e;
+    public float f;
+    public boolean h;
+    public View n;
+    public z77 r;
+    public int s;
+    public boolean w;
+    public boolean x;
+    public Drawable y;
 
-    public /* synthetic */ k08(Context context, int i, vgc vgcVar, mid midVar, na5 na5Var, ule uleVar, v41 v41Var) {
-        this.b = context;
-        this.c = i;
-        this.e = vgcVar;
-        this.f = midVar;
-        this.g = na5Var;
-        this.d = uleVar;
-        this.h = v41Var;
+    static {
+        Paint paint = new Paint();
+        L = paint;
+        Paint paint2 = new Paint(1);
+        M = paint2;
+        TextPaint textPaint = new TextPaint(1);
+        N = textPaint;
+        TextPaint textPaint2 = new TextPaint(1);
+        O = textPaint2;
+        TextPaint textPaint3 = new TextPaint(1);
+        P = textPaint3;
+        TextPaint textPaint4 = new TextPaint(1);
+        Q = textPaint4;
+        TextPaint textPaint5 = new TextPaint(1);
+        R = textPaint5;
+        TextPaint textPaint6 = new TextPaint(1);
+        S = textPaint6;
+        T = new DecelerateInterpolator();
+        paint2.setStrokeCap(Paint.Cap.ROUND);
+        paint.setColor(-14209998);
+        textPaint.setColor(-1);
+        textPaint2.setColor(-1);
+        textPaint3.setColor(-10327179);
+        textPaint4.setColor(-10327179);
+        textPaint5.setColor(-1);
+        textPaint6.setColor(-1);
+        textPaint.setTypeface(pm.o());
+        textPaint2.setTypeface(pm.o());
+        textPaint4.setTypeface(pm.o());
+        textPaint5.setTypeface(pm.o());
+        textPaint6.setTypeface(pm.o());
     }
 
-    @Override // ubf
-    public final void a(Object obj) {
-        byte b;
-        String a0;
-        String M0;
-        byte b2 = this.a;
-        Object obj2 = this.h;
-        Object obj3 = this.g;
-        TLObject tLObject = this.f;
-        Object obj4 = this.e;
-        switch (b2) {
-            case 0:
-                String str = (String) obj;
-                ze zeVar = new ze(3, null, this.b);
-                zeVar.r(200L);
-                oyd oydVar = new oyd();
-                ((String[]) obj4)[0] = str;
-                oydVar.match_code = str;
-                oydVar.url = ((e5e) tLObject).url;
-                ConnectionsManager.getInstance(this.c).sendRequestTyped(oydVar, new lc((byte) 0), new ew0(zeVar, (sb5) obj3, (String) obj2, this.d, (byte) 14));
-                break;
-            default:
-                final vgc vgcVar = (vgc) obj4;
-                mid midVar = (mid) tLObject;
-                final na5 na5Var = (na5) obj3;
-                final v41 v41Var = (v41) obj2;
-                final long longValue = ((Long) obj).longValue();
-                long j = midVar.fine;
-                if (j <= 0) {
-                    j = 0;
+    @Override // js3
+    public final void G(boolean z) {
+        a();
+    }
+
+    @Override // js3
+    public final void S(String str) {
+        b(true, 1.0f);
+        a();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:12:0x004a  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x005c  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a() {
+        String t;
+        z77 z77Var = this.r;
+        if (z77Var != null) {
+            fac facVar = z77Var.k;
+            if (facVar.media != null) {
+                if (TextUtils.isEmpty(facVar.attachPath) || !new File(this.r.k.attachPath).exists()) {
+                    le4.I(zhf.w0);
+                    if (!le4.P(this.r.k, false, true).exists()) {
+                        t = le4.t(null, this.r.I0());
+                        this.x = false;
+                        if (t != null) {
+                            this.h = false;
+                            this.w = false;
+                            this.x = true;
+                            ls3.q(this.r.K1).v(this);
+                        } else {
+                            ls3.q(this.r.K1).a(t, null, this);
+                            boolean V = le4.I(this.r.K1).V(t);
+                            this.w = V;
+                            if (V) {
+                                this.h = true;
+                                Float s = sq5.z().s(t);
+                                if (s == null) {
+                                    s = Float.valueOf(0.0f);
+                                }
+                                b(false, s.floatValue());
+                            } else {
+                                this.h = false;
+                            }
+                        }
+                        this.n.invalidate();
+                    }
                 }
-                long max = Math.max(0L, vgcVar.amount - j);
-                if (j > 0) {
-                    b = 0;
-                    a0 = fj6.a0(null, null, 2131749411, v38.n(j), v38.n(max));
-                } else {
-                    b = 0;
-                    a0 = fj6.a0(null, null, 2131749409, v38.n(max));
+                t = null;
+                this.x = false;
+                if (t != null) {
                 }
-                SpannableStringBuilder X2 = nm.X2(a0);
-                if (j > 0) {
-                    String n = v38.n(j);
-                    Object[] objArr = new Object[1];
-                    objArr[b] = n;
-                    M0 = fj6.a0(null, null, 2131749410, objArr);
-                } else {
-                    M0 = fj6.M0(2131749413, null);
-                }
-                TL_wallet.walletOnchainGiftActionOfferCancel walletonchaingiftactionoffercancel = new TL_wallet.walletOnchainGiftActionOfferCancel();
-                walletonchaingiftactionoffercancel.offer_address = vgcVar.offer_address;
-                int i = walletonchaingiftactionoffercancel.flags;
-                walletonchaingiftactionoffercancel.flags = i | 2;
-                walletonchaingiftactionoffercancel.price = vgcVar.amount;
-                walletonchaingiftactionoffercancel.refund_amount = max;
-                long j2 = midVar.fine;
-                if (j2 > 0) {
-                    walletonchaingiftactionoffercancel.flags = i | 6;
-                    walletonchaingiftactionoffercancel.fine = j2;
-                }
-                TL_stars.StarGift starGift = vgcVar.gift;
-                na5Var.h = walletonchaingiftactionoffercancel;
-                na5Var.i = starGift;
-                final long j3 = vgcVar.offer_id;
-                final boolean[] zArr = new boolean[1];
-                d38.j(j3, Long.MAX_VALUE);
-                final ule uleVar = this.d;
-                final Context context = this.b;
-                byte b3 = b;
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(b3, uleVar, context);
-                y28 y28Var = new y28(zArr, j3, b3);
-                ze zeVar2 = alertDialog$Builder.a;
-                zeVar2.setOnDismissListener(y28Var);
-                zeVar2.V = fj6.M0(2131749407, null);
-                zeVar2.X = X2;
-                alertDialog$Builder.g(fj6.M0(2131752532, null), null);
-                final int i2 = this.c;
-                alertDialog$Builder.j(M0, new re() { // from class: z28
-                    @Override // re
-                    public final void u(ze zeVar3, int i3) {
-                        na5 na5Var2 = na5Var;
-                        long j4 = na5Var2.b + longValue;
-                        Context context2 = context;
-                        int i4 = i2;
-                        ule uleVar2 = uleVar;
-                        if (u28.U0(context2, i4, uleVar2, j4, 2131749476)) {
-                            e21 h = zeVar3.h(i3, true, true);
-                            h.d();
-                            s28 s28Var = new s28(new boolean[1], h, zeVar3, (byte) 1);
-                            zArr[0] = true;
-                            HashSet hashSet = d38.b;
-                            long j5 = j3;
-                            hashSet.add(Long.valueOf(j5));
-                            d38.j(j5, 300000L);
-                            c.F(i4).w0(na5Var2, new oh1(j5, s28Var, context2, i4, uleVar2, v41Var), new i3f(s28Var, j5, vgcVar, (byte) 5), new tu(j5, s28Var, (byte) 23));
+                this.n.invalidate();
+            }
+        }
+        this.w = false;
+        this.x = true;
+        this.h = false;
+        b(false, 0.0f);
+        ls3.q(this.r.K1).v(this);
+        this.n.invalidate();
+    }
+
+    public final void b(boolean z, float f) {
+        if (z) {
+            this.c = this.e;
+        } else {
+            this.e = f;
+            this.c = f;
+        }
+        this.K = String.format("%d%%", Integer.valueOf((int) (100.0f * f)));
+        if (f != 1.0f) {
+            this.f = 1.0f;
+        }
+        this.b = f;
+        this.d = 0L;
+        this.a = System.currentTimeMillis();
+        this.n.invalidate();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        String upperCase;
+        int M2;
+        TextPaint textPaint;
+        Rect bounds = getBounds();
+        int width = bounds.width();
+        int height = bounds.height();
+        canvas.save();
+        canvas.translate(bounds.left, bounds.top);
+        canvas.drawRect(0.0f, 0.0f, width, height, L);
+        int E = qp8.E(240.0f, height, 2);
+        int E2 = qp8.E(48.0f, width, 2);
+        Drawable drawable = this.y;
+        drawable.setBounds(E2, E, pm.M(48.0f) + E2, pm.M(48.0f) + E);
+        drawable.draw(canvas);
+        canvas.drawText(this.H, (width - ((int) Math.ceil(r5.measureText(r4)))) / 2, pm.M(31.0f) + E, N);
+        canvas.drawText(this.I, (width - ((int) Math.ceil(r5.measureText(r4)))) / 2, pm.M(96.0f) + E, O);
+        canvas.drawText(this.J, (width - ((int) Math.ceil(r5.measureText(r4)))) / 2, pm.M(125.0f) + E, P);
+        if (this.x) {
+            upperCase = rf6.M0(2131747338, null);
+            textPaint = S;
+            M2 = 0;
+        } else {
+            upperCase = this.w ? rf6.M0(2131752532, null).toUpperCase() : rf6.M0(2131743671, null);
+            M2 = pm.M(28.0f);
+            textPaint = Q;
+        }
+        canvas.drawText(upperCase, (width - ((int) Math.ceil(textPaint.measureText(upperCase)))) / 2, dd8.v(235.0f, E, M2), textPaint);
+        if (this.h) {
+            if (this.K != null) {
+                canvas.drawText(this.K, (width - ((int) Math.ceil(r5.measureText(r4)))) / 2, pm.M(210.0f) + E, R);
+            }
+            int E3 = qp8.E(240.0f, width, 2);
+            int M3 = pm.M(232.0f) + E;
+            Paint paint = M;
+            paint.setColor(-10327179);
+            paint.setAlpha((int) (this.f * 255.0f));
+            float f = M3;
+            canvas.drawRect(((int) (pm.M(240.0f) * this.e)) + E3, f, pm.M(240.0f) + E3, pm.M(2.0f) + M3, paint);
+            paint.setColor(-1);
+            paint.setAlpha((int) (this.f * 255.0f));
+            float f2 = E3;
+            canvas.drawRect(f2, f, (pm.M(240.0f) * this.e) + f2, pm.M(2.0f) + M3, paint);
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.a;
+            this.a = currentTimeMillis;
+            float f3 = this.e;
+            if (f3 != 1.0f) {
+                float f4 = this.b;
+                if (f3 != f4) {
+                    float f5 = this.c;
+                    float f6 = f4 - f5;
+                    if (f6 > 0.0f) {
+                        long j2 = this.d + j;
+                        this.d = j2;
+                        if (j2 >= 300) {
+                            this.e = f4;
+                            this.c = f4;
+                            this.d = 0L;
+                        } else {
+                            this.e = (T.getInterpolation(j2 / 300.0f) * f6) + f5;
                         }
                     }
-                });
-                alertDialog$Builder.o();
-                break;
+                    this.n.invalidate();
+                }
+            }
+            float f7 = this.e;
+            if (f7 >= 1.0f && f7 == 1.0f) {
+                float f8 = this.f;
+                if (f8 != 0.0f) {
+                    float f9 = f8 - (j / 200.0f);
+                    this.f = f9;
+                    if (f9 <= 0.0f) {
+                        this.f = 0.0f;
+                    }
+                    this.n.invalidate();
+                }
+            }
         }
+        canvas.restore();
     }
 
-    public /* synthetic */ k08(Context context, String[] strArr, e5e e5eVar, int i, sb5 sb5Var, String str, ule uleVar) {
-        this.b = context;
-        this.e = strArr;
-        this.f = e5eVar;
-        this.c = i;
-        this.g = sb5Var;
-        this.h = str;
-        this.d = uleVar;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return this.n.getMeasuredHeight();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return this.n.getMeasuredWidth();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getMinimumHeight() {
+        return this.n.getMeasuredHeight();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getMinimumWidth() {
+        return this.n.getMeasuredWidth();
+    }
+
+    @Override // js3
+    public final int getObserverTag() {
+        return this.s;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -1;
+    }
+
+    @Override // js3
+    public final void i(long j, long j2) {
+        if (!this.h) {
+            a();
+        }
+        b(true, Math.min(1.0f, j / j2));
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        Drawable drawable = this.y;
+        if (drawable != null) {
+            drawable.setAlpha(i);
+        }
+        L.setAlpha(i);
+        N.setAlpha(i);
+        O.setAlpha(i);
+        P.setAlpha(i);
+        Q.setAlpha(i);
+        R.setAlpha(i);
+        S.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+    }
+
+    @Override // js3
+    public final void m(long j, long j2) {
     }
 }

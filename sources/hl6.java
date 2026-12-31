@@ -1,43 +1,66 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.drawable.BitmapDrawable;
+import android.view.ViewGroup;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class hl6 extends c4 {
-    public static final Parcelable.Creator<hl6> CREATOR = new zag((byte) 8);
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
-    public final boolean f;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class hl6 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ il6 b;
 
-    public hl6(boolean z, boolean z2, boolean z3, boolean z4, boolean z5, boolean z6) {
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
-        this.d = z4;
-        this.e = z5;
-        this.f = z6;
+    public /* synthetic */ hl6(il6 il6Var, byte b) {
+        this.a = b;
+        this.b = il6Var;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        n0i.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        n0i.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        n0i.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        n0i.q(parcel, 5, 4);
-        parcel.writeInt(this.e ? 1 : 0);
-        n0i.q(parcel, 6, 4);
-        parcel.writeInt(this.f ? 1 : 0);
-        n0i.s(parcel, r);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        il6 il6Var = this.b;
+        switch (b) {
+            case 0:
+                if (pm.E1()) {
+                    il6Var.h.requestFocus();
+                    break;
+                }
+                break;
+            default:
+                if (il6Var.getParent() instanceof ViewGroup) {
+                    ((ViewGroup) il6Var.getParent()).removeView(il6Var);
+                }
+                il6Var.c.setVisibility(0);
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                il6 il6Var = this.b;
+                il6Var.c.setVisibility(8);
+                int measuredWidth = (int) (il6Var.b.getMeasuredWidth() / 10.0f);
+                int measuredHeight = (int) (il6Var.b.getMeasuredHeight() / 10.0f);
+                Bitmap createBitmap = Bitmap.createBitmap(measuredWidth, measuredHeight, Bitmap.Config.ARGB_8888);
+                Canvas canvas = new Canvas(createBitmap);
+                canvas.scale(0.1f, 0.1f);
+                canvas.drawColor(ave.v0(null, ave.X5, false));
+                il6Var.b.draw(canvas);
+                Utilities.stackBlurBitmap(createBitmap, Math.max(8, Math.max(measuredWidth, measuredHeight) / ws7.f2));
+                il6Var.d.setBackground(new BitmapDrawable(il6Var.getContext().getResources(), createBitmap));
+                il6Var.d.setAlpha(0.0f);
+                il6Var.d.setVisibility(0);
+                il6Var.b.addView(il6Var);
+                break;
+            default:
+                super.onAnimationStart(animator);
+                break;
+        }
     }
 }

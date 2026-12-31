@@ -1,41 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class sgh extends pki {
-    private static final sgh zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
-    private sfh zzi;
-    private int zzj;
+public final class sgh implements lw7 {
+    public static final sgh a = new sgh();
+    public static final hd4 b = new hd4("errorCode", c50.o(emg.i(vvg.class, new qtg(1))));
+    public static final hd4 c = new hd4("isColdCall", c50.o(emg.i(vvg.class, new qtg(2))));
+    public static final hd4 d = new hd4("imageInfo", c50.o(emg.i(vvg.class, new qtg(3))));
+    public static final hd4 e = new hd4("subjectSegmenterOptions", c50.o(emg.i(vvg.class, new qtg(4))));
 
-    static {
-        sgh sghVar = new sgh();
-        zzb = sghVar;
-        pki.e(sgh.class, sghVar);
-    }
-
-    @Override // pki
-    public final Object h(int i, pki pkiVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new mmi(zzb, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001င\u0000\u0002᠌\u0001\u0003င\u0002\u0004င\u0003\u0005ဉ\u0004\u0006᠌\u0005", new Object[]{"zzd", "zze", "zzf", ach.f, "zzg", "zzh", "zzi", "zzj", lo7.f});
-        }
-        if (i2 == 3) {
-            return new sgh();
-        }
-        if (i2 == 4) {
-            return new reh(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    @Override // u44
+    public final void a(Object obj, Object obj2) {
+        v5h v5hVar = (v5h) obj;
+        mw7 mw7Var = (mw7) obj2;
+        mw7Var.a(b, v5hVar.a);
+        mw7Var.a(c, v5hVar.b);
+        mw7Var.a(d, null);
+        mw7Var.a(e, v5hVar.c);
     }
 }

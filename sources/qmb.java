@@ -1,42 +1,71 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class qmb extends eu5 {
-    public final ArrayList a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public class qmb extends pmb {
+    int flags;
 
-    public qmb(TL_stories.StoryItem storyItem) {
-        for (int i = 0; i < storyItem.media_areas.size(); i++) {
-            if (storyItem.media_areas.get(i) instanceof wdc) {
-                if (this.a == null) {
-                    this.a = new ArrayList();
-                }
-                this.a.add(new nmb(this, (wdc) storyItem.media_areas.get(i)));
-            } else if (storyItem.media_areas.get(i) instanceof zdc) {
-                if (this.a == null) {
-                    this.a = new ArrayList();
-                }
-                this.a.add(new pmb(this, (zdc) storyItem.media_areas.get(i)));
-            }
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "botInlineMediaResult";
     }
 
-    @Override // eu5
-    public final void a(ImageReceiver imageReceiver) {
-        ArrayList arrayList = this.a;
-        if (arrayList != null) {
-            for (int i = 0; i < arrayList.size(); i++) {
-                ((mmb) arrayList.get(i)).c(imageReceiver.e);
-                ((mmb) arrayList.get(i)).b(true);
-            }
+    @Override // org.telegram.tgnet.TLObject
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.transcribed = TLObject.hasFlag(readInt32, 16);
+        this.id = inputSerializedData.readString(z);
+        this.type = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.title = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.description = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.transcription_timestamps = Vector.deserialize(inputSerializedData, new nkb((byte) 3), z);
+        }
+        this.send_message = amb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1832358669);
+        int flag = TLObject.setFlag(this.flags, 16, this.transcribed);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 32, this.transcription_timestamps != null);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeString(this.id);
+        outputSerializedData.writeString(this.type);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.photo.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.document.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.title);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeString(this.description);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            Vector.serialize(outputSerializedData, this.transcription_timestamps);
+        }
+        this.send_message.serializeToStream(outputSerializedData);
     }
 }

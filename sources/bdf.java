@@ -1,11 +1,41 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.Map;
-import java.util.WeakHashMap;
+import android.view.MotionEvent;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
 public abstract class bdf {
-    public static final Map a = DesugarCollections.synchronizedMap(new WeakHashMap());
+    public String[] a = new String[0];
+
+    public boolean a() {
+        return false;
+    }
+
+    public String[] b() {
+        return this.a;
+    }
+
+    public boolean c() {
+        return false;
+    }
+
+    public boolean d(mx mxVar, MotionEvent motionEvent) {
+        return false;
+    }
+
+    public boolean e(mx mxVar, t39 t39Var, MotionEvent motionEvent) {
+        return false;
+    }
+
+    public abstract void g(szc szcVar, boolean z);
+
+    public abstract void h(szc szcVar);
+
+    public void i(String[] strArr) {
+        this.a = strArr;
+    }
+
+    public void f(int i, Object obj, TLRPC.Document document, boolean z) {
+    }
 }

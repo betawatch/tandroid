@@ -1,17 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class akg {
-    public static final tc4 a;
-    public static final tc4[] b;
+import android.os.IBinder;
+import android.os.IInterface;
 
-    static {
-        tc4 tc4Var = new tc4("fpnv_exchange_credential_response_for_phone_number_api", -1, 1L, true);
-        tc4 tc4Var2 = new tc4("fpnv_get_consent_screen_intent", -1, 1L, true);
-        tc4 tc4Var3 = new tc4("fpnv_get_digital_credential_payload_api", -1, 1L, true);
-        tc4 tc4Var4 = new tc4("fpnv_get_verification_support_info", -1, 1L, true);
-        a = tc4Var4;
-        b = new tc4[]{tc4Var, tc4Var2, tc4Var3, tc4Var4, new tc4("fpnv_test_sessions", -1, 1L, true), new tc4("fpnv_verify_phone_number", -1, 1L, true)};
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class akg extends w45 {
+    @Override // bi0
+    public final /* bridge */ /* synthetic */ IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
+        return queryLocalInterface instanceof cjg ? (cjg) queryLocalInterface : new cjg(iBinder);
+    }
+
+    @Override // bi0
+    public final int i() {
+        return 12600000;
+    }
+
+    @Override // bi0
+    public final String l() {
+        return "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch";
+    }
+
+    @Override // bi0
+    public final String n() {
+        return "com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE";
+    }
+
+    @Override // bi0
+    public final boolean x() {
+        return true;
     }
 }

@@ -1,38 +1,54 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.PasskeysActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class k58 extends TextView {
-    public final /* synthetic */ l58 a;
+public final /* synthetic */ class k58 implements rjf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PasskeysActivity b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k58(l58 l58Var, Context context, int i) {
-        super(context);
-        this.a = l58Var;
+    public /* synthetic */ k58(PasskeysActivity passkeysActivity, byte b) {
+        this.a = b;
+        this.b = passkeysActivity;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        l58 l58Var = this.a;
-        if (l58Var.e.getAdapter() instanceof p44) {
-            ((p44) l58Var.e.getAdapter()).getClass();
+    @Override // rjf
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        PasskeysActivity passkeysActivity = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = (ArrayList) obj;
+                ArrayList arrayList2 = passkeysActivity.b;
+                passkeysActivity.addPasskeyRow = -1;
+                String M0 = rf6.M0(2131747161, null);
+                aff affVar = new aff(2);
+                affVar.m = M0;
+                affVar.k = R.raw.passkey;
+                arrayList.add(affVar);
+                for (int i = 0; i < arrayList2.size(); i++) {
+                    tmc tmcVar = (tmc) arrayList2.get(i);
+                    ln6 ln6Var = new ln6(passkeysActivity, (byte) 13);
+                    int i2 = l58.b;
+                    aff M = aff.M(l58.class);
+                    M.H = tmcVar;
+                    M.E = ln6Var;
+                    arrayList.add(M);
+                }
+                if (arrayList2.size() + 1 <= passkeysActivity.getMessagesController().r4.M.f()) {
+                    passkeysActivity.addPasskeyRow = arrayList.size();
+                    aff c = aff.c(-1, R.drawable.menu_passkey_add, rf6.M0(2131747182, null));
+                    c.r = true;
+                    arrayList.add(c);
+                }
+                arrayList.add(aff.E(pm.I2(pm.S2(rf6.M0(2131747167, null), -1, 0, new sr7(passkeysActivity, (byte) 14), null), true)));
+                break;
+            default:
+                passkeysActivity.i0((tmc) obj, (String) obj2);
+                break;
         }
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void setSelected(boolean z) {
-        super.setSelected(z);
-        Drawable background = getBackground();
-        l58 l58Var = this.a;
-        if (background != null) {
-            yle.G1(background, l58Var.b(z ? 0.1f : 0.05f), true);
-        }
-        setTextColor(l58Var.b(z ? 0.8f : 0.6f));
     }
 }

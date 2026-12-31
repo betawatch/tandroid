@@ -1,664 +1,491 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
+import android.net.TrafficStats;
 import android.text.TextUtils;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
+import android.util.Base64;
+import android.util.Log;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.android.gms.tasks.Tasks;
+import com.google.firebase.messaging.FirebaseMessaging;
+import java.io.IOException;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.security.KeyFactory;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.security.PublicKey;
+import java.security.spec.InvalidKeySpecException;
+import java.security.spec.X509EncodedKeySpec;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.regex.Pattern;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class zk4 extends View {
-    public float H;
-    public float I;
-    public float J;
-    public boolean K;
-    public boolean L;
-    public int M;
-    public int N;
-    public StaticLayout O;
-    public StaticLayout P;
-    public StaticLayout Q;
-    public CharSequence R;
-    public jn S;
-    public StaticLayout T;
-    public jn U;
-    public StaticLayout V;
-    public jn W;
-    public ValueAnimator a;
-    public StaticLayout a0;
-    public xk4 b;
-    public boolean b0;
-    public int c;
-    public boolean c0;
-    public int d;
-    public boolean d0;
-    public int e;
-    public float e0;
-    public final RectF f;
-    public int f0;
-    public int g0;
-    public CharSequence h;
-    public int h0;
-    public float i0;
-    public float j0;
-    public float k0;
-    public float l0;
-    public float m0;
-    public boolean n;
-    public float n0;
-    public float o0;
-    public boolean p0;
-    public final /* synthetic */ cl4 q0;
-    public jn r;
-    public StaticLayout s;
-    public int w;
-    public boolean x;
-    public float y;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class zk4 implements al4 {
+    public static final Object l = new Object();
+    public final rk4 a;
+    public final xk4 b;
+    public final nw3 c;
+    public final ckf d;
+    public final w56 e;
+    public final Object f;
+    public final ExecutorService g;
+    public final gca h;
+    public String i;
+    public final HashSet j;
+    public final ArrayList k;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zk4(cl4 cl4Var, Context context) {
-        super(context);
-        this.q0 = cl4Var;
-        this.f = new RectF();
-        this.M = -1;
+    static {
+        new AtomicInteger(1);
     }
 
-    public final void a() {
-        this.x = false;
-        this.L = false;
-        this.b0 = false;
-        this.K = false;
-        this.d0 = false;
-        this.a = null;
-        invalidate();
-    }
-
-    public final void b(float f, int i) {
-        if (i == 6) {
-            this.H = 0.0f;
-            return;
+    public zk4(rk4 rk4Var, x19 x19Var, ExecutorService executorService, gca gcaVar) {
+        rk4Var.a();
+        xk4 xk4Var = new xk4(rk4Var.a, x19Var);
+        nw3 nw3Var = new nw3(rk4Var);
+        jri jriVar = jri.I;
+        if (jriVar == null) {
+            jriVar = new jri((byte) 28);
+            jri.I = jriVar;
         }
-        AnimatorSet animatorSet = new AnimatorSet();
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, nm.M(f));
-        ofFloat.addUpdateListener(new sk4(this, (byte) 1));
-        animatorSet.playTogether(ofFloat);
-        animatorSet.setDuration(50L);
-        animatorSet.addListener(new yk4(this, i, f, (byte) 0));
-        animatorSet.start();
-    }
-
-    @Override // android.view.View
-    public int getId() {
-        return this.b.a;
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        this.p0 = true;
-        super.onAttachedToWindow();
-        this.r = nn.update(this.b.g ? 26 : 0, this, this.r, this.s);
-        this.S = nn.update(this.b.g ? 26 : 0, this, this.S, this.T);
-        this.U = nn.update(this.b.g ? 26 : 0, this, this.U, this.V);
-        this.W = nn.update(this.b.g ? 26 : 0, this, this.W, this.a0);
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        this.p0 = false;
-        super.onDetachedFromWindow();
-        this.x = false;
-        this.L = false;
-        this.b0 = false;
-        this.K = false;
-        this.d0 = false;
-        ValueAnimator valueAnimator = this.a;
-        if (valueAnimator != null) {
-            valueAnimator.removeAllListeners();
-            this.a.removeAllUpdateListeners();
-            this.a.cancel();
-            this.a = null;
+        ckf ckfVar = ckf.c;
+        if (ckfVar == null) {
+            ckfVar = new ckf(jriVar);
+            ckf.c = ckfVar;
         }
-        invalidate();
-        nn.release(this, this.r);
-        nn.release(this, this.S);
-        nn.release(this, this.U);
-        nn.release(this, this.W);
+        w56 w56Var = new w56(new zq2(rk4Var, (byte) 2));
+        this.f = new Object();
+        this.j = new HashSet();
+        this.k = new ArrayList();
+        this.a = rk4Var;
+        this.b = xk4Var;
+        this.c = nw3Var;
+        this.d = ckfVar;
+        this.e = w56Var;
+        this.g = executorService;
+        this.h = gcaVar;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:173:0x0543  */
-    /* JADX WARN: Removed duplicated region for block: B:179:0x0580  */
-    /* JADX WARN: Removed duplicated region for block: B:185:0x05d1  */
-    /* JADX WARN: Removed duplicated region for block: B:188:0x05de  */
-    /* JADX WARN: Removed duplicated region for block: B:191:0x060f  */
-    /* JADX WARN: Removed duplicated region for block: B:194:0x0641  */
-    /* JADX WARN: Removed duplicated region for block: B:205:0x05d6  */
-    /* JADX WARN: Removed duplicated region for block: B:212:0x0664  */
-    /* JADX WARN: Removed duplicated region for block: B:218:0x0569  */
-    @Override // android.view.View
+    public final void a(m3b m3bVar) {
+        synchronized (this.f) {
+            this.k.add(m3bVar);
+        }
+    }
+
+    public final synchronized void b(fc0 fc0Var, fc0 fc0Var2) {
+        boolean z = fc0Var2.b == 4;
+        String str = fc0Var2.a;
+        if (z && !TextUtils.isEmpty(str)) {
+            if (TextUtils.equals(fc0Var.a, str)) {
+                r2 = !(fc0Var.b == 4);
+            } else {
+                r2 = true;
+            }
+        }
+        if (r2) {
+            Iterator it = this.j.iterator();
+            while (it.hasNext()) {
+                FirebaseMessaging firebaseMessaging = ((dl4) it.next()).a;
+                if (firebaseMessaging.d() != null) {
+                    if (Log.isLoggable("FirebaseMessaging", 3)) {
+                        Log.d("FirebaseMessaging", "FID Change detected! Triggering re-sync");
+                    }
+                    firebaseMessaging.h();
+                }
+            }
+        }
+    }
+
+    public final void c() {
+        fc0 a0;
+        byte b;
+        synchronized (l) {
+            rk4 rk4Var = this.a;
+            rk4Var.a();
+            e17 b2 = e17.b(rk4Var.a);
+            try {
+                a0 = this.c.a0();
+                int i = a0.b;
+                b = 2;
+                boolean z = true;
+                if (i != 2 && i != 1) {
+                    z = false;
+                }
+                if (z) {
+                    String i2 = i(a0);
+                    nw3 nw3Var = this.c;
+                    ec0 a = a0.a();
+                    a.a = i2;
+                    a.b = 3;
+                    a0 = a.a();
+                    nw3Var.S(a0);
+                }
+            } finally {
+                if (b2 != null) {
+                    b2.A();
+                }
+            }
+        }
+        l(a0);
+        this.h.execute(new yk4(this, b));
+    }
+
+    public final fc0 d(fc0 fc0Var) {
+        HttpURLConnection httpURLConnection;
+        int responseCode;
+        String str;
+        pc0 pc0Var;
+        rk4 rk4Var = this.a;
+        rk4Var.a();
+        String str2 = rk4Var.c.a;
+        String str3 = fc0Var.a;
+        rk4Var.a();
+        String str4 = rk4Var.c.h;
+        String str5 = fc0Var.d;
+        xk4 xk4Var = this.b;
+        te1 te1Var = xk4Var.c;
+        if (!te1Var.c()) {
+            throw new bl4("Firebase Installations Service is unavailable. Please try again later.");
+        }
+        URL a = xk4.a("projects/" + str4 + "/installations/" + str3 + "/authTokens:generate");
+        for (int i = 0; i <= 1; i++) {
+            TrafficStats.setThreadStatsTag(32771);
+            HttpURLConnection c = xk4Var.c(a, str2);
+            try {
+                try {
+                    c.setRequestMethod("POST");
+                    c.addRequestProperty("Authorization", "FIS_v2 " + str5);
+                    c.setDoOutput(true);
+                    xk4.h(c);
+                    responseCode = c.getResponseCode();
+                    te1Var.e(responseCode);
+                } catch (Throwable th) {
+                    th = th;
+                    httpURLConnection = c;
+                }
+            } catch (IOException | AssertionError unused) {
+                httpURLConnection = c;
+            }
+            if (responseCode >= 200 && responseCode < 300) {
+                pc0Var = xk4.f(c);
+                c.disconnect();
+                TrafficStats.clearThreadStatsTag();
+                str = null;
+            } else {
+                xk4.b(c, null, str2, str4);
+                httpURLConnection = c;
+                try {
+                    try {
+                    } catch (IOException | AssertionError unused2) {
+                        continue;
+                    }
+                    if (responseCode == 401 || responseCode == 404) {
+                        if (((byte) (0 | 1)) != 1) {
+                            throw new IllegalStateException("Missing required properties: tokenExpirationTimestamp");
+                        }
+                        str = null;
+                        pc0 pc0Var2 = new pc0(null, 0L, 3);
+                        httpURLConnection.disconnect();
+                        TrafficStats.clearThreadStatsTag();
+                        pc0Var = pc0Var2;
+                    } else {
+                        if (responseCode == 429) {
+                            throw new bl4("Firebase servers have received too many requests from this client in a short period of time. Please try again later.");
+                        }
+                        if (responseCode < 500 || responseCode >= 600) {
+                            Log.e("Firebase-Installations", "Firebase Installations can not communicate with Firebase server APIs due to invalid configuration. Please update your Firebase initialization process and set valid Firebase options (API key, Project ID, Application ID) when initializing Firebase.");
+                            if (((byte) (0 | 1)) != 1) {
+                                throw new IllegalStateException("Missing required properties: tokenExpirationTimestamp");
+                            }
+                            pc0 pc0Var3 = new pc0(null, 0L, 2);
+                            httpURLConnection.disconnect();
+                            TrafficStats.clearThreadStatsTag();
+                            pc0Var = pc0Var3;
+                            str = null;
+                        } else {
+                            httpURLConnection.disconnect();
+                            TrafficStats.clearThreadStatsTag();
+                        }
+                    }
+                } catch (Throwable th2) {
+                    th = th2;
+                    httpURLConnection.disconnect();
+                    TrafficStats.clearThreadStatsTag();
+                    throw th;
+                }
+            }
+            int F = qp8.F(pc0Var.c);
+            if (F != 0) {
+                if (F == 1) {
+                    ec0 a2 = fc0Var.a();
+                    a2.g = "BAD CONFIG";
+                    a2.b = 5;
+                    return a2.a();
+                }
+                if (F != 2) {
+                    throw new bl4("Firebase Installations Service is unavailable. Please try again later.");
+                }
+                m(str);
+                ec0 a3 = fc0Var.a();
+                a3.b = 2;
+                return a3.a();
+            }
+            String str6 = pc0Var.a;
+            long j = pc0Var.b;
+            this.d.a.getClass();
+            long currentTimeMillis = System.currentTimeMillis() / 1000;
+            ec0 a4 = fc0Var.a();
+            a4.c = str6;
+            a4.e = j;
+            byte b = (byte) (a4.h | 1);
+            a4.f = currentTimeMillis;
+            a4.h = (byte) (b | 2);
+            return a4.a();
+        }
+        throw new bl4("Firebase Installations Service is unavailable. Please try again later.");
+    }
+
+    public final Task e() {
+        String str;
+        h();
+        synchronized (this) {
+            str = this.i;
+        }
+        if (str != null) {
+            return Tasks.forResult(str);
+        }
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+        a(new gy4(taskCompletionSource));
+        Task task = taskCompletionSource.getTask();
+        this.g.execute(new yk4(this, (byte) 0));
+        return task;
+    }
+
+    public final Task f() {
+        h();
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+        a(new xx4(this.d, taskCompletionSource));
+        Task task = taskCompletionSource.getTask();
+        this.g.execute(new yk4(this, (byte) 1));
+        return task;
+    }
+
+    public final void g(fc0 fc0Var) {
+        synchronized (l) {
+            rk4 rk4Var = this.a;
+            rk4Var.a();
+            e17 b = e17.b(rk4Var.a);
+            try {
+                this.c.S(fc0Var);
+            } finally {
+                if (b != null) {
+                    b.A();
+                }
+            }
+        }
+    }
+
+    public final void h() {
+        rk4 rk4Var = this.a;
+        rk4Var.a();
+        z6i.g(rk4Var.c.b, "Please set your Application ID. A valid Firebase App ID is required to communicate with Firebase server APIs: It identifies your application with Firebase.Please refer to https://firebase.google.com/support/privacy/init-options.");
+        rk4Var.a();
+        z6i.g(rk4Var.c.h, "Please set your Project ID. A valid Firebase Project ID is required to communicate with Firebase server APIs: It identifies your application with Firebase.Please refer to https://firebase.google.com/support/privacy/init-options.");
+        rk4Var.a();
+        z6i.g(rk4Var.c.a, "Please set a valid API key. A Firebase API key is required to communicate with Firebase server APIs: It authenticates your project with Google.Please refer to https://firebase.google.com/support/privacy/init-options.");
+        rk4Var.a();
+        String str = rk4Var.c.b;
+        Pattern pattern = ckf.b;
+        z6i.a("Please set your Application ID. A valid Firebase App ID is required to communicate with Firebase server APIs: It identifies your application with Firebase.Please refer to https://firebase.google.com/support/privacy/init-options.", str.contains(":"));
+        rk4Var.a();
+        z6i.a("Please set a valid API key. A Firebase API key is required to communicate with Firebase server APIs: It authenticates your project with Google.Please refer to https://firebase.google.com/support/privacy/init-options.", ckf.b.matcher(rk4Var.c.a).matches());
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:4:0x0018, code lost:
+    
+        if ("[DEFAULT]".equals(r1) != false) goto L6;
+     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float f2;
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        boolean z;
-        int i7;
-        int i8;
-        String format;
-        float f3;
-        int M;
-        int i9;
-        String str;
-        int i10;
-        float f4;
-        int i11;
-        int i12;
-        TextPaint textPaint;
-        Paint paint;
-        float f5;
-        TextPaint textPaint2;
-        ule uleVar;
-        float f6;
-        Paint paint2;
-        float f7;
-        int M2;
-        int i13;
-        float f8;
-        RectF rectF;
-        int M3;
-        int lineBottom;
-        int lineTop;
-        int i14;
-        TextPaint textPaint3;
-        float f9;
-        float f10;
-        Canvas canvas2 = canvas;
-        boolean z2 = this.b.e;
-        cl4 cl4Var = this.q0;
-        TextPaint textPaint4 = cl4Var.d;
-        Paint paint3 = cl4Var.e;
-        TextPaint textPaint5 = cl4Var.c;
-        TextPaint textPaint6 = cl4Var.b;
-        ule uleVar2 = cl4Var.a;
-        if (cl4Var.w != 0.0f) {
-            canvas2.save();
-            float f11 = cl4Var.w;
-            float sin = (float) Math.sin(((f11 * (this.e % 2 == 0 ? 1.0f : -1.0f)) + r8) * 3.141592653589793d * 2.5d);
-            f = 0.0f;
-            f2 = 400.0f;
-            double elapsedRealtime = (float) ((SystemClock.elapsedRealtime() / 400.0f) * 3.141592653589793d * (this.e % 2 == 0 ? 1.0f : -1.0f));
-            canvas2.translate((float) (Math.cos(elapsedRealtime) * nm.M(0.33f) * (this.e % 2 == 0 ? 1.0f : -1.0f)), (float) (Math.sin(elapsedRealtime) * (-nm.M(0.33f))));
-            canvas2.rotate(1.4f * sin, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-        } else {
-            f = 0.0f;
-            f2 = 400.0f;
+    public final String i(fc0 fc0Var) {
+        PublicKey publicKey;
+        rk4 rk4Var = this.a;
+        rk4Var.a();
+        String str = rk4Var.b;
+        if (!str.equals("CHIME_ANDROID_SDK")) {
+            rk4Var.a();
         }
-        int i15 = cl4Var.W;
-        int i16 = cl4Var.P;
-        if (i15 != -1) {
-            i = i16;
-            i16 = i15;
-        } else {
-            i = cl4Var.w0;
-        }
-        int i17 = this.b.a;
-        if (i17 == i16) {
-            i2 = cl4Var.d0;
-            int i18 = cl4Var.i0;
-            int i19 = cl4Var.e0;
-            int i20 = cl4Var.j0;
-            i5 = yle.N9;
-            i6 = yle.O9;
-            i3 = i20;
-            i4 = i19;
-            z = z2;
-            i7 = i18;
-        } else {
-            i2 = cl4Var.e0;
-            i3 = cl4Var.j0;
-            i4 = cl4Var.d0;
-            i5 = yle.O9;
-            i6 = yle.N9;
-            z = z2;
-            i7 = i3;
-        }
-        if (i7 >= 0) {
-            int u0 = yle.u0(i2, uleVar2);
-            int u02 = yle.u0(i7, uleVar2);
-            if ((cl4Var.T || cl4Var.V != -1) && ((i8 = this.b.a) == i16 || i8 == i)) {
-                textPaint6.setColor(so2.f(cl4Var.U, so2.f(cl4Var.B0, yle.u0(i4, uleVar2), yle.u0(i3, uleVar2)), so2.f(cl4Var.B0, u0, u02)));
+        if (fc0Var.b == 1) {
+            ty5 ty5Var = ((lp5) this.e.get()).a;
+            String str2 = null;
+            String str3 = (String) ty5Var.b(lp5.d, null);
+            if (str3 != null) {
+                str2 = str3;
             } else {
-                textPaint6.setColor(so2.f(cl4Var.B0, u0, u02));
-            }
-        } else if ((cl4Var.T || i15 != -1) && (i17 == i16 || i17 == i)) {
-            textPaint6.setColor(so2.f(cl4Var.U, yle.u0(i4, uleVar2), yle.u0(i2, uleVar2)));
-        } else {
-            textPaint6.setColor(yle.u0(i2, uleVar2));
-        }
-        cl4Var.f = new PorterDuffColorFilter(textPaint6.getColor(), PorterDuff.Mode.SRC_IN);
-        int i21 = this.N;
-        boolean z3 = i21 == 0 && this.L;
-        boolean z4 = i21 > 0 && this.b.d == 0 && this.L;
-        boolean z5 = i21 > 0 && this.b.d > 0 && this.L;
-        int i22 = this.b.d;
-        if (i22 > 0 || z4) {
-            format = z4 ? String.format("%d", Integer.valueOf(i21)) : String.format("%d", Integer.valueOf(i22));
-            float ceil = (int) Math.ceil(textPaint5.measureText(format));
-            f3 = ceil;
-            M = nm.M(10.0f) + ((int) Math.max(nm.M(7.333f), ceil));
-        } else {
-            format = null;
-            M = 0;
-            f3 = f;
-        }
-        if (!z && (cl4Var.n || cl4Var.x != f)) {
-            M = (int) (((nm.M(17.333f) - M) * cl4Var.x) + M);
-        }
-        int i23 = this.b.c;
-        if (M == 0 || z4) {
-            i9 = 0;
-        } else {
-            i9 = nm.M((format != null ? 1.0f : cl4Var.x) * (-2.0f)) + M;
-        }
-        this.d = i23 + i9;
-        float measuredWidth = (getMeasuredWidth() - this.d) / 2.0f;
-        if (this.K) {
-            float f12 = this.y;
-            measuredWidth = sh4.z(1.0f, f12, this.J, measuredWidth * f12);
-        }
-        if (TextUtils.equals(this.b.b, this.h)) {
-            str = format;
-            i10 = i16;
-            f4 = measuredWidth;
-            i11 = i;
-            i12 = M;
-        } else {
-            this.h = this.b.b;
-            f4 = measuredWidth;
-            i11 = i;
-            i12 = M;
-            i10 = i16;
-            str = format;
-            StaticLayout staticLayout = new StaticLayout(this.h, textPaint6, nm.M(f2), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            this.s = staticLayout;
-            this.r = nn.update(this.b.g ? 26 : 0, this, this.r, staticLayout);
-            this.c = this.s.getHeight();
-            this.w = (int) (-this.s.getLineLeft(0));
-        }
-        if (this.b0) {
-            float f13 = this.e0;
-            boolean z6 = this.c0;
-            float f14 = this.y;
-            if (!z6) {
-                f14 = 1.0f - f14;
-            }
-            float f15 = f13 * f14;
-            if (this.a0 != null) {
-                canvas2.save();
-                canvas2.translate(f4 + this.w + f15, ((getMeasuredHeight() - this.c) / 2.0f) + 1.0f);
-                this.a0.draw(canvas2);
-                f9 = 6.0f;
-                uleVar = uleVar2;
-                textPaint3 = textPaint6;
-                textPaint = textPaint4;
-                f10 = 1.0f;
-                nn.drawAnimatedEmojis(canvas2, this.a0, this.W, 0.0f, null, computeVerticalScrollOffset() - nm.M(6.0f), computeVerticalScrollOffset() + computeVerticalScrollExtent(), 0.0f, 1.0f, cl4Var.f);
-                canvas2.restore();
-            } else {
-                textPaint3 = textPaint6;
-                f9 = 6.0f;
-                textPaint = textPaint4;
-                f10 = 1.0f;
-                uleVar = uleVar2;
-            }
-            if (this.T != null) {
-                canvas2.save();
-                int alpha = textPaint3.getAlpha();
-                float f16 = alpha;
-                boolean z7 = this.c0;
-                float f17 = this.y;
-                if (z7) {
-                    f17 = f10 - f17;
-                }
-                TextPaint textPaint7 = textPaint3;
-                textPaint7.setAlpha((int) (f16 * f17));
-                canvas2.translate(f4 + this.w + f15, ((getMeasuredHeight() - this.c) / 2.0f) + f10);
-                this.T.draw(canvas2);
-                StaticLayout staticLayout2 = this.T;
-                jn jnVar = this.S;
-                float computeVerticalScrollOffset = computeVerticalScrollOffset() - nm.M(f9);
-                float computeVerticalScrollOffset2 = computeVerticalScrollOffset() + computeVerticalScrollExtent();
-                boolean z8 = this.c0;
-                float f18 = this.y;
-                if (z8) {
-                    f18 = f10 - f18;
-                }
-                paint = paint3;
-                f5 = f10;
-                textPaint2 = textPaint7;
-                nn.drawAnimatedEmojis(canvas2, staticLayout2, jnVar, 0.0f, null, computeVerticalScrollOffset, computeVerticalScrollOffset2, 0.0f, f18, cl4Var.f);
-                canvas2.restore();
-                textPaint2.setAlpha(alpha);
-            } else {
-                f5 = f10;
-                textPaint2 = textPaint3;
-                paint = paint3;
-            }
-            if (this.V != null) {
-                canvas2.save();
-                int alpha2 = textPaint2.getAlpha();
-                float f19 = alpha2;
-                boolean z9 = this.c0;
-                float f20 = this.y;
-                if (!z9) {
-                    f20 = f5 - f20;
-                }
-                textPaint2.setAlpha((int) (f19 * f20));
-                canvas2.translate(f4 + this.w + f15, ((getMeasuredHeight() - this.c) / 2.0f) + f5);
-                this.V.draw(canvas2);
-                StaticLayout staticLayout3 = this.V;
-                jn jnVar2 = this.U;
-                float computeVerticalScrollOffset3 = computeVerticalScrollOffset() - nm.M(f9);
-                float computeVerticalScrollOffset4 = computeVerticalScrollOffset() + computeVerticalScrollExtent();
-                boolean z10 = this.c0;
-                float f21 = this.y;
-                if (!z10) {
-                    f21 = f5 - f21;
-                }
-                nn.drawAnimatedEmojis(canvas2, staticLayout3, jnVar2, 0.0f, null, computeVerticalScrollOffset3, computeVerticalScrollOffset4, 0.0f, f21, cl4Var.f);
-                canvas2.restore();
-                textPaint2.setAlpha(alpha2);
-            }
-            f6 = f15;
-        } else {
-            textPaint = textPaint4;
-            paint = paint3;
-            f5 = 1.0f;
-            textPaint2 = textPaint6;
-            uleVar = uleVar2;
-            if (this.s != null) {
-                canvas2.save();
-                canvas2.translate(f4 + this.w, ((getMeasuredHeight() - this.c) / 2.0f) + 1.0f);
-                this.s.draw(canvas2);
-                nn.drawAnimatedEmojis(canvas2, this.s, this.r, 0.0f, null, computeVerticalScrollOffset() - nm.M(6.0f), computeVerticalScrollOffset() + computeVerticalScrollExtent(), 0.0f, 1.0f, cl4Var.f);
-                canvas2.restore();
-            }
-            f6 = f;
-        }
-        String str2 = str;
-        if (z3 || str2 != null || (!z && (cl4Var.n || cl4Var.x != f))) {
-            if (cl4Var.k0 < 0) {
-                textPaint5.setColor(yle.u0(cl4Var.g0, uleVar));
-            } else {
-                textPaint5.setColor(so2.f(cl4Var.B0, yle.u0(cl4Var.g0, uleVar), yle.u0(cl4Var.k0, uleVar)));
-            }
-            if (yle.e1(i5) && yle.e1(i6)) {
-                int u03 = yle.u0(i5, uleVar);
-                if (cl4Var.T || cl4Var.V != -1) {
-                    int i24 = this.b.a;
-                    if (i24 == i10) {
-                        paint2 = paint;
-                        i14 = i6;
-                    } else if (i24 == i11) {
-                        i14 = i6;
-                        paint2 = paint;
+                String str4 = (String) ty5Var.b(lp5.c, null);
+                if (str4 != null) {
+                    try {
+                        publicKey = KeyFactory.getInstance("RSA").generatePublic(new X509EncodedKeySpec(Base64.decode(str4, 8)));
+                    } catch (IllegalArgumentException | NoSuchAlgorithmException | InvalidKeySpecException e) {
+                        Log.w("ContentValues", "Invalid key stored " + e);
+                        publicKey = null;
                     }
-                    paint2.setColor(so2.f(cl4Var.U, yle.u0(i14, uleVar), u03));
-                }
-                paint2 = paint;
-                paint2.setColor(u03);
-            } else {
-                paint2 = paint;
-                paint2.setColor(textPaint2.getColor());
-            }
-            float f22 = this.b.c;
-            boolean z11 = this.b0;
-            if (z11) {
-                float f23 = this.g0;
-                float f24 = this.y;
-                f22 = (f22 * f24) + ((f5 - f24) * f23);
-            }
-            if (z11 && this.V == null) {
-                f7 = (f4 - this.e0) + f6 + f22;
-                M2 = nm.M(5.0f);
-            } else {
-                f7 = f4 + f22;
-                M2 = nm.M(5.0f);
-            }
-            float f25 = f7 + M2;
-            int E = nu8.E(17.333f, getMeasuredHeight(), 2);
-            if (z || ((!cl4Var.n && cl4Var.x == f) || str2 != null)) {
-                paint2.setAlpha(ex7.d4);
-            } else {
-                paint2.setAlpha((int) (cl4Var.x * 255.0f));
-            }
-            if (z5) {
-                float f26 = this.j0;
-                i13 = i12;
-                float f27 = i13;
-                if (f26 != f27) {
-                    float f28 = this.y;
-                    f8 = (f27 * f28) + ((f5 - f28) * f26);
-                    if (z5) {
-                        float f29 = this.k0;
-                        float f30 = this.y;
-                        f3 = (f3 * f30) + ((f5 - f30) * f29);
-                    }
-                    float f31 = E;
-                    float M4 = nm.M(17.333f) + E;
-                    rectF = this.f;
-                    rectF.set(f25, f31, f8 + f25, M4);
-                    if (!z3 || z4) {
-                        canvas2.save();
-                        float f32 = this.y;
-                        if (!z3) {
-                            f32 = f5 - f32;
+                    if (publicKey != null) {
+                        try {
+                            byte[] digest = MessageDigest.getInstance("SHA1").digest(publicKey.getEncoded());
+                            digest[0] = (byte) (((digest[0] & 15) + ws7.w1) & ws7.d4);
+                            str2 = Base64.encodeToString(digest, 0, 8, 11);
+                        } catch (NoSuchAlgorithmException unused) {
+                            Log.w("ContentValues", "Unexpected error, device missing required algorithms");
                         }
-                        canvas2.scale(f32, f32, rectF.centerX(), rectF.centerY());
-                    }
-                    float f33 = nm.p * 11.5f;
-                    canvas2.drawRoundRect(rectF, f33, f33, paint2);
-                    if (!z5) {
-                        if (this.O != null) {
-                            M3 = nm.M(17.333f);
-                            lineBottom = this.O.getLineBottom(0);
-                            lineTop = this.O.getLineTop(0);
-                        } else if (this.P != null) {
-                            M3 = nm.M(17.333f);
-                            lineBottom = this.P.getLineBottom(0);
-                            lineTop = this.P.getLineTop(0);
-                        } else {
-                            if (this.Q != null) {
-                                M3 = nm.M(17.333f);
-                                lineBottom = this.Q.getLineBottom(0);
-                                lineTop = this.Q.getLineTop(0);
-                            }
-                            float M5 = f31 - nm.M(0.5f);
-                            float f34 = z ? f5 - cl4Var.x : f5;
-                            if (this.O != null) {
-                                canvas2.save();
-                                textPaint5.setAlpha((int) (f34 * 255.0f * this.y));
-                                canvas2.translate(((rectF.width() - f3) / 2.0f) + rectF.left, ((f5 - this.y) * nm.M(15.0f)) + M5);
-                                this.O.draw(canvas2);
-                                canvas2.restore();
-                            }
-                            if (this.P != null) {
-                                canvas2.save();
-                                textPaint5.setAlpha((int) ((f5 - this.y) * f34 * 255.0f));
-                                canvas2.translate(((rectF.width() - f3) / 2.0f) + rectF.left, (this.y * (-nm.M(15.0f))) + M5);
-                                this.P.draw(canvas2);
-                                canvas2.restore();
-                            }
-                            if (this.Q != null) {
-                                canvas2.save();
-                                textPaint5.setAlpha((int) (f34 * 255.0f));
-                                canvas2.translate(((rectF.width() - f3) / 2.0f) + rectF.left, M5);
-                                this.Q.draw(canvas2);
-                                canvas2.restore();
-                            }
-                            textPaint5.setAlpha(ex7.d4);
-                        }
-                        f31 += (M3 - (lineBottom - lineTop)) / 2.0f;
-                        float M52 = f31 - nm.M(0.5f);
-                        if (z) {
-                        }
-                        if (this.O != null) {
-                        }
-                        if (this.P != null) {
-                        }
-                        if (this.Q != null) {
-                        }
-                        textPaint5.setAlpha(ex7.d4);
-                    } else if (str2 != null) {
-                        if (!z) {
-                            textPaint5.setAlpha((int) ((f5 - cl4Var.x) * 255.0f));
-                        }
-                        canvas2.drawText(str2, ((rectF.width() - f3) / 2.0f) + rectF.left, nm.M(12.5f) + E, textPaint5);
-                    }
-                    if (!z3 || z4) {
-                        canvas2.restore();
-                    }
-                    if (!z && (cl4Var.n || cl4Var.x != f)) {
-                        TextPaint textPaint8 = textPaint;
-                        textPaint8.setColor(textPaint5.getColor());
-                        textPaint8.setAlpha((int) (cl4Var.x * 255.0f));
-                        float M6 = nm.M(3.0f);
-                        canvas2.drawLine(rectF.centerX() - M6, rectF.centerY() - M6, rectF.centerX() + M6, rectF.centerY() + M6, textPaint8);
-                        canvas2 = canvas;
-                        canvas2.drawLine(rectF.centerX() - M6, rectF.centerY() + M6, rectF.centerX() + M6, rectF.centerY() - M6, textPaint8);
                     }
                 }
-            } else {
-                i13 = i12;
             }
-            f8 = i13;
-            if (z5) {
-            }
-            float f312 = E;
-            float M42 = nm.M(17.333f) + E;
-            rectF = this.f;
-            rectF.set(f25, f312, f8 + f25, M42);
-            if (!z3) {
-            }
-            canvas2.save();
-            float f322 = this.y;
-            if (!z3) {
-            }
-            canvas2.scale(f322, f322, rectF.centerX(), rectF.centerY());
-            float f332 = nm.p * 11.5f;
-            canvas2.drawRoundRect(rectF, f332, f332, paint2);
-            if (!z5) {
-            }
-            if (!z3) {
-            }
-            canvas2.restore();
-            if (!z) {
-                TextPaint textPaint82 = textPaint;
-                textPaint82.setColor(textPaint5.getColor());
-                textPaint82.setAlpha((int) (cl4Var.x * 255.0f));
-                float M62 = nm.M(3.0f);
-                canvas2.drawLine(rectF.centerX() - M62, rectF.centerY() - M62, rectF.centerX() + M62, rectF.centerY() + M62, textPaint82);
-                canvas2 = canvas;
-                canvas2.drawLine(rectF.centerX() - M62, rectF.centerY() + M62, rectF.centerX() + M62, rectF.centerY() - M62, textPaint82);
-            }
-        } else {
-            i13 = i12;
+            return TextUtils.isEmpty(str2) ? yj2.C() : str2;
         }
-        float f35 = f3;
-        if (cl4Var.w != f) {
-            canvas2.restore();
+        return yj2.C();
+    }
+
+    public final fc0 j(fc0 fc0Var) {
+        int responseCode;
+        vb0 e;
+        String str = fc0Var.a;
+        String str2 = null;
+        if (str != null && str.length() == 11) {
+            lp5 lp5Var = (lp5) this.e.get();
+            lp5Var.getClass();
+            String[] strArr = lp5.e;
+            int length = strArr.length;
+            int i = 0;
+            while (true) {
+                if (i >= length) {
+                    break;
+                }
+                String str3 = (String) lp5Var.a.b(new hp8(zo6.p("|T|", lp5Var.b, "|", strArr[i])), null);
+                if (str3 == null || str3.isEmpty()) {
+                    i++;
+                } else if (str3.startsWith("{")) {
+                    try {
+                        str2 = new JSONObject(str3).getString("token");
+                    } catch (JSONException unused) {
+                    }
+                } else {
+                    str2 = str3;
+                }
+            }
         }
-        this.I = f4;
+        rk4 rk4Var = this.a;
+        rk4Var.a();
+        String str4 = rk4Var.c.a;
+        rk4Var.a();
+        String str5 = rk4Var.c.h;
+        rk4Var.a();
+        String str6 = rk4Var.c.b;
         xk4 xk4Var = this.b;
-        this.M = xk4Var.d;
-        this.R = this.h;
-        this.f0 = xk4Var.c;
-        this.h0 = i13;
-        this.i0 = f35;
-        this.l0 = this.d;
-        this.n0 = getMeasuredWidth();
-        if (this.b.f || this.o0 != f) {
-            if (cl4Var.y0 == null) {
-                cl4Var.y0 = getContext().getDrawable(R.drawable.other_lockedfolders);
+        te1 te1Var = xk4Var.c;
+        if (!te1Var.c()) {
+            throw new bl4("Firebase Installations Service is unavailable. Please try again later.");
+        }
+        URL a = xk4.a("projects/" + str5 + "/installations");
+        for (int i2 = 0; i2 <= 1; i2++) {
+            TrafficStats.setThreadStatsTag(32769);
+            HttpURLConnection c = xk4Var.c(a, str4);
+            try {
+                try {
+                    c.setRequestMethod("POST");
+                    c.setDoOutput(true);
+                    if (str2 != null) {
+                        c.addRequestProperty("x-goog-fis-android-iid-migration-auth", str2);
+                    }
+                    xk4.g(c, str, str6);
+                    responseCode = c.getResponseCode();
+                    te1Var.e(responseCode);
+                } finally {
+                    c.disconnect();
+                    TrafficStats.clearThreadStatsTag();
+                }
+            } catch (IOException | AssertionError unused2) {
             }
-            boolean z12 = this.b.f;
-            float f36 = this.o0;
-            if (!z12) {
-                f36 -= 0.10666667f;
-                this.o0 = f36;
-            } else if (f36 != f5) {
-                f36 += 0.10666667f;
-                this.o0 = f36;
+            if (responseCode >= 200 && responseCode < 300) {
+                e = xk4.e(c);
+            } else {
+                xk4.b(c, str6, str4, str5);
+                if (responseCode == 429) {
+                    throw new bl4("Firebase servers have received too many requests from this client in a short period of time. Please try again later.");
+                }
+                if (responseCode < 500 || responseCode >= 600) {
+                    Log.e("Firebase-Installations", "Firebase Installations can not communicate with Firebase server APIs due to invalid configuration. Please update your Firebase initialization process and set valid Firebase options (API key, Project ID, Application ID) when initializing Firebase.");
+                    vb0 vb0Var = new vb0(null, null, null, null, 2);
+                    c.disconnect();
+                    TrafficStats.clearThreadStatsTag();
+                    e = vb0Var;
+                } else {
+                    c.disconnect();
+                    TrafficStats.clearThreadStatsTag();
+                }
             }
-            this.o0 = Utilities.i(f36, f5, f);
-            int u04 = yle.u0(cl4Var.e0, uleVar);
-            int i25 = cl4Var.j0;
-            if (i25 >= 0) {
-                u04 = so2.f(cl4Var.B0, u04, yle.u0(i25, uleVar));
+            int F = qp8.F(e.e);
+            if (F != 0) {
+                if (F != 1) {
+                    throw new bl4("Firebase Installations Service is unavailable. Please try again later.");
+                }
+                ec0 a2 = fc0Var.a();
+                a2.g = "BAD CONFIG";
+                a2.b = 5;
+                return a2.a();
             }
-            if (cl4Var.z0 != u04) {
-                cl4Var.z0 = u04;
-                cl4Var.y0.setColorFilter(new PorterDuffColorFilter(u04, PorterDuff.Mode.MULTIPLY));
+            String str7 = e.b;
+            String str8 = e.c;
+            this.d.a.getClass();
+            long currentTimeMillis = System.currentTimeMillis() / 1000;
+            pc0 pc0Var = e.d;
+            String str9 = pc0Var.a;
+            long j = pc0Var.b;
+            ec0 a3 = fc0Var.a();
+            a3.a = str7;
+            a3.b = 4;
+            a3.c = str9;
+            a3.d = str8;
+            a3.e = j;
+            byte b = (byte) (a3.h | 1);
+            a3.f = currentTimeMillis;
+            a3.h = (byte) (b | 2);
+            return a3.a();
+        }
+        throw new bl4("Firebase Installations Service is unavailable. Please try again later.");
+    }
+
+    public final void k(Exception exc) {
+        synchronized (this.f) {
+            Iterator it = this.k.iterator();
+            while (it.hasNext()) {
+                if (((m3b) it.next()).a(exc)) {
+                    it.remove();
+                }
             }
-            int measuredWidth2 = (int) (((getMeasuredWidth() - cl4Var.y0.getIntrinsicWidth()) / 2.0f) + this.H);
-            int measuredHeight = getMeasuredHeight() - nm.M(12.0f);
-            Drawable drawable = cl4Var.y0;
-            drawable.setBounds(measuredWidth2, measuredHeight, drawable.getIntrinsicWidth() + measuredWidth2, cl4Var.y0.getIntrinsicHeight() + measuredHeight);
-            if (this.o0 == 1.0f) {
-                cl4Var.y0.draw(canvas2);
-                return;
-            }
-            canvas2.save();
-            float f37 = this.o0;
-            canvas2.scale(f37, f37, cl4Var.y0.getBounds().centerX(), cl4Var.y0.getBounds().centerY());
-            cl4Var.y0.draw(canvas2);
-            canvas2.restore();
         }
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        int i;
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        xk4 xk4Var = this.b;
-        accessibilityNodeInfo.setSelected((xk4Var == null || (i = this.q0.P) == -1 || xk4Var.a != i) ? false : true);
-        accessibilityNodeInfo.addAction(16);
-        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, fj6.M0(2131754811, null)));
-        if (this.b != null) {
-            StringBuilder sb = new StringBuilder();
-            sb.append(this.b.b);
-            xk4 xk4Var2 = this.b;
-            int i2 = xk4Var2 != null ? xk4Var2.d : 0;
-            if (i2 > 0) {
-                sb.append("\n");
-                sb.append(fj6.G(i2, "AccDescrUnreadCount", new Object[0]));
+    public final void l(fc0 fc0Var) {
+        synchronized (this.f) {
+            Iterator it = this.k.iterator();
+            while (it.hasNext()) {
+                if (((m3b) it.next()).b(fc0Var)) {
+                    it.remove();
+                }
             }
-            accessibilityNodeInfo.setContentDescription(sb);
         }
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(nm.M(24.0f) + this.b.a(false) + this.q0.R, View.MeasureSpec.getSize(i2));
+    public final synchronized void m(String str) {
+        this.i = str;
     }
 }

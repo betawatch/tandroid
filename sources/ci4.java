@@ -1,470 +1,408 @@
 // default package
 
-import android.net.Uri;
-import j$.util.Objects;
-import j$.util.concurrent.ConcurrentHashMap;
-import j$.util.concurrent.ConcurrentMap$-EL;
-import java.io.File;
-import java.io.IOException;
-import java.io.RandomAccessFile;
-import java.io.UnsupportedEncodingException;
-import java.net.URLEncoder;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Map;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.voip.GroupCallEngine;
-import org.telegram.tgnet.TLRPC;
-import org.webrtc.MediaStreamTrack;
+import android.graphics.Bitmap;
+import android.graphics.SurfaceTexture;
+import android.opengl.GLES20;
+import android.opengl.Matrix;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.FloatBuffer;
+import java.util.Locale;
+import javax.microedition.khronos.egl.EGL10;
+import javax.microedition.khronos.egl.EGLConfig;
+import javax.microedition.khronos.egl.EGLContext;
+import javax.microedition.khronos.egl.EGLDisplay;
+import javax.microedition.khronos.egl.EGLSurface;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class ci4 implements i93, bg4 {
-    public static final ConcurrentHashMap L = new ConcurrentHashMap();
-    public static final ConcurrentHashMap M = new ConcurrentHashMap();
-    public boolean H = true;
-    public final ArrayList I = new ArrayList(1);
-    public int J;
-    public o93 K;
-    public ag4 a;
-    public Uri b;
-    public long c;
-    public long d;
-    public long e;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class ci4 extends uq3 {
+    public final float[] H;
+    public final int[] I;
+    public boolean J;
+    public boolean K;
+    public final nn0 L;
+    public sn0 M;
+    public final fi4 N;
+    public int O;
+    public int P;
+    public int Q;
+    public int R;
+    public int S;
+    public int T;
+    public int U;
+    public int V;
+    public int W;
+    public boolean X;
+    public int Y;
+    public int Z;
+    public final SurfaceTexture a;
+    public int a0;
+    public EGL10 b;
+    public int b0;
+    public EGLDisplay c;
+    public final FloatBuffer c0;
+    public EGLContext d;
+    public boolean d0;
+    public EGLSurface e;
+    public long e0;
     public boolean f;
-    public long h;
-    public CountDownLatch n;
-    public RandomAccessFile r;
-    public TLRPC.TL_document s;
-    public Object w;
-    public int x;
-    public File y;
+    public final i9b f0;
+    public boolean g0;
+    public final boolean h;
+    public final Runnable h0;
+    public volatile int n;
+    public volatile int r;
+    public Bitmap s;
+    public final int w;
+    public SurfaceTexture x;
+    public boolean y;
 
-    public static Uri d(int i, Object obj, TLRPC.Document document) {
-        String t = pg4.t(null, document);
-        pg4.I(i);
-        File L2 = pg4.L(document);
-        if (L2 != null && L2.exists()) {
-            return Uri.fromFile(L2);
-        }
-        try {
-            StringBuilder sb = new StringBuilder("?account=");
-            sb.append(i);
-            sb.append("&id=");
-            sb.append(document.id);
-            sb.append("&hash=");
-            sb.append(document.access_hash);
-            sb.append("&dc=");
-            sb.append(document.dc_id);
-            sb.append("&size=");
-            sb.append(document.size);
-            sb.append("&mime=");
-            sb.append(URLEncoder.encode(document.mime_type, "UTF-8"));
-            sb.append("&rid=");
-            sb.append(pg4.I(i).H(obj));
-            sb.append("&name=");
-            sb.append(URLEncoder.encode(pg4.D(document), "UTF-8"));
-            sb.append("&reference=");
-            byte[] bArr = document.file_reference;
-            if (bArr == null) {
-                bArr = new byte[0];
+    public ci4(SurfaceTexture surfaceTexture, Bitmap bitmap, int i, boolean z, boolean z2, nn0 nn0Var, int i2, int i3) {
+        super("PhotoFilterGLThread", false);
+        this.H = new float[16];
+        this.I = new int[1];
+        this.h0 = new ai4(this, (byte) 1);
+        this.a = surfaceTexture;
+        this.n = i2;
+        this.r = i3;
+        this.s = bitmap;
+        this.w = i;
+        this.L = nn0Var;
+        boolean z3 = nn0Var != null;
+        this.K = z3;
+        if (z3) {
+            sn0 sn0Var = new sn0();
+            this.M = sn0Var;
+            nn0 nn0Var2 = sn0Var.t;
+            if (nn0Var2 != null && nn0Var2.m != null) {
+                nn0Var2.m = null;
             }
-            sb.append(Utilities.f(bArr));
-            return Uri.parse("tg://" + t + sb.toString());
-        } catch (UnsupportedEncodingException e) {
-            ug4.g(e, true);
-            return null;
+            sn0Var.t = nn0Var;
+            if (nn0Var != null && nn0Var.m != sn0Var) {
+                nn0Var.m = sn0Var;
+                nn0Var.d();
+            }
         }
+        this.h = false;
+        fi4 fi4Var = new fi4(false, null);
+        this.N = fi4Var;
+        fi4Var.i1 = z2;
+        float[] fArr = {0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f};
+        if (z) {
+            fArr[2] = 0.0f;
+            fArr[0] = 1.0f;
+            fArr[6] = 0.0f;
+            fArr[4] = 1.0f;
+        }
+        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(32);
+        allocateDirect.order(ByteOrder.nativeOrder());
+        FloatBuffer asFloatBuffer = allocateDirect.asFloatBuffer();
+        this.c0 = asFloatBuffer;
+        asFloatBuffer.put(fArr);
+        asFloatBuffer.position(0);
+        start();
     }
 
-    @Override // bg4
     public final void a() {
-        CountDownLatch countDownLatch = this.n;
-        this.n = null;
-        if (countDownLatch != null) {
-            countDownLatch.countDown();
-        }
-    }
-
-    @Override // i93
-    public final void addTransferListener(b1f b1fVar) {
-        b1fVar.getClass();
-        ArrayList arrayList = this.I;
-        if (arrayList.contains(b1fVar)) {
+        if (this.d.equals(this.b.eglGetCurrentContext()) && this.e.equals(this.b.eglGetCurrentSurface(12377))) {
             return;
         }
-        arrayList.add(b1fVar);
-        this.J++;
+        EGL10 egl10 = this.b;
+        EGLDisplay eGLDisplay = this.c;
+        EGLSurface eGLSurface = this.e;
+        if (egl10.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, this.d) || !n21.a) {
+            return;
+        }
+        c50.x(this.b, new StringBuilder("eglMakeCurrent failed "));
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x001f, code lost:
-    
-        if ((r0.h & 8) != 8) goto L11;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(int i) {
-        o93 o93Var = this.K;
-        String str = lbf.a;
-        for (int i2 = 0; i2 < this.J; i2++) {
-            b1f b1fVar = (b1f) this.I.get(i2);
-            boolean z = this.H;
-            uc3 uc3Var = (uc3) b1fVar;
-            synchronized (uc3Var) {
-                if (z) {
-                    if (o93Var != null) {
-                    }
-                    uc3Var.i += i;
-                }
-            }
-        }
+    public final void b(boolean z, boolean z2, boolean z3) {
+        postRunnable(new bi4(this, z, z3, z2, (byte) 0));
     }
 
-    public final int c() {
-        Integer num = (Integer) ConcurrentMap$-EL.getOrDefault(M, Long.valueOf(this.s.id), null);
-        if (num != null) {
-            return num.intValue();
-        }
-        return 3;
+    public final void c(ei4 ei4Var) {
+        postRunnable(new hh4(this, ei4Var, (byte) 6));
     }
 
-    @Override // i93
-    public final void close() {
-        ug4.d("FileStreamLoadOperation " + this.s.id + " close me=" + this);
-        ag4 ag4Var = this.a;
-        byte b = 1;
-        if (ag4Var != null) {
-            Utilities.d.b(new rf4(ag4Var, this, b));
-        }
-        RandomAccessFile randomAccessFile = this.r;
-        if (randomAccessFile != null) {
-            try {
-                randomAccessFile.close();
-            } catch (Exception e) {
-                ug4.g(e, true);
-            }
-            this.r = null;
-        }
-        this.b = null;
-        L.remove(Long.valueOf(this.s.id));
-        if (this.f) {
-            this.f = false;
-            o93 o93Var = this.K;
-            String str = lbf.a;
-            for (int i = 0; i < this.J; i++) {
-                ((uc3) ((b1f) this.I.get(i))).g(o93Var, this.H);
-            }
-            this.K = null;
-        }
-        CountDownLatch countDownLatch = this.n;
-        if (countDownLatch != null) {
-            countDownLatch.countDown();
-            this.n = null;
-        }
-    }
-
-    @Override // i93
-    public final Map getResponseHeaders() {
-        return Collections.EMPTY_MAP;
-    }
-
-    @Override // i93
-    public final Uri getUri() {
-        return this.b;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:38:0x024b  */
-    @Override // i93
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final long open(o93 o93Var) {
+    public final void d() {
         int i;
-        TLRPC.TL_document tL_document;
-        ArrayList arrayList = this.I;
-        Uri uri = o93Var.a;
-        long j = o93Var.e;
-        this.b = uri;
-        for (int i2 = 0; i2 < this.J; i2++) {
-            ((b1f) arrayList.get(i2)).getClass();
+        int i2;
+        if (this.d0 || (i = this.a0) <= 0 || (i2 = this.b0) <= 0) {
+            return;
         }
-        int intValue = Utilities.A(this.b.getQueryParameter("account")).intValue();
-        this.x = intValue;
-        this.w = pg4.I(intValue).K.get(Utilities.A(this.b.getQueryParameter("rid")));
-        TLRPC.TL_document tL_document2 = new TLRPC.TL_document();
-        this.s = tL_document2;
-        tL_document2.access_hash = Utilities.B(this.b.getQueryParameter("hash")).longValue();
-        this.s.id = Utilities.B(this.b.getQueryParameter("id")).longValue();
-        this.s.size = Utilities.B(this.b.getQueryParameter("size")).longValue();
-        this.s.dc_id = Utilities.A(this.b.getQueryParameter("dc")).intValue();
-        this.s.mime_type = this.b.getQueryParameter("mime");
-        this.s.file_reference = Utilities.w(this.b.getQueryParameter(GroupCallEngine.NAME_REFERENCE));
-        x0c x0cVar = new x0c();
-        x0cVar.file_name = this.b.getQueryParameter("name");
-        this.s.attributes.add(x0cVar);
-        boolean startsWith = this.s.mime_type.startsWith(MediaStreamTrack.VIDEO_TRACK_KIND);
-        TLRPC.TL_document tL_document3 = this.s;
-        if (startsWith) {
-            tL_document3.attributes.add(new b1c());
-        } else if (tL_document3.mime_type.startsWith(MediaStreamTrack.AUDIO_TRACK_KIND)) {
-            this.s.attributes.add(new TLRPC.TL_documentAttributeAudio());
-        }
-        L.put(Long.valueOf(this.s.id), this);
-        this.h = j;
-        this.e = o93Var.f;
-        pg4 I = pg4.I(this.x);
-        TLRPC.TL_document tL_document4 = this.s;
-        Object obj = this.w;
-        long j2 = this.h;
-        int c = c();
-        int i3 = tL_document4 == null ? 1 : 0;
-        CountDownLatch countDownLatch = new CountDownLatch(1);
-        ag4[] ag4VarArr = new ag4[1];
-        pg4.N.b(new cg4(I, ag4VarArr, tL_document4, null, obj, c, this, j2, false, i3, countDownLatch));
-        pg4.a(countDownLatch, true);
-        this.a = ag4VarArr[0];
-        this.d = 0L;
-        long j3 = this.s.size - j;
-        this.c = j3;
-        long j4 = this.e;
-        if (j4 != -1) {
-            this.c = Math.min(j3, j4);
-        }
-        this.f = true;
-        this.K = o93Var;
-        for (int i4 = 0; i4 < this.J; i4++) {
-            ((uc3) ((b1f) arrayList.get(i4))).h(o93Var, this.H);
-        }
-        ag4 ag4Var = this.a;
-        if (ag4Var != null) {
-            File g = ag4Var.g();
-            this.y = g;
-            if (g != null) {
-                try {
-                    RandomAccessFile randomAccessFile = new RandomAccessFile(this.y, "r");
-                    this.r = randomAccessFile;
-                    randomAccessFile.seek(this.h);
-                } catch (Throwable unused) {
-                }
-                if (this.a.X == 3) {
-                    i = 0;
-                    try {
-                        this.H = false;
-                        long length = this.y.length() - this.h;
-                        this.c = length;
-                        long j5 = this.e;
-                        if (j5 != -1) {
-                            this.c = Math.min(length, j5 - this.d);
-                        }
-                    } catch (Throwable unused2) {
-                    }
-                    ug4.d("FileStreamLoadOperation " + this.s.id + " open operation=" + this.a + " currentFile=" + this.y + " file=" + this.r + " bytesRemaining=" + this.c + " me=" + this);
-                    StringBuilder sb = new StringBuilder("FileStreamLoadOperation ");
-                    sb.append(this.s.id);
-                    sb.append(" ");
-                    sb.append(dc7.r2(this.s));
-                    sb.append("x");
-                    sb.append(dc7.r2(this.s));
-                    sb.append(" mime_type=");
-                    sb.append(this.s.mime_type);
-                    sb.append(" codec=");
-                    tL_document = this.s;
-                    String str = null;
-                    if (tL_document != null) {
-                        int size = tL_document.attributes.size();
-                        int i5 = i;
-                        while (true) {
-                            if (i5 >= size) {
-                                break;
-                            }
-                            u0c u0cVar = tL_document.attributes.get(i5);
-                            if (u0cVar instanceof b1c) {
-                                str = ((b1c) u0cVar).video_codec;
-                                break;
-                            }
-                            i5++;
-                        }
-                    }
-                    sb.append(str);
-                    sb.append(" size=");
-                    sb.append(this.s.size);
-                    ug4.d(sb.toString());
-                    return this.c;
-                }
-            }
-        }
-        i = 0;
-        ug4.d("FileStreamLoadOperation " + this.s.id + " open operation=" + this.a + " currentFile=" + this.y + " file=" + this.r + " bytesRemaining=" + this.c + " me=" + this);
-        StringBuilder sb2 = new StringBuilder("FileStreamLoadOperation ");
-        sb2.append(this.s.id);
-        sb2.append(" ");
-        sb2.append(dc7.r2(this.s));
-        sb2.append("x");
-        sb2.append(dc7.r2(this.s));
-        sb2.append(" mime_type=");
-        sb2.append(this.s.mime_type);
-        sb2.append(" codec=");
-        tL_document = this.s;
-        String str2 = null;
-        if (tL_document != null) {
-        }
-        sb2.append(str2);
-        sb2.append(" size=");
-        sb2.append(this.s.size);
-        ug4.d(sb2.toString());
-        return this.c;
+        this.N.i(this.s, this.w, this.I[0], i, i2);
+        this.d0 = true;
+        fi4 fi4Var = this.N;
+        this.Y = fi4Var.X0;
+        this.Z = fi4Var.Y0;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:109:0x0022, code lost:
-    
-        if (r26.f == false) goto L17;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // a93
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int read(byte[] bArr, int i, int i2) {
-        int i3;
-        int i4;
-        RandomAccessFile randomAccessFile;
-        int i5 = i2;
-        int i6 = 0;
-        if (i5 == 0) {
-            return 0;
+    public final boolean e(abb abbVar) {
+        int h;
+        int h2;
+        int a = abbVar != null ? abbVar.a() : 0;
+        String z2 = a == 1 ? pm.z2(null, R.raw.hdr2sdr_hlg) : a == 2 ? pm.z2(null, R.raw.hdr2sdr_pq) : "";
+        if (a != 0) {
+            h = fi4.h(35633, "attribute vec4 position;uniform mat4 videoMatrix;attribute vec4 inputTexCoord;varying vec2 vTextureCoord;void main() {gl_Position = position;vTextureCoord = vec2(videoMatrix * inputTexCoord).xy;}");
+            h2 = fi4.h(35632, String.format(Locale.US, "%1$s\nvarying highp vec2 vTextureCoord;void main() {gl_FragColor = TEX(vTextureCoord);}", z2));
+        } else {
+            h = fi4.h(35633, "attribute vec4 position;uniform mat4 videoMatrix;attribute vec4 inputTexCoord;varying vec2 vTextureCoord;void main() {gl_Position = position;vTextureCoord = vec2(videoMatrix * inputTexCoord).xy;}");
+            h2 = fi4.h(35632, "#extension GL_OES_EGL_image_external : require\n" + "varying highp vec2 vTextureCoord;uniform sampler2D sTexture;void main() {gl_FragColor = texture2D(sTexture, vTextureCoord);}".replace("sampler2D", "samplerExternalOES"));
         }
-        long j = this.c;
-        if (j == 0) {
-            return -1;
+        if (h == 0 || h2 == 0) {
+            return false;
         }
-        if (j < i5) {
-            i5 = (int) j;
+        int i = this.S;
+        if (i != 0) {
+            GLES20.glDeleteProgram(i);
         }
-        int i7 = i5;
-        int i8 = 0;
-        while (true) {
-            byte b = 1;
-            if (i8 == 0) {
-                try {
-                } catch (InterruptedException e) {
-                    ug4.g(e, true);
-                    return -3;
-                } catch (Exception e2) {
-                    throw new IOException(e2);
+        int glCreateProgram = GLES20.glCreateProgram();
+        this.S = glCreateProgram;
+        GLES20.glAttachShader(glCreateProgram, h);
+        GLES20.glAttachShader(this.S, h2);
+        GLES20.glBindAttribLocation(this.S, 0, "position");
+        GLES20.glBindAttribLocation(this.S, 1, "inputTexCoord");
+        GLES20.glLinkProgram(this.S);
+        int[] iArr = new int[1];
+        GLES20.glGetProgramiv(this.S, 35714, iArr, 0);
+        int i2 = iArr[0];
+        int i3 = this.S;
+        if (i2 == 0) {
+            GLES20.glDeleteProgram(i3);
+            this.S = 0;
+        } else {
+            this.T = GLES20.glGetAttribLocation(i3, "position");
+            this.V = GLES20.glGetAttribLocation(this.S, "inputTexCoord");
+            this.W = GLES20.glGetUniformLocation(this.S, "sourceImage");
+            this.U = GLES20.glGetUniformLocation(this.S, "videoMatrix");
+        }
+        return true;
+    }
+
+    public final void f(int i, int i2) {
+        if (this.M == null) {
+            return;
+        }
+        postRunnable(new zh4(this, i, i2, (byte) 2));
+    }
+
+    public final void finish() {
+        this.s = null;
+        if (this.e != null) {
+            EGL10 egl10 = this.b;
+            EGLDisplay eGLDisplay = this.c;
+            EGLSurface eGLSurface = EGL10.EGL_NO_SURFACE;
+            egl10.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, EGL10.EGL_NO_CONTEXT);
+            this.b.eglDestroySurface(this.c, this.e);
+            this.e = null;
+        }
+        EGLContext eGLContext = this.d;
+        if (eGLContext != null) {
+            nn0 nn0Var = this.L;
+            if (nn0Var != null) {
+                synchronized (nn0Var.f) {
+                    if (nn0Var.g == eGLContext) {
+                        nn0Var.g = null;
+                    }
                 }
             }
-            randomAccessFile = this.r;
-            if (randomAccessFile != null) {
-                break;
+            this.b.eglDestroyContext(this.c, this.d);
+            this.d = null;
+        }
+        EGLDisplay eGLDisplay2 = this.c;
+        if (eGLDisplay2 != null) {
+            this.b.eglTerminate(eGLDisplay2);
+            this.c = null;
+        }
+        SurfaceTexture surfaceTexture = this.a;
+        if (surfaceTexture != null) {
+            surfaceTexture.release();
+        }
+    }
+
+    @Override // uq3, java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        EGLContext eGLContext;
+        int i;
+        int i2;
+        sn0 sn0Var;
+        EGL10 egl10 = (EGL10) EGLContext.getEGL();
+        this.b = egl10;
+        EGLDisplay eglGetDisplay = egl10.eglGetDisplay(EGL10.EGL_DEFAULT_DISPLAY);
+        this.c = eglGetDisplay;
+        boolean z = false;
+        if (eglGetDisplay == EGL10.EGL_NO_DISPLAY) {
+            if (n21.a) {
+                c50.x(this.b, new StringBuilder("eglGetDisplay failed "));
             }
-            ag4 ag4Var = this.a;
-            ag4Var.getClass();
-            CountDownLatch countDownLatch = new CountDownLatch(1);
-            long[] jArr = new long[2];
-            Utilities.d.b(new a15(ag4Var, jArr, this.h, i7, countDownLatch));
-            try {
-                countDownLatch.await();
-            } catch (Exception unused) {
-            }
-            int i9 = (int) jArr[i6];
-            if (i9 == 0) {
-                this.n = new CountDownLatch(1);
-                pg4 I = pg4.I(this.x);
-                TLRPC.TL_document tL_document = this.s;
-                Object obj = this.w;
-                long j2 = this.h;
-                int c = c();
-                int i10 = tL_document == null ? 1 : i6;
-                CountDownLatch countDownLatch2 = new CountDownLatch(1);
-                ag4[] ag4VarArr = new ag4[1];
-                i3 = i9;
-                i4 = i6;
-                pg4.N.b(new cg4(I, ag4VarArr, tL_document, null, obj, c, this, j2, false, i10, countDownLatch2));
-                pg4.a(countDownLatch2, true);
-                ag4 ag4Var2 = ag4VarArr[i4 == true ? 1 : 0];
-                ag4 ag4Var3 = this.a;
-                if (ag4Var3 != ag4Var2) {
-                    ag4Var3.getClass();
-                    Utilities.d.b(new rf4(ag4Var3, this, b));
-                    this.a = ag4Var2;
-                }
-                CountDownLatch countDownLatch3 = this.n;
-                if (countDownLatch3 != null) {
-                    countDownLatch3.await();
-                    this.n = null;
+            finish();
+        } else {
+            byte b = 2;
+            if (this.b.eglInitialize(eglGetDisplay, new int[2])) {
+                int[] iArr = new int[1];
+                EGLConfig[] eGLConfigArr = new EGLConfig[1];
+                if (!this.b.eglChooseConfig(this.c, new int[]{12352, 4, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 0, 12326, 0, 12344}, eGLConfigArr, 1, iArr)) {
+                    if (n21.a) {
+                        c50.x(this.b, new StringBuilder("eglChooseConfig failed "));
+                    }
+                    finish();
+                } else if (iArr[0] > 0) {
+                    EGLConfig eGLConfig = eGLConfigArr[0];
+                    int[] iArr2 = {12440, 2, 12344};
+                    nn0 nn0Var = this.L;
+                    if (nn0Var != null) {
+                        synchronized (nn0Var.f) {
+                            eGLContext = nn0Var.g;
+                            if (eGLContext == null) {
+                                eGLContext = EGL10.EGL_NO_CONTEXT;
+                            }
+                        }
+                    } else {
+                        eGLContext = EGL10.EGL_NO_CONTEXT;
+                    }
+                    EGLContext eglCreateContext = this.b.eglCreateContext(this.c, eGLConfig, eGLContext, iArr2);
+                    this.d = eglCreateContext;
+                    if (eglCreateContext == null) {
+                        if (n21.a) {
+                            c50.x(this.b, new StringBuilder("eglCreateContext failed "));
+                        }
+                        finish();
+                    } else {
+                        nn0 nn0Var2 = this.L;
+                        if (nn0Var2 != null) {
+                            nn0Var2.a(eglCreateContext);
+                        }
+                        SurfaceTexture surfaceTexture = this.a;
+                        if (surfaceTexture != null) {
+                            EGLSurface eglCreateWindowSurface = this.b.eglCreateWindowSurface(this.c, eGLConfig, surfaceTexture, null);
+                            this.e = eglCreateWindowSurface;
+                            if (eglCreateWindowSurface == null || eglCreateWindowSurface == EGL10.EGL_NO_SURFACE) {
+                                if (n21.a) {
+                                    c50.x(this.b, new StringBuilder("createWindowSurface failed "));
+                                }
+                                finish();
+                            } else if (this.b.eglMakeCurrent(this.c, eglCreateWindowSurface, eglCreateWindowSurface, this.d)) {
+                                int h = fi4.h(35633, "attribute vec4 position;attribute vec2 inputTexCoord;varying vec2 vTextureCoord;void main() {gl_Position = position;vTextureCoord = inputTexCoord;}");
+                                int h2 = fi4.h(35632, "varying highp vec2 vTextureCoord;uniform sampler2D sTexture;void main() {gl_FragColor = texture2D(sTexture, vTextureCoord);}");
+                                if (h != 0 && h2 != 0) {
+                                    int glCreateProgram = GLES20.glCreateProgram();
+                                    this.O = glCreateProgram;
+                                    GLES20.glAttachShader(glCreateProgram, h);
+                                    GLES20.glAttachShader(this.O, h2);
+                                    GLES20.glBindAttribLocation(this.O, 0, "position");
+                                    GLES20.glBindAttribLocation(this.O, 1, "inputTexCoord");
+                                    GLES20.glLinkProgram(this.O);
+                                    int[] iArr3 = new int[1];
+                                    GLES20.glGetProgramiv(this.O, 35714, iArr3, 0);
+                                    int i3 = iArr3[0];
+                                    int i4 = this.O;
+                                    if (i3 == 0) {
+                                        GLES20.glDeleteProgram(i4);
+                                        this.O = 0;
+                                    } else {
+                                        this.P = GLES20.glGetAttribLocation(i4, "position");
+                                        this.Q = GLES20.glGetAttribLocation(this.O, "inputTexCoord");
+                                        this.R = GLES20.glGetUniformLocation(this.O, "sourceImage");
+                                    }
+                                    if (e(null)) {
+                                        Bitmap bitmap = this.s;
+                                        if (bitmap != null) {
+                                            i = bitmap.getWidth();
+                                            i2 = this.s.getHeight();
+                                        } else {
+                                            i = this.a0;
+                                            i2 = this.b0;
+                                        }
+                                        int i5 = i;
+                                        int i6 = i2;
+                                        if (this.f0 != null) {
+                                            GLES20.glGenTextures(1, this.I, 0);
+                                            Matrix.setIdentityM(this.H, 0);
+                                            SurfaceTexture surfaceTexture2 = new SurfaceTexture(this.I[0]);
+                                            this.x = surfaceTexture2;
+                                            surfaceTexture2.setOnFrameAvailableListener(new rb1(this, (byte) 1));
+                                            GLES20.glBindTexture(36197, this.I[0]);
+                                            GLES20.glTexParameterf(36197, 10240, 9729.0f);
+                                            GLES20.glTexParameterf(36197, 10241, 9728.0f);
+                                            GLES20.glTexParameteri(36197, 10242, 33071);
+                                            GLES20.glTexParameteri(36197, 10243, 33071);
+                                            pm.h3(new ai4(this, b));
+                                        }
+                                        if (this.K && (sn0Var = this.M) != null && !sn0Var.b(this.n / this.r, this.L.a ? 1 : 0)) {
+                                            qe4.d("Failed to create uiBlurFramebuffer");
+                                            this.K = false;
+                                            this.M = null;
+                                        }
+                                        if (this.N.a()) {
+                                            if (i5 != 0 && i6 != 0) {
+                                                this.N.i(this.s, this.w, this.I[0], i5, i6);
+                                                this.d0 = true;
+                                                fi4 fi4Var = this.N;
+                                                this.Y = fi4Var.X0;
+                                                this.Z = fi4Var.Y0;
+                                            }
+                                            z = true;
+                                        } else {
+                                            finish();
+                                        }
+                                    }
+                                }
+                            } else {
+                                if (n21.a) {
+                                    c50.x(this.b, new StringBuilder("eglMakeCurrent failed "));
+                                }
+                                finish();
+                            }
+                        } else {
+                            finish();
+                        }
+                    }
+                } else {
+                    if (n21.a) {
+                        qe4.d("eglConfig not initialized");
+                    }
+                    finish();
                 }
             } else {
-                i3 = i9;
-                i4 = i6;
+                if (n21.a) {
+                    c50.x(this.b, new StringBuilder("eglInitialize failed "));
+                }
+                finish();
             }
-            ag4 ag4Var4 = this.a;
-            File file = (ag4Var4.X == 3 && !ag4Var4.z && ag4Var4.L0) ? ag4Var4.I0 : ag4Var4.G0;
-            if (this.r == null || !Objects.equals(this.y, file)) {
-                if (z21.a) {
-                    ug4.b("check stream file " + file);
-                }
-                RandomAccessFile randomAccessFile2 = this.r;
-                if (randomAccessFile2 != null) {
-                    try {
-                        randomAccessFile2.close();
-                    } catch (Exception unused2) {
-                    }
-                }
-                this.y = file;
-                if (file != null) {
-                    try {
-                        RandomAccessFile randomAccessFile3 = new RandomAccessFile(this.y, "r");
-                        this.r = randomAccessFile3;
-                        randomAccessFile3.seek(this.h);
-                        if ((this.a.X == 3 ? true : i4) != false) {
-                            this.H = i4;
-                            long length = this.y.length() - this.h;
-                            this.c = length;
-                            long j3 = this.e;
-                            if (j3 != -1) {
-                                this.c = Math.min(length, j3 - this.d);
-                            }
-                        }
-                    } catch (Throwable unused3) {
-                        if ((this.a.X == 3) && !this.y.exists()) {
-                            pg4.I(this.x).e(null, null, null, null, null, this.a.r);
-                            pg4 I2 = pg4.I(this.x);
-                            TLRPC.TL_document tL_document2 = this.s;
-                            Object obj2 = this.w;
-                            long j4 = this.h;
-                            int c2 = c();
-                            int i11 = tL_document2 == null ? 1 : 0;
-                            CountDownLatch countDownLatch4 = new CountDownLatch(1);
-                            ag4[] ag4VarArr2 = new ag4[1];
-                            pg4.N.b(new cg4(I2, ag4VarArr2, tL_document2, null, obj2, c2, this, j4, false, i11, countDownLatch4));
-                            pg4.a(countDownLatch4, true);
-                            ag4 ag4Var5 = ag4VarArr2[0];
-                            ag4 ag4Var6 = this.a;
-                            if (ag4Var6 != ag4Var5) {
-                                ag4Var6.getClass();
-                                Utilities.d.b(new rf4(ag4Var6, this, b));
-                                this.a = ag4Var5;
-                            }
-                        }
-                    }
-                }
+        }
+        this.f = z;
+        super.run();
+    }
+
+    public ci4(SurfaceTexture surfaceTexture, i9b i9bVar, abb abbVar, nn0 nn0Var, int i, int i2) {
+        super("VideoFilterGLThread", false);
+        this.H = new float[16];
+        this.I = new int[1];
+        this.h0 = new ai4(this, (byte) 1);
+        this.a = surfaceTexture;
+        this.n = i;
+        this.r = i2;
+        this.f0 = i9bVar;
+        this.L = nn0Var;
+        boolean z = nn0Var != null;
+        this.K = z;
+        if (z) {
+            sn0 sn0Var = new sn0();
+            this.M = sn0Var;
+            nn0 nn0Var2 = sn0Var.t;
+            if (nn0Var2 != null && nn0Var2.m != null) {
+                nn0Var2.m = null;
             }
-            i8 = i3;
-            i6 = 0;
+            sn0Var.t = nn0Var;
+            if (nn0Var != null && nn0Var.m != sn0Var) {
+                nn0Var.m = sn0Var;
+                nn0Var.d();
+            }
         }
-        if (!this.f) {
-            return 0;
-        }
-        int read = randomAccessFile.read(bArr, i, i8);
-        if (read > 0) {
-            long j5 = read;
-            this.h += j5;
-            this.c -= j5;
-            this.d += j5;
-            b(read);
-        }
-        return read;
+        this.h = true;
+        this.N = new fi4(true, abbVar);
+        start();
     }
 }

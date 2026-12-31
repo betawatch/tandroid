@@ -1,76 +1,20 @@
 package j$.util.stream;
 
-import j$.util.function.Consumer$-CC;
-import java.util.function.Consumer;
-import java.util.function.LongConsumer;
-import java.util.function.ObjLongConsumer;
-import java.util.function.Supplier;
+import java.util.function.LongBinaryOperator;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class y3 extends s4 implements r4, m5 {
-    public final /* synthetic */ Supplier b;
-    public final /* synthetic */ ObjLongConsumer c;
-    public final /* synthetic */ r d;
+public final class y3 extends x3 {
+    public final /* synthetic */ LongBinaryOperator h;
+    public final /* synthetic */ long i;
 
-    public y3(Supplier supplier, ObjLongConsumer objLongConsumer, r rVar) {
-        this.b = supplier;
-        this.c = objLongConsumer;
-        this.d = rVar;
+    public y3(f7 f7Var, LongBinaryOperator longBinaryOperator, long j) {
+        this.h = longBinaryOperator;
+        this.i = j;
     }
 
-    @Override // j$.util.stream.n5
-    public final void accept(long j) {
-        this.c.accept(this.a, j);
-    }
-
-    public final /* synthetic */ Consumer andThen(Consumer consumer) {
-        return Consumer$-CC.$default$andThen(this, consumer);
-    }
-
-    @Override // j$.util.stream.n5
-    public final void n(long j) {
-        this.a = this.b.get();
-    }
-
-    @Override // j$.util.stream.n5
-    public final boolean q() {
-        return false;
-    }
-
-    @Override // j$.util.stream.r4
-    public final void w(r4 r4Var) {
-        this.a = this.d.apply(this.a, ((y3) r4Var).a);
-    }
-
-    @Override // j$.util.stream.m5
-    public final /* synthetic */ void x(Long l) {
-        w3.i(this, l);
-    }
-
-    public final /* synthetic */ LongConsumer andThen(LongConsumer longConsumer) {
-        return j$.time.a.c(this, longConsumer);
-    }
-
-    @Override // j$.util.stream.n5
-    public final /* synthetic */ void accept(int i) {
-        w3.k();
-        throw null;
-    }
-
-    @Override // java.util.function.Consumer
-    /* renamed from: accept */
-    public final /* bridge */ /* synthetic */ void x(Object obj) {
-        x((Long) obj);
-    }
-
-    @Override // j$.util.stream.n5, j$.util.stream.k5, java.util.function.DoubleConsumer
-    public final /* synthetic */ void accept(double d) {
-        w3.d();
-        throw null;
-    }
-
-    @Override // j$.util.stream.n5
-    public final void end() {
+    @Override // j$.util.stream.x3
+    public final s4 R() {
+        return new q4(this.i, this.h);
     }
 }

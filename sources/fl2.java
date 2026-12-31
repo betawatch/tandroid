@@ -1,297 +1,361 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class fl2 implements m17, l17 {
-    public final m17 a;
-    public final boolean b;
-    public l17 c;
-    public el2[] d = new el2[0];
-    public long e;
-    public boolean f;
-    public boolean h;
-    public long n;
-    public long r;
-    public long s;
-    public hl2 w;
-    public boolean x;
+public final class fl2 {
+    public static final Logger f = Logger.getLogger(fl2.class.getName());
+    public static final boolean g = ehf.e;
+    public tm6 a;
+    public final byte[] b;
+    public final int c;
+    public int d;
+    public final nff e;
 
-    public fl2(m17 m17Var, boolean z, long j, long j2, boolean z2) {
-        this.a = m17Var;
-        this.e = z ? j : -9223372036854775807L;
-        this.n = -9223372036854775807L;
-        this.b = z2;
-        c(j, j2);
+    public fl2(nff nffVar, int i) {
+        if (i < 0) {
+            qf6.j("bufferSize must be >= 0");
+            throw null;
+        }
+        int max = Math.max(i, 20);
+        this.b = new byte[max];
+        this.c = max;
+        this.e = nffVar;
     }
 
-    public static void e(ey3 ey3Var, long j, long j2) {
-        et4 et4Var = (et4) ey3Var.c;
-        et4Var.getClass();
-        int i = et4Var.S;
-        int i2 = et4Var.R;
-        if (i2 == 0 && i == 0) {
+    public static int f(String str) {
+        int length;
+        try {
+            length = njf.a(str);
+        } catch (mjf unused) {
+            length = str.getBytes(gv5.a).length;
+        }
+        return h(length) + length;
+    }
+
+    public static int g(int i) {
+        return h(i << 3);
+    }
+
+    public static int h(int i) {
+        return (352 - (Integer.numberOfLeadingZeros(i) * 9)) >>> 6;
+    }
+
+    public static int i(long j) {
+        return (640 - (Long.numberOfLeadingZeros(j) * 9)) >>> 6;
+    }
+
+    public final void A(int i, int i2) {
+        C((i << 3) | i2);
+    }
+
+    public final void B(int i, int i2) {
+        k(20);
+        c(i, 0);
+        d(i2);
+    }
+
+    public final void C(int i) {
+        k(5);
+        d(i);
+    }
+
+    public final void D(int i, long j) {
+        k(20);
+        c(i, 0);
+        e(j);
+    }
+
+    public final void E(long j) {
+        k(10);
+        e(j);
+    }
+
+    public final void a(int i) {
+        int i2 = this.d;
+        int i3 = i2 + 1;
+        this.d = i3;
+        byte b = (byte) (i & ws7.d4);
+        byte[] bArr = this.b;
+        bArr[i2] = b;
+        int i4 = i2 + 2;
+        this.d = i4;
+        bArr[i3] = (byte) ((i >> 8) & ws7.d4);
+        int i5 = i2 + 3;
+        this.d = i5;
+        bArr[i4] = (byte) ((i >> 16) & ws7.d4);
+        this.d = i2 + 4;
+        bArr[i5] = (byte) ((i >> 24) & ws7.d4);
+    }
+
+    public final void b(long j) {
+        int i = this.d;
+        int i2 = i + 1;
+        this.d = i2;
+        byte[] bArr = this.b;
+        bArr[i] = (byte) (j & 255);
+        int i3 = i + 2;
+        this.d = i3;
+        bArr[i2] = (byte) ((j >> 8) & 255);
+        int i4 = i + 3;
+        this.d = i4;
+        bArr[i3] = (byte) ((j >> 16) & 255);
+        int i5 = i + 4;
+        this.d = i5;
+        bArr[i4] = (byte) ((j >> 24) & 255);
+        int i6 = i + 5;
+        this.d = i6;
+        bArr[i5] = (byte) (((int) (j >> 32)) & ws7.d4);
+        int i7 = i + 6;
+        this.d = i7;
+        bArr[i6] = (byte) (((int) (j >> 40)) & ws7.d4);
+        int i8 = i + 7;
+        this.d = i8;
+        bArr[i7] = (byte) (((int) (j >> 48)) & ws7.d4);
+        this.d = i + 8;
+        bArr[i8] = (byte) (((int) (j >> 56)) & ws7.d4);
+    }
+
+    public final void c(int i, int i2) {
+        d((i << 3) | i2);
+    }
+
+    public final void d(int i) {
+        boolean z = g;
+        byte[] bArr = this.b;
+        if (z) {
+            while (true) {
+                int i2 = i & (-128);
+                int i3 = this.d;
+                if (i2 == 0) {
+                    this.d = i3 + 1;
+                    ehf.j(bArr, i3, (byte) i);
+                    return;
+                } else {
+                    this.d = i3 + 1;
+                    ehf.j(bArr, i3, (byte) ((i | 128) & ws7.d4));
+                    i >>>= 7;
+                }
+            }
+        } else {
+            while (true) {
+                int i4 = i & (-128);
+                int i5 = this.d;
+                if (i4 == 0) {
+                    this.d = i5 + 1;
+                    bArr[i5] = (byte) i;
+                    return;
+                } else {
+                    this.d = i5 + 1;
+                    bArr[i5] = (byte) ((i | 128) & ws7.d4);
+                    i >>>= 7;
+                }
+            }
+        }
+    }
+
+    public final void e(long j) {
+        boolean z = g;
+        byte[] bArr = this.b;
+        if (z) {
+            while (true) {
+                long j2 = j & (-128);
+                int i = this.d;
+                if (j2 == 0) {
+                    this.d = i + 1;
+                    ehf.j(bArr, i, (byte) j);
+                    return;
+                } else {
+                    this.d = i + 1;
+                    ehf.j(bArr, i, (byte) ((((int) j) | 128) & ws7.d4));
+                    j >>>= 7;
+                }
+            }
+        } else {
+            while (true) {
+                long j3 = j & (-128);
+                int i2 = this.d;
+                if (j3 == 0) {
+                    this.d = i2 + 1;
+                    bArr[i2] = (byte) j;
+                    return;
+                } else {
+                    this.d = i2 + 1;
+                    bArr[i2] = (byte) ((((int) j) | 128) & ws7.d4);
+                    j >>>= 7;
+                }
+            }
+        }
+    }
+
+    public final void j() {
+        this.e.a.write(this.b, 0, this.d);
+        this.d = 0;
+    }
+
+    public final void k(int i) {
+        if (this.c - this.d < i) {
+            j();
+        }
+    }
+
+    public final void l(byte b) {
+        if (this.d == this.c) {
+            j();
+        }
+        int i = this.d;
+        this.d = i + 1;
+        this.b[i] = b;
+    }
+
+    public final void m(byte[] bArr, int i, int i2) {
+        int i3 = this.d;
+        int i4 = this.c;
+        int i5 = i4 - i3;
+        byte[] bArr2 = this.b;
+        if (i5 >= i2) {
+            System.arraycopy(bArr, i, bArr2, i3, i2);
+            this.d += i2;
             return;
         }
-        if (j != 0) {
-            i2 = 0;
-        }
-        if (j2 != Long.MIN_VALUE) {
-            i = 0;
-        }
-        dt4 a = et4Var.a();
-        a.Q = i2;
-        a.R = i;
-        ey3Var.c = new et4(a);
-    }
-
-    public final boolean a() {
-        return (this.e == -9223372036854775807L || this.f) ? false : true;
-    }
-
-    @Override // m17
-    public final long b(long j) {
-        return Long.MIN_VALUE;
-    }
-
-    public final void c(long j, long j2) {
-        this.r = j;
-        this.s = j2;
-        if (this.b) {
-            long b = this.a.b(j2);
-            wyh.r(b == Long.MIN_VALUE || b == j2, "Period updating end positions not supported, %s!=%s", b, j2);
-            this.x = b == j2;
+        System.arraycopy(bArr, i, bArr2, i3, i5);
+        int i6 = i + i5;
+        int i7 = i2 - i5;
+        this.d = i4;
+        j();
+        if (i7 > i4) {
+            this.e.a.write(bArr, i6, i7);
+        } else {
+            System.arraycopy(bArr, i6, bArr2, 0, i7);
+            this.d = i7;
         }
     }
 
-    @Override // l17
-    public final void d(m17 m17Var) {
-        if (this.w != null) {
-            return;
+    public final void n(int i, boolean z) {
+        k(11);
+        c(i, 0);
+        byte b = z ? (byte) 1 : (byte) 0;
+        int i2 = this.d;
+        this.d = i2 + 1;
+        this.b[i2] = b;
+    }
+
+    public final void o(int i, v61 v61Var) {
+        A(i, 2);
+        p(v61Var);
+    }
+
+    public final void p(v61 v61Var) {
+        C(v61Var.size());
+        w(v61Var.l(), v61Var.size(), v61Var.b);
+    }
+
+    public final void q(int i, int i2) {
+        k(14);
+        c(i, 5);
+        a(i2);
+    }
+
+    public final void r(int i) {
+        k(4);
+        a(i);
+    }
+
+    public final void s(int i, long j) {
+        k(18);
+        c(i, 1);
+        b(j);
+    }
+
+    public final void t(long j) {
+        k(8);
+        b(j);
+    }
+
+    public final void u(int i, int i2) {
+        k(20);
+        c(i, 0);
+        if (i2 >= 0) {
+            d(i2);
+        } else {
+            e(i2);
         }
-        l17 l17Var = this.c;
-        l17Var.getClass();
-        l17Var.d(this);
     }
 
-    @Override // iia
-    public final boolean f() {
-        return this.a.f();
+    public final void v(int i) {
+        if (i >= 0) {
+            C(i);
+        } else {
+            E(i);
+        }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:32:0x007c, code lost:
-    
-        if (r4 == false) goto L34;
-     */
-    @Override // m17
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final long g(sa4[] sa4VarArr, boolean[] zArr, y2a[] y2aVarArr, boolean[] zArr2, long j) {
-        boolean z;
-        sa4 sa4Var;
-        this.d = new el2[y2aVarArr.length];
-        y2a[] y2aVarArr2 = new y2a[y2aVarArr.length];
-        int i = 0;
-        while (true) {
-            y2a y2aVar = null;
-            if (i >= y2aVarArr.length) {
-                break;
+    public final void w(int i, int i2, byte[] bArr) {
+        m(bArr, i, i2);
+    }
+
+    public final void x(int i, q3 q3Var, gy9 gy9Var) {
+        A(i, 2);
+        C(q3Var.a(gy9Var));
+        gy9Var.d(q3Var, this.a);
+    }
+
+    public final void y(int i, String str) {
+        A(i, 2);
+        z(str);
+    }
+
+    public final void z(String str) {
+        try {
+            int length = str.length() * 3;
+            int h = h(length);
+            int i = h + length;
+            int i2 = this.c;
+            if (i > i2) {
+                byte[] bArr = new byte[length];
+                int b = njf.a.b(str, bArr, 0, length);
+                C(b);
+                m(bArr, 0, b);
+                return;
             }
-            el2[] el2VarArr = this.d;
-            el2 el2Var = (el2) y2aVarArr[i];
-            el2VarArr[i] = el2Var;
-            if (el2Var != null) {
-                y2aVar = el2Var.a;
+            if (i > i2 - this.d) {
+                j();
             }
-            y2aVarArr2[i] = y2aVar;
-            i++;
-        }
-        long g = this.a.g(sa4VarArr, zArr, y2aVarArr2, zArr2, j);
-        long j2 = this.s;
-        long max = Math.max(g, j);
-        if (j2 != Long.MIN_VALUE) {
-            max = Math.min(max, j2);
-        }
-        int i2 = 0;
-        boolean z2 = false;
-        while (true) {
-            boolean z3 = true;
-            if (i2 >= y2aVarArr.length) {
-                break;
-            }
-            y2a y2aVar2 = y2aVarArr2[i2];
-            el2[] el2VarArr2 = this.d;
-            if (y2aVar2 == null) {
-                el2VarArr2[i2] = null;
-            } else {
-                el2 el2Var2 = el2VarArr2[i2];
-                if (el2Var2 == null || el2Var2.a != y2aVar2) {
-                    if (a()) {
-                        if (g < j) {
-                            z = true;
-                        } else if (g == 0 || (sa4Var = sa4VarArr[i2]) == null) {
-                            z = false;
-                        } else {
-                            et4 n = sa4Var.n();
-                            z = !xn7.a(n.t, n.l);
-                        }
+            int h2 = h(str.length());
+            int i3 = this.d;
+            byte[] bArr2 = this.b;
+            try {
+                try {
+                    if (h2 == h) {
+                        int i4 = i3 + h2;
+                        this.d = i4;
+                        int b2 = njf.a.b(str, bArr2, i4, i2 - i4);
+                        this.d = i3;
+                        d((b2 - i3) - h2);
+                        this.d = b2;
+                    } else {
+                        int a = njf.a(str);
+                        d(a);
+                        this.d = njf.a.b(str, bArr2, this.d, a);
                     }
-                    z3 = false;
-                    el2[] el2VarArr3 = this.d;
-                    y2a y2aVar3 = y2aVarArr2[i2];
-                    y2aVar3.getClass();
-                    el2VarArr3[i2] = new el2(this, y2aVar3, z3);
-                    z2 |= z3;
+                } catch (mjf e) {
+                    this.d = i3;
+                    throw e;
                 }
+            } catch (ArrayIndexOutOfBoundsException e2) {
+                throw new el2(e2);
             }
-            y2aVarArr[i2] = this.d[i2];
-            i2++;
-        }
-        this.e = z2 ? max : -9223372036854775807L;
-        if (this.h) {
-            this.f = true;
-        }
-        return max;
-    }
-
-    @Override // m17
-    public final void h() {
-        this.h = true;
-        this.a.h();
-    }
-
-    @Override // iia
-    public final long j() {
-        long j = this.a.j();
-        if (!this.x) {
-            if (j != Long.MIN_VALUE) {
-                long j2 = this.s;
-                if (j2 == Long.MIN_VALUE || j < j2) {
-                }
-            }
-            return Long.MIN_VALUE;
-        }
-        long j3 = this.s;
-        if (j3 != Long.MIN_VALUE && j != Long.MIN_VALUE) {
-            return Math.min(j3, j);
-        }
-        return j;
-    }
-
-    @Override // m17
-    public final long k(long j, c9a c9aVar) {
-        long j2 = this.r;
-        if (j == j2) {
-            return j2;
-        }
-        long k = lbf.k(c9aVar.a, 0L, j - j2);
-        long j3 = c9aVar.b;
-        long j4 = this.s;
-        long k2 = lbf.k(j3, 0L, j4 == Long.MIN_VALUE ? Long.MAX_VALUE : j4 - j);
-        if (k != c9aVar.a || k2 != c9aVar.b) {
-            c9aVar = new c9a(k, k2);
-        }
-        return this.a.k(j, c9aVar);
-    }
-
-    @Override // m17
-    public final void l() {
-        hl2 hl2Var = this.w;
-        if (hl2Var != null) {
-            throw hl2Var;
-        }
-        this.a.l();
-    }
-
-    @Override // m17
-    public final long m(long j) {
-        this.e = -9223372036854775807L;
-        for (el2 el2Var : this.d) {
-            if (el2Var != null) {
-                el2Var.c = false;
+        } catch (mjf e3) {
+            f.log(Level.WARNING, "Converting ill-formed UTF-16. Your Protocol Buffer will not round trip correctly!", (Throwable) e3);
+            byte[] bytes = str.getBytes(gv5.a);
+            try {
+                C(bytes.length);
+                w(0, bytes.length, bytes);
+            } catch (IndexOutOfBoundsException e4) {
+                throw new el2(e4);
             }
         }
-        long m = this.a.m(j);
-        long j2 = this.r;
-        long j3 = this.s;
-        long max = Math.max(m, j2);
-        return j3 != Long.MIN_VALUE ? Math.min(max, j3) : max;
-    }
-
-    @Override // m17
-    public final void n(long j) {
-        this.a.n(j);
-    }
-
-    @Override // hia
-    public final void p(iia iiaVar) {
-        l17 l17Var = this.c;
-        l17Var.getClass();
-        l17Var.p(this);
-    }
-
-    @Override // m17
-    public final long q() {
-        if (a()) {
-            this.f = true;
-            long j = this.e;
-            this.e = -9223372036854775807L;
-            this.n = j;
-            long q = q();
-            return q != -9223372036854775807L ? q : j;
-        }
-        long q2 = this.a.q();
-        if (q2 != -9223372036854775807L) {
-            long j2 = this.r;
-            long j3 = this.s;
-            long max = Math.max(q2, j2);
-            if (j3 != Long.MIN_VALUE) {
-                max = Math.min(max, j3);
-            }
-            if (max != this.n) {
-                this.n = max;
-                return max;
-            }
-        }
-        return -9223372036854775807L;
-    }
-
-    @Override // m17
-    public final void r(l17 l17Var, long j) {
-        this.c = l17Var;
-        this.a.r(this, j);
-    }
-
-    @Override // m17
-    public final b0f s() {
-        return this.a.s();
-    }
-
-    @Override // iia
-    public final boolean t(wh6 wh6Var) {
-        return this.a.t(wh6Var);
-    }
-
-    @Override // iia
-    public final long u() {
-        long u = this.a.u();
-        if (!this.x) {
-            if (u != Long.MIN_VALUE) {
-                long j = this.s;
-                if (j == Long.MIN_VALUE || u < j) {
-                }
-            }
-            return Long.MIN_VALUE;
-        }
-        long j2 = this.s;
-        if (j2 != Long.MIN_VALUE && u != Long.MIN_VALUE) {
-            return Math.min(j2, u);
-        }
-        return u;
-    }
-
-    @Override // iia
-    public final void v(long j) {
-        this.a.v(j);
     }
 }

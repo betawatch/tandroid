@@ -1,15 +1,15 @@
 package com.google.android.play.core.integrity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class ab implements v5g {
-    private final z5g a;
+public final class ab implements ldg {
+    private final pdg a;
 
-    public ab(z5g z5gVar) {
-        this.a = z5gVar;
+    public ab(pdg pdgVar) {
+        this.a = pdgVar;
     }
 
-    @Override // z5g
+    @Override // pdg
     public final /* bridge */ /* synthetic */ Object a() {
         return new aa((aj) this.a.a());
     }

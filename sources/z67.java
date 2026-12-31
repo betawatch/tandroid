@@ -1,7 +1,186 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public interface z67 {
-    void d(sq8 sq8Var, j47 j47Var);
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class z67 extends TLObject {
+    public final fac a;
+    public int b;
+
+    public z67(fac facVar) {
+        this.b = 0;
+        this.a = facVar;
+        int i = facVar.voiceTranscription != null ? 1 : 0;
+        this.b = i;
+        int i2 = i | (facVar.voiceTranscriptionForce ? 2 : 0);
+        this.b = i2;
+        int i3 = i2 | (facVar.originalLanguage != null ? 4 : 0);
+        this.b = i3;
+        int i4 = i3 | (facVar.translatedToLanguage != null ? 8 : 0);
+        this.b = i4;
+        int i5 = i4 | (facVar.translatedText != null ? 16 : 0);
+        this.b = i5;
+        int i6 = i5 | (facVar.translatedPoll != null ? 32 : 0);
+        this.b = i6;
+        int i7 = i6 | (facVar.errorAllowedPriceStars != 0 ? 64 : 0);
+        this.b = i7;
+        int i8 = i7 | (facVar.errorNewPriceStars != 0 ? 128 : 0);
+        this.b = i8;
+        int i9 = i8 | (facVar.translatedVoiceTranscription != null ? 256 : 0);
+        this.b = i9;
+        int flag = TLObject.setFlag(i9, 1024, facVar.summaryText != null);
+        this.b = flag;
+        int flag2 = TLObject.setFlag(flag, 2048, facVar.translatedSummaryText != null);
+        this.b = flag2;
+        int flag3 = TLObject.setFlag(flag2, TLObject.FLAG_12, facVar.translatedSummaryLanguage != null);
+        this.b = flag3;
+        int flag4 = TLObject.setFlag(flag3, TLObject.FLAG_13, facVar.translatedRichMessage != null);
+        this.b = flag4;
+        gac gacVar = facVar.action;
+        int flag5 = TLObject.setFlag(flag4, TLObject.FLAG_14, (gacVar instanceof xbc) && ((xbc) gacVar).comment_encrypted_preparing);
+        this.b = flag5;
+        int flag6 = TLObject.setFlag(flag5, 32768, facVar.voiceTranscriptionLocal);
+        this.b = flag6;
+        int flag7 = TLObject.setFlag(flag6, 65536, facVar.voiceTranscriptionWords != null);
+        this.b = flag7;
+        int flag8 = TLObject.setFlag(flag7, 131072, facVar.voiceTranscriptionExpanded);
+        this.b = flag8;
+        this.b = TLObject.setFlag(flag8, 262144, facVar.videoSpeechLanguage != null);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(true);
+        this.b = readInt32;
+        fac facVar = this.a;
+        gac gacVar = facVar.action;
+        if (gacVar instanceof xbc) {
+            xbc xbcVar = (xbc) gacVar;
+            xbcVar.comment_encrypted_preparing = !xbcVar.comment_encrypted && TLObject.hasFlag(readInt32, TLObject.FLAG_14);
+        }
+        if ((this.b & 1) != 0) {
+            facVar.voiceTranscription = inputSerializedData.readString(z);
+        }
+        int i = this.b;
+        facVar.voiceTranscriptionForce = (i & 2) != 0;
+        facVar.summarizedOpen = (i & 512) != 0;
+        facVar.voiceTranscriptionOpen = inputSerializedData.readBool(z);
+        facVar.voiceTranscriptionFinal = inputSerializedData.readBool(z);
+        facVar.voiceTranscriptionRated = inputSerializedData.readBool(z);
+        facVar.voiceTranscriptionId = inputSerializedData.readInt64(z);
+        facVar.premiumEffectWasPlayed = inputSerializedData.readBool(z);
+        if ((this.b & 4) != 0) {
+            facVar.originalLanguage = inputSerializedData.readString(z);
+        }
+        if ((this.b & 8) != 0) {
+            facVar.translatedToLanguage = inputSerializedData.readString(z);
+        }
+        if ((this.b & 16) != 0) {
+            facVar.translatedText = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if ((this.b & 32) != 0) {
+            int readInt322 = inputSerializedData.readInt32(z);
+            facVar.translatedPoll = (ccf) TLObject.TLdeserialize((Class<ccf>) ccf.class, 613759672 != readInt322 ? null : new ccf(), inputSerializedData, readInt322, z);
+        }
+        if ((this.b & 64) != 0) {
+            facVar.errorAllowedPriceStars = inputSerializedData.readInt64(z);
+        }
+        if ((this.b & 128) != 0) {
+            facVar.errorNewPriceStars = inputSerializedData.readInt64(z);
+        }
+        if ((this.b & 256) != 0) {
+            facVar.translatedVoiceTranscription = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.b, 1024)) {
+            facVar.summaryText = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.b, 2048)) {
+            facVar.translatedSummaryText = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.b, TLObject.FLAG_12)) {
+            facVar.translatedSummaryLanguage = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.b, TLObject.FLAG_13)) {
+            facVar.translatedRichMessage = trc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        facVar.voiceTranscriptionLocal = TLObject.hasFlag(this.b, 32768);
+        facVar.voiceTranscriptionExpanded = TLObject.hasFlag(this.b, 131072);
+        if (TLObject.hasFlag(this.b, 65536)) {
+            int readInt323 = inputSerializedData.readInt32(z);
+            facVar.voiceTranscriptionWords = new int[readInt323];
+            for (int i2 = 0; i2 < readInt323; i2++) {
+                facVar.voiceTranscriptionWords[i2] = inputSerializedData.readInt32(z);
+            }
+        } else {
+            facVar.voiceTranscriptionWords = null;
+        }
+        facVar.videoSpeechLanguage = TLObject.hasFlag(this.b, 262144) ? inputSerializedData.readString(z) : null;
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1);
+        fac facVar = this.a;
+        boolean z = facVar.voiceTranscriptionForce;
+        int i = this.b;
+        int i2 = z ? i | 2 : i & (-3);
+        this.b = i2;
+        int i3 = facVar.summarizedOpen ? i2 | 512 : i2 & (-513);
+        this.b = i3;
+        outputSerializedData.writeInt32(i3);
+        if ((this.b & 1) != 0) {
+            outputSerializedData.writeString(facVar.voiceTranscription);
+        }
+        outputSerializedData.writeBool(facVar.voiceTranscriptionOpen);
+        outputSerializedData.writeBool(facVar.voiceTranscriptionFinal);
+        outputSerializedData.writeBool(facVar.voiceTranscriptionRated);
+        outputSerializedData.writeInt64(facVar.voiceTranscriptionId);
+        outputSerializedData.writeBool(facVar.premiumEffectWasPlayed);
+        if ((this.b & 4) != 0) {
+            outputSerializedData.writeString(facVar.originalLanguage);
+        }
+        if ((this.b & 8) != 0) {
+            outputSerializedData.writeString(facVar.translatedToLanguage);
+        }
+        if ((this.b & 16) != 0) {
+            facVar.translatedText.serializeToStream(outputSerializedData);
+        }
+        if ((this.b & 32) != 0) {
+            facVar.translatedPoll.serializeToStream(outputSerializedData);
+        }
+        if ((this.b & 64) != 0) {
+            outputSerializedData.writeInt64(facVar.errorAllowedPriceStars);
+        }
+        if ((this.b & 128) != 0) {
+            outputSerializedData.writeInt64(facVar.errorNewPriceStars);
+        }
+        if ((this.b & 256) != 0) {
+            facVar.translatedVoiceTranscription.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.b, 1024)) {
+            facVar.summaryText.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.b, 2048)) {
+            facVar.translatedSummaryText.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.b, TLObject.FLAG_12)) {
+            outputSerializedData.writeString(facVar.translatedSummaryLanguage);
+        }
+        if (TLObject.hasFlag(this.b, TLObject.FLAG_13)) {
+            facVar.translatedRichMessage.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.b, 65536)) {
+            outputSerializedData.writeInt32(facVar.voiceTranscriptionWords.length);
+            for (int i4 : facVar.voiceTranscriptionWords) {
+                outputSerializedData.writeInt32(i4);
+            }
+        }
+        if (TLObject.hasFlag(this.b, 262144)) {
+            outputSerializedData.writeString(facVar.videoSpeechLanguage);
+        }
+    }
 }

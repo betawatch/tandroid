@@ -1,24 +1,141 @@
 // default package
 
-import android.content.Context;
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
+import android.net.Uri;
+import java.io.InterruptedIOException;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class b19 extends gva {
-    public final /* synthetic */ ProfileActivity T0;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class b19 implements zd6 {
+    public final /* synthetic */ e19 H;
+    public final Uri b;
+    public final w4b c;
+    public final f17 d;
+    public final e19 e;
+    public final bs2 f;
+    public volatile boolean n;
+    public long s;
+    public m8f x;
+    public boolean y;
+    public final d31 h = new d31();
+    public boolean r = true;
+    public final long a = ud6.h.getAndIncrement();
+    public z73 w = c(0, null);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b19(ProfileActivity profileActivity, Context context, ule uleVar) {
-        super(context, uleVar);
-        this.T0 = profileActivity;
+    public b19(e19 e19Var, Uri uri, t73 t73Var, f17 f17Var, e19 e19Var2, bs2 bs2Var) {
+        this.H = e19Var;
+        this.b = uri;
+        this.c = new w4b(t73Var);
+        this.d = f17Var;
+        this.e = e19Var2;
+        this.f = bs2Var;
     }
 
-    @Override // gva, lc4
-    public final void G(int i, float f, float f2, mc4 mc4Var) {
-        super.G(i, f, f2, mc4Var);
-        RectF rectF = ProfileActivity.o7;
-        this.T0.p4();
+    @Override // zd6
+    public final void a() {
+        l73 l73Var;
+        w94 w94Var;
+        int i;
+        int i2 = 0;
+        String str = null;
+        while (i2 == 0 && !this.n) {
+            try {
+                long j = this.h.a;
+                z73 c = c(j, str);
+                this.w = c;
+                long open = this.c.open(c);
+                if (this.n) {
+                    return;
+                }
+                List list = (List) this.c.a.getResponseHeaders().get("ETag");
+                str = (list == null || list.isEmpty()) ? null : (String) list.get(0);
+                if (open != -1) {
+                    open += j;
+                    e19 e19Var = this.H;
+                    e19Var.L.post(new y09(e19Var, (byte) 0));
+                }
+                long j2 = open;
+                this.H.N = ap5.d(this.c.a.getResponseHeaders());
+                w4b w4bVar = this.c;
+                ap5 ap5Var = this.H.N;
+                if (ap5Var == null || (i = ap5Var.f) == -1) {
+                    l73Var = w4bVar;
+                } else {
+                    l73Var = new yo5(w4bVar, i, this);
+                    m8f z = this.H.z(new d19(0, true));
+                    this.x = z;
+                    z.g(e19.p0);
+                }
+                this.d.Q(l73Var, this.b, this.c.a.getResponseHeaders(), j, j2, this.e);
+                if (this.H.N != null && (w94Var = (w94) this.d.c) != null) {
+                    w94 a = w94Var.a();
+                    if (a instanceof bl7) {
+                        ((bl7) a).t = true;
+                    }
+                }
+                if (this.r) {
+                    f17 f17Var = this.d;
+                    long j3 = this.s;
+                    w94 w94Var2 = (w94) f17Var.c;
+                    w94Var2.getClass();
+                    w94Var2.d(j, j3);
+                    this.r = false;
+                }
+                while (i2 == 0 && !this.n) {
+                    try {
+                        this.f.a();
+                        f17 f17Var2 = this.d;
+                        d31 d31Var = this.h;
+                        w94 w94Var3 = (w94) f17Var2.c;
+                        w94Var3.getClass();
+                        ec3 ec3Var = (ec3) f17Var2.d;
+                        ec3Var.getClass();
+                        i2 = w94Var3.b(ec3Var, d31Var);
+                        long J = this.d.J();
+                        if (J > this.H.s + j) {
+                            this.f.d();
+                            e19 e19Var2 = this.H;
+                            e19Var2.L.post(e19Var2.K);
+                            j = J;
+                        }
+                    } catch (InterruptedException unused) {
+                        throw new InterruptedIOException();
+                    }
+                }
+                if (i2 == 1) {
+                    i2 = 0;
+                } else if (this.d.J() != -1) {
+                    this.h.a = this.d.J();
+                }
+                fsh.a(this.c);
+            } finally {
+                if (i2 != 1 && this.d.J() != -1) {
+                    this.h.a = this.d.J();
+                }
+                fsh.a(this.c);
+            }
+        }
+    }
+
+    @Override // zd6
+    public final void b() {
+        this.n = true;
+    }
+
+    public final z73 c(long j, String str) {
+        Map map = e19.o0;
+        if (str != null && !str.startsWith("W/")) {
+            yq yqVar = new yq(4, (byte) 6);
+            yqVar.z(map.entrySet());
+            yqVar.y("If-Range", str);
+            map = yqVar.g();
+        }
+        Map map2 = Collections.EMPTY_MAP;
+        String str2 = this.H.r;
+        Uri uri = this.b;
+        a7i.l(uri, "The uri must be set.");
+        return new z73(uri, 1, null, map, j, -1L, str2, 6);
     }
 }

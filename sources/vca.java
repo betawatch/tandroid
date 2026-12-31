@@ -1,38 +1,32 @@
 // default package
 
-import android.view.KeyEvent;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class vca implements View.OnKeyListener {
-    public boolean a;
-    public final /* synthetic */ HashSet b;
-    public final /* synthetic */ Runnable c;
-    public final /* synthetic */ yca d;
+public final class vca implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ykb b;
+    public final /* synthetic */ jb1 c;
 
-    public vca(yca ycaVar, HashSet hashSet, Runnable runnable) {
-        this.d = ycaVar;
-        this.b = hashSet;
-        this.c = runnable;
+    public /* synthetic */ vca(jb1 jb1Var, ykb ykbVar, byte b) {
+        this.a = b;
+        this.c = jb1Var;
+        this.b = ykbVar;
     }
 
-    @Override // android.view.View.OnKeyListener
-    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
-        yca ycaVar = this.d;
-        ArrayList arrayList = ycaVar.e;
-        if (i == 67) {
-            if (keyEvent.getAction() == 0) {
-                this.a = ycaVar.b.length() == 0;
-                return false;
-            }
-            if (keyEvent.getAction() == 1 && this.a && !arrayList.isEmpty()) {
-                ycaVar.a((rj5) h50.g(1, arrayList), this.b, this.c);
-                return true;
-            }
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        ykb ykbVar = this.b;
+        jb1 jb1Var = this.c;
+        switch (b) {
+            case 0:
+                jb1Var.y0(ykbVar.country);
+                break;
+            default:
+                jb1Var.y0(ykbVar.ip);
+                break;
         }
-        return false;
     }
 }

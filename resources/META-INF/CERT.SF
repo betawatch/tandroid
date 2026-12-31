@@ -1,10 +1,10 @@
 Signature-Version: 1.0
 Created-By: Android Gradle 9.5.2
-SHA-256-Digest-Manifest: LaxHoishUdWayfcrrnD0FdwkqZp2PgzVe207nU4Pc5I=
+SHA-256-Digest-Manifest: QOZIaGWQgL6u/kgNDc7dYbHIEbk2F38CaIlXpUnwuTM=
 X-Android-APK-Signed: 2
 
 Name: AndroidManifest.xml
-SHA-256-Digest: dcsIkjOMuryKpP+Da/th8y80cmskcsE3V3vndTSBcWM=
+SHA-256-Digest: GBNHmiVadccAHIaTffimchbQmpt2vWFhtCocX1eOUCM=
 
 Name: DebugProbesKt.bin
 SHA-256-Digest: J5JwGqN5sZzpUMmX6fGo7x3RaJgYMZDYkkXqeCjUMyg=
@@ -193,14 +193,14 @@ SHA-256-Digest: Uq/JLLcL1IFDPl5zUZ9RQoPJhB7SP1KDDOvRbQ4UQFg=
 Name: META-INF/nanohttpd/mimetypes.properties
 SHA-256-Digest: nsklK1sGrSPFryUOyEA+Y43jhhKij38A7RRBEOvSs7o=
 
-Name: META-INF/services/jl
-SHA-256-Digest: VCvaoG1xDgonamLe2IVQl39L39fDxAdV1K8g0gsS82k=
+Name: META-INF/services/ll
+SHA-256-Digest: c/RbyXznPZfgjruNTy9+MQ0f54kBEDOf62T7N6KvCww=
 
-Name: META-INF/services/kl
-SHA-256-Digest: xYoC9tBkwbhSBu3rVX+gK4QwzFitr8zauD0JXNr2fAs=
+Name: META-INF/services/ml
+SHA-256-Digest: HktLv2eUVh6HHhD9xTWj67SfsjDvA5CDWP3TdNb42Ig=
 
 Name: META-INF/version-control-info.textproto
-SHA-256-Digest: idEpO2Zg/10R9EbVHsQ8pf11swv08l2KBswNrMNV2pU=
+SHA-256-Digest: 9Jj6G0aVlm3J6DBdVJq2VHkinPHNPzNLwDxeiXhswr0=
 
 Name: assets/PhoneFormats.dat
 SHA-256-Digest: TboY46Ju0L0ufkx3DKSc7zEaZJISD1Dy+hPZLr/Yv3s=
@@ -236,10 +236,10 @@ Name: assets/day.attheme
 SHA-256-Digest: l/KBfB6FEOrGfSkoe53dwG0w9pmh8zx9cr6IugDsQD0=
 
 Name: assets/dexopt/baseline.prof
-SHA-256-Digest: IQWluiyjeCAAzj1z4r2qVIFnC2t+cutIUysoLAjPsxo=
+SHA-256-Digest: dKoRFMosYJre7edVMgnBbBXQg2lSg8yAO710rs4NQ+E=
 
 Name: assets/dexopt/baseline.profm
-SHA-256-Digest: dKR7FoLgtlJleb5z0/FA5IGAuuuSxCUvViTZ/CEKa84=
+SHA-256-Digest: NHahwwoj0haMu5GmsGml2LtIeYeUx7HQoZalhrYDmSI=
 
 Name: assets/emoji.pack
 SHA-256-Digest: QavUU23cQcSsTthJV14jA+rYpbbT+XsrXckTfd2Z7Eg=
@@ -332,7 +332,7 @@ Name: assets/localization_de.bin
 SHA-256-Digest: A7am5eESgUpojLoXNWz5ekrqYXgHtgYTt1Oe7Vr93wE=
 
 Name: assets/localization_en.bin
-SHA-256-Digest: WaS2zdElFrhsYEhjBBE2sujrPk7fEtSxKPNSw9+/bQM=
+SHA-256-Digest: pAYQOHRvi2fDED3vroQi0MF92TSbZ8IzbBDynJq82Ts=
 
 Name: assets/localization_es.bin
 SHA-256-Digest: H1x4SIZRm35qCRuLQwPcnAReR6wqImb6kiTXTmKCvbg=
@@ -624,7 +624,7 @@ Name: assets/shapes.dat
 SHA-256-Digest: JKJ+dh6ahCgLQEm0MomKjMOqicLlJvO2A0LW40TpNYk=
 
 Name: assets/string_resource_ids.bin
-SHA-256-Digest: Metx3g5VdamRw4hoDCLfwc1B5+9LYF+pX9APZlX7xoA=
+SHA-256-Digest: qh1qSUwrjGMFzGJdfwU8q4lJn0nOQw3AWfhdpM9+8N8=
 
 Name: assets/tflite_langid.tflite.jpg
 SHA-256-Digest: rg8lWSGpll/Wf7nayA3GkAmvTQnok1Tfo4mlAGhq61Q=
@@ -816,16 +816,16 @@ Name: car-app-api.level
 SHA-256-Digest: U7VDQ6k7m7J1AoQX3N5vqx+XQLdKhUbKn5KuRPKg9B0=
 
 Name: classes.dex
-SHA-256-Digest: PYi1ihfXtkENM6qZZnRnofHxLXNrzMiTmnx+OyK/LNo=
+SHA-256-Digest: 3NdTZND+zXsAkHbejUeGLAH7gniZD3P7iAcf+OzP87k=
 
 Name: classes2.dex
-SHA-256-Digest: WttFOUa35tYXPb1fKw7ftGFr3UoOlhwy0be53ScPWoo=
+SHA-256-Digest: kcjPV01cEXLat/QH1z6k9aMYSiIcTaMw9fIHgBwrWd4=
 
 Name: classes3.dex
-SHA-256-Digest: lp4CCIrCmUVG8Xt8E9FtDcsM7JiBOtCYa8cTx0KxaPA=
+SHA-256-Digest: l8OwDgcLbrd1dxFD9G0lk5F5B1VC8wg2WDF82mdTi6Q=
 
 Name: classes4.dex
-SHA-256-Digest: /VJb8NrHO0WEwgCybuf9pmtxvub85/x5dTPAPBkzr2o=
+SHA-256-Digest: mMlBSU+Igz69P7Qbv1X6RKb9JiMljf2vpd79eBRGDYk=
 
 Name: client_analytics.proto
 SHA-256-Digest: EsiOhXZ9ARjm/oKvt02rDTapjzIdPYgYWzazsNC7GXU=
@@ -915,10 +915,10 @@ Name: lib/arm64-v8a/liblanguage_id_l2c_jni.so
 SHA-256-Digest: NUH74Ah3CNLuDWksVSXYZ5A1B4xkTvoGeJZJiegaCew=
 
 Name: lib/arm64-v8a/libtmessages.49.so
-SHA-256-Digest: xoKAoN6oT/BJHAOd8KKIc+F7ssnLJs8Mh0okQCayFAs=
+SHA-256-Digest: RpFBL2FHaaj/+ViWiCYTMaOU/MOBBtlcJNch87+h9lc=
 
 Name: lib/arm64-v8a/libtwidget.so
-SHA-256-Digest: Dy4jxhmv2HamYo6RLuTKwHBnKGgzQGPrCVaIVQNrr6M=
+SHA-256-Digest: v6XW0Bz9mXAdfgF9Cc+9C8IdbS9tR9RxXv5tXwg/moM=
 
 Name: lib/armeabi-v7a/libdatastore_shared_counter.so
 SHA-256-Digest: pQh5tkqEzFF5byGPyWxNnTOU+hx+TWLasAduJYoImFs=
@@ -927,10 +927,10 @@ Name: lib/armeabi-v7a/liblanguage_id_l2c_jni.so
 SHA-256-Digest: mlsObwbZJx2wEquhPLSFEGUDqVHATl/K1yxLjYgfQyI=
 
 Name: lib/armeabi-v7a/libtmessages.49.so
-SHA-256-Digest: owD8vylUS2sKesnVvziquv8BJCJKw1dJD78TUeR5e2U=
+SHA-256-Digest: SUs5OdcpakyexPoSNCnShWydz/VKbWKdRhZRtvwNisw=
 
 Name: lib/armeabi-v7a/libtwidget.so
-SHA-256-Digest: 2KHhVFW5YDoszmU3JQri7grAS5dJtqYTeanFQUHG9Go=
+SHA-256-Digest: MejB95rmNeSPMaKFmoiNuAErA1+ayW3L9zFhaxklchQ=
 
 Name: lib/x86/libdatastore_shared_counter.so
 SHA-256-Digest: aiPQr4WlKxq0K/q0VbcqRLHdMAvO9NfQVa3QBxI4aE0=
@@ -939,10 +939,10 @@ Name: lib/x86/liblanguage_id_l2c_jni.so
 SHA-256-Digest: Kkpnv+oxuL6s2d87KsWU9SvPd6/Mbk+2ATRgVMMaxPI=
 
 Name: lib/x86/libtmessages.49.so
-SHA-256-Digest: zHOURH/xYUAfN95mXTUq/u5E+7aiNirLUqqcdG8npwE=
+SHA-256-Digest: jJ3YaYP+7alfCQJWjtD25Os1YUQDZlTAsZG12hxHvGE=
 
 Name: lib/x86/libtwidget.so
-SHA-256-Digest: YOwnHkICD2v0nFYdcMvNfJOpFtGKwkn5k6aVdLOURmA=
+SHA-256-Digest: nhAjxCPQJTscu9gJQJcbCbneq2MWISeELrRj/QT/Pr4=
 
 Name: lib/x86_64/libdatastore_shared_counter.so
 SHA-256-Digest: e3LcJIRwaANSSz2lq+jg4PYo4RJ465u0jQ+e56s8I+0=
@@ -951,10 +951,10 @@ Name: lib/x86_64/liblanguage_id_l2c_jni.so
 SHA-256-Digest: ZpVsewPG32PugI/ZQZTxs870RRt377BzUXBast3hq+g=
 
 Name: lib/x86_64/libtmessages.49.so
-SHA-256-Digest: CNc5C0SJnkd6c/JHz9tmNbz+Dpih2mk6RxmgOj7KkDQ=
+SHA-256-Digest: QPml7xiGy0m085UrP5jihuQ0XZREDvgiAs5GIbOmO4M=
 
 Name: lib/x86_64/libtwidget.so
-SHA-256-Digest: lF9C/1FfXsaSm88gLP3CknzWWq3+qMOltxmEQeHHOTg=
+SHA-256-Digest: wO9YHNmI5yzNec6Q6nE07etuk8uY4Y7OoTk21UzGt5M=
 
 Name: messaging_event.proto
 SHA-256-Digest: EvPMpIME0nX9uytC3VvwtTETj4GOxONydDZzuFxZ+fw=
@@ -22341,7 +22341,7 @@ Name: res/zzZ.xml
 SHA-256-Digest: E4VAfgYXmJpd0w//sLoB023purpYUbqY97+GnPQ400Y=
 
 Name: resources.arsc
-SHA-256-Digest: Rj8gThLQiaWtbmgM+qG9LSYdMdi2Zy2NhE5CN/EblHM=
+SHA-256-Digest: FTAelgif4WG/s9BLIF2nOyEXeeI+m1mpIP0vhl9v2EM=
 
 Name: version.txt
 SHA-256-Digest: p5wDnbLFihlIF5QDi90qOP68wP82L4ISXw+/3WXeeM0=

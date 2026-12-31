@@ -1,39 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class mn9 extends b4 {
-    public final boolean m(we6 we6Var) {
-        v3 v3Var;
-        Object obj = this.a;
-        if (obj == null) {
-            if (we6Var.isDone()) {
-                if (b4.f.b(this, null, b4.h(we6Var))) {
-                    b4.e(this);
-                    return true;
-                }
-                return false;
-            }
-            y3 y3Var = new y3(this, we6Var);
-            if (b4.f.b(this, null, y3Var)) {
-                try {
-                    we6Var.b(y3Var, es3.a);
-                    return true;
-                } catch (Throwable th) {
-                    try {
-                        v3Var = new v3(th);
-                    } catch (Throwable unused) {
-                        v3Var = v3.b;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public abstract class mn9 {
+    public static final HashMap a = new HashMap();
+    public static final HashMap b = new HashMap();
+
+    public static synchronized void a(ArrayList arrayList, ArrayList arrayList2) {
+        synchronized (mn9.class) {
+            a.clear();
+            b.clear();
+            int i = 0;
+            if (arrayList != null) {
+                int size = arrayList.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj = arrayList.get(i2);
+                    i2++;
+                    TLRPC.Photo photo = (TLRPC.Photo) obj;
+                    if (photo != null) {
+                        a.put(Long.valueOf(photo.id), photo);
                     }
-                    b4.f.b(this, y3Var, v3Var);
-                    return true;
                 }
             }
-            obj = this.a;
+            if (arrayList2 != null) {
+                int size2 = arrayList2.size();
+                while (i < size2) {
+                    Object obj2 = arrayList2.get(i);
+                    i++;
+                    TLRPC.Document document = (TLRPC.Document) obj2;
+                    if (document != null) {
+                        b.put(Long.valueOf(document.id), document);
+                    }
+                }
+            }
         }
-        if (obj instanceof u3) {
-            we6Var.cancel(((u3) obj).a);
-        }
-        return false;
     }
 }

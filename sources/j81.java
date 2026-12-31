@@ -1,54 +1,90 @@
 // default package
 
-import android.content.Context;
+import android.util.Pair;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class j81 extends dz0 {
-    public static final /* synthetic */ int l1 = 0;
-    public final /* synthetic */ byte k1;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public abstract class j81 {
+    public final long a;
+    public HashMap b;
+    public HashMap c;
+    public HashMap d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ j81(int i, ule uleVar, Context context, boolean z) {
-        super(i, uleVar, context, z);
-        this.k1 = (byte) 2;
+    public j81() {
+        this(240000);
     }
 
-    @Override // dz0
-    public final boolean A() {
-        switch (this.k1) {
-            case 0:
-                return false;
-            default:
-                return super.A();
+    public final void a(Pair pair, Object obj) {
+        if (j(pair.second)) {
+            HashMap hashMap = this.b;
+            if (hashMap == null) {
+                hashMap = new HashMap();
+                this.b = hashMap;
+            }
+            hashMap.put(pair, obj);
         }
     }
 
-    @Override // dz0
-    public final void m0() {
-        switch (this.k1) {
-            case 2:
-                super.m0();
-                try {
-                    int u0 = yle.u0(yle.b5, this.K0);
-                    if (this.I0 != u0) {
-                        E(u0);
-                        break;
-                    }
-                } catch (Exception e) {
-                    ug4.g(e, true);
-                    return;
-                }
-                break;
-            default:
-                super.m0();
-                break;
+    public boolean b(Object obj) {
+        return false;
+    }
+
+    public final void c(int i, Object obj, yjf yjfVar) {
+        Pair pair = new Pair(Integer.valueOf(i), obj);
+        HashMap hashMap = this.c;
+        byte b = 10;
+        if (hashMap != null && hashMap.get(pair) != null) {
+            pm.h3(new zv0(this, pair, yjfVar, b));
+            return;
+        }
+        HashMap hashMap2 = this.b;
+        Object obj2 = hashMap2 == null ? null : hashMap2.get(pair);
+        if (obj2 != null && !i(pair)) {
+            yjfVar.a(obj2);
+        } else {
+            pm.h3(new zv0(this, pair, yjfVar, b));
+            e(i, obj, new e((Object) this, (Object) pair, obj, i, (byte) 4));
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ j81(byte b, Context context, boolean z) {
-        super(context, z);
-        this.k1 = b;
+    public final void d(int i, Integer num) {
+        if (this.d != null) {
+            Pair pair = new Pair(Integer.valueOf(i), num);
+            this.d.remove(pair);
+            if (this instanceof ff7) {
+                h(pair.hashCode(), 0L);
+            }
+        }
+    }
+
+    public void e(int i, Object obj, rjf rjfVar) {
+        ((e) rjfVar).a(0L, null);
+    }
+
+    public abstract void f(int i, Object obj, long j, i81 i81Var);
+
+    public final boolean i(Pair pair) {
+        HashMap hashMap = this.d;
+        Long l = hashMap != null ? (Long) hashMap.get(pair) : null;
+        if ((this instanceof ff7) && l == null) {
+            int hashCode = pair.hashCode();
+            l = Long.valueOf(((ff7) this).e.d4.getLong("effects_last_" + hashCode, 0L));
+        }
+        return l == null || System.currentTimeMillis() - l.longValue() >= this.a;
+    }
+
+    public boolean j(Object obj) {
+        return true;
+    }
+
+    public j81(int i) {
+        this.a = i;
+    }
+
+    public void h(int i, long j) {
+    }
+
+    public void g(int i, Object obj, Object obj2) {
     }
 }

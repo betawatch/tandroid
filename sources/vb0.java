@@ -1,39 +1,97 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class vb0 extends ta4 {
-    public final byte[] a;
-    public final byte[] b;
+public final class vb0 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final pc0 d;
+    public final int e;
 
-    public vb0(byte[] bArr, byte[] bArr2) {
-        this.a = bArr;
-        this.b = bArr2;
+    public vb0(String str, String str2, String str3, pc0 pc0Var, int i) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = pc0Var;
+        this.e = i;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof ta4) {
-            ta4 ta4Var = (ta4) obj;
-            boolean z = ta4Var instanceof vb0;
-            if (Arrays.equals(this.a, ((vb0) ta4Var).a)) {
-                if (Arrays.equals(this.b, ((vb0) ta4Var).b)) {
-                    return true;
-                }
-            }
+        if (!(obj instanceof vb0)) {
+            return false;
         }
-        return false;
+        vb0 vb0Var = (vb0) obj;
+        String str = vb0Var.a;
+        String str2 = this.a;
+        if (str2 == null) {
+            if (str != null) {
+                return false;
+            }
+        } else if (!str2.equals(str)) {
+            return false;
+        }
+        String str3 = vb0Var.b;
+        String str4 = this.b;
+        if (str4 == null) {
+            if (str3 != null) {
+                return false;
+            }
+        } else if (!str4.equals(str3)) {
+            return false;
+        }
+        String str5 = vb0Var.c;
+        String str6 = this.c;
+        if (str6 == null) {
+            if (str5 != null) {
+                return false;
+            }
+        } else if (!str6.equals(str5)) {
+            return false;
+        }
+        pc0 pc0Var = vb0Var.d;
+        pc0 pc0Var2 = this.d;
+        if (pc0Var2 == null) {
+            if (pc0Var != null) {
+                return false;
+            }
+        } else if (!pc0Var2.equals(pc0Var)) {
+            return false;
+        }
+        int i = vb0Var.e;
+        int i2 = this.e;
+        return i2 == 0 ? i == 0 : qp8.c(i2, i);
     }
 
     public final int hashCode() {
-        return ((Arrays.hashCode(this.a) ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
+        String str = this.a;
+        int hashCode = ((str == null ? 0 : str.hashCode()) ^ 1000003) * 1000003;
+        String str2 = this.b;
+        int hashCode2 = (hashCode ^ (str2 == null ? 0 : str2.hashCode())) * 1000003;
+        String str3 = this.c;
+        int hashCode3 = (hashCode2 ^ (str3 == null ? 0 : str3.hashCode())) * 1000003;
+        pc0 pc0Var = this.d;
+        int hashCode4 = (hashCode3 ^ (pc0Var == null ? 0 : pc0Var.hashCode())) * 1000003;
+        int i = this.e;
+        return hashCode4 ^ (i != 0 ? qp8.F(i) : 0);
     }
 
     public final String toString() {
-        return "ExperimentIds{clearBlob=" + Arrays.toString(this.a) + ", encryptedBlob=" + Arrays.toString(this.b) + "}";
+        StringBuilder sb = new StringBuilder("InstallationResponse{uri=");
+        sb.append(this.a);
+        sb.append(", fid=");
+        sb.append(this.b);
+        sb.append(", refreshToken=");
+        sb.append(this.c);
+        sb.append(", authToken=");
+        sb.append(this.d);
+        sb.append(", responseCode=");
+        int i = this.e;
+        sb.append(i != 1 ? i != 2 ? "null" : "BAD_CONFIG" : "OK");
+        sb.append("}");
+        return sb.toString();
     }
 }

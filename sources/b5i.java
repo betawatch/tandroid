@@ -1,145 +1,155 @@
 // default package
 
-import android.net.Uri;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.Rect;
 import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
 public abstract class b5i {
-    public static int[] a(String str) {
-        int i;
-        int[] iArr = new int[4];
-        if (TextUtils.isEmpty(str)) {
-            iArr[0] = -1;
-            return iArr;
-        }
-        int length = str.length();
-        int indexOf = str.indexOf(35);
-        if (indexOf != -1) {
-            length = indexOf;
-        }
-        int indexOf2 = str.indexOf(63);
-        if (indexOf2 == -1 || indexOf2 > length) {
-            indexOf2 = length;
-        }
-        int indexOf3 = str.indexOf(47);
-        if (indexOf3 == -1 || indexOf3 > indexOf2) {
-            indexOf3 = indexOf2;
-        }
-        int indexOf4 = str.indexOf(58);
-        if (indexOf4 > indexOf3) {
-            indexOf4 = -1;
-        }
-        int i2 = indexOf4 + 2;
-        if (i2 < indexOf2 && str.charAt(indexOf4 + 1) == '/' && str.charAt(i2) == '/') {
-            i = str.indexOf(47, indexOf4 + 3);
-            if (i == -1 || i > indexOf2) {
-                i = indexOf2;
-            }
+    public static void a(wx5 wx5Var, LinearLayout linearLayout, wue wueVar, String str, String str2, boolean z, HashSet hashSet, String str3, lr7 lr7Var) {
+        int i = ave.y8;
+        c8 c8Var = new c8(0, wueVar, linearLayout.getContext(), false, false);
+        c8Var.setPadding(pm.M(16.0f), 0, pm.M(15.0f), 0);
+        c8Var.setText(str2);
+        c8Var.getTextView().setTextSize(1, 16.0f);
+        int i2 = ave.A6;
+        c8Var.d(ave.u0(i2, wueVar), ave.u0(i2, wueVar));
+        c8Var.setSelectorColor(ave.q1(0.12f, ave.u0(i, wueVar)));
+        oaa oaaVar = new oaa(str, str3, z, hashSet, c8Var, wueVar);
+        oaaVar.run();
+        if (z) {
+            c8Var.setOnClickListener(new vh((Object) str, (Object) str3, (Object) hashSet, (Object) oaaVar, (byte) 13));
         } else {
-            i = indexOf4 + 1;
+            c8Var.setOnClickListener(new q73(wx5Var, TextUtils.equals(str, str3), lr7Var, str));
         }
-        iArr[0] = indexOf4;
-        iArr[1] = i;
-        iArr[2] = indexOf2;
-        iArr[3] = length;
-        return iArr;
+        linearLayout.addView(c8Var, g2i.o(-1, -2));
     }
 
-    public static String b(StringBuilder sb, int i, int i2) {
-        int i3;
-        int i4;
-        if (i >= i2) {
-            return sb.toString();
+    public static void b(e eVar, View view, String str, HashSet hashSet, lr7 lr7Var, yjf yjfVar) {
+        int i;
+        float f;
+        Context context = eVar.getContext();
+        if (context == null) {
+            return;
         }
-        if (sb.charAt(i) == '/') {
-            i++;
+        wue resourceProvider = eVar.getResourceProvider();
+        byte b = 1;
+        boolean z = hashSet != null;
+        wx5 K = wx5.K(eVar, view);
+        K.u = false;
+        K.v = true;
+        K.C = pm.M(16.0f);
+        if (z) {
+            int[] iArr = new int[2];
+            view.getLocationOnScreen(iArr);
+            Rect rect = new Rect();
+            view.getWindowVisibleDisplayFrame(rect);
+            i = qp8.C(6.0f, view.getHeight() + iArr[1], rect.bottom - pm.M(8.0f));
+        } else {
+            i = 0;
         }
-        int i5 = i;
-        int i6 = i5;
-        while (i5 <= i2) {
-            if (i5 == i2) {
-                i3 = i5;
-            } else if (sb.charAt(i5) == '/') {
-                i3 = i5 + 1;
+        boolean z2 = z && i >= pm.M(192.0f) + (pm.M(48.0f) + 1);
+        if (z) {
+            K.Y(5);
+            int[] iArr2 = new int[2];
+            view.getLocationOnScreen(iArr2);
+            int min = Math.min(view.getRootView().getWidth() - pm.M(12.0f), Math.max(pm.M(220.0f) + pm.M(12.0f), view.getWidth() + iArr2[0]));
+            if (z2) {
+                K.n0 = true;
+                K.d0(min - r9, pm.M(6.0f) + view.getHeight());
             } else {
-                i5++;
+                K.l0 = true;
+                K.d0(min - r9, pm.M(8.0f) + (-pm.M(6.0f)));
             }
-            int i7 = i6 + 1;
-            if (i5 == i7 && sb.charAt(i6) == '.') {
-                sb.delete(i6, i3);
-                i2 -= i3 - i6;
-            } else {
-                if (i5 == i6 + 2 && sb.charAt(i6) == '.' && sb.charAt(i7) == '.') {
-                    i4 = sb.lastIndexOf("/", i6 - 2) + 1;
-                    int i8 = i4 > i ? i4 : i;
-                    sb.delete(i8, i3);
-                    i2 -= i3 - i8;
-                } else {
-                    i4 = i5 + 1;
-                }
-                i6 = i4;
-            }
-            i5 = i6;
+            f = 8.0f;
+        } else {
+            K.n0 = true;
+            K.i = (byte) 3;
+            int M = pm.M(1.0f);
+            K.d0(-pm.M(16.0f), pm.M(6.0f) + view.getHeight() + M);
+            f = 8.0f;
+            K.G.set(-pm.M(2.0f), M, -pm.M(3.0f), M);
+            K.Z(ave.Z(pm.M(10.0f), ave.u0(ave.X5, resourceProvider)));
         }
-        return sb.toString();
-    }
-
-    public static String c(String str, String str2) {
-        StringBuilder sb = new StringBuilder();
-        if (str == null) {
-            str = "";
+        K.t = !z;
+        K.q0 = true;
+        K.s = (short) 51;
+        LinearLayout j = dd8.j(context, 1);
+        int u0 = ave.u0(ave.y8, resourceProvider);
+        ave.u0(ave.z8, resourceProvider);
+        K.i0 = true;
+        FrameLayout frameLayout = new FrameLayout(context);
+        ImageView imageView = new ImageView(context);
+        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        imageView.setImageResource(R.drawable.outline_search_1_24);
+        int q1 = ave.q1(0.6f, ave.u0(ave.A6, resourceProvider));
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        imageView.setColorFilter(q1, mode);
+        frameLayout.addView(imageView, g2i.d(24, 24.0f, 19, 16.0f, 0.0f, 0.0f, 0.0f));
+        int i2 = i;
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
+        editTextBoldCursor.setTextSize(1, 16.0f);
+        editTextBoldCursor.setTextColor(u0);
+        editTextBoldCursor.setHintText(rf6.M0(2131745365, null));
+        editTextBoldCursor.setHintColor(ave.u0(ave.s6, resourceProvider));
+        editTextBoldCursor.setCursorColor(ave.u0(ave.xi, resourceProvider));
+        editTextBoldCursor.setCursorSize(pm.M(18.0f));
+        editTextBoldCursor.setCursorWidth(1.5f);
+        editTextBoldCursor.setBackground(null);
+        editTextBoldCursor.setPadding(0, 0, 0, 0);
+        editTextBoldCursor.setSingleLine(true);
+        editTextBoldCursor.setMaxLines(1);
+        editTextBoldCursor.setInputType(524289);
+        editTextBoldCursor.setImeOptions(268435459);
+        editTextBoldCursor.setGravity(19);
+        editTextBoldCursor.setOnEditorActionListener(new i(editTextBoldCursor, b));
+        frameLayout.addView(editTextBoldCursor, g2i.d(-1, -1.0f, ws7.D1, 52.0f, 0.0f, 40.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        imageView2.setScaleType(ImageView.ScaleType.CENTER);
+        imageView2.setImageResource(R.drawable.miniplayer_close);
+        imageView2.setColorFilter(q1, mode);
+        imageView2.setBackground(ave.d0(ave.q1(0.12f, u0), 1, -1));
+        imageView2.setContentDescription(rf6.M0(2131752022, null));
+        imageView2.setVisibility(8);
+        imageView2.setOnClickListener(new j(editTextBoldCursor, (byte) 2));
+        frameLayout.addView(imageView2, g2i.d(32, 32.0f, 21, 0.0f, 0.0f, 8.0f, 0.0f));
+        j.addView(frameLayout, g2i.o(-1, 48));
+        View view2 = new View(context);
+        view2.setBackgroundColor(ave.u0(ave.X6, resourceProvider));
+        j.addView(view2, new LinearLayout.LayoutParams(-1, 1));
+        mk3 mk3Var = new mk3(context, (byte) 4);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        mk3Var.addView(linearLayout);
+        j.addView(mk3Var, g2i.l(1.0f, -1, 0));
+        eu6 eu6Var = new eu6(linearLayout, editTextBoldCursor, str, z, hashSet, K, resourceProvider, lr7Var, (byte) 5);
+        eu6Var.run();
+        editTextBoldCursor.addTextChangedListener(new an2(imageView2, eu6Var, mk3Var));
+        K.p = new jf7(editTextBoldCursor, z, yjfVar, hashSet);
+        int M2 = pm.M(384.0f);
+        if (z2) {
+            M2 = Math.min(M2, i2);
+        } else if (!z) {
+            int[] iArr3 = new int[2];
+            view.getLocationOnScreen(iArr3);
+            Rect rect2 = new Rect();
+            view.getWindowVisibleDisplayFrame(rect2);
+            M2 = Math.max(pm.M(144.0f), Math.min(M2, (rect2.bottom - pm.M(f)) - (pm.M(6.0f) + (pm.M(2.0f) + (view.getHeight() + iArr3[1])))));
         }
-        if (str2 == null) {
-            str2 = "";
-        }
-        int[] a = a(str2);
-        if (a[0] != -1) {
-            sb.append(str2);
-            b(sb, a[1], a[2]);
-            return sb.toString();
-        }
-        int[] a2 = a(str);
-        if (a[3] == 0) {
-            sb.append((CharSequence) str, 0, a2[3]);
-            sb.append(str2);
-            return sb.toString();
-        }
-        if (a[2] == 0) {
-            sb.append((CharSequence) str, 0, a2[2]);
-            sb.append(str2);
-            return sb.toString();
-        }
-        int i = a[1];
-        if (i != 0) {
-            int i2 = a2[0] + 1;
-            sb.append((CharSequence) str, 0, i2);
-            sb.append(str2);
-            return b(sb, a[1] + i2, i2 + a[2]);
-        }
-        if (str2.charAt(i) == '/') {
-            sb.append((CharSequence) str, 0, a2[1]);
-            sb.append(str2);
-            int i3 = a2[1];
-            return b(sb, i3, a[2] + i3);
-        }
-        int i4 = a2[0] + 2;
-        int i5 = a2[1];
-        if (i4 >= i5 || i5 != a2[2]) {
-            int lastIndexOf = str.lastIndexOf(47, a2[2] - 1);
-            int i6 = lastIndexOf == -1 ? a2[1] : lastIndexOf + 1;
-            sb.append((CharSequence) str, 0, i6);
-            sb.append(str2);
-            return b(sb, a2[1], i6 + a[2]);
-        }
-        sb.append((CharSequence) str, 0, i5);
-        sb.append('/');
-        sb.append(str2);
-        int i7 = a2[1];
-        return b(sb, i7, a[2] + i7 + 1);
-    }
-
-    public static Uri d(String str, String str2) {
-        return Uri.parse(c(str, str2));
+        K.r(j, new LinearLayout.LayoutParams(pm.M(220.0f), M2));
+        K.c0();
+        j.getViewTreeObserver().addOnGlobalLayoutListener(new yq7(j, new int[]{TLObject.FLAG_31, 0}, M2, Math.min(M2, pm.M(216.0f) + pm.M(48.0f) + 1), new ValueAnimator[1], new float[]{0.0f, M2}, K));
     }
 }

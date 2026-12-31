@@ -1,55 +1,25 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public interface t01 {
+    void a(float f);
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class t01 extends w8a {
-    public final /* synthetic */ byte q0;
+    void b(a11 a11Var);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t01(Context context, vne vneVar) {
-        super(vneVar, context, false);
-        this.q0 = (byte) 3;
-    }
+    void c(long j);
 
-    @Override // w8a, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.q0) {
-            case 0:
-                if (motionEvent.getAction() == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                break;
-            case 1:
-                if (motionEvent.getAction() == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                break;
-            case 2:
-                if (motionEvent.getAction() == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                break;
-            default:
-                if (motionEvent.getAction() == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                break;
-        }
-        return d(motionEvent);
-    }
+    void d(String str);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ t01(Context context, boolean z, ule uleVar, byte b) {
-        super(uleVar, context, z);
-        this.q0 = b;
-    }
+    void e(k01 k01Var);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ t01(Context context) {
-        super(context);
-        this.q0 = (byte) 1;
-    }
+    void f();
+
+    void g(long j, int i, long j2);
+
+    long h();
+
+    qi i(x01 x01Var, w01 w01Var);
+
+    s01 j(Runnable runnable, long j);
 }

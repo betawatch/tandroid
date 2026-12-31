@@ -1,57 +1,75 @@
 // default package
 
-import j$.util.Objects;
+import android.content.Context;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class gj9 extends fv5 {
-    public static final gj9 e = new gj9(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public abstract class gj9 extends FrameLayout {
+    public hm0 a;
+    public final te1 b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int h;
 
-    public gj9(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
+    public gj9(Context context) {
+        super(context);
+        te1 te1Var = new te1();
+        te1Var.b = Long.MIN_VALUE;
+        te1Var.a = -1;
+        this.b = te1Var;
     }
 
-    @Override // fv5, av5
-    public final int g(int i, Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i2 = this.d;
-        System.arraycopy(objArr2, 0, objArr, i, i2);
-        return i + i2;
+    public final void c(hm0 hm0Var) {
+        this.b.a(hm0Var, new s09((Object) this, (byte) 10));
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        wyh.j(i, this.d);
-        Object obj = this.c[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override // av5
-    public final Object[] h() {
-        return this.c;
-    }
-
-    @Override // av5
-    public final int k() {
-        return this.d;
-    }
-
-    @Override // av5
-    public final int l() {
+    public int d() {
         return 0;
     }
 
-    @Override // av5
-    public final boolean m() {
-        return false;
+    public void e(int i) {
+        int i2;
+        int d = a8i.d(this.a);
+        int i3 = 0;
+        int d2 = (i > 0 || d > 0) ? d() : 0;
+        hm0 hm0Var = this.a;
+        if (hm0Var == null || !hm0Var.n) {
+            i2 = this.e;
+        } else {
+            i2 = hm0Var.l <= 0 ? 0 : pm.M(((r3 - 1) << 4) + 10);
+        }
+        hm0 hm0Var2 = this.a;
+        if (hm0Var2 == null || !hm0Var2.o) {
+            i3 = this.h;
+        } else {
+            if (hm0Var2.m > 0) {
+                i3 = pm.M(((r4 - 1) << 4) + 10);
+            }
+        }
+        int i4 = i + d2;
+        int i5 = d + d2;
+        int i6 = this.d;
+        int i7 = this.f;
+        if (rf6.a0) {
+            setPadding(i6 + i5, i2, i7 + i4, i3);
+        } else {
+            setPadding(i6 + i4, i2, i7 + i5, i3);
+        }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.d;
+    public final void g(int i, int i2, int i3, int i4) {
+        this.d = i;
+        this.e = i2;
+        this.f = i3;
+        this.h = i4;
+        int i5 = this.c;
+        if (rf6.a0) {
+            setPadding(i, i2, i3 + i5, i4);
+        } else {
+            setPadding(i + i5, i2, i3, i4);
+        }
     }
 }

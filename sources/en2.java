@@ -1,153 +1,242 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import android.graphics.RectF;
-import android.net.Uri;
-import android.view.TextureView;
-import org.telegram.messenger.ImageReceiver;
+import android.graphics.Color;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class en2 {
-    public int a;
-    public final sn b;
-    public final ImageReceiver c;
-    public dn2 d;
-    public TextureView e;
-    public boolean f;
-    public um2 h;
-    public boolean m;
-    public fib n;
-    public ValueAnimator o;
-    public final /* synthetic */ fn2 p;
-    public volatile long g = -1;
-    public boolean i = false;
-    public final RectF j = new RectF();
-    public final RectF k = new RectF();
-    public float l = 1.0f;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public abstract class en2 {
+    public static final ThreadLocal a = new ThreadLocal();
 
-    public en2(fn2 fn2Var) {
-        this.p = fn2Var;
-        this.b = new sn(fn2Var, 0L, 1200L, i63.g);
-        this.c = new ImageReceiver(fn2Var);
+    public static int a(float[] fArr) {
+        int round;
+        int round2;
+        int i = 0;
+        float f = fArr[0];
+        float f2 = fArr[1];
+        float f3 = fArr[2];
+        float abs = (1.0f - Math.abs((f3 * 2.0f) - 1.0f)) * f2;
+        float f4 = f3 - (0.5f * abs);
+        float abs2 = (1.0f - Math.abs(((f / 60.0f) % 2.0f) - 1.0f)) * abs;
+        switch (((int) f) / 60) {
+            case 0:
+                i = Math.round((abs + f4) * 255.0f);
+                round = Math.round((abs2 + f4) * 255.0f);
+                round2 = Math.round(f4 * 255.0f);
+                break;
+            case 1:
+                i = Math.round((abs2 + f4) * 255.0f);
+                round = Math.round((abs + f4) * 255.0f);
+                round2 = Math.round(f4 * 255.0f);
+                break;
+            case 2:
+                i = Math.round(f4 * 255.0f);
+                round = Math.round((abs + f4) * 255.0f);
+                round2 = Math.round((abs2 + f4) * 255.0f);
+                break;
+            case 3:
+                i = Math.round(f4 * 255.0f);
+                round = Math.round((abs2 + f4) * 255.0f);
+                round2 = Math.round((abs + f4) * 255.0f);
+                break;
+            case 4:
+                i = Math.round((abs2 + f4) * 255.0f);
+                round = Math.round(f4 * 255.0f);
+                round2 = Math.round((abs + f4) * 255.0f);
+                break;
+            case 5:
+            case 6:
+                i = Math.round((abs + f4) * 255.0f);
+                round = Math.round(f4 * 255.0f);
+                round2 = Math.round((abs2 + f4) * 255.0f);
+                break;
+            default:
+                round2 = 0;
+                round = 0;
+                break;
+        }
+        return Color.rgb(n(i), n(round), n(round2));
     }
 
-    public final void a(fib fibVar) {
-        float f;
-        dn2 dn2Var = this.d;
-        if (dn2Var != null) {
-            dn2Var.pause();
-            this.d.release(null);
-            this.d = null;
+    public static int b(double d, double d2, double d3) {
+        ThreadLocal threadLocal = a;
+        double[] dArr = (double[]) threadLocal.get();
+        if (dArr == null) {
+            dArr = new double[3];
+            threadLocal.set(dArr);
         }
-        TextureView textureView = this.e;
-        if (textureView != null) {
-            nm.F2(textureView);
-            this.e = null;
+        double d4 = (d + 16.0d) / 116.0d;
+        double d5 = (d2 / 500.0d) + d4;
+        double d6 = d4 - (d3 / 200.0d);
+        double pow = Math.pow(d5, 3.0d);
+        if (pow <= 0.008856d) {
+            pow = ((d5 * 116.0d) - 16.0d) / 903.3d;
         }
-        byte b = 0;
-        this.f = false;
-        this.n = fibVar;
-        StringBuilder sb = new StringBuilder();
-        Point point = nm.q;
-        sb.append((int) Math.ceil(point.x / nm.p));
-        sb.append("_");
-        sb.append((int) Math.ceil(point.y / nm.p));
-        String k = h50.k(sb, (fibVar == null || !fibVar.K) ? "" : "_g", "_exif");
-        fib fibVar2 = this.n;
-        fn2 fn2Var = this.p;
-        ImageReceiver imageReceiver = this.c;
-        if (fibVar2 == null) {
-            imageReceiver.f();
-        } else if (fibVar2.K) {
-            Bitmap bitmap = fibVar2.M0;
-            if (bitmap != null) {
-                imageReceiver.d0(bitmap);
-            } else {
-                Bitmap bitmap2 = fibVar2.b1;
-                if (bitmap2 != null) {
-                    imageReceiver.d0(bitmap2);
-                } else {
-                    String str = fibVar2.N;
-                    if (str != null) {
-                        imageReceiver.c0(str, k, null, null, 0L);
-                    } else {
-                        imageReceiver.f();
-                    }
-                }
-            }
-            TextureView textureView2 = new TextureView(fn2Var.getContext());
-            this.e = textureView2;
-            fn2Var.addView(textureView2);
-            dn2 dn2Var2 = new dn2(this, b);
-            this.d = dn2Var2;
-            dn2Var2.allowMultipleInstances(true);
-            this.d.with(this.e);
-            this.d.preparePlayer(Uri.fromFile(this.n.L), false, 1.0f);
-            dn2 dn2Var3 = this.d;
-            if (!fn2Var.z0) {
-                fib fibVar3 = this.n;
-                if (!fibVar3.Y && fn2Var.r0) {
-                    f = fibVar3.P;
-                    dn2Var3.setVolume(f);
-                    if (fn2Var.r0 || fn2Var.u0) {
-                        this.d.play();
-                    } else {
-                        this.d.pause();
-                    }
-                }
-            }
-            f = 0.0f;
-            dn2Var3.setVolume(f);
-            if (fn2Var.r0) {
-            }
-            this.d.play();
-        } else {
-            imageReceiver.c0(fibVar2.L.getAbsolutePath(), k, null, null, 0L);
+        double pow2 = d > 7.9996247999999985d ? Math.pow(d4, 3.0d) : d / 903.3d;
+        double pow3 = Math.pow(d6, 3.0d);
+        if (pow3 <= 0.008856d) {
+            pow3 = ((d6 * 116.0d) - 16.0d) / 903.3d;
         }
-        fn2Var.invalidate();
+        double d7 = pow * 95.047d;
+        dArr[0] = d7;
+        double d8 = pow2 * 100.0d;
+        dArr[1] = d8;
+        double d9 = pow3 * 108.883d;
+        dArr[2] = d9;
+        return e(d7, d8, d9);
     }
 
-    public final void b(um2 um2Var, boolean z) {
-        um2 um2Var2 = this.h;
-        if (um2Var != null) {
-            this.h = um2Var;
-        }
-        ValueAnimator valueAnimator = this.o;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.o = null;
-        }
-        RectF rectF = this.k;
-        fn2 fn2Var = this.p;
-        if (z) {
-            boolean z2 = this.i;
-            RectF rectF2 = this.j;
-            if (z2) {
-                nm.Z1(this.l, rectF2, rectF, rectF2);
-            } else {
-                fn2Var.k(rectF2, um2Var);
-            }
-            if (um2Var == null) {
-                fn2Var.k(rectF, um2Var2);
-            } else {
-                fn2Var.j(rectF, um2Var);
-            }
-            this.l = 0.0f;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.o = ofFloat;
-            ofFloat.addUpdateListener(new bg0(this, (byte) 2));
-            this.o.addListener(new dh2((Object) this, (byte) 3));
-            this.o.setInterpolator(i63.h);
-            this.o.setDuration(360L);
-            this.o.start();
+    public static void c(int i, int i2, int i3, float[] fArr) {
+        float x;
+        float abs;
+        float f = i / 255.0f;
+        float f2 = i2 / 255.0f;
+        float f3 = i3 / 255.0f;
+        float max = Math.max(f, Math.max(f2, f3));
+        float min = Math.min(f, Math.min(f2, f3));
+        float f4 = max - min;
+        float f5 = (max + min) / 2.0f;
+        if (max == min) {
+            x = 0.0f;
+            abs = 0.0f;
         } else {
-            fn2Var.j(rectF, um2Var);
-            this.l = 1.0f;
+            x = max == f ? ((f2 - f3) / f4) % 6.0f : max == f2 ? vp1.x(f3, f, f4, 2.0f) : vp1.x(f, f2, f4, 4.0f);
+            abs = f4 / (1.0f - Math.abs((2.0f * f5) - 1.0f));
         }
-        fn2Var.invalidate();
-        this.i = true;
+        float f6 = (x * 60.0f) % 360.0f;
+        if (f6 < 0.0f) {
+            f6 += 360.0f;
+        }
+        fArr[0] = f6 < 0.0f ? 0.0f : Math.min(f6, 360.0f);
+        fArr[1] = abs < 0.0f ? 0.0f : Math.min(abs, 1.0f);
+        fArr[2] = f5 >= 0.0f ? Math.min(f5, 1.0f) : 0.0f;
+    }
+
+    public static void d(int i, int i2, int i3, double[] dArr) {
+        if (dArr.length != 3) {
+            qf6.j("outXyz must have a length of 3.");
+            return;
+        }
+        double d = i / 255.0d;
+        double pow = d < 0.04045d ? d / 12.92d : Math.pow((d + 0.055d) / 1.055d, 2.4d);
+        double d2 = i2 / 255.0d;
+        double pow2 = d2 < 0.04045d ? d2 / 12.92d : Math.pow((d2 + 0.055d) / 1.055d, 2.4d);
+        double d3 = i3 / 255.0d;
+        double pow3 = d3 < 0.04045d ? d3 / 12.92d : Math.pow((d3 + 0.055d) / 1.055d, 2.4d);
+        dArr[0] = ((0.1805d * pow3) + (0.3576d * pow2) + (0.4124d * pow)) * 100.0d;
+        dArr[1] = ((0.0722d * pow3) + (0.7152d * pow2) + (0.2126d * pow)) * 100.0d;
+        dArr[2] = ((pow3 * 0.9505d) + (pow2 * 0.1192d) + (pow * 0.0193d)) * 100.0d;
+    }
+
+    public static int e(double d, double d2, double d3) {
+        double d4 = (((-0.4986d) * d3) + (((-1.5372d) * d2) + (3.2406d * d))) / 100.0d;
+        double d5 = ((0.0415d * d3) + ((1.8758d * d2) + ((-0.9689d) * d))) / 100.0d;
+        double d6 = ((1.057d * d3) + (((-0.204d) * d2) + (0.0557d * d))) / 100.0d;
+        return Color.rgb(n((int) Math.round((d4 > 0.0031308d ? (Math.pow(d4, 0.4166666666666667d) * 1.055d) - 0.055d : d4 * 12.92d) * 255.0d)), n((int) Math.round((d5 > 0.0031308d ? (Math.pow(d5, 0.4166666666666667d) * 1.055d) - 0.055d : d5 * 12.92d) * 255.0d)), n((int) Math.round((d6 > 0.0031308d ? (Math.pow(d6, 0.4166666666666667d) * 1.055d) - 0.055d : d6 * 12.92d) * 255.0d)));
+    }
+
+    public static int f(float f, int i, int i2) {
+        float f2 = 1.0f - f;
+        return Color.argb((int) ((Color.alpha(i2) * f) + (Color.alpha(i) * f2)), (int) ((Color.red(i2) * f) + (Color.red(i) * f2)), (int) ((Color.green(i2) * f) + (Color.green(i) * f2)), (int) ((Color.blue(i2) * f) + (Color.blue(i) * f2)));
+    }
+
+    public static double g(int i, int i2) {
+        if (Color.alpha(i2) != 255) {
+            zw1.b(Integer.toHexString(i2), "background can not be translucent: #");
+            return 0.0d;
+        }
+        if (Color.alpha(i) < 255) {
+            i = l(i, i2);
+        }
+        double h = h(i) + 0.05d;
+        double h2 = h(i2) + 0.05d;
+        return Math.max(h, h2) / Math.min(h, h2);
+    }
+
+    public static double h(int i) {
+        ThreadLocal threadLocal = a;
+        double[] dArr = (double[]) threadLocal.get();
+        if (dArr == null) {
+            dArr = new double[3];
+            threadLocal.set(dArr);
+        }
+        d(Color.red(i), Color.green(i), Color.blue(i), dArr);
+        return dArr[1] / 100.0d;
+    }
+
+    public static int i(float f, int i, int i2) {
+        int alpha = Color.alpha(i2);
+        int i3 = ws7.d4;
+        if (alpha != 255) {
+            zw1.b(Integer.toHexString(i2), "background can not be translucent: #");
+            return 0;
+        }
+        double d = f;
+        if (g(p(i, ws7.d4), i2) < d) {
+            return -1;
+        }
+        int i4 = 0;
+        for (int i5 = 0; i5 <= 10 && i3 - i4 > 1; i5++) {
+            int i6 = (i4 + i3) / 2;
+            if (g(p(i, i6), i2) < d) {
+                i4 = i6;
+            } else {
+                i3 = i6;
+            }
+        }
+        return i3;
+    }
+
+    public static void j(int i, float[] fArr) {
+        c(Color.red(i), Color.green(i), Color.blue(i), fArr);
+    }
+
+    public static void k(int i, double[] dArr) {
+        d(Color.red(i), Color.green(i), Color.blue(i), dArr);
+        double d = dArr[0];
+        double d2 = dArr[1];
+        double d3 = dArr[2];
+        if (dArr.length != 3) {
+            qf6.j("outLab must have a length of 3.");
+            return;
+        }
+        double o = o(d / 95.047d);
+        double o2 = o(d2 / 100.0d);
+        double o3 = o(d3 / 108.883d);
+        dArr[0] = Math.max(0.0d, (116.0d * o2) - 16.0d);
+        dArr[1] = (o - o2) * 500.0d;
+        dArr[2] = (o2 - o3) * 200.0d;
+    }
+
+    public static int l(int i, int i2) {
+        int alpha = Color.alpha(i2);
+        int alpha2 = Color.alpha(i);
+        int i3 = 255 - (((255 - alpha2) * (255 - alpha)) / ws7.d4);
+        return Color.argb(i3, m(Color.red(i), alpha2, Color.red(i2), alpha, i3), m(Color.green(i), alpha2, Color.green(i2), alpha, i3), m(Color.blue(i), alpha2, Color.blue(i2), alpha, i3));
+    }
+
+    public static int m(int i, int i2, int i3, int i4, int i5) {
+        if (i5 == 0) {
+            return 0;
+        }
+        return vp1.i(ws7.d4, i2, i3 * i4, (i * ws7.d4) * i2) / (i5 * ws7.d4);
+    }
+
+    public static int n(int i) {
+        if (i < 0) {
+            return 0;
+        }
+        return Math.min(i, ws7.d4);
+    }
+
+    public static double o(double d) {
+        return d > 0.008856d ? Math.pow(d, 0.3333333333333333d) : ((d * 903.3d) + 16.0d) / 116.0d;
+    }
+
+    public static int p(int i, int i2) {
+        if (i2 >= 0 && i2 <= 255) {
+            return (i & 16777215) | (i2 << 24);
+        }
+        qf6.j("alpha must be between 0 and 255.");
+        return 0;
     }
 }

@@ -1,63 +1,56 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.Executor;
+import java.util.concurrent.RejectedExecutionException;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class rk0 implements v08 {
+public final class rk0 implements Executor {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zk0 b;
+    public final Handler b;
 
-    public /* synthetic */ rk0(zk0 zk0Var, byte b) {
+    public rk0(byte b) {
         this.a = b;
-        this.b = zk0Var;
-    }
-
-    @Override // v08
-    public final void G0(Object obj) {
-        byte b = this.a;
-        String str = null;
-        zk0 zk0Var = this.b;
         switch (b) {
-            case 0:
-                el0 el0Var = (el0) obj;
-                if (el0Var != null) {
-                    zk0Var.W(el0Var);
-                    kl0 kl0Var = zk0Var.p0;
-                    mr7 mr7Var = kl0Var.p;
-                    if (mr7Var == null) {
-                        mr7Var = new mr7();
-                        kl0Var.p = mr7Var;
-                    }
-                    kl0.f(mr7Var, null);
-                    break;
-                }
+            case 1:
+                this.b = new Handler(Looper.getMainLooper());
                 break;
             default:
-                if (((Boolean) obj).booleanValue()) {
-                    if (zk0Var.R()) {
-                        zk0Var.T();
-                    } else {
-                        kl0 kl0Var2 = zk0Var.p0;
-                        String str2 = kl0Var2.i;
-                        if (str2 != null) {
-                            str = str2;
-                        } else {
-                            gl0 gl0Var = kl0Var2.d;
-                            if (gl0Var != null && (str = gl0Var.c) == null) {
-                                str = "";
-                            }
-                        }
-                        if (str == null) {
-                            str = zk0Var.q(R.string.default_error_msg);
-                        }
-                        zk0Var.U(13, str);
-                        zk0Var.O(2);
-                    }
-                    zk0Var.p0.e(false);
-                    break;
-                }
+                this.b = new Handler(Looper.getMainLooper());
                 break;
         }
+    }
+
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        byte b = this.a;
+        Handler handler = this.b;
+        switch (b) {
+            case 0:
+                handler.post(runnable);
+                return;
+            case 1:
+                handler.post(runnable);
+                return;
+            case 2:
+                runnable.getClass();
+                if (handler.post(runnable)) {
+                    return;
+                }
+                throw new RejectedExecutionException(handler + " is shutting down");
+            default:
+                runnable.getClass();
+                if (handler.post(runnable)) {
+                    return;
+                }
+                throw new RejectedExecutionException(handler + " is shutting down");
+        }
+    }
+
+    public /* synthetic */ rk0(Handler handler, byte b) {
+        this.a = b;
+        this.b = handler;
     }
 }

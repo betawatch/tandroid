@@ -2,234 +2,316 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.os.Bundle;
-import android.text.Layout;
-import android.text.StaticLayout;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Point;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.text.TextPaint;
-import android.util.SparseArray;
+import android.text.TextUtils;
 import android.view.MotionEvent;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PhotoViewer;
+import android.view.ViewConfiguration;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class kqa extends esa {
-    public float u3;
-    public float v3;
-    public final /* synthetic */ hqa w3;
-    public final /* synthetic */ iqa x3;
-    public final /* synthetic */ nsa y3;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public class kqa extends View {
+    public final wo H;
+    private final Path I;
+    private final Path J;
+    private final Path K;
+    private final Path L;
+    private final Path M;
+    public final un N;
+    public final un O;
+    public float P;
+    public long Q;
+    public float R;
+    public int S;
+    public int T;
+    public final TextPaint U;
+    public int V;
+    public final byte a;
+    public float b;
+    public float c;
+    public float d;
+    public boolean e;
+    public final un f;
+    public yjf h;
+    public final Paint n;
+    public final Paint r;
+    public final Paint s;
+    public final Paint w;
+    public final Paint x;
+    public final wo y;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kqa(nsa nsaVar, Context context, ule uleVar, hqa hqaVar, iqa iqaVar) {
-        super(context, uleVar);
-        this.y3 = nsaVar;
-        this.w3 = hqaVar;
-        this.x3 = iqaVar;
-    }
-
-    @Override // esa
-    public final void I1(qsa qsaVar) {
-        int messageId = qsaVar.getMessageId();
-        hqa hqaVar = this.w3;
-        if (messageId != hqaVar.K || !qsaVar.c.A()) {
-            qsaVar.setHighlightProgress(0.0f);
-            return;
-        }
-        if (!hqaVar.L) {
-            hqaVar.M = 0.0f;
-            hqaVar.L = true;
-        }
-        float f = hqaVar.M;
-        qsaVar.setHighlightProgress(f < 0.3f ? f / 0.3f : f > 0.7f ? (1.0f - f) / 0.3f : 1.0f);
-    }
-
-    public final View L1() {
-        try {
-            for (Object parent = getParent(); parent instanceof View; parent = ((View) parent).getParent()) {
-                if (parent != this && (parent instanceof RecyclerView)) {
-                    return (View) parent;
-                }
-            }
-            return null;
-        } catch (Exception e) {
-            ug4.g(e, true);
-            return null;
-        }
-    }
-
-    @Override // ch9
-    public final Integer d1(int i) {
-        gh9 adapter = getAdapter();
-        bra braVar = this.y3.J;
-        if (adapter == braVar && braVar.e > 0 && i == braVar.d.size() - 1) {
-            return 0;
-        }
-        return super.d1(i);
-    }
-
-    @Override // esa, ch9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        gh9 adapter = getAdapter();
-        nsa nsaVar = this.y3;
-        e eVar = nsaVar.k1;
-        ara araVar = nsaVar.T;
-        hqa hqaVar = this.w3;
-        if (adapter == araVar && getChildCount() > 0) {
-            int i = lra.T;
-            float d = hqaVar.d();
-            if (!Float.isNaN(d) && getMeasuredWidth() > nm.M(60.0f)) {
-                if (this.n3 == null) {
-                    TextPaint textPaint = new TextPaint(1);
-                    this.n3 = textPaint;
-                    textPaint.setTextSize(nm.M(14.0f));
-                }
-                this.n3.setColor(yle.u0(yle.t6, this.r2));
-                int measuredWidth = getMeasuredWidth() - nm.M(60.0f);
-                StaticLayout staticLayout = this.o3;
-                if (staticLayout == null || staticLayout.getWidth() != measuredWidth) {
-                    this.o3 = new StaticLayout(fj6.M0(nsaVar.o0() ? eVar != null && qe2.V(eVar.getMessagesController().O0(Long.valueOf(-nsaVar.c1))) ? 2131746164 : 2131746160 : 2131746159, null), this.n3, measuredWidth, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
-                    this.p3 = 0.0f;
-                    this.q3 = measuredWidth;
-                    for (int i2 = 0; i2 < this.o3.getLineCount(); i2++) {
-                        this.p3 = Math.max(this.p3, this.o3.getLineWidth(i2));
-                        this.q3 = Math.min(this.q3, this.o3.getLineLeft(i2));
-                    }
-                }
-                canvas.save();
-                y69.m(this.o3.getHeight() + nm.M(64.0f), 2.0f, d, ((getWidth() - this.p3) / 2.0f) - this.q3, canvas);
-                this.o3.draw(canvas);
-                canvas.restore();
-            }
-        }
-        super.dispatchDraw(canvas);
-        if (hqaVar.L) {
-            float f = hqaVar.M + 0.010666667f;
-            hqaVar.M = f;
-            if (f >= 1.0f) {
-                hqaVar.M = 0.0f;
-                hqaVar.L = false;
-                hqaVar.K = 0;
-            }
-            invalidate();
-        }
-        fs6 fs6Var = this.r3;
-        if (fs6Var == null) {
-            int currentAccount = eVar.getCurrentAccount();
-            fs6[] fs6VarArr = fs6.n;
-            if (fs6VarArr[currentAccount] == null) {
-                fs6VarArr[currentAccount] = new fs6(currentAccount, (byte) 2);
-            }
-            fs6Var = fs6VarArr[currentAccount];
-            this.r3 = fs6Var;
-        }
-        fs6Var.d(this);
-    }
-
-    @Override // ch9, android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        e eVar = this.y3.k1;
-        if (eVar == null || !eVar.isInPreviewMode()) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        this.u3 = motionEvent.getY();
-        if (motionEvent.getAction() == 1) {
-            eVar.finishPreviewFragment();
-            return true;
-        }
-        if (motionEvent.getAction() == 2) {
-            float f = this.v3 - this.u3;
-            eVar.movePreviewFragment(f);
-            if (f < 0.0f) {
-                this.v3 = this.u3;
+    /* JADX WARN: Multi-variable type inference failed */
+    public kqa(Context context, int i) {
+        super(context);
+        this.b = 0.0f;
+        this.c = 1.0f;
+        t43 t43Var = t43.h;
+        this.f = new un(this, 0L, 320L, t43Var);
+        Paint paint = new Paint(1);
+        this.n = paint;
+        Paint paint2 = new Paint(1);
+        this.r = paint2;
+        Paint paint3 = new Paint(1);
+        this.s = paint3;
+        Paint paint4 = new Paint(1);
+        this.w = paint4;
+        Paint paint5 = new Paint(1);
+        this.x = paint5;
+        wo woVar = new wo(false, true, true);
+        this.y = woVar;
+        this.I = new Path();
+        this.J = new Path();
+        this.K = new Path();
+        this.L = new Path();
+        this.M = new Path();
+        this.N = new un(this, 0L, 350L, t43Var);
+        this.O = new un(this, 0L, 350L, t43Var);
+        this.U = new TextPaint(1);
+        this.a = i;
+        woVar.x(pm.o());
+        woVar.n(0.3f, 40L, t43Var);
+        woVar.setCallback(this);
+        woVar.u(-1);
+        Point point = pm.q;
+        woVar.N = point.x;
+        if (i == 0) {
+            woVar.w(pm.M(15.0f));
+            this.H = null;
+            paint2.setColor(-1);
+            paint3.setColor(-1);
+            paint4.setColor(-1);
+            paint5.setColor(-1);
+            paint5.setStyle(Paint.Style.STROKE);
+            paint5.setStrokeCap(Paint.Cap.ROUND);
+        } else {
+            woVar.w(pm.M(14.0f));
+            woVar.b = 5;
+            wo woVar2 = new wo(false, true, true);
+            this.H = woVar2;
+            woVar2.N = point.x;
+            woVar2.w(pm.M(14.0f));
+            woVar2.x(pm.o());
+            woVar2.n(0.3f, 40L, t43Var);
+            woVar2.setCallback(this);
+            woVar2.u(-1);
+            if (i == 1) {
+                woVar2.t(rf6.M0(2131750609, null), true, true);
+            } else if (i == 2) {
+                woVar2.t(rf6.M0(2131750610, null), true, true);
+            } else if (i == 3) {
+                woVar2.t(rf6.M0(2131742263, null), true, true);
             }
         }
-        return true;
+        woVar.t("", true, true);
+        paint.setColor(-1);
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.XOR));
     }
 
-    @Override // esa
-    public final SparseArray getMessageAlphaEnter() {
-        return this.y3.F1;
+    public final void a(float f) {
+        this.e = true;
+        float f2 = this.b;
+        this.d = (f - f2) / (this.c - f2);
+        d(f);
     }
 
-    @Override // esa, ch9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        hqa hqaVar = this.w3;
-        this.y3.A(hqaVar, hqaVar.h, this.x3);
-        if (hqaVar.y == 0) {
-            PhotoViewer.s0().s();
+    public final void b() {
+        this.b = 0.0f;
+        this.c = 0.9f;
+    }
+
+    public final void c(float f) {
+        float f2 = this.b;
+        float f3 = (f - f2) / (this.c - f2);
+        this.d = f3;
+        this.f.f(true, f3);
+        d(f);
+    }
+
+    public final void d(float f) {
+        String str = Math.round(100.0f * f) + "%";
+        wo woVar = this.y;
+        if (!TextUtils.equals(woVar.i, str)) {
+            woVar.a();
+            woVar.n(0.3f, this.e ? 320L : 40L, t43.h);
+            woVar.t(str, true, true);
         }
-    }
-
-    @Override // ch9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        vd5 vd5Var;
-        int measuredWidth = getMeasuredWidth();
-        hqa hqaVar = this.w3;
-        if (measuredWidth > 0 && View.MeasureSpec.getSize(i) != getMeasuredWidth() && (vd5Var = hqaVar.O) != null) {
-            vd5Var.c();
+        if (this.a == 1) {
+            this.n.setColor(xm4.f(f));
         }
-        nsa.L1(hqaVar, View.MeasureSpec.getSize(i));
-        super.onMeasure(i, i2);
+        invalidate();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:26:0x0033, code lost:
-    
-        if (r2.performAccessibilityAction(r4, r5) != false) goto L26;
-     */
     @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean performAccessibilityAction(int i, Bundle bundle) {
-        try {
-        } catch (Exception e) {
-            ug4.g(e, true);
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        canvas.save();
+        RectF rectF = pm.P;
+        rectF.set(0.0f, 0.0f, this.S, this.T);
+        this.I.rewind();
+        Path path = this.I;
+        float f = this.R;
+        path.addRoundRect(rectF, f, f, Path.Direction.CW);
+        canvas.clipPath(this.I);
+        float f2 = this.e ? this.f.f(false, this.d) : this.d;
+        canvas.saveLayerAlpha(0.0f, 0.0f, this.S, this.T, ws7.d4, 31);
+        byte b = this.a;
+        wo woVar = this.y;
+        if (b == 0) {
+            woVar.setBounds(pm.M(42.0f), -pm.M(1.0f), this.S, this.T - pm.M(1.0f));
+            woVar.draw(canvas);
+            canvas.drawPath(this.J, this.r);
+            canvas.drawPath(this.K, this.s);
+            float f3 = this.c;
+            float f4 = this.b;
+            float f5 = f3 - f4;
+            double d = f5 != 0.0f ? (f5 * this.d) + f4 : 0.0f;
+            float e = this.N.e(d > 0.25d);
+            canvas.save();
+            canvas.translate((1.0f - e) * (-pm.O(0.33f)), 0.0f);
+            Paint paint = this.w;
+            paint.setAlpha((int) (e * 255.0f));
+            canvas.drawPath(this.L, paint);
+            canvas.restore();
+            float e2 = this.O.e(d > 0.5d);
+            canvas.save();
+            canvas.translate((1.0f - e2) * (-pm.O(0.66f)), 0.0f);
+            Paint paint2 = this.x;
+            paint2.setAlpha((int) (e2 * 255.0f));
+            canvas.drawPath(this.M, paint2);
+            canvas.restore();
+        } else {
+            int M = pm.M(12.33f);
+            int i = -pm.M(1.0f);
+            int c = (this.S - ((int) woVar.c())) - pm.M(6.0f);
+            int M2 = this.T - pm.M(1.0f);
+            wo woVar2 = this.H;
+            woVar2.setBounds(M, i, c, M2);
+            woVar2.draw(canvas);
+            woVar.setBounds(this.S - pm.M(111.0f), -pm.M(1.0f), this.S - pm.M(11.0f), this.T - pm.M(1.0f));
+            woVar.draw(canvas);
         }
-        if (i == 4096) {
-            View L1 = L1();
-            if (L1 != null && L1.canScrollVertically(1) && L1.performAccessibilityAction(i, bundle)) {
+        canvas.save();
+        canvas.drawRect(0.0f, 0.0f, this.S * f2, this.T, this.n);
+        canvas.restore();
+        canvas.restore();
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        float i;
+        boolean z = false;
+        if (this.S <= 0) {
+            return false;
+        }
+        float x = motionEvent.getX();
+        if (motionEvent.getAction() == 0) {
+            this.Q = System.currentTimeMillis();
+            this.e = false;
+        } else if (motionEvent.getAction() == 2 || motionEvent.getAction() == 1) {
+            float f = this.c;
+            float f2 = this.b;
+            float A = f - f2 != 0.0f ? of4.A(f, f2, this.d, f2) : 0.0f;
+            if (motionEvent.getAction() != 1 || System.currentTimeMillis() - this.Q >= ViewConfiguration.getTapTimeout()) {
+                i = Utilities.i(((x - this.P) / this.S) + this.d, 1.0f, 0.0f);
+                this.d = i;
+                this.e = false;
+                z = true;
+            } else {
+                this.f.f(true, this.d);
+                i = x / this.S;
+                this.d = i;
+                this.e = true;
             }
-            return super.performAccessibilityAction(i, bundle);
-        }
-        if (i == 8192) {
-            if (!canScrollVertically(-1)) {
-                View L12 = L1();
-                if (L12 != null) {
-                    if (L12.canScrollVertically(-1)) {
+            float f3 = this.c;
+            float f4 = this.b;
+            float A2 = f3 - f4 != 0.0f ? of4.A(f3, f4, i, f4) : 0.0f;
+            if (z) {
+                if ((A2 <= f4 && A > A2) || (A2 >= f3 && A < A2)) {
+                    try {
+                        performHapticFeedback(3, 1);
+                    } catch (Exception unused) {
                     }
+                } else if (Math.floor(A * 5.0f) != Math.floor(5.0f * A2)) {
+                    pm.c4(this);
                 }
             }
+            d(A2);
+            yjf yjfVar = this.h;
+            if (yjfVar != null) {
+                yjfVar.a(Float.valueOf(A2));
+            }
         }
-        return super.performAccessibilityAction(i, bundle);
+        this.P = x;
         return true;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void q0(int i) {
-        e eVar;
-        boolean z = this.M1;
-        nsa nsaVar = this.y3;
-        if (z && nsaVar.getSelectedTab() == 11 && (eVar = nsaVar.k1) != null) {
-            nm.x1(eVar.getParentActivity().getCurrentFocus());
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int M;
+        this.R = pm.M(12.0f);
+        float M2 = pm.M(16.0f);
+        TextPaint textPaint = this.U;
+        textPaint.setTextSize(M2);
+        this.y.w(pm.M(15.0f));
+        int i3 = this.V;
+        byte b = this.a;
+        if (i3 > 0) {
+            this.S = i3;
+            M = pm.M(48.0f);
+            this.T = M;
+        } else if (b == 0) {
+            this.S = (int) Math.min(textPaint.measureText(rf6.M0(2131744138, null)) + pm.M(88.0f), View.MeasureSpec.getSize(i));
+            M = pm.M(48.0f);
+            this.T = M;
+        } else {
+            this.S = pm.M(190.0f);
+            M = pm.M(44.0f);
+            this.T = M;
         }
-        nsaVar.C();
-        gh9 adapter = getAdapter();
-        xra xraVar = nsaVar.y;
-        if (adapter == xraVar) {
-            ArrayList arrayList = xraVar.h;
-            arrayList.clear();
-            for (int i2 = 0; i2 < getChildCount(); i2++) {
-                View childAt = getChildAt(i2);
-                if (childAt instanceof pd2) {
-                    arrayList.add(((pd2) childAt).getMessageObject());
-                }
-            }
-            mk7.w1(xraVar.d).i(arrayList, xraVar.s.c1);
+        setMeasuredDimension(this.S, M);
+        if (b == 0) {
+            float M3 = pm.M(25.0f);
+            float f = this.T / 2.0f;
+            this.r.setPathEffect(new CornerPathEffect(pm.O(1.33f)));
+            this.J.rewind();
+            this.J.moveTo(M3 - pm.O(8.66f), f - pm.O(2.9f));
+            this.J.lineTo(M3 - pm.O(3.0f), f - pm.O(2.9f));
+            this.J.lineTo(M3 - pm.O(3.0f), pm.O(2.9f) + f);
+            this.J.lineTo(M3 - pm.O(8.66f), pm.O(2.9f) + f);
+            this.J.close();
+            this.s.setPathEffect(new CornerPathEffect(pm.O(2.66f)));
+            this.K.rewind();
+            this.K.moveTo(M3 - pm.O(7.5f), f);
+            this.K.lineTo(M3, f - pm.O(7.33f));
+            this.K.lineTo(M3, pm.O(7.33f) + f);
+            this.K.close();
+            this.L.rewind();
+            RectF rectF = pm.P;
+            rectF.set((M3 - pm.O(0.33f)) - pm.M(4.33f), f - pm.M(4.33f), (M3 - pm.O(0.33f)) + pm.M(4.33f), pm.M(4.33f) + f);
+            this.L.arcTo(rectF, -60.0f, 120.0f);
+            this.L.close();
+            Paint.Style style = Paint.Style.STROKE;
+            Paint paint = this.x;
+            paint.setStyle(style);
+            paint.setStrokeWidth(pm.M(2.0f));
+            this.M.rewind();
+            rectF.set((M3 - pm.O(0.33f)) - pm.M(8.0f), f - pm.M(8.0f), (M3 - pm.O(0.33f)) + pm.M(8.0f), f + pm.M(8.0f));
+            this.M.arcTo(rectF, -70.0f, 140.0f);
         }
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.y || drawable == this.H || super.verifyDrawable(drawable);
     }
 }

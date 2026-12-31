@@ -1,71 +1,67 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import java.util.List;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class va0 extends u13 {
-    public final long a;
+public final class va0 extends tz2 {
+    public final String a;
     public final String b;
-    public final xa0 c;
-    public final hb0 d;
-    public final ib0 e;
-    public final mb0 f;
+    public final List c;
+    public final tz2 d;
+    public final int e;
 
-    public va0(long j, String str, xa0 xa0Var, hb0 hb0Var, ib0 ib0Var, mb0 mb0Var) {
-        this.a = j;
-        this.b = str;
-        this.c = xa0Var;
-        this.d = hb0Var;
-        this.e = ib0Var;
-        this.f = mb0Var;
-    }
-
-    public final ua0 a() {
-        ua0 ua0Var = new ua0();
-        ua0Var.b = this.a;
-        ua0Var.c = this.b;
-        ua0Var.d = this.c;
-        ua0Var.e = this.d;
-        ua0Var.f = this.e;
-        ua0Var.g = this.f;
-        ua0Var.a = (byte) 1;
-        return ua0Var;
+    public va0(String str, String str2, List list, tz2 tz2Var, int i) {
+        this.a = str;
+        this.b = str2;
+        this.c = list;
+        this.d = tz2Var;
+        this.e = i;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof u13)) {
-            return false;
-        }
-        va0 va0Var = (va0) ((u13) obj);
-        if (this.a != va0Var.a || !this.b.equals(va0Var.b) || !this.c.equals(va0Var.c) || !this.d.equals(va0Var.d)) {
-            return false;
-        }
-        ib0 ib0Var = va0Var.e;
-        ib0 ib0Var2 = this.e;
-        if (ib0Var2 == null) {
-            if (ib0Var != null) {
-                return false;
+        if (obj instanceof tz2) {
+            va0 va0Var = (va0) ((tz2) obj);
+            if (this.a.equals(va0Var.a)) {
+                String str = va0Var.b;
+                String str2 = this.b;
+                if (str2 != null ? str2.equals(str) : str == null) {
+                    if (this.c.equals(va0Var.c)) {
+                        tz2 tz2Var = va0Var.d;
+                        tz2 tz2Var2 = this.d;
+                        if (tz2Var2 != null ? tz2Var2.equals(tz2Var) : tz2Var == null) {
+                            if (this.e == va0Var.e) {
+                                return true;
+                            }
+                        }
+                    }
+                }
             }
-        } else if (!ib0Var2.equals(ib0Var)) {
-            return false;
         }
-        mb0 mb0Var = va0Var.f;
-        mb0 mb0Var2 = this.f;
-        return mb0Var2 == null ? mb0Var == null : mb0Var2.equals(mb0Var);
+        return false;
     }
 
     public final int hashCode() {
-        long j = this.a;
-        int hashCode = (((((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003;
-        ib0 ib0Var = this.e;
-        int hashCode2 = (hashCode ^ (ib0Var == null ? 0 : ib0Var.hashCode())) * 1000003;
-        mb0 mb0Var = this.f;
-        return hashCode2 ^ (mb0Var != null ? mb0Var.hashCode() : 0);
+        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
+        String str = this.b;
+        int hashCode2 = (((hashCode ^ (str == null ? 0 : str.hashCode())) * 1000003) ^ this.c.hashCode()) * 1000003;
+        tz2 tz2Var = this.d;
+        return ((hashCode2 ^ (tz2Var != null ? tz2Var.hashCode() : 0)) * 1000003) ^ this.e;
     }
 
     public final String toString() {
-        return "Event{timestamp=" + this.a + ", type=" + this.b + ", app=" + this.c + ", device=" + this.d + ", log=" + this.e + ", rollouts=" + this.f + "}";
+        StringBuilder sb = new StringBuilder("Exception{type=");
+        sb.append(this.a);
+        sb.append(", reason=");
+        sb.append(this.b);
+        sb.append(", frames=");
+        sb.append(this.c);
+        sb.append(", causedBy=");
+        sb.append(this.d);
+        sb.append(", overflowCount=");
+        return loa.l(sb, this.e, "}");
     }
 }

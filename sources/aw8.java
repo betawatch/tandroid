@@ -1,148 +1,78 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Locale;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.app.Activity;
+import android.graphics.RectF;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class aw8 {
-    public final vmc a;
-    public int b;
-    public long c;
-    public long d;
-    public long e;
-    public zy8 f;
-    public yy8 g;
-    public int h;
+public final class aw8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ ProfileActivity c;
 
-    public aw8(vmc vmcVar) {
-        this.a = vmcVar;
+    public /* synthetic */ aw8(ProfileActivity profileActivity, boolean z, byte b) {
+        this.a = b;
+        this.c = profileActivity;
+        this.b = z;
     }
 
-    public final void a() {
-        zy8 zy8Var = this.f;
-        if (zy8Var == null || this.g != null) {
-            return;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 1:
+                this.c.j0 = null;
+                break;
+            default:
+                super.onAnimationCancel(animator);
+                break;
         }
-        ArrayList arrayList = zy8Var.h;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            yy8 yy8Var = (yy8) obj;
-            String str = ((xy8) yy8Var.b.a.get(0)).d;
-            int i2 = this.a.months;
-            if (i2 != 12) {
-                Locale locale = Locale.ROOT;
-                if (str.equals("P" + i2 + "M")) {
-                    this.g = yy8Var;
-                    return;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        rf5 rf5Var;
+        byte b = this.a;
+        boolean z = this.b;
+        ProfileActivity profileActivity = this.c;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.o7;
+                profileActivity.D4(z);
+                profileActivity.b0.setClickable(true);
+                if (z) {
+                    woa woaVar = profileActivity.X0;
+                    if (woaVar.J.getWidth() != 0 && !woaVar.e.isFocused()) {
+                        woaVar.e.requestFocus();
+                        pm.J3(woaVar.e);
+                    }
                 }
-            } else if (str.equals("P1Y")) {
-                this.g = yy8Var;
-                return;
-            }
-        }
-    }
-
-    public final String b() {
-        boolean b = z21.b();
-        vmc vmcVar = this.a;
-        if (b || vmcVar.store_product == null) {
-            return vmcVar.currency;
-        }
-        if (this.f == null) {
-            return "";
-        }
-        a();
-        yy8 yy8Var = this.g;
-        return yy8Var == null ? "" : ((xy8) yy8Var.b.a.get(0)).c;
-    }
-
-    public final int c() {
-        if (this.b == 0) {
-            if (h() == 0) {
-                return 0;
-            }
-            if (this.e != 0) {
-                int i = (int) ((1.0d - (i() / this.e)) * 100.0d);
-                this.b = i;
-                if (i == 0) {
-                    this.b = -1;
+                profileActivity.k3(true);
+                profileActivity.Z1 = null;
+                profileActivity.fragmentView.invalidate();
+                if (z) {
+                    profileActivity.g5 = true;
+                    profileActivity.G3();
+                    Activity parentActivity = profileActivity.getParentActivity();
+                    i = ((e) profileActivity).classGuid;
+                    pm.a3(parentActivity, i);
+                    profileActivity.S.setPreventMoving(false);
+                    break;
                 }
-            }
+                break;
+            default:
+                if (profileActivity.j0 != null && (rf5Var = profileActivity.k0) != null) {
+                    if (!z) {
+                        rf5Var.setVisibility(4);
+                    }
+                    profileActivity.j0 = null;
+                    break;
+                }
+                break;
         }
-        return this.b;
-    }
-
-    public final String d() {
-        if (z21.b() || this.a.store_product == null) {
-            return ck0.h().e(g(), b());
-        }
-        if (this.f == null) {
-            return "";
-        }
-        ck0.h();
-        return ck0.f(b(), 6, g(), false);
-    }
-
-    public final String e() {
-        if (z21.b() || this.a.store_product == null) {
-            return ck0.h().e(h(), b());
-        }
-        if (this.f == null) {
-            return "";
-        }
-        ck0.h();
-        return ck0.f(b(), 6, h(), false);
-    }
-
-    public final String f() {
-        if (z21.b() || this.a.store_product == null) {
-            return ck0.h().e(i(), b());
-        }
-        if (this.f == null) {
-            return "";
-        }
-        ck0.h();
-        return ck0.f(b(), 6, i(), false);
-    }
-
-    public final long g() {
-        boolean b = z21.b();
-        vmc vmcVar = this.a;
-        if (b || vmcVar.store_product == null) {
-            return vmcVar.amount;
-        }
-        if (this.f == null) {
-            return 0L;
-        }
-        a();
-        yy8 yy8Var = this.g;
-        if (yy8Var == null) {
-            return 0L;
-        }
-        return ((xy8) yy8Var.b.a.get(0)).b;
-    }
-
-    public final long h() {
-        if (this.c == 0) {
-            long g = g();
-            if (g != 0) {
-                this.c = g / this.a.months;
-            }
-        }
-        return this.c;
-    }
-
-    public final long i() {
-        if (this.d == 0) {
-            long g = g();
-            if (g != 0) {
-                this.d = (long) ((g / this.a.months) * 12.0d);
-            }
-        }
-        return this.d;
     }
 }

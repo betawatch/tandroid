@@ -1,21 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class xs4 {
-    public final String a;
-    public final int b;
-    public final boolean c;
-    public final String d;
-    public final int e;
-    public final int f;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-    public xs4(String str, int i, boolean z, String str2, int i2, int i3) {
-        this.a = str;
-        this.b = i;
-        this.c = z;
-        this.d = str2;
-        this.e = i2;
-        this.f = i3;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class xs4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ys4 b;
+
+    public /* synthetic */ xs4(ys4 ys4Var, byte b) {
+        this.a = b;
+        this.b = ys4Var;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ys4 ys4Var = this.b;
+        switch (b) {
+            case 0:
+                ws7.f(ys4Var.r.a).j(ys4Var.f);
+                ys4Var.requestLayout();
+                break;
+            default:
+                ys4Var.d = null;
+                ys4Var.a = null;
+                ys4Var.b = false;
+                break;
+        }
     }
 }

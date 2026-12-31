@@ -5,59 +5,32 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final class n5e extends TLMethod {
-    public boolean broadcasts_only;
-    public y4c community;
-    public sic filter;
-    public int flags;
-    public int folder_id;
-    public boolean groups_only;
-    public int limit;
-    public int max_date;
-    public int min_date;
-    public int offset_id;
-    public g8c offset_peer;
-    public int offset_rate;
-    public String q;
-    public boolean users_only;
+    private int flags;
+    public String referer;
+    public String username;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ifd.TLdeserialize(inputSerializedData, i, z);
+        return (hid) TLObject.TLdeserialize("contacts.resolvedPeer", 2131196633 != i ? null : new hid(), inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.searchGlobal";
+        return "contacts.resolveUsername";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1629922364);
-        int flag = TLObject.setFlag(this.flags, 2, this.broadcasts_only);
+        outputSerializedData.writeInt32(1918565308);
+        int flag = TLObject.setFlag(this.flags, 1, this.referer != null);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 4, this.groups_only);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 8, this.users_only);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 16, this.community != null);
-        this.flags = flag4;
-        outputSerializedData.writeInt32(flag4);
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.username);
         if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.folder_id);
+            outputSerializedData.writeString(this.referer);
         }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.community.serializeToStream(outputSerializedData);
-        }
-        outputSerializedData.writeString(this.q);
-        this.filter.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.min_date);
-        outputSerializedData.writeInt32(this.max_date);
-        outputSerializedData.writeInt32(this.offset_rate);
-        this.offset_peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.offset_id);
-        outputSerializedData.writeInt32(this.limit);
     }
 }

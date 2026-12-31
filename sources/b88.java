@@ -1,32 +1,205 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.m;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class b88 extends by3 {
-    public final /* synthetic */ byte l2;
+public final class b88 implements TextWatcher {
+    public boolean a;
+    public String b;
+    public boolean c;
+    public int d;
+    public int e;
+    public boolean f;
+    public final char[] h = {',', '.', 1643, 12289, 11841, 65040, 65041, 65104, 65105, 65292, 65380, 699};
+    public final /* synthetic */ m n;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ b88(Context context, byte b) {
-        super(context);
-        this.l2 = b;
+    public b88(m mVar) {
+        this.n = mVar;
     }
 
-    @Override // sx3, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        byte b = this.l2;
-        return false;
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.l2) {
-            case 0:
-                return false;
-            default:
-                return super.onTouchEvent(motionEvent);
+    public final int a(String str) {
+        int i = 0;
+        while (true) {
+            char[] cArr = this.h;
+            if (i >= cArr.length) {
+                return -1;
+            }
+            int indexOf = str.indexOf(cArr[i]);
+            if (indexOf >= 0) {
+                return indexOf;
+            }
+            i++;
         }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        int i;
+        String str;
+        String str2;
+        m mVar = this.n;
+        if (mVar.q0) {
+            return;
+        }
+        Long l = mVar.L0;
+        long longValue = l != null ? l.longValue() : 0L;
+        String str3 = this.b;
+        if (str3 == null) {
+            str3 = rf6.n(editable.toString());
+        }
+        int a = a(str3);
+        boolean z = a >= 0;
+        String str4 = mVar.G0.invoice.currency;
+        str4.getClass();
+        i = 10;
+        switch (str4) {
+            case "BHD":
+            case "IQD":
+            case "JOD":
+            case "KWD":
+            case "LYD":
+            case "OMR":
+            case "TND":
+                i = 1000;
+                break;
+            case "BIF":
+            case "BYR":
+            case "CLP":
+            case "CVE":
+            case "DJF":
+            case "GNF":
+            case "ISK":
+            case "JPY":
+            case "KMF":
+            case "KRW":
+            case "MGA":
+            case "PYG":
+            case "RWF":
+            case "UGX":
+            case "UYI":
+            case "VND":
+            case "VUV":
+            case "XAF":
+            case "XOF":
+            case "XPF":
+                i = 1;
+                break;
+            case "CLF":
+                i = 10000;
+                break;
+            case "MRO":
+                break;
+            default:
+                i = 100;
+                break;
+        }
+        String str5 = "";
+        if (a >= 0) {
+            str = str3.substring(0, a);
+            str2 = str3.substring(a + 1);
+        } else {
+            str = str3;
+            str2 = "";
+        }
+        long longValue2 = Utilities.B(oc8.i(str, false)).longValue() * i;
+        long longValue3 = Utilities.B(oc8.i(str2, false)).longValue();
+        String valueOf = String.valueOf(longValue3);
+        String valueOf2 = String.valueOf(i - 1);
+        if (a > 0 && valueOf.length() > valueOf2.length()) {
+            longValue3 = Utilities.B(this.e - a < valueOf.length() ? valueOf.substring(0, valueOf2.length()) : valueOf.substring(valueOf.length() - valueOf2.length())).longValue();
+        }
+        Long valueOf3 = Long.valueOf(longValue2 + longValue3);
+        mVar.L0 = valueOf3;
+        if (mVar.G0.invoice.max_tip_amount != 0) {
+            long longValue4 = valueOf3.longValue();
+            long j = mVar.G0.invoice.max_tip_amount;
+            if (longValue4 > j) {
+                mVar.L0 = Long.valueOf(j);
+            }
+        }
+        int selectionStart = mVar.f[0].getSelectionStart();
+        mVar.q0 = true;
+        long longValue5 = mVar.L0.longValue();
+        EditTextBoldCursor[] editTextBoldCursorArr = mVar.f;
+        if (longValue5 == 0) {
+            editTextBoldCursorArr[0].setText("");
+        } else {
+            EditTextBoldCursor editTextBoldCursor = editTextBoldCursorArr[0];
+            str5 = rf6.D0().q(mVar.L0.longValue(), false, z, true, mVar.G0.invoice.currency);
+            editTextBoldCursor.setText(str5);
+        }
+        if (longValue < mVar.L0.longValue() && longValue != 0 && this.a && selectionStart >= 0) {
+            EditTextBoldCursor editTextBoldCursor2 = mVar.f[0];
+            editTextBoldCursor2.setSelection(Math.min(selectionStart, editTextBoldCursor2.length()));
+        } else if (this.c && this.d != mVar.f[0].length()) {
+            EditTextBoldCursor editTextBoldCursor3 = mVar.f[0];
+            editTextBoldCursor3.setSelection(Math.max(0, Math.min(selectionStart, editTextBoldCursor3.length())));
+        } else if (this.f || !z || a < 0) {
+            EditTextBoldCursor editTextBoldCursor4 = mVar.f[0];
+            editTextBoldCursor4.setSelection(editTextBoldCursor4.length());
+        } else {
+            int a2 = a(str5);
+            EditTextBoldCursor[] editTextBoldCursorArr2 = mVar.f;
+            if (a2 > 0) {
+                editTextBoldCursorArr2[0].setSelection(a2 + 1);
+            } else {
+                EditTextBoldCursor editTextBoldCursor5 = editTextBoldCursorArr2[0];
+                editTextBoldCursor5.setSelection(editTextBoldCursor5.length());
+            }
+        }
+        this.f = z;
+        mVar.Z0();
+        this.b = null;
+        mVar.q0 = false;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        if (this.n.q0) {
+            return;
+        }
+        this.a = !TextUtils.isEmpty(charSequence);
+        this.b = null;
+        this.d = charSequence == null ? 0 : charSequence.length();
+        this.e = i;
+        boolean z = i2 == 1 && i3 == 0;
+        this.c = z;
+        if (!z) {
+            return;
+        }
+        String n = rf6.n(charSequence);
+        char charAt = n.charAt(i);
+        int a = a(n);
+        String substring = a >= 0 ? n.substring(a + 1) : "";
+        long longValue = Utilities.B(oc8.i(substring, false)).longValue();
+        if ((charAt >= '0' && charAt <= '9') || (substring.length() != 0 && longValue == 0)) {
+            if (a <= 0 || i <= a || longValue != 0) {
+                return;
+            }
+            this.b = n.substring(0, a - 1);
+            return;
+        }
+        while (true) {
+            int i4 = i - 1;
+            if (i4 < 0) {
+                return;
+            }
+            char charAt2 = n.charAt(i4);
+            if (charAt2 >= '0' && charAt2 <= '9') {
+                this.b = n.substring(0, i4).concat(n.substring(i));
+                return;
+            }
+            i = i4;
+        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

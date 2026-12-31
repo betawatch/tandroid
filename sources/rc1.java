@@ -1,19 +1,35 @@
 // default package
 
-import android.animation.TimeInterpolator;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rc1 implements TimeInterpolator {
+public final /* synthetic */ class rc1 implements Runnable {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ uc1 b;
 
-    @Override // android.animation.TimeInterpolator
-    public final float getInterpolation(float f) {
-        switch (this.a) {
+    public /* synthetic */ rc1(uc1 uc1Var, byte b) {
+        this.a = b;
+        this.b = uc1Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        uc1 uc1Var = this.b;
+        switch (b) {
             case 0:
-                return ((((6.0f * f) - 15.0f) * f) + 10.0f) * f * f * f;
+                if (uc1Var.r1) {
+                    uc1Var.r1 = false;
+                    uc1Var.invalidate();
+                    break;
+                }
+                break;
             default:
-                return f;
+                Drawable[] drawableArr = PhotoViewer.m9;
+                uc1Var.setVisibility(8);
+                break;
         }
     }
 }

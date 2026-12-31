@@ -1,45 +1,21 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class p64 {
-    public final w64 a;
-    public final byte[] b;
+public enum p64 implements xv7 {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    b(1);
 
-    public p64(w64 w64Var, byte[] bArr) {
-        if (w64Var == null) {
-            i3g.j("encoding is null");
-            throw null;
-        }
-        if (bArr == null) {
-            i3g.j("bytes is null");
-            throw null;
-        }
-        this.a = w64Var;
-        this.b = bArr;
+    public final boolean a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    p64(int i) {
+        this.a = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof p64)) {
-            return false;
-        }
-        p64 p64Var = (p64) obj;
-        if (this.a.equals(p64Var.a)) {
-            return Arrays.equals(this.b, p64Var.b);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
-    }
-
-    public final String toString() {
-        return "EncodedPayload{encoding=" + this.a + ", bytes=[...]}";
+    @Override // xv7
+    public final int a() {
+        return this.a ? 1 : 0;
     }
 }

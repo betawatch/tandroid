@@ -1,36 +1,105 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.os.Build;
+import android.telephony.SubscriptionInfo;
+import android.telephony.SubscriptionManager;
+import android.telephony.TelephonyManager;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class ll4 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ z42 b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public abstract class ll4 {
+    public static hl4 a;
 
-    public ll4(z42 z42Var) {
-        this.b = z42Var;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        z42 z42Var = this.b;
-        switch (b) {
-            case 0:
-                ((vl4) z42Var.d).p0.e();
-                break;
-            default:
-                lp4 lp4Var = z42Var.b;
-                lp4Var.setAlpha(1.0f);
-                nh9.w0(lp4Var);
-                ((vl4) z42Var.d).b.removeView(lp4Var);
-                break;
+    /* JADX WARN: Code restructure failed: missing block: B:37:0x008f, code lost:
+    
+        if (android.text.TextUtils.isEmpty(r8) != false) goto L42;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:49:0x0073, code lost:
+    
+        if (r8.checkSelfPermission("android.permission.READ_PHONE_STATE") == 0) goto L33;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:51:0x0038, code lost:
+    
+        if (r1.getPhoneCount() <= 1) goto L15;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x009d  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static fj0 a(Context context, glf glfVar) {
+        String str;
+        fj0 fj0Var = new fj0();
+        fj0Var.a = glfVar.a;
+        String str2 = glfVar.b;
+        if (TextUtils.isEmpty(str2)) {
+            str2 = null;
         }
+        fj0Var.b = str2;
+        try {
+            TelephonyManager telephonyManager = (TelephonyManager) context.getSystemService("phone");
+            if (telephonyManager != null) {
+                int b = b(context, fj0Var.a);
+                if (b != -1 && Build.VERSION.SDK_INT >= 24) {
+                    telephonyManager = telephonyManager.createForSubscriptionId(b);
+                }
+                String simOperatorName = telephonyManager.getSimOperatorName();
+                if (TextUtils.isEmpty(simOperatorName) && Build.VERSION.SDK_INT >= 28) {
+                    CharSequence simCarrierIdName = telephonyManager.getSimCarrierIdName();
+                    simOperatorName = simCarrierIdName == null ? null : simCarrierIdName.toString();
+                }
+                if (!TextUtils.isEmpty(simOperatorName)) {
+                    fj0Var.b = simOperatorName;
+                }
+                int i = Build.VERSION.SDK_INT;
+                if (i >= 26) {
+                    if (context.checkSelfPermission("android.permission.READ_PHONE_NUMBERS") == 0) {
+                    }
+                    str = null;
+                    fj0Var.c = TextUtils.isEmpty(str) ? null : str;
+                }
+                if (i >= 33 && b != -1) {
+                    try {
+                        SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService(SubscriptionManager.class);
+                        str = subscriptionManager == null ? null : subscriptionManager.getPhoneNumber(b);
+                    } catch (SecurityException unused) {
+                    }
+                }
+                str = telephonyManager.getLine1Number();
+                fj0Var.c = TextUtils.isEmpty(str) ? null : str;
+            }
+        } catch (Exception e) {
+            qe4.g(e, true);
+        }
+        return fj0Var;
     }
 
-    public ll4(z42 z42Var, nh9 nh9Var) {
-        this.b = z42Var;
+    public static int b(Context context, int i) {
+        try {
+            int i2 = Build.VERSION.SDK_INT;
+            if (i2 >= 34) {
+                return SubscriptionManager.getSubscriptionId(i);
+            }
+            if (i2 >= 29) {
+                SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService(SubscriptionManager.class);
+                int[] subscriptionIds = subscriptionManager != null ? subscriptionManager.getSubscriptionIds(i) : null;
+                if (subscriptionIds != null && subscriptionIds.length > 0) {
+                    return subscriptionIds[0];
+                }
+            } else {
+                if (context.checkSelfPermission("android.permission.READ_PHONE_STATE") == 0) {
+                    SubscriptionManager subscriptionManager2 = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
+                    SubscriptionInfo activeSubscriptionInfoForSimSlotIndex = subscriptionManager2 != null ? subscriptionManager2.getActiveSubscriptionInfoForSimSlotIndex(i) : null;
+                    if (activeSubscriptionInfoForSimSlotIndex != null) {
+                        return activeSubscriptionInfoForSimSlotIndex.getSubscriptionId();
+                    }
+                }
+            }
+            return -1;
+        } catch (Exception e) {
+            qe4.g(e, true);
+            return -1;
+        }
     }
 }

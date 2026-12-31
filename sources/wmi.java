@@ -1,31 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class wmi {
-    public static final wmi e = new wmi(new int[0], new Object[0], false);
-    public final int[] a;
-    public final Object[] b;
-    public int c = -1;
-    public boolean d;
+public final class wmi extends asi {
+    private static final wmi zzb;
+    private int zzd;
+    private isi zze;
+    private isi zzf;
+    private lni zzg;
 
-    public wmi(int[] iArr, Object[] objArr, boolean z) {
-        this.a = iArr;
-        this.b = objArr;
-        this.d = z;
+    static {
+        wmi wmiVar = new wmi();
+        zzb = wmiVar;
+        asi.e(wmi.class, wmiVar);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || !(obj instanceof wmi)) {
-            return false;
-        }
-        return true;
+    public wmi() {
+        wti wtiVar = wti.d;
+        this.zze = wtiVar;
+        this.zzf = wtiVar;
     }
 
-    public final int hashCode() {
-        return 506991;
+    @Override // asi
+    public final Object h(int i, asi asiVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new xti(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0002\u0000\u0001\u001b\u0002\u001b\u0003ဉ\u0000", new Object[]{"zzd", "zze", uni.class, "zzf", kji.class, "zzg"});
+        }
+        if (i2 == 3) {
+            return new wmi();
+        }
+        if (i2 == 4) {
+            return new bmi(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

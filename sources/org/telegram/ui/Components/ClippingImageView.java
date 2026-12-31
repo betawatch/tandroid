@@ -13,7 +13,7 @@ import android.graphics.Typeface;
 import android.view.View;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public class ClippingImageView extends View {
     public static final float[] U = new float[8];
@@ -40,7 +40,7 @@ public class ClippingImageView extends View {
     public int n;
     public final RectF r;
     public final Paint s;
-    public cu5 w;
+    public vq5 w;
     public final Matrix x;
     public boolean y;
 
@@ -64,14 +64,14 @@ public class ClippingImageView extends View {
     }
 
     public Bitmap getBitmap() {
-        cu5 cu5Var = this.w;
-        if (cu5Var != null) {
-            return cu5Var.c;
+        vq5 vq5Var = this.w;
+        if (vq5Var != null) {
+            return vq5Var.c;
         }
         return null;
     }
 
-    public cu5 getBitmapHolder() {
+    public vq5 getBitmapHolder() {
         return this.w;
     }
 
@@ -120,14 +120,14 @@ public class ClippingImageView extends View {
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        cu5 cu5Var;
+        vq5 vq5Var;
         Bitmap bitmap;
         float height;
         float width;
         float height2;
         boolean z;
         float[] fArr;
-        if (getVisibility() != 0 || (cu5Var = this.w) == null || (bitmap = cu5Var.c) == null || bitmap.isRecycled()) {
+        if (getVisibility() != 0 || (vq5Var = this.w) == null || (bitmap = vq5Var.c) == null || bitmap.isRecycled()) {
             return;
         }
         float scaleY = getScaleY();
@@ -144,7 +144,7 @@ public class ClippingImageView extends View {
             rectF.set(0.0f, 0.0f, bitmap2 != null ? bitmap2.getWidth() : 0, this.w.c != null ? r14.getHeight() : 0);
             int i2 = this.e;
             int i3 = this.f;
-            Typeface typeface = nm.a;
+            Typeface typeface = pm.a;
             if (i2 == 90 || i2 == 270) {
                 height = rectF2.height() / rectF.width();
                 width = rectF2.width();
@@ -253,7 +253,7 @@ public class ClippingImageView extends View {
             try {
                 canvas.drawBitmap(this.w.c, matrix2, this.s);
             } catch (Exception e) {
-                ug4.g(e, true);
+                qe4.g(e, true);
             }
         }
         canvas.restore();
@@ -355,20 +355,20 @@ public class ClippingImageView extends View {
         invalidate();
     }
 
-    public void setImageBitmap(cu5 cu5Var) {
+    public void setImageBitmap(vq5 vq5Var) {
         Bitmap bitmap;
         Bitmap bitmap2;
-        cu5 cu5Var2 = this.w;
-        if (cu5Var2 != null) {
-            cu5Var2.a();
+        vq5 vq5Var2 = this.w;
+        if (vq5Var2 != null) {
+            vq5Var2.a();
             this.I = null;
         }
-        if (cu5Var != null && ((bitmap2 = cu5Var.c) == null || bitmap2.isRecycled())) {
-            cu5Var = null;
+        if (vq5Var != null && ((bitmap2 = vq5Var.c) == null || bitmap2.isRecycled())) {
+            vq5Var = null;
         }
-        this.w = cu5Var;
-        if (cu5Var != null && (bitmap = cu5Var.c) != null) {
-            this.L.set(0.0f, 0.0f, bitmap != null ? bitmap.getWidth() : 0, cu5Var.c != null ? r4.getHeight() : 0);
+        this.w = vq5Var;
+        if (vq5Var != null && (bitmap = vq5Var.c) != null) {
+            this.L.set(0.0f, 0.0f, bitmap != null ? bitmap.getWidth() : 0, vq5Var.c != null ? r4.getHeight() : 0);
             Bitmap bitmap3 = this.w.c;
             Shader.TileMode tileMode = Shader.TileMode.CLAMP;
             BitmapShader bitmapShader = new BitmapShader(bitmap3, tileMode, tileMode);

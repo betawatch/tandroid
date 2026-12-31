@@ -1,52 +1,103 @@
 // default package
 
 import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.app.Application;
+import android.content.ComponentCallbacks2;
+import android.content.res.Configuration;
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class if0 extends FrameLayout {
-    public final hf0 a;
-    public boolean b;
-    public boolean c;
-    public ubf d;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class if0 implements Application.ActivityLifecycleCallbacks, ComponentCallbacks2 {
+    public static final if0 e = new if0();
+    public final AtomicBoolean a = new AtomicBoolean();
+    public final AtomicBoolean b = new AtomicBoolean();
+    public final ArrayList c = new ArrayList();
+    public boolean d = false;
 
-    public if0(Activity activity, ule uleVar) {
-        super(activity);
-        hf0 hf0Var = new hf0(this, activity);
-        this.a = hf0Var;
-        hf0Var.setHapticFeedbackEnabled(true);
-        hf0Var.setImageResource(R.drawable.smiles_tab_clear);
-        ane.s(hf0Var, yle.Df, uleVar, PorterDuff.Mode.MULTIPLY);
-        hf0Var.setScaleType(ImageView.ScaleType.CENTER);
-        hf0Var.setContentDescription(fj6.M0(2131754916, null));
-        hf0Var.setFocusable(true);
-        hf0Var.setOnClickListener(new z20((byte) 1));
-        addView(hf0Var, euh.e(36, 36, 17));
-        int v0 = yle.v0(null, yle.c6, false);
-        int M = nm.M(36.0f);
-        int i = yle.X5;
-        qw9 g0 = yle.g0(M, uleVar != null ? uleVar.h(i) : yle.v0(null, i, false), v0);
-        wme M2 = ane.M(i);
-        hf0Var.setBackground(g0);
-        ane.j(hf0Var, g0, M2, null, uleVar);
-        hf0Var.setOutlineProvider(new uw9(18));
-        hf0Var.setElevation(nm.M(1.0f));
-        hf0Var.setClipToOutline(true);
-        setClickable(true);
+    public static void b(Application application) {
+        if0 if0Var = e;
+        synchronized (if0Var) {
+            if (!if0Var.d) {
+                application.registerActivityLifecycleCallbacks(if0Var);
+                application.registerComponentCallbacks(if0Var);
+                if0Var.d = true;
+            }
+        }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(nm.M(42.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(42.0f), TLObject.FLAG_30));
+    public final void a(hf0 hf0Var) {
+        synchronized (e) {
+            this.c.add(hf0Var);
+        }
     }
 
-    public void setOnBackspace(ubf ubfVar) {
-        this.d = ubfVar;
+    public final void c(boolean z) {
+        synchronized (e) {
+            ArrayList arrayList = this.c;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ((hf0) obj).a(z);
+            }
+        }
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityCreated(Activity activity, Bundle bundle) {
+        boolean compareAndSet = this.a.compareAndSet(true, false);
+        this.b.set(true);
+        if (compareAndSet) {
+            c(false);
+        }
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityResumed(Activity activity) {
+        boolean compareAndSet = this.a.compareAndSet(true, false);
+        this.b.set(true);
+        if (compareAndSet) {
+            c(false);
+        }
+    }
+
+    @Override // android.content.ComponentCallbacks2
+    public final void onTrimMemory(int i) {
+        if (i == 20 && this.a.compareAndSet(false, true)) {
+            this.b.set(true);
+            c(true);
+        }
+    }
+
+    @Override // android.content.ComponentCallbacks
+    public final void onLowMemory() {
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityDestroyed(Activity activity) {
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityPaused(Activity activity) {
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityStarted(Activity activity) {
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityStopped(Activity activity) {
+    }
+
+    @Override // android.content.ComponentCallbacks
+    public final void onConfigurationChanged(Configuration configuration) {
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
     }
 }

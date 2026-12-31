@@ -1,55 +1,93 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class eg implements Runnable {
+public final /* synthetic */ class eg implements te, Continuation, sf7 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ze b;
-    public final /* synthetic */ Context c;
+    public final /* synthetic */ Runnable b;
 
-    public /* synthetic */ eg(ze zeVar, Context context) {
-        this.a = (byte) 2;
-        this.c = context;
-        this.b = zeVar;
+    public /* synthetic */ eg(Runnable runnable, byte b) {
+        this.a = b;
+        this.b = runnable;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // sf7
+    public final boolean i(jxb jxbVar) {
         byte b = this.a;
-        ze zeVar = this.b;
-        Context context = this.c;
+        Runnable runnable = this.b;
         switch (b) {
-            case 0:
-                if (zeVar != null) {
-                    zeVar.dismiss();
-                }
-                f21.u(context, fj6.M0(2131752838, null));
+            case 9:
+                runnable.run();
                 break;
-            case 1:
-                if (zeVar != null) {
-                    zeVar.dismiss();
-                }
-                f21.u(context, fj6.M0(2131752838, null));
+            case 10:
+                runnable.run();
+                break;
+            case 11:
+                runnable.run();
+                break;
+            case 12:
+                runnable.run();
+                break;
+            case 13:
+                runnable.run();
                 break;
             default:
-                if (!((Activity) context).isFinishing()) {
-                    try {
-                        zeVar.dismiss();
-                        break;
-                    } catch (Exception e) {
-                        ug4.g(e, true);
-                    }
+                runnable.run();
+                break;
+        }
+        return true;
+    }
+
+    @Override // te
+    public final void q(bf bfVar, int i) {
+        byte b = this.a;
+        Runnable runnable = this.b;
+        switch (b) {
+            case 0:
+                runnable.run();
+                break;
+            case 1:
+                runnable.run();
+                break;
+            case 2:
+                runnable.run();
+                break;
+            case 3:
+                bfVar.dismiss();
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
+            case 4:
+                runnable.run();
+                break;
+            case 5:
+                runnable.run();
+                break;
+            case 6:
+            default:
+                runnable.run();
+                break;
+            case 7:
+                runnable.run();
+                break;
+            case 8:
+                if (runnable != null) {
+                    runnable.run();
+                    break;
                 }
                 break;
         }
     }
 
-    public /* synthetic */ eg(ze zeVar, Context context, byte b) {
-        this.a = b;
-        this.b = zeVar;
-        this.c = context;
+    @Override // com.google.android.gms.tasks.Continuation
+    public final Object then(Task task) {
+        this.b.run();
+        return Tasks.forResult(null);
     }
 }

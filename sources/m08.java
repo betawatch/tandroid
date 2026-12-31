@@ -1,132 +1,226 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Region;
+import android.text.TextPaint;
 import android.text.TextUtils;
-import java.util.Arrays;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.widget.EditText;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class m08 implements Runnable {
-    public final /* synthetic */ ule H;
-    public final /* synthetic */ boolean I;
-    public final /* synthetic */ String J;
-    public final /* synthetic */ hx0 K;
-    public final /* synthetic */ w61 a;
-    public final /* synthetic */ w61 b;
-    public final /* synthetic */ j2d c;
-    public final /* synthetic */ rbc[] d;
-    public final /* synthetic */ e5e e;
-    public final /* synthetic */ String[] f;
-    public final /* synthetic */ tie h;
-    public final /* synthetic */ boolean[] n;
-    public final /* synthetic */ boolean[] r;
-    public final /* synthetic */ int[] s;
-    public final /* synthetic */ boolean[] w;
-    public final /* synthetic */ dz0 x;
-    public final /* synthetic */ String y;
+public class m08 extends FrameLayout implements tue {
+    public static final hpa M;
+    public static final hpa N;
+    public static final hpa O;
+    public boolean H;
+    public boolean I;
+    public boolean J;
+    public final wue K;
+    public float L;
+    public final RectF a;
+    public String b;
+    public final Paint c;
+    public final TextPaint d;
+    public final ata e;
+    public float f;
+    public final ata h;
+    public float n;
+    public final ata r;
+    public float s;
+    public final float w;
+    public final float x;
+    public EditTextBoldCursor y;
 
-    public /* synthetic */ m08(w61 w61Var, w61 w61Var2, j2d j2dVar, rbc[] rbcVarArr, e5e e5eVar, String[] strArr, tie tieVar, boolean[] zArr, boolean[] zArr2, int[] iArr, boolean[] zArr3, dz0 dz0Var, String str, ule uleVar, boolean z, String str2, hx0 hx0Var) {
-        this.a = w61Var;
-        this.b = w61Var2;
-        this.c = j2dVar;
-        this.d = rbcVarArr;
-        this.e = e5eVar;
-        this.f = strArr;
-        this.h = tieVar;
-        this.n = zArr;
-        this.r = zArr2;
-        this.s = iArr;
-        this.w = zArr3;
-        this.x = dz0Var;
-        this.y = str;
-        this.H = uleVar;
-        this.I = z;
-        this.J = str2;
-        this.K = hx0Var;
+    static {
+        hpa hpaVar = new hpa(new xi7((byte) 14), new xi7((byte) 15));
+        hpaVar.c = 100.0f;
+        M = hpaVar;
+        hpa hpaVar2 = new hpa(new xi7((byte) 16), new xi7((byte) 17));
+        hpaVar2.c = 100.0f;
+        N = hpaVar2;
+        hpa hpaVar3 = new hpa(new xi7((byte) 18), new xi7((byte) 19));
+        hpaVar3.c = 100.0f;
+        O = hpaVar3;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        final w61 w61Var = this.a;
-        if (w61Var.U || this.b.U) {
+    public m08(Context context, wue wueVar) {
+        super(context);
+        this.a = new RectF();
+        this.b = "";
+        Paint paint = new Paint(1);
+        this.c = paint;
+        TextPaint textPaint = new TextPaint(1);
+        this.d = textPaint;
+        this.e = new ata(this, M);
+        this.h = new ata(this, N);
+        this.r = new ata(this, O);
+        float max = Math.max(2, pm.M(0.5f));
+        this.w = max;
+        this.x = pm.M(1.6667f);
+        this.K = wueVar;
+        setWillNotDraw(false);
+        textPaint.setTextSize(pm.M(16.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeWidth(max);
+        f();
+        setPadding(0, pm.M(6.0f), 0, 0);
+    }
+
+    public static void d(ata ataVar, float f) {
+        float f2 = f * 100.0f;
+        bta btaVar = ataVar.m;
+        if (btaVar == null || f2 != ((float) btaVar.i)) {
+            ataVar.d();
+            bta btaVar2 = new bta(f2);
+            btaVar2.b(500.0f);
+            btaVar2.a(1.0f);
+            btaVar2.i = f2;
+            ataVar.m = btaVar2;
+            ataVar.h();
+        }
+    }
+
+    private void setColor(int i) {
+        this.c.setColor(i);
+        invalidate();
+    }
+
+    public final void a(float f) {
+        d(this.r, f);
+    }
+
+    @Override // tue
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(ave.B6));
+        hashSet.add(Integer.valueOf(ave.C6));
+        hashSet.add(Integer.valueOf(ave.k7));
+        hashSet.add(Integer.valueOf(ave.e6));
+        hashSet.add(Integer.valueOf(ave.f6));
+    }
+
+    public final void b(float f, float f2, boolean z) {
+        if (z) {
+            d(this.e, f);
+            d(this.h, f2);
             return;
         }
-        final j2d j2dVar = this.c;
-        boolean z = j2dVar.request_wallet;
-        rbc[] rbcVarArr = this.d;
-        byte b = 0;
-        if (z && rbcVarArr[0] == null) {
-            return;
+        this.f = f;
+        this.n = f2;
+        if (!this.H) {
+            float f3 = this.x;
+            float f4 = this.w;
+            this.c.setStrokeWidth(((f3 - f4) * f) + f4);
         }
-        w61Var.setLoading(true);
-        final hyd hydVar = new hyd();
-        final e5e e5eVar = this.e;
-        if (TLObject.hasFlag(e5eVar.flags, 2)) {
-            hydVar.flags |= 2;
-            hydVar.peer = e5eVar.peer;
-            hydVar.msg_id = e5eVar.msg_id;
-            hydVar.button_id = e5eVar.button_id;
+        f();
+    }
+
+    public final void c(boolean z, boolean z2) {
+        b(z ? 1.0f : 0.0f, z2 ? 1.0f : 0.0f, true);
+    }
+
+    public final void e(EditTextBoldCursor editTextBoldCursor) {
+        this.y = editTextBoldCursor;
+        invalidate();
+    }
+
+    public final void f() {
+        int i = ave.B6;
+        wue wueVar = this.K;
+        int f = en2.f((!this.H || this.J) ? this.n : 0.0f, ave.u0(i, wueVar), ave.u0(ave.C6, wueVar));
+        int i2 = ave.k7;
+        this.d.setColor(en2.f(this.s, f, ave.u0(i2, wueVar)));
+        setColor(en2.f(this.s, en2.f((!this.H || this.J) ? this.f : 0.0f, ave.u0(ave.e6, wueVar), ave.u0(ave.f6, wueVar)), ave.u0(i2, wueVar)));
+    }
+
+    public EditText getAttachedEditText() {
+        return this.y;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f;
+        super.onDraw(canvas);
+        int i = ave.B6;
+        wue wueVar = this.K;
+        int f2 = en2.f((!this.H || this.J) ? this.n : 0.0f, ave.u0(i, wueVar), ave.u0(ave.C6, wueVar));
+        int i2 = ave.k7;
+        int f3 = en2.f(this.s, f2, ave.u0(i2, wueVar));
+        TextPaint textPaint = this.d;
+        textPaint.setColor(f3);
+        int f4 = en2.f(this.s, en2.f((!this.H || this.J) ? this.f : 0.0f, ave.u0(ave.e6, wueVar), ave.u0(ave.f6, wueVar)), ave.u0(i2, wueVar));
+        Paint paint = this.c;
+        paint.setColor(f4);
+        float paddingTop = getPaddingTop() + ((textPaint.getTextSize() / 2.0f) - pm.M(1.75f));
+        float textSize = (textPaint.getTextSize() / 2.0f) + (getHeight() / 2.0f);
+        EditTextBoldCursor editTextBoldCursor = this.y;
+        boolean z = (editTextBoldCursor != null && editTextBoldCursor.length() == 0 && TextUtils.isEmpty(this.y.getHint())) || this.H || this.I;
+        if (z) {
+            float f5 = 1.0f - this.n;
+            paddingTop += (textSize - paddingTop) * f5;
+            f = f5 * this.L;
+        } else {
+            f = 0.0f;
         }
-        if (TLObject.hasFlag(e5eVar.flags, 4)) {
-            hydVar.flags |= 4;
-            hydVar.url = e5eVar.url;
+        float f6 = paddingTop;
+        float strokeWidth = paint.getStrokeWidth();
+        float A = z ? of4.A(1.0f, this.n, 0.25f, 0.75f) : 0.75f;
+        float measureText = textPaint.measureText(this.b) * A;
+        canvas.save();
+        RectF rectF = this.a;
+        rectF.set(pm.M(10.0f) + getPaddingLeft(), getPaddingTop(), (getWidth() - pm.M(18.0f)) - getPaddingRight(), (strokeWidth * 2.0f) + getPaddingTop());
+        canvas.clipRect(rectF, Region.Op.DIFFERENCE);
+        rectF.set(getPaddingLeft() + strokeWidth, getPaddingTop() + strokeWidth, (getWidth() - strokeWidth) - getPaddingRight(), (getHeight() - strokeWidth) - getPaddingBottom());
+        canvas.drawRoundRect(rectF, pm.M(8.0f), pm.M(8.0f), paint);
+        canvas.restore();
+        float M2 = pm.M(10.0f) + getPaddingLeft();
+        float paddingTop2 = getPaddingTop() + strokeWidth;
+        float f7 = (measureText / 2.0f) + M2;
+        canvas.drawLine(((((M2 + measureText) + pm.M(10.0f)) - f7) * (z ? this.n : 1.0f)) + f7, paddingTop2, ((getWidth() - strokeWidth) - getPaddingRight()) - pm.M(6.0f), paddingTop2, paint);
+        float M3 = f7 + pm.M(4.0f);
+        canvas.drawLine(M2, paddingTop2, ((M2 - M3) * (z ? this.n : 1.0f)) + M3, paddingTop2, paint);
+        canvas.save();
+        canvas.scale(A, A, pm.M(18.0f) + getPaddingLeft(), f6);
+        canvas.drawText(this.b, pm.M(14.0f) + getPaddingLeft() + f, f6, textPaint);
+        canvas.restore();
+    }
+
+    public void setForceForceUseCenter(boolean z) {
+        this.H = z;
+        this.J = z;
+        invalidate();
+    }
+
+    public void setForceUseCenter(boolean z) {
+        this.H = z;
+        invalidate();
+    }
+
+    public void setForceUseCenter2(boolean z) {
+        this.I = z;
+    }
+
+    public void setLeftPadding(float f) {
+        this.L = f;
+        invalidate();
+    }
+
+    public void setText(String str) {
+        this.b = str;
+        invalidate();
+    }
+
+    public void updateColors() {
+        try {
+            f();
+        } catch (Exception e) {
+            qe4.g(e, true);
         }
-        String str = this.f[0];
-        if (str != null) {
-            hydVar.match_code = str;
-        }
-        tie tieVar = this.h;
-        hydVar.write_allowed = tieVar != null && tieVar.e.h;
-        hydVar.share_phone_number = this.n[0];
-        rbc rbcVar = rbcVarArr[0];
-        hydVar.tonconnect_session = rbcVar;
-        rbcVarArr[0] = null;
-        if (this.r[0]) {
-            if (rbcVar != null) {
-                Arrays.fill(rbcVar.challenge_answer, (byte) 0);
-                return;
-            }
-            return;
-        }
-        final int[] iArr = this.s;
-        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(iArr[0]);
-        lc lcVar = new lc(b);
-        final boolean[] zArr = this.w;
-        final dz0 dz0Var = this.x;
-        final String str2 = this.y;
-        final ule uleVar = this.H;
-        final boolean z2 = this.I;
-        final String str3 = this.J;
-        final hx0 hx0Var = this.K;
-        connectionsManager.sendRequestTyped(hydVar, lcVar, new nbf() { // from class: j08
-            @Override // nbf
-            public final void a(Object obj, Object obj2) {
-                g2d g2dVar = (g2d) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                w61.this.setLoading(false);
-                hyd hydVar2 = hydVar;
-                rbc rbcVar2 = hydVar2.tonconnect_session;
-                if (rbcVar2 != null) {
-                    Arrays.fill(rbcVar2.challenge_answer, (byte) 0);
-                }
-                zArr[0] = true;
-                dz0Var.dismiss();
-                if (tL_error == null) {
-                    n08.b(z2, iArr[0], e5eVar, g2dVar, str3, j2dVar, null, hydVar2.share_phone_number, hx0Var);
-                    return;
-                }
-                if (!"URL_EXPIRED".equalsIgnoreCase(tL_error.text)) {
-                    n08.a().g0(tL_error, false);
-                    return;
-                }
-                v41 a = n08.a();
-                String M0 = fj6.M0(2131753083, null);
-                String str4 = str2;
-                a.I(R.raw.error, M0, TextUtils.isEmpty(str4) ? fj6.M0(2131753084, null) : nm.Q2(yle.u0(yle.pj, uleVar), fj6.a0(null, null, 2131753085, str4))).j();
-            }
-        });
     }
 }

@@ -1,63 +1,49 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.util.Log;
+import com.google.firebase.components.ComponentRegistrar;
+import java.lang.reflect.InvocationTargetException;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class zq2 implements nbf {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final /* synthetic */ class zq2 implements x19 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ cr2 b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ zq2(cr2 cr2Var, byte b) {
+    public /* synthetic */ zq2(Object obj, byte b) {
         this.a = b;
-        this.b = cr2Var;
+        this.b = obj;
     }
 
-    @Override // nbf
-    public final void a(Object obj, Object obj2) {
+    @Override // x19
+    public final Object get() {
         byte b = this.a;
-        cr2 cr2Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                cr2Var.q.dismiss();
-                cr2Var.q = null;
-                cr2Var.r = 0;
-                if (tL_error == null) {
-                    br2 br2Var = cr2Var.h;
-                    if (br2Var != null) {
-                        br2Var.close();
-                        break;
+                String str = (String) obj;
+                try {
+                    Class<?> cls = Class.forName(str);
+                    if (ComponentRegistrar.class.isAssignableFrom(cls)) {
+                        return (ComponentRegistrar) cls.getDeclaredConstructor(null).newInstance(null);
                     }
-                } else {
-                    cr2Var.c.g0(tL_error, false);
-                    break;
+                    throw new tv5("Class " + str + " is not an instance of com.google.firebase.components.ComponentRegistrar");
+                } catch (ClassNotFoundException unused) {
+                    Log.w("ComponentDiscovery", "Class " + str + " is not an found.");
+                    return null;
+                } catch (IllegalAccessException e) {
+                    throw new tv5(zo6.o("Could not instantiate ", str, "."), e);
+                } catch (InstantiationException e2) {
+                    throw new tv5(zo6.o("Could not instantiate ", str, "."), e2);
+                } catch (NoSuchMethodException e3) {
+                    throw new tv5(c50.i("Could not instantiate ", str), e3);
+                } catch (InvocationTargetException e4) {
+                    throw new tv5(c50.i("Could not instantiate ", str), e4);
                 }
-                break;
             case 1:
-                v9d v9dVar = (v9d) obj;
-                cr2Var.m = false;
-                if (v9dVar != null) {
-                    cr2Var.j.addAll(v9dVar.requests);
-                    String str = v9dVar.next_offset;
-                    cr2Var.k = str;
-                    cr2Var.l = v9dVar.total_count;
-                    cr2Var.n = str == null;
-                    cr2Var.a();
-                    br2 br2Var2 = cr2Var.h;
-                    if (br2Var2 != null) {
-                        br2Var2.O();
-                        break;
-                    }
-                }
-                break;
+                return (ComponentRegistrar) obj;
             default:
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                if (tL_error2 != null) {
-                    cr2Var.c.g0(tL_error2, false);
-                    break;
-                }
-                break;
+                return new lp5((rk4) obj);
         }
     }
 }

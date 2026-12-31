@@ -1,39 +1,49 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.net.Uri;
+import java.util.Map;
+import org.telegram.messenger.secretmedia.ExtendedDefaultDataSource;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class xnf implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ aof b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class xnf implements t73 {
+    public final ExtendedDefaultDataSource a;
+    public final long b;
 
-    public /* synthetic */ xnf(aof aofVar, byte b) {
-        this.a = b;
-        this.b = aofVar;
+    public xnf(ExtendedDefaultDataSource extendedDefaultDataSource, long j) {
+        this.a = extendedDefaultDataSource;
+        this.b = j;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        aof aofVar = this.b;
-        switch (b) {
-            case 0:
-                aofVar.K = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                aofVar.invalidate();
-                break;
-            case 1:
-                aofVar.x = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                aofVar.invalidate();
-                break;
-            case 2:
-                aofVar.s = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                aofVar.invalidate();
-                break;
-            default:
-                aofVar.r = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                aofVar.invalidate();
-                break;
-        }
+    @Override // t73
+    public final void addTransferListener(l9f l9fVar) {
+        this.a.addTransferListener(l9fVar);
+    }
+
+    @Override // t73
+    public final void close() {
+        this.a.close();
+    }
+
+    @Override // t73
+    public final Map getResponseHeaders() {
+        return this.a.getResponseHeaders();
+    }
+
+    @Override // t73
+    public final Uri getUri() {
+        return this.a.getUri();
+    }
+
+    @Override // t73
+    public final long open(z73 z73Var) {
+        y73 a = z73Var.a();
+        a.e = z73Var.e + this.b;
+        return this.a.open(a.a());
+    }
+
+    @Override // l73
+    public final int read(byte[] bArr, int i, int i2) {
+        return this.a.read(bArr, i, i2);
     }
 }

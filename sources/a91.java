@@ -1,32 +1,24 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class a91 implements qg9 {
-    public final /* synthetic */ ch9 a;
-    public final /* synthetic */ b91 b;
+public final class a91 extends mia {
+    public final /* synthetic */ v81 p0;
+    public final /* synthetic */ b91 q0;
 
-    public a91(b91 b91Var, ch9 ch9Var) {
-        this.b = b91Var;
-        this.a = ch9Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a91(b91 b91Var, Context context, v81 v81Var) {
+        super(0, null, context);
+        this.q0 = b91Var;
+        this.p0 = v81Var;
     }
 
-    @Override // qg9
-    public final void f(int i, View view) {
-        q91 q91Var = this.b.f;
-        ch9 ch9Var = this.a;
-        c91 c91Var = (c91) ch9Var.getAdapter();
-        j91 j91Var = (j91) c91Var.e.get(i);
-        if (view instanceof qsa) {
-            int i2 = q91.K;
-            q91Var.c(j91Var, (l91) c91Var, ch9Var);
-        } else {
-            f91 f91Var = q91Var.J;
-            if (f91Var != null) {
-                f91Var.a(j91Var.c, j91Var.d, false);
-            }
-        }
+    @Override // mia
+    public final void a() {
+        e91 e91Var = this.q0.n;
+        v81 v81Var = this.p0;
+        e91Var.b((k81) v81Var.getTag(), v81Var);
     }
 }

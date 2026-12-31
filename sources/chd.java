@@ -1,30 +1,26 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class chd extends TLObject {
-    public ArrayList<TLRPC.TL_textWithEntities> result = new ArrayList<>();
+public final class chd extends ngd {
+    public egd authorization;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.translateResult";
+        return "auth.sentCodeSuccess";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.result = Vector.deserialize(inputSerializedData, new bgd((byte) 6), z);
+        this.authorization = egd.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(870003448);
-        Vector.serialize(outputSerializedData, this.result);
+        outputSerializedData.writeInt32(596704836);
+        this.authorization.serializeToStream(outputSerializedData);
     }
 }

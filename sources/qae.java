@@ -5,35 +5,24 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
 public final class qae extends TLMethod {
-    public long connection_id;
-    public int duration;
-    private int flags;
-    public u8c peer;
-    public plc reason;
-    public boolean video;
+    public h4c peer;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
+        return s8d.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "phone.discardCall";
+        return "messages.getFutureChatCreatorAfterLeave";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1295269440);
-        int flag = TLObject.setFlag(this.flags, 1, this.video);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(998051494);
         this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.duration);
-        this.reason.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.connection_id);
     }
 }

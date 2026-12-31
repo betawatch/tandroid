@@ -1,64 +1,73 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
-import java.util.Set;
+import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class o6g extends q75 {
-    @Override // hi0
-    public final IInterface b(IBinder iBinder) {
-        iBinder.getClass();
-        int i = x6g.b;
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.firebase.pnv.internal.IFpnvService");
-        return queryLocalInterface instanceof z6g ? (z6g) queryLocalInterface : new v6g(iBinder);
+public final class o6g extends TLObject {
+    public static final /* synthetic */ int i = 0;
+    public String a;
+    public m8c b;
+    public ArrayList c;
+    public int d;
+    public String e;
+    public boolean f;
+
+    public static o6g a(double d, double d2, long j, int i2, int i3, int i4, int i5) {
+        o6g o6gVar = new o6g();
+        n8c n8cVar = new n8c();
+        o6gVar.b = n8cVar;
+        b2c b2cVar = new b2c((byte) 0);
+        n8cVar.geo_point = b2cVar;
+        n8cVar.access_hash = j;
+        b2cVar.lat = d;
+        b2cVar._long = d2;
+        n8cVar.w = i2;
+        n8cVar.h = i3;
+        n8cVar.zoom = i4;
+        n8cVar.scale = i5;
+        o6gVar.e = "image/png";
+        o6gVar.a = String.format(Locale.US, "maps_%.6f_%.6f_%d_%d_%d_%d.png", Double.valueOf(d), Double.valueOf(d2), Integer.valueOf(i2), Integer.valueOf(i3), Integer.valueOf(i4), Integer.valueOf(i5));
+        o6gVar.c = new ArrayList();
+        return o6gVar;
     }
 
-    @Override // hi0
-    public final void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
-        if (fileDescriptor == null || strArr == null) {
-            return;
+    public static o6g b(lyb lybVar, int i2, int i3, int i4, int i5) {
+        return a(lybVar.lat, lybVar._long, lybVar.access_hash, i2, i3, i4, i5);
+    }
+
+    public static o6g c(ocd ocdVar) {
+        if (ocdVar instanceof pcd) {
+            o6g o6gVar = new o6g();
+            pcd pcdVar = (pcd) ocdVar;
+            o8c o8cVar = new o8c();
+            o6gVar.b = o8cVar;
+            String str = ocdVar.url;
+            o6gVar.a = str;
+            o8cVar.url = str;
+            o8cVar.access_hash = pcdVar.access_hash;
+            o6gVar.d = pcdVar.size;
+            o6gVar.e = pcdVar.mime_type;
+            o6gVar.c = pcdVar.attributes;
+            return o6gVar;
         }
-        super.e(str, fileDescriptor, printWriter, strArr);
-    }
-
-    @Override // hi0
-    public final tc4[] f() {
-        return akg.b;
-    }
-
-    @Override // hi0
-    public final int i() {
-        return 17895000;
-    }
-
-    @Override // hi0
-    public final void j(lp5 lp5Var, Set set) {
-        if (set != null) {
-            super.j(lp5Var, set);
+        if (!(ocdVar instanceof qcd)) {
+            return null;
         }
-    }
-
-    @Override // hi0
-    public final String l() {
-        return "com.google.firebase.pnv.internal.IFpnvService";
-    }
-
-    @Override // hi0
-    public final String n() {
-        return "com.google.android.gms.firebase.fpnv.service.START";
-    }
-
-    @Override // hi0
-    public final boolean p() {
-        return true;
-    }
-
-    @Override // hi0
-    public final boolean x() {
-        return true;
+        o6g o6gVar2 = new o6g();
+        qcd qcdVar = (qcd) ocdVar;
+        o8c o8cVar2 = new o8c();
+        o6gVar2.b = o8cVar2;
+        String str2 = ocdVar.url;
+        o6gVar2.a = str2;
+        o8cVar2.url = str2;
+        o8cVar2.access_hash = qcdVar.access_hash;
+        o6gVar2.d = qcdVar.size;
+        o6gVar2.e = qcdVar.mime_type;
+        o6gVar2.c = qcdVar.attributes;
+        o6gVar2.f = true;
+        return o6gVar2;
     }
 }

@@ -1,76 +1,105 @@
 // default package
 
-import android.graphics.Typeface;
-import android.text.TextUtils;
-import android.util.LruCache;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
+import android.net.Uri;
+import android.util.Log;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URI;
+import org.json.JSONArray;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class eaf {
-    public final int a;
-    public final LruCache b = new LruCache(100);
-    public final HashMap c = new HashMap();
+public final class eaf extends Thread {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ rjf d;
 
-    public eaf(int i) {
-        this.a = i;
+    public eaf(String str, String str2, String str3, rjf rjfVar) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = rjfVar;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final mre a(String str, String str2, ubf ubfVar) {
-        lwd lwdVar;
-        if (TextUtils.isEmpty(str2)) {
-            LruCache lruCache = this.b;
-            daf dafVar = (daf) lruCache.get(str);
-            if (dafVar != null) {
-                long j = dafVar.a;
-                if (System.currentTimeMillis() - dafVar.b < 3600000) {
-                    ubfVar.a(Long.valueOf(j));
-                    ug4.b("resolve username from cache " + str + " " + j);
-                    return null;
-                }
-                lruCache.remove(str);
-            }
-        }
-        HashMap hashMap = this.c;
-        ArrayList arrayList = (ArrayList) hashMap.get(str);
-        if (arrayList != null) {
-            arrayList.add(ubfVar);
-            return null;
-        }
-        ArrayList arrayList2 = new ArrayList();
-        arrayList2.add(ubfVar);
-        hashMap.put(str, arrayList2);
-        Typeface typeface = nm.a;
-        try {
-            Double.parseDouble(str);
-            kwd kwdVar = new kwd();
-            kwdVar.phone = str;
-            lwdVar = kwdVar;
-        } catch (NumberFormatException unused) {
-            lwd lwdVar2 = new lwd();
-            lwdVar2.username = str;
-            if (!TextUtils.isEmpty(str2)) {
-                lwdVar2.referer = str2;
-            }
-            lwdVar = lwdVar2;
-        }
-        return new mre((Object) this, (Object) str, ConnectionsManager.getInstance(this.a).sendRequest(lwdVar, new sua(this, str, (byte) 26)), (byte) 3);
-    }
-
-    public final void b(k2d k2dVar, k2d k2dVar2) {
+    @Override // java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        HttpURLConnection httpURLConnection;
         String str;
-        if (k2dVar == null || k2dVar2 == null || (str = k2dVar.username) == null || TextUtils.equals(str, k2dVar2.username)) {
-            return;
+        rjf rjfVar = this.d;
+        String str2 = this.c;
+        boolean z = false;
+        try {
+            httpURLConnection = (HttpURLConnection) new URI(("https://translate.googleapis.com/translate_a/single?client=gtx&sl=" + Uri.encode(this.a) + "&tl=" + Uri.encode(this.b) + "&dt=t&ie=UTF-8&oe=UTF-8&otf=1&ssel=0&tsel=0&kc=7&dt=at&dt=bd&dt=ex&dt=ld&dt=md&dt=qca&dt=rw&dt=rm&dt=ss&q=") + str2).toURL().openConnection();
+        } catch (Exception e) {
+            e = e;
+            httpURLConnection = null;
         }
-        String str2 = k2dVar.username;
-        LruCache lruCache = this.b;
-        lruCache.remove(str2);
-        String str3 = k2dVar2.username;
-        if (str3 != null) {
-            lruCache.put(str3, new daf(k2dVar2.id));
+        try {
+            httpURLConnection.setRequestMethod("GET");
+            httpURLConnection.setRequestProperty("User-Agent", paf.d2[(int) Math.round(Math.random() * 5.0d)]);
+            httpURLConnection.setRequestProperty("Content-Type", "application/json");
+            StringBuilder sb = new StringBuilder();
+            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(httpURLConnection.getInputStream(), il1.a));
+            while (true) {
+                try {
+                    int read = bufferedReader.read();
+                    if (read == -1) {
+                        break;
+                    } else {
+                        sb.append((char) read);
+                    }
+                } finally {
+                }
+            }
+            bufferedReader.close();
+            JSONArray b = l8i.b(sb.toString());
+            JSONArray jSONArray = b.getJSONArray(0);
+            try {
+                str = b.getString(2);
+            } catch (Exception unused) {
+                str = null;
+            }
+            if (str != null && str.contains("-")) {
+                str.substring(0, str.indexOf("-"));
+            }
+            String str3 = "";
+            for (int i = 0; i < jSONArray.length(); i++) {
+                String string = jSONArray.getJSONArray(i).getString(0);
+                if (string != null && !string.equals("null")) {
+                    str3 = str3 + string;
+                }
+            }
+            if (str2.length() > 0 && str2.charAt(0) == '\n') {
+                str3 = "\n" + str3;
+            }
+            pm.h3(new daf(rjfVar, str3, (byte) 0));
+        } catch (Exception e2) {
+            e = e2;
+            try {
+                StringBuilder sb2 = new StringBuilder();
+                sb2.append("failed to translate a text ");
+                sb2.append(httpURLConnection != null ? Integer.valueOf(httpURLConnection.getResponseCode()) : null);
+                sb2.append(" ");
+                sb2.append(httpURLConnection != null ? httpURLConnection.getResponseMessage() : null);
+                Log.e("translate", sb2.toString());
+            } catch (IOException e3) {
+                e3.printStackTrace();
+            }
+            e.printStackTrace();
+            if (httpURLConnection != null) {
+                try {
+                    if (httpURLConnection.getResponseCode() == 429) {
+                        z = true;
+                    }
+                } catch (Exception unused2) {
+                    pm.h3(new x65(rjfVar, (byte) 8));
+                    return;
+                }
+            }
+            pm.h3(new xw7((Object) rjfVar, z, (byte) 21));
         }
     }
 }

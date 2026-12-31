@@ -1,11 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class a8f {
-    public static final a8f a = new a8f();
+import android.os.Trace;
 
-    public final String toString() {
-        return "kotlin.Unit";
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public abstract class a8f {
+    public static boolean a() {
+        return Trace.isEnabled();
     }
 }

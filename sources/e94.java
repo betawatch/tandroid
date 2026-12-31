@@ -1,34 +1,85 @@
 // default package
 
-import java.io.InputStream;
-import org.telegram.tgnet.ConnectionsManager;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class e94 extends a94 {
-    public e94(InputStream inputStream) {
-        super(inputStream);
-        if (inputStream.markSupported()) {
-            this.a.mark(ConnectionsManager.DEFAULT_DATACENTER_ID);
-        } else {
-            ej6.j("Cannot create SeekableByteOrderedDataInputStream with stream that does not support mark/reset");
-            throw null;
+public final class e94 {
+    public final long a;
+    public final long b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final String f;
+    public final String g;
+    public final int h;
+    public final jm2 i;
+    public final int j;
+    public final int k;
+    public final int l;
+    public final String m;
+    public final String n;
+    public final byte o;
+    public final b94 p;
+    public final wd9 q;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public e94(wd9 wd9Var, long j, long j2, int i, int i2, int i3, String str, String str2, int i4, jm2 jm2Var, int i5, int i6, int i7, String str3, String str4, int i8, b94 b94Var) {
+        this.q = wd9Var;
+        this.a = j;
+        this.b = j2;
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
+        this.f = str;
+        this.g = str2;
+        this.h = i4;
+        this.i = jm2Var;
+        this.j = i5;
+        this.k = i6;
+        this.l = i7;
+        this.m = str3;
+        this.n = str4;
+        this.o = i8;
+        this.p = b94Var;
+        a(str2, i8, wd9Var, 1);
+        a(str4, i8, wd9Var, 2);
+    }
+
+    public static void a(String str, int i, wd9 wd9Var, int i2) {
+        if (str == null || i == 1) {
+            return;
+        }
+        char c = 0;
+        mp4 listIterator = wd9Var.listIterator(0);
+        while (listIterator.hasNext()) {
+            d94 d94Var = (d94) listIterator.next();
+            if ((i2 == 1 ? d94Var.d : d94Var.e) == null) {
+                if (c == 1) {
+                    return;
+                } else {
+                    c = 2;
+                }
+            } else if (c == 2) {
+                return;
+            } else {
+                c = 1;
+            }
         }
     }
 
-    public final void b(long j) {
-        int i = this.c;
-        if (i > j) {
-            this.c = 0;
-            this.a.reset();
-        } else {
-            j -= i;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        a((int) j);
+        if (!(obj instanceof e94)) {
+            return false;
+        }
+        e94 e94Var = (e94) obj;
+        return Objects.equals(this.q, e94Var.q) && this.a == e94Var.a && this.b == e94Var.b && this.c == e94Var.c && this.d == e94Var.d && this.e == e94Var.e && Objects.equals(this.f, e94Var.f) && Objects.equals(this.g, e94Var.g) && this.h == e94Var.h && Objects.equals(this.i, e94Var.i) && this.j == e94Var.j && this.k == e94Var.k && this.l == e94Var.l && Objects.equals(this.m, e94Var.m) && Objects.equals(this.n, e94Var.n) && this.o == e94Var.o && this.p == e94Var.p;
     }
 
-    public e94(byte[] bArr) {
-        super(bArr);
-        this.a.mark(ConnectionsManager.DEFAULT_DATACENTER_ID);
+    public final int hashCode() {
+        return Objects.hashCode(this.p) + ((((Objects.hashCode(this.n) + ((Objects.hashCode(this.m) + ((((((((Objects.hashCode(this.i) + ((((Objects.hashCode(this.g) + ((Objects.hashCode(this.f) + (((((((((((Objects.hashCode(this.q) * 31) + ((int) this.a)) * 31) + ((int) this.b)) * 31) + this.c) * 31) + this.d) * 31) + this.e) * 31)) * 31)) * 31) + this.h) * 31)) * 31) + this.j) * 31) + this.k) * 31) + this.l) * 31)) * 31)) * 31) + this.o) * 31);
     }
 }

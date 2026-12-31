@@ -2,48 +2,31 @@
 
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class j1d extends rvc {
-    private int flags;
-    public boolean pending;
-    public String text;
-    public ArrayList<qvc> timestamps;
-    public long transcription_id;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "updateTranscribedAudioFile";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class j1d extends g1d {
+    @Override // g1d, org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
+        int readInt32 = (inputSerializedData.readInt32(z) & (-97)) | 16;
         this.flags = readInt32;
-        this.pending = TLObject.hasFlag(readInt32, 1);
-        this.transcription_id = inputSerializedData.readInt64(z);
-        this.text = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.timestamps = Vector.deserialize(inputSerializedData, new nfe((byte) 16), z);
+        this.creator = TLObject.hasFlag(readInt32, 1);
+        this.isDefault = TLObject.hasFlag(this.flags, 2);
+        this.id = inputSerializedData.readInt64(z);
+        this.access_hash = inputSerializedData.readInt64(z);
+        this.slug = inputSerializedData.readString(z);
+        this.title = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-913720527);
-        int flag = TLObject.setFlag(this.flags, 1, this.pending);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.timestamps != null);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        outputSerializedData.writeInt64(this.transcription_id);
-        outputSerializedData.writeString(this.text);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            Vector.serialize(outputSerializedData, this.timestamps);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            d1d TLdeserialize = d1d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            ArrayList<d1d> arrayList = new ArrayList<>();
+            arrayList.add(TLdeserialize);
+            this.settings = arrayList;
         }
+        this.installs_count = inputSerializedData.readInt32(z);
     }
 }

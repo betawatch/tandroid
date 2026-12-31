@@ -1,31 +1,24 @@
 // default package
 
-import android.content.Context;
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
+import java.util.List;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class k8b extends ClickableSpan {
-    public final /* synthetic */ dz0[] a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ boolean c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class k8b implements zjf {
+    public final /* synthetic */ l8b a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ List d;
 
-    public k8b(dz0[] dz0VarArr, Context context, boolean z) {
-        this.a = dz0VarArr;
-        this.b = context;
-        this.c = z;
+    public /* synthetic */ k8b(l8b l8bVar, boolean z, int i, List list) {
+        this.a = l8bVar;
+        this.b = z;
+        this.c = i;
+        this.d = list;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        this.a[0].dismiss();
-        f21.u(this.b, fj6.M0(this.c ? 2131744347 : 2131744344, null));
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
+    @Override // zjf
+    public final Object a(Object obj) {
+        return Boolean.valueOf(this.a.q(this.c, this.d, this.b));
     }
 }

@@ -1,110 +1,48 @@
 // default package
 
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.BaseAdapter;
-import androidx.appcompat.view.menu.ListMenuItemView;
-import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class m97 extends BaseAdapter {
-    public final p97 a;
-    public int b = -1;
-    public boolean c;
-    public final boolean d;
-    public final LayoutInflater e;
-    public final int f;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class m97 extends by3 {
+    public final int[] R;
+    public final /* synthetic */ w97 S;
 
-    public m97(p97 p97Var, LayoutInflater layoutInflater, boolean z, int i) {
-        this.d = z;
-        this.e = layoutInflater;
-        this.a = p97Var;
-        this.f = i;
-        a();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public m97(w97 w97Var, l97 l97Var, int i) {
+        super(i, l97Var);
+        this.S = w97Var;
+        this.R = new int[2];
     }
 
-    public final void a() {
-        p97 p97Var = this.a;
-        t97 t97Var = p97Var.v;
-        if (t97Var != null) {
-            p97Var.i();
-            ArrayList arrayList = p97Var.j;
-            int size = arrayList.size();
-            for (int i = 0; i < size; i++) {
-                if (((t97) arrayList.get(i)) == t97Var) {
-                    this.b = i;
-                    return;
-                }
+    @Override // by3
+    public final void g(ay3 ay3Var) {
+        w97 w97Var = this.S;
+        s97 s97Var = w97Var.N;
+        if (ay3Var != null) {
+            if (w97Var.o0 != null) {
+                ay3Var.c = true;
+                float f = (by3.f() * pm.p) / 1.3f;
+                float f2 = f / 3.0f;
+                ay3Var.d = f2;
+                ay3Var.e = f2;
+                ay3Var.a = Utilities.i(w97Var.o0.right - (0.75f * f), pm.q.x - f, 0.0f);
+                ay3Var.b = w97Var.o0.bottom - (f / 2.0f);
+                return;
             }
+            hc2 hc2Var = w97Var.T;
+            if (hc2Var == null || !hc2Var.isAttachedToWindow() || w97Var.T.getMessageObject() == null || w97Var.T.getMessageObject().j1() != w97Var.U) {
+                return;
+            }
+            w97Var.T.getLocationOnScreen(this.R);
+            ay3Var.c = true;
+            float f3 = (by3.f() * pm.p) / 1.3f;
+            float f4 = f3 / 3.0f;
+            ay3Var.d = f4;
+            ay3Var.e = f4;
+            float f5 = f3 / 2.0f;
+            ay3Var.a = Utilities.i(((s97Var.getScaleX() * w97Var.T.getTimeX()) + r9[0]) - f5, pm.q.x - f3, 0.0f);
+            ay3Var.b = ((s97Var.getScaleY() * w97Var.T.getTimeY()) + r9[1]) - f5;
         }
-        this.b = -1;
-    }
-
-    @Override // android.widget.Adapter
-    /* renamed from: b, reason: merged with bridge method [inline-methods] */
-    public final t97 getItem(int i) {
-        ArrayList l;
-        boolean z = this.d;
-        p97 p97Var = this.a;
-        if (z) {
-            p97Var.i();
-            l = p97Var.j;
-        } else {
-            l = p97Var.l();
-        }
-        int i2 = this.b;
-        if (i2 >= 0 && i >= i2) {
-            i++;
-        }
-        return (t97) l.get(i);
-    }
-
-    @Override // android.widget.Adapter
-    public final int getCount() {
-        ArrayList l;
-        boolean z = this.d;
-        p97 p97Var = this.a;
-        if (z) {
-            p97Var.i();
-            l = p97Var.j;
-        } else {
-            l = p97Var.l();
-        }
-        return this.b < 0 ? l.size() : l.size() - 1;
-    }
-
-    @Override // android.widget.Adapter
-    public final long getItemId(int i) {
-        return i;
-    }
-
-    @Override // android.widget.Adapter
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        boolean z = false;
-        if (view == null) {
-            view = this.e.inflate(this.f, viewGroup, false);
-        }
-        int i2 = getItem(i).b;
-        int i3 = i - 1;
-        int i4 = i3 >= 0 ? getItem(i3).b : i2;
-        ListMenuItemView listMenuItemView = (ListMenuItemView) view;
-        if (this.a.m() && i2 != i4) {
-            z = true;
-        }
-        listMenuItemView.setGroupDividerEnabled(z);
-        la7 la7Var = (la7) view;
-        if (this.c) {
-            listMenuItemView.setForceShowIcon(true);
-        }
-        la7Var.a(getItem(i));
-        return view;
-    }
-
-    @Override // android.widget.BaseAdapter
-    public final void notifyDataSetChanged() {
-        a();
-        super.notifyDataSetChanged();
     }
 }

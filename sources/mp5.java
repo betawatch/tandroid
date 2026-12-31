@@ -1,34 +1,40 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.video.VideoPlayerHolderBase;
-import org.telegram.tgnet.tl.TL_iv;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class mp5 extends an6 {
+    public final /* synthetic */ byte g;
+    public final String h;
+    public final String i;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public abstract class mp5 {
-    public String J;
-    public int K;
-    public m8 L;
-    public dz0 M;
-    public pd6 b;
-    public kx d;
-    public int e;
-    public View f;
-    public boolean h;
-    public bxb n;
-    public boolean r;
-    public View s;
-    public uh6 w;
-    public VideoPlayerHolderBase x;
-    public gx y;
-    public int a = 0;
-    public final ld6 c = new ld6();
-    public final sp6 H = new sp6();
-    public ArrayList I = new ArrayList();
+    public /* synthetic */ mp5(String str, String str2, byte b) {
+        this.g = b;
+        this.h = str;
+        this.i = str2;
+    }
 
-    public abstract void a(my myVar, mje mjeVar);
+    @Override // an6
+    public final void a(mzg mzgVar) {
+        switch (this.g) {
+            case 0:
+                mzgVar.i(this);
+                break;
+            default:
+                mzgVar.s(this);
+                break;
+        }
+    }
 
-    public abstract boolean b(my myVar, TL_iv.PageBlock pageBlock);
+    @Override // an6
+    public final String f() {
+        byte b = this.g;
+        String str = this.i;
+        String str2 = this.h;
+        switch (b) {
+            case 0:
+                return "destination=" + str2 + ", title=" + str;
+            default:
+                return "destination=" + str2 + ", title=" + str;
+        }
+    }
 }

@@ -1,34 +1,60 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.widget.EditText;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class x72 extends AnimatorListenerAdapter {
+public final /* synthetic */ class x72 implements ViewTreeObserver.OnGlobalFocusChangeListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ p82 b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ x72(p82 p82Var, byte b) {
+    public /* synthetic */ x72(Object obj, byte b) {
         this.a = b;
-        this.b = p82Var;
+        this.b = obj;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // android.view.ViewTreeObserver.OnGlobalFocusChangeListener
+    public final void onGlobalFocusChanged(View view, View view2) {
         byte b = this.a;
-        p82 p82Var = this.b;
+        boolean z = false;
+        z = false;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                p82Var.T.setTranslationY(0.0f);
+                ((b82) obj).w0();
                 break;
             case 1:
-                p82Var.T.setTranslationY(0.0f);
+                w97 w97Var = (w97) obj;
+                if (!w97Var.w0 && (view2 instanceof EditText)) {
+                    pm.x1(w97Var.V);
+                    pm.i3(new i97(w97Var, (EditText) view2, z ? (byte) 1 : (byte) 0), 200L);
+                    break;
+                }
+                break;
+            case 2:
+                ((zk9) obj).J0();
+                break;
+            case 3:
+                om9 om9Var = (om9) obj;
+                if (view2 != null && om9Var.I(view2) != null) {
+                    z = true;
+                }
+                om9Var.l3 = z;
+                if (view2 instanceof gk9) {
+                    om9Var.W3 = (gk9) view2;
+                    break;
+                }
                 break;
             default:
-                p82Var.u1 = false;
-                p82Var.T.setTranslationY(0.0f);
-                p82Var.p0();
+                tp9 tp9Var = (tp9) obj;
+                tp9Var.z();
+                vp9 vp9Var = tp9Var.w;
+                if (vp9Var != null) {
+                    vp9Var.invalidate();
+                    break;
+                }
                 break;
         }
     }

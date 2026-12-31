@@ -1,237 +1,177 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Layout;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.Trace;
+import android.util.SparseIntArray;
+import j$.util.concurrent.ConcurrentHashMap;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.i;
-import org.telegram.ui.l;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class yw extends FrameLayout implements xje, rle {
-    public final /* synthetic */ l H;
-    public int a;
-    public final i b;
-    public final ww c;
-    public final xw d;
-    public TL_iv.pageBlockSlideshow e;
-    public kx f;
-    public kx h;
-    public final int n;
-    public int r;
-    public int s;
-    public float w;
-    public int x;
-    public final my y;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class yw implements Runnable {
+    public static final /* synthetic */ yw b = new yw(14);
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yw(l lVar, Activity activity, my myVar) {
-        super(activity);
-        this.H = lVar;
-        this.n = nm.M(18.0f);
-        this.y = myVar;
-        if (l.G1 == null) {
-            Paint paint = new Paint(1);
-            l.G1 = paint;
-            paint.setColor(-1);
-        }
-        i iVar = new i(this, activity);
-        this.b = iVar;
-        iVar.b(new uw(this, (byte) 0));
-        ww wwVar = new ww(this);
-        this.c = wwVar;
-        iVar.setAdapter(wwVar);
-        int v0 = yle.v0(null, yle.X5, false);
-        this.a = v0;
-        nm.B3(iVar, v0);
-        addView(iVar);
-        xw xwVar = new xw(this, activity);
-        this.d = xwVar;
-        addView(xwVar);
-        setWillNotDraw(false);
+    public yw(ina inaVar, int i) {
+        this.a = (byte) 1;
     }
 
-    @Override // rle
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(yle.X5));
-    }
-
-    @Override // xje
-    public final void h(ArrayList arrayList) {
-        kx kxVar = this.f;
-        if (kxVar != null) {
-            arrayList.add(kxVar);
-        }
-        kx kxVar2 = this.h;
-        if (kxVar2 != null) {
-            arrayList.add(kxVar2);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        kx kxVar = this.f;
-        if (kxVar != null) {
-            kxVar.k(this);
-        }
-        kx kxVar2 = this.h;
-        if (kxVar2 != null) {
-            kxVar2.k(this);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        kx kxVar = this.f;
-        if (kxVar != null) {
-            kxVar.h(this);
-        }
-        kx kxVar2 = this.h;
-        if (kxVar2 != null) {
-            kxVar2.h(this);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.e != null) {
-            kx kxVar = this.f;
-            l lVar = this.H;
-            int i = this.n;
-            int i2 = 0;
-            if (kxVar != null) {
-                canvas.save();
-                canvas.translate(i, this.r);
-                l.s(lVar, canvas, this, 0);
-                this.f.d(canvas, this);
-                canvas.restore();
-                i2 = 1;
-            }
-            if (this.h != null) {
-                canvas.save();
-                canvas.translate(i, this.r + this.s);
-                l.s(lVar, canvas, this, i2);
-                this.h.d(canvas, this);
-                canvas.restore();
-            }
-        }
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(fj6.M0(2131754851, null));
-        if (this.f != null) {
-            sb.append(", ");
-            sb.append(this.f.d.getText());
-        }
-        if (this.h != null) {
-            sb.append(", ");
-            sb.append(this.h.d.getText());
-        }
-        accessibilityNodeInfo.setText(sb);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int M = nm.M(8.0f);
-        i iVar = this.b;
-        iVar.layout(0, M, iVar.getMeasuredWidth(), iVar.getMeasuredHeight() + nm.M(8.0f));
-        int bottom = iVar.getBottom() - nm.M(23.0f);
-        xw xwVar = this.d;
-        xwVar.layout(0, bottom, xwVar.getMeasuredWidth(), xwVar.getMeasuredHeight() + bottom);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        yw ywVar;
-        int i3;
-        int size = View.MeasureSpec.getSize(i);
-        if (this.e != null) {
-            int M = nm.M(310.0f);
-            this.b.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_30));
-            this.e.items.size();
-            this.d.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(10.0f), TLObject.FLAG_30));
-            int M2 = size - nm.M(36.0f);
-            int M3 = nm.M(16.0f) + M;
-            this.r = M3;
-            TL_iv.pageBlockSlideshow pageblockslideshow = this.e;
-            TL_iv.RichText richText = pageblockslideshow.caption.text;
-            HashSet hashSet = l.g1;
-            Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
-            l lVar = this.H;
-            ywVar = this;
-            kx n = l.n(lVar, ywVar, null, richText, M2, M3, pageblockslideshow, alignment, 0, this.y);
-            ywVar.f = n;
-            int i4 = ywVar.n;
-            if (n != null) {
-                int height = ywVar.f.d.getHeight() + nm.M(4.0f);
-                ywVar.s = height;
-                M = y69.v(4.0f, height, M);
-                kx kxVar = ywVar.f;
-                kxVar.s = i4;
-                kxVar.w = ywVar.r;
-            } else {
-                ywVar.s = 0;
-            }
-            TL_iv.pageBlockSlideshow pageblockslideshow2 = ywVar.e;
-            TL_iv.RichText richText2 = pageblockslideshow2.caption.credit;
-            if (ywVar.y.K) {
-                alignment = mab.a();
-            }
-            kx n2 = l.n(lVar, ywVar, null, richText2, M2, 0, pageblockslideshow2, alignment, 0, ywVar.y);
-            ywVar.h = n2;
-            if (n2 != null) {
-                M += ywVar.h.d.getHeight() + nm.M(4.0f);
-                kx kxVar2 = ywVar.h;
-                kxVar2.s = i4;
-                kxVar2.w = ywVar.r + ywVar.s;
-            }
-            i3 = nm.M(16.0f) + M;
-        } else {
-            ywVar = this;
-            i3 = 1;
-        }
-        ywVar.setMeasuredDimension(size, i3);
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        kx kxVar = this.f;
-        int i = this.n;
-        int i2 = this.r;
-        l lVar = this.H;
-        if (l.i(lVar, this.y, motionEvent, this, kxVar, i, i2)) {
-            return true;
-        }
-        return l.i(lVar, this.y, motionEvent, this, this.h, this.n, this.r + this.s) || super.onTouchEvent(motionEvent);
-    }
-
-    @Override // rle
-    public final void updateColors() {
-        i iVar = this.b;
-        if (iVar != null) {
-            try {
-                int v0 = yle.v0(null, yle.X5, false);
-                if (v0 != this.a) {
-                    this.a = v0;
-                    nm.B3(iVar, v0);
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+                return;
+            case 6:
+                ArrayList arrayList = vq3.j;
+                if (arrayList == null || arrayList.isEmpty()) {
+                    vq3.j = null;
+                    return;
                 }
-            } catch (Exception e) {
-                ug4.g(e, true);
-            }
+                ArrayList arrayList2 = vq3.j;
+                vq3.j = null;
+                if (vq3.k == null) {
+                    int max = Math.max(1, Runtime.getRuntime().availableProcessors());
+                    vq3 vq3Var = new vq3();
+                    vq3Var.a = new ArrayList(10);
+                    vq3Var.b = new SparseIntArray();
+                    vq3Var.c = new ArrayList(10);
+                    vq3Var.i = new o1(vq3Var, (byte) 28);
+                    vq3Var.d = max;
+                    vq3Var.f = Utilities.b.nextInt();
+                    vq3.k = vq3Var;
+                }
+                Utilities.e.b(new lg(arrayList2, (byte) 4));
+                return;
+            case 7:
+                try {
+                    int i = b8f.a;
+                    Trace.beginSection("EmojiCompat.EmojiCompatInitializer.run");
+                    if (mz3.j != null) {
+                        mz3.a().c();
+                    }
+                    Trace.endSection();
+                    return;
+                } catch (Throwable th) {
+                    int i2 = b8f.a;
+                    Trace.endSection();
+                    throw th;
+                }
+            case 8:
+                return;
+            case 9:
+                ConcurrentHashMap concurrentHashMap = MediaController.N1;
+                return;
+            case 10:
+                Utilities.b.nextInt();
+                g65[] g65VarArr = h9b.a;
+                ws7.f(zhf.w0).k(2, 0);
+                pm.i3(h9b.o, 1000L);
+                LaunchActivity.R().getFragmentView();
+                return;
+            case 11:
+                ave.j = false;
+                ave.l(false);
+                return;
+            case 12:
+                ave.k = false;
+                ave.l(true);
+                return;
+            case 13:
+                duf dufVar = duf.X;
+                if (dufVar != null) {
+                    cuf cufVar = dufVar.b;
+                    int i3 = cuf.h;
+                    pm.r(cufVar.f.R);
+                    return;
+                }
+                return;
+            case 14:
+            case 15:
+            case 16:
+            case 17:
+            case 18:
+            case 19:
+            case 20:
+            case 21:
+            default:
+                return;
         }
+    }
+
+    public /* synthetic */ yw(x53 x53Var, String str, Bundle bundle, byte b2) {
+        this.a = b2;
+    }
+
+    public /* synthetic */ yw(Binder binder, Object obj, byte b2) {
+        this.a = b2;
+    }
+
+    public /* synthetic */ yw(Object obj, byte b2) {
+        this.a = b2;
+    }
+
+    public /* synthetic */ yw(byte b2) {
+        this.a = b2;
+    }
+
+    public yw(x53 x53Var, int i, Bundle bundle) {
+        this.a = (byte) 2;
+    }
+
+    private final void a() {
+    }
+
+    private final void b() {
+    }
+
+    private final void c() {
+    }
+
+    private final void d() {
+    }
+
+    private final void e() {
+    }
+
+    private final void f() {
+    }
+
+    private final void g() {
+    }
+
+    private final /* synthetic */ void h() {
+    }
+
+    private final void i() {
+    }
+
+    private final void j() {
+    }
+
+    private final void k() {
+    }
+
+    private final void l() {
+    }
+
+    private final void m() {
+    }
+
+    private final void n() {
+    }
+
+    private final void o() {
+    }
+
+    private final void p() {
     }
 }

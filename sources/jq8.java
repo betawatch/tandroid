@@ -1,91 +1,113 @@
 // default package
 
-import android.os.Handler;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class jq8 implements e0f {
-    public final w2a a;
-    public final ey3 b = new ey3((byte) 9, false);
-    public final qn7 c = new qn7();
-    public long d = -9223372036854775807L;
-    public final /* synthetic */ kq8 e;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public class jq8 {
+    public final wue a;
+    public LinearGradient d;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final int j;
+    public boolean m;
+    public boolean n;
+    public float b = 0.5f;
+    public float c = 0.5f;
+    public final Matrix e = new Matrix();
+    public final Paint f = new Paint(1);
+    public final int[] l = new int[5];
+    public float o = 1.0f;
+    public float p = 1.5f;
+    public float q = 0.0f;
+    public final int k = -1;
 
-    public jq8(kq8 kq8Var, cl2 cl2Var) {
-        this.e = kq8Var;
-        this.a = new w2a(cl2Var, null, null);
+    public jq8(int i, int i2, int i3, int i4, wue wueVar) {
+        this.a = wueVar;
+        this.g = i;
+        this.h = i2;
+        this.i = i3;
+        this.j = i4;
     }
 
-    @Override // e0f
-    public final void a(long j, int i, int i2, int i3, d0f d0fVar) {
-        long j2;
-        long j3;
-        this.a.a(j, i, i2, i3, d0fVar);
-        while (this.a.A(false)) {
-            qn7 qn7Var = this.c;
-            qn7Var.clear();
-            if (this.a.F(this.b, qn7Var, 0, false) == -4) {
-                qn7Var.c();
-            } else {
-                qn7Var = null;
-            }
-            if (qn7Var != null) {
-                long j4 = qn7Var.e;
-                on7 a = this.e.c.a(qn7Var);
-                if (a != null) {
-                    m84 m84Var = (m84) a.a[0];
-                    String str = m84Var.a;
-                    String str2 = m84Var.b;
-                    if ("urn:mpeg:dash:event:2012".equals(str) && ("1".equals(str2) || "2".equals(str2) || "3".equals(str2))) {
-                        try {
-                            j3 = lbf.a0(lbf.t(m84Var.e));
-                        } catch (u88 unused) {
-                            j3 = -9223372036854775807L;
-                        }
-                        if (j3 != -9223372036854775807L) {
-                            iq8 iq8Var = new iq8(j4, j3);
-                            Handler handler = this.e.d;
-                            handler.sendMessage(handler.obtainMessage(1, iq8Var));
-                        }
-                    }
-                }
-            }
+    public final void a() {
+        LinearGradient linearGradient;
+        int b = b(this.g);
+        int b2 = b(this.h);
+        int i = this.i;
+        int b3 = i < 0 ? 0 : b(i);
+        int i2 = this.j;
+        int b4 = i2 < 0 ? 0 : b(i2);
+        int i3 = this.k;
+        int b5 = i3 < 0 ? 0 : b(i3);
+        LinearGradient linearGradient2 = this.d;
+        int[] iArr = this.l;
+        if (linearGradient2 != null && iArr[0] == b && iArr[1] == b2 && iArr[2] == b3 && iArr[3] == b4 && iArr[4] == b5) {
+            return;
         }
-        w2a w2aVar = this.a;
-        r2a r2aVar = w2aVar.a;
-        synchronized (w2aVar) {
-            int i4 = w2aVar.s;
-            j2 = i4 == 0 ? -1L : w2aVar.j(i4);
+        iArr[0] = b;
+        iArr[1] = b2;
+        iArr[2] = b3;
+        iArr[3] = b4;
+        iArr[4] = b5;
+        if (b3 == 0) {
+            linearGradient = new LinearGradient(0.0f, this.o * 100.0f, this.p * 100.0f, this.q * 100.0f, new int[]{iArr[0], iArr[1]}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+            this.d = linearGradient;
+        } else if (b4 == 0) {
+            LinearGradient linearGradient3 = new LinearGradient(0.0f, this.o * 100.0f, this.p * 100.0f, this.q * 100.0f, new int[]{iArr[0], iArr[1], iArr[2]}, new float[]{0.0f, 0.5f, 1.0f}, Shader.TileMode.CLAMP);
+            this.d = linearGradient3;
+            linearGradient = linearGradient3;
+        } else if (b5 == 0) {
+            LinearGradient linearGradient4 = new LinearGradient(0.0f, this.o * 100.0f, this.p * 100.0f, this.q * 100.0f, new int[]{iArr[0], iArr[1], iArr[2], iArr[3]}, new float[]{0.0f, 0.5f, 0.78f, 1.0f}, Shader.TileMode.CLAMP);
+            this.d = linearGradient4;
+            linearGradient = linearGradient4;
+        } else {
+            LinearGradient linearGradient5 = new LinearGradient(0.0f, this.o * 100.0f, this.p * 100.0f, this.q * 100.0f, new int[]{iArr[0], iArr[1], iArr[2], iArr[3], iArr[4]}, new float[]{0.0f, 0.425f, 0.655f, 0.78f, 1.0f}, Shader.TileMode.CLAMP);
+            this.d = linearGradient5;
+            linearGradient = linearGradient5;
         }
-        r2aVar.b(j2);
+        linearGradient.setLocalMatrix(this.e);
+        this.f.setShader(this.d);
     }
 
-    @Override // e0f
-    public final void b(r88 r88Var, int i, int i2) {
-        this.a.b(r88Var, i, 0);
+    public final int b(int i) {
+        int c = c(i);
+        if (!this.n) {
+            return c;
+        }
+        return Color.argb(Color.alpha(c), Color.red(c) - 15, Color.green(c) - 15, Color.blue(c) - 15);
     }
 
-    @Override // e0f
-    public final int c(a93 a93Var, int i, boolean z) {
-        return this.a.c(a93Var, i, z);
+    public int c(int i) {
+        return ave.u0(i, this.a);
     }
 
-    @Override // e0f
-    public final void e(int i, r88 r88Var) {
-        b(r88Var, i, 0);
+    public final void d(int i, float f, int i2, int i3, float f2, int i4) {
+        a();
+        boolean z = this.m;
+        Matrix matrix = this.e;
+        int i5 = i4 - i2;
+        if (z) {
+            matrix.reset();
+            matrix.postScale((i3 - i) / 100.0f, i5 / 100.0f, this.b * 100.0f, this.c * 100.0f);
+            matrix.postTranslate(f, f2);
+            this.d.setLocalMatrix(matrix);
+            return;
+        }
+        a();
+        matrix.reset();
+        matrix.postScale((i3 - i) / 100.0f, (i5 << 1) / 100.0f, 75.0f, 50.0f);
+        matrix.postTranslate(f, (-r9) + f2);
+        this.d.setLocalMatrix(matrix);
     }
 
-    @Override // e0f
-    public final int f(a93 a93Var, int i, boolean z) {
-        return c(a93Var, i, z);
-    }
-
-    @Override // e0f
-    public final void g(et4 et4Var) {
-        this.a.g(et4Var);
-    }
-
-    @Override // e0f
-    public final void d(long j) {
+    public final void e(RectF rectF) {
+        d((int) rectF.left, 0.0f, (int) rectF.top, (int) rectF.right, 0.0f, (int) rectF.bottom);
     }
 }

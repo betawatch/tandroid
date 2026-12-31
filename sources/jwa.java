@@ -1,92 +1,57 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class jwa implements xb4 {
-    public final int a;
-    public final int b;
-    public final String c;
-    public int d;
-    public byte e;
-    public zb4 f;
-    public e0f g;
+public final class jwa implements z21 {
+    public final int[] a = new int[2];
+    public final /* synthetic */ jy0 b;
+    public final /* synthetic */ zxa c;
 
-    public jwa(int i, int i2, String str) {
-        this.a = i;
-        this.b = i2;
-        this.c = str;
+    public jwa(zxa zxaVar, jy0 jy0Var) {
+        this.c = zxaVar;
+        this.b = jy0Var;
     }
 
-    @Override // xb4
-    public final int b(yb4 yb4Var, p31 p31Var) {
-        byte b = this.e;
-        if (b != 1) {
-            if (b == 2) {
-                return -1;
-            }
-            rfe.a();
-            return 0;
-        }
-        e0f e0fVar = this.g;
-        e0fVar.getClass();
-        int f = e0fVar.f(yb4Var, 1024, true);
-        if (f != -1) {
-            this.d += f;
-            return 0;
-        }
-        this.e = (byte) 2;
-        this.g.a(0L, 1, this.d, 0, null);
-        this.d = 0;
+    @Override // z21
+    public final boolean a() {
+        return true;
+    }
+
+    @Override // z21
+    public final boolean d() {
+        return true;
+    }
+
+    @Override // z21
+    public final int e(int i) {
+        jy0 jy0Var = this.b;
+        int[] iArr = this.a;
+        jy0Var.getLocationInWindow(iArr);
+        int height = (jy0Var.getHeight() + iArr[1]) - jy0Var.getPaddingBottom();
+        nwa nwaVar = this.c.S1;
+        nwaVar.getLocationInWindow(iArr);
+        return pm.M(4.0f) + (height - ((int) (nwaVar.b() + iArr[1])));
+    }
+
+    @Override // z21
+    public final boolean f(int i) {
+        return false;
+    }
+
+    @Override // z21
+    public final int h(int i) {
         return 0;
     }
 
-    @Override // xb4
-    public final boolean c(yb4 yb4Var) {
-        int i = this.b;
-        int i2 = this.a;
-        wyh.q((i2 == -1 || i == -1) ? false : true);
-        r88 r88Var = new r88(i);
-        ((td3) yb4Var).i(r88Var.a, 0, i, false);
-        return r88Var.H() == i2;
+    @Override // z21
+    public final void b(float f) {
     }
 
-    @Override // xb4
-    public final void d(long j, long j2) {
-        if (j == 0 || this.e == 1) {
-            this.e = (byte) 1;
-            this.d = 0;
-        }
+    @Override // z21
+    public final void c(c41 c41Var) {
     }
 
-    @Override // xb4
-    public final List e() {
-        yr4 yr4Var = fv5.b;
-        return gj9.e;
-    }
-
-    @Override // xb4
-    public final void f(zb4 zb4Var) {
-        this.f = zb4Var;
-        e0f Z0 = zb4Var.Z0(1024, 4);
-        this.g = Z0;
-        dt4 dt4Var = new dt4();
-        String str = this.c;
-        dt4Var.r = xn7.n(str);
-        dt4Var.s = xn7.n(str);
-        mob.u(dt4Var, Z0);
-        this.f.z0();
-        this.f.h1(new lwa());
-        this.e = (byte) 1;
-    }
-
-    @Override // xb4
-    public final xb4 a() {
-        return this;
-    }
-
-    @Override // xb4
-    public final void release() {
+    @Override // z21
+    public final void g(c41 c41Var) {
     }
 }

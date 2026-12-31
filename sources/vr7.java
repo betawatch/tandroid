@@ -1,9 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class vr7 extends Exception {
-    static {
-        v07.a("media3.muxer");
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class vr7 {
+    public static final vr7[] g = new vr7[4];
+    public final int a;
+    public boolean c;
+    public boolean d;
+    public ur7 f;
+    public final eu4 b = new eu4(64, 0.75f, true, (byte) 2);
+    public final ArrayList e = new ArrayList();
+
+    public vr7(int i) {
+        this.a = i;
+    }
+
+    public static vr7 b(int i) {
+        vr7[] vr7VarArr = g;
+        if (vr7VarArr[i] == null) {
+            vr7VarArr[i] = new vr7(i);
+        }
+        return vr7VarArr[i];
+    }
+
+    public final File a() {
+        return new File(a.h(), loa.l(new StringBuilder("news_translations_"), this.a, ".dat"));
+    }
+
+    public final void c(Runnable runnable) {
+        if (this.c) {
+            if (runnable != null) {
+                runnable.run();
+            }
+        } else {
+            if (runnable != null) {
+                this.e.add(runnable);
+            }
+            if (this.d) {
+                return;
+            }
+            this.d = true;
+            Utilities.e.b(new ur7(this, (byte) 1));
+        }
     }
 }

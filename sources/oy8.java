@@ -1,34 +1,59 @@
 // default package
 
-import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class oy8 implements d79 {
-    public final /* synthetic */ byte a = 1;
-    public final d79 b;
-    public final zd3 c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class oy8 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ FrameLayout d;
 
-    public oy8(zd3 zd3Var, d79 d79Var) {
-        this.c = zd3Var;
-        this.b = d79Var;
+    public /* synthetic */ oy8(FrameLayout frameLayout, boolean z, int i, byte b) {
+        this.a = b;
+        this.d = frameLayout;
+        this.b = z;
+        this.c = i;
     }
 
-    @Override // e79
-    public final Object get() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        zd3 zd3Var = this.c;
-        d79 d79Var = this.b;
+        boolean z = this.b;
+        FrameLayout frameLayout = this.d;
         switch (b) {
             case 0:
-                return new ny8((Context) zd3Var.b, (acf) d79Var.get());
+                sja sjaVar = (sja) frameLayout;
+                if (sjaVar.e.h() && sjaVar.h.getCurrentPosition() != 0) {
+                    sjaVar.a();
+                    break;
+                } else {
+                    int i = this.c;
+                    if (!z) {
+                        i15.c1(false, gl0.a(i).b());
+                        break;
+                    } else {
+                        d25 d25Var = new d25(sjaVar.getContext(), i, sjaVar.c, null, null);
+                        d25Var.W0(gl0.a(i).c(sjaVar.c));
+                        d25Var.show();
+                        break;
+                    }
+                }
+                break;
             default:
-                return new zj9((dt) d79Var.get(), (jz2) zd3Var.b);
+                tla tlaVar = (tla) frameLayout;
+                e eVar = tlaVar.k1;
+                if (!z) {
+                    eVar.getMessagesController().d4.edit().putBoolean("story_keep", true).apply();
+                    neb.D(eVar.getParentActivity(), eVar.getCurrentAccount()).R(null);
+                    break;
+                } else {
+                    tlaVar.b1(this.c, tlaVar.c1, eVar);
+                    break;
+                }
         }
-    }
-
-    public oy8(d79 d79Var, zd3 zd3Var) {
-        this.b = d79Var;
-        this.c = zd3Var;
     }
 }

@@ -1,40 +1,27 @@
 // default package
 
-import android.app.Activity;
-import android.widget.Toast;
-import org.telegram.ui.ProfileActivity;
+import j$.util.Objects;
+import java.util.List;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class yp4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dq4 b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class yp4 {
+    public String a;
+    public String b;
+    public List c;
 
-    public /* synthetic */ yp4(dq4 dq4Var, byte b) {
-        this.a = b;
-        this.b = dq4Var;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof yp4)) {
+            return false;
+        }
+        yp4 yp4Var = (yp4) obj;
+        return Objects.equals(this.a, yp4Var.a) && Objects.equals(this.b, yp4Var.b) && Objects.equals(this.c, yp4Var.c);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        dq4 dq4Var = this.b;
-        switch (b) {
-            case 0:
-                apa.L();
-                Toast.makeText(dq4Var.getContext(), fj6.M0(apa.F0 ? 2131751541 : 2131751542, null), 0).show();
-                break;
-            case 1:
-                ProfileActivity.J3((Activity) dq4Var.getContext(), false);
-                break;
-            default:
-                dq4Var.n = true;
-                try {
-                    dq4Var.performHapticFeedback(0);
-                    break;
-                } catch (Exception unused) {
-                    return;
-                }
-        }
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b, this.c);
     }
 }

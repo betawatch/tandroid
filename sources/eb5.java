@@ -1,13 +1,18 @@
 // default package
 
-import java.util.LinkedHashMap;
+import android.graphics.Canvas;
+import android.view.View;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class eb5 {
-    public int a;
-    public boolean b;
-    public boolean c;
-    public long d;
-    public Object e = new LinkedHashMap();
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public interface eb5 {
+    int b(View view);
+
+    void d(Canvas canvas, float f, float f2, float f3, float f4, boolean z);
+
+    int j();
+
+    int t();
+
+    void v(Canvas canvas, View view, long j);
 }

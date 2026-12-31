@@ -1,56 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.text.style.CharacterStyle;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class co1 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public final /* synthetic */ class co1 implements rjf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wu1 b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ zv0 d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ co1(yv1 yv1Var, int i, int i2, CharacterStyle characterStyle, pd2 pd2Var) {
-        this.d = yv1Var;
-        this.b = i;
-        this.c = i2;
-        this.e = characterStyle;
-        this.f = pd2Var;
+    public /* synthetic */ co1(byte b, zv0 zv0Var, wu1 wu1Var, String str) {
+        this.a = b;
+        this.b = wu1Var;
+        this.c = str;
+        this.d = zv0Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // rjf
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        Object obj = this.f;
-        byte b2 = this.c;
-        int i = this.b;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
+        zv0 zv0Var = this.d;
+        String str = this.c;
+        wu1 wu1Var = this.b;
+        Boolean bool = (Boolean) obj;
+        Boolean bool2 = (Boolean) obj2;
+        wu1Var.getClass();
         switch (b) {
             case 0:
-                yv1 yv1Var = (yv1) obj3;
-                yv1Var.Gc = i;
-                yv1Var.Hc = b2;
-                yv1Var.Ic = (CharacterStyle) obj2;
-                ((pd2) obj).invalidate();
+                if (bool.booleanValue()) {
+                    if (bool2.booleanValue()) {
+                        wu1Var.getMessagesController().m(str, false);
+                    }
+                    zv0Var.run();
+                    wu1Var.getParentActivity();
+                    j4h.p(str);
+                    break;
+                }
                 break;
             default:
-                zrf zrfVar = (zrf) obj;
-                nm.h3(new def((csf) obj3, new yrf(((Context) obj2).getApplicationContext(), i, b2, zrfVar), zrfVar, (byte) 15));
+                if (bool.booleanValue()) {
+                    if (bool2.booleanValue()) {
+                        wu1Var.getMessagesController().m(str, true);
+                    }
+                    zv0Var.run();
+                    j4h.o(wu1Var.getParentActivity(), str, false, null);
+                    break;
+                }
                 break;
         }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ co1(csf csfVar, Context context, int i, int i2, zrf zrfVar) {
-        this.d = csfVar;
-        this.e = context;
-        this.b = i;
-        this.c = i2;
-        this.f = zrfVar;
     }
 }

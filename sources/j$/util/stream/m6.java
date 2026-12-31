@@ -1,47 +1,53 @@
 package j$.util.stream;
 
-import java.util.Arrays;
+import j$.util.Collection;
+import j$.util.List;
+import j$.util.Objects;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class m6 extends a6 {
-    public long[] c;
-    public int d;
+public final class m6 extends e6 {
+    public ArrayList d;
 
-    @Override // j$.util.stream.m5, j$.util.stream.n5
-    public final void accept(long j) {
-        long[] jArr = this.c;
-        int i = this.d;
-        this.d = i + 1;
-        jArr[i] = j;
+    @Override // java.util.function.Consumer
+    /* renamed from: accept */
+    public final void x(Object obj) {
+        this.d.add(obj);
     }
 
-    @Override // j$.util.stream.i5, j$.util.stream.n5
+    @Override // j$.util.stream.l5, j$.util.stream.p5
     public final void end() {
-        int i = 0;
-        Arrays.sort(this.c, 0, this.d);
-        long j = this.d;
-        n5 n5Var = this.a;
-        n5Var.n(j);
-        if (this.b) {
-            while (i < this.d && !n5Var.q()) {
-                n5Var.accept(this.c[i]);
+        List.-EL.sort(this.d, this.b);
+        long size = this.d.size();
+        p5 p5Var = this.a;
+        p5Var.n(size);
+        boolean z = this.c;
+        ArrayList arrayList = this.d;
+        if (z) {
+            int size2 = arrayList.size();
+            int i = 0;
+            while (i < size2) {
+                Object obj = arrayList.get(i);
                 i++;
+                if (p5Var.q()) {
+                    break;
+                } else {
+                    p5Var.x((p5) obj);
+                }
             }
         } else {
-            while (i < this.d) {
-                n5Var.accept(this.c[i]);
-                i++;
-            }
+            Objects.requireNonNull(p5Var);
+            Collection.-EL.a(arrayList, new j$.time.v((byte) 8, p5Var));
         }
-        n5Var.end();
-        this.c = null;
+        p5Var.end();
+        this.d = null;
     }
 
-    @Override // j$.util.stream.i5, j$.util.stream.n5
+    @Override // j$.util.stream.l5, j$.util.stream.p5
     public final void n(long j) {
         if (j < 2147483639) {
-            this.c = new long[(int) j];
+            this.d = j >= 0 ? new ArrayList((int) j) : new ArrayList();
         } else {
             j$.time.g.c("Stream size exceeds max array size");
         }

@@ -1,173 +1,173 @@
 // default package
 
-import android.text.Layout;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.style.ForegroundColorSpan;
-import android.text.style.StyleSpan;
-import android.text.style.UnderlineSpan;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class lf1 {
-    public final ArrayList a;
-    public final ArrayList b;
-    public final StringBuilder c;
-    public int d;
-    public int e;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class lf1 extends e {
+    public kf1 a;
+    public zv3 b;
+    public soa c;
+    public l2a d;
+    public wue e;
     public int f;
-    public byte g;
-    public byte h;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public lf1(int i, int i2) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        ArrayList arrayList2 = new ArrayList();
-        this.b = arrayList2;
-        StringBuilder sb = new StringBuilder();
-        this.c = sb;
-        this.g = i;
-        arrayList.clear();
-        arrayList2.clear();
-        sb.setLength(0);
-        this.d = 15;
-        this.e = 0;
-        this.f = 0;
-        this.h = i2;
+    @Override // org.telegram.ui.ActionBar.e
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(ave.U6));
+        hashSet.add(Integer.valueOf(ave.X5));
+        hashSet.add(Integer.valueOf(ave.A6));
+        hashSet.add(Integer.valueOf(ave.B6));
     }
 
-    public final void a(char c) {
-        StringBuilder sb = this.c;
-        if (sb.length() < 32) {
-            sb.append(c);
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        kf1 kf1Var;
+        wue wueVar = this.e;
+        byte b = 1;
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.simpleActionBar.setTitle(rf6.M0(2131751187, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 19));
+        this.c = this.simpleActionBar.D(1, rf6.M0(2131751277, null), null, null);
+        s8d b2 = gg7.w1(this.currentAccount).b2(Long.valueOf(zhf.h(this.currentAccount).e()));
+        if (b2 == null) {
+            b2 = zhf.h(this.currentAccount).f();
+        }
+        s8d s8dVar = b2;
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        t1 t1Var = new t1(context, (byte) 12);
+        t1Var.setOrientation(1);
+        l2a l2aVar = new l2a(context, t1Var, wueVar, false);
+        this.d = l2aVar;
+        l2aVar.setFillViewport(true);
+        this.d.setVerticalScrollBarEnabled(false);
+        bwe.h(ave.U6, wueVar, this.d);
+        this.d.addView(t1Var, new FrameLayout.LayoutParams(-1, -2));
+        frameLayout.addView(this.d, g2i.c(-1.0f, -1));
+        kf1 kf1Var2 = new kf1(this, context, rf6.M0(2131750612, null), wueVar);
+        this.a = kf1Var2;
+        int i = ave.X5;
+        bwe.h(i, wueVar, kf1Var2);
+        this.a.setDivider(true);
+        this.a.d.setInputType(49153);
+        this.a.d.setImeOptions(5);
+        this.a.d.setOnEditorActionListener(new u6(this, (byte) 4));
+        t1Var.addView(this.a, g2i.o(-1, -2));
+        zv3 zv3Var = new zv3(context, rf6.M0(2131748668, null), false, false, -1, this.e);
+        this.b = zv3Var;
+        bwe.h(i, wueVar, zv3Var);
+        this.b.d.setInputType(49153);
+        this.b.d(new jf1(this, b));
+        t1Var.addView(this.b, g2i.o(-1, -2));
+        if (s8dVar != null) {
+            this.a.setText(s8dVar.first_name);
+            yv3 yv3Var = this.a.d;
+            yv3Var.setSelection(yv3Var.length());
+            this.b.setText(s8dVar.last_name);
+        }
+        soa soaVar = this.c;
+        if (soaVar != null && (kf1Var = this.a) != null) {
+            soaVar.a(!TextUtils.isEmpty(kf1Var.getText()), false);
+        }
+        return this.fragmentView;
+    }
+
+    public final void e0() {
+        String str;
+        if (TextUtils.isEmpty(this.a.getText())) {
+            dy0.H.a();
+            kf1 kf1Var = this.a;
+            int i = -this.f;
+            this.f = i;
+            pm.F3(i, kf1Var, null);
+            return;
+        }
+        s8d f = zhf.h(this.currentAccount).f();
+        if (f != null && this.b.getText() != null && this.a.getText() != null) {
+            String charSequence = this.a.getText().toString();
+            String charSequence2 = this.b.getText().toString();
+            String str2 = f.first_name;
+            if (str2 == null || !str2.equals(charSequence) || (str = f.last_name) == null || !str.equals(charSequence2)) {
+                hzd hzdVar = new hzd();
+                hzdVar.first_name = charSequence;
+                f.first_name = charSequence;
+                hzdVar.last_name = charSequence2;
+                f.last_name = charSequence2;
+                s8d b2 = gg7.w1(this.currentAccount).b2(Long.valueOf(zhf.h(this.currentAccount).e()));
+                if (b2 != null) {
+                    b2.first_name = hzdVar.first_name;
+                    b2.last_name = hzdVar.last_name;
+                }
+                zhf.h(this.currentAccount).u(true);
+                ws7.f(this.currentAccount).k(ws7.l0, new Object[0]);
+                ws7.f(this.currentAccount).k(2, 1);
+                ConnectionsManager.getInstance(this.currentAccount).sendRequest(hzdVar, new mf1((byte) 2));
+            }
+        }
+        finishFragment();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final wue getResourceProvider() {
+        return this.e;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final l2a getScrollViewForSimpleGlass() {
+        return this.d;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final ArrayList getThemeDescriptions() {
+        return new ArrayList();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final qbg onInsetsInternal(View view, qbg qbgVar) {
+        qbg onInsetsInternal = super.onInsetsInternal(view, qbgVar);
+        int i = qbgVar.a.f(8).d;
+        l2a l2aVar = this.d;
+        if (l2aVar != null && i > this.mSystemInsets.d) {
+            l2aVar.setPadding(l2aVar.getPaddingLeft(), this.d.getPaddingTop(), this.d.getPaddingRight(), (this.d.getPaddingBottom() + i) - this.mSystemInsets.d);
+        }
+        return onInsetsInternal;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onResume() {
+        super.onResume();
+        if (gg7.g1().getBoolean("view_animations", true)) {
+            return;
+        }
+        this.a.d.requestFocus();
+        pm.J3(this.a.d);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        if (z) {
+            pm.i3(new jf1(this, (byte) 0), 100L);
         }
     }
 
-    public final void b() {
-        StringBuilder sb = this.c;
-        int length = sb.length();
-        if (length > 0) {
-            sb.delete(length - 1, length);
-            ArrayList arrayList = this.a;
-            for (int size = arrayList.size() - 1; size >= 0; size--) {
-                kf1 kf1Var = (kf1) arrayList.get(size);
-                int i = kf1Var.c;
-                if (i != length) {
-                    return;
-                }
-                kf1Var.c = i - 1;
-            }
-        }
-    }
-
-    public final k63 c(int i) {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i2 >= arrayList.size()) {
-                break;
-            }
-            spannableStringBuilder.append((CharSequence) arrayList.get(i2));
-            spannableStringBuilder.append('\n');
-            i2++;
-        }
-        spannableStringBuilder.append((CharSequence) d());
-        if (spannableStringBuilder.length() == 0) {
-            return null;
-        }
-        int i3 = this.e + this.f;
-        int length = (32 - i3) - spannableStringBuilder.length();
-        int i4 = i3 - length;
-        int i5 = i;
-        if (i5 == Integer.MIN_VALUE) {
-            i5 = (this.g != 2 || (Math.abs(i4) >= 3 && length >= 0)) ? (this.g != 2 || i4 <= 0) ? 0 : 2 : 1;
-        }
-        float B = i5 != 1 ? i5 != 2 ? h50.B(i3, 32.0f, 0.8f, 0.1f) : h50.B(32 - length, 32.0f, 0.8f, 0.1f) : 0.5f;
-        int i6 = this.d;
-        if (i6 > 7) {
-            i6 -= 17;
-        } else if (this.g == 1) {
-            i6 -= this.h - 1;
-        }
-        return new k63(spannableStringBuilder, Layout.Alignment.ALIGN_NORMAL, null, null, i6, 1, TLObject.FLAG_31, B, i5, TLObject.FLAG_31, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, TLObject.FLAG_31, 0.0f, 0);
-    }
-
-    public final SpannableString d() {
-        int i;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.c);
-        int length = spannableStringBuilder.length();
-        int i2 = -1;
-        int i3 = -1;
-        int i4 = -1;
-        int i5 = -1;
-        int i6 = 0;
-        int i7 = 0;
-        boolean z = false;
-        while (true) {
-            ArrayList arrayList = this.a;
-            if (i6 >= arrayList.size()) {
-                break;
-            }
-            kf1 kf1Var = (kf1) arrayList.get(i6);
-            boolean z2 = kf1Var.b;
-            int i8 = kf1Var.a;
-            if (i8 != 8) {
-                if (i8 == 7) {
-                    z = true;
-                } else {
-                    i5 = mf1.B[i8];
-                    z = false;
-                }
-            }
-            int i9 = kf1Var.c;
-            i6++;
-            if (i9 != (i6 < arrayList.size() ? ((kf1) arrayList.get(i6)).c : length)) {
-                if (i2 == -1) {
-                    i = 33;
-                    if (z2) {
-                        i2 = i9;
-                    }
-                } else if (z2) {
-                    i = 33;
-                } else {
-                    i = 33;
-                    spannableStringBuilder.setSpan(new UnderlineSpan(), i2, i9, 33);
-                    i2 = -1;
-                }
-                if (i3 != -1) {
-                    if (!z) {
-                        spannableStringBuilder.setSpan(new StyleSpan(2), i3, i9, i);
-                        i3 = -1;
-                    }
-                } else if (z) {
-                    i3 = i9;
-                }
-                if (i5 != i4) {
-                    if (i4 != -1) {
-                        spannableStringBuilder.setSpan(new ForegroundColorSpan(i4), i7, i9, 33);
-                    }
-                    i4 = i5;
-                    i7 = i9;
-                }
-            }
-        }
-        if (i2 != -1 && i2 != length) {
-            spannableStringBuilder.setSpan(new UnderlineSpan(), i2, length, 33);
-        }
-        if (i3 != -1 && i3 != length) {
-            spannableStringBuilder.setSpan(new StyleSpan(2), i3, length, 33);
-        }
-        if (i7 != length && i4 != -1) {
-            spannableStringBuilder.setSpan(new ForegroundColorSpan(i4), i7, length, 33);
-        }
-        return new SpannableString(spannableStringBuilder);
-    }
-
-    public final boolean e() {
-        return this.a.isEmpty() && this.b.isEmpty() && this.c.length() == 0;
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

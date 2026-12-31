@@ -1,95 +1,19 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.Message;
-import android.os.Messenger;
-import android.os.RemoteException;
-import android.util.Log;
-import android.util.SparseArray;
-import java.util.ArrayDeque;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final /* synthetic */ class osh implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fdi b;
+public final class osh implements lw7 {
+    public static final osh a = new osh();
 
-    public /* synthetic */ osh(fdi fdiVar, byte b) {
-        this.a = b;
-        this.b = fdiVar;
+    static {
+        emg.o(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, new rwg(1)), 2)), 3)));
     }
 
-    private final void a() {
-        while (true) {
-            fdi fdiVar = this.b;
-            synchronized (fdiVar) {
-                if (fdiVar.a != 2) {
-                    return;
-                }
-                ArrayDeque arrayDeque = fdiVar.d;
-                if (arrayDeque.isEmpty()) {
-                    fdiVar.d();
-                    return;
-                }
-                ygi ygiVar = (ygi) arrayDeque.poll();
-                SparseArray sparseArray = fdiVar.e;
-                int i = ygiVar.a;
-                sparseArray.put(i, ygiVar);
-                ((ScheduledExecutorService) fdiVar.f.c).schedule(new trg((Object) fdiVar, (Object) ygiVar, (byte) 20), 30L, TimeUnit.SECONDS);
-                if (Log.isLoggable("MessengerIpcClient", 3)) {
-                    Log.d("MessengerIpcClient", "Sending ".concat(String.valueOf(ygiVar)));
-                }
-                cmi cmiVar = fdiVar.f;
-                Messenger messenger = fdiVar.b;
-                byte b = ygiVar.c;
-                Message obtain = Message.obtain();
-                obtain.what = b;
-                obtain.arg1 = i;
-                obtain.replyTo = messenger;
-                Bundle bundle = new Bundle();
-                bundle.putBoolean("oneWay", ygiVar.a());
-                bundle.putString("pkg", ((Context) cmiVar.b).getPackageName());
-                bundle.putBundle("data", ygiVar.d);
-                obtain.setData(bundle);
-                try {
-                    dfi dfiVar = fdiVar.c;
-                    Messenger messenger2 = (Messenger) dfiVar.a;
-                    if (messenger2 != null) {
-                        messenger2.send(obtain);
-                    } else {
-                        gtg gtgVar = (gtg) dfiVar.b;
-                        if (gtgVar == null) {
-                            throw new IllegalStateException("Both messengers are null");
-                        }
-                        gtgVar.a.send(obtain);
-                    }
-                } catch (RemoteException e) {
-                    fdiVar.b(e.getMessage());
-                }
-            }
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                fdi fdiVar = this.b;
-                synchronized (fdiVar) {
-                    if (fdiVar.a == 1) {
-                        fdiVar.b("Timed out while binding");
-                    }
-                }
-                return;
-            case 1:
-                a();
-                return;
-            default:
-                this.b.b("Service disconnected");
-                return;
-        }
+        throw null;
     }
 }

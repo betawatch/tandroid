@@ -1,30 +1,36 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class s4d extends TLObject {
-    public byte[] signature;
-    public int timestamp;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class s4d extends a2d {
+    public final /* synthetic */ byte a;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "walletOwnershipProof";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.timestamp = inputSerializedData.readInt32(z);
-        this.signature = inputSerializedData.readByteArray(z);
+        switch (this.a) {
+            case 0:
+                return "updateLoginToken";
+            case 1:
+                return "updateMasks";
+            default:
+                return "updateStarGiftCraftFail";
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1622985485);
-        outputSerializedData.writeInt32(this.timestamp);
-        outputSerializedData.writeByteArray(this.signature);
+        switch (this.a) {
+            case 0:
+                outputSerializedData.writeInt32(1448076945);
+                break;
+            case 1:
+                outputSerializedData.writeInt32(-1809079651);
+                break;
+            default:
+                outputSerializedData.writeInt32(-1408818108);
+                break;
+        }
     }
 }

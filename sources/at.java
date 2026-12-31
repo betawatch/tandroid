@@ -1,68 +1,62 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.Arrays;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class at extends ch9 implements ax7 {
-    public ArrayList i3;
-    public xb6 j3;
-    public int k3;
+public class at extends ImageView {
+    public Drawable a;
+    private Path b;
+    public int c;
+    public int d;
 
-    public final void I1() {
-        ArrayList arrayList = this.i3;
-        arrayList.clear();
-        arrayList.addAll(Arrays.asList(f96.values()));
-        if (mk7.w1(this.k3).R3()) {
-            int i = 0;
-            while (i < arrayList.size()) {
-                if (((f96) arrayList.get(i)).e) {
-                    arrayList.remove(i);
-                    i--;
-                }
-                i++;
-            }
-        }
-        getAdapter().f();
-        e0();
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            if (duh.a((f96) arrayList.get(i2))) {
-                this.j3.g1(i2, nm.M(16.0f));
-                return;
-            }
-        }
+    public at(Context context) {
+        super(context);
+        this.b = new Path();
+        this.c = pm.M(5.0f);
+        this.d = pm.M(42.0f);
     }
 
-    @Override // ax7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ex7.q5) {
-            I1();
+    @Override // android.view.View
+    public void draw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.b);
+        canvas.scale((this.d / getWidth()) + 1.0f, (this.d / getHeight()) + 1.0f, getWidth() / 2.0f, getHeight() / 2.0f);
+        super.draw(canvas);
+        canvas.restore();
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            int i = this.c;
+            drawable.setBounds(-i, -i, getWidth() + this.c, getHeight() + this.c);
+            this.a.draw(canvas);
         }
     }
 
-    @Override // ch9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        ex7.e().b(this, ex7.q5);
-    }
-
-    @Override // ch9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ex7.e().n(this, ex7.q5);
-    }
-
-    @Override // ch9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-    }
-
-    @Override // ch9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // android.view.View
     public final void onSizeChanged(int i, int i2, int i3, int i4) {
         super.onSizeChanged(i, i2, i3, i4);
-        e0();
+        this.b.rewind();
+        this.b.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min((getWidth() - getPaddingLeft()) - getPaddingRight(), (getHeight() - getPaddingTop()) - getPaddingBottom()) / 2.0f, Path.Direction.CW);
+    }
+
+    public void setBackgroundOuterPadding(int i) {
+        this.d = i;
+    }
+
+    public void setForeground(int i) {
+        this.a = getContext().getDrawable(i);
+        invalidate();
+    }
+
+    public void setOuterPadding(int i) {
+        this.c = i;
+    }
+
+    public void setPadding(int i) {
+        setPadding(i, i, i, i);
     }
 }

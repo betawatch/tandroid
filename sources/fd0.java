@@ -1,14 +1,37 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.q;
+import android.animation.ValueAnimator;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class fd0 extends q {
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(300.0f), TLObject.FLAG_30));
+public final class fd0 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ float a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ ld0 d;
+
+    public fd0(ld0 ld0Var, float f, float f2, boolean z) {
+        this.d = ld0Var;
+        this.a = f;
+        this.b = f2;
+        this.c = z;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        poa poaVar;
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        ld0 ld0Var = this.d;
+        ld0Var.Q = floatValue;
+        float V1 = pm.V1(this.a, this.b, floatValue);
+        poaVar = ((e) ld0Var).simpleActionBar;
+        poaVar.setTitlesAlpha(ld0Var.Q);
+        if (ld0Var.J && !this.c) {
+            ld0Var.w0(false, 1.0f - ld0Var.Q);
+        }
+        ld0Var.r.setTranslationY(V1);
+        ld0Var.y.setTranslationY(V1);
+        ld0Var.fragmentView.invalidate();
     }
 }

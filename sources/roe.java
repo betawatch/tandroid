@@ -1,102 +1,49 @@
 // default package
 
-import android.graphics.RecordingCanvas;
-import android.graphics.RectF;
-import android.graphics.RenderNode;
-import android.text.Layout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class roe {
-    public final RenderNode[] a = new RenderNode[10];
-    public final RectF[] b = new RectF[10];
-    public final RectF c = new RectF();
-    public int d;
-    public Layout e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
-    public boolean l;
-    public final /* synthetic */ soe m;
-
-    public roe(soe soeVar) {
-        this.m = soeVar;
-        for (int i = 0; i < 10; i++) {
-            this.a[i] = aw1.t();
-            this.b[i] = new RectF();
-        }
+public abstract class roe {
+    public static void a(mxc mxcVar) {
+        mxcVar.can_upgrade = TLObject.hasFlag(mxcVar.flags, 8);
     }
 
-    public final void a(pd2 pd2Var) {
-        int width = pd2Var.getWidth();
-        int height = pd2Var.getHeight();
-        this.h = pd2Var.getLeft();
-        this.i = pd2Var.getTop();
-        this.l = !apa.B0 || pd2Var.getMessageObject().c4();
-        for (int i = 0; i < 10; i++) {
-            RenderNode renderNode = this.a[i];
-            renderNode.setPosition(0, 0, width, height);
-            RecordingCanvas beginRecording = renderNode.beginRecording(width, height);
-            pd2Var.P6 = this.m.a[i];
-            if (i == 0 || i == 7) {
-                pd2Var.N0(beginRecording, true, false);
-            } else {
-                try {
-                    pd2Var.draw(beginRecording);
-                } catch (Throwable th) {
-                    pd2Var.P6 = 511;
-                    renderNode.endRecording();
-                    throw th;
+    public static TLRPC.Document b(fwc fwcVar) {
+        TLRPC.Document document = fwcVar.sticker;
+        if (document != null) {
+            return document;
+        }
+        ArrayList<hwc> arrayList = fwcVar.attributes;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            hwc hwcVar = arrayList.get(i);
+            i++;
+            hwc hwcVar2 = hwcVar;
+            if (hwcVar2 instanceof vwc) {
+                return ((vwc) hwcVar2).document;
+            }
+        }
+        return null;
+    }
+
+    public static wk c(fwc fwcVar, xk xkVar) {
+        ArrayList<xxc> arrayList = fwcVar.resell_amount;
+        if (arrayList != null) {
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                xxc xxcVar = arrayList.get(i);
+                i++;
+                xxc xxcVar2 = xxcVar;
+                if ((xxcVar2 instanceof zxc ? xk.b : xk.a) == xkVar) {
+                    return wk.m(xxcVar2);
                 }
             }
-            pd2Var.P6 = 511;
-            renderNode.endRecording();
-            RectF rectF = this.b[i];
-            switch (i) {
-                case 0:
-                    if (pd2Var.U1(false) != null) {
-                        rectF.set(pd2Var.U1(false).getBounds());
-                        break;
-                    } else {
-                        rectF.setEmpty();
-                        break;
-                    }
-                case 1:
-                    rectF.set(pd2Var.Q6.a);
-                    break;
-                case 2:
-                    rectF.set(pd2Var.Q6.b);
-                    this.e = pd2Var.Q6.h;
-                    break;
-                case 3:
-                    rectF.set(pd2Var.Q6.c);
-                    break;
-                case 4:
-                    rectF.set(pd2Var.Q6.d);
-                    break;
-                case 5:
-                    this.j = Float.isNaN(pd2Var.Q6.i.x) ? pd2Var.r0 : pd2Var.Q6.i.x;
-                    this.k = Float.isNaN(pd2Var.Q6.i.y) ? pd2Var.x0 : pd2Var.Q6.i.y;
-                    break;
-                case 6:
-                    rectF.set(pd2Var.Q6.e);
-                    break;
-                case 8:
-                    this.c.set(pd2Var.Q6.f);
-                    this.d = pd2Var.Q6.g;
-                    break;
-            }
         }
-    }
-
-    public final void b(int i) {
-        float primaryHorizontal = this.e.getPrimaryHorizontal(0);
-        float primaryHorizontal2 = this.e.getPrimaryHorizontal(i);
-        float lineLeft = this.b[2].left - this.e.getLineLeft(0);
-        this.f = Math.min(primaryHorizontal, primaryHorizontal2) + lineLeft;
-        this.g = Math.max(primaryHorizontal, primaryHorizontal2) + lineLeft;
+        return wk.j(0L, xkVar);
     }
 }

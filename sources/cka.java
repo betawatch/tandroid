@@ -1,23 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public interface cka {
-    void B(aja ajaVar);
+import androidx.recyclerview.widget.RecyclerView;
 
-    void C(aja ajaVar, boolean z);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class cka extends hc9 {
+    public final /* synthetic */ vja a;
+    public final /* synthetic */ wja b;
+    public final /* synthetic */ tla c;
 
-    void D(aja ajaVar, int i);
+    public cka(tla tlaVar, vja vjaVar, wja wjaVar) {
+        this.c = tlaVar;
+        this.a = vjaVar;
+        this.b = wjaVar;
+    }
 
-    void T(aja ajaVar, int i);
+    @Override // hc9
+    public final void a(RecyclerView recyclerView, int i) {
+        this.c.U0 = i != 0;
+    }
 
-    void g(aja ajaVar, int i);
-
-    void k(aja ajaVar);
-
-    void n0(aja ajaVar, String str);
-
-    void o0(aja ajaVar, String str);
-
-    void s(aja ajaVar, int i);
+    @Override // hc9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        int i3;
+        int i4;
+        tla tlaVar = this.c;
+        kla[] klaVarArr = tlaVar.i1;
+        wja wjaVar = this.b;
+        vja vjaVar = this.a;
+        tlaVar.A(vjaVar, (rb9) recyclerView, wjaVar);
+        if (i2 != 0 && ((i4 = tlaVar.b0[0].y) == 0 || i4 == 5)) {
+            klaVarArr[0].a.isEmpty();
+        }
+        if (i2 != 0 && ((i3 = vjaVar.y) == 0 || tla.n0(i3))) {
+            tla.t1(vjaVar, klaVarArr, true);
+        }
+        vjaVar.h.S0(true);
+        if (vjaVar.H != null) {
+            vjaVar.invalidate();
+        }
+    }
 }

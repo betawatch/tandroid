@@ -7,17 +7,16 @@ import j$.time.temporal.Temporal;
 import j$.util.Objects;
 import j$.util.Optional;
 import j$.util.Spliterator;
-import j$.util.a1;
 import j$.util.b0;
 import j$.util.c0;
 import j$.util.d0;
 import j$.util.e0;
 import j$.util.i0;
 import j$.util.m0;
+import j$.util.t1;
 import j$.util.u0;
-import j$.util.u1;
-import j$.util.x0;
 import j$.util.y;
+import j$.util.z0;
 import java.text.SimpleDateFormat;
 import java.util.AbstractMap;
 import java.util.Calendar;
@@ -36,19 +35,19 @@ import java.util.function.DoubleConsumer;
 import java.util.function.IntConsumer;
 import java.util.function.LongConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
 public abstract /* synthetic */ class a {
-    public static boolean A(a1 a1Var, Consumer consumer) {
+    public static boolean A(z0 z0Var, Consumer consumer) {
         if (consumer instanceof LongConsumer) {
-            return a1Var.tryAdvance((LongConsumer) consumer);
+            return z0Var.tryAdvance((LongConsumer) consumer);
         }
-        if (u1.a) {
-            u1.a(a1Var.getClass(), "{0} calling Spliterator.OfLong.tryAdvance((LongConsumer) action::accept)");
+        if (t1.a) {
+            t1.a(z0Var.getClass(), "{0} calling Spliterator.OfLong.tryAdvance((LongConsumer) action::accept)");
             throw null;
         }
         Objects.requireNonNull(consumer);
-        return a1Var.tryAdvance((LongConsumer) new m0(consumer, (byte) 0));
+        return z0Var.tryAdvance((LongConsumer) new m0(consumer, (byte) 0));
     }
 
     public static String B(long j, String str, Locale locale) {
@@ -305,8 +304,8 @@ public abstract /* synthetic */ class a {
         if (consumer instanceof DoubleConsumer) {
             u0Var.forEachRemaining((DoubleConsumer) consumer);
         } else {
-            if (u1.a) {
-                u1.a(u0Var.getClass(), "{0} calling Spliterator.OfDouble.forEachRemaining((DoubleConsumer) action::accept)");
+            if (t1.a) {
+                t1.a(u0Var.getClass(), "{0} calling Spliterator.OfDouble.forEachRemaining((DoubleConsumer) action::accept)");
                 throw null;
             }
             Objects.requireNonNull(consumer);
@@ -314,29 +313,29 @@ public abstract /* synthetic */ class a {
         }
     }
 
-    public static void i(x0 x0Var, Consumer consumer) {
+    public static void i(Spliterator.OfInt ofInt, Consumer consumer) {
         if (consumer instanceof IntConsumer) {
-            x0Var.forEachRemaining((IntConsumer) consumer);
+            ofInt.forEachRemaining((IntConsumer) consumer);
         } else {
-            if (u1.a) {
-                u1.a(x0Var.getClass(), "{0} calling Spliterator.OfInt.forEachRemaining((IntConsumer) action::accept)");
+            if (t1.a) {
+                t1.a(ofInt.getClass(), "{0} calling Spliterator.OfInt.forEachRemaining((IntConsumer) action::accept)");
                 throw null;
             }
             Objects.requireNonNull(consumer);
-            x0Var.forEachRemaining((IntConsumer) new i0(consumer, (byte) 0));
+            ofInt.forEachRemaining((IntConsumer) new i0(consumer, (byte) 0));
         }
     }
 
-    public static void j(a1 a1Var, Consumer consumer) {
+    public static void j(z0 z0Var, Consumer consumer) {
         if (consumer instanceof LongConsumer) {
-            a1Var.forEachRemaining((LongConsumer) consumer);
+            z0Var.forEachRemaining((LongConsumer) consumer);
         } else {
-            if (u1.a) {
-                u1.a(a1Var.getClass(), "{0} calling Spliterator.OfLong.forEachRemaining((LongConsumer) action::accept)");
+            if (t1.a) {
+                t1.a(z0Var.getClass(), "{0} calling Spliterator.OfLong.forEachRemaining((LongConsumer) action::accept)");
                 throw null;
             }
             Objects.requireNonNull(consumer);
-            a1Var.forEachRemaining((LongConsumer) new m0(consumer, (byte) 0));
+            z0Var.forEachRemaining((LongConsumer) new m0(consumer, (byte) 0));
         }
     }
 
@@ -423,24 +422,24 @@ public abstract /* synthetic */ class a {
         if (consumer instanceof DoubleConsumer) {
             return u0Var.tryAdvance((DoubleConsumer) consumer);
         }
-        if (u1.a) {
-            u1.a(u0Var.getClass(), "{0} calling Spliterator.OfDouble.tryAdvance((DoubleConsumer) action::accept)");
+        if (t1.a) {
+            t1.a(u0Var.getClass(), "{0} calling Spliterator.OfDouble.tryAdvance((DoubleConsumer) action::accept)");
             throw null;
         }
         Objects.requireNonNull(consumer);
         return u0Var.tryAdvance((DoubleConsumer) new e0(consumer, (byte) 0));
     }
 
-    public static boolean z(x0 x0Var, Consumer consumer) {
+    public static boolean z(Spliterator.OfInt ofInt, Consumer consumer) {
         if (consumer instanceof IntConsumer) {
-            return x0Var.tryAdvance((IntConsumer) consumer);
+            return ofInt.tryAdvance((IntConsumer) consumer);
         }
-        if (u1.a) {
-            u1.a(x0Var.getClass(), "{0} calling Spliterator.OfInt.tryAdvance((IntConsumer) action::accept)");
+        if (t1.a) {
+            t1.a(ofInt.getClass(), "{0} calling Spliterator.OfInt.tryAdvance((IntConsumer) action::accept)");
             throw null;
         }
         Objects.requireNonNull(consumer);
-        return x0Var.tryAdvance((IntConsumer) new i0(consumer, (byte) 0));
+        return ofInt.tryAdvance((IntConsumer) new i0(consumer, (byte) 0));
     }
 
     public final int characteristics() {

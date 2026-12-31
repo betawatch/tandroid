@@ -1,76 +1,171 @@
 // default package
 
-import android.os.Bundle;
-import java.util.HashSet;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class h47 {
-    public static final ija f;
-    public static final ija g;
-    public static final dq8 h;
-    public static final dq8 i;
-    public final ija a;
-    public final dq8 b;
-    public final fv5 c;
-    public final fv5 d;
-    public final Bundle e;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class h47 extends FrameLayout {
+    public final nd0 a;
+    public final wf0 b;
+    public final kpa c;
+    public final kpa d;
+    public csb e;
+    public boolean f;
 
-    static {
-        int i2;
-        HashSet hashSet = new HashSet();
-        gj9 gj9Var = hja.d;
-        int i3 = 0;
-        while (true) {
-            int i4 = gj9Var.d;
-            i2 = gj9Var.d;
-            if (i3 >= i4) {
-                break;
+    /* JADX WARN: Multi-variable type inference failed */
+    public h47(Context context, final i47 i47Var, boolean z) {
+        super(context);
+        int i;
+        float f;
+        this.a = new nd0((wue) null);
+        wf0 wf0Var = new wf0(getContext());
+        this.b = wf0Var;
+        kpa kpaVar = new kpa(getContext());
+        this.c = kpaVar;
+        kpa kpaVar2 = new kpa(getContext());
+        this.d = kpaVar2;
+        wf0Var.setRoundRadius(pm.M(23.0f));
+        addView(wf0Var, g2i.d(46, 46.0f, rf6.a0 ? 5 : 3, 12.0f, 8.0f, 12.0f, 0.0f));
+        kpaVar.setGravity(rf6.a0 ? 5 : 3);
+        final byte b = 1;
+        kpaVar.setMaxLines(1);
+        bwe.W(kpaVar, ave.A6, null);
+        kpaVar.setTextSize(17);
+        kpaVar.setTypeface(pm.o());
+        boolean z2 = rf6.a0;
+        addView(kpaVar, g2i.d(-1, -2.0f, 48, z2 ? 12.0f : 74.0f, 12.0f, z2 ? 74.0f : 12.0f, 0.0f));
+        kpaVar2.setGravity(rf6.a0 ? 5 : 3);
+        kpaVar2.setMaxLines(1);
+        bwe.W(kpaVar2, ave.s6, null);
+        kpaVar2.setTextSize(14);
+        boolean z3 = rf6.a0;
+        addView(kpaVar2, g2i.d(-1, -2.0f, 48, z3 ? 12.0f : 74.0f, 36.0f, z3 ? 74.0f : 12.0f, 0.0f));
+        int M = pm.M(17.0f);
+        TextView textView = new TextView(getContext());
+        Object[] objArr = 0;
+        textView.setBackground(sue.f(ave.xi, 16.0f));
+        textView.setGravity((rf6.a0 ? 5 : 3) | 16);
+        textView.setMaxLines(1);
+        textView.setPadding(M, 0, M, 0);
+        textView.setText(rf6.M0(z ? 2131754371 : 2131754366, null));
+        bwe.X(textView, ave.Bi, null);
+        textView.setTextSize(14.0f);
+        textView.setTypeface(pm.o());
+        final Object[] objArr2 = objArr == true ? 1 : 0;
+        textView.setOnClickListener(new View.OnClickListener(this) { // from class: g47
+            public final /* synthetic */ h47 b;
+
+            {
+                this.b = this;
             }
-            hashSet.add(new hja(((Integer) gj9Var.get(i3)).intValue()));
-            i3++;
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b2 = objArr2;
+                i47 i47Var2 = i47Var;
+                h47 h47Var = this.b;
+                switch (b2) {
+                    case 0:
+                        csb csbVar = h47Var.e;
+                        if (csbVar != null) {
+                            i47Var2.d(csbVar, true);
+                            break;
+                        }
+                        break;
+                    default:
+                        csb csbVar2 = h47Var.e;
+                        if (csbVar2 != null) {
+                            i47Var2.d(csbVar2, false);
+                            break;
+                        }
+                        break;
+                }
+            }
+        });
+        boolean z4 = rf6.a0;
+        if (z4) {
+            i = 5;
+            f = 0.0f;
+        } else {
+            i = 3;
+            f = 73.0f;
         }
-        gj9 gj9Var2 = hja.e;
-        for (int i5 = 0; i5 < gj9Var2.d; i5++) {
-            hashSet.add(new hja(((Integer) gj9Var2.get(i5)).intValue()));
-        }
-        f = new ija(hashSet);
-        HashSet hashSet2 = new HashSet();
-        for (int i6 = 0; i6 < i2; i6++) {
-            hashSet2.add(new hja(((Integer) gj9Var.get(i6)).intValue()));
-        }
-        g = new ija(hashSet2);
-        xa8 xa8Var = new xa8((byte) 22);
-        gj9 gj9Var3 = hja.f;
-        xa8Var.r(gj9Var3);
-        xa8Var.r(hja.g);
-        xa8Var.r(hja.d);
-        xa8Var.r(hja.e);
-        new ija((HashSet) xa8Var.b);
-        HashSet hashSet3 = new HashSet();
-        for (int i7 = 0; i7 < gj9Var3.d; i7++) {
-            hashSet3.add(new hja(((Integer) gj9Var3.get(i7)).intValue()));
-        }
-        for (int i8 = 0; i8 < i2; i8++) {
-            hashSet3.add(new hja(((Integer) gj9Var.get(i8)).intValue()));
-        }
-        new ija(hashSet3);
-        cq8 cq8Var = new cq8();
-        dp4 dp4Var = cq8.b;
-        f51 f51Var = cq8Var.a;
-        f51Var.e(dp4Var);
-        f51Var.e(cq8.c);
-        h = cq8Var.b();
-        cq8 cq8Var2 = new cq8();
-        cq8Var2.a.e(dp4Var);
-        i = cq8Var2.b();
+        addView(textView, g2i.d(-2, 32.0f, i, f, 62.0f, z4 ? 73.0f : 0.0f, 0.0f));
+        float e = qp8.e(textView, textView.getPaint()) + (M << 1);
+        TextView textView2 = new TextView(getContext());
+        int M2 = pm.M(16.0f);
+        textView2.setBackground(ave.h0(M2, M2, M2, M2, 0, ave.v0(null, ave.c6, false), -16777216));
+        textView2.setGravity((rf6.a0 ? 5 : 3) | 16);
+        textView2.setMaxLines(1);
+        textView2.setPadding(M, 0, M, 0);
+        textView2.setText(rf6.M0(2131751292, null));
+        bwe.X(textView2, ave.h6, null);
+        textView2.setTextSize(14.0f);
+        textView2.setTypeface(pm.o());
+        textView2.setOnClickListener(new View.OnClickListener(this) { // from class: g47
+            public final /* synthetic */ h47 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b2 = b;
+                i47 i47Var2 = i47Var;
+                h47 h47Var = this.b;
+                switch (b2) {
+                    case 0:
+                        csb csbVar = h47Var.e;
+                        if (csbVar != null) {
+                            i47Var2.d(csbVar, true);
+                            break;
+                        }
+                        break;
+                    default:
+                        csb csbVar2 = h47Var.e;
+                        if (csbVar2 != null) {
+                            i47Var2.d(csbVar2, false);
+                            break;
+                        }
+                        break;
+                }
+            }
+        });
+        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-2, pm.M(32.0f), rf6.a0 ? 5 : 3);
+        layoutParams.topMargin = pm.M(62.0f);
+        layoutParams.leftMargin = rf6.a0 ? 0 : (int) (pm.M(79.0f) + e);
+        layoutParams.rightMargin = rf6.a0 ? (int) (e + pm.M(79.0f)) : 0;
+        addView(textView2, layoutParams);
     }
 
-    public h47(ija ijaVar, dq8 dq8Var, fv5 fv5Var, fv5 fv5Var2, Bundle bundle) {
-        this.a = ijaVar;
-        this.b = dq8Var;
-        this.c = fv5Var;
-        this.d = fv5Var2;
-        this.e = bundle;
+    public wf0 getAvatarImageView() {
+        return this.b;
+    }
+
+    public csb getImporter() {
+        return this.e;
+    }
+
+    public String getStatus() {
+        return this.d.getText().toString();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.f) {
+            canvas.drawLine(rf6.a0 ? 0.0f : pm.M(72.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (rf6.a0 ? pm.M(72.0f) : 0), getMeasuredHeight() - 1, ave.h0);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(107.0f), TLObject.FLAG_30));
     }
 }

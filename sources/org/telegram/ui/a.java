@@ -6,7 +6,7 @@ import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
 public final class a extends FrameLayout {
     public final /* synthetic */ l a;
@@ -46,7 +46,7 @@ public final class a extends FrameLayout {
                 if (translationX != 0) {
                     k[] kVarArr2 = lVar.y0;
                     if (view == kVarArr2[0]) {
-                        float max = Math.max(0.0f, Math.min((measuredWidth - translationX) / nm.M(20.0f), 1.0f));
+                        float max = Math.max(0.0f, Math.min((measuredWidth - translationX) / pm.M(20.0f), 1.0f));
                         Drawable drawable = lVar.q0;
                         drawable.setBounds(translationX - drawable.getIntrinsicWidth(), view.getTop(), translationX, view.getBottom());
                         lVar.q0.setAlpha((int) (max * 255.0f));

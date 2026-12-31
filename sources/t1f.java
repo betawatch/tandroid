@@ -1,36 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class t1f implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nbf b;
-    public final /* synthetic */ String c;
-
-    public /* synthetic */ t1f(nbf nbfVar, String str, byte b) {
-        this.a = b;
-        this.b = nbfVar;
-        this.c = str;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public enum t1f extends s3f {
+    public t1f() {
+        super("ScriptDataEscapedLessthanSign", 24);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        nbf nbfVar = this.b;
-        switch (b) {
-            case 0:
-                nbfVar.a(str, Boolean.FALSE);
-                break;
-            case 1:
-                nbfVar.a(null, str);
-                break;
-            case 2:
-                nbfVar.a(null, str);
-                break;
-            default:
-                nbfVar.a(null, str);
-                break;
+    @Override // s3f
+    public final void c(c1f c1fVar, fl1 fl1Var) {
+        if (fl1Var.o()) {
+            c1fVar.e();
+            c1fVar.h.append(fl1Var.i());
+            c1fVar.h("<" + fl1Var.i());
+            c1fVar.a(s3f.U);
+            return;
+        }
+        if (fl1Var.m('/')) {
+            c1fVar.e();
+            c1fVar.a(s3f.S);
+        } else {
+            c1fVar.f('<');
+            c1fVar.c = s3f.O;
         }
     }
 }

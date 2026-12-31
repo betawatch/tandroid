@@ -1,49 +1,73 @@
 // default package
 
-import android.graphics.PointF;
-import java.util.Locale;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import android.content.Context;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class xza {
-    public static final Pattern a = Pattern.compile("\\{([^}]*)\\}");
-    public static final Pattern b;
-    public static final Pattern c;
-    public static final Pattern d;
+public final /* synthetic */ class xza implements yjf {
+    public final /* synthetic */ l0b a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ boolean[] c;
+    public final /* synthetic */ yjf d;
+    public final /* synthetic */ Context e;
+    public final /* synthetic */ wue f;
+    public final /* synthetic */ boolean g;
+    public final /* synthetic */ String h;
+    public final /* synthetic */ z77 i;
+    public final /* synthetic */ g2c j;
+    public final /* synthetic */ kqd k;
+    public final /* synthetic */ int l;
+    public final /* synthetic */ long m;
 
-    static {
-        String str = lbf.a;
-        Locale locale = Locale.US;
-        b = Pattern.compile(String.format(locale, "\\\\pos\\((%1$s),(%1$s)\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
-        c = Pattern.compile(String.format(locale, "\\\\move\\(%1$s,%1$s,(%1$s),(%1$s)(?:,%1$s,%1$s)?\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
-        d = Pattern.compile("\\\\an(\\d+)");
+    public /* synthetic */ xza(l0b l0bVar, long j, boolean[] zArr, yjf yjfVar, Context context, wue wueVar, boolean z, String str, z77 z77Var, g2c g2cVar, kqd kqdVar, int i, long j2) {
+        this.a = l0bVar;
+        this.b = j;
+        this.c = zArr;
+        this.d = yjfVar;
+        this.e = context;
+        this.f = wueVar;
+        this.g = z;
+        this.h = str;
+        this.i = z77Var;
+        this.j = g2cVar;
+        this.k = kqdVar;
+        this.l = i;
+        this.m = j2;
     }
 
-    public static PointF a(String str) {
-        String group;
-        String group2;
-        Matcher matcher = b.matcher(str);
-        Matcher matcher2 = c.matcher(str);
-        boolean find = matcher.find();
-        boolean find2 = matcher2.find();
-        if (find) {
-            if (find2) {
-                tgg.f("SsaStyle.Overrides", "Override has both \\pos(x,y) and \\move(x1,y1,x2,y2); using \\pos values. override='" + str + "'");
-            }
-            group = matcher.group(1);
-            group2 = matcher.group(2);
-        } else {
-            if (!find2) {
-                return null;
-            }
-            group = matcher2.group(1);
-            group2 = matcher2.group(2);
+    @Override // yjf
+    public final void a(Object obj) {
+        yjf yjfVar = (yjf) obj;
+        l0b l0bVar = this.a;
+        long j = l0bVar.f.amount;
+        long j2 = this.b;
+        boolean[] zArr = this.c;
+        yjf yjfVar2 = this.d;
+        z77 z77Var = this.i;
+        g2c g2cVar = this.j;
+        kqd kqdVar = this.k;
+        int i = this.l;
+        if (j >= j2) {
+            l0bVar.Y(z77Var, g2cVar, kqdVar, new xya(l0bVar, i, yjfVar, zArr, yjfVar2));
+            return;
         }
-        group.getClass();
-        float parseFloat = Float.parseFloat(group.trim());
-        group2.getClass();
-        return new PointF(parseFloat, Float.parseFloat(group2.trim()));
+        boolean n5 = gg7.w1(l0bVar.a).n5();
+        Context context = this.e;
+        wue wueVar = this.f;
+        if (n5) {
+            boolean[] zArr2 = {false};
+            c2b c2bVar = new c2b(context, wueVar, j2, this.g ? 9 : 0, this.h, new ey1(l0bVar, zArr2, z77Var, g2cVar, kqdVar, zArr, i, yjfVar2, yjfVar), this.m);
+            c2bVar.setOnDismissListener(new sv0(l0bVar, yjfVar, zArr2, zArr, yjfVar2, (byte) 3));
+            c2bVar.show();
+            return;
+        }
+        if (yjfVar != null) {
+            yjfVar.a(Boolean.FALSE);
+        }
+        if (!zArr[0] && yjfVar2 != null) {
+            yjfVar2.a("cancelled");
+            zArr[0] = true;
+        }
+        l0b.d0(context, wueVar);
     }
 }

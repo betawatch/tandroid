@@ -1,30 +1,48 @@
 // default package
 
-import android.content.ClipboardManager;
-import org.telegram.ui.ActionBar.e;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class s79 implements ClipboardManager.OnPrimaryClipChangedListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e b;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public abstract class s79 {
+    public static final String a;
 
-    public /* synthetic */ s79(e eVar, byte b) {
-        this.a = b;
-        this.b = eVar;
+    static {
+        String str = pjf.a;
+        a = "0";
     }
 
-    @Override // android.content.ClipboardManager.OnPrimaryClipChangedListener
-    public final void onPrimaryClipChanged() {
-        byte b = this.a;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                ((w79) eVar).k0();
-                break;
-            default:
-                ((pvf) eVar).s0(true);
-                break;
+    public static s79 a(Bundle bundle) {
+        String str = a;
+        int i = bundle.getInt(str, -1);
+        if (i == 0) {
+            String str2 = gj5.d;
+            a7i.f(bundle.getInt(str, -1) == 0);
+            return bundle.getBoolean(gj5.d, false) ? new gj5(bundle.getBoolean(gj5.e, false)) : new gj5();
         }
+        if (i == 1) {
+            String str3 = dc8.c;
+            a7i.f(bundle.getInt(str, -1) == 1);
+            float f = bundle.getFloat(dc8.c, -1.0f);
+            return f == -1.0f ? new dc8() : new dc8(f);
+        }
+        if (i == 2) {
+            String str4 = hya.d;
+            a7i.f(bundle.getInt(str, -1) == 2);
+            int i2 = bundle.getInt(hya.d, 5);
+            float f2 = bundle.getFloat(hya.e, -1.0f);
+            return f2 == -1.0f ? new hya(i2) : new hya(i2, f2);
+        }
+        if (i != 3) {
+            qf6.j(loa.k(i, "Unknown RatingType: "));
+            return null;
+        }
+        String str5 = fye.d;
+        a7i.f(bundle.getInt(str, -1) == 3);
+        return bundle.getBoolean(fye.d, false) ? new fye(bundle.getBoolean(fye.e, false)) : new fye();
     }
+
+    public abstract boolean b();
+
+    public abstract Bundle c();
 }

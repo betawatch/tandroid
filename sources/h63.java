@@ -1,16 +1,16 @@
 // default package
 
-import android.hardware.biometrics.BiometricPrompt;
-import android.security.identity.IdentityCredential;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public abstract class h63 {
-    public static BiometricPrompt.CryptoObject a(IdentityCredential identityCredential) {
-        return new BiometricPrompt.CryptoObject(identityCredential);
-    }
-
-    public static IdentityCredential b(BiometricPrompt.CryptoObject cryptoObject) {
-        return cryptoObject.getIdentityCredential();
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class h63 extends bf {
+    @Override // bf
+    public final int f(int i) {
+        if (i == ave.b5) {
+            return -14277082;
+        }
+        if (i == ave.d5 || i == ave.B5 || i == ave.u5) {
+            return -1;
+        }
+        return ave.u0(i, this.S0);
     }
 }

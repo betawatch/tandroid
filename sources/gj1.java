@@ -1,277 +1,377 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Color;
-import android.net.Uri;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import java.io.File;
-import java.io.FileInputStream;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.Cells.f;
+import android.util.Log;
+import java.util.List;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class gj1 extends bh9 {
-    public final /* synthetic */ int c;
-    public final /* synthetic */ ule d;
-    public final /* synthetic */ ij1 e;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class gj1 extends ajb implements vu4 {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public gj1(ij1 ij1Var, int i, ule uleVar) {
-        this.e = ij1Var;
-        this.c = i;
-        this.d = uleVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ gj1(Object obj, Object obj2, hx2 hx2Var, byte b) {
+        super(2, hx2Var);
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
     }
 
-    @Override // bh9
-    public final boolean D(ci9 ci9Var) {
-        return true;
+    @Override // ih0
+    public final hx2 create(Object obj, hx2 hx2Var) {
+        byte b = this.a;
+        Object obj2 = this.d;
+        switch (b) {
+            case 0:
+                gj1 gj1Var = new gj1((hj1) obj2, hx2Var, (byte) 0);
+                gj1Var.c = obj;
+                return gj1Var;
+            case 1:
+                gj1 gj1Var2 = new gj1((hj1) obj2, hx2Var, (byte) 1);
+                gj1Var2.c = obj;
+                return gj1Var2;
+            case 2:
+                gj1 gj1Var3 = new gj1((j8a) obj2, hx2Var, (byte) 2);
+                gj1Var3.c = obj;
+                return gj1Var3;
+            case 3:
+                gj1 gj1Var4 = new gj1((List) obj2, hx2Var, (byte) 3);
+                gj1Var4.c = obj;
+                return gj1Var4;
+            case 4:
+                return new gj1((vu4) this.c, (w63) obj2, hx2Var, (byte) 4);
+            case 5:
+                gj1 gj1Var5 = new gj1((a93) obj2, hx2Var, (byte) 5);
+                gj1Var5.c = obj;
+                return gj1Var5;
+            case 6:
+                return new gj1((ty5) this.c, (hu4) obj2, hx2Var, (byte) 6);
+            case 7:
+                gj1 gj1Var6 = new gj1((ne9) obj2, hx2Var, (byte) 7);
+                gj1Var6.c = obj;
+                return gj1Var6;
+            default:
+                gj1 gj1Var7 = new gj1((uo4) obj2, hx2Var, (byte) 8);
+                gj1Var7.c = obj;
+                return gj1Var7;
+        }
     }
 
-    @Override // gh9
-    public final int b() {
-        return this.e.c.size();
+    @Override // vu4
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        fgf fgfVar = fgf.a;
+        switch (b) {
+            case 0:
+                return ((gj1) create((vt8) obj, (hx2) obj2)).invokeSuspend(fgfVar);
+            case 1:
+                return ((gj1) create((uo4) obj, (hx2) obj2)).invokeSuspend(fgfVar);
+            case 2:
+                return ((gj1) create((cy2) obj, (hx2) obj2)).invokeSuspend(fgfVar);
+            case 3:
+                return ((gj1) create((d83) obj, (hx2) obj2)).invokeSuspend(fgfVar);
+            case 4:
+                return ((gj1) create((cy2) obj, (hx2) obj2)).invokeSuspend(fgfVar);
+            case 5:
+                return ((gj1) create((u67) obj, (hx2) obj2)).invokeSuspend(fgfVar);
+            case 6:
+                return ((gj1) create((cy2) obj, (hx2) obj2)).invokeSuspend(fgfVar);
+            case 7:
+                return ((gj1) create((JSONObject) obj, (hx2) obj2)).invokeSuspend(fgfVar);
+            default:
+                return ((gj1) create(obj, (hx2) obj2)).invokeSuspend(fgfVar);
+        }
     }
 
-    /* JADX WARN: Can't wrap try/catch for region: R(10:(2:48|49)|(15:51|52|53|(1:57)|58|(1:62)|63|(1:67)|68|69|(1:71)|72|(1:74)|75|(1:77))|82|68|69|(0)|72|(0)|75|(0)) */
-    /* JADX WARN: Removed duplicated region for block: B:149:0x02c8  */
-    /* JADX WARN: Removed duplicated region for block: B:71:0x0166 A[Catch: Exception -> 0x0170, all -> 0x0247, TRY_LEAVE, TryCatch #0 {Exception -> 0x0170, blocks: (B:69:0x015a, B:71:0x0166), top: B:68:0x015a }] */
-    /* JADX WARN: Removed duplicated region for block: B:74:0x017c A[Catch: all -> 0x0247, TryCatch #4 {all -> 0x0247, blocks: (B:25:0x006e, B:27:0x007b, B:29:0x009e, B:31:0x00aa, B:34:0x00ae, B:36:0x00b1, B:40:0x00bd, B:38:0x00c1, B:42:0x00c6, B:49:0x00d2, B:53:0x00e2, B:55:0x00fa, B:57:0x0104, B:58:0x0113, B:60:0x011b, B:62:0x0125, B:63:0x0135, B:65:0x013d, B:67:0x0147, B:69:0x015a, B:71:0x0166, B:72:0x0170, B:74:0x017c, B:75:0x0186, B:77:0x018a, B:45:0x0223, B:47:0x022c, B:85:0x0194, B:130:0x019e, B:133:0x023a, B:87:0x01a5, B:89:0x01ae, B:91:0x01bb, B:93:0x01bf, B:95:0x01c3, B:97:0x01c7, B:99:0x01cb, B:101:0x01cf, B:103:0x01db, B:107:0x01e4, B:108:0x01fa, B:110:0x01fe, B:111:0x0201, B:113:0x0205, B:114:0x0208, B:116:0x020c, B:117:0x020f, B:119:0x0213, B:120:0x0216, B:122:0x021a, B:123:0x021d, B:125:0x0221, B:127:0x01e9, B:128:0x01f2), top: B:24:0x006e, inners: #3 }] */
-    /* JADX WARN: Removed duplicated region for block: B:77:0x018a A[Catch: all -> 0x0247, TryCatch #4 {all -> 0x0247, blocks: (B:25:0x006e, B:27:0x007b, B:29:0x009e, B:31:0x00aa, B:34:0x00ae, B:36:0x00b1, B:40:0x00bd, B:38:0x00c1, B:42:0x00c6, B:49:0x00d2, B:53:0x00e2, B:55:0x00fa, B:57:0x0104, B:58:0x0113, B:60:0x011b, B:62:0x0125, B:63:0x0135, B:65:0x013d, B:67:0x0147, B:69:0x015a, B:71:0x0166, B:72:0x0170, B:74:0x017c, B:75:0x0186, B:77:0x018a, B:45:0x0223, B:47:0x022c, B:85:0x0194, B:130:0x019e, B:133:0x023a, B:87:0x01a5, B:89:0x01ae, B:91:0x01bb, B:93:0x01bf, B:95:0x01c3, B:97:0x01c7, B:99:0x01cb, B:101:0x01cf, B:103:0x01db, B:107:0x01e4, B:108:0x01fa, B:110:0x01fe, B:111:0x0201, B:113:0x0205, B:114:0x0208, B:116:0x020c, B:117:0x020f, B:119:0x0213, B:120:0x0216, B:122:0x021a, B:123:0x021d, B:125:0x0221, B:127:0x01e9, B:128:0x01f2), top: B:24:0x006e, inners: #3 }] */
-    @Override // gh9
+    /* JADX WARN: Code restructure failed: missing block: B:174:0x0253, code lost:
+    
+        if (r0 == r6) goto L148;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:175:0x0260, code lost:
+    
+        r0 = r2;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:181:0x025e, code lost:
+    
+        if (r0 != r6) goto L147;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x00d0  */
+    /* JADX WARN: Removed duplicated region for block: B:50:0x00fb  */
+    /* JADX WARN: Removed duplicated region for block: B:52:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:53:0x00d5  */
+    /* JADX WARN: Type inference failed for: r7v0, types: [hx2] */
+    /* JADX WARN: Type inference failed for: r7v7 */
+    @Override // ih0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void t(ci9 ci9Var, int i) {
-        boolean z;
-        FileInputStream fileInputStream;
-        boolean z2;
-        int d;
-        int intValue;
-        String queryParameter;
-        String queryParameter2;
-        String queryParameter3;
-        String[] split;
-        zoe zoeVar = (zoe) ci9Var.a;
-        ij1 ij1Var = this.e;
-        ArrayList arrayList = ij1Var.c;
-        xle j = ((hg2) arrayList.get(i)).a.j(((hg2) arrayList.get(i)).c);
-        if (j != null && j.b != null && !j.X && new File(j.b).exists()) {
-            HashMap hashMap = ij1Var.y;
-            if (j.b != null) {
-                try {
-                    FileInputStream fileInputStream2 = new FileInputStream(new File(j.b));
-                    int i2 = 0;
-                    boolean z3 = false;
-                    while (true) {
-                        try {
-                            int read = fileInputStream2.read(f.t3);
-                            if (read == -1) {
-                                fileInputStream = fileInputStream2;
-                                break;
-                            }
-                            int i3 = i2;
-                            int i4 = 0;
-                            int i5 = 0;
-                            while (true) {
-                                if (i4 >= read) {
-                                    fileInputStream = fileInputStream2;
-                                    break;
-                                }
-                                byte[] bArr = f.t3;
-                                if (bArr[i4] == 10) {
-                                    int i6 = i4 - i5;
-                                    int i7 = i6 + 1;
-                                    fileInputStream = fileInputStream2;
-                                    try {
-                                        String str = new String(bArr, i5, i6, "UTF-8");
-                                        if (str.startsWith("WLS=")) {
-                                            String substring = str.substring(4);
-                                            Uri parse = Uri.parse(substring);
-                                            j.e = parse.getQueryParameter("slug");
-                                            j.c = qwf.d(substring).getAbsolutePath();
-                                            String queryParameter4 = parse.getQueryParameter("mode");
-                                            if (queryParameter4 != null && (split = queryParameter4.toLowerCase().split(" ")) != null && split.length > 0) {
-                                                int i8 = 0;
-                                                while (true) {
-                                                    if (i8 >= split.length) {
-                                                        break;
-                                                    }
-                                                    String[] strArr = split;
-                                                    if ("blur".equals(strArr[i8])) {
-                                                        j.h = true;
-                                                        break;
-                                                    } else {
-                                                        i8++;
-                                                        split = strArr;
-                                                    }
-                                                }
-                                            }
-                                            if (TextUtils.isEmpty(parse.getQueryParameter("pattern"))) {
-                                                z2 = z3;
-                                            } else {
-                                                try {
-                                                    queryParameter3 = parse.getQueryParameter("bg_color");
-                                                } catch (Exception unused) {
-                                                }
-                                                if (!TextUtils.isEmpty(queryParameter3)) {
-                                                    z2 = z3;
-                                                    try {
-                                                        j.r = Integer.parseInt(queryParameter3.substring(0, 6), 16) | (-16777216);
-                                                        if (queryParameter3.length() >= 13 && nm.U1(queryParameter3.charAt(6))) {
-                                                            j.s = Integer.parseInt(queryParameter3.substring(7, 13), 16) | (-16777216);
-                                                        }
-                                                        if (queryParameter3.length() >= 20 && nm.U1(queryParameter3.charAt(13))) {
-                                                            j.w = Integer.parseInt(queryParameter3.substring(14, 20), 16) | (-16777216);
-                                                        }
-                                                        if (queryParameter3.length() == 27 && nm.U1(queryParameter3.charAt(20))) {
-                                                            j.x = Integer.parseInt(queryParameter3.substring(21), 16) | (-16777216);
-                                                        }
-                                                    } catch (Exception unused2) {
-                                                    }
-                                                    queryParameter2 = parse.getQueryParameter("rotation");
-                                                    if (!TextUtils.isEmpty(queryParameter2)) {
-                                                        j.y = Utilities.A(queryParameter2).intValue();
-                                                    }
-                                                    queryParameter = parse.getQueryParameter("intensity");
-                                                    if (!TextUtils.isEmpty(queryParameter)) {
-                                                        j.H = Utilities.A(queryParameter).intValue();
-                                                    }
-                                                    if (j.H == 0) {
-                                                        j.H = 50;
-                                                    }
-                                                }
-                                                z2 = z3;
-                                                queryParameter2 = parse.getQueryParameter("rotation");
-                                                if (!TextUtils.isEmpty(queryParameter2)) {
-                                                }
-                                                queryParameter = parse.getQueryParameter("intensity");
-                                                if (!TextUtils.isEmpty(queryParameter)) {
-                                                }
-                                                if (j.H == 0) {
-                                                }
-                                            }
-                                        } else {
-                                            z2 = z3;
-                                            if (str.startsWith("WPS")) {
-                                                j.T = i3 + i7;
-                                                z3 = true;
-                                                break;
-                                            }
-                                            int indexOf = str.indexOf(61);
-                                            if (indexOf != -1 && ((d = y3i.d(str.substring(0, indexOf))) == yle.la || d == yle.lb || d == yle.ye || d == yle.ze || d == yle.Ae || d == yle.Be)) {
-                                                String substring2 = str.substring(indexOf + 1);
-                                                if (substring2.length() <= 0 || substring2.charAt(0) != '#') {
-                                                    intValue = Utilities.A(substring2).intValue();
-                                                } else {
-                                                    try {
-                                                        intValue = Color.parseColor(substring2);
-                                                    } catch (Exception unused3) {
-                                                        intValue = Utilities.A(substring2).intValue();
-                                                    }
-                                                }
-                                                if (d == yle.la) {
-                                                    j.U = intValue;
-                                                } else if (d == yle.lb) {
-                                                    j.V = intValue;
-                                                } else if (d == yle.ye) {
-                                                    j.P = intValue;
-                                                } else if (d == yle.ze) {
-                                                    j.Q = intValue;
-                                                } else if (d == yle.Ae) {
-                                                    j.R = intValue;
-                                                } else if (d == yle.Be) {
-                                                    j.S = intValue;
-                                                }
-                                            }
-                                        }
-                                        i5 += i7;
-                                        i3 += i7;
-                                    } catch (Throwable th) {
-                                        th = th;
-                                        Throwable th2 = th;
-                                        try {
-                                            fileInputStream.close();
-                                            throw th2;
-                                        } catch (Throwable th3) {
-                                            th2.addSuppressed(th3);
-                                            throw th2;
-                                        }
-                                    }
-                                } else {
-                                    fileInputStream = fileInputStream2;
-                                    z2 = z3;
-                                }
-                                i4++;
-                                fileInputStream2 = fileInputStream;
-                                z3 = z2;
-                            }
-                            if (z3 || i2 == i3) {
-                                break;
-                            }
-                            fileInputStream.getChannel().position(i3);
-                            i2 = i3;
-                            fileInputStream2 = fileInputStream;
-                        } catch (Throwable th4) {
-                            th = th4;
-                            fileInputStream = fileInputStream2;
-                        }
+    public final Object invokeSuspend(Object obj) {
+        Object invoke;
+        Object oi9Var;
+        Object a;
+        Boolean bool;
+        Double d;
+        Integer num;
+        Integer num2;
+        Double d2;
+        Boolean bool2;
+        byte b = this.a;
+        Object obj2 = fgf.a;
+        Object obj3 = this.d;
+        byte b2 = 1;
+        dy2 dy2Var = dy2.a;
+        Integer num3 = 0;
+        r7 = null;
+        Integer num4 = null;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                if (z) {
+                    if (z) {
+                        x7i.b(obj);
+                        return obj2;
                     }
-                    fileInputStream.close();
-                } catch (Throwable th5) {
-                    ug4.g(th5, true);
+                    une.b("call to 'resume' before 'invoke' with coroutine");
+                    return null;
                 }
-                if (j.c == null || j.f || new File(j.c).exists()) {
-                    z = true;
-                    j.X = true;
-                    hg2 hg2Var = (hg2) arrayList.get(i);
-                    zoeVar.setEnabled(z);
-                    ane.h(yle.c5, null, zoeVar);
-                    zoeVar.g(hg2Var, 0L, false);
-                    zoeVar.h(hg2Var.d, false);
-                    zoeVar.setFallbackWallpaper(hg2Var.a.b ? null : ij1Var.w);
+                x7i.b(obj);
+                vt8 vt8Var = (vt8) this.c;
+                hj1 hj1Var = (hj1) obj3;
+                this.b = true;
+                switch (hj1Var.d) {
+                    case 0:
+                        invoke = ((m83) hj1Var.e).invoke(vt8Var, this);
+                        break;
+                    default:
+                        invoke = ((to4) hj1Var.e).o(new tba(vt8Var), this);
+                        if (invoke != dy2Var) {
+                            invoke = obj2;
+                            break;
+                        }
+                        break;
                 }
-                if (!hashMap.containsKey(j)) {
-                    hashMap.put(j, j.e);
-                    bod bodVar = new bod();
-                    ccc cccVar = new ccc();
-                    cccVar.slug = j.e;
-                    bodVar.wallpaper = cccVar;
-                    ConnectionsManager.getInstance(j.I).sendRequest(bodVar, new wm(ij1Var, j, (byte) 11));
+                return invoke == dy2Var ? dy2Var : obj2;
+            case 1:
+                boolean z2 = this.b;
+                if (z2) {
+                    if (z2) {
+                        x7i.b(obj);
+                        return obj2;
+                    }
+                    une.b("call to 'resume' before 'invoke' with coroutine");
+                    return null;
                 }
-            }
+                x7i.b(obj);
+                uo4 uo4Var = (uo4) this.c;
+                this.b = true;
+                Object o = ((to4) ((hj1) obj3).e).o(uo4Var, this);
+                if (o != dy2Var) {
+                    o = obj2;
+                }
+                return o == dy2Var ? dy2Var : obj2;
+            case 2:
+                boolean z3 = this.b;
+                try {
+                    if (!z3) {
+                        x7i.b(obj);
+                        j8a j8aVar = (j8a) obj3;
+                        this.b = true;
+                        if (j8aVar.a(this, obj2) == dy2Var) {
+                            return dy2Var;
+                        }
+                    } else {
+                        if (!z3) {
+                            une.b("call to 'resume' before 'invoke' with coroutine");
+                            return null;
+                        }
+                        x7i.b(obj);
+                    }
+                    oi9Var = obj2;
+                } catch (Throwable th) {
+                    oi9Var = new oi9(th);
+                }
+                if (oi9Var instanceof oi9) {
+                    obj2 = new kk1(pi9.a(oi9Var));
+                }
+                return new mk1(obj2);
+            case 3:
+                boolean z4 = this.b;
+                if (!z4) {
+                    x7i.b(obj);
+                    d83 d83Var = (d83) this.c;
+                    this.b = true;
+                    return ap6.c.i((List) obj3, d83Var, this) == dy2Var ? dy2Var : obj2;
+                }
+                if (z4) {
+                    x7i.b(obj);
+                    return obj2;
+                }
+                une.b("call to 'resume' before 'invoke' with coroutine");
+                return null;
+            case 4:
+                boolean z5 = this.b;
+                if (z5) {
+                    if (z5) {
+                        x7i.b(obj);
+                        return obj;
+                    }
+                    une.b("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                x7i.b(obj);
+                vu4 vu4Var = (vu4) this.c;
+                Object obj4 = ((w63) obj3).b;
+                this.b = true;
+                Object invoke2 = vu4Var.invoke(obj4, this);
+                return invoke2 == dy2Var ? dy2Var : invoke2;
+            case 5:
+                boolean z6 = this.b;
+                if (!z6) {
+                    x7i.b(obj);
+                    u67 u67Var = (u67) this.c;
+                    this.b = true;
+                    return ((a93) obj3).d(u67Var, this) == dy2Var ? dy2Var : obj2;
+                }
+                if (z6) {
+                    x7i.b(obj);
+                    return obj2;
+                }
+                une.b("call to 'resume' before 'invoke' with coroutine");
+                return null;
+            case 6:
+                ty5 ty5Var = (ty5) this.c;
+                ThreadLocal threadLocal = ty5Var.b;
+                boolean z7 = this.b;
+                try {
+                    if (z7) {
+                        if (!z7) {
+                            une.b("call to 'resume' before 'invoke' with coroutine");
+                            return null;
+                        }
+                        x7i.b(obj);
+                        a = obj;
+                        return (in7) a;
+                    }
+                    x7i.b(obj);
+                    Object obj5 = threadLocal.get();
+                    Boolean bool3 = Boolean.TRUE;
+                    if (lv5.a(obj5, bool3)) {
+                        une.b("Don't call JavaDataStorage.edit() from within an existing edit() callback.\nThis causes deadlocks, and is generally indicative of a code smell.\nInstead, either pass around the initial `MutablePreferences` instance, or don't do everything in a single callback. ");
+                        return null;
+                    }
+                    threadLocal.set(bool3);
+                    fp8 fp8Var = ty5Var.c;
+                    i83 i83Var = new i83((hu4) obj3, num3, (byte) 2);
+                    this.b = true;
+                    a = fp8Var.a(new ep8(i83Var, num3, b2), this);
+                    if (a == dy2Var) {
+                        return dy2Var;
+                    }
+                    return (in7) a;
+                } finally {
+                    threadLocal.set(Boolean.FALSE);
+                }
+                threadLocal.set(Boolean.FALSE);
+            case 7:
+                ne9 ne9Var = (ne9) obj3;
+                boolean z8 = this.b;
+                if (z8) {
+                    if (z8) {
+                        x7i.b(obj);
+                        return obj2;
+                    }
+                    une.b("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                x7i.b(obj);
+                JSONObject jSONObject = (JSONObject) this.c;
+                Log.d("FirebaseSessions", "Fetched settings: " + jSONObject);
+                if (jSONObject.has("app_quality")) {
+                    Object obj6 = jSONObject.get("app_quality");
+                    obj6.getClass();
+                    JSONObject jSONObject2 = (JSONObject) obj6;
+                    try {
+                        bool2 = jSONObject2.has("sessions_enabled") ? (Boolean) jSONObject2.get("sessions_enabled") : null;
+                        try {
+                            d2 = jSONObject2.has("sampling_rate") ? (Double) jSONObject2.get("sampling_rate") : null;
+                            try {
+                                num2 = jSONObject2.has("session_timeout_seconds") ? (Integer) jSONObject2.get("session_timeout_seconds") : null;
+                                try {
+                                    if (jSONObject2.has("cache_duration")) {
+                                        num4 = (Integer) jSONObject2.get("cache_duration");
+                                    }
+                                } catch (JSONException e) {
+                                    e = e;
+                                    i4h.a(Log.e("FirebaseSessions", "Error parsing the configs remotely fetched: ", e));
+                                    num = num2;
+                                    d = d2;
+                                    bool = bool2;
+                                    num3 = num4;
+                                    nfa nfaVar = ne9Var.e;
+                                    if (num3 == 0) {
+                                    }
+                                    ne9Var.a.getClass();
+                                    dda ddaVar = new dda(bool, d, num, new Integer(r4), new Long(qye.a().c));
+                                    this.b = true;
+                                    if (nfaVar.c(ddaVar, this) != dy2Var) {
+                                    }
+                                }
+                            } catch (JSONException e2) {
+                                e = e2;
+                                num2 = null;
+                            }
+                        } catch (JSONException e3) {
+                            e = e3;
+                            num2 = null;
+                            d2 = null;
+                        }
+                    } catch (JSONException e4) {
+                        e = e4;
+                        num2 = null;
+                        d2 = null;
+                        bool2 = null;
+                    }
+                    num = num2;
+                    d = d2;
+                    bool = bool2;
+                    num3 = num4;
+                } else {
+                    bool = null;
+                    d = null;
+                    num = null;
+                }
+                nfa nfaVar2 = ne9Var.e;
+                int intValue = num3 == 0 ? num3.intValue() : ne9.g;
+                ne9Var.a.getClass();
+                dda ddaVar2 = new dda(bool, d, num, new Integer(intValue), new Long(qye.a().c));
+                this.b = true;
+                return nfaVar2.c(ddaVar2, this) != dy2Var ? dy2Var : obj2;
+            default:
+                boolean z9 = this.b;
+                if (!z9) {
+                    x7i.b(obj);
+                    Object obj7 = this.c;
+                    this.b = true;
+                    return ((uo4) obj3).c(obj7, this) == dy2Var ? dy2Var : obj2;
+                }
+                if (z9) {
+                    x7i.b(obj);
+                    return obj2;
+                }
+                une.b("call to 'resume' before 'invoke' with coroutine");
+                return null;
         }
-        z = true;
-        hg2 hg2Var2 = (hg2) arrayList.get(i);
-        zoeVar.setEnabled(z);
-        ane.h(yle.c5, null, zoeVar);
-        zoeVar.g(hg2Var2, 0L, false);
-        zoeVar.h(hg2Var2.d, false);
-        zoeVar.setFallbackWallpaper(hg2Var2.a.b ? null : ij1Var.w);
     }
 
-    @Override // gh9
-    public final ci9 x(ViewGroup viewGroup, int i) {
-        Context context = viewGroup.getContext();
-        return new mg9(new fj1(this.c, 3, this.d, context));
-    }
-
-    @Override // gh9
-    public final void y(ci9 ci9Var) {
-        ij1 ij1Var = this.e;
-        ArrayList arrayList = ij1Var.c;
-        int b = ci9Var.b();
-        View view = ci9Var.a;
-        if (b < 0 || b >= arrayList.size()) {
-            return;
-        }
-        hg2 hg2Var = (hg2) arrayList.get(b);
-        zoe zoeVar = (zoe) view;
-        zoeVar.h(hg2Var.d, false);
-        zoeVar.setFallbackWallpaper(hg2Var.a.b ? null : ij1Var.w);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ gj1(Object obj, hx2 hx2Var, byte b) {
+        super(2, hx2Var);
+        this.a = b;
+        this.d = obj;
     }
 }

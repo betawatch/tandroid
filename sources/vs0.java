@@ -1,25 +1,27 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class vs0 extends at0 {
-    public final /* synthetic */ bt0 s;
+public final /* synthetic */ class vs0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zs0 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vs0(bt0 bt0Var, Context context) {
-        super(bt0Var, context);
-        this.s = bt0Var;
+    public /* synthetic */ vs0(zs0 zs0Var, byte b) {
+        this.a = b;
+        this.b = zs0Var;
     }
 
-    @Override // at0, gh9
-    public final void f() {
-        super.f();
-        scb scbVar = this.s.s;
-        if (scbVar != null) {
-            jfb jfbVar = this.e;
-            scbVar.e(jfbVar != null && jfbVar.C, true);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        zs0 zs0Var = this.b;
+        switch (b) {
+            case 0:
+                zs0Var.s0();
+                break;
+            default:
+                zs0Var.getSendMessagesHelper().q0(fba.d("/start", zs0Var.a, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                break;
         }
     }
 }

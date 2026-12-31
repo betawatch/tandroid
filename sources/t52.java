@@ -1,34 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class t52 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b62 b;
-    public final /* synthetic */ mq5 c;
+import android.view.View;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-    public /* synthetic */ t52(b62 b62Var, mq5 mq5Var, byte b) {
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class t52 implements ec9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ t52(Object obj, byte b) {
         this.a = b;
-        this.b = b62Var;
-        this.c = mq5Var;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        mq5 mq5Var = this.c;
-        b62 b62Var = this.b;
-        switch (b) {
+    @Override // ec9
+    public final void b(View view) {
+        switch (this.a) {
             case 0:
-                try {
-                    ((vn2) mq5Var).z();
-                } catch (Exception unused) {
-                }
-                nm.h3(new t52(b62Var, mq5Var, (byte) 1));
                 break;
             default:
-                b62Var.j0(mq5Var);
+                ((j35) this.b).i++;
                 break;
         }
+    }
+
+    @Override // ec9
+    public final void c(View view) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
+                if ((view instanceof id8) && (view.getTag() instanceof Integer)) {
+                    chatAttachAlertPhotoLayout.V.L((id8) view, ((Integer) view.getTag()).intValue());
+                }
+                boolean z = ChatAttachAlertPhotoLayout.T1;
+                chatAttachAlertPhotoLayout.V0(view, chatAttachAlertPhotoLayout.r0());
+                break;
+            default:
+                ((j35) obj).i++;
+                break;
+        }
+    }
+
+    private final void a(View view) {
     }
 }

@@ -1,108 +1,71 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class mg1 extends FrameLayout {
-    public static final /* synthetic */ int f = 0;
-    public final od6 a;
-    public final lg1 b;
-    public Integer c;
-    public ValueAnimator d;
-    public final /* synthetic */ ng1 e;
+public final class mg1 extends ei8 {
+    public final /* synthetic */ vg1 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mg1(ng1 ng1Var, Activity activity) {
-        super(activity);
-        this.e = ng1Var;
-        ng1Var.J = this;
-        setPadding(nm.M(18.0f), nm.M(10.0f), nm.M(18.0f), nm.M(17.0f));
-        byte b = 0;
-        setClipChildren(false);
-        od6 od6Var = new od6(activity, null);
-        this.a = od6Var;
-        od6Var.setTextSize(1, 15.0f);
-        int i = yle.z6;
-        ane.X(od6Var, i, null);
-        od6Var.setGravity(fj6.a0 ? 5 : 3);
-        int i2 = yle.D6;
-        ane.G(od6Var, i2, null);
-        int i3 = yle.E6;
-        ane.C(od6Var, i3, null);
-        od6Var.setPadding(nm.M(3.0f), 0, nm.M(3.0f), 0);
-        lg1 lg1Var = new lg1(b, activity, this);
-        ng1Var.K = lg1Var;
-        this.b = lg1Var;
-        lg1Var.setTextSize(1, 15.0f);
-        ane.X(lg1Var, i, null);
-        lg1Var.setGravity(fj6.a0 ? 5 : 3);
-        ane.G(lg1Var, i2, null);
-        ane.C(lg1Var, i3, null);
-        lg1Var.setPadding(nm.M(3.0f), 0, nm.M(3.0f), 0);
-        addView(od6Var, euh.e(-1, -2, 48));
-        addView(lg1Var, euh.e(-1, -2, 48));
-        if (ng1Var.y == 0) {
-            od6Var.setText(nm.X2(fj6.M0(2131743075, null)));
-            return;
-        }
-        String M0 = fj6.M0(2131752881, null);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
-        int indexOf = M0.indexOf(42);
-        int lastIndexOf = M0.lastIndexOf(42);
-        if (indexOf != -1 && lastIndexOf != -1 && indexOf != lastIndexOf) {
-            spannableStringBuilder.replace(lastIndexOf, lastIndexOf + 1, (CharSequence) "");
-            spannableStringBuilder.replace(indexOf, indexOf + 1, (CharSequence) "");
-            spannableStringBuilder.setSpan(new z6f("https://fragment.com", (oke) null), indexOf, lastIndexOf - 1, 33);
-        }
-        od6Var.setText(spannableStringBuilder);
+    public mg1(vg1 vg1Var) {
+        this.a = vg1Var;
     }
 
-    public final void a() {
-        lg1 lg1Var = this.b;
-        if (lg1Var.getVisibility() == 0) {
-            lg1Var.measure(View.MeasureSpec.makeMeasureSpec((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight(), TLObject.FLAG_30), -2137483649);
-        }
-        ValueAnimator valueAnimator = this.d;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        Integer num = this.c;
-        final int measuredHeight = num == null ? getMeasuredHeight() : num.intValue();
-        int M = nm.M(27.0f);
-        od6 od6Var = this.a;
-        final int height = od6Var.getHeight() + M + ((lg1Var.getVisibility() != 0 || TextUtils.isEmpty(lg1Var.getText())) ? 0 : nm.M(8.0f) + lg1Var.getMeasuredHeight());
-        final float translationY = od6Var.getTranslationY();
-        final float M2 = (lg1Var.getVisibility() != 0 || TextUtils.isEmpty(lg1Var.getText())) ? 0.0f : nm.M(8.0f) + lg1Var.getMeasuredHeight();
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.d = ofFloat;
-        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: kg1
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-            public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                mg1 mg1Var = mg1.this;
-                mg1Var.a.setTranslationY(nm.V1(translationY, M2, floatValue));
-                mg1Var.c = Integer.valueOf(nm.Y1(floatValue, measuredHeight, height));
-                mg1Var.requestLayout();
+    @Override // ei8, ki8
+    public final li8 M(z77 z77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        wl1 wl1Var;
+        z77 messageObject;
+        hc2 hc2Var;
+        z77 messageObject2;
+        vg1 vg1Var = this.a;
+        int childCount = vg1Var.w.getChildCount();
+        int i2 = 0;
+        while (true) {
+            ImageReceiver imageReceiver = null;
+            if (i2 >= childCount) {
+                return null;
             }
-        });
-        this.d.setDuration(200L);
-        this.d.setInterpolator(i63.h);
-        this.d.start();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        Integer num = this.c;
-        if (num != null) {
-            i2 = View.MeasureSpec.makeMeasureSpec(num.intValue(), TLObject.FLAG_30);
+            View childAt = vg1Var.w.getChildAt(i2);
+            if (childAt instanceof hc2) {
+                if (z77Var != null && (messageObject2 = (hc2Var = (hc2) childAt).getMessageObject()) != null && messageObject2.j1() == z77Var.j1()) {
+                    imageReceiver = hc2Var.getPhotoImage();
+                }
+            } else if ((childAt instanceof wl1) && (messageObject = (wl1Var = (wl1) childAt).getMessageObject()) != null) {
+                if (z77Var != null) {
+                    if (messageObject.j1() == z77Var.j1()) {
+                        imageReceiver = wl1Var.getPhotoImage();
+                    }
+                } else if (fileLocation != null && messageObject.p0 != null) {
+                    int i3 = 0;
+                    while (true) {
+                        if (i3 >= messageObject.p0.size()) {
+                            break;
+                        }
+                        TLRPC.FileLocation fileLocation2 = ((TLRPC.PhotoSize) messageObject.p0.get(i3)).location;
+                        if (fileLocation2.volume_id == fileLocation.volume_id && fileLocation2.local_id == fileLocation.local_id) {
+                            imageReceiver = wl1Var.getPhotoImage();
+                            break;
+                        }
+                        i3++;
+                    }
+                }
+            }
+            if (imageReceiver != null) {
+                int[] iArr = new int[2];
+                childAt.getLocationInWindow(iArr);
+                li8 li8Var = new li8();
+                li8Var.b = iArr[0];
+                li8Var.c = iArr[1];
+                li8Var.d = vg1Var.w;
+                li8Var.a = imageReceiver;
+                li8Var.e = imageReceiver.o();
+                li8Var.h = imageReceiver.y();
+                li8Var.l = true;
+                return li8Var;
+            }
+            i2++;
         }
-        super.onMeasure(i, i2);
     }
 }

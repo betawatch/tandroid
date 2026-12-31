@@ -1,85 +1,58 @@
 // default package
 
-import android.os.Parcel;
-import android.util.SparseIntArray;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class hdf extends gdf {
-    public final SparseIntArray d;
-    public final Parcel e;
-    public final int f;
-    public final int g;
-    public final String h;
-    public int i;
-    public int j;
-    public int k;
+public final class hdf {
+    public final byte[] a = new byte[10];
+    public boolean b;
+    public int c;
+    public long d;
+    public int e;
+    public int f;
+    public int g;
 
-    public hdf(Parcel parcel) {
-        this(parcel, parcel.dataPosition(), parcel.dataSize(), "", new bu(0), new bu(0), new bu(0));
-    }
-
-    @Override // gdf
-    public final hdf a() {
-        Parcel parcel = this.e;
-        int dataPosition = parcel.dataPosition();
-        int i = this.j;
-        if (i == this.f) {
-            i = this.g;
-        }
-        return new hdf(parcel, dataPosition, i, h50.k(new StringBuilder(), this.h, "  "), this.a, this.b, this.c);
-    }
-
-    @Override // gdf
-    public final boolean e(int i) {
-        while (true) {
-            int i2 = this.j;
-            int i3 = this.k;
-            if (i2 >= this.g) {
-                return i3 == i;
-            }
-            if (i3 == i) {
-                return true;
-            }
-            if (String.valueOf(i3).compareTo(String.valueOf(i)) > 0) {
-                return false;
-            }
-            int i4 = this.j;
-            Parcel parcel = this.e;
-            parcel.setDataPosition(i4);
-            int readInt = parcel.readInt();
-            this.k = parcel.readInt();
-            this.j += readInt;
+    public final void a(m8f m8fVar, l8f l8fVar) {
+        if (this.c > 0) {
+            m8fVar.a(this.d, this.e, this.f, this.g, l8fVar);
+            this.c = 0;
         }
     }
 
-    @Override // gdf
-    public final void i(int i) {
-        int i2 = this.i;
-        SparseIntArray sparseIntArray = this.d;
-        Parcel parcel = this.e;
-        if (i2 >= 0) {
-            int i3 = sparseIntArray.get(i2);
-            int dataPosition = parcel.dataPosition();
-            parcel.setDataPosition(i3);
-            parcel.writeInt(dataPosition - i3);
-            parcel.setDataPosition(dataPosition);
+    public final void b(m8f m8fVar, long j, int i, int i2, int i3, l8f l8fVar) {
+        a7i.p("TrueHD chunk samples must be contiguous in the sample queue.", this.g <= i2 + i3);
+        if (this.b) {
+            int i4 = this.c;
+            int i5 = i4 + 1;
+            this.c = i5;
+            if (i4 == 0) {
+                this.d = j;
+                this.e = i;
+                this.f = 0;
+            }
+            this.f += i2;
+            this.g = i3;
+            if (i5 >= 16) {
+                a(m8fVar, l8fVar);
+            }
         }
-        this.i = i;
-        sparseIntArray.put(i, parcel.dataPosition());
-        parcel.writeInt(0);
-        parcel.writeInt(i);
     }
 
-    public hdf(Parcel parcel, int i, int i2, String str, bu buVar, bu buVar2, bu buVar3) {
-        super(buVar, buVar2, buVar3);
-        this.d = new SparseIntArray();
-        this.i = -1;
-        this.k = -1;
-        this.e = parcel;
-        this.f = i;
-        this.g = i2;
-        this.j = i;
-        this.h = str;
+    public final void c(x94 x94Var) {
+        if (this.b) {
+            return;
+        }
+        byte[] bArr = this.a;
+        x94Var.c(0, 10, bArr);
+        x94Var.t();
+        if (bArr[4] == -8 && bArr[5] == 114 && bArr[6] == 111) {
+            byte b = bArr[7];
+            if ((b & 254) == 186) {
+                r1 = 40 << ((bArr[((b & 255) == 187 ? 1 : 0) != 0 ? '\t' : '\b'] >> 4) & 7);
+            }
+        }
+        if (r1 == 0) {
+            return;
+        }
+        this.b = true;
     }
 }

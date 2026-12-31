@@ -1,16 +1,29 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class r3f {
-    public l3a a;
-    public String e;
-    public int g;
-    public final ArrayList b = new ArrayList();
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public int f = 80;
-    public int h = -1;
+public enum r3f extends s3f {
+    public r3f() {
+        super("EndTagOpen", 8);
+    }
+
+    @Override // s3f
+    public final void c(c1f c1fVar, fl1 fl1Var) {
+        boolean j = fl1Var.j();
+        n1f n1fVar = s3f.a;
+        if (j) {
+            c1fVar.l(this);
+            c1fVar.h("</");
+            c1fVar.c = n1fVar;
+        } else if (fl1Var.o()) {
+            c1fVar.d(false);
+            c1fVar.c = s3f.r;
+        } else if (fl1Var.m('>')) {
+            c1fVar.m(this);
+            c1fVar.a(n1fVar);
+        } else {
+            c1fVar.m(this);
+            c1fVar.a(s3f.j0);
+        }
+    }
 }

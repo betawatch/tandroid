@@ -1,33 +1,26 @@
 // default package
 
-import java.text.Collator;
-import java.util.Comparator;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final /* synthetic */ class uw2 implements Comparator {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Collator b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class uw2 extends o8 {
+    public final /* synthetic */ ww2 p;
 
-    public /* synthetic */ uw2(Object obj, Collator collator, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = collator;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uw2(ww2 ww2Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = ww2Var;
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        byte b = this.a;
-        Collator collator = this.b;
-        Object obj3 = this.c;
-        switch (b) {
-            case 0:
-                jx2 jx2Var = (jx2) obj3;
-                return collator.compare(faf.k(jx2Var.getMessagesController().b2(Long.valueOf(((zzb) obj).user_id)), true), faf.k(jx2Var.getMessagesController().b2(Long.valueOf(((zzb) obj2).user_id)), true));
-            default:
-                sp6 sp6Var = (sp6) obj3;
-                return collator.compare(faf.k((k2d) sp6Var.f(((zzb) obj).user_id), true), faf.k((k2d) sp6Var.f(((zzb) obj2).user_id), true));
+    @Override // o8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        zw2 zw2Var = this.p.a;
+        zw2Var.k = null;
+        zw2Var.K = false;
+        if (zw2Var.R) {
+            zw2Var.b();
         }
     }
 }

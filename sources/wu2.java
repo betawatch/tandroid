@@ -1,147 +1,258 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import java.util.Comparator;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class wu2 extends c4 {
-    public final int a;
-    public final int b;
-    public final PendingIntent c;
-    public final String d;
-    public final Integer e;
-    public static final wu2 f = new wu2(0, null, null);
-    public static final Parcelable.Creator<wu2> CREATOR = new zag(2);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class wu2 implements Comparator {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gg7 b;
+    public final /* synthetic */ int c;
 
-    public wu2(int i, int i2, PendingIntent pendingIntent, String str, Integer num) {
-        this.a = i;
-        this.b = i2;
-        this.c = pendingIntent;
-        this.d = str;
-        this.e = num;
+    public /* synthetic */ wu2(gg7 gg7Var, int i, byte b) {
+        this.a = b;
+        this.b = gg7Var;
+        this.c = i;
     }
 
-    public static String e(int i) {
-        if (i == 99) {
-            return "UNFINISHED";
-        }
-        if (i == 1500) {
-            return "DRIVE_EXTERNAL_STORAGE_REQUIRED";
-        }
-        switch (i) {
-            case -1:
-                return "UNKNOWN";
+    /* JADX WARN: Code restructure failed: missing block: B:107:0x011b, code lost:
+    
+        if (r5 <= 0) goto L108;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:32:0x0069, code lost:
+    
+        if (r5 <= 0) goto L38;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:70:0x00c2, code lost:
+    
+        if (r5 <= 0) goto L73;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:103:0x0114  */
+    /* JADX WARN: Removed duplicated region for block: B:109:0x011f A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:111:0x0125 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0049  */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x0059 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:28:0x0062  */
+    /* JADX WARN: Removed duplicated region for block: B:34:0x006d A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x0073 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:53:0x00a2  */
+    /* JADX WARN: Removed duplicated region for block: B:57:0x00b2 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:66:0x00bb  */
+    /* JADX WARN: Removed duplicated region for block: B:72:0x00c6 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:74:0x00cc A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:90:0x00fb  */
+    /* JADX WARN: Removed duplicated region for block: B:94:0x010b A[ADDED_TO_REGION] */
+    @Override // java.util.Comparator
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int compare(Object obj, Object obj2) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        byte b = this.a;
+        int i7 = this.c;
+        gg7 gg7Var = this.b;
+        switch (b) {
             case 0:
-                return "SUCCESS";
-            case 1:
-                return "SERVICE_MISSING";
-            case 2:
-                return "SERVICE_VERSION_UPDATE_REQUIRED";
-            case 3:
-                return "SERVICE_DISABLED";
-            case 4:
-                return "SIGN_IN_REQUIRED";
-            case 5:
-                return "INVALID_ACCOUNT";
-            case 6:
-                return "RESOLUTION_REQUIRED";
-            case 7:
-                return "NETWORK_ERROR";
-            case 8:
-                return "INTERNAL_ERROR";
-            case 9:
-                return "SERVICE_INVALID";
-            case 10:
-                return "DEVELOPER_ERROR";
-            case 11:
-                return "LICENSE_CHECK_FAILED";
-            default:
-                switch (i) {
-                    case 13:
-                        return "CANCELED";
-                    case 14:
-                        return "TIMEOUT";
-                    case 15:
-                        return "INTERRUPTED";
-                    case 16:
-                        return "API_UNAVAILABLE";
-                    case 17:
-                        return "SIGN_IN_FAILED";
-                    case 18:
-                        return "SERVICE_UPDATING";
-                    case 19:
-                        return "SERVICE_MISSING_PERMISSION";
-                    case 20:
-                        return "RESTRICTED_PROFILE";
-                    case 21:
-                        return "API_VERSION_UPDATE_REQUIRED";
-                    case 22:
-                        return "RESOLUTION_ACTIVITY_NOT_FOUND";
-                    case 23:
-                        return "API_DISABLED";
-                    case 24:
-                        return "API_DISABLED_FOR_CONNECTION";
-                    case 25:
-                        return "API_INSTALL_REQUIRED";
-                    default:
-                        StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 20);
-                        sb.append("UNKNOWN_ERROR_CODE(");
-                        sb.append(i);
-                        sb.append(")");
-                        return sb.toString();
+                s8d b2 = gg7Var.b2(Long.valueOf(((jub) obj2).user_id));
+                s8d b22 = gg7Var.b2(Long.valueOf(((jub) obj).user_id));
+                if (b2 != null) {
+                    if (b2.self) {
+                        i = i7 + 50000;
+                    } else {
+                        t9d t9dVar = b2.status;
+                        if (t9dVar != null) {
+                            i = t9dVar.expires;
+                        }
+                    }
+                    if (b22 != null) {
+                        if (b22.self) {
+                            i2 = i7 + 50000;
+                        } else {
+                            t9d t9dVar2 = b22.status;
+                            if (t9dVar2 != null) {
+                                i2 = t9dVar2.expires;
+                            }
+                        }
+                        if (i > 0 || i2 <= 0) {
+                            if (i < 0) {
+                                if (i2 < 0) {
+                                    if (i <= i2) {
+                                        if (i >= i2) {
+                                        }
+                                    }
+                                    break;
+                                }
+                                break;
+                            }
+                            if (i == 0 || i2 == 0) {
+                                if ((i2 < 0 || i <= 0) && (i2 != 0 || i == 0)) {
+                                }
+                            }
+                        } else if (i <= i2) {
+                            if (i >= i2) {
+                            }
+                        }
+                    }
+                    i2 = 0;
+                    if (i > 0) {
+                    }
+                    if (i < 0) {
+                    }
+                    if (i == 0) {
+                    }
+                    if (i2 < 0) {
+                    }
                 }
+                i = 0;
+                if (b22 != null) {
+                }
+                i2 = 0;
+                if (i > 0) {
+                }
+                if (i < 0) {
+                }
+                if (i == 0) {
+                }
+                if (i2 < 0) {
+                }
+                break;
+            case 1:
+                s8d b23 = gg7Var.b2(Long.valueOf(((jub) obj2).user_id));
+                s8d b24 = gg7Var.b2(Long.valueOf(((jub) obj).user_id));
+                if (b23 != null) {
+                    if (b23.self) {
+                        i3 = i7 + 50000;
+                    } else {
+                        t9d t9dVar3 = b23.status;
+                        if (t9dVar3 != null) {
+                            i3 = t9dVar3.expires;
+                        }
+                    }
+                    if (b24 != null) {
+                        if (b24.self) {
+                            i4 = i7 + 50000;
+                        } else {
+                            t9d t9dVar4 = b24.status;
+                            if (t9dVar4 != null) {
+                                i4 = t9dVar4.expires;
+                            }
+                        }
+                        if (i3 > 0 || i4 <= 0) {
+                            if (i3 < 0) {
+                                if (i4 < 0) {
+                                    if (i3 <= i4) {
+                                        if (i3 >= i4) {
+                                        }
+                                    }
+                                    break;
+                                }
+                                break;
+                            }
+                            if (i3 == 0 || i4 == 0) {
+                                if (i4 >= 0 && i3 == 0) {
+                                }
+                            }
+                        } else if (i3 <= i4) {
+                            if (i3 >= i4) {
+                            }
+                        }
+                    }
+                    i4 = 0;
+                    if (i3 > 0) {
+                    }
+                    if (i3 < 0) {
+                    }
+                    if (i3 == 0) {
+                    }
+                    if (i4 >= 0) {
+                    }
+                }
+                i3 = 0;
+                if (b24 != null) {
+                }
+                i4 = 0;
+                if (i3 > 0) {
+                }
+                if (i3 < 0) {
+                }
+                if (i3 == 0) {
+                }
+                if (i4 >= 0) {
+                }
+                break;
+            default:
+                TLObject tLObject = (TLObject) obj;
+                TLObject tLObject2 = (TLObject) obj2;
+                s8d b25 = tLObject2 instanceof jub ? gg7Var.b2(Long.valueOf(((jub) tLObject2).user_id)) : null;
+                s8d b26 = tLObject instanceof jub ? gg7Var.b2(Long.valueOf(((jub) tLObject).user_id)) : null;
+                if (b25 != null) {
+                    if (b25.self) {
+                        i5 = i7 + 50000;
+                    } else {
+                        t9d t9dVar5 = b25.status;
+                        if (t9dVar5 != null) {
+                            i5 = t9dVar5.expires;
+                        }
+                    }
+                    if (b26 != null) {
+                        if (b26.self) {
+                            i6 = i7 + 50000;
+                        } else {
+                            t9d t9dVar6 = b26.status;
+                            if (t9dVar6 != null) {
+                                i6 = t9dVar6.expires;
+                            }
+                        }
+                        if (i5 > 0 || i6 <= 0) {
+                            if (i5 < 0) {
+                                if (i6 < 0) {
+                                    if (i5 <= i6) {
+                                        if (i5 >= i6) {
+                                        }
+                                    }
+                                    break;
+                                }
+                                break;
+                            }
+                            if (i5 == 0 || i6 == 0) {
+                                if (i6 >= 0 && i5 == 0) {
+                                }
+                            }
+                        } else if (i5 <= i6) {
+                            if (i5 >= i6) {
+                            }
+                        }
+                    }
+                    i6 = 0;
+                    if (i5 > 0) {
+                    }
+                    if (i5 < 0) {
+                    }
+                    if (i5 == 0) {
+                    }
+                    if (i6 >= 0) {
+                    }
+                }
+                i5 = 0;
+                if (b26 != null) {
+                }
+                i6 = 0;
+                if (i5 > 0) {
+                }
+                if (i5 < 0) {
+                }
+                if (i5 == 0) {
+                }
+                if (i6 >= 0) {
+                }
+                break;
         }
-    }
-
-    public final boolean b() {
-        return (this.b == 0 || this.c == null) ? false : true;
-    }
-
-    public final boolean d() {
-        return this.b == 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof wu2)) {
-            return false;
-        }
-        wu2 wu2Var = (wu2) obj;
-        return this.b == wu2Var.b && kxh.a(this.c, wu2Var.c) && kxh.a(this.d, wu2Var.d) && kxh.a(this.e, wu2Var.e);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), this.c, this.d, this.e});
-    }
-
-    public final String toString() {
-        kf4 kf4Var = new kf4(this);
-        kf4Var.r(e(this.b), "statusCode");
-        kf4Var.r(this.c, "resolution");
-        kf4Var.r(this.d, "message");
-        kf4Var.r(this.e, "clientMethodKey");
-        return kf4Var.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        n0i.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        n0i.k(parcel, 3, this.c, i);
-        n0i.l(parcel, 4, this.d);
-        n0i.i(parcel, 5, this.e);
-        n0i.s(parcel, r);
-    }
-
-    public wu2(int i, PendingIntent pendingIntent, String str) {
-        this(1, i, pendingIntent, str, null);
+        return 1;
     }
 }

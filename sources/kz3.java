@@ -1,15 +1,36 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public abstract class kz3 extends Drawable {
-    public boolean a = false;
-    public int b = TLObject.FLAG_28;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class kz3 implements Runnable {
+    public final ArrayList a;
+    public final byte b;
 
-    public abstract boolean a();
+    /* JADX WARN: Multi-variable type inference failed */
+    public kz3(List list, int i, Throwable th) {
+        e7i.a(list, "initCallbacks cannot be null");
+        this.a = new ArrayList(list);
+        this.b = i;
+    }
 
-    public abstract void b();
+    @Override // java.lang.Runnable
+    public final void run() {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        if (this.b != 1) {
+            while (i < size) {
+                ((jz3) arrayList.get(i)).getClass();
+                i++;
+            }
+        } else {
+            while (i < size) {
+                ((jz3) arrayList.get(i)).a();
+                i++;
+            }
+        }
+    }
 }

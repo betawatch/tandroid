@@ -1,24 +1,193 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import java.io.File;
+import org.telegram.messenger.a;
+import org.telegram.ui.web.HttpGetFileTask;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class ij0 extends c4 {
-    public static final Parcelable.Creator<ij0> CREATOR = new f7g((byte) 18);
-    public final PendingIntent a;
+public final class ij0 {
+    public static ij0 m;
+    public String a;
+    public int b;
+    public String c;
+    public String d;
+    public long e;
+    public String f;
+    public boolean h;
+    public boolean j;
+    public float k;
+    public HttpGetFileTask l;
+    public boolean g = true;
+    public final gj0 i = new gj0(this, (byte) 0);
 
-    public ij0(PendingIntent pendingIntent) {
-        ryh.h(pendingIntent);
-        this.a = pendingIntent;
+    public ij0() {
+        SharedPreferences sharedPreferences = a.b.getSharedPreferences("beta", 0);
+        this.a = sharedPreferences.getString("version", null);
+        this.b = sharedPreferences.getInt("versionCode", 0);
+        this.c = sharedPreferences.getString("changelog", null);
+        this.d = sharedPreferences.getString("path", null);
+        this.e = sharedPreferences.getLong("lastCheck", 0L);
+        if (d() >= this.b || !(TextUtils.isEmpty(this.d) || new File(this.d).exists())) {
+            this.a = null;
+            this.b = 0;
+            this.d = null;
+            this.c = null;
+            this.e = 0L;
+            f();
+        }
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.k(parcel, 1, this.a, i);
-        n0i.s(parcel, r);
+    public static String c() {
+        try {
+            return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionName;
+        } catch (Exception e) {
+            qe4.g(e, true);
+            return "";
+        }
+    }
+
+    public static int d() {
+        try {
+            return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode;
+        } catch (Exception e) {
+            qe4.g(e, true);
+            return 0;
+        }
+    }
+
+    public static ij0 e() {
+        ij0 ij0Var = m;
+        if (ij0Var != null) {
+            return ij0Var;
+        }
+        ij0 ij0Var2 = new ij0();
+        m = ij0Var2;
+        return ij0Var2;
+    }
+
+    public final void a(Runnable runnable, boolean z) {
+        long j;
+        if (this.h) {
+            return;
+        }
+        if (this.g) {
+            z = true;
+        }
+        if (!z) {
+            long currentTimeMillis = System.currentTimeMillis() - this.e;
+            if (a.x) {
+                j = 86400000;
+            } else {
+                boolean z2 = n21.a;
+                j = 1200000;
+            }
+            if (currentTimeMillis < j) {
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+            }
+        }
+        this.h = true;
+        this.g = false;
+        new zl5(new x0(this, runnable, (byte) 5)).execute("null");
+    }
+
+    public final void b(boolean z) {
+        if (this.j || !TextUtils.isEmpty(this.d)) {
+            return;
+        }
+        final byte b = 1;
+        this.j = true;
+        this.k = 0.0f;
+        final byte b2 = 0;
+        ws7.e().k(ws7.a5, new Object[0]);
+        if (!TextUtils.isEmpty(this.f)) {
+            HttpGetFileTask overrideExtension = new HttpGetFileTask(new yjf(this) { // from class: hj0
+                public final /* synthetic */ ij0 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // yjf
+                public final void a(Object obj) {
+                    byte b3 = b2;
+                    ij0 ij0Var = this.b;
+                    switch (b3) {
+                        case 0:
+                            pm.h3(new e20(ij0Var, (File) obj, (byte) 9));
+                            break;
+                        default:
+                            ij0Var.k = ((Float) obj).floatValue();
+                            ws7.e().k(ws7.a5, new Object[0]);
+                            break;
+                    }
+                }
+            }, new yjf(this) { // from class: hj0
+                public final /* synthetic */ ij0 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // yjf
+                public final void a(Object obj) {
+                    byte b3 = b;
+                    ij0 ij0Var = this.b;
+                    switch (b3) {
+                        case 0:
+                            pm.h3(new e20(ij0Var, (File) obj, (byte) 9));
+                            break;
+                        default:
+                            ij0Var.k = ((Float) obj).floatValue();
+                            ws7.e().k(ws7.a5, new Object[0]);
+                            break;
+                    }
+                }
+            }).setOverrideExtension("apk");
+            this.l = overrideExtension;
+            overrideExtension.execute(this.f);
+        } else if (z) {
+            this.j = false;
+        } else {
+            a(new gj0(this, (byte) 1), true);
+        }
+    }
+
+    public final void f() {
+        SharedPreferences.Editor edit = a.b.getSharedPreferences("beta", 0).edit();
+        if (TextUtils.isEmpty(this.a)) {
+            edit.remove("version");
+        } else {
+            edit.putString("version", this.a);
+        }
+        if (TextUtils.isEmpty(this.c)) {
+            edit.remove("changelog");
+        } else {
+            edit.putString("changelog", this.c);
+        }
+        int i = this.b;
+        if (i == 0) {
+            edit.remove("versionCode");
+        } else {
+            edit.putInt("versionCode", i);
+        }
+        if (TextUtils.isEmpty(this.d)) {
+            edit.remove("path");
+        } else {
+            edit.putString("path", this.d);
+        }
+        long j = this.e;
+        if (j == 0) {
+            edit.remove("lastCheck");
+        } else {
+            edit.putLong("lastCheck", j);
+        }
+        edit.apply();
     }
 }

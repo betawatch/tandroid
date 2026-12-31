@@ -1,38 +1,13 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class j37 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zd3 b;
-    public final /* synthetic */ q27 c;
-    public final /* synthetic */ ArrayList d;
-    public final /* synthetic */ l37 e;
+public interface j37 {
+    j37 a();
 
-    public /* synthetic */ j37(l37 l37Var, zd3 zd3Var, q27 q27Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.e = l37Var;
-        this.b = zd3Var;
-        this.c = q27Var;
-        this.d = arrayList;
-    }
+    j37 b();
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.d;
-        q27 q27Var = this.c;
-        l37 l37Var = this.e;
-        zd3 zd3Var = this.b;
-        switch (b) {
-            case 0:
-                zd3Var.v0(l37Var, q27Var, arrayList);
-                break;
-            default:
-                zd3Var.v0(l37Var, q27Var, arrayList);
-                break;
-        }
-    }
+    j37 c(jri jriVar);
+
+    li0 d(ww6 ww6Var);
 }

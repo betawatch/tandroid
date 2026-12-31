@@ -1,56 +1,27 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.RectF;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class m49 {
-    public final long a;
-    public final TLRPC.Document b;
-    public final long c;
-    public final int d;
-    public final String e;
-    public final TLRPC.Document f;
-    public w9b g;
-    public RadialGradient i;
-    public Paint j;
-    public l15 k;
-    public cn l;
-    public sn m;
-    public final m61 o;
-    public float p;
-    public float q;
-    public float r;
-    public float s;
-    public float t;
-    public float u;
-    public k39 v;
-    public m39 w;
-    public n39 x;
-    public boolean y;
-    public final /* synthetic */ o49 z;
-    public int h = -1;
-    public final RectF n = new RectF();
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class m49 implements te {
+    public final /* synthetic */ t49 a;
 
-    public m49(o49 o49Var, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        this.z = o49Var;
-        this.o = new m61(o49Var);
-        this.a = tL_starGiftUnique.id;
-        TLRPC.Document document = tL_starGiftUnique.getDocument();
-        this.b = document;
-        this.c = document == null ? 0L : document.id;
-        this.d = ((jsc) h7b.i(tL_starGiftUnique.attributes, jsc.class)).center_color | (-16777216);
-        this.e = tL_starGiftUnique.slug;
-        psc pscVar = (psc) h7b.i(tL_starGiftUnique.attributes, psc.class);
-        this.f = pscVar == null ? null : pscVar.document;
-        this.g = new w9b(1, 6);
-        float M = nm.M(36.0f);
-        float f = (-M) / 2.0f;
-        float f2 = M / 2.0f;
-        this.g.c.set(f, f, f2, f2);
+    public /* synthetic */ m49(t49 t49Var) {
+        this.a = t49Var;
+    }
+
+    @Override // te
+    public final void q(bf bfVar, int i) {
+        t49 t49Var = this.a;
+        try {
+            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+            t49Var.getParentActivity().startActivity(intent);
+        } catch (Exception e) {
+            qe4.g(e, true);
+        }
     }
 }

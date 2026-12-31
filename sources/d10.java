@@ -1,37 +1,79 @@
 // default package
 
 import android.content.Context;
-import org.telegram.tgnet.tl.TL_stars;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class d10 extends c6 {
-    public final /* synthetic */ TL_stars.StarGift a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ ule c;
+public final class d10 extends x15 {
+    public final RectF B0;
+    public final RectF C0;
+    Path D0;
+    public final /* synthetic */ g10 E0;
 
-    public d10(ule uleVar, Context context, TL_stars.StarGift starGift) {
-        this.a = starGift;
-        this.b = context;
-        this.c = uleVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public d10(g10 g10Var, Context context, int i, wue wueVar) {
+        super(i, wueVar, context);
+        this.E0 = g10Var;
+        this.B0 = new RectF();
+        this.C0 = new RectF();
+        this.D0 = new Path();
     }
 
-    @Override // c6
-    public final void b(int i) {
-        Context context = this.b;
-        TL_stars.StarGift starGift = this.a;
-        if (i != 3 && i != 2) {
-            if (i == 4) {
-                e10.X0(this.c, context, starGift);
-                return;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        g10 g10Var = this.E0;
+        c10 c10Var = g10Var.U1;
+        boolean drawChild = super.drawChild(canvas, view, j);
+        FrameLayout frameLayout = this.d;
+        if (view == frameLayout) {
+            FrameLayout frameLayout2 = c10Var.b;
+            b10 b10Var = g10Var.S1;
+            RectF rectF = this.B0;
+            if (!xrf.c(frameLayout2, b10Var, rectF)) {
+                return true;
             }
-            return;
+            RectF rectF2 = this.C0;
+            if (!xrf.c(frameLayout, this, rectF2)) {
+                return true;
+            }
+            float centerX = rectF2.centerX() - pm.M(40.0f);
+            float centerY = rectF2.centerY() - pm.M(40.0f);
+            if (!rectF.isEmpty()) {
+                canvas.save();
+                canvas.clipPath(this.D0);
+                canvas.scale(0.6f, 0.6f, rectF2.centerX(), rectF2.centerY());
+                loa.r(c10Var.getHeight(), 2.0f, rectF2.centerY(), rectF2.centerX() - (c10Var.getWidth() / 2.0f), canvas);
+                c10Var.b(c10Var.getWidth() / 2.0f, pm.M(104.0f), c10Var.getWidth(), c10Var.getHeight(), canvas);
+                c10Var.c(c10Var.getWidth() / 2.0f, pm.M(104.0f), c10Var.getWidth(), c10Var.getHeight(), canvas);
+                canvas.restore();
+                canvas.save();
+                canvas.translate(centerX, centerY);
+                canvas.scale(pm.M(80.0f) / rectF.width(), pm.M(80.0f) / rectF.height());
+                c10Var.b.draw(canvas);
+                canvas.restore();
+            }
         }
-        String str = mk7.w1(t9f.w0).S2 + "/auction/" + starGift.auction_slug;
-        if (i == 3) {
-            nm.g(str);
-        } else {
-            noa.C0(context, null, str, false, str).show();
-        }
+        return drawChild;
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        this.D0.rewind();
+        RectF rectF = this.B0;
+        rectF.set(0.0f, 0.0f, i, i2);
+        rectF.inset(pm.M(3.33f), pm.M(4.0f));
+        this.D0.addRoundRect(rectF, pm.M(11.0f), pm.M(11.0f), Path.Direction.CW);
     }
 }

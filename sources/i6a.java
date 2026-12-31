@@ -1,51 +1,115 @@
 // default package
 
-import android.view.KeyEvent;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class i6a implements TextView.OnEditorActionListener {
-    public final /* synthetic */ h6a a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ TLRPC.Reaction c;
-    public final /* synthetic */ ze[] d;
-    public final /* synthetic */ View e;
+public final class i6a extends na {
+    public s8d c;
+    public h4c d;
+    public qjd e;
+    public String f;
+    public String g;
+    public byte h;
+    public int i;
+    public boolean j;
+    public int k;
+    public kpe l;
+    public kpe m;
+    public lif n;
+    public lif o;
+    public View p;
 
-    public i6a(h6a h6aVar, int i, TLRPC.Reaction reaction, ze[] zeVarArr, View view) {
-        this.a = h6aVar;
-        this.b = i;
-        this.c = reaction;
-        this.d = zeVarArr;
-        this.e = view;
+    public i6a(int i, boolean z) {
+        super(i, z);
+        this.k = -1;
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        if (i != 6) {
+    public static i6a b(String str) {
+        i6a i6aVar = new i6a(8, false);
+        i6aVar.f = str;
+        return i6aVar;
+    }
+
+    public static i6a c(s8d s8dVar, boolean z) {
+        i6a i6aVar = new i6a(3, true);
+        i6aVar.c = s8dVar;
+        i6aVar.d = null;
+        i6aVar.j = z;
+        return i6aVar;
+    }
+
+    @Override // na
+    public final boolean a(na naVar) {
+        if (this != naVar) {
+            if (i6a.class == naVar.getClass()) {
+                i6a i6aVar = (i6a) naVar;
+                if (this.j == i6aVar.j) {
+                    if (this.a == 8) {
+                        if (TextUtils.equals(this.g, i6aVar.g)) {
+                            if ((this.l == null) != (i6aVar.l == null)) {
+                            }
+                        }
+                    }
+                }
+            }
             return false;
         }
-        h6a h6aVar = this.a;
-        String obj = h6aVar.getText().toString();
-        if (obj.length() > 12) {
-            nm.E3(h6aVar);
+        return true;
+    }
+
+    public final boolean equals(Object obj) {
+        long m;
+        if (this == obj) {
             return true;
         }
-        mk7.w1(this.b).B4(af9.e(this.c), obj);
-        ze[] zeVarArr = this.d;
-        ze zeVar = zeVarArr[0];
-        if (zeVar != null) {
-            zeVar.dismiss();
+        if (obj == null || i6a.class != obj.getClass()) {
+            return false;
         }
-        if (zeVarArr[0] == m6a.L) {
-            m6a.L = null;
+        i6a i6aVar = (i6a) obj;
+        int i = this.a;
+        if (i != i6aVar.a) {
+            return false;
         }
-        View view = this.e;
-        if (view != null) {
-            view.requestFocus();
+        if (i == -1 && this.k != i6aVar.k) {
+            return false;
         }
-        return true;
+        if (i == 3) {
+            s8d s8dVar = this.c;
+            long j = 0;
+            if (s8dVar != null) {
+                m = s8dVar.id;
+            } else {
+                h4c h4cVar = this.d;
+                m = h4cVar != null ? nth.m(h4cVar) : 0L;
+            }
+            s8d s8dVar2 = i6aVar.c;
+            if (s8dVar2 != null) {
+                j = s8dVar2.id;
+            } else {
+                h4c h4cVar2 = i6aVar.d;
+                if (h4cVar2 != null) {
+                    j = nth.m(h4cVar2);
+                }
+            }
+            if (m != j) {
+                return false;
+            }
+        }
+        int i2 = this.a;
+        if (i2 == 6 && this.e != i6aVar.e) {
+            return false;
+        }
+        if (i2 == 7 && !TextUtils.equals(this.f, i6aVar.f)) {
+            return false;
+        }
+        if (this.a == 8 && !TextUtils.equals(this.f, i6aVar.f)) {
+            return false;
+        }
+        if (this.a != 9 || (TextUtils.equals(this.f, i6aVar.f) && this.h == i6aVar.h && this.i == i6aVar.i)) {
+            return this.a != 10 || this.p == i6aVar.p;
+        }
+        return false;
     }
 }

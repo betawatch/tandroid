@@ -1,17 +1,12 @@
 // default package
 
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes.dex */
-public final class rtc extends ntc {
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "starsTransactionPeerAppStore";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1269320843);
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public abstract class rtc extends TLObject {
+    public static rtc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (rtc) TLObject.TLdeserialize("SecureFile", i != -534283678 ? i != 1679398724 ? i != 2097791614 ? null : new stc() : new ttc() : new utc(), inputSerializedData, i, z);
     }
 }

@@ -1,37 +1,37 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-final class zzfy extends lqb implements xw4 {
+final class zzfy extends ajb implements hu4 {
     int zza;
     final /* synthetic */ zzhk zzb;
     final /* synthetic */ zzgb zzc;
     final /* synthetic */ long zzd;
-    final /* synthetic */ rr2 zze;
+    final /* synthetic */ bq2 zze;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzfy(zzhk zzhkVar, zzgb zzgbVar, long j, rr2 rr2Var, wy2 wy2Var) {
-        super(1, wy2Var);
+    public zzfy(zzhk zzhkVar, zzgb zzgbVar, long j, bq2 bq2Var, hx2 hx2Var) {
+        super(1, hx2Var);
         this.zzb = zzhkVar;
         this.zzc = zzgbVar;
         this.zzd = j;
-        this.zze = rr2Var;
+        this.zze = bq2Var;
     }
 
-    @Override // oh0
-    public final wy2 create(wy2 wy2Var) {
-        return new zzfy(this.zzb, this.zzc, this.zzd, this.zze, wy2Var);
+    @Override // ih0
+    public final hx2 create(hx2 hx2Var) {
+        return new zzfy(this.zzb, this.zzc, this.zzd, this.zze, hx2Var);
     }
 
-    @Override // xw4
+    @Override // hu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj) {
-        return ((zzfy) create((wy2) obj)).invokeSuspend(a8f.a);
+        return ((zzfy) create((hx2) obj)).invokeSuspend(fgf.a);
     }
 
-    @Override // oh0
+    @Override // ih0
     public final Object invokeSuspend(Object obj) {
         int i = this.zza;
-        wzh.b(obj);
+        x7i.b(obj);
         if (i != 0) {
             return obj;
         }
@@ -39,7 +39,7 @@ final class zzfy extends lqb implements xw4 {
         zzfx zzfxVar = new zzfx(this.zzc, this.zzd, this.zze, null);
         this.zza = 1;
         Object zze = zzhj.zze(zzhkVar, 41, zzfxVar, this);
-        sz2 sz2Var = sz2.a;
-        return zze == sz2Var ? sz2Var : zze;
+        dy2 dy2Var = dy2.a;
+        return zze == dy2Var ? dy2Var : zze;
     }
 }

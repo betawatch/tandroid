@@ -4,9 +4,9 @@ import j$.util.Spliterator;
 import j$.util.function.Consumer$-CC;
 import java.util.function.Consumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public abstract class s0 implements h8, i8 {
+public abstract class s0 implements l8, m8 {
     public final boolean a;
 
     public s0(boolean z) {
@@ -14,7 +14,7 @@ public abstract class s0 implements h8, i8 {
     }
 
     public /* synthetic */ void accept(double d) {
-        w3.d();
+        x3.d();
         throw null;
     }
 
@@ -22,12 +22,12 @@ public abstract class s0 implements h8, i8 {
         return Consumer$-CC.$default$andThen(this, consumer);
     }
 
-    @Override // j$.util.stream.h8
+    @Override // j$.util.stream.l8
     public final int c() {
         if (this.a) {
             return 0;
         }
-        return b7.r;
+        return e7.r;
     }
 
     public final void d(a aVar, Spliterator spliterator) {
@@ -38,26 +38,26 @@ public abstract class s0 implements h8, i8 {
         }
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final boolean q() {
         return false;
     }
 
     public /* synthetic */ void accept(int i) {
-        w3.k();
+        x3.k();
         throw null;
     }
 
     public /* synthetic */ void accept(long j) {
-        w3.l();
+        x3.l();
         throw null;
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final void n(long j) {
     }
 
-    @Override // j$.util.stream.n5
+    @Override // j$.util.stream.p5
     public final void end() {
     }
 }

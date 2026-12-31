@@ -1,32 +1,43 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import org.json.JSONException;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class u85 extends c4 {
-    public static final Parcelable.Creator<u85> CREATOR = new zag((byte) 16);
-    public final boolean a;
+public final class u85 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ v85 c;
 
-    public u85(boolean z) {
-        this.a = z;
+    public u85(v85 v85Var, int i, long j) {
+        this.c = v85Var;
+        this.a = i;
+        this.b = j;
     }
 
-    public final boolean equals(Object obj) {
-        return (obj instanceof u85) && this.a == ((u85) obj).a;
+    public final void a(x7g x7gVar, b8g b8gVar, b8g b8gVar2, boolean z) {
+        StringBuilder sb = new StringBuilder("websocket disconnected; closedByServer=");
+        sb.append(z);
+        sb.append(", serverCloseCode=");
+        sb.append(b8gVar == null ? "none" : Integer.valueOf(b8gVar.b()));
+        sb.append(", clientCloseCode=");
+        sb.append(b8gVar2 != null ? Integer.valueOf(b8gVar2.b()) : "none");
+        pm.h3(new jt6((Object) this.c, (Object) x7gVar, this.a, (Object) sb.toString(), (byte) 25));
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        n0i.s(parcel, r);
+    public final void b(x7g x7gVar, String str) {
+        StringBuilder sb = new StringBuilder("[gram-wallet-streaming] account=");
+        sb.append(this.c.a);
+        sb.append(" generation=");
+        int i = this.a;
+        sb.append(i);
+        sb.append(" receive <- ");
+        sb.append(str);
+        qe4.b(sb.toString());
+        try {
+            pm.h3(new jt6((Object) this, (Object) x7gVar, i, (Object) l8i.c(str), (byte) 26));
+        } catch (JSONException unused) {
+            pm.h3(new t85((Object) this, (Object) x7gVar, i, (byte) 0));
+        }
     }
 }

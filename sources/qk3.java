@@ -1,32 +1,34 @@
 // default package
 
 import android.animation.ValueAnimator;
+import android.view.View;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qk3 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ an3 b;
+public final class qk3 implements ValueAnimator.AnimatorUpdateListener {
+    public int a;
+    public final /* synthetic */ float b;
     public final /* synthetic */ float c;
+    public final /* synthetic */ jl3 d;
 
-    public /* synthetic */ qk3(an3 an3Var, float f, byte b) {
-        this.a = b;
-        this.b = an3Var;
-        this.c = f;
+    public qk3(jl3 jl3Var, float f, boolean z, float f2) {
+        this.d = jl3Var;
+        this.b = f;
+        this.c = f2;
+        this.a = (int) f;
     }
 
     @Override // android.animation.ValueAnimator.AnimatorUpdateListener
     public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        float f = this.c;
-        an3 an3Var = this.b;
-        switch (b) {
-            case 0:
-                an3Var.n4(f, valueAnimator);
-                break;
-            default:
-                an3Var.b4(f, valueAnimator);
-                break;
+        ((Float) valueAnimator.getAnimatedValue()).getClass();
+        int V1 = (int) pm.V1(this.b, this.c, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+        int i = V1 - this.a;
+        this.a = V1;
+        jl3 jl3Var = this.d;
+        jl3Var.i0[0].a.scrollBy(0, i);
+        View view = jl3Var.fragmentView;
+        if (view != null) {
+            view.invalidate();
         }
     }
 }

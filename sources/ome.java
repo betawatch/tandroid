@@ -1,162 +1,67 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewParent;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class ome extends ch9 {
-    public final /* synthetic */ byte i3;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes3.dex */
+public final class ome extends TLMethod {
+    private int flags;
+    public boolean forwards_first;
+    public int id;
+    public boolean just_contacts;
+    public int limit;
+    public boolean newest_first;
+    public String offset;
+    public h4c peer;
+    public String q;
+    public boolean reactions_first;
+    public boolean unlocks_first;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ome(Context context) {
-        super(context);
-        this.i3 = (byte) 12;
-    }
-
-    @Override // ch9
-    public final Integer d1(int i) {
-        switch (this.i3) {
-            case 1:
-                return 0;
-            case 2:
-                return 0;
-            case 5:
-                return 0;
-            case 8:
-                return 0;
-            case 13:
-                return 0;
-            default:
-                return super.d1(i);
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        mtd ntdVar;
+        if (i != 1189722604) {
+            ntdVar = i != 1507299269 ? null : new mtd();
+        } else {
+            ntdVar = new ntd();
+            ntdVar.views_count = 0;
+            ntdVar.forwards_count = 0;
+            ntdVar.chats = new ArrayList<>();
         }
+        return (ltd) TLObject.TLdeserialize("stories.StoryViewsList", ntdVar, inputSerializedData, i, z);
     }
 
-    @Override // ch9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        switch (this.i3) {
-            case 0:
-                if (getParent() != null && getParent().getParent() != null) {
-                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
-                }
-                break;
-            case 6:
-                if (getParent() != null && getParent().getParent() != null) {
-                    ViewParent parent = getParent().getParent();
-                    boolean z = true;
-                    if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
-                        z = false;
-                    }
-                    parent.requestDisallowInterceptTouchEvent(z);
-                }
-                break;
-            case 11:
-                if (getParent() != null && getParent().getParent() != null) {
-                    ViewParent parent2 = getParent().getParent();
-                    boolean z2 = true;
-                    if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
-                        z2 = false;
-                    }
-                    parent2.requestDisallowInterceptTouchEvent(z2);
-                }
-                break;
-            case 14:
-                if (getParent() != null && getParent().getParent() != null) {
-                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
-                }
-                break;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "stories.getStoryViewsList";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2127707223);
+        int flag = TLObject.setFlag(this.flags, 1, this.just_contacts);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 4, this.reactions_first);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 8, this.forwards_first);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 16, this.unlocks_first);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 32, this.newest_first);
+        this.flags = flag5;
+        int flag6 = TLObject.setFlag(flag5, 2, this.q != null);
+        this.flags = flag6;
+        outputSerializedData.writeInt32(flag6);
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.q);
         }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override // ch9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.i3) {
-            case 4:
-                int size = View.MeasureSpec.getSize(i2);
-                int b = (getAdapter().b() * nm.M(50.0f)) + nm.M(4.0f);
-                if (b <= size) {
-                    size = b;
-                }
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
-                break;
-            case 9:
-                int size2 = View.MeasureSpec.getSize(i2);
-                int b2 = (getAdapter().b() * nm.M(50.0f)) + nm.M(4.0f);
-                if (b2 <= size2) {
-                    size2 = b2;
-                }
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    @Override // ch9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.i3) {
-            case 12:
-                if (motionEvent.getAction() == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                break;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.ViewParent
-    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
-        switch (this.i3) {
-            case 3:
-                rect.bottom = nm.M(60.0f) + rect.bottom;
-                break;
-            case 10:
-                rect.bottom = nm.M(60.0f) + rect.bottom;
-                break;
-        }
-        return super.requestChildRectangleOnScreen(view, rect, z);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean requestFocus(int i, Rect rect) {
-        switch (this.i3) {
-            case 7:
-                return false;
-            default:
-                return super.requestFocus(i, rect);
-        }
-    }
-
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void x0(View view, View view2) {
-        switch (this.i3) {
-            case 3:
-                if (view instanceof ds8) {
-                    super.x0(view, view2);
-                    break;
-                }
-                break;
-            case 10:
-                if (view instanceof ds8) {
-                    super.x0(view, view2);
-                    break;
-                }
-                break;
-            default:
-                super.x0(view, view2);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ome(Context context, ule uleVar, byte b) {
-        super(context, uleVar);
-        this.i3 = b;
+        outputSerializedData.writeInt32(this.id);
+        outputSerializedData.writeString(this.offset);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

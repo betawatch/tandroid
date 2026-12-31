@@ -1,7 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public interface zd1 {
-    long get();
+import androidx.car.app.model.CarIconSpan;
+import androidx.car.app.model.CarText;
+import androidx.car.app.model.ClickableSpan;
+import androidx.car.app.model.DistanceSpan;
+import androidx.car.app.model.DurationSpan;
+import androidx.car.app.model.ForegroundCarColorSpan;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class zd1 {
+    public static final zd1 b;
+    public final HashSet a;
+
+    static {
+        new zd1(Collections.EMPTY_LIST);
+        new zd1(Arrays.asList(CarIconSpan.class, ClickableSpan.class, DistanceSpan.class, DurationSpan.class, ForegroundCarColorSpan.class));
+        new zd1(Arrays.asList(ClickableSpan.class, DistanceSpan.class, DurationSpan.class));
+        new zd1(Arrays.asList(ForegroundCarColorSpan.class));
+        b = new zd1(Arrays.asList(DistanceSpan.class, DurationSpan.class));
+        new zd1(Arrays.asList(DistanceSpan.class, DurationSpan.class, CarIconSpan.class));
+        new zd1(Arrays.asList(DistanceSpan.class, DurationSpan.class, ForegroundCarColorSpan.class));
+        new zd1(Arrays.asList(DistanceSpan.class, DurationSpan.class, ForegroundCarColorSpan.class, CarIconSpan.class));
+    }
+
+    public zd1(List list) {
+        this.a = new HashSet(list);
+    }
+
+    public final void a(List list) {
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            Class<?> cls = ((CarText.SpanWrapper) it.next()).getCarSpan().getClass();
+            if (!this.a.contains(cls)) {
+                qf6.j("CarSpan type is not allowed: ".concat(cls.getSimpleName()));
+                return;
+            }
+        }
+    }
 }

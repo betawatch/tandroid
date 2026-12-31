@@ -1,76 +1,90 @@
 package j$.util;
 
-import java.util.NoSuchElementException;
+import java.util.Comparator;
 import java.util.function.Consumer;
-import java.util.function.DoubleConsumer;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes4.dex */
-public final class i1 implements h0, DoubleConsumer, y {
-    public boolean a = false;
-    public double b;
-    public final /* synthetic */ u0 c;
+public final class i1 implements Spliterator {
+    public final Object[] a;
+    public int b;
+    public final int c;
+    public final int d;
 
-    public i1(u0 u0Var) {
-        this.c = u0Var;
+    public i1(Object[] objArr, int i, int i2, int i3) {
+        this.a = objArr;
+        this.b = i;
+        this.c = i2;
+        this.d = i3 | 16448;
     }
 
-    @Override // java.util.function.DoubleConsumer
-    public final void accept(double d) {
-        this.a = true;
-        this.b = d;
+    @Override // j$.util.Spliterator
+    public final int characteristics() {
+        return this.d;
     }
 
-    public final /* synthetic */ DoubleConsumer andThen(DoubleConsumer doubleConsumer) {
-        return j$.time.a.b(this, doubleConsumer);
+    @Override // j$.util.Spliterator
+    public final long estimateSize() {
+        return this.c - this.b;
     }
 
-    @Override // j$.util.h0, java.util.Iterator, j$.util.y
+    @Override // j$.util.Spliterator
     public final void forEachRemaining(Consumer consumer) {
-        if (consumer instanceof DoubleConsumer) {
-            forEachRemaining((DoubleConsumer) consumer);
+        int i;
+        consumer.getClass();
+        Object[] objArr = this.a;
+        int length = objArr.length;
+        int i2 = this.c;
+        if (length < i2 || (i = this.b) < 0) {
             return;
         }
-        Objects.requireNonNull(consumer);
-        if (u1.a) {
-            u1.a(i1.class, "{0} calling PrimitiveIterator.OfDouble.forEachRemainingDouble(action::accept)");
-            throw null;
+        this.b = i2;
+        if (i < i2) {
+            do {
+                consumer.x(objArr[i]);
+                i++;
+            } while (i < i2);
         }
-        Objects.requireNonNull(consumer);
-        forEachRemaining((DoubleConsumer) new e0(consumer, (byte) 0));
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        if (!this.a) {
-            this.c.tryAdvance((DoubleConsumer) this);
+    @Override // j$.util.Spliterator
+    public final Comparator getComparator() {
+        if (j$.time.a.o(this, 4)) {
+            return null;
         }
-        return this.a;
+        throw new IllegalStateException();
     }
 
-    @Override // java.util.Iterator
-    public final Double next() {
-        if (!u1.a) {
-            return Double.valueOf(nextDouble());
-        }
-        u1.a(i1.class, "{0} calling PrimitiveIterator.OfDouble.nextLong()");
-        throw null;
+    @Override // j$.util.Spliterator
+    public final /* synthetic */ long getExactSizeIfKnown() {
+        return j$.time.a.m(this);
     }
 
-    @Override // j$.util.h0
-    public final double nextDouble() {
-        if (!this.a && !hasNext()) {
-            throw new NoSuchElementException();
-        }
-        this.a = false;
-        return this.b;
+    @Override // j$.util.Spliterator
+    public final /* synthetic */ boolean hasCharacteristics(int i) {
+        return j$.time.a.o(this, i);
     }
 
-    @Override // j$.util.q0
-    public final void forEachRemaining(DoubleConsumer doubleConsumer) {
-        Objects.requireNonNull(doubleConsumer);
-        while (hasNext()) {
-            doubleConsumer.accept(nextDouble());
+    @Override // j$.util.Spliterator
+    public final boolean tryAdvance(Consumer consumer) {
+        consumer.getClass();
+        int i = this.b;
+        if (i < 0 || i >= this.c) {
+            return false;
         }
+        this.b = i + 1;
+        consumer.x(this.a[i]);
+        return true;
+    }
+
+    @Override // j$.util.Spliterator
+    public final Spliterator trySplit() {
+        int i = this.b;
+        int i2 = (this.c + i) >>> 1;
+        if (i >= i2) {
+            return null;
+        }
+        this.b = i2;
+        return new i1(this.a, i, i2, this.d);
     }
 }

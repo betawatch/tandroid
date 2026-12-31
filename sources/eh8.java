@@ -1,31 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes3.dex */
-public final class eh8 implements ax7 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ ubf b;
-    public final /* synthetic */ ax7[] c;
+import org.telegram.ui.PhotoViewer;
 
-    public eh8(int i, ubf ubfVar, ax7[] ax7VarArr) {
-        this.a = i;
-        this.b = ubfVar;
-        this.c = ax7VarArr;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class eh8 extends cn4 {
+    public final /* synthetic */ ag8 e;
+    public final /* synthetic */ PhotoViewer f;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public eh8(PhotoViewer photoViewer, ag8 ag8Var) {
+        super(false);
+        this.f = photoViewer;
+        this.e = ag8Var;
     }
 
-    @Override // ax7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = ex7.y5;
-        if (i == i3) {
-            int intValue = ((Integer) objArr[0]).intValue();
-            int[] iArr = (int[]) objArr[2];
-            if (intValue == this.a) {
-                ubf ubfVar = this.b;
-                if (ubfVar != null) {
-                    ubfVar.a(iArr);
-                }
-                ex7.e().n(this.c[0], i3);
-            }
-        }
+    @Override // t2a
+    public final CharSequence d() {
+        PhotoViewer photoViewer = this.f;
+        int[] iArr = photoViewer.p3;
+        String str = rf6.G(iArr[0], "Minutes", new Object[0]) + ' ' + rf6.G(iArr[1], "Seconds", new Object[0]);
+        int[] iArr2 = photoViewer.q3;
+        return rf6.a0("AccDescrPlayerDuration", null, 2131754801, str, rf6.G(iArr2[0], "Minutes", new Object[0]) + ' ' + rf6.G(iArr2[1], "Seconds", new Object[0]));
+    }
+
+    @Override // cn4
+    public final float k() {
+        return this.f.t3.c();
+    }
+
+    @Override // cn4
+    public final void l(float f) {
+        this.e.g(f);
+        PhotoViewer photoViewer = this.f;
+        photoViewer.t3.h(false, f);
+        photoViewer.u3.invalidate();
     }
 }

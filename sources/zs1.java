@@ -1,25 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class zs1 extends t37 {
-    public final /* synthetic */ yv1 l;
+import android.graphics.Bitmap;
+import java.util.ArrayList;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zs1(yv1 yv1Var, es1 es1Var, hs1 hs1Var) {
-        super(es1Var, hs1Var);
-        this.l = yv1Var;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes2.dex */
+public final class zs1 extends ei8 {
+    public final /* synthetic */ Bitmap a;
+    public final /* synthetic */ ArrayList b;
+    public final /* synthetic */ wu1 c;
+
+    public zs1(wu1 wu1Var, Bitmap bitmap, ArrayList arrayList) {
+        this.c = wu1Var;
+        this.a = bitmap;
+        this.b = arrayList;
     }
 
-    @Override // t37
-    public final void e(int i) {
-        if (this.l.zb) {
-            if (i == 0) {
-                i = 1;
-            } else if (i == 1) {
-                i = 0;
-            }
-        }
-        this.b = i;
+    @Override // ei8, ki8
+    public final void L(int i, bmf bmfVar, boolean z, int i2, int i3, boolean z2) {
+        this.c.L((ds6) this.b.get(0), bmfVar, z, i2, z2, 0L);
+    }
+
+    @Override // ei8, ki8
+    public final vq5 k(int i) {
+        return new vq5(this.a, null, 0);
     }
 }

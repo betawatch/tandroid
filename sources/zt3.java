@@ -1,15 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public interface zt3 {
-    void H(boolean z);
+public final /* synthetic */ class zt3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ au3 b;
 
-    void T(String str);
+    public /* synthetic */ zt3(au3 au3Var, byte b) {
+        this.a = b;
+        this.b = au3Var;
+    }
 
-    int getObserverTag();
-
-    void j(long j, long j2);
-
-    void n(long j, long j2);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        au3 au3Var = this.b;
+        switch (b) {
+            case 0:
+                if (au3Var.O > 0) {
+                    au3Var.dualToggleShape();
+                    try {
+                        au3Var.performHapticFeedback(0, 1);
+                        break;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
+                break;
+            default:
+                au3Var.focusToPoint((int) au3Var.M, (int) au3Var.N);
+                break;
+        }
+    }
 }

@@ -2,28 +2,23 @@
 
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes2.dex */
-public final class kjd extends TLObject {
-    public ArrayList<z3c> channels;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "phone.groupCallStreamChannels";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.channels = Vector.deserialize(inputSerializedData, new bgd((byte) 22), z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-790330702);
-        Vector.serialize(outputSerializedData, this.channels);
+public abstract class kjd extends TLObject {
+    /* JADX WARN: Multi-variable type inference failed */
+    public static kjd a(InputSerializedData inputSerializedData, int i, boolean z) {
+        mjd mjdVar;
+        if (i == -1000708810) {
+            mjdVar = new mjd();
+        } else if (i != -860107216) {
+            mjdVar = null;
+        } else {
+            ljd ljdVar = new ljd();
+            ljdVar.entities = new ArrayList<>();
+            mjdVar = ljdVar;
+        }
+        return (kjd) TLObject.TLdeserialize("help.AppUpdate", mjdVar, inputSerializedData, i, z);
     }
 }

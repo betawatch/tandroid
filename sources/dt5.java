@@ -1,34 +1,703 @@
 // default package
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.BitSet;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class dt5 {
-    public static final dt5 b;
-    public final float a;
+public final class dt5 implements bt5 {
+    public static final Pattern i = Pattern.compile("^[!\"#\\$%&'\\(\\)\\*\\+,\\-\\./:;<=>\\?@\\[\\\\\\]\\^_`\\{\\|\\}~\\p{Pc}\\p{Pd}\\p{Pe}\\p{Pf}\\p{Pi}\\p{Po}\\p{Ps}]");
+    public static final Pattern j = Pattern.compile("^(?:<[A-Za-z][A-Za-z0-9-]*(?:\\s+[a-zA-Z_:][a-zA-Z0-9:._-]*(?:\\s*=\\s*(?:[^\"'=<>`\\x00-\\x20]+|'[^']*'|\"[^\"]*\"))?)*\\s*/?>|</[A-Za-z][A-Za-z0-9-]*\\s*[>]|<!---->|<!--(?:-?[^>-])(?:-?[^-])*-->|[<][?].*?[?][>]|<![A-Z]+\\s+[^>]*>|<!\\[CDATA\\[[\\s\\S]*?\\]\\]>)", 2);
+    public static final Pattern k = Pattern.compile("^[!\"#$%&'()*+,./:;<=>?@\\[\\\\\\]^_`{|}~-]");
+    public static final Pattern l = Pattern.compile("^&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});", 2);
+    public static final Pattern m = Pattern.compile("`+");
+    public static final Pattern n = Pattern.compile("^`+");
+    public static final Pattern o = Pattern.compile("^<([a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*)>");
+    public static final Pattern p = Pattern.compile("^<[a-zA-Z][a-zA-Z0-9.+-]{1,31}:[^<>\u0000- ]*>");
+    public static final Pattern q = Pattern.compile("^ *(?:\n *)?");
+    public static final Pattern r = Pattern.compile("^[\\p{Zs}\t\r\n\f]");
+    public static final Pattern s = Pattern.compile("\\s+");
+    public static final Pattern t = Pattern.compile(" *$");
+    public final BitSet a;
+    public final BitSet b;
+    public final HashMap c;
+    public final oj3 d;
+    public String e;
+    public int f;
+    public ig3 g;
+    public h01 h;
 
-    static {
-        pp4 pp4Var = new pp4();
-        pp4Var.a = 0.5f;
-        b = new dt5(pp4Var);
-    }
-
-    public dt5(pp4 pp4Var) {
-        this.a = pp4Var.a;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public dt5(oj3 oj3Var) {
+        ArrayList arrayList = (ArrayList) oj3Var.b;
+        HashMap hashMap = new HashMap();
+        c(Arrays.asList(new ty((byte) 0), new ty((byte) 1)), hashMap);
+        c(arrayList, hashMap);
+        this.c = hashMap;
+        Set keySet = hashMap.keySet();
+        BitSet bitSet = new BitSet();
+        Iterator it = keySet.iterator();
+        while (it.hasNext()) {
+            bitSet.set(((Character) it.next()).charValue());
         }
-        if (obj instanceof dt5) {
-            return dt5.class.equals(dt5.class) && Float.compare(this.a, ((dt5) obj).a) == 0 && kxh.a(null, null);
-        }
-        return false;
+        this.b = bitSet;
+        BitSet bitSet2 = new BitSet();
+        bitSet2.or(bitSet);
+        bitSet2.set(10);
+        bitSet2.set(96);
+        bitSet2.set(91);
+        bitSet2.set(93);
+        bitSet2.set(92);
+        bitSet2.set(33);
+        bitSet2.set(60);
+        bitSet2.set(38);
+        this.a = bitSet2;
+        this.d = oj3Var;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{dt5.class, Float.valueOf(this.a), null});
+    public static void b(char c, jg3 jg3Var, HashMap hashMap) {
+        if (((jg3) hashMap.put(Character.valueOf(c), jg3Var)) == null) {
+            return;
+        }
+        throw new IllegalArgumentException("Delimiter processor conflict with delimiter char '" + c + "'");
+    }
+
+    public static void c(List list, HashMap hashMap) {
+        sta staVar;
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            jg3 jg3Var = (jg3) it.next();
+            char e = jg3Var.e();
+            char b = jg3Var.b();
+            if (e == b) {
+                jg3 jg3Var2 = (jg3) hashMap.get(Character.valueOf(e));
+                if (jg3Var2 == null || jg3Var2.e() != jg3Var2.b()) {
+                    b(e, jg3Var, hashMap);
+                } else {
+                    if (jg3Var2 instanceof sta) {
+                        staVar = (sta) jg3Var2;
+                    } else {
+                        sta staVar2 = new sta(e);
+                        staVar2.f(jg3Var2);
+                        staVar = staVar2;
+                    }
+                    staVar.f(jg3Var);
+                    hashMap.put(Character.valueOf(e), staVar);
+                }
+            } else {
+                b(e, jg3Var, hashMap);
+                b(b, jg3Var, hashMap);
+            }
+        }
+    }
+
+    public static void e(pre preVar, pre preVar2, int i2) {
+        if (preVar == null || preVar2 == null || preVar == preVar2) {
+            return;
+        }
+        StringBuilder sb = new StringBuilder(i2);
+        sb.append(preVar.g);
+        an6 an6Var = (an6) preVar.f;
+        an6 an6Var2 = (an6) preVar2.f;
+        while (an6Var != an6Var2) {
+            sb.append(((pre) an6Var).g);
+            an6 an6Var3 = (an6) an6Var.f;
+            an6Var.g();
+            an6Var = an6Var3;
+        }
+        preVar.g = sb.toString();
+    }
+
+    public static void f(an6 an6Var, an6 an6Var2) {
+        pre preVar = null;
+        pre preVar2 = null;
+        int i2 = 0;
+        while (an6Var != null) {
+            if (an6Var instanceof pre) {
+                preVar2 = (pre) an6Var;
+                if (preVar == null) {
+                    preVar = preVar2;
+                }
+                i2 = preVar2.g.length() + i2;
+            } else {
+                e(preVar, preVar2, i2);
+                preVar = null;
+                preVar2 = null;
+                i2 = 0;
+            }
+            if (an6Var == an6Var2) {
+                break;
+            } else {
+                an6Var = (an6) an6Var.f;
+            }
+        }
+        e(preVar, preVar2, i2);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:125:0x0212  */
+    /* JADX WARN: Removed duplicated region for block: B:150:0x02a5  */
+    /* JADX WARN: Removed duplicated region for block: B:172:0x02f0  */
+    /* JADX WARN: Removed duplicated region for block: B:225:0x0431  */
+    /* JADX WARN: Removed duplicated region for block: B:7:0x0505 A[LOOP:0: B:2:0x0013->B:7:0x0505, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x050c A[SYNTHETIC] */
+    /* JADX WARN: Type inference failed for: r2v19, types: [pre] */
+    /* JADX WARN: Type inference failed for: r2v21 */
+    /* JADX WARN: Type inference failed for: r2v46, types: [pre] */
+    /* JADX WARN: Type inference failed for: r2v55, types: [x34] */
+    /* JADX WARN: Type inference failed for: r2v60, types: [pre] */
+    /* JADX WARN: Type inference failed for: r2v61, types: [an6, mp5] */
+    /* JADX WARN: Type inference failed for: r2v87, types: [mp5] */
+    /* JADX WARN: Type inference failed for: r2v88, types: [mp5] */
+    /* JADX WARN: Type inference failed for: r3v18, types: [fk2] */
+    /* JADX WARN: Type inference failed for: r4v51 */
+    /* JADX WARN: Type inference failed for: r4v53, types: [boolean] */
+    /* JADX WARN: Type inference failed for: r4v60 */
+    /* JADX WARN: Type inference failed for: r4v61 */
+    /* JADX WARN: Type inference failed for: r8v18, types: [boolean] */
+    /* JADX WARN: Type inference failed for: r8v19 */
+    /* JADX WARN: Type inference failed for: r8v20 */
+    /* JADX WARN: Type inference failed for: r8v27 */
+    /* JADX WARN: Type inference failed for: r9v29, types: [vz1] */
+    /* JADX WARN: Type inference failed for: r9v31 */
+    /* JADX WARN: Type inference failed for: r9v32 */
+    @Override // bt5
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(String str, an6 an6Var) {
+        int i2;
+        x34 x34Var;
+        an6 an6Var2;
+        ?? preVar;
+        pre preVar2;
+        byte b;
+        mp5 mp5Var;
+        String d;
+        an6 an6Var3;
+        int i3;
+        boolean z;
+        String str2;
+        String str3;
+        ?? r4;
+        ?? r8;
+        ?? r9;
+        this.e = str.trim();
+        int i4 = 0;
+        this.f = 0;
+        pre preVar3 = null;
+        this.g = null;
+        this.h = null;
+        an6 an6Var4 = null;
+        while (true) {
+            char g = g();
+            if (g == 0) {
+                i2 = i4;
+            } else {
+                if (g == '\n') {
+                    this.f++;
+                    if (an6Var4 instanceof pre) {
+                        pre preVar4 = (pre) an6Var4;
+                        if (preVar4.g.endsWith(" ")) {
+                            String str4 = preVar4.g;
+                            Matcher matcher = t.matcher(str4);
+                            int end = matcher.find() ? matcher.end() - matcher.start() : 0;
+                            i2 = 0;
+                            if (end > 0) {
+                                preVar4.g = os2.n(end, 0, str4);
+                            }
+                            x34Var = end >= 2 ? new x34((byte) 1) : new x34((byte) 2);
+                            an6Var2 = x34Var;
+                        }
+                    }
+                    i2 = 0;
+                    x34Var = new x34((byte) 2);
+                    an6Var2 = x34Var;
+                } else if (g != '!') {
+                    if (g == '&') {
+                        String d2 = d(l);
+                        if (d2 != null) {
+                            preVar2 = new pre(ol5.a(d2));
+                            an6Var2 = preVar2;
+                        }
+                        an6Var2 = null;
+                    } else if (g != '<') {
+                        if (g != '`') {
+                            switch (g) {
+                                case ws7.b1 /* 91 */:
+                                    int i5 = this.f;
+                                    this.f = i5 + 1;
+                                    pre preVar5 = new pre("[");
+                                    h01 h01Var = this.h;
+                                    h01 h01Var2 = new h01(preVar5, i5, h01Var, this.g, false);
+                                    if (h01Var != null) {
+                                        h01Var.c = true;
+                                    }
+                                    this.h = h01Var2;
+                                    an6Var2 = preVar5;
+                                    break;
+                                case ws7.c1 /* 92 */:
+                                    this.f++;
+                                    if (g() == '\n') {
+                                        preVar = new x34((byte) 1);
+                                        this.f++;
+                                    } else {
+                                        if (this.f < this.e.length()) {
+                                            String str5 = this.e;
+                                            int i6 = this.f;
+                                            if (k.matcher(str5.substring(i6, i6 + 1)).matches()) {
+                                                String str6 = this.e;
+                                                int i7 = this.f;
+                                                pre preVar6 = new pre(str6.substring(i7, i7 + 1));
+                                                this.f++;
+                                                an6Var2 = preVar6;
+                                                break;
+                                            }
+                                        }
+                                        preVar = new pre("\\");
+                                    }
+                                    an6Var2 = preVar;
+                                    break;
+                                case ws7.d1 /* 93 */:
+                                    int i8 = this.f + 1;
+                                    this.f = i8;
+                                    h01 h01Var3 = this.h;
+                                    if (h01Var3 == null) {
+                                        an6Var3 = new pre("]");
+                                        break;
+                                    } else {
+                                        pre preVar7 = (pre) h01Var3.e;
+                                        boolean z2 = h01Var3.a;
+                                        if (!h01Var3.b) {
+                                            this.h = (h01) h01Var3.f;
+                                            an6Var3 = new pre("]");
+                                            break;
+                                        } else {
+                                            if (g() == '(') {
+                                                this.f++;
+                                                Pattern pattern = q;
+                                                d(pattern);
+                                                i3 = 1;
+                                                int a = v2i.a(this.f, this.e);
+                                                if (a == -1) {
+                                                    str2 = null;
+                                                } else {
+                                                    char g2 = g();
+                                                    String str7 = this.e;
+                                                    int i9 = this.f;
+                                                    String substring = g2 == '<' ? str7.substring(i9 + 1, a - 1) : str7.substring(i9, a);
+                                                    this.f = a;
+                                                    str2 = a64.a(substring);
+                                                }
+                                                if (str2 != null) {
+                                                    d(pattern);
+                                                    String str8 = this.e;
+                                                    int i10 = this.f;
+                                                    if (s.matcher(str8.substring(i10 - 1, i10)).matches()) {
+                                                        int c = v2i.c(this.f, this.e);
+                                                        if (c == -1) {
+                                                            str3 = null;
+                                                        } else {
+                                                            String substring2 = this.e.substring(this.f + 1, c - 1);
+                                                            this.f = c;
+                                                            str3 = a64.a(substring2);
+                                                        }
+                                                        d(pattern);
+                                                    } else {
+                                                        str3 = null;
+                                                    }
+                                                    if (g() == ')') {
+                                                        this.f++;
+                                                        z = true;
+                                                    } else {
+                                                        this.f = i8;
+                                                        z = false;
+                                                    }
+                                                    if (!z) {
+                                                        int i11 = this.f;
+                                                        if (i11 < this.e.length() && this.e.charAt(this.f) == '[') {
+                                                            int i12 = this.f + 1;
+                                                            int b2 = v2i.b(i12, this.e);
+                                                            int i13 = b2 - i12;
+                                                            if (b2 != -1 && i13 <= 999 && b2 < this.e.length() && this.e.charAt(b2) == ']') {
+                                                                this.f = b2 + 1;
+                                                            }
+                                                        }
+                                                        int i14 = this.f - i11;
+                                                        String substring3 = i14 > 2 ? this.e.substring(i11, i14 + i11) : !h01Var3.c ? this.e.substring(h01Var3.d, i8) : null;
+                                                        if (substring3 != null) {
+                                                            Pattern pattern2 = a64.a;
+                                                            t96 t96Var = (t96) ((Map) this.d.c).get(a64.c.matcher(substring3.substring(i3, substring3.length() - 1).trim().toLowerCase(Locale.ROOT)).replaceAll(" "));
+                                                            if (t96Var != null) {
+                                                                str2 = t96Var.h;
+                                                                str3 = t96Var.i;
+                                                                z = true;
+                                                            }
+                                                        }
+                                                    }
+                                                    if (z) {
+                                                        this.f = i8;
+                                                        this.h = (h01) this.h.f;
+                                                        preVar = new pre("]");
+                                                    } else {
+                                                        preVar = z2 ? new mp5(str2, str3, (byte) 0) : new mp5(str2, str3, (byte) 1);
+                                                        an6 an6Var5 = (an6) preVar7.f;
+                                                        while (an6Var5 != null) {
+                                                            an6 an6Var6 = (an6) an6Var5.f;
+                                                            preVar.b(an6Var5);
+                                                            an6Var5 = an6Var6;
+                                                        }
+                                                        h((ig3) h01Var3.g);
+                                                        an6 an6Var7 = (an6) preVar.c;
+                                                        an6 an6Var8 = (an6) preVar.d;
+                                                        if (an6Var7 != an6Var8) {
+                                                            f(an6Var7, an6Var8);
+                                                        }
+                                                        preVar7.g();
+                                                        h01 h01Var4 = (h01) this.h.f;
+                                                        this.h = h01Var4;
+                                                        if (!z2) {
+                                                            while (h01Var4 != null) {
+                                                                if (!h01Var4.a) {
+                                                                    h01Var4.b = false;
+                                                                }
+                                                                h01Var4 = (h01) h01Var4.f;
+                                                            }
+                                                        }
+                                                    }
+                                                    an6Var2 = preVar;
+                                                    break;
+                                                } else {
+                                                    z = false;
+                                                }
+                                            } else {
+                                                i3 = 1;
+                                                z = false;
+                                                str2 = null;
+                                            }
+                                            str3 = null;
+                                            if (!z) {
+                                            }
+                                            if (z) {
+                                            }
+                                            an6Var2 = preVar;
+                                        }
+                                    }
+                                    break;
+                                default:
+                                    if (this.b.get(g)) {
+                                        jg3 jg3Var = (jg3) this.c.get(Character.valueOf(g));
+                                        int i15 = this.f;
+                                        int i16 = i4;
+                                        while (g() == g) {
+                                            i16++;
+                                            this.f++;
+                                        }
+                                        if (i16 < jg3Var.c()) {
+                                            this.f = i15;
+                                            r9 = preVar3;
+                                        } else {
+                                            String substring4 = i15 == 0 ? "\n" : this.e.substring(i15 - 1, i15);
+                                            char g3 = g();
+                                            String valueOf = g3 != 0 ? String.valueOf(g3) : "\n";
+                                            Pattern pattern3 = i;
+                                            boolean matches = pattern3.matcher(substring4).matches();
+                                            Pattern pattern4 = r;
+                                            boolean matches2 = pattern4.matcher(substring4).matches();
+                                            boolean matches3 = pattern3.matcher(valueOf).matches();
+                                            boolean matches4 = pattern4.matcher(valueOf).matches();
+                                            int i17 = (matches4 || !(!matches3 || matches2 || matches)) ? i4 : 1;
+                                            int i18 = (matches2 || !(!matches || matches4 || matches3)) ? i4 : 1;
+                                            if (g == '_') {
+                                                int i19 = (i17 == 0 || !(i18 == 0 || matches)) ? i4 : 1;
+                                                if (i18 == 0 || !(i17 == 0 || matches3)) {
+                                                    r8 = i4;
+                                                    r4 = i19;
+                                                } else {
+                                                    r8 = 1;
+                                                    r4 = i19;
+                                                }
+                                            } else {
+                                                int i20 = (i17 == 0 || g != jg3Var.e()) ? i4 : 1;
+                                                int i21 = (i18 == 0 || g != jg3Var.b()) ? i4 : 1;
+                                                r4 = i20;
+                                                r8 = i21;
+                                            }
+                                            this.f = i15;
+                                            r9 = new vz1(i16, r4, r8);
+                                        }
+                                        if (r9 != 0) {
+                                            int i22 = r9.a;
+                                            int i23 = i15 + i22;
+                                            this.f = i23;
+                                            pre preVar8 = new pre(this.e.substring(i15, i23));
+                                            boolean z3 = r9.c;
+                                            boolean z4 = r9.b;
+                                            ig3 ig3Var = this.g;
+                                            ig3 ig3Var2 = new ig3(preVar8, g, z3, z4, ig3Var);
+                                            this.g = ig3Var2;
+                                            ig3Var2.g = i22;
+                                            ig3Var2.h = i22;
+                                            if (ig3Var != null) {
+                                                ig3Var.f = ig3Var2;
+                                            }
+                                            an6Var2 = preVar8;
+                                            i2 = i4;
+                                            break;
+                                        }
+                                        an6Var2 = preVar3;
+                                        i2 = i4;
+                                    } else {
+                                        int i24 = this.f;
+                                        int length = this.e.length();
+                                        while (true) {
+                                            int i25 = this.f;
+                                            if (i25 != length) {
+                                                if (!this.a.get(this.e.charAt(i25))) {
+                                                    this.f++;
+                                                }
+                                            }
+                                        }
+                                        int i26 = this.f;
+                                        if (i24 != i26) {
+                                            an6Var2 = new pre(this.e.substring(i24, i26));
+                                            i2 = i4;
+                                        }
+                                        an6Var2 = preVar3;
+                                        i2 = i4;
+                                    }
+                                    break;
+                            }
+                        } else {
+                            String d3 = d(n);
+                            if (d3 != null) {
+                                int i27 = this.f;
+                                do {
+                                    d = d(m);
+                                    if (d == null) {
+                                        this.f = i27;
+                                        preVar2 = new pre(d3);
+                                        an6Var2 = preVar2;
+                                    }
+                                } while (!d.equals(d3));
+                                fk2 fk2Var = new fk2((byte) 0);
+                                String replace = this.e.substring(i27, this.f - d3.length()).replace('\n', ' ');
+                                if (replace.length() >= 3 && replace.charAt(0) == ' ' && replace.charAt(replace.length() - 1) == ' ') {
+                                    int length2 = replace.length();
+                                    if (z5i.b(' ', replace, 0, length2) != length2) {
+                                        replace = os2.n(1, 1, replace);
+                                    }
+                                }
+                                fk2Var.h = replace;
+                                an6Var3 = fk2Var;
+                            }
+                            an6Var2 = null;
+                        }
+                        an6Var2 = an6Var3;
+                    } else {
+                        String d4 = d(o);
+                        if (d4 != null) {
+                            b = 1;
+                            String n2 = os2.n(1, 1, d4);
+                            mp5Var = new mp5("mailto:".concat(n2), null, (byte) 1);
+                            mp5Var.b(new pre(n2));
+                        } else {
+                            b = 1;
+                            String d5 = d(p);
+                            if (d5 != null) {
+                                String n3 = os2.n(1, 1, d5);
+                                mp5Var = new mp5(n3, null, (byte) 1);
+                                mp5Var.b(new pre(n3));
+                            } else {
+                                an6Var2 = null;
+                                if (an6Var2 == null) {
+                                    String d6 = d(j);
+                                    if (d6 != null) {
+                                        ?? fk2Var2 = new fk2(b);
+                                        fk2Var2.h = d6;
+                                        preVar2 = fk2Var2;
+                                        an6Var2 = preVar2;
+                                    }
+                                    an6Var2 = null;
+                                }
+                            }
+                        }
+                        an6Var2 = mp5Var;
+                        if (an6Var2 == null) {
+                        }
+                    }
+                    i2 = 0;
+                } else {
+                    int i28 = this.f + 1;
+                    this.f = i28;
+                    if (g() == '[') {
+                        this.f++;
+                        pre preVar9 = new pre("![");
+                        h01 h01Var5 = this.h;
+                        h01 h01Var6 = new h01(preVar9, i28, h01Var5, this.g, true);
+                        if (h01Var5 != null) {
+                            h01Var5.c = true;
+                        }
+                        this.h = h01Var6;
+                        an6Var2 = preVar9;
+                        i2 = 0;
+                    } else {
+                        preVar = new pre("!");
+                        an6Var2 = preVar;
+                        i2 = 0;
+                    }
+                }
+                if (an6Var2 != null) {
+                    an6Var4 = an6Var2;
+                    if (an6Var4 != null) {
+                        h(null);
+                        an6 an6Var9 = (an6) an6Var.c;
+                        an6 an6Var10 = (an6) an6Var.d;
+                        if (an6Var9 == an6Var10) {
+                            return;
+                        }
+                        f(an6Var9, an6Var10);
+                        return;
+                    }
+                    an6Var.b(an6Var4);
+                    i4 = i2;
+                    preVar3 = null;
+                } else {
+                    this.f++;
+                    preVar3 = new pre(String.valueOf(g));
+                }
+            }
+            an6Var4 = preVar3;
+            if (an6Var4 != null) {
+            }
+        }
+    }
+
+    public final String d(Pattern pattern) {
+        if (this.f >= this.e.length()) {
+            return null;
+        }
+        Matcher matcher = pattern.matcher(this.e);
+        matcher.region(this.f, this.e.length());
+        if (!matcher.find()) {
+            return null;
+        }
+        this.f = matcher.end();
+        return matcher.group();
+    }
+
+    public final char g() {
+        if (this.f < this.e.length()) {
+            return this.e.charAt(this.f);
+        }
+        return (char) 0;
+    }
+
+    public final void h(ig3 ig3Var) {
+        boolean z;
+        an6 an6Var;
+        HashMap hashMap = new HashMap();
+        ig3 ig3Var2 = this.g;
+        while (ig3Var2 != null) {
+            ig3 ig3Var3 = ig3Var2.e;
+            if (ig3Var3 == ig3Var) {
+                break;
+            } else {
+                ig3Var2 = ig3Var3;
+            }
+        }
+        while (ig3Var2 != null) {
+            pre preVar = ig3Var2.a;
+            char c = ig3Var2.b;
+            jg3 jg3Var = (jg3) this.c.get(Character.valueOf(c));
+            if (!ig3Var2.d || jg3Var == null) {
+                ig3Var2 = ig3Var2.f;
+            } else {
+                char e = jg3Var.e();
+                ig3 ig3Var4 = ig3Var2;
+                int i2 = 0;
+                boolean z2 = false;
+                while (true) {
+                    ig3Var4 = ig3Var4.e;
+                    if (ig3Var4 == null || ig3Var4 == ig3Var || ig3Var4 == hashMap.get(Character.valueOf(c))) {
+                        break;
+                    }
+                    if (ig3Var4.c && ig3Var4.b == e) {
+                        i2 = jg3Var.d(ig3Var4, ig3Var2);
+                        z2 = true;
+                        if (i2 > 0) {
+                            z = true;
+                            break;
+                        }
+                    }
+                }
+                z = z2;
+                z2 = false;
+                if (z2) {
+                    pre preVar2 = ig3Var4.a;
+                    ig3Var4.g -= i2;
+                    ig3Var2.g -= i2;
+                    preVar2.g = os2.n(i2, 0, preVar2.g);
+                    preVar.g = os2.n(i2, 0, preVar.g);
+                    ig3 ig3Var5 = ig3Var2.e;
+                    while (ig3Var5 != null && ig3Var5 != ig3Var4) {
+                        ig3 ig3Var6 = ig3Var5.e;
+                        i(ig3Var5);
+                        ig3Var5 = ig3Var6;
+                    }
+                    if (preVar2 != preVar && (an6Var = (an6) preVar2.f) != preVar) {
+                        f(an6Var, (an6) preVar.e);
+                    }
+                    jg3Var.a(preVar2, preVar, i2);
+                    if (ig3Var4.g == 0) {
+                        ig3Var4.a.g();
+                        i(ig3Var4);
+                    }
+                    if (ig3Var2.g == 0) {
+                        ig3 ig3Var7 = ig3Var2.f;
+                        preVar.g();
+                        i(ig3Var2);
+                        ig3Var2 = ig3Var7;
+                    }
+                } else {
+                    if (!z) {
+                        hashMap.put(Character.valueOf(c), ig3Var2.e);
+                        if (!ig3Var2.c) {
+                            i(ig3Var2);
+                        }
+                    }
+                    ig3Var2 = ig3Var2.f;
+                }
+            }
+        }
+        while (true) {
+            ig3 ig3Var8 = this.g;
+            if (ig3Var8 == null || ig3Var8 == ig3Var) {
+                return;
+            } else {
+                i(ig3Var8);
+            }
+        }
+    }
+
+    public final void i(ig3 ig3Var) {
+        ig3 ig3Var2 = ig3Var.e;
+        if (ig3Var2 != null) {
+            ig3Var2.f = ig3Var.f;
+        }
+        ig3 ig3Var3 = ig3Var.f;
+        if (ig3Var3 == null) {
+            this.g = ig3Var2;
+        } else {
+            ig3Var3.e = ig3Var2;
+        }
     }
 }

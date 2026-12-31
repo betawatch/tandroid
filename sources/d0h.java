@@ -1,12 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class d0h {
-    public final vog a;
-    public final e0h b;
+public final class d0h implements lw7 {
+    public static final d0h a = new d0h();
 
-    public d0h(vog vogVar, String str, Object[] objArr) {
-        this.a = vogVar;
-        this.b = new e0h(vogVar.getClass(), str, objArr);
+    static {
+        emg.o(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, new tkg(1)), 2)), 3)));
+    }
+
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

@@ -1,185 +1,145 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class fxa extends ao9 implements lx4 {
-    public Object b;
-    public Iterator c;
-    public int d;
-    public int e;
-    public byte f;
-    public /* synthetic */ Object h;
-    public final /* synthetic */ Iterator n;
+public final /* synthetic */ class fxa implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lxa b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fxa(Iterator it, wy2 wy2Var) {
-        super(2, wy2Var);
-        this.n = it;
+    public /* synthetic */ fxa(lxa lxaVar, byte b) {
+        this.a = b;
+        this.b = lxaVar;
     }
 
-    @Override // oh0
-    public final wy2 create(Object obj, wy2 wy2Var) {
-        fxa fxaVar = new fxa(this.n, wy2Var);
-        fxaVar.h = obj;
-        return fxaVar;
-    }
-
-    @Override // lx4
-    public final Object invoke(Object obj, Object obj2) {
-        return ((fxa) create((gia) obj, (wy2) obj2)).invokeSuspend(a8f.a);
-    }
-
-    @Override // oh0
-    public final Object invokeSuspend(Object obj) {
-        byte b;
-        int i;
-        int i2;
-        ArrayList arrayList;
-        Iterator it;
-        int i3;
-        int i4;
-        int i5;
-        lw9 lw9Var;
-        gia giaVar = (gia) this.h;
-        byte b2 = this.f;
-        boolean z = true;
-        sz2 sz2Var = sz2.a;
-        if (b2 == 0) {
-            b = 1;
-            wzh.b(obj);
-            i = 0;
-            i2 = 0;
-            arrayList = new ArrayList(20);
-            it = this.n;
-            i3 = 20;
-        } else {
-            if (b2 != 1) {
-                if (b2 != 2) {
-                    if (b2 == 3) {
-                        i4 = this.e;
-                        int i6 = this.d;
-                        Iterator it2 = this.c;
-                        lw9 lw9Var2 = (lw9) this.b;
-                        wzh.b(obj);
-                        lw9Var2.g();
-                        while (true) {
-                            int i7 = lw9Var2.b;
-                            Object[] objArr = lw9Var2.a;
-                            if (!it2.hasNext()) {
-                                i5 = i6;
-                                lw9Var = lw9Var2;
-                                break;
-                            }
-                            Object next = it2.next();
-                            boolean z2 = z;
-                            if (lw9Var2.c() == i7) {
-                                rfe.b("ring buffer is full");
-                                return null;
-                            }
-                            int i8 = lw9Var2.c;
-                            int i9 = lw9Var2.d;
-                            objArr[(i8 + i9) % i7] = next;
-                            lw9Var2.d = i9 + 1;
-                            if (lw9Var2.c() == i7) {
-                                if (lw9Var2.d >= 20) {
-                                    ArrayList arrayList2 = new ArrayList(lw9Var2);
-                                    this.h = giaVar;
-                                    this.b = lw9Var2;
-                                    this.c = it2;
-                                    this.d = i6;
-                                    this.e = i4;
-                                    this.f = (byte) 3;
-                                    giaVar.c(arrayList2, this);
-                                    return sz2Var;
-                                }
-                                int i10 = i7 + (i7 >> 1) + 1;
-                                if (i10 > 20) {
-                                    i10 = 20;
-                                }
-                                lw9Var2 = new lw9(lw9Var2.d, lw9Var2.c == 0 ? Arrays.copyOf(objArr, i10) : lw9Var2.toArray(new Object[i10]));
-                            }
-                            z = z2;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        lxa lxaVar = this.b;
+        switch (b) {
+            case 0:
+                lxaVar.b();
+                break;
+            case 1:
+                vxa vxaVar = lxaVar.a;
+                if (!lxaVar.u) {
+                    lxaVar.v = false;
+                    if (lxaVar.o) {
+                        lxaVar.u = true;
+                        long currentTimeMillis = System.currentTimeMillis();
+                        float min = Math.min((currentTimeMillis - lxaVar.m) / 1000.0f, 0.25f);
+                        float f = lxaVar.n + min;
+                        lxaVar.n = f;
+                        float f2 = lxaVar.j.f(f > pm.V1(0.1f, 1.0f, lxaVar.t), min);
+                        float f3 = lxaVar.k.f(lxaVar.n > pm.V1(0.1f, 1.0f, lxaVar.t), min);
+                        float f4 = lxaVar.i.f(lxaVar.j.b(0.5f), min);
+                        float f5 = lxaVar.h.f(lxaVar.j.b(0.5f) && lxaVar.i.b(0.5f), min);
+                        lxaVar.m = currentTimeMillis;
+                        if (lxaVar.j.c() && lxaVar.i.c() && lxaVar.h.c() && !lxaVar.p) {
+                            lxaVar.p = true;
+                            pm.h3(new fxa(lxaVar, (byte) 2));
                         }
-                    } else if (b2 == 4) {
-                        i4 = this.e;
-                        i5 = this.d;
-                        lw9Var = (lw9) this.b;
-                        wzh.b(obj);
-                        lw9Var.g();
-                    } else {
-                        if (b2 != 5) {
-                            rfe.b("call to 'resume' before 'invoke' with coroutine");
-                            return null;
+                        if (lxaVar.j.c() && lxaVar.i.c() && lxaVar.h.b(0.25f) && !lxaVar.q) {
+                            lxaVar.q = true;
+                            pm.h3(new fxa(lxaVar, (byte) 3));
                         }
+                        qxa qxaVar = lxaVar.b;
+                        if (qxaVar != null) {
+                            hxa hxaVar = lxaVar.h;
+                            gxa gxaVar = hxaVar.b;
+                            float f6 = hxaVar.e - f5;
+                            float f7 = f6 - 1.0f;
+                            gxa gxaVar2 = hxaVar.i;
+                            boolean z = gxaVar == gxaVar2;
+                            gxa gxaVar3 = hxaVar.c;
+                            boolean z2 = gxaVar3 == gxaVar2;
+                            gxa gxaVar4 = hxaVar.d;
+                            qxaVar.a(gxaVar, f7, z, gxaVar3, f6, z2, gxaVar4, f6 + 1.0f, gxaVar4 == gxaVar2);
+                        }
+                        qxa qxaVar2 = lxaVar.c;
+                        if (qxaVar2 != null) {
+                            hxa hxaVar2 = lxaVar.i;
+                            gxa gxaVar5 = hxaVar2.b;
+                            float f8 = hxaVar2.e - f4;
+                            float f9 = f8 - 1.0f;
+                            gxa gxaVar6 = hxaVar2.i;
+                            boolean z3 = gxaVar5 == gxaVar6;
+                            gxa gxaVar7 = hxaVar2.c;
+                            boolean z4 = gxaVar7 == gxaVar6;
+                            gxa gxaVar8 = hxaVar2.d;
+                            qxaVar2.a(gxaVar5, f9, z3, gxaVar7, f8, z4, gxaVar8, f8 + 1.0f, gxaVar8 == gxaVar6);
+                        }
+                        qxa qxaVar3 = lxaVar.d;
+                        if (qxaVar3 != null) {
+                            hxa hxaVar3 = lxaVar.k;
+                            gxa gxaVar9 = hxaVar3.b;
+                            float f10 = hxaVar3.e - f3;
+                            float f11 = f10 - 1.0f;
+                            gxa gxaVar10 = hxaVar3.i;
+                            boolean z5 = gxaVar9 == gxaVar10;
+                            gxa gxaVar11 = hxaVar3.c;
+                            boolean z6 = gxaVar11 == gxaVar10;
+                            gxa gxaVar12 = hxaVar3.d;
+                            qxaVar3.a(gxaVar9, f11, z5, gxaVar11, f10, z6, gxaVar12, f10 + 1.0f, gxaVar12 == gxaVar10);
+                        }
+                        vxaVar.g(0, ((kxa) lxaVar.i.c).c, true);
+                        oxa oxaVar = vxaVar.c;
+                        hxa hxaVar4 = lxaVar.h;
+                        gxa gxaVar13 = hxaVar4.b;
+                        jxa jxaVar = (jxa) gxaVar13;
+                        float f12 = hxaVar4.e - f5;
+                        float f13 = f12 - 1.0f;
+                        gxa gxaVar14 = hxaVar4.i;
+                        boolean z7 = gxaVar13 == gxaVar14;
+                        gxa gxaVar15 = hxaVar4.c;
+                        jxa jxaVar2 = (jxa) gxaVar15;
+                        boolean z8 = gxaVar15 == gxaVar14;
+                        gxa gxaVar16 = hxaVar4.d;
+                        jxa jxaVar3 = (jxa) gxaVar16;
+                        float f14 = f12 + 1.0f;
+                        boolean z9 = gxaVar16 == gxaVar14;
+                        hxa hxaVar5 = lxaVar.j;
+                        ixa ixaVar = (ixa) hxaVar5.b;
+                        float f15 = hxaVar5.e - f2;
+                        ixa ixaVar2 = (ixa) hxaVar5.c;
+                        ixa ixaVar3 = (ixa) hxaVar5.d;
+                        oxaVar.a = jxaVar;
+                        oxaVar.b = jxaVar2;
+                        oxaVar.c = jxaVar3;
+                        oxaVar.d = f13;
+                        oxaVar.e = f12;
+                        oxaVar.f = f14;
+                        oxaVar.h = z7;
+                        oxaVar.n = z8;
+                        oxaVar.r = z9;
+                        oxaVar.s = ixaVar;
+                        oxaVar.w = ixaVar2;
+                        oxaVar.x = ixaVar3;
+                        oxaVar.y = f15 - 1.0f;
+                        oxaVar.H = f15;
+                        oxaVar.I = f15 + 1.0f;
+                        oxaVar.invalidate();
+                        lxaVar.u = false;
+                        lxaVar.b();
+                        break;
                     }
-                    if (lw9Var.d > 20) {
-                        ArrayList arrayList3 = new ArrayList(lw9Var);
-                        this.h = giaVar;
-                        this.b = lw9Var;
-                        this.c = null;
-                        this.d = i5;
-                        this.e = i4;
-                        this.f = (byte) 4;
-                        giaVar.c(arrayList3, this);
-                        return sz2Var;
-                    }
-                    if (!lw9Var.isEmpty()) {
-                        this.h = null;
-                        this.b = null;
-                        this.c = null;
-                        this.d = i5;
-                        this.e = i4;
-                        this.f = (byte) 5;
-                        giaVar.c(lw9Var, this);
-                        return sz2Var;
-                    }
-                    return a8f.a;
                 }
-                wzh.b(obj);
-                return a8f.a;
-            }
-            b = 1;
-            i = this.e;
-            int i11 = this.d;
-            Iterator it3 = this.c;
-            wzh.b(obj);
-            arrayList = new ArrayList(20);
-            it = it3;
-            i3 = i11;
-            i2 = i;
-        }
-        while (it.hasNext()) {
-            Object next2 = it.next();
-            if (i > 0) {
-                i--;
-            } else {
-                arrayList.add(next2);
-                if (arrayList.size() == 20) {
-                    this.h = giaVar;
-                    this.b = arrayList;
-                    this.c = it;
-                    this.d = i3;
-                    this.e = i2;
-                    this.f = b;
-                    giaVar.c(arrayList, this);
-                    return sz2Var;
+                break;
+            case 2:
+                lxaVar.o = false;
+                lxaVar.a.c.c();
+                bwa bwaVar = lxaVar.r;
+                if (bwaVar != null) {
+                    bwaVar.run();
+                    break;
                 }
-            }
+                break;
+            default:
+                bwa bwaVar2 = lxaVar.s;
+                if (bwaVar2 != null) {
+                    bwaVar2.run();
+                    break;
+                }
+                break;
         }
-        if (!arrayList.isEmpty()) {
-            this.h = null;
-            this.b = null;
-            this.c = null;
-            this.d = i3;
-            this.e = i2;
-            this.f = (byte) 2;
-            giaVar.c(arrayList, this);
-            return sz2Var;
-        }
-        return a8f.a;
     }
 }

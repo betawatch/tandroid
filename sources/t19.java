@@ -1,16 +1,73 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
+import java.io.ByteArrayOutputStream;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
-/* loaded from: classes2.dex */
-public final class t19 extends s1 {
-    public final /* synthetic */ z19 i0;
+/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* loaded from: classes.dex */
+public final class t19 implements v44 {
+    public final /* synthetic */ byte a;
+    public final HashMap b;
+    public final HashMap c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t19(z19 z19Var, Context context, e eVar, ule uleVar) {
-        super(context, eVar, uleVar);
-        this.i0 = z19Var;
+    public t19(byte b) {
+        this.a = b;
+        switch (b) {
+            case 2:
+                this.b = new HashMap();
+                this.c = new HashMap();
+                break;
+            case 3:
+                this.b = new HashMap();
+                this.c = new HashMap();
+                break;
+            default:
+                this.b = new HashMap();
+                this.c = new HashMap();
+                break;
+        }
+    }
+
+    @Override // v44
+    public final /* bridge */ /* synthetic */ v44 a(Class cls, lw7 lw7Var) {
+        byte b = this.a;
+        HashMap hashMap = this.c;
+        HashMap hashMap2 = this.b;
+        switch (b) {
+            case 1:
+                hashMap2.put(cls, lw7Var);
+                hashMap.remove(cls);
+                break;
+            case 2:
+                hashMap2.put(cls, lw7Var);
+                hashMap.remove(cls);
+                break;
+            default:
+                hashMap2.put(cls, lw7Var);
+                hashMap.remove(cls);
+                break;
+        }
+        return this;
+    }
+
+    public final void b(Object obj, ByteArrayOutputStream byteArrayOutputStream) {
+        HashMap hashMap = this.c;
+        HashMap hashMap2 = this.b;
+        s19 s19Var = new s19(byteArrayOutputStream, hashMap2, hashMap);
+        if (obj == null) {
+            return;
+        }
+        lw7 lw7Var = (lw7) hashMap2.get(obj.getClass());
+        if (lw7Var != null) {
+            lw7Var.a(obj, s19Var);
+            return;
+        }
+        throw new z44("No encoder for " + obj.getClass());
+    }
+
+    public t19(HashMap hashMap, HashMap hashMap2) {
+        this.a = (byte) 0;
+        this.b = hashMap;
+        this.c = hashMap2;
     }
 }

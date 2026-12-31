@@ -1,7 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+import android.R;
+
 /* loaded from: classes.dex */
-public interface u69 {
-    int a();
+public abstract class u69 {
+    public static final int[] a = {R.attr.minWidth, R.attr.minHeight, org.telegram.messenger.beta.R.attr.externalRouteEnabledDrawable, org.telegram.messenger.beta.R.attr.externalRouteEnabledDrawableStatic, org.telegram.messenger.beta.R.attr.mediaRouteButtonTint};
 }
